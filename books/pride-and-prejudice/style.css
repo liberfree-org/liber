@@ -178,3 +178,6 @@ blockquote.letter {
   padding: 0.4rem 0 max(0.6rem, env(safe-area-inset-bottom));
 }
 html:not(.paged) .page-count { display: none; }
+.paged, .paged body { overflow: hidden; overflow: clip; }
+.paged main { overflow: clip; }
+.paged .chapter, .paged .flow { will-change: transform; }

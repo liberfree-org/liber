@@ -26,16 +26,20 @@
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (w - 2 * margin) + "px");
     width = w;
-    pages = Math.max(1, Math.round(main.scrollWidth / w));
+    section.style.transform = "none";
+    var last = section.lastElementChild;
+    var right = last ? last.getBoundingClientRect().right - section.getBoundingClientRect().left : w;
+    pages = Math.max(1, Math.floor((right - 1) / w) + 1);
+    main.scrollLeft = 0;
   }
   function show(n) {
     page = Math.max(0, Math.min(n, pages - 1));
-    main.scrollLeft = page * width;
+    section.style.transform = "translateX(" + (-page * width) + "px)";
     counter.textContent = (page + 1) + " / " + pages;
   }
   function pageOf(el) {
-    var x = el.getBoundingClientRect().left + main.scrollLeft - main.getBoundingClientRect().left;
-    return Math.floor(x / width);
+    var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    return Math.floor((x + 1) / width);
   }
   function go(dir) {
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
@@ -68,9 +72,33 @@
     if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
     if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
   });
-  main.addEventListener("scroll", function () {   /* keep pages aligned if the browser scrolls */
-    var n = Math.round(main.scrollLeft / width);
-    if (Math.abs(main.scrollLeft - n * width) > 2) show(n);
+  /* The page never scrolls: undo any scroll the browser makes (find, focus, text selection). */
+  function unscroll() {
+    if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  }
+  main.addEventListener("scroll", unscroll);
+  window.addEventListener("scroll", unscroll);
+
+  /* The Previous and Next links turn pages here; Contents still opens the contents. */
+  document.querySelectorAll(".chapter-nav a[rel]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); go(a.rel === "prev" ? -1 : 1); });
+  });
+  document.querySelectorAll(".chapter-nav.top > :first-child").forEach(function (el) {
+    if (el.tagName !== "A") {   /* first chapter: add a Previous page button in the empty slot */
+      var a = document.createElement("a");
+      a.href = "index.html"; a.rel = "prev"; a.textContent = "‹ Previous";
+      a.addEventListener("click", function (e) { e.preventDefault(); go(-1); });
+      el.replaceWith(a);
+    }
+  });
+  document.querySelectorAll(".chapter-nav.top > :last-child").forEach(function (el) {
+    if (el.tagName !== "A") {
+      var a = document.createElement("a");
+      a.href = "index.html"; a.rel = "next"; a.textContent = "Next ›";
+      a.addEventListener("click", function (e) { e.preventDefault(); go(1); });
+      el.replaceWith(a);
+    }
   });
   var resizeTimer;
   window.addEventListener("resize", function () {
