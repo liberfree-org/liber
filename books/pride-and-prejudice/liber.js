@@ -790,6 +790,7 @@
   /* ---------- input ---------- */
   main.addEventListener("click", function (e) {
     var t = e.target;
+    if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
     var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name");
     if (plate) { e.preventDefault(); showPlate(plate); return; }
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
@@ -839,6 +840,10 @@
 
   /* ---------- start ---------- */
   toolbar();
+  /* The chapter heading on the page is a way in to the chapter list too. */
+  var heading = isChapter && section.querySelector(":scope > h1");
+  if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
+    heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); }
   if (file === "index.html" || file === "") titlePage();
   layout();

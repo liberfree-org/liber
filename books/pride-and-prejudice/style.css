@@ -416,3 +416,5 @@ mark.lx-shared { color: inherit; }
 .lx-part { font: 600 0.78rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0; }
 .lx-chapters { max-height: 85vh; overflow: auto; }
 .lx-chapters .lx-extras a { white-space: nowrap; hyphens: none; }
+.lx-ch-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lx-ch-head:hover .label, .lx-ch-head:focus-visible .label { color: var(--accent); }
