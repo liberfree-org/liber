@@ -4,7 +4,7 @@
 Usage: python3 tools/liber-pack.py <book-folder> [output.liber]
 
 Checks (spec v0.1): book.json has the required fields; index.html and every
-chapter exist; no scripts, forms or iframes; no remote resources; block IDs
+chapter exist; no inline or remote scripts, forms or iframes; no remote resources; block IDs
 are unique. Then writes the zip: `mimetype` first and uncompressed, every
 other file as-is, in a fixed order with fixed timestamps so builds repeat.
 
@@ -19,7 +19,8 @@ from pathlib import Path
 MIMETYPE = "application/vnd.liber+zip"
 REQUIRED = ["liber", "id", "title", "authors", "language", "edition", "rights", "chapters"]
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
-BANNED = re.compile(r"<(script|form|iframe|object|embed)\b", re.I)
+BANNED = re.compile(r"<(form|iframe|object|embed)\b", re.I)
+SCRIPT = re.compile(r"<script\b([^>]*)>", re.I)
 REMOTE = re.compile(r"""<(?:link|img|source|audio|video|image|use)\b[^>]*?(?:src|href)=["'](?:https?:)?//""", re.I)
 CSS_REMOTE = re.compile(r"""(?:@import|url\()\s*["']?(?:https?:)?//""", re.I)
 
@@ -46,7 +47,11 @@ def check(folder):
         if f.suffix == ".html":
             html = f.read_text(encoding="utf-8")
             if BANNED.search(html):
-                errors.append(f"{rel}: scripts, forms and iframes are not allowed")
+                errors.append(f"{rel}: forms and iframes are not allowed")
+            for attrs in SCRIPT.findall(html):
+                src = re.search(r'src="([^"]+)"', attrs)
+                if not src or "//" in src.group(1) or not (f.parent / src.group(1)).is_file():
+                    errors.append(f"{rel}: only optional scripts from the package itself are allowed")
             if REMOTE.search(html):
                 errors.append(f"{rel}: loads a remote resource")
             for i in re.findall(r'\bid="(c\d{3}-[^"]+)"', html):

@@ -21,4 +21,5 @@ Both tools need only Python 3, no packages.
 
 - Text: [Standard Ebooks](https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice) (CC0), from R. W. Chapman's 1923 edition via [Project Gutenberg ebook 42671](https://www.gutenberg.org/ebooks/42671). Text and metadata only; no Standard Ebooks covers, CSS or images.
 - Converted from Standard Ebooks commit `91ffbebc833e7e4d06730afbb81a6024dc92e7cc`. The text was checked word for word against it: all 61 chapters match.
+- Paged reading: `liber.js` (MIT) turns each chapter into screen-sized pages. Tap the right side or swipe left for the next page, tap the left side or swipe right to go back; arrow keys work too. If scripts are off, the chapter scrolls instead.
 - Cover, `index.html` and `style.css`: original, CC BY 4.0, The Liber contributors.

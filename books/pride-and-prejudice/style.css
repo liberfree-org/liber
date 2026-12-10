@@ -145,3 +145,36 @@ blockquote.letter {
   .chapter-nav { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* Paged reading: only when liber.js is running (it adds .paged). */
+.paged body { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+.paged .chapter-nav.top { flex: none; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.paged .chapter-nav.bottom { display: none; }
+.paged main {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-user-select: text;
+}
+.paged .chapter, .paged .flow {
+  height: 100%;
+  margin: 0 var(--page-margin);
+  column-width: var(--page-column);
+  column-gap: calc(2 * var(--page-margin));
+  column-fill: auto;
+}
+.paged .chapter h1 { margin-top: 1.5rem; }
+.paged .chapter p, .paged .chapter blockquote { orphans: 2; widows: 2; }
+.paged .chapter h1, .paged .letter footer { break-inside: avoid; break-after: avoid; }
+.page-count {
+  flex: none;
+  text-align: center;
+  font: 0.8rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--muted);
+  padding: 0.4rem 0 max(0.6rem, env(safe-area-inset-bottom));
+}
+html:not(.paged) .page-count { display: none; }

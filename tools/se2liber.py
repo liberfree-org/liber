@@ -111,6 +111,7 @@ def page(lang, title, body, extra_head=""):
         f"<title>{escape(title)}</title>\n"
         '<link rel="stylesheet" href="style.css">\n'
         f"{extra_head}"
+        '<script src="liber.js" defer></script>\n'
         "</head>\n"
         f"<body>\n{body}\n</body>\n</html>\n"
     )
@@ -150,7 +151,7 @@ def index_page(cfg, chapters):
              f'by {escape(authors)}">\n' if cfg.get("cover") else "")
     about = "\n".join(f"    <p>{p}</p>" for p in cfg.get("_about", []))
     body = (
-        '<main class="title-page">\n'
+        '<main class="title-page">\n<div class="flow">\n'
         '<header class="book-head">\n'
         f"{cover}"
         f'  <h1 class="book-title">{escape(cfg["title"])}</h1>\n'
@@ -162,9 +163,10 @@ def index_page(cfg, chapters):
         '<nav class="toc" aria-label="Contents">\n  <h2>Contents</h2>\n'
         + "\n".join(toc) + "\n</nav>\n"
         '<section class="about">\n  <h2>About this edition</h2>\n'
-        f"{about}\n</section>\n</main>"
+        f"{about}\n</section>\n</div>\n</main>"
     )
-    return page(cfg["language"], cfg["title"], body)
+    return page(cfg["language"], cfg["title"], body,
+                f'<link rel="next" href="{chapters[0]["file"]}">\n')
 
 
 def main(src, out, config_path):
@@ -200,7 +202,7 @@ def main(src, out, config_path):
                 f'<main>\n<section class="chapter" id="c{i:03d}">\n'
                 + heading + "\n" + "\n".join(ch["_blocks"]) +
                 "\n</section>\n</main>\n" + nav(prev_file, next_file, "bottom"))
-        extra = ""
+        extra = "" if prev_file else '<link rel="prev" href="index.html">\n'
         if prev_file:
             extra += f'<link rel="prev" href="{prev_file}">\n'
         if next_file:
