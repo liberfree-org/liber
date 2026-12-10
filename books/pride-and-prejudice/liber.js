@@ -819,6 +819,13 @@
     } else if (listen.playing || andPlay) speakFrom(i);
     else { listen.idx = i; setReading(i, 0); }
   }
+  function listenFrom(p) {
+    var i = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }).indexOf(p) : [].slice.call(blocks()).indexOf(p);
+    if (i < 0) return;
+    listen.moved = false;
+    jumpTo(i, true);
+    p.classList.remove("lx-jump"); void p.offsetWidth; p.classList.add("lx-jump");
+  }
   function stopListening() {
     if (!listen) return;
     if (listen.audio) { listen.audio.pause(); listen.audio.removeAttribute("src"); listen.audio.load(); }
@@ -1222,7 +1229,10 @@
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
-    go(e.clientX < main.clientWidth / 3 ? -1 : 1);
+    /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
+    var third = main.clientWidth / 3, para = t.closest("main p[id]");
+    if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
+    go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name")) e.target.click();
