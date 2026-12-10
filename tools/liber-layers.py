@@ -325,6 +325,8 @@ def build_places(book, src, chapters, book_title):
     data["start"] = src.get("start")
     if src.get("basemap"):
         data["basemap"] = src["basemap"]
+    if src.get("period"):
+        data["period"] = src["period"]
     data["places"] = out_places
     data["items"] = items
     write_json(book / "layers" / "places.json", data)
@@ -361,7 +363,11 @@ def build_places(book, src, chapters, book_title):
     out.append(f'<p class="credit">{html.escape(src["by"])} '
                'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), '
                'tiles by <a href="https://protomaps.com">Protomaps</a>; coastline from '
-               '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).</p>')
+               '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).'
+               + (f' The {html.escape(src["period"]["label"])} view is {html.escape(src["period"]["title"])} '
+                  f'(public domain; <a href="{html.escape(src["period"]["source"])}">scan</a> by Geographicus via Wikimedia Commons), '
+                  'fitted to modern positions by hand, so places can sit a mile or two off.' if src.get("period") else "")
+               + '</p>')
     (book / "places.html").write_text(
         page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), AFTER_PLACES[0]),
              "\n".join(out)), encoding="utf-8")
