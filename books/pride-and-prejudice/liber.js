@@ -80,6 +80,7 @@
     page = Math.max(0, Math.min(n, pages - 1));
     section.style.transform = "translateX(" + (-page * width) + "px)";
     counter.textContent = (page + 1) + " / " + pages;
+    if (listen && !listen.turning) listen.moved = true;
     remember();
     updateMedia();
   }
@@ -713,6 +714,242 @@
     main.parentNode.insertBefore(b, main);
   }
 
+  /* ---------- read to me ---------- */
+  /* A human recording (the "audio" layer: one file per chapter plus the second each paragraph
+     starts), streamed from where it lives. The page highlights the paragraph being read and turns
+     itself. Without a recording, or if it can't load, the device's own voice reads instead. */
+  var listen = null, listenBtn = null, audioTimes = null;
+  var RATES = [1, 1.25, 1.5, 0.75];
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
+  function recording() {
+    var d = layerData.audio;
+    return d && d.chapters && d.chapters[file] && audioTimes && load("liber:voice", "recording") !== "device" ? d.chapters[file] : null;
+  }
+  /* Fetch the small timing files ahead, so a tap can start the sound at once (iPhones insist). */
+  function prefetchAudio() {
+    if (!isChapter || !layerInfo("audio")) return;
+    getLayer("audio").then(function (d) {
+      var ch = d && d.chapters && d.chapters[file];
+      if (!ch) return;
+      return fetch(ch.file).then(function (r) { return r.json(); }).then(function (t) {
+        audioTimes = t.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
+          .filter(function (it) { return it.el; });
+        audioTimes.end = t.end || ch.duration;
+      });
+    }).catch(function () {}).then(function () {
+      if (listenBtn) listenBtn.hidden = !recording() && !canSpeak();
+      var cont = null;
+      try { cont = sessionStorage.getItem("liber:listen"); sessionStorage.removeItem("liber:listen"); } catch (e) {}
+      if (cont) startListening(blocks()[0], true);
+    });
+  }
+  function readingIndex(block) {
+    var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : [].slice.call(blocks());
+    var i = list.indexOf(block);
+    return i < 0 ? 0 : i;
+  }
+  function startListening(from, continuing) {
+    if (listen) return togglePlay();
+    var rec = recording();
+    listen = { mode: rec ? "audio" : "voice", idx: -1, rate: load("liber:rate", 1), playing: false, moved: false };
+    playerBar();
+    var i = readingIndex(from || currentBlock());
+    if (listen.mode === "audio") {
+      var a = listen.audio = new Audio();
+      a.preload = "auto";
+      a.playbackRate = listen.rate;
+      var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
+      a.src = rec.src + (t0 ? "#t=" + t0.toFixed(1) : "");
+      a.addEventListener("loadedmetadata", function () { if (t0 && a.currentTime < t0 - 1) a.currentTime = t0; a.playbackRate = listen && listen.rate; });
+      a.addEventListener("timeupdate", audioTick);
+      a.addEventListener("play", function () { setPlaying(true); });
+      a.addEventListener("pause", function () { setPlaying(false); });
+      a.addEventListener("ended", nextChapter);
+      a.addEventListener("error", function () {
+        if (!listen || listen.audio !== a) return;
+        var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
+        stopListening();
+        if (canSpeak()) { save("liber:voice", "device"); toast("The recording couldn’t load, so your device will read."); startListening(at); save("liber:voice", "recording"); }
+        else toast("The recording couldn’t load just now.");
+      });
+      setReading(i, 0);
+      play();
+      if (continuing) setTimeout(function () { if (listen && !listen.playing) toast("Tap ▶ to keep listening"); }, 900);
+    } else {
+      listen.idx = i;
+      if (continuing) { setReading(i, 0); setPlaying(false); toast("Tap ▶ to keep listening"); }
+      else speakFrom(i);
+    }
+    mediaSession();
+  }
+  function play() {
+    if (!listen) return;
+    if (listen.mode === "audio") {
+      var p = listen.audio.play();
+      if (p && p.catch) p.catch(function () { setPlaying(false); });
+    } else speakFrom(listen.idx < 0 ? 0 : listen.idx);
+  }
+  function pause() {
+    if (!listen) return;
+    if (listen.mode === "audio") listen.audio.pause();
+    else { listen.gen++; speechSynthesis.cancel(); setPlaying(false); }
+  }
+  function togglePlay() {
+    if (!listen) return;
+    if (listen.playing) return pause();
+    /* Paged away while paused? Start from the page in front of the reader. */
+    if (listen.moved) {
+      var b = currentBlock(), cur = listen.idx >= 0 && (listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx]);
+      if (b && cur && !onThisPage(cur)) { listen.moved = false; return jumpTo(readingIndex(b), true); }
+    }
+    play();
+  }
+  function jumpTo(i, andPlay) {
+    if (!listen) return;
+    var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
+    i = Math.max(0, Math.min(max, i));
+    if (listen.mode === "audio") {
+      listen.audio.currentTime = audioTimes[i].t;
+      setReading(i, 0);
+      if (andPlay) play();
+    } else if (listen.playing || andPlay) speakFrom(i);
+    else { listen.idx = i; setReading(i, 0); }
+  }
+  function stopListening() {
+    if (!listen) return;
+    if (listen.audio) { listen.audio.pause(); listen.audio.removeAttribute("src"); listen.audio.load(); }
+    if (listen.mode === "voice") { listen.gen++; speechSynthesis.cancel(); }
+    section.querySelectorAll(".lx-reading").forEach(function (x) { x.classList.remove("lx-reading"); });
+    var bar = document.querySelector(".lx-player");
+    if (bar) bar.remove();
+    root.classList.remove("lx-listening");
+    if (listenBtn) listenBtn.classList.remove("lx-lit");
+    listen = null;
+    relayout();
+  }
+  function setPlaying(on) {
+    if (!listen) return;
+    listen.playing = on;
+    var b = document.querySelector(".lx-player .lx-pp");
+    if (b) { b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Play"); }
+    if (listenBtn) listenBtn.classList.toggle("lx-lit", on);
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused";
+  }
+  /* Highlight the paragraph and keep it on screen. frac = how far through it the voice is,
+     so a paragraph that runs over a page turns the page halfway through. */
+  function setReading(i, frac) {
+    var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : blocks();
+    var p = list[i];
+    if (!p) return;
+    if (i !== listen.idx) {
+      section.querySelectorAll(".lx-reading").forEach(function (x) { x.classList.remove("lx-reading"); });
+      if (p.tagName === "P") p.classList.add("lx-reading");
+      listen.idx = i;
+      listen.moved = false;
+    }
+    if (listen.moved) return;
+    var target = pageAt(p, frac || 0);
+    if (target !== page) { listen.turning = true; show(target); listen.turning = false; }
+  }
+  function pageAt(p, frac) {
+    var rects = [].slice.call(p.getClientRects()), base = section.getBoundingClientRect().left;
+    if (rects.length < 2) return pageOf(p);
+    var total = 0;
+    rects.forEach(function (r) { total += r.width; });
+    var want = frac * total, run = 0;
+    for (var k = 0; k < rects.length; k++) {
+      run += rects[k].width;
+      if (run >= want) return Math.max(0, Math.floor((rects[k].left - base + 2) / width));
+    }
+    return pageOf(p);
+  }
+  function audioTick() {
+    if (!listen || listen.mode !== "audio") return;
+    var t = listen.audio.currentTime + 0.15, i = 0;
+    while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
+    setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
+  }
+  /* Device voice: one sentence at a time (long utterances stall in some browsers). */
+  function pickVoice() {
+    var vs = speechSynthesis.getVoices(), lang = (manifest && manifest.language) || "en-GB";
+    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
+      vs.filter(function (v) { return v.lang === lang; })[0] ||
+      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+  }
+  function speakFrom(i) {
+    var list = blocks(), p = list[i];
+    listen.gen = (listen.gen || 0) + 1;
+    var gen = listen.gen;
+    speechSynthesis.cancel();
+    if (!p) return nextChapter();
+    var text = norm(p.textContent).trim();
+    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice();
+    setReading(i, 0); setPlaying(true);
+    (function say() {
+      if (!listen || gen !== listen.gen) return;
+      if (k >= parts.length) return speakFrom(i + 1);
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-GB";
+      u.rate = listen.rate;
+      u.onend = function () { k++; if (listen && gen === listen.gen) { setReading(i, k / parts.length); say(); } };
+      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && listen && gen === listen.gen) { setPlaying(false); } };
+      speechSynthesis.speak(u);
+    })();
+  }
+  function nextChapter() {
+    var href = next && next.getAttribute("href");
+    if (!href || !/^ch-\d+\.html$/.test(href)) { stopListening(); toast("The end."); return; }
+    try { sessionStorage.setItem("liber:listen", "1"); } catch (e) {}
+    location.href = href;
+  }
+  function cycleRate(b) {
+    listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
+    save("liber:rate", listen.rate);
+    b.textContent = listen.rate + "×";
+    if (listen.audio) listen.audio.playbackRate = listen.rate;
+    else if (listen.playing) speakFrom(listen.idx);
+  }
+  function playerBar() {
+    var d = layerData.audio, rec = listen.mode === "audio";
+    var credit = rec ? 'Read by <a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.reader) + "</a> · LibriVox"
+                     : "Your device’s voice";
+    var bar = el("div", "lx-ui lx-player",
+      '<button class="lx-pb" data-p="-1" aria-label="Previous paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>' +
+      '<button class="lx-pp" aria-label="Play">' + ICON_PLAY + "</button>" +
+      '<button class="lx-pb" data-p="1" aria-label="Next paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>' +
+      '<button class="lx-rate" aria-label="Reading speed">' + listen.rate + "×</button>" +
+      '<span class="lx-credit">' + credit + "</span>" +
+      '<button class="lx-pclose" aria-label="Stop reading">×</button>');
+    bar.querySelector(".lx-pp").addEventListener("click", togglePlay);
+    bar.querySelectorAll("[data-p]").forEach(function (b) {
+      b.addEventListener("click", function () { listen.moved = false; jumpTo(listen.idx + +b.dataset.p, listen.playing); });
+    });
+    bar.querySelector(".lx-rate").addEventListener("click", function () { cycleRate(this); });
+    bar.querySelector(".lx-pclose").addEventListener("click", stopListening);
+    counter.parentNode.insertBefore(bar, counter);
+    root.classList.add("lx-listening");
+    relayout();
+  }
+  function mediaSession() {
+    if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
+    var d = layerData.audio;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Chapter " + chapterNo, album: bookTitle,
+      artist: author + (listen.mode === "audio" && d ? " · read by " + d.reader : "")
+    });
+    [["play", play], ["pause", pause],
+     ["previoustrack", function () { jumpTo(listen.idx - 1, listen.playing); }],
+     ["nexttrack", function () { jumpTo(listen.idx + 1, listen.playing); }]].forEach(function (h) {
+      try { navigator.mediaSession.setActionHandler(h[0], h[1]); } catch (e) {}
+    });
+  }
+
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
   var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
@@ -826,6 +1063,11 @@
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
+      (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
+        '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
+        "><span><strong>" + esc((layerData.audio && layerData.audio.reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
+        "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
       '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
@@ -853,6 +1095,14 @@
                                 : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
       });
     });
+    s.querySelectorAll('[name="lx-voice"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        save("liber:voice", r.value);
+        if (!listen) return;
+        var at = listen.idx >= 0 ? (listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx]) : null;
+        stopListening(); closeSheet(); startListening(at);
+      });
+    });
     var follow = s.querySelector("[data-follow]");
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
   }
@@ -874,6 +1124,8 @@
     nav.appendChild(contents);
     nav.appendChild(btn("Ch. " + chapterNo + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       "Chapter " + chapterNo + ". Go to another chapter", chapterPicker, "lx-where"));
+    listenBtn = btn(ICON_EARS, "Read to me", function () { startListening(null); }, "lx-listen");
+    nav.appendChild(listenBtn);
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
       '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
       "Pictures on this page", showPageMedia, "lx-media");
@@ -1026,6 +1278,7 @@
   startLayers().then(function () {
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
+    prefetchAudio();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
