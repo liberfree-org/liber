@@ -1,31 +1,51 @@
-"""Warp the Cary 1796 scan into a Web Mercator WebP for the story map's period view (python3 tools/period-maps/render.py)."""
-import json, math, numpy as np
-from PIL import Image
-import os
-HERE = os.path.dirname(os.path.abspath(__file__))
-exec(open(os.path.join(HERE, 'fit.py')).read().split('for order')[0])
-cx, cy, res = fit(G, 2)
-src = np.asarray(Image.open(os.path.join(HERE, 'src', 'cary-1796-england-wales.jpg')).convert('RGB'))
-H0, W0 = src.shape[:2]
-W, S, E, N = -6.6, 49.85, 2.1, 56.1
-x0, y0 = merc(S, W); x1, y1 = merc(N, E)
-OW = 3000; OH = int(OW*(y1-y0)/(x1-x0))
-xs = np.linspace(x0, x1, OW); ys = np.linspace(y1, y0, OH)
-X, Y = np.meshgrid(xs, ys)
-A = terms(X.ravel(), Y.ravel(), 2)
-px = (A@cx).reshape(OH, OW); py = (A@cy).reshape(OH, OW)
-# neatline (inner border of the printed sheet)
-inside = (px > 100) & (px < 3770) & (py > 80) & (py < 4545)
-# bilinear sample
-pxc = np.clip(px, 0, W0-2); pyc = np.clip(py, 0, H0-2)
-ix = pxc.astype(int); iy = pyc.astype(int); fx = (pxc-ix)[..., None]; fy = (pyc-iy)[..., None]
-out = (src[iy, ix]*(1-fx)*(1-fy) + src[iy, ix+1]*fx*(1-fy) + src[iy+1, ix]*(1-fx)*fy + src[iy+1, ix+1]*fx*fy)
-rgba = np.dstack([out.astype(np.uint8), (inside*255).astype(np.uint8)])
-im = Image.fromarray(rgba, 'RGBA')
-out_dir = os.path.join(HERE, '..', '..', 'books', 'pride-and-prejudice', 'map', '')
-im.save(out_dir + 'period-cary-1796.webp', quality=70, method=6)
-# Smaller copies for zoomed-out views: WebGL draws the big image without mipmaps, which shimmers.
-for w, name in ((1500, 'period-cary-1796-m.webp'), (750, 'period-cary-1796-s.webp')):
-    im.resize((w, round(OH * w / OW)), Image.LANCZOS).save(out_dir + name, quality=75, method=6)
-print(OW, OH, [W, S, E, N])
-json.dump({"W": W, "S": S, "E": E, "N": N}, open(os.path.join(HERE, 'bounds.json'), 'w'))
+"""Warp scanned period maps into Web Mercator WebP images for the story map's 1796 view.
+python3 tools/period-maps/render.py [sheet-id ...]   (sheets in sheets.json; prints bounds for places.json)"""
+import json, math, os, sys
+import numpy as np
+from PIL import Image, ImageFilter
+from fit import HERE, merc, terms, fit
+OUT = os.path.join(HERE, "..", "..", "books", "pride-and-prejudice", "map")
+SHEETS = json.load(open(os.path.join(HERE, "sheets.json")))
+
+def unmerc(x, y):
+    return math.degrees(x/6378137), math.degrees(2*math.atan(math.exp(y/6378137)) - math.pi/2)
+
+def render(sid, s):
+    G = json.load(open(os.path.join(HERE, s["points"])))
+    cx, cy, res = fit(G, 2)
+    src = np.asarray(Image.open(os.path.join(HERE, "src", s["src"])).convert("RGB"))
+    H0, W0 = src.shape[:2]
+    nx0, ny0, nx1, ny1 = s["neatline"]
+    if "bounds" in s:
+        W, S, E, N = s["bounds"]
+    else:  # bounds = where the neatline's corners and edges land, found by inverting the fit numerically
+        # search only near the control points: a quadratic fit folds back on itself far outside them
+        la = [g[3] for g in G]; lo = [g[4] for g in G]; m = 0.45
+        lons = np.linspace(min(lo)-m, max(lo)+m, 900); lats = np.linspace(min(la)-m*0.6, max(la)+m*0.6, 900)
+        LX, LY = np.meshgrid([merc(0, l)[0] for l in lons], [merc(a, 0)[1] for a in lats])
+        A = terms(LX.ravel(), LY.ravel(), 2); px = A@cx; py = A@cy
+        ok = (px >= nx0) & (px <= nx1) & (py >= ny0) & (py <= ny1)
+        X, Y = LX.ravel()[ok], LY.ravel()[ok]
+        W, S = unmerc(X.min(), Y.min()); E, N = unmerc(X.max(), Y.max())
+        W, S, E, N = [round(v, 4) for v in (W, S, E, N)]
+    x0, y0 = merc(S, W); x1, y1 = merc(N, E)
+    OW = s["width"]; OH = int(OW*(y1-y0)/(x1-x0))
+    X, Y = np.meshgrid(np.linspace(x0, x1, OW), np.linspace(y1, y0, OH))
+    A = terms(X.ravel(), Y.ravel(), 2)
+    px = (A@cx).reshape(OH, OW); py = (A@cy).reshape(OH, OW)
+    inside = ((px > nx0) & (px < nx1) & (py > ny0) & (py < ny1)).astype(np.uint8)*255
+    alpha = Image.fromarray(inside).filter(ImageFilter.GaussianBlur(3))  # soft edge where sheets overlap
+    pxc = np.clip(px, 0, W0-2); pyc = np.clip(py, 0, H0-2)
+    ix = pxc.astype(int); iy = pyc.astype(int); fx = (pxc-ix)[..., None]; fy = (pyc-iy)[..., None]
+    out = src[iy, ix]*(1-fx)*(1-fy) + src[iy, ix+1]*fx*(1-fy) + src[iy+1, ix]*(1-fx)*fy + src[iy+1, ix+1]*fx*fy
+    im = Image.fromarray(np.dstack([out.astype(np.uint8), np.asarray(alpha)]), "RGBA")
+    im.save(os.path.join(OUT, f"period-{sid}.webp"), quality=70, method=6)
+    for w, tag in zip(s.get("sizes", []), ("m", "s")):  # WebGL has no mipmaps for one big image: smaller copies stop shimmer
+        im.resize((w, round(OH*w/OW)), Image.LANCZOS).save(os.path.join(OUT, f"period-{sid}-{tag}.webp"), quality=75, method=6)
+    rms = float(np.sqrt((res**2).mean()))
+    print(sid, OW, OH, "rms px", round(rms, 1), "bounds", [W, S, E, N])
+    return [W, S, E, N]
+
+if __name__ == "__main__":
+    ids = sys.argv[1:] or list(SHEETS)
+    json.dump({sid: render(sid, SHEETS[sid]) for sid in ids}, open(os.path.join(HERE, "bounds.json"), "w"), indent=1)
