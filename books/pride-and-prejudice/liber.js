@@ -715,7 +715,8 @@
     nav.appendChild(btn("‹", "Previous page", function () { go(-1); }, "lx-turn"));
     var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
     nav.appendChild(contents);
-    nav.appendChild(el("span", "lx-where", "Ch. " + chapterNo));
+    nav.appendChild(btn("Ch. " + chapterNo + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      "Chapter " + chapterNo + ". Go to another chapter", chapterPicker, "lx-where"));
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
       '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
       "Pictures on this page", showPageMedia, "lx-media");
@@ -726,6 +727,37 @@
       "Share this page", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
     nav.appendChild(btn("›", "Next page", function () { go(1); }, "lx-turn"));
     void prevA; void nextA;
+  }
+
+  /* ---------- chapter picker (tap "Ch. n") ---------- */
+  function chapterPicker() {
+    var furthest = load(bookKey + "furthest", 0);
+    function cell(n) {
+      var f = "ch-" + ("00" + n).slice(-3) + ".html";
+      return '<a href="' + f + '" class="lx-ch' + (n === chapterNo ? " lx-ch-now" : n <= furthest ? " lx-ch-read" : "") + '"' +
+        (n === chapterNo ? ' aria-current="page"' : "") + ">" + n + "</a>";
+    }
+    function render(parts) {
+      var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + parts.map(function (pt) {
+        var cells = "";
+        for (var n = pt.from; n <= pt.to; n++) cells += cell(n);
+        return (pt.title ? '<p class="lx-part">' + esc(pt.title) + "</p>" : "") + '<div class="lx-chgrid">' + cells + "</div>";
+      }).join("") + '<div class="lx-extras"><a href="index.html">Title page ›</a>' +
+        (manifest && manifest.extras ? manifest.extras.map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>"; }).join("") : "") +
+        "</div>", "lx-chapters");
+      var now = s.querySelector(".lx-ch-now");
+      if (now) now.focus();
+    }
+    /* Volumes come from the title page's contents, so any book's parts work; else one grid. */
+    var total = manifest && manifest.chapters ? manifest.chapters.length : chapterNo;
+    fetch("index.html").then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), parts = [];
+      doc.querySelectorAll(".toc .part").forEach(function (sec) {
+        var ol = sec.querySelector("ol"), h = sec.querySelector("h3"), from = +(ol && ol.getAttribute("start") || 1);
+        parts.push({ title: h ? h.textContent : "", from: from, to: from + (ol ? ol.children.length : 0) - 1 });
+      });
+      render(parts.length ? parts : [{ title: "", from: 1, to: total }]);
+    }).catch(function () { render([{ title: "", from: 1, to: total }]); });
   }
 
   /* ---------- title page, characters, timeline ---------- */
