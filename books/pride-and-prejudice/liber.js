@@ -343,26 +343,35 @@
     var idx = Math.max(0, list.indexOf(block));
     function render() {
       var p = list[idx], q = quote || p.textContent, shown = trimQuote(q), url = shareUrl(p.id, quote ? norm(quote).trim() : null);
+      var text = "“" + shown + "” — " + author + ", " + bookTitle;
+      var native = !!navigator.share && !inFrame;
+      /* With a system share sheet (phones, Macs): one Share button. Without one (many
+         desktop browsers): direct buttons, so no two buttons ever do the same thing. */
+      var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
+        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent(bookTitle) +
+          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
+        '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
+          "&url=" + encodeURIComponent(url) + '">X</a>';
       var s = sheet(
         '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(author) + " · <cite>" +
         esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>Paragraph " + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
-        '<div class="lx-actions"><button data-act="link" class="lx-primary">Share</button>' +
-        (quote ? '<button data-act="image">Share as picture</button>' : "") + '<button data-act="copy">Copy link</button></div>' +
+        '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
       });
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
-      s.querySelector('[data-act="link"]').addEventListener("click", function () {
-        var text = "“" + shown + "” — " + author + ", " + bookTitle;
-        if (navigator.share && !inFrame) navigator.share({ title: bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);   /* blocked (e.g. in a preview frame): copy instead */
+      var shareBtn = s.querySelector('[data-act="link"]');
+      if (shareBtn) shareBtn.addEventListener("click", function () {
+        navigator.share({ title: bookTitle, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copy(url, s);
         });
-        else copy(url, s);
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
