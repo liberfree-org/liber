@@ -162,8 +162,8 @@ def build_people(book, src, chapters, book_title):
         return (f'<span class="person" id="{pid}"><a href="{href}">{html.escape(p["name"])}</a>{wed}'
                 f'<small>{html.escape(p["about"])}</small></span>')
 
-    out = ['<h1 class="extra-title">Family tree</h1>',
-           f'<p class="lede">The families of <cite>{html.escape(book_title)}</cite>. '
+    out = ['<h1 class="extra-title">Characters</h1>',
+           f'<p class="lede">The characters of <cite>{html.escape(book_title)}</cite>, family by family. '
            'Tap a name to read the paragraph where that person first appears. '
            'Marriages stay hidden until you have read that far.</p>']
     for fam in src["families"]:
@@ -184,7 +184,7 @@ def build_people(book, src, chapters, book_title):
         out.append("</section>")
     out.append(f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "people.html").write_text(
-        page(f"Family tree · {book_title}", extra_nav("Family tree", ("index.html", "Contents"), ("timeline.html", "Timeline")),
+        page(f"Characters · {book_title}", extra_nav("Characters", ("index.html", "Contents"), ("timeline.html", "Timeline")),
              "\n".join(out)), encoding="utf-8")
 
     data = header(src, "people")
@@ -212,7 +212,7 @@ def build_timeline(book, src, book_title):
             '<ol class="timeline">\n' + "\n".join(rows) + "\n</ol>\n"
             f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "timeline.html").write_text(
-        page(f"Timeline · {book_title}", extra_nav("Timeline", ("people.html", "Family tree"), ("index.html", "Contents")), body),
+        page(f"Timeline · {book_title}", extra_nav("Timeline", ("people.html", "Characters"), ("index.html", "Contents")), body),
         encoding="utf-8")
     data = header(src, "timeline")
     data["items"] = items
