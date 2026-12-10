@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liber books</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: #fbf8f2; color: #1f1b16; line-height: 1.55; }
+  @media (prefers-color-scheme: dark) { body { background: #141210; color: #e8e1d6; } a { color: #d99a84; } }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  h1 { font-weight: normal; letter-spacing: 0.08em; margin: 0; }
+  .tag { color: #6b6257; margin-top: 0.25rem; }
+  .book { display: flex; gap: 1.25rem; align-items: center; margin: 2.5rem 0; }
+  .book img { width: 7rem; height: auto; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+  .book h2 { font-weight: normal; margin: 0 0 0.25rem; }
+  a { color: #7a2e2a; }
+  .links a { display: inline-block; margin: 0.4rem 1rem 0 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+  footer { font-size: 0.9rem; color: #6b6257; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LIBER</h1>
+  <p class="tag">Free the book.</p>
+  <div class="book">
+    <a href="pride-and-prejudice/index.html"><img src="pride-and-prejudice/images/cover.svg" alt="Pride and Prejudice cover"></a>
+    <div>
+      <h2>Pride and Prejudice</h2>
+      <div>Jane Austen, 1813</div>
+      <div class="links">
+        <a href="pride-and-prejudice/index.html">Read online</a>
+        <a href="pride-and-prejudice.liber" download>Download .liber</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>A <code>.liber</code> file is a zip. To open it without an app, rename it to <code>.zip</code>, unzip it, and open <code>index.html</code> in any browser.</p>
+    <p>Open source at <a href="https://github.com/liberfree-org/liber">github.com/liberfree-org/liber</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

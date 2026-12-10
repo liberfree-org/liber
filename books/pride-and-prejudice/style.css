@@ -1,0 +1,183 @@
+/* Liber default book style. Readers may override it.
+   Mobile first, system fonts only, light and dark. CC BY 4.0, The Liber contributors. */
+:root {
+  --paper: #fbf8f2;
+  --ink: #1f1b16;
+  --muted: #6b6257;
+  --accent: #7a2e2a;
+  --rule: #e2d9cb;
+  --measure: 34rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141210;
+    --ink: #e8e1d6;
+    --muted: #a39a8e;
+    --accent: #d99a84;
+    --rule: #34302a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 2rem; }
+a { color: var(--accent); }
+
+/* Chapter */
+.chapter h1 {
+  font-weight: normal;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: 2.5rem 0 2rem;
+}
+.chapter h1 .label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.chapter p { margin: 0; text-indent: 1.4em; }
+.chapter h1 + p,
+.chapter hr + p,
+.chapter blockquote + p,
+.chapter blockquote > p:first-child,
+.chapter header + p { text-indent: 0; }
+.chapter h1 + p::first-line { font-variant: small-caps; letter-spacing: 0.03em; }
+abbr { text-decoration: none; }
+hr.break { border: 0; text-align: center; margin: 1.5rem 0; }
+hr.break::after { content: "⁂"; color: var(--muted); }
+
+/* Letters */
+blockquote.letter {
+  margin: 1.25rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--rule);
+}
+.letter header, .letter footer { margin: 0.5rem 0; }
+.letter .salutation, .letter .dateline, .letter .valediction, .letter .signature { text-indent: 0; }
+.letter .dateline { text-align: right; }
+.letter footer p, .letter .valediction { text-align: right; }
+.letter .postscript { margin-top: 0.5rem; }
+
+/* Chapter navigation */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+}
+.chapter-nav a, .chapter-nav span {
+  text-decoration: none;
+  padding: 0.6rem 0.2rem;      /* thumb-sized tap targets */
+  min-width: 5.5rem;
+}
+.chapter-nav .the-end { color: var(--muted); padding: 0.6rem 0.2rem; text-align: right; }
+.chapter-nav > :nth-child(2) { text-align: center; color: var(--muted); }
+.chapter-nav > :last-child { text-align: right; }
+.chapter-nav.bottom { border-top: 1px solid var(--rule); padding-bottom: 2.5rem; }
+
+/* Title page and contents */
+.book-head { text-align: center; padding-top: 2rem; }
+.cover { width: 62%; max-width: 15rem; height: auto; box-shadow: 0 6px 24px rgba(0,0,0,0.18); margin-bottom: 1.5rem; }
+.book-title { font-weight: normal; font-size: 2.2rem; line-height: 1.15; margin: 0.5rem 0 0.25rem; }
+.book-author { font-size: 1.2rem; letter-spacing: 0.08em; margin: 0; }
+.book-meta { color: var(--muted); font-size: 0.95rem; margin: 0.75rem 0 1.25rem; }
+.start {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+}
+.toc h2, .about h2 {
+  font-weight: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin: 3rem 0 0.5rem;
+}
+.toc h3 { font-weight: normal; font-style: italic; font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+.toc-time { color: var(--muted); font-size: 0.85rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.about { font-size: 0.95rem; color: var(--muted); }
+.about p { margin: 0 0 0.8rem; }
+.about code { font-size: 0.85em; }
+
+/* Target highlight when a paragraph is linked: book.html#c001-p0001 */
+:target { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 3px; }
+
+@media (min-width: 48rem) {
+  body { font-size: 1.25rem; }
+  .chapter h1 { margin-top: 4rem; }
+}
+@media print {
+  .chapter-nav { display: none; }
+  body { background: #fff; color: #000; }
+}
+
+/* Paged reading: only when liber.js is running (it adds .paged). */
+.paged body { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+.paged .chapter-nav.top { flex: none; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.paged .chapter-nav.bottom { display: none; }
+.paged main {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-user-select: text;
+}
+.paged .chapter, .paged .flow {
+  height: 100%;
+  margin: 0 var(--page-margin);
+  column-width: var(--page-column);
+  column-gap: calc(2 * var(--page-margin));
+  column-fill: auto;
+}
+.paged .chapter h1 { margin-top: 1.5rem; }
+.paged .chapter p, .paged .chapter blockquote { orphans: 2; widows: 2; }
+.paged .chapter h1, .paged .letter footer { break-inside: avoid; break-after: avoid; }
+.page-count {
+  flex: none;
+  text-align: center;
+  font: 0.8rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--muted);
+  padding: 0.4rem 0 max(0.6rem, env(safe-area-inset-bottom));
+}
+html:not(.paged) .page-count { display: none; }
+.paged, .paged body { overflow: hidden; overflow: clip; }
+.paged main { overflow: clip; }
+.paged .chapter, .paged .flow { will-change: transform; }
