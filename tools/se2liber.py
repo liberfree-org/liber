@@ -160,7 +160,7 @@ def index_page(cfg, chapters):
         f'  <h1 class="book-title">{escape(cfg["title"])}</h1>\n'
         f'  <p class="book-author">{escape(authors)}</p>\n'
         f'  <p class="book-meta">First published {cfg.get("published", "")} · '
-        f'{len(chapters)} chapters · about {hours:.0f} hours</p>\n'
+        f'{len(chapters)} chapters</p>\n'
         f'  <p><a class="start" href="{chapters[0]["file"]}">Start reading</a></p>\n'
         f"{extras}"
         "</header>\n"
