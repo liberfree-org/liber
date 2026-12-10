@@ -1,0 +1,52 @@
+# Read-to-me: line Karen Savage's LibriVox recording of Pride and Prejudice (public domain)
+# up with the book, paragraph by paragraph. The cloud sandbox can't reach archive.org, so this
+# runs on GitHub's runners. Audio is not committed: the reader streams it from archive.org.
+# Commits word timings (tools/pride-and-prejudice/audio/words) and the audio layer to the branch.
+name: Audio align
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/pride-and-prejudice/audio.json", ".github/workflows/audio-align.yml", "tools/audio/transcribe.py"]
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper==1.1.1
+      - name: Transcribe this shard's chapters
+        run: |
+          mkdir -p words audio
+          SRC=$(python3 -c "import json;print(json.load(open('tools/pride-and-prejudice/audio.json'))['src'])")
+          PROMPT=$(python3 -c "import json;print(json.load(open('tools/pride-and-prejudice/audio.json'))['prompt'])")
+          for n in $(seq 1 61); do
+            [ $(( (n - 1) % 8 )) -eq ${{ matrix.shard }} ] || continue
+            NN=$(printf %02d $n); NNN=$(printf %03d $n)
+            URL=${SRC/\{nn\}/$NN}
+            curl -sfL --retry 4 -A "liber-audio-bot" -o audio/$NN.mp3 "$URL" || { echo "::warning::download failed $URL"; continue; }
+            python3 tools/audio/transcribe.py audio/$NN.mp3 words/ch-$NNN.json "$PROMPT"
+            rm audio/$NN.mp3
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "words-${{ matrix.shard }}", path: words/ }
+  align:
+    needs: transcribe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "words-*", merge-multiple: true, path: tools/pride-and-prejudice/audio/words }
+      - run: python3 tools/liber-audio-align.py books/pride-and-prejudice tools/pride-and-prejudice/audio.json tools/pride-and-prejudice/audio/words | tee tools/pride-and-prejudice/audio/report.txt
+      - name: Commit
+        run: |
+          git config user.name "liber-bot"; git config user.email "actions@users.noreply.github.com"
+          git add tools/pride-and-prejudice/audio books/pride-and-prejudice/layers
+          git diff --cached --quiet && exit 0
+          git commit -m "Read-to-me: paragraph timings for Karen Savage's LibriVox recording"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done; exit 1
