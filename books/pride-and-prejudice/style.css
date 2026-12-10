@@ -332,3 +332,26 @@ mark.lx-shared { color: inherit; }
 .flow.extra .person a, .flow.extra .timeline a { -webkit-tap-highlight-color: transparent; }
 .paged :target { background: none; }
 .paged .lx-shared-p, .paged mark.lx-shared { background: color-mix(in srgb, #e8b84a 35%, transparent); }
+
+/* Pictures as a small icon that opens a mini window (Aa > Illustrations > Show as) */
+.lx-pic {
+  display: inline-flex; vertical-align: -0.15em; padding: 0.1em 0.3em; margin: 0;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 0.35em; cursor: pointer; line-height: 1;
+}
+.lx-pic.lx-active { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.lx-mini {
+  position: fixed; z-index: 25; background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 0.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  padding: 0.6rem; text-align: center; font-family: var(--sans);
+}
+.lx-mini img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
+.lx-mini-cap { font-size: 0.85rem; color: var(--muted); margin: 0.45rem 0.4rem 0.2rem; }
+.lx-mini-full { font: 0.85rem var(--sans); color: var(--accent); background: none; border: 0; padding: 0.35rem 0.5rem; cursor: pointer; }
+.lx-mini .lx-close { top: 0; right: 0; font-size: 1.3rem; background: var(--sheet); border-radius: 0 0.8rem 0 0.6rem; }
+.lx-seg { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem 2.05rem; font: 0.85rem var(--sans); color: var(--muted); }
+.lx-seg button {
+  font: 0.85rem var(--sans); color: var(--accent); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 2rem; padding: 0.3rem 0.8rem;
+}
+.lx-seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }

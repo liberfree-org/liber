@@ -189,9 +189,10 @@
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
 
   /* ---------- layers ---------- */
+  var imgStyle = load("liber:imgstyle", "thumb");   /* "thumb" = picture in the text, "icon" = small mark that opens a mini window */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
   var LAYERS = {
-    plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate").forEach(function (f) { f.remove(); }); } },
+    plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate, .lx-pic").forEach(function (f) { f.remove(); }); } },
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } }
   };
@@ -200,6 +201,15 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
+      if (imgStyle === "icon") {
+        var b = el("button", "lx-pic",
+          '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+          '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>');
+        b.type = "button"; b.dataset.plate = i; b.setAttribute("aria-label", "Picture: " + it.caption);
+        p.appendChild(document.createTextNode("\u00a0"));
+        p.appendChild(b);
+        return;
+      }
       var f = el("figure", "lx-plate",
         '<a href="' + esc(it.full) + '" data-plate="' + i + '"><img src="' + esc(it.thumb) + '" alt="' + esc(it.caption) +
         '" loading="lazy"></a><figcaption>' + esc(it.caption) + "</figcaption>");
@@ -307,6 +317,25 @@
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
       '<p><a href="people.html#' + esc(person.id) + '">Family tree ›</a></p>', "lx-pop");
+  }
+  function showMini(btn) {
+    var d = layerData.plates, it = d && d.items[+btn.dataset.plate];
+    if (!it) return;
+    closeSheet();
+    btn.classList.add("lx-active");
+    var r = btn.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
+    var box = el("div", "lx-ui lx-mini",
+      '<button class="lx-close" aria-label="Close">×</button><img src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
+      '<div class="lx-mini-cap">' + esc(it.caption) + '</div><button class="lx-mini-full">Full size ›</button>');
+    box.setAttribute("role", "dialog");
+    box.style.width = w + "px";
+    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    if (r.top > innerHeight / 2) box.style.bottom = (innerHeight - r.top + 8) + "px"; else box.style.top = (r.bottom + 8) + "px";
+    box.querySelector(".lx-close").addEventListener("click", closeSheet);
+    box.querySelector("img").addEventListener("click", function () { showPlate(btn); });
+    box.querySelector(".lx-mini-full").addEventListener("click", function () { showPlate(btn); });
+    document.body.appendChild(box);
+    openSheet = box;
   }
   function showPlate(a) {
     var d = layerData.plates, it = d && d.items[+a.dataset.plate];
@@ -485,7 +514,10 @@
     var rows = layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
-        "</small></span></label>";
+        "</small></span></label>" +
+        (l.id === "plates" ? '<div class="lx-seg" role="radiogroup" aria-label="Show pictures as"><span>Show as</span>' +
+          '<button data-img="thumb" aria-pressed="' + (imgStyle === "thumb") + '">Picture</button>' +
+          '<button data-img="icon" aria-pressed="' + (imgStyle === "icon") + '">Small icon</button></div>' : "");
     }).join("");
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
@@ -500,6 +532,13 @@
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
         save("liber:size", size); applySize(); relayout();
         s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
+      });
+    });
+    s.querySelectorAll("[data-img]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        imgStyle = b.dataset.img; save("liber:imgstyle", imgStyle);
+        s.querySelectorAll("[data-img]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        if (isOn("plates")) setLayer("plates", true);
       });
     });
     s.querySelectorAll("[data-layer]").forEach(function (box) {
@@ -560,7 +599,7 @@
   main.addEventListener("click", function (e) {
     var t = e.target;
     var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name");
-    if (plate) { e.preventDefault(); showPlate(plate); return; }
+    if (plate) { e.preventDefault(); if (plate.classList.contains("lx-pic")) showMini(plate); else showPlate(plate); return; }
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label") || String(window.getSelection())) return;
