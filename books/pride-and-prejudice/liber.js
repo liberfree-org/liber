@@ -190,36 +190,19 @@
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
 
   /* ---------- layers ---------- */
-  var imgStyle = load("liber:imgstyle", "bar");   /* "bar" (default) = top-bar button lit when the page has pictures; "thumb" = picture in the text; "icon" = small mark in the text */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
   var LAYERS = {
-    plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate, .lx-pic").forEach(function (f) { f.remove(); });
+    plates: { apply: applyPlates, remove: function () {
       pageMedia = pageMedia.filter(function (m) { return m.kind !== "plate"; }); updateMedia(); } },
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } }
   };
 
+  /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
   function applyPlates(d) {
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      if (imgStyle === "bar") { pageMedia.push({ kind: "plate", i: i, p: p }); return; }
-      if (imgStyle === "icon") {
-        var b = el("button", "lx-pic",
-          '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
-          '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>');
-        b.type = "button"; b.dataset.plate = i; b.setAttribute("aria-label", "Picture: " + it.caption);
-        p.appendChild(document.createTextNode("\u00a0"));
-        p.appendChild(b);
-        return;
-      }
-      var f = el("figure", "lx-plate",
-        '<a href="' + esc(it.full) + '" data-plate="' + i + '"><img src="' + esc(it.thumb) + '" alt="' + esc(it.caption) +
-        '" loading="lazy"></a><figcaption>' + esc(it.caption) + "</figcaption>");
-      var after = p;
-      while (after.nextElementSibling && after.nextElementSibling.classList.contains("lx-plate")) after = after.nextElementSibling;
-      after.after(f);
-      f.querySelector("img").addEventListener("load", function () { if (ready) relayout(); });
+      if (p && section.contains(p)) pageMedia.push({ kind: "plate", i: i, p: p });
     });
   }
   function applyNotes(d) {
@@ -271,6 +254,7 @@
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
   function isOn(id) {
+    if (id === "plates") return true;
     if (layerOn && id in layerOn) return layerOn[id];
     var l = layerInfo(id);
     return !!(l && l.on);
@@ -337,7 +321,6 @@
     mediaBtn.classList.toggle("lx-lit", n > 0);
     mediaBtn.disabled = n === 0;
     mediaBtn.setAttribute("aria-label", n ? n + (n > 1 ? " pictures" : " picture") + " on this page" : "No pictures on this page");
-    mediaBtn.style.display = pageMedia.length ? "" : "none";
   }
   function showPageMedia() {
     var d = layerData.plates, items = currentMedia();
@@ -358,25 +341,6 @@
     box.style.top = (r.bottom + 8) + "px";
     box.querySelector(".lx-close").addEventListener("click", closeSheet);
     box.querySelectorAll("[data-plate]").forEach(function (x) { x.addEventListener("click", function () { showPlate(x); }); });
-    document.body.appendChild(box);
-    openSheet = box;
-  }
-  function showMini(btn) {
-    var d = layerData.plates, it = d && d.items[+btn.dataset.plate];
-    if (!it) return;
-    closeSheet();
-    btn.classList.add("lx-active");
-    var r = btn.getBoundingClientRect(), w = Math.min(300, innerWidth - 24);
-    var box = el("div", "lx-ui lx-mini",
-      '<button class="lx-close" aria-label="Close">×</button><img src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
-      '<div class="lx-mini-cap">' + esc(it.caption) + '</div><button class="lx-mini-full">Full size ›</button>');
-    box.setAttribute("role", "dialog");
-    box.style.width = w + "px";
-    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
-    if (r.top > innerHeight / 2) box.style.bottom = (innerHeight - r.top + 8) + "px"; else box.style.top = (r.bottom + 8) + "px";
-    box.querySelector(".lx-close").addEventListener("click", closeSheet);
-    box.querySelector("img").addEventListener("click", function () { showPlate(btn); });
-    box.querySelector(".lx-mini-full").addEventListener("click", function () { showPlate(btn); });
     document.body.appendChild(box);
     openSheet = box;
   }
@@ -553,15 +517,11 @@
 
   /* ---------- toolbar and settings panel ---------- */
   function settingsPanel() {
-    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }) : [];
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && l.id !== "plates"; }) : [];
     var rows = layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
-        "</small></span></label>" +
-        (l.id === "plates" ? '<div class="lx-seg" role="radiogroup" aria-label="Show pictures as"><span>Show as</span>' +
-          '<button data-img="thumb" aria-pressed="' + (imgStyle === "thumb") + '">Picture</button>' +
-          '<button data-img="icon" aria-pressed="' + (imgStyle === "icon") + '">Small icon</button>' +
-          '<button data-img="bar" aria-pressed="' + (imgStyle === "bar") + '">Top bar</button></div>' : "");
+        "</small></span></label>";
     }).join("");
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
@@ -576,13 +536,6 @@
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
         save("liber:size", size); applySize(); relayout();
         s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
-      });
-    });
-    s.querySelectorAll("[data-img]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        imgStyle = b.dataset.img; save("liber:imgstyle", imgStyle);
-        s.querySelectorAll("[data-img]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-        if (isOn("plates")) setLayer("plates", true);
       });
     });
     s.querySelectorAll("[data-layer]").forEach(function (box) {
@@ -608,7 +561,7 @@
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
       '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
       "Pictures on this page", showPageMedia, "lx-media");
-    mediaBtn.style.display = "none";
+    mediaBtn.disabled = true; mediaBtn.setAttribute("aria-label", "No pictures on this page");
     nav.appendChild(mediaBtn);
     nav.appendChild(btn("Aa", "Text size and layers", settingsPanel, "lx-aa"));
     nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span>',
@@ -648,7 +601,7 @@
   main.addEventListener("click", function (e) {
     var t = e.target;
     var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name");
-    if (plate) { e.preventDefault(); if (plate.classList.contains("lx-pic")) showMini(plate); else showPlate(plate); return; }
+    if (plate) { e.preventDefault(); showPlate(plate); return; }
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label") || String(window.getSelection())) return;
