@@ -455,3 +455,52 @@ mark.lx-shared { color: inherit; }
 .lx-chapters .lx-extras a { white-space: nowrap; hyphens: none; }
 .lx-ch-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .lx-ch-head:hover .label, .lx-ch-head:focus-visible .label { color: var(--accent); }
+
+/* Layer controls experiment (Aa > Try a design) */
+.lx-exp { font: 600 0.62rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  border: 1px solid currentColor; border-radius: 1rem; padding: 0.05rem 0.4rem; margin-left: 0.35rem; vertical-align: 0.1em; }
+.lx-seg { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.2rem 0 0.4rem; }
+.lx-seg button { font: 0.85rem var(--sans); color: var(--accent); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 2rem; padding: 0.35rem 0.85rem; }
+.lx-seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.lx-editions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.3rem 0 0.2rem; }
+.lx-ed { min-width: 0; text-align: left; font-family: var(--sans); background: var(--paper); color: var(--ink); cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 0.7rem; padding: 0.55rem 0.65rem 0.6rem; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+.lx-ed:hover { transform: translateY(-1px); }
+.lx-ed[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.lx-ed strong { display: block; font-size: 0.92rem; margin-top: 0.35rem; }
+.lx-ed small { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+/* a tiny page that shows what each edition adds */
+.lx-ed-art { display: block; position: relative; height: 2.6rem; border-radius: 0.3rem; background:
+  repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ink) 22%, transparent) 0 2px, transparent 2px 7px) 0.45rem 0.45rem / calc(100% - 0.9rem) calc(100% - 0.7rem) no-repeat,
+  color-mix(in srgb, var(--paper) 60%, #fff); border: 1px solid var(--rule); overflow: hidden; }
+.lx-ed-art i { position: absolute; display: none; }
+.lx-ed-illustrated .lx-ed-art i:nth-child(1), .lx-ed-annotated .lx-ed-art i:nth-child(1), .lx-ed-scholar .lx-ed-art i:nth-child(1),
+.lx-ed-art.lx-ed-illustrated i:nth-child(1), .lx-ed-art.lx-ed-annotated i:nth-child(1) {
+  display: block; right: 0.4rem; top: 0.35rem; width: 1.2rem; height: 0.95rem; border-radius: 2px;
+  background: #fbf8f1; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.lx-ed-art.lx-ed-annotated i:nth-child(2) {
+  display: block; left: 0.45rem; top: 1.15rem; width: 1.6rem; height: 2px; background: var(--accent); }
+.lx-ed-art.lx-ed-annotated i:nth-child(3) {
+  display: block; left: 2.6rem; top: 1.75rem; width: 1.1rem; height: 0; border-top: 2px dotted var(--muted); }
+.lx-ed-art.lx-ed-illustrated i:nth-child(4), .lx-ed-art.lx-ed-annotated i:nth-child(4) { display: block; right: 0.4rem; bottom: 0.3rem; width: 1.2rem; height: 0.8rem; border-radius: 2px;
+  background: linear-gradient(135deg, #cfe0c8, #e9e1c9); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.lx-custom { margin: 0.3rem 0 0.2rem; font-family: var(--sans); }
+.lx-custom summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; padding: 0.3rem 0; }
+/* Layer bar (chips) under the toolbar */
+.lx-layers-btn { position: relative; }
+.lx-layers-btn.lx-any::after { content: ""; position: absolute; top: 0.3rem; right: 0.3rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+.lx-layers-btn[aria-expanded="true"] { color: var(--accent); }
+.lx-chips { flex: none; display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; padding: 0.25rem 0.75rem 0.45rem; font-family: var(--sans); }
+.lx-chips button { font: 0.82rem var(--sans); color: var(--muted); background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+  border: 1px solid var(--rule); border-radius: 2rem; padding: 0.3rem 0.75rem; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.lx-chips button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.lx-chips em { font-style: normal; font-size: 0.72rem; opacity: 0.85; }
+.lx-chips em:empty { display: none; }
+.lx-chips sup { font-size: 0.55rem; letter-spacing: 0.04em; opacity: 0.8; }
+/* the page visibly changes when layers arrive */
+@keyframes lx-glow { 0% { background-color: color-mix(in srgb, #e8b84a 55%, transparent); } 100% { background-color: transparent; } }
+.lx-flash .lx-note, .lx-flash .lx-name { animation: lx-glow 1.5s ease-out; border-radius: 2px; }
+@keyframes lx-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.lx-media.lx-pulse { animation: lx-ping 0.9s ease-out 2; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .lx-flash .lx-note, .lx-flash .lx-name, .lx-media.lx-pulse { animation: none; } }

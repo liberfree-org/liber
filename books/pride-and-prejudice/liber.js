@@ -267,7 +267,7 @@
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
   function isOn(id) {
-    if (id === "plates") return true;
+    if (id === "plates") return !(layerOn && layerOn.plates === false);
     if (layerOn && id in layerOn) return layerOn[id];
     var l = layerInfo(id);
     return !!(l && l.on);
@@ -714,24 +714,106 @@
   }
 
   /* ---------- toolbar and settings panel ---------- */
-  function settingsPanel() {
-    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && l.id !== "plates"; }) : [];
-    var rows = layers.map(function (l) {
+  /* ---------- layer controls: three designs to try (Aa > Try a design) ---------- */
+  var toggleStyle = load("liber:toggles", "editions");   /* "editions" | "chips" | "list" */
+  var EDITIONS = [
+    { id: "plain", name: "Plain", about: "Just Austen’s words.", on: [] },
+    { id: "illustrated", name: "Illustrated", about: "Thomson’s 1894 drawings and the story map.", on: ["plates", "places"] },
+    { id: "annotated", name: "Annotated", about: "All that, plus notes and who’s who.", on: ["plates", "places", "notes", "people"] }
+  ];
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
+  function toggleable() {
+    return manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }).map(function (l) { return l.id; }) : [];
+  }
+  function currentEdition() {
+    var ids = toggleable(), hit = null;
+    EDITIONS.forEach(function (e) {
+      if (ids.every(function (id) { return isOn(id) === (e.on.indexOf(id) >= 0); })) hit = e;
+    });
+    return hit;
+  }
+  /* How many of a layer's items sit in this chapter (for the chips and the toast). */
+  function chapterCount(id) {
+    var d = layerData[id], pre = "c" + ("00" + chapterNo).slice(-3) + "-";
+    if (!d || !d.items) return null;
+    if (id === "people") {
+      var seen = {};
+      section.querySelectorAll(".lx-name").forEach(function (x) { seen[x.dataset.person] = 1; });
+      return Object.keys(seen).length || null;
+    }
+    return d.items.filter(function (it) { return (it.at || "").indexOf(pre) === 0; }).length;
+  }
+  /* Turn several layers on or off at once, then make the change visible. */
+  function applyLayers(want, label) {
+    var ids = toggleable(), jobs = [], turnedOn = [];
+    ids.forEach(function (id) {
+      var on = want.indexOf(id) >= 0;
+      if (on !== isOn(id)) { jobs.push(setLayer(id, on)); if (on) turnedOn.push(id); }
+    });
+    return Promise.all(jobs).then(function () {
+      if (!turnedOn.length) { if (label) toast(label); return; }
+      document.documentElement.classList.remove("lx-flash");
+      void document.documentElement.offsetWidth;
+      document.documentElement.classList.add("lx-flash");
+      setTimeout(function () { document.documentElement.classList.remove("lx-flash"); }, 1600);
+      var bits = turnedOn.map(function (id) {
+        var n = chapterCount(id), name = LAYER_NAMES[id] || id;
+        if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
+        if (id === "places") return "the story map";
+        if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
+        return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
+      });
+      toast((label ? label + ": " : "") + bits.join(", ") + (isChapter ? " in this chapter" : ""));
+      if (turnedOn.indexOf("plates") >= 0 || turnedOn.indexOf("places") >= 0) {
+        if (mediaBtn) { mediaBtn.classList.remove("lx-pulse"); void mediaBtn.offsetWidth; mediaBtn.classList.add("lx-pulse"); }
+      }
+    });
+  }
+  function layerRows(only) {
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && (!only || only(l)); }) : [];
+    return layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
         "</small></span></label>";
     }).join("");
+  }
+  function editionCards() {
+    var cur = currentEdition();
+    return '<div class="lx-editions" role="radiogroup" aria-label="Edition">' + EDITIONS.map(function (e) {
+      return '<button class="lx-ed" data-ed="' + e.id + '" role="radio" aria-checked="' + (cur && cur.id === e.id) + '">' +
+        '<span class="lx-ed-art lx-ed-' + e.id + '" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+        "<strong>" + esc(e.name) + "</strong><small>" + esc(e.about) + "</small></button>";
+    }).join("") + "</div>" +
+      '<p class="lx-hint lx-ed-now">' + (cur ? "" : "Your own mix. ") + "Austen’s words never change.</p>";
+  }
+  function settingsPanel() {
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
     }).join("") : "";
+    var layersBlock = "";
+    if (manifest) {
+      if (toggleStyle === "editions") {
+        layersBlock = '<div class="lx-kicker">Edition</div>' + editionCards() +
+          '<details class="lx-custom"><summary>Choose layers one by one</summary>' + layerRows() + "</details>";
+      } else if (toggleStyle === "chips") {
+        layersBlock = '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers now live in the bar under the toolbar. Tap the layers button to show it.</p>';
+      } else {
+        layersBlock = '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. Austen’s words never change.</p>' + layerRows();
+      }
+    }
     var s = sheet(
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
-      (rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. Austen’s words never change.</p>' + rows : "") +
+      layersBlock +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
-      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : ""), "lx-settings");
+      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Try a design <span class="lx-exp">experiment</span></div>' +
+      '<div class="lx-seg" role="radiogroup" aria-label="Layer controls">' +
+      [["editions", "Editions"], ["chips", "Layer bar"], ["list", "List"]].map(function (o) {
+        return '<button data-style="' + o[0] + '" aria-pressed="' + (toggleStyle === o[0]) + '">' + o[1] + "</button>";
+      }).join("") + "</div>", "lx-settings");
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
@@ -739,16 +821,94 @@
         s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
       });
     });
+    function syncFollow() {
+      var f = s.querySelector("[data-follow]");
+      if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
+    }
+    function syncAll() {
+      s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
+      var cur = currentEdition();
+      s.querySelectorAll("[data-ed]").forEach(function (b) { b.setAttribute("aria-checked", !!cur && cur.id === b.dataset.ed); });
+      var now = s.querySelector(".lx-ed-now");
+      if (now) now.textContent = (cur ? "" : "Your own mix. ") + "Austen’s words never change.";
+      syncFollow(); syncChips();
+    }
     s.querySelectorAll("[data-layer]").forEach(function (box) {
       box.addEventListener("change", function () {
-        setLayer(box.dataset.layer, box.checked);
-        var f = s.querySelector("[data-follow]");
-        if (box.dataset.layer === "places" && f) { f.disabled = !box.checked; if (!box.checked) f.checked = false; }
+        applyLayers(box.checked ? toggleable().filter(function (id) { return isOn(id) || id === box.dataset.layer; })
+                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
+      });
+    });
+    s.querySelectorAll("[data-ed]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var e = EDITIONS.filter(function (x) { return x.id === b.dataset.ed; })[0];
+        closeSheet();   /* let the reader watch the page change */
+        applyLayers(e.on, e.name + " edition");
+      });
+    });
+    s.querySelectorAll("[data-style]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        toggleStyle = b.dataset.style; save("liber:toggles", toggleStyle);
+        layerBar(); settingsPanel();
       });
     });
     var follow = s.querySelector("[data-follow]");
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
   }
+
+  /* Design 2: a layers button in the toolbar opens a slim bar of chips under it. */
+  var chipBar = null, layersBtn = null;
+  function syncChips() {
+    if (!chipBar) return;
+    chipBar.querySelectorAll("[data-chip]").forEach(function (c) {
+      var id = c.dataset.chip, on = isOn(id), n = on ? chapterCount(id) : null;
+      c.setAttribute("aria-pressed", on);
+      c.querySelector("em").textContent = n ? n : "";
+    });
+    if (layersBtn) layersBtn.classList.toggle("lx-any", toggleable().some(function (id) { return id !== "plates" && isOn(id); }));
+  }
+  function layerBar() {
+    if (!isChapter) return;
+    var nav = document.querySelector(".lx-bar");
+    if (toggleStyle !== "chips") {
+      if (chipBar) { chipBar.remove(); chipBar = null; relayout(); }
+      if (layersBtn) { layersBtn.remove(); layersBtn = null; }
+      return;
+    }
+    if (!layersBtn && nav && mediaBtn) {
+      layersBtn = el("button", "lx-layers-btn",
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>');
+      layersBtn.type = "button"; layersBtn.setAttribute("aria-label", "Layers"); layersBtn.setAttribute("aria-expanded", "false");
+      layersBtn.addEventListener("click", function (e) {
+        e.preventDefault(); closeSheet();
+        var open = !chipBar;
+        if (open) openChips(); else { chipBar.remove(); chipBar = null; relayout(); }
+        layersBtn.setAttribute("aria-expanded", open);
+      });
+      nav.insertBefore(layersBtn, mediaBtn);
+    }
+    syncChips();
+  }
+  function openChips() {
+    var ids = toggleable();
+    chipBar = el("div", "lx-ui lx-chips", ids.map(function (id) {
+      var l = layerInfo(id);
+      return '<button data-chip="' + id + '" aria-pressed="' + isOn(id) + '">' + esc(LAYER_NAMES[id] || l.title) +
+        (l.ai ? '<sup title="AI-written">AI</sup>' : "") + "<em></em></button>";
+    }).join(""));
+    var nav = document.querySelector(".lx-bar");
+    nav.after(chipBar);
+    Promise.all(ids.map(getLayer)).then(syncChips);
+    chipBar.querySelectorAll("[data-chip]").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var id = c.dataset.chip, on = !isOn(id);
+        applyLayers(on ? ids.filter(function (x) { return isOn(x) || x === id; }) : ids.filter(function (x) { return isOn(x) && x !== id; }))
+          .then(syncChips);
+      });
+    });
+    relayout();
+  }
+
   function toolbar() {
     var nav = document.querySelector(".chapter-nav.top");
     if (!nav || !isChapter) return;
@@ -917,7 +1077,7 @@
   fromHash();
   startLayers().then(function () {
     if (isChapter && arrivedShared) welcome();
-    layout(); fromHash(); ready = true; remember();
+    layout(); fromHash(); ready = true; remember(); layerBar();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
