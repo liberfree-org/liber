@@ -22,6 +22,8 @@ This repository will hold three things, built together in the open:
 2. **The reader**: a web app (PWA) that reads Liber books in any browser.
 3. **The first freed book**: an enhanced *Pride and Prejudice*, built from public-domain text and illustrations.
 
+**The first freed book is here:** [books/pride-and-prejudice](books/pride-and-prejudice), with its packed [.liber file](books/pride-and-prejudice.liber). See [books/README.md](books/README.md).
+
 It is early. Watch the repo, open an issue, or read [CONTRIBUTING.md](CONTRIBUTING.md) to help.
 
 ## Licences
