@@ -11,7 +11,8 @@ writes the IDs out. It fails loudly if a phrase is missing.
 
 Sources (all optional):
   notes.json     popup notes:   [chapter, phrase, note]
-  plates.json    illustrations: [chapter, phrase, image file, slug, caption]
+  plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit]
+                 (builds illustrations.html, a spoiler-safe gallery)
   people.json    who's who, families and marriages (also builds people.html)
   timeline.json  events:        [when, chapter, phrase or null, text]  (builds timeline.html)
   places.json    story map:     places, plus scenes [chapter, phrase or null, place],
@@ -86,26 +87,59 @@ def build_notes(book, src):
     return len(items)
 
 
-def build_plates(book, src, src_dir):
+def is_grey(im):
+    small = im.resize((64, 64))
+    return max(max(px) - min(px) for px in (small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata())) < 24
+
+
+def build_plates(book, src, src_dir, book_title=""):
     from PIL import Image  # only needed for this layer
     out_dir = book / "images" / "plates"
     out_dir.mkdir(parents=True, exist_ok=True)
     items = []
-    for ch, phrase, image, slug, caption in src["plates"]:
-        at, _ = find(book, ch, phrase, single_node=False)
-        im = Image.open(src_dir / "plates" / image).convert("RGB")
+    for row in src["plates"]:
+        ch, phrase, image, slug, caption = row[:5]
+        credit = row[5] if len(row) > 5 else src.get("by", "")
+        at = find(book, ch, phrase, single_node=False)
+        at = at if isinstance(at, str) else at[0]
+        full_p, thumb_p = out_dir / f"{slug}.jpg", out_dir / f"{slug}-thumb.jpg"
+        im = Image.open(src_dir / "plates" / image)
+        if im.mode in ("RGBA", "LA", "P"):
+            bg = Image.new("RGB", im.size, (255, 255, 255))
+            bg.paste(im.convert("RGBA"), mask=im.convert("RGBA").split()[3])
+            im = bg
+        im = im.convert("RGB")
+        if is_grey(im):
+            im = im.convert("L")   # line drawings: half the bytes, no visible change
         full = im.copy()
-        full.thumbnail((1600, 1600))
-        full.save(out_dir / f"{slug}.jpg", quality=82, optimize=True, progressive=True)
+        full.thumbnail((1200, 1200))
+        full.save(full_p, quality=72, optimize=True, progressive=True)
         thumb = im.copy()
-        thumb.thumbnail((640, 640))
-        thumb.save(out_dir / f"{slug}-thumb.jpg", quality=78, optimize=True)
-        items.append({"at": at, "full": f"images/plates/{slug}.jpg",
+        thumb.thumbnail((560, 560))
+        thumb.save(thumb_p, quality=72, optimize=True, progressive=True)
+        items.append({"at": at, "ch": ch, "full": f"images/plates/{slug}.jpg",
                       "thumb": f"images/plates/{slug}-thumb.jpg",
-                      "w": full.width, "h": full.height, "caption": caption})
+                      "w": full.width, "h": full.height, "caption": caption, "credit": credit})
     data = header(src, "plates")
     data["items"] = items
     write_json(book / "layers" / "plates.json", data)
+    # Gallery page: every picture, in story order; later chapters stay hidden until read.
+    figs = []
+    for i, it in enumerate(items):
+        figs.append(f'<figure class="pic" data-ch="{it["ch"]}"><a href="{it["full"]}" data-plate="{i}">'
+                    f'<img src="{it["thumb"]}" alt="{html.escape(it["caption"])}" loading="lazy" '
+                    f'width="{it["w"]}" height="{it["h"]}"></a>'
+                    f'<figcaption>{html.escape(it["caption"])}'
+                    f' <a class="ch" href="ch-{it["ch"]:03d}.html#{it["at"]}">Chapter {it["ch"]} ›</a></figcaption></figure>')
+    body = ('<h1 class="extra-title">Illustrations</h1>\n'
+            f'<p class="lede">Every picture in <cite>{html.escape(book_title)}</cite>, in story order. '
+            'Tap one to see it full size, or tap its chapter to read that moment. '
+            'Pictures after the furthest chapter you have read stay hidden.</p>\n'
+            '<div class="gallery">\n' + "\n".join(figs) + "\n</div>\n"
+            f'<p class="credit">{html.escape(src["by"])}</p>')
+    (book / "illustrations.html").write_text(
+        page(f"Illustrations · {book_title}", extra_nav("Illustrations", LAST_EXTRA[0], ("index.html", "Contents")), body),
+        encoding="utf-8")
     return len(items)
 
 
@@ -224,6 +258,8 @@ def build_timeline(book, src, book_title):
 
 
 NEXT_AFTER_TIMELINE = [("index.html", "Contents")]
+LAST_EXTRA = [("index.html", "Contents")]   # page before illustrations.html
+AFTER_PLACES = [("index.html", "Contents")]
 
 PLACE_GROUPS = [
     ("Hertfordshire", "Home: Longbourn and its neighbours", ("Hertfordshire",)),
@@ -327,7 +363,7 @@ def build_places(book, src, chapters, book_title):
                'tiles by <a href="https://protomaps.com">Protomaps</a>; coastline from '
                '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).</p>')
     (book / "places.html").write_text(
-        page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), ("index.html", "Contents")),
+        page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), AFTER_PLACES[0]),
              "\n".join(out)), encoding="utf-8")
     return len(out_places), len(items)
 
@@ -344,12 +380,14 @@ def main(book, src_dir):
 
     if (s := src("notes.json")):
         print("notes:", build_notes(book, s))
+    if (src_dir / "plates.json").exists():
+        LAST_EXTRA[0] = ("places.html", "Places") if (src_dir / "places.json").exists() else ("timeline.html", "Timeline")
+        AFTER_PLACES[0] = ("illustrations.html", "Illustrations")
+        NEXT_AFTER_TIMELINE[0] = ("places.html", "Places") if (src_dir / "places.json").exists() else ("illustrations.html", "Illustrations")
     if (s := src("plates.json")):
-        print("plates:", build_plates(book, s, src_dir))
+        print("plates:", build_plates(book, s, src_dir, title))
     if (s := src("people.json")):
         print("people:", build_people(book, s, chapters, title))
-    if (src_dir / "places.json").exists():
-        NEXT_AFTER_TIMELINE[0] = ("places.html", "Places")
     if (s := src("timeline.json")):
         print("timeline events:", build_timeline(book, s, title))
     if (s := src("places.json")):

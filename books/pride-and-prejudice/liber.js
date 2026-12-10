@@ -139,7 +139,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var openSheet = null;
   function closeSheet() {
-    if (openSheet) { openSheet.remove(); openSheet = null; }
+    if (openSheet) { if (openSheet._cleanup) openSheet._cleanup(); openSheet.remove(); openSheet = null; }
     document.querySelectorAll(".lx-active").forEach(function (a) { a.classList.remove("lx-active"); });
   }
   function sheet(html, cls) {
@@ -493,16 +493,65 @@
       });
     });
   }
-  function showPlate(a) {
-    var d = layerData.plates, it = d && d.items[+a.dataset.plate];
-    if (!it) return;
+  /* Lightbox: one picture large, with ‹ › through a set (this page, or the gallery). */
+  function showPlate(a, list) {
+    var d = layerData.plates, i = +a.dataset.plate;
+    if (!d || !d.items[i]) return;
+    if (!list) list = plateSet(a);
     closeSheet();
     var box = el("div", "lx-ui lx-light",
-      '<img src="' + esc(it.full) + '" alt="' + esc(it.caption) + '"><div class="lx-light-cap">' + esc(it.caption) +
-      '<br><small>' + esc(d.by) + "</small></div>");
-    box.addEventListener("click", function () { box.remove(); });
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
+      '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
+    box.setAttribute("role", "dialog");
+    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
+    function render() {
+      var k = list[pos], it = d.items[k];
+      box.classList.remove("lx-in");
+      img.onload = function () { box.classList.add("lx-in"); };
+      img.src = it.full; img.alt = it.caption;
+      var here = isChapter && it.ch === chapterNo;
+      cap.innerHTML = '<span class="lx-light-title">' + esc(it.caption) + "</span>" +
+        '<small>' + esc(it.credit || d.by || "") + "</small>" +
+        '<span class="lx-light-meta">' + (list.length > 1 ? (pos + 1) + " of " + list.length : "") +
+        (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
+      box.querySelector(".prev").disabled = pos === 0;
+      box.querySelector(".next").disabled = pos === list.length - 1;
+      if (img.complete) box.classList.add("lx-in");
+    }
+    function step(n) { var p = pos + n; if (p < 0 || p >= list.length) return; pos = p; render(); }
+    box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+    box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+    box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button")) closeSheet(); });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    box._key = function (e) {
+      if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") closeSheet(); else return;
+      e.preventDefault(); e.stopPropagation();
+    };
+    document.addEventListener("keydown", box._key, true);
+    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
+    render();
+  }
+  function galleryPage() {
+    if (!section.querySelector(".gallery")) return;
+    fetch("book.json").then(function (r) { return r.json(); }).then(function (m) { manifest = m; return getLayer("plates"); })
+      .catch(function () {});
+  }
+  /* The pictures a lightbox steps through: the gallery's visible ones, or this page's. */
+  function plateSet(a) {
+    var g = a.closest && a.closest(".gallery");
+    if (g) return [].slice.call(g.querySelectorAll(".pic:not(.lx-spoiler) [data-plate]")).map(function (x) { return +x.dataset.plate; });
+    var here = currentMedia().filter(function (m) { return m.kind === "plate"; }).map(function (m) { return m.i; });
+    return here.length ? here : [+a.dataset.plate];
   }
 
   /* ---------- share a paragraph or a quote ---------- */
@@ -862,7 +911,7 @@
   var heading = isChapter && section.querySelector(":scope > h1");
   if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
     heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
-  if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); }
+  if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
   layout();
   fromHash();
