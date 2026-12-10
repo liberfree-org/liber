@@ -466,3 +466,11 @@ mark.lx-shared { color: inherit; }
 @keyframes lx-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
 .lx-media.lx-pulse { animation: lx-ping 0.9s ease-out 2; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .lx-flash .lx-note, .lx-flash .lx-name, .lx-media.lx-pulse { animation: none; } }
+
+/* Send a note (no-GitHub feedback) */
+.lx-fb { display: flex; flex-direction: column; gap: 0.6rem; font-family: var(--sans); }
+.lx-fb-kind { display: flex; gap: 1.25rem; }
+.lx-fb textarea, .lx-fb input[type=email] { font: 1rem var(--sans); padding: 0.55rem 0.65rem; border: 1px solid #cfc6b8; border-radius: 0.5rem; background: #fffdf8; color: inherit; width: 100%; box-sizing: border-box; }
+.lx-fb button { align-self: flex-start; font: 600 0.95rem var(--sans); padding: 0.5rem 1.4rem; border-radius: 999px; border: 0; background: var(--accent, #7a2e2a); color: #fff; cursor: pointer; }
+.lx-fb button:disabled { opacity: 0.6; }
+.lx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
