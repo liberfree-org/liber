@@ -729,6 +729,23 @@
     void prevA; void nextA;
   }
 
+  /* Extras pages (Characters, Timeline, Places): a bar that leads back to the reader's
+     exact page, plus the chapter list, which also links to the other extras. */
+  function extrasBar() {
+    var nav = document.querySelector(".chapter-nav.top");
+    if (!nav || isChapter || file === "index.html" || file === "") return;
+    var place = load(bookKey + "place", null);
+    nav.innerHTML = "";
+    nav.classList.add("lx-bar", "lx-xbar");
+    var back = el("a", "lx-back", place && place.file ? "‹ Back to Chapter " + place.ch : "‹ Contents");
+    back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
+    nav.appendChild(back);
+    var pick = el("button", "lx-where", "Chapters" + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+    pick.type = "button"; pick.setAttribute("aria-label", "Go to a chapter or another extra");
+    pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
+    nav.appendChild(pick);
+  }
+
   /* ---------- chapter picker (tap "Ch. n") ---------- */
   function chapterPicker() {
     var furthest = load(bookKey + "furthest", 0);
@@ -840,6 +857,7 @@
 
   /* ---------- start ---------- */
   toolbar();
+  extrasBar();
   /* The chapter heading on the page is a way in to the chapter list too. */
   var heading = isChapter && section.querySelector(":scope > h1");
   if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
