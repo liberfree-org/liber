@@ -1,0 +1,54 @@
+# One-off (re-runnable): cut an England extract of the Protomaps OpenStreetMap basemap
+# and commit it as books/tiles/england.pmtiles, so the story map needs no third-party tile host.
+# Data © OpenStreetMap contributors, ODbL. Run again from the Actions tab to refresh.
+name: Map tiles
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/map-tiles.yml"]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pmtiles CLI (latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R protomaps/go-pmtiles --pattern '*Linux_x86_64.tar.gz' -O pmtiles.tgz
+          tar xzf pmtiles.tgz pmtiles
+          ./pmtiles version
+      - name: Find the latest daily build
+        run: |
+          BUILD=$(curl -sf https://build-metadata.protomaps.dev/builds.json | python3 -c "import json,sys; b=json.load(sys.stdin); print(sorted((x['key'] if isinstance(x, dict) else x) for x in b)[-1])" || true)
+          if [ -z "$BUILD" ]; then
+            for d in 0 1 2 3 4 5 6 7; do
+              C=$(date -u -d "-$d day" +%Y%m%d).pmtiles
+              if curl -sfI "https://build.protomaps.com/$C" >/dev/null; then BUILD=$C; break; fi
+            done
+          fi
+          test -n "$BUILD"
+          echo "BUILD=$BUILD" >> $GITHUB_ENV
+          echo "Using $BUILD"
+      - name: Extract England, Wales and the Scottish border (zoom 0-10)
+        run: |
+          mkdir -p books/tiles
+          ./pmtiles extract "https://build.protomaps.com/$BUILD" books/tiles/england.pmtiles --bbox=-6.0,49.8,2.0,55.3 --maxzoom=10
+          ls -la books/tiles
+          SIZE=$(stat -c %s books/tiles/england.pmtiles)
+          test "$SIZE" -lt 95000000 || (echo "Too big for GitHub: $SIZE bytes" && exit 1)
+          cat > books/tiles/readme.md <<MD
+          # Map tiles
+          england.pmtiles: OpenStreetMap basemap for England, Wales and the Scottish border, zoom 0-10,
+          cut from the Protomaps daily build $BUILD by .github/workflows/map-tiles.yml.
+          Data © OpenStreetMap contributors, licensed ODbL (https://www.openstreetmap.org/copyright).
+          MD
+      - name: Commit
+        run: |
+          git config user.name "liber-map-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books/tiles
+          git commit -m "Map tiles: England extract from Protomaps build $BUILD (© OpenStreetMap contributors, ODbL)" || exit 0
+          git push
