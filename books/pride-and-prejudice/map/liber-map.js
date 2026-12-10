@@ -68,7 +68,7 @@
       ml = r[0];
       var basemap = r[1][0], coast = r[1][1];
       /* A paper map in both light and dark mode, like a map tipped into a printed book. */
-      var colours = { sea: "#c9dadb", land: "#f3ecdc", line: "#7a2e2a" };
+      var colours = { sea: "#bfd3d6", land: "#f3ecdc", line: "#7a2e2a" };
       var tiles = d.basemap && d.basemap.pmtiles;
       var style = {
         version: 8,
