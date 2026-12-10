@@ -64,7 +64,7 @@
   var page = 0, pages = 1, width = 1;
 
   function layout() {
-    var w = main.clientWidth;
+    var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
     var margin = Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (w - 2 * margin) + "px");
@@ -84,7 +84,7 @@
   }
   function pageOf(el) {
     var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
-    return Math.floor((x + 1) / width);
+    return Math.max(0, Math.round(x / width));   /* blocks start at a column's left edge */
   }
   function go(dir) {
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
