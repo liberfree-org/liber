@@ -365,8 +365,11 @@ def build_places(book, src, chapters, book_title):
                'tiles by <a href="https://protomaps.com">Protomaps</a>; coastline from '
                '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).'
                + (f' The {html.escape(src["period"]["label"])} view is {html.escape(src["period"]["title"])} '
-                  f'(public domain; <a href="{html.escape(src["period"]["source"])}">scan</a> by Geographicus via Wikimedia Commons), '
-                  'fitted to modern positions by hand, so places can sit a mile or two off.' if src.get("period") else "")
+                  f'(public domain; <a href="{html.escape(src["period"]["source"])}">scan</a> by Geographicus via Wikimedia Commons)'
+                  + ('. Zoomed in, county maps take over: ' + '; '.join(
+                      f'{html.escape(sh["title"])} (public domain; <a href="{html.escape(sh["source"])}">scan</a>)'
+                      for sh in src["period"]["sheets"]) if src["period"].get("sheets") else '')
+                  + '. All are fitted to modern positions by hand, so places can sit a mile or two off.' if src.get("period") else "")
                + '</p>')
     (book / "places.html").write_text(
         page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), AFTER_PLACES[0]),
