@@ -267,7 +267,7 @@
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
   function isOn(id) {
-    if (id === "plates") return !(layerOn && layerOn.plates === false);
+    if (id === "plates") return true;
     if (layerOn && id in layerOn) return layerOn[id];
     var l = layerInfo(id);
     return !!(l && l.on);
@@ -714,23 +714,10 @@
   }
 
   /* ---------- toolbar and settings panel ---------- */
-  /* ---------- layer controls: three designs to try (Aa > Try a design) ---------- */
-  var toggleStyle = load("liber:toggles", "editions");   /* "editions" | "chips" | "list" */
-  var EDITIONS = [
-    { id: "plain", name: "Plain", about: "Just Austen’s words.", on: [] },
-    { id: "illustrated", name: "Illustrated", about: "Thomson’s 1894 drawings and the story map.", on: ["plates", "places"] },
-    { id: "annotated", name: "Annotated", about: "All that, plus notes and who’s who.", on: ["plates", "places", "notes", "people"] }
-  ];
+  /* ---------- layer controls: the list in Aa ---------- */
   var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
   function toggleable() {
     return manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }).map(function (l) { return l.id; }) : [];
-  }
-  function currentEdition() {
-    var ids = toggleable(), hit = null;
-    EDITIONS.forEach(function (e) {
-      if (ids.every(function (id) { return isOn(id) === (e.on.indexOf(id) >= 0); })) hit = e;
-    });
-    return hit;
   }
   /* How many of a layer's items sit in this chapter (for the chips and the toast). */
   function chapterCount(id) {
@@ -769,38 +756,20 @@
       }
     });
   }
-  function layerRows(only) {
-    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && (!only || only(l)); }) : [];
+  function layerRows() {
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && l.id !== "plates"; }) : [];
     return layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
         "</small></span></label>";
     }).join("");
   }
-  function editionCards() {
-    var cur = currentEdition();
-    return '<div class="lx-editions" role="radiogroup" aria-label="Edition">' + EDITIONS.map(function (e) {
-      return '<button class="lx-ed" data-ed="' + e.id + '" role="radio" aria-checked="' + (cur && cur.id === e.id) + '">' +
-        '<span class="lx-ed-art lx-ed-' + e.id + '" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-        "<strong>" + esc(e.name) + "</strong><small>" + esc(e.about) + "</small></button>";
-    }).join("") + "</div>" +
-      '<p class="lx-hint lx-ed-now">' + (cur ? "" : "Your own mix. ") + "Austen’s words never change.</p>";
-  }
   function settingsPanel() {
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
     }).join("") : "";
-    var layersBlock = "";
-    if (manifest) {
-      if (toggleStyle === "editions") {
-        layersBlock = '<div class="lx-kicker">Edition</div>' + editionCards() +
-          '<details class="lx-custom"><summary>Choose layers one by one</summary>' + layerRows() + "</details>";
-      } else if (toggleStyle === "chips") {
-        layersBlock = '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers now live in the bar under the toolbar. Tap the layers button to show it.</p>';
-      } else {
-        layersBlock = '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. Austen’s words never change.</p>' + layerRows();
-      }
-    }
+    var rows = layerRows();
+    var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. Austen’s words never change.</p>' + rows : "";
     var s = sheet(
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
@@ -808,12 +777,7 @@
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
-      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
-      '<div class="lx-kicker">Try a design <span class="lx-exp">experiment</span></div>' +
-      '<div class="lx-seg" role="radiogroup" aria-label="Layer controls">' +
-      [["editions", "Editions"], ["chips", "Layer bar"], ["list", "List"]].map(function (o) {
-        return '<button data-style="' + o[0] + '" aria-pressed="' + (toggleStyle === o[0]) + '">' + o[1] + "</button>";
-      }).join("") + "</div>", "lx-settings");
+      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : ""), "lx-settings");
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
@@ -827,11 +791,7 @@
     }
     function syncAll() {
       s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
-      var cur = currentEdition();
-      s.querySelectorAll("[data-ed]").forEach(function (b) { b.setAttribute("aria-checked", !!cur && cur.id === b.dataset.ed); });
-      var now = s.querySelector(".lx-ed-now");
-      if (now) now.textContent = (cur ? "" : "Your own mix. ") + "Austen’s words never change.";
-      syncFollow(); syncChips();
+      syncFollow();
     }
     s.querySelectorAll("[data-layer]").forEach(function (box) {
       box.addEventListener("change", function () {
@@ -839,74 +799,8 @@
                                 : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
       });
     });
-    s.querySelectorAll("[data-ed]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var e = EDITIONS.filter(function (x) { return x.id === b.dataset.ed; })[0];
-        closeSheet();   /* let the reader watch the page change */
-        applyLayers(e.on, e.name + " edition");
-      });
-    });
-    s.querySelectorAll("[data-style]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        toggleStyle = b.dataset.style; save("liber:toggles", toggleStyle);
-        layerBar(); settingsPanel();
-      });
-    });
     var follow = s.querySelector("[data-follow]");
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
-  }
-
-  /* Design 2: a layers button in the toolbar opens a slim bar of chips under it. */
-  var chipBar = null, layersBtn = null;
-  function syncChips() {
-    if (!chipBar) return;
-    chipBar.querySelectorAll("[data-chip]").forEach(function (c) {
-      var id = c.dataset.chip, on = isOn(id), n = on ? chapterCount(id) : null;
-      c.setAttribute("aria-pressed", on);
-      c.querySelector("em").textContent = n ? n : "";
-    });
-    if (layersBtn) layersBtn.classList.toggle("lx-any", toggleable().some(function (id) { return id !== "plates" && isOn(id); }));
-  }
-  function layerBar() {
-    if (!isChapter) return;
-    var nav = document.querySelector(".lx-bar");
-    if (toggleStyle !== "chips") {
-      if (chipBar) { chipBar.remove(); chipBar = null; relayout(); }
-      if (layersBtn) { layersBtn.remove(); layersBtn = null; }
-      return;
-    }
-    if (!layersBtn && nav && mediaBtn) {
-      layersBtn = el("button", "lx-layers-btn",
-        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>');
-      layersBtn.type = "button"; layersBtn.setAttribute("aria-label", "Layers"); layersBtn.setAttribute("aria-expanded", "false");
-      layersBtn.addEventListener("click", function (e) {
-        e.preventDefault(); closeSheet();
-        var open = !chipBar;
-        if (open) openChips(); else { chipBar.remove(); chipBar = null; relayout(); }
-        layersBtn.setAttribute("aria-expanded", open);
-      });
-      nav.insertBefore(layersBtn, mediaBtn);
-    }
-    syncChips();
-  }
-  function openChips() {
-    var ids = toggleable();
-    chipBar = el("div", "lx-ui lx-chips", ids.map(function (id) {
-      var l = layerInfo(id);
-      return '<button data-chip="' + id + '" aria-pressed="' + isOn(id) + '">' + esc(LAYER_NAMES[id] || l.title) +
-        (l.ai ? '<sup title="AI-written">AI</sup>' : "") + "<em></em></button>";
-    }).join(""));
-    var nav = document.querySelector(".lx-bar");
-    nav.after(chipBar);
-    Promise.all(ids.map(getLayer)).then(syncChips);
-    chipBar.querySelectorAll("[data-chip]").forEach(function (c) {
-      c.addEventListener("click", function () {
-        var id = c.dataset.chip, on = !isOn(id);
-        applyLayers(on ? ids.filter(function (x) { return isOn(x) || x === id; }) : ids.filter(function (x) { return isOn(x) && x !== id; }))
-          .then(syncChips);
-      });
-    });
-    relayout();
   }
 
   function toolbar() {
@@ -1077,7 +971,7 @@
   fromHash();
   startLayers().then(function () {
     if (isChapter && arrivedShared) welcome();
-    layout(); fromHash(); ready = true; remember(); layerBar();
+    layout(); fromHash(); ready = true; remember();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
