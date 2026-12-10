@@ -582,7 +582,7 @@
       /* With a system share sheet (phones, Macs): one Share button. Without one (many
          desktop browsers): direct buttons, so no two buttons ever do the same thing. */
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent(bookTitle) +
+        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
           "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
         '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
         '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
@@ -603,7 +603,7 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: bookTitle, text: text, url: url }).catch(function (e) {
+        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
           if (!e || e.name !== "AbortError") copy(url, s);
         });
       });
@@ -652,7 +652,7 @@
     c.toBlob(function (blob) {
       var f = new File([blob], "liber-quote.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
+        navigator.share({ files: [f], title: "Excerpt from " + bookTitle, text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
       } else {
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
