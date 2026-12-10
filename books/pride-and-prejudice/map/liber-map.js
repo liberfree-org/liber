@@ -1,0 +1,185 @@
+/* Liber story map. Loaded by liber.js only when a reader opens a map.
+   Draws a places layer (layers/places.json) on an OpenStreetMap basemap with MapLibre.
+   Spoiler-safe: it only shows what the story has reached at the paragraph you give it.
+   MIT licence, The Liber contributors. Map data © OpenStreetMap contributors (ODbL). */
+(function () {
+  "use strict";
+  var here = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, "") : "map/";
+  var libPromise = null, extrasPromise = null;
+
+  function css(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href;
+    document.head.appendChild(l);
+  }
+  function lib() {
+    if (libPromise) return libPromise;
+    css(here + "lib/maplibre-gl.css");
+    libPromise = Promise.all([
+      import(here + "lib/maplibre-gl.mjs"),
+      new Promise(function (ok, fail) {
+        if (window.pmtiles) return ok();
+        var s = document.createElement("script"); s.src = here + "lib/pmtiles.js";
+        s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+      })
+    ]).then(function (r) {
+      var ml = r[0].default || r[0];
+      var protocol = new window.pmtiles.Protocol();
+      ml.addProtocol("pmtiles", protocol.tile);
+      return ml;
+    });
+    return libPromise;
+  }
+  function extras() {
+    if (extrasPromise) return extrasPromise;
+    extrasPromise = Promise.all([
+      fetch(here + "basemap.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch(here + "coast.geojson").then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]);
+    return extrasPromise;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* What the story has reached at paragraph `at` (null = everything). */
+  function state(d, at) {
+    var byId = {}, known = {}, journey = [], routes = [], scene = d.start, prev = null, onPage = {};
+    d.places.forEach(function (p) { byId[p.id] = p; });
+    if (d.start) { known[d.start] = true; journey.push(d.start); prev = d.start; }
+    d.items.forEach(function (it) {
+      if (at && it.at > at) return;
+      if (it.kind === "scene") {
+        scene = it.place; known[it.place] = true;
+        if (it.place !== prev) { journey.push(it.place); prev = it.place; }
+      } else if (it.kind === "route") {
+        it.route.forEach(function (r) { known[r] = true; });
+        routes.push(it);
+      } else known[it.place] = true;
+    });
+    return { byId: byId, known: known, journey: journey, routes: routes, scene: scene, onPage: onPage };
+  }
+
+  /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
+  function create(box, opts) {
+    var d = opts.data, map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false;
+    box.classList.add("lx-map");
+    box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
+    var ready = Promise.all([lib(), extras()]).then(function (r) {
+      if (destroyed) return;
+      ml = r[0];
+      var basemap = r[1][0], coast = r[1][1];
+      /* A paper map in both light and dark mode, like a map tipped into a printed book. */
+      var colours = { sea: "#c9dadb", land: "#f3ecdc", line: "#7a2e2a" };
+      var tiles = d.basemap && d.basemap.pmtiles;
+      var style = {
+        version: 8,
+        sources: {
+          coast: { type: "geojson", data: coast || { type: "FeatureCollection", features: [] }, attribution: "Natural Earth" },
+          journey: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          routes: { type: "geojson", data: { type: "FeatureCollection", features: [] } }
+        },
+        layers: [
+          { id: "sea", type: "background", paint: { "background-color": colours.sea } },
+          { id: "coast", type: "fill", source: "coast", paint: { "fill-color": colours.land } }
+        ]
+      };
+      if (tiles) {
+        style.sources.protomaps = { type: "vector", url: "pmtiles://" + new URL(tiles, location.href).href,
+          attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' };
+        basemap.forEach(function (l) { if (l.id !== "background") style.layers.push(l); });
+      }
+      style.layers.push(
+        { id: "routes", type: "line", source: "routes", paint: { "line-color": "#b0552f", "line-width": 2, "line-dasharray": [1.5, 1.5], "line-opacity": 0.85 } },
+        { id: "journey", type: "line", source: "journey", layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": colours.line, "line-width": 2.2, "line-opacity": 0.55 } });
+      box.innerHTML = "";
+      try {
+        map = new ml.Map({
+          container: box, style: style, center: [-1.2, 52.4], zoom: 5.3, minZoom: 4, maxZoom: 15,
+          maxBounds: [[-12, 48], [6, 60]], attributionControl: { compact: true },
+          dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false
+        });
+      } catch (e) {
+        box.innerHTML = '<div class="lx-map-wait">This browser cannot draw the map (it needs WebGL).</div>';
+        return;
+      }
+      map.touchZoomRotate.disableRotation();
+      /* Zoomed out, only the big places and the highlighted ones keep their names. */
+      var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
+      map.on("zoom", zoomClass); zoomClass();
+      if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+      return new Promise(function (ok) { map.on("load", ok); });
+    });
+
+    function marker(p) {
+      var e = document.createElement("button");
+      e.type = "button";
+      e.className = "lx-pin" + (p.fictional ? " lx-pin-invented" : "") + (p.major ? " lx-pin-major" : "");
+      e.innerHTML = '<i></i><span>' + esc(p.name) + "</span>";
+      e.setAttribute("aria-label", p.name + (p.fictional ? " (invented by Austen)" : ""));
+      e.addEventListener("click", function (ev) { ev.stopPropagation(); showPlace(p); });
+      return new ml.Marker({ element: e, anchor: "left", offset: [-7, 0] }).setLngLat([p.lon, p.lat]);
+    }
+    function showPlace(p) {
+      if (popup) popup.remove();
+      var tag = p.fictional ? '<span class="lx-tag">Invented by Austen · placed roughly</span>' :
+        p.approx ? '<span class="lx-tag">Position uncertain</span>' : '<span class="lx-tag">' + esc(p.region) + "</span>";
+      var link = p.first ? '<a href="ch-' + p.first.slice(1, 4) + ".html#" + esc(p.first) + '">Read where it comes in ›</a>' : "";
+      popup = new ml.Popup({ closeButton: true, maxWidth: "260px", offset: 12, className: "lx-map-pop" })
+        .setLngLat([p.lon, p.lat])
+        .setHTML("<strong>" + esc(p.name) + "</strong>" + tag + "<p>" + esc(p.about) + "</p>" + link +
+          (d.ai ? '<small class="lx-ai">AI-written</small>' : ""))
+        .addTo(map);
+    }
+    function lineOf(ids, byId) {
+      return { type: "Feature", properties: {}, geometry: { type: "LineString",
+        coordinates: ids.map(function (id) { return [byId[id].lon, byId[id].lat]; }) } };
+    }
+    /* Move to paragraph `at`. pageIds: place ids named on the page, to frame with the scene. */
+    function update(at, pageIds, animate) {
+      return ready.then(function () {
+        if (!map || destroyed) return;
+        var s = state(d, at), key = (at || "*") + "|" + (pageIds || []).join(",");
+        Object.keys(s.byId).forEach(function (id) {
+          var show = !!s.known[id];
+          if (show && !markers[id]) markers[id] = marker(s.byId[id]);
+          if (markers[id]) {
+            if (show) markers[id].addTo(map); else markers[id].remove();
+            var el = markers[id].getElement();
+            el.classList.toggle("lx-pin-now", id === s.scene);
+            el.classList.toggle("lx-pin-page", (pageIds || []).indexOf(id) >= 0 && id !== s.scene);
+          }
+        });
+        map.getSource("journey").setData({ type: "FeatureCollection", features: s.journey.length > 1 ? [lineOf(s.journey, s.byId)] : [] });
+        map.getSource("routes").setData({ type: "FeatureCollection", features: s.routes.map(function (r) { return lineOf(r.route, s.byId); }) });
+        if (key === last) return;
+        last = key;
+        var focus = [s.scene].concat(pageIds || []).filter(function (id, i, a) { return id && s.byId[id] && a.indexOf(id) === i; });
+        if (opts.overview || (opts.all && !at)) focus = Object.keys(s.known);
+        var pad = opts.compact ? 36 : 60;
+        if (focus.length > 1) {
+          var b = new ml.LngLatBounds();
+          focus.forEach(function (id) { b.extend([s.byId[id].lon, s.byId[id].lat]); });
+          map.fitBounds(b, { padding: { top: pad, bottom: pad, left: pad, right: pad + 70 }, maxZoom: 10, duration: animate === false ? 0 : 1800 });
+        } else if (focus.length) {
+          var p = s.byId[focus[0]], z = opts.overview ? 6.5 : p.region === "London" ? 11 : 9;
+          if (animate === false) map.jumpTo({ center: [p.lon, p.lat], zoom: z });
+          else map.flyTo({ center: [p.lon, p.lat], zoom: z, speed: 0.9, curve: 1.5 });
+        }
+      });
+    }
+    function resize() { if (map) map.resize(); }
+    function destroy() { destroyed = true; if (map) map.remove(); map = null; }
+    function sceneAt(at) { var s = state(d, at); return s.byId[s.scene]; }
+    function fly(id) {
+      return ready.then(function () {
+        var p = map && d.places.filter(function (x) { return x.id === id; })[0];
+        if (!p) return;
+        map.flyTo({ center: [p.lon, p.lat], zoom: 10, speed: 1.2 });
+        if (markers[id]) showPlace(p);
+      });
+    }
+    return { update: update, resize: resize, destroy: destroy, sceneAt: sceneAt, fly: fly, ready: ready };
+  }
+
+  window.LiberMap = { create: create, state: state };
+})();
