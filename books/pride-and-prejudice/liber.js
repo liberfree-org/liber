@@ -190,7 +190,7 @@
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
 
   /* ---------- layers ---------- */
-  var imgStyle = load("liber:imgstyle", "thumb");   /* "thumb" = picture in the text, "icon" = small mark that opens a mini window */
+  var imgStyle = load("liber:imgstyle", "bar");   /* "bar" (default) = top-bar button lit when the page has pictures; "thumb" = picture in the text; "icon" = small mark in the text */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
   var LAYERS = {
     plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate, .lx-pic").forEach(function (f) { f.remove(); });
