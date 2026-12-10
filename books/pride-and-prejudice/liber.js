@@ -17,12 +17,35 @@
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var file = location.pathname.split("/").pop() || "index.html";
+  /* Short links: book/#c034-p0004 opens chapter 34 at that paragraph. */
+  var short = /^#c(\d{3})-[a-z]/.exec(location.hash);
+  if (file === "index.html" && short) {
+    try { sessionStorage.setItem("liber:arrived", "1"); } catch (e) {}
+    location.replace("ch-" + short[1] + ".html" + location.search + location.hash);
+    return;
+  }
+  /* In a hosted preview frame, remember the outer page's address so shared links point there. */
+  var inFrame = window.top !== window;
+  if (inFrame && /^https:\/\/claude\.ai\//.test(document.referrer)) { try { sessionStorage.setItem("liber:top", document.referrer.split("#")[0]); } catch (e) {} }
   var chMatch = /^ch-(\d+)\.html$/.exec(file);
   var chapterNo = chMatch ? parseInt(chMatch[1], 10) : 0;
   var isChapter = chapterNo > 0;
   var params = new URLSearchParams(location.search);
-  var sharedQuote = params.get("q");
-  var arrivedShared = params.has("s") || !!sharedQuote;
+  /* A shared link is just chapter.html#paragraph-id, so it works in any browser, even
+     without this script. A quote adds a text fragment (#id:~:text=...), which browsers
+     highlight natively; the old ?q= form still works. */
+  function readQuote() {
+    if (params.get("q")) return params.get("q");
+    try {
+      var nav = performance.getEntriesByType("navigation")[0], u = (nav && nav.name) || location.href;
+      var m = /:~:text=([^&]+)/.exec(u);
+      return m ? decodeURIComponent(m[1]).replace(/^[^,]*-,|,-.*$/g, "") : null;
+    } catch (e) { return null; }
+  }
+  var sharedQuote = readQuote();
+  var cameFromOutside = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+  try { if (sessionStorage.getItem("liber:arrived")) { cameFromOutside = true; sessionStorage.removeItem("liber:arrived"); } } catch (e) {}
+  var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-p\d+/.test(location.hash) && cameFromOutside);
 
   /* ---------- text size ---------- */
   var SIZES = [0.85, 0.93, 1, 1.1, 1.22, 1.36];
@@ -302,7 +325,11 @@
   var author = "Jane Austen";
   function chapterLabel() { return isChapter ? "Chapter " + chapterNo : ""; }
   function shareUrl(id, quote) {
-    var u = location.origin + location.pathname + "?" + (quote ? "q=" + encodeURIComponent(quote) : "s=1") + "#" + id;
+    var top = null;
+    try { top = inFrame && sessionStorage.getItem("liber:top"); } catch (e) {}
+    if (top) return top + "#" + id;   /* preview: the host passes only #name to the book */
+    var u = location.origin + location.pathname + "#" + id;
+    if (quote) u += ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D");
     return u;
   }
   function trimQuote(text) {
@@ -322,8 +349,9 @@
         esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>Paragraph " + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
-        '<div class="lx-actions"><button data-act="link" class="lx-primary">Share link</button>' +
-        '<button data-act="image">Share picture</button><button data-act="copy">Copy link</button></div>' +
+        '<div class="lx-actions"><button data-act="link" class="lx-primary">Share</button>' +
+        (quote ? '<button data-act="image">Share as picture</button>' : "") + '<button data-act="copy">Copy link</button></div>' +
+        (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
@@ -331,16 +359,18 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       s.querySelector('[data-act="link"]').addEventListener("click", function () {
         var text = "“" + shown + "” — " + author + ", " + bookTitle;
-        if (navigator.share) navigator.share({ title: bookTitle, text: text, url: url }).catch(function () {});
+        if (navigator.share && !inFrame) navigator.share({ title: bookTitle, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copy(url, s);   /* blocked (e.g. in a preview frame): copy instead */
+        });
         else copy(url, s);
       });
-      s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
+      if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     render();
   }
   function copy(text, s) {
-    var done = function () { toast("Link copied"); };
+    var done = function () { toast("Link copied. Paste it anywhere."); };
     var fallback = function () { var i = s.querySelector(".lx-url"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();
@@ -379,7 +409,7 @@
     c.toBlob(function (blob) {
       var f = new File([blob], "liber-quote.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], text: url }).catch(function () {});
+        navigator.share({ files: [f], text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
       } else {
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
