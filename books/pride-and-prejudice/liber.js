@@ -826,8 +826,8 @@
     mediaBtn.disabled = true; mediaBtn.setAttribute("aria-label", "No pictures on this page");
     nav.appendChild(mediaBtn);
     nav.appendChild(btn("Aa", "Text size and layers", settingsPanel, "lx-aa"));
-    nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span>',
-      "Share this page", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
+    nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      "Share", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
     nav.appendChild(btn("›", "Next page", function () { go(1); }, "lx-turn"));
     void prevA; void nextA;
   }
