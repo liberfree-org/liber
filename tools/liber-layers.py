@@ -14,6 +14,9 @@ Sources (all optional):
   plates.json    illustrations: [chapter, phrase, image file, slug, caption]
   people.json    who's who, families and marriages (also builds people.html)
   timeline.json  events:        [when, chapter, phrase or null, text]  (builds timeline.html)
+  places.json    story map:     places, plus scenes [chapter, phrase or null, place],
+                 routes [chapter, phrase, [places], label] and mentions
+                 [chapter, phrase, place]  (builds places.html)
 
 Images are resized with Pillow (pip install pillow): a thumbnail and a
 full-size copy go to <book>/images/plates/.
@@ -212,12 +215,121 @@ def build_timeline(book, src, book_title):
             '<ol class="timeline">\n' + "\n".join(rows) + "\n</ol>\n"
             f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "timeline.html").write_text(
-        page(f"Timeline · {book_title}", extra_nav("Timeline", ("people.html", "Characters"), ("index.html", "Contents")), body),
+        page(f"Timeline · {book_title}", extra_nav("Timeline", ("people.html", "Characters"), NEXT_AFTER_TIMELINE[0]), body),
         encoding="utf-8")
     data = header(src, "timeline")
     data["items"] = items
     write_json(book / "layers" / "timeline.json", data)
     return len(items)
+
+
+NEXT_AFTER_TIMELINE = [("index.html", "Contents")]
+
+PLACE_GROUPS = [
+    ("Hertfordshire", "Home: Longbourn and its neighbours", ("Hertfordshire",)),
+    ("London", "London", ("London",)),
+    ("Kent", "Kent: Hunsford and Rosings", ("Kent",)),
+    ("Derbyshire", "Derbyshire and the road north", ("Oxfordshire", "Warwickshire", "Derbyshire")),
+    ("Elsewhere", "Elsewhere", None),
+]
+
+
+def build_places(book, src, chapters, book_title):
+    """Story map: scene changes, routes and mentions keyed to paragraph IDs.
+
+    Positions are plain latitude/longitude written by the editor. They are not taken
+    from OpenStreetMap, so this layer is not ODbL; the map tiles drawn under it are."""
+    places = src["places"]
+    by_id = {p["id"]: p for p in places}
+    items = []
+
+    def add(kind, ch, phrase, **extra):
+        at = find(book, ch, phrase, single_node=False)
+        at = at if isinstance(at, str) else at[0]
+        items.append(dict({"at": at, "kind": kind}, **extra))
+
+    for ch, phrase, place in src.get("scenes", []):
+        assert place in by_id, place
+        add("scene", ch, phrase, place=place)
+    for ch, phrase, route, label in src.get("routes", []):
+        for r in route:
+            assert r in by_id, r
+        add("route", ch, phrase, route=route, label=label)
+    for ch, phrase, place in src.get("mentions", []):
+        assert place in by_id, place
+        add("mention", ch, phrase, place=place)
+    order = {"scene": 0, "route": 1, "mention": 2}
+    items = [x for _, x in sorted(enumerate(items), key=lambda t: (t[1]["at"], order[t[1]["kind"]], t[0]))]
+
+    # Where each place is named, for the gazetteer.
+    for p in places:
+        p["_re"] = name_regex(p.get("names", [p["name"]]))
+    named = {p["id"]: [] for p in places}
+    for n in range(1, chapters + 1):
+        if n not in CACHE:
+            CACHE[n] = load_chapter(book, n)
+        for pid, plain, _ in CACHE[n]:
+            for p in places:
+                if p["_re"].search(plain) and (not named[p["id"]] or named[p["id"]][-1][0] != n):
+                    named[p["id"]].append((n, pid))
+    first_item = {}
+    for it in items:
+        for pl in ([it["place"]] if "place" in it else it["route"]):
+            first_item.setdefault(pl, it["at"])
+    out_places = []
+    for p in places:
+        q = {k: v for k, v in p.items() if not k.startswith("_") and k != "names"}
+        q["named"] = [pid for _, pid in named[p["id"]]]
+        first = min([x for x in (first_item.get(p["id"]), q["named"][0] if q["named"] else None) if x], default=None)
+        if first:
+            q["first"] = first
+        out_places.append(q)
+
+    data = header(src, "places")
+    data["start"] = src.get("start")
+    if src.get("basemap"):
+        data["basemap"] = src["basemap"]
+    data["places"] = out_places
+    data["items"] = items
+    write_json(book / "layers" / "places.json", data)
+
+    # places.html: the gazetteer. Works with no script; liber.js adds the map on top.
+    def ch_of(pid):
+        return int(pid[1:4])
+    rows = {g[0]: [] for g in PLACE_GROUPS}
+    for p in out_places:
+        group = next((g[0] for g in PLACE_GROUPS if g[2] and p["region"] in g[2]), "Elsewhere")
+        rows[group].append(p)
+    out = ['<h1 class="extra-title">Places</h1>',
+           f'<p class="lede">Where <cite>{html.escape(book_title)}</cite> happens. '
+           'Tap a place to read where it first comes into the story. '
+           'Places you have not reached yet stay hidden.</p>',
+           '<div class="lx-map-slot" id="story-map" aria-label="Map of the story"></div>']
+    for key, title, _ in PLACE_GROUPS:
+        if not rows[key]:
+            continue
+        out.append(f'<section class="places" id="pl-{key.lower()}"><h2>{html.escape(title)}</h2><ul class="gazetteer">')
+        for p in sorted(rows[key], key=lambda p: p.get("first", "z")):
+            tag = (' <span class="tag">invented by Austen, placed roughly</span>' if p.get("fictional") else
+                   ' <span class="tag">position uncertain</span>' if p.get("approx") else "")
+            first = p.get("first")
+            name = (f'<a href="ch-{ch_of(first):03d}.html#{first}">{html.escape(p["name"])}</a>' if first
+                    else html.escape(p["name"]))
+            chs = sorted({ch_of(x) for x in p["named"]})
+            where = (f'<span class="named">Named in chapter{"s" if len(chs) > 1 else ""} ' +
+                     ", ".join(f'<a href="ch-{c:03d}.html">{c}</a>' for c in chs) + "</span>") if chs else ""
+            dch = f' data-ch="{ch_of(first)}"' if first else ""
+            out.append(f'<li id="place-{p["id"]}" data-place="{p["id"]}"{dch}><strong>{name}</strong>{tag}'
+                       f'<small>{html.escape(p["about"])}</small>{where}</li>')
+        out.append("</ul></section>")
+    out.append(f'<p class="credit">{html.escape(src["by"])} '
+               'Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), '
+               'tiles by <a href="https://protomaps.com">Protomaps</a>; coastline from '
+               '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).</p>')
+    (book / "places.html").write_text(
+        page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), ("index.html", "Contents")),
+             "\n".join(out)), encoding="utf-8")
+    return len(out_places), len(items)
 
 
 def main(book, src_dir):
@@ -236,8 +348,12 @@ def main(book, src_dir):
         print("plates:", build_plates(book, s, src_dir))
     if (s := src("people.json")):
         print("people:", build_people(book, s, chapters, title))
+    if (src_dir / "places.json").exists():
+        NEXT_AFTER_TIMELINE[0] = ("places.html", "Places")
     if (s := src("timeline.json")):
         print("timeline events:", build_timeline(book, s, title))
+    if (s := src("places.json")):
+        print("places, map items:", build_places(book, s, chapters, title))
 
 
 if __name__ == "__main__":

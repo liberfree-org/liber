@@ -197,7 +197,7 @@ html:not(.paged) .page-count { display: none; }
 .lx-bar .lx-contents { margin-right: auto; padding: 0.55rem 0.4rem; }
 .lx-bar .lx-where { color: var(--muted); font-size: 0.85rem; margin-right: auto; }
 .lx-bar .lx-aa { font-family: Georgia, serif; font-size: 1.05rem; }
-@media (max-width: 26rem) { .lx-share-btn span, .lx-where { display: none; } }
+@media (max-width: 26rem) { .lx-share-btn span, .lx-bar .lx-contents { display: none; } .lx-bar .lx-where { margin-right: auto; } }
 
 /* Layers in the text */
 .lx-note {
@@ -350,3 +350,71 @@ mark.lx-shared { color: inherit; }
 .lx-media-win img { display: block; max-width: 100%; max-height: 36vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
 .lx-media-win figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
 .lx-media-win .lx-kicker { margin-top: 0.1rem; }
+
+/* ---------- M6: the story map (map/liber-map.js) ---------- */
+.lx-map { position: relative; background: #bfd3d6; border-radius: 0.6rem; overflow: hidden; font-family: var(--sans); }
+.lx-map-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #6b6257; font-size: 0.85rem; padding: 1rem; text-align: center; }
+.lx-mini-map { height: min(240px, 34vh); margin: 0.3rem 0 0.4rem; border: 1px solid var(--rule); }
+.lx-map-now { font-size: 0.88rem; margin: 0.2rem 0.1rem 0.5rem; color: var(--ink); }
+.lx-map-now small { color: var(--muted); }
+.lx-map-acts { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+.lx-map-acts button { font: 0.88rem var(--sans); padding: 0.45rem 0.9rem; border-radius: 2rem; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); cursor: pointer; }
+.lx-map-acts a { font-size: 0.88rem; color: var(--accent); }
+/* Pins: a dot and a name. Invented places get a hollow dot. */
+.lx-pin { display: flex; align-items: center; gap: 0.3rem; background: none; border: 0; padding: 0; cursor: pointer; font: 600 0.72rem/1 var(--sans); color: #3b2f26; }
+.lx-pin i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #7a2e2a; border: 2px solid #fbf8f2; box-shadow: 0 0 0 1px #7a2e2a; flex: none; }
+.lx-pin-invented i { background: #fbf8f2; border-color: #7a2e2a; box-shadow: none; }
+.lx-pin span { background: rgba(251, 248, 242, 0.85); padding: 0.12rem 0.3rem; border-radius: 0.25rem; white-space: nowrap; opacity: 0.85; }
+.lx-pin-page span { background: #fff3d6; opacity: 1; }
+.lx-pin-page i { background: #d9822b; box-shadow: 0 0 0 1px #d9822b; }
+.lx-pin-now { z-index: 2; font-size: 0.85rem; }
+.lx-pin-now span { background: #7a2e2a; color: #fbf8f2; opacity: 1; }
+.lx-pin-now i { width: 0.95rem; height: 0.95rem; animation: lx-pulse 2s ease-out infinite; }
+@keyframes lx-pulse { 0% { box-shadow: 0 0 0 0 rgba(122,46,42,0.6); } 100% { box-shadow: 0 0 0 14px rgba(122,46,42,0); } }
+@media (prefers-reduced-motion: reduce) { .lx-pin-now i { animation: none; } }
+.lx-map-pop .maplibregl-popup-content { font: 0.85rem/1.4 var(--sans); color: #1f1b16; background: #fffdf8; border-radius: 0.6rem; padding: 0.7rem 1.6rem 0.6rem 0.8rem; }
+.lx-map-pop strong { display: block; font-size: 0.95rem; }
+.lx-map-pop .lx-tag { display: block; color: #6b6257; font-size: 0.75rem; margin-top: 0.1rem; }
+.lx-map-pop p { margin: 0.4rem 0; }
+.lx-map-pop a { color: #7a2e2a; }
+.lx-map-pop small { display: block; margin-top: 0.35rem; }
+.lx-map .maplibregl-ctrl-attrib { font-size: 0.65rem; }
+/* Docked map that follows the story. Phones: under the page. Wide screens: beside it. */
+.lx-dock { flex: none; position: relative; height: 34vh; height: 34dvh; border-top: 1px solid var(--rule); background: var(--paper); display: flex; flex-direction: column; }
+.lx-dock-map { flex: 1; border-radius: 0; min-height: 0; }
+.lx-dock-bar { flex: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.3rem 0.75rem; font: 0.82rem var(--sans); color: var(--muted); }
+.lx-dock-now { margin-right: auto; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-dock-bar a { color: var(--accent); }
+.lx-dock-close { background: none; border: 0; font-size: 1.3rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0.1rem 0.3rem; }
+@media (min-width: 900px) {
+  .lx-following main { margin-right: min(42vw, 560px); width: auto; }
+  .lx-dock { position: fixed; right: 0; bottom: 0; top: var(--dock-top, 3rem); width: min(42vw, 560px); height: auto; border-top: 0; border-left: 1px solid var(--rule); z-index: 5; }
+  .lx-following .page-count { margin-right: min(42vw, 560px); }
+}
+.lx-toggle.lx-sub { margin-left: 1.6rem; }
+/* Places page */
+.lx-map-slot { display: none; }
+.paged .lx-map-slot { display: block; height: min(55vh, 460px); margin: 0 0 1.25rem; break-inside: avoid; border: 1px solid var(--rule); }
+.places { margin: 0 0 1.25rem; }
+.places h2 { font-weight: normal; font-size: 1.15rem; margin: 0 0 0.3rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.2rem; break-after: avoid; }
+.gazetteer { list-style: none; margin: 0; padding: 0; font-size: 0.92em; }
+.gazetteer li { break-inside: avoid; margin: 0 0 0.55rem; cursor: pointer; }
+.gazetteer li > strong a { text-decoration: none; }
+.gazetteer .tag { font: 0.72rem var(--sans); color: var(--accent); margin-left: 0.35rem; }
+.gazetteer small { display: block; color: var(--muted); font-size: 0.85em; line-height: 1.35; }
+.gazetteer .named { display: block; font: 0.75rem var(--sans); color: var(--muted); }
+.gazetteer .named a { color: var(--muted); }
+.lx-z-low .lx-pin:not(.lx-pin-now):not(.lx-pin-page):not(.lx-pin-major) span { display: none; }
+
+/* Chapter picker (tap "Ch. n" in the toolbar) */
+.lx-bar .lx-where { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--ink); font: 0.9rem var(--sans); padding: 0.45rem 0.5rem; }
+.lx-chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: 0.35rem; margin: 0.3rem 0 0.7rem; }
+.lx-ch { display: flex; align-items: center; justify-content: center; height: 2.4rem; border: 1px solid var(--rule); border-radius: 0.5rem;
+  text-decoration: none; color: var(--ink); font: 0.9rem var(--sans); }
+.lx-ch-read { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.lx-ch-now { background: var(--accent); color: var(--paper); border-color: var(--accent); font-weight: 600; }
+.lx-part { font: 600 0.78rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0; }
+.lx-chapters { max-height: 85vh; overflow: auto; }
+.lx-chapters .lx-extras a { white-space: nowrap; hyphens: none; }
+.lx-ch-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lx-ch-head:hover .label, .lx-ch-head:focus-visible .label { color: var(--accent); }
