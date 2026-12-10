@@ -1,0 +1,38 @@
+# Contributing to Liber
+
+Welcome. Liber is meant to belong to many people, and contributions are welcome from day one: readers, writers, designers, developers, librarians and teachers.
+
+## Ways to help
+
+- **Try things and tell us.** Open an issue with an idea, a question or something that broke.
+- **Shape the spec.** Comment on spec issues and pull requests. Plain-language feedback counts.
+- **Build the reader.** Pick an issue labelled `good first issue` or `help wanted`.
+- **Free a book.** Help convert, proof and annotate public-domain books.
+- **Spread the word.** Point people to [liberfree.org](https://liberfree.org).
+
+## How to contribute
+
+1. Open an issue first for anything larger than a small fix, so we can agree on the approach.
+2. Fork the repo, make your change on a branch, and open a pull request.
+3. Keep pull requests small and focused. Explain what changed and why.
+
+## Licences of your contribution
+
+By contributing, you agree that:
+
+- code and tools you contribute are licensed under the [MIT License](LICENSE), and
+- writing, spec text and other content you contribute are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0).
+
+## Copyright rules for book material
+
+We only use material we are free to use:
+
+- **Yes:** Project Gutenberg texts, illustrations published before 1929, LibriVox recordings, OpenStreetMap data, and your own original writing. From Standard Ebooks, text and metadata only.
+- **No:** notes or introductions from modern editions, film or TV adaptations and stills, illustrations from 1929 or later, and fonts without an open licence.
+- **Not sure?** Ask in an issue before adding it.
+
+AI-generated content is welcome in layers, but it must be labelled as AI-generated.
+
+## Be kind
+
+Be respectful and constructive. Assume good intent, welcome newcomers, and keep criticism about the work, not the person.
