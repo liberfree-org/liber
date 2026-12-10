@@ -107,8 +107,52 @@
       var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
       map.on("zoom", zoomClass); zoomClass();
       if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
-      return new Promise(function (ok) { map.on("load", ok); });
+      if (d.period) map.addControl(periodControl(d.period), "top-left");
+      return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); });
     });
+
+    /* "Today | 1796": lay a period map over the modern one. The image loads only when asked for. */
+    var PKEY = "liber:map-period", pbtns = null;
+    function periodOn() { try { return localStorage.getItem(PKEY) === "1"; } catch (e) { return false; } }
+    function setPeriod(on) {
+      var p = d.period;
+      if (!map || !p) return;
+      /* Three sizes, each drawn only at the zooms it suits: WebGL has no mipmaps for one big image, and it would shimmer. */
+      var levels = [["s", 0, 6.4], ["m", 6.4, 7.6], ["", 7.6, 24]];
+      if (on && !map.getSource("period")) {
+        var b = p.bounds, coords = [[b[0], b[3]], [b[2], b[3]], [b[2], b[1]], [b[0], b[1]]];
+        levels.forEach(function (l, i) {
+          var id = "period" + l[0], url = new URL(p.image.replace(/\.webp$/, l[0] ? "-" + l[0] + ".webp" : ".webp"), location.href).href;
+          map.addSource(id, { type: "image", url: url, coordinates: coords });
+          map.addLayer({ id: id, type: "raster", source: id, minzoom: l[1], maxzoom: l[2],
+            paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 450 }, "raster-fade-duration": 0 } }, "routes");
+        });
+      }
+      levels.forEach(function (l) { var id = "period" + l[0]; if (map.getLayer(id)) map.setPaintProperty(id, "raster-opacity", on ? 1 : 0); });
+      /* The 1796 sheet holds no more detail past this zoom; closer in it is only blur. */
+      map.setMaxZoom(on ? 10 : 15);
+      box.classList.toggle("lx-period", !!on);
+      if (pbtns) { pbtns[0].setAttribute("aria-pressed", String(!on)); pbtns[1].setAttribute("aria-pressed", String(!!on)); }
+      var credit = box.querySelector(".lx-period-credit");
+      if (on && !credit) {
+        credit = document.createElement("a"); credit.className = "lx-period-credit";
+        credit.href = p.source; credit.target = "_blank"; credit.rel = "noopener"; credit.title = p.credit;
+        credit.textContent = "Map: John Cary, 1796";
+        box.appendChild(credit);
+      } else if (!on && credit) credit.remove();
+    }
+    function periodControl(p) {
+      return { onAdd: function () {
+        var c = document.createElement("div");
+        c.className = "maplibregl-ctrl lx-period-ctrl"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Map style");
+        c.innerHTML = '<button type="button" aria-pressed="true">Today</button><button type="button" aria-pressed="false" title="' +
+          esc(p.title) + '">' + esc(p.label) + "</button>";
+        pbtns = c.querySelectorAll("button");
+        pbtns[0].addEventListener("click", function (e) { e.stopPropagation(); try { localStorage.setItem(PKEY, "0"); } catch (x) {} setPeriod(false); });
+        pbtns[1].addEventListener("click", function (e) { e.stopPropagation(); try { localStorage.setItem(PKEY, "1"); } catch (x) {} setPeriod(true); });
+        return c;
+      }, onRemove: function () {} };
+    }
 
     function marker(p) {
       var e = document.createElement("button");
