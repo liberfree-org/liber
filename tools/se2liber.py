@@ -126,15 +126,9 @@ def nav(prev_file, next_file, where):
             f'{prev_link}<a href="index.html">Contents</a>{next_link}</nav>')
 
 
-def minutes(words, wpm=238):
-    return max(1, round(words / wpm))
-
-
 def index_page(cfg, chapters):
     """Cover + working table of contents + about this edition."""
     authors = ", ".join(a["name"] for a in cfg["authors"])
-    total = sum(c["words"] for c in chapters)
-    hours = total / 238 / 60
     parts = cfg.get("_parts") or [{"title": None, "from": 1, "to": len(chapters)}]
     toc = []
     for part in parts:
@@ -142,8 +136,7 @@ def index_page(cfg, chapters):
         for n in range(part["from"], part["to"] + 1):
             c = chapters[n - 1]
             items.append(
-                f'      <li><a href="{c["file"]}"><span class="toc-title">{c["title"]}</span>'
-                f'<span class="toc-time">{minutes(c["words"])} min</span></a></li>')
+                f'      <li><a href="{c["file"]}"><span class="toc-title">{c["title"]}</span></a></li>')
         heading = f'    <h3>{escape(part["title"])}</h3>\n' if part["title"] else ""
         toc.append(f'  <section class="part">\n{heading}    <ol start="{part["from"]}">\n'
                    + "\n".join(items) + "\n    </ol>\n  </section>")
