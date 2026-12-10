@@ -150,6 +150,9 @@ def index_page(cfg, chapters):
     cover = (f'  <img class="cover" src="{cfg["cover"]}" alt="{escape(cfg["title"])}, '
              f'by {escape(authors)}">\n' if cfg.get("cover") else "")
     about = "\n".join(f"    <p>{p}</p>" for p in cfg.get("_about", []))
+    extras = ("  <p class=\"extras-links\">" + "".join(
+        f'<a href="{x["file"]}">{escape(x["title"])}</a>' for x in cfg["extras"]) + "</p>\n"
+              if cfg.get("extras") else "")
     body = (
         '<main class="title-page">\n<div class="flow">\n'
         '<header class="book-head">\n'
@@ -159,6 +162,7 @@ def index_page(cfg, chapters):
         f'  <p class="book-meta">First published {cfg.get("published", "")} · '
         f'{len(chapters)} chapters · about {hours:.0f} hours</p>\n'
         f'  <p><a class="start" href="{chapters[0]["file"]}">Start reading</a></p>\n'
+        f"{extras}"
         "</header>\n"
         '<nav class="toc" aria-label="Contents">\n  <h2>Contents</h2>\n'
         + "\n".join(toc) + "\n</nav>\n"
