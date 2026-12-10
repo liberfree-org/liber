@@ -474,3 +474,35 @@ mark.lx-shared { color: inherit; }
 .lx-fb button { align-self: flex-start; font: 600 0.95rem var(--sans); padding: 0.5rem 1.4rem; border-radius: 999px; border: 0; background: var(--accent, #7a2e2a); color: #fff; cursor: pointer; }
 .lx-fb button:disabled { opacity: 0.6; }
 .lx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- Read to me (M7) ---------- */
+.lx-bar .lx-listen.lx-lit { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.lx-reading {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  box-shadow: -0.5rem 0 0 color-mix(in srgb, var(--accent) 9%, transparent), 0.5rem 0 0 color-mix(in srgb, var(--accent) 9%, transparent);
+  border-radius: 3px; transition: background 0.4s ease;
+}
+.lx-listening .page-count { display: none; }
+.lx-player {
+  flex: none; display: flex; align-items: center; gap: 0.15rem;
+  max-width: 40rem; width: 100%; margin: 0 auto;
+  padding: 0.3rem 0.5rem max(0.45rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule); font: 0.85rem var(--sans); color: var(--muted);
+}
+.lx-player button {
+  font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer;
+  padding: 0.45rem 0.5rem; border-radius: 0.5rem; display: inline-flex; align-items: center; justify-content: center;
+}
+.lx-player button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.lx-player .lx-pp { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accent); color: var(--paper); }
+.lx-player .lx-pp:hover { background: var(--accent); opacity: 0.9; }
+.lx-player .lx-rate { min-width: 3rem; font-variant-numeric: tabular-nums; }
+.lx-player .lx-credit { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; padding: 0 0.25rem; }
+.lx-player .lx-credit a { color: var(--muted); }
+.lx-player .lx-pclose { font-size: 1.3rem; line-height: 1; color: var(--muted); }
+.lx-voice label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; cursor: pointer; }
+.lx-voice input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); margin-top: 0.15rem; flex: none; }
+.lx-voice span { display: flex; flex-direction: column; }
+.lx-voice small { color: var(--muted); }
+@media (max-width: 380px) { .lx-player .lx-credit { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lx-reading { transition: none; } }
