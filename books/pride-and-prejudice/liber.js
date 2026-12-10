@@ -303,7 +303,7 @@
     span.classList.add("lx-active");
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
-      '<p><a href="people.html#' + esc(person.id) + '">Family tree ›</a></p>', "lx-pop");
+      '<p><a href="people.html#' + esc(person.id) + '">All characters ›</a></p>', "lx-pop");
   }
   /* "Media on this page": one toolbar button that lights up when the page has pictures
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
@@ -570,7 +570,7 @@
     void prevA; void nextA;
   }
 
-  /* ---------- title page, family tree, timeline ---------- */
+  /* ---------- title page, characters, timeline ---------- */
   function titlePage() {
     var start = document.querySelector(".book-head .start");
     var place = load(bookKey + "place", null);
