@@ -355,3 +355,16 @@ mark.lx-shared { color: inherit; }
   border: 1px solid var(--rule); border-radius: 2rem; padding: 0.3rem 0.8rem;
 }
 .lx-seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+/* Top-bar media button: lit when this page has pictures */
+.lx-bar .lx-media { color: var(--rule); position: relative; }
+.lx-bar .lx-media.lx-lit { color: var(--accent); }
+.lx-bar .lx-media.lx-lit::after {
+  content: ""; position: absolute; top: 0.4rem; right: 0.35rem; width: 0.45rem; height: 0.45rem;
+  border-radius: 50%; background: #d9822b; box-shadow: 0 0 0 2px var(--paper);
+}
+.lx-bar .lx-media:disabled { cursor: default; background: none; }
+.lx-media-win { text-align: left; max-height: 75vh; overflow: auto; }
+.lx-media-win figure { margin: 0.4rem 0 0.8rem; text-align: center; }
+.lx-media-win img { display: block; max-width: 100%; max-height: 36vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
+.lx-media-win figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+.lx-media-win .lx-kicker { margin-top: 0.1rem; }

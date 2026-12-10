@@ -81,6 +81,7 @@
     section.style.transform = "translateX(" + (-page * width) + "px)";
     counter.textContent = (page + 1) + " / " + pages;
     remember();
+    updateMedia();
   }
   function pageOf(el) {
     var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
@@ -192,7 +193,8 @@
   var imgStyle = load("liber:imgstyle", "thumb");   /* "thumb" = picture in the text, "icon" = small mark that opens a mini window */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
   var LAYERS = {
-    plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate, .lx-pic").forEach(function (f) { f.remove(); }); } },
+    plates: { apply: applyPlates, remove: function () { section.querySelectorAll(".lx-plate, .lx-pic").forEach(function (f) { f.remove(); });
+      pageMedia = pageMedia.filter(function (m) { return m.kind !== "plate"; }); updateMedia(); } },
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } }
   };
@@ -201,6 +203,7 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
+      if (imgStyle === "bar") { pageMedia.push({ kind: "plate", i: i, p: p }); return; }
       if (imgStyle === "icon") {
         var b = el("button", "lx-pic",
           '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
@@ -317,6 +320,46 @@
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
       '<p><a href="people.html#' + esc(person.id) + '">Family tree ›</a></p>', "lx-pop");
+  }
+  /* "Media on this page": one toolbar button that lights up when the page has pictures
+     (later: audio, maps). Layers register items here with the paragraph they belong to. */
+  var pageMedia = [], mediaBtn = null;
+  function onThisPage(p) {
+    var rects = p.getClientRects(), base = section.getBoundingClientRect().left;
+    if (!rects.length) return false;
+    var first = Math.round((rects[0].left - base) / width), last = Math.round((rects[rects.length - 1].left - base) / width);
+    return page >= first && page <= last;
+  }
+  function currentMedia() { return pageMedia.filter(function (m) { return onThisPage(m.p); }); }
+  function updateMedia() {
+    if (!mediaBtn) return;
+    var n = pageMedia.length ? currentMedia().length : 0;
+    mediaBtn.classList.toggle("lx-lit", n > 0);
+    mediaBtn.disabled = n === 0;
+    mediaBtn.setAttribute("aria-label", n ? n + (n > 1 ? " pictures" : " picture") + " on this page" : "No pictures on this page");
+    mediaBtn.style.display = pageMedia.length ? "" : "none";
+  }
+  function showPageMedia() {
+    var d = layerData.plates, items = currentMedia();
+    if (!d || !items.length) return;
+    closeSheet();
+    var r = mediaBtn.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+    var box = el("div", "lx-ui lx-mini lx-media-win",
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<div class="lx-kicker">On this page</div>' +
+      items.map(function (m) {
+        var it = d.items[m.i];
+        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
+          '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
+      }).join(""));
+    box.setAttribute("role", "dialog");
+    box.style.width = w + "px";
+    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    box.style.top = (r.bottom + 8) + "px";
+    box.querySelector(".lx-close").addEventListener("click", closeSheet);
+    box.querySelectorAll("[data-plate]").forEach(function (x) { x.addEventListener("click", function () { showPlate(x); }); });
+    document.body.appendChild(box);
+    openSheet = box;
   }
   function showMini(btn) {
     var d = layerData.plates, it = d && d.items[+btn.dataset.plate];
@@ -517,7 +560,8 @@
         "</small></span></label>" +
         (l.id === "plates" ? '<div class="lx-seg" role="radiogroup" aria-label="Show pictures as"><span>Show as</span>' +
           '<button data-img="thumb" aria-pressed="' + (imgStyle === "thumb") + '">Picture</button>' +
-          '<button data-img="icon" aria-pressed="' + (imgStyle === "icon") + '">Small icon</button></div>' : "");
+          '<button data-img="icon" aria-pressed="' + (imgStyle === "icon") + '">Small icon</button>' +
+          '<button data-img="bar" aria-pressed="' + (imgStyle === "bar") + '">Top bar</button></div>' : "");
     }).join("");
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
@@ -561,6 +605,11 @@
     var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
     nav.appendChild(contents);
     nav.appendChild(el("span", "lx-where", "Ch. " + chapterNo));
+    mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+      '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+      "Pictures on this page", showPageMedia, "lx-media");
+    mediaBtn.style.display = "none";
+    nav.appendChild(mediaBtn);
     nav.appendChild(btn("Aa", "Text size and layers", settingsPanel, "lx-aa"));
     nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span>',
       "Share this page", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
