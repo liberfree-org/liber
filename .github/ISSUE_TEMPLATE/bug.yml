@@ -1,0 +1,21 @@
+name: Report a bug
+description: Something in a Liber book or the reader doesn't work or looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Filled in for you when you come from the book.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: Filled in for you when you come from the book.

@@ -764,6 +764,15 @@
         "</small></span></label>";
     }).join("");
   }
+  /* Feedback goes to GitHub issue forms, prefilled with where the reader is. */
+  function feedbackUrl(kind) {
+    var b = section ? currentBlock() : null;
+    var where = (manifest && manifest.title ? manifest.title + ": " : "") +
+      location.origin + location.pathname + (b && b.id ? "#" + b.id : "");
+    var q = "template=" + (kind === "bug" ? "bug.yml" : "idea.yml") + "&where=" + encodeURIComponent(where);
+    if (kind === "bug") q += "&device=" + encodeURIComponent(navigator.userAgent);
+    return "https://github.com/liberfree-org/liber/issues/new?" + q;
+  }
   function settingsPanel() {
     var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
@@ -777,7 +786,11 @@
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
-      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : ""), "lx-settings");
+      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
+      '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
+      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a></div>' +
+      '<p class="lx-hint">Opens GitHub (free account needed).</p>', "lx-settings");
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
