@@ -1,0 +1,47 @@
+# One-off (re-runnable): fetch the Hugh Thomson illustrations (George Allen, 1894; public domain)
+# from Project Gutenberg ebook 1342 and commit them with an index, so tools/liber-layers.py can
+# key them to paragraphs. Only the images are kept, never Gutenberg's text or licence pages.
+name: Thomson plates
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/thomson-plates.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download PG 1342 (HTML with images)
+        run: |
+          mkdir -p /tmp/pg && cd /tmp/pg
+          if curl -sfL -A "liber-plates-bot" -o pg.zip https://www.gutenberg.org/cache/epub/1342/pg1342-h.zip; then
+            unzip -q pg.zip
+          else
+            echo "zip not available; trying the images HTML"
+            curl -sfL -A "liber-plates-bot" -o pg1342-images.html https://www.gutenberg.org/cache/epub/1342/pg1342-images.html
+            mkdir -p images
+            grep -oE 'src="images/[^"]+"' pg1342-images.html | cut -d'"' -f2 | sort -u | while read f; do
+              curl -sfL -A "liber-plates-bot" -o "$f" "https://www.gutenberg.org/cache/epub/1342/$f"; sleep 0.3; done
+          fi
+          find /tmp/pg -maxdepth 3 | head -40
+      - name: Index and copy the images
+        run: |
+          HTML=$(find /tmp/pg -name '*.htm*' | head -1)
+          IMGDIR=$(dirname "$HTML")/images
+          echo "HTML=$HTML IMGDIR=$IMGDIR"
+          head -c 3000 "$HTML" | grep -iE "illustrat|thomson|allen|189" || true
+          OUT=tools/pride-and-prejudice/thomson
+          mkdir -p $OUT/raw
+          cp "$IMGDIR"/* $OUT/raw/
+          python3 tools/pg-illustrations.py "$HTML" "$IMGDIR" $OUT/index.json
+          grep -iE -m 20 "illustrat|thomson|george allen|ruskin house|1894" "$HTML" | sed 's/<[^>]*>//g' | head -20 > $OUT/provenance.txt
+          du -sh $OUT/raw; ls $OUT/raw | wc -l
+      - name: Commit
+        run: |
+          git config user.name "liber-plates-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/pride-and-prejudice/thomson
+          git commit -m "Thomson plates: raw images + index from Project Gutenberg ebook 1342 (Hugh Thomson, 1894, public domain)" || exit 0
+          git push
