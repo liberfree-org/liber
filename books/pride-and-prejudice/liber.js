@@ -714,7 +714,7 @@
   }
 
   /* ---------- toolbar and settings panel ---------- */
-  /* ---------- layer controls: the list in Aa ---------- */
+  /* ---------- layer controls: the list in Settings ---------- */
   var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
   function toggleable() {
     return manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }).map(function (l) { return l.id; }) : [];
@@ -838,7 +838,7 @@
       "Pictures on this page", showPageMedia, "lx-media");
     mediaBtn.disabled = true; mediaBtn.setAttribute("aria-label", "No pictures on this page");
     nav.appendChild(mediaBtn);
-    nav.appendChild(btn("Aa", "Text size and layers", settingsPanel, "lx-aa"));
+    nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.99 10.29 L21.49 10.57 L21.49 13.43 L18.99 13.71 L18.16 15.74 L19.73 17.70 L17.70 19.73 L15.74 18.16 L13.71 18.99 L13.43 21.49 L10.57 21.49 L10.29 18.99 L8.26 18.16 L6.30 19.73 L4.27 17.70 L5.84 15.74 L5.01 13.71 L2.51 13.43 L2.51 10.57 L5.01 10.29 L5.84 8.26 L4.27 6.30 L6.30 4.27 L8.26 5.84 L10.29 5.01 L10.57 2.51 L13.43 2.51 L13.71 5.01 L15.74 5.84 L17.70 4.27 L19.73 6.30 L18.16 8.26Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', "Settings", settingsPanel, "lx-aa"));
     nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       "Share", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
     nav.appendChild(btn("›", "Next page", function () { go(1); }, "lx-turn"));
