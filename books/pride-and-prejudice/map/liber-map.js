@@ -120,26 +120,53 @@
       /* Three sizes, each drawn only at the zooms it suits: WebGL has no mipmaps for one big image, and it would shimmer. */
       var levels = [["s", 0, 6.4], ["m", 6.4, 7.6], ["", 7.6, 24]];
       if (on && !map.getSource("period")) {
-        var b = p.bounds, coords = [[b[0], b[3]], [b[2], b[3]], [b[2], b[1]], [b[0], b[1]]];
-        levels.forEach(function (l, i) {
-          var id = "period" + l[0], url = new URL(p.image.replace(/\.webp$/, l[0] ? "-" + l[0] + ".webp" : ".webp"), location.href).href;
-          map.addSource(id, { type: "image", url: url, coordinates: coords });
-          map.addLayer({ id: id, type: "raster", source: id, minzoom: l[1], maxzoom: l[2],
-            paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 450 }, "raster-fade-duration": 0 } }, "routes");
+        levels.forEach(function (l) {
+          addSheet("period" + l[0], p.image.replace(/\.webp$/, l[0] ? "-" + l[0] + ".webp" : ".webp"), p.bounds, l[1], l[2]);
         });
+        map.on("moveend", sheetsNearby); map.on("moveend", periodCredit);
       }
-      levels.forEach(function (l) { var id = "period" + l[0]; if (map.getLayer(id)) map.setPaintProperty(id, "raster-opacity", on ? 1 : 0); });
-      /* The 1796 sheet holds no more detail past this zoom; closer in it is only blur. */
-      map.setMaxZoom(on ? 10 : 15);
+      periodVisible = !!on;
+      ids().forEach(function (id) { map.setPaintProperty(id, "raster-opacity", on ? 1 : 0); });
+      if (on) sheetsNearby();
+      /* The sheets hold no more detail past this zoom; closer in it is only blur. */
+      map.setMaxZoom(on ? 11 : 15);
       box.classList.toggle("lx-period", !!on);
       if (pbtns) { pbtns[0].setAttribute("aria-pressed", String(!on)); pbtns[1].setAttribute("aria-pressed", String(!!on)); }
+      periodCredit();
+    }
+    var periodVisible = false;
+    function ids() { return map.getStyle().layers.map(function (l) { return l.id; }).filter(function (id) { return /^period/.test(id); }); }
+    function addSheet(id, image, b, minzoom, maxzoom) {
+      map.addSource(id, { type: "image", url: new URL(image, location.href).href,
+        coordinates: [[b[0], b[3]], [b[2], b[3]], [b[2], b[1]], [b[0], b[1]]] });
+      map.addLayer({ id: id, type: "raster", source: id, minzoom: minzoom, maxzoom: maxzoom,
+        paint: { "raster-opacity": periodVisible ? 1 : 0, "raster-opacity-transition": { duration: 450 }, "raster-fade-duration": 0 } }, "routes");
+    }
+    /* County sheets: drawn over the country map when zoomed in, fetched only when one is in view. */
+    function sheetAt() {
+      var c = map.getCenter();
+      return map.getZoom() >= 8 && (d.period.sheets || []).filter(function (sh) {
+        var b = sh.bounds; return c.lng > b[0] && c.lng < b[2] && c.lat > b[1] && c.lat < b[3];
+      })[0];
+    }
+    function sheetsNearby() {
+      if (!periodVisible || map.getZoom() < 7.5) return;
+      var v = map.getBounds();
+      (d.period.sheets || []).forEach(function (sh) {
+        var b = sh.bounds, id = "period-" + sh.id;
+        if (map.getSource(id) || b[0] > v.getEast() || b[2] < v.getWest() || b[1] > v.getNorth() || b[3] < v.getSouth()) return;
+        addSheet(id, sh.image, b, 8, 24);
+      });
+    }
+    function periodCredit() {
       var credit = box.querySelector(".lx-period-credit");
-      if (on && !credit) {
+      if (!periodVisible) { if (credit) credit.remove(); return; }
+      var sh = sheetAt() || d.period;
+      if (!credit) {
         credit = document.createElement("a"); credit.className = "lx-period-credit";
-        credit.href = p.source; credit.target = "_blank"; credit.rel = "noopener"; credit.title = p.credit;
-        credit.textContent = "Map: John Cary, 1796";
-        box.appendChild(credit);
-      } else if (!on && credit) credit.remove();
+        credit.target = "_blank"; credit.rel = "noopener"; box.appendChild(credit);
+      }
+      credit.href = sh.source; credit.title = sh.credit; credit.textContent = sh.short || "Map: John Cary, 1796";
     }
     function periodControl(p) {
       return { onAdd: function () {
