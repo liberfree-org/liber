@@ -764,6 +764,46 @@
         "</small></span></label>";
     }).join("");
   }
+  /* No-GitHub feedback: a short note stored in Liber's Supabase table (insert-only, nobody can read it publicly). */
+  var NOTE_API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/feedback", NOTE_KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  function noteSheet() {
+    var s = sheet('<div class="lx-kicker">Send a note</div><form class="lx-fb">' +
+      '<div class="lx-fb-kind"><label><input type="radio" name="kind" value="bug" checked> Bug</label>' +
+      '<label><input type="radio" name="kind" value="idea"> Idea</label></div>' +
+      '<textarea name="message" rows="5" maxlength="4000" required placeholder="What happened, or what would you like?"></textarea>' +
+      '<input name="email" type="email" maxlength="254" placeholder="Email, if you want a reply (optional)">' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="lx-hp" aria-hidden="true">' +
+      '<button type="submit">Send</button>' +
+      '<p class="lx-hint">We store your note and email only to read and answer it, never share them, and delete them on request.</p>' +
+      "</form>", "lx-settings");
+    var f = s.querySelector("form");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btnS = f.querySelector("button");
+      function done(msg) { closeSheet(); toast(msg); }
+      if (f.website.value) return done("Thanks, sent.");
+      var last = +load("liber:note", 0);
+      if (Date.now() - last < 60000) return done("Please wait a minute before sending another.");
+      var b = section ? currentBlock() : null;
+      btnS.disabled = true; btnS.textContent = "Sending…";
+      fetch(NOTE_API, {
+        method: "POST",
+        headers: { apikey: NOTE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({
+          kind: f.kind.value, message: f.message.value.trim(), email: f.email.value.trim() || null,
+          page: (location.origin + location.pathname + (b && b.id ? "#" + b.id : "")).slice(0, 500),
+          device: navigator.userAgent.slice(0, 400)
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        save("liber:note", Date.now()); done("Thanks, your note is sent.");
+      }).catch(function () {
+        btnS.disabled = false; btnS.textContent = "Send";
+        toast("Couldn’t send just now. Please try again later.");
+      });
+    });
+    setTimeout(function () { f.message.focus(); }, 50);
+  }
   /* Feedback goes to GitHub issue forms, prefilled with where the reader is. */
   function feedbackUrl(kind) {
     var b = section ? currentBlock() : null;
@@ -790,7 +830,8 @@
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
       '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
       '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a></div>' +
-      '<p class="lx-hint">Opens GitHub (free account needed).</p>', "lx-settings");
+      '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
+    s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
