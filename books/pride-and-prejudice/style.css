@@ -207,12 +207,6 @@ html:not(.paged) .page-count { display: none; }
 }
 .lx-name { text-decoration: underline dotted var(--muted); text-underline-offset: 0.18em; cursor: pointer; }
 .lx-active { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-.lx-plate { margin: 1rem 0; text-align: center; break-inside: avoid; }
-.lx-plate img {
-  max-width: 100%; max-height: calc(var(--page-height, 60vh) * 0.55); height: auto;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.18); background: #fff;
-}
-.lx-plate figcaption { font: italic 0.8em/1.4 inherit; color: var(--muted); margin-top: 0.4rem; text-indent: 0; }
 .lx-shared, .lx-shared-p { background: color-mix(in srgb, #e8b84a 35%, transparent); border-radius: 2px; }
 mark.lx-shared { color: inherit; }
 
@@ -298,7 +292,7 @@ mark.lx-shared { color: inherit; }
 .extras-links { text-align: center; font-family: var(--sans); margin: 1rem 0 0; }
 .extras-links a { margin: 0 0.75rem; }
 
-/* Family tree and timeline pages */
+/* Characters (family tree) and timeline pages */
 .extra-title { font-weight: normal; font-size: 1.6rem; letter-spacing: 0.06em; text-align: center; margin: 1.5rem 0 0.5rem; }
 .lede { color: var(--muted); font-size: 0.95em; text-align: center; margin: 0 0 1rem; }
 .lx-reveal { display: block; margin: 0 auto 1rem; }
@@ -332,3 +326,27 @@ mark.lx-shared { color: inherit; }
 .flow.extra .person a, .flow.extra .timeline a { -webkit-tap-highlight-color: transparent; }
 .paged :target { background: none; }
 .paged .lx-shared-p, .paged mark.lx-shared { background: color-mix(in srgb, #e8b84a 35%, transparent); }
+
+/* Mini window for pictures (opened from the top-bar media button) */
+.lx-mini {
+  position: fixed; z-index: 25; background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 0.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  padding: 0.6rem; text-align: center; font-family: var(--sans);
+}
+.lx-mini img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
+.lx-mini-cap { font-size: 0.85rem; color: var(--muted); margin: 0.45rem 0.4rem 0.2rem; }
+.lx-mini-full { font: 0.85rem var(--sans); color: var(--accent); background: none; border: 0; padding: 0.35rem 0.5rem; cursor: pointer; }
+.lx-mini .lx-close { top: 0; right: 0; font-size: 1.3rem; background: var(--sheet); border-radius: 0 0.8rem 0 0.6rem; }
+/* Top-bar media button: lit when this page has pictures */
+.lx-bar .lx-media { color: var(--rule); position: relative; }
+.lx-bar .lx-media.lx-lit { color: var(--accent); }
+.lx-bar .lx-media.lx-lit::after {
+  content: ""; position: absolute; top: 0.4rem; right: 0.35rem; width: 0.45rem; height: 0.45rem;
+  border-radius: 50%; background: #d9822b; box-shadow: 0 0 0 2px var(--paper);
+}
+.lx-bar .lx-media:disabled { cursor: default; background: none; }
+.lx-media-win { text-align: left; max-height: 75vh; overflow: auto; }
+.lx-media-win figure { margin: 0.4rem 0 0.8rem; text-align: center; }
+.lx-media-win img { display: block; max-width: 100%; max-height: 36vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
+.lx-media-win figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+.lx-media-win .lx-kicker { margin-top: 0.1rem; }
