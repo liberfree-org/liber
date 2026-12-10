@@ -37,3 +37,8 @@ begin
 end $$;
 revoke execute on function public.feedback_guard() from public, anon, authenticated;
 create trigger feedback_guard before insert on public.feedback for each row execute function public.feedback_guard();
+
+-- Keep-alive: a harmless call the weekly GitHub Action makes so the free project never pauses.
+create or replace function public.ping() returns int language sql stable set search_path = '' as $$ select 1 $$;
+revoke execute on function public.ping() from public;
+grant execute on function public.ping() to anon;
