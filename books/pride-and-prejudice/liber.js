@@ -917,7 +917,7 @@
   }
   function playerBar() {
     var d = layerData.audio, rec = listen.mode === "audio";
-    var credit = rec ? 'Read by <a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.reader) + "</a> · LibriVox"
+    var credit = rec ? '<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.reader) + "</a> · LibriVox"
                      : "Your device’s voice";
     var bar = el("div", "lx-ui lx-player",
       '<button class="lx-pb" data-p="-1" aria-label="Previous paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>' +
