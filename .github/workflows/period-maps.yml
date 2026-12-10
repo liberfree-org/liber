@@ -1,0 +1,21 @@
+# Fetch public-domain period map scans (pre-1929) from Wikimedia Commons for the story map's
+# "1810s" view. The cloud sandbox can't reach Commons, so this runs on GitHub's runners.
+# Driven by tools/period-maps/request.json; commits search results and fetched scans to the branch.
+name: Period maps
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/period-maps/request.json", ".github/workflows/period-maps.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/period-maps/commons.py
+      - name: Commit results
+        run: |
+          git config user.name "liber-bot"; git config user.email "actions@users.noreply.github.com"
+          git add tools/period-maps
+          git diff --cached --quiet || (git commit -m "Period maps: Commons search/fetch results" && git push)
