@@ -127,6 +127,7 @@ off. See the [liber-book-review skill](../../skills/liber-book-review/SKILL.md).
 | `ids/heading` | warn | Headings inside a chapter have IDs | Give the heading an ID (c012-h2, or the next block number) so it can be linked and shared. |
 | `ids/duplicate` | fail | IDs are unique across the book | Give the second one a new ID (e.g. add a suffix: c012-p0045b). |
 | `ids/pattern` | warn | Paragraph IDs follow c###-p#### (suffix a-z allowed) | Use the pattern c012-p0045; split paragraphs get c012-p0045b. |
+| `ids/figure` | fail | Every picture that is content has an ID | A `<figure>` with a picture in a chapter is a block like a paragraph: give it the next paragraph ID. See tools/imagebook/README.md. |
 | `ids/poem-lines` | fail | Every poem line (span.line) has its own ID | Give each line an ID inside its stanza's: c012-p0003-l02. |
 | `ids/frozen` | fail | Published IDs never vanish | Put the paragraph back under its old ID. IDs are permanent: shared links point at them. |
 | `ids/changed` | info | Some paragraphs changed text under the same ID | Fine for typo fixes. If a paragraph was replaced, give the new text a new ID. |
@@ -148,6 +149,8 @@ off. See the [liber-book-review skill](../../skills/liber-book-review/SKILL.md).
 | `a11y/lang-match` | warn | Page language matches book.json | Make &lt;html lang&gt; and book.json language the same (translations may differ). |
 | `a11y/title` | warn | Every page has a &lt;title&gt; | Add &lt;title&gt;Chapter 1 · Book title&lt;/title&gt;. |
 | `a11y/alt` | fail | Every image has alt text | Add alt="what the picture shows" (alt="" only for decoration). |
+| `a11y/figure-alt` | fail | Pictures that are content describe themselves | A figure with an ID needs alt text that says what it shows and transcribes any words in it. |
+| `a11y/figure-caption` | warn | Pictures that are content have a caption | Add a `<figcaption>`. |
 | `a11y/viewport` | warn | Pages set a phone viewport and allow zoom | Use &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt; without user-scalable=no. |
 | `a11y/heading` | warn | Each chapter starts with a heading | Begin the chapter with &lt;h1&gt; or &lt;h2&gt;. |
 | `certified/no-drm` | fail | No DRM: nothing encrypted, nothing locked to an account | Remove the encryption. Liber books always open anywhere; use ownership marks instead (Spec: Ownership marks). |
