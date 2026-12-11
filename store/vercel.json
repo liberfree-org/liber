@@ -13,5 +13,34 @@
       "destination": "https://liberfree.org/extensions/",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.liber",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/:book/book.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/shelf/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }
