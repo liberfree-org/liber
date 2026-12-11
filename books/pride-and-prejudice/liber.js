@@ -61,32 +61,43 @@
   counter.setAttribute("aria-live", "polite");
   document.body.appendChild(counter);
 
-  var page = 0, pages = 1, width = 1;
+  /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
+     columns, like an open book. Portrait screens and phones stay one page. */
+  var page = 0, pages = 1, width = 1, spread = false, columns = 1;
+  var twoPages = load("liber:two-pages", false);
+  function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
   function layout() {
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
-    var margin = Math.max(20, (w - 600) / 2);
+    spread = wantSpread(w, main.clientHeight);
+    root.classList.toggle("lx-spread", spread);
+    var unit = spread ? w / 2 : w;                 /* one column = one book page */
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
-    root.style.setProperty("--page-column", (w - 2 * margin) + "px");
+    root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
     root.style.setProperty("--page-height", main.clientHeight + "px");
     width = w;
     section.style.transform = "none";
     var last = section.lastElementChild;
     var right = last ? last.getBoundingClientRect().right - section.getBoundingClientRect().left : w;
-    pages = Math.max(1, Math.floor((right - 1) / w) + 1);
+    columns = Math.max(1, Math.floor((right - 1) / unit) + 1);
+    pages = spread ? Math.ceil(columns / 2) : columns;
     main.scrollLeft = 0;
   }
   function show(n) {
     page = Math.max(0, Math.min(n, pages - 1));
     section.style.transform = "translateX(" + (-page * width) + "px)";
-    counter.textContent = (page + 1) + " / " + pages;
+    if (spread) {
+      var a = page * 2 + 1, b = Math.min(a + 1, columns);
+      counter.textContent = (b > a ? a + "–" + b : a) + " / " + columns;
+    } else counter.textContent = (page + 1) + " / " + pages;
     if (listen && !listen.turning) listen.moved = true;
     remember();
     updateMedia();
   }
   function pageOf(el) {
     var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
-    return Math.max(0, Math.round(x / width));   /* blocks start at a column's left edge */
+    return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
   }
   function go(dir) {
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
@@ -325,7 +336,7 @@
   function onThisPage(p) {
     var rects = p.getClientRects(), base = section.getBoundingClientRect().left;
     if (!rects.length) return false;
-    var first = Math.round((rects[0].left - base) / width), last = Math.round((rects[rects.length - 1].left - base) / width);
+    var first = Math.floor((rects[0].left - base + 2) / width), last = Math.floor((rects[rects.length - 1].left - base + 2) / width);
     return page >= first && page <= last;
   }
   function currentMedia() { return pageMedia.filter(function (m) { return onThisPage(m.p); }); }
@@ -1066,6 +1077,8 @@
     var s = sheet(
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
+      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + '><span><strong>Two pages</strong>' +
+      "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       layersBlock +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
@@ -1088,6 +1101,8 @@
         s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
       });
     });
+    var two = s.querySelector("[data-two-pages]");
+    two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
     function syncFollow() {
       var f = s.querySelector("[data-follow]");
       if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
