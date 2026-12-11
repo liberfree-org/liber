@@ -14,7 +14,22 @@ so liberfree.org can redirect every old link to the same line here.
 
 Any store may sell Liber books; this one gets no special treatment from the format, the reader or liberfree.org.
 
-Data is kept feed-ready: each book has a stable slug, title, author, year, language, genres and features, which map onto
+Data is kept feed-ready (see "Catalog feed" below): each book has a stable slug, title, author, year, language, genres and features, which map onto
 OPDS 2.0 publication metadata (title, author, published, language, subject) when the store publishes a public catalog feed.
 
 Before publishing, `build.mjs` runs [libercheck](../tools/libercheck/README.md) on every catalog book and its `.liber`, with the ID locks in `catalog/ids/`. A failing book stops the build: Bookstream never publishes a book that fails the Liber spec.
+
+## Catalog feed (OPDS)
+
+The build publishes the store's public catalog as static [OPDS](https://opds.io) feeds (`opds.mjs`), as the Liber spec asks of every Liber-certified store:
+
+- OPDS 2.0: `https://bookstream.global/opds/catalog.json` (navigation, a group per reading path, every book; facets by sort, genre and feature; authors; paths)
+- OPDS 1.2 for older apps: `https://bookstream.global/opds/v1/catalog.xml`
+- Search: `api/opds-search.js` (a Vercel function reading `/opds/search-index.json`), linked from both feeds; OpenSearch description at `/opds/v1/opensearch.xml`
+- A human page at `/opds/` explains how to add the feed to a reading app.
+
+Only finished books are in the feed. Each publication's acquisition link is its `.liber` file (`application/vnd.liber+zip`, open access when free, buy when priced), plus links to read in the browser and to the store page. EPUB links join when the "classic edition" export exists.
+
+Reading apps want raster covers, so `store/site/covers/<slug>.png` holds a PNG of each book's SVG cover. After adding a book, run `node tools/store-covers.mjs` (needs Playwright; dev only). The build warns when a cover is missing.
+
+The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).
