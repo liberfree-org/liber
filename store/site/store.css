@@ -32,3 +32,63 @@ h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
 .foot code { font-size: 0.9em; }
 .keep { margin: 1rem 0 0; }
 .keep .small { display: block; margin-top: 0.5rem; }
+
+/* ---------- v2: header, search, browse, paths, Book of the Day ---------- */
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 1rem; top: 0.5rem; background: var(--bg); padding: 0.4rem 0.8rem; z-index: 9; }
+.top { align-items: center; gap: 0.6rem 1.25rem; }
+.nav { display: flex; gap: 1rem; } .nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.3rem 0; }
+.nav a:hover { color: var(--accent); }
+.search { display: flex; gap: 0.4rem; margin-left: auto; flex: 1 1 14rem; max-width: 22rem; }
+.search input { flex: 1; min-width: 0; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; }
+.search button { border: 0; background: transparent; color: var(--accent); font: 600 0.95rem system-ui, sans-serif; cursor: pointer; }
+.search.big { max-width: 36rem; margin: 0.5rem 0 1.5rem; } .search.big input { padding: 0.75rem 1rem; font-size: 1.05rem; }
+@media (max-width: 40rem) { .search { order: 3; max-width: none; flex-basis: 100%; margin-left: 0; } }
+section { margin: 0 0 2.75rem; }
+.hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); max-width: 40rem; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.sec-h h2 { margin: 0; font-size: 1.3rem; } .sec-h a { font-size: 0.95rem; text-decoration: none; }
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--accent); font-weight: 700; margin: 0 0 0.3rem; display: block; }
+.botd-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1.75rem; align-items: start; padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px; }
+.botd-card h2 { margin: 0 0 0.2rem; font-size: 1.6rem; } .botd-card h2 a { color: var(--ink); text-decoration: none; }
+@media (max-width: 40rem) { .botd-card { grid-template-columns: 1fr; } .botd-card > a { max-width: 9rem; } }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.chip { display: inline-block; padding: 0.4rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 0.92rem; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.paths-row, .paths-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.path-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.path-card:hover { border-color: var(--accent); }
+.path-card .pt { font-weight: 700; font-size: 1.08rem; line-height: 1.3; } .path-card .pl { color: var(--muted); font-size: 0.9rem; }
+/* placeholder covers for titles not yet built */
+.cv { display: block; width: 100%; aspect-ratio: 2 / 3; height: auto; border-radius: 3px; box-shadow: 0 6px 20px rgba(0,0,0,0.16); }
+.cv.ph { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 12% 10%; text-align: center; background: hsl(var(--h) 30% 92%); color: hsl(var(--h) 35% 22%); border: 1px solid hsl(var(--h) 25% 80%); font-family: "Iowan Old Style", Palatino, Georgia, serif; overflow: hidden; container-type: inline-size; }
+.cv.ph b { font-weight: normal; font-size: clamp(0.8rem, 11cqi, 1.6rem); line-height: 1.15; } .cv.ph i { font-style: normal; font-size: clamp(0.6rem, 7cqi, 0.95rem); letter-spacing: 0.08em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { .cv.ph { background: hsl(var(--h) 20% 20%); color: hsl(var(--h) 30% 86%); border-color: hsl(var(--h) 20% 30%); } }
+.card.soon .p { color: var(--muted); font-weight: 500; }
+.card img.cv { aspect-ratio: auto; }
+/* browse */
+.browse { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 48rem) { .browse { grid-template-columns: 1fr; } }
+.filters details { border-bottom: 1px solid var(--line); padding: 0.6rem 0; } .filters summary { font-weight: 600; cursor: pointer; padding: 0.2rem 0; }
+.opt { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; font-size: 0.95rem; cursor: pointer; } .opt small { color: var(--muted); margin-left: auto; }
+.opt input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.filters select { width: 100%; padding: 0.45rem; margin-top: 0.4rem; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.sort { display: block; margin: 0.8rem 0; font-size: 0.95rem; } .sort select { margin-top: 0.3rem; }
+.btn.small { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+.count { color: var(--muted); margin: 0 0 1rem; }
+/* paths */
+.crumbs { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.steps { list-style: none; padding: 0; margin: 1.5rem 0; max-width: 46rem; }
+.step { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.step .n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.85rem; margin-right: 0.3rem; }
+.step .st { font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; } .step .a { color: var(--muted); }
+.step p { margin: 0.35rem 0 0.6rem; }
+.step.soon .n { background: var(--muted); }
+.tag-soon { font-size: 0.85rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; }
+.plinks { padding-left: 1.2rem; margin: 0; }
+.shelf.mini { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 1rem; }
+.about { max-width: 42rem; } .promise { padding-left: 1.2rem; } .promise li { margin: 0.6rem 0; }
+.book .cv.cover { max-width: 15rem; }
+.step > a, .card, .botd-card > a { text-decoration: none; }
+.browse > div { min-width: 0; }
+.fsum { display: none; }
+@media (max-width: 48rem) { .fsum { display: list-item; font-weight: 700; padding: 0.6rem 0; border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 1rem; cursor: pointer; } .fwrap[open] .fsum { margin-bottom: 0.5rem; } }

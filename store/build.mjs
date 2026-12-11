@@ -1,56 +1,68 @@
-// Bookstream store build: assembles dist/ from catalog.json, the store pages, and the open
-// Liber book sources in ../books (the books themselves stay in the open repo, unchanged).
-// Node only, no packages. Run: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
+// Bookstream store build: assembles dist/ from catalog.json (finished books), upcoming.json (planned
+// titles), paths.json (reading paths), the store pages, and the open Liber book sources in ../books.
+// Node only, no packages. Run: node build.mjs   (SHOW_SOON=0 hides planned titles; production does by default)
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SITE = "https://bookstream.global";
-const books = join(here, "..", "books");
+const booksDir = join(here, "..", "books");
 const dist = join(here, "dist");
-const cat = JSON.parse(readFileSync(join(here, "catalog.json"), "utf8"));
+const read = (f) => JSON.parse(readFileSync(join(here, f), "utf8"));
+const cat = read("catalog.json");
+const upcoming = read("upcoming.json");
+const pathsData = read("paths.json");
+// Planned titles show on previews so the store can be tested at scale; production shows finished books only.
+const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
+
+const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
+const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
+const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [9999, "1900 to 1930"]];
+const era = (y) => ERAS.find(([max]) => y <= max)[1];
+const yearLabel = (y) => (y < 0 ? `c. ${-y} BC` : y < 1000 ? `c. ${y}` : String(y));
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const money = (cents) => (cents ? new Intl.NumberFormat("en-US", { style: "currency", currency: cat.currency }).format(cents / 100) : "Free");
+const qs = (o) => "?" + new URLSearchParams(o).toString();
+
+// ---------- one list of every book the store knows ----------
+const all = new Map();
+for (const b of upcoming.books) all.set(b.slug, { ...b, status: "soon" });
+for (const b of pathsData.books) if (!all.has(b.slug)) all.set(b.slug, { ...b, status: "soon" });
+for (const b of cat.books) all.set(b.slug, { ...(all.get(b.slug) || {}), ...b, status: "live" });
+const short = (t, n = 280) => { t = String(t || ""); if (t.length <= n) return t; const cut = t.slice(0, n); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! ")); return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "…"; };
+for (const b of all.values()) if (b.summary) b.summary = short(b.summary, 420);
+const books = [...all.values()].map((b) => ({ ...b, era: era(b.year), genres: b.genres || [], features: b.features || [] }));
+const live = books.filter((b) => b.status === "live");
+const shown = books.filter((b) => b.status === "live" || SHOW_SOON);
+const bySlug = new Map(books.map((b) => [b.slug, b]));
+const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.book === slug));
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const money = (cents) => cents ? new Intl.NumberFormat("en-US", { style: "currency", currency: cat.currency }).format(cents / 100) : "Free";
-
-// 1. The books: each streamed folder at the same path it had on liberfree.org, so redirected
-//    paragraph links (#c001-p0001) and share links (?q=) land on the same line.
+// ---------- 1. the books, at the same paths they had on liberfree.org ----------
 for (const b of cat.books) {
-  cpSync(join(books, b.slug), join(dist, b.slug), { recursive: true });
-  cpSync(join(books, b.slug + ".liber"), join(dist, b.slug + ".liber"));
-  // Cookie-free visit counts (Vercel Web Analytics) on the streamed pages only; the book sources and
-  // the downloadable .liber stay free of any script that phones home.
+  cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
+  cpSync(join(booksDir, b.slug + ".liber"), join(dist, b.slug + ".liber"));
+  // Cookie-free visit counts on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", '<script defer src="/_vercel/insights/script.js"></script>\n</head>'));
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n</head>"));
   }
 }
-// Map tiles the books' places layers point at (/tiles/...).
-cpSync(join(books, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
-// The extensions library data, mirrored so the reader's same-site lookup (/extensions/index.json) works.
-// The library page itself stays on liberfree.org (vercel.json redirects /extensions/ there).
-cpSync(join(books, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
-
-// The Liber reader app (shelf + offline), the same code liberfree.org serves at /read/, kept here at /shelf/.
-// Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
-cpSync(join(books, "read"), join(dist, "shelf"), { recursive: true });
-writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
-  about: "Free books from Bookstream.",
-  books: cat.books.filter((b) => !b.price).map((b) => {
-    const m = JSON.parse(readFileSync(join(books, b.slug, "book.json"), "utf8"));
-    return { id: m.id, title: b.title, author: b.author, store: "Bookstream", liber: "/" + b.slug + ".liber" };
-  }),
-}, null, 2));
-
-// 2. Store pages.
+cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
+cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
 cpSync(join(here, "site"), dist, { recursive: true });
 
-const page = (title, body, desc, depth) => `<!doctype html>
+// Search and browse data: small enough to ship whole (about 25 KB at 130 titles).
+writeFileSync(join(dist, "catalog.json"), JSON.stringify({
+  store: cat.store,
+  books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: b.year, e: b.era, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
+}));
+
+// ---------- page parts ----------
+const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -59,67 +71,246 @@ const page = (title, body, desc, depth) => `<!doctype html>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<link rel="stylesheet" href="${depth}store.css">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
-<script defer src="/_vercel/insights/script.js"></script>
+${ANALYTICS}
 </head>
 <body>
-<header class="top"><a class="brand" href="${depth}">Bookstream</a><span class="tag">Books that are yours to keep</span></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="${depth}">Bookstream</a>
+  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a></nav>
+  <form class="search" action="${depth}search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
+</header>
+<main id="main">
 ${body}
+</main>
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes and sells books in <a href="https://liberfree.org">Liber</a>, the open book format. Liber is an independent, open standard: any store can sell Liber books.</p>
-  <p>We count visits without cookies or personal data.</p>
+  <p><a href="${depth}about/">About Bookstream</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
 </html>
 `;
 
-// Checkout slot: free books link straight to the file. A priced book renders a Buy button
-// that posts to /api/checkout (a Stripe Checkout session, not built yet) with its Stripe price.
-const buy = (b, depth) => b.price > 0
-  ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
-  : `<a class="btn" href="${depth}${b.slug}.liber" download>Download .liber</a>`;
+// A cover: the book's own for finished books, a typeset placeholder for planned ones.
+const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const cover = (b, depth, cls = "") => b.status === "live"
+  ? `<img class="cv ${cls}" src="${depth}${b.slug}/images/cover.svg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`
+  : `<span class="cv ph ${cls}" style="--h:${hue(b.slug)}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
 
-const shelf = cat.books.map((b) => `
-  <a class="card" href="books/${b.slug}/">
-    <img src="${b.slug}/images/cover.svg" alt="${esc(b.title)} cover" width="600" height="900">
+const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}" href="${depth}books/${b.slug}/" data-s="${b.slug}">
+    ${cover(b, depth)}
     <span class="t">${esc(b.title)}</span>
     <span class="a">${esc(b.author)}</span>
-    <span class="p">${money(b.price)}</span>
-  </a>`).join("");
+    <span class="p">${b.status === "live" ? money(b.price) : "Coming soon"}</span>
+  </a>`;
 
-writeFileSync(join(dist, "index.html"), page("Bookstream · Books that are yours to keep", `
-<main class="shelf-wrap">
-  <h1>Enhanced editions</h1>
-  <p class="lede">Classic books with maps, pictures, audio and notes built in, one tap away from a clean page. Free to read, free to keep.</p>
-  <div class="shelf">${shelf}
-  </div>
-</main>`, "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.", ""));
+const chips = (items, depth) => items.map(([label, q]) => `<a class="chip" href="${depth}browse/${qs(q)}">${esc(label)}</a>`).join("");
+const genreCounts = () => { const m = new Map(); for (const b of shown) for (const g of b.genres) m.set(g, (m.get(g) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
 
-for (const b of cat.books) {
-  const dir = join(dist, "books", b.slug);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), page(`${b.title} · ${b.author} · Bookstream`, `
-<main class="book">
-  <img class="cover" src="../../${b.slug}/images/cover.svg" alt="${esc(b.title)} cover" width="600" height="900">
-  <div class="info">
-    <h1>${esc(b.title)}</h1>
-    <p class="by">${esc(b.author)}, ${esc(b.year)} · ${esc(b.edition)}</p>
-    <p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions">
-      <a class="btn primary" href="../../${b.slug}/">Read now</a>
-      ${buy(b, "../../")}
+// ---------- home ----------
+const dayIndex = (d, n) => Math.floor(d / 86400000) % n;
+const botdCard = (b, depth, label) => `<div class="botd-card">
+    <a href="${depth}books/${b.slug}/">${cover(b, depth)}</a>
+    <div>
+      <p class="kicker">${esc(label)}</p>
+      <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
+      <p class="by">${esc(b.author)}, ${yearLabel(b.year)}</p>
+      <p>${esc(b.blurb || b.summary || "")}</p>
+      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
-    ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
-      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}
-    <p class="blurb">${esc(b.blurb)}</p>
-    <h2>In this edition</h2>
-    <ul class="features">${b.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-    <p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>
+  </div>`;
+const botdToday = live[dayIndex(Date.now(), live.length)];
+const pathCard = (p, depth) => {
+  const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
+  const ready = bs.filter((b) => b.status === "live").length;
+  return `<a class="path-card" href="${depth}paths/${p.slug}/">
+    <span class="kicker">${p.steps.length} books${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
+    <span class="pt">${esc(p.title)}</span>
+    <span class="pl">${bs.slice(0, 3).map((b) => esc(b.title)).join(" · ")}${bs.length > 3 ? " …" : ""}</span>
+  </a>`;
+};
+
+writeFileSync(join(dist, "index.html"), page({
+  title: "Bookstream · Books that are yours to keep",
+  desc: "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.",
+  depth: "",
+  body: `
+<section class="hero">
+  <h1>Classic books, with everything a reader wishes the margins held.</h1>
+  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. Free to read, and yours to keep.</p>
+</section>
+<section class="botd" id="botd" aria-label="Book of the Day">
+  ${botdCard(botdToday, "", "Book of the Day")}
+  <script type="application/json" id="botd-data">${JSON.stringify(live.map((b) => b.slug))}</script>
+</section>
+<section>
+  <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
+  <div class="paths-row">${pathsData.paths.slice(0, 3).map((p) => pathCard(p, "")).join("")}</div>
+</section>
+<section>
+  <div class="sec-h"><h2>Browse</h2><a href="browse/">Everything ›</a></div>
+  <div class="chips">${chips(genreCounts().map(([g]) => [g, { genre: g }]), "")}</div>
+  <div class="chips">${chips(Object.entries(FEATURES).map(([k, v]) => [v, { feature: k }]), "")}</div>
+</section>
+<section>
+  <div class="sec-h"><h2>Available now</h2></div>
+  <div class="shelf">${live.map((b) => card(b, "")).join("")}</div>
+</section>
+${SHOW_SOON ? `<section>
+  <div class="sec-h"><h2>Coming soon</h2><a href="browse/?status=soon">All ${shown.length - live.length} ›</a></div>
+  <div class="shelf">${shown.filter((b) => b.status !== "live").slice(0, 10).map((b) => card(b, "")).join("")}</div>
+</section>` : ""}
+<script src="store.js" defer></script>`,
+}));
+
+// ---------- browse ----------
+const authors = [...new Set(shown.map((b) => b.author))].sort((a, b) => a.split(" ").pop().localeCompare(b.split(" ").pop()));
+const opt = (name, items) => items.map(([v, l, n]) => `<label class="opt"><input type="checkbox" name="${name}" value="${esc(v)}"> ${esc(l)}${n != null ? ` <small>${n}</small>` : ""}</label>`).join("");
+const count = (fn) => shown.filter(fn).length;
+mkdirSync(join(dist, "browse"), { recursive: true });
+writeFileSync(join(dist, "browse", "index.html"), page({
+  title: "Browse · Bookstream",
+  desc: "Browse Bookstream by genre, author, era and features: story maps, pictures, read-to-me audio, original languages.",
+  depth: "../",
+  body: `
+<h1>Browse</h1>
+<div class="browse">
+  <form class="filters" id="filters" aria-label="Filters"><details class="fwrap" id="fwrap" open><summary class="fsum">Filters and sort</summary>
+    <details open><summary>Genre</summary>${opt("genre", genreCounts().map(([g, n]) => [g, g, n]))}</details>
+    <details open><summary>Features</summary>${opt("feature", Object.entries(FEATURES).map(([k, v]) => [k, v, count((b) => b.features.includes(k))]))}</details>
+    <details><summary>Era</summary>${opt("era", ERAS.map(([, l]) => [l, l, count((b) => b.era === l)]).filter(([, , n]) => n))}</details>
+    <details><summary>Author</summary><select name="author" aria-label="Author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join("")}</select></details>
+    ${SHOW_SOON ? `<details open><summary>Availability</summary><label class="opt"><input type="radio" name="status" value="" checked> All</label><label class="opt"><input type="radio" name="status" value="live"> Available now</label><label class="opt"><input type="radio" name="status" value="soon"> Coming soon</label></details>` : ""}
+    <label class="sort">Sort <select name="sort"><option value="">Featured</option><option value="title">Title</option><option value="author">Author</option><option value="year">Oldest first</option></select></label>
+    <button type="reset" class="btn small">Clear</button>
+  </details></form>
+  <div>
+    <p class="count" id="count" aria-live="polite">${shown.length} books</p>
+    <div class="shelf" id="results">${shown.map((b) => card(b, "../")).join("")}</div>
   </div>
-</main>`, b.blurb, "../../"));
+</div>
+<script src="../store.js" defer></script>`,
+}));
+
+// ---------- search ----------
+mkdirSync(join(dist, "search"), { recursive: true });
+writeFileSync(join(dist, "search", "index.html"), page({
+  title: "Search · Bookstream",
+  desc: "Search Bookstream by title, author or genre.",
+  depth: "../",
+  noindex: true,
+  body: `
+<h1>Search</h1>
+<form class="search big" action="./" role="search"><input type="search" name="q" id="q" placeholder="Title, author, genre" aria-label="Search books" autofocus><button class="btn primary">Search</button></form>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="shelf" id="results"></div>
+<noscript><p>Search needs JavaScript. You can <a href="../browse/">browse every book</a> instead.</p></noscript>
+<script src="../store.js" defer></script>`,
+}));
+
+// ---------- paths ----------
+mkdirSync(join(dist, "paths"), { recursive: true });
+writeFileSync(join(dist, "paths", "index.html"), page({
+  title: "Reading paths · Bookstream",
+  desc: "Seven books, in the order to read them, with a line on why each one is there.",
+  depth: "../",
+  body: `
+<h1>Reading paths</h1>
+<p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
+<div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>`,
+}));
+for (const p of pathsData.paths) {
+  const dir = join(dist, "paths", p.slug);
+  mkdirSync(dir, { recursive: true });
+  const steps = p.steps.map((s, i) => {
+    const b = bySlug.get(s.book);
+    return `<li class="step${b.status === "live" ? "" : " soon"}">
+      <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
+      <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
+      <p>${esc(s.why)}</p>
+      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
+    </li>`;
+  }).join("");
+  writeFileSync(join(dir, "index.html"), page({
+    title: `${p.title} · Reading paths · Bookstream`,
+    desc: `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
+    depth: "../../",
+    body: `
+<p class="crumbs"><a href="../">Reading paths</a></p>
+<h1>${esc(p.title)}</h1>
+<p class="lede">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
+<ol class="steps">${steps}</ol>
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
+  }));
 }
 
-const n = readdirSync(dist).length;
-console.log(`Bookstream: built ${cat.books.length} book pages into dist/ (${n} top-level entries)`);
+// ---------- about ----------
+mkdirSync(join(dist, "about"), { recursive: true });
+writeFileSync(join(dist, "about", "index.html"), page({
+  title: "About · Bookstream",
+  desc: "Bookstream publishes and sells books you own outright: DRM-free Liber files that open in any browser.",
+  depth: "../",
+  body: `
+<article class="about">
+<h1>About Bookstream</h1>
+<p class="lede">Bookstream publishes and sells books that are yours to keep.</p>
+<h2>Our promise</h2>
+<ul class="promise">
+  <li><strong>You own it.</strong> Buy a book, or take a free one, and you get the file. Not a licence, not a rental, not a stream that stops.</li>
+  <li><strong>No DRM, ever.</strong> No locks, no account needed to read, no device limits.</li>
+  <li><strong>Any reader opens it.</strong> Our books are <a href="https://liberfree.org">Liber</a> books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years.</li>
+  <li><strong>The page stays clean.</strong> Maps, pictures, audio and notes sit one tap away, never in the way of the text.</li>
+  <li><strong>Every link is permanent.</strong> Share a single sentence, and it opens at that sentence for whoever you send it to.</li>
+</ul>
+<h2>What we do</h2>
+<p><strong>A store.</strong> We sell books in the open Liber format. Classics in the public domain are free to read and free to keep.</p>
+<p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
+<h2>Bookstream and Liber</h2>
+<p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike.</p>
+<h2>Where the books come from</h2>
+<p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
+<h2>Your privacy</h2>
+<p>We count visits without cookies or personal data. No account is needed to read.</p>
+</article>`,
+}));
+
+// ---------- book pages ----------
+const buy = (b) => b.price > 0
+  ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
+  : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
+
+for (const b of books) {
+  const dir = join(dist, "books", b.slug);
+  mkdirSync(dir, { recursive: true });
+  const inPaths = pathsFor(b.slug);
+  const more = shown.filter((x) => x.author === b.author && x.slug !== b.slug);
+  const isLive = b.status === "live";
+  writeFileSync(join(dir, "index.html"), page({
+    title: `${b.title} · ${b.author} · Bookstream`,
+    desc: b.blurb || b.summary || `${b.title} by ${b.author}.`,
+    depth: "../../",
+    noindex: !isLive,
+    body: `
+<div class="book">
+  ${cover(b, "../../", "cover")}
+  <div class="info">
+    <h1>${esc(b.title)}</h1>
+    <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
+    ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>` : `<p class="price">Coming soon</p>`}
+    ${b.blurb || b.summary ? `<p class="blurb">${esc(b.blurb || b.summary)}</p>` : ""}
+    <div class="chips">${chips(b.genres.map((g) => [g, { genre: g }]), "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
+    ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+      : b.features.length ? `<h2>Planned for this edition</h2><ul class="features">${b.features.map((f) => `<li>${FEATURES[f]}</li>`).join("")}</ul>` : ""}
+    ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}</li>`).join("")}</ul>` : ""}
+    ${more.length ? `<h2>More by ${esc(b.author)}</h2><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
+    ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
+  </div>
+</div>`,
+  }));
+}
+
+console.log(`Bookstream: ${live.length} live, ${shown.length - live.length} coming soon shown (SHOW_SOON=${SHOW_SOON}), ${pathsData.paths.length} paths, ${books.length} book pages`);

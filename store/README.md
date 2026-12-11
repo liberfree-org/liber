@@ -7,6 +7,7 @@ for now so the store build can read the open book sources in `../books`; it can 
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
+- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths (first brought over from 7reads). Set `SHOW_SOON=1` or `0` to override.
 
 Books keep the same paths they had on liberfree.org (`/pride-and-prejudice/ch-001.html#c001-p0001`),
 so liberfree.org can redirect every old link to the same line here.
