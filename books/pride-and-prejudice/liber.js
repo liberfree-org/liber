@@ -104,7 +104,7 @@
       t = (b > a ? a + "–" + b : a) + " / " + columns;
     } else t = (page + 1) + " / " + pages;
     var c = clockText();
-    if (swapped) t = ((layerInfo("translation") || {}).badge || "Original") + " · " + t;
+    if (swapped) t = (swappedBadge || (layerInfo("translation") || {}).badge || "Original") + " · " + t;
     counter.textContent = c ? c + " · " + t : t;
   }
   /* Day count (a timeline layer with a "clock"): the last dated event the reader has reached. */
@@ -245,16 +245,18 @@
   /* The original-language edition (a "translation" layer): shown in place of the text while it is on,
      paragraph by paragraph at the same place. The book's own files never change; turning it off
      puts the text back exactly as it was. Notes and names are taken off first and put back after. */
-  var swapped = null;
+  var swapped = null, swappedBadge = "";
   function reapply(kinds) { kinds.forEach(function (k) { reapplyKind(k); }); }
   function applyTranslation(d) {
     if (swapped) return;
+    /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
+    if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
     ["notes", "people"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
-    swapped = [];
+    swapped = []; swappedBadge = d.badge || "";
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
     section.querySelectorAll("p[id], table[id], h1[id]").forEach(function (el) {
-      var it = byAt[el.id], target = el.tagName === "H1" ? el.querySelector(".sub") : el;
+      var it = byAt[el.id], target = el.tagName === "H1" ? el.querySelector(".sub") || (it && el.querySelector(".label")) : el;
       if (!target) return;
       swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
       if (it) {
