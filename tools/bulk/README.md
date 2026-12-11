@@ -33,6 +33,29 @@ A Vindication of the Rights of Woman and Moby-Dick all pass the checks and the s
 test. The books themselves are not committed; rebuild them with the commands above
 (configs in `catalog/proof/`).
 
+## Batch 1 (11 Dec 2026): 25 titles live on Bookstream
+
+Configs in `catalog/batch1/<slug>.json`; ID locks in `catalog/ids/`. Per book:
+
+```
+python3 tools/bulk/se_convert.py <se-epub-unzipped-as-src/> books/<slug> catalog/batch1/<slug>.json
+cp books/pride-and-prejudice/liber.js books/<slug>/
+cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
+# AI notes layer (Claude Sonnet 5.5, labelled): writer drafts books/<slug>/layers/notes.json, then
+python3 tools/bulk/notes_tool.py install books/<slug> "<one-line description>"
+python3 tools/bulk/notes_tool.py check books/<slug>
+python3 tools/liber-pack.py books/<slug>
+node tools/libercheck/cli.mjs books/<slug> --ids catalog/ids/<slug>.ids.json
+```
+
+`notes_tool.py find <book> "<phrase>"` gives the paragraph ID for a phrase, so a note writer can key notes
+without reading the whole book. Standard Ebooks' download page hands out the EPUB after a short-lived token
+(the `url=` in its meta refresh); unzip the EPUB into `<dir>/src/` and point the converter at `<dir>`.
+
+Converter changes in batch 1: endnotes split over several files are merged; chapter summaries
+(`se:bridgehead`, as in Bryant's Iliad) stay as shareable paragraphs instead of subtitles; headings inside
+chapters get IDs (`c012-h01`); forward links between notes resolve; tables read as rows so they page on phones.
+
 ## Seed: the 7reads title database (11 Dec 2026)
 
 `seed_7reads.py` folds the 7reads database (1,536 Standard Ebooks titles, tagged with
@@ -55,5 +78,5 @@ python3 tools/bulk/seed_7reads.py build <books.json>   # -> catalog/se-seed.csv,
   Death years come from the Gutenberg catalog, then Wikidata. Standard Ebooks only publishes
   US public-domain books, so a missing first-publication year is set to 1930 and flagged.
 - **Batches 2 to 4** (`catalog/batches.csv`): rights WORLD or US-ONLY, two or more hooks,
-  not in batch 1 (ranks 1 to 25 of `top100.csv`), one title per author per batch and at most
+  not already published (`catalog/batch1/`, Pride and Prejudice, Around the World in Eighty Days), one title per author per batch and at most
   three per author overall. Hand picks in `catalog/seed/extra.csv` go first in batch 2.

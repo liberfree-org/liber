@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBook } from "../tools/libercheck/node.mjs";
 import { formatText } from "../tools/libercheck/libercheck.mjs";
+import { buildOpds } from "./opds.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -14,6 +15,8 @@ const read = (f) => JSON.parse(readFileSync(join(here, f), "utf8"));
 const cat = read("catalog.json");
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
+const descs = read("descriptions.json").books; // long descriptions: Standard Ebooks (CC0) or written for 7reads
+const notes = read("notes.json").books; // "Why it matters" notes from 7reads Book of the Day (AI-assisted, labelled)
 // Planned titles show on previews so the store can be tested at scale; production shows finished books only.
 const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
 
@@ -32,6 +35,7 @@ for (const b of upcoming.books) all.set(b.slug, { ...b, status: "soon" });
 for (const b of pathsData.books) if (!all.has(b.slug)) all.set(b.slug, { ...b, status: "soon" });
 for (const b of cat.books) all.set(b.slug, { ...(all.get(b.slug) || {}), ...b, status: "live" });
 const short = (t, n = 280) => { t = String(t || ""); if (t.length <= n) return t; const cut = t.slice(0, n); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! ")); return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "…"; };
+for (const b of all.values()) { const d = descs[b.slug]; if (d && !b.blurb) { b.description = d.text; b.descSource = d.source; b.summary ||= d.text; } }
 for (const b of all.values()) if (b.summary) b.summary = short(b.summary, 420);
 const books = [...all.values()].map((b) => ({ ...b, era: era(b.year), genres: b.genres || [], features: b.features || [] }));
 const live = books.filter((b) => b.status === "live");
@@ -84,6 +88,16 @@ writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
 }, null, 2));
 cpSync(join(here, "site"), dist, { recursive: true });
 
+// ---------- public catalog feed (OPDS 2.0, plus 1.2 for older apps) ----------
+// Feed links are absolute: production uses bookstream.global; previews use their own URL so they can be tested.
+const BASE = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE;
+const opdsStats = buildOpds({
+  dist, base: BASE, store: cat.store, currency: cat.currency, paths: pathsData.paths, features: FEATURES,
+  books: live, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
+  manifest: new Map(cat.books.map((b) => [b.slug, JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"))])),
+});
+console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsStats.v2} OPDS 2.0 feeds, ${opdsStats.v1} OPDS 1.2 feeds`);
+
 // Search and browse data: small enough to ship whole (about 25 KB at 130 titles).
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
@@ -102,6 +116,7 @@ const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
 <meta property="og:description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">
 ${ANALYTICS}
 </head>
 <body>
@@ -148,7 +163,7 @@ const botdCard = (b, depth, label) => `<div class="botd-card">
       <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
       <p class="by">${esc(b.author)}, ${yearLabel(b.year)}</p>
       <p>${esc(b.blurb || b.summary || "")}</p>
-      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
+      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
@@ -158,6 +173,7 @@ const pathCard = (p, depth) => {
   return `<a class="path-card" href="${depth}paths/${p.slug}/">
     <span class="kicker">${p.steps.length} ${p.steps.length === 1 ? "book" : "books"}${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
     <span class="pt">${esc(p.title)}</span>
+    ${p.goal ? `<span class="pg">${esc(p.goal)}</span>` : ""}
     <span class="pl">${bs.slice(0, 3).map((b) => esc(b.title)).join(" · ")}${bs.length > 3 ? " …" : ""}</span>
   </a>`;
 };
@@ -260,7 +276,7 @@ for (const p of pathsData.paths) {
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
       <p>${esc(s.why)}</p>
-      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
+      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
     </li>`;
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
@@ -270,7 +286,8 @@ for (const p of pathsData.paths) {
     body: `
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
-<p class="lede">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
+${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
+<p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <ol class="steps">${steps}</ol>
 ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
   }));
@@ -301,6 +318,8 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike.</p>
 <h2>Where the books come from</h2>
 <p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
+<h2>Use Bookstream in your reading app</h2>
+<p>Our whole catalog is a public <a href="../opds/">OPDS feed</a>, the open standard reading apps use to browse a bookstore. Add <code>${SITE}/opds/catalog.json</code> to any app that supports OPDS.</p>
 <h2>Your privacy</h2>
 <p>We count visits without cookies or personal data. No account is needed to read.</p>
 <h2>Contact</h2>
@@ -308,7 +327,37 @@ writeFileSync(join(dist, "about", "index.html"), page({
 </article>`,
 }));
 
+// ---------- the feed's own page: what it is and how to add it ----------
+mkdirSync(join(dist, "opds"), { recursive: true });
+writeFileSync(join(dist, "opds", "index.html"), page({
+  title: "Catalog feed (OPDS) · Bookstream",
+  desc: "Browse and download Bookstream books from your reading app with our public OPDS catalog feed.",
+  depth: "../",
+  body: `
+<article class="about">
+<h1>Catalog feed</h1>
+<p class="lede">Browse Bookstream from inside your reading app.</p>
+<p>Bookstream publishes its whole catalog as an open <a href="https://opds.io">OPDS</a> feed, the standard reading apps use to browse bookstores and libraries. Anyone may read it, copy it, or build on it; no account or key is needed.</p>
+<h2>Feed addresses</h2>
+<ul class="promise">
+  <li><strong>OPDS 2.0</strong> (current apps): <code>${SITE}/opds/catalog.json</code></li>
+  <li><strong>OPDS 1.2</strong> (older apps): <code>${SITE}/opds/v1/catalog.xml</code></li>
+</ul>
+<p>In your app, look for "Add catalog", "OPDS" or "Online library", and paste an address. The feed has every book, the reading paths, genres, authors and search.</p>
+<h2>What you get</h2>
+<p>Each book downloads as a DRM-free <code>.liber</code> file (<code>application/vnd.liber+zip</code>), the open <a href="https://liberfree.org">Liber</a> format, with a link to read it in your browser. EPUB copies for apps that don't open Liber books yet are planned.</p>
+</article>`,
+}));
+
 // ---------- book pages ----------
+const whyItMatters = (n) => `<section class="why">
+  <h2>Why it matters</h2>
+  <p class="tagline">${esc(n.tagline)}</p>
+  ${n.why.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join("")}
+  ${n.facts.length ? `<h3>Did you know</h3><ul>${n.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+  ${n.sources.length ? `<p class="small">Further reading: ${n.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}
+  <p class="small ai-label">AI-assisted note, researched and edited for 7reads Book of the Day.</p>
+</section>`;
 const buy = (b) => b.price > 0
   ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
@@ -331,10 +380,12 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}</div>
     ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}` : `<p class="price">Coming soon</p>`}
-    ${b.blurb || b.summary ? `<p class="blurb">${esc(b.blurb || b.summary)}</p>` : ""}
+    ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+    <p class="small credit">${b.descSource === "Standard Ebooks" ? 'Description from the <a href="https://standardebooks.org">Standard Ebooks</a> edition (public domain, CC0).' : "Description first written for 7reads."}</p>` : b.summary ? `<p class="blurb">${esc(b.summary)}</p>` : ""}
+    ${notes[b.slug] ? whyItMatters(notes[b.slug]) : ""}
     <div class="chips">${chips(b.genres.map((g) => [g, { genre: g }]), "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
     ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
       : b.features.length ? `<h2>Planned for this edition</h2><ul class="features">${b.features.map((f) => `<li>${FEATURES[f]}</li>`).join("")}</ul>` : ""}

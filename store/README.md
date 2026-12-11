@@ -7,14 +7,29 @@ for now so the store build can read the open book sources in `../books`; it can 
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
-- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths (first brought over from 7reads). Set `SHOW_SOON=1` or `0` to override.
+- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (15, from 7reads). `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
 
 Books keep the same paths they had on liberfree.org (`/pride-and-prejudice/ch-001.html#c001-p0001`),
 so liberfree.org can redirect every old link to the same line here.
 
 Any store may sell Liber books; this one gets no special treatment from the format, the reader or liberfree.org.
 
-Data is kept feed-ready: each book has a stable slug, title, author, year, language, genres and features, which map onto
+Data is kept feed-ready (see "Catalog feed" below): each book has a stable slug, title, author, year, language, genres and features, which map onto
 OPDS 2.0 publication metadata (title, author, published, language, subject) when the store publishes a public catalog feed.
 
 Before publishing, `build.mjs` runs [libercheck](../tools/libercheck/README.md) on every catalog book and its `.liber`, with the ID locks in `catalog/ids/`. A failing book stops the build: Bookstream never publishes a book that fails the Liber spec.
+
+## Catalog feed (OPDS)
+
+The build publishes the store's public catalog as static [OPDS](https://opds.io) feeds (`opds.mjs`), as the Liber spec asks of every Liber-certified store:
+
+- OPDS 2.0: `https://bookstream.global/opds/catalog.json` (navigation, a group per reading path, every book; facets by sort, genre and feature; authors; paths)
+- OPDS 1.2 for older apps: `https://bookstream.global/opds/v1/catalog.xml`
+- Search: `api/opds-search.js` (a Vercel function; the build writes its index to `api/_opds-index.json`), linked from both feeds; OpenSearch description at `/opds/v1/opensearch.xml`
+- A human page at `/opds/` explains how to add the feed to a reading app.
+
+Only finished books are in the feed. Each publication's acquisition link is its `.liber` file (`application/vnd.liber+zip`, open access when free, buy when priced), plus links to read in the browser and to the store page. EPUB links join when the "classic edition" export exists.
+
+Reading apps want raster covers, so `store/site/covers/<slug>.png` holds a PNG of each book's SVG cover. After adding a book, run `node tools/store-covers.mjs` (needs Playwright; dev only). The build warns when a cover is missing.
+
+The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).

@@ -14,8 +14,8 @@ Usage:
       and catalog/batches.csv (proposed batches 2 to 4, 25 titles each).
 
 <books.json> is the 7reads database (1,536 Standard Ebooks titles; metadata CC0 from
-Standard Ebooks, tags from 7reads). Batch 1 is ranks 1 to 25 of catalog/top100.csv and is
-never re-picked here. Rights use tools/bulk/rights_gate.py unchanged.
+Standard Ebooks, tags from 7reads). Titles already published (catalog/batch1/ plus the two wow
+editions) are never re-picked here. Rights use tools/bulk/rights_gate.py unchanged.
 Licence: MIT. Python 3 standard library only.
 """
 import csv, json, math, re, sys, time, unicodedata, urllib.parse, urllib.request
@@ -259,8 +259,11 @@ def build(books_path):
     cand = {r["se_repo"]: r for r in csv.DictReader(open(ROOT / "catalog" / "candidates.csv", encoding="utf-8")) if r["se_repo"]}
     slug_of = {r["se_repo"]: r["slug"] for r in cand.values()}
     t1 = lambda t: norm(t).replace("center", "centre")
-    batch1 = {r["slug"] for r in top[:25]}
-    batch1_titles = {t1(r["title"]) for r in top[:25]}
+    # already published: batch 1 configs (source of truth) plus the two wow editions
+    batch1 = {f.stem for f in (ROOT / "catalog" / "batch1").glob("*.json")} | \
+        {"pride-and-prejudice", "around-the-world-in-eighty-days"}
+    title_of = {r["slug"]: r["title"] for r in top} | {r["slug"]: r["title"] for r in cand.values()}
+    batch1_titles = {t1(title_of.get(s, s.replace("-", " "))) for s in batch1}
     top_rank = {r["slug"]: int(r["rank"]) for r in top}
     max_links = max((cache[b["id"]]["wd"] or {}).get("links", 0) for b in books) or 1
 
@@ -341,7 +344,7 @@ def build(books_path):
             "lv_original_language": "; ".join(e["lv_other"]),
             "hooks": "+".join(hooks), "hook_count": len(hooks), "fame": round(fame, 2),
             "score": score, "rights": verdict, "illustrations": ill_ok, "rights_note": why,
-            "top100_rank": top_rank.get(slug, ""), "batch1": "yes" if slug in batch1 or t1(b["title"]) in batch1_titles else "",
+            "top100_rank": top_rank.get(slug, ""), "published": "yes" if slug in batch1 or t1(b["title"]) in batch1_titles else "",
             "abstract": b.get("abstract") or "", "source_url": b["source_url"],
             "wikipedia": b.get("wikipedia") or "",
         })
@@ -360,11 +363,12 @@ def build(books_path):
 
     # ---- batches 2-4: rights-clear, not batch 1, at most one title per author per batch,
     #      at most 3 per author overall, no two volumes of one series in a batch.
-    pool = [r for r in out if r["rights"] in ("WORLD", "US-ONLY") and not r["batch1"] and r["hook_count"] >= 2]
+    pool = [r for r in out if r["rights"] in ("WORLD", "US-ONLY") and not r["published"] and r["hook_count"] >= 2]
     # Gutenberg-only titles already ranked in top100 (not in the SE database) join the pool
     have = {norm(r["title"]) for r in out}
-    for t in top[25:]:
-        if t["source"] == "gutenberg" and t["rights"] in ("WORLD", "US-ONLY") and norm(t["title"]) not in have:
+    for t in top:
+        if t["source"] == "gutenberg" and t["rights"] in ("WORLD", "US-ONLY") and norm(t["title"]) not in have \
+                and t["slug"] not in batch1 and t1(t["title"]) not in batch1_titles:
             pool.append({"slug": t["slug"], "title": t["title"], "author": t["author"], "hooks": t["hooks"],
                          "hook_count": len(t["hooks"].split("+")), "score": len(t["hooks"].split("+")) * 10 + 3,
                          "rights": t["rights"], "rights_note": t["rights_note"], "lv_solo": t["librivox_solo"],
