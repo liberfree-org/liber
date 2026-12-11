@@ -1,0 +1,57 @@
+# Read-to-me for many books at once: transcribe LibriVox recordings (public domain) with word times,
+# so tools/audio/align.py can find when each paragraph starts. Books to do: tools/audio/queue.json;
+# each book's recording: tools/<slug>/audio.json (made by tools/audio/librivox.py).
+# Nothing is committed: the word timings come back as one artifact, "words-all"; run the aligner on them.
+name: Audio transcribe (queue)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/audio/queue.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "matrix=$(python3 tools/audio/plan.py 120)" >> "$GITHUB_OUTPUT"
+  transcribe:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper==1.1.1 requests
+      - name: Transcribe this job's sections
+        run: |
+          mkdir -p words audio
+          for item in ${{ matrix.job.items }}; do
+            SLUG=${item%%:*}; N=${item##*:}; NNN=$(printf %03d $N)
+            URL=$(python3 -c "import json;print([s['src'] for s in json.load(open('tools/$SLUG/audio.json'))['sections'] if s['n']==$N][0])")
+            PROMPT=$(python3 -c "import json;print(json.load(open('tools/$SLUG/audio.json'))['prompt'])")
+            mkdir -p words/$SLUG
+            curl -sfL --retry 5 --retry-delay 10 -A "liber-audio-bot" -o audio/a.mp3 "$URL" || { echo "::warning::download failed $URL"; continue; }
+            python3 tools/audio/transcribe.py audio/a.mp3 words/$SLUG/s-$NNN.json "$PROMPT" || echo "::warning::transcribe failed $item"
+            rm -f audio/a.mp3
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "words-${{ matrix.job.id }}", path: words/, retention-days: 30 }
+  collect:
+    needs: transcribe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "words-*", merge-multiple: true, path: words }
+      - run: find words -name '*.json' | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "words-all", path: words/, retention-days: 30 }
