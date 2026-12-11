@@ -18,6 +18,7 @@ The Liber reader must work with a screen reader. This is the pass/fail list for 
 | 8 | Pictures: each picture has a description (alt text) or is marked as decoration | | |
 | 9 | Contrast: text and buttons meet 4.5:1 in Light, Sepia and Dark | | |
 | 10 | Zoom: text at 136% and browser zoom at 200% leave nothing cut off | | |
+| 11 | E-ink (Boox, Android Chrome): pages turn without animation, and text, page counter and toolbar stay readable in grayscale. Checked automatically by `tools/bulk/smoke.mjs`; confirm by eye on the device | | |
 
 ## Shelf (liberfree.org/read)
 

@@ -45,6 +45,27 @@
       if (b.update && navigator.onLine) checkUpdate(b, li);
     });
     showStorage();
+    elsewhere();
+  }
+  /* Books kept on your other synced devices but not this one: one tap to add, opening at the synced place. */
+  function elsewhere() {
+    var S = window.LiberSync, doc = S && S.state() && S.doc(), ul = $("elsewhere");
+    var have = shelf().map(function (x) { return x.id; }), rows = [];
+    if (doc && doc.books) Object.keys(doc.books).forEach(function (id) {
+      var b = doc.books[id];
+      if (have.indexOf(id) < 0 && b.source && /\.liber(\?|$)/.test(b.source)) rows.push(b);
+    });
+    ul.innerHTML = "";
+    $("elsewhere-wrap").hidden = !rows.length;
+    rows.forEach(function (b) {
+      var li = document.createElement("li");
+      li.innerHTML = "<span>" + esc(b.title) + "<small>" + esc(b.author || "") + (b.place && b.place.ch ? " · Chapter " + esc(b.place.ch) : "") + "</small></span>" +
+        '<button class="btn" type="button">Add</button>';
+      li.querySelector("button").addEventListener("click", function () {
+        addFromUrl(b.source, b.place ? b.place.file + (b.place.id ? "#" + b.place.id : "") : null);
+      });
+      ul.appendChild(li);
+    });
   }
   function options(li, b) {
     var ask = li.querySelector(".ask");
@@ -148,6 +169,7 @@
         /* Shared links from the saved copy point at the book's public home, not at this device. */
         if (entry.update) save("liber:" + bookDir(slug) + "source", source.replace(/\.liber(\?.*)?$/, "/"));
         if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+        if (window.LiberSync) window.LiberSync.sync();
         return entry;
       });
     });
@@ -252,6 +274,72 @@
     });
   }
 
+  /* ---------- sync your devices (sync.js does the work) ---------- */
+  function ago(t) {
+    if (!t) return "not yet";
+    var s = Math.round((Date.now() - t) / 1000);
+    return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(t).toLocaleDateString();
+  }
+  function syncStatus(t, err) { var e = $("sync-status"); e.textContent = t || ""; e.className = "status" + (err ? " err" : ""); }
+  function syncView() {
+    var S = window.LiberSync, st = S && S.state();
+    $("sync").hidden = !S;
+    if (!S) return;
+    $("sync-off").hidden = !!st; $("sync-on").hidden = !st;
+    if (st) {
+      $("sync-join").hidden = true;
+      $("sync-said").textContent = "Sync is on for this " + (st.dev || "device") + ". Last synced " + ago(st.last) + "." + (navigator.onLine ? "" : " You’re offline: changes will sync when the signal is back.");
+      if (st.error) syncStatus(st.error, true);
+    }
+  }
+  var codeTimer = null;
+  function showCode(code) {
+    $("sync-offer").hidden = false;
+    $("sync-code").textContent = code.slice(0, 4) + " " + code.slice(4);
+    var link = location.origin + BASE + "#pair=" + code;
+    function qr() {
+      try { var q = qrcode(0, "M"); q.addData(link); q.make(); $("sync-qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: "QR code to pair a device" }); } catch (e) {}
+    }
+    if (window.qrcode) qr();
+    else { var sc = document.createElement("script"); sc.src = "qrcode.js"; sc.onload = qr; document.head.appendChild(sc); }
+    clearTimeout(codeTimer);
+    codeTimer = setTimeout(function () { $("sync-offer").hidden = true; syncStatus("That code has run out. Tap Add a device for a new one."); }, 600000);
+  }
+  function pair(code) {
+    syncStatus("Pairing…");
+    window.LiberSync.join(code).then(function () {
+      syncStatus("Paired. Your place, shelf and theme now follow you."); $("sync-input").value = ""; history.replaceState(null, "", BASE);
+    }).catch(function (e) { syncStatus(e.message || "Pairing failed.", true); }).then(syncView);
+  }
+  function syncSetup() {
+    var S = window.LiberSync;
+    if (!S) { $("sync").hidden = true; return; }
+    $("sync-start").addEventListener("click", function () {
+      if (!navigator.onLine) return syncStatus("You’re offline. Sync needs a signal to start.", true);
+      syncStatus("Starting…");
+      S.start().then(function () { syncStatus("Sync is on. Now tap Add a device."); syncView(); });
+    });
+    $("sync-have").addEventListener("click", function () { $("sync-join").hidden = false; $("sync-input").focus(); });
+    $("sync-go").addEventListener("click", function () { pair($("sync-input").value); });
+    $("sync-input").addEventListener("keydown", function (e) { if (e.key === "Enter") pair(this.value); });
+    $("sync-add").addEventListener("click", function () {
+      syncStatus("Making a code…");
+      S.offer().then(function (code) { syncStatus(""); showCode(code); }).catch(function (e) { syncStatus(e.message, true); });
+    });
+    $("sync-now").addEventListener("click", function () { syncStatus("Syncing…"); S.sync().then(function () { var st = S.state(); syncStatus(st && st.error ? st.error : "Up to date.", st && st.error); syncView(); }); });
+    $("sync-stop").addEventListener("click", function () {
+      S.stop(); $("sync-offer").hidden = true;
+      syncStatus("Sync is off on this device. Your books and places stay here. To join again, use a code from another device."); syncView(); render();
+    });
+    window.addEventListener("liber-sync", function (e) {
+      var d = e.detail || {};
+      if ((d.applied || []).length || d.doc) { render(); themes(); }
+      syncView();
+    });
+    setInterval(syncView, 30000);
+    syncView();
+  }
+
   /* ---------- start ---------- */
   if (canStore) navigator.serviceWorker.register("sw.js").catch(function () {});
   function online() { $("offline").hidden = navigator.onLine; }
@@ -265,11 +353,15 @@
     e.preventDefault(); document.body.classList.remove("drop");
     var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) addFromFile(f);
   });
-  render(); samples(); tips(); themes();
+  render(); samples(); tips(); themes(); syncSetup();
 
   /* #add=<url of a .liber>&at=<chapter file>#<id>: a store's "Keep on this device" button. */
   var h = new URLSearchParams(location.hash.slice(1));
   if (h.get("missing") || new URLSearchParams(location.search).get("missing")) status("That book isn’t on this device yet. Add it below, then open it from your shelf.", true);
+  if (h.get("pair") && window.LiberSync) {
+    if (window.LiberSync.state()) { history.replaceState(null, "", BASE); syncStatus("This device is already syncing. To switch groups, tap Stop syncing here, then use the code."); }
+    else { $("sync-join").hidden = false; $("sync-input").value = h.get("pair"); pair(h.get("pair")); $("sync").scrollIntoView(); }
+  }
   if (h.get("add")) {
     var url = h.get("add"), at = h.get("at"), abs = new URL(url, location.href).href;
     var have = shelf().filter(function (x) { return x.source === abs; })[0];

@@ -21,6 +21,8 @@ A Liber book is a folder of plain HTML chapters, an `index.html`, and a `book.js
 
 Tap any paragraph to share a link straight to it. Tap ⚙ to add layers and extensions.
 
+**Tested on:** iPhone 15 (Safari, and as a Home Screen app), Windows PC (Brave), and a Boox e-ink tablet (Android, Chrome). Any modern browser should work; tell us if yours doesn't.
+
 ## Help in ten minutes
 
 You don't need to code. Pick one:
