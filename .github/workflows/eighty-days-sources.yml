@@ -1,0 +1,59 @@
+# One-off (re-runnable): fetch the public-domain sources for Around the World in Eighty Days
+# that the cloud sandbox can't reach:
+#  1. Project Gutenberg ebook 46541: Verne's French text (Hetzel, 1873) with the engravings by
+#     Alphonse de Neuville and Léon Benett. Images + French text, for the illustrations layer and
+#     the French-original layer. PG's licence pages are not kept.
+#  2. The LibriVox catalogue entry for Mark F. Smith's solo reading (version 2), so the audio
+#     can be aligned later the same way as Pride and Prejudice.
+name: Eighty Days sources
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/eighty-days-sources.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download PG 46541 (French, illustrated)
+        run: |
+          mkdir -p /tmp/pg && cd /tmp/pg
+          curl -sfL -A "liber-sources-bot" -o pg.zip https://www.gutenberg.org/cache/epub/46541/pg46541-h.zip && unzip -q pg.zip || {
+            curl -sfL -A "liber-sources-bot" -o pg46541-images.html https://www.gutenberg.org/cache/epub/46541/pg46541-images.html
+            mkdir -p images
+            grep -oE 'src="images/[^"]+"' pg46541-images.html | cut -d'"' -f2 | sort -u | while read f; do
+              curl -sfL -A "liber-sources-bot" -o "$f" "https://www.gutenberg.org/cache/epub/46541/$f"; sleep 0.3; done; }
+          find /tmp/pg -maxdepth 3 | head -30
+      - name: Keep the French text and the engravings, index them
+        run: |
+          HTML=$(find /tmp/pg -name '*.htm*' | head -1)
+          IMGDIR=$(dirname "$HTML")/images
+          OUT=tools/around-the-world-in-eighty-days/pg46541
+          mkdir -p $OUT/raw
+          cp "$IMGDIR"/* $OUT/raw/
+          # The French text, without Project Gutenberg's header and licence.
+          python3 - "$HTML" $OUT/french.html <<'PY'
+          import re, sys
+          s = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          a = re.search(r"\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^*]*\*\*\*", s)
+          b = re.search(r"\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG[^*]*\*\*\*", s)
+          body = s[a.end() if a else 0 : b.start() if b else len(s)]
+          open(sys.argv[2], "w", encoding="utf-8").write(body)
+          PY
+          python3 tools/pg-illustrations.py "$HTML" "$IMGDIR" $OUT/index.json
+          du -sh $OUT/raw; ls $OUT/raw | wc -l; wc -c $OUT/french.html
+      - name: LibriVox catalogue entry
+        run: |
+          mkdir -p tools/around-the-world-in-eighty-days/audio
+          curl -sfL "https://librivox.org/api/feed/audiobooks/?id=1989&format=json&extended=1" \
+            -o tools/around-the-world-in-eighty-days/audio/librivox-1989.json || echo "LibriVox API not reachable"
+          head -c 1500 tools/around-the-world-in-eighty-days/audio/librivox-1989.json || true
+      - name: Commit
+        run: |
+          git config user.name "liber-sources-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/around-the-world-in-eighty-days
+          git commit -m "Eighty Days sources: PG 46541 French text + Neuville/Benett engravings (public domain), LibriVox catalogue entry" || exit 0
+          git push
