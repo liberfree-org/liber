@@ -21,9 +21,9 @@ Needs Playwright and Python with Pillow (dev only); `opencv-python-headless` too
 
 | | Style | When |
 |---|---|---|
-| A | Gallery: full-bleed painting, cream title band | A painting at least 1000 px wide (every Standard Ebooks crop is 1400 x 2100) |
+| A | Gallery: the painting with a title band, in one of three layouts that vary across the shelf (a cream band, b band in the painting's own colour, c full-bleed painting with the title over it; set `"layout": {"variant"}` in `catalog/covers.json` to keep a title off a face) | A painting at least 1000 px wide (every Standard Ebooks crop is 1400 x 2100) |
 | B | Framed: cream paper, double rule, art in a window | An engraving or illustration (`"kind": "illustration"`), a small scan, or `"style": "framed"` |
-| C | Type only: colour field and title | No art we may use (`"art": null`, or no source) |
+| C | Type only: a geometric pattern of the book's own (seeded from its slug: circles, arches, diamonds, stripes or waves) in its colour, title on a light plate | No art we may use (`"art": null`, or no source) |
 
 The ink colour (band rule, author, frame) is taken from the art, so every cover differs.
 
