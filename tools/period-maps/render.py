@@ -5,15 +5,21 @@ import numpy as np
 from PIL import Image, ImageFilter
 from fit import HERE, merc, terms, fit
 OUT = os.path.join(HERE, "..", "..", "books", "pride-and-prejudice", "map")
-SHEETS = json.load(open(os.path.join(HERE, "sheets.json")))
+# Another book's sheets: render.py path/to/sheets.json [sheet-id ...]. Paths in it ("src", "points")
+# are relative to that file; "out" is the book's map folder, relative to the repository root.
+SHEETS_FILE = sys.argv.pop(1) if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else os.path.join(HERE, "sheets.json")
+BASE = os.path.dirname(os.path.abspath(SHEETS_FILE))
+SHEETS = json.load(open(SHEETS_FILE))
 
 def unmerc(x, y):
     return math.degrees(x/6378137), math.degrees(2*math.atan(math.exp(y/6378137)) - math.pi/2)
 
 def render(sid, s):
-    G = json.load(open(os.path.join(HERE, s["points"])))
+    G = json.load(open(os.path.join(BASE, s["points"])))
     cx, cy, res = fit(G, 2)
-    src = np.asarray(Image.open(os.path.join(HERE, "src", s["src"])).convert("RGB"))
+    Image.MAX_IMAGE_PIXELS = None
+    src = np.asarray(Image.open(os.path.join(BASE, "src", s["src"])).convert("RGB"))
+    out_dir = os.path.join(HERE, "..", "..", s["out"]) if s.get("out") else OUT
     H0, W0 = src.shape[:2]
     nx0, ny0, nx1, ny1 = s["neatline"]
     if "bounds" in s:
@@ -39,13 +45,13 @@ def render(sid, s):
     ix = pxc.astype(int); iy = pyc.astype(int); fx = (pxc-ix)[..., None]; fy = (pyc-iy)[..., None]
     out = src[iy, ix]*(1-fx)*(1-fy) + src[iy, ix+1]*fx*(1-fy) + src[iy+1, ix]*(1-fx)*fy + src[iy+1, ix+1]*fx*fy
     im = Image.fromarray(np.dstack([out.astype(np.uint8), np.asarray(alpha)]), "RGBA")
-    im.save(os.path.join(OUT, f"period-{sid}.webp"), quality=70, method=6)
+    im.save(os.path.join(out_dir, f"period-{sid}.webp"), quality=70, method=6)
     for w, tag in zip(s.get("sizes", []), ("m", "s")):  # WebGL has no mipmaps for one big image: smaller copies stop shimmer
-        im.resize((w, round(OH*w/OW)), Image.LANCZOS).save(os.path.join(OUT, f"period-{sid}-{tag}.webp"), quality=75, method=6)
+        im.resize((w, round(OH*w/OW)), Image.LANCZOS).save(os.path.join(out_dir, f"period-{sid}-{tag}.webp"), quality=75, method=6)
     rms = float(np.sqrt((res**2).mean()))
     print(sid, OW, OH, "rms px", round(rms, 1), "bounds", [W, S, E, N])
     return [W, S, E, N]
 
 if __name__ == "__main__":
     ids = sys.argv[1:] or list(SHEETS)
-    json.dump({sid: render(sid, SHEETS[sid]) for sid in ids}, open(os.path.join(HERE, "bounds.json"), "w"), indent=1)
+    json.dump({sid: render(sid, SHEETS[sid]) for sid in ids}, open(os.path.join(BASE, "bounds.json" if BASE == HERE else "period-bounds.json"), "w"), indent=1)
