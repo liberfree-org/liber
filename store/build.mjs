@@ -21,6 +21,13 @@ const money = (cents) => cents ? new Intl.NumberFormat("en-US", { style: "curren
 for (const b of cat.books) {
   cpSync(join(books, b.slug), join(dist, b.slug), { recursive: true });
   cpSync(join(books, b.slug + ".liber"), join(dist, b.slug + ".liber"));
+  // Cookie-free visit counts (Vercel Web Analytics) on the streamed pages only; the book sources and
+  // the downloadable .liber stay free of any script that phones home.
+  for (const f of readdirSync(join(dist, b.slug))) {
+    if (!f.endsWith(".html")) continue;
+    const p = join(dist, b.slug, f);
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", '<script defer src="/_vercel/insights/script.js"></script>\n</head>'));
+  }
 }
 // Map tiles the books' places layers point at (/tiles/...).
 cpSync(join(books, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
@@ -42,6 +49,7 @@ const page = (title, body, desc, depth) => `<!doctype html>
 <meta property="og:description" content="${esc(desc)}">
 <link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="${depth}">Bookstream</a><span class="tag">Books that are yours to keep</span></header>
@@ -49,6 +57,7 @@ ${body}
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes and sells books in <a href="https://liberfree.org">Liber</a>, the open book format. Liber is an independent, open standard: any store can sell Liber books.</p>
+  <p>We count visits without cookies or personal data.</p>
 </footer>
 </body>
 </html>
