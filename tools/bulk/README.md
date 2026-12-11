@@ -58,6 +58,20 @@ Converter changes in batch 1: endnotes split over several files are merged; chap
 (`se:bridgehead`, as in Bryant's Iliad) stay as shareable paragraphs instead of subtitles; headings inside
 chapters get IDs (`c012-h01`); forward links between notes resolve; tables read as rows so they page on phones.
 
+## Batch 2 (11 Dec 2026): 25 more titles
+
+Same steps as batch 1; configs in `catalog/batch2/`, ID locks in `catalog/ids/`. Taken from `catalog/batches.csv`
+batch 2, minus Lessons in Penmanship (needs an image-first converter: Milestones 4d) and the two Gutenberg-only
+titles (The Arabian Nights, The Rime of the Ancient Mariner: no Standard Ebooks text; they wait for the Gutenberg
+converter). Backfilled with the next three batch 3 titles whose author is not already in batch 2: Jane Eyre,
+Crime and Punishment, Anna Karenina. Rights gate: all WORLD. Notes by Claude Sonnet 5.5 (1,018 notes, labelled).
+
+Converter changes in batch 2: play speeches wrapped in `<div epub:type="z3998:verse">` or a letter `<blockquote>`
+inside the table cell were dropped (Hamlet lost 3.7% of its words); now kept, and every verse line of a speech
+gets its own ID (`c004-p0022-l03`), so a single line of Shakespeare can be shared. Table captions are kept as
+`<caption>` (EPUBCheck caught bare text in Les Misérables' household accounts). Cover: The Great Gatsby's
+Standard Ebooks art (Francis Cugat, died 1981) fails the life+70 rule; it uses Whistler's 1875 *Falling Rocket*.
+
 ## Batch 3 (11 Dec 2026): 25 more titles
 
 Same steps as batch 1; configs in `catalog/batch3/`, ID locks in `catalog/ids/`. Taken from `catalog/batches.csv`

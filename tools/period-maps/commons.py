@@ -3,7 +3,7 @@ Reads tools/period-maps/request.json:
   {"search": ["query", ...], "fetch": [{"title": "File:...", "width": 6000, "as": "name.jpg"}]}
 Writes search-results.json (candidates with size, date, licence) and src/<as> + src/<as>.json (metadata).
 Optional: commons.py <request.json> uses another request file and writes next to it (<its folder>/src/)."""
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else __file__))
 REQ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "request.json")
 API = "https://commons.wikimedia.org/w/api.php"
@@ -23,7 +23,7 @@ def meta(ii):
             "page": ii.get("descriptionurl")}
 
 req = json.load(open(REQ))
-if req.get("search"):
+if req.get("search") and not os.path.exists(os.path.join(HERE, "search-results.json")):
     out = {}
     for q in req["search"]:
         r = api(action="query", generator="search", gsrsearch=q, gsrnamespace=6, gsrlimit=25,
@@ -32,6 +32,9 @@ if req.get("search"):
     json.dump(out, open(os.path.join(HERE, "search-results.json"), "w"), indent=1, ensure_ascii=False)
 os.makedirs(os.path.join(HERE, "src"), exist_ok=True)
 for f in req.get("fetch", []):
+    if os.path.exists(os.path.join(HERE, "src", f["as"])):
+        continue  # already fetched: keeps re-runs light on Commons (it rate-limits bots)
+    time.sleep(2)
     r = api(action="query", titles=f["title"], prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=f.get("width", 6000))
     ii = r["query"]["pages"][0]["imageinfo"][0]
     m = meta(ii); m["title"] = f["title"]
