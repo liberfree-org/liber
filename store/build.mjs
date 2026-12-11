@@ -159,6 +159,14 @@ const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}"
 const chips = (items, depth) => items.map(([label, q]) => `<a class="chip" href="${depth}browse/${qs(q)}">${esc(label)}</a>`).join("");
 const genreCounts = () => { const m = new Map(); for (const b of shown) for (const g of b.genres) m.set(g, (m.get(g) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
 
+// Cover art credit, from book.json coverArt (type-only covers have none).
+const coverCredit = (slug) => {
+  const c = JSON.parse(readFileSync(join(booksDir, slug, "book.json"), "utf8")).coverArt;
+  if (!c) return "";
+  const what = `<i>${esc(c.title)}</i>, ${esc(c.artist)}${c.year ? `, ${esc(c.year)}` : ""}`;
+  return `<p class="small credit">Cover: ${c.source ? `<a href="${esc(c.source)}" rel="noopener">${what}</a>` : what}. Public domain.</p>`;
+};
+
 // ---------- home ----------
 const dayIndex = (d, n) => Math.floor(d / 86400000) % n;
 const botdCard = (b, depth, label) => `<div class="botd-card">
@@ -397,6 +405,7 @@ for (const b of books) {
     ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}</li>`).join("")}</ul>` : ""}
     ${more.length ? `<h2>More by ${esc(b.author)}</h2><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
     ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
+    ${isLive ? coverCredit(b.slug) : ""}
   </div>
 </div>`,
   }));

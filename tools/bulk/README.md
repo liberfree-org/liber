@@ -10,6 +10,7 @@ in the pull request.
 | 2. Rights | `rights_gate.py` | WORLD / US-ONLY / FAIL / HOLD per title (US: published by 1930; life+70: every creator died by 1955; pictures before 1929). |
 | 3. Convert | `se_convert.py` | Any Standard Ebooks repo -> Liber package. Follows the spine; front matter, parts, poems, plays, endnotes. Text and metadata only. |
 | 4. Check | `check_book.py` | Runs [libercheck](../libercheck/README.md) (every spec rule, the same check as GitHub and Bookstream), with the ID lock `<slug>.ids.json`, then fails on lost words versus the source. |
+| 4b. Cover | [`../covers/make-covers.mjs`](../covers/README.md) | Cover from the public-domain painting Standard Ebooks chose (gallery style), else the book's own illustration (framed), else type only. Credits it in book.json `coverArt`. Check the artist died by 1955. |
 | 5. Smoke | `smoke.mjs` | Opens chapters on a phone-sized screen: no script errors, page counter, page turn works, nothing wider than the page. |
 | 6. Review | [liber-book-review](../../skills/liber-book-review/SKILL.md) | The judgment pass before "merge": sample reading, notes accuracy and tone, rights claims, phone test. |
 
@@ -44,6 +45,7 @@ cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/sty
 # AI notes layer (Claude Sonnet 5.5, labelled): writer drafts books/<slug>/layers/notes.json, then
 python3 tools/bulk/notes_tool.py install books/<slug> "<one-line description>"
 python3 tools/bulk/notes_tool.py check books/<slug>
+node tools/covers/make-covers.mjs <slug>    # cover + store copy; check the credit (artist died by 1955)
 python3 tools/liber-pack.py books/<slug>
 node tools/libercheck/cli.mjs books/<slug> --ids catalog/ids/<slug>.ids.json
 ```
