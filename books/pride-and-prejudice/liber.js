@@ -48,8 +48,13 @@
   var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-p\d+/.test(location.hash) && cameFromOutside);
 
   /* ---------- text size ---------- */
-  var SIZES = [0.85, 0.93, 1, 1.1, 1.22, 1.36];
-  var size = load("liber:size", 2);
+  var SIZES = [0.7, 0.77, 0.85, 0.93, 1, 1.1, 1.22, 1.36];
+  /* Saved as the scale itself, so adding sizes never moves a reader's choice. */
+  var size = SIZES.indexOf(load("liber:text-scale", 0));
+  if (size < 0) {
+    var old = load("liber:size", null);   /* older readers saved an index into [0.85 … 1.36] */
+    size = typeof old === "number" && old >= 0 && old <= 5 ? old + 2 : SIZES.indexOf(1);
+  }
   function applySize() { root.style.setProperty("--text-scale", SIZES[size]); }
   applySize();
 
@@ -1097,7 +1102,7 @@
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
-        save("liber:size", size); applySize(); relayout();
+        save("liber:text-scale", SIZES[size]); applySize(); relayout();
         s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
       });
     });
