@@ -242,6 +242,8 @@ class Book:
                 return "\n".join(self.render(u, c, drama) for c in el)
             return (f'<section class="{" ".join(cls + ["sub"])}">\n'
                     + "\n".join("  " + self.render(u, c, drama) for c in el) + "\n</section>")
+        if t == "caption":  # table caption (Les Misérables' household accounts)
+            return f"<caption>{self.inner(u, el, drama).strip()}</caption>"
         if t not in INLINE | BLOCK:
             self.r.add(f"element:{t}")
             return escape(flat(el), quote=False)
@@ -308,7 +310,13 @@ class Book:
             text_td = body[-1] if body else None
             if text_td is None:
                 continue
-            blocks = [c for c in text_td if tag(c) in ("p", "table")]
+            def speech_blocks(el):  # <td><div epub:type="z3998:verse"><p>...</p></div></td> too
+                for c in el:
+                    if tag(c) in ("div", "blockquote"):
+                        yield from speech_blocks(c)
+                    elif tag(c) in ("p", "table"):
+                        yield c
+            blocks = list(speech_blocks(text_td))
             persona = (f'<b class="persona">{escape(flat(who), quote=False)}</b> ' if who is not None and flat(who) else "")
             if not blocks:
                 s = self.inner(u, text_td, True).strip()
@@ -323,10 +331,14 @@ class Book:
                     if tag(b) == "table":
                         out.append(self.drama_table(u, b))
                         continue
+                    pid = self.nid(u)
+                    if self.is_verse(b):  # verse speech: one ID per line, as in poems (c012-p0022-l01)
+                        spans = [c for c in b if tag(c) == "span"]
+                        self.lines.update({id(c): f"{pid}-l{n:02d}" for n, c in enumerate(spans, 1)})
                     s = self.inner(u, b, True).strip()
                     u.words += len(re.sub(r"<[^>]+>", " ", s).split())
                     cls = "speech" if first and persona else "speech cont"
-                    out.append(f'<p id="{self.nid(u)}" class="{cls}">{persona if first else ""}{s}</p>')
+                    out.append(f'<p id="{pid}" class="{cls}">{persona if first else ""}{s}</p>')
                     first = False
         return "\n  ".join(out)
 
