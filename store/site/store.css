@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --ink: #16202a; --muted: #5b6670; --bg: #ffffff; --line: #e3e7ea; --accent: #0f6e6a; --accent-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e9eef1; --muted: #9aa6ae; --bg: #0f1418; --line: #26313a; --accent: #3fb5ad; --accent-ink: #0b1215; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.top { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.tag { color: var(--muted); font-size: 0.95rem; }
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 1rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
+.lede { color: var(--muted); max-width: 36rem; margin: 0 0 2rem; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 2rem 1.5rem; }
+.card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+.card img, .cover { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 20px rgba(0,0,0,0.16); }
+.card .t { font-weight: 600; margin-top: 0.75rem; line-height: 1.3; }
+.card .a { color: var(--muted); font-size: 0.92rem; }
+.card .p { font-size: 0.92rem; margin-top: 0.2rem; color: var(--accent); font-weight: 600; }
+.book { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+@media (max-width: 40rem) { .book { grid-template-columns: 1fr; gap: 1.5rem; } .book .cover { max-width: 11rem; } }
+.by { color: var(--muted); margin: 0; }
+.price { font-size: 1.35rem; font-weight: 700; margin: 1rem 0 0.75rem; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; text-decoration: none; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.buy { margin: 0; }
+.blurb { margin-top: 1.5rem; font-size: 1.05rem; }
+.features { padding-left: 1.2rem; margin: 0; }
+.features li { margin: 0.35rem 0; }
+.small { color: var(--muted); font-size: 0.88rem; margin-top: 1.5rem; }
+.foot { max-width: 60rem; margin: 2.5rem auto 0; padding: 1.25rem 1.25rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+.foot code { font-size: 0.9em; }
