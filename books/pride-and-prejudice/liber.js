@@ -246,9 +246,7 @@
      paragraph by paragraph at the same place. The book's own files never change; turning it off
      puts the text back exactly as it was. Notes and names are taken off first and put back after. */
   var swapped = null;
-  function reapply(ids) {
-    ids.forEach(function (id) { if (LAYERS[id] && isOn(id)) getLayer(id).then(function (d) { if (d) { LAYERS[id].remove(); LAYERS[id].apply(d); } }); });
-  }
+  function reapply(kinds) { kinds.forEach(function (k) { reapplyKind(k); }); }
   function applyTranslation(d) {
     if (swapped) return;
     ["notes", "people"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
@@ -302,7 +300,7 @@
       if (moment && p && section.contains(p)) pageMedia.push({ kind: "place", i: i, p: p, it: it });
     });
   }
-  function applyNotes(d) {
+  function applyNotes(d, layerId) {
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
@@ -311,7 +309,7 @@
       if (at < 0) return;
       wrap(p, at, at + it.quote.length, function () {
         var s = el("span", "lx-note");
-        s.dataset.note = i; s.tabIndex = 0; s.setAttribute("role", "button");
+        s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
       });
     });
@@ -356,30 +354,118 @@
     var l = layerInfo(id);
     return !!(l && l.on);
   }
+  /* A layer's kind says how it is drawn (notes, translation...). A book's own layers use their id;
+     extension layers name their kind, so several notes layers can be on at once. */
+  function kindOf(id) {
+    var l = layerInfo(id);
+    return l && l.kind && LAYERS[l.kind] ? l.kind : id;
+  }
   function setLayer(id, on) {
     layerOn = layerOn || {};
     layerOn[id] = on;
+    var k = kindOf(id);
+    if (on && k === "translation") (manifest && manifest.layers || []).forEach(function (l) {
+      if (l.id !== id && kindOf(l.id) === "translation") layerOn[l.id] = false;   /* one other edition at a time */
+    });
     save(bookKey + "layers", layerOn);
-    return getLayer(id).then(function (d) {
-      if (!d || !LAYERS[id]) return;
-      LAYERS[id].remove();
-      if (on) LAYERS[id].apply(d);
-      relayout();
+    return reapplyKind(k).then(relayout);
+  }
+  /* Take a kind off the page, then put back every layer of that kind that is on. */
+  function reapplyKind(k) {
+    if (!LAYERS[k]) return Promise.resolve();
+    var ids = (manifest && manifest.layers || []).filter(function (l) { return usable(l) && kindOf(l.id) === k && isOn(l.id); })
+      .map(function (l) { return l.id; });
+    return Promise.all(ids.map(getLayer)).then(function (ds) {
+      LAYERS[k].remove();
+      ds.forEach(function (d, i) { if (d) LAYERS[k].apply(d, ids[i]); });
     });
   }
   function getLayer(id) {
     if (layerData[id]) return Promise.resolve(layerData[id]);
     var l = layerInfo(id);
     if (!l) return Promise.resolve(null);
-    return fetch(l.file).then(function (r) { return r.json(); }).then(function (d) { layerData[id] = d; return d; })
-      .catch(function () { return null; });
+    return fetch(l.file).then(function (r) { return r.json(); }).then(function (d) {
+      if (l.ext) { d.ext = true; d.title = d.title || l.title; }
+      layerData[id] = d; return d;
+    }).catch(function () { return null; });
+  }
+
+  /* ---------- extensions: layers made by anyone, listed in the Liber extensions library ----------
+     An extension is a layer file (for now: notes or a translation) keyed to one book's paragraph IDs.
+     The library is /extensions/index.json on liberfree.org, built from the GitHub repo, where every
+     extension arrives as a pull request. Extensions are data, never code: they cannot run scripts. */
+  var EXT_KINDS = { notes: true, translation: true };
+  var EXT_LIBRARY = "https://liberfree.org/extensions/index.json";
+  var EXT_HOW = "https://github.com/liberfree-org/liber/blob/main/EXTENSIONS.md";
+  function installed() { return load(bookKey + "ext", []); }
+  function withExtensions(m) {
+    m.layers = (m.layers || []).filter(function (l) { return !l.ext; }).concat(installed().filter(function (x) {
+      return EXT_KINDS[x.kind];
+    }).map(function (x) {
+      return { id: "ext-" + x.id, kind: x.kind, file: x.file, title: x.title, about: x.description, ai: x.ai,
+        by: x.by, lang: x.lang, badge: x.badge, ext: true, on: true };
+    }));
+    return m;
+  }
+  function libraryUrl() {
+    /* Same site when served from liberfree.org or a preview; the public library otherwise (a downloaded book). */
+    return /^https?:/.test(location.protocol) ? "/extensions/index.json" : EXT_LIBRARY;
+  }
+  function extensionRows() {
+    var list = installed();
+    if (!list.length) return '<p class="lx-hint">None yet. Extensions are layers made by readers and contributors: extra notes, guides, other languages.</p>';
+    return list.map(function (x) {
+      var id = "ext-" + x.id;
+      return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(id) + '"' + (isOn(id) ? " checked" : "") +
+        "><span><strong>" + esc(x.title) + "</strong><small>" + esc(x.by || "") + (x.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
+        ' · <a href="#" data-ext-remove="' + esc(x.id) + '">Remove</a></small></span></label>';
+    }).join("");
+  }
+  function extensionsSheet() {
+    var s = sheet('<div class="lx-kicker">Extensions library</div>' +
+      '<p class="lx-hint">Layers made by readers and contributors for this book. They sit on top of the text and never change it.</p>' +
+      '<input class="lx-ext-search" type="search" placeholder="Search extensions" aria-label="Search extensions">' +
+      '<div class="lx-ext-list"><p class="lx-hint">Loading the library…</p></div>' +
+      '<p class="lx-hint"><a href="' + EXT_HOW + '" target="_blank" rel="noopener">Make your own extension ›</a></p>', "lx-settings lx-ext");
+    var listBox = s.querySelector(".lx-ext-list"), all = [];
+    function draw() {
+      var q = s.querySelector(".lx-ext-search").value.toLowerCase().trim(), have = {};
+      installed().forEach(function (x) { have[x.id] = true; });
+      var shown = all.filter(function (x) {
+        return !q || (x.title + " " + x.description + " " + (x.by || "")).toLowerCase().indexOf(q) >= 0;
+      });
+      listBox.innerHTML = shown.length ? shown.map(function (x) {
+        return '<div class="lx-ext-item"><div><strong>' + esc(x.title) + "</strong><small>" + esc(x.description) + "<br>" +
+          esc(x.by || "") + (x.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</small></div>" +
+          (have[x.id] ? '<button type="button" disabled>Added</button>' : '<button type="button" data-ext-add="' + esc(x.id) + '">Add</button>') + "</div>";
+      }).join("") : '<p class="lx-hint">' + (all.length ? "Nothing matches." : "No extensions for this book yet. Be the first!") + "</p>";
+      listBox.querySelectorAll("[data-ext-add]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var x = all.filter(function (e) { return e.id === b.dataset.extAdd; })[0];
+          if (!x) return;
+          var base = libraryUrl().replace(/index\.json$/, "");
+          var list = installed().filter(function (e) { return e.id !== x.id; });
+          list.push({ id: x.id, title: x.title, description: x.description, by: x.by, ai: !!x.ai, kind: x.kind,
+            lang: x.lang, badge: x.badge, file: new URL(x.file, new URL(base, location.href)).href });
+          save(bookKey + "ext", list);
+          withExtensions(manifest);
+          setLayer("ext-" + x.id, true).then(function () { toast("Added: " + x.title); draw(); });
+        });
+      });
+    }
+    s.querySelector(".lx-ext-search").addEventListener("input", draw);
+    fetch(libraryUrl()).then(function (r) { return r.json(); }).then(function (lib) {
+      var bookId = manifest && manifest.id;
+      all = (lib.extensions || []).filter(function (x) { return EXT_KINDS[x.kind] && (x.book === bookId || x.book === "*"); });
+      draw();
+    }).catch(function () { listBox.innerHTML = '<p class="lx-hint">The library needs an internet connection.</p>'; });
   }
   function startLayers() {
     if (!isChapter) return Promise.resolve();
     return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
-      manifest = m; setAuthor(m);
+      manifest = withExtensions(m); setAuthor(m);
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
-        return getLayer(l.id).then(function (d) { if (d) LAYERS[l.id].apply(d); });
+        return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
       return Promise.all(jobs);
     }).catch(function () { manifest = manifest || null; });
@@ -387,10 +473,10 @@
 
   /* ---------- popups for notes, names and pictures ---------- */
   function showNote(span) {
-    var d = layerData.notes, it = d && d.items[+span.dataset.note];
+    var d = layerData[span.dataset.layer || "notes"], it = d && d.items[+span.dataset.note];
     if (!it) return;
     span.classList.add("lx-active");
-    sheet('<div class="lx-kicker">Note' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
+    sheet('<div class="lx-kicker">' + (d.ext ? esc(d.title || "Extension") : "Note") + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-quote">“' + esc(it.quote) + '”</p><p>' + esc(it.text) + "</p>", "lx-pop");
   }
   function showPerson(span) {
@@ -1047,7 +1133,10 @@
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
   var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
-  function usable(l) { return !!LAYERS[l.id] && (!LAYERS[l.id].only || LAYERS[l.id].only(l)); }
+  function usable(l) {
+    var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
+    return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
+  }
   function toggleable() {
     return manifest ? (manifest.layers || []).filter(usable).map(function (l) { return l.id; }) : [];
   }
@@ -1090,7 +1179,7 @@
     });
   }
   function layerRows() {
-    var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates"; }) : [];
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates" && !l.ext; }) : [];
     return layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
@@ -1166,12 +1255,29 @@
         "><span><strong>" + esc((layerData.audio && layerData.audio.reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
+      (isChapter && manifest ? '<div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
+        '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div>' : "") +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
       '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
       '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a></div>' +
       '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
     s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
+    var find = s.querySelector("[data-ext-find]");
+    if (find) find.addEventListener("click", function (e) { e.preventDefault(); extensionsSheet(); });
+    s.querySelectorAll("[data-ext-remove]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var id = a.dataset.extRemove, lid = "ext-" + id, k = kindOf(lid);
+        if (layerOn) delete layerOn[lid];
+        save(bookKey + "layers", layerOn || {});
+        save(bookKey + "ext", installed().filter(function (x) { return x.id !== id; }));
+        delete layerData[lid];
+        withExtensions(manifest);
+        reapplyKind(k).then(relayout);
+        closeSheet(); settingsPanel();
+      });
+    });
     s.querySelectorAll("[data-size]").forEach(function (b) {
       b.addEventListener("click", function () {
         size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));

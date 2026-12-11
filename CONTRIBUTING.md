@@ -7,6 +7,7 @@ Welcome. Liber is meant to belong to many people, and contributions are welcome 
 - **Try things and tell us.** Open an issue with an idea, a question or something that broke.
 - **Shape the spec.** Comment on spec issues and pull requests. Plain-language feedback counts.
 - **Build the reader.** Pick an issue labelled `good first issue` or `help wanted`.
+- **Make an extension.** Notes, a glossary or a translation for any Liber book, that every reader can add in one tap. See [EXTENSIONS.md](EXTENSIONS.md).
 - **Free a book.** Help convert, proof and annotate public-domain books.
 - **Spread the word.** Point people to [liberfree.org](https://liberfree.org).
 
