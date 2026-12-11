@@ -20,6 +20,7 @@ const notes = read("notes.json").books; // "Why it matters" notes from 7reads Bo
 // Planned titles show on previews so the store can be tested at scale; production shows finished books only.
 const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
 
+const SYNC = '<script defer src="/shelf/sync.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [9999, "1900 to 1930"]];
@@ -69,11 +70,12 @@ mkdirSync(dist, { recursive: true });
 for (const b of cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
   cpSync(join(booksDir, b.slug + ".liber"), join(dist, b.slug + ".liber"));
-  // Cookie-free visit counts on the streamed pages only; book sources and .liber files stay script-free.
+  // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n</head>"));
+    // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n</head>"));
   }
 }
 cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
