@@ -310,7 +310,7 @@
   function startLayers() {
     if (!isChapter) return Promise.resolve();
     return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
-      manifest = m;
+      manifest = m; setAuthor(m);
       var jobs = (m.layers || []).filter(function (l) { return LAYERS[l.id] && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[l.id].apply(d); });
       });
@@ -398,7 +398,7 @@
         box._map = m;
         var now = m.sceneAt(here.at), cap = box.querySelector(".lx-map-now");
         if (cap && now) cap.innerHTML = "The story is at <strong>" + esc(now.name) + "</strong>" +
-          (now.fictional ? " <small>(invented by Austen)</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
+          (now.fictional ? " <small>(invented by " + esc(author.split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
           (here.ids.length ? '. Also on this page: ' + here.ids.map(function (id) {
             var p = placeById(id); return p ? esc(p.name) : ""; }).join(", ") : "") + ".";
         m.update(here.prevAt, [], false).then(function () { setTimeout(function () { m.update(here.at, here.ids); }, 250); });
@@ -573,7 +573,11 @@
 
   /* ---------- share a paragraph or a quote ---------- */
   var bookTitle = (document.title.split(" · ")[1] || document.title);
-  var author = "Jane Austen";
+  var author = "";
+  function setAuthor(m) {
+    author = ((m && m.authors) || []).filter(function (a) { return !a.role || a.role === "author"; })
+      .map(function (a) { return a.name; }).join(" and ");
+  }
   function chapterLabel() { return isChapter ? "Chapter " + chapterNo : ""; }
   function shareUrl(id, quote) {
     var top = null;
@@ -1078,7 +1082,7 @@
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
     }).join("") : "";
     var rows = layerRows();
-    var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. Austen’s words never change.</p>' + rows : "";
+    var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. The author’s words never change.</p>' + rows : "";
     var s = sheet(
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
