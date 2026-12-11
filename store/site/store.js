@@ -32,7 +32,7 @@
         document.querySelector("#botd .botd-card").innerHTML =
           '<a href="books/' + b.s + '/">' + cover(b) + '</a><div><p class="kicker">Book of the Day</p><h2><a href="books/' + b.s + '/">' + esc(b.t) +
           '</a></h2><p class="by">' + esc(b.a) + ", " + yearLabel(b.y) + "</p><p>" + esc(b.d) +
-          '</p><div class="actions"><a class="btn primary" href="' + b.s + '/">Read now</a><a class="btn" href="books/' + b.s + '/">About this edition</a></div></div>';
+          '</p><div class="actions"><a class="btn primary" href="' + b.s + '/" target="_blank" rel="noopener">Read now</a><a class="btn" href="books/' + b.s + '/">About this edition</a></div></div>';
       });
     }
   }

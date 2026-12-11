@@ -163,7 +163,7 @@ const botdCard = (b, depth, label) => `<div class="botd-card">
       <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
       <p class="by">${esc(b.author)}, ${yearLabel(b.year)}</p>
       <p>${esc(b.blurb || b.summary || "")}</p>
-      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
+      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
@@ -276,7 +276,7 @@ for (const p of pathsData.paths) {
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
       <p>${esc(s.why)}</p>
-      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
+      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
     </li>`;
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
@@ -380,7 +380,7 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}</div>
     ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}` : `<p class="price">Coming soon</p>`}
     ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
