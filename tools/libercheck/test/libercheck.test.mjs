@@ -22,7 +22,7 @@ ${body}
 function good() {
   const book = {
     liber: "0.1", id: "urn:liber:tiny:test", title: "Tiny", authors: [{ name: "A. Writer", role: "author" }],
-    language: "en", edition: "2026-12-11", rights: "public-domain", published: "1900", cover: "images/cover.svg",
+    language: "en", edition: "2026-12-11", rights: "public-domain", published: "1900", cover: "images/cover.jpg", coverArt: null,
     chapters: [{ file: "ch-001.html", title: "Chapter 1", words: 22 }, { file: "ch-002.html", title: "Chapter 2", words: 21 }],
     layers: [
       { id: "notes", file: "layers/notes.json", title: "Notes", ai: true },
@@ -33,9 +33,9 @@ function good() {
     "mimetype": "application/vnd.liber+zip",
     "book.json": JSON.stringify(book),
     "style.css": "body{font-family:serif}",
-    "images/cover.svg": "<svg xmlns='http://www.w3.org/2000/svg'/>",
+    "images/cover.jpg": "x",
     "images/one.jpg": "x",
-    "index.html": page("Tiny", `<h1>Tiny</h1><img src="images/cover.svg" alt="Cover"><p><a href="ch-001.html">Start reading</a></p>`),
+    "index.html": page("Tiny", `<h1>Tiny</h1><img src="images/cover.jpg" alt="Cover"><p><a href="ch-001.html">Start reading</a></p>`),
     "ch-001.html": page("Chapter 1 · Tiny", `<section id="c001"><h1 id="c001-h">Chapter 1</h1>
 <p id="c001-p0001">It was a bright cold day in spring, and the clocks were striking ten as she left.</p>
 <p id="c001-p0002">See <a href="ch-002.html#c002-p0001">the next part</a> for what came after that.</p></section>`),
@@ -76,6 +76,11 @@ const cases = [
   ["manifest/chapters", editBook((b) => { b.chapters.push({ file: "ch-003.html", title: "Chapter 3" }); })],
   ["manifest/words", editBook((b) => { b.chapters[0].words = 900; })],
   ["manifest/files", editBook((b) => { b.cover = "images/nope.jpg"; })],
+  ["manifest/cover", editBook((b) => { delete b.cover; delete b.coverArt; })],
+  ["manifest/cover", (m) => { editBook((b) => { b.cover = "images/cover.svg"; })(m); m["images/cover.svg"] = "<svg/>"; }],
+  ["rights/cover-credit", editBook((b) => { delete b.coverArt; })],
+  ["rights/cover-credit", editBook((b) => { b.coverArt = { title: "A painting" }; })],
+  ["rights/picture-date", editBook((b) => { b.coverArt = { artist: "B. Painter", year: "1950", licence: "public-domain" }; })],
   ["manifest/layer-ids", editBook((b) => { b.layers[1].id = "notes"; })],
   ["package/chapter-names", (m) => { editBook((b) => { b.chapters[1].file = "two.html"; })(m); m["two.html"] = m["ch-002.html"]; }],
   ["content/banned", (m) => { m["ch-001.html"] = m["ch-001.html"].replace("</section>", "<iframe src='x.html'></iframe></section>"); }],

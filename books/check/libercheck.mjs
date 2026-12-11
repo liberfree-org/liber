@@ -36,6 +36,8 @@ export const RULES = {
   "manifest/words":         ["warn", "Chapter word counts are present and roughly right", "Rebuild book.json so each chapter's words matches its text (the converter does this)."],
   "manifest/files":         ["fail", "Files named in book.json exist (cover, extras, layers)", "Add the file or fix the path in book.json."],
   "manifest/layer-ids":     ["fail", "Layer ids in book.json are unique", "Give each layer its own id."],
+  "manifest/cover":         ["warn", "The book has a raster cover (JPEG or PNG) named in book.json", 'Make one with tools/covers/make-covers.mjs <slug>, or add images/cover.jpg (2:3, at least 600 x 900) and set "cover" in book.json. Reading apps cannot show SVG covers.'],
+  "rights/cover-credit":    ["warn", "Cover art is credited in book.json coverArt", 'Add "coverArt": {"title", "artist", "year", "source", "licence"}. Type-only covers need no credit: set "coverArt": null.'],
   "manifest/label":         ["warn", "A chapter label, when present, is short text", 'Use a label such as "Act 2" (plays only, at the publisher\'s choice).'],
   // Content
   "content/banned":         ["fail", "No forms, iframes, objects or embeds", "Remove the element: books must read the same offline and cannot collect data."],
@@ -343,6 +345,11 @@ function checkManifest(b, pkg, add) {
     }
   }
   if (b.cover && !pkg.has(b.cover)) add("manifest/files", "book.json", `cover not found: ${b.cover}.`);
+  if (!b.cover) add("manifest/cover", "book.json", "No cover.");
+  else if (!/\.(jpe?g|png)$/i.test(b.cover)) add("manifest/cover", "book.json", `${b.cover} is not JPEG or PNG.`);
+  if (b.cover && !("coverArt" in b)) add("rights/cover-credit", "book.json", "No coverArt credit.");
+  else if (b.coverArt && (!b.coverArt.artist || !b.coverArt.licence)) add("rights/cover-credit", "book.json", "coverArt needs at least artist and licence.");
+  else if (b.coverArt && /^\d{4}/.test(String(b.coverArt.year)) && parseInt(b.coverArt.year, 10) >= 1929) add("rights/picture-date", "book.json", `Cover art dated ${b.coverArt.year}.`);
   for (const x of b.extras || []) if (x && x.file && !pkg.has(x.file)) add("manifest/files", "book.json", `extra not found: ${x.file}.`);
   const lids = new Set();
   for (const L of b.layers || []) {

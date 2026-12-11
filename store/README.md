@@ -30,6 +30,6 @@ The build publishes the store's public catalog as static [OPDS](https://opds.io)
 
 Only finished books are in the feed. Each publication's acquisition link is its `.liber` file (`application/vnd.liber+zip`, open access when free, buy when priced), plus links to read in the browser and to the store page. EPUB links join when the "classic edition" export exists.
 
-Reading apps want raster covers, so `store/site/covers/<slug>.png` holds a PNG of each book's SVG cover. After adding a book, run `node tools/store-covers.mjs` (needs Playwright; dev only). The build warns when a cover is missing.
+Covers: each book has `images/cover.jpg` (1200 x 1800, named in book.json, credited in `coverArt`), and `store/site/covers/<slug>.jpg` is a 600 x 900 copy for store tiles and OPDS thumbnails. Both are made by `node tools/covers/make-covers.mjs <slug>` (needs Playwright; dev only); see tools/covers/README.md. The build warns when a cover is missing.
 
 The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).
