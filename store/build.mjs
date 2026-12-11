@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const SITE = "https://bookstream.global";
 const books = join(here, "..", "books");
 const dist = join(here, "dist");
 const cat = JSON.parse(readFileSync(join(here, "catalog.json"), "utf8"));
@@ -34,6 +35,17 @@ cpSync(join(books, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p)
 // The extensions library data, mirrored so the reader's same-site lookup (/extensions/index.json) works.
 // The library page itself stays on liberfree.org (vercel.json redirects /extensions/ there).
 cpSync(join(books, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
+
+// The Liber reader app (shelf + offline), the same code liberfree.org serves at /read/, kept here at /shelf/.
+// Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
+cpSync(join(books, "read"), join(dist, "shelf"), { recursive: true });
+writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
+  about: "Free books from Bookstream.",
+  books: cat.books.filter((b) => !b.price).map((b) => {
+    const m = JSON.parse(readFileSync(join(books, b.slug, "book.json"), "utf8"));
+    return { id: m.id, title: b.title, author: b.author, store: "Bookstream", liber: "/" + b.slug + ".liber" };
+  }),
+}, null, 2));
 
 // 2. Store pages.
 cpSync(join(here, "site"), dist, { recursive: true });
@@ -99,6 +111,8 @@ for (const b of cat.books) {
       <a class="btn primary" href="../../${b.slug}/">Read now</a>
       ${buy(b, "../../")}
     </div>
+    ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
+      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}
     <p class="blurb">${esc(b.blurb)}</p>
     <h2>In this edition</h2>
     <ul class="features">${b.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>

@@ -40,6 +40,22 @@
       "source": "/around-the-world-in-eighty-days.liber",
       "destination": "https://bookstream.global/around-the-world-in-eighty-days.liber",
       "statusCode": 301
+    },
+    {
+      "source": "/read/books/:slug/:path*",
+      "destination": "/read/?missing=:slug",
+      "statusCode": 302
+    }
+  ],
+  "headers": [
+    {
+      "source": "/read/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liber reader</title>
+<meta name="description" content="Your Liber books, kept on this device. They open with no signal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liber">
+<meta name="theme-color" content="#fbf8f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<script>try { var t = JSON.parse(localStorage.getItem("liber:theme") || "null"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<style>
+  :root { --paper: #fbf8f2; --ink: #1f1b16; --muted: #6b6257; --accent: #7a2e2a; --rule: #e2d9cb; --card: #fffdf8;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #141210; --ink: #e8e1d6; --muted: #a39a8e; --accent: #d99a84; --rule: #34302a; --card: #1d1a17; } }
+  html[data-theme="light"] { --paper: #fbf8f2; --ink: #1f1b16; --muted: #6b6257; --accent: #7a2e2a; --rule: #e2d9cb; --card: #fffdf8; color-scheme: light; }
+  html[data-theme="sepia"] { --paper: #f3e9d2; --ink: #3a2e20; --muted: #74644f; --accent: #7a2e2a; --rule: #d9c9a8; --card: #f8f0dc; color-scheme: light; }
+  html[data-theme="dark"] { --paper: #141210; --ink: #e8e1d6; --muted: #a39a8e; --accent: #d99a84; --rule: #34302a; --card: #1d1a17; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.5;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h1 { font-weight: normal; letter-spacing: 0.12em; margin: 0; font-size: 1.6rem; }
+  h2 { font-weight: normal; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.8rem; font-family: var(--sans); }
+  a { color: var(--accent); }
+  button, input { font: inherit; font-family: var(--sans); }
+  .btn { font-size: 0.95rem; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 2rem; padding: 0.55rem 1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn.primary { background: var(--accent); color: var(--paper); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.5rem 1.25rem; }
+  .shelf li { position: relative; }
+  .shelf a.open { display: block; color: inherit; text-decoration: none; }
+  .shelf img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--card); box-shadow: 0 4px 16px rgba(0,0,0,0.18); border-radius: 2px; }
+  .shelf .t { margin-top: 0.6rem; font-size: 1rem; line-height: 1.25; }
+  .shelf .a, .shelf .where { font: 0.82rem var(--sans); color: var(--muted); margin-top: 0.2rem; }
+  .bar { height: 3px; background: var(--rule); border-radius: 2px; margin-top: 0.45rem; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .more { position: absolute; top: 0.3rem; right: 0.3rem; width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: rgba(0,0,0,0.55); color: #fff; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+  .ask { font: 0.85rem var(--sans); margin-top: 0.4rem; display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  .ask .btn { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+  .empty { color: var(--muted); }
+  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 0.8rem; padding: 1rem 1.1rem; }
+  .panel p { margin: 0.3rem 0 0.8rem; }
+  .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.6rem 0; }
+  .row input[type="url"] { flex: 1 1 14rem; min-width: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--paper); color: var(--ink); }
+  .file { position: relative; overflow: hidden; }
+  .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .samples { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+  .samples li { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--rule); }
+  .samples small { display: block; font: 0.8rem var(--sans); color: var(--muted); }
+  .status { font: 0.95rem var(--sans); min-height: 1.4em; margin: 1rem 0 0; }
+  .status.err { color: #b3261e; }
+  progress { width: 100%; height: 0.5rem; accent-color: var(--accent); }
+  .note { font: 0.85rem var(--sans); color: var(--muted); }
+  .tip { border-left: 3px solid var(--accent); padding: 0.4rem 0.8rem; margin: 1rem 0; font: 0.92rem var(--sans); background: var(--card); }
+  .drop { outline: 3px dashed var(--accent); outline-offset: -8px; }
+  .theme { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .theme button { padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; font-size: 0.85rem; }
+  .theme button[aria-checked="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>LIBER</h1>
+    <span class="note" id="offline" hidden>Offline</span>
+  </header>
+  <p class="note" style="margin-top:0.2rem">Your books, kept on this device. They open with no signal.</p>
+
+  <div id="tip"></div>
+
+  <h2 id="shelf-h">Your shelf</h2>
+  <ul class="shelf" id="shelf" aria-labelledby="shelf-h"></ul>
+  <p class="empty" id="empty" hidden>No books here yet. Add one below: it stays on this device and opens offline.</p>
+
+  <h2 id="add-h">Add a book</h2>
+  <section class="panel" aria-labelledby="add-h">
+    <div class="row">
+      <label class="sr" for="link">Link to a .liber file</label>
+      <input type="url" id="link" placeholder="Paste a link to a .liber book" autocomplete="off">
+      <button class="btn primary" id="add-link" type="button">Add</button>
+    </div>
+    <div class="row">
+      <span class="btn file">Open a .liber file<input type="file" id="file" accept=".liber,application/zip,application/x-liber+zip" aria-label="Open a .liber file"></span>
+      <span class="note">or drop one here</span>
+    </div>
+    <div id="samples-wrap" hidden>
+      <p class="note" style="margin:1rem 0 0">Free books from Liber stores:</p>
+      <ul class="samples" id="samples"></ul>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </section>
+
+  <h2 id="theme-h">Theme</h2>
+  <div class="theme" role="radiogroup" aria-labelledby="theme-h" id="theme"></div>
+
+  <footer class="note">
+    <p>Books are plain HTML, with no DRM. Each is a .liber file you can keep, copy and open anywhere. <a href="https://liberfree.org">About Liber</a></p>
+    <p id="storage"></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
