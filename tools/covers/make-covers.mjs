@@ -1,4 +1,4 @@
-// Makes Liber book covers: books/<slug>/images/cover.jpg (1200 x 1800) plus a 600 x 900 store copy
+// Makes Liber book covers: books/<slug>/images/cover.jpg (1200 x 1800) plus store copies (400/600/900, JPEG + WebP)
 // in store/site/covers/<slug>.jpg (tiles, Book of the Day, OPDS thumbnails).
 //
 // Three styles, as a progressive fallback (Charlie, 11 Dec):
@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -41,14 +42,17 @@ let slugs = args.filter((a) => !a.startsWith("--"));
 if (args.includes("--all")) slugs = readdirSync(booksDir).filter((d) => existsSync(join(booksDir, d, "book.json")));
 if (!slugs.length) { console.error("usage: node tools/covers/make-covers.mjs <slug ...> | --all [--force] [--type-only]"); process.exit(2); }
 
+const crops = join(root, "catalog", "cover-crops.json");
+const cropMap = existsSync(crops) ? JSON.parse(readFileSync(crops, "utf8")) : { about: "Where Standard Ebooks' cover crop sits in the full scan (cover.source.*), found by tools/covers/art.py locate. Lets covers be cut from the original scan at full resolution.", books: {} };
+const py = (...a) => JSON.parse(execFileSync("python3", [join(here, "art.py"), ...a.map(String)], { encoding: "utf8", maxBuffer: 1 << 26 }));
 const overrides = existsSync(join(root, "catalog", "covers.json")) ? JSON.parse(readFileSync(join(root, "catalog", "covers.json"), "utf8")).books : {};
 
 // ---------- art lookup ----------
 const SE_RAW = (repo, path) => `https://raw.githubusercontent.com/standardebooks/${repo}/master/${path}`;
-async function fetchTo(url, dest) {
+async function fetchTo(url, dest, quiet = false) {
   if (existsSync(dest)) return true;
   const r = await fetch(url);
-  if (!r.ok) { console.warn(`  could not fetch ${url}: ${r.status}`); return false; }
+  if (!r.ok) { if (!quiet) console.warn(`  could not fetch ${url}: ${r.status}`); return false; }
   writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
   return true;
 }
@@ -68,13 +72,24 @@ async function findArt(slug, book) {
   const repo = m[1].replace(/\//g, "_");
   const file = join(cache, slug + "-se.jpg");
   if (!(await fetchTo(SE_RAW(repo, "images/cover.jpg"), file))) return null;
+  // SE's cover.jpg is a 1400 x 2100 re-encode, often upscaled from a smaller scan. Cut from the
+  // original scan (cover.source.*) instead, at the same spot, when we can find it.
+  let src = file, rect = null;
+  for (const ext of ["jpg", "png"]) {
+    const sf = join(cache, `${slug}-se-source.${ext}`);
+    if (!(await fetchTo(SE_RAW(repo, `images/cover.source.${ext}`), sf, true))) continue;
+    rect = cropMap.books[slug]?.rect || py("locate", file, sf)?.rect || null;
+    if (rect) { src = sf; cropMap.books[slug] = { rect }; }
+    else console.warn(`  ${slug}: could not place SE's crop in its source scan; using the crop`);
+    break;
+  }
   const colophonFile = join(cache, slug + "-se-colophon.xhtml");
   if (!(await fetchTo(SE_RAW(repo, "src/epub/text/colophon.xhtml"), colophonFile))) return null;
   const c = clean(readFileSync(colophonFile, "utf8"));
   const hit = c.match(/cover page is adapted from (.+?), a painting completed (?:in |circa |in the )?(.+?) by (.+?)\.\s+The cover/);
   if (!hit) { console.warn(`  ${slug}: no painting credit in SE colophon; using type-only`); return null; }
   return {
-    file, layout: o?.layout || {},
+    file: src, rect, layout: o?.layout || {},
     credit: {
       title: hit[1], artist: hit[3], year: hit[2].replace(/^(circa )/, "c. "),
       source: `https://standardebooks.org/ebooks/${m[1]}`,
@@ -106,14 +121,14 @@ html,body{margin:0}body{font-family:G;-webkit-font-smoothing:antialiased}
 .cv{width:600px;height:900px;position:relative;overflow:hidden;--c:#5a3a2a}
 .cv.b{background:#f4ede1;color:#2b2118;text-align:center}
 .b .r1{position:absolute;inset:26px;border:3px solid var(--c)}.b .r2{position:absolute;inset:40px;border:1px solid var(--c)}
-.b .win{position:absolute;left:90px;right:90px;top:84px;height:450px;background-size:cover;background-position:var(--pos,center 30%);border:1px solid var(--c);box-shadow:0 0 0 8px #f4ede1,0 0 0 9px var(--c)}
+.b .win{position:absolute;left:90px;right:90px;top:84px;height:450px;background-size:100% 100%;border:1px solid var(--c);box-shadow:0 0 0 8px #f4ede1,0 0 0 9px var(--c)}
 .b .win.oval{border-radius:50%}
 .b .tb{position:absolute;top:556px;left:60px;right:60px;height:190px;display:flex;flex-direction:column;justify-content:center}
 .b .au{position:absolute;top:762px;width:100%;font-size:23px;letter-spacing:7px;text-transform:uppercase}
 .b .mk{position:absolute;top:818px;width:100%;font-size:14px;letter-spacing:8px;color:var(--c)}
 h1{font-weight:400;line-height:1.02;margin:0}
 h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:var(--c);line-height:1.15}
-.cv.a{background:#222 var(--img) center/cover no-repeat;background-position:var(--pos,center)}
+.cv.a{background:#222}.a .art{position:absolute;left:0;top:0;width:600px;height:616px;background:var(--img) 0 0/100% 100% no-repeat}
 .a .band{position:absolute;left:0;right:0;bottom:0;height:290px;background:rgba(250,245,235,.97);border-top:6px solid var(--c);text-align:center;color:#2b2118}
 .a .tb{position:absolute;top:26px;left:40px;right:40px;height:150px;display:flex;flex-direction:column;justify-content:center}
 .a h1{font-weight:600;text-wrap:balance}.a h1 .w,.a h1 i{display:inline;font-size:1em;color:inherit;font-style:normal;line-height:inherit}
@@ -129,11 +144,11 @@ h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:va
 .c .mk{position:absolute;bottom:62px;width:100%;font-size:14px;letter-spacing:8px;opacity:.7}
 </style></head><body>
 ${art?.style === "gallery"
-  ? `<div class="cv a" id="cv" style="--img:url(${pathToFileURL(art.file).href});--pos:${art.layout.position || "center"}">
+  ? `<div class="cv a" id="cv"><div class="art" style="--img:url(${pathToFileURL(art.box).href})"></div>
   <div class="band"><div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div></div>`
   : art
   ? `<div class="cv b" id="cv"><div class="r1"></div><div class="r2"></div>
-  <div class="win ${art.layout.shape === "oval" ? "oval" : ""}" style="background-image:url(${pathToFileURL(art.file).href});--pos:${art.layout.position || "center 30%"}"></div>
+  <div class="win ${art.layout.shape === "oval" ? "oval" : ""}" style="background-image:url(${pathToFileURL(art.box).href})"></div>
   <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`
   : `<div class="cv c" id="cv"><div class="r1"></div><div class="orn">❦</div>
   <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="ln"></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`}
@@ -165,7 +180,9 @@ window.fit = () => { const box = document.querySelector(".tb"), h = box.querySel
 // ---------- render ----------
 const { chromium } = createRequire(import.meta.url)("playwright");
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 600, height: 900 }, deviceScaleFactor: 2 });
+// Rendered once at 3x (1800 x 2700); art.py then makes every size from that one picture.
+const SCALE = 3;
+const ctx = await browser.newContext({ viewport: { width: 600, height: 900 }, deviceScaleFactor: SCALE });
 const p = await ctx.newPage();
 const tmp = join(cache, "_page.html");
 writeFileSync(tmp, "<!doctype html><title>x</title>"); await p.goto(pathToFileURL(tmp).href);
@@ -179,21 +196,27 @@ for (const slug of slugs) {
   const art = await findArt(slug, book);
   if (art) {
     const r = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, pathToFileURL(art.file).href).catch(() => [0, 0]);
-    art.style = art.layout.style || (art.kind === "illustration" || r[0] < 1000 ? "framed" : "gallery");
+    // Gallery needs a painting; size is judged on the part we show (SE crops: the rect in the scan).
+    const shownW = art.rect ? art.rect[2] - art.rect[0] : r[0];
+    art.style = art.layout.style || (art.kind === "illustration" || (shownW < 1000 && !art.rect) || r[0] < 600 ? "framed" : "gallery");
+    // Cut the art for its box at render resolution (one Lanczos resize, no browser scaling).
+    const [bw, bh] = art.style === "gallery" ? [600, 616] : [420, 450];
+    const pos = String(art.layout.position || "").match(/(\d+)%\s*$/);
+    const focus = art.layout.focus || [0.5, pos ? +pos[1] / 100 : art.style === "gallery" ? 0.4 : 0.3];
+    art.box = join(cache, `_${slug}-box.png`);
+    const used = py("prep", art.file, art.box, bw * SCALE, bh * SCALE, ...(art.rect || []), ...(art.rect ? focus : [0, 0, r[0], r[1], ...focus]));
+    art.detail = used.sourcePxPerPx;
   }
   writeFileSync(tmp, page(book, art));
   await p.goto(pathToFileURL(tmp).href);
   await p.evaluate(() => document.fonts.ready);
-  const ink = art?.layout.ink || await p.evaluate(([src, seed]) => window.ink(src, seed), [art ? "data:image/jpeg;base64," + readFileSync(art.file).toString("base64") : null, slug]);
+  const ink = art?.layout.ink || await p.evaluate(([src, seed]) => window.ink(src, seed), [art ? "data:image/png;base64," + readFileSync(art.box).toString("base64") : null, slug]);
   await p.evaluate((c) => { document.getElementById("cv").style.setProperty("--c", c); window.fit(); }, ink);
   mkdirSync(join(dir, "images"), { recursive: true });
-  await p.locator("#cv").screenshot({ path: dest, type: "jpeg", quality: 84 });
-  // Store copy at 600 x 900
-  const small = await browser.newPage({ viewport: { width: 600, height: 900 }, deviceScaleFactor: 1 });
-  await small.goto(pathToFileURL(tmp).href); await small.evaluate(() => document.fonts.ready);
-  await small.evaluate((c) => { document.getElementById("cv").style.setProperty("--c", c); window.fit(); }, ink);
-  await small.locator("#cv").screenshot({ path: join(storeCovers, slug + ".jpg"), type: "jpeg", quality: 80 });
-  await small.close();
+  const png = join(cache, `_${slug}-render.png`);
+  await p.locator("#cv").screenshot({ path: png, type: "png" });
+  // Book cover 1200 x 1800; store: 400/600/900 wide, JPEG + WebP (600 JPEG is the OPDS thumbnail).
+  py("encode", png, dest, storeCovers, slug);
   // book.json: cover + credit (key order kept; cover goes where it was or after "source")
   const next = {};
   for (const [k, v] of Object.entries(book)) {
@@ -213,8 +236,9 @@ for (const slug of slugs) {
     writeFileSync(idx, h);
   }
   if (existsSync(join(dir, "images", "cover.svg"))) rmSync(join(dir, "images", "cover.svg"));
-  console.log(`made    ${slug}  ${art ? `${art.style}: ${art.credit.artist}, ${art.credit.title}` : "type only"}  ink ${ink}`);
+  console.log(`made    ${slug}  ${art ? `${art.style}: ${art.credit.artist}, ${art.credit.title} (detail ${art.detail} src px/px)` : "type only"}  ink ${ink}`);
   made++;
 }
 await browser.close();
+writeFileSync(crops, JSON.stringify(cropMap, null, 2) + "\n");
 console.log(`${made} cover(s) made. Repack changed books: python3 tools/liber-pack.py books/<slug>`);

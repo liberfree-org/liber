@@ -65,6 +65,7 @@ section { margin: 0 0 2.75rem; }
 @media (prefers-color-scheme: dark) { .cv.ph { background: hsl(var(--h) 20% 20%); color: hsl(var(--h) 30% 86%); border-color: hsl(var(--h) 20% 30%); } }
 .card.soon .p { color: var(--muted); font-weight: 500; }
 .card img.cv { aspect-ratio: auto; }
+picture { display: contents; }
 /* browse */
 .browse { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; align-items: start; }
 @media (max-width: 48rem) { .browse { grid-template-columns: 1fr; } }
