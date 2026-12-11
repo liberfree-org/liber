@@ -27,7 +27,7 @@
     list.slice().sort(function (a, b) { return (b.opened || b.added || 0) - (a.opened || a.added || 0); }).forEach(function (b) {
       var p = place(b.slug), total = b.chapters || 0;
       var href = bookDir(b.slug) + (p && p.file ? p.file + (p.id ? "#" + p.id : "") : "index.html");
-      var where = p && p.ch ? "Chapter " + p.ch + (total ? " of " + total : "") : "Not started";
+      var where = p && p.ch ? (p.label || "Chapter " + p.ch + (total ? " of " + total : "")) : "Not started";
       var pct = p && p.ch && total ? Math.round(((p.ch - 1) + (p.pages ? (p.page || 1) / p.pages : 0)) / total * 100) : 0;
       var li = document.createElement("li");
       li.innerHTML = '<a class="open" href="' + esc(href) + '">' +
@@ -59,7 +59,7 @@
     $("elsewhere-wrap").hidden = !rows.length;
     rows.forEach(function (b) {
       var li = document.createElement("li");
-      li.innerHTML = "<span>" + esc(b.title) + "<small>" + esc(b.author || "") + (b.place && b.place.ch ? " · Chapter " + esc(b.place.ch) : "") + "</small></span>" +
+      li.innerHTML = "<span>" + esc(b.title) + "<small>" + esc(b.author || "") + (b.place && b.place.ch ? " · " + esc(b.place.label || "Chapter " + b.place.ch) : "") + "</small></span>" +
         '<button class="btn" type="button">Add</button>';
       li.querySelector("button").addEventListener("click", function () {
         addFromUrl(b.source, b.place ? b.place.file + (b.place.id ? "#" + b.place.id : "") : null);
