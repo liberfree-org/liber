@@ -16,6 +16,8 @@ Welcome. Liber is meant to belong to many people, and contributions are welcome 
 1. Open an issue first for anything larger than a small fix, so we can agree on the approach.
 2. Fork the repo, make your change on a branch, and open a pull request.
 3. Keep pull requests small and focused. Explain what changed and why.
+4. If you changed a book or an extension, run **libercheck** before you push: `node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids`. GitHub runs the same check on every pull request; a book that fails can't merge. See [tools/libercheck](tools/libercheck/README.md).
+5. New or heavily changed books also get a human-judgment review (sample reading, notes, rights, phone test). The checklist is the [liber-book-review skill](skills/liber-book-review/SKILL.md); you can run it with your own Claude or follow it by hand.
 
 ## Licences of your contribution
 

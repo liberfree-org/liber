@@ -38,6 +38,10 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 | [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`, and its packed `.liber` file. See [books/README.md](books/README.md). |
 | [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
 | [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). |
+| [tools/libercheck/](tools/libercheck) | **libercheck**: checks any book or `.liber` file against the spec, with a fix for every problem. Runs on every pull request and before Bookstream publishes. |
+| [skills/liber-book-review/](skills/liber-book-review/SKILL.md) | A Claude skill for the human-judgment review: sample reading, notes accuracy and tone, rights claims, phone test. Use it with your own Claude. |
+
+Check any book: `node tools/libercheck/cli.mjs <book-folder or .liber>` (Node 18+, nothing to install).
 
 The reader is a small script inside each book, so a book works on its own. The spec (v0.1) is being written in the open; ask in an issue to see the draft.
 
