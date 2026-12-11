@@ -242,6 +242,8 @@ class Book:
                 return "\n".join(self.render(u, c, drama) for c in el)
             return (f'<section class="{" ".join(cls + ["sub"])}">\n'
                     + "\n".join("  " + self.render(u, c, drama) for c in el) + "\n</section>")
+        if t == "caption":  # table caption (Les Misérables' household accounts)
+            return f"<caption>{self.inner(u, el, drama).strip()}</caption>"
         if t not in INLINE | BLOCK:
             self.r.add(f"element:{t}")
             return escape(flat(el), quote=False)
