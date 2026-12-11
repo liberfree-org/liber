@@ -88,6 +88,8 @@ def main(folder, repo=None):
         html = (folder / c["file"]).read_text(encoding="utf-8")
         for i, body in re.findall(r'<p id="(c\d{3}-p\d+)"[^>]*>(.*?)</p>', html, re.S):
             now[i] = hashlib.sha1(TEXT(body).encode()).hexdigest()[:10]
+        for i, body in re.findall(r'<span id="(c\d{3}-p\d+-l\d+)"[^>]*>(.*?)</span>', html, re.S):
+            now[i] = hashlib.sha1(TEXT(body).encode()).hexdigest()[:10]  # poem lines
     lock = folder.parent / f"{folder.name}.ids.json"  # outside the package; commit it
     if lock.exists():
         old = json.loads(lock.read_text())

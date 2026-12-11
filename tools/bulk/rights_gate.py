@@ -15,7 +15,8 @@ Rules (not legal advice; a person signs off on anything not WORLD):
 
 Verdicts:
   WORLD     publish everywhere.
-  US-ONLY   PD in the US but not under life+70: needs a decision (skip, or geo-block).
+  US-ONLY   PD in the US but not under life+70. Policy (Charlie, 11 Dec 2026): include
+            them, flagged; they may still be in copyright in the UK and EU.
   FAIL      not PD in the US (or a living translator with no open licence).
   HOLD      a date is missing: fill it in, then re-run.
 Illustrations are judged separately: a title can pass with ill_ok = no (text only).

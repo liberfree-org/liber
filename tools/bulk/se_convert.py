@@ -229,6 +229,14 @@ class Book:
         attrs = []
         if t in ID_BLOCKS:
             attrs.append(("id", self.nid(u)))
+        if t == "p" and self.is_verse(el):
+            # Verse: every line gets its own ID (c012-p0003-l02), so one line of a poem can be shared.
+            pid = attrs[0][1]
+            spans = [c for c in el if tag(c) == "span"]
+            self.lines.update({id(c): f"{pid}-l{n:02d}" for n, c in enumerate(spans, 1)})
+        if t == "span" and id(el) in self.lines:
+            attrs.append(("id", self.lines.pop(id(el))))
+            cls.append("line")
         if cls:
             attrs.append(("class", " ".join(cls)))
         if t == "a" and el.get("href"):
@@ -260,6 +268,13 @@ class Book:
     def nid(self, u):
         u.block += 1
         return f"c{u.num:03d}-p{u.block:04d}"
+
+    @staticmethod
+    def is_verse(p):
+        kids = [c for c in p]
+        return (any(tag(c) == "br" for c in kids)
+                and all(tag(c) in ("span", "br") for c in kids)
+                and not (p.text or "").strip())
 
     def is_drama(self, el):
         return any("z3998:persona" in types(td) for td in el.iter(X + "td"))
@@ -332,6 +347,7 @@ class Book:
         self.out.mkdir(parents=True, exist_ok=True)
         files = [u.file for u in self.units]
         self.note_ids = {}
+        self.lines = {}
         order = sorted(range(len(self.units)), key=lambda i: self.units[i].kind != "notes")  # notes first: links need their IDs
         for i in order:
             u = self.units[i]
