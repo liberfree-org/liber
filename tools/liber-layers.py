@@ -449,7 +449,9 @@ def main(book, src_dir):
     if (s := src("money.json")):
         print("money:", build_money(book, s))
     if (src_dir / "plates.json").exists():
-        LAST_EXTRA[0] = ("places.html", "Places") if (src_dir / "places.json").exists() else ("timeline.html", "Timeline")
+        LAST_EXTRA[0] = (("places.html", "Places") if (src_dir / "places.json").exists()
+                         else ("timeline.html", "Timeline") if (src_dir / "timeline.json").exists()
+                         else ("index.html", "Contents"))   # a book with pictures only
         AFTER_PLACES[0] = ("illustrations.html", "Illustrations")
         NEXT_AFTER_TIMELINE[0] = ("places.html", "Places") if (src_dir / "places.json").exists() else ("illustrations.html", "Illustrations")
     if (s := src("plates.json")):

@@ -112,3 +112,41 @@ python3 tools/bulk/seed_7reads.py build <books.json>   # -> catalog/se-seed.csv,
 - **Batches 2 to 4** (`catalog/batches.csv`): rights WORLD or US-ONLY, two or more hooks,
   not already published (`catalog/batch1/`, Pride and Prejudice, Around the World in Eighty Days), one title per author per batch and at most
   three per author overall. Hand picks in `catalog/seed/extra.csv` go first in batch 2.
+
+## Project Gutenberg titles (11 Dec 2026)
+
+For titles Standard Ebooks has not done. `pg_convert.py` is the sister of `se_convert.py`: same
+output, same IDs (`c012-p0003`, verse lines `c012-p0003-l02`), so libercheck, ID locks, notes, covers,
+EPUB and packing are unchanged. Configs in `catalog/gutenberg/<slug>.json` (where the book starts and
+stops, which headings are chapters, glosses, line numbers; see the tool's docstring).
+
+- **Boilerplate and trademark.** PG's header, footer and licence are removed, and the run fails if
+  "Gutenberg" is left anywhere in the chapters (PG's trademark must not appear in a changed copy).
+  The title page credits the text plainly: "Text from Project Gutenberg".
+- **Typography.** Straight quotes and `--` become curly quotes and dashes (`'t was`, `'gan` stay
+  apostrophes); editors' line numbers in verse are removed; `[Sidenote: ...]` can become a gloss.
+- **Pictures.** PG's own pictures become a plates layer source (never inside the text), only when the
+  config credits the illustrator. When PG's text has no pictures, `ia_plates.py` cuts them from an
+  Internet Archive scan of an illustrated printing: it finds the picture on each page from the scan's
+  OCR (the gap in the text, with printed words masked out), trims it to its ink, takes the caption,
+  and keys it to the paragraph printed just before it (or, for verse captions, to the stanza quoted).
+  Hand fixes per page: `captions`, `at`, `box`, `rotate`. Look at every crop before shipping.
+
+```
+curl -sL https://www.gutenberg.org/cache/epub/<n>/pg<n>-images.html -o /tmp/pg<n>.html
+python3 tools/bulk/pg_convert.py /tmp/pg<n>.html books/<slug> catalog/gutenberg/<slug>.json
+cp books/pride-and-prejudice/liber.js books/<slug>/
+cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
+python3 tools/bulk/ia_plates.py find <ia-item>                       # candidate picture pages
+python3 tools/bulk/ia_plates.py build books/<slug> catalog/gutenberg/<slug>.json /tmp/<slug>-src
+python3 tools/liber-layers.py books/<slug> /tmp/<slug>-src             # plates layer + illustrations.html
+python3 tools/bulk/ia_plates.py install books/<slug> "<about line>"
+# then notes, cover, pack, ID lock and checks as in batch 1
+```
+
+First two: **The Arabian Nights Entertainments** (Lang's 1898 selection, PG 128; 63 drawings by
+H. J. Ford from a Longmans printing on the Internet Archive, the four later colour plates left out
+because their first-publication date is unclear) and **The Rime of the Ancient Mariner** (Coleridge's
+1834 text with his glosses, from the poem in PG 11101 only, without the school edition's introduction
+and notes; 20 engravings by Noel Paton, 1863, from the 1875 Tompkins printing). No scan of Doré's
+Mariner was reachable from the cloud (Wikimedia is blocked), so Paton's plates stand in.
