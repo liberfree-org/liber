@@ -25,7 +25,7 @@ The build publishes the store's public catalog as static [OPDS](https://opds.io)
 
 - OPDS 2.0: `https://bookstream.global/opds/catalog.json` (navigation, a group per reading path, every book; facets by sort, genre and feature; authors; paths)
 - OPDS 1.2 for older apps: `https://bookstream.global/opds/v1/catalog.xml`
-- Search: `api/opds-search.js` (a Vercel function reading `/opds/search-index.json`), linked from both feeds; OpenSearch description at `/opds/v1/opensearch.xml`
+- Search: `api/opds-search.js` (a Vercel function; the build writes its index to `api/_opds-index.json`), linked from both feeds; OpenSearch description at `/opds/v1/opensearch.xml`
 - A human page at `/opds/` explains how to add the feed to a reading app.
 
 Only finished books are in the feed. Each publication's acquisition link is its `.liber` file (`application/vnd.liber+zip`, open access when free, buy when priced), plus links to read in the browser and to the store page. EPUB links join when the "classic edition" export exists.

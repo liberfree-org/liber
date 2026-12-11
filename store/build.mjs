@@ -90,7 +90,7 @@ cpSync(join(here, "site"), dist, { recursive: true });
 const BASE = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE;
 const opdsStats = buildOpds({
   dist, base: BASE, store: cat.store, currency: cat.currency, paths: pathsData.paths, features: FEATURES,
-  books: live, covers: join(here, "site", "covers"),
+  books: live, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
   manifest: new Map(cat.books.map((b) => [b.slug, JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"))])),
 });
 console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsStats.v2} OPDS 2.0 feeds, ${opdsStats.v1} OPDS 1.2 feeds`);

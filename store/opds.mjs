@@ -26,6 +26,7 @@ const x = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
  * @param o.paths      reading paths (paths.json)
  * @param o.features   feature key -> label
  * @param o.covers     folder of PNG covers (slug.png)
+ * @param o.searchIndex where to write the search function's index
  */
 export function buildOpds(o) {
   const { dist, base, store, currency, manifest, paths, features } = o;
@@ -138,8 +139,6 @@ export function buildOpds(o) {
     mkdirSync(dirname(f), { recursive: true });
     writeFileSync(f, JSON.stringify(obj, null, 1));
   }
-  // The search function reads this small index (the same fields search matches on the store pages).
-  writeFileSync(join(dist, "opds", "search-index.json"), JSON.stringify(books.map((b) => ({ s: b.slug, q: [b.title, b.author, ...b.genres, ...b.features.map((f) => features[f] || f)].join(" ").toLowerCase(), pub: pub(b) }))));
 
   // ---------- OPDS 1.2 (Atom), for apps that predate 2.0 ----------
   const v1 = (p) => u(`/opds/v1/${p}.xml`);
@@ -220,8 +219,11 @@ ${img}${acq}    <link rel="alternate" href="${x(u(`/${b.slug}/`))}" type="text/h
   <Url type="${ACQ1}" template="${x(u("/api/opds-search"))}?format=atom&amp;query={searchTerms}"/>
 </OpenSearchDescription>
 `);
-  // Search results in Atom reuse the same entries.
-  writeFileSync(join(dist, "opds", "v1", "search-entries.json"), JSON.stringify(Object.fromEntries(books.map((b) => [b.slug, entry(b)]))));
+  // The search function's index (api/_opds-index.json, gitignored): match text plus the ready-made 2.0 and 1.2 entries.
+  writeFileSync(o.searchIndex, JSON.stringify({
+    index: books.map((b) => ({ s: b.slug, q: [b.title, b.author, ...b.genres, ...b.features.map((f) => features[f] || f)].join(" ").toLowerCase(), pub: pub(b) })),
+    entries: Object.fromEntries(books.map((b) => [b.slug, entry(b)])),
+  }));
 
   return { v2: files.size, v1: xml.size, books: books.length, paths: livePaths.length };
 }
