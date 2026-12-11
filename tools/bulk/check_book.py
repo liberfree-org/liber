@@ -9,7 +9,7 @@ pull request and Bookstream runs before publishing), with the ID lock at
 first run). With a Standard Ebooks repo it also fails on lost words versus the source.
 Needs Node 18+. Licence: MIT. Python 3 standard library only.
 """
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +48,9 @@ def main(folder, repo=None):
     if repo:
         src = source_words(repo)
         loss = (src - st["words"]) / max(src, 1)
-        if abs(loss) > 0.01:
+        # Losses over 1% fail. Gains (headings, poem titles, datelines counted in the book but not in the
+        # source's paragraphs) fail over LIBER_MAX_GAIN (default 1%); the queue allows 6% for poetry and plays.
+        if loss > 0.01 or -loss > float(os.environ.get("LIBER_MAX_GAIN", "0.01")):
             errors.append({"rule": "pipeline/words", "file": None,
                            "message": f"word count {st['words']} vs source {src} ({loss:+.1%})"})
     status = "FAIL" if errors else "PASS"
