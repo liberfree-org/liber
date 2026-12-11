@@ -11,6 +11,7 @@ writes the IDs out. It fails loudly if a phrase is missing.
 
 Sources (all optional):
   notes.json     popup notes:   [chapter, phrase, note]
+  money.json     sums of money: [chapter, phrase, pounds, pounds_high|null, yearly, label] + "rates"
   plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit]
                  (builds illustrations.html, a spoiler-safe gallery)
   people.json    who's who, families and marriages (also builds people.html)
@@ -84,6 +85,23 @@ def build_notes(book, src):
     data = header(src, "notes")
     data["items"] = items
     write_json(book / "layers" / "notes.json", data)
+    return len(items)
+
+
+def build_money(book, src):
+    items = []
+    for ch, phrase, low, high, yearly, label in src["money"]:
+        at, quote = find(book, ch, phrase)
+        it = {"at": at, "quote": quote, "gbp": low, "label": label}
+        if high:
+            it["gbp_high"] = high
+        if yearly:
+            it["yearly"] = True
+        items.append(it)
+    data = header(src, "money")
+    data["rates"] = src["rates"]
+    data["items"] = items
+    write_json(book / "layers" / "money.json", data)
     return len(items)
 
 
@@ -404,6 +422,8 @@ def main(book, src_dir):
 
     if (s := src("notes.json")):
         print("notes:", build_notes(book, s))
+    if (s := src("money.json")):
+        print("money:", build_money(book, s))
     if (src_dir / "plates.json").exists():
         LAST_EXTRA[0] = ("places.html", "Places") if (src_dir / "places.json").exists() else ("timeline.html", "Timeline")
         AFTER_PLACES[0] = ("illustrations.html", "Illustrations")
