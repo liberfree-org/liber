@@ -32,8 +32,8 @@ CLASS_MAP = {
 }
 # Elements that are highlightable blocks and get a paragraph ID
 ID_BLOCKS = {"p", "blockquote", "li", "table", "figure"}
-KEEP_INLINE = {"em", "i", "b", "strong", "abbr", "span", "br", "a", "sup", "sub"}
-KEEP_BLOCK = {"hr", "p", "blockquote", "header", "footer", "ul", "ol", "li"}
+KEEP_INLINE = {"em", "i", "b", "strong", "abbr", "span", "br", "a", "sup", "sub", "time", "td", "th"}
+KEEP_BLOCK = {"hr", "p", "blockquote", "header", "footer", "ul", "ol", "li", "table", "tbody", "thead", "tr"}
 
 
 def classes_for(el):
@@ -75,6 +75,8 @@ class ChapterWriter:
         cls = classes_for(el)
         if cls:
             attrs.append(("class", " ".join(cls)))
+        if tag == "time" and el.get("datetime"):
+            attrs.append(("datetime", el.get("datetime")))
         if tag == "a" and el.get("href"):
             attrs.append(("href", el.get("href")))
         if tag not in KEEP_INLINE | KEEP_BLOCK:
@@ -95,6 +97,8 @@ class ChapterWriter:
         s = self.text(el.text)
         for c in el:
             s += self.render(c, depth) + self.text(c.tail)
+        if tag in ("td", "th"):
+            s = s.strip()
         if tag == "p":
             s = s.strip()
             self.words += len(re.sub(r"<[^>]+>", "", s).split())
@@ -128,7 +132,8 @@ def nav(prev_file, next_file, where):
 
 def index_page(cfg, chapters):
     """Cover + working table of contents + about this edition."""
-    authors = ", ".join(a["name"] for a in cfg["authors"])
+    authors = " and ".join(a["name"] for a in cfg["authors"] if a.get("role", "author") == "author")
+    translators = " and ".join(a["name"] for a in cfg["authors"] if a.get("role") == "translator")
     parts = cfg.get("_parts") or [{"title": None, "from": 1, "to": len(chapters)}]
     toc = []
     for part in parts:
@@ -136,12 +141,16 @@ def index_page(cfg, chapters):
         for n in range(part["from"], part["to"] + 1):
             c = chapters[n - 1]
             items.append(
-                f'      <li><a href="{c["file"]}"><span class="toc-title">{c["title"]}</span></a></li>')
+                f'      <li><a href="{c["file"]}"><span class="toc-title">{c["title"]}</span>'
+                + (f' <span class="toc-sub">{escape(c["subtitle"], quote=False)}</span>' if c.get("subtitle") else "")
+                + '</a></li>')
         heading = f'    <h3>{escape(part["title"])}</h3>\n' if part["title"] else ""
         toc.append(f'  <section class="part">\n{heading}    <ol start="{part["from"]}">\n'
                    + "\n".join(items) + "\n    </ol>\n  </section>")
     cover = (f'  <img class="cover" src="{cfg["cover"]}" alt="{escape(cfg["title"])}, '
              f'by {escape(authors)}">\n' if cfg.get("cover") else "")
+    trans_line = (f'  <p class="book-meta">Translated by {escape(translators)}</p>\n'
+                  if translators else "")
     about = "\n".join(f"    <p>{p}</p>" for p in cfg.get("_about", []))
     extras = ("  <p class=\"extras-links\">" + "".join(
         f'<a href="{x["file"]}">{escape(x["title"])}</a>' for x in cfg["extras"]) + "</p>\n"
@@ -152,6 +161,7 @@ def index_page(cfg, chapters):
         f"{cover}"
         f'  <h1 class="book-title">{escape(cfg["title"])}</h1>\n'
         f'  <p class="book-author">{escape(authors)}</p>\n'
+        f"{trans_line}"
         f'  <p class="book-meta">First published {cfg.get("published", "")} · '
         f'{len(chapters)} chapters</p>\n'
         f'  <p><a class="start" href="{chapters[0]["file"]}">Start reading</a></p>\n'
@@ -180,21 +190,33 @@ def main(src, out, config_path):
         section = tree.getroot().find(f"{XHTML}body/{XHTML}section")
         w = ChapterWriter(i)
         blocks = []
+        sub = None
         for el in section:
             tag = el.tag.replace(XHTML, "")
             if tag in ("h2", "h3"):
                 continue  # replaced by our own heading
+            if tag == "header":
+                # <header><h2>I</h2><p epub:type="se:bridgehead">In which…</p></header>
+                for c in el:
+                    if "se:bridgehead" in (c.get(EPUB_TYPE) or ""):
+                        sub = re.sub(r"\s+", " ", "".join(c.itertext())).strip()
+                continue
             blocks.append("  " + w.render(el, 1))
         title = f"Chapter {i}"
         fname = f"ch-{i:03d}.html"
-        chapters.append({"file": fname, "title": title, "words": w.words,
-                         "_blocks": blocks, "_roman": to_roman(i)})
+        ch = {"file": fname, "title": title, "words": w.words,
+              "_blocks": blocks, "_roman": to_roman(i)}
+        if sub:
+            ch["subtitle"] = sub
+        chapters.append(ch)
     for idx, ch in enumerate(chapters):
         i = idx + 1
         prev_file = chapters[idx - 1]["file"] if idx > 0 else None
         next_file = chapters[idx + 1]["file"] if idx + 1 < len(chapters) else None
+        sub = (f' <span class="sub">{escape(ch["subtitle"], quote=False)}</span>'
+               if ch.get("subtitle") else "")
         heading = (f'  <h1 id="c{i:03d}-h"><span class="label">Chapter</span> '
-                   f'{ch["_roman"]}</h1>')
+                   f'{ch["_roman"]}{sub}</h1>')
         body = (nav(prev_file, next_file, "top") + "\n"
                 f'<main>\n<section class="chapter" id="c{i:03d}">\n'
                 + heading + "\n" + "\n".join(ch["_blocks"]) +

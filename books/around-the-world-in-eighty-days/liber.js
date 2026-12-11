@@ -1,0 +1,1319 @@
+/* Liber reader. Optional: without this script every page is plain, scrolling HTML.
+   With it: screen-sized pages (tap, swipe, arrow keys), text size, remembered place,
+   share a paragraph or a quote as a link or a picture, and layers (illustrations,
+   notes, who's who) that sit on top of the text and never change it.
+   MIT licence, The Liber contributors. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var main = document.querySelector("main");
+  var section = document.querySelector("main .chapter, main .flow");
+  if (!main || !section || !("columnWidth" in root.style || "webkitColumnWidth" in root.style)) return;
+  root.classList.add("paged");
+
+  /* ---------- storage (never fatal: private modes and sandboxes may refuse) ---------- */
+  var bookKey = "liber:" + location.pathname.replace(/[^\/]*$/, "");
+  function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var file = location.pathname.split("/").pop() || "index.html";
+  /* Short links: book/#c034-p0004 opens chapter 34 at that paragraph. */
+  var short = /^#c(\d{3})-[a-z]/.exec(location.hash);
+  if (file === "index.html" && short) {
+    try { sessionStorage.setItem("liber:arrived", "1"); } catch (e) {}
+    location.replace("ch-" + short[1] + ".html" + location.search + location.hash);
+    return;
+  }
+  /* In a hosted preview frame, remember the outer page's address so shared links point there. */
+  var inFrame = window.top !== window;
+  if (inFrame && /^https:\/\/claude\.ai\//.test(document.referrer)) { try { sessionStorage.setItem("liber:top", document.referrer.split("#")[0]); } catch (e) {} }
+  var chMatch = /^ch-(\d+)\.html$/.exec(file);
+  var chapterNo = chMatch ? parseInt(chMatch[1], 10) : 0;
+  var isChapter = chapterNo > 0;
+  var params = new URLSearchParams(location.search);
+  /* A shared link is just chapter.html#paragraph-id, so it works in any browser, even
+     without this script. A quote adds a text fragment (#id:~:text=...), which browsers
+     highlight natively; the old ?q= form still works. */
+  function readQuote() {
+    if (params.get("q")) return params.get("q");
+    try {
+      var nav = performance.getEntriesByType("navigation")[0], u = (nav && nav.name) || location.href;
+      var m = /:~:text=([^&]+)/.exec(u);
+      return m ? decodeURIComponent(m[1]).replace(/^[^,]*-,|,-.*$/g, "") : null;
+    } catch (e) { return null; }
+  }
+  var sharedQuote = readQuote();
+  var cameFromOutside = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+  try { if (sessionStorage.getItem("liber:arrived")) { cameFromOutside = true; sessionStorage.removeItem("liber:arrived"); } } catch (e) {}
+  var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-p\d+/.test(location.hash) && cameFromOutside);
+
+  /* ---------- text size ---------- */
+  var SIZES = [0.7, 0.77, 0.85, 0.93, 1, 1.1, 1.22, 1.36];
+  /* Saved as the scale itself, so adding sizes never moves a reader's choice. */
+  var size = SIZES.indexOf(load("liber:text-scale", 0));
+  if (size < 0) {
+    var old = load("liber:size", null);   /* older readers saved an index into [0.85 … 1.36] */
+    size = typeof old === "number" && old >= 0 && old <= 5 ? old + 2 : SIZES.indexOf(1);
+  }
+  function applySize() { root.style.setProperty("--text-scale", SIZES[size]); }
+  applySize();
+
+  /* ---------- paging ---------- */
+  var next = document.querySelector('link[rel="next"]');
+  var prev = document.querySelector('link[rel="prev"]');
+  var counter = document.createElement("div");
+  counter.className = "page-count";
+  counter.setAttribute("aria-live", "polite");
+  document.body.appendChild(counter);
+
+  /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
+     columns, like an open book. Portrait screens and phones stay one page. */
+  var page = 0, pages = 1, width = 1, spread = false, columns = 1;
+  var twoPages = load("liber:two-pages", false);
+  function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
+
+  function layout() {
+    var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
+    spread = wantSpread(w, main.clientHeight);
+    root.classList.toggle("lx-spread", spread);
+    var unit = spread ? w / 2 : w;                 /* one column = one book page */
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : Math.max(20, (w - 600) / 2);
+    root.style.setProperty("--page-margin", margin + "px");
+    root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
+    root.style.setProperty("--page-height", main.clientHeight + "px");
+    width = w;
+    section.style.transform = "none";
+    var last = section.lastElementChild;
+    var right = last ? last.getBoundingClientRect().right - section.getBoundingClientRect().left : w;
+    columns = Math.max(1, Math.floor((right - 1) / unit) + 1);
+    pages = spread ? Math.ceil(columns / 2) : columns;
+    main.scrollLeft = 0;
+  }
+  function show(n) {
+    page = Math.max(0, Math.min(n, pages - 1));
+    section.style.transform = "translateX(" + (-page * width) + "px)";
+    if (spread) {
+      var a = page * 2 + 1, b = Math.min(a + 1, columns);
+      counter.textContent = (b > a ? a + "–" + b : a) + " / " + columns;
+    } else counter.textContent = (page + 1) + " / " + pages;
+    if (listen && !listen.turning) listen.moved = true;
+    remember();
+    updateMedia();
+  }
+  function pageOf(el) {
+    var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
+    return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
+  }
+  function go(dir) {
+    if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
+    if (dir < 0 && page <= 0) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
+    show(page + dir);
+  }
+  function blocks() { return section.querySelectorAll("p[id], h1[id]"); }
+  /* The paragraph a reader would call "this page": the first one that starts here,
+     or the one running over from the page before. */
+  function currentBlock() {
+    var list = blocks(), before = null;
+    for (var i = 0; i < list.length; i++) {
+      var p = pageOf(list[i]);
+      if (p === page) return list[i];
+      if (p < page) before = list[i]; else break;
+    }
+    return before || list[0] || null;
+  }
+  function relayout() {
+    var anchor = currentBlock();
+    layout();
+    show(anchor ? pageOf(anchor) : 0);
+  }
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id === "end") return show(pages - 1);
+    var el = id && document.getElementById(id);
+    if (!el && isChapter && !id) {
+      var place = load(bookKey + "place", null);
+      if (place && place.file === file && place.id) el = document.getElementById(place.id);
+    }
+    show(el ? pageOf(el) : 0);
+  }
+
+  /* ---------- remember place ---------- */
+  var ready = false;
+  function remember() {
+    if (!ready || !isChapter) return;
+    var b = currentBlock();
+    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: page + 1, pages: pages });
+  }
+  if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
+
+  /* ---------- small UI helpers ---------- */
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var openSheet = null;
+  function closeSheet() {
+    if (openSheet) { if (openSheet._cleanup) openSheet._cleanup(); openSheet.remove(); openSheet = null; }
+    document.querySelectorAll(".lx-active").forEach(function (a) { a.classList.remove("lx-active"); });
+  }
+  function sheet(html, cls) {
+    closeSheet();
+    var s = el("div", "lx-ui lx-sheet " + (cls || ""), '<button class="lx-close" aria-label="Close">×</button>' + html);
+    s.setAttribute("role", "dialog");
+    s.querySelector(".lx-close").addEventListener("click", closeSheet);
+    document.body.appendChild(s);
+    openSheet = s;
+    return s;
+  }
+  function toast(msg) {
+    var t = el("div", "lx-ui lx-toast", esc(msg));
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2200);
+  }
+
+  /* ---------- wrapping text without changing it ---------- */
+  function textNodes(p) {
+    var out = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, pos = 0;
+    while ((n = w.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
+    return out;
+  }
+  /* Wrap text offsets [start, end) of block p, one wrapper per text node piece. */
+  function wrap(p, start, end, make) {
+    var nodes = textNodes(p), made = [];
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var t = nodes[i], s = Math.max(start, t.start), e = Math.min(end, t.end);
+      if (s >= e) continue;
+      var n = t.node;
+      if (e < t.end) n.splitText(e - t.start);
+      if (s > t.start) n = n.splitText(s - t.start);
+      var w = make();
+      n.parentNode.insertBefore(w, n);
+      w.appendChild(n);
+      made.unshift(w);
+    }
+    return made;
+  }
+  function unwrap(selector) {
+    section.querySelectorAll(selector).forEach(function (w) {
+      var parent = w.parentNode;
+      while (w.firstChild) parent.insertBefore(w.firstChild, w);
+      parent.removeChild(w);
+      parent.normalize();
+    });
+  }
+  function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+
+  /* ---------- layers ---------- */
+  var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
+  var LAYERS = {
+    plates: { apply: applyPlates, remove: function () {
+      pageMedia = pageMedia.filter(function (m) { return m.kind !== "plate"; }); updateMedia(); } },
+    notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
+    people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
+    places: { apply: applyPlaces, remove: function () {
+      pageMedia = pageMedia.filter(function (m) { return m.kind !== "place"; }); updateMedia(); closeDock(); } }
+  };
+
+  /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
+  function applyPlates(d) {
+    d.items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (p && section.contains(p)) pageMedia.push({ kind: "plate", i: i, p: p });
+    });
+  }
+  /* The map is media too: the button lights when the story moves to a new place,
+     names a place, or follows a journey. Staying put doesn't light it. */
+  function applyPlaces(d) {
+    var prevScene = d.start;
+    d.items.forEach(function (it, i) {
+      var moment = it.kind !== "scene" || it.place !== prevScene;
+      if (it.kind === "scene") prevScene = it.place;
+      var p = document.getElementById(it.at);
+      if (moment && p && section.contains(p)) pageMedia.push({ kind: "place", i: i, p: p, it: it });
+    });
+  }
+  function applyNotes(d) {
+    d.items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (!p || !section.contains(p)) return;
+      var at = norm(p.textContent).indexOf(norm(it.quote));
+      if (at < 0) at = p.textContent.indexOf(it.quote);
+      if (at < 0) return;
+      wrap(p, at, at + it.quote.length, function () {
+        var s = el("span", "lx-note");
+        s.dataset.note = i; s.tabIndex = 0; s.setAttribute("role", "button");
+        return s;
+      });
+    });
+  }
+  var nameRe = null, nameIds = [];
+  function applyPeople(d) {
+    if (!nameRe) {
+      var alts = [];
+      d.items.forEach(function (person) {
+        person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
+      });
+      alts.sort(function (a, b) { return b.n.length - a.n.length; });
+      nameIds = alts.map(function (a) { return a.id; });
+      nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
+        return "(" + a.n.replace(/\./g, "\\.").replace(/ /g, "\\s+") + ")";
+      }).join("|") + ")\\b", "g");
+    }
+    section.querySelectorAll("p[id]").forEach(function (p) {
+      var text = p.textContent, m, found = [];
+      nameRe.lastIndex = 0;
+      while ((m = nameRe.exec(text))) {
+        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) { found.push([m.index, m.index + m[0].length, nameIds[g - 1]]); break; }
+      }
+      for (var k = found.length - 1; k >= 0; k--) {
+        (function (f) {
+          wrap(p, f[0], f[1], function () {
+            var s = el("span", "lx-name");
+            s.dataset.person = f[2]; s.tabIndex = 0; s.setAttribute("role", "button");
+            return s;
+          });
+        })(found[k]);
+      }
+    });
+  }
+
+  function layerInfo(id) {
+    return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
+  }
+  function isOn(id) {
+    if (id === "plates") return true;
+    if (layerOn && id in layerOn) return layerOn[id];
+    var l = layerInfo(id);
+    return !!(l && l.on);
+  }
+  function setLayer(id, on) {
+    layerOn = layerOn || {};
+    layerOn[id] = on;
+    save(bookKey + "layers", layerOn);
+    return getLayer(id).then(function (d) {
+      if (!d || !LAYERS[id]) return;
+      LAYERS[id].remove();
+      if (on) LAYERS[id].apply(d);
+      relayout();
+    });
+  }
+  function getLayer(id) {
+    if (layerData[id]) return Promise.resolve(layerData[id]);
+    var l = layerInfo(id);
+    if (!l) return Promise.resolve(null);
+    return fetch(l.file).then(function (r) { return r.json(); }).then(function (d) { layerData[id] = d; return d; })
+      .catch(function () { return null; });
+  }
+  function startLayers() {
+    if (!isChapter) return Promise.resolve();
+    return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
+      manifest = m; setAuthor(m);
+      var jobs = (m.layers || []).filter(function (l) { return LAYERS[l.id] && isOn(l.id); }).map(function (l) {
+        return getLayer(l.id).then(function (d) { if (d) LAYERS[l.id].apply(d); });
+      });
+      return Promise.all(jobs);
+    }).catch(function () { manifest = manifest || null; });
+  }
+
+  /* ---------- popups for notes, names and pictures ---------- */
+  function showNote(span) {
+    var d = layerData.notes, it = d && d.items[+span.dataset.note];
+    if (!it) return;
+    span.classList.add("lx-active");
+    sheet('<div class="lx-kicker">Note' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
+      '<p class="lx-quote">“' + esc(it.quote) + '”</p><p>' + esc(it.text) + "</p>", "lx-pop");
+  }
+  function showPerson(span) {
+    var d = layerData.people, id = span.dataset.person, person = null;
+    (d ? d.items : []).forEach(function (x) { if (x.id === id) person = x; });
+    if (!person) return;
+    span.classList.add("lx-active");
+    sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
+      '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
+      '<p><a href="people.html#' + esc(person.id) + '">All characters ›</a></p>', "lx-pop");
+  }
+  /* "Media on this page": one toolbar button that lights up when the page has pictures
+     (later: audio, maps). Layers register items here with the paragraph they belong to. */
+  var pageMedia = [], mediaBtn = null;
+  function onThisPage(p) {
+    var rects = p.getClientRects(), base = section.getBoundingClientRect().left;
+    if (!rects.length) return false;
+    var first = Math.floor((rects[0].left - base + 2) / width), last = Math.floor((rects[rects.length - 1].left - base + 2) / width);
+    return page >= first && page <= last;
+  }
+  function currentMedia() { return pageMedia.filter(function (m) { return onThisPage(m.p); }); }
+  var ICON_PICTURE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var ICON_MAP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  function updateMedia() {
+    if (!mediaBtn) return;
+    var items = pageMedia.length ? currentMedia() : [];
+    var pics = items.filter(function (m) { return m.kind === "plate"; }).length, map = items.length - pics;
+    var n = items.length;
+    mediaBtn.classList.toggle("lx-lit", n > 0);
+    mediaBtn.disabled = n === 0;
+    var icon = !pics && map ? "map" : "picture";
+    if (mediaBtn.dataset.icon !== icon) { mediaBtn.innerHTML = icon === "map" ? ICON_MAP : ICON_PICTURE; mediaBtn.dataset.icon = icon; }
+    var label = [];
+    if (pics) label.push(pics + (pics > 1 ? " pictures" : " picture"));
+    if (map) label.push("the map");
+    mediaBtn.setAttribute("aria-label", n ? label.join(" and ") + " for this page" : "Nothing to show on this page");
+    if (dock) followDock();
+  }
+  function showPageMedia() {
+    var d = layerData.plates, items = currentMedia();
+    var pics = items.filter(function (m) { return m.kind === "plate"; });
+    var hasMap = items.length > pics.length && layerData.places;
+    if (!items.length) return;
+    closeSheet();
+    var r = mediaBtn.getBoundingClientRect(), w = Math.min(hasMap ? 380 : 320, innerWidth - 24);
+    var box = el("div", "lx-ui lx-mini lx-media-win",
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<div class="lx-kicker">On this page</div>' +
+      (hasMap ? '<div class="lx-mini-map"></div><p class="lx-map-now"></p>' +
+        '<div class="lx-map-acts"><button class="lx-primary" data-follow>Keep the map open</button><a href="places.html">All places ›</a></div>' : "") +
+      pics.map(function (m) {
+        var it = d.items[m.i];
+        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
+          '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
+      }).join(""));
+    box.setAttribute("role", "dialog");
+    box.style.width = w + "px";
+    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    box.style.top = (r.bottom + 8) + "px";
+    box.querySelector(".lx-close").addEventListener("click", closeSheet);
+    box.querySelectorAll("[data-plate]").forEach(function (x) { x.addEventListener("click", function () { showPlate(x); }); });
+    document.body.appendChild(box);
+    openSheet = box;
+    if (hasMap) {
+      var f = box.querySelector("[data-follow]");
+      f.addEventListener("click", function () { closeSheet(); openDock(); });
+      if (dock) f.remove();
+      var here = pagePlaces();
+      mapOn(box.querySelector(".lx-mini-map"), true).then(function (m) {
+        if (!m) return;
+        box._map = m;
+        var now = m.sceneAt(here.at), cap = box.querySelector(".lx-map-now");
+        if (cap && now) cap.innerHTML = "The story is at <strong>" + esc(now.name) + "</strong>" +
+          (now.fictional ? " <small>(invented by " + esc(author.split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
+          (here.ids.length ? '. Also on this page: ' + here.ids.map(function (id) {
+            var p = placeById(id); return p ? esc(p.name) : ""; }).join(", ") : "") + ".";
+        m.update(here.prevAt, [], false).then(function () { setTimeout(function () { m.update(here.at, here.ids); }, 250); });
+      });
+    }
+  }
+
+  /* ---------- the story map ---------- */
+  var mapScript = null, dock = null, dockMap = null;
+  function loadMapScript() {
+    if (!mapScript) mapScript = new Promise(function (ok, fail) {
+      if (window.LiberMap) return ok(window.LiberMap);
+      var sc = document.createElement("script");
+      sc.src = "map/liber-map.js";
+      sc.onload = function () { ok(window.LiberMap); };
+      sc.onerror = fail;
+      document.head.appendChild(sc);
+    });
+    return mapScript;
+  }
+  function mapOn(container, compact, extra) {
+    return Promise.all([loadMapScript(), getLayer("places")]).then(function (r) {
+      if (!r[0] || !r[1]) return null;
+      var opts = { data: r[1], compact: compact };
+      for (var k in extra || {}) opts[k] = extra[k];
+      return r[0].create(container, opts);
+    }).catch(function () { container.textContent = "The map could not load."; return null; });
+  }
+  function placeById(id) {
+    var d = layerData.places, out = null;
+    (d ? d.places : []).forEach(function (p) { if (p.id === id) out = p; });
+    return out;
+  }
+  /* The last paragraph that starts on this page, and the places this page names. */
+  function lastBlock() {
+    var list = blocks(), last = null;
+    for (var i = 0; i < list.length; i++) { if (pageOf(list[i]) <= page) last = list[i]; else break; }
+    return last || currentBlock();
+  }
+  function pagePlaces() {
+    var b = lastBlock(), at = b ? b.id : null, ids = [], prevAt = null;
+    currentMedia().forEach(function (m) {
+      if (m.kind !== "place") return;
+      if (m.it.kind === "mention") ids.push(m.it.place);
+      if (m.it.kind === "route") ids = ids.concat(m.it.route);
+    });
+    var first = currentBlock(), list = blocks();
+    for (var i = 0; i < list.length; i++) if (list[i] === first) { prevAt = i ? list[i - 1].id : prevAt; break; }
+    return { at: at, ids: ids, prevAt: prevAt || at };
+  }
+  /* "Keep the map open": a map docked beside the page (wide screens) or under it (phones)
+     that flies to wherever the story goes as you turn pages. The page itself never changes. */
+  function openDock() {
+    if (dock || !isChapter) return;
+    save(bookKey + "follow", true);
+    dock = el("aside", "lx-ui lx-dock", '<div class="lx-dock-map"></div><div class="lx-dock-bar"><span class="lx-dock-now"></span>' +
+      '<a href="places.html">Places</a><button class="lx-dock-close" aria-label="Close the map">×</button></div>');
+    dock.querySelector(".lx-dock-close").addEventListener("click", function () { closeDock(true); });
+    var anchor = currentBlock();
+    document.body.insertBefore(dock, counter);
+    root.classList.add("lx-following");
+    placeDock();
+    layout(); show(anchor ? pageOf(anchor) : 0);
+    mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
+      dockMap = m;
+      if (m) { m.resize(); followDock(false); }
+    });
+  }
+  function closeDock(byUser) {
+    if (!dock) return;
+    if (byUser) save(bookKey + "follow", false);
+    var anchor = currentBlock();
+    if (dockMap) dockMap.destroy();
+    dock.remove(); dock = null; dockMap = null;
+    root.classList.remove("lx-following");
+    layout(); show(anchor ? pageOf(anchor) : 0);
+  }
+  function placeDock() {
+    var nav = document.querySelector(".chapter-nav.top");
+    if (dock && nav) root.style.setProperty("--dock-top", nav.getBoundingClientRect().bottom + "px");
+  }
+  var followTimer = null;
+  function followDock(animate) {
+    if (!dockMap || !ready) return;
+    clearTimeout(followTimer);
+    followTimer = setTimeout(function () {
+      var here = pagePlaces(), now = dockMap.sceneAt(here.at), cap = dock && dock.querySelector(".lx-dock-now");
+      if (cap && now) cap.innerHTML = "<strong>" + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? " · " + esc(now.region) : "");
+      dockMap.update(here.at, here.ids, animate);
+    }, 150);
+  }
+  function placesPage() {
+    var slot = document.getElementById("story-map");
+    if (!slot) return;
+    fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
+      manifest = m;
+      var place = load(bookKey + "place", null), furthest = load(bookKey + "furthest", 0);
+      var at = furthest ? "c" + ("00" + furthest).slice(-3) + "-z" : "c001-h";
+      if (place && place.id && place.ch === furthest) at = place.id;
+      return mapOn(slot, false, { overview: true }).then(function (map) {
+        if (!map) return;
+        map.update(at, [], false);
+        var reveal = section.querySelector(".lx-reveal");
+        if (reveal) reveal.addEventListener("click", function () { map.update(null, [], true); });
+        else if (!section.querySelector(".lx-spoiler")) map.update(null, [], false);
+        section.querySelectorAll("[data-place]").forEach(function (li) {
+          li.addEventListener("click", function (e) { if (!e.target.closest("a")) map.fly(li.dataset.place); });
+        });
+      });
+    });
+  }
+  /* Lightbox: one picture large, with ‹ › through a set (this page, or the gallery). */
+  function showPlate(a, list) {
+    var d = layerData.plates, i = +a.dataset.plate;
+    if (!d || !d.items[i]) return;
+    if (!list) list = plateSet(a);
+    closeSheet();
+    var box = el("div", "lx-ui lx-light",
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
+      '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
+    box.setAttribute("role", "dialog");
+    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
+    function render() {
+      var k = list[pos], it = d.items[k];
+      box.classList.remove("lx-in");
+      img.onload = function () { box.classList.add("lx-in"); };
+      img.src = it.full; img.alt = it.caption;
+      var here = isChapter && it.ch === chapterNo;
+      cap.innerHTML = '<span class="lx-light-title">' + esc(it.caption) + "</span>" +
+        '<small>' + esc(it.credit || d.by || "") + "</small>" +
+        '<span class="lx-light-meta">' + (list.length > 1 ? (pos + 1) + " of " + list.length : "") +
+        (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
+      box.querySelector(".prev").disabled = pos === 0;
+      box.querySelector(".next").disabled = pos === list.length - 1;
+      if (img.complete) box.classList.add("lx-in");
+    }
+    function step(n) { var p = pos + n; if (p < 0 || p >= list.length) return; pos = p; render(); }
+    box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+    box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+    box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button")) closeSheet(); });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    box._key = function (e) {
+      if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") closeSheet(); else return;
+      e.preventDefault(); e.stopPropagation();
+    };
+    document.addEventListener("keydown", box._key, true);
+    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
+    document.body.appendChild(box);
+    openSheet = box;
+    render();
+  }
+  function galleryPage() {
+    if (!section.querySelector(".gallery")) return;
+    fetch("book.json").then(function (r) { return r.json(); }).then(function (m) { manifest = m; return getLayer("plates"); })
+      .catch(function () {});
+  }
+  /* The pictures a lightbox steps through: the gallery's visible ones, or this page's. */
+  function plateSet(a) {
+    var g = a.closest && a.closest(".gallery");
+    if (g) return [].slice.call(g.querySelectorAll(".pic:not(.lx-spoiler) [data-plate]")).map(function (x) { return +x.dataset.plate; });
+    var here = currentMedia().filter(function (m) { return m.kind === "plate"; }).map(function (m) { return m.i; });
+    return here.length ? here : [+a.dataset.plate];
+  }
+
+  /* ---------- share a paragraph or a quote ---------- */
+  var bookTitle = (document.title.split(" · ")[1] || document.title);
+  var author = "";
+  function setAuthor(m) {
+    author = ((m && m.authors) || []).filter(function (a) { return !a.role || a.role === "author"; })
+      .map(function (a) { return a.name; }).join(" and ");
+  }
+  function chapterLabel() { return isChapter ? "Chapter " + chapterNo : ""; }
+  function shareUrl(id, quote) {
+    var top = null;
+    try { top = inFrame && sessionStorage.getItem("liber:top"); } catch (e) {}
+    if (top) return top + "#" + id;   /* preview: the host passes only #name to the book */
+    var u = location.origin + location.pathname + "#" + id;
+    if (quote) u += ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D");
+    return u;
+  }
+  function trimQuote(text) {
+    text = norm(text).trim();
+    if (text.length <= 320) return text;
+    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+  }
+  function shareSheet(block, quote) {
+    var list = Array.prototype.slice.call(section.querySelectorAll("p[id]"));
+    var idx = Math.max(0, list.indexOf(block));
+    function render() {
+      var p = list[idx], q = quote || p.textContent, shown = trimQuote(q), url = shareUrl(p.id, quote ? norm(quote).trim() : null);
+      var text = "“" + shown + "” — " + author + ", " + bookTitle;
+      var native = !!navigator.share && !inFrame;
+      /* With a system share sheet (phones, Macs): one Share button. Without one (many
+         desktop browsers): direct buttons, so no two buttons ever do the same thing. */
+      var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
+        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
+          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
+        '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
+          "&url=" + encodeURIComponent(url) + '">X</a>';
+      var s = sheet(
+        '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
+        '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(author) + " · <cite>" +
+        esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
+        (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
+          "<span>Paragraph " + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
+        '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + "</div>" +
+        (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
+        '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
+      s.querySelectorAll("[data-step]").forEach(function (b) {
+        b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
+      });
+      s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
+      var shareBtn = s.querySelector('[data-act="link"]');
+      if (shareBtn) shareBtn.addEventListener("click", function () {
+        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copy(url, s);
+        });
+      });
+      if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
+      s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
+    }
+    render();
+  }
+  function copy(text, s) {
+    var done = function () { toast("Link copied. Paste it anywhere."); };
+    var fallback = function () { var i = s.querySelector(".lx-url"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function cardCanvas(quote) {
+    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = W; c.height = H;
+    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
+    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
+    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
+    function wrapLines(size) {
+      x.font = size + "px " + serif;
+      var words = quote.split(" "), out = [], line = "";
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
+      });
+      if (line) out.push(line);
+      return out;
+    }
+    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
+    fs += 4;
+    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
+    var y = 360;
+    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
+    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
+    x.fillText(author + ", " + bookTitle, 120, H - 230);
+    x.font = "34px " + serif; x.fillText(chapterLabel(), 120, H - 180);
+    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
+    x.fillText("LIBER · Free the book · liberfree.org", 120, H - 110);
+    return c;
+  }
+  function shareImage(quote, url) {
+    var c = cardCanvas(quote);
+    c.toBlob(function (blob) {
+      var f = new File([blob], "liber-quote.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: "Excerpt from " + bookTitle, text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        toast("Picture saved");
+      }
+    }, "image/png");
+  }
+  /* Select some words, get a Share quote button. */
+  var pill = null;
+  document.addEventListener("selectionchange", function () {
+    if (!isChapter) return;
+    var sel = window.getSelection(), text = String(sel).trim();
+    var node = sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
+    var p = node && (node.nodeType === 1 ? node : node.parentElement).closest("main p[id]");
+    if (text.length > 2 && p) {
+      if (!pill) {
+        pill = el("button", "lx-ui lx-pill", "Share quote");
+        pill.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        pill.addEventListener("click", function () {
+          var s2 = window.getSelection(), t2 = String(s2).trim(), p2 = pill.target;
+          pill.remove(); pill = null;
+          if (s2.removeAllRanges) s2.removeAllRanges();
+          shareSheet(p2, t2);
+        });
+        document.body.appendChild(pill);
+      }
+      pill.target = p;
+    } else if (pill) { pill.remove(); pill = null; }
+  });
+
+  /* Someone shared this with you. */
+  function welcome() {
+    var id = decodeURIComponent(location.hash.slice(1)), p = id && document.getElementById(id);
+    if (!p) return;
+    if (sharedQuote) {
+      var at = norm(p.textContent).indexOf(norm(sharedQuote));
+      if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
+    } else p.classList.add("lx-shared-p");
+    var notesOn = isOn("notes");
+    var b = el("div", "lx-ui lx-welcome",
+      '<p><strong>Shared with you:</strong> a ' + (sharedQuote ? "line" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
+      ". It is free to read, here, with no app.</p>" +
+      '<div class="lx-actions">' + (notesOn ? "" : '<button data-w="notes" class="lx-primary">Turn on notes</button>') +
+      '<button data-w="read">Keep reading</button><a href="index.html">From the beginning</a></div>');
+    function back() { layout(); show(pageOf(p)); }
+    b.querySelector('[data-w="read"]').addEventListener("click", function () { b.remove(); back(); });
+    var nb = b.querySelector('[data-w="notes"]');
+    if (nb) nb.addEventListener("click", function () {
+      setLayer("notes", true).then(function () {
+        back();
+        b.querySelector(".lx-actions").innerHTML = "";
+        b.querySelector("p").innerHTML = "Notes are on. Tap any <span class=\"lx-note\">underlined words</span> for a note. Turn layers on and off with <strong>Aa</strong>.";
+        back();
+        setTimeout(function () { b.remove(); back(); }, 6000);
+      });
+    });
+    main.parentNode.insertBefore(b, main);
+  }
+
+  /* ---------- read to me ---------- */
+  /* A human recording (the "audio" layer: one file per chapter plus the second each paragraph
+     starts), streamed from where it lives. The page highlights the paragraph being read and turns
+     itself. Without a recording, or if it can't load, the device's own voice reads instead. */
+  var listen = null, listenBtn = null, audioTimes = null;
+  var RATES = [1, 1.25, 1.5, 0.75];
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
+  function recording() {
+    var d = layerData.audio;
+    return d && d.chapters && d.chapters[file] && audioTimes && load("liber:voice", "recording") !== "device" ? d.chapters[file] : null;
+  }
+  /* Fetch the small timing files ahead, so a tap can start the sound at once (iPhones insist). */
+  function prefetchAudio() {
+    if (!isChapter || !layerInfo("audio")) return;
+    getLayer("audio").then(function (d) {
+      var ch = d && d.chapters && d.chapters[file];
+      if (!ch) return;
+      return fetch(ch.file).then(function (r) { return r.json(); }).then(function (t) {
+        audioTimes = t.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
+          .filter(function (it) { return it.el; });
+        audioTimes.end = t.end || ch.duration;
+      });
+    }).catch(function () {}).then(function () {
+      if (listenBtn) listenBtn.hidden = !recording() && !canSpeak();
+      var cont = null;
+      try { cont = sessionStorage.getItem("liber:listen"); sessionStorage.removeItem("liber:listen"); } catch (e) {}
+      if (cont) startListening(blocks()[0], true);
+    });
+  }
+  function readingIndex(block) {
+    var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : [].slice.call(blocks());
+    var i = list.indexOf(block);
+    return i < 0 ? 0 : i;
+  }
+  function startListening(from, continuing) {
+    if (listen) return togglePlay();
+    var rec = recording();
+    listen = { mode: rec ? "audio" : "voice", idx: -1, rate: load("liber:rate", 1), playing: false, moved: false };
+    playerBar();
+    var i = readingIndex(from || currentBlock());
+    if (listen.mode === "audio") {
+      var a = listen.audio = new Audio();
+      a.preload = "auto";
+      a.playbackRate = listen.rate;
+      var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
+      a.src = rec.src + (t0 ? "#t=" + t0.toFixed(1) : "");
+      a.addEventListener("loadedmetadata", function () { if (t0 && a.currentTime < t0 - 1) a.currentTime = t0; a.playbackRate = listen && listen.rate; });
+      a.addEventListener("timeupdate", audioTick);
+      a.addEventListener("play", function () { setPlaying(true); });
+      a.addEventListener("pause", function () { setPlaying(false); });
+      a.addEventListener("ended", nextChapter);
+      a.addEventListener("error", function () {
+        if (!listen || listen.audio !== a) return;
+        var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
+        stopListening();
+        if (canSpeak()) { save("liber:voice", "device"); toast("The recording couldn’t load, so your device will read."); startListening(at); save("liber:voice", "recording"); }
+        else toast("The recording couldn’t load just now.");
+      });
+      setReading(i, 0);
+      play();
+      if (continuing) setTimeout(function () { if (listen && !listen.playing) toast("Tap ▶ to keep listening"); }, 900);
+    } else {
+      listen.idx = i;
+      if (continuing) { setReading(i, 0); setPlaying(false); toast("Tap ▶ to keep listening"); }
+      else speakFrom(i);
+    }
+    mediaSession();
+  }
+  function play() {
+    if (!listen) return;
+    if (listen.mode === "audio") {
+      var p = listen.audio.play();
+      if (p && p.catch) p.catch(function () { setPlaying(false); });
+    } else speakFrom(listen.idx < 0 ? 0 : listen.idx);
+  }
+  function pause() {
+    if (!listen) return;
+    if (listen.mode === "audio") listen.audio.pause();
+    else { listen.gen++; speechSynthesis.cancel(); setPlaying(false); }
+  }
+  function togglePlay() {
+    if (!listen) return;
+    if (listen.playing) return pause();
+    /* Paged away while paused? Start from the page in front of the reader. */
+    if (listen.moved) {
+      var b = currentBlock(), cur = listen.idx >= 0 && (listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx]);
+      if (b && cur && !onThisPage(cur)) { listen.moved = false; return jumpTo(readingIndex(b), true); }
+    }
+    play();
+  }
+  function jumpTo(i, andPlay) {
+    if (!listen) return;
+    var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
+    i = Math.max(0, Math.min(max, i));
+    if (listen.mode === "audio") {
+      listen.audio.currentTime = audioTimes[i].t;
+      setReading(i, 0);
+      if (andPlay) play();
+    } else if (listen.playing || andPlay) speakFrom(i);
+    else { listen.idx = i; setReading(i, 0); }
+  }
+  function listenFrom(p) {
+    var i = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }).indexOf(p) : [].slice.call(blocks()).indexOf(p);
+    if (i < 0) return;
+    listen.moved = false;
+    jumpTo(i, true);
+    p.classList.remove("lx-jump"); void p.offsetWidth; p.classList.add("lx-jump");
+  }
+  function stopListening() {
+    if (!listen) return;
+    if (listen.audio) { listen.audio.pause(); listen.audio.removeAttribute("src"); listen.audio.load(); }
+    if (listen.mode === "voice") { listen.gen++; speechSynthesis.cancel(); }
+    section.querySelectorAll(".lx-reading").forEach(function (x) { x.classList.remove("lx-reading"); });
+    var bar = document.querySelector(".lx-player");
+    if (bar) bar.remove();
+    root.classList.remove("lx-listening");
+    if (listenBtn) listenBtn.classList.remove("lx-lit");
+    listen = null;
+    relayout();
+  }
+  function setPlaying(on) {
+    if (!listen) return;
+    listen.playing = on;
+    var b = document.querySelector(".lx-player .lx-pp");
+    if (b) { b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Play"); }
+    if (listenBtn) listenBtn.classList.toggle("lx-lit", on);
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused";
+  }
+  /* Highlight the paragraph and keep it on screen. frac = how far through it the voice is,
+     so a paragraph that runs over a page turns the page halfway through. */
+  function setReading(i, frac) {
+    var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : blocks();
+    var p = list[i];
+    if (!p) return;
+    if (i !== listen.idx) {
+      section.querySelectorAll(".lx-reading").forEach(function (x) { x.classList.remove("lx-reading"); });
+      if (p.tagName === "P") p.classList.add("lx-reading");
+      listen.idx = i;
+      listen.moved = false;
+    }
+    if (listen.moved) return;
+    var target = pageAt(p, frac || 0);
+    if (target !== page) { listen.turning = true; show(target); listen.turning = false; }
+  }
+  function pageAt(p, frac) {
+    var rects = [].slice.call(p.getClientRects()), base = section.getBoundingClientRect().left;
+    if (rects.length < 2) return pageOf(p);
+    var total = 0;
+    rects.forEach(function (r) { total += r.width; });
+    var want = frac * total, run = 0;
+    for (var k = 0; k < rects.length; k++) {
+      run += rects[k].width;
+      if (run >= want) return Math.max(0, Math.floor((rects[k].left - base + 2) / width));
+    }
+    return pageOf(p);
+  }
+  function audioTick() {
+    if (!listen || listen.mode !== "audio") return;
+    var t = listen.audio.currentTime + 0.15, i = 0;
+    while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
+    setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
+  }
+  /* Device voice: one sentence at a time (long utterances stall in some browsers). */
+  function pickVoice() {
+    var vs = speechSynthesis.getVoices(), lang = (manifest && manifest.language) || "en-GB";
+    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
+      vs.filter(function (v) { return v.lang === lang; })[0] ||
+      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+  }
+  function speakFrom(i) {
+    var list = blocks(), p = list[i];
+    listen.gen = (listen.gen || 0) + 1;
+    var gen = listen.gen;
+    speechSynthesis.cancel();
+    if (!p) return nextChapter();
+    var text = norm(p.textContent).trim();
+    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice();
+    setReading(i, 0); setPlaying(true);
+    (function say() {
+      if (!listen || gen !== listen.gen) return;
+      if (k >= parts.length) return speakFrom(i + 1);
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-GB";
+      u.rate = listen.rate;
+      u.onend = function () { k++; if (listen && gen === listen.gen) { setReading(i, k / parts.length); say(); } };
+      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && listen && gen === listen.gen) { setPlaying(false); } };
+      speechSynthesis.speak(u);
+    })();
+  }
+  function nextChapter() {
+    var href = next && next.getAttribute("href");
+    if (!href || !/^ch-\d+\.html$/.test(href)) { stopListening(); toast("The end."); return; }
+    try { sessionStorage.setItem("liber:listen", "1"); } catch (e) {}
+    location.href = href;
+  }
+  function cycleRate(b) {
+    listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
+    save("liber:rate", listen.rate);
+    b.textContent = listen.rate + "×";
+    if (listen.audio) listen.audio.playbackRate = listen.rate;
+    else if (listen.playing) speakFrom(listen.idx);
+  }
+  function playerBar() {
+    var d = layerData.audio, rec = listen.mode === "audio";
+    var credit = rec ? '<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.reader) + "</a> · LibriVox"
+                     : "Your device’s voice";
+    var bar = el("div", "lx-ui lx-player",
+      '<button class="lx-pb" data-p="-1" aria-label="Previous paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>' +
+      '<button class="lx-pp" aria-label="Play">' + ICON_PLAY + "</button>" +
+      '<button class="lx-pb" data-p="1" aria-label="Next paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>' +
+      '<button class="lx-rate" aria-label="Reading speed">' + listen.rate + "×</button>" +
+      '<span class="lx-credit">' + credit + "</span>" +
+      '<button class="lx-pclose" aria-label="Stop reading">×</button>');
+    bar.querySelector(".lx-pp").addEventListener("click", togglePlay);
+    bar.querySelectorAll("[data-p]").forEach(function (b) {
+      b.addEventListener("click", function () { listen.moved = false; jumpTo(listen.idx + +b.dataset.p, listen.playing); });
+    });
+    bar.querySelector(".lx-rate").addEventListener("click", function () { cycleRate(this); });
+    bar.querySelector(".lx-pclose").addEventListener("click", stopListening);
+    counter.parentNode.insertBefore(bar, counter);
+    root.classList.add("lx-listening");
+    relayout();
+  }
+  function mediaSession() {
+    if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
+    var d = layerData.audio;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Chapter " + chapterNo, album: bookTitle,
+      artist: author + (listen.mode === "audio" && d ? " · read by " + d.reader : "")
+    });
+    [["play", play], ["pause", pause],
+     ["previoustrack", function () { jumpTo(listen.idx - 1, listen.playing); }],
+     ["nexttrack", function () { jumpTo(listen.idx + 1, listen.playing); }]].forEach(function (h) {
+      try { navigator.mediaSession.setActionHandler(h[0], h[1]); } catch (e) {}
+    });
+  }
+
+  /* ---------- toolbar and settings panel ---------- */
+  /* ---------- layer controls: the list in Settings ---------- */
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
+  function toggleable() {
+    return manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }).map(function (l) { return l.id; }) : [];
+  }
+  /* How many of a layer's items sit in this chapter (for the chips and the toast). */
+  function chapterCount(id) {
+    var d = layerData[id], pre = "c" + ("00" + chapterNo).slice(-3) + "-";
+    if (!d || !d.items) return null;
+    if (id === "people") {
+      var seen = {};
+      section.querySelectorAll(".lx-name").forEach(function (x) { seen[x.dataset.person] = 1; });
+      return Object.keys(seen).length || null;
+    }
+    return d.items.filter(function (it) { return (it.at || "").indexOf(pre) === 0; }).length;
+  }
+  /* Turn several layers on or off at once, then make the change visible. */
+  function applyLayers(want, label) {
+    var ids = toggleable(), jobs = [], turnedOn = [];
+    ids.forEach(function (id) {
+      var on = want.indexOf(id) >= 0;
+      if (on !== isOn(id)) { jobs.push(setLayer(id, on)); if (on) turnedOn.push(id); }
+    });
+    return Promise.all(jobs).then(function () {
+      if (!turnedOn.length) { if (label) toast(label); return; }
+      document.documentElement.classList.remove("lx-flash");
+      void document.documentElement.offsetWidth;
+      document.documentElement.classList.add("lx-flash");
+      setTimeout(function () { document.documentElement.classList.remove("lx-flash"); }, 1600);
+      var bits = turnedOn.map(function (id) {
+        var n = chapterCount(id), name = LAYER_NAMES[id] || id;
+        if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
+        if (id === "places") return "the story map";
+        if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
+        return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
+      });
+      toast((label ? label + ": " : "") + bits.join(", ") + (isChapter ? " in this chapter" : ""));
+      if (turnedOn.indexOf("plates") >= 0 || turnedOn.indexOf("places") >= 0) {
+        if (mediaBtn) { mediaBtn.classList.remove("lx-pulse"); void mediaBtn.offsetWidth; mediaBtn.classList.add("lx-pulse"); }
+      }
+    });
+  }
+  function layerRows() {
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && l.id !== "plates"; }) : [];
+    return layers.map(function (l) {
+      return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
+        "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
+        "</small></span></label>";
+    }).join("");
+  }
+  /* No-GitHub feedback: a short note stored in Liber's Supabase table (insert-only, nobody can read it publicly). */
+  var NOTE_API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/feedback", NOTE_KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  function noteSheet() {
+    var s = sheet('<div class="lx-kicker">Send a note</div><form class="lx-fb">' +
+      '<div class="lx-fb-kind"><label><input type="radio" name="kind" value="bug" checked> Bug</label>' +
+      '<label><input type="radio" name="kind" value="idea"> Idea</label></div>' +
+      '<textarea name="message" rows="5" maxlength="4000" required placeholder="What happened, or what would you like?"></textarea>' +
+      '<input name="email" type="email" maxlength="254" placeholder="Email, if you want a reply (optional)">' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="lx-hp" aria-hidden="true">' +
+      '<button type="submit">Send</button>' +
+      '<p class="lx-hint">We store your note and email only to read and answer it, never share them, and delete them on request.</p>' +
+      "</form>", "lx-settings");
+    var f = s.querySelector("form");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btnS = f.querySelector("button");
+      function done(msg) { closeSheet(); toast(msg); }
+      if (f.website.value) return done("Thanks, sent.");
+      var last = +load("liber:note", 0);
+      if (Date.now() - last < 60000) return done("Please wait a minute before sending another.");
+      var b = section ? currentBlock() : null;
+      btnS.disabled = true; btnS.textContent = "Sending…";
+      fetch(NOTE_API, {
+        method: "POST",
+        headers: { apikey: NOTE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({
+          kind: f.kind.value, message: f.message.value.trim(), email: f.email.value.trim() || null,
+          page: (location.origin + location.pathname + (b && b.id ? "#" + b.id : "")).slice(0, 500),
+          device: navigator.userAgent.slice(0, 400)
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        save("liber:note", Date.now()); done("Thanks, your note is sent.");
+      }).catch(function () {
+        btnS.disabled = false; btnS.textContent = "Send";
+        toast("Couldn’t send just now. Please try again later.");
+      });
+    });
+    setTimeout(function () { f.message.focus(); }, 50);
+  }
+  /* Feedback goes to GitHub issue forms, prefilled with where the reader is. */
+  function feedbackUrl(kind) {
+    var b = section ? currentBlock() : null;
+    var where = (manifest && manifest.title ? manifest.title + ": " : "") +
+      location.origin + location.pathname + (b && b.id ? "#" + b.id : "");
+    var q = "template=" + (kind === "bug" ? "bug.yml" : "idea.yml") + "&where=" + encodeURIComponent(where);
+    if (kind === "bug") q += "&device=" + encodeURIComponent(navigator.userAgent);
+    return "https://github.com/liberfree-org/liber/issues/new?" + q;
+  }
+  function settingsPanel() {
+    var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
+      return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
+    }).join("") : "";
+    var rows = layerRows();
+    var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. The author’s words never change.</p>' + rows : "";
+    var s = sheet(
+      '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
+      "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
+      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + '><span><strong>Two pages</strong>' +
+      "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
+      layersBlock +
+      (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
+        (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
+        "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
+      (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
+        '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
+        "><span><strong>" + esc((layerData.audio && layerData.audio.reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
+        "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
+      (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
+      '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
+      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a></div>' +
+      '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
+    s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
+    s.querySelectorAll("[data-size]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        size = Math.max(0, Math.min(SIZES.length - 1, size + +b.dataset.size));
+        save("liber:text-scale", SIZES[size]); applySize(); relayout();
+        s.querySelector(".lx-size span").textContent = Math.round(SIZES[size] * 100) + "%";
+      });
+    });
+    var two = s.querySelector("[data-two-pages]");
+    two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    function syncFollow() {
+      var f = s.querySelector("[data-follow]");
+      if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
+    }
+    function syncAll() {
+      s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
+      syncFollow();
+    }
+    s.querySelectorAll("[data-layer]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        applyLayers(box.checked ? toggleable().filter(function (id) { return isOn(id) || id === box.dataset.layer; })
+                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
+      });
+    });
+    s.querySelectorAll('[name="lx-voice"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        save("liber:voice", r.value);
+        if (!listen) return;
+        var at = listen.idx >= 0 ? (listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx]) : null;
+        stopListening(); closeSheet(); startListening(at);
+      });
+    });
+    var follow = s.querySelector("[data-follow]");
+    if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
+  }
+
+  function toolbar() {
+    var nav = document.querySelector(".chapter-nav.top");
+    if (!nav || !isChapter) return;
+    var prevA = nav.querySelector('a[rel="prev"]'), nextA = nav.querySelector('a[rel="next"]');
+    nav.innerHTML = "";
+    nav.classList.add("lx-bar");
+    function btn(label, aria, fn, cls) {
+      var b = el("button", cls || "", label);
+      b.type = "button"; b.setAttribute("aria-label", aria);
+      b.addEventListener("click", function (e) { e.preventDefault(); fn(); });
+      return b;
+    }
+    nav.appendChild(btn("‹", "Previous page", function () { go(-1); }, "lx-turn"));
+    var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
+    nav.appendChild(contents);
+    nav.appendChild(btn("Ch. " + chapterNo + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      "Chapter " + chapterNo + ". Go to another chapter", chapterPicker, "lx-where"));
+    listenBtn = btn(ICON_EARS, "Read to me", function () { startListening(null); }, "lx-listen");
+    nav.appendChild(listenBtn);
+    mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+      '<circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+      "Pictures on this page", showPageMedia, "lx-media");
+    mediaBtn.disabled = true; mediaBtn.setAttribute("aria-label", "No pictures on this page");
+    nav.appendChild(mediaBtn);
+    nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.99 10.29 L21.49 10.57 L21.49 13.43 L18.99 13.71 L18.16 15.74 L19.73 17.70 L17.70 19.73 L15.74 18.16 L13.71 18.99 L13.43 21.49 L10.57 21.49 L10.29 18.99 L8.26 18.16 L6.30 19.73 L4.27 17.70 L5.84 15.74 L5.01 13.71 L2.51 13.43 L2.51 10.57 L5.01 10.29 L5.84 8.26 L4.27 6.30 L6.30 4.27 L8.26 5.84 L10.29 5.01 L10.57 2.51 L13.43 2.51 L13.71 5.01 L15.74 5.84 L17.70 4.27 L19.73 6.30 L18.16 8.26Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', "Settings", settingsPanel, "lx-aa"));
+    nav.appendChild(btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      "Share", function () { shareSheet(currentBlock(), null); }, "lx-share-btn"));
+    nav.appendChild(btn("›", "Next page", function () { go(1); }, "lx-turn"));
+    void prevA; void nextA;
+  }
+
+  /* Extras pages (Characters, Timeline, Places): a bar that leads back to the reader's
+     exact page, plus the chapter list, which also links to the other extras. */
+  function extrasBar() {
+    var nav = document.querySelector(".chapter-nav.top");
+    if (!nav || isChapter || file === "index.html" || file === "") return;
+    var place = load(bookKey + "place", null);
+    nav.innerHTML = "";
+    nav.classList.add("lx-bar", "lx-xbar");
+    var back = el("a", "lx-back", place && place.file ? "‹ Back to Chapter " + place.ch : "‹ Contents");
+    back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
+    nav.appendChild(back);
+    var pick = el("button", "lx-where", "Chapters" + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+    pick.type = "button"; pick.setAttribute("aria-label", "Go to a chapter or another extra");
+    pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
+    nav.appendChild(pick);
+  }
+
+  /* ---------- chapter picker (tap "Ch. n") ---------- */
+  function chapterPicker() {
+    var furthest = load(bookKey + "furthest", 0);
+    function cell(n) {
+      var f = "ch-" + ("00" + n).slice(-3) + ".html";
+      return '<a href="' + f + '" class="lx-ch' + (n === chapterNo ? " lx-ch-now" : n <= furthest ? " lx-ch-read" : "") + '"' +
+        (n === chapterNo ? ' aria-current="page"' : "") + ">" + n + "</a>";
+    }
+    function render(parts) {
+      var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + parts.map(function (pt) {
+        var cells = "";
+        for (var n = pt.from; n <= pt.to; n++) cells += cell(n);
+        return (pt.title ? '<p class="lx-part">' + esc(pt.title) + "</p>" : "") + '<div class="lx-chgrid">' + cells + "</div>";
+      }).join("") + '<div class="lx-extras"><a href="index.html">Title page ›</a>' +
+        (manifest && manifest.extras ? manifest.extras.map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>"; }).join("") : "") +
+        "</div>", "lx-chapters");
+      var now = s.querySelector(".lx-ch-now");
+      if (now) now.focus();
+    }
+    /* Volumes come from the title page's contents, so any book's parts work; else one grid. */
+    var total = manifest && manifest.chapters ? manifest.chapters.length : chapterNo;
+    fetch("index.html").then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), parts = [];
+      doc.querySelectorAll(".toc .part").forEach(function (sec) {
+        var ol = sec.querySelector("ol"), h = sec.querySelector("h3"), from = +(ol && ol.getAttribute("start") || 1);
+        parts.push({ title: h ? h.textContent : "", from: from, to: from + (ol ? ol.children.length : 0) - 1 });
+      });
+      render(parts.length ? parts : [{ title: "", from: 1, to: total }]);
+    }).catch(function () { render([{ title: "", from: 1, to: total }]); });
+  }
+
+  /* ---------- title page, characters, timeline ---------- */
+  function titlePage() {
+    var start = document.querySelector(".book-head .start");
+    var place = load(bookKey + "place", null);
+    if (start && place && place.file) {
+      var c = el("a", "start continue", "Continue · Chapter " + place.ch);
+      c.href = place.file + (place.id ? "#" + place.id : "");
+      start.parentNode.insertBefore(c, start);
+      start.classList.add("secondary");
+      start.textContent = "From the beginning";
+    }
+  }
+  function spoilers() {
+    var hidden = section.querySelectorAll("[data-ch]");
+    if (!hidden.length) return;
+    var furthest = load(bookKey + "furthest", 0), count = 0;
+    hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
+    if (!count) return;
+    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    b.addEventListener("click", function () {
+      section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
+      b.remove(); relayout();
+    });
+    var lede = section.querySelector(".lede");
+    (lede || section.firstElementChild).after(b);
+  }
+
+  /* ---------- input ---------- */
+  main.addEventListener("click", function (e) {
+    var t = e.target;
+    if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
+    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name");
+    if (plate) { e.preventDefault(); showPlate(plate); return; }
+    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
+    if (openSheet) { closeSheet(); return; }
+    if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
+    /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
+    var third = main.clientWidth / 3, para = t.closest("main p[id]");
+    if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
+    go(e.clientX < third ? -1 : 1);
+  });
+  main.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name")) e.target.click();
+  });
+  var startX = null, startY = 0;
+  main.addEventListener("touchstart", function (e) {
+    if (e.target.closest(".lx-map")) { startX = null; return; }
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  main.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (String(window.getSelection())) return;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input") || e.target.closest(".lx-map")) return;
+    if (e.key === "Escape") return closeSheet();
+    if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
+    if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
+  });
+  /* The page never scrolls: undo any scroll the browser makes (find, focus, text selection). */
+  function unscroll() {
+    if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  }
+  main.addEventListener("scroll", unscroll);
+  window.addEventListener("scroll", unscroll);
+
+  /* On pages without the toolbar, Previous and Next links still turn pages. */
+  document.querySelectorAll(".chapter-nav a[rel]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); go(a.rel === "prev" ? -1 : 1); });
+  });
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { placeDock(); relayout(); if (dockMap) dockMap.resize(); }, 120);
+  });
+  window.addEventListener("hashchange", function () { fromHash(); });
+
+  /* ---------- start ---------- */
+  toolbar();
+  extrasBar();
+  /* The chapter heading on the page is a way in to the chapter list too. */
+  var heading = isChapter && section.querySelector(":scope > h1");
+  if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
+    heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
+  if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
+  if (file === "index.html" || file === "") titlePage();
+  layout();
+  fromHash();
+  startLayers().then(function () {
+    if (isChapter && arrivedShared) welcome();
+    layout(); fromHash(); ready = true; remember();
+    prefetchAudio();
+    if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
+})();
