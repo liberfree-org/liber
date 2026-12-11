@@ -41,6 +41,7 @@ const page = (title, body, desc, depth) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <link rel="stylesheet" href="${depth}store.css">
+<link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top"><a class="brand" href="${depth}">Bookstream</a><span class="tag">Books that are yours to keep</span></header>
