@@ -120,6 +120,7 @@ def main(books="books"):
   a {{ color: #7a2e2a; }} ul {{ list-style: none; padding: 0; }} li {{ padding: 0.8rem 0; border-bottom: 1px solid #e2d9cb; }}
   small {{ font-family: system-ui, sans-serif; color: #6b6257; }} .kind {{ font: 0.75rem system-ui, sans-serif; color: #6b6257; }}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <main>
