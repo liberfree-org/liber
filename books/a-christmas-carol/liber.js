@@ -823,10 +823,15 @@
       });
       if (!parts.length && tocParts) tocParts.forEach(function (p) { parts.push({ title: p.title, from: p.from, page: null }); });
     }
+    /* Two levels (Les Misérables: Volume I > Book I): the first part's kind is the outer one. */
+    var outerType = parts.length && parseTitle(parts[0].title) ? parseTitle(parts[0].title).type : null, lastOuter = -1;
+    var nested = outerType && parts.some(function (p) { var q = parseTitle(p.title); return q && q.type !== outerType; });
     parts.forEach(function (p, k) {
       var to = k + 1 < parts.length ? parts[k + 1].from - 1 : entries.length;
       for (var n = p.from; n <= to; n++) if (entries[n - 1]) entries[n - 1].part = k;
       p.parsed = parseTitle(p.title);
+      p.isOuter = !!nested && !!p.parsed && p.parsed.type === outerType;
+      if (p.isOuter) lastOuter = k; else if (nested) p.outer = lastOuter;
     });
     var named = !entries.some(function (e) { return parseTitle(e.title); });
     var k = 0;
@@ -849,11 +854,19 @@
     entries.forEach(function (e) {
       var part = e.part >= 0 && !e.isPart ? parts[e.part] : null, pp = part && part.parsed;
       if (e.label) { e.short = e.full = e.label; return; }
-      e.full = part && e.parsed ? part.title + ", " + e.title : e.title;
+      var outer = part && part.outer >= 0 ? parts[part.outer] : null;
+      e.full = part && e.parsed ? (outer ? outer.title + ", " : "") + part.title + ", " + e.title : e.title;
+      var po = e.isPart && parts[e.part].outer >= 0 ? parts[parts[e.part].outer] : null;
+      if (po) {
+        e.full = po.title + ", " + e.title;
+        if (po.parsed && e.parsed) e.short = (SHORT[po.parsed.type.toLowerCase()] || po.parsed.type) + " " + po.parsed.numeral + " · " +
+          (SHORT[e.parsed.type.toLowerCase()] || e.parsed.type) + " " + e.parsed.numeral;
+      }
       if (part && !e.parsed && seen[e.short] > 1) e.full = part.title + ", " + e.title;
       if (part && e.parsed && restarts) {
         /* Short enough for a phone's toolbar: "Pt. II · 1" (Part II, Chapter I), "Bk. III · 13". */
-        e.short = pp ? (SHORT[pp.type.toLowerCase()] || pp.type) + " " + pp.numeral + " · " + e.parsed.n
+        e.short = outer && outer.parsed ? (SHORT[outer.parsed.type.toLowerCase()] || outer.parsed.type) + " " + outer.parsed.numeral + " · " + (pp ? pp.n : "") + " · " + e.parsed.n
+          : pp ? (SHORT[pp.type.toLowerCase()] || pp.type) + " " + pp.numeral + " · " + e.parsed.n
           : (part.title.length > 8 ? part.title.slice(0, 4) + "." : part.title) + " " + e.parsed.n;   /* "Inferno 4", "Purg. 33" */
       }
     });
@@ -898,7 +911,7 @@
     var w = document.querySelector(".lx-bar .lx-where"), e = isChapter && entryOf(chapterNo);
     if (!w || !e) return;
     w.firstChild.textContent = e.short;
-    w.style.fontSize = e.short.length > 10 ? "0.8rem" : "";
+    w.style.fontSize = e.short.length > 13 ? "0.75rem" : e.short.length > 10 ? "0.8rem" : "";
     w.setAttribute("aria-label", e.full + ". Go to another chapter");
   }
   function shareUrl(id, quote) {
@@ -1652,7 +1665,8 @@
         (e.num ? g.cells : g.links).push(e);
       });
       var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + groups.map(function (g) {
-        var head = g.page ? '<p class="lx-part"><a href="' + st.entries[g.page - 1].file + '"' + cur(g.page) +
+        var big = g.key >= 0 && st.parts[g.key].isOuter ? ' style="font-size:0.9rem;color:var(--ink);margin-top:1rem"' : "";
+        var head = g.page ? '<p class="lx-part"' + big + '><a href="' + st.entries[g.page - 1].file + '"' + cur(g.page) +
             ' style="color:inherit' + (g.page === chapterNo ? ";text-decoration:underline" : "") + '">' + esc(g.title) + "</a></p>"
           : g.title ? '<p class="lx-part">' + esc(g.title) + "</p>" : "";
         return head + (g.links.length ? '<div class="lx-extras" style="flex-wrap:wrap;gap:0.3rem 1.1rem;padding:0.4rem 0 0">' + g.links.map(link).join("") + "</div>" : "") +

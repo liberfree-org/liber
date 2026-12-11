@@ -112,6 +112,24 @@ function titleHtml(title) {
 }
 const authorOf = (b) => (b.authors || []).filter((a) => !a.role || a.role === "author").map((a) => a.name).join(" & ") || "";
 
+// Type-only covers: a geometric pattern of the book's own (seeded from its slug), title on a plate.
+// Four pattern families x random sizes and fills, in the book's colour (--c) and a light tint (--d).
+const seedOf = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+function pattern(key) {
+  let r = seedOf(key) || 1; const rnd = () => ((r = (r * 1103515245 + 12345) >>> 0) % 10000) / 10000;
+  const kind = seedOf(key + "k") % 5, d = "var(--d)", sw = 2 + Math.round(rnd() * 3);
+  const cols = 4 + Math.floor(rnd() * 4), cw = 600 / cols, ch = cw * (0.7 + rnd() * 0.5), rows = Math.ceil(560 / ch) + 1;
+  let out = "";
+  for (let y = 0; y < rows; y++) for (let x = -1; x <= cols; x++) {
+    const cx = x * cw + cw / 2 + (kind === 1 && y % 2 ? cw / 2 : 0), cy = y * ch + ch / 2, k = rnd();
+    if (kind === 0) out += `<circle cx="${cx}" cy="${cy}" r="${(0.2 + k * 0.25) * cw}" fill="${k > 0.75 ? d : "none"}" stroke="${d}" stroke-width="${sw}"/>`;
+    if (kind === 1) out += `<path d="M${cx - cw / 2} ${cy + ch / 2}A${cw / 2} ${cw / 2} 0 0 1 ${cx + cw / 2} ${cy + ch / 2}" fill="${k > 0.5 ? d : "none"}" stroke="${d}" stroke-width="${sw}"/>`;
+    if (kind === 2) out += `<rect x="${cx - cw * 0.28}" y="${cy - cw * 0.28}" width="${cw * 0.56}" height="${cw * 0.56}" transform="rotate(45 ${cx} ${cy})" fill="${k > 0.6 ? d : "none"}" stroke="${d}" stroke-width="${sw}"/>`;
+    if (kind === 3 && y === 0 && x === 0) for (let i = -12; i < 14; i++) out += `<line x1="${x * cw + i * cw * 0.5}" y1="600" x2="${x * cw + i * cw * 0.5 + 600}" y2="0" stroke="${d}" stroke-width="${i % 3 ? sw : sw * 3}"/>`;
+    if (kind === 4) out += `<path d="M${cx - cw / 2} ${cy}Q${cx - cw / 4} ${cy - ch * (0.2 + k * 0.3)} ${cx} ${cy}T${cx + cw / 2} ${cy}" fill="none" stroke="${d}" stroke-width="${sw + 1}"/>`;
+  }
+  return `<svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" opacity=".8">${out}</svg>`;
+}
 const FONT = (f) => pathToFileURL(join(here, "fonts", f)).href;
 const page = (book, art) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:G;src:url(${FONT("ebg-regular.ttf")})}
@@ -128,35 +146,39 @@ html,body{margin:0}body{font-family:G;-webkit-font-smoothing:antialiased}
 .b .mk{position:absolute;top:818px;width:100%;font-size:14px;letter-spacing:8px;color:var(--c)}
 h1{font-weight:400;line-height:1.02;margin:0}
 h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:var(--c);line-height:1.15}
-.cv.a{background:#222}.a .art{position:absolute;left:0;top:0;width:600px;height:616px;background:var(--img) 0 0/100% 100% no-repeat}
+.cv.a{background:#222;text-align:center}.a .art{position:absolute;left:0;top:0;width:600px;height:616px;background:var(--img) 0 0/100% 100% no-repeat}
 .a .band{position:absolute;left:0;right:0;bottom:0;height:290px;background:rgba(250,245,235,.97);border-top:6px solid var(--c);text-align:center;color:#2b2118}
 .a .tb{position:absolute;top:26px;left:40px;right:40px;height:150px;display:flex;flex-direction:column;justify-content:center}
 .a h1{font-weight:600;text-wrap:balance}.a h1 .w,.a h1 i{display:inline;font-size:1em;color:inherit;font-style:normal;line-height:inherit}
 .a .au{position:absolute;top:196px;width:100%;font-size:23px;letter-spacing:7px;text-transform:uppercase;color:var(--c);padding:0 40px;box-sizing:border-box}
 .a .mk{position:absolute;bottom:20px;width:100%;font-size:14px;letter-spacing:8px;color:#8a7a68}
-.cv.c{background:var(--c);color:#f7f0e3;text-align:center}
-.c .r1{position:absolute;inset:30px;border:1.5px solid rgba(247,240,227,.6)}
-.c .orn{position:absolute;top:150px;width:100%;font-size:60px;opacity:.85}
-.c .tb{position:absolute;top:250px;left:70px;right:70px;height:330px;display:flex;flex-direction:column;justify-content:center}
-.c h1 i{color:inherit;opacity:.8}
-.c .ln{position:absolute;top:620px;left:250px;width:100px;border-top:1.5px solid rgba(247,240,227,.7)}
-.c .au{position:absolute;top:655px;width:100%;font-size:25px;letter-spacing:8px;text-transform:uppercase;padding:0 60px;box-sizing:border-box}
-.c .mk{position:absolute;bottom:62px;width:100%;font-size:14px;letter-spacing:8px;opacity:.7}
+.a.vb .band{background:var(--c);color:#f7efe0;border-top:0}.a.vb .au{color:#f7efe0;opacity:.85}.a.vb .mk{color:#f7efe0;opacity:.6}
+.a.vc .art{height:900px}.a.vc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.25) 24%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 66%,rgba(0,0,0,.72) 100%)}
+.a.vc .tb{top:34px;height:170px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}.a.vc .au{top:auto;bottom:74px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}.a.vc .mk{bottom:36px;color:#fff;opacity:.8}
+.cv.c{background:var(--c);text-align:center}.c svg{position:absolute;left:0;top:0;width:600px;height:560px}
+.c .plate{position:absolute;left:44px;right:44px;top:470px;bottom:44px;background:var(--d);color:#1d1a17;outline:3px solid var(--d);outline-offset:8px}
+.c .tb{position:absolute;top:22px;left:28px;right:28px;height:230px;display:flex;flex-direction:column;justify-content:center}
+.c h1{font-weight:600;text-wrap:balance}.c h1 .w,.c h1 i{display:inline;font-size:1em;font-style:normal;color:inherit;line-height:inherit}.c h1 i{font-style:italic;font-weight:400;font-size:.7em}
+.c .au{position:absolute;top:262px;width:100%;font-size:22px;letter-spacing:6px;text-transform:uppercase;color:var(--c);padding:0 30px;box-sizing:border-box}
+.c .mk{position:absolute;bottom:22px;width:100%;font-size:14px;letter-spacing:8px;color:var(--c);opacity:.8}
 </style></head><body>
-${art?.style === "gallery"
-  ? `<div class="cv a" id="cv"><div class="art" style="--img:url(${pathToFileURL(art.box).href})"></div>
+${art?.style === "gallery" && art.variant === "c"
+  ? `<div class="cv a vc" id="cv"><div class="art" style="--img:url(${pathToFileURL(art.box).href})"></div><div class="shade"></div>
+  <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`
+  : art?.style === "gallery"
+  ? `<div class="cv a v${art.variant}" id="cv"><div class="art" style="--img:url(${pathToFileURL(art.box).href})"></div>
   <div class="band"><div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div></div>`
   : art
   ? `<div class="cv b" id="cv"><div class="r1"></div><div class="r2"></div>
   <div class="win ${art.layout.shape === "oval" ? "oval" : ""}" style="background-image:url(${pathToFileURL(art.box).href})"></div>
   <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`
-  : `<div class="cv c" id="cv"><div class="r1"></div><div class="orn">❦</div>
-  <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="ln"></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`}
+  : `<div class="cv c" id="cv">${pattern(book.slug || book.title)}<div class="plate">
+  <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div></div>`}
 <script>
 // Ink colour from the art: mean of the darker, more saturated pixels, darkened until it reads on cream.
 window.ink = async (src, fallbackSeed) => {
   const hsl = (h, s, l) => "hsl(" + h + "," + s + "%," + l + "%)";
-  if (!src) { let h = 7; for (const ch of fallbackSeed) h = (h * 31 + ch.charCodeAt(0)) % 360; return hsl(h, 32, 24); }
+  if (!src) { let h = 7; for (const ch of fallbackSeed) h = (h * 31 + ch.charCodeAt(0)) % 360; return hsl(h, 40, 30); }
   const img = new Image(); img.src = src; await img.decode();
   const cv = document.createElement("canvas"); cv.width = 60; cv.height = 90;
   const x = cv.getContext("2d"); x.drawImage(img, 0, 0, 60, 90);
@@ -172,7 +194,7 @@ window.ink = async (src, fallbackSeed) => {
 };
 // Shrink the title until it fits its box.
 window.fit = () => { const box = document.querySelector(".tb"), h = box.querySelector("h1");
-  let size = document.querySelector(".cv.c") ? 84 : document.querySelector(".cv.a") ? 60 : 64; h.style.fontSize = size + "px";
+  let size = document.querySelector(".cv.c") ? 64 : document.querySelector(".cv.vc") ? 66 : document.querySelector(".cv.a") ? 60 : 64; h.style.fontSize = size + "px";
   while ((h.scrollHeight > box.clientHeight || h.scrollWidth > box.clientWidth) && size > 30) h.style.fontSize = (size -= 2) + "px";
   const au = document.querySelector(".au"); let a = 23; while (au.scrollWidth > au.clientWidth + 1 && a > 14) au.style.fontSize = (a -= 1) + "px"; };
 </script></body></html>`;
@@ -200,7 +222,11 @@ for (const slug of slugs) {
     const shownW = art.rect ? art.rect[2] - art.rect[0] : r[0];
     art.style = art.layout.style || (art.kind === "illustration" || (shownW < 1000 && !art.rect) || r[0] < 600 ? "framed" : "gallery");
     // Cut the art for its box at render resolution (one Lanczos resize, no browser scaling).
-    const [bw, bh] = art.style === "gallery" ? [600, 616] : [420, 450];
+    // Gallery layouts vary across the shelf (Charlie, 11 Dec): a cream band, b band in the painting's
+    // own colour, c painting full-bleed with the title over it. Picked from the slug unless
+    // catalog/covers.json sets "layout": {"variant"} (use it to keep a title off a face).
+    art.variant = art.layout.variant || "abc"[seedOf(slug + "v") % 3];
+    const [bw, bh] = art.style !== "gallery" ? [420, 450] : art.variant === "c" ? [600, 900] : [600, 616];
     const pos = String(art.layout.position || "").match(/(\d+)%\s*$/);
     const focus = art.layout.focus || [0.5, pos ? +pos[1] / 100 : art.style === "gallery" ? 0.4 : 0.3];
     art.box = join(cache, `_${slug}-box.png`);
@@ -211,7 +237,8 @@ for (const slug of slugs) {
   await p.goto(pathToFileURL(tmp).href);
   await p.evaluate(() => document.fonts.ready);
   const ink = art?.layout.ink || await p.evaluate(([src, seed]) => window.ink(src, seed), [art ? "data:image/png;base64," + readFileSync(art.box).toString("base64") : null, slug]);
-  await p.evaluate((c) => { document.getElementById("cv").style.setProperty("--c", c); window.fit(); }, ink);
+  await p.evaluate((c) => { const cv = document.getElementById("cv"); cv.style.setProperty("--c", c);
+    cv.style.setProperty("--d", c.replace(/hsl\((\d+),\s*(\d+)%,\s*\d+%\)/, "hsl($1,$2%,86%)")); window.fit(); }, ink);
   mkdirSync(join(dir, "images"), { recursive: true });
   const png = join(cache, `_${slug}-render.png`);
   await p.locator("#cv").screenshot({ path: png, type: "png" });
