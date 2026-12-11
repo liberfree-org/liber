@@ -14,6 +14,8 @@ const read = (f) => JSON.parse(readFileSync(join(here, f), "utf8"));
 const cat = read("catalog.json");
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
+const descs = read("descriptions.json").books; // long descriptions: Standard Ebooks (CC0) or written for 7reads
+const notes = read("notes.json").books; // "Why it matters" notes from 7reads Book of the Day (AI-assisted, labelled)
 // Planned titles show on previews so the store can be tested at scale; production shows finished books only.
 const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
 
@@ -32,6 +34,7 @@ for (const b of upcoming.books) all.set(b.slug, { ...b, status: "soon" });
 for (const b of pathsData.books) if (!all.has(b.slug)) all.set(b.slug, { ...b, status: "soon" });
 for (const b of cat.books) all.set(b.slug, { ...(all.get(b.slug) || {}), ...b, status: "live" });
 const short = (t, n = 280) => { t = String(t || ""); if (t.length <= n) return t; const cut = t.slice(0, n); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! ")); return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "…"; };
+for (const b of all.values()) { const d = descs[b.slug]; if (d && !b.blurb) { b.description = d.text; b.descSource = d.source; b.summary ||= d.text; } }
 for (const b of all.values()) if (b.summary) b.summary = short(b.summary, 420);
 const books = [...all.values()].map((b) => ({ ...b, era: era(b.year), genres: b.genres || [], features: b.features || [] }));
 const live = books.filter((b) => b.status === "live");
@@ -158,6 +161,7 @@ const pathCard = (p, depth) => {
   return `<a class="path-card" href="${depth}paths/${p.slug}/">
     <span class="kicker">${p.steps.length} ${p.steps.length === 1 ? "book" : "books"}${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
     <span class="pt">${esc(p.title)}</span>
+    ${p.goal ? `<span class="pg">${esc(p.goal)}</span>` : ""}
     <span class="pl">${bs.slice(0, 3).map((b) => esc(b.title)).join(" · ")}${bs.length > 3 ? " …" : ""}</span>
   </a>`;
 };
@@ -270,7 +274,8 @@ for (const p of pathsData.paths) {
     body: `
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
-<p class="lede">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
+${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
+<p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <ol class="steps">${steps}</ol>
 ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
   }));
@@ -309,6 +314,14 @@ writeFileSync(join(dist, "about", "index.html"), page({
 }));
 
 // ---------- book pages ----------
+const whyItMatters = (n) => `<section class="why">
+  <h2>Why it matters</h2>
+  <p class="tagline">${esc(n.tagline)}</p>
+  ${n.why.split(/\n\n+/).map((x) => `<p>${esc(x)}</p>`).join("")}
+  ${n.facts.length ? `<h3>Did you know</h3><ul>${n.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+  ${n.sources.length ? `<p class="small">Further reading: ${n.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}
+  <p class="small ai-label">AI-assisted note, researched and edited for 7reads Book of the Day.</p>
+</section>`;
 const buy = (b) => b.price > 0
   ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
@@ -334,7 +347,9 @@ for (const b of books) {
     <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>
     ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}` : `<p class="price">Coming soon</p>`}
-    ${b.blurb || b.summary ? `<p class="blurb">${esc(b.blurb || b.summary)}</p>` : ""}
+    ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+    <p class="small credit">${b.descSource === "Standard Ebooks" ? 'Description from the <a href="https://standardebooks.org">Standard Ebooks</a> edition (public domain, CC0).' : "Description first written for 7reads."}</p>` : b.summary ? `<p class="blurb">${esc(b.summary)}</p>` : ""}
+    ${notes[b.slug] ? whyItMatters(notes[b.slug]) : ""}
     <div class="chips">${chips(b.genres.map((g) => [g, { genre: g }]), "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
     ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
       : b.features.length ? `<h2>Planned for this edition</h2><ul class="features">${b.features.map((f) => `<li>${FEATURES[f]}</li>`).join("")}</ul>` : ""}
