@@ -323,6 +323,9 @@ def build_places(book, src, chapters, book_title):
 
     data = header(src, "places")
     data["start"] = src.get("start")
+    for k in ("author", "view"):
+        if src.get(k):
+            data[k] = src[k]
     if src.get("basemap"):
         data["basemap"] = src["basemap"]
     if src.get("period"):
@@ -334,21 +337,26 @@ def build_places(book, src, chapters, book_title):
     # places.html: the gazetteer. Works with no script; liber.js adds the map on top.
     def ch_of(pid):
         return int(pid[1:4])
-    rows = {g[0]: [] for g in PLACE_GROUPS}
+    groups = [tuple(g) for g in src["groups"]] if src.get("groups") else PLACE_GROUPS
+    inventor = src.get("author", "Austen")
+    rows = {g[0]: [] for g in groups}
+    rows.setdefault("Elsewhere", [])
     for p in out_places:
-        group = next((g[0] for g in PLACE_GROUPS if g[2] and p["region"] in g[2]), "Elsewhere")
+        group = next((g[0] for g in groups if g[2] and p["region"] in g[2]), "Elsewhere")
         rows[group].append(p)
     out = ['<h1 class="extra-title">Places</h1>',
            f'<p class="lede">Where <cite>{html.escape(book_title)}</cite> happens. '
            'Tap a place to read where it first comes into the story. '
            'Places you have not reached yet stay hidden.</p>',
            '<div class="lx-map-slot" id="story-map" aria-label="Map of the story"></div>']
-    for key, title, _ in PLACE_GROUPS:
+    if "Elsewhere" not in [g[0] for g in groups]:
+        groups = groups + [("Elsewhere", "Elsewhere", None)]
+    for key, title, _ in groups:
         if not rows[key]:
             continue
         out.append(f'<section class="places" id="pl-{key.lower()}"><h2>{html.escape(title)}</h2><ul class="gazetteer">')
         for p in sorted(rows[key], key=lambda p: p.get("first", "z")):
-            tag = (' <span class="tag">invented by Austen, placed roughly</span>' if p.get("fictional") else
+            tag = (' <span class="tag">invented by ' + html.escape(inventor) + ', placed roughly</span>' if p.get("fictional") else
                    ' <span class="tag">position uncertain</span>' if p.get("approx") else "")
             first = p.get("first")
             name = (f'<a href="ch-{ch_of(first):03d}.html#{first}">{html.escape(p["name"])}</a>' if first

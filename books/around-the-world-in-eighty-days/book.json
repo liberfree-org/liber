@@ -22,8 +22,22 @@
     "url": null,
     "price": null
   },
-  "layers": [],
-  "extras": [],
+  "layers": [
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow Fogg around the globe. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    }
+  ],
+  "extras": [
+    {
+      "file": "places.html",
+      "title": "Places"
+    }
+  ],
   "chapters": [
     {
       "file": "ch-001.html",

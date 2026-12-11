@@ -60,7 +60,7 @@
 
   /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
   function create(box, opts) {
-    var d = opts.data, map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false;
+    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false;
     box.classList.add("lx-map");
     box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
     var ready = Promise.all([lib(), extras()]).then(function (r) {
@@ -94,8 +94,9 @@
       box.innerHTML = "";
       try {
         map = new ml.Map({
-          container: box, style: style, center: [-1.2, 52.4], zoom: 5.3, minZoom: 4, maxZoom: 15,
-          maxBounds: [[-12, 48], [6, 60]], attributionControl: { compact: true },
+          container: box, style: style, center: view.center || [-1.2, 52.4], zoom: view.zoom || 5.3,
+          minZoom: view.minZoom != null ? view.minZoom : 4, maxZoom: 15,
+          maxBounds: view.maxBounds === undefined ? [[-12, 48], [6, 60]] : view.maxBounds, attributionControl: { compact: true },
           dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false
         });
       } catch (e) {
@@ -186,13 +187,13 @@
       e.type = "button";
       e.className = "lx-pin" + (p.fictional ? " lx-pin-invented" : "") + (p.major ? " lx-pin-major" : "");
       e.innerHTML = '<i></i><span>' + esc(p.name) + "</span>";
-      e.setAttribute("aria-label", p.name + (p.fictional ? " (invented by Austen)" : ""));
+      e.setAttribute("aria-label", p.name + (p.fictional ? " (invented by " + inventor + ")" : ""));
       e.addEventListener("click", function (ev) { ev.stopPropagation(); showPlace(p); });
       return new ml.Marker({ element: e, anchor: "left", offset: [-7, 0] }).setLngLat([p.lon, p.lat]);
     }
     function showPlace(p) {
       if (popup) popup.remove();
-      var tag = p.fictional ? '<span class="lx-tag">Invented by Austen · placed roughly</span>' :
+      var tag = p.fictional ? '<span class="lx-tag">Invented by ' + esc(inventor) + ' · placed roughly</span>' :
         p.approx ? '<span class="lx-tag">Position uncertain</span>' : '<span class="lx-tag">' + esc(p.region) + "</span>";
       var link = p.first ? '<a href="ch-' + p.first.slice(1, 4) + ".html#" + esc(p.first) + '">Read where it comes in ›</a>' : "";
       popup = new ml.Popup({ closeButton: true, maxWidth: "260px", offset: 12, className: "lx-map-pop" })
@@ -201,9 +202,23 @@
           (d.ai ? '<small class="lx-ai">AI-written</small>' : ""))
         .addTo(map);
     }
+    /* Longitudes carried on past ±180, so a line across the Pacific goes the short way. */
+    function unwrapped(ids, byId) {
+      /* A place may say how the story reached it from the place before ("via": sea lanes, passes). */
+      var out = [], prev = null, prevId = null;
+      function push(lon, lat) {
+        if (prev !== null) { while (lon - prev > 180) lon -= 360; while (prev - lon > 180) lon += 360; }
+        out.push([lon, lat]); prev = lon;
+      }
+      ids.forEach(function (id) {
+        var p = byId[id], via = prevId && p.via && p.via[prevId];
+        if (via) via.forEach(function (c) { push(c[0], c[1]); });
+        push(p.lon, p.lat); prevId = id;
+      });
+      return out;
+    }
     function lineOf(ids, byId) {
-      return { type: "Feature", properties: {}, geometry: { type: "LineString",
-        coordinates: ids.map(function (id) { return [byId[id].lon, byId[id].lat]; }) } };
+      return { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: unwrapped(ids, byId) } };
     }
     /* Move to paragraph `at`. pageIds: place ids named on the page, to frame with the scene. */
     function update(at, pageIds, animate) {
@@ -227,12 +242,19 @@
         var focus = [s.scene].concat(pageIds || []).filter(function (id, i, a) { return id && s.byId[id] && a.indexOf(id) === i; });
         if (opts.overview || (opts.all && !at)) focus = Object.keys(s.known);
         var pad = opts.compact ? 36 : 60;
+        if (view.world && (opts.overview || (opts.all && !at))) {
+          /* A journey round the globe: show the whole circle, with the start at both edges. */
+          var wz = Math.max(0, Math.log2(box.clientWidth / 512) - 0.08);
+          if (animate === false) map.jumpTo({ center: view.center, zoom: wz });
+          else map.flyTo({ center: view.center, zoom: wz, speed: 0.9 });
+          return;
+        }
         if (focus.length > 1) {
           var b = new ml.LngLatBounds();
-          focus.forEach(function (id) { b.extend([s.byId[id].lon, s.byId[id].lat]); });
+          unwrapped(focus, s.byId).forEach(function (c) { b.extend(c); });
           map.fitBounds(b, { padding: { top: pad, bottom: pad, left: pad, right: pad + 70 }, maxZoom: 10, duration: animate === false ? 0 : 1800 });
         } else if (focus.length) {
-          var p = s.byId[focus[0]], z = opts.overview ? 6.5 : p.region === "London" ? 11 : 9;
+          var p = s.byId[focus[0]], z = opts.overview ? (view.overviewZoom || 6.5) : p.zoom || (p.region === "London" ? 11 : view.placeZoom || 9);
           if (animate === false) map.jumpTo({ center: [p.lon, p.lat], zoom: z });
           else map.flyTo({ center: [p.lon, p.lat], zoom: z, speed: 0.9, curve: 1.5 });
         }
