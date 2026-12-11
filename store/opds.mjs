@@ -7,6 +7,7 @@ import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 
 export const LIBER_TYPE = "application/vnd.liber+zip";
+export const EPUB_TYPE = "application/epub+zip";
 const OPDS2 = "application/opds+json";
 const NAV1 = "application/atom+xml;profile=opds-catalog;kind=navigation";
 const ACQ1 = "application/atom+xml;profile=opds-catalog;kind=acquisition";
@@ -25,11 +26,13 @@ const x = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
  * @param o.manifest   slug -> book.json
  * @param o.paths      reading paths (paths.json)
  * @param o.features   feature key -> label
+ * @param o.epubs      slugs that have a classic-edition EPUB at /<slug>.epub (second acquisition link)
  * @param o.covers     folder of store covers (slug.jpg, 600 x 900)
  * @param o.searchIndex where to write the search function's index
  */
 export function buildOpds(o) {
   const { dist, base, store, currency, manifest, paths, features } = o;
+  const epubs = o.epubs || new Set();
   const books = [...o.books].sort((a, b) => a.title.replace(/^(The|A|An) /, "").localeCompare(b.title.replace(/^(The|A|An) /, "")));
   const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
   const u = (p) => base + p;
@@ -82,7 +85,8 @@ export function buildOpds(o) {
     const links = b.price > 0
       ? [{ rel: "http://opds-spec.org/acquisition/buy", href: u(`/books/${b.slug}/`), type: "text/html", title: "Buy",
           properties: { price: { value: b.price / 100, currency }, indirectAcquisition: [{ type: LIBER_TYPE }] } }]
-      : [{ rel: "http://opds-spec.org/acquisition/open-access", ...liber }];
+      : [{ rel: "http://opds-spec.org/acquisition/open-access", ...liber },
+        ...(epubs.has(b.slug) ? [{ rel: "http://opds-spec.org/acquisition/open-access", href: u(`/${b.slug}.epub`), type: EPUB_TYPE, title: "Classic edition (EPUB)" }] : [])];
     links.push(
       { rel: "alternate", href: u(`/${b.slug}/`), type: "text/html", title: "Read in your browser" },
       { rel: "related", href: u(`/books/${b.slug}/`), type: "text/html", title: "About this edition" },
@@ -165,7 +169,8 @@ ${extra}`;
     const m = manifest.get(b.slug) || {};
     const acq = b.price > 0
       ? `    <link rel="http://opds-spec.org/acquisition/buy" href="${x(u(`/books/${b.slug}/`))}" type="text/html"><opds:price currencycode="${currency}">${(b.price / 100).toFixed(2)}</opds:price><opds:indirectAcquisition type="${LIBER_TYPE}"/></link>\n`
-      : `    <link rel="http://opds-spec.org/acquisition/open-access" href="${x(u(`/${b.slug}.liber`))}" type="${LIBER_TYPE}" title="Liber book (.liber)"/>\n`;
+      : `    <link rel="http://opds-spec.org/acquisition/open-access" href="${x(u(`/${b.slug}.liber`))}" type="${LIBER_TYPE}" title="Liber book (.liber)"/>\n`
+        + (epubs.has(b.slug) ? `    <link rel="http://opds-spec.org/acquisition/open-access" href="${x(u(`/${b.slug}.epub`))}" type="${EPUB_TYPE}" title="Classic edition (EPUB)"/>\n` : "");
     const img = hasCover(b) ? `    <link rel="http://opds-spec.org/image" href="${x(u(`/covers/${b.slug}.jpg`))}" type="image/jpeg"/>\n    <link rel="http://opds-spec.org/image/thumbnail" href="${x(u(`/covers/${b.slug}.jpg`))}" type="image/jpeg"/>\n` : "";
     return `  <entry>
     <title>${x(b.title)}</title>
