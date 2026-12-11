@@ -1,7 +1,7 @@
 // Bookstream store build: assembles dist/ from catalog.json (finished books), upcoming.json (planned
 // titles), paths.json (reading paths), the store pages, and the open Liber book sources in ../books.
 // Node only, no packages. Run: node build.mjs   (SHOW_SOON=0 hides planned titles; production does by default)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBook } from "../tools/libercheck/node.mjs";
@@ -55,6 +55,11 @@ const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.b
     process.exit(1);
   }
   console.log(`libercheck: ${cat.books.length} books pass.`);
+}
+// Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
+{
+  const noCover = cat.books.filter((b) => !existsSync(join(here, "site", "covers", b.slug + ".jpg")) || !JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8")).cover).map((b) => b.slug);
+  if (noCover.length) { console.error(`covers: not publishing. No cover for ${noCover.join(", ")}. Run: node tools/covers/make-covers.mjs <slug>`); process.exit(1); }
 }
 
 rmSync(dist, { recursive: true, force: true });
@@ -141,7 +146,7 @@ ${body}
 // A cover: the book's own for finished books, a typeset placeholder for planned ones.
 const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 const cover = (b, depth, cls = "") => b.status === "live"
-  ? `<img class="cv ${cls}" src="${depth}${b.slug}/images/cover.svg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`
+  ? `<img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`
   : `<span class="cv ph ${cls}" style="--h:${hue(b.slug)}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
 
 const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}" href="${depth}books/${b.slug}/" data-s="${b.slug}">
