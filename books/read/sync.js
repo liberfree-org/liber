@@ -265,6 +265,21 @@
     });
   }
 
+  /* Books kept before the toolbar had a shelf button: add one, so every kept book leads back to the shelf. */
+  if (here.indexOf(BASE + "books/") === 0) {
+    var addShelf = function () {
+      var bar = document.querySelector(".lx-bar:not(.lx-xbar)");
+      if (!bar || bar.querySelector(".lx-shelf")) return;
+      var sh = document.createElement("a");
+      sh.className = "lx-shelf"; sh.href = BASE; sh.title = "Your shelf"; sh.setAttribute("aria-label", "Your shelf");
+      sh.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      sh.style.cssText = "display:inline-flex;align-items:center;padding:0.55rem 0.5rem;border-radius:0.5rem;color:var(--accent)";
+      bar.insertBefore(sh, bar.firstChild);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(addShelf, 0); }); else addShelf();
+    window.addEventListener("load", addShelf);
+  }
+
   /* ---------- when to sync ---------- */
   var timer = null;
   function soon(ms) { clearTimeout(timer); timer = setTimeout(sync, ms); }
