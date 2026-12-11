@@ -36,4 +36,4 @@ AI-generated content is welcome in layers, but it must be labelled as AI-generat
 
 ## Be kind
 
-Be respectful and constructive. Assume good intent, welcome newcomers, and keep criticism about the work, not the person.
+Be respectful and constructive. Assume good intent, welcome newcomers, and keep criticism about the work, not the person. Everyone here follows our [Code of Conduct](CODE_OF_CONDUCT.md).
