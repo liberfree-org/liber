@@ -17,3 +17,13 @@ a.noteref { font-size: .75em; vertical-align: super; line-height: 0; text-decora
 .notes li { margin-bottom: .75em; }
 .notes li p { text-indent: 0; }
 p.caption { font-style: italic; text-align: center; text-indent: 0; }
+
+/* Long tables (lists, accounts) may run over a page: let them break, and never overflow sideways. */
+/* Chrome can't split a real table across page columns, so tables read as a simple list of rows. */
+.chapter table, .chapter thead, .chapter tbody, .chapter tr { display: block; max-width: 100%; }
+.chapter table { margin: 0.8rem 0; }
+.chapter tr { margin: 0 0 0.25em; break-inside: avoid; }
+.chapter td, .chapter th { display: inline; padding: 0 0.5em 0 0; white-space: normal; overflow-wrap: anywhere; }
+.chapter th { font-weight: normal; }
+/* Chapter summaries kept as text (bridgeheads) */
+.chapter p.bridgehead { font-style: italic; text-indent: 0; margin: 0 0 1.2em; }
