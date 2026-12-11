@@ -1,0 +1,39 @@
+# libercheck: every pull request that touches a book, an extension or the checker is checked
+# against the Liber spec. A failing book can't merge, and Bookstream's build refuses to publish it.
+# Same checks anyone can run locally: node tools/libercheck/cli.mjs <book-folder or .liber>
+name: libercheck
+on:
+  pull_request:
+    paths:
+      - "books/**"
+      - "store/catalog.json"
+      - "catalog/ids/**"
+      - "tools/libercheck/**"
+      - ".github/workflows/libercheck.yml"
+  push:
+    branches: [main]
+    paths: ["books/**", "tools/libercheck/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: libercheck's own tests
+        run: node --test tools/libercheck/test/*.test.mjs
+      - name: Check every book, its .liber and every extension
+        run: node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids --github
+      - name: Every book has an ID lock
+        run: |
+          missing=0
+          for b in books/*/book.json; do
+            slug=$(basename "$(dirname "$b")")
+            if [ ! -f "catalog/ids/$slug.ids.json" ]; then
+              echo "::error file=books/$slug/book.json::No ID lock for $slug. Run: node tools/libercheck/cli.mjs books/$slug --ids catalog/ids/$slug.ids.json and commit the file."
+              missing=1
+            fi
+          done
+          exit $missing
