@@ -1,9 +1,11 @@
 """Search and fetch public-domain map scans from Wikimedia Commons (run inside GitHub Actions).
 Reads tools/period-maps/request.json:
   {"search": ["query", ...], "fetch": [{"title": "File:...", "width": 6000, "as": "name.jpg"}]}
-Writes search-results.json (candidates with size, date, licence) and src/<as> + src/<as>.json (metadata)."""
+Writes search-results.json (candidates with size, date, licence) and src/<as> + src/<as>.json (metadata).
+Optional: commons.py <request.json> uses another request file and writes next to it (<its folder>/src/)."""
 import json, os, sys, urllib.parse, urllib.request
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else __file__))
+REQ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "request.json")
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "LiberPeriodMaps/0.1 (https://github.com/liberfree-org/liber)"}
 
@@ -20,7 +22,7 @@ def meta(ii):
             "artist": g("Artist")[:300], "credit": g("Credit")[:300], "desc": g("ImageDescription")[:400],
             "page": ii.get("descriptionurl")}
 
-req = json.load(open(os.path.join(HERE, "request.json")))
+req = json.load(open(REQ))
 if req.get("search"):
     out = {}
     for q in req["search"]:

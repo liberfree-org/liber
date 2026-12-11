@@ -1486,6 +1486,13 @@
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
   }
 
+  /* Back to the shelf: the reader app's shelf for a kept copy, the store's shelf for a book read online there. */
+  function shelfHref() {
+    if (inApp) return "../../";
+    if (/(^|\.)bookstream\.global$|^bookstream-[\w-]+\.vercel\.app$/.test(location.hostname)) return "/shelf/";
+    return null;
+  }
+
   function toolbar() {
     var nav = document.querySelector(".chapter-nav.top");
     if (!nav || !isChapter) return;
@@ -1497,6 +1504,13 @@
       b.type = "button"; b.setAttribute("aria-label", aria);
       b.addEventListener("click", function (e) { e.preventDefault(); fn(); });
       return b;
+    }
+    var home = shelfHref();
+    if (home) {
+      var sh = el("a", "lx-shelf", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+      sh.href = home; sh.setAttribute("aria-label", "Your shelf"); sh.title = "Your shelf";
+      sh.style.cssText = "display:inline-flex;align-items:center;padding:0.55rem 0.5rem;border-radius:0.5rem;color:var(--accent)";
+      nav.appendChild(sh);
     }
     nav.appendChild(btn("‹", "Previous page", function () { go(-1); }, "lx-turn"));
     var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
@@ -1568,7 +1582,7 @@
   /* ---------- title page, characters, timeline ---------- */
   function titlePage() {
     var start = document.querySelector(".book-head .start");
-    if (inApp && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = "../../"; start.parentNode.appendChild(sh); }
+    if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
     var place = load(bookKey + "place", null);
     if (start && place && place.file) {
       var c = el("a", "start continue", "Continue · Chapter " + place.ch);
