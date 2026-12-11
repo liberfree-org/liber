@@ -1,0 +1,800 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Holmes’s London from the Lyceum to the Plumstead marshes, and Small’s road from Agra to the Andaman Islands.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "period": {
+  "id": "bacon-1880s",
+  "label": "1880s",
+  "image": "map/period-bacon-1880s.webp",
+  "bounds": [
+   -0.235,
+   51.445,
+   0.03,
+   51.555
+  ],
+  "levels": [
+   [
+    "s",
+    0,
+    10.5
+   ],
+   [
+    "m",
+    10.5,
+    12
+   ],
+   [
+    "",
+    12,
+    24
+   ]
+  ],
+  "maxZoom": 15,
+  "title": "Bacon’s New Ordnance Map of London and Suburbs (G. W. Bacon, 1880s)",
+  "credit": "G. W. Bacon, London, 1880s. Public domain. Scan: Bibliothèque nationale de France (Gallica), via Wikimedia Commons.",
+  "source": "https://commons.wikimedia.org/wiki/File:Bacon%27s_new_ordnance_Map_of_London_and_suburbs,_shewing_the_entire_parliamentary,_metropolitan_and_school_board_areas..._-_btv1b53239477b.jpg",
+  "scan": "by the Bibliothèque nationale de France, via Wikimedia Commons",
+  "short": "Map: Bacon’s London, 1880s",
+  "note": "Fitted to modern positions from 20 bridges, parks and stations (tools/period-maps). Accurate to about 100 metres: a street or so."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes and Watson’s rooms, where the case begins with a syringe and ends with Small’s confession.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0017",
+    "c008-h",
+    "c009-p0045",
+    "c011-p0017",
+    "c012-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "wigmore",
+   "name": "Wigmore Street Post Office",
+   "lat": 51.5163,
+   "lon": -0.15,
+   "region": "London",
+   "about": "Where Watson sent a telegram, as Holmes deduces from the red earth on his boot.",
+   "zoom": 15,
+   "named": [
+    "c001-p0026"
+   ],
+   "first": "c001-p0026"
+  },
+  {
+   "id": "lyceum",
+   "name": "The Lyceum Theatre",
+   "lat": 51.5115,
+   "lon": -0.1199,
+   "region": "London",
+   "about": "Off the Strand. Mary’s letter tells her to wait at the third pillar from the left, at seven.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0020",
+    "c003-p0017"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Bridge",
+   "lat": 51.4877,
+   "lon": -0.1269,
+   "region": "London",
+   "about": "The cab crosses here to the Surrey side, while Holmes calls out the streets in the dark.",
+   "zoom": 14,
+   "named": [
+    "c003-p0024",
+    "c011-p0013"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "thaddeus",
+   "name": "Thaddeus Sholto’s house",
+   "lat": 51.4625,
+   "lon": -0.106,
+   "region": "London",
+   "about": "A villa in a raw new terrace off Coldharbour Lane, Brixton, full of Eastern hangings and hookah smoke. Doyle gives no address; placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0026"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "pondicherry",
+   "name": "Pondicherry Lodge, Upper Norwood",
+   "lat": 51.418,
+   "lon": -0.084,
+   "region": "London",
+   "about": "Major Sholto’s walled house in the southern heights, its grounds dug over by treasure-seekers. Invented; placed near the Crystal Palace, whose clock Watson hears.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c004-p0016",
+    "c005-h",
+    "c006-p0047",
+    "c007-p0016",
+    "c008-p0058",
+    "c009-p0032",
+    "c010-p0017",
+    "c011-p0010",
+    "c012-p0107"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "camberwell",
+   "name": "Mrs. Forrester’s house, Lower Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "London",
+   "about": "Where Mary works as a governess. Watson brings her home in the small hours, and later brings the box.",
+   "zoom": 14,
+   "named": [
+    "c006-p0070",
+    "c007-p0073",
+    "c009-p0007"
+   ],
+   "first": "c006-p0070"
+  },
+  {
+   "id": "pinchin",
+   "name": "Sherman’s shop, Pinchin Lane, Lambeth",
+   "lat": 51.493,
+   "lon": -0.118,
+   "region": "London",
+   "about": "A bird-stuffer’s near the river where Toby lives. Pinchin Lane is invented; placed in old Lambeth.",
+   "zoom": 15,
+   "named": [
+    "c006-p0072",
+    "c007-p0004",
+    "c009-p0013"
+   ],
+   "first": "c006-p0072"
+  },
+  {
+   "id": "knights",
+   "name": "Knight’s Place, Kennington",
+   "lat": 51.4865,
+   "lon": -0.114,
+   "region": "London",
+   "about": "Where Toby stops, puzzled, at the foot of Kennington Lane, then takes the wrong trail.",
+   "zoom": 15,
+   "named": [
+    "c007-p0073",
+    "c008-p0004"
+   ],
+   "first": "c007-p0073"
+  },
+  {
+   "id": "timberyard",
+   "name": "Broderick and Nelson’s timber yard, Nine Elms",
+   "lat": 51.482,
+   "lon": -0.131,
+   "region": "London",
+   "about": "Toby’s wrong turning ends on top of a barrel of creosote, to Holmes’s disgust.",
+   "zoom": 15,
+   "named": [
+    "c007-p0078"
+   ],
+   "first": "c007-p0078"
+  },
+  {
+   "id": "wharf",
+   "name": "Mordecai Smith’s wharf",
+   "lat": 51.4905,
+   "lon": -0.1225,
+   "region": "London",
+   "about": "A small wooden wharf at the end of Broad Street, Lambeth, where the trail runs into the river.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c008-p0008"
+   ],
+   "first": "c008-p0008"
+  },
+  {
+   "id": "millbank",
+   "name": "Millbank Penitentiary",
+   "lat": 51.491,
+   "lon": -0.1275,
+   "region": "London",
+   "about": "The vast prison across the river, where Holmes and Watson land on the way home. Tate Britain stands on the site.",
+   "zoom": 15,
+   "named": [
+    "c008-p0048"
+   ],
+   "first": "c008-p0048"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.506,
+   "lon": -0.125,
+   "region": "London",
+   "about": "Athelney Jones’s headquarters, off Whitehall.",
+   "zoom": 15,
+   "named": [
+    "c009-p0041",
+    "c011-p0006"
+   ],
+   "first": "c009-p0041"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster wharf",
+   "lat": 51.5013,
+   "lon": -0.1237,
+   "region": "London",
+   "about": "Where the police launch picks up Holmes, Watson and Jones for the chase.",
+   "zoom": 15,
+   "named": [
+    "c009-p0090",
+    "c010-p0005"
+   ],
+   "first": "c009-p0090"
+  },
+  {
+   "id": "jacobson",
+   "name": "Jacobson’s Yard",
+   "lat": 51.503,
+   "lon": -0.0715,
+   "region": "London",
+   "about": "The boatyard opposite the Tower where the Aurora lies hidden. Invented; placed on the Bermondsey shore.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c010-p0011"
+   ],
+   "first": "c010-p0011"
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "London",
+   "about": "The police launch waits off the Tower for the Aurora to come out.",
+   "zoom": 15,
+   "named": [
+    "c010-p0011"
+   ],
+   "first": "c010-p0011"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.481,
+   "lon": -0.009,
+   "region": "River",
+   "about": "On the chase down river, past the docks and round the Isle of Dogs.",
+   "zoom": 13,
+   "named": [
+    "c008-p0043",
+    "c010-p0045"
+   ],
+   "first": "c008-p0043"
+  },
+  {
+   "id": "plumstead",
+   "name": "The Plumstead Marshes",
+   "lat": 51.499,
+   "lon": 0.11,
+   "region": "River",
+   "about": "Where the Aurora runs aground in the mud and the chase ends.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c010-p0045"
+   ],
+   "first": "c010-p0045"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4413,
+   "lon": 0.37,
+   "region": "River",
+   "about": "Downstream port where ships leave for the colonies; Holmes guesses Small means to board one.",
+   "zoom": 12,
+   "named": [
+    "c008-p0023",
+    "c010-p0019",
+    "c011-p0011"
+   ],
+   "first": "c008-p0023"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.9533,
+   "lon": -3.1883,
+   "region": "Britain",
+   "about": "Mary was sent to a boarding school here as a child.",
+   "zoom": 11,
+   "named": [
+    "c002-p0009"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "pershore",
+   "name": "Pershore, Worcestershire",
+   "lat": 52.111,
+   "lon": -2.075,
+   "region": "Britain",
+   "about": "Jonathan Small’s home village.",
+   "zoom": 11,
+   "named": [
+    "c012-p0014"
+   ],
+   "first": "c012-p0014"
+  },
+  {
+   "id": "muttra",
+   "name": "Muttra (Mathura)",
+   "lat": 27.4924,
+   "lon": 77.6737,
+   "region": "India",
+   "about": "Where Small worked as an overseer on an indigo plantation when the Mutiny broke.",
+   "zoom": 8,
+   "named": [
+    "c012-p0017"
+   ],
+   "first": "c012-p0017"
+  },
+  {
+   "id": "agra",
+   "name": "Agra Fort",
+   "lat": 27.1795,
+   "lon": 78.0211,
+   "region": "India",
+   "about": "The great red fort where Small kept watch at a gate in 1857, and where the treasure was taken.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c004-p0024",
+    "c007-p0001",
+    "c011-h",
+    "c012-p0011"
+   ],
+   "first": "c004-p0024"
+  },
+  {
+   "id": "lucknow",
+   "name": "Lucknow",
+   "lat": 26.8467,
+   "lon": 80.9462,
+   "region": "India",
+   "about": "Besieged in the Mutiny.",
+   "zoom": 7,
+   "named": [
+    "c012-p0018"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "cawnpore",
+   "name": "Cawnpore (Kanpur)",
+   "lat": 26.4499,
+   "lon": 80.3319,
+   "region": "India",
+   "about": "Scene of a massacre in the Mutiny.",
+   "zoom": 7,
+   "named": [
+    "c012-p0018"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "lat": 28.6562,
+   "lon": 77.241,
+   "region": "India",
+   "about": "Retaken by the British in September 1857.",
+   "zoom": 7,
+   "named": [
+    "c012-p0060"
+   ],
+   "first": "c012-p0060"
+  },
+  {
+   "id": "madras",
+   "name": "Madras (Chennai)",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "region": "India",
+   "about": "Small is moved here on his way to the Andamans.",
+   "zoom": 7,
+   "named": [
+    "c012-p0063"
+   ],
+   "first": "c012-p0063"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay (Mumbai)",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "India",
+   "about": "Morstan and Sholto’s regiment is the 34th Bombay Infantry.",
+   "zoom": 7,
+   "named": [
+    "c002-p0015",
+    "c003-p0004"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "hopetown",
+   "name": "Hope Town, Andaman Islands",
+   "lat": 11.695,
+   "lon": 92.715,
+   "region": "Andamans",
+   "about": "The convict settlement at Port Blair, where Small spends years and meets Sholto, Morstan and Tonga.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c002-p0013",
+    "c003-p0011",
+    "c008-p0080",
+    "c012-p0007"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "london-end",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "Where it all ends.",
+   "zoom": 10,
+   "named": [
+    "c002-p0009",
+    "c003-p0006",
+    "c004-p0002",
+    "c006-p0074",
+    "c007-p0052",
+    "c008-p0002",
+    "c010-p0017",
+    "c012-p0105"
+   ],
+   "first": "c002-p0009"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c001-p0026",
+   "kind": "mention",
+   "place": "wigmore"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "hopetown"
+  },
+  {
+   "at": "c002-p0015",
+   "kind": "mention",
+   "place": "bombay"
+  },
+  {
+   "at": "c002-p0015",
+   "kind": "mention",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c003-p0017",
+   "kind": "scene",
+   "place": "lyceum"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "route",
+   "route": [
+    "lyceum",
+    "vauxhall",
+    "thaddeus"
+   ],
+   "label": "The cab ride south, street by street"
+  },
+  {
+   "at": "c003-p0026",
+   "kind": "scene",
+   "place": "thaddeus"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "thaddeus"
+  },
+  {
+   "at": "c004-p0039",
+   "kind": "scene",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c004-p0039",
+   "kind": "route",
+   "route": [
+    "thaddeus",
+    "pondicherry"
+   ],
+   "label": "On to Upper Norwood"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c006-p0070",
+   "kind": "mention",
+   "place": "camberwell"
+  },
+  {
+   "at": "c006-p0072",
+   "kind": "mention",
+   "place": "pinchin"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "camberwell"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "scene",
+   "place": "pinchin"
+  },
+  {
+   "at": "c007-p0016",
+   "kind": "scene",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c007-p0073",
+   "kind": "scene",
+   "place": "knights"
+  },
+  {
+   "at": "c007-p0073",
+   "kind": "route",
+   "route": [
+    "pondicherry",
+    "camberwell",
+    "knights"
+   ],
+   "label": "Toby on the creosote trail, roughly"
+  },
+  {
+   "at": "c007-p0078",
+   "kind": "scene",
+   "place": "timberyard"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "timberyard"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "wharf"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "route",
+   "route": [
+    "knights",
+    "wharf"
+   ],
+   "label": "Back on the right trail, to the river"
+  },
+  {
+   "at": "c008-p0023",
+   "kind": "mention",
+   "place": "gravesend"
+  },
+  {
+   "at": "c008-p0048",
+   "kind": "scene",
+   "place": "millbank"
+  },
+  {
+   "at": "c008-p0052",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c009-p0041",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c010-p0011",
+   "kind": "scene",
+   "place": "jacobson"
+  },
+  {
+   "at": "c010-p0045",
+   "kind": "scene",
+   "place": "plumstead"
+  },
+  {
+   "at": "c010-p0045",
+   "kind": "route",
+   "route": [
+    "jacobson",
+    "tower",
+    "greenwich",
+    "plumstead"
+   ],
+   "label": "The river chase"
+  },
+  {
+   "at": "c010-p0045",
+   "kind": "mention",
+   "place": "greenwich"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "plumstead"
+  },
+  {
+   "at": "c011-p0035",
+   "kind": "scene",
+   "place": "camberwell"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "scene",
+   "place": "pershore"
+  },
+  {
+   "at": "c012-p0017",
+   "kind": "scene",
+   "place": "muttra"
+  },
+  {
+   "at": "c012-p0018",
+   "kind": "scene",
+   "place": "agra"
+  },
+  {
+   "at": "c012-p0018",
+   "kind": "mention",
+   "place": "lucknow"
+  },
+  {
+   "at": "c012-p0018",
+   "kind": "mention",
+   "place": "cawnpore"
+  },
+  {
+   "at": "c012-p0060",
+   "kind": "mention",
+   "place": "delhi"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "scene",
+   "place": "hopetown"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "route",
+   "route": [
+    "pershore",
+    "muttra",
+    "agra",
+    "madras",
+    "hopetown"
+   ],
+   "label": "Jonathan Small’s road: Worcestershire to India to the Andamans"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "mention",
+   "place": "madras"
+  },
+  {
+   "at": "c012-p0090",
+   "kind": "route",
+   "route": [
+    "hopetown",
+    "london-end"
+   ],
+   "label": "Escape, and the long road to London"
+  },
+  {
+   "at": "c012-p0117",
+   "kind": "scene",
+   "place": "bakerst"
+  }
+ ]
+}
