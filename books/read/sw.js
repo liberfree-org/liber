@@ -4,9 +4,9 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v1";
+var SHELL = "liber-shell-v3";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
-var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json"];
+var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {
@@ -32,6 +32,17 @@ function notHere(path) {
   return Response.redirect(BASE + "#missing=" + encodeURIComponent(slug), 302);
 }
 
+/* Kept books get the reader's sync script, so your place follows you to your other devices.
+   The book's own files are not changed: it is added as the page is served. */
+function withSync(res) {
+  if (!/text\/html/.test(res.headers.get("Content-Type") || "")) return res;
+  return res.text().then(function (html) {
+    var tag = '<script src="' + BASE + 'sync.js" defer></script>';
+    html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, tag + "</body>") : html + tag;
+    return new Response(html, { status: res.status, headers: res.headers });
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf(BASE) !== 0) return;
@@ -39,7 +50,7 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.indexOf(BASE + "books/") === 0) {
     e.respondWith(caches.open(BOOKS).then(function (c) {
       return c.match(bookFile(req.url)).then(function (hit) {
-        if (hit) return hit;
+        if (hit) return req.mode === "navigate" ? withSync(hit) : hit;
         return req.mode === "navigate" ? notHere(url.pathname) : new Response("", { status: 404 });
       });
     }));

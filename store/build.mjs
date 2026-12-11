@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { checkBook } from "../tools/libercheck/node.mjs";
 import { formatText } from "../tools/libercheck/libercheck.mjs";
 import { buildOpds } from "./opds.mjs";
+import { buildEpub } from "../tools/epub/liber2epub.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -20,6 +21,7 @@ const notes = read("notes.json").books; // "Why it matters" notes from 7reads Bo
 // Planned titles show on previews so the store can be tested at scale; production shows finished books only.
 const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
 
+const SYNC = '<script defer src="/shelf/sync.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [9999, "1900 to 1930"]];
@@ -69,12 +71,27 @@ mkdirSync(dist, { recursive: true });
 for (const b of cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
   cpSync(join(booksDir, b.slug + ".liber"), join(dist, b.slug + ".liber"));
-  // Cookie-free visit counts on the streamed pages only; book sources and .liber files stay script-free.
+  // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n</head>"));
+    // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n</head>"));
   }
+}
+// The classic edition: an EPUB of every free book, for reading apps that can't open Liber books yet
+// (Apple Books, Kobo, KOReader, Thorium). It points readers back to the enhanced edition here.
+const SITE = "https://bookstream.global";
+const epubs = new Set();
+{
+  const t = Date.now();
+  for (const b of cat.books) {
+    if (b.price) continue;
+    const r = buildEpub(join(booksDir, b.slug), { web: `${SITE}/${b.slug}/`, store: "Bookstream" });
+    writeFileSync(join(dist, b.slug + ".epub"), r.bytes);
+    epubs.add(b.slug);
+  }
+  console.log(`EPUB classic editions: ${epubs.size} books in ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
 cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
 cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
@@ -82,7 +99,6 @@ cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true
 // The Liber reader app (shelf + offline), the same code liberfree.org serves at /read/, kept here at /shelf/.
 // Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
 // (Restored: PR 43 dropped it by accident.)
-const SITE = "https://bookstream.global";
 cpSync(join(booksDir, "read"), join(dist, "shelf"), { recursive: true });
 writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
   about: "Free books from Bookstream.",
@@ -98,7 +114,7 @@ cpSync(join(here, "site"), dist, { recursive: true });
 const BASE = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE;
 const opdsStats = buildOpds({
   dist, base: BASE, store: cat.store, currency: cat.currency, paths: pathsData.paths, features: FEATURES,
-  books: live, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
+  books: live, epubs, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
   manifest: new Map(cat.books.map((b) => [b.slug, JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"))])),
 });
 console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsStats.v2} OPDS 2.0 feeds, ${opdsStats.v1} OPDS 1.2 feeds`);
@@ -365,7 +381,7 @@ writeFileSync(join(dist, "opds", "index.html"), page({
 </ul>
 <p>In your app, look for "Add catalog", "OPDS" or "Online library", and paste an address. The feed has every book, the reading paths, genres, authors and search.</p>
 <h2>What you get</h2>
-<p>Each book downloads as a DRM-free <code>.liber</code> file (<code>application/vnd.liber+zip</code>), the open <a href="https://liberfree.org">Liber</a> format, with a link to read it in your browser. EPUB copies for apps that don't open Liber books yet are planned.</p>
+<p>Each book downloads as a DRM-free <code>.liber</code> file (<code>application/vnd.liber+zip</code>), the open <a href="https://liberfree.org">Liber</a> format, with a link to read it in your browser. Free books also come as a classic edition in EPUB (<code>application/epub+zip</code>), for apps that don't open Liber books yet; it keeps the text, pictures and notes, and links back to the enhanced edition here.</p>
 </article>`,
 }));
 
@@ -402,7 +418,8 @@ for (const b of books) {
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}</div>
     ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
-      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}` : `<p class="price">Coming soon</p>`}
+      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}
+    ${epubs.has(b.slug) ? `<p class="keep small epub">Using another reading app? <a href="../../${b.slug}.epub" download>Download the classic edition (EPUB)</a> for Apple Books, Kobo, KOReader or Thorium. It has the text, pictures and notes; the enhanced edition stays free here.</p>` : ""}` : `<p class="price">Coming soon</p>`}
     ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
     <p class="small credit">${b.descSource === "Standard Ebooks" ? 'Description from the <a href="https://standardebooks.org">Standard Ebooks</a> edition (public domain, CC0).' : "Description first written for 7reads."}</p>` : b.summary ? `<p class="blurb">${esc(b.summary)}</p>` : ""}
     ${notes[b.slug] ? whyItMatters(notes[b.slug]) : ""}

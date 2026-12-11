@@ -25,6 +25,19 @@
       ]
     },
     {
+      "source": "/(.*)\\.epub",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/epub+zip"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/:book/book.json",
       "headers": [
         {
