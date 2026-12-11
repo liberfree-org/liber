@@ -22,6 +22,7 @@
   html[data-theme="sepia"] { --paper: #f3e9d2; --ink: #3a2e20; --muted: #74644f; --accent: #7a2e2a; --rule: #d9c9a8; --card: #f8f0dc; color-scheme: light; }
   html[data-theme="dark"] { --paper: #141210; --ink: #e8e1d6; --muted: #a39a8e; --accent: #d99a84; --rule: #34302a; --card: #1d1a17; color-scheme: dark; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.5;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
@@ -48,6 +49,9 @@
   .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 0.8rem; padding: 1rem 1.1rem; }
   .panel p { margin: 0.3rem 0 0.8rem; }
   .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.6rem 0; }
+  .code { font: 2rem/1.2 var(--sans); letter-spacing: 0.15em; margin: 0.8rem 0 0.4rem; font-variant-numeric: tabular-nums; }
+  #sync-qr svg { width: 10rem; height: 10rem; background: #fff; padding: 0.4rem; border-radius: 0.4rem; }
+  #sync-input { flex: 0 1 11rem; min-width: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--paper); color: var(--ink); font-size: 1.2rem; letter-spacing: 0.1em; }
   .row input[type="url"] { flex: 1 1 14rem; min-width: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 0.5rem; background: var(--paper); color: var(--ink); }
   .file { position: relative; overflow: hidden; }
   .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -80,6 +84,10 @@
   <h2 id="shelf-h">Your shelf</h2>
   <ul class="shelf" id="shelf" aria-labelledby="shelf-h"></ul>
   <p class="empty" id="empty" hidden>No books here yet. Add one below: it stays on this device and opens offline.</p>
+  <div id="elsewhere-wrap" hidden>
+    <p class="note" style="margin:1.5rem 0 0">On your other devices:</p>
+    <ul class="samples" id="elsewhere"></ul>
+  </div>
 
   <h2 id="add-h">Add a book</h2>
   <section class="panel" aria-labelledby="add-h">
@@ -103,11 +111,43 @@
   <h2 id="theme-h">Theme</h2>
   <div class="theme" role="radiogroup" aria-labelledby="theme-h" id="theme"></div>
 
+  <h2 id="sync-h">Sync your devices</h2>
+  <section class="panel" aria-labelledby="sync-h" id="sync">
+    <div id="sync-off">
+      <p>Keep your place, your shelf and your theme the same on your phone, computer and e-reader. No account: devices pair with a code.</p>
+      <div class="row">
+        <button class="btn primary" id="sync-start" type="button">Start sync</button>
+        <button class="btn" id="sync-have" type="button">I have a code</button>
+      </div>
+    </div>
+    <div id="sync-on" hidden>
+      <p id="sync-said"></p>
+      <div class="row">
+        <button class="btn primary" id="sync-add" type="button">Add a device</button>
+        <button class="btn" id="sync-now" type="button">Sync now</button>
+        <button class="btn" id="sync-stop" type="button">Stop syncing here</button>
+      </div>
+      <div id="sync-offer" hidden>
+        <p class="code" id="sync-code" aria-live="polite"></p>
+        <div id="sync-qr"></div>
+        <p class="note">On your other device, open the Liber reader (liberfree.org/read or bookstream.global/shelf), tap <em>I have a code</em> and type this code. It works for 10 minutes. On iPhone, type it inside your Home Screen app: the camera opens Safari, which keeps its own shelf.</p>
+      </div>
+    </div>
+    <div class="row" id="sync-join" hidden>
+      <label class="sr" for="sync-input">Pairing code</label>
+      <input type="text" id="sync-input" inputmode="numeric" autocomplete="one-time-code" placeholder="8-digit code" maxlength="9">
+      <button class="btn primary" id="sync-go" type="button">Pair</button>
+    </div>
+    <div class="status" id="sync-status" role="status" aria-live="polite"></div>
+    <p class="note" style="margin-bottom:0">Private by design: only book IDs, your place in each (chapter and paragraph) and your theme are synced, encrypted on this device first. We can’t read them. No name, no email, no reading history.</p>
+  </section>
+
   <footer class="note">
     <p>Books are plain HTML, with no DRM. Each is a .liber file you can keep, copy and open anywhere. <a href="https://liberfree.org">About Liber</a></p>
     <p id="storage"></p>
   </footer>
 </main>
+<script src="sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
