@@ -6,6 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBook } from "../tools/libercheck/node.mjs";
 import { formatText } from "../tools/libercheck/libercheck.mjs";
+import { buildOpds } from "./opds.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -87,6 +88,16 @@ writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
 }, null, 2));
 cpSync(join(here, "site"), dist, { recursive: true });
 
+// ---------- public catalog feed (OPDS 2.0, plus 1.2 for older apps) ----------
+// Feed links are absolute: production uses bookstream.global; previews use their own URL so they can be tested.
+const BASE = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE;
+const opdsStats = buildOpds({
+  dist, base: BASE, store: cat.store, currency: cat.currency, paths: pathsData.paths, features: FEATURES,
+  books: live, covers: join(here, "site", "covers"), searchIndex: join(here, "api", "_opds-index.json"),
+  manifest: new Map(cat.books.map((b) => [b.slug, JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"))])),
+});
+console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsStats.v2} OPDS 2.0 feeds, ${opdsStats.v1} OPDS 1.2 feeds`);
+
 // Search and browse data: small enough to ship whole (about 25 KB at 130 titles).
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
@@ -105,6 +116,7 @@ const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
 <meta property="og:description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">
 ${ANALYTICS}
 </head>
 <body>
@@ -306,10 +318,34 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike.</p>
 <h2>Where the books come from</h2>
 <p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
+<h2>Use Bookstream in your reading app</h2>
+<p>Our whole catalog is a public <a href="../opds/">OPDS feed</a>, the open standard reading apps use to browse a bookstore. Add <code>${SITE}/opds/catalog.json</code> to any app that supports OPDS.</p>
 <h2>Your privacy</h2>
 <p>We count visits without cookies or personal data. No account is needed to read.</p>
 <h2>Contact</h2>
 <p>Questions, corrections, or a book you'd like us to publish: <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>
+</article>`,
+}));
+
+// ---------- the feed's own page: what it is and how to add it ----------
+mkdirSync(join(dist, "opds"), { recursive: true });
+writeFileSync(join(dist, "opds", "index.html"), page({
+  title: "Catalog feed (OPDS) · Bookstream",
+  desc: "Browse and download Bookstream books from your reading app with our public OPDS catalog feed.",
+  depth: "../",
+  body: `
+<article class="about">
+<h1>Catalog feed</h1>
+<p class="lede">Browse Bookstream from inside your reading app.</p>
+<p>Bookstream publishes its whole catalog as an open <a href="https://opds.io">OPDS</a> feed, the standard reading apps use to browse bookstores and libraries. Anyone may read it, copy it, or build on it; no account or key is needed.</p>
+<h2>Feed addresses</h2>
+<ul class="promise">
+  <li><strong>OPDS 2.0</strong> (current apps): <code>${SITE}/opds/catalog.json</code></li>
+  <li><strong>OPDS 1.2</strong> (older apps): <code>${SITE}/opds/v1/catalog.xml</code></li>
+</ul>
+<p>In your app, look for "Add catalog", "OPDS" or "Online library", and paste an address. The feed has every book, the reading paths, genres, authors and search.</p>
+<h2>What you get</h2>
+<p>Each book downloads as a DRM-free <code>.liber</code> file (<code>application/vnd.liber+zip</code>), the open <a href="https://liberfree.org">Liber</a> format, with a link to read it in your browser. EPUB copies for apps that don't open Liber books yet are planned.</p>
 </article>`,
 }));
 
