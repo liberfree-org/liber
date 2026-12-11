@@ -127,7 +127,7 @@ const pathCard = (p, depth) => {
   const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
   const ready = bs.filter((b) => b.status === "live").length;
   return `<a class="path-card" href="${depth}paths/${p.slug}/">
-    <span class="kicker">${p.steps.length} books${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
+    <span class="kicker">${p.steps.length} ${p.steps.length === 1 ? "book" : "books"}${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
     <span class="pt">${esc(p.title)}</span>
     <span class="pl">${bs.slice(0, 3).map((b) => esc(b.title)).join(" · ")}${bs.length > 3 ? " …" : ""}</span>
   </a>`;
