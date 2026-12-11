@@ -1,0 +1,289 @@
+/* Liber story map. Loaded by liber.js only when a reader opens a map.
+   Draws a places layer (layers/places.json) on an OpenStreetMap basemap with MapLibre.
+   Spoiler-safe: it only shows what the story has reached at the paragraph you give it.
+   MIT licence, The Liber contributors. Map data © OpenStreetMap contributors (ODbL). */
+(function () {
+  "use strict";
+  var here = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, "") : "map/";
+  var libPromise = null, extrasPromise = null;
+
+  function css(href) {
+    if (document.querySelector('link[href="' + href + '"]')) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href;
+    document.head.appendChild(l);
+  }
+  function lib() {
+    if (libPromise) return libPromise;
+    css(here + "lib/maplibre-gl.css");
+    libPromise = Promise.all([
+      import(here + "lib/maplibre-gl.mjs"),
+      new Promise(function (ok, fail) {
+        if (window.pmtiles) return ok();
+        var s = document.createElement("script"); s.src = here + "lib/pmtiles.js";
+        s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+      })
+    ]).then(function (r) {
+      var ml = r[0].default || r[0];
+      var protocol = new window.pmtiles.Protocol();
+      ml.addProtocol("pmtiles", protocol.tile);
+      return ml;
+    });
+    return libPromise;
+  }
+  function extras() {
+    if (extrasPromise) return extrasPromise;
+    extrasPromise = Promise.all([
+      fetch(here + "basemap.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch(here + "coast.geojson").then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]);
+    return extrasPromise;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* What the story has reached at paragraph `at` (null = everything). */
+  function state(d, at) {
+    var byId = {}, known = {}, journey = [], routes = [], scene = d.start, prev = null, onPage = {};
+    d.places.forEach(function (p) { byId[p.id] = p; });
+    if (d.start) { known[d.start] = true; journey.push(d.start); prev = d.start; }
+    d.items.forEach(function (it) {
+      if (at && it.at > at) return;
+      if (it.kind === "scene") {
+        scene = it.place; known[it.place] = true;
+        if (it.place !== prev) { journey.push(it.place); prev = it.place; }
+      } else if (it.kind === "route") {
+        it.route.forEach(function (r) { known[r] = true; });
+        routes.push(it);
+      } else known[it.place] = true;
+    });
+    return { byId: byId, known: known, journey: journey, routes: routes, scene: scene, onPage: onPage };
+  }
+
+  /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
+  function create(box, opts) {
+    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false;
+    box.classList.add("lx-map");
+    box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
+    var ready = Promise.all([lib(), extras()]).then(function (r) {
+      if (destroyed) return;
+      ml = r[0];
+      var basemap = r[1][0], coast = r[1][1];
+      /* A paper map in both light and dark mode, like a map tipped into a printed book. */
+      var colours = { sea: "#bfd3d6", land: "#f3ecdc", line: "#7a2e2a" };
+      var tiles = d.basemap && d.basemap.pmtiles;
+      var style = {
+        version: 8,
+        sources: {
+          coast: { type: "geojson", data: coast || { type: "FeatureCollection", features: [] }, attribution: "Natural Earth" },
+          journey: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          routes: { type: "geojson", data: { type: "FeatureCollection", features: [] } }
+        },
+        layers: [
+          { id: "sea", type: "background", paint: { "background-color": colours.sea } },
+          { id: "coast", type: "fill", source: "coast", paint: { "fill-color": colours.land } }
+        ]
+      };
+      if (tiles) {
+        style.sources.protomaps = { type: "vector", url: "pmtiles://" + new URL(tiles, location.href).href,
+          attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' };
+        basemap.forEach(function (l) { if (l.id !== "background") style.layers.push(l); });
+        /* Optional close-up extracts (a city at street zoom) drawn over the main tiles inside their bounds. */
+        (d.basemap.detail || []).forEach(function (x, i) {
+          var sid = "detail" + i;
+          style.sources[sid] = { type: "vector", url: "pmtiles://" + new URL(x.pmtiles, location.href).href, bounds: x.bounds };
+          basemap.forEach(function (l) {
+            if (l.id === "background" || !l.source) return;
+            var c = JSON.parse(JSON.stringify(l)); c.id = l.id + "-" + sid; c.source = sid;
+            c.minzoom = Math.max(l.minzoom || 0, x.minzoom != null ? x.minzoom : 7);
+            style.layers.push(c);
+          });
+        });
+      }
+      style.layers.push(
+        { id: "routes", type: "line", source: "routes", paint: { "line-color": "#b0552f", "line-width": 2, "line-dasharray": [1.5, 1.5], "line-opacity": 0.85 } },
+        { id: "journey", type: "line", source: "journey", layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": colours.line, "line-width": 2.2, "line-opacity": 0.55 } });
+      box.innerHTML = "";
+      try {
+        map = new ml.Map({
+          container: box, style: style, center: view.center || [-1.2, 52.4], zoom: view.zoom || 5.3,
+          minZoom: view.minZoom != null ? view.minZoom : 4, maxZoom: 15,
+          maxBounds: view.maxBounds === undefined ? [[-12, 48], [6, 60]] : view.maxBounds, attributionControl: { compact: true },
+          dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false
+        });
+      } catch (e) {
+        box.innerHTML = '<div class="lx-map-wait">This browser cannot draw the map (it needs WebGL).</div>';
+        return;
+      }
+      map.touchZoomRotate.disableRotation();
+      /* Zoomed out, only the big places and the highlighted ones keep their names. */
+      var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
+      map.on("zoom", zoomClass); zoomClass();
+      if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+      if (d.period) map.addControl(periodControl(d.period), "top-left");
+      return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); });
+    });
+
+    /* "Today | 1796": lay a period map over the modern one. The image loads only when asked for. */
+    var PKEY = "liber:map-period", pbtns = null;
+    function periodOn() { try { return localStorage.getItem(PKEY) === "1"; } catch (e) { return false; } }
+    function setPeriod(on) {
+      var p = d.period;
+      if (!map || !p) return;
+      /* Three sizes, each drawn only at the zooms it suits: WebGL has no mipmaps for one big image, and it would shimmer. */
+      var levels = p.levels || [["s", 0, 6.4], ["m", 6.4, 7.6], ["", 7.6, 24]];
+      if (on && !map.getSource("period")) {
+        levels.forEach(function (l) {
+          addSheet("period" + l[0], p.image.replace(/\.webp$/, l[0] ? "-" + l[0] + ".webp" : ".webp"), p.bounds, l[1], l[2]);
+        });
+        map.on("moveend", sheetsNearby); map.on("moveend", periodCredit);
+      }
+      periodVisible = !!on;
+      ids().forEach(function (id) { map.setPaintProperty(id, "raster-opacity", on ? 1 : 0); });
+      if (on) sheetsNearby();
+      /* The sheets hold no more detail past this zoom; closer in it is only blur. */
+      map.setMaxZoom(on ? p.maxZoom || 11 : 15);
+      box.classList.toggle("lx-period", !!on);
+      if (pbtns) { pbtns[0].setAttribute("aria-pressed", String(!on)); pbtns[1].setAttribute("aria-pressed", String(!!on)); }
+      periodCredit();
+    }
+    var periodVisible = false;
+    function ids() { return map.getStyle().layers.map(function (l) { return l.id; }).filter(function (id) { return /^period/.test(id); }); }
+    function addSheet(id, image, b, minzoom, maxzoom) {
+      map.addSource(id, { type: "image", url: new URL(image, location.href).href,
+        coordinates: [[b[0], b[3]], [b[2], b[3]], [b[2], b[1]], [b[0], b[1]]] });
+      map.addLayer({ id: id, type: "raster", source: id, minzoom: minzoom, maxzoom: maxzoom,
+        paint: { "raster-opacity": periodVisible ? 1 : 0, "raster-opacity-transition": { duration: 450 }, "raster-fade-duration": 0 } }, "routes");
+    }
+    /* County sheets: drawn over the country map when zoomed in, fetched only when one is in view. */
+    function sheetAt() {
+      var c = map.getCenter();
+      return map.getZoom() >= 8 && (d.period.sheets || []).filter(function (sh) {
+        var b = sh.bounds; return c.lng > b[0] && c.lng < b[2] && c.lat > b[1] && c.lat < b[3];
+      })[0];
+    }
+    function sheetsNearby() {
+      if (!periodVisible || map.getZoom() < 7.5) return;
+      var v = map.getBounds();
+      (d.period.sheets || []).forEach(function (sh) {
+        var b = sh.bounds, id = "period-" + sh.id;
+        if (map.getSource(id) || b[0] > v.getEast() || b[2] < v.getWest() || b[1] > v.getNorth() || b[3] < v.getSouth()) return;
+        addSheet(id, sh.image, b, 8, 24);
+      });
+    }
+    function periodCredit() {
+      var credit = box.querySelector(".lx-period-credit");
+      if (!periodVisible) { if (credit) credit.remove(); return; }
+      var sh = sheetAt() || d.period;
+      if (!credit) {
+        credit = document.createElement("a"); credit.className = "lx-period-credit";
+        credit.target = "_blank"; credit.rel = "noopener"; box.appendChild(credit);
+      }
+      credit.href = sh.source; credit.title = sh.credit; credit.textContent = sh.short || "Map: John Cary, 1796";
+    }
+    function periodControl(p) {
+      return { onAdd: function () {
+        var c = document.createElement("div");
+        c.className = "maplibregl-ctrl lx-period-ctrl"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Map style");
+        c.innerHTML = '<button type="button" aria-pressed="true">Today</button><button type="button" aria-pressed="false" title="' +
+          esc(p.title) + '">' + esc(p.label) + "</button>";
+        pbtns = c.querySelectorAll("button");
+        pbtns[0].addEventListener("click", function (e) { e.stopPropagation(); try { localStorage.setItem(PKEY, "0"); } catch (x) {} setPeriod(false); });
+        pbtns[1].addEventListener("click", function (e) { e.stopPropagation(); try { localStorage.setItem(PKEY, "1"); } catch (x) {} setPeriod(true); });
+        return c;
+      }, onRemove: function () {} };
+    }
+
+    function marker(p) {
+      var e = document.createElement("button");
+      e.type = "button";
+      e.className = "lx-pin" + (p.fictional ? " lx-pin-invented" : "") + (p.major ? " lx-pin-major" : "");
+      e.innerHTML = '<i></i><span>' + esc(p.name) + "</span>";
+      e.setAttribute("aria-label", p.name + (p.fictional ? " (invented by " + inventor + ")" : ""));
+      e.addEventListener("click", function (ev) { ev.stopPropagation(); showPlace(p); });
+      return new ml.Marker({ element: e, anchor: "left", offset: [-7, 0] }).setLngLat([p.lon, p.lat]);
+    }
+    function showPlace(p) {
+      if (popup) popup.remove();
+      var tag = p.fictional ? '<span class="lx-tag">Invented by ' + esc(inventor) + ' · placed roughly</span>' :
+        p.approx ? '<span class="lx-tag">Position uncertain</span>' : '<span class="lx-tag">' + esc(p.region) + "</span>";
+      var link = p.first ? '<a href="ch-' + p.first.slice(1, 4) + ".html#" + esc(p.first) + '">Read where it comes in ›</a>' : "";
+      popup = new ml.Popup({ closeButton: true, maxWidth: "260px", offset: 12, className: "lx-map-pop" })
+        .setLngLat([p.lon, p.lat])
+        .setHTML("<strong>" + esc(p.name) + "</strong>" + tag + "<p>" + esc(p.about) + "</p>" + link +
+          (d.ai ? '<small class="lx-ai">AI-written</small>' : ""))
+        .addTo(map);
+    }
+    /* Longitudes carried on past ±180, so a line across the Pacific goes the short way. */
+    function unwrapped(ids, byId) {
+      /* A place may say how the story reached it from the place before ("via": sea lanes, passes). */
+      var out = [], prev = null, prevId = null;
+      function push(lon, lat) {
+        if (prev !== null) { while (lon - prev > 180) lon -= 360; while (prev - lon > 180) lon += 360; }
+        out.push([lon, lat]); prev = lon;
+      }
+      ids.forEach(function (id) {
+        var p = byId[id], via = prevId && p.via && p.via[prevId];
+        if (via) via.forEach(function (c) { push(c[0], c[1]); });
+        push(p.lon, p.lat); prevId = id;
+      });
+      return out;
+    }
+    function lineOf(ids, byId) {
+      return { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: unwrapped(ids, byId) } };
+    }
+    /* Move to paragraph `at`. pageIds: place ids named on the page, to frame with the scene. */
+    function update(at, pageIds, animate) {
+      return ready.then(function () {
+        if (!map || destroyed) return;
+        var s = state(d, at), key = (at || "*") + "|" + (pageIds || []).join(",");
+        Object.keys(s.byId).forEach(function (id) {
+          var show = !!s.known[id];
+          if (show && !markers[id]) markers[id] = marker(s.byId[id]);
+          if (markers[id]) {
+            if (show) markers[id].addTo(map); else markers[id].remove();
+            var el = markers[id].getElement();
+            el.classList.toggle("lx-pin-now", id === s.scene);
+            el.classList.toggle("lx-pin-page", (pageIds || []).indexOf(id) >= 0 && id !== s.scene);
+          }
+        });
+        map.getSource("journey").setData({ type: "FeatureCollection", features: s.journey.length > 1 ? [lineOf(s.journey, s.byId)] : [] });
+        map.getSource("routes").setData({ type: "FeatureCollection", features: s.routes.map(function (r) { return lineOf(r.route, s.byId); }) });
+        if (key === last) return;
+        last = key;
+        var focus = [s.scene].concat(pageIds || []).filter(function (id, i, a) { return id && s.byId[id] && a.indexOf(id) === i; });
+        if (opts.overview || (opts.all && !at)) focus = Object.keys(s.known);
+        var pad = opts.compact ? 36 : 60;
+        if (view.world && (opts.overview || (opts.all && !at))) {
+          /* A journey round the globe: show the whole circle, with the start at both edges. */
+          var wz = Math.max(0, Math.log2(box.clientWidth / 512) - 0.08);
+          if (animate === false) map.jumpTo({ center: view.center, zoom: wz });
+          else map.flyTo({ center: view.center, zoom: wz, speed: 0.9 });
+          return;
+        }
+        if (focus.length > 1) {
+          var b = new ml.LngLatBounds();
+          unwrapped(focus, s.byId).forEach(function (c) { b.extend(c); });
+          map.fitBounds(b, { padding: { top: pad, bottom: pad, left: pad, right: pad + 70 }, maxZoom: 10, duration: animate === false ? 0 : 1800 });
+        } else if (focus.length) {
+          var p = s.byId[focus[0]], z = opts.overview ? (view.overviewZoom || 6.5) : p.zoom || (p.region === "London" ? 11 : view.placeZoom || 9);
+          if (animate === false) map.jumpTo({ center: [p.lon, p.lat], zoom: z });
+          else map.flyTo({ center: [p.lon, p.lat], zoom: z, speed: 0.9, curve: 1.5 });
+        }
+      });
+    }
+    function resize() { if (map) map.resize(); }
+    function destroy() { destroyed = true; if (map) map.remove(); map = null; }
+    function sceneAt(at) { var s = state(d, at); return s.byId[s.scene]; }
+    function fly(id) {
+      return ready.then(function () {
+        var p = map && d.places.filter(function (x) { return x.id === id; })[0];
+        if (!p) return;
+        map.flyTo({ center: [p.lon, p.lat], zoom: 10, speed: 1.2 });
+        if (markers[id]) showPlace(p);
+      });
+    }
+    return { update: update, resize: resize, destroy: destroy, sceneAt: sceneAt, fly: fly, ready: ready };
+  }
+
+  window.LiberMap = { create: create, state: state };
+})();
