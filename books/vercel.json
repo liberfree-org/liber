@@ -1,3 +1,35 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/pride-and-prejudice",
+      "destination": "https://bookstream.global/pride-and-prejudice/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pride-and-prejudice/:path*",
+      "destination": "https://bookstream.global/pride-and-prejudice/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/pride-and-prejudice.liber",
+      "destination": "https://bookstream.global/pride-and-prejudice.liber",
+      "statusCode": 301
+    },
+    {
+      "source": "/around-the-world-in-eighty-days",
+      "destination": "https://bookstream.global/around-the-world-in-eighty-days/",
+      "statusCode": 301
+    },
+    {
+      "source": "/around-the-world-in-eighty-days/:path*",
+      "destination": "https://bookstream.global/around-the-world-in-eighty-days/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/around-the-world-in-eighty-days.liber",
+      "destination": "https://bookstream.global/around-the-world-in-eighty-days.liber",
+      "statusCode": 301
+    }
+  ]
 }

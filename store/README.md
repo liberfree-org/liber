@@ -1,0 +1,14 @@
+# Bookstream store (rudimentary)
+
+The first store for Liber books, run by Bookstream (the for-profit store and publisher). It lives in this repo
+for now so the store build can read the open book sources in `../books`; it can move to its own repo later.
+
+- `catalog.json`: the books on sale, with price in cents (0 = free) and a `stripePriceId` slot for checkout.
+- `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
+  and the extensions data). Node only, no packages: `node build.mjs`.
+- `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
+
+Books keep the same paths they had on liberfree.org (`/pride-and-prejudice/ch-001.html#c001-p0001`),
+so liberfree.org can redirect every old link to the same line here.
+
+Any store may sell Liber books; this one gets no special treatment from the format, the reader or liberfree.org.

@@ -1,0 +1,17 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/extensions/",
+      "destination": "https://liberfree.org/extensions/",
+      "permanent": false
+    },
+    {
+      "source": "/extensions/index.html",
+      "destination": "https://liberfree.org/extensions/",
+      "permanent": false
+    }
+  ]
+}
