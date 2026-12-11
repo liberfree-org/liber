@@ -3,10 +3,9 @@
 # each book's recording: tools/<slug>/audio.json (made by tools/audio/librivox.py).
 # Nothing is committed: the word timings come back as one artifact, "words-all"; run the aligner on them.
 name: Audio transcribe (queue)
+# Start it by hand: Actions > Audio transcribe (queue) > Run workflow, on the branch with the queue.
 on:
   workflow_dispatch:
-  push:
-    paths: ["tools/audio/queue.json"]
 permissions:
   contents: read
 jobs:
