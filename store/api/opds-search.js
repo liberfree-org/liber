@@ -5,15 +5,22 @@ const OPDS2 = "application/opds+json";
 const ACQ1 = "application/atom+xml;profile=opds-catalog;kind=acquisition";
 const x = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+const fs = require("fs");
+const path = require("path");
 let cache = null;
 async function load(origin) {
-  if (cache && Date.now() - cache.at < 300000) return cache;
+  if (cache) return cache;
+  // The build's index ships with the function (vercel.json includeFiles); fetching it is only a fallback.
+  try {
+    const dir = path.join(process.cwd(), "dist", "opds");
+    cache = { index: JSON.parse(fs.readFileSync(path.join(dir, "search-index.json"), "utf8")), entries: JSON.parse(fs.readFileSync(path.join(dir, "v1", "search-entries.json"), "utf8")) };
+    return cache;
+  } catch {}
   const [index, entries] = await Promise.all([
     fetch(origin + "/opds/search-index.json").then((r) => r.json()),
     fetch(origin + "/opds/v1/search-entries.json").then((r) => r.json()),
   ]);
-  cache = { at: Date.now(), index, entries };
-  return cache;
+  return { index, entries };
 }
 
 module.exports = async (req, res) => {
