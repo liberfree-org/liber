@@ -999,8 +999,9 @@
   }
 
   /* ---------- read to me ---------- */
-  /* A human recording (the "audio" layer: one file per chapter plus the second each paragraph
-     starts), streamed from where it lives. The page highlights the paragraph being read and turns
+  /* A human recording (the "audio" layer: per chapter, one or more stretches of audio files, plus
+     the second each paragraph starts), streamed from where it lives. A chapter can share a file
+     with the next one, or run over two files: "segments" [{src, from, to}] says which part to play. The page highlights the paragraph being read and turns
      itself. Without a recording, or if it can't load, the device's own voice reads instead. */
   var listen = null, listenBtn = null, audioTimes = null;
   var RATES = [1, 1.25, 1.5, 0.75];
@@ -1031,6 +1032,28 @@
       if (cont) startListening(blocks()[0], true);
     });
   }
+  /* Chapter time ("t" in the timings) runs across the chapter's segments, end to end. */
+  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
+  function audioNow() {
+    var s = listen.segs[listen.seg];
+    return listen.segAt[listen.seg] + Math.max(0, listen.audio.currentTime - s.from);
+  }
+  function seekAudio(v) {
+    var k = 0, a = listen.audio;
+    while (k + 1 < listen.segs.length && v >= listen.segAt[k + 1]) k++;
+    var s = listen.segs[k], at = s.from + Math.max(0, v - listen.segAt[k]);
+    if (k !== listen.seg || !a.getAttribute("src")) {
+      listen.seg = k; listen.seekTo = at;
+      a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
+    } else a.currentTime = at;
+  }
+  /* The end of this segment: go on to the next one, or to the next chapter. */
+  function segmentEnd() {
+    if (!listen || listen.ending) return;
+    if (listen.seg + 1 < listen.segs.length) { seekAudio(listen.segAt[listen.seg + 1]); play(); return; }
+    listen.ending = true;
+    nextChapter();
+  }
   function readingIndex(block) {
     var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : [].slice.call(blocks());
     var i = list.indexOf(block);
@@ -1047,12 +1070,19 @@
       a.preload = "auto";
       a.playbackRate = listen.rate;
       var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
-      a.src = rec.src + (t0 ? "#t=" + t0.toFixed(1) : "");
-      a.addEventListener("loadedmetadata", function () { if (t0 && a.currentTime < t0 - 1) a.currentTime = t0; a.playbackRate = listen && listen.rate; });
+      listen.segs = segmentsOf(rec); listen.segAt = []; listen.seg = -1;
+      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
+      a.addEventListener("loadedmetadata", function () {
+        if (!listen) return;
+        if (listen.seekTo && Math.abs(a.currentTime - listen.seekTo) > 1) a.currentTime = listen.seekTo;
+        listen.seekTo = 0;
+        a.playbackRate = listen.rate;
+      });
       a.addEventListener("timeupdate", audioTick);
       a.addEventListener("play", function () { setPlaying(true); });
-      a.addEventListener("pause", function () { setPlaying(false); });
-      a.addEventListener("ended", nextChapter);
+      a.addEventListener("pause", function () { if (!a.ended) setPlaying(false); });
+      a.addEventListener("ended", segmentEnd);
+      seekAudio(t0);
       a.addEventListener("error", function () {
         if (!listen || listen.audio !== a) return;
         var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
@@ -1097,7 +1127,7 @@
     var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
     i = Math.max(0, Math.min(max, i));
     if (listen.mode === "audio") {
-      listen.audio.currentTime = audioTimes[i].t;
+      seekAudio(audioTimes[i].t);
       setReading(i, 0);
       if (andPlay) play();
     } else if (listen.playing || andPlay) speakFrom(i);
@@ -1160,7 +1190,10 @@
   }
   function audioTick() {
     if (!listen || listen.mode !== "audio") return;
-    var t = listen.audio.currentTime + 0.15, i = 0;
+    if (listen.seekTo) return;
+    var s = listen.segs[listen.seg];
+    if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
+    var t = audioNow() + 0.15, i = 0;
     while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
     var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
     setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
