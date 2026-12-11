@@ -32,3 +32,26 @@ Proof run (11 Dec 2026): Frankenstein, Keats's poems, The Importance of Being Ea
 A Vindication of the Rights of Woman and Moby-Dick all pass the checks and the smoke
 test. The books themselves are not committed; rebuild them with the commands above
 (configs in `catalog/proof/`).
+
+## Batch 1 (11 Dec 2026): 25 titles live on Bookstream
+
+Configs in `catalog/batch1/<slug>.json`; ID locks in `catalog/ids/`. Per book:
+
+```
+python3 tools/bulk/se_convert.py <se-epub-unzipped-as-src/> books/<slug> catalog/batch1/<slug>.json
+cp books/pride-and-prejudice/liber.js books/<slug>/
+cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
+# AI notes layer (Claude Sonnet 5.5, labelled): writer drafts books/<slug>/layers/notes.json, then
+python3 tools/bulk/notes_tool.py install books/<slug> "<one-line description>"
+python3 tools/bulk/notes_tool.py check books/<slug>
+python3 tools/liber-pack.py books/<slug>
+node tools/libercheck/cli.mjs books/<slug> --ids catalog/ids/<slug>.ids.json
+```
+
+`notes_tool.py find <book> "<phrase>"` gives the paragraph ID for a phrase, so a note writer can key notes
+without reading the whole book. Standard Ebooks' download page hands out the EPUB after a short-lived token
+(the `url=` in its meta refresh); unzip the EPUB into `<dir>/src/` and point the converter at `<dir>`.
+
+Converter changes in batch 1: endnotes split over several files are merged; chapter summaries
+(`se:bridgehead`, as in Bryant's Iliad) stay as shareable paragraphs instead of subtitles; headings inside
+chapters get IDs (`c012-h01`); forward links between notes resolve; tables read as rows so they page on phones.
