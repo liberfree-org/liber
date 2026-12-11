@@ -4,6 +4,8 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkBook } from "../tools/libercheck/node.mjs";
+import { formatText } from "../tools/libercheck/libercheck.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -36,6 +38,20 @@ const live = books.filter((b) => b.status === "live");
 const shown = books.filter((b) => b.status === "live" || SHOW_SOON);
 const bySlug = new Map(books.map((b) => [b.slug, b]));
 const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.book === slug));
+
+// ---------- 0. libercheck gate: Bookstream never publishes a book that fails the Liber spec ----------
+{
+  const failed = [];
+  for (const b of cat.books) {
+    const { reports } = await checkBook(join(booksDir, b.slug), { lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
+    for (const r of reports) if (r.status === "fail") failed.push(formatText(r));
+  }
+  if (failed.length) {
+    console.error("libercheck: not publishing. These books fail the Liber spec:\n\n" + failed.join("\n\n"));
+    process.exit(1);
+  }
+  console.log(`libercheck: ${cat.books.length} books pass.`);
+}
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });

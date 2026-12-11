@@ -9,8 +9,9 @@ in the pull request.
 | 1. Pick | `catalog/candidates.csv`, `catalog/top100.csv` | Candidate titles with show-off hooks (map, pictures, LibriVox solo audio, original language). |
 | 2. Rights | `rights_gate.py` | WORLD / US-ONLY / FAIL / HOLD per title (US: published by 1930; life+70: every creator died by 1955; pictures before 1929). |
 | 3. Convert | `se_convert.py` | Any Standard Ebooks repo -> Liber package. Follows the spine; front matter, parts, poems, plays, endnotes. Text and metadata only. |
-| 4. Check | `check_book.py` | Spec rules, every paragraph has an ID, links resolve, no source branding, no lost words, published IDs never vanish (`<slug>.ids.json`). |
+| 4. Check | `check_book.py` | Runs [libercheck](../libercheck/README.md) (every spec rule, the same check as GitHub and Bookstream), with the ID lock `<slug>.ids.json`, then fails on lost words versus the source. |
 | 5. Smoke | `smoke.mjs` | Opens chapters on a phone-sized screen: no script errors, page counter, page turn works, nothing wider than the page. |
+| 6. Review | [liber-book-review](../../skills/liber-book-review/SKILL.md) | The judgment pass before "merge": sample reading, notes accuracy and tone, rights claims, phone test. |
 
 ```
 python3 tools/bulk/rights_gate.py catalog/candidates.csv > catalog/rights.csv
