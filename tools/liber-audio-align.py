@@ -4,6 +4,9 @@
 Usage: python3 tools/liber-audio-align.py <book-folder> <recording.json> <words-dir>
 
 <words-dir> holds ch-001.json ... from tools/audio/transcribe.py (one per chapter).
+When the recording's sections don't match the book's files one to one (part title pages,
+notes), recording.json gives "map": {"ch-002.html": "01", ...} and the words files are named
+by section (01.json ...). Chapters missing from the map get no audio.
 Writes <book>/layers/audio.json (the recording, one entry per chapter) and
 <book>/layers/audio/ch-NNN.json ({"items": [{"at": id, "t": seconds}], "end": s}).
 Method: the transcript's words are matched to the book's words in order (difflib);
@@ -83,16 +86,24 @@ def main():
     manifest = json.loads((book_dir / "book.json").read_text(encoding="utf-8"))
     (book_dir / "layers" / "audio").mkdir(parents=True, exist_ok=True)
     chapters, report = {}, []
+    cmap = rec.get("map")
     for n, ch in enumerate(manifest["chapters"], 1):
-        wf = words_dir / ch["file"].replace(".html", ".json")
+        if cmap is not None:
+            if ch["file"] not in cmap:
+                continue
+            nn = cmap[ch["file"]]
+            wf = words_dir / f"{nn}.json"
+        else:
+            nn = f"{n:02d}"
+            wf = words_dir / ch["file"].replace(".html", ".json")
         if not wf.exists():
             report.append(f"{ch['file']}: no transcript")
             continue
         data = json.loads(wf.read_text(encoding="utf-8"))
         items, end, matched = align((book_dir / ch["file"]).read_text(encoding="utf-8"), data["words"])
-        layer_file = "layers/audio/" + wf.name
+        layer_file = "layers/audio/" + ch["file"].replace(".html", ".json")
         (book_dir / layer_file).write_text(json.dumps({"items": items, "end": end}, separators=(",", ":")) + "\n", encoding="utf-8")
-        chapters[ch["file"]] = {"src": rec["src"].replace("{nn}", f"{n:02d}"), "duration": data["duration"],
+        chapters[ch["file"]] = {"src": rec["src"].replace("{nn}", nn), "duration": data["duration"],
                                 "file": layer_file, "matched": round(matched, 3)}
         report.append(f"{ch['file']}: {len(items)} blocks, {matched:.0%} of words matched, {data['duration']/60:.1f} min")
     layer = {"liber-layer": "0.1", "id": "audio", "kind": "recording", "reader": rec["reader"],

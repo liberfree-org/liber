@@ -47,6 +47,29 @@ def load_chapter(book, n):
 
 
 CACHE = {}
+LABELS = {}   # chapter number -> "Chapter 3", or "Part II, Chapter I" in books with parts
+
+
+def ch_label(n):
+    return LABELS.get(n, f"Chapter {n}")
+
+
+def set_labels(manifest):
+    """Chapter names as the book prints them. Books split into parts repeat "Chapter I",
+    so those get the part in front. Files that are not ch-NNN.html (notes) are skipped."""
+    part = None
+    has_parts = any(c.get("title", "").startswith(("Part ", "Book ")) for c in manifest["chapters"])
+    for c in manifest["chapters"]:
+        m = re.match(r"ch-(\d{3})\.html$", c["file"])
+        if not m:
+            continue
+        n, t = int(m.group(1)), c.get("title", "")
+        if not has_parts or not t:
+            continue
+        if t.startswith(("Part ", "Book ")):
+            part, LABELS[n] = t, t
+        elif part:
+            LABELS[n] = f"{part}, {t}"
 
 
 def find(book, ch, phrase, single_node=True):
@@ -148,7 +171,7 @@ def build_plates(book, src, src_dir, book_title=""):
                     f'<img src="{it["thumb"]}" alt="{html.escape(it["caption"])}" loading="lazy" '
                     f'width="{it["w"]}" height="{it["h"]}"></a>'
                     f'<figcaption>{html.escape(it["caption"])}'
-                    f' <a class="ch" href="ch-{it["ch"]:03d}.html#{it["at"]}">Chapter {it["ch"]} ›</a></figcaption></figure>')
+                    f' <a class="ch" href="ch-{it["ch"]:03d}.html#{it["at"]}">{ch_label(it["ch"])} ›</a></figcaption></figure>')
     body = ('<h1 class="extra-title">Illustrations</h1>\n'
             f'<p class="lede">Every picture in <cite>{html.escape(book_title)}</cite>, in story order. '
             'Tap one to see it full size, or tap its chapter to read that moment. '
@@ -265,7 +288,7 @@ def build_timeline(book, src, book_title):
     for e in items:
         rows.append(f'<li data-ch="{e["ch"]}"><time>{html.escape(e["when"])}</time>'
                     f'<a href="ch-{e["ch"]:03d}.html#{e["at"]}">{html.escape(e["text"])}</a>'
-                    f'<span class="ch">Chapter {e["ch"]}</span></li>')
+                    f'<span class="ch">{ch_label(e["ch"])}</span></li>')
     body = ('<h1 class="extra-title">Timeline</h1>\n'
             f'<p class="lede">{html.escape(src.get("lede", "What happens when, over about fifteen months."))} Tap an event to read it. '
             'Events after the furthest chapter you have read stay hidden.</p>\n'
@@ -398,7 +421,7 @@ def build_places(book, src, chapters, book_title):
                'tiles by <a href="https://protomaps.com">Protomaps</a>; coastline from '
                '<a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).'
                + (f' The {html.escape(src["period"]["label"])} view is {html.escape(src["period"]["title"])} '
-                  f'(public domain; <a href="{html.escape(src["period"]["source"])}">scan</a> by Geographicus via Wikimedia Commons)'
+                  f'(public domain; <a href="{html.escape(src["period"]["source"])}">scan</a> {html.escape(src["period"].get("scan", "by Geographicus via Wikimedia Commons"))})'
                   + ('. Zoomed in, county maps take over: ' + '; '.join(
                       f'{html.escape(sh["title"])} (public domain; <a href="{html.escape(sh["source"])}">scan</a>)'
                       for sh in src["period"]["sheets"]) if src["period"].get("sheets") else '')
@@ -413,7 +436,8 @@ def build_places(book, src, chapters, book_title):
 def main(book, src_dir):
     book, src_dir = Path(book), Path(src_dir)
     manifest = json.loads((book / "book.json").read_text(encoding="utf-8"))
-    chapters = len(manifest["chapters"])
+    chapters = sum(1 for c in manifest["chapters"] if re.match(r"ch-\d{3}\.html$", c["file"]))
+    set_labels(manifest)
     title = manifest["title"]
 
     def src(name):

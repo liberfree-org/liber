@@ -1,0 +1,840 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Holmes’s London street by street, and the long road from Utah.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.12,
+   51.505
+  ],
+  "zoom": 11.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "period": {
+  "id": "bacon-1880s",
+  "label": "1880s",
+  "image": "map/period-bacon-1880s.webp",
+  "bounds": [
+   -0.235,
+   51.445,
+   0.03,
+   51.555
+  ],
+  "levels": [
+   [
+    "s",
+    0,
+    10.5
+   ],
+   [
+    "m",
+    10.5,
+    12
+   ],
+   [
+    "",
+    12,
+    24
+   ]
+  ],
+  "maxZoom": 15,
+  "title": "Bacon’s New Ordnance Map of London and Suburbs (G. W. Bacon, 1880s)",
+  "credit": "G. W. Bacon, London, 1880s. Public domain. Scan: Bibliothèque nationale de France (Gallica), via Wikimedia Commons.",
+  "source": "https://commons.wikimedia.org/wiki/File:Bacon%27s_new_ordnance_Map_of_London_and_suburbs,_shewing_the_entire_parliamentary,_metropolitan_and_school_board_areas..._-_btv1b53239477b.jpg",
+  "scan": "by the Bibliothèque nationale de France, via Wikimedia Commons",
+  "short": "Map: Bacon’s London, 1880s",
+  "note": "Fitted to modern positions from 20 bridges, parks and stations (tools/period-maps). Accurate to about 100 metres: a street or so."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes and Watson’s rooms: two bedrooms and a large sitting room with two broad windows. Baker Street is real; in 1881 its numbers stopped well short of 221, so the address is Doyle’s invention.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c002-p0052",
+    "c003-p0001",
+    "c006-p0013",
+    "c007-p0010",
+    "c015-p0051"
+   ],
+   "first": "c002-p0052"
+  },
+  {
+   "id": "barts",
+   "name": "St Bartholomew’s Hospital (Barts)",
+   "lat": 51.5175,
+   "lon": -0.1,
+   "region": "London",
+   "about": "The great hospital at Smithfield, where Watson trained and Holmes works in the chemical laboratory. A plaque in the hospital marks the first meeting.",
+   "zoom": 14,
+   "named": [
+    "c002-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "criterion",
+   "name": "The Criterion Bar",
+   "lat": 51.5099,
+   "lon": -0.1343,
+   "region": "London",
+   "about": "At Piccadilly Circus, opened 1874. Watson meets young Stamford here.",
+   "zoom": 15,
+   "named": [
+    "c002-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "holborn",
+   "name": "The Holborn Restaurant",
+   "lat": 51.5172,
+   "lon": -0.1196,
+   "region": "London",
+   "about": "A large restaurant at the corner of Kingsway and High Holborn, where Watson treats Stamford to lunch.",
+   "zoom": 15,
+   "named": [
+    "c002-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.511,
+   "lon": -0.12,
+   "region": "London",
+   "about": "Watson lives in a private hotel here on his return. The American Exchange, where Drebber and Stangerson collect their letters, is also in the Strand.",
+   "zoom": 14,
+   "named": [
+    "c002-p0004",
+    "c004-p0069"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "lauriston",
+   "name": "3 Lauriston Gardens",
+   "lat": 51.4705,
+   "lon": -0.1135,
+   "region": "London",
+   "about": "The empty house “off the Brixton Road” where Drebber is found. Invented by Doyle and placed by the Brixton Road here; one of the main roads out of London to the south.",
+   "fictional": true,
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c004-h",
+    "c005-p0001",
+    "c006-p0006",
+    "c007-p0001",
+    "c008-p0007",
+    "c015-p0029"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "audley",
+   "name": "46 Audley Court, Kennington Park Gate",
+   "lat": 51.4836,
+   "lon": -0.1062,
+   "region": "London",
+   "about": "Constable Rance’s home, in a squalid court near Kennington Park. Invented by Doyle.",
+   "fictional": true,
+   "zoom": 15,
+   "named": [
+    "c004-p0098",
+    "c005-p0019"
+   ],
+   "first": "c004-p0098"
+  },
+  {
+   "id": "sjhall",
+   "name": "St James’s Hall",
+   "lat": 51.5098,
+   "lon": -0.1369,
+   "region": "London",
+   "about": "Piccadilly concert hall, home of Charles Hallé’s concerts, where Holmes goes to hear the violinist Wilma Norman-Neruda.",
+   "zoom": 15,
+   "named": [
+    "c005-p0018"
+   ],
+   "first": "c005-p0018"
+  },
+  {
+   "id": "houndsditch",
+   "name": "13 Duncan Street, Houndsditch",
+   "lat": 51.5154,
+   "lon": -0.0777,
+   "region": "London",
+   "about": "The address the “old woman” gives, in the East End by the City. Doyle’s invention, and a false one.",
+   "fictional": true,
+   "zoom": 14,
+   "named": [
+    "c006-p0041"
+   ],
+   "first": "c006-p0041"
+  },
+  {
+   "id": "camberwell",
+   "name": "Torquay Terrace, Camberwell",
+   "lat": 51.4745,
+   "lon": -0.0935,
+   "region": "London",
+   "about": "Madame Charpentier’s boarding house, where Drebber and Stangerson lodged for three weeks. The street is invented; Camberwell is south of the river.",
+   "fictional": true,
+   "zoom": 14,
+   "named": [
+    "c007-p0003",
+    "c015-p0025"
+   ],
+   "first": "c007-p0003"
+  },
+  {
+   "id": "underwood",
+   "name": "Underwood’s, 129 Camberwell Road",
+   "lat": 51.481,
+   "lon": -0.093,
+   "region": "London",
+   "about": "The hatter whose label is in Drebber’s hat. Gregson traces the hat here.",
+   "fictional": true,
+   "zoom": 15,
+   "named": [
+    "c007-p0035"
+   ],
+   "first": "c007-p0035"
+  },
+  {
+   "id": "euston",
+   "name": "Euston Station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "region": "London",
+   "about": "Terminus of the London and North Western Railway, for Liverpool and the boats to America. Drebber misses the train here.",
+   "zoom": 14,
+   "named": [
+    "c007-p0003",
+    "c008-p0007",
+    "c015-p0028"
+   ],
+   "first": "c007-p0003"
+  },
+  {
+   "id": "hallidays",
+   "name": "Halliday’s Private Hotel, Little George Street",
+   "lat": 51.5265,
+   "lon": -0.129,
+   "region": "London",
+   "about": "Where Stangerson waits for Drebber and is killed. Hotel and street are invented; placed near Euston, where the two parted.",
+   "fictional": true,
+   "zoom": 15,
+   "named": [
+    "c007-p0088",
+    "c008-p0009",
+    "c015-p0028"
+   ],
+   "first": "c007-p0088"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5066,
+   "lon": -0.1259,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, at Great Scotland Yard off Whitehall until 1890.",
+   "zoom": 14,
+   "named": [
+    "c003-p0039",
+    "c007-p0003",
+    "c008-p0050",
+    "c016-p0024"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "netley",
+   "name": "Netley",
+   "lat": 50.873,
+   "lon": -1.343,
+   "region": "England",
+   "about": "The Royal Victoria Hospital and Army Medical School on Southampton Water, where Watson trains as an army surgeon.",
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.798,
+   "lon": -1.104,
+   "region": "England",
+   "about": "Watson lands here from the troopship Orontes, invalided home.",
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.404,
+   "lon": -2.993,
+   "region": "England",
+   "about": "Port for the Guion line’s steamers to New York, where Drebber and Stangerson meant to sail.",
+   "named": [
+    "c004-p0069",
+    "c007-p0003",
+    "c008-p0007",
+    "c015-p0028"
+   ],
+   "first": "c004-p0069"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay (Mumbai)",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "Afghanistan and India",
+   "about": "Watson lands here on his way to join his regiment.",
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "candahar",
+   "name": "Candahar (Kandahar)",
+   "lat": 31.61,
+   "lon": 65.71,
+   "region": "Afghanistan and India",
+   "about": "Where Watson joins the Fifth Northumberland Fusiliers.",
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "maiwand",
+   "name": "Maiwand",
+   "lat": 31.73,
+   "lon": 65.07,
+   "region": "Afghanistan and India",
+   "about": "Battlefield of 27 July 1880, a British defeat, where Watson is wounded.",
+   "named": [
+    "c002-p0002",
+    "c006-p0007"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "peshawar",
+   "name": "Peshawar",
+   "lat": 34.01,
+   "lon": 71.58,
+   "region": "Afghanistan and India",
+   "about": "The base hospital where Watson recovers from his wound, then nearly dies of enteric fever.",
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "alkali",
+   "name": "The great alkali plain",
+   "lat": 40.9,
+   "lon": -113.3,
+   "region": "Utah and the West",
+   "about": "The desert where Ferrier and the child are found. Doyle’s geography is vague (his “Sierra Blanco” is invented); placed in the Great Salt Lake Desert, west of the lake.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c010-h",
+    "c012-p0021"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "saltlake",
+   "name": "Salt Lake City",
+   "lat": 40.7608,
+   "lon": -111.891,
+   "region": "Utah and the West",
+   "about": "Founded by Brigham Young’s pioneers in July 1847. Part II calls it the city of the Saints.",
+   "major": true,
+   "zoom": 9,
+   "named": [
+    "c011-p0004",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0009",
+    "c015-p0015",
+    "c016-p0024"
+   ],
+   "first": "c010-p0058"
+  },
+  {
+   "id": "ferrierfarm",
+   "name": "Ferrier’s farm",
+   "lat": 40.67,
+   "lon": -111.94,
+   "region": "Utah and the West",
+   "about": "Ferrier’s land in the valley south of the city. Invented; placed roughly.",
+   "fictional": true,
+   "zoom": 10,
+   "named": [
+    "c011-p0006"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle Canyon",
+   "lat": 40.82,
+   "lon": -111.74,
+   "region": "Utah and the West",
+   "about": "The ravine in the mountains above the city where Hope hides the horses. Invented by Doyle; placed in the Wasatch range east of the city.",
+   "fictional": true,
+   "zoom": 10,
+   "named": [
+    "c013-p0040",
+    "c014-p0014"
+   ],
+   "first": "c013-p0040"
+  },
+  {
+   "id": "carson",
+   "name": "Carson City, Nevada",
+   "lat": 39.1638,
+   "lon": -119.7674,
+   "region": "Utah and the West",
+   "about": "Where the fugitives were making for, beyond the Utah Territory. About 500 miles west.",
+   "named": [
+    "c013-p0042"
+   ],
+   "first": "c013-p0042"
+  },
+  {
+   "id": "washoe",
+   "name": "Washoe and the Nevada mines",
+   "lat": 39.31,
+   "lon": -119.65,
+   "region": "Utah and the West",
+   "about": "Silver country around Virginia City. Hope is a Washoe hunter and prospector.",
+   "named": [
+    "c010-p0001",
+    "c011-p0021",
+    "c012-p0027",
+    "c013-p0001",
+    "c014-p0029"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "nauvoo",
+   "name": "Nauvoo, Illinois",
+   "lat": 40.55,
+   "lon": -91.38,
+   "region": "America",
+   "about": "The Mormon city on the Mississippi that the pioneers left in 1846.",
+   "named": [
+    "c010-p0058"
+   ],
+   "first": "c010-p0058"
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "America",
+   "about": "Where the Hope family knew John Ferrier.",
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland, Ohio",
+   "lat": 41.4993,
+   "lon": -81.6944,
+   "region": "America",
+   "about": "Drebber’s home after leaving Utah, and where Hope first finds him again.",
+   "named": [
+    "c004-p0015",
+    "c006-p0001",
+    "c007-p0043",
+    "c008-p0022",
+    "c014-p0031",
+    "c016-p0015"
+   ],
+   "first": "c004-p0015"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.939,
+   "lon": 30.316,
+   "region": "Europe",
+   "about": "Hope follows the two men here, and just misses them.",
+   "named": [
+    "c014-p0032",
+    "c015-p0042"
+   ],
+   "first": "c014-p0032"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Europe",
+   "about": "Next on the trail.",
+   "named": [
+    "c014-p0032"
+   ],
+   "first": "c014-p0032"
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "lat": 55.6761,
+   "lon": 12.5683,
+   "region": "Europe",
+   "about": "Their last stop before London; the “Copenhagen” labels are still on their trunks.",
+   "named": [
+    "c007-p0058",
+    "c014-p0032"
+   ],
+   "first": "c007-p0058"
+  },
+  {
+   "id": "london-end",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "Where the hunt ends.",
+   "zoom": 10,
+   "named": [
+    "c002-p0001",
+    "c003-p0027",
+    "c004-p0048",
+    "c014-p0032",
+    "c015-p0024",
+    "c016-p0012"
+   ],
+   "first": "c002-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "netley"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "bombay"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "route",
+   "route": [
+    "netley",
+    "bombay",
+    "candahar",
+    "maiwand",
+    "peshawar",
+    "bombay",
+    "portsmouth"
+   ],
+   "label": "Watson’s war: out to Afghanistan in 1878, home wounded in 1880"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "candahar"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "maiwand"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "peshawar"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "scene",
+   "place": "criterion"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "scene",
+   "place": "holborn"
+  },
+  {
+   "at": "c002-p0024",
+   "kind": "scene",
+   "place": "barts"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0039",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c004-p0015",
+   "kind": "mention",
+   "place": "cleveland"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "scene",
+   "place": "lauriston"
+  },
+  {
+   "at": "c004-p0069",
+   "kind": "mention",
+   "place": "strand"
+  },
+  {
+   "at": "c004-p0069",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c005-p0018",
+   "kind": "mention",
+   "place": "sjhall"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c006-p0041",
+   "kind": "mention",
+   "place": "houndsditch"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c007-p0003",
+   "kind": "mention",
+   "place": "camberwell"
+  },
+  {
+   "at": "c007-p0035",
+   "kind": "mention",
+   "place": "underwood"
+  },
+  {
+   "at": "c007-p0088",
+   "kind": "mention",
+   "place": "hallidays"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c008-p0058",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "alkali"
+  },
+  {
+   "at": "c010-p0058",
+   "kind": "route",
+   "route": [
+    "nauvoo",
+    "alkali",
+    "saltlake"
+   ],
+   "label": "The Mormon pioneers’ trek of 1846–47, roughly"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "saltlake"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "ferrierfarm"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "scene",
+   "place": "saltlake"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c011-p0021",
+   "kind": "mention",
+   "place": "washoe"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "ferrierfarm"
+  },
+  {
+   "at": "c013-p0036",
+   "kind": "mention",
+   "place": "washoe"
+  },
+  {
+   "at": "c013-p0042",
+   "kind": "route",
+   "route": [
+    "ferrierfarm",
+    "eagle",
+    "carson"
+   ],
+   "label": "The planned escape: over the mountains towards Carson City"
+  },
+  {
+   "at": "c013-p0055",
+   "kind": "scene",
+   "place": "eagle"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "eagle"
+  },
+  {
+   "at": "c014-p0014",
+   "kind": "scene",
+   "place": "saltlake"
+  },
+  {
+   "at": "c014-p0031",
+   "kind": "scene",
+   "place": "cleveland"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "scene",
+   "place": "petersburg"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "scene",
+   "place": "copenhagen"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "route",
+   "route": [
+    "saltlake",
+    "cleveland",
+    "petersburg",
+    "paris",
+    "copenhagen",
+    "london-end"
+   ],
+   "label": "Hope’s twenty-year hunt"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c015-p0025",
+   "kind": "scene",
+   "place": "camberwell"
+  },
+  {
+   "at": "c015-p0028",
+   "kind": "scene",
+   "place": "euston"
+  },
+  {
+   "at": "c015-p0028",
+   "kind": "scene",
+   "place": "camberwell"
+  },
+  {
+   "at": "c015-p0050",
+   "kind": "scene",
+   "place": "hallidays"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bakerst"
+  }
+ ]
+}
