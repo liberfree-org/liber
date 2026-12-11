@@ -1,5 +1,5 @@
 {
-  "about": "Cover art choices that override the default (the public-domain painting Standard Ebooks chose for the title). Used by tools/covers/make-covers.mjs. \"art\": null gives a type-only cover; \"kind\": \"illustration\" or \"style\": \"framed\" gives the framed style. Pictures must be pre-1929 and public domain, and every creator must have died by 1955 (UK/EU life+70); credit every one. \"layout\": {\"focus\": [x, y]} (0..1) says which part of the painting to keep when the picture box trims it (default 0.5, 0.4).",
+  "about": "Cover art choices that override the default (the public-domain painting Standard Ebooks chose for the title). Used by tools/covers/make-covers.mjs. \"art\": null gives a type-only cover; \"kind\": \"illustration\" or \"style\": \"framed\" gives the framed style. Pictures must be pre-1929 and public domain, and every creator must have died by 1955 (UK/EU life+70); credit every one. \"layout\": {\"focus\": [x, y]} (0..1) says which part of the painting to keep when the picture box trims it (default 0.5, 0.4). \"layout\": {\"variant\": \"a\"|\"b\"|\"c\"} picks the painted layout (a cream band, b band in the painting's colour, c painting full-bleed with the title over it); default is picked from the slug. Use it to keep a title off a face.",
   "books": {
     "around-the-world-in-eighty-days": {
       "why": "Standard Ebooks' painting is by Hayley Lever (died 1958), still in copyright in the UK and EU until 2029. Using the book's own 1873 engraving instead.",
@@ -26,6 +26,10 @@
           0.05
         ]
       }
+    },
+    "the-valley-of-fear": {
+      "why": "Standard Ebooks' picture is by Frank Wiles, who died in 1963 (some sources say 1966), so it is still in copyright in the UK and EU. Type-only (pattern) cover until we find a pre-1929 picture whose creators all died by 1955.",
+      "art": null
     }
   }
 }
