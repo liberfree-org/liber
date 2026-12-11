@@ -510,3 +510,7 @@ mark.lx-shared { color: inherit; }
 .lx-jump { animation: lx-jump 0.6s ease-out; }
 @keyframes lx-jump { from { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .lx-jump { animation: none; } }
+
+/* Two pages: a spread of two columns on landscape screens (liber.js adds .lx-spread).
+   A faint spine down the middle; it stays put while the pages turn. */
+.lx-spread main { background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat; }
