@@ -25,7 +25,7 @@ const x = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
  * @param o.manifest   slug -> book.json
  * @param o.paths      reading paths (paths.json)
  * @param o.features   feature key -> label
- * @param o.covers     folder of PNG covers (slug.png)
+ * @param o.covers     folder of store covers (slug.jpg, 600 x 900)
  * @param o.searchIndex where to write the search function's index
  */
 export function buildOpds(o) {
@@ -33,9 +33,9 @@ export function buildOpds(o) {
   const books = [...o.books].sort((a, b) => a.title.replace(/^(The|A|An) /, "").localeCompare(b.title.replace(/^(The|A|An) /, "")));
   const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
   const u = (p) => base + p;
-  const hasPng = (b) => existsSync(join(o.covers, b.slug + ".png"));
-  const missing = books.filter((b) => !hasPng(b)).map((b) => b.slug);
-  if (missing.length) console.warn(`opds: no PNG cover for ${missing.join(", ")} (run node tools/store-covers.mjs). Feed lists them without a cover.`);
+  const hasCover = (b) => existsSync(join(o.covers, b.slug + ".jpg"));
+  const missing = books.filter((b) => !hasCover(b)).map((b) => b.slug);
+  if (missing.length) console.warn(`opds: no cover for ${missing.join(", ")} (run node tools/covers/make-covers.mjs <slug>). Feed lists them without a cover.`);
 
   // ---------- the lists every feed is cut from ----------
   const genres = new Map(), authors = new Map(), feats = new Map();
@@ -88,8 +88,8 @@ export function buildOpds(o) {
       { rel: "related", href: u(`/books/${b.slug}/`), type: "text/html", title: "About this edition" },
     );
     const images = [];
-    if (hasPng(b)) images.push({ href: u(`/covers/${b.slug}.png`), type: "image/png", width: 400, height: 600 });
-    if (images.length && m.cover) images.push({ href: u(`/${b.slug}/${m.cover}`), type: m.cover.endsWith(".svg") ? "image/svg+xml" : "image/jpeg" });
+    if (hasCover(b)) images.push({ href: u(`/covers/${b.slug}.jpg`), type: "image/jpeg", width: 600, height: 900 });
+    if (images.length && m.cover) images.push({ href: u(`/${b.slug}/${m.cover}`), type: m.cover.endsWith(".svg") ? "image/svg+xml" : m.cover.endsWith(".png") ? "image/png" : "image/jpeg", ...(m.cover.endsWith(".jpg") ? { width: 1200, height: 1800 } : {}) });
     return { metadata, links, ...(images.length ? { images } : {}) };
   };
 
@@ -166,7 +166,7 @@ ${extra}`;
     const acq = b.price > 0
       ? `    <link rel="http://opds-spec.org/acquisition/buy" href="${x(u(`/books/${b.slug}/`))}" type="text/html"><opds:price currencycode="${currency}">${(b.price / 100).toFixed(2)}</opds:price><opds:indirectAcquisition type="${LIBER_TYPE}"/></link>\n`
       : `    <link rel="http://opds-spec.org/acquisition/open-access" href="${x(u(`/${b.slug}.liber`))}" type="${LIBER_TYPE}" title="Liber book (.liber)"/>\n`;
-    const img = hasPng(b) ? `    <link rel="http://opds-spec.org/image" href="${x(u(`/covers/${b.slug}.png`))}" type="image/png"/>\n    <link rel="http://opds-spec.org/image/thumbnail" href="${x(u(`/covers/${b.slug}.png`))}" type="image/png"/>\n` : "";
+    const img = hasCover(b) ? `    <link rel="http://opds-spec.org/image" href="${x(u(`/covers/${b.slug}.jpg`))}" type="image/jpeg"/>\n    <link rel="http://opds-spec.org/image/thumbnail" href="${x(u(`/covers/${b.slug}.jpg`))}" type="image/jpeg"/>\n` : "";
     return `  <entry>
     <title>${x(b.title)}</title>
     <id>${x(m.id || `urn:bookstream:${b.slug}`)}</id>
