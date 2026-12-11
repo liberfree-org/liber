@@ -1,9 +1,13 @@
 // Makes Liber book covers: books/<slug>/images/cover.jpg (1200 x 1800) plus a 600 x 900 store copy
 // in store/site/covers/<slug>.jpg (tiles, Book of the Day, OPDS thumbnails).
 //
-// Style "framed plate": cream paper, double rule, public-domain art in a framed window, title in
-// EB Garamond (OFL, vendored in ./fonts). Books with no art get the "type only" fallback: a colour
-// field with the title. The ink colour is taken from the art, so every cover differs.
+// Three styles, as a progressive fallback (Charlie, 11 Dec):
+//   A "gallery"  full-bleed painting with a cream title band. Used when the art is a painting at
+//                least 1000 px wide (every Standard Ebooks cover crop is 1400 x 2100).
+//   B "framed"   cream paper, double rule, the art in a framed window. For engravings, small
+//                scans, or when catalog/covers.json says "style": "framed".
+//   C "type"     colour field and title, no art. When there is no art we may use.
+// Type is EB Garamond (OFL, vendored in ./fonts). The ink colour comes from the art, so every cover differs.
 //
 // Where the art comes from, first match wins:
 //   1. catalog/covers.json entry for the slug (a book's own period illustration, a chosen painting)
@@ -57,7 +61,7 @@ async function findArt(slug, book) {
   if (o?.art) {
     const file = o.art.file ? join(root, o.art.file) : join(cache, slug + "-art" + (o.art.url.match(/\.(jpe?g|png)$/i)?.[0] || ".jpg"));
     if (!o.art.file && !(await fetchTo(o.art.url, file))) return null;
-    return { file, credit: o.art.credit, layout: o.layout || {} };
+    return { file, credit: o.art.credit, kind: o.art.kind, layout: o.layout || {} };
   }
   const m = String(book.source || "").match(/standardebooks\.org\/ebooks\/(.+?)\/?$/);
   if (!m) return null;
@@ -86,9 +90,9 @@ function titleHtml(title) {
   // "Pride and Prejudice" -> Pride / and / Prejudice ; "The Iliad" -> The / Iliad (small italic connectors)
   const t = title.trim();
   const and = t.match(/^(\S+(?: \S+)?) (and|or) (\S+(?: \S+)?)$/i);
-  if (and && t.length <= 26) return `<span class="w">${esc(and[1])}</span><i>${esc(and[2])}</i><span class="w">${esc(and[3])}</span>`;
+  if (and && t.length <= 26) return `<span class="w">${esc(and[1])}</span> <i>${esc(and[2])}</i> <span class="w">${esc(and[3])}</span>`;
   const the = t.match(/^(The|A|An) (.+)$/);
-  if (the) return `<i>${esc(the[1])}</i><span class="w">${esc(the[2])}</span>`;
+  if (the) return `<i>${esc(the[1])}</i> <span class="w">${esc(the[2])}</span>`;
   return `<span class="w">${esc(t)}</span>`;
 }
 const authorOf = (b) => (b.authors || []).filter((a) => !a.role || a.role === "author").map((a) => a.name).join(" & ") || "";
@@ -109,6 +113,12 @@ html,body{margin:0}body{font-family:G;-webkit-font-smoothing:antialiased}
 .b .mk{position:absolute;top:818px;width:100%;font-size:14px;letter-spacing:8px;color:var(--c)}
 h1{font-weight:400;line-height:1.02;margin:0}
 h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:var(--c);line-height:1.15}
+.cv.a{background:#222 var(--img) center/cover no-repeat;background-position:var(--pos,center)}
+.a .band{position:absolute;left:0;right:0;bottom:0;height:290px;background:rgba(250,245,235,.97);border-top:6px solid var(--c);text-align:center;color:#2b2118}
+.a .tb{position:absolute;top:26px;left:40px;right:40px;height:150px;display:flex;flex-direction:column;justify-content:center}
+.a h1{font-weight:600;text-wrap:balance}.a h1 .w,.a h1 i{display:inline;font-size:1em;color:inherit;font-style:normal;line-height:inherit}
+.a .au{position:absolute;top:196px;width:100%;font-size:23px;letter-spacing:7px;text-transform:uppercase;color:var(--c);padding:0 40px;box-sizing:border-box}
+.a .mk{position:absolute;bottom:20px;width:100%;font-size:14px;letter-spacing:8px;color:#8a7a68}
 .cv.c{background:var(--c);color:#f7f0e3;text-align:center}
 .c .r1{position:absolute;inset:30px;border:1.5px solid rgba(247,240,227,.6)}
 .c .orn{position:absolute;top:150px;width:100%;font-size:60px;opacity:.85}
@@ -118,7 +128,10 @@ h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:va
 .c .au{position:absolute;top:655px;width:100%;font-size:25px;letter-spacing:8px;text-transform:uppercase;padding:0 60px;box-sizing:border-box}
 .c .mk{position:absolute;bottom:62px;width:100%;font-size:14px;letter-spacing:8px;opacity:.7}
 </style></head><body>
-${art
+${art?.style === "gallery"
+  ? `<div class="cv a" id="cv" style="--img:url(${pathToFileURL(art.file).href});--pos:${art.layout.position || "center"}">
+  <div class="band"><div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div></div>`
+  : art
   ? `<div class="cv b" id="cv"><div class="r1"></div><div class="r2"></div>
   <div class="win ${art.layout.shape === "oval" ? "oval" : ""}" style="background-image:url(${pathToFileURL(art.file).href});--pos:${art.layout.position || "center 30%"}"></div>
   <div class="tb"><h1>${titleHtml(book.title)}</h1></div><div class="au">${esc(authorOf(book))}</div><div class="mk">LIBER</div></div>`
@@ -144,7 +157,7 @@ window.ink = async (src, fallbackSeed) => {
 };
 // Shrink the title until it fits its box.
 window.fit = () => { const box = document.querySelector(".tb"), h = box.querySelector("h1");
-  let size = document.querySelector(".cv.c") ? 84 : 64; h.style.fontSize = size + "px";
+  let size = document.querySelector(".cv.c") ? 84 : document.querySelector(".cv.a") ? 60 : 64; h.style.fontSize = size + "px";
   while ((h.scrollHeight > box.clientHeight || h.scrollWidth > box.clientWidth) && size > 30) h.style.fontSize = (size -= 2) + "px";
   const au = document.querySelector(".au"); let a = 23; while (au.scrollWidth > au.clientWidth + 1 && a > 14) au.style.fontSize = (a -= 1) + "px"; };
 </script></body></html>`;
@@ -155,6 +168,7 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 600, height: 900 }, deviceScaleFactor: 2 });
 const p = await ctx.newPage();
 const tmp = join(cache, "_page.html");
+writeFileSync(tmp, "<!doctype html><title>x</title>"); await p.goto(pathToFileURL(tmp).href);
 let made = 0;
 for (const slug of slugs) {
   const dir = join(booksDir, slug), bj = join(dir, "book.json");
@@ -163,6 +177,10 @@ for (const slug of slugs) {
   const dest = join(dir, "images", "cover.jpg");
   if (existsSync(dest) && !force) { console.log(`kept    ${slug}`); continue; }
   const art = await findArt(slug, book);
+  if (art) {
+    const r = await p.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, pathToFileURL(art.file).href).catch(() => [0, 0]);
+    art.style = art.layout.style || (art.kind === "illustration" || r[0] < 1000 ? "framed" : "gallery");
+  }
   writeFileSync(tmp, page(book, art));
   await p.goto(pathToFileURL(tmp).href);
   await p.evaluate(() => document.fonts.ready);
@@ -195,7 +213,7 @@ for (const slug of slugs) {
     writeFileSync(idx, h);
   }
   if (existsSync(join(dir, "images", "cover.svg"))) rmSync(join(dir, "images", "cover.svg"));
-  console.log(`made    ${slug}  ${art ? `${art.credit.artist}, ${art.credit.title}` : "type only"}  ink ${ink}`);
+  console.log(`made    ${slug}  ${art ? `${art.style}: ${art.credit.artist}, ${art.credit.title}` : "type only"}  ink ${ink}`);
   made++;
 }
 await browser.close();
