@@ -92,13 +92,28 @@
   function show(n) {
     page = Math.max(0, Math.min(n, pages - 1));
     section.style.transform = "translateX(" + (-page * width) + "px)";
-    if (spread) {
-      var a = page * 2 + 1, b = Math.min(a + 1, columns);
-      counter.textContent = (b > a ? a + "–" + b : a) + " / " + columns;
-    } else counter.textContent = (page + 1) + " / " + pages;
+    updateCounter();
     if (listen && !listen.turning) listen.moved = true;
     remember();
     updateMedia();
+  }
+  function updateCounter() {
+    var t;
+    if (spread) {
+      var a = page * 2 + 1, b = Math.min(a + 1, columns);
+      t = (b > a ? a + "–" + b : a) + " / " + columns;
+    } else t = (page + 1) + " / " + pages;
+    var c = clockText();
+    counter.textContent = c ? c + " · " + t : t;
+  }
+  /* Day count (a timeline layer with a "clock"): the last dated event the reader has reached. */
+  var clock = null;
+  function clockText() {
+    if (!clock || !isChapter) return "";
+    var b = currentBlock(), id = b ? b.id : "", day = null;
+    for (var i = 0; i < clock.items.length && clock.items[i].at <= id; i++) day = clock.items[i].day;
+    if (day === null) return "";
+    return clock.label + " " + day + (clock.of && day <= clock.of ? " of " + clock.of : "");
   }
   function pageOf(el) {
     var x = el.getBoundingClientRect().left - section.getBoundingClientRect().left;
@@ -213,6 +228,14 @@
       pageMedia = pageMedia.filter(function (m) { return m.kind !== "plate"; }); updateMedia(); } },
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
+    timeline: { only: function (l) { return !!l.clock; },
+      apply: function (d) {
+        if (!d.clock) return;
+        clock = { label: d.clock.label || "Day", of: d.clock.of,
+          items: d.items.filter(function (it) { return it.day != null; }).sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; }) };
+        updateCounter();
+      },
+      remove: function () { clock = null; updateCounter(); } },
     places: { apply: applyPlaces, remove: function () {
       pageMedia = pageMedia.filter(function (m) { return m.kind !== "place"; }); updateMedia(); closeDock(); } }
   };
@@ -311,7 +334,7 @@
     if (!isChapter) return Promise.resolve();
     return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
       manifest = m; setAuthor(m);
-      var jobs = (m.layers || []).filter(function (l) { return LAYERS[l.id] && isOn(l.id); }).map(function (l) {
+      var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[l.id].apply(d); });
       });
       return Promise.all(jobs);
@@ -980,8 +1003,9 @@
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
   var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
+  function usable(l) { return !!LAYERS[l.id] && (!LAYERS[l.id].only || LAYERS[l.id].only(l)); }
   function toggleable() {
-    return manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id]; }).map(function (l) { return l.id; }) : [];
+    return manifest ? (manifest.layers || []).filter(usable).map(function (l) { return l.id; }) : [];
   }
   /* How many of a layer's items sit in this chapter (for the chips and the toast). */
   function chapterCount(id) {
@@ -1021,7 +1045,7 @@
     });
   }
   function layerRows() {
-    var layers = manifest ? (manifest.layers || []).filter(function (l) { return LAYERS[l.id] && l.id !== "plates"; }) : [];
+    var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates"; }) : [];
     return layers.map(function (l) {
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +

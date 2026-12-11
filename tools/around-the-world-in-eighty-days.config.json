@@ -24,6 +24,31 @@
   },
   "layers": [
     {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Money, machines, places and 1872 attitudes, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "timeline",
+      "file": "layers/timeline.json",
+      "title": "Day count",
+      "about": "Shows which of the eighty days you have reached, next to the page number.",
+      "ai": true,
+      "on": true,
+      "clock": true
+    },
+    {
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
@@ -34,6 +59,14 @@
   ],
   "extras": [
     {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
       "file": "places.html",
       "title": "Places"
     }
@@ -41,7 +74,7 @@
   "_about": [
     "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
     "<strong>Text.</strong> Jules Verne, <cite>Le Tour du monde en quatre-vingts jours</cite> (1873), in George Makepeace Towle’s English translation of the same year. The transcription comes from <a href=\"https://standardebooks.org/ebooks/jules-verne/around-the-world-in-eighty-days/george-makepeace-towle\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0), based on <a href=\"https://www.gutenberg.org/ebooks/103\">Project Gutenberg ebook 103</a>. Only the text and metadata were used.",
-    "<strong>Layers.</strong> The story map sits on top of the text in a separate file and never changes it. Turn it on and off with the settings button. The places, sea lanes and their notes were chosen and written by Claude, an AI, and are labelled as such (CC BY 4.0). The map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
+    "<strong>Layers.</strong> The notes, who’s who, day count, timeline and story map sit on top of the text in separate files and never change it. Turn them on and off with the settings button. All were written by Claude, an AI, and are labelled as such (CC BY 4.0). The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
     "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
     "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
   ]
