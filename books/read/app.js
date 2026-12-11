@@ -31,7 +31,7 @@
       var pct = p && p.ch && total ? Math.round(((p.ch - 1) + (p.pages ? (p.page || 1) / p.pages : 0)) / total * 100) : 0;
       var li = document.createElement("li");
       li.innerHTML = '<a class="open" href="' + esc(href) + '">' +
-        '<img src="' + esc(bookDir(b.slug) + (b.cover || "images/cover.svg")) + '" alt="">' +
+        '<img src="' + esc(bookDir(b.slug) + (b.cover || "images/cover.jpg")) + '" alt="">' +
         '<div class="t">' + esc(b.title) + '</div><div class="a">' + esc(b.author || "") + "</div>" +
         '<div class="where">' + esc(where) + "</div>" +
         (pct ? '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : "") + "</a>" +
@@ -140,7 +140,7 @@
         return chain;
       }).then(function () {
         var author = (m.authors || []).filter(function (a) { return !a.role || a.role === "author"; }).map(function (a) { return a.name; }).join(" and ");
-        var entry = { slug: slug, id: m.id || null, title: m.title || slug, author: author, cover: m.cover || "images/cover.svg",
+        var entry = { slug: slug, id: m.id || null, title: m.title || slug, author: author, cover: m.cover || "images/cover.jpg",
           edition: m.edition || null, chapters: (m.chapters || []).length, source: source || null,
           update: source && /\.liber(\?|$)/.test(source) ? source.replace(/\.liber(\?.*)?$/, "/book.json") : null,
           added: (same && same.added) || Date.now(), size: buf.byteLength };

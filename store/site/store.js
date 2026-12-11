@@ -10,7 +10,7 @@
   function hue(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
   function cover(b) {
     return b.live
-      ? '<img class="cv" src="' + root + b.s + '/images/cover.svg" alt="' + esc(b.t) + ' cover" width="600" height="900" loading="lazy">'
+      ? '<img class="cv" src="' + root + 'covers/' + b.s + '.jpg" alt="' + esc(b.t) + ' cover" width="600" height="900" loading="lazy">'
       : '<span class="cv ph" style="--h:' + hue(b.s) + '" aria-hidden="true"><b>' + esc(b.t) + "</b><i>" + esc(b.a) + "</i></span>";
   }
   function card(b) {
