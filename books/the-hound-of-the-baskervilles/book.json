@@ -122,12 +122,53 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Sidney Paget’s 60 pictures from the first printing in The Strand Magazine, 1901–02. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Medicine, moorland, Victorian gadgets and Holmes’s methods, explained in a line or two.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Baker Street and the Regent Street cab chase to Grimpen Mire: Holmes’s London and the Dartmoor of the story, real and invented, with close-up maps of both. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     }
   ]
 }
