@@ -50,7 +50,13 @@ def types(el):
 
 
 def flat(el):
-    return re.sub(r"\s+", " ", "".join(el.itertext())).strip()
+    """Plain text of an element, leaving out endnote marks (a heading "Inferno¹" is "Inferno")."""
+    def text(e):
+        if "noteref" in types(e):
+            return e.tail or ""
+        return (e.text or "") + "".join(text(c) for c in e) + (e.tail or "")
+    inner = (el.text or "") + "".join(text(c) for c in el)
+    return re.sub(r"\s+", " ", inner).strip()
 
 
 class Report:
@@ -380,6 +386,61 @@ class Book:
             if h2 != h:
                 p.write_text(h2, encoding="utf-8")
 
+    SPLIT_NOTES_OVER = 40000  # words: one notes page that long pages slowly on phones
+
+    def split_notes(self, chapters):
+        """Very long endnotes (Longfellow's Dante: 200,000 words) become one notes page per chapter
+        that cites them: notes-ch-003.html and so on. notes.html stays as their contents page, and
+        every note keeps its ID, so published links still find it."""
+        nc = next((c for c in chapters if c.get("kind") == "notes"), None)
+        if not nc or nc["words"] <= self.SPLIT_NOTES_OVER:
+            return chapters
+        src = (self.out / "notes.html").read_text(encoding="utf-8")
+        head_html, rest = src.split("<ol>", 1)
+        body, tail_html = rest.rsplit("</ol>", 1)
+        tops = sorted(set(self.note_ids.values()))
+        starts = [m.start() for m in re.finditer(r'\n  <li id="(c\d{3}-p\d{4})"', body) if m.group(1) in tops]
+        chunks = [body[a:b] for a, b in zip(starts, starts[1:] + [len(body)])]
+        titles = {c["file"]: c["title"] for c in chapters}
+        groups, where, owner = {}, {}, None
+        for ch in chunks:
+            m = re.search(r'href="(ch-\d+\.html)#', ch)
+            owner = m.group(1) if m else owner or "ch-001.html"
+            groups.setdefault(owner, []).append(ch)
+        order = [c["file"] for c in chapters if c["file"] in groups]
+        names = {f: f"notes-{Path(f).stem}.html" for f in order}
+        for f in order:
+            for i in re.findall(r' id="([^"]+)"', "".join(groups[f])):
+                where[i] = names[f]
+        def relink(h):
+            return re.sub(r'href="notes\.html#([^"]+)"', lambda m: f'href="{where.get(m.group(1), "notes.html")}#{m.group(1)}"', h)
+        for c in chapters:
+            if c.get("kind") != "notes":
+                p = self.out / c["file"]
+                p.write_text(relink(p.read_text(encoding="utf-8")), encoding="utf-8")
+        out, files = [], [names[f] for f in order]
+        num = re.search(r'id="(c\d{3})"', head_html).group(1)
+        for k, f in enumerate(order):
+            fn, title = names[f], f"Notes: {titles[f]}"
+            prev_f = files[k - 1] if k else "notes.html"
+            next_f = files[k + 1] if k + 1 < len(files) else None
+            html_ = relink("\n<ol>" + "".join(groups[f]) + "\n</ol>")
+            words = len(re.sub(r"<[^>]+>", " ", " ".join(re.findall(r"<p[^>]*>(.*?)</p>", html_, re.S))).replace("↩", "").split())
+            body_ = (nav(prev_f, next_f, "top") + f'\n<main>\n<section class="chapter notes" id="{num}-n{k + 1:03d}">\n'
+                     f'  <h1 id="{num}-n{k + 1:03d}-h">{escape(title, quote=False)}</h1>{html_}\n</section>\n</main>\n'
+                     + nav(prev_f, next_f, "bottom"))
+            links = f'<link rel="prev" href="{prev_f}">\n' + (f'<link rel="next" href="{next_f}">\n' if next_f else "")
+            (self.out / fn).write_text(page(self.entry["language"], f'{title} · {self.entry["title"]}', body_, links), encoding="utf-8")
+            out.append({"file": fn, "title": title, "kind": "notes", "words": words})
+        toc = "".join(f'\n  <li><a href="{names[f]}">{escape(titles[f], quote=False)}</a></li>' for f in order)
+        head_html = head_html.replace('<span class="the-end">The end</span>', f'<a href="{files[0]}" rel="next">Next ›</a>')
+        head_html = head_html.replace('<link rel="prev"', f'<link rel="next" href="{files[0]}">\n<link rel="prev"', 1)
+        tail_html = tail_html.replace('<span class="the-end">The end</span>', f'<a href="{files[0]}" rel="next">Next ›</a>')
+        intro = "\n  <div class=\"notes-intro\">The notes are on one page per chapter:</div>"
+        (self.out / "notes.html").write_text(head_html + intro + '\n  <ul class="notes-toc">' + toc + "\n  </ul>" + tail_html.lstrip("\n"), encoding="utf-8")
+        self.r.add(f"notes-split-into-{len(files)}-pages")
+        return [c if c.get("kind") != "notes" else {**c, "words": 0} for c in chapters] + out
+
     def build(self):
         self.structure()
         self.out.mkdir(parents=True, exist_ok=True)
@@ -402,6 +463,7 @@ class Book:
                           **({"kind": u.kind} if u.kind != "chapter" else {}), "words": u.words}
                          for u in self.units],
         }
+        manifest["chapters"] = self.split_notes(manifest["chapters"])
         if self.parts:
             manifest["parts"] = self.parts
         (self.out / "book.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
