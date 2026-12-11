@@ -1,0 +1,53 @@
+# Read-to-me: line Mark F. Smith's LibriVox recording of Around the World in Eighty Days (public domain)
+# up with the book, paragraph by paragraph. The cloud sandbox can't reach archive.org, so this
+# runs on GitHub's runners. Audio is not committed: the reader streams it from archive.org.
+# Commits word timings (tools/around-the-world-in-eighty-days/audio/words) and the audio layer to the branch.
+name: Audio align (Eighty Days)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/around-the-world-in-eighty-days/audio.json", ".github/workflows/audio-align-eighty-days.yml", "tools/audio/transcribe.py"]
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper==1.1.1 requests
+      - name: Transcribe this shard's chapters
+        run: |
+          mkdir -p words audio
+          SRC=$(python3 -c "import json;print(json.load(open('tools/around-the-world-in-eighty-days/audio.json'))['src'])")
+          PROMPT=$(python3 -c "import json;print(json.load(open('tools/around-the-world-in-eighty-days/audio.json'))['prompt'])")
+          for n in $(seq 1 37); do
+            [ $(( (n - 1) % 8 )) -eq ${{ matrix.shard }} ] || continue
+            NN=$(printf %02d $n); NNN=$(printf %03d $n)
+            URL=${SRC/\{nn\}/$NN}
+            curl -sfL --retry 4 -A "liber-audio-bot" -o audio/$NN.mp3 "$URL" || { echo "::warning::download failed $URL"; continue; }
+            python3 tools/audio/transcribe.py audio/$NN.mp3 words/ch-$NNN.json "$PROMPT"
+            rm audio/$NN.mp3
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "words-${{ matrix.shard }}", path: words/ }
+  align:
+    needs: transcribe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "words-*", merge-multiple: true, path: tools/around-the-world-in-eighty-days/audio/words }
+      - run: python3 tools/liber-audio-align.py books/around-the-world-in-eighty-days tools/around-the-world-in-eighty-days/audio.json tools/around-the-world-in-eighty-days/audio/words | tee tools/around-the-world-in-eighty-days/audio/report.txt
+      - name: Commit
+        run: |
+          git config user.name "liber-bot"; git config user.email "actions@users.noreply.github.com"
+          git add tools/around-the-world-in-eighty-days/audio books/around-the-world-in-eighty-days/layers
+          git diff --cached --quiet && exit 0
+          git commit -m "Read-to-me: paragraph timings for Mark F. Smith's LibriVox recording"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done; exit 1
