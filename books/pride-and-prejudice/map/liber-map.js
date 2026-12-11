@@ -86,6 +86,17 @@
         style.sources.protomaps = { type: "vector", url: "pmtiles://" + new URL(tiles, location.href).href,
           attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' };
         basemap.forEach(function (l) { if (l.id !== "background") style.layers.push(l); });
+        /* Optional close-up extracts (a city at street zoom) drawn over the main tiles inside their bounds. */
+        (d.basemap.detail || []).forEach(function (x, i) {
+          var sid = "detail" + i;
+          style.sources[sid] = { type: "vector", url: "pmtiles://" + new URL(x.pmtiles, location.href).href, bounds: x.bounds };
+          basemap.forEach(function (l) {
+            if (l.id === "background" || !l.source) return;
+            var c = JSON.parse(JSON.stringify(l)); c.id = l.id + "-" + sid; c.source = sid;
+            c.minzoom = Math.max(l.minzoom || 0, x.minzoom != null ? x.minzoom : 7);
+            style.layers.push(c);
+          });
+        });
       }
       style.layers.push(
         { id: "routes", type: "line", source: "routes", paint: { "line-color": "#b0552f", "line-width": 2, "line-dasharray": [1.5, 1.5], "line-opacity": 0.85 } },
@@ -119,7 +130,7 @@
       var p = d.period;
       if (!map || !p) return;
       /* Three sizes, each drawn only at the zooms it suits: WebGL has no mipmaps for one big image, and it would shimmer. */
-      var levels = [["s", 0, 6.4], ["m", 6.4, 7.6], ["", 7.6, 24]];
+      var levels = p.levels || [["s", 0, 6.4], ["m", 6.4, 7.6], ["", 7.6, 24]];
       if (on && !map.getSource("period")) {
         levels.forEach(function (l) {
           addSheet("period" + l[0], p.image.replace(/\.webp$/, l[0] ? "-" + l[0] + ".webp" : ".webp"), p.bounds, l[1], l[2]);
@@ -130,7 +141,7 @@
       ids().forEach(function (id) { map.setPaintProperty(id, "raster-opacity", on ? 1 : 0); });
       if (on) sheetsNearby();
       /* The sheets hold no more detail past this zoom; closer in it is only blur. */
-      map.setMaxZoom(on ? 11 : 15);
+      map.setMaxZoom(on ? p.maxZoom || 11 : 15);
       box.classList.toggle("lx-period", !!on);
       if (pbtns) { pbtns[0].setAttribute("aria-pressed", String(!on)); pbtns[1].setAttribute("aria-pressed", String(!!on)); }
       periodCredit();
