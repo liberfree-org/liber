@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""Convert any Standard Ebooks source repository into a Liber source package.
+
+Usage: python3 tools/bulk/se_convert.py <se-repo> <out-folder> <catalog-entry.json>
+
+The general successor to tools/se2liber.py, built for the bulk pipeline. It follows
+the book's spine instead of assuming chapter-*.xhtml, and handles front matter,
+parts, nested sections, poems, plays (table dialogue -> one shareable line per
+speech) and endnotes (-> notes.html with working links both ways).
+
+Rules: Standard Ebooks is CC0 but Liber uses its TEXT AND METADATA ONLY: no covers,
+CSS, fonts or images (images are dropped and counted in the report).
+Unknown markup never crashes the run: it is kept as plain text and reported.
+
+Licence: MIT. Python 3 standard library only.
+"""
+import json, re, sys
+import xml.etree.ElementTree as ET
+from html import escape
+from pathlib import Path
+
+X = "{http://www.w3.org/1999/xhtml}"
+T = "{http://www.idpf.org/2007/ops}type"
+OPF = "{http://www.idpf.org/2007/opf}"
+DC = "{http://purl.org/dc/elements/1.1/}"
+SKIP = {"titlepage", "imprint", "halftitlepage", "colophon", "uncopyright", "loi", "toc", "endnotes"}
+CLASS_MAP = {
+    "z3998:letter": "letter", "z3998:salutation": "salutation", "z3998:valediction": "valediction",
+    "z3998:signature": "signature", "z3998:postscript": "postscript", "se:letter.dateline": "dateline",
+    "z3998:poem": "poem", "z3998:verse": "verse", "z3998:song": "verse", "z3998:hymn": "verse",
+    "z3998:stage-direction": "direction", "z3998:persona": "persona", "noteref": "noteref",
+    "epigraph": "epigraph", "z3998:drama": "drama",
+}
+ID_BLOCKS = {"p", "blockquote", "li", "table"}
+INLINE = {"em", "i", "b", "strong", "abbr", "span", "a", "sup", "sub", "time", "q", "small",
+          "code", "var", "s", "u", "dfn", "cite", "mark", "bdi", "data"}
+BLOCK = {"p", "blockquote", "ul", "ol", "li", "table", "tbody", "thead", "tfoot", "tr", "td", "th",
+         "footer", "dl", "dt", "dd", "pre", "address", "div"}
+FRONT_TITLES = {"dedication": "Dedication", "epigraph": "Epigraph", "preface": "Preface",
+                "introduction": "Introduction", "foreword": "Foreword", "prologue": "Prologue",
+                "epilogue": "Epilogue", "afterword": "Afterword", "dramatis-personae": "Dramatis Personae"}
+
+
+def tag(el):
+    return el.tag.replace(X, "")
+
+
+def types(el):
+    return (el.get(T) or "").split()
+
+
+def flat(el):
+    return re.sub(r"\s+", " ", "".join(el.itertext())).strip()
+
+
+class Report:
+    def __init__(self):
+        self.unknown, self.images, self.notes = {}, 0, []
+
+    def add(self, what):
+        self.unknown[what] = self.unknown.get(what, 0) + 1
+
+
+class Unit:
+    """One Liber chapter file."""
+    def __init__(self, num, src, el, part):
+        self.num, self.src, self.el, self.part = num, src, el, part
+        self.file = f"ch-{num:03d}.html"
+        self.block = 0
+        self.words = 0
+        self.kind = "chapter"
+
+
+def heading_parts(el):
+    """Return (label, title, subtitle) from a unit's own heading."""
+    h = None
+    for c in el:
+        if tag(c) in ("header", "hgroup", "h1", "h2", "h3", "h4", "h5", "h6"):
+            h = c
+            break
+    if h is None:
+        return None, None, None, None
+    if tag(h) == "header":
+        inner = next((c for c in h if tag(c) in ("hgroup", "h2", "h3", "h4", "h5", "h6")), None)
+        sub_p = [flat(c) for c in h if tag(c) == "p"]
+        if inner is None:
+            return None, None, None, h
+        lab, tit, sub, _ = heading_parts_from(inner)
+        return lab, tit, sub or (sub_p[0] if sub_p else None), h
+    lab, tit, sub, _ = heading_parts_from(h)
+    return lab, tit, sub, h
+
+
+def heading_parts_from(h):
+    if tag(h) == "hgroup":
+        hs = [c for c in h]
+        lab, tit, _, _ = heading_parts_from(hs[0])
+        sub = " ".join(flat(c) for c in hs[1:]) or None
+        if tit and not lab:
+            return None, tit, sub, h
+        return lab, tit, sub, h
+    label = " ".join(flat(c) for c in h.iter() if "se:label" in types(c)) or None
+    ordinal = " ".join(flat(c) for c in h.iter() if {"z3998:ordinal", "ordinal"} & set(types(c))) or None
+    title_bits = [flat(c) for c in h if "title" in types(c) or "z3998:roman" not in types(c)
+                  and "se:label" not in types(c) and "z3998:ordinal" not in types(c) and tag(c) == "span"]
+    whole = flat(h)
+    if label or ordinal:
+        rest = whole
+        for b in (label, ordinal):
+            if b:
+                rest = rest.replace(b, "", 1)
+        rest = rest.strip(" :.—")
+        return label, ordinal, rest or None, h
+    return None, whole, None, h
+
+
+class Book:
+    def __init__(self, src, out, entry):
+        self.src, self.out, self.entry = Path(src), Path(out), entry
+        self.epub = self.src / "src" / "epub"
+        self.r = Report()
+        self.units, self.parts = [], []
+        self.idmap = {}  # "file.xhtml#id" or "file.xhtml" -> liber file
+
+    # ---- pass 1: structure
+    def spine(self):
+        opf = ET.parse(self.epub / "content.opf").getroot()
+        items = {i.get("id"): i.get("href") for i in opf.iter(OPF + "item")}
+        self.meta = opf.find(OPF + "metadata")
+        return [items[i.get("idref")] for i in opf.iter(OPF + "itemref")]
+
+    def collect(self, fname, el, part):
+        kids = [c for c in el if tag(c) in ("section", "article")]
+        is_part = any(t in types(el) for t in ("part", "volume", "z3998:volume", "z3998:part", "division"))
+        content = [c for c in el if tag(c) not in ("section", "article", "header", "hgroup", "h2", "h3", "h4", "h5", "h6")]
+        if is_part and kids:
+            lab, tit, sub, _ = heading_parts(el)
+            title = " ".join(x for x in (lab, tit) if x) or "Part"
+            if sub:
+                title += f": {sub}"
+            self.parts.append({"title": title, "from": len(self.units) + 1})
+            self.idmap.setdefault(f"{fname}#{el.get('id')}", None)
+            self._pending.append(f"{fname}#{el.get('id')}")
+            if content:
+                self.r.add("part-intro-text")
+                self.units.append(Unit(len(self.units) + 1, fname, el, title))
+            for k in kids:
+                self.collect(fname, k, title)
+            return
+        u = Unit(len(self.units) + 1, fname, el, part)
+        self.units.append(u)
+        for p in self._pending:
+            self.idmap[p] = u.file
+        self._pending = []
+        for d in el.iter():
+            if d.get("id"):
+                self.idmap[f"{fname}#{d.get('id')}"] = u.file
+        self.idmap.setdefault(fname, u.file)
+
+    def structure(self):
+        self._pending = []
+        self.endnotes = None
+        for href in self.spine():
+            name = Path(href).stem
+            base = re.sub(r"-\d+$", "", name)
+            fname = Path(href).name
+            if base == "endnotes":
+                self.endnotes = ET.parse(self.epub / href).getroot()
+                continue
+            if base in SKIP:
+                continue
+            body = ET.parse(self.epub / href).getroot().find(X + "body")
+            tops = [c for c in body if tag(c) in ("section", "article")]
+            if len(tops) > 1 or (tops and tag(tops[0]) == "section" and "part" in types(tops[0])):
+                for t in tops:
+                    self.collect(fname, t, None)
+            elif tops:
+                self.collect(fname, tops[0], None)
+        if self.endnotes is not None:
+            u = Unit(len(self.units) + 1, "endnotes.xhtml", self.endnotes.find(X + "body"), None)
+            u.kind = "notes"
+            u.file = "notes.html"
+            self.units.append(u)
+            for d in self.endnotes.iter():
+                if d.get("id"):
+                    self.idmap[f"endnotes.xhtml#{d.get('id')}"] = u.file
+
+    # ---- pass 2: render
+    def link(self, href):
+        if re.match(r"[a-z]+:", href):
+            return href
+        f, _, frag = href.partition("#")
+        if f == "endnotes.xhtml" and frag in self.note_ids:
+            return f"notes.html#{self.note_ids[frag]}"
+        target = self.idmap.get(href) or self.idmap.get(f)
+        if not target:
+            self.r.add(f"broken-link:{f}")
+            return None
+        return f"{target}#{frag}" if frag else target
+
+    def render(self, u, el, drama=False):
+        t = tag(el)
+        cls = sorted({CLASS_MAP[x] for x in types(el) if x in CLASS_MAP})
+        if t == "span" and re.fullmatch(r"i\d", el.get("class") or ""):
+            cls.append(el.get("class"))
+        if t == "img":
+            self.r.images += 1
+            return ""
+        if t == "figure":
+            self.r.images += 1
+            cap = el.find(f".//{X}figcaption")
+            return f"<p id=\"{self.nid(u)}\" class=\"caption\">{self.inner(u, cap)}</p>" if cap is not None else ""
+        if t == "br":
+            return "<br>"
+        if t == "hr":
+            return '<hr class="break">'
+        if t == "table" and (drama or self.is_drama(el)):
+            return self.drama_table(u, el)
+        if t in ("section", "article", "header", "hgroup") or t in ("h2", "h3", "h4", "h5", "h6"):
+            if t in ("h2", "h3", "h4", "h5", "h6") or t == "hgroup":
+                return f"<h2>{escape(flat(el), quote=False)}</h2>"
+            if t == "header":
+                return "\n".join(self.render(u, c, drama) for c in el)
+            return (f'<section class="{" ".join(cls + ["sub"])}">\n'
+                    + "\n".join("  " + self.render(u, c, drama) for c in el) + "\n</section>")
+        if t not in INLINE | BLOCK:
+            self.r.add(f"element:{t}")
+            return escape(flat(el), quote=False)
+        attrs = []
+        if t in ID_BLOCKS:
+            attrs.append(("id", self.nid(u)))
+        if cls:
+            attrs.append(("class", " ".join(cls)))
+        if t == "a" and el.get("href"):
+            h = self.link(el.get("href"))
+            if h:
+                attrs.append(("href", h))
+            if "noteref" in types(el) and el.get("id"):
+                attrs.append(("id", el.get("id")))
+        if t == "li" and el.get("id") and u.kind == "notes":
+            self.note_ids[el.get("id")] = attrs[0][1]  # note-12 -> c034-p0021
+        if t == "time" and el.get("datetime"):
+            attrs.append(("datetime", el.get("datetime")))
+        open_tag = "<" + t + "".join(f' {k}="{escape(v)}"' for k, v in attrs) + ">"
+        if t in BLOCK and t not in ("p", "li", "td", "th", "dt", "dd") and any(tag(c) in BLOCK | {"section", "figure", "header"} for c in el):
+            inner = "".join("\n  " + self.render(u, c, drama) for c in el)
+            return f"{open_tag}{inner}\n</{t}>"
+        s = self.inner(u, el, drama)
+        if t == "p":
+            s = s.strip()
+            u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+        return f"{open_tag}{s}</{t}>"
+
+    def inner(self, u, el, drama=False):
+        s = escape(re.sub(r"\s+", " ", el.text or ""), quote=False)
+        for c in el:
+            s += self.render(u, c, drama) + escape(re.sub(r"\s+", " ", c.tail or ""), quote=False)
+        return s
+
+    def nid(self, u):
+        u.block += 1
+        return f"c{u.num:03d}-p{u.block:04d}"
+
+    def is_drama(self, el):
+        return any("z3998:persona" in types(td) for td in el.iter(X + "td"))
+
+    def drama_table(self, u, table):
+        """Play dialogue: one <p class="speech"> per speech, so every line is shareable."""
+        out = []
+        for tr in table.iter(X + "tr"):
+            tds = [c for c in tr if tag(c) in ("td", "th")]
+            who = next((td for td in tds if "z3998:persona" in types(td)), None)
+            body = [td for td in tds if td is not who]
+            text_td = body[-1] if body else None
+            if text_td is None:
+                continue
+            blocks = [c for c in text_td if tag(c) in ("p", "table")]
+            persona = (f'<b class="persona">{escape(flat(who), quote=False)}</b> ' if who is not None and flat(who) else "")
+            if not blocks:
+                s = self.inner(u, text_td, True).strip()
+                if not s:
+                    continue
+                kind = "speech" if persona else "direction"
+                u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+                out.append(f'<p id="{self.nid(u)}" class="{kind}">{persona}{s}</p>')
+            else:
+                first = True
+                for b in blocks:
+                    if tag(b) == "table":
+                        out.append(self.drama_table(u, b))
+                        continue
+                    s = self.inner(u, b, True).strip()
+                    u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+                    cls = "speech" if first and persona else "speech cont"
+                    out.append(f'<p id="{self.nid(u)}" class="{cls}">{persona if first else ""}{s}</p>')
+                    first = False
+        return "\n  ".join(out)
+
+    def unit_html(self, u, prev_f, next_f):
+        lab, tit, sub, h = heading_parts(u.el)
+        if u.kind == "notes":
+            lab, tit, sub, h = None, "Notes", None, None
+        if not lab and tit and re.fullmatch(r"[IVXLCDM]+|\d+", tit) and "chapter" in types(u.el):
+            lab = "Chapter"
+        if not (lab or tit):
+            base = re.sub(r"-\d+$", "", Path(u.src).stem)
+            tit = FRONT_TITLES.get(base) or (u.el.get("id") or base).replace("-", " ").title()
+        u.title = " ".join(x for x in (lab, tit) if x)
+        u.subtitle = sub
+        head = (f'<h1 id="c{u.num:03d}-h">' + (f'<span class="label">{escape(lab)}</span> ' if lab else "")
+                + escape(tit or "", quote=False)
+                + (f' <span class="sub">{escape(sub, quote=False)}</span>' if sub else "") + "</h1>")
+        drama = "z3998:drama" in types(u.el) or "z3998:scene" in types(u.el)
+        if u.kind == "notes":
+            ol = u.el.find(f".//{X}ol")
+            blocks = [self.render(u, ol)] if ol is not None else []
+        else:
+            blocks = [self.render(u, c, drama) for c in u.el if c is not h]
+        kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")
+        extra_cls = " ".join(CLASS_MAP[x] for x in types(u.el) if x in CLASS_MAP)
+        body = (nav(prev_f, next_f, "top") + "\n<main>\n"
+                f'<section class="{kind_cls}{" " + extra_cls if extra_cls else ""}" id="c{u.num:03d}">\n  {head}\n  '
+                + "\n  ".join(b for b in blocks if b) + "\n</section>\n</main>\n" + nav(prev_f, next_f, "bottom"))
+        links = ""
+        links += f'<link rel="prev" href="{prev_f or "index.html"}">\n'
+        if next_f:
+            links += f'<link rel="next" href="{next_f}">\n'
+        return page(self.entry["language"], f'{u.title} · {self.entry["title"]}', body, links)
+
+    def build(self):
+        self.structure()
+        self.out.mkdir(parents=True, exist_ok=True)
+        files = [u.file for u in self.units]
+        self.note_ids = {}
+        order = sorted(range(len(self.units)), key=lambda i: self.units[i].kind != "notes")  # notes first: links need their IDs
+        for i in order:
+            u = self.units[i]
+            html = self.unit_html(u, files[i - 1] if i else None, files[i + 1] if i + 1 < len(files) else None)
+            (self.out / u.file).write_text(html, encoding="utf-8")
+        e = self.entry
+        manifest = {
+            "liber": "0.1", "id": f"urn:liber:{e['slug']}:standard-ebooks", "title": e["title"],
+            "authors": e["authors"], "language": e["language"], "published": str(e["published"]),
+            "edition": e.get("edition", "bulk-proof"), "rights": "public-domain",
+            "source": e["source"], "rights_check": e.get("rights_check"),
+            "chapters": [{"file": u.file, "title": u.title, **({"subtitle": u.subtitle} if u.subtitle else {}),
+                          **({"kind": u.kind} if u.kind != "chapter" else {}), "words": u.words}
+                         for u in self.units],
+        }
+        if self.parts:
+            manifest["parts"] = self.parts
+        (self.out / "book.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (self.out / "index.html").write_text(index_page(manifest, self.parts), encoding="utf-8")
+        rep = {"chapters": len(self.units), "words": sum(u.words for u in self.units),
+               "ids": sum(u.block for u in self.units), "images_dropped": self.r.images,
+               "unknown": self.r.unknown, "parts": len(self.parts)}
+        (self.out.parent / f"{self.out.name}.report.json").write_text(json.dumps(rep, indent=2))
+        return rep
+
+
+def page(lang, title, body, extra_head=""):
+    return ("<!doctype html>\n" f'<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f"<title>{escape(title)}</title>\n" '<link rel="stylesheet" href="style.css">\n'
+            f"{extra_head}" '<script src="liber.js" defer></script>\n'
+            f"</head>\n<body>\n{body}\n</body>\n</html>\n")
+
+
+def nav(prev_file, next_file, where):
+    p = f'<a href="{prev_file}" rel="prev">‹ Previous</a>' if prev_file else "<span></span>"
+    n = (f'<a href="{next_file}" rel="next">Next ›</a>' if next_file
+         else '<span class="the-end">The end</span>' if where == "bottom" else "<span></span>")
+    return f'<nav class="chapter-nav {where}" aria-label="Chapters">{p}<a href="index.html">Contents</a>{n}</nav>'
+
+
+def index_page(m, parts):
+    authors = " and ".join(a["name"] for a in m["authors"] if a.get("role", "author") == "author")
+    trans = " and ".join(a["name"] for a in m["authors"] if a.get("role") == "translator")
+    chs = m["chapters"]
+    starts = {p["from"]: p["title"] for p in parts}
+    items = []
+    for n, c in enumerate(chs, 1):
+        if n in starts:
+            items.append(f'    <li class="toc-part">{escape(starts[n])}</li>')
+        items.append(f'    <li><a href="{c["file"]}"><span class="toc-title">{escape(c["title"])}</span>'
+                     + (f' <span class="toc-sub">{escape(c["subtitle"])}</span>' if c.get("subtitle") else "")
+                     + "</a></li>")
+    first = next(c["file"] for c in chs if c.get("kind") != "notes")
+    body = ('<main class="title-page">\n<div class="flow">\n<header class="book-head">\n'
+            f'  <h1 class="book-title">{escape(m["title"])}</h1>\n'
+            f'  <p class="book-author">{escape(authors)}</p>\n'
+            + (f'  <p class="book-meta">Translated by {escape(trans)}</p>\n' if trans else "")
+            + f'  <p class="book-meta">First published {m["published"]}</p>\n'
+            f'  <p><a class="start" href="{first}">Start reading</a></p>\n</header>\n'
+            '<nav class="toc" aria-label="Contents">\n  <h2>Contents</h2>\n  <ol class="toc-list">\n'
+            + "\n".join(items) + "\n  </ol>\n</nav>\n"
+            '<section class="about">\n  <h2>About this edition</h2>\n'
+            f'  <p>A free Liber edition. Text from <a href="{m["source"]}">Standard Ebooks</a> (CC0), '
+            'converted automatically. Public domain.</p>\n</section>\n</div>\n</main>')
+    return page(m["language"], m["title"], body, f'<link rel="next" href="{first}">\n')
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    entry = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+    print(json.dumps(Book(sys.argv[1], sys.argv[2], entry).build()))
