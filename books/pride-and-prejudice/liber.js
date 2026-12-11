@@ -228,6 +228,7 @@
     plates: { apply: applyPlates, remove: function () {
       pageMedia = pageMedia.filter(function (m) { return m.kind !== "plate"; }); updateMedia(); } },
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
+    money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -310,6 +311,20 @@
       wrap(p, at, at + it.quote.length, function () {
         var s = el("span", "lx-note");
         s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
+        return s;
+      });
+    });
+  }
+  function applyMoney(d) {
+    d.items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (!p || !section.contains(p)) return;
+      var at = norm(p.textContent).indexOf(norm(it.quote));
+      if (at < 0) at = p.textContent.indexOf(it.quote);
+      if (at < 0) return;
+      wrap(p, at, at + it.quote.length, function () {
+        var s = el("span", "lx-money");
+        s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
       });
     });
@@ -478,6 +493,35 @@
     span.classList.add("lx-active");
     sheet('<div class="lx-kicker">' + (d.ext ? esc(d.title || "Extension") : "Note") + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-quote">“' + esc(it.quote) + '”</p><p>' + esc(it.text) + "</p>", "lx-pop");
+  }
+  /* Money: 1813 pounds -> today's pounds, 1813 dollars, today's dollars. Two measures, because they differ hugely. */
+  function money(n, sym, exact) {
+    if (exact) return sym + Number(n.toFixed(2)).toLocaleString("en-GB", { maximumFractionDigits: 2 });
+    var a = Math.abs(n), unit = "", v = n;
+    if (a >= 1e9) { v = n / 1e9; unit = " billion"; } else if (a >= 1e6) { v = n / 1e6; unit = " million"; }
+    var digits = Math.floor(Math.log10(Math.abs(v) || 1)) + 1, keep = Math.max(0, 2 - digits);
+    var r = Number(v.toPrecision(2));
+    if (!unit && r >= 1000) r = Math.round(r);
+    return sym + (unit ? r.toFixed(keep).replace(/\.0$/, "") : r.toLocaleString("en-GB", { maximumFractionDigits: 2 })) + unit;
+  }
+  function showMoney(span) {
+    var d = layerData.money, it = d && d.items[+span.dataset.money];
+    if (!it) return;
+    var R = d.rates, hi = it.gbp_high, per = it.yearly ? " a year" : "";
+    function both(f, sym, exact) { return money(it.gbp * f, sym, exact) + (hi ? "–" + money(hi * f, sym, exact).replace(sym, "") : "") + per; }
+    function row(label, val) { return '<tr><th scope="row">' + label + "</th><td>" + val + "</td></tr>"; }
+    span.classList.add("lx-active");
+    sheet('<div class="lx-kicker">Money' + (d.ai ? ' · <span class="lx-ai">labels AI-written</span>' : "") + "</div>" +
+      '<p class="lx-quote">“' + esc(it.quote) + '”</p><p>' + esc(it.label.charAt(0).toUpperCase() + it.label.slice(1)) + ".</p>" +
+      '<table class="lx-money-t"><tbody>' +
+      row("In " + R.from, both(1, "£", true)) +
+      row("Today, by prices", both(R.gbp_prices, "£")) +
+      row("Today, by earnings", both(R.gbp_earnings, "£")) +
+      row("In " + R.from + " dollars", both(R.usd_per_gbp, "$", true)) +
+      row("Today, by prices", both(R.usd_per_gbp * R.usd_prices, "$")) +
+      row("Today, by earnings", both(R.usd_per_gbp * R.usd_earnings, "$")) +
+      "</tbody></table>" +
+      '<p class="lx-hint">' + esc(R.note) + "</p>", "lx-pop");
   }
   function showPerson(span) {
     var d = layerData.people, id = span.dataset.person, person = null;
@@ -1132,7 +1176,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", people: "Who’s who", places: "Map" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -1170,6 +1214,7 @@
         if (id === "places") return "the story map";
         if (id === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
+        if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
       });
       toast((label ? label + ": " : "") + bits.join(", ") + (isChapter ? " in this chapter" : ""));
@@ -1423,9 +1468,9 @@
   main.addEventListener("click", function (e) {
     var t = e.target;
     if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
-    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name");
+    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money");
     if (plate) { e.preventDefault(); showPlate(plate); return; }
-    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else showPerson(hit); return; }
+    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
@@ -1434,7 +1479,7 @@
     go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name")) e.target.click();
+    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money")) e.target.click();
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
