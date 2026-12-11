@@ -29,7 +29,7 @@ CLASS_MAP = {
     "z3998:signature": "signature", "z3998:postscript": "postscript", "se:letter.dateline": "dateline",
     "z3998:poem": "poem", "z3998:verse": "verse", "z3998:song": "verse", "z3998:hymn": "verse",
     "z3998:stage-direction": "direction", "z3998:persona": "persona", "noteref": "noteref",
-    "epigraph": "epigraph", "z3998:drama": "drama",
+    "epigraph": "epigraph", "z3998:drama": "drama", "se:bridgehead": "bridgehead",
 }
 ID_BLOCKS = {"p", "blockquote", "li", "table"}
 INLINE = {"em", "i", "b", "strong", "abbr", "span", "a", "sup", "sub", "time", "q", "small",
@@ -82,7 +82,7 @@ def heading_parts(el):
         return None, None, None, None
     if tag(h) == "header":
         inner = next((c for c in h if tag(c) in ("hgroup", "h2", "h3", "h4", "h5", "h6")), None)
-        sub_p = [flat(c) for c in h if tag(c) == "p"]
+        sub_p = [flat(c) for c in h if tag(c) == "p" and "se:bridgehead" not in types(c)]
         if inner is None:
             return None, None, None, h
         lab, tit, sub, _ = heading_parts_from(inner)
@@ -165,7 +165,15 @@ class Book:
             base = re.sub(r"-\d+$", "", name)
             fname = Path(href).name
             if base == "endnotes":
-                self.endnotes = ET.parse(self.epub / href).getroot()
+                # Long books split endnotes over endnotes-1..N.xhtml (note IDs stay unique): merge into one list.
+                root = ET.parse(self.epub / href).getroot()
+                if self.endnotes is None:
+                    self.endnotes = root
+                else:
+                    first = next(self.endnotes.iter(X + "ol"))
+                    for ol in root.iter(X + "ol"):
+                        first.extend(list(ol))
+                        break
                 continue
             if base in SKIP:
                 continue
@@ -184,13 +192,15 @@ class Book:
             for d in self.endnotes.iter():
                 if d.get("id"):
                     self.idmap[f"endnotes.xhtml#{d.get('id')}"] = u.file
+                    for k in range(1, 10):
+                        self.idmap[f"endnotes-{k}.xhtml#{d.get('id')}"] = u.file
 
     # ---- pass 2: render
     def link(self, href):
         if re.match(r"[a-z]+:", href):
             return href
         f, _, frag = href.partition("#")
-        if f == "endnotes.xhtml" and frag in self.note_ids:
+        if re.fullmatch(r"endnotes(-\d+)?\.xhtml", f) and frag in self.note_ids:
             return f"notes.html#{self.note_ids[frag]}"
         target = self.idmap.get(href) or self.idmap.get(f)
         if not target:
@@ -218,7 +228,10 @@ class Book:
             return self.drama_table(u, el)
         if t in ("section", "article", "header", "hgroup") or t in ("h2", "h3", "h4", "h5", "h6"):
             if t in ("h2", "h3", "h4", "h5", "h6") or t == "hgroup":
-                return f"<h2>{escape(flat(el), quote=False)}</h2>"
+                # Headings inside a chapter get their own IDs (c012-h01, c012-h02...), apart from
+                # the paragraph counter so paragraph IDs never move.
+                u.heads = getattr(u, "heads", 0) + 1
+                return f'<h2 id="c{u.num:03d}-h{u.heads:02d}">{escape(flat(el), quote=False)}</h2>'
             if t == "header":
                 return "\n".join(self.render(u, c, drama) for c in el)
             return (f'<section class="{" ".join(cls + ["sub"])}">\n'
@@ -330,7 +343,10 @@ class Book:
             ol = u.el.find(f".//{X}ol")
             blocks = [self.render(u, ol)] if ol is not None else []
         else:
-            blocks = [self.render(u, c, drama) for c in u.el if c is not h]
+            # A bridgehead (a chapter's summary, as in Bryant's Iliad) is reading text: keep it as a
+            # shareable paragraph under the heading, not as a subtitle.
+            bridge = [c for c in h if tag(c) == "p" and "se:bridgehead" in types(c)] if h is not None and tag(h) == "header" else []
+            blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h]
         kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")
         extra_cls = " ".join(CLASS_MAP[x] for x in types(u.el) if x in CLASS_MAP)
         body = (nav(prev_f, next_f, "top") + "\n<main>\n"
@@ -341,6 +357,28 @@ class Book:
         if next_f:
             links += f'<link rel="next" href="{next_f}">\n'
         return page(self.entry["language"], f'{u.title} · {self.entry["title"]}', body, links)
+
+    def fix_links(self, files):
+        """Second pass over the written pages: notes that point forward to later notes get their
+        final IDs, and a link whose anchor did not survive (e.g. a note mark inside a heading)
+        falls back to the top of its page, so every link resolves."""
+        ids = {}
+        for f in files:
+            ids[f] = set(re.findall(r' id="([^"]+)"', (self.out / f).read_text(encoding="utf-8")))
+        def fix(m):
+            f, frag = m.group(1), m.group(2)
+            if f == "notes.html" and frag in self.note_ids:
+                frag = self.note_ids[frag]
+            if frag not in ids.get(f, ()):
+                self.r.add("link-to-page-top")
+                return f'href="{f}"'
+            return f'href="{f}#{frag}"'
+        for f in files:
+            p = self.out / f
+            h = p.read_text(encoding="utf-8")
+            h2 = re.sub(r'href="([a-z0-9-]+\.html)#([^"]+)"', fix, h)
+            if h2 != h:
+                p.write_text(h2, encoding="utf-8")
 
     def build(self):
         self.structure()
@@ -353,6 +391,7 @@ class Book:
             u = self.units[i]
             html = self.unit_html(u, files[i - 1] if i else None, files[i + 1] if i + 1 < len(files) else None)
             (self.out / u.file).write_text(html, encoding="utf-8")
+        self.fix_links(files)
         e = self.entry
         manifest = {
             "liber": "0.1", "id": f"urn:liber:{e['slug']}:standard-ebooks", "title": e["title"],
