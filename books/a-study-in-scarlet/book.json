@@ -129,12 +129,67 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Pictures from the early editions, 1887 to 1907, including the very first drawing of Sherlock Holmes. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Victorian London, army and police slang, money, and the Mormon West, explained in a line or two.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Holmes’s London street by street, with an 1880s map of the city to lay over today’s, and the long road from Utah. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "David Clarke’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
     }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
+    }
+  ],
+  "_about": [
+    "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
+    "<strong>Text.</strong> Arthur Conan Doyle, <cite>A Study in Scarlet</cite>, first published in Beeton’s Christmas Annual in 1887. The transcription comes from <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
+    "<strong>Layers.</strong> The illustrations, notes, who’s who, timeline and story map sit on top of the text in separate files and never change it. Turn them on and off with the settings button. The illustrations are by D. H. Friston (1887), Charles Altamont Doyle (1888), George Hutchinson and James Greig (Ward, Lock editions) and Richard Gutschmidt (1907), all public domain; scans via Wikimedia Commons, the Internet Archive (University of Toronto) and <a href=\"https://www.gutenberg.org/ebooks/78265\">Project Gutenberg ebook 78265</a>. The notes, who’s who, timeline and story map were written by Claude, an AI, and are labelled as such (CC BY 4.0). Read to me plays David Clarke’s LibriVox recording (public domain), streamed from the Internet Archive. The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain); its 1880s view is Bacon’s New Ordnance Map of London (public domain; scan by the Bibliothèque nationale de France via Wikimedia Commons).",
+    "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+    "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
   ]
 }
