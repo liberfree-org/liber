@@ -13,3 +13,6 @@ Books keep the same paths they had on liberfree.org (`/pride-and-prejudice/ch-00
 so liberfree.org can redirect every old link to the same line here.
 
 Any store may sell Liber books; this one gets no special treatment from the format, the reader or liberfree.org.
+
+Data is kept feed-ready: each book has a stable slug, title, author, year, language, genres and features, which map onto
+OPDS 2.0 publication metadata (title, author, published, language, subject) when the store publishes a public catalog feed.

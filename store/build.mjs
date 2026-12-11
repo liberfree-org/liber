@@ -274,6 +274,8 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
 <h2>Your privacy</h2>
 <p>We count visits without cookies or personal data. No account is needed to read.</p>
+<h2>Contact</h2>
+<p>Questions, corrections, or a book you'd like us to publish: <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>
 </article>`,
 }));
 
