@@ -24,6 +24,10 @@ This repository will hold three things, built together in the open:
 
 **The first freed book is here:** [books/pride-and-prejudice](books/pride-and-prejudice), with its packed [.liber file](books/pride-and-prejudice.liber). See [books/README.md](books/README.md).
 
+**Two freed books are live:** *Pride and Prejudice* and [*Around the World in Eighty Days*](books/around-the-world-in-eighty-days), with a world story map, a running day count, the 1873 engravings, a LibriVox reading and Verne's own French.
+
+**Make an extension:** notes, a glossary or a translation for any book, that every reader can add from the reader's settings. Start with [EXTENSIONS.md](EXTENSIONS.md).
+
 It is early. Watch the repo, open an issue, or read [CONTRIBUTING.md](CONTRIBUTING.md) to help.
 
 ## Licences

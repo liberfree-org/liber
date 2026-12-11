@@ -1,0 +1,21 @@
+# Checks every extension in a pull request: required fields, licence, kind, and that each
+# phrase is found in the book. Builds layer.json and the library index the same way as a maintainer.
+name: Extensions check
+on:
+  pull_request:
+    paths: ["books/extensions/**", "tools/liber-extensions.py", "tools/liber-layers.py"]
+  push:
+    branches: [main]
+    paths: ["books/extensions/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python3 tools/liber-extensions.py books
+      - name: Index and layers are up to date
+        run: git diff --exit-code books/extensions || (echo "::error::Run python3 tools/liber-extensions.py and commit the result" && exit 1)
