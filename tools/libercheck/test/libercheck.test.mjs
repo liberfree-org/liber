@@ -90,6 +90,7 @@ const cases = [
   ["ids/missing", (m) => { m["ch-001.html"] = m["ch-001.html"].replace('<p id="c001-p0002">', "<p>"); }],
   ["ids/heading", (m) => { m["ch-002.html"] = m["ch-002.html"].replace("<p id=\"c002-p0002\">", "<h2>Part two</h2><p id=\"c002-p0002\">"); }],
   ["ids/duplicate", (m) => { m["ch-002.html"] = m["ch-002.html"].replace('id="c002-p0002"', 'id="c001-p0001"'); }],
+  ["ids/duplicate", (m) => { m["ch-001.html"] = m["ch-001.html"].replace('id="c001-p0002"', 'id="c001-p0001"'); }],
   ["ids/pattern", (m) => { m["ch-002.html"] = m["ch-002.html"].replace('id="c002-p0002"', 'id="para-2"'); }],
   ["ids/poem-lines", (m) => { m["ch-002.html"] = m["ch-002.html"].replace("They rowed", '<span class="line">They rowed</span>'); }],
   ["layers/json", (m) => { m["layers/notes.json"] = "{"; }],

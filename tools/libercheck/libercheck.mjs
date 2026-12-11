@@ -222,8 +222,9 @@ export async function check(src, opts = {}) {
     for (const m of main.matchAll(/<span(\s[^>]*)>/gi)) {
       if (/class\s*=\s*["'][^"']*\bline\b/.test(m[1]) && !attr(m[1], "id")) { add("ids/poem-lines", f, "A poem line has no ID."); break; }
     }
-    for (const id of idsIn.get(f)) {
-      if (seen.has(id)) add("ids/duplicate", f, `${id} is also in ${seen.get(id)}.`);
+    for (const m of h.matchAll(/\sid\s*=\s*["']([^"']+)["']/g)) {
+      const id = m[1];
+      if (seen.has(id)) add("ids/duplicate", f, seen.get(id) === f ? `${id} is used twice in this file.` : `${id} is also in ${seen.get(id)}.`);
       else seen.set(id, f);
     }
     // Text of every block with an ID (for layer quote checks)

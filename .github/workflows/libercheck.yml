@@ -22,6 +22,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - name: The /check page runs the same code
+        run: |
+          for f in libercheck.mjs zip.mjs; do
+            cmp tools/libercheck/$f books/check/$f || { echo "::error file=books/check/$f::Out of date. Run: cp tools/libercheck/$f books/check/"; exit 1; }
+          done
       - name: libercheck's own tests
         run: node --test tools/libercheck/test/*.test.mjs
       - name: Check every book, its .liber and every extension
