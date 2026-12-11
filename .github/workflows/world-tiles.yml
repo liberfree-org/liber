@@ -1,0 +1,59 @@
+# One-off (re-runnable): cut a low-zoom world extract of the Protomaps OpenStreetMap basemap
+# and commit it as books/tiles/world.pmtiles, for books whose story maps cross the globe
+# (Around the World in Eighty Days). Tries the deepest zoom that stays under GitHub's file limit.
+# Data © OpenStreetMap contributors, ODbL. Run again from the Actions tab to refresh.
+name: World map tiles
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/world-tiles.yml"]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pmtiles CLI (latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R protomaps/go-pmtiles --pattern '*Linux_x86_64.tar.gz' -O pmtiles.tgz
+          tar xzf pmtiles.tgz pmtiles
+          ./pmtiles version
+      - name: Find the latest daily build
+        run: |
+          BUILD=$(curl -sf https://build-metadata.protomaps.dev/builds.json | python3 -c "import json,sys; b=json.load(sys.stdin); print(sorted((x['key'] if isinstance(x, dict) else x) for x in b)[-1])" || true)
+          if [ -z "$BUILD" ]; then
+            for d in 0 1 2 3 4 5 6 7; do
+              C=$(date -u -d "-$d day" +%Y%m%d).pmtiles
+              if curl -sfI "https://build.protomaps.com/$C" >/dev/null; then BUILD=$C; break; fi
+            done
+          fi
+          test -n "$BUILD"
+          echo "BUILD=$BUILD" >> $GITHUB_ENV
+          echo "Using $BUILD"
+      - name: Extract the world (deepest zoom under 90 MB)
+        run: |
+          mkdir -p books/tiles
+          for Z in 7 6 5; do
+            rm -f books/tiles/world.pmtiles
+            ./pmtiles extract "https://build.protomaps.com/$BUILD" books/tiles/world.pmtiles --maxzoom=$Z
+            SIZE=$(stat -c %s books/tiles/world.pmtiles)
+            echo "zoom 0-$Z: $SIZE bytes"
+            if [ "$SIZE" -lt 90000000 ]; then echo "ZMAX=$Z" >> $GITHUB_ENV; break; fi
+          done
+          test "$(stat -c %s books/tiles/world.pmtiles)" -lt 90000000
+          cat > books/tiles/world.md <<MD
+          # World map tiles
+          world.pmtiles: OpenStreetMap basemap for the whole world, zoom 0-$Z,
+          cut from the Protomaps daily build $BUILD by .github/workflows/world-tiles.yml.
+          Data © OpenStreetMap contributors, licensed ODbL (https://www.openstreetmap.org/copyright).
+          MD
+      - name: Commit
+        run: |
+          git config user.name "liber-map-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books/tiles
+          git commit -m "Map tiles: world extract (zoom 0-$ZMAX) from Protomaps build $BUILD (© OpenStreetMap contributors, ODbL)" || exit 0
+          git push
