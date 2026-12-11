@@ -13,6 +13,10 @@
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? new URL("./", me).pathname : "/read/";          /* the reader app: /read/ or /shelf/ */
   var here = location.pathname.replace(/[^\/]*$/, "");
+  var touched = false;   /* has the reader done anything on this page yet? */
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { capture: true, passive: true });
+  });
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -92,7 +96,9 @@
     var seen = load(SEEN, { places: {}, settings: {} }), now = Date.now(), books = {};
     localBooks().forEach(function (b) {
       var p = norm(load(placeKey(b.dir), null)), s = sig(p), was = seen.places[b.dir];
-      if (!was || was.s !== s) { seen.places[b.dir] = was = { s: s, t: was && p ? now : 0 };   /* first sight: oldest, so the group wins */ }
+      /* First sight counts as oldest, so the group wins. Opening a book re-saves its place as it lays out
+         the page; that isn't reading, so it only counts once you turn a page. */
+      if (!was || was.s !== s) seen.places[b.dir] = was = { s: s, t: was && p ? (b.dir === here && !touched ? was.t : now) : 0 };
       var cur = books[b.id];
       if (!cur) cur = books[b.id] = { title: b.title, author: b.author, source: b.source, place: null, t: 0, dirs: [] };
       if (!cur.source && b.source) cur.source = b.source;
