@@ -14,21 +14,32 @@ Home: [liberfree.org](https://liberfree.org)
 
 A Liber book is a folder of plain HTML chapters, an `index.html`, and a `book.json` manifest. Every paragraph has a stable ID. Layers (notes, translation, adaptation, Q&A, places, audio) live beside the text and point at those IDs; AI-made content is always labelled. Read it as an open folder on the web, or zip it into a `.liber` file to carry and keep. No DRM.
 
+## Try it now
+
+- [*Pride and Prejudice*](https://liberfree.org/pride-and-prejudice/): Hugh Thomson's drawings, a story map of 1796 England, notes, read-to-me with a LibriVox voice.
+- [*Around the World in Eighty Days*](https://liberfree.org/around-the-world-in-eighty-days/): a world map that follows Fogg, a "Day N of 80" counter, the 1873 engravings, and Verne's own French.
+
+Tap any paragraph to share a link straight to it. Tap ⚙ to add layers and extensions.
+
+## Help in ten minutes
+
+You don't need to code. Pick one:
+
+- **Check a translation.** Read an AI translation against the original and fix it. Start with [issue 22](https://github.com/liberfree-org/liber/issues/22) (Spanish).
+- **Write a few notes.** Add a notes extension for a chapter you love. See [EXTENSIONS.md](EXTENSIONS.md).
+- **Report what feels wrong.** Read a chapter on your phone and [open an issue](https://github.com/liberfree-org/liber/issues/new/choose).
+
+Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20first%20issue) for more, or read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What's here
 
-This repository will hold three things, built together in the open:
+| Folder | What it holds |
+| --- | --- |
+| [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`, and its packed `.liber` file. See [books/README.md](books/README.md). |
+| [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
+| [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). |
 
-1. **The spec**: the Liber format, version 0.1 onwards.
-2. **The reader**: a web app (PWA) that reads Liber books in any browser.
-3. **The first freed book**: an enhanced *Pride and Prejudice*, built from public-domain text and illustrations.
-
-**The first freed book is here:** [books/pride-and-prejudice](books/pride-and-prejudice), with its packed [.liber file](books/pride-and-prejudice.liber). See [books/README.md](books/README.md).
-
-**Two freed books are live:** *Pride and Prejudice* and [*Around the World in Eighty Days*](books/around-the-world-in-eighty-days), with a world story map, a running day count, the 1873 engravings, a LibriVox reading and Verne's own French.
-
-**Make an extension:** notes, a glossary or a translation for any book, that every reader can add from the reader's settings. Start with [EXTENSIONS.md](EXTENSIONS.md).
-
-It is early. Watch the repo, open an issue, or read [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+The reader is a small script inside each book, so a book works on its own. The spec (v0.1) is being written in the open; ask in an issue to see the draft.
 
 ## Licences
 
