@@ -145,8 +145,15 @@ ${body}
 
 // A cover: the book's own for finished books, a typeset placeholder for planned ones.
 const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+// Covers come in 400/600/900 px widths, WebP with JPEG fallback, so phones (3x) and laptops (2x)
+// get a sharp picture without downloading more than they show. <slug>.jpg (600) is also the OPDS image.
+const coverSizes = (cls) => cls === "cover" ? "15rem" : "(max-width: 40rem) 45vw, 11rem";
+const coverSet = (depth, slug, ext) => [400, 600, 900].map((w) => `${depth}covers/${slug}${w === 600 ? "" : "-" + w}.${ext} ${w}w`).join(", ");
+const coverImg = (b, depth, cls) => existsSync(join(here, "site", "covers", `${b.slug}-900.webp`))
+  ? `<picture><source type="image/webp" srcset="${coverSet(depth, b.slug, "webp")}" sizes="${coverSizes(cls)}"><img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" srcset="${coverSet(depth, b.slug, "jpg")}" sizes="${coverSizes(cls)}" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy"></picture>`
+  : `<img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`;
 const cover = (b, depth, cls = "") => b.status === "live"
-  ? `<img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`
+  ? coverImg(b, depth, cls)
   : `<span class="cv ph ${cls}" style="--h:${hue(b.slug)}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
 
 const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}" href="${depth}books/${b.slug}/" data-s="${b.slug}">
