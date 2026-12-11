@@ -104,6 +104,7 @@
       t = (b > a ? a + "–" + b : a) + " / " + columns;
     } else t = (page + 1) + " / " + pages;
     var c = clockText();
+    if (swapped) t = ((layerInfo("translation") || {}).badge || "Original") + " · " + t;
     counter.textContent = c ? c + " · " + t : t;
   }
   /* Day count (a timeline layer with a "clock"): the last dated event the reader has reached. */
@@ -236,9 +237,52 @@
         updateCounter();
       },
       remove: function () { clock = null; updateCounter(); } },
+    translation: { apply: applyTranslation, remove: removeTranslation },
     places: { apply: applyPlaces, remove: function () {
       pageMedia = pageMedia.filter(function (m) { return m.kind !== "place"; }); updateMedia(); closeDock(); } }
   };
+
+  /* The original-language edition (a "translation" layer): shown in place of the text while it is on,
+     paragraph by paragraph at the same place. The book's own files never change; turning it off
+     puts the text back exactly as it was. Notes and names are taken off first and put back after. */
+  var swapped = null;
+  function reapply(ids) {
+    ids.forEach(function (id) { if (LAYERS[id] && isOn(id)) getLayer(id).then(function (d) { if (d) { LAYERS[id].remove(); LAYERS[id].apply(d); } }); });
+  }
+  function applyTranslation(d) {
+    if (swapped) return;
+    ["notes", "people"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
+    swapped = [];
+    var byAt = {};
+    d.items.forEach(function (it) { byAt[it.at] = it; });
+    section.querySelectorAll("p[id], table[id], h1[id]").forEach(function (el) {
+      var it = byAt[el.id], target = el.tagName === "H1" ? el.querySelector(".sub") : el;
+      if (!target) return;
+      swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
+      if (it) {
+        target.textContent = "";
+        it.text.split("\n").forEach(function (t, i) {
+          if (i) target.appendChild(document.createElement("br"));
+          target.appendChild(document.createTextNode(t));
+        });
+        target.setAttribute("lang", d.lang || "fr");
+        (it.span || []).slice(1).forEach(function (sid) { var o = document.getElementById(sid); if (o) { swapped.push({ el: o, html: o.innerHTML, lang: o.getAttribute("lang"), hidden: o.style.display }); o.style.display = "none"; } });
+      } else if (el.tagName !== "H1" && target.style.display !== "none") {
+        target.style.display = "none";   /* no counterpart in the other edition */
+      }
+    });
+    root.classList.add("lx-translated");
+  }
+  function removeTranslation() {
+    if (!swapped) return;
+    swapped.forEach(function (x) {
+      x.el.innerHTML = x.html; x.el.style.display = x.hidden;
+      if (x.lang) x.el.setAttribute("lang", x.lang); else x.el.removeAttribute("lang");
+    });
+    swapped = null;
+    root.classList.remove("lx-translated");
+    reapply(["notes", "people"]);
+  }
 
   /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
   function applyPlates(d) {
@@ -1035,6 +1079,7 @@
         var n = chapterCount(id), name = LAYER_NAMES[id] || id;
         if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
         if (id === "places") return "the story map";
+        if (id === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
       });
