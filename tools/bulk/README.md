@@ -58,6 +58,22 @@ Converter changes in batch 1: endnotes split over several files are merged; chap
 (`se:bridgehead`, as in Bryant's Iliad) stay as shareable paragraphs instead of subtitles; headings inside
 chapters get IDs (`c012-h01`); forward links between notes resolve; tables read as rows so they page on phones.
 
+## Batch 3 (11 Dec 2026): 25 more titles
+
+Same steps as batch 1; configs in `catalog/batch3/`, ID locks in `catalog/ids/`. Taken from `catalog/batches.csv`
+batch 3, minus Jane Eyre, Crime and Punishment and Anna Karenina (moved into batch 2). Backfilled with the first
+batch 4 titles whose author is not already in batch 3: War and Peace, Moll Flanders, Fathers and Children. No author
+in it died in 1956 (those wait for 1 Jan 2027). Rights gate: 21 WORLD, 4 US-ONLY (The Sun Also Rises, Of Human
+Bondage, Buddenbrooks for its translator, A Room with a View): included and flagged on their store pages and in
+`catalog.json` (`"rights": "US-ONLY"`). Notes by Claude Sonnet 5.5 (1,194 notes, labelled).
+
+Word check: `check_book.py` fails on any difference over 1%, gains too. Dracula, A Room with a View, Buddenbrooks
+and Histories gain 1.1 to 1.3% because headings, datelines and note numbers are counted in the book but not in the
+source's paragraphs; no text is lost (compared whole-page text). Cover: The Wind in the Willows' Standard Ebooks art
+(Paul Bransom, died 1979) fails the life+70 rule; it uses Sisley's 1874 *Molesey Weir, Hampton Court*.
+Mrs Dalloway, Moll Flanders and Father Goriot have no chapters in the original, so each is one long page
+(458 to 866 screens); they open in under a second.
+
 ## Seed: the 7reads title database (11 Dec 2026)
 
 `seed_7reads.py` folds the 7reads database (1,536 Standard Ebooks titles, tagged with
