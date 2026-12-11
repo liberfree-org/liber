@@ -1307,7 +1307,8 @@
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
       '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
-      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a></div>' +
+      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a>' +
+      '<a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">Discuss ›</a></div>' +
       '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
     s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
