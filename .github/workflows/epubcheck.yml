@@ -1,0 +1,42 @@
+# epubcheck: every book's EPUB classic edition must pass the W3C's EPUBCheck with no errors or warnings.
+# Bookstream makes these EPUBs at build time (tools/epub), so a book change can break them.
+# Same check on your computer: node tools/epub/cli.mjs books/<slug> -o /tmp/x.epub && java -jar epubcheck.jar /tmp/x.epub
+name: epubcheck
+on:
+  pull_request:
+    paths:
+      - "books/**"
+      - "tools/epub/**"
+      - ".github/workflows/epubcheck.yml"
+  push:
+    branches: [main]
+    paths: ["books/**", "tools/epub/**"]
+permissions:
+  contents: read
+jobs:
+  epubcheck:
+    runs-on: ubuntu-latest
+    env:
+      EPUBCHECK: "5.2.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Get EPUBCheck
+        run: |
+          curl -sSfL -o /tmp/ec.zip "https://github.com/w3c/epubcheck/releases/download/v$EPUBCHECK/epubcheck-$EPUBCHECK.zip"
+          unzip -q /tmp/ec.zip -d /tmp
+      - name: Converter tests
+        run: node --test tools/epub/test/*.test.mjs
+      - name: Make every book's classic edition
+        run: node tools/epub/cli.mjs --all books --out /tmp/epubs
+      - name: Check them
+        run: |
+          fail=0
+          for f in /tmp/epubs/*.epub; do
+            if java -jar /tmp/epubcheck-$EPUBCHECK/epubcheck.jar --failonwarnings -q "$f"; then echo "pass: $(basename "$f")"
+            else echo "::error::EPUBCheck failed for $(basename "$f")"; fail=1; fi
+          done
+          exit $fail
