@@ -69,11 +69,16 @@ Liber's rules (CONTRIBUTING.md, "Copyright rules for book material"):
 - **Pictures.** Only illustrations first published before 1929. Each picture needs a credit
   naming the artist, the edition and its year, and the scan's source. A modern scan of an old
   picture is fine; a modern redrawing or colouring is not.
+- **Cover.** `book.json` `coverArt` names the painting or picture, artist, year and source
+  (`null` for a type-only cover). Made before 1929, and the artist died in 1955 or earlier.
+  The public-domain painting Standard Ebooks chose may be used (their crop is CC0), never
+  their title lettering or layout. Look at the cover at phone size: title readable, nothing
+  odd cropped.
 - **Audio.** LibriVox recordings are public domain. The reader's name is credited.
 - **Maps.** OpenStreetMap data carries "© OpenStreetMap contributors" (ODbL). Old maps
   follow the picture rule.
 - **Never allowed.** Notes or introductions from modern editions, film or TV stills,
-  unlicensed fonts, Standard Ebooks cover art or CSS.
+  unlicensed fonts, Standard Ebooks cover designs (lettering, layout) or CSS.
 
 Report anything you can't confirm as **unverified**, never as fine.
 

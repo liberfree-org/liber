@@ -1,19 +1,31 @@
 {
-  "about": "Cover art choices that override the default (the public-domain painting Standard Ebooks chose for the title). Used by tools/covers/make-covers.mjs. Set \"art\": null for a type-only cover. Pictures must be pre-1929 and public domain; credit every one.",
+  "about": "Cover art choices that override the default (the public-domain painting Standard Ebooks chose for the title). Used by tools/covers/make-covers.mjs. \"art\": null gives a type-only cover; \"kind\": \"illustration\" or \"style\": \"framed\" gives the framed style. Pictures must be pre-1929 and public domain, and every creator must have died by 1955 (UK/EU life+70); credit every one. \"layout\": {\"focus\": [x, y]} (0..1) says which part of the painting to keep when the picture box trims it (default 0.5, 0.4).",
   "books": {
-    "pride-and-prejudice": {
-      "art": {
-        "file": "books/pride-and-prejudice/images/plates/thomson-i-003.jpg",
-        "credit": { "title": "Reading Jane’s Letters", "artist": "Hugh Thomson", "year": "1894", "source": "https://www.gutenberg.org/ebooks/1342", "licence": "public-domain" }
-      },
-      "layout": { "position": "center 25%" }
-    },
     "around-the-world-in-eighty-days": {
+      "why": "Standard Ebooks' painting is by Hayley Lever (died 1958), still in copyright in the UK and EU until 2029. Using the book's own 1873 engraving instead.",
       "art": {
         "url": "https://www.gutenberg.org/files/46541/46541-h/images/x-im-049.jpg",
-        "credit": { "title": "An animal, half tamed", "artist": "Alphonse de Neuville and Léon Benett", "year": "1873", "source": "https://www.gutenberg.org/ebooks/46541", "licence": "public-domain" }
+        "kind": "illustration",
+        "credit": {
+          "title": "An animal, half tamed",
+          "artist": "Alphonse de Neuville and Léon Benett",
+          "year": "1873",
+          "source": "https://www.gutenberg.org/ebooks/46541",
+          "licence": "public-domain"
+        }
       },
-      "layout": { "position": "center 35%" }
+      "layout": {
+        "position": "center 35%"
+      }
+    },
+    "treasure-island": {
+      "why": "Keep Jim in the crosstrees in view: trim from the bottom, not the top.",
+      "layout": {
+        "focus": [
+          0.5,
+          0.05
+        ]
+      }
     }
   }
 }
