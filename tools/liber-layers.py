@@ -200,9 +200,10 @@ def build_people(book, src, chapters, book_title):
                 f'<small>{html.escape(p["about"])}</small></span>')
 
     out = ['<h1 class="extra-title">Characters</h1>',
-           f'<p class="lede">The characters of <cite>{html.escape(book_title)}</cite>, family by family. '
-           'Tap a name to read the paragraph where that person first appears. '
-           'Marriages stay hidden until you have read that far.</p>']
+           (f'<p class="lede">{html.escape(src["lede"])}</p>' if src.get("lede") else
+            f'<p class="lede">The characters of <cite>{html.escape(book_title)}</cite>, family by family. '
+            'Tap a name to read the paragraph where that person first appears. '
+            'Marriages stay hidden until you have read that far.</p>')]
     for fam in src["families"]:
         out.append(f'<section class="family" id="fam-{fam["id"]}">')
         out.append(f'<h2>{html.escape(fam["title"])}</h2>')
@@ -234,17 +235,21 @@ def build_people(book, src, chapters, book_title):
 
 def build_timeline(book, src, book_title):
     items = []
-    for when, ch, phrase, text in src["events"]:
+    for ev in src["events"]:
+        when, ch, phrase, text = ev[:4]
         at = find(book, ch, phrase, single_node=False)
         at = at if isinstance(at, str) else at[0]
-        items.append({"when": when, "ch": ch, "at": at, "text": text})
+        item = {"when": when, "ch": ch, "at": at, "text": text}
+        if len(ev) > 4 and ev[4] is not None:
+            item["day"] = ev[4]   # for a running day count ("clock")
+        items.append(item)
     rows = []
     for e in items:
         rows.append(f'<li data-ch="{e["ch"]}"><time>{html.escape(e["when"])}</time>'
                     f'<a href="ch-{e["ch"]:03d}.html#{e["at"]}">{html.escape(e["text"])}</a>'
                     f'<span class="ch">Chapter {e["ch"]}</span></li>')
     body = ('<h1 class="extra-title">Timeline</h1>\n'
-            f'<p class="lede">What happens when, over about fifteen months. Tap an event to read it. '
+            f'<p class="lede">{html.escape(src.get("lede", "What happens when, over about fifteen months."))} Tap an event to read it. '
             'Events after the furthest chapter you have read stay hidden.</p>\n'
             '<ol class="timeline">\n' + "\n".join(rows) + "\n</ol>\n"
             f'<p class="credit">{html.escape(src["by"])}</p>')
@@ -252,6 +257,8 @@ def build_timeline(book, src, book_title):
         page(f"Timeline · {book_title}", extra_nav("Timeline", ("people.html", "Characters"), NEXT_AFTER_TIMELINE[0]), body),
         encoding="utf-8")
     data = header(src, "timeline")
+    if src.get("clock"):
+        data["clock"] = src["clock"]
     data["items"] = items
     write_json(book / "layers" / "timeline.json", data)
     return len(items)

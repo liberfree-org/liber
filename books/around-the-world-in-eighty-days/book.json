@@ -24,6 +24,31 @@
   },
   "layers": [
     {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Money, machines, places and 1872 attitudes, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "timeline",
+      "file": "layers/timeline.json",
+      "title": "Day count",
+      "about": "Shows which of the eighty days you have reached, next to the page number.",
+      "ai": true,
+      "on": true,
+      "clock": true
+    },
+    {
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
@@ -33,6 +58,14 @@
     }
   ],
   "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
     {
       "file": "places.html",
       "title": "Places"
