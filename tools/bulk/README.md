@@ -55,3 +55,28 @@ without reading the whole book. Standard Ebooks' download page hands out the EPU
 Converter changes in batch 1: endnotes split over several files are merged; chapter summaries
 (`se:bridgehead`, as in Bryant's Iliad) stay as shareable paragraphs instead of subtitles; headings inside
 chapters get IDs (`c012-h01`); forward links between notes resolve; tables read as rows so they page on phones.
+
+## Seed: the 7reads title database (11 Dec 2026)
+
+`seed_7reads.py` folds the 7reads database (1,536 Standard Ebooks titles, tagged with
+genres, settings, themes, era, tradition, difficulty and best-of lists) into the pipeline
+catalog and ranks every title by the same show-off hooks as the top 100.
+
+```
+python3 tools/bulk/seed_7reads.py fetch <books.json>   # Gutenberg catalog + Wikidata + LibriVox -> catalog/seed/enrich.json
+python3 tools/bulk/seed_7reads.py build <books.json>   # -> catalog/se-seed.csv, catalog/batches.csv
+```
+
+- **Hooks.** map: two or more story places with coordinates on Wikidata, or a travel or
+  adventure book with a real setting. pictures: an illustrated edition whose pictures pass the
+  rights gate (illustrator from the Gutenberg catalog). audio: a solo English LibriVox
+  recording (for translations only if it reads our translator). original-language: not
+  written in English.
+- **Score** = 10 per hook + fame (Wikipedia languages, best-of lists; up to 10) - a small
+  penalty for collections and books over 400,000 words.
+- **Rights.** `rights_gate.py` unchanged. Hand-checked dates in `candidates.csv` win.
+  Death years come from the Gutenberg catalog, then Wikidata. Standard Ebooks only publishes
+  US public-domain books, so a missing first-publication year is set to 1930 and flagged.
+- **Batches 2 to 4** (`catalog/batches.csv`): rights WORLD or US-ONLY, two or more hooks,
+  not already published (`catalog/batch1/`, Pride and Prejudice, Around the World in Eighty Days), one title per author per batch and at most
+  three per author overall. Hand picks in `catalog/seed/extra.csv` go first in batch 2.
