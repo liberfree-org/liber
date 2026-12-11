@@ -11,7 +11,7 @@ Extensions are **data, not code**. They cannot run scripts, track readers or cha
 | Kind | What it does | Example |
 | --- | --- | --- |
 | `notes` | Underlines a phrase; tap it for your note | [Then and now](books/extensions/eighty-days-then-and-now/extension.json) |
-| `translation` | Shows the book in another language, paragraph by paragraph, at the same place | Verne's French, built into *Eighty Days* |
+| `translation` | Shows the book in another language, paragraph by paragraph, at the same place | [En español: capítulo 1](books/extensions/pride-and-prejudice-espanol/extension.json) for *Pride and Prejudice* |
 
 More kinds (maps, timelines, quizzes, audio) will follow the layers the books already use.
 
