@@ -67,7 +67,7 @@ Exit code: 0 pass, 1 fail, 2 usage error.
 - **On every pull request:** `.github/workflows/libercheck.yml` checks every book, `.liber` and extension, with the ID locks in `catalog/ids/`.
 - **Before Bookstream publishes:** `store/build.mjs` runs libercheck on every book in the catalog and stops the build if one fails. This is also the technical half of "Liber-certified": a certified store sells only books that pass.
 - **In the bulk pipeline:** `tools/bulk/check_book.py` runs libercheck, then compares word counts with the source.
-- **In the browser (next):** a drag-and-drop page at liberfree.org/check, running the same code on your own device. Nothing is uploaded.
+- **In the browser:** [liberfree.org/check](https://liberfree.org/check/). Drop a `.liber` file or a book folder; the same code runs on your own device and nothing is uploaded. The page uses copies of `libercheck.mjs` and `zip.mjs` in `books/check/` (the liberfree.org site root); GitHub fails a pull request if they drift. After changing the core, run `cp tools/libercheck/{libercheck,zip}.mjs books/check/`.
 
 The core (`libercheck.mjs`, `zip.mjs`) has no Node-only code, so the same checks run in a browser.
 
