@@ -539,3 +539,33 @@ mark.lx-shared { color: inherit; }
 .lx-money-t th { text-align: left; font-weight: 400; color: var(--muted); padding: 0.28rem 0.8rem 0.28rem 0; }
 .lx-money-t td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0.28rem 0; white-space: nowrap; }
 .lx-money-t tr:nth-child(4) th, .lx-money-t tr:nth-child(4) td { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+
+/* ---- Themes (M4): Auto follows the device; the reader can pick Light, Sepia or Dark in Settings. ---- */
+html[data-theme="light"] {
+  --paper: #fbf8f2; --ink: #1f1b16; --muted: #6b6257; --accent: #7a2e2a; --rule: #e2d9cb; --sheet: #fffdf8;
+  color-scheme: light;
+}
+html[data-theme="sepia"] {
+  --paper: #f3e9d2; --ink: #3a2e20; --muted: #74644f; --accent: #7a2e2a; --rule: #d9c9a8; --sheet: #f8f0dc;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --paper: #141210; --ink: #e8e1d6; --muted: #a39a8e; --accent: #d99a84; --rule: #34302a; --sheet: #1d1a17;
+  color-scheme: dark;
+}
+html[data-theme="light"] .lx-ai, html[data-theme="sepia"] .lx-ai { color: #8a5a00; background: #fff1cc; }
+html[data-theme="dark"] .lx-ai { color: #ffd88a; background: #4a3a10; }
+/* Pictures a touch dimmer at night, so a white plate doesn't glare. */
+html[data-theme="dark"] main img { filter: brightness(0.85); }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) main img { filter: brightness(0.85); } }
+.lx-theme { display: flex; gap: 0.4rem; font-family: var(--sans); flex-wrap: wrap; }
+.lx-theme button {
+  font: 0.9rem var(--sans); padding: 0.45rem 0.8rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+}
+.lx-theme button[data-theme="sepia"] { background: #f3e9d2; color: #3a2e20; }
+.lx-theme button[data-theme="dark"] { background: #141210; color: #e8e1d6; }
+.lx-theme button[data-theme="light"] { background: #fbf8f2; color: #1f1b16; }
+.lx-theme button.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lx-lines { font-style: normal; line-height: 1.5; }
+span.line.lx-shared-p { border-radius: 2px; }
