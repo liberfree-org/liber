@@ -1,0 +1,850 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Fogg’s race around the world, page by page.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   180,
+   22
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract, built by .github/workflows/world-tiles.yml. Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "Europe",
+   "London to Brindisi",
+   [
+    "England",
+    "France",
+    "Italy"
+   ]
+  ],
+  [
+   "Egypt",
+   "Suez and the Red Sea",
+   [
+    "Egypt",
+    "Yemen"
+   ]
+  ],
+  [
+   "India",
+   "Across India",
+   [
+    "India (Mumbai)",
+    "Central India",
+    "India (Prayagraj)",
+    "India (Varanasi)",
+    "India (Kolkata)"
+   ]
+  ],
+  [
+   "East",
+   "The China Seas and Japan",
+   [
+    "Bay of Bengal",
+    "Singapore",
+    "Hong Kong",
+    "China",
+    "Japan"
+   ]
+  ],
+  [
+   "America",
+   "Across America",
+   [
+    "California",
+    "Nevada",
+    "Utah",
+    "Wyoming",
+    "Nebraska",
+    "Illinois",
+    "New York"
+   ]
+  ],
+  [
+   "Home",
+   "The Atlantic and home",
+   [
+    "Ireland (Cobh)",
+    "Ireland"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "zoom": 9,
+   "names": [
+    "London"
+   ],
+   "about": "Start and finish. Fogg lives at No. 7 Saville Row and spends his days at the Reform Club in Pall Mall. The wager: round the world and back to the club by 8:45 p.m. on Saturday 21 December 1872."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Passepartout’s home city. He sees it only from a cab between two trains, early on 3 October."
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.687,
+   "region": "Italy",
+   "names": [
+    "Turin"
+   ],
+   "about": "Reached by the new Mont Cenis tunnel line through the Alps, opened in 1871."
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.633,
+   "lon": 17.942,
+   "region": "Italy",
+   "names": [
+    "Brindisi"
+   ],
+   "about": "Heel of Italy. The India mail left Europe here, saving days on the sea route from England."
+  },
+  {
+   "id": "suez",
+   "major": true,
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Egypt",
+   "via": {
+    "london": [
+     [
+      2.352,
+      48.857
+     ],
+     [
+      7.687,
+      45.07
+     ],
+     [
+      17.942,
+      40.633
+     ],
+     [
+      24.5,
+      35.6
+     ],
+     [
+      32.3,
+      31.3
+     ]
+    ]
+   },
+   "names": [
+    "Suez"
+   ],
+   "about": "Southern end of the Suez Canal, open only since 1869. The canal is what makes an eighty-day circuit thinkable. Detective Fix waits here for the Mongolia."
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 44.975,
+   "region": "Yemen",
+   "via": {
+    "suez": [
+     [
+      33.6,
+      27.4
+     ],
+     [
+      36.0,
+      24.0
+     ],
+     [
+      38.8,
+      19.5
+     ],
+     [
+      41.4,
+      15.3
+     ],
+     [
+      43.4,
+      12.6
+     ]
+    ]
+   },
+   "names": [
+    "Aden",
+    "Steamer Point"
+   ],
+   "about": "Coaling stop at the mouth of the Red Sea, then a British port. Steamer Point is the harbour where the mail ships took on coal."
+  },
+  {
+   "id": "bombay",
+   "major": true,
+   "name": "Bombay",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "India (Mumbai)",
+   "names": [
+    "Bombay"
+   ],
+   "about": "Today Mumbai. Fogg lands two days ahead of schedule and takes the evening train across India. Passepartout’s visit to the temple on Malabar Hill nearly ends the journey."
+  },
+  {
+   "id": "kholby",
+   "name": "Kholby",
+   "lat": 23.9,
+   "lon": 80.6,
+   "fictional": true,
+   "region": "Central India",
+   "names": [
+    "Kholby"
+   ],
+   "about": "Verne’s invented hamlet where the railway simply stops, fifty miles short of Allahabad. Placed roughly on the line between Jubbulpore and Allahabad."
+  },
+  {
+   "id": "pillaji",
+   "name": "Pagoda of Pillaji",
+   "lat": 24.6,
+   "lon": 81.2,
+   "fictional": true,
+   "region": "Central India",
+   "names": [
+    "Pillaji"
+   ],
+   "about": "An invented temple in the forest where Fogg’s party rescues Aouda. Placed roughly between Kholby and Allahabad."
+  },
+  {
+   "id": "allahabad",
+   "name": "Allahabad",
+   "lat": 25.436,
+   "lon": 81.846,
+   "region": "India (Prayagraj)",
+   "names": [
+    "Allahabad"
+   ],
+   "about": "Where the railway begins again after the gap. Today Prayagraj, at the meeting of the Ganges and the Yamuna."
+  },
+  {
+   "id": "benares",
+   "name": "Benares",
+   "lat": 25.318,
+   "lon": 82.974,
+   "region": "India (Varanasi)",
+   "names": [
+    "Benares"
+   ],
+   "about": "Today Varanasi, the holy city on the Ganges. Sir Francis Cromarty leaves the party here to join his regiment."
+  },
+  {
+   "id": "calcutta",
+   "major": true,
+   "name": "Calcutta",
+   "lat": 22.573,
+   "lon": 88.364,
+   "region": "India (Kolkata)",
+   "names": [
+    "Calcutta"
+   ],
+   "about": "Today Kolkata, then capital of British India. Fogg and Passepartout are hauled into court for the Malabar Hill affair and pay bail to catch the Rangoon."
+  },
+  {
+   "id": "andaman",
+   "name": "Andaman Islands",
+   "lat": 12.0,
+   "lon": 92.8,
+   "region": "Bay of Bengal",
+   "names": [
+    "Andaman"
+   ],
+   "about": "The Rangoon passes the islands on the way to the Straits of Malacca."
+  },
+  {
+   "id": "singapore",
+   "major": true,
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Singapore",
+   "via": {
+    "calcutta": [
+     [
+      89.0,
+      20.6
+     ],
+     [
+      92.4,
+      14.5
+     ],
+     [
+      95.5,
+      9.5
+     ],
+     [
+      98.0,
+      6.3
+     ],
+     [
+      100.4,
+      3.8
+     ],
+     [
+      102.4,
+      1.9
+     ]
+    ]
+   },
+   "names": [
+    "Singapore"
+   ],
+   "about": "Coaling stop. Fogg and Aouda take a carriage drive among the palms and spice trees while the Rangoon refuels."
+  },
+  {
+   "id": "hong-kong",
+   "major": true,
+   "name": "Hong Kong",
+   "lat": 22.283,
+   "lon": 114.158,
+   "region": "Hong Kong",
+   "via": {
+    "singapore": [
+     [
+      105.5,
+      4.0
+     ],
+     [
+      109.6,
+      9.5
+     ],
+     [
+      111.5,
+      15.0
+     ],
+     [
+      113.2,
+      20.5
+     ]
+    ]
+   },
+   "names": [
+    "Hong Kong"
+   ],
+   "about": "British since 1842. Fix drugs Passepartout in an opium house, Fogg misses the Carnatic, and hires the little pilot boat Tankadere instead."
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "lat": 31.231,
+   "lon": 121.474,
+   "region": "China",
+   "via": {
+    "hong-kong": [
+     [
+      116.5,
+      22.6
+     ],
+     [
+      119.2,
+      24.6
+     ],
+     [
+      121.0,
+      27.0
+     ],
+     [
+      122.6,
+      29.6
+     ]
+    ]
+   },
+   "names": [
+    "Shanghai"
+   ],
+   "about": "The Tankadere aims for Shanghai, eight hundred miles north, to meet the American mail steamer before it leaves for Yokohama."
+  },
+  {
+   "id": "yokohama",
+   "major": true,
+   "name": "Yokohama",
+   "lat": 35.444,
+   "lon": 139.638,
+   "region": "Japan",
+   "via": {
+    "shanghai": [
+     [
+      124.5,
+      31.0
+     ],
+     [
+      128.5,
+      30.8
+     ],
+     [
+      131.2,
+      31.2
+     ],
+     [
+      134.0,
+      33.0
+     ],
+     [
+      137.0,
+      34.0
+     ],
+     [
+      139.5,
+      34.9
+     ]
+    ],
+    "hong-kong": [
+     [
+      116.5,
+      22.6
+     ],
+     [
+      121.0,
+      24.5
+     ],
+     [
+      126.5,
+      28.5
+     ],
+     [
+      131.2,
+      31.0
+     ],
+     [
+      134.0,
+      33.0
+     ],
+     [
+      137.0,
+      34.0
+     ],
+     [
+      139.5,
+      34.9
+     ]
+    ]
+   },
+   "names": [
+    "Yokohama"
+   ],
+   "about": "Treaty port near Edo (Tokyo), opened to foreign trade in 1859. Passepartout, penniless and alone, joins a troupe of acrobats as a long-nosed goblin."
+  },
+  {
+   "id": "san-francisco",
+   "major": true,
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Reached on 3 December after the Pacific crossing. A political meeting turns into a brawl and Fogg makes an enemy: Colonel Stamp W. Proctor."
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271,
+   "region": "California",
+   "names": [
+    "Oakland"
+   ],
+   "about": "Terminus across the bay, where the Pacific Railroad trains started east."
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "lat": 38.582,
+   "lon": -121.494,
+   "region": "California",
+   "names": [
+    "Sacramento"
+   ],
+   "about": "The Central Pacific starts its climb into the Sierra Nevada from here."
+  },
+  {
+   "id": "reno",
+   "name": "Reno",
+   "lat": 39.53,
+   "lon": -119.814,
+   "region": "Nevada",
+   "names": [
+    "Reno"
+   ],
+   "about": "Twenty minutes for breakfast, then on along the Humboldt River."
+  },
+  {
+   "id": "elko",
+   "name": "Elko",
+   "lat": 40.832,
+   "lon": -115.763,
+   "region": "Nevada",
+   "names": [
+    "Elko"
+   ],
+   "about": "Where the Mormon elder William Hitch boards the train."
+  },
+  {
+   "id": "ogden",
+   "name": "Ogden",
+   "lat": 41.223,
+   "lon": -111.974,
+   "region": "Utah",
+   "names": [
+    "Ogden"
+   ],
+   "about": "Where the Central Pacific meets the Union Pacific. A six-hour stop."
+  },
+  {
+   "id": "salt-lake-city",
+   "name": "Salt Lake City",
+   "lat": 40.761,
+   "lon": -111.891,
+   "region": "Utah",
+   "names": [
+    "Salt Lake City",
+    "Great Salt Lake"
+   ],
+   "about": "The Mormon capital, reached by a branch line from Ogden. The party spends two hours there."
+  },
+  {
+   "id": "green-river",
+   "name": "Green River",
+   "lat": 41.529,
+   "lon": -109.466,
+   "region": "Wyoming",
+   "names": [
+    "Green River"
+   ],
+   "about": "A station on the Union Pacific, in snow."
+  },
+  {
+   "id": "medicine-bow",
+   "name": "Medicine Bow",
+   "lat": 41.896,
+   "lon": -106.202,
+   "region": "Wyoming",
+   "names": [
+    "Medicine Bow"
+   ],
+   "about": "Near here the bridge is said to be unsafe, and the train charges across it at full speed."
+  },
+  {
+   "id": "plum-creek",
+   "name": "Plum Creek",
+   "lat": 40.781,
+   "lon": -99.741,
+   "region": "Nebraska",
+   "names": [
+    "Plum Creek"
+   ],
+   "about": "Station on the Platte. Fogg’s duel with Proctor is to take place at the next stop."
+  },
+  {
+   "id": "fort-kearney",
+   "name": "Fort Kearney",
+   "lat": 40.645,
+   "lon": -99.002,
+   "region": "Nebraska",
+   "names": [
+    "Fort Kearney"
+   ],
+   "about": "Army post on the Platte River. After the attack on the train, Fogg goes out with soldiers from here to find Passepartout."
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "lat": 41.257,
+   "lon": -95.935,
+   "region": "Nebraska",
+   "names": [
+    "Omaha"
+   ],
+   "about": "Eastern end of the Pacific Railroad. Reached by wind-sledge across the frozen prairie."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Rebuilt after the Great Fire of October 1871, a year before Fogg passes through."
+  },
+  {
+   "id": "new-york",
+   "major": true,
+   "name": "New York",
+   "lat": 40.706,
+   "lon": -74.012,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "Fogg misses the Liverpool steamer China by forty-five minutes, then talks his way aboard the Henrietta, bound for Bordeaux."
+  },
+  {
+   "id": "queenstown",
+   "name": "Queenstown",
+   "lat": 51.85,
+   "lon": -8.294,
+   "region": "Ireland (Cobh)",
+   "names": [
+    "Queenstown"
+   ],
+   "about": "Today Cobh, near Cork. The Henrietta, burning her own woodwork for fuel, puts in here; Fogg takes the express to Dublin."
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.349,
+   "lon": -6.26,
+   "region": "Ireland",
+   "names": [
+    "Dublin"
+   ],
+   "about": "Fogg catches the fast mail steamer across the Irish Sea."
+  },
+  {
+   "id": "liverpool",
+   "major": true,
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.993,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "Six hours from London, with time to spare, Fogg is arrested on the quay."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   6,
+   "Two men were promenading up and down the wharves",
+   "suez"
+  ],
+  [
+   9,
+   "the next day they put in at Steamer Point",
+   "aden"
+  ],
+  [
+   10,
+   "at exactly eight the train would start for Calcutta",
+   "bombay"
+  ],
+  [
+   11,
+   "At the hamlet of Kholby",
+   "kholby"
+  ],
+  [
+   13,
+   "towards the pagoda of Pillaji",
+   "pillaji"
+  ],
+  [
+   14,
+   "The station at Allahabad was reached",
+   "allahabad"
+  ],
+  [
+   14,
+   "whirling at full speed towards Benares",
+   "benares"
+  ],
+  [
+   14,
+   "Calcutta was reached at seven in the morning",
+   "calcutta"
+  ],
+  [
+   17,
+   "weighed anchor at Singapore",
+   "singapore"
+  ],
+  [
+   18,
+   "was at the quay, and the passengers were going ashore",
+   "hong-kong"
+  ],
+  [
+   21,
+   "within forty-five miles of Shanghai",
+   "shanghai"
+  ],
+  [
+   24,
+   "The steamer which was about to depart from Yokohama",
+   "yokohama"
+  ],
+  [
+   24,
+   "reached San Francisco",
+   "san-francisco"
+  ],
+  [
+   27,
+   "The train reached Ogden",
+   "ogden"
+  ],
+  [
+   28,
+   "Green River station",
+   "green-river"
+  ],
+  [
+   30,
+   "The commanding officer of Fort Kearney was there",
+   "fort-kearney"
+  ],
+  [
+   31,
+   "Arrived at the station",
+   "omaha"
+  ],
+  [
+   31,
+   "it reached Chicago",
+   "chicago"
+  ],
+  [
+   31,
+   ", for Liverpool, had started three-quarters of an hour before",
+   "new-york"
+  ],
+  [
+   33,
+   "By ten in the evening they were passing Queenstown",
+   "queenstown"
+  ],
+  [
+   33,
+   "at dawn of day they were in Dublin",
+   "dublin"
+  ],
+  [
+   33,
+   "disembarked on the Liverpool quay",
+   "liverpool"
+  ],
+  [
+   34,
+   "stepped from the train at the terminus",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "Reached Paris, Thursday",
+   [
+    "london",
+    "paris",
+    "turin",
+    "brindisi",
+    "suez"
+   ],
+   "London to Suez by rail and steamer, from Fogg’s notebook"
+  ],
+  [
+   22,
+   "setting sail from Hong Kong",
+   [
+    "hong-kong",
+    "yokohama"
+   ],
+   "Passepartout, alone, on the Carnatic"
+  ],
+  [
+   26,
+   "The train left Oakland station",
+   [
+    "san-francisco",
+    "oakland",
+    "sacramento",
+    "reno",
+    "elko"
+   ],
+   "The Pacific Railroad, through the Sierra Nevada"
+  ],
+  [
+   27,
+   "pay a visit to Salt Lake City",
+   [
+    "ogden",
+    "salt-lake-city"
+   ],
+   "Side trip by branch line"
+  ]
+ ],
+ "mentions": [
+  [
+   16,
+   "the great Andaman",
+   "andaman"
+  ],
+  [
+   26,
+   "The train, on leaving Sacramento",
+   "sacramento"
+  ],
+  [
+   26,
+   "at midday reached Reno",
+   "reno"
+  ],
+  [
+   27,
+   "who had taken the train at Elko",
+   "elko"
+  ],
+  [
+   28,
+   "the stationmaster at Medicine Bow",
+   "medicine-bow"
+  ],
+  [
+   29,
+   "Do you know Plum Creek?",
+   "plum-creek"
+  ]
+ ]
+}
