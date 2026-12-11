@@ -53,6 +53,19 @@ for (const b of cat.books) {
 }
 cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
 cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
+
+// The Liber reader app (shelf + offline), the same code liberfree.org serves at /read/, kept here at /shelf/.
+// Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
+// (Restored: PR 43 dropped it by accident.)
+const SITE = "https://bookstream.global";
+cpSync(join(booksDir, "read"), join(dist, "shelf"), { recursive: true });
+writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
+  about: "Free books from Bookstream.",
+  books: cat.books.filter((b) => !b.price).map((b) => {
+    const m = JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8"));
+    return { id: m.id, title: b.title, author: b.author, store: "Bookstream", liber: "/" + b.slug + ".liber" };
+  }),
+}, null, 2));
 cpSync(join(here, "site"), dist, { recursive: true });
 
 // Search and browse data: small enough to ship whole (about 25 KB at 130 titles).
@@ -302,7 +315,9 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>` : `<p class="price">Coming soon</p>`}
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/">Read now</a>${buy(b)}</div>
+    ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
+      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}` : `<p class="price">Coming soon</p>`}
     ${b.blurb || b.summary ? `<p class="blurb">${esc(b.blurb || b.summary)}</p>` : ""}
     <div class="chips">${chips(b.genres.map((g) => [g, { genre: g }]), "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
     ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
