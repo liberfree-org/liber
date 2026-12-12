@@ -41,3 +41,16 @@ Newest last. One block per run.
 - Parked for Charlie: The Nigger of the 'Narcissus' passes every gate but its title is a racial slur on the storefront. Options: publish as titled, publish as The Children of the Sea (Conrad's US title), or skip.
 - Doctor Dolittle: 3 Lofting pictures left out as racial caricatures; notes explain the 1920 text's racist passages. Run 3 audio follows in a later PR.
 - the-documents-in-the-case parked: Standard Ebooks download 404 (retry later).
+
+## Run 4 (2026-12-12 03:00 UTC)
+- **the-blue-lagoon**: 57 notes, 10 people, 25 timeline
+- **the-blue-castle**: 52 notes, 21 people, 27 timeline
+- **roughing-it**: 60 notes, 26 people, 21 places, 61 plates, 30 timeline
+- **catriona**: 57 notes, 22 people, 19 places, 23 timeline
+- **captains-courageous**: 46 notes, 20 people, 26 places, 20 plates, 22 timeline
+- **the-son-of-tarzan**: 48 notes, 23 people, 10 places, 20 timeline
+- **the-maracot-deep**: 45 notes, 13 people, 20 timeline
+- **chance**: 56 notes, 12 people, 18 timeline
+- **the-rescue**: 60 notes, 15 people, 17 places, 25 timeline
+- **the-skylark-of-space**: 41 notes, 15 people, 20 timeline
+- Catriona: PG's illustrated edition names no illustrator, so its 9 pictures were left out. Skylark of Space is US-only (flagged). Runs 3–4 read-to-me follow in a later PR.
