@@ -1,0 +1,842 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Baker Street to the Grimpen Mire: Holmes’s London streets and the Dartmoor of the story, real and invented.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -2.2,
+   51.1
+  ],
+  "zoom": 6.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/dartmoor.pmtiles",
+    "bounds": [
+     -4.25,
+     50.4,
+     -3.55,
+     50.8
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), Dartmoor (zoom 0–14) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes and Watson’s rooms. The case opens here with a forgotten walking stick and closes here by the fire in November.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0095",
+    "c005-p0134",
+    "c006-p0094",
+    "c011-p0049",
+    "c013-p0004",
+    "c014-p0044",
+    "c016-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross Hospital",
+   "lat": 51.5094,
+   "lon": -0.1243,
+   "region": "London",
+   "about": "Where Dr. Mortimer was house-surgeon. Holmes reads “C.C.H.” on the stick as Charing Cross Hospital. The hospital then stood on Agar Street, off the Strand.",
+   "zoom": 15,
+   "named": [
+    "c002-p0021",
+    "c005-p0006"
+   ],
+   "first": "c002-p0021"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Hotel",
+   "lat": 51.5075,
+   "lon": -0.125,
+   "region": "London",
+   "about": "Sir Henry’s London hotel, where his boots go missing. The hotel is invented; placed on Northumberland Avenue, near Trafalgar Square.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c005-p0006",
+    "c006-p0001",
+    "c016-p0013"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5108,
+   "lon": -0.121,
+   "region": "London",
+   "about": "Where Sir Henry bought the new brown boots that were stolen the next morning.",
+   "zoom": 15,
+   "named": [
+    "c005-p0066"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "oxfordst",
+   "name": "Oxford Street",
+   "lat": 51.5152,
+   "lon": -0.1418,
+   "region": "London",
+   "about": "Holmes and Watson shadow Sir Henry and Mortimer this way. Later, a Bradley’s cigarette stub from Oxford Street tells Holmes that Watson is near the hut.",
+   "zoom": 15,
+   "named": [
+    "c005-p0094",
+    "c013-p0010"
+   ],
+   "first": "c005-p0094"
+  },
+  {
+   "id": "regentst",
+   "name": "Regent Street",
+   "lat": 51.5113,
+   "lon": -0.138,
+   "region": "London",
+   "about": "Where Holmes spots the bearded man in a cab, following Sir Henry, and loses him.",
+   "zoom": 15,
+   "named": [
+    "c005-p0097",
+    "c006-p0113",
+    "c008-p0008",
+    "c012-p0070"
+   ],
+   "first": "c005-p0097"
+  },
+  {
+   "id": "bondst",
+   "name": "Bond Street galleries",
+   "lat": 51.5095,
+   "lon": -0.1415,
+   "region": "London",
+   "about": "Holmes fills an hour in a Bond Street picture gallery, talking of nothing but art.",
+   "zoom": 15,
+   "named": [
+    "c005-p0134"
+   ],
+   "first": "c005-p0134"
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar Square",
+   "lat": 51.508,
+   "lon": -0.1281,
+   "region": "London",
+   "about": "Where the bearded man hailed John Clayton’s cab, saying he was a detective.",
+   "zoom": 15,
+   "named": [
+    "c006-p0127"
+   ],
+   "first": "c006-p0127"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "Sir Henry arrives here from Southampton. Later the bearded man leaves Clayton’s cab here, and Clayton’s cab yard is nearby.",
+   "zoom": 15,
+   "named": [
+    "c004-p0068",
+    "c006-p0111"
+   ],
+   "first": "c004-p0068"
+  },
+  {
+   "id": "borough",
+   "name": "The Borough",
+   "lat": 51.501,
+   "lon": -0.0925,
+   "region": "London",
+   "about": "John Clayton, cabman No. 2704, lives at 3 Turpey Street, the Borough. Turpey Street is invented.",
+   "zoom": 15,
+   "named": [
+    "c006-p0111"
+   ],
+   "first": "c006-p0111"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "about": "Watson, Sir Henry and Mortimer take the 10.30 train west to Devon from here.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0086"
+   ],
+   "first": "c006-p0086"
+  },
+  {
+   "id": "nottinghill",
+   "name": "Notting Hill",
+   "lat": 51.5094,
+   "lon": -0.196,
+   "region": "London",
+   "about": "Selden, the escaped convict, is “the Notting Hill murderer”.",
+   "zoom": 14,
+   "named": [
+    "c007-p0037",
+    "c009-p0009"
+   ],
+   "first": "c007-p0037"
+  },
+  {
+   "id": "craven",
+   "name": "Mexborough Private Hotel, Craven Street",
+   "lat": 51.5079,
+   "lon": -0.124,
+   "region": "London",
+   "about": "Where Stapleton and his wife lodged while he shadowed Sir Henry. The hotel is invented; Craven Street is real.",
+   "zoom": 16,
+   "named": [
+    "c016-p0013"
+   ],
+   "first": "c016-p0013"
+  },
+  {
+   "id": "fulham",
+   "name": "Ross and Mangles, Fulham Road",
+   "lat": 51.484,
+   "lon": -0.188,
+   "region": "London",
+   "about": "The dealers where Stapleton bought the hound: “the strongest and most savage in their possession”. The shop is invented.",
+   "zoom": 14,
+   "named": [
+    "c016-p0008"
+   ],
+   "first": "c016-p0008"
+  },
+  {
+   "id": "hall",
+   "name": "Baskerville Hall",
+   "lat": 50.57,
+   "lon": -3.89,
+   "region": "Dartmoor",
+   "about": "The old house of the Baskervilles, with its two towers and its yew alley. Invented; placed roughly in the middle of the moor.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0009",
+    "c004-p0114",
+    "c005-p0081",
+    "c006-p0036",
+    "c007-h",
+    "c008-p0001",
+    "c009-p0003",
+    "c010-p0003",
+    "c011-p0051",
+    "c012-p0069",
+    "c013-p0056",
+    "c015-p0076",
+    "c016-p0004"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "grimpen",
+   "name": "Grimpen",
+   "lat": 50.593,
+   "lon": -3.912,
+   "region": "Dartmoor",
+   "about": "The hamlet where Dr. Mortimer lives and where the telegraph office is. Invented; placed near Postbridge.",
+   "zoom": 13,
+   "named": [
+    "c002-p0033",
+    "c004-p0116",
+    "c006-p0047",
+    "c008-p0008",
+    "c010-p0097",
+    "c011-p0052",
+    "c012-p0114",
+    "c013-p0086",
+    "c014-p0048",
+    "c015-p0008",
+    "c016-p0008"
+   ],
+   "first": "c002-p0033"
+  },
+  {
+   "id": "merripit",
+   "name": "Merripit House",
+   "lat": 50.597,
+   "lon": -3.895,
+   "region": "Dartmoor",
+   "about": "The Stapletons’ house on the edge of the moor. Invented, though Merripit is a real name near Postbridge.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c008-h",
+    "c009-p0012",
+    "c010-p0024",
+    "c014-p0070",
+    "c015-p0002",
+    "c016-p0018"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "mire",
+   "name": "Grimpen Mire",
+   "lat": 50.583,
+   "lon": -3.925,
+   "region": "Dartmoor",
+   "about": "“A false step yonder means death to man or beast.” Invented, and placed here beside Merripit House as the story has it. Doyle probably had the real Fox Tor Mires, farther south, in mind.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c008-p0058",
+    "c010-p0097",
+    "c011-p0052",
+    "c012-p0114",
+    "c015-p0008",
+    "c016-p0008"
+   ],
+   "first": "c008-p0058"
+  },
+  {
+   "id": "lafter",
+   "name": "Lafter Hall",
+   "lat": 50.54,
+   "lon": -3.9,
+   "region": "Dartmoor",
+   "about": "Mr. Frankland’s house, “some four miles to the south”, with the telescope on its roof. Invented.",
+   "zoom": 13,
+   "named": [
+    "c003-p0041",
+    "c004-p0116",
+    "c007-p0006",
+    "c009-p0014"
+   ],
+   "first": "c003-p0041"
+  },
+  {
+   "id": "foulmire",
+   "name": "High Tor and Foulmire",
+   "lat": 50.585,
+   "lon": -3.86,
+   "region": "Dartmoor",
+   "about": "Two moorland farmhouses on Holmes’s Ordnance map. Invented; placed roughly.",
+   "zoom": 13,
+   "named": [
+    "c004-p0116",
+    "c011-p0052"
+   ],
+   "first": "c004-p0116"
+  },
+  {
+   "id": "hut",
+   "name": "The stone hut on the Black Tor",
+   "lat": 50.582,
+   "lon": -3.94,
+   "region": "Dartmoor",
+   "about": "Where Holmes hides out on the moor, in one of the prehistoric stone huts. Dartmoor has several real Black Tors; this spot is a guess.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c011-p0091",
+    "c012-p0070"
+   ],
+   "first": "c010-p0131"
+  },
+  {
+   "id": "coombetracey",
+   "name": "Coombe Tracey",
+   "lat": 50.5925,
+   "lon": -3.676,
+   "region": "Dartmoor",
+   "about": "The town where Laura Lyons lives and where Lestrade steps off the London express. Invented; usually matched with Bovey Tracey, where it is placed.",
+   "zoom": 13,
+   "named": [
+    "c011-p0032",
+    "c012-p0001",
+    "c013-p0018",
+    "c014-p0066",
+    "c015-p0002",
+    "c016-p0011"
+   ],
+   "first": "c011-p0032"
+  },
+  {
+   "id": "princetown",
+   "name": "Princetown Prison",
+   "lat": 50.5498,
+   "lon": -3.9965,
+   "region": "Dartmoor",
+   "about": "“The great convict prison of Princetown”, from which Selden escaped. Real: Dartmoor Prison, built in 1809 for prisoners of war.",
+   "zoom": 13,
+   "named": [
+    "c004-p0116",
+    "c007-p0033",
+    "c010-p0132",
+    "c013-p0111",
+    "c014-p0048"
+   ],
+   "first": "c004-p0116"
+  },
+  {
+   "id": "fernworthy",
+   "name": "Fernworthy",
+   "lat": 50.637,
+   "lon": -3.888,
+   "region": "Dartmoor",
+   "about": "A real hamlet, now under a reservoir. Frankland quarrels with its villagers over a picnic wood.",
+   "zoom": 13,
+   "named": [
+    "c009-p0014",
+    "c012-p0074"
+   ],
+   "first": "c009-p0014"
+  },
+  {
+   "id": "torside",
+   "name": "Bellever and Vixen Tor",
+   "lat": 50.5778,
+   "lon": -3.9022,
+   "region": "Dartmoor",
+   "about": "Real tors on Watson’s skyline: Bellever (spelled Belliver in the book) is placed here; Vixen Tor stands farther west.",
+   "zoom": 13,
+   "named": [
+    "c012-p0107"
+   ],
+   "first": "c012-p0107"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "Britain",
+   "about": "Decorators and furnishers come up from here to refit Baskerville Hall.",
+   "zoom": 11,
+   "named": [
+    "c010-p0015"
+   ],
+   "first": "c010-p0015"
+  },
+  {
+   "id": "yorkshire",
+   "name": "East Yorkshire",
+   "lat": 54.0,
+   "lon": -0.45,
+   "region": "Britain",
+   "about": "Where Stapleton, as “Vandeleur”, ran a school that failed.",
+   "zoom": 9,
+   "named": [
+    "c014-p0103",
+    "c016-p0005"
+   ],
+   "first": "c014-p0103"
+  },
+  {
+   "id": "southafrica",
+   "name": "South Africa",
+   "lat": -26.2,
+   "lon": 28.04,
+   "region": "Abroad",
+   "about": "Where Sir Charles made his fortune in “South African speculation”, placed at the Johannesburg goldfield.",
+   "zoom": 5,
+   "named": [
+    "c003-p0041"
+   ],
+   "first": "c003-p0033"
+  },
+  {
+   "id": "canada",
+   "name": "Canada",
+   "lat": 49.9,
+   "lon": -97.1,
+   "region": "Abroad",
+   "about": "Where Sir Henry was farming before he inherited. The book does not say where; placed on the prairies.",
+   "zoom": 4,
+   "named": [
+    "c004-p0070",
+    "c005-p0061",
+    "c016-p0013"
+   ],
+   "first": "c004-p0070"
+  },
+  {
+   "id": "costarica",
+   "name": "Costa Rica",
+   "lat": 9.93,
+   "lon": -84.08,
+   "region": "Abroad",
+   "about": "Rodger Baskerville fled to Central America; his son, the man called Stapleton, married Beryl Garcia there.",
+   "zoom": 6,
+   "named": [
+    "c004-p0072",
+    "c016-p0005"
+   ],
+   "first": "c004-p0072"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0021",
+   "kind": "mention",
+   "place": "charingx"
+  },
+  {
+   "at": "c002-p0033",
+   "kind": "mention",
+   "place": "grimpen"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "mention",
+   "place": "southafrica"
+  },
+  {
+   "at": "c003-p0041",
+   "kind": "mention",
+   "place": "lafter"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c004-p0068",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c004-p0070",
+   "kind": "mention",
+   "place": "canada"
+  },
+  {
+   "at": "c004-p0072",
+   "kind": "mention",
+   "place": "costarica"
+  },
+  {
+   "at": "c004-p0116",
+   "kind": "mention",
+   "place": "grimpen"
+  },
+  {
+   "at": "c004-p0116",
+   "kind": "mention",
+   "place": "foulmire"
+  },
+  {
+   "at": "c004-p0116",
+   "kind": "mention",
+   "place": "princetown"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "northumberland"
+  },
+  {
+   "at": "c005-p0066",
+   "kind": "mention",
+   "place": "strand"
+  },
+  {
+   "at": "c005-p0097",
+   "kind": "scene",
+   "place": "regentst"
+  },
+  {
+   "at": "c005-p0097",
+   "kind": "route",
+   "route": [
+    "bakerst",
+    "oxfordst",
+    "regentst"
+   ],
+   "label": "Holmes and Watson shadow Sir Henry down to Regent Street"
+  },
+  {
+   "at": "c005-p0134",
+   "kind": "scene",
+   "place": "bondst"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "northumberland"
+  },
+  {
+   "at": "c006-p0086",
+   "kind": "mention",
+   "place": "paddington"
+  },
+  {
+   "at": "c006-p0111",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c006-p0111",
+   "kind": "mention",
+   "place": "borough"
+  },
+  {
+   "at": "c006-p0127",
+   "kind": "route",
+   "route": [
+    "trafalgar",
+    "bakerst",
+    "regentst",
+    "waterloo"
+   ],
+   "label": "The bearded man’s cab: from Trafalgar Square to Baker Street, after Sir Henry, then off to Waterloo"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c007-p0033",
+   "kind": "mention",
+   "place": "princetown"
+  },
+  {
+   "at": "c007-p0037",
+   "kind": "mention",
+   "place": "nottinghill"
+  },
+  {
+   "at": "c007-p0039",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c007-p0039",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "hall"
+   ],
+   "label": "By train from Paddington to Devon, then by wagonette to Baskerville Hall"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "grimpen"
+  },
+  {
+   "at": "c008-p0058",
+   "kind": "scene",
+   "place": "mire"
+  },
+  {
+   "at": "c008-p0090",
+   "kind": "scene",
+   "place": "merripit"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c009-p0012",
+   "kind": "scene",
+   "place": "merripit"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "mention",
+   "place": "fernworthy"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "mention",
+   "place": "lafter"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "mention",
+   "place": "plymouth"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "scene",
+   "place": "merripit"
+  },
+  {
+   "at": "c010-p0131",
+   "kind": "scene",
+   "place": "hut"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "coombetracey"
+  },
+  {
+   "at": "c012-p0070",
+   "kind": "scene",
+   "place": "hut"
+  },
+  {
+   "at": "c012-p0072",
+   "kind": "scene",
+   "place": "lafter"
+  },
+  {
+   "at": "c012-p0107",
+   "kind": "mention",
+   "place": "torside"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "hut"
+  },
+  {
+   "at": "c013-p0010",
+   "kind": "mention",
+   "place": "oxfordst"
+  },
+  {
+   "at": "c013-p0111",
+   "kind": "mention",
+   "place": "princetown"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c014-p0121",
+   "kind": "scene",
+   "place": "coombetracey"
+  },
+  {
+   "at": "c014-p0121",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "coombetracey"
+   ],
+   "label": "Lestrade comes down on the London express"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "coombetracey"
+  },
+  {
+   "at": "c015-p0002",
+   "kind": "scene",
+   "place": "merripit"
+  },
+  {
+   "at": "c015-p0008",
+   "kind": "scene",
+   "place": "mire"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c016-p0005",
+   "kind": "mention",
+   "place": "costarica"
+  },
+  {
+   "at": "c016-p0005",
+   "kind": "mention",
+   "place": "yorkshire"
+  },
+  {
+   "at": "c016-p0008",
+   "kind": "mention",
+   "place": "fulham"
+  },
+  {
+   "at": "c016-p0013",
+   "kind": "mention",
+   "place": "craven"
+  }
+ ]
+}
