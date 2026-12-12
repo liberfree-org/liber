@@ -1,0 +1,270 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Arrow’s voyage from England round Cape Horn, and the islands of the South Pacific.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the two main islands are invented and their positions are guesses.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Ballantyne",
+ "start": "england",
+ "view": {
+  "world": true,
+  "center": [
+   -120,
+   -15
+  ],
+  "zoom": 0.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "voyage",
+   "From England to the Pacific",
+   [
+    "England",
+    "Cape Horn"
+   ]
+  ],
+  [
+   "islands",
+   "The invented islands",
+   [
+    "The Coral Island",
+    "Mango"
+   ]
+  ],
+  [
+   "pacific",
+   "Real islands named in the story",
+   [
+    "Aitutaki",
+    "Fiji",
+    "Tonga",
+    "Samoa",
+    "Rarotonga",
+    "Tahiti"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "england",
+   "name": "England",
+   "lat": 51.5,
+   "lon": -0.5,
+   "region": "Britain",
+   "names": [
+    "England",
+    "English"
+   ],
+   "about": "Ralph’s home. The Arrow leaves from an English port, which the book does not name.",
+   "major": true
+  },
+  {
+   "id": "cape-horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Chile",
+   "names": [
+    "Cape Horn"
+   ],
+   "about": "The southern tip of South America, where ships passed from the Atlantic into the Pacific. The sailors tell stories of its storms."
+  },
+  {
+   "id": "coral-island",
+   "name": "The Coral Island",
+   "lat": -15.0,
+   "lon": -155.0,
+   "region": "South Pacific",
+   "names": [
+    "Coral Island",
+    "coral island"
+   ],
+   "about": "Invented. A small island of two mountains inside a reef, where the three boys live. Its position is a guess; the book says only that it is somewhere in the South Pacific.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "aitutaki",
+   "name": "Aitutaki",
+   "lat": -18.86,
+   "lon": -159.78,
+   "region": "Cook Islands",
+   "names": [
+    "Aitutaki"
+   ],
+   "about": "A coral island in the Cook Islands. The native missionary ship, the Olive Branch, comes from here."
+  },
+  {
+   "id": "fiji",
+   "name": "Fiji",
+   "lat": -17.7,
+   "lon": 178.0,
+   "region": "Fiji",
+   "names": [
+    "Fiji",
+    "Fijis",
+    "Fijians"
+   ],
+   "about": "A group of over three hundred islands. British writers of the 1850s presented Fiji as the most dangerous part of the Pacific, because cannibalism there was reported by traders and missionaries. The sandalwood schooner trades here.",
+   "major": true
+  },
+  {
+   "id": "tonga",
+   "name": "Tonga",
+   "lat": -21.18,
+   "lon": -175.2,
+   "region": "Tonga",
+   "names": [
+    "Tonga",
+    "Tongan"
+   ],
+   "about": "A kingdom of islands east of Fiji, whose builders were known for their big canoes. Bill points out a Tongan among the Fijians."
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa",
+   "lat": -13.76,
+   "lon": -172.1,
+   "region": "Samoa",
+   "names": [
+    "Samoa",
+    "Samoan"
+   ],
+   "about": "Avatea’s home. Missionaries from the London Missionary Society had been at work here since the 1830s."
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "lat": -18.0,
+   "lon": -167.0,
+   "region": "South Pacific",
+   "names": [
+    "Mango"
+   ],
+   "about": "Invented. An island ruled by the chief Tararo, where a native teacher has begun a Christian mission. The position is a guess.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "rarotonga",
+   "name": "Rarotonga",
+   "lat": -21.23,
+   "lon": -159.78,
+   "region": "Cook Islands",
+   "names": [
+    "Rarotonga",
+    "Raratonga"
+   ],
+   "about": "The main island of the Cook Islands, with a station of the London Missionary Society."
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "lat": -17.65,
+   "lon": -149.45,
+   "region": "Society Islands",
+   "names": [
+    "Tahiti"
+   ],
+   "about": "The largest of the Society Islands, and the European centre in eastern Polynesia. The boys sail here at the end of the book.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "england"
+  ],
+  [
+   3,
+   "at the southern extremity of",
+   "cape-horn"
+  ],
+  [
+   4,
+   "Your cogitations seem to have taken a wrong road",
+   "coral-island"
+  ],
+  [
+   24,
+   "native miss’nary ship; our name is de",
+   "aitutaki"
+  ],
+  [
+   25,
+   "light-skinned fellows among the Fijians",
+   "fiji"
+  ],
+  [
+   31,
+   "Good day, gentlemen; we are happy to see you at",
+   "mango"
+  ],
+  [
+   36,
+   "Three natives volunteered to go with us to",
+   "tahiti"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "our ship spread her canvass to the breeze",
+   [
+    "england",
+    "cape-horn",
+    "coral-island"
+   ],
+   "The Arrow, from England round Cape Horn to the wreck"
+  ],
+  [
+   31,
+   "Our voyage during the next two weeks was most interesting",
+   [
+    "coral-island",
+    "mango"
+   ],
+   "The pirate schooner, from the Coral Island to Mango"
+  ],
+  [
+   36,
+   "we hoisted the snow-white sails of the pirate schooner",
+   [
+    "mango",
+    "tahiti"
+   ],
+   "Mango to Tahiti, on the way home"
+  ]
+ ],
+ "mentions": [
+  [
+   25,
+   "These fellows come from the Tongan Islands",
+   "tonga"
+  ],
+  [
+   26,
+   "she’s not a Fiji girl, but a Samoan",
+   "samoa"
+  ],
+  [
+   36,
+   "he had been making for the island of",
+   "rarotonga"
+  ],
+  [
+   31,
+   "The London Missionary Society have a great many in the Tahiti group",
+   "tahiti"
+  ]
+ ]
+}
