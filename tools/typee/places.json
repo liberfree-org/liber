@@ -1,0 +1,284 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Nuku Hiva and the Pacific of Melville’s voyage.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the route is drawn by hand and is approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Melville",
+ "start": "nuku-hiva",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   -5
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "atlantic",
+   "Home port",
+   [
+    "United States"
+   ]
+  ],
+  [
+   "south-america",
+   "The way round the Horn",
+   [
+    "South America"
+   ]
+  ],
+  [
+   "marquesas",
+   "Nuku Hiva and its valleys",
+   [
+    "Marquesas"
+   ]
+  ],
+  [
+   "society-islands",
+   "Tahiti and Moorea",
+   [
+    "Society Islands"
+   ]
+  ],
+  [
+   "hawaii",
+   "Honolulu",
+   [
+    "Hawaii"
+   ]
+  ],
+  [
+   "australia",
+   "Sydney",
+   [
+    "Australia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-bedford",
+   "major": true,
+   "name": "New Bedford",
+   "lat": 41.636,
+   "lon": -70.934,
+   "region": "United States",
+   "names": [
+    "New Bedford"
+   ],
+   "about": "The Massachusetts whaling port that Melville’s ship sailed from in January 1841."
+  },
+  {
+   "id": "cape-horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "South America",
+   "names": [
+    "Cape Horn"
+   ],
+   "about": "The southern tip of South America, where whalers rounded into the Pacific. The voyage took them months through the worst seas in the world."
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaíso",
+   "lat": -33.047,
+   "lon": -71.62,
+   "region": "South America",
+   "names": [
+    "Valparaiso"
+   ],
+   "about": "The chief port of Chile. A horse in the French squadron at Nukuheva was brought from here."
+  },
+  {
+   "id": "nuku-hiva",
+   "major": true,
+   "name": "Nuku Hiva",
+   "lat": -8.87,
+   "lon": -140.15,
+   "region": "Marquesas",
+   "zoom": 5,
+   "names": [
+    "Nukuheva",
+    "Nukuhiva"
+   ],
+   "about": "The largest of the northern Marquesas islands. The ship’s bay, the Typee valley and the mountains between them are all on it."
+  },
+  {
+   "id": "taiohae",
+   "name": "Taiohae Bay",
+   "lat": -8.915,
+   "lon": -140.1,
+   "region": "Marquesas",
+   "names": [
+    "Taiohae",
+    "bay of Nukuheva",
+    "harbour of Nukuheva"
+   ],
+   "about": "The great harbour on the south coast, where the Dolly anchors beside the French squadron. Porter named it Massachusetts Bay in 1813."
+  },
+  {
+   "id": "taipi",
+   "major": true,
+   "name": "Taipi valley",
+   "lat": -8.925,
+   "lon": -140.07,
+   "region": "Marquesas",
+   "zoom": 6,
+   "names": [
+    "Typee valley",
+    "Typee Valley",
+    "valley of Typee"
+   ],
+   "about": "The valley where Melville and Toby end up. It is hemmed in by high ridges, a day’s hard walk from Taiohae over the mountains. Melville’s Typee is today’s Taipivai."
+  },
+  {
+   "id": "happar",
+   "name": "Hapa’a valley",
+   "lat": -8.945,
+   "lon": -140.015,
+   "region": "Marquesas",
+   "approx": true,
+   "names": [
+    "Happar"
+   ],
+   "about": "The neighbouring valley, whose people are enemies of the Taipi in the book. Position approximate: Melville never says where it is more exactly."
+  },
+  {
+   "id": "tahiti",
+   "major": true,
+   "name": "Tahiti",
+   "lat": -17.535,
+   "lon": -149.57,
+   "region": "Society Islands",
+   "zoom": 6,
+   "names": [
+    "Tahiti"
+   ],
+   "about": "The main island of the Society Islands. The book tells how France forced a protectorate on Queen Pomare here in 1842, soon after taking the Marquesas."
+  },
+  {
+   "id": "moorea",
+   "name": "Moorea (Eimeo)",
+   "lat": -17.54,
+   "lon": -149.83,
+   "region": "Society Islands",
+   "names": [
+    "Emio"
+   ],
+   "about": "The island next to Tahiti, where Queen Pomare took refuge from the French."
+  },
+  {
+   "id": "honolulu",
+   "major": true,
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "Hawaii",
+   "zoom": 6,
+   "names": [
+    "Honolulu",
+    "Oahu"
+   ],
+   "about": "Capital of the Hawaiian kingdom, which the book calls the Sandwich Islands. Melville uses it as a warning of what contact with missionaries and traders did to islanders."
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Australia",
+   "names": [
+    "Sydney"
+   ],
+   "about": "The home port of the Australian whaler that takes the narrator off the island."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "sailed from New Bedford harbour in the whaler",
+   "new-bedford"
+  ],
+  [
+   4,
+   "was denominated Massachusetts Bay",
+   "taiohae"
+  ],
+  [
+   5,
+   "presented himself at the verandah of",
+   "tahiti"
+  ],
+  [
+   8,
+   "as rapid a flight as possible to the mountains",
+   "nuku-hiva"
+  ],
+  [
+   12,
+   "How to obtain the fruit which we felt convinced",
+   "taipi"
+  ],
+  [
+   36,
+   "The captain of an Australian vessel",
+   "taiohae"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "sailed from New Bedford harbour in the whaler",
+   [
+    "new-bedford",
+    "cape-horn",
+    "nuku-hiva"
+   ],
+   "The Acushnet’s voyage into the Pacific (the book’s Dolly)"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "fled by night in a canoe to Emio",
+   "moorea"
+  ],
+  [
+   5,
+   "had been brought from Valparaiso by the",
+   "valparaiso"
+  ],
+  [
+   6,
+   "valley of Happar",
+   "happar"
+  ],
+  [
+   6,
+   "longevity of Cape Horn whaling voyages",
+   "cape-horn"
+  ],
+  [
+   20,
+   "Sydney, in Australia",
+   "sydney"
+  ],
+  [
+   28,
+   "Court Journal, published at Honolulu",
+   "honolulu"
+  ]
+ ]
+}

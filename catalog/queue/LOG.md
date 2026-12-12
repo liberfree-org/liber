@@ -27,3 +27,17 @@ Newest last. One block per run.
 - **captain-blood**: 60 notes, 30 people, 13 places, 24 timeline
 - **the-master-of-ballantrae**: 54 notes, 21 people, 14 places, 22 timeline
 - Audio for all ten is transcribing; it ships in a follow-up PR. The Marvelous Land of Oz and Captain Blood were already live from batch 4: this upgrades them (pictures, who's who, timeline, map). The Well of Loneliness notes cover the 1928 obscenity trial. Moon and Sixpence is US-only (flagged).
+
+## Run 3 (2026-12-12 02:41 UTC)
+- **typee**: 50 notes, 19 people, 11 places, 23 timeline
+- **the-story-of-doctor-dolittle**: 55 notes, 26 people, 28 plates, 25 timeline
+- **the-coral-island**: 53 notes, 10 people, 10 places, 25 timeline
+- **the-autobiography-of-benjamin-franklin**: 60 notes, 24 people, 21 places, 21 plates, 30 timeline
+- **the-white-company**: 60 notes, 23 people, 21 places, 27 timeline
+- **narrative-of-the-life-of-frederick-douglass**: 58 notes, 24 people, 10 places, 19 timeline
+- **the-road-to-oz**: 50 notes, 25 people, 25 timeline
+- **scaramouche**: 60 notes, 23 people, 11 places, 24 timeline
+- Run 2 read-to-me added in the same PR (all ten, 92–95% of words matched).
+- Parked for Charlie: The Nigger of the 'Narcissus' passes every gate but its title is a racial slur on the storefront. Options: publish as titled, publish as The Children of the Sea (Conrad's US title), or skip.
+- Doctor Dolittle: 3 Lofting pictures left out as racial caricatures; notes explain the 1920 text's racist passages. Run 3 audio follows in a later PR.
+- the-documents-in-the-case parked: Standard Ebooks download 404 (retry later).
