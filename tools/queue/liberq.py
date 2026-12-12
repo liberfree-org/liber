@@ -72,6 +72,8 @@ def build():
     for i, x in enumerate(out, 1):
         x["rank"] = i
         st = state.get(x["slug"])
+        if st and st.get("status") in ("building", "ready", "live", "parked") and st.get("run"):
+            continue                                   # queue work wins over the live/batch flags
         if x["skip"]:
             state[x["slug"]] = {**(st or {}), "status": "skip", "reason": x["skip"]}
         elif x["rights"] == "HOLD":
