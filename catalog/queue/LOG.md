@@ -142,3 +142,6 @@ Run 22: Agnes Grey, The Black Arrow (map), Anne of Avonlea, Progress and Poverty
 
 ## Run 23 (2026-12-12 14:57 UTC)
 Run 23: Barchester Towers, The Jungle (US-only, Chicago map), Eminent Victorians (map), Lady into Fox (US-only), No More Parades (map). READY, smoke PASS. Run 22 audio installed (5 books, 92-96%).
+
+## Run 24 (2026-12-12 15:24 UTC)
+Run 24 (Charlie 15:10: reading-path first books first): A Journal of the Plague Year (1722, London map), Equiano's Interesting Narrative (map), Epictetus Short Works (1877 Long), Plato's Dialogues (Jowett 1892; slug 'dialogues' to match paths.json). No LibriVox solo for the last three. prep now finds the SE seed row by se_repo. Run 23 audio installed (5 books, 91-96%).

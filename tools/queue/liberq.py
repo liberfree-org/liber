@@ -161,7 +161,8 @@ def prep(slugs):
             authors = [{"name": r["author"], "role": "author"}]
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
-            seed = {x["slug"]: x for x in csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8"))}[slug]
+            seed = next(x for x in csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8"))
+                        if x["slug"] == slug or x["se_repo"] == r["se_repo"])   # a queue slug may differ from the seed's
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
                    "published": int(seed["pub"]) if seed["pub"].lstrip("-").isdigit() else seed["pub"],
                    "edition": datetime.date.today().isoformat(), "source": r["source_url"],
