@@ -114,6 +114,11 @@ cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true
 // Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
 // (Restored: PR 43 dropped it by accident.)
 cpSync(join(booksDir, "read"), join(dist, "shelf"), { recursive: true });
+{ // Same app as liberfree.org/read; here it is Bookstream's shelf, so the tab says so.
+  const f = join(dist, "shelf", "index.html");
+  writeFileSync(f, readFileSync(f, "utf8").replace(/<title>[^<]*<\/title>/, "<title>Your shelf · Bookstream</title>").replace("<h1>LIBER</h1>", "<h1>BOOKSTREAM</h1>")
+    .replace("Your books, kept on this device. They open with no signal.", "Your books, kept on this device. They open with no signal. Runs on the free, open <a href=\"https://liberfree.org\">Liber</a> reader."));
+}
 writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
   about: "Free books from Bookstream.",
   books: cat.books.filter((b) => !b.price).map((b) => {
@@ -166,7 +171,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
-  <p>Bookstream publishes and sells books in <a href="https://liberfree.org">Liber</a>, the open book format. Liber is an independent, open standard: any store can sell Liber books.</p>
+  <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: free classics now, more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
   <p><a href="${depth}about/">About Bookstream</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
@@ -217,6 +222,9 @@ const botdCard = (b, depth, label) => `<div class="botd-card">
     </div>
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
+const readyCount = (p) => p.steps.filter((s) => bySlug.get(s.book)?.status === "live").length;
+// Home shows the readiest paths first (books are still arriving), so its cards are mostly "Read now", not "Coming soon".
+const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
 const pathCard = (p, depth) => {
   const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
   const ready = bs.filter((b) => b.status === "live").length;
@@ -243,7 +251,7 @@ writeFileSync(join(dist, "index.html"), page({
 </section>
 <section>
   <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
-  <div class="paths-row">${pathsData.paths.slice(0, 3).map((p) => pathCard(p, "")).join("")}</div>
+  <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
 </section>
 <section>
   <div class="sec-h"><h2>Browse</h2><a href="browse/">Everything ›</a></div>
@@ -347,22 +355,22 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 mkdirSync(join(dist, "about"), { recursive: true });
 writeFileSync(join(dist, "about", "index.html"), page({
   title: "About · Bookstream",
-  desc: "Bookstream publishes and sells books you own outright: DRM-free Liber files that open in any browser.",
+  desc: "Bookstream publishes books you own outright: DRM-free Liber files that open in any browser. Free classics now, more coming.",
   depth: "../",
   body: `
 <article class="about">
 <h1>About Bookstream</h1>
-<p class="lede">Bookstream publishes and sells books that are yours to keep.</p>
+<p class="lede">Bookstream publishes books that are yours to keep. Free classics now, more coming.</p>
 <h2>Our promise</h2>
 <ul class="promise">
-  <li><strong>You own it.</strong> Buy a book, or take a free one, and you get the file. Not a licence, not a rental, not a stream that stops.</li>
+  <li><strong>You own it.</strong> Take a book and you get the file. Not a licence, not a rental, not a stream that stops.</li>
   <li><strong>No DRM, ever.</strong> No locks, no account needed to read, no device limits.</li>
   <li><strong>Any reader opens it.</strong> Our books are <a href="https://liberfree.org">Liber</a> books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years.</li>
   <li><strong>The page stays clean.</strong> Maps, pictures, audio and notes sit one tap away, never in the way of the text.</li>
   <li><strong>Every link is permanent.</strong> Share a single sentence, and it opens at that sentence for whoever you send it to.</li>
 </ul>
 <h2>What we do</h2>
-<p><strong>A store.</strong> We sell books in the open Liber format. Classics in the public domain are free to read and free to keep.</p>
+<p><strong>A store.</strong> Books in the open Liber format. For now that means classics in the public domain, free to read and free to keep. More are coming.</p>
 <p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
 <h2>Bookstream and Liber</h2>
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike.</p>
@@ -431,8 +439,8 @@ for (const b of books) {
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}</div>
-    ${b.price ? "" : `<p class="keep"><a class="btn" href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Keep on this device</a>
-      <span class="small">Saves the whole book in the free Liber reader, so it opens with no signal. Or keep it on <a href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Bookstream’s shelf</a>.</span></p>`}
+    ${b.price ? "" : `<p class="keep"><a class="btn" href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Keep on this device</a>
+      <span class="small">Saves the whole book on your Bookstream shelf, so it opens with no signal. Using the free <a href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Liber reader</a> for books from other stores too? Keep it there instead.</span></p>`}
     ${epubs.has(b.slug) ? `<p class="keep small epub">Using another reading app? <a href="../../${b.slug}.epub" download>Download the classic edition (EPUB)</a> for Apple Books, Kobo, KOReader or Thorium. It has the text, pictures and notes; the enhanced edition stays free here.</p>` : ""}` : `<p class="price">Coming soon</p>`}
     ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
     <p class="small credit">${b.descSource === "Standard Ebooks" ? 'Description from the <a href="https://standardebooks.org">Standard Ebooks</a> edition (public domain, CC0).' : "Description first written for 7reads."}</p>` : b.summary ? `<p class="blurb">${esc(b.summary)}</p>` : ""}
@@ -447,6 +455,15 @@ for (const b of books) {
   </div>
 </div>`,
   }));
+}
+
+// ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
+{
+  const urls = ["", "browse/", "paths/", "about/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`),
+    ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
+  writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+  writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  console.log(`sitemap: ${urls.length} URLs`);
 }
 
 console.log(`Bookstream: ${live.length} live, ${shown.length - live.length} coming soon shown (SHOW_SOON=${SHOW_SOON}), ${pathsData.paths.length} paths, ${books.length} book pages`);
