@@ -225,7 +225,13 @@ class Book:
         if t == "figure":
             self.r.images += 1
             cap = el.find(f".//{X}figcaption")
-            return f"<p id=\"{self.nid(u)}\" class=\"caption\">{self.inner(u, cap)}</p>" if cap is not None else ""
+            if cap is None:
+                return ""
+            if any(tag(c) in BLOCK for c in cap):
+                # A caption of several paragraphs (Just So Stories, She): a <p> can't hold <p>s,
+                # so wrap them in a blockquote that keeps the caption's ID; inner paragraphs get their own.
+                return f"<blockquote id=\"{self.nid(u)}\" class=\"caption\">{self.inner(u, cap)}</blockquote>"
+            return f"<p id=\"{self.nid(u)}\" class=\"caption\">{self.inner(u, cap)}</p>"
         if t == "br":
             return "<br>"
         if t == "hr":
