@@ -127,3 +127,12 @@ Retitled the parked Narcissus book to The Children of the Sea (Conrad's 1897 US 
 
 ## Run 18 (2026-12-12 13:27 UTC)
 Charlie 12 Dec 'flag and add': 58 held books released to the queue as US-ONLY. libercheck now passes a post-1930 book only with rightsRegion US + a rightsNote naming non-renewal; prep adds both when published > 1930. Voodoo Planet (1959) and Triplanetary (1934) shipped flagged.
+
+## Run 19 (2026-12-12 14:02 UTC)
+Run 19: Mystery of Cabin Island, Ralestone Luck (1938, US-only), Plague of Pythons (1962, US-only), Leaves of Grass, Four Just Men. READY, smoke PASS.
+
+## Run 20 (2026-12-12 14:02 UTC)
+Run 20: Black Beauty (map), Island of Doctor Moreau, Faerie Queene, Age of Reason, Whose Body? (US-only, London map). READY, smoke PASS. Run 18 audio installed (6 books, 90-96%).
+
+## Run 21 (2026-12-12 14:02 UTC)
+Run 21: Greenmantle (map), Pollyanna, Castle of Otranto, One of Ours (map), Winnie-the-Pooh (US-only, no Shepard drawings). READY, smoke PASS.

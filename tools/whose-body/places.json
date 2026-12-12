@@ -1,0 +1,391 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Sayers",
+ "description": "Lord Peter’s London, from Piccadilly to Battersea and the City, with trips to Salisbury and Norfolk.",
+ "start": "piccadilly",
+ "view": {
+  "center": [
+   -0.13,
+   51.5
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "Lord Peter’s London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "britain",
+   "Out of town",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "piccadilly",
+   "name": "110 Piccadilly",
+   "lat": 51.5066,
+   "lon": -0.143,
+   "region": "London",
+   "names": [
+    "110 Piccadilly",
+    "Piccadilly"
+   ],
+   "about": "Lord Peter’s flat opposite Green Park, from which he and Bunter set out on every errand.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "mansions",
+   "name": "Queen Caroline Mansions, Battersea",
+   "lat": 51.48,
+   "lon": -0.162,
+   "region": "London",
+   "names": [
+    "Queen Caroline Mansions",
+    "Battersea Park",
+    "Battersea"
+   ],
+   "about": "The block of flats where Mr. Thipps lives, looking out on Battersea Park. Invented, placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "stluke",
+   "name": "St. Luke’s Hospital, Prince of Wales Road",
+   "lat": 51.479,
+   "lon": -0.164,
+   "region": "London",
+   "names": [
+    "St. Luke’s",
+    "Prince of Wales Road"
+   ],
+   "about": "A teaching hospital and the houses round it in Battersea. Invented, placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5085,
+   "lon": -0.1585,
+   "region": "London",
+   "names": [
+    "Park Lane"
+   ],
+   "about": "Sir Reuben Levy’s house, in the street of London’s grandest town houses.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "lombard",
+   "name": "Lombard Street",
+   "lat": 51.5128,
+   "lon": -0.0868,
+   "region": "London",
+   "names": [
+    "Lombard Street"
+   ],
+   "about": "The heart of the City’s banking, where Mr. Milligan has his office.",
+   "zoom": 14
+  },
+  {
+   "id": "ormond",
+   "name": "Great Ormond Street",
+   "lat": 51.523,
+   "lon": -0.121,
+   "region": "London",
+   "names": [
+    "Great Ormond Street"
+   ],
+   "about": "Parker’s modest flat in Bloomsbury.",
+   "zoom": 14
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5058,
+   "lon": -0.1226,
+   "region": "London",
+   "names": [
+    "Scotland Yard",
+    "the Yard"
+   ],
+   "about": "The Metropolitan Police headquarters on the Embankment, where Parker works.",
+   "zoom": 14
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.149,
+   "region": "London",
+   "names": [
+    "Harley Street"
+   ],
+   "about": "The street of the grand consulting rooms of London’s famous doctors.",
+   "zoom": 14
+  },
+  {
+   "id": "stpancras",
+   "name": "St. Pancras station",
+   "lat": 51.531,
+   "lon": -0.127,
+   "region": "London",
+   "names": [
+    "St. Pancras"
+   ],
+   "about": "The great railway terminus in the north of central London, where Mr. Thipps arrives home.",
+   "zoom": 14
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz",
+   "lat": 51.507,
+   "lon": -0.1416,
+   "region": "London",
+   "names": [
+    "the Ritz",
+    "Ritz"
+   ],
+   "about": "The hotel on Piccadilly where Sir Reuben dined on the night he vanished.",
+   "zoom": 14
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lat": 51.443,
+   "lon": -0.1525,
+   "region": "London",
+   "names": [
+    "Balham"
+   ],
+   "about": "A south London suburb, much more modest than Park Lane.",
+   "zoom": 13
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.0688,
+   "lon": -1.7945,
+   "region": "Britain",
+   "names": [
+    "Salisbury"
+   ],
+   "about": "The cathedral city in Wiltshire where Lord Peter travels to meet Mr. Crimplesham.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "denver",
+   "name": "Denver Castle, Norfolk",
+   "lat": 52.6,
+   "lon": 0.38,
+   "region": "Britain",
+   "names": [
+    "Denver Castle",
+    "Denver"
+   ],
+   "about": "The Wimsey family seat in Norfolk, with the Dowager Duchess’s Dower House. Invented, placed roughly.",
+   "zoom": 11,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "mentone",
+   "name": "Menton",
+   "lat": 43.7745,
+   "lon": 7.4975,
+   "region": "Abroad",
+   "names": [
+    "Mentonne",
+    "Menton"
+   ],
+   "about": "The French Riviera resort where Lady Levy is staying for her health.",
+   "zoom": 11
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "piccadilly"
+  ],
+  [
+   2,
+   "was carried to Battersea Park",
+   "mansions"
+  ],
+  [
+   3,
+   null,
+   "piccadilly"
+  ],
+  [
+   4,
+   null,
+   "piccadilly"
+  ],
+  [
+   4,
+   "Inspector Sugg and a subordinate Cerberus",
+   "mansions"
+  ],
+  [
+   4,
+   "saw Lord Peter Wimsey arrive in a friend",
+   "denver"
+  ],
+  [
+   5,
+   null,
+   "piccadilly"
+  ],
+  [
+   5,
+   "Let’s go round to Park Lane",
+   "parklane"
+  ],
+  [
+   5,
+   "in an office in Lombard Street",
+   "lombard"
+  ],
+  [
+   6,
+   null,
+   "ormond"
+  ],
+  [
+   6,
+   "A 19 bus deposited him",
+   "piccadilly"
+  ],
+  [
+   6,
+   "Milford Hill that induced",
+   "salisbury"
+  ],
+  [
+   7,
+   "The two men stepped into a square",
+   "stluke"
+  ],
+  [
+   8,
+   "confirmatory researches in Balham",
+   "balham"
+  ],
+  [
+   9,
+   "Lord Peter reached home about midnight",
+   "piccadilly"
+  ],
+  [
+   10,
+   "Tuesday morning saw",
+   "denver"
+  ],
+  [
+   12,
+   "he found himself in Harley Street",
+   "harley"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "was carried to Battersea Park",
+   [
+    "piccadilly",
+    "mansions"
+   ],
+   "Lord Peter’s taxi to Battersea"
+  ],
+  [
+   6,
+   "Milford Hill that induced",
+   [
+    "ormond",
+    "piccadilly",
+    "salisbury"
+   ],
+   "By train to Salisbury"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "dined last night with three friends at the Ritz",
+   "ritz"
+  ],
+  [
+   3,
+   "an honour to Scotland Yard",
+   "yard"
+  ],
+  [
+   3,
+   "Mentonne",
+   "mentone"
+  ],
+  [
+   5,
+   "in an office in Lombard Street",
+   "lombard"
+  ],
+  [
+   7,
+   "He had cloak-roomed his bag",
+   "stpancras"
+  ],
+  [
+   7,
+   "Prince of Wales Road, Battersea, where you",
+   "stluke"
+  ],
+  [
+   6,
+   "Great Ormond Street",
+   "ormond"
+  ]
+ ]
+}
