@@ -20,11 +20,20 @@ chapters (PG files differ book by book):
   "pg": 128,                          the ebook number (source link)
   "start": "Preface",                 first heading to keep (text match, case-insensitive)
   "start_after": false,               true: begin after that heading (it is a title, not a chapter)
+  "start_tag": "h2",                  only a heading with this tag counts as the start (when the
+                                      title page repeats the start heading's text in an <h1>)
   "stop": "Christabel",               first heading NOT to keep (null: to the end)
   "chapters": ["h3"],                 heading tags that open a new chapter
   "subheads": ["h5"],                 headings kept inside a chapter (get IDs c012-h01)
   "front_title": "Epigraph",          title for text before the first chapter heading
   "titles": {"PART I": "Part I"},     heading text -> chapter title (else tidied)
+  "fixes": [["<i>*If", "<i>If"]],    source slips fixed before converting: [old, new], each old found once
+  "footnote_refs": "drop",            footnote reference numbers are removed (the notes themselves
+                                      sit after the stop heading; say what they said in "about")
+  "chapter_labels": "^CHAPTER [IVXLC]+$"   a chapter heading matching this is a bare label: the chapter
+                                      heading right after it (no text between) gives the title
+
+Printed page numbers (<span class="pagenum">[pg 12]</span>) are always removed.
   "sidenotes": "gloss",               "[Sidenote: ...]" paragraphs -> <p class="gloss">
   "line_numbers": "strip",            editors' line numbers in verse (e.g. "10") are removed
   "smart_quotes": true,               straight quotes and -- become curly quotes and dashes
@@ -131,6 +140,7 @@ class Unit:
         self.file = f"ch-{num:03d}.html"
         self.blocks, self.block, self.heads, self.words = [], 0, 0, 0
         self.subtitle = None
+        self.label = False
 
 
 class Book:
@@ -143,6 +153,10 @@ class Book:
     # ---------- cleaning
     def load(self):
         raw = self.src.read_text(encoding="utf-8", errors="replace")
+        for old, new in self.e.get("fixes", []):   # transcription slips, each must match exactly once
+            if raw.count(old) != 1:
+                raise SystemExit(f"fix {old!r} matches {raw.count(old)} times, not once")
+            raw = raw.replace(old, new)
         soup = BeautifulSoup(raw, "html.parser")
         for c in soup.find_all(string=lambda s: isinstance(s, Comment)):
             c.extract()
@@ -174,6 +188,8 @@ class Book:
                 continue
             n = c.name
             cls = " ".join(c.get("class") or [])
+            if "pagenum" in cls:
+                continue
             if n in HEADS:
                 yield ("h", c)
             elif n == "img" or (n in ("div", "figure") and c.find("img") and len(norm(c.get_text())) < 400):
@@ -205,7 +221,7 @@ class Book:
             if kind == "h":
                 t = heading_text(el)
                 if not started:
-                    if t.lower().strip(" .") == start.strip(" ."):
+                    if t.lower().strip(" .") == start.strip(" .") and e.get("start_tag", el.name) == el.name:
                         started = True
                         if e.get("start_after"):
                             continue
@@ -215,7 +231,11 @@ class Book:
                     break
                 if el.name in chapter_tags:
                     title = e.get("titles", {}).get(t) or tidy_title(t)
+                    if cur is not None and cur.label and not cur.blocks:
+                        cur.title, cur.label = title, False   # "CHAPTER I" then "THE AIM": one chapter
+                        continue
                     cur = Unit(len(self.units) + 1, title, el)
+                    cur.label = bool(e.get("chapter_labels") and re.search(e["chapter_labels"], t, re.I))
                     self.units.append(cur)
                     continue
                 if cur is None:
@@ -259,9 +279,13 @@ class Book:
                     out += f"<{INLINE[n]}>{inner}</{INLINE[n]}>" if norm(re.sub(r"<[^>]+>", "", inner)) else inner
                 elif n == "span" and ("smcap" in cls or "sc" == cls or "small-caps" in (c.get("style") or "")):
                     out += f'<span class="smcap">{self.inline(c, sm, verse)}</span>'
-                elif n == "span" and ("linenum" in cls or "lineno" in cls):
+                elif n == "span" and ("linenum" in cls or "lineno" in cls or "pagenum" in cls):
                     continue
                 elif n == "a":
+                    if (self.e.get("footnote_refs") == "drop" and re.search(r"note", c.get("href", ""), re.I)
+                            and re.fullmatch(r"\[?\d{1,3}\]?", norm(c.get_text()))):
+                        self.r.add("footnote-ref-removed")
+                        continue
                     if c.get("href", "").startswith("#") and re.match(r"#?(fn|footnote|note)", c.get("href", "")[1:], re.I):
                         self.r.add("footnote-link-dropped")
                     out += self.inline(c, sm, verse)
@@ -269,7 +293,7 @@ class Book:
                     if n not in ("span", "font"):
                         self.r.add(f"inline:{n}")
                     out += self.inline(c, sm, verse)
-        return out
+        return out if verse else re.sub(r"(?<=\S) {2,}(?=\S)", " ", out)   # a removed page number leaves two spaces
 
     def nid(self, u):
         u.block += 1
@@ -347,6 +371,8 @@ class Book:
             for st in stanzas:
                 lines = []
                 kids = st.find_all(["span", "div", "p"], class_=re.compile(r"^(i\d+|line)"), recursive=True)
+                if st.find_all("p", recursive=False):   # one <p> per line, indented ones classed i2...
+                    kids = st.find_all("p", recursive=False)
                 if kids:
                     for k in kids:
                         m = re.search(r"i(\d+)", " ".join(k.get("class") or []))
@@ -376,6 +402,8 @@ class Book:
                 return self.verse_html(u, lines)
             s = self.inline(el, sm).strip()
             s = re.sub(r"\s*<br>\s*$", "", s)
+            if not norm(re.sub(r"<[^>]+>", "", s)):
+                return ""
             self.words(u, s)
             return f'<p id="{self.nid(u)}">{s}</p>'
         if kind == "blockquote":

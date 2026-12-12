@@ -1,0 +1,1073 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Equiano’s journeys, from Igboland to Barbados, England, the Caribbean, the Arctic and Sierra Leone.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes are drawn by hand and are approximate; Essaka and other unnamed sites are rough guesses.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "essaka",
+ "author": "Equiano",
+ "view": {
+  "world": true,
+  "center": [
+   -25,
+   30
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "essaka",
+   "major": true,
+   "name": "Essaka (Igboland)",
+   "lat": 6.2,
+   "lon": 7.1,
+   "region": "Nigeria",
+   "approx": true,
+   "about": "Equiano’s home, a village in “Eboe”, the Igbo country of present-day south-eastern Nigeria. Its exact site is unknown, and the position here is a guess within Igboland. Where Equiano was born is debated by historians; this map follows his own account.",
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "benin",
+   "name": "Kingdom of Benin",
+   "lat": 6.34,
+   "lon": 5.63,
+   "region": "Nigeria",
+   "approx": true,
+   "about": "A powerful kingdom to the west of Igboland, in what is now southern Nigeria. Equiano says his home lay a long way from its capital and from the sea.",
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "coast",
+   "major": true,
+   "name": "The coast (Bight of Biafra)",
+   "lat": 4.3,
+   "lon": 7.0,
+   "region": "Bight of Biafra",
+   "approx": true,
+   "about": "After months of being sold from one people to the next, Equiano reaches the coast, sees the sea and a slave ship for the first time, and is taken aboard. Which port he left from is not named, so this point is only roughly placed.",
+   "named": [
+    "c003-p0003",
+    "c004-p0008"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "barbados",
+   "major": true,
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.55,
+   "region": "Barbados",
+   "via": {
+    "coast": [
+     [
+      3,
+      2.5
+     ],
+     [
+      -10,
+      4
+     ],
+     [
+      -30,
+      8
+     ],
+     [
+      -50,
+      12
+     ]
+    ]
+   },
+   "about": "The first land of the crossing, after the Middle Passage. Equiano is sold here, then taken on to Virginia. Barbados was a British sugar island worked by enslaved people.",
+   "named": [
+    "c004-p0001",
+    "c007-p0019",
+    "c011-p0011"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "virginia",
+   "major": true,
+   "name": "Virginia",
+   "lat": 37.3,
+   "lon": -77.0,
+   "region": "Virginia",
+   "approx": true,
+   "via": {
+    "barbados": [
+     [
+      -62,
+      17
+     ],
+     [
+      -68,
+      25
+     ],
+     [
+      -73,
+      33
+     ]
+    ]
+   },
+   "about": "Equiano is sold to a planter in the colony and put to work, lonely and afraid. After a few weeks Captain Pascal buys him. The plantation is not named, so the position is only an estimate.",
+   "named": [
+    "c003-p0019",
+    "c005-p0001"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.15,
+   "lon": -5.07,
+   "region": "England",
+   "via": {
+    "virginia": [
+     [
+      -66,
+      38
+     ],
+     [
+      -45,
+      45
+     ],
+     [
+      -20,
+      49
+     ],
+     [
+      -8,
+      50
+     ]
+    ]
+   },
+   "about": "Equiano’s first sight of England, in the spring of 1757, after thirteen weeks at sea. He is amazed at the houses and, soon after, at his first snow.",
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "guernsey",
+   "name": "Guernsey",
+   "lat": 49.46,
+   "lon": -2.58,
+   "region": "Guernsey",
+   "about": "Pascal leaves Equiano here in lodgings while he is at sea. Equiano starts to learn English and to read.",
+   "named": [
+    "c005-p0001",
+    "c006-p0030"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "spithead",
+   "name": "Spithead (Portsmouth)",
+   "lat": 50.78,
+   "lon": -1.09,
+   "region": "England",
+   "about": "The anchorage off Portsmouth, where the Royal Navy gathered its fleets. Equiano joins the Namur here before the 1758 expedition against Louisbourg.",
+   "named": [
+    "c005-p0006",
+    "c006-p0005"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "louisbourg",
+   "major": true,
+   "name": "Louisbourg (Cape Breton)",
+   "lat": 45.9,
+   "lon": -59.98,
+   "region": "Cape Breton",
+   "via": {
+    "spithead": [
+     [
+      -8,
+      48
+     ],
+     [
+      -30,
+      46
+     ],
+     [
+      -52,
+      45
+     ]
+    ]
+   },
+   "about": "The French fortress on Cape Breton Island, captured by a British fleet and army in July 1758. Equiano sees his first battle here, aged about thirteen.",
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.35,
+   "region": "Gibraltar",
+   "via": {
+    "spithead": [
+     [
+      -4,
+      49
+     ],
+     [
+      -10,
+      44
+     ],
+     [
+      -9.5,
+      37.5
+     ]
+    ]
+   },
+   "about": "The British naval base at the mouth of the Mediterranean. Boscawen’s fleet gathers here in 1759.",
+   "named": [
+    "c006-p0005",
+    "c014-p0005"
+   ],
+   "first": "c006-p0005"
+  },
+  {
+   "id": "lagos",
+   "name": "Lagos (Cape Logas)",
+   "lat": 37.1,
+   "lon": -8.67,
+   "region": "Portugal",
+   "about": "On the coast of Portugal. Boscawen caught a French fleet here in August 1759 and Equiano watched the fighting from the Namur’s deck.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "belle-isle",
+   "name": "Belle-Île",
+   "lat": 47.34,
+   "lon": -3.17,
+   "region": "France",
+   "via": {
+    "spithead": [
+     [
+      -3,
+      48.5
+     ]
+    ]
+   },
+   "about": "An island off the coast of Brittany, captured by British forces in 1761. Equiano is in the landing and the siege as a boy of about sixteen.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.12,
+   "region": "England",
+   "via": {
+    "belle-isle": [
+     [
+      -3,
+      49
+     ],
+     [
+      -1.5,
+      50.2
+     ]
+    ],
+    "smyrna": [
+     [
+      24,
+      37
+     ],
+     [
+      16,
+      38
+     ],
+     [
+      10,
+      40
+     ],
+     [
+      -6,
+      36
+     ],
+     [
+      -10,
+      40
+     ],
+     [
+      -9,
+      45
+     ],
+     [
+      -3,
+      49
+     ]
+    ],
+    "cadiz": [
+     [
+      -9.5,
+      38
+     ],
+     [
+      -10,
+      44
+     ],
+     [
+      -5,
+      49
+     ]
+    ]
+   },
+   "about": "Equiano’s home as an adult and the centre of the abolition movement. He is baptized in Westminster in 1759, is carried off from Deptford in 1762, and lives here for most of his free life.",
+   "named": [
+    "c003-p0009",
+    "c005-p0006",
+    "c006-p0001",
+    "c007-p0002",
+    "c009-p0005",
+    "c011-p0002",
+    "c012-p0002",
+    "c014-p0010",
+    "c015-p0001"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "montserrat",
+   "major": true,
+   "name": "Montserrat",
+   "lat": 16.74,
+   "lon": -62.19,
+   "region": "Montserrat",
+   "via": {
+    "london": [
+     [
+      1.5,
+      51
+     ],
+     [
+      -3,
+      48.5
+     ],
+     [
+      -20,
+      38
+     ],
+     [
+      -45,
+      25
+     ],
+     [
+      -60,
+      17.5
+     ]
+    ]
+   },
+   "about": "A small British island in the Leeward Islands, and Equiano’s home from 1763 to 1766 as Robert King’s slave. He buys his freedom here in July 1766.",
+   "named": [
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0011",
+    "c011-p0001",
+    "c014-p0011"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "st-eustatia",
+   "name": "St. Eustatia",
+   "lat": 17.49,
+   "lon": -62.97,
+   "region": "St. Eustatia",
+   "about": "A free-trading Dutch island close to Montserrat. Equiano buys small goods here to sell at a profit, the start of the savings that buy his freedom.",
+   "named": [
+    "c007-p0026",
+    "c008-p0005",
+    "c009-p0003",
+    "c010-p0002",
+    "c011-p0002"
+   ],
+   "first": "c007-p0026"
+  },
+  {
+   "id": "st-kitts",
+   "name": "St. Kitts",
+   "lat": 17.3,
+   "lon": -62.73,
+   "region": "St. Kitts",
+   "about": "A neighbouring British island. Equiano reaches Basseterre in July 1767 on his way to Montserrat and then England.",
+   "named": [
+    "c007-p0022",
+    "c008-p0006",
+    "c011-p0002"
+   ],
+   "first": "c007-p0022"
+  },
+  {
+   "id": "savannah",
+   "major": true,
+   "name": "Savannah, Georgia",
+   "lat": 32.08,
+   "lon": -81.09,
+   "region": "Georgia",
+   "about": "A port in the colony of Georgia, to which Equiano sails several times with enslaved people and goods. A doctor beats him badly here in 1764, and two men try to kidnap him in 1767.",
+   "named": [
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0002"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "charleston",
+   "name": "Charles Town (Charleston)",
+   "lat": 32.78,
+   "lon": -79.93,
+   "region": "South Carolina",
+   "about": "The chief port of South Carolina, where ships from the islands sold enslaved people. Some historians cite South Carolina records in the debate about Equiano’s birthplace.",
+   "named": [
+    "c007-p0025",
+    "c008-p0011",
+    "c009-p0002"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "philadelphia",
+   "major": true,
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.17,
+   "region": "Pennsylvania",
+   "via": {
+    "montserrat": [
+     [
+      -66,
+      22
+     ],
+     [
+      -72,
+      32
+     ]
+    ]
+   },
+   "about": "A Quaker-founded city that Equiano visits in 1765, 1766 and again in the 1780s. He admires its streets and its free Black community.",
+   "named": [
+    "c007-p0013",
+    "c008-p0008",
+    "c009-p0002",
+    "c015-p0030"
+   ],
+   "first": "c007-p0013"
+  },
+  {
+   "id": "abaco",
+   "name": "Abaco (Bahamas)",
+   "lat": 26.4,
+   "lon": -77.0,
+   "region": "Bahamas",
+   "about": "A ship Equiano sails on is wrecked on the Bahama Bank in February 1767. The crew survive on a small cay and then in an open boat.",
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "new-providence",
+   "name": "New Providence (Nassau)",
+   "lat": 25.05,
+   "lon": -77.35,
+   "region": "Bahamas",
+   "about": "The main Bahamian port, which Equiano and his captain reach in a small boat after a terrible storm.",
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "martinique",
+   "name": "Martinique",
+   "lat": 14.74,
+   "lon": -61.18,
+   "region": "Martinique",
+   "about": "A French island. Equiano sails here from Savannah, admires the town of St. Pierre and notes that slaves there seemed better treated than on British islands.",
+   "named": [
+    "c007-p0028",
+    "c010-p0001",
+    "c011-p0001",
+    "c014-p0011"
+   ],
+   "first": "c007-p0028"
+  },
+  {
+   "id": "oporto",
+   "name": "Oporto",
+   "lat": 41.15,
+   "lon": -8.61,
+   "region": "Portugal",
+   "via": {
+    "london": [
+     [
+      -3,
+      49
+     ],
+     [
+      -10,
+      44
+     ]
+    ]
+   },
+   "about": "A port on the Douro in northern Portugal, reached in 1769 at carnival time, on one of Equiano’s Mediterranean voyages.",
+   "named": [
+    "c011-p0010"
+   ],
+   "first": "c011-p0010"
+  },
+  {
+   "id": "leghorn",
+   "name": "Leghorn (Livorno)",
+   "lat": 43.55,
+   "lon": 10.31,
+   "region": "Italy",
+   "via": {
+    "gibraltar": [
+     [
+      0,
+      37.5
+     ],
+     [
+      5,
+      40
+     ],
+     [
+      8,
+      42.5
+     ]
+    ]
+   },
+   "about": "A free port in Tuscany. Equiano sails to Nice, Villa Franca and Leghorn in 1768–69.",
+   "named": [
+    "c011-p0009"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "region": "Italy",
+   "about": "A city that Equiano calls one of the finest he ever saw, with marble palaces and gardens.",
+   "named": [
+    "c011-p0010"
+   ],
+   "first": "c011-p0010"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "via": {
+    "genoa": [
+     [
+      9,
+      43
+     ],
+     [
+      12,
+      41.2
+     ]
+    ]
+   },
+   "about": "A bay city Equiano finds clean and beautiful. He sees Vesuvius burning here.",
+   "named": [
+    "c011-p0010"
+   ],
+   "first": "c011-p0010"
+  },
+  {
+   "id": "smyrna",
+   "name": "Smyrna (Izmir)",
+   "lat": 38.42,
+   "lon": 27.14,
+   "region": "Turkey",
+   "via": {
+    "naples": [
+     [
+      15.5,
+      38
+     ],
+     [
+      19,
+      36.5
+     ],
+     [
+      23.5,
+      36.3
+     ],
+     [
+      26,
+      37.5
+     ]
+    ]
+   },
+   "about": "An Ottoman port that Equiano visits twice in 1768–70. A plague breaks out while the ship is there.",
+   "named": [
+    "c011-p0009",
+    "c012-p0003"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "arctic",
+   "major": true,
+   "name": "The Arctic (Spitsbergen)",
+   "lat": 79.5,
+   "lon": 12.0,
+   "region": "Arctic",
+   "approx": true,
+   "via": {
+    "london": [
+     [
+      2,
+      54
+     ],
+     [
+      3,
+      60
+     ],
+     [
+      5,
+      68
+     ],
+     [
+      10,
+      75
+     ]
+    ]
+   },
+   "about": "In the summer of 1773 Equiano sails north with Dr. Irving on Phipps’s expedition to find a route over the North Pole. The ships reach the ice about 80 degrees north, near Svalbard, and are trapped for days before they escape.",
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "Spain",
+   "via": {
+    "london": [
+     [
+      -5,
+      49
+     ],
+     [
+      -10,
+      44
+     ],
+     [
+      -9.5,
+      38
+     ]
+    ]
+   },
+   "about": "The Spanish port where Equiano arrives on the Hope in 1774, in the weeks around his conversion, and again in 1775.",
+   "named": [
+    "c012-p0008",
+    "c014-p0001"
+   ],
+   "first": "c012-p0008"
+  },
+  {
+   "id": "malaga",
+   "name": "Malaga",
+   "lat": 36.72,
+   "lon": -4.42,
+   "region": "Spain",
+   "about": "A port on the south coast of Spain. Equiano is moved by its cathedral and argues with a priest about religion.",
+   "named": [
+    "c014-p0001"
+   ],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "jamaica",
+   "major": true,
+   "name": "Jamaica (Kingston)",
+   "lat": 17.97,
+   "lon": -76.79,
+   "region": "Jamaica",
+   "via": {
+    "london": [
+     [
+      -5,
+      49
+     ],
+     [
+      -20,
+      38
+     ],
+     [
+      -45,
+      25
+     ],
+     [
+      -65,
+      19
+     ],
+     [
+      -73,
+      18.5
+     ]
+    ]
+   },
+   "about": "A British sugar colony with a large enslaved population. Equiano calls here in 1771–72 and again in 1776, where he is cheated of wages and cannot get justice.",
+   "named": [
+    "c008-p0008",
+    "c010-p0010",
+    "c011-p0001",
+    "c014-p0001",
+    "c015-p0004"
+   ],
+   "first": "c008-p0008"
+  },
+  {
+   "id": "mosquito",
+   "major": true,
+   "name": "Mosquito Shore",
+   "lat": 15.0,
+   "lon": -83.17,
+   "region": "Nicaragua",
+   "approx": true,
+   "via": {
+    "jamaica": [
+     [
+      -78,
+      16.5
+     ],
+     [
+      -82,
+      15.5
+     ]
+    ]
+   },
+   "about": "The Caribbean coast of Central America, in present-day Nicaragua and Honduras, home of the Miskito people. In 1775–76 Equiano helps Dr. Irving to start a plantation here with enslaved workers.",
+   "named": [
+    "c014-p0001"
+   ],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.37,
+   "lon": -4.14,
+   "region": "England",
+   "about": "Where Equiano lands in January 1777 after returning from Jamaica, happy to be back in England.",
+   "named": [
+    "c006-p0021",
+    "c008-p0003",
+    "c011-p0002",
+    "c014-p0019"
+   ],
+   "first": "c006-p0021"
+  },
+  {
+   "id": "sierra-leone",
+   "major": true,
+   "name": "Sierra Leone",
+   "lat": 8.48,
+   "lon": -13.23,
+   "region": "Sierra Leone",
+   "via": {
+    "london": [
+     [
+      -8,
+      46
+     ],
+     [
+      -14,
+      35
+     ],
+     [
+      -18,
+      22
+     ],
+     [
+      -17,
+      12
+     ]
+    ]
+   },
+   "about": "A settlement for freed and poor Black Londoners, founded in 1787. Equiano is appointed commissary for the expedition but is dismissed after complaining of its mismanagement.",
+   "named": [
+    "c015-p0040"
+   ],
+   "first": "c015-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "essaka"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "benin"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "scene",
+   "place": "coast"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "barbados"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "route",
+   "route": [
+    "coast",
+    "barbados"
+   ],
+   "label": "The Middle Passage, 1756–57"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "virginia"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "route",
+   "route": [
+    "barbados",
+    "virginia"
+   ],
+   "label": "Barbados to Virginia"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "falmouth"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "route",
+   "route": [
+    "virginia",
+    "falmouth"
+   ],
+   "label": "Virginia to England, early 1757"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "guernsey"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "spithead"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "louisbourg"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "scene",
+   "place": "gibraltar"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "mention",
+   "place": "lagos"
+  },
+  {
+   "at": "c006-p0029",
+   "kind": "scene",
+   "place": "belle-isle"
+  },
+  {
+   "at": "c006-p0031",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "route",
+   "route": [
+    "london",
+    "montserrat"
+   ],
+   "label": "Deptford to Montserrat, December 1762 to February 1763"
+  },
+  {
+   "at": "c007-p0008",
+   "kind": "scene",
+   "place": "montserrat"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "mention",
+   "place": "charleston"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "scene",
+   "place": "st-eustatia"
+  },
+  {
+   "at": "c008-p0014",
+   "kind": "scene",
+   "place": "savannah"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "new-providence"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "scene",
+   "place": "abaco"
+  },
+  {
+   "at": "c010-p0013",
+   "kind": "scene",
+   "place": "martinique"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "st-kitts"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "scene",
+   "place": "smyrna"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "mention",
+   "place": "leghorn"
+  },
+  {
+   "at": "c011-p0010",
+   "kind": "scene",
+   "place": "oporto"
+  },
+  {
+   "at": "c011-p0010",
+   "kind": "scene",
+   "place": "genoa"
+  },
+  {
+   "at": "c011-p0010",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "arctic"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "route",
+   "route": [
+    "london",
+    "arctic"
+   ],
+   "label": "The Phipps expedition towards the Pole, 1773"
+  },
+  {
+   "at": "c012-p0008",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c014-p0005",
+   "kind": "scene",
+   "place": "malaga"
+  },
+  {
+   "at": "c014-p0011",
+   "kind": "scene",
+   "place": "mosquito"
+  },
+  {
+   "at": "c014-p0019",
+   "kind": "scene",
+   "place": "jamaica"
+  },
+  {
+   "at": "c014-p0019",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c015-p0043",
+   "kind": "route",
+   "route": [
+    "london",
+    "sierra-leone"
+   ],
+   "label": "The Sierra Leone expedition, 1787"
+  },
+  {
+   "at": "c015-p0049",
+   "kind": "scene",
+   "place": "sierra-leone"
+  }
+ ]
+}
