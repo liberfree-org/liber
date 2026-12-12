@@ -67,3 +67,6 @@ Newest last. One block per run.
 - **the-land-of-little-rain**: 57 notes, 18 people, 21 places, 4 plates
 - Voyages of Doctor Dolittle: 3 Lofting caricature pictures left out. Riders of the Purple Sage: 1912 Duer pictures fail the rule (died 1964). Parnassus on Wheels is US-only (flagged). Romance (Conrad/Ford) parked: SE download 404.
 - Incident: PR 80 carried a store entry for the parked Narcissus book and broke the Bookstream build from about 02:50 to 03:30 UTC; PR 81 removed it, and finish now writes the store entry only after every gate passes.
+
+## Run 6 (2026-12-12 03:50 UTC)
+8 of 10 shipped: The Small Bachelor, Memoirs of a Revolutionist (map), The Man Who Knew, Marius the Epicurean (map), The Mucker (map), The Just Men of Cordova (map), The Three Just Men, Uneasy Money (map). No pictures in this run. Parked Voodoo Planet (1959) and Triplanetary (1934): US public domain only by non-renewal, outside the 1930 rule; 23 more such queued titles moved to held. Read-to-me installed for 18 run 3-4 books (83-96% matched). All gates pass: word check, libercheck with ID locks, EPUBCheck, phone and e-ink smoke.

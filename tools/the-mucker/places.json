@@ -1,0 +1,409 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "description": "From Chicago’s West Side to a yacht in the Pacific, an invented island, and the Mexican border.",
+ "start": "chicago",
+ "view": {
+  "world": true,
+  "center": [
+   -130,
+   32
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5,
+  "overviewZoom": 1
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "midwest",
+   "Chicago and the Midwest",
+   [
+    "Midwest"
+   ]
+  ],
+  [
+   "west",
+   "San Francisco",
+   [
+    "West"
+   ]
+  ],
+  [
+   "pacific",
+   "The Pacific",
+   [
+    "Pacific"
+   ]
+  ],
+  [
+   "east",
+   "New York",
+   [
+    "East"
+   ]
+  ],
+  [
+   "border",
+   "The border",
+   [
+    "Border"
+   ]
+  ],
+  [
+   "mexico",
+   "Mexico",
+   [
+    "Mexico"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "chicago",
+   "name": "Chicago, West Side",
+   "lat": 41.89,
+   "lon": -87.68,
+   "region": "Midwest",
+   "names": [
+    "Grand Avenue",
+    "Chicago"
+   ],
+   "about": "Billy’s home streets: the alleys behind Grand Avenue, the Lake Street police station and the La Salle Street rail terminal.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.78,
+   "lon": -122.42,
+   "region": "West",
+   "names": [
+    "San Francisco",
+    "Frisco"
+   ],
+   "about": "The waterfront where Billy wakes up shanghaied aboard the Halfmoon.",
+   "zoom": 7
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.31,
+   "lon": -157.86,
+   "region": "Pacific",
+   "names": [
+    "Honolulu"
+   ],
+   "about": "The bark Halfmoon anchors beside the Hardings’ yacht Lotus.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "midpac",
+   "name": "Mid-Pacific (approximate)",
+   "lat": 14.0,
+   "lon": -155.0,
+   "region": "Pacific",
+   "names": [
+    "the Pacific"
+   ],
+   "about": "Where the Lotus is taken. The book gives no coordinates, so this is a rough guess.",
+   "zoom": 4,
+   "approx": true
+  },
+  {
+   "id": "island",
+   "name": "The island (approximate)",
+   "lat": 20.0,
+   "lon": 143.0,
+   "region": "Pacific",
+   "names": [
+    "the island"
+   ],
+   "about": "The unnamed island where the Halfmoon is wrecked, home to descendants of exiled Japanese. It is invented; this point is a rough guess in the western Pacific.",
+   "zoom": 5,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.99,
+   "region": "East",
+   "names": [
+    "New York"
+   ],
+   "about": "Riverside Drive, where the Hardings live, and a gym near the Battery where Billy takes up boxing.",
+   "zoom": 7
+  },
+  {
+   "id": "joliet",
+   "name": "Joliet, Illinois",
+   "lat": 41.52,
+   "lon": -88.08,
+   "region": "Midwest",
+   "names": [
+    "Joliet"
+   ],
+   "about": "The state penitentiary where Billy is being taken when he escapes.",
+   "zoom": 7
+  },
+  {
+   "id": "kansascity",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.58,
+   "region": "Midwest",
+   "names": [
+    "Kansas City"
+   ],
+   "about": "Billy and Bridge walk toward it; Sergeant Flannagan arrives by train.",
+   "zoom": 7
+  },
+  {
+   "id": "elpaso",
+   "name": "El Paso and Juárez",
+   "lat": 31.76,
+   "lon": -106.49,
+   "region": "Border",
+   "names": [
+    "El Paso",
+    "Juarez"
+   ],
+   "about": "The Texas border city, facing Ciudad Juárez across the Rio Grande.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "camp",
+   "name": "Pesita’s camp (approximate)",
+   "lat": 29.0,
+   "lon": -108.0,
+   "region": "Mexico",
+   "names": [
+    "Pesita’s camp"
+   ],
+   "about": "The outlaw’s mountain camp. It is invented; the point is a rough guess in western Chihuahua.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "cuivaca",
+   "name": "Cuivaca (approximate)",
+   "lat": 29.6,
+   "lon": -107.4,
+   "region": "Mexico",
+   "names": [
+    "Cuivaca"
+   ],
+   "about": "The town whose bank Billy robs for Pesita. It is the book’s own invention; the point is a rough guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "orobo",
+   "name": "El Orobo Rancho (approximate)",
+   "lat": 30.9,
+   "lon": -107.6,
+   "region": "Mexico",
+   "names": [
+    "El Orobo"
+   ],
+   "about": "The Hardings’ ranch in northern Chihuahua, ten miles or so from the border. It is invented; the point is a rough guess.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "chicago"
+  ],
+  [
+   2,
+   "Being unfamiliar with San Francisco",
+   "sf"
+  ],
+  [
+   3,
+   null,
+   "midpac"
+  ],
+  [
+   3,
+   "came to Honolulu and lay at anchor",
+   "honolulu"
+  ],
+  [
+   4,
+   null,
+   "honolulu"
+  ],
+  [
+   5,
+   null,
+   "honolulu"
+  ],
+  [
+   5,
+   "Frisco to Yokohama with dynamite",
+   "midpac"
+  ],
+  [
+   8,
+   null,
+   "midpac"
+  ],
+  [
+   9,
+   null,
+   "island"
+  ],
+  [
+   18,
+   "third-floor gymnasium",
+   "newyork"
+  ],
+  [
+   19,
+   null,
+   "newyork"
+  ],
+  [
+   21,
+   null,
+   "chicago"
+  ],
+  [
+   22,
+   null,
+   "joliet"
+  ],
+  [
+   23,
+   "It was noon when the two sauntered into Kansas City",
+   "kansascity"
+  ],
+  [
+   24,
+   null,
+   "kansascity"
+  ],
+  [
+   26,
+   null,
+   "elpaso"
+  ],
+  [
+   27,
+   null,
+   "camp"
+  ],
+  [
+   30,
+   "Billy Byrne, captain, rode into Cuivaca",
+   "cuivaca"
+  ],
+  [
+   31,
+   null,
+   "orobo"
+  ],
+  [
+   32,
+   "Billy rode until the few remaining lights of Cuivaca",
+   "cuivaca"
+  ],
+  [
+   33,
+   null,
+   "orobo"
+  ],
+  [
+   37,
+   null,
+   "orobo"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "came to Honolulu and lay at anchor",
+   [
+    "sf",
+    "honolulu"
+   ],
+   "San Francisco to Honolulu"
+  ],
+  [
+   5,
+   "Frisco to Yokohama with dynamite",
+   [
+    "honolulu",
+    "midpac",
+    "island"
+   ],
+   "Out of Honolulu, then wrecked"
+  ],
+  [
+   22,
+   "Santa Fe freight",
+   [
+    "chicago",
+    "joliet",
+    "kansascity"
+   ],
+   "Chicago to Kansas City"
+  ],
+  [
+   26,
+   "Sergeant Flannagan landed in El Paso",
+   [
+    "kansascity",
+    "elpaso",
+    "orobo"
+   ],
+   "Kansas City to the border"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "railroad yards",
+   "chicago"
+  ],
+  [
+   18,
+   "third-floor gymnasium",
+   "newyork"
+  ],
+  [
+   21,
+   "New York Central train",
+   "newyork"
+  ],
+  [
+   22,
+   "fifty miles west of Joliet",
+   "joliet"
+  ],
+  [
+   29,
+   "between Chihuahua and Juarez",
+   "elpaso"
+  ]
+ ]
+}
