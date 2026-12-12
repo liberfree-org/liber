@@ -87,25 +87,63 @@
   if (q) {
     var out = document.getElementById("results"), n = document.getElementById("count");
     var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    function search(c, terms) {
+      return c.books.map(function (b) {
+        var score = 0, t = norm(b.t), a = norm(b.a), g = norm(b.g.join(" ")), d = norm(b.d);
+        for (var i = 0; i < terms.length; i++) {
+          var w = terms[i], s = 0;
+          if (t.indexOf(w) >= 0) s = t.indexOf(w) === 0 ? 10 : 8;
+          else if (a.indexOf(w) >= 0) s = 6;
+          else if (g.indexOf(w) >= 0) s = 3;
+          else if (d.indexOf(w) >= 0) s = 1;
+          if (!s) return null;
+          score += s;
+        }
+        return { b: b, score: score + (b.live ? 0.5 : 0) };
+      }).filter(Boolean).sort(function (x, y) { return y.score - x.score; });
+    }
+    /* Typo help: swap each unknown word for the nearest word in a title or author name (edit distance). */
+    function dist(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      var prev = [], cur, i, j;
+      for (j = 0; j <= b.length; j++) prev[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        cur = [i];
+        for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+      }
+      return prev[b.length];
+    }
+    var vocab = null;
+    function fix(c, terms) {
+      if (!vocab) {
+        var seen = {};
+        c.books.forEach(function (b) { norm(b.t + " " + b.a + " " + b.g.join(" ")).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2) seen[w] = 1; }); });
+        vocab = Object.keys(seen);
+      }
+      return terms.map(function (w) {
+        if (vocab.indexOf(w) >= 0 || w.length < 3) return w;
+        var best = w, bd = w.length < 6 ? 1 : 2;
+        vocab.forEach(function (v) { var d = dist(w, v); if (d <= bd && (d < bd || best === w)) { best = v; bd = d; } });
+        return best;
+      });
+    }
+    var browse = '<a href="' + root + 'browse/">browse by genre</a>';
     function run() {
       var terms = norm(q.value).split(/\s+/).filter(Boolean);
       if (!terms.length) { out.innerHTML = ""; n.textContent = ""; return; }
       load().then(function (c) {
-        var hits = c.books.map(function (b) {
-          var score = 0, t = norm(b.t), a = norm(b.a), g = norm(b.g.join(" ")), d = norm(b.d);
-          for (var i = 0; i < terms.length; i++) {
-            var w = terms[i], s = 0;
-            if (t.indexOf(w) >= 0) s = t.indexOf(w) === 0 ? 10 : 8;
-            else if (a.indexOf(w) >= 0) s = 6;
-            else if (g.indexOf(w) >= 0) s = 3;
-            else if (d.indexOf(w) >= 0) s = 1;
-            if (!s) return null;
-            score += s;
-          }
-          return { b: b, score: score + (b.live ? 0.5 : 0) };
-        }).filter(Boolean).sort(function (x, y) { return y.score - x.score; });
+        var hits = search(c, terms), said = "“" + esc(q.value) + "”";
+        if (hits.length) {
+          n.textContent = hits.length + (hits.length === 1 ? " book" : " books") + " for “" + q.value + "”";
+        } else {
+          var fixed = fix(c, terms);
+          hits = fixed.join(" ") !== terms.join(" ") ? search(c, fixed) : [];
+          n.innerHTML = hits.length
+            ? "Nothing found for " + said + ". Showing results for <a href=\"?q=" + encodeURIComponent(fixed.join(" ")) + "\">" + esc(fixed.join(" ")) + "</a>."
+            : "Nothing found for " + said + ". Try an author, or " + browse + ".";
+        }
         out.innerHTML = hits.map(function (h) { return card(h.b); }).join("");
-        n.textContent = hits.length ? hits.length + (hits.length === 1 ? " book" : " books") + " for “" + q.value + "”" : "Nothing found for “" + q.value + "”. Try an author, or browse by genre.";
       });
     }
     q.value = new URLSearchParams(location.search).get("q") || "";
