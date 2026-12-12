@@ -1,0 +1,77 @@
+{
+  "liber": "0.1",
+  "id": "urn:liber:short-works:standard-ebooks",
+  "title": "Short Works",
+  "authors": [
+    {
+      "name": "Epictetus",
+      "role": "author"
+    },
+    {
+      "name": "George Long",
+      "role": "translator"
+    }
+  ],
+  "language": "en-GB",
+  "published": "1877",
+  "edition": "2026-12-12",
+  "rights": "public-domain",
+  "source": "https://standardebooks.org/ebooks/epictetus/short-works/george-long",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "A Reading from Homer",
+    "artist": "Lawrence Alma-Tadema",
+    "year": "1885",
+    "source": "https://standardebooks.org/ebooks/epictetus/short-works/george-long",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
+  "rights_check": "WORLD (rights_gate.py, 12 Dec 2026)",
+  "chapters": [
+    {
+      "file": "ch-001.html",
+      "title": "The Enchiridion",
+      "subtitle": "Or, Manual",
+      "words": 8188
+    },
+    {
+      "file": "ch-002.html",
+      "title": "Fragments",
+      "words": 8158
+    },
+    {
+      "file": "notes.html",
+      "title": "Notes",
+      "kind": "notes",
+      "words": 2938
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Stoic terms, ancient names and customs, explained in a line or two for a first-time reader.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who the teacher, the pupil and the old philosophers were.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    }
+  ]
+}
