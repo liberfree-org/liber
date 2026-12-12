@@ -263,7 +263,7 @@ def build_people(book, src, chapters, book_title):
         out.append("</section>")
     out.append(f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "people.html").write_text(
-        page(f"Characters · {book_title}", extra_nav("Characters", ("index.html", "Contents"), ("timeline.html", "Timeline")),
+        page(f"Characters · {book_title}", extra_nav("Characters", ("index.html", "Contents"), AFTER_PEOPLE[0]),
              "\n".join(out)), encoding="utf-8")
 
     data = header(src, "people")
@@ -428,13 +428,22 @@ def build_places(book, src, chapters, book_title):
                   + '. All are fitted to modern positions by hand, so places can sit a mile or two off.' if src.get("period") else "")
                + '</p>')
     (book / "places.html").write_text(
-        page(f"Places · {book_title}", extra_nav("Places", ("timeline.html", "Timeline"), AFTER_PLACES[0]),
+        page(f"Places · {book_title}", extra_nav("Places", BEFORE_PLACES[0], AFTER_PLACES[0]),
              "\n".join(out)), encoding="utf-8")
     return len(out_places), len(items)
 
 
+AFTER_PEOPLE = [("timeline.html", "Timeline")]   # books without a timeline skip straight on
+BEFORE_PLACES = [("timeline.html", "Timeline")]
+
+
 def main(book, src_dir):
     book, src_dir = Path(book), Path(src_dir)
+    if not (src_dir / "timeline.json").exists():
+        AFTER_PEOPLE[0] = (("places.html", "Places") if (src_dir / "places.json").exists()
+                           else ("illustrations.html", "Illustrations") if (src_dir / "plates.json").exists()
+                           else ("index.html", "Contents"))
+        BEFORE_PLACES[0] = ("people.html", "Characters") if (src_dir / "people.json").exists() else ("index.html", "Contents")
     manifest = json.loads((book / "book.json").read_text(encoding="utf-8"))
     chapters = sum(1 for c in manifest["chapters"] if re.match(r"ch-\d{3}\.html$", c["file"]))
     set_labels(manifest)
