@@ -1,0 +1,1027 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Doyle",
+ "description": "Twelve late cases across Holmes’s London, the English counties and the world beyond.",
+ "start": "bakerst",
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "groups": [
+  [
+   "london",
+   "Holmes’s London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "The English counties",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "names": [
+    "Baker Street"
+   ],
+   "about": "Holmes’s rooms, where most of these cases begin.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Avenue Turkish baths",
+   "lat": 51.5072,
+   "lon": -0.1265,
+   "region": "London",
+   "names": [
+    "Northumberland Avenue"
+   ],
+   "about": "The Turkish bath where Holmes and Watson take their steam. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "carlton",
+   "name": "Carlton Club, Pall Mall",
+   "lat": 51.5066,
+   "lon": -0.1333,
+   "region": "London",
+   "names": [
+    "Carlton Club"
+   ],
+   "about": "The Conservative club from which Sir James Damery writes to Holmes. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "simpsons",
+   "name": "Simpson’s in the Strand",
+   "lat": 51.51,
+   "lon": -0.1203,
+   "region": "London",
+   "names": [
+    "Simpson’s"
+   ],
+   "about": "The famous Strand restaurant where Holmes meets his agent. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "berkeleysq",
+   "name": "Berkeley Square",
+   "lat": 51.5097,
+   "lon": -0.1476,
+   "region": "London",
+   "names": [
+    "Berkeley Square"
+   ],
+   "about": "General de Merville’s house is at 104 Berkeley Square. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "charingcross",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "The station and hospital by the Grand Hotel, where a street attack takes place. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half Moon Street",
+   "lat": 51.5065,
+   "lon": -0.1467,
+   "region": "London",
+   "names": [
+    "Half Moon Street"
+   ],
+   "about": "The invented “Dr. Hill Barton” gives his address here, in Mayfair. (The Illustrious Client)",
+   "zoom": 16
+  },
+  {
+   "id": "vernonlodge",
+   "name": "Vernon Lodge, Kingston",
+   "lat": 51.4123,
+   "lon": -0.3007,
+   "region": "London",
+   "names": [
+    "Vernon Lodge"
+   ],
+   "about": "Baron Gruner’s large house by the Thames. The house is invented; placed in Kingston. (The Illustrious Client)",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "throgmorton",
+   "name": "Throgmorton Street",
+   "lat": 51.516,
+   "lon": -0.087,
+   "region": "London",
+   "names": [
+    "Throgmorton Street"
+   ],
+   "about": "A City street by the Stock Exchange, where Dodd’s firm has its work. (The Blanched Soldier)",
+   "zoom": 16
+  },
+  {
+   "id": "euston",
+   "name": "Euston Station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "region": "London",
+   "names": [
+    "Euston"
+   ],
+   "about": "The London terminus for trains to Bedford. (The Blanched Soldier)",
+   "zoom": 16
+  },
+  {
+   "id": "moorside",
+   "name": "Moorside Gardens",
+   "lat": 51.5,
+   "lon": -0.2,
+   "region": "London",
+   "names": [
+    "Moorside Gardens"
+   ],
+   "about": "Count Sylvius’s address at No. 136. The street is invented; placed roughly in west London. (The Mazarin Stone)",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "minories",
+   "name": "The Minories",
+   "lat": 51.5115,
+   "lon": -0.0722,
+   "region": "London",
+   "names": [
+    "Minories"
+   ],
+   "about": "A street by the Tower, where Holmes’s case file mentions a pawnbroker’s shop. (The Mazarin Stone)",
+   "zoom": 16
+  },
+  {
+   "id": "holbornbar",
+   "name": "Holborn Bar",
+   "lat": 51.5174,
+   "lon": -0.1119,
+   "region": "London",
+   "names": [
+    "Holborn Bar"
+   ],
+   "about": "The old City boundary on High Holborn. (The Three Gables)",
+   "zoom": 16
+  },
+  {
+   "id": "grosvenorsq",
+   "name": "Grosvenor Square",
+   "lat": 51.5105,
+   "lon": -0.153,
+   "region": "London",
+   "names": [
+    "Grosvenor Square"
+   ],
+   "about": "The grand Mayfair address of Isadora Klein. (The Three Gables)",
+   "zoom": 16
+  },
+  {
+   "id": "threegables",
+   "name": "The Three Gables, Harrow Weald",
+   "lat": 51.615,
+   "lon": -0.327,
+   "region": "London",
+   "names": [
+    "Three Gables",
+    "Harrow Weald"
+   ],
+   "about": "Mrs. Maberley’s house. Invented; placed in Harrow Weald, north-west of London. (The Three Gables)",
+   "zoom": 13,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "mincing",
+   "name": "Mincing Lane",
+   "lat": 51.5107,
+   "lon": -0.0813,
+   "region": "London",
+   "names": [
+    "Mincing Lane"
+   ],
+   "about": "The tea and sugar brokers’ street in the City where Ferguson works. (The Sussex Vampire)",
+   "zoom": 16
+  },
+  {
+   "id": "ryder",
+   "name": "Little Ryder Street",
+   "lat": 51.5071,
+   "lon": -0.1368,
+   "region": "London",
+   "names": [
+    "Little Ryder Street"
+   ],
+   "about": "The invented street of Nathan Garrideb’s rooms, placed in St. James’s. (The Three Garridebs)",
+   "zoom": 16,
+   "approx": true
+  },
+  {
+   "id": "waterlooroad",
+   "name": "Waterloo Road",
+   "lat": 51.5038,
+   "lon": -0.1126,
+   "region": "London",
+   "names": [
+    "Waterloo Road"
+   ],
+   "about": "A road south of the river known for its nightclubs. (The Three Garridebs)",
+   "zoom": 15
+  },
+  {
+   "id": "claridges",
+   "name": "Claridge’s Hotel",
+   "lat": 51.5122,
+   "lon": -0.1473,
+   "region": "London",
+   "names": [
+    "Claridge’s"
+   ],
+   "about": "The Mayfair hotel from which Neil Gibson writes. (Thor Bridge)",
+   "zoom": 16
+  },
+  {
+   "id": "commercial",
+   "name": "Commercial Road",
+   "lat": 51.5148,
+   "lon": -0.06,
+   "region": "London",
+   "names": [
+    "Commercial Road"
+   ],
+   "about": "A long East End road, the address of a foreign trader. (The Creeping Man)",
+   "zoom": 15
+  },
+  {
+   "id": "brixton",
+   "name": "Brixton",
+   "lat": 51.4613,
+   "lon": -0.1156,
+   "region": "London",
+   "names": [
+    "South Brixton"
+   ],
+   "about": "The south London district of Mrs. Merrilow’s lodging-house. (The Veiled Lodger)",
+   "zoom": 14
+  },
+  {
+   "id": "lewisham",
+   "name": "Haven, Lewisham",
+   "lat": 51.46,
+   "lon": -0.01,
+   "region": "London",
+   "names": [
+    "Lewisham"
+   ],
+   "about": "The villa of the retired colourman. The house is invented; placed in Lewisham. (The Retired Colourman)",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "londonbridge",
+   "name": "London Bridge Station",
+   "lat": 51.5052,
+   "lon": -0.0864,
+   "region": "London",
+   "names": [
+    "London Bridge"
+   ],
+   "about": "Where trains leave for south-east London. (The Retired Colourman)",
+   "zoom": 16
+  },
+  {
+   "id": "lstreet",
+   "name": "Liverpool Street Station",
+   "lat": 51.5178,
+   "lon": -0.0823,
+   "region": "London",
+   "names": [
+    "Liverpool Street"
+   ],
+   "about": "The terminus for Essex and the east coast. (The Retired Colourman)",
+   "zoom": 16
+  },
+  {
+   "id": "haymarket",
+   "name": "Haymarket Theatre",
+   "lat": 51.5086,
+   "lon": -0.1322,
+   "region": "London",
+   "names": [
+    "Haymarket"
+   ],
+   "about": "A West End theatre. (The Retired Colourman)",
+   "zoom": 16
+  },
+  {
+   "id": "tuxbury",
+   "name": "Tuxbury Old Park, Bedfordshire",
+   "lat": 52.13,
+   "lon": -0.47,
+   "region": "England",
+   "names": [
+    "Tuxbury Old Park",
+    "Tuxbury Old Hall"
+   ],
+   "about": "Colonel Emsworth’s inaccessible house. Invented; placed near Bedford. (The Blanched Soldier)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford",
+   "lat": 52.135,
+   "lon": -0.4667,
+   "region": "England",
+   "names": [
+    "Bedford"
+   ],
+   "about": "The county town of Bedfordshire. (The Blanched Soldier)",
+   "zoom": 9
+  },
+  {
+   "id": "lamberley",
+   "name": "Lamberley, Sussex",
+   "lat": 51.03,
+   "lon": -0.3,
+   "region": "England",
+   "names": [
+    "Lamberley"
+   ],
+   "about": "Ferguson’s old house. Invented; placed in Sussex near Horsham. (The Sussex Vampire)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "horsham",
+   "name": "Horsham",
+   "lat": 51.0629,
+   "lon": -0.3258,
+   "region": "England",
+   "names": [
+    "Horsham"
+   ],
+   "about": "A Sussex market town. (The Sussex Vampire)",
+   "zoom": 9
+  },
+  {
+   "id": "thorplace",
+   "name": "Thor Place, Hampshire",
+   "lat": 51.04,
+   "lon": -1.25,
+   "region": "England",
+   "names": [
+    "Thor Place",
+    "Thor Bridge"
+   ],
+   "about": "Neil Gibson’s big estate, with its lake and the bridge. Invented; placed in Hampshire near Winchester. (Thor Bridge)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.0632,
+   "lon": -1.308,
+   "region": "England",
+   "names": [
+    "Winchester"
+   ],
+   "about": "The Hampshire county town, where the assizes sit. (Thor Bridge)",
+   "zoom": 9
+  },
+  {
+   "id": "camford",
+   "name": "Camford, university town",
+   "lat": 51.95,
+   "lon": -0.45,
+   "region": "England",
+   "names": [
+    "Camford"
+   ],
+   "about": "Professor Presbury’s university town. Invented; Doyle’s blend of Oxford and Cambridge, placed midway between them. (The Creeping Man)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "fulworth",
+   "name": "Fulworth, Sussex coast",
+   "lat": 50.75,
+   "lon": 0.2,
+   "region": "England",
+   "names": [
+    "Fulworth"
+   ],
+   "about": "The seaside village of the Gables school. Invented; placed on the coast near Beachy Head. (The Lion’s Mane)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.8739,
+   "lon": 0.0088,
+   "region": "England",
+   "names": [
+    "Lewes"
+   ],
+   "about": "A Sussex county town, where the Gables stand in the story’s geography. (The Lion’s Mane)",
+   "zoom": 9
+  },
+  {
+   "id": "abbasparva",
+   "name": "Abbas Parva, Berkshire",
+   "lat": 51.45,
+   "lon": -1.15,
+   "region": "England",
+   "names": [
+    "Abbas Parva"
+   ],
+   "about": "The small village where a circus tragedy took place. Invented; placed in Berkshire. (The Veiled Lodger)",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.3813,
+   "lon": 1.3862,
+   "region": "England",
+   "names": [
+    "Margate"
+   ],
+   "about": "A seaside town in Kent. (The Veiled Lodger)",
+   "zoom": 9
+  },
+  {
+   "id": "shoscombe",
+   "name": "Shoscombe Old Place, Berkshire",
+   "lat": 51.4,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Shoscombe Old Place",
+    "Shoscombe"
+   ],
+   "about": "Sir Robert Norberton’s house, park and stables. Invented; placed in Berkshire. (Shoscombe Old Place)",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket Heath",
+   "lat": 52.245,
+   "lon": 0.41,
+   "region": "England",
+   "names": [
+    "Newmarket Heath"
+   ],
+   "about": "The home of English horse racing. (Shoscombe Old Place)",
+   "zoom": 9
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.4862,
+   "lon": -1.8904,
+   "region": "England",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "A Midlands industrial city. (The Three Gables)",
+   "zoom": 8
+  },
+  {
+   "id": "littlepurlington",
+   "name": "Little Purlington, Essex",
+   "lat": 51.82,
+   "lon": 1.17,
+   "region": "England",
+   "names": [
+    "Little Purlington"
+   ],
+   "about": "A village by the sea mentioned in the retired colourman’s story. Invented; placed on the Essex coast. (The Retired Colourman)",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "broadmoor",
+   "name": "Broadmoor",
+   "lat": 51.369,
+   "lon": -0.797,
+   "region": "England",
+   "names": [
+    "Broadmoor"
+   ],
+   "about": "The criminal asylum in Berkshire. (The Retired Colourman)",
+   "zoom": 9
+  },
+  {
+   "id": "prague",
+   "name": "Prague, Bohemia",
+   "lat": 50.0755,
+   "lon": 14.4378,
+   "region": "Abroad",
+   "names": [
+    "Prague"
+   ],
+   "about": "Where Gruner’s crime was tried. (The Illustrious Client)",
+   "zoom": 5
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.7479,
+   "lon": 28.2293,
+   "region": "Abroad",
+   "names": [
+    "Pretoria"
+   ],
+   "about": "The Boer capital, taken by the British in 1900. (The Blanched Soldier)",
+   "zoom": 5
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.9249,
+   "lon": 18.4241,
+   "region": "Abroad",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "The South African port with its military hospital. (The Blanched Soldier)",
+   "zoom": 5
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9097,
+   "lon": -1.4044,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port where troopships landed from South Africa. (The Blanched Soldier)",
+   "zoom": 9
+  },
+  {
+   "id": "topeka",
+   "name": "Moorville, Kansas",
+   "lat": 39.0473,
+   "lon": -95.6752,
+   "region": "Abroad",
+   "names": [
+    "Moorville",
+    "Topeka"
+   ],
+   "about": "John Garrideb’s home town. Invented; placed near Topeka. (The Three Garridebs)",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "region": "Abroad",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The American city of the Garrideb case. (The Three Garridebs)",
+   "zoom": 5
+  },
+  {
+   "id": "manaus",
+   "name": "Manaus, Brazil",
+   "lat": -3.119,
+   "lon": -60.0217,
+   "region": "Abroad",
+   "names": [
+    "Manaus"
+   ],
+   "about": "Where Gibson met his wife. (Thor Bridge)",
+   "zoom": 5
+  },
+  {
+   "id": "splugen",
+   "name": "Splügen Pass",
+   "lat": 46.5,
+   "lon": 9.33,
+   "region": "Abroad",
+   "names": [
+    "Splugen Pass"
+   ],
+   "about": "The Alpine pass of an old crime of Baron Gruner. (The Illustrious Client)",
+   "zoom": 6
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Abroad",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where Douglas Maberley served and died. (The Three Gables)",
+   "zoom": 5
+  },
+  {
+   "id": "allahabad",
+   "name": "Allahabad",
+   "lat": 25.4358,
+   "lon": 81.8463,
+   "region": "Abroad",
+   "names": [
+    "Allahabad"
+   ],
+   "about": "A city in British India. (The Veiled Lodger)",
+   "zoom": 5
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "lat": -0.5897,
+   "lon": 101.3431,
+   "region": "Abroad",
+   "names": [
+    "Sumatra"
+   ],
+   "about": "Island of the giant rat that Holmes mentions. (The Sussex Vampire)",
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "northumberland"
+  ],
+  [
+   2,
+   "Vernon Lodge, near Kingston",
+   "vernonlodge"
+  ],
+  [
+   3,
+   null,
+   "bakerst"
+  ],
+  [
+   3,
+   "Tuxbury Old Park, near Bedford",
+   "tuxbury"
+  ],
+  [
+   4,
+   null,
+   "bakerst"
+  ],
+  [
+   5,
+   null,
+   "bakerst"
+  ],
+  [
+   5,
+   "The address was “The Three Gables, Harrow Weald.”",
+   "threegables"
+  ],
+  [
+   6,
+   null,
+   "bakerst"
+  ],
+  [
+   6,
+   "It was evening of a dull, foggy November day",
+   "lamberley"
+  ],
+  [
+   7,
+   null,
+   "bakerst"
+  ],
+  [
+   7,
+   "even Little Ryder Street",
+   "ryder"
+  ],
+  [
+   8,
+   null,
+   "bakerst"
+  ],
+  [
+   8,
+   "we went down to Thor Place",
+   "thorplace"
+  ],
+  [
+   9,
+   null,
+   "bakerst"
+  ],
+  [
+   9,
+   "Professor Presbury of Camford",
+   "camford"
+  ],
+  [
+   10,
+   null,
+   "fulworth"
+  ],
+  [
+   11,
+   null,
+   "bakerst"
+  ],
+  [
+   11,
+   "Abbas Parva tragedy",
+   "abbasparva"
+  ],
+  [
+   12,
+   null,
+   "bakerst"
+  ],
+  [
+   12,
+   "if Sir Robert was at Shoscombe Old Place",
+   "shoscombe"
+  ],
+  [
+   13,
+   null,
+   "bakerst"
+  ],
+  [
+   13,
+   "I set forth to Lewisham",
+   "lewisham"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "I was able to start forth on my mission to Bedfordshire",
+   [
+    "euston",
+    "bedford",
+    "tuxbury"
+   ],
+   "By train from Euston to Bedford and on to Tuxbury Old Park"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Prague affair",
+   "prague"
+  ],
+  [
+   2,
+   "Splugen Pass",
+   "splugen"
+  ],
+  [
+   2,
+   "Simpson’s",
+   "simpsons"
+  ],
+  [
+   2,
+   "Carlton Club and",
+   "carlton"
+  ],
+  [
+   2,
+   "104 Berkeley Square",
+   "berkeleysq"
+  ],
+  [
+   2,
+   "between the Grand Hotel and Charing Cross Station",
+   "charingcross"
+  ],
+  [
+   2,
+   "369 Half Moon Street",
+   "halfmoon"
+  ],
+  [
+   3,
+   "Throgmorton Street",
+   "throgmorton"
+  ],
+  [
+   3,
+   "hospital at Pretoria",
+   "pretoria"
+  ],
+  [
+   3,
+   "hospital at Cape Town",
+   "capetown"
+  ],
+  [
+   3,
+   "one from Southampton",
+   "southampton"
+  ],
+  [
+   4,
+   "workshop in the Minories",
+   "minories"
+  ],
+  [
+   5,
+   "Holborn Bar",
+   "holbornbar"
+  ],
+  [
+   5,
+   "Grosvenor Square",
+   "grosvenorsq"
+  ],
+  [
+   5,
+   "Birmingham",
+   "birmingham"
+  ],
+  [
+   5,
+   "attaché at Rome",
+   "rome"
+  ],
+  [
+   6,
+   "Mincing Lane, has made",
+   "mincing"
+  ],
+  [
+   6,
+   "South of Horsham",
+   "horsham"
+  ],
+  [
+   6,
+   "Sumatra",
+   "sumatra"
+  ],
+  [
+   7,
+   "Moorville, Kansas",
+   "topeka"
+  ],
+  [
+   7,
+   "Waterloo Road",
+   "waterlooroad"
+  ],
+  [
+   7,
+   "Native of Chicago",
+   "chicago"
+  ],
+  [
+   8,
+   "Claridge’s Hotel",
+   "claridges"
+  ],
+  [
+   8,
+   "reach Winchester by the evening train",
+   "winchester"
+  ],
+  [
+   8,
+   "Manaus",
+   "manaus"
+  ],
+  [
+   9,
+   "dated from the Commercial Road",
+   "commercial"
+  ],
+  [
+   10,
+   "Lewes",
+   "lewes"
+  ],
+  [
+   11,
+   "Margate",
+   "margate"
+  ],
+  [
+   11,
+   "Allahabad",
+   "allahabad"
+  ],
+  [
+   11,
+   "South Brixton",
+   "brixton"
+  ],
+  [
+   12,
+   "horsewhip on Newmarket Heath",
+   "newmarket"
+  ],
+  [
+   13,
+   "seats at the Haymarket Theatre",
+   "haymarket"
+  ],
+  [
+   13,
+   "Broadmoor",
+   "broadmoor"
+  ],
+  [
+   13,
+   "London Bridge",
+   "londonbridge"
+  ],
+  [
+   13,
+   "Liverpool Street",
+   "lstreet"
+  ],
+  [
+   13,
+   "Dispatched at 2:10 from Little Purlington",
+   "littlepurlington"
+  ]
+ ]
+}
