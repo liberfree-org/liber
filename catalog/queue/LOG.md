@@ -118,3 +118,6 @@ Merged PR 93. Audio installed: Arrowsmith 94%, Aspects 96%, Nightmare Abbey 92%,
 
 ## Run 17 (2026-12-12 13:08 UTC)
 Merged PR 94. Audio: Time Machine 96%, Clouds of Witness 91% installed; Don Juan skipped (recording covers 1 of 42 chapters). Through the Looking-Glass: 50 Tenniel plates added from IA throughlookinggl00carruoft (1899 Macmillan).
+
+## Run 17 (2026-12-12 13:10 UTC)
+Retitled the parked Narcissus book to The Children of the Sea (Conrad's 1897 US title; Charlie OK 12 Dec); slug the-children-of-the-sea, About notes the British title. READY, libercheck + smoke PASS.
