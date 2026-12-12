@@ -1,0 +1,261 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a London lunch to a bee farm on Long Island.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented village of Brookport is placed roughly, and the sea lane is drawn by hand and approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Wodehouse",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   46
+  ],
+  "zoom": 1.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "zoom": 7,
+   "about": "Where it starts: Bill Dawlish and Claire quarrel off Shaftesbury Avenue, and the lawyers’ office in Lincoln’s Inn Fields holds the news that changes his life.",
+   "named": [
+    "c002-p0001",
+    "c003-p0008",
+    "c004-p0002",
+    "c005-p0014",
+    "c006-p0064",
+    "c007-p0006",
+    "c009-p0008",
+    "c010-p0095",
+    "c016-p0007",
+    "c017-p0059",
+    "c019-p0011",
+    "c020-p0053",
+    "c023-p0033"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The port where Atlantic liners sailed. Claire’s touring company is playing here when Bill’s letter is sent after her.",
+   "named": [
+    "c002-p0054",
+    "c004-p0013",
+    "c005-p0103",
+    "c008-p0003"
+   ],
+   "first": "c002-p0054"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.805,
+   "lon": -1.087,
+   "region": "England",
+   "about": "The next date on Claire’s tour, and where Bill’s letter is first sent.",
+   "named": [
+    "c002-p0054",
+    "c005-p0105",
+    "c020-p0053"
+   ],
+   "first": "c002-p0054"
+  },
+  {
+   "id": "new-york",
+   "major": true,
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "zoom": 7,
+   "via": {
+    "southampton": [
+     [
+      -3.5,
+      49.7
+     ],
+     [
+      -12,
+      49.4
+     ],
+     [
+      -30,
+      46.5
+     ],
+     [
+      -50,
+      42.5
+     ],
+     [
+      -66,
+      40.5
+     ]
+    ]
+   },
+   "about": "Bill arrives under a false name and borrows a friend’s apartment on East Twenty-seventh Street. Broadway, its restaurants and its cabarets are where Nutty and Claire turn up.",
+   "named": [
+    "c002-p0006",
+    "c003-p0008",
+    "c004-p0022",
+    "c005-p0076",
+    "c006-p0001",
+    "c007-p0002",
+    "c008-p0007",
+    "c009-p0025",
+    "c010-p0015",
+    "c011-p0007",
+    "c013-p0001",
+    "c015-p0005",
+    "c020-p0088",
+    "c023-p0023",
+    "c026-p0008"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "brookport",
+   "name": "Brookport",
+   "lat": 40.74,
+   "lon": -73.1,
+   "region": "New York",
+   "approx": true,
+   "about": "An invented summer village on the Great South Bay, Long Island. Elizabeth Boyd’s bee farm is here, and so is much of the story. Placed roughly.",
+   "named": [
+    "c004-p0027",
+    "c005-p0084",
+    "c006-p0001",
+    "c007-p0022",
+    "c011-p0004",
+    "c013-p0029",
+    "c020-p0007"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "islip",
+   "name": "Islip",
+   "lat": 40.73,
+   "lon": -73.21,
+   "region": "New York",
+   "about": "A station on the Long Island Railroad that Bill and Elizabeth pass on the way back to the city.",
+   "named": [
+    "c026-p0075"
+   ],
+   "first": "c026-p0075"
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "lat": 40.69,
+   "lon": -73.8,
+   "region": "New York",
+   "about": "The railway junction in Queens where trains from Long Island meet the lines into New York.",
+   "named": [
+    "c026-p0075"
+   ],
+   "first": "c026-p0075"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "about": "Where Ira Nutcombe lived before he moved to London. It is only mentioned.",
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Michigan",
+   "about": "The car-making city where Dudley Pickering’s money comes from, and where he thinks of taking Claire as his bride. It is only mentioned.",
+   "named": [
+    "c011-p0050",
+    "c021-p0012"
+   ],
+   "first": "c011-p0050"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0054",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "route",
+   "route": [
+    "london",
+    "southampton",
+    "new-york"
+   ],
+   "label": "Claire’s letter from New York, and Bill’s own crossing"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "brookport"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c011-p0050",
+   "kind": "mention",
+   "place": "detroit"
+  },
+  {
+   "at": "c026-p0075",
+   "kind": "scene",
+   "place": "islip"
+  },
+  {
+   "at": "c026-p0075",
+   "kind": "mention",
+   "place": "jamaica"
+  }
+ ]
+}

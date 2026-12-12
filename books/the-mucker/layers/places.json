@@ -1,0 +1,439 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Chicago’s West Side to a yacht in the Pacific, an invented island, and the Mexican border.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chicago",
+ "author": "Burroughs",
+ "view": {
+  "world": true,
+  "center": [
+   -130,
+   32
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5,
+  "overviewZoom": 1
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "chicago",
+   "name": "Chicago, West Side",
+   "lat": 41.89,
+   "lon": -87.68,
+   "region": "Midwest",
+   "about": "Billy’s home streets: the alleys behind Grand Avenue, the Lake Street police station and the La Salle Street rail terminal.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0032",
+    "c005-p0069",
+    "c006-p0062",
+    "c007-p0010",
+    "c008-p0014",
+    "c013-p0015",
+    "c016-p0050",
+    "c017-p0004",
+    "c018-p0015",
+    "c019-p0057",
+    "c021-p0001",
+    "c023-p0071",
+    "c024-p0007",
+    "c026-p0003",
+    "c027-p0070",
+    "c028-p0042",
+    "c033-p0012",
+    "c037-p0071"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.78,
+   "lon": -122.42,
+   "region": "West",
+   "about": "The waterfront where Billy wakes up shanghaied aboard the Halfmoon.",
+   "zoom": 7,
+   "named": [
+    "c002-p0040",
+    "c003-p0002",
+    "c005-p0002",
+    "c006-p0003",
+    "c007-p0060",
+    "c011-p0130"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.31,
+   "lon": -157.86,
+   "region": "Pacific",
+   "about": "The bark Halfmoon anchors beside the Hardings’ yacht Lotus.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0040",
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0013"
+   ],
+   "first": "c003-p0040"
+  },
+  {
+   "id": "midpac",
+   "name": "Mid-Pacific (approximate)",
+   "lat": 14.0,
+   "lon": -155.0,
+   "region": "Pacific",
+   "about": "Where the Lotus is taken. The book gives no coordinates, so this is a rough guess.",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c005-p0020",
+    "c006-p0005"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "island",
+   "name": "The island (approximate)",
+   "lat": 20.0,
+   "lon": 143.0,
+   "region": "Pacific",
+   "about": "The unnamed island where the Halfmoon is wrecked, home to descendants of exiled Japanese. It is invented; this point is a rough guess in the western Pacific.",
+   "zoom": 5,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0028",
+    "c009-p0013",
+    "c013-p0077",
+    "c015-p0028",
+    "c016-p0001",
+    "c017-p0061",
+    "c018-p0021",
+    "c021-p0045"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.99,
+   "region": "East",
+   "about": "Riverside Drive, where the Hardings live, and a gym near the Battery where Billy takes up boxing.",
+   "zoom": 7,
+   "named": [
+    "c015-p0042",
+    "c018-p0039",
+    "c019-p0001",
+    "c021-p0001",
+    "c023-p0082",
+    "c025-p0045",
+    "c029-p0004",
+    "c032-p0095",
+    "c037-p0147"
+   ],
+   "first": "c015-p0042"
+  },
+  {
+   "id": "joliet",
+   "name": "Joliet, Illinois",
+   "lat": 41.52,
+   "lon": -88.08,
+   "region": "Midwest",
+   "about": "The state penitentiary where Billy is being taken when he escapes.",
+   "zoom": 7,
+   "named": [
+    "c021-p0054",
+    "c022-p0025",
+    "c023-p0071"
+   ],
+   "first": "c021-p0054"
+  },
+  {
+   "id": "kansascity",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.58,
+   "region": "Midwest",
+   "about": "Billy and Bridge walk toward it; Sergeant Flannagan arrives by train.",
+   "zoom": 7,
+   "named": [
+    "c023-p0045",
+    "c024-p0055",
+    "c025-p0003"
+   ],
+   "first": "c022-p0025"
+  },
+  {
+   "id": "elpaso",
+   "name": "El Paso and Juárez",
+   "lat": 31.76,
+   "lon": -106.49,
+   "region": "Border",
+   "about": "The Texas border city, facing Ciudad Juárez across the Rio Grande.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c026-p0004",
+    "c028-p0043",
+    "c029-p0006",
+    "c030-p0001"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "camp",
+   "name": "Pesita’s camp (approximate)",
+   "lat": 29.0,
+   "lon": -108.0,
+   "region": "Mexico",
+   "about": "The outlaw’s mountain camp. It is invented; the point is a rough guess in western Chihuahua.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c030-p0065"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "cuivaca",
+   "name": "Cuivaca (approximate)",
+   "lat": 29.6,
+   "lon": -107.4,
+   "region": "Mexico",
+   "about": "The town whose bank Billy robs for Pesita. It is the book’s own invention; the point is a rough guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c028-p0070",
+    "c029-p0089",
+    "c030-p0001",
+    "c031-p0057",
+    "c032-p0005",
+    "c033-p0020",
+    "c034-p0059",
+    "c035-p0049",
+    "c037-p0013"
+   ],
+   "first": "c028-p0070"
+  },
+  {
+   "id": "orobo",
+   "name": "El Orobo Rancho (approximate)",
+   "lat": 30.9,
+   "lon": -107.6,
+   "region": "Mexico",
+   "about": "The Hardings’ ranch in northern Chihuahua, ten miles or so from the border. It is invented; the point is a rough guess.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c026-p0090",
+    "c027-p0009",
+    "c029-p0001",
+    "c030-p0018",
+    "c031-p0032",
+    "c032-p0047",
+    "c033-p0002",
+    "c034-p0056",
+    "c035-p0002",
+    "c036-p0028",
+    "c037-p0001"
+   ],
+   "first": "c026-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c002-p0041",
+   "kind": "scene",
+   "place": "sf"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "midpac"
+  },
+  {
+   "at": "c003-p0040",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c003-p0040",
+   "kind": "route",
+   "route": [
+    "sf",
+    "honolulu"
+   ],
+   "label": "San Francisco to Honolulu"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c005-p0040",
+   "kind": "scene",
+   "place": "midpac"
+  },
+  {
+   "at": "c005-p0040",
+   "kind": "route",
+   "route": [
+    "honolulu",
+    "midpac",
+    "island"
+   ],
+   "label": "Out of Honolulu, then wrecked"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "midpac"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c018-p0039",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c018-p0039",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "joliet"
+  },
+  {
+   "at": "c022-p0025",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "joliet",
+    "kansascity"
+   ],
+   "label": "Chicago to Kansas City"
+  },
+  {
+   "at": "c022-p0025",
+   "kind": "mention",
+   "place": "joliet"
+  },
+  {
+   "at": "c023-p0065",
+   "kind": "scene",
+   "place": "kansascity"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "kansascity"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "elpaso"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "route",
+   "route": [
+    "kansascity",
+    "elpaso",
+    "orobo"
+   ],
+   "label": "Kansas City to the border"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "camp"
+  },
+  {
+   "at": "c029-p0006",
+   "kind": "mention",
+   "place": "elpaso"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "cuivaca"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "orobo"
+  },
+  {
+   "at": "c032-p0053",
+   "kind": "scene",
+   "place": "cuivaca"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "orobo"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "orobo"
+  }
+ ]
+}
