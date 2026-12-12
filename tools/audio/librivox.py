@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Describe a LibriVox recording for a Liber book: who reads it and where each section's MP3 lives.
 
-Usage: python3 tools/audio/librivox.py <slug> <librivox-id> [reader credit]
+Usage: python3 tools/audio/librivox.py <slug> <librivox-id>[,<id>...] [reader credit]
+Several ids (comma-separated, in order) join a recording LibriVox split into volumes.
 Writes tools/<slug>/audio.json. LibriVox recordings are in the public domain; the reader
 streams the 64 kb MP3s from archive.org, so no audio is committed. The "prompt" (names
 from the book) helps the speech model spell them, and is only used to find timings.
@@ -35,8 +36,10 @@ def names(book_dir, n=24):
 
 
 def main():
-    slug, lid = sys.argv[1], sys.argv[2]
-    b = get(API.format(lid))["books"][0]
+    slug, ids = sys.argv[1], sys.argv[2].split(",")
+    vols = [get(API.format(i))["books"][0] for i in ids]
+    b = vols[0]
+    b["sections"] = [s for v in vols for s in v["sections"]]
     readers = []
     for s in b["sections"]:
         for r in s.get("readers", []):
@@ -52,8 +55,9 @@ def main():
         "readers": readers,
         "recording": html.unescape(b["title"]).strip() + ", LibriVox",
         "page": b["url_librivox"].replace("http://", "https://"),
+        **({"volumes": [v["url_librivox"].replace("http://", "https://") for v in vols]} if len(vols) > 1 else {}),
         "archive": (b.get("url_iarchive") or "").replace("http://", "https://").replace("www.archive.org", "archive.org"),
-        "librivox_id": int(lid),
+        "librivox_id": int(ids[0]) if len(ids) == 1 else [int(i) for i in ids],
         "rights": "public-domain",
         "text_source": b.get("url_text_source") or "",
         "prompt": names(Path("books") / slug),
