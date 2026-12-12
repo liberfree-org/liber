@@ -1,0 +1,256 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Kansas City mission to a lonely lake in the Adirondacks.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dreiser",
+ "start": "kansas-city",
+ "view": {
+  "center": [
+   -82,
+   41.5
+  ],
+  "zoom": 3.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3.4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "kansas-city",
+   "The mission and the hotel",
+   [
+    "Kansas City"
+   ]
+  ],
+  [
+   "chicago",
+   "The Union League Club",
+   [
+    "Chicago"
+   ]
+  ],
+  [
+   "mohawk-valley",
+   "Lycurgus and its neighbours",
+   [
+    "Mohawk Valley"
+   ]
+  ],
+  [
+   "adirondacks",
+   "The lakes",
+   [
+    "Adirondacks"
+   ]
+  ],
+  [
+   "prison",
+   "Auburn and Syracuse",
+   [
+    "Prison"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "kansas-city",
+   "major": true,
+   "name": "Kansas City",
+   "lat": 39.099,
+   "lon": -94.578,
+   "region": "Kansas City",
+   "zoom": 7,
+   "names": [
+    "Kansas City"
+   ],
+   "about": "Clyde’s home. His parents run a street mission here, and he works as a bellboy at the Green-Davidson Hotel. He leaves the city in a hurry after a car accident."
+  },
+  {
+   "id": "chicago",
+   "major": true,
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Chicago",
+   "zoom": 7,
+   "names": [
+    "Chicago"
+   ],
+   "about": "The big Midwestern city where Clyde works at the Union League Club and is noticed by his rich uncle."
+  },
+  {
+   "id": "lycurgus",
+   "major": true,
+   "name": "Lycurgus",
+   "lat": 42.88,
+   "lon": -74.62,
+   "region": "Mohawk Valley",
+   "zoom": 8,
+   "names": [
+    "Lycurgus"
+   ],
+   "about": "An invented factory city, said to lie on the Mohawk between Utica and Albany. Dreiser based it on a real upstate city; the position here is approximate, taken from the book.",
+   "approx": true
+  },
+  {
+   "id": "utica",
+   "name": "Utica",
+   "lat": 43.1,
+   "lon": -75.233,
+   "region": "Mohawk Valley",
+   "names": [
+    "Utica"
+   ],
+   "about": "A real city on the Mohawk, named in the book as lying near Lycurgus."
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.653,
+   "lon": -73.756,
+   "region": "Mohawk Valley",
+   "names": [
+    "Albany"
+   ],
+   "about": "The state capital, the other city between which Lycurgus is said to lie."
+  },
+  {
+   "id": "gloversville",
+   "name": "Gloversville",
+   "lat": 43.053,
+   "lon": -74.344,
+   "region": "Mohawk Valley",
+   "names": [
+    "Gloversville"
+   ],
+   "about": "A real glove-making city a short trolley ride from Lycurgus, where Clyde spends a Sunday."
+  },
+  {
+   "id": "adirondacks",
+   "name": "Adirondacks",
+   "lat": 43.9,
+   "lon": -74.3,
+   "region": "Adirondacks",
+   "names": [
+    "Adirondacks"
+   ],
+   "about": "The huge wooded region of lakes in northern New York, where the rich of Lycurgus have summer lodges and Clyde dreams of going."
+  },
+  {
+   "id": "twelfth-lake",
+   "name": "Twelfth Lake",
+   "lat": 43.7,
+   "lon": -74.55,
+   "region": "Adirondacks",
+   "names": [
+    "Twelfth Lake"
+   ],
+   "about": "An invented summer lake in the Adirondacks, where the Griffiths and their friends have lodges. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "big-bittern",
+   "major": true,
+   "name": "Big Bittern Lake",
+   "lat": 43.82,
+   "lon": -74.86,
+   "region": "Adirondacks",
+   "zoom": 8,
+   "names": [
+    "Big Bittern"
+   ],
+   "about": "A remote and lonely lake in the pines. Dreiser based it on a real Adirondack lake; the position here is approximate.",
+   "approx": true
+  },
+  {
+   "id": "auburn",
+   "name": "Auburn",
+   "lat": 42.932,
+   "lon": -76.566,
+   "region": "Prison",
+   "names": [
+    "Auburn"
+   ],
+   "about": "The home of a state prison, to which Clyde is sent."
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 43.048,
+   "lon": -76.147,
+   "region": "Prison",
+   "names": [
+    "Syracuse"
+   ],
+   "about": "A city in central New York where Clyde’s mother finds the minister who will help her."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "kansas-city"
+  ],
+  [
+   22,
+   null,
+   "lycurgus"
+  ],
+  [
+   23,
+   "while I was in Chicago at the Union League Club",
+   "chicago"
+  ],
+  [
+   65,
+   "Big Bittern and some other smaller lakes",
+   "big-bittern"
+  ],
+  [
+   97,
+   "where you shall be kept in solitary confinement",
+   "auburn"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   3,
+   "near Utica he understood",
+   "utica"
+  ],
+  [
+   48,
+   "over to Albany and then up to Saratoga",
+   "albany"
+  ],
+  [
+   29,
+   "a trolley ride to Gloversville",
+   "gloversville"
+  ],
+  [
+   31,
+   "lakes and the Adirondacks are just north",
+   "adirondacks"
+  ],
+  [
+   22,
+   "go up to Twelfth Lake near Pine Point",
+   "twelfth-lake"
+  ],
+  [
+   100,
+   "in Syracuse, where he was conducting",
+   "syracuse"
+  ]
+ ]
+}
