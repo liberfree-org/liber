@@ -4,7 +4,7 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v3";
+var SHELL = "liber-shell-v4";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
 var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js"];
 
