@@ -1,0 +1,70 @@
+// Vercel Routing Middleware: a branded "Page not found" for addresses that don't exist.
+// Book files are rewritten to Cloudflare R2 (vercel.json), and R2 answers a miss with its own bare
+// "Object not found" page. So before the rewrite, any address whose first segment is neither a store page
+// nor a book we publish gets Bookstream's 404 page, with HTTP status 404.
+// Known books come from the same JSON files the store build reads, so a new book is known the moment it merges.
+import catalog from "./catalog.json";
+import upcoming from "./upcoming.json";
+import pathsData from "./paths.json";
+
+const live = new Set(catalog.books.map((b) => b.slug));
+const bookPages = new Set([...live, ...upcoming.books.map((b) => b.slug), ...pathsData.books.map((b) => b.slug)]);
+const paths = new Set(pathsData.paths.map((p) => p.slug));
+// Top-level store folders and files (store/site, store/build.mjs, Vercel's own).
+const STORE = new Set(["browse", "search", "about", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
+  "store.css", "store.js", "favicon.svg", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
+
+export const config = {
+  // Pages and downloads only: pictures, styles, scripts, tiles and audio go straight through.
+  matcher: ["/((?!_vercel/|api/)(?!.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif|ico|css|js|mjs|json|xml|txt|pmtiles|mp3|m4a|ogg|woff2?)$).*)"],
+};
+
+function known(pathname) {
+  const parts = decodeURIComponent(pathname).split("/").filter(Boolean);
+  if (!parts.length) return true;
+  const [top, sub] = parts;
+  if (top === "books") return !sub || bookPages.has(sub);
+  if (top === "paths") return !sub || paths.has(sub);
+  if (STORE.has(top)) return true;
+  const file = top.match(/^(.+)\.(liber|epub)$/);
+  if (file) return live.has(file[1]);
+  return live.has(top);
+}
+
+export default function middleware(request) {
+  const url = new URL(request.url);
+  if (known(url.pathname)) return; // carry on: store page, or a book file on R2
+  return new Response(PAGE, {
+    status: 404,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" },
+  });
+}
+
+const PAGE = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Bookstream</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/store.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/">Bookstream</a>
+  <nav class="nav" aria-label="Main"><a href="/browse/">Browse</a><a href="/paths/">Paths</a><a href="/about/">About</a></nav>
+  <form class="search" action="/search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
+</header>
+<main id="main">
+<article class="about">
+<h1>Page not found</h1>
+<p class="lede">There's no page at this address. It may have moved, or the link may be mistyped.</p>
+<div class="actions"><a class="btn primary" href="/browse/">Browse books</a><a class="btn" href="/paths/">Reading paths</a><a class="btn" href="/">Home</a></div>
+<p class="small">Looking for a particular book? Try the search above.</p>
+</article>
+</main>
+</body>
+</html>
+`;

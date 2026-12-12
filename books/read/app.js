@@ -62,7 +62,7 @@
     rows.forEach(function (b) {
       var li = document.createElement("li");
       li.innerHTML = "<span>" + esc(b.title) + "<small>" + esc(b.author || "") + (b.place && b.place.ch ? " · " + esc(b.place.label || "Chapter " + b.place.ch) : "") + "</small></span>" +
-        '<button class="btn" type="button">Add</button>';
+        '<button class="btn" type="button" aria-label="Add ' + esc(b.title) + '">Add</button>';
       li.querySelector("button").addEventListener("click", function () {
         addFromUrl(b.source, b.place ? b.place.file + (b.place.id ? "#" + b.place.id : "") : null);
       });
@@ -238,7 +238,7 @@
       cat.books.forEach(function (b) {
         var li = document.createElement("li"), url = new URL(b.liber, location.href).href;
         li.innerHTML = "<span>" + esc(b.title) + "<small>" + esc(b.author) + " · " + esc(b.store) + (b.size ? " · " + esc(b.size) : "") + "</small></span>" +
-          (have.indexOf(b.id) >= 0 ? '<span class="note">On your shelf</span>' : '<button class="btn" type="button">Add</button>');
+          (have.indexOf(b.id) >= 0 ? '<span class="note">On your shelf</span>' : '<button class="btn" type="button" aria-label="Add ' + esc(b.title) + '">Add</button>');
         var btn = li.querySelector("button");
         if (btn) btn.addEventListener("click", function () { addFromUrl(url, null); });
         ul.appendChild(li);
