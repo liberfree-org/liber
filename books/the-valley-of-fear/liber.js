@@ -127,7 +127,8 @@
     if (dir < 0 && page <= 0) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
     show(page + dir);
   }
-  function blocks() { return section.querySelectorAll("p[id], h1[id]"); }
+  /* A picture that is content (figure with an ID) is a block like a paragraph (Spec: Pictures as content). */
+  function blocks() { return section.querySelectorAll("p[id], h1[id], figure[id]"); }
   /* The paragraph a reader would call "this page": the first one that starts here,
      or the one running over from the page before. */
   function currentBlock() {
@@ -933,10 +934,11 @@
   function shareSheet(block, quote) {
     if (!quote && block && block.querySelector("span.line[id]")) return lineSheet(block.querySelector("span.line[id]"));
     if (!quote && block && block.matches && block.matches("span.line[id]")) return lineSheet(block);
-    var list = Array.prototype.slice.call(section.querySelectorAll("p[id]"));
-    var idx = Math.max(0, list.indexOf(block));
+    var list = Array.prototype.slice.call(section.querySelectorAll("p[id], figure[id]"));
+    var idx = Math.max(0, list.indexOf(block)), hasFigs = list.some(isFigure);
     function render() {
       if (!quote && list[idx].querySelector("span.line[id]")) { closeSheet(); return lineSheet(list[idx].querySelector("span.line[id]")); }
+      if (!quote && isFigure(list[idx])) return figureCard();
       var p = list[idx], q = quote || p.textContent, shown = trimQuote(q), url = shareUrl(p.id, quote ? norm(quote).trim() : null);
       var text = "“" + shown + "” — " + author + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
@@ -953,7 +955,7 @@
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(author) + " · <cite>" +
         esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
-          "<span>Paragraph " + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
+          "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
@@ -971,6 +973,89 @@
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
+    /* A plate: the card shows the picture; the link opens the book at it. */
+    function figureCard() {
+      var f = list[idx], img = f.querySelector("img"), cap = figCaption(f), url = shareUrl(f.id, null);
+      var text = (cap ? cap + " — " : "") + author + ", " + bookTitle;
+      var native = !!navigator.share && !inFrame;
+      var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
+        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
+          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+      var s = sheet(
+        '<div class="lx-kicker">Share this picture</div>' +
+        '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
+        "<figcaption>" + (cap ? esc(cap) + "<br>" : "") + esc(author) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
+        '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
+        '</span><button data-step="1" aria-label="Next">›</button></div>' +
+        '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a></div>' +
+        '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
+      s.querySelectorAll("[data-step]").forEach(function (b) {
+        b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
+      });
+      s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
+      var shareBtn = s.querySelector('[data-act="link"]');
+      if (shareBtn) shareBtn.addEventListener("click", function () {
+        navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copy(url, s);
+        });
+      });
+      s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
+    }
+    render();
+  }
+  function isFigure(b) { return !!b && b.nodeName === "FIGURE"; }
+  function figCaption(f) { var c = f.querySelector("figcaption"); return c ? norm(c.textContent).trim() : ""; }
+  /* Tap a plate: it opens full size, ‹ › through the chapter's plates; tap the picture to zoom in, drag to look around. */
+  function showFigure(fig) {
+    var figs = [].slice.call(section.querySelectorAll("figure[id]")).filter(function (f) { return f.querySelector("img"); });
+    var pos = Math.max(0, figs.indexOf(fig));
+    closeSheet();
+    var box = el("div", "lx-ui lx-light lx-fig-light",
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
+      '<figure class="lx-light-fig"><div class="lx-zoomwrap"><img alt=""></div><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
+    box.setAttribute("role", "dialog");
+    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), wrap = box.querySelector(".lx-zoomwrap");
+    function render() {
+      var f = figs[pos], src = f.querySelector("img");
+      box.classList.remove("lx-in", "lx-zoomed");
+      img.onload = function () { box.classList.add("lx-in"); };
+      img.src = src.getAttribute("src"); img.alt = src.alt;
+      cap.innerHTML = '<span class="lx-light-title">' + esc(figCaption(f)) + "</span>" +
+        '<span class="lx-light-meta">' + (figs.length > 1 ? (pos + 1) + " of " + figs.length : "") +
+        ' <a href="#' + esc(f.id) + '" data-share>Share ›</a></span>';
+      cap.querySelector("[data-share]").addEventListener("click", function (e) { e.preventDefault(); var ff = figs[pos]; closeSheet(); shareSheet(ff, null); });
+      box.querySelector(".prev").disabled = pos === 0;
+      box.querySelector(".next").disabled = pos === figs.length - 1;
+      if (img.complete) box.classList.add("lx-in");
+    }
+    function step(n) { var p = pos + n; if (p < 0 || p >= figs.length) return; pos = p; render(); }
+    box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+    box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+    box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
+    img.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var zoomed = box.classList.toggle("lx-zoomed");
+      if (zoomed) { var r = img.getBoundingClientRect(); wrap.scrollLeft = (e.clientX - r.left) / r.width * wrap.scrollWidth - wrap.clientWidth / 2; }
+    });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button, img")) closeSheet(); });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = box.classList.contains("lx-zoomed") ? null : e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    box._key = function (e) {
+      if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") closeSheet(); else return;
+      e.preventDefault(); e.stopPropagation();
+    };
+    document.addEventListener("keydown", box._key, true);
+    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
+    document.body.appendChild(box);
+    openSheet = box;
     render();
   }
   /* Poetry: every line has its own ID, so share one line, or extend to the next few. */
@@ -1102,9 +1187,9 @@
       var at = norm(p.textContent).indexOf(norm(sharedQuote));
       if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
     } else p.classList.add("lx-shared-p");
-    var notesOn = isOn("notes");
+    var notesOn = isOn("notes") || !layerInfo("notes");   /* no notes layer: no button */
     var b = el("div", "lx-ui lx-welcome",
-      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
+      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : isFigure(p) ? "picture" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
       ". It is free to read, here, with no app.</p>" +
       '<div class="lx-actions">' + (notesOn ? "" : '<button data-w="notes" class="lx-primary">Turn on notes</button>') +
       '<button data-w="read">Keep reading</button><a href="index.html">From the beginning</a></div>');
@@ -1756,7 +1841,8 @@
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
-    var third = main.clientWidth / 3, para = t.closest("main p[id]");
+    var third = main.clientWidth / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
+    if (fig && fig.querySelector("img") && e.clientX >= third && e.clientX <= 2 * third) { showFigure(fig); return; }
     if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
     go(e.clientX < third ? -1 : 1);
   });
