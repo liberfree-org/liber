@@ -1,0 +1,258 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Wickham Place to Howards End, with Swanage, the Welsh border and Germany.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places (Howards End, Hilton, Oniton) are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Forster",
+ "start": "london",
+ "view": {
+  "center": [
+   5.5,
+   51.5
+  ],
+  "zoom": 3.8,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "London, Hertfordshire, Dorset and the border",
+   [
+    "London",
+    "Howards End (Hertfordshire)",
+    "Oxford",
+    "Swanage",
+    "Oniton (Shropshire)"
+   ]
+  ],
+  [
+   "germany",
+   "The Schlegels’ other country",
+   [
+    "Speyer",
+    "Stettin",
+    "Munich"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The Schlegels’ home at Wickham Place, the Wilcoxes’ London house in Ducie Street and the Porphyrion’s offices are all here. The book returns to London’s growth and its noise again and again.",
+   "major": true
+  },
+  {
+   "id": "howards-end",
+   "name": "Howards End (Hertfordshire)",
+   "lat": 51.9,
+   "lon": -0.2,
+   "region": "England",
+   "names": [
+    "Howards End",
+    "Hilton",
+    "Hertfordshire"
+   ],
+   "about": "The old red-brick house at the centre of the book, in the Hertfordshire countryside near the railway town of Hilton. Both are invented; the position is a rough guess near Stevenage.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "swanage",
+   "name": "Swanage",
+   "lat": 50.608,
+   "lon": -1.958,
+   "region": "England",
+   "names": [
+    "Swanage"
+   ],
+   "about": "A seaside town on the Dorset coast, where Aunt Juley lives at The Bays.",
+   "major": true
+  },
+  {
+   "id": "oniton",
+   "name": "Oniton (Shropshire)",
+   "lat": 52.45,
+   "lon": -3.03,
+   "region": "England",
+   "names": [
+    "Oniton",
+    "Shropshire"
+   ],
+   "about": "An invented castle town on the Welsh border, where Evie’s wedding is held. Placed roughly in south Shropshire.",
+   "approx": true
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Tibby’s university."
+  },
+  {
+   "id": "stettin",
+   "name": "Stettin",
+   "lat": 53.43,
+   "lon": 14.55,
+   "region": "Germany",
+   "names": [
+    "Stettin"
+   ],
+   "about": "A Prussian port on the Baltic, home of the Schlegels’ cousins. Now Szczecin in Poland."
+  },
+  {
+   "id": "speyer",
+   "name": "Speyer",
+   "lat": 49.317,
+   "lon": 8.431,
+   "region": "Germany",
+   "names": [
+    "Speyer"
+   ],
+   "about": "A Rhine city with a great Romanesque cathedral, visited by Mrs. Wilcox and the Schlegels."
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Germany",
+   "names": [
+    "Munich"
+   ],
+   "about": "A German city of art and music, where Helen thinks of going."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "howards-end"
+  ],
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   3,
+   "The station for Howards End was at Hilton",
+   "howards-end"
+  ],
+  [
+   4,
+   null,
+   "london"
+  ],
+  [
+   18,
+   null,
+   "swanage"
+  ],
+  [
+   23,
+   "presented herself at the offices of the Imperial",
+   "london"
+  ],
+  [
+   26,
+   null,
+   "oniton"
+  ],
+  [
+   30,
+   null,
+   "oxford"
+  ],
+  [
+   31,
+   null,
+   "london"
+  ],
+  [
+   33,
+   null,
+   "howards-end"
+  ],
+  [
+   34,
+   null,
+   "swanage"
+  ],
+  [
+   37,
+   null,
+   "howards-end"
+  ],
+  [
+   44,
+   null,
+   "howards-end"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "asked me to Stettin",
+   [
+    "london",
+    "stettin"
+   ],
+   "Helen goes to Germany with her cousin"
+  ],
+  [
+   38,
+   "Tomorrow Helen goes to Munich",
+   [
+    "london",
+    "munich"
+   ],
+   "Helen’s plan to leave for Germany"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "grand old cathedral at Speyer",
+   "speyer"
+  ],
+  [
+   7,
+   "asked me to Stettin",
+   "stettin"
+  ],
+  [
+   30,
+   "go to Munich or else Bonn",
+   "munich"
+  ],
+  [
+   38,
+   "Tomorrow Helen goes to Munich",
+   "munich"
+  ],
+  [
+   19,
+   "across the Isle of Purbeck",
+   "swanage"
+  ]
+ ]
+}

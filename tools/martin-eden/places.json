@@ -1,0 +1,279 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Martin’s world, from Oakland to the South Seas.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented hotel is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "London",
+ "start": "oakland",
+ "view": {
+  "world": true,
+  "center": [
+   -150,
+   20
+  ],
+  "zoom": 1.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "bay",
+   "Oakland and the bay",
+   [
+    "California"
+   ]
+  ],
+  [
+   "pacific",
+   "The Pacific and beyond",
+   [
+    "Hawaii",
+    "Japan",
+    "Australia",
+    "French Polynesia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271,
+   "region": "California",
+   "names": [
+    "Oakland"
+   ],
+   "about": "Where Martin lives: his sister’s grocery, Maria Silva’s house and the Morses’ home are all here. Across the bay lies San Francisco.",
+   "major": true
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Reached by ferry from Oakland. Lizzie Connolly lives south of Market Street, and Brissenden takes Martin here to meet radicals; the Mariposa sails from here.",
+   "major": true
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "lat": 37.872,
+   "lon": -122.273,
+   "region": "California",
+   "names": [
+    "Berkeley"
+   ],
+   "about": "Seat of the state university, where Ruth studies. A streetcar line joins it to Oakland."
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "lat": 38.581,
+   "lon": -121.494,
+   "region": "California",
+   "names": [
+    "Sacramento"
+   ],
+   "about": "The state capital, whose appropriations the university depends on."
+  },
+  {
+   "id": "lake-tahoe",
+   "name": "Lake Tahoe",
+   "lat": 39.097,
+   "lon": -120.032,
+   "region": "California",
+   "names": [
+    "Lake Tahoe"
+   ],
+   "about": "High Sierra lake where the Morses spend part of one summer."
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "Hawaii",
+   "names": [
+    "Honolulu"
+   ],
+   "about": "Port where Martin’s sailing past is rooted, and home of a girl’s mother mentioned in Ruth’s circle."
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.443,
+   "lon": 139.638,
+   "region": "Japan",
+   "names": [
+    "Yokohama"
+   ],
+   "about": "A port Martin knew in his sailor days."
+  },
+  {
+   "id": "australia",
+   "name": "Australia",
+   "lat": -25.0,
+   "lon": 134.0,
+   "region": "Australia",
+   "names": [
+    "Australia"
+   ],
+   "about": "Where Martin was paid off from a treasure-hunting voyage.",
+   "approx": true
+  },
+  {
+   "id": "paumotus",
+   "name": "Paumotus (Tuamotus)",
+   "lat": -17.5,
+   "lon": -144.0,
+   "region": "French Polynesia",
+   "names": [
+    "Paumotus"
+   ],
+   "about": "A low coral archipelago east of Tahiti in Martin’s dreams of the South Seas."
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "lat": -17.535,
+   "lon": -149.57,
+   "region": "French Polynesia",
+   "names": [
+    "Tahiti"
+   ],
+   "about": "The island Martin dreams of in his hungry days and finally books passage to.",
+   "major": true
+  },
+  {
+   "id": "marquesas",
+   "name": "Marquesas",
+   "lat": -9.0,
+   "lon": -139.5,
+   "region": "French Polynesia",
+   "names": [
+    "Marquesas"
+   ],
+   "about": "High, wild islands northeast of Tahiti. Martin imagines buying a valley and a bay here."
+  },
+  {
+   "id": "shelly",
+   "name": "Shelly Hot Springs",
+   "lat": 38.36,
+   "lon": -122.5,
+   "region": "California",
+   "fictional": true,
+   "approx": true,
+   "names": [
+    "Shelly Hot Springs"
+   ],
+   "about": "A made-up hot-springs hotel in the country north of San Francisco bay, where Martin works at the laundry. The position is a guess based on real resorts in Sonoma County."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "oakland"
+  ],
+  [
+   4,
+   "a Telegraph Avenue car that was going to Berkeley",
+   "berkeley"
+  ],
+  [
+   17,
+   "He arrived at Shelly Hot Springs, tired and dusty, on Sunday night",
+   "shelly"
+  ],
+  [
+   20,
+   "Ruth and her family were home again, and Martin, returned to Oakland",
+   "oakland"
+  ],
+  [
+   37,
+   "Ferry Building",
+   "san-francisco"
+  ],
+  [
+   47,
+   "at the sailing hour",
+   "san-francisco"
+  ]
+ ],
+ "routes": [
+  [
+   47,
+   "at the sailing hour",
+   [
+    "san-francisco",
+    "tahiti"
+   ],
+   "The Mariposa, bound for Tahiti"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Grand Hotel at Yokohama",
+   "yokohama"
+  ],
+  [
+   6,
+   "Berkeley Free Library",
+   "berkeley"
+  ],
+  [
+   7,
+   "And I live at Fifth an’ Market",
+   "san-francisco"
+  ],
+  [
+   10,
+   "The men had been paid off in Australia",
+   "australia"
+  ],
+  [
+   17,
+   "at Lake Tahoe",
+   "lake-tahoe"
+  ],
+  [
+   27,
+   "Her mother, in Honolulu",
+   "honolulu"
+  ],
+  [
+   28,
+   "the Board of Regents",
+   "sacramento"
+  ],
+  [
+   42,
+   "the low Paumotus",
+   "paumotus"
+  ],
+  [
+   42,
+   "the high Marquesas",
+   "marquesas"
+  ],
+  [
+   41,
+   "this was Tahiti",
+   "tahiti"
+  ]
+ ]
+}
