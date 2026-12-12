@@ -103,3 +103,6 @@ Audio: Strong Poison 94%, Thursday 96%, Mill on the Floss 93% installed. Pinocch
 
 ## Run 15 (2026-12-12 10:36 UTC)
 4 READY, smoke PASS: The Way We Live Now (map), Justified Sinner, The Monk (map), Death Comes for the Archbishop (map). Notes 56-60 each, all AI-labelled.
+
+## Run 15 (2026-12-12 11:02 UTC)
+Merged PR 92. Audio installed: Way We Live Now 95%, Justified Sinner 93%, The Monk 95%, Death Comes for the Archbishop 95%.
