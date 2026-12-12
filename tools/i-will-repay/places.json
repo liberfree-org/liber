@@ -1,0 +1,187 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris to the Channel coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Orczy",
+ "start": "paris",
+ "view": {
+  "world": true,
+  "center": [
+   3,
+   48.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "paris",
+   "The city of the Terror",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Almost all the story happens here: the Marny town house in 1783, then Déroulède’s house, the prisons, the Tribunal and the streets in the Terror of 1793.",
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "France",
+   "names": [
+    "Versailles"
+   ],
+   "about": "The royal court, where the young Vicomte de Marny moved in 1783."
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "France",
+   "names": [
+    "Toulon"
+   ],
+   "about": "Mediterranean naval port, held by a British fleet in 1793 and a danger the Republic feared."
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "France",
+   "names": [
+    "Brest"
+   ],
+   "about": "Atlantic naval port where convicts were sent to hard labour."
+  },
+  {
+   "id": "le-havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "France",
+   "names": [
+    "Le Havre"
+   ],
+   "about": "The port on the Channel where the rescued board Sir Percy’s yacht."
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "Channel port in the north. A provincial butcher from there is mentioned among the visitors at the Cheval Borgne."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where aristocrats driven out of France ply trades and where Sir Percy’s fashionable friends live.",
+   "major": true
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lon": 9.994,
+   "region": "Germany",
+   "names": [
+    "Hamburg"
+   ],
+   "about": "A refuge for French émigrés."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   32,
+   "borne along the muddy roads of France at breakneck speed",
+   [
+    "paris",
+    "le-havre",
+    "london"
+   ],
+   "The escape by chaise to Le Havre and by yacht to England"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Paris and Versailles these many months",
+   "versailles"
+  ],
+  [
+   3,
+   "signs in London",
+   "london"
+  ],
+  [
+   3,
+   "and Hamburg",
+   "hamburg"
+  ],
+  [
+   10,
+   "Admiral Hood’s flag is flying",
+   "toulon"
+  ],
+  [
+   23,
+   "he comes from Calais",
+   "calais"
+  ],
+  [
+   26,
+   "galleys at Brest",
+   "brest"
+  ],
+  [
+   29,
+   "related some few days later in England",
+   "london"
+  ],
+  [
+   32,
+   "At Le Havre the little party",
+   "le-havre"
+  ]
+ ]
+}
