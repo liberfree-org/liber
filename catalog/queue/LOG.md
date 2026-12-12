@@ -145,3 +145,6 @@ Run 23: Barchester Towers, The Jungle (US-only, Chicago map), Eminent Victorians
 
 ## Run 24 (2026-12-12 15:24 UTC)
 Run 24 (Charlie 15:10: reading-path first books first): A Journal of the Plague Year (1722, London map), Equiano's Interesting Narrative (map), Epictetus Short Works (1877 Long), Plato's Dialogues (Jowett 1892; slug 'dialogues' to match paths.json). No LibriVox solo for the last three. prep now finds the SE seed row by se_repo. Run 23 audio installed (5 books, 91-96%).
+
+## Run 24 (2026-12-12 15:38 UTC)
+Run 24 cont.: Acres of Diamonds (PG 368) and Literary Taste (PG 13852) via pg_convert (new options start_tag, chapter_labels, footnote_refs, fixes; liberq about() credits Gutenberg). Plague Year read-to-me installed.

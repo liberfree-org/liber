@@ -208,9 +208,13 @@ def about(slug, man, src, layers):
     a = [x["name"] for x in man["authors"] if x.get("role") == "author"]
     t = [x["name"] for x in man["authors"] if x.get("role") == "translator"]
     text = (f"<strong>Text.</strong> {', '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
-            + (f", translated by {' and '.join(t)}" if t else "") + f". The transcription comes from "
-            f"<a href=\"{man['source']}\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). "
-            "Only the text and metadata were used.")
+            + (f", translated by {' and '.join(t)}" if t else "") + ". "
+            + (f"Text from <a href=\"{man['source']}\">Project Gutenberg</a>. Only the public-domain text was used: "
+               "the transcribers’ header, licence and added matter are left out. "
+               + json.loads(Path(f"catalog/gutenberg/{slug}.json").read_text(encoding="utf-8")).get("about", "")
+               if "gutenberg.org" in man.get("source", "") else
+               f"The transcription comes from <a href=\"{man['source']}\">Standard Ebooks</a>, who dedicate their work "
+               "to the public domain (CC0). Only the text and metadata were used."))
     made = [n for n, k in (("the notes", "notes"), ("who’s who", "people"), ("timeline", "timeline"), ("story map", "places"))
             if k in layers]
     lay = "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button."
