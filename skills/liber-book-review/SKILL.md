@@ -95,7 +95,7 @@ node tools/bulk/smoke.mjs http://localhost:8765 <slug> --sample 5
 Then, by hand or script, check and screenshot:
 
 1. The title page, and the first chapter's first page.
-2. Turning pages forward and back (Liber pages, never scrolls). Nothing wider than the screen.
+2. Turning pages forward and back (Liber pages by default; check the ⚙ Scroll option too). Nothing wider than the screen.
 3. ⚙ settings: text size, Light, Sepia and Dark.
 4. Turning on each layer. Its button lights up where the page has content. Notes open on tap.
 5. Sharing a paragraph: the link opens at that exact paragraph.

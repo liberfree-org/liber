@@ -1,5 +1,6 @@
 /* Liber reader. Optional: without this script every page is plain, scrolling HTML.
-   With it: screen-sized pages (tap, swipe, arrow keys), text size, remembered place,
+   With it: screen-sized pages (tap, swipe, arrow keys) or, if the reader picks Scroll,
+   one long scrolling page; text size, remembered place,
    share a paragraph or a quote as a link or a picture, and layers (illustrations,
    notes, who's who) that sit on top of the text and never change it.
    MIT licence, The Liber contributors. */
@@ -12,6 +13,22 @@
   var section = document.querySelector("main .chapter, main .flow");
   if (!main || !section || !("columnWidth" in root.style || "webkitColumnWidth" in root.style)) return;
   root.classList.add("paged");
+  /* Scroll (a setting, off by default): the chapter is one long page that scrolls inside
+     the same frame. Everything else (toolbar, layers, sharing, place) works the same. */
+  var scrollMode = false;
+  try { scrollMode = JSON.parse(localStorage.getItem("liber:scroll") || "false") === true; } catch (e) {}
+  root.classList.toggle("lx-scroll", scrollMode);
+  (function () {
+    var st = document.createElement("style");
+    st.textContent =
+      ".paged.lx-scroll main{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:auto}" +
+      ".paged.lx-scroll .chapter,.paged.lx-scroll .flow{height:auto;column-width:auto;columns:auto;column-gap:normal;transform:none!important;will-change:auto;padding-bottom:1rem}" +
+      ".paged.lx-scroll .lx-map-slot{height:min(55vh,460px)}" +
+      ".lx-end-nav{display:flex;justify-content:space-between;gap:1rem;margin:0 var(--page-margin,20px);padding:1.25rem 0 2.5rem;border-top:1px solid var(--rule,#ccc);font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-end-nav a{color:var(--accent,inherit);text-decoration:none;font-weight:600;padding:.4rem 0}" +
+      "html:not(.lx-scroll) .lx-end-nav{display:none}";
+    document.head.appendChild(st);
+  })();
 
   /* ---------- storage (never fatal: private modes and sandboxes may refuse) ---------- */
   var bookKey = "liber:" + location.pathname.replace(/[^\/]*$/, "");
@@ -75,6 +92,17 @@
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
   function layout() {
+    if (scrollMode) {
+      var sw = main.clientWidth;
+      spread = false; root.classList.remove("lx-spread");
+      var sm = Math.max(20, (sw - 600) / 2);
+      root.style.setProperty("--page-margin", sm + "px");
+      root.style.setProperty("--page-column", (sw - 2 * sm) + "px");
+      root.style.setProperty("--page-height", main.clientHeight + "px");
+      width = sw; section.style.transform = "none";
+      columns = 1; pages = 1; main.scrollLeft = 0;
+      return;
+    }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
     spread = wantSpread(w, main.clientHeight);
     root.classList.toggle("lx-spread", spread);
@@ -93,9 +121,9 @@
   }
   function show(n) {
     page = Math.max(0, Math.min(n, pages - 1));
-    section.style.transform = "translateX(" + (-page * width) + "px)";
+    if (!scrollMode) section.style.transform = "translateX(" + (-page * width) + "px)";
     updateCounter();
-    if (listen && !listen.turning) listen.moved = true;
+    if (listen && !listen.turning && !scrollMode) listen.moved = true;
     remember();
     updateMedia();
   }
@@ -104,6 +132,9 @@
     if (spread) {
       var a = page * 2 + 1, b = Math.min(a + 1, columns);
       t = (b > a ? a + "–" + b : a) + " / " + columns;
+    } else if (scrollMode) {
+      var room = main.scrollHeight - main.clientHeight;
+      t = (room > 0 ? Math.round(Math.min(1, main.scrollTop / room) * 100) : 100) + "%";
     } else t = (page + 1) + " / " + pages;
     var c = clockText();
     if (swapped) t = (swappedBadge || (layerInfo("translation") || {}).badge || "Original") + " · " + t;
@@ -123,6 +154,14 @@
     return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
   }
   function go(dir) {
+    if (scrollMode) {
+      /* One screen at a time (keys, toolbar arrows); past either end, the next or previous chapter. */
+      var room = main.scrollHeight - main.clientHeight;
+      if (dir > 0 && main.scrollTop >= room - 2) { if (next) location.href = next.getAttribute("href"); return; }
+      if (dir < 0 && main.scrollTop <= 2) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
+      main.scrollTop += dir * Math.max(40, main.clientHeight - 48);
+      return;
+    }
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
     if (dir < 0 && page <= 0) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
     show(page + dir);
@@ -131,8 +170,15 @@
   function blocks() { return section.querySelectorAll("p[id], h1[id], figure[id]"); }
   /* The paragraph a reader would call "this page": the first one that starts here,
      or the one running over from the page before. */
+  function mainTop() { return main.getBoundingClientRect().top; }
   function currentBlock() {
     var list = blocks(), before = null;
+    if (scrollMode) {
+      /* The first block still showing at the top of the screen. */
+      var top = mainTop() + 1;
+      for (var j = 0; j < list.length; j++) if (list[j].getBoundingClientRect().bottom > top) return list[j];
+      return list[list.length - 1] || null;
+    }
     for (var i = 0; i < list.length; i++) {
       var p = pageOf(list[i]);
       if (p === page) return list[i];
@@ -142,20 +188,29 @@
   }
   function relayout() {
     var anchor = currentBlock();
+    var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     layout();
-    show(anchor ? pageOf(anchor) : 0);
+    if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
+    else show(anchor ? pageOf(anchor) : 0);
+  }
+  /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
+  function goTo(el) {
+    if (!scrollMode) return show(el ? pageOf(el) : 0);
+    if (el) main.scrollTop += el.getBoundingClientRect().top - mainTop() - 12;
+    else main.scrollTop = 0;
+    show(0);
   }
   /* #c012-p0003-l02~c012-p0003-l05 is a run of poetry lines; the first ID is where it starts. */
   function hashIds() { return decodeURIComponent(location.hash.slice(1)).split("~"); }
   function fromHash() {
     var id = hashIds()[0];
-    if (id === "end") return show(pages - 1);
+    if (id === "end") { if (scrollMode) { main.scrollTop = main.scrollHeight; return show(0); } return show(pages - 1); }
     var el = id && document.getElementById(id);
     if (!el && isChapter && !id) {
       var place = load(bookKey + "place", null);
       if (place && place.file === file && place.id) el = document.getElementById(place.id);
     }
-    show(el ? pageOf(el) : 0);
+    goTo(el);
   }
 
   /* ---------- remember place ---------- */
@@ -164,7 +219,12 @@
     if (!ready || !isChapter) return;
     var b = currentBlock();
     var e = entryOf(chapterNo);
-    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: page + 1, pages: pages,
+    var pg = page + 1, pgs = pages;
+    if (scrollMode) {   /* Scroll: how far down the chapter, as page n of 100, so shelves can show progress */
+      var room = main.scrollHeight - main.clientHeight;
+      pgs = 100; pg = Math.max(1, room > 0 ? Math.round(main.scrollTop / room * 100) : 1);
+    }
+    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: pg, pages: pgs,
       label: e ? e.full : undefined, short: e ? e.short : undefined });
   }
   if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
@@ -545,6 +605,10 @@
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
   var pageMedia = [], mediaBtn = null;
   function onThisPage(p) {
+    if (scrollMode) {
+      var r = p.getBoundingClientRect(), mr = main.getBoundingClientRect();
+      return (r.width || r.height) && r.bottom > mr.top && r.top < mr.bottom;
+    }
     var rects = p.getClientRects(), base = section.getBoundingClientRect().left;
     if (!rects.length) return false;
     var first = Math.floor((rects[0].left - base + 2) / width), last = Math.floor((rects[rects.length - 1].left - base + 2) / width);
@@ -641,7 +705,10 @@
   /* The last paragraph that starts on this page, and the places this page names. */
   function lastBlock() {
     var list = blocks(), last = null;
-    for (var i = 0; i < list.length; i++) { if (pageOf(list[i]) <= page) last = list[i]; else break; }
+    var bottom = scrollMode ? main.getBoundingClientRect().bottom : 0;
+    for (var i = 0; i < list.length; i++) {
+      if (scrollMode ? list[i].getBoundingClientRect().top < bottom : pageOf(list[i]) <= page) last = list[i]; else break;
+    }
     return last || currentBlock();
   }
   function pagePlaces() {
@@ -667,7 +734,7 @@
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
-    layout(); show(anchor ? pageOf(anchor) : 0);
+    layout(); goTo(anchor);
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
@@ -680,7 +747,7 @@
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");
-    layout(); show(anchor ? pageOf(anchor) : 0);
+    layout(); goTo(anchor);
   }
   function placeDock() {
     var nav = document.querySelector(".chapter-nav.top");
@@ -1193,7 +1260,7 @@
       ". It is free to read, here, with no app.</p>" +
       '<div class="lx-actions">' + (notesOn ? "" : '<button data-w="notes" class="lx-primary">Turn on notes</button>') +
       '<button data-w="read">Keep reading</button><a href="index.html">From the beginning</a></div>');
-    function back() { layout(); show(pageOf(p)); }
+    function back() { layout(); goTo(p); }
     b.querySelector('[data-w="read"]').addEventListener("click", function () { b.remove(); back(); });
     var nb = b.querySelector('[data-w="notes"]');
     if (nb) nb.addEventListener("click", function () {
@@ -1383,6 +1450,12 @@
       listen.moved = false;
     }
     if (listen.moved) return;
+    if (scrollMode) {
+      /* Keep the words being read on screen, a quarter of the way down. */
+      var r = p.getBoundingClientRect(), mr = main.getBoundingClientRect(), y = r.top + (frac || 0) * r.height;
+      if (y < mr.top + 16 || y > mr.bottom - 48) main.scrollTop += y - mr.top - main.clientHeight / 4;
+      return;
+    }
     var target = pageAt(p, frac || 0);
     if (target !== page) { listen.turning = true; show(target); listen.turning = false; }
   }
@@ -1617,7 +1690,9 @@
         var on = (load("liber:theme", "") || "") === t[0];
         return '<button type="button" role="radio" data-theme="' + t[0] + '" aria-checked="' + on + '"' + (on ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>" +
-      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + '><span><strong>Two pages</strong>' +
+      '<label class="lx-toggle"><input type="checkbox" data-scroll' + (scrollMode ? " checked" : "") + '><span><strong>Scroll</strong>' +
+      "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
+      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollMode ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       layersBlock +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
@@ -1670,6 +1745,8 @@
     });
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    var scr = s.querySelector("[data-scroll]");
+    scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollMode; });
     function syncFollow() {
       var f = s.querySelector("[data-follow]");
       if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
@@ -1844,6 +1921,7 @@
     var third = main.clientWidth / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
     if (fig && fig.querySelector("img") && e.clientX >= third && e.clientX <= 2 * third) { showFigure(fig); return; }
     if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
+    if (scrollMode) { if (listen && para) listenFrom(para); return; }   /* Scroll: taps never turn pages */
     go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
@@ -1851,7 +1929,7 @@
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
-    if (e.target.closest(".lx-map")) { startX = null; return; }
+    if (scrollMode || e.target.closest(".lx-map")) { startX = null; return; }
     startX = e.touches[0].clientX; startY = e.touches[0].clientY;
   }, { passive: true });
   main.addEventListener("touchend", function (e) {
@@ -1864,16 +1942,43 @@
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input") || e.target.closest(".lx-map")) return;
     if (e.key === "Escape") return closeSheet();
+    if (scrollMode && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); main.scrollTop += e.key === "ArrowDown" ? 48 : -48; return; }
     if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
     if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
   });
-  /* The page never scrolls: undo any scroll the browser makes (find, focus, text selection). */
+  /* Paged, the page never scrolls: undo any scroll the browser makes (find, focus, text selection).
+     Scroll: the chapter scrolls inside main; keep the counter, place and media button in step. */
+  var scrollTick = false;
   function unscroll() {
-    if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
+    if (scrollMode) {
+      if (main.scrollLeft) main.scrollLeft = 0;
+      if (!scrollTick) { scrollTick = true; requestAnimationFrame(function () { scrollTick = false; show(0); }); }
+    } else if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
     if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
   }
   main.addEventListener("scroll", unscroll);
   window.addEventListener("scroll", unscroll);
+  /* Scrolling by hand while listening stops the page following the voice (the player can jump back). */
+  ["wheel", "touchmove"].forEach(function (ev) {
+    main.addEventListener(ev, function () { if (scrollMode && listen) listen.moved = true; }, { passive: true });
+  });
+  /* Scroll: at the end of a chapter, a plain link on to the next one. */
+  var bottomNav = document.querySelector(".chapter-nav.bottom");
+  if (bottomNav && (next || prev)) {
+    var endNav = bottomNav.cloneNode(true);
+    endNav.className = "lx-ui lx-end-nav";
+    endNav.removeAttribute("aria-label");
+    endNav.setAttribute("aria-label", "Next and previous");
+    main.appendChild(endNav);
+  }
+  function setScroll(on) {
+    var anchor = currentBlock();
+    scrollMode = !!on;
+    save("liber:scroll", scrollMode);
+    root.classList.toggle("lx-scroll", scrollMode);
+    if (!scrollMode) main.scrollTop = 0;
+    layout(); goTo(anchor);
+  }
 
   /* On pages without the toolbar, Previous and Next links still turn pages. */
   document.querySelectorAll(".chapter-nav a[rel]").forEach(function (a) {
