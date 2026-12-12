@@ -35,12 +35,14 @@
         '<div class="t">' + esc(b.title) + '</div><div class="a">' + esc(b.author || "") + "</div>" +
         '<div class="where">' + esc(where) + "</div>" +
         (pct ? '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : "") + "</a>" +
-        '<button class="more" type="button" aria-label="Options for ' + esc(b.title) + '">⋯</button><div class="ask" hidden></div>';
+        '<button class="more" type="button" aria-label="Options for ' + esc(b.title) + '">⋯</button>' +
+        '<button class="rm" type="button" aria-label="Remove ' + esc(b.title) + ' from this shelf">Remove</button><div class="ask" hidden></div>';
       li.querySelector("a.open").setAttribute("aria-label", b.title + (b.author ? ", " + b.author : "") + ". " + where + ".");
       li.querySelector("a.open").addEventListener("click", function () {
         var l = shelf(); l.forEach(function (x) { if (x.slug === b.slug) x.opened = Date.now(); }); setShelf(l);
       });
       li.querySelector(".more").addEventListener("click", function () { options(li, b); });
+      li.querySelector(".rm").addEventListener("click", function () { askRemove(li, b); });
       ul.appendChild(li);
       if (b.update && navigator.onLine) checkUpdate(b, li);
     });
@@ -74,12 +76,16 @@
     ask.innerHTML = (b.source ? '<a class="btn" href="' + esc(b.source) + '" download>Save the .liber file</a>' : "") +
       (b.source && !/^https:\/\/liberfree\.org$/.test(location.origin) ? '<a class="btn" href="https://liberfree.org/read/#add=' + encodeURIComponent(b.source) + '">Also keep in the Liber reader</a>' : "") +
       '<button class="btn" type="button" data-rm>Remove from this device</button>';
-    ask.querySelector("[data-rm]").addEventListener("click", function () {
-      ask.innerHTML = "<span>Remove " + esc(b.title) + '? Your place is kept.</span><button class="btn primary" type="button" data-yes>Remove</button><button class="btn" type="button" data-no>Keep</button>';
-      ask.querySelector("[data-no]").addEventListener("click", function () { ask.hidden = true; });
-      ask.querySelector("[data-yes]").addEventListener("click", function () { removeBook(b.slug).then(render); });
-      ask.querySelector("[data-yes]").focus();
-    });
+    ask.querySelector("[data-rm]").addEventListener("click", function () { askRemove(li, b); });
+  }
+  /* Take a book off the shelf (and out of this device's storage), after one confirm. */
+  function askRemove(li, b) {
+    var ask = li.querySelector(".ask");
+    ask.hidden = false;
+    ask.innerHTML = "<span>Remove " + esc(b.title) + '? Your place is kept.</span><button class="btn primary" type="button" data-yes>Remove</button><button class="btn" type="button" data-no>Keep</button>';
+    ask.querySelector("[data-no]").addEventListener("click", function () { ask.hidden = true; });
+    ask.querySelector("[data-yes]").addEventListener("click", function () { removeBook(b.slug).then(render); });
+    ask.querySelector("[data-yes]").focus();
   }
   function removeBook(slug) {
     setShelf(shelf().filter(function (x) { return x.slug !== slug; }));
