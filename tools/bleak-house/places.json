@@ -1,0 +1,241 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the fog of London to Lincolnshire and Hertfordshire.",
+ "by": "Places and positions chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "start": "london",
+ "view": {
+  "world": false,
+  "center": [
+   -1.3,
+   52.4
+  ],
+  "zoom": 5.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london-and-the-south",
+   "Fog, law and the road north",
+   [
+    "London",
+    "Barnet",
+    "Bleak House, near St Albans",
+    "Reading",
+    "Deal",
+    "Brighton"
+   ]
+  ],
+  [
+   "the-country",
+   "Houses and counties",
+   [
+    "Chesney Wold",
+    "Shropshire",
+    "Yorkshire"
+   ]
+  ],
+  [
+   "abroad",
+   "France",
+   [
+    "Paris"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.516,
+   "lon": -0.113,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The fog, the Court of Chancery in Lincoln’s Inn Hall, Cook’s Court, Krook’s shop and the slum of Tom-all-Alone’s. Most of the book happens here.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "chesney-wold",
+   "name": "Chesney Wold",
+   "lat": 53.1,
+   "lon": -0.5,
+   "region": "Lincolnshire",
+   "names": [
+    "Lincolnshire",
+    "Chesney Wold"
+   ],
+   "about": "The Dedlocks’ country house, with its Ghost’s Walk, in a rainy county of fields and fens. It is invented, so its position is a guess.",
+   "approx": true,
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "st-albans",
+   "name": "Bleak House, near St Albans",
+   "lat": 51.76,
+   "lon": -0.33,
+   "region": "Hertfordshire",
+   "names": [
+    "St. Albans",
+    "Saint Albans",
+    "Bleak House"
+   ],
+   "about": "Mr. Jarndyce’s home, a rambling old house near the cathedral town. Dickens drew on a house at Broadstairs; the setting is imagined, so the spot is only approximate.",
+   "approx": true,
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.454,
+   "lon": -0.978,
+   "region": "Berkshire",
+   "names": [
+    "Reading"
+   ],
+   "about": "The coach town where Esther is put on the road to London after her godmother’s death."
+  },
+  {
+   "id": "barnet",
+   "name": "Barnet",
+   "lat": 51.65,
+   "lon": -0.2,
+   "region": "Hertfordshire",
+   "names": [
+    "Barnet"
+   ],
+   "about": "The first stop north of London on the road to St Albans, where horses were changed."
+  },
+  {
+   "id": "deal",
+   "name": "Deal",
+   "lat": 51.223,
+   "lon": 1.403,
+   "region": "Kent",
+   "names": [
+    "Deal"
+   ],
+   "about": "A Channel coast town where Richard is stationed with his regiment, and where Esther and Mr. Jarndyce go to see him."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Dedlocks spend part of the winter, and where Lady Dedlock’s maid Hortense comes from."
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "Sussex",
+   "names": [
+    "Brighton"
+   ],
+   "about": "The fashionable seaside resort of the Prince Regent, whose Pavilion Mr. Turveydrop remembers with awe."
+  },
+  {
+   "id": "shropshire",
+   "name": "Shropshire",
+   "lat": 52.65,
+   "lon": -2.75,
+   "region": "England",
+   "names": [
+    "Shropshire"
+   ],
+   "about": "The county of Gridley, the man who is ruined by his Chancery case.",
+   "approx": true
+  },
+  {
+   "id": "yorkshire",
+   "name": "Yorkshire",
+   "lat": 54.0,
+   "lon": -1.2,
+   "region": "England",
+   "names": [
+    "Yorkshire"
+   ],
+   "about": "A long way north of London. Woodcourt is appointed here at the end.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   3,
+   "has come up from her place in Lincolnshire",
+   "chesney-wold"
+  ],
+  [
+   4,
+   "inside the stagecoach, for Reading",
+   "reading"
+  ],
+  [
+   7,
+   "long night had closed in",
+   "st-albans"
+  ],
+  [
+   13,
+   "Sir Leicester and my Lady are coming home from Paris",
+   "paris"
+  ],
+  [
+   46,
+   "At last we came into the narrow streets of Deal",
+   "deal"
+  ],
+  [
+   58,
+   "At Barnet fresh horses were ready",
+   "barnet"
+  ]
+ ],
+ "routes": [
+  [
+   58,
+   "At Barnet fresh horses were ready",
+   [
+    "london",
+    "barnet",
+    "st-albans"
+   ],
+   "Esther and Bucket on the road north"
+  ]
+ ],
+ "mentions": [
+  [
+   15,
+   "the Pavilion at Brighton",
+   "brighton"
+  ],
+  [
+   16,
+   "man from Shropshire",
+   "shropshire"
+  ]
+ ]
+}
