@@ -1,0 +1,410 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Boston to the foot of the mountains.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "boston",
+ "author": "Lovecraft",
+ "view": {
+  "world": true,
+  "center": [
+   150,
+   -45
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Atlantic and Pacific",
+   "about": "Port of departure. The ships were loaded here with the dogs, sledges and the unassembled planes. The expedition sailed on 2 September 1930.",
+   "major": true,
+   "named": [
+    "c001-p0018",
+    "c011-p0047"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "panama",
+   "name": "Panama Canal",
+   "lat": 9.08,
+   "lon": -79.68,
+   "region": "Atlantic and Pacific",
+   "about": "The short cut from the Atlantic to the Pacific, open since 1914.",
+   "via": {
+    "boston": [
+     [
+      -75.0,
+      35.0
+     ],
+     [
+      -77.0,
+      24.0
+     ],
+     [
+      -79.9,
+      9.4
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0020"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa",
+   "lat": -13.83,
+   "lon": -171.75,
+   "region": "Atlantic and Pacific",
+   "about": "Island group in the South Pacific where the ships stopped.",
+   "via": {
+    "panama": [
+     [
+      -95.0,
+      2.0
+     ],
+     [
+      -130.0,
+      -8.0
+     ],
+     [
+      -160.0,
+      -13.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0020"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Atlantic and Pacific",
+   "about": "Capital of Tasmania, the last port of call. Final supplies were taken on here.",
+   "via": {
+    "samoa": [
+     [
+      -175.0,
+      -20.0
+     ],
+     [
+      170.0,
+      -33.0
+     ],
+     [
+      155.0,
+      -40.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0020"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "adare",
+   "name": "Cape Adare",
+   "lat": -71.3,
+   "lon": 170.2,
+   "region": "Victoria Land and the Ross Sea",
+   "about": "Northeastern tip of Victoria Land, at the foot of the Admiralty Range. The ships round it to go south.",
+   "via": {
+    "hobart": [
+     [
+      155.0,
+      -52.0
+     ],
+     [
+      165.0,
+      -62.0
+     ],
+     [
+      169.0,
+      -68.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0025"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "franklin",
+   "name": "Franklin Island",
+   "lat": -76.08,
+   "lon": 168.3,
+   "region": "Victoria Land and the Ross Sea",
+   "about": "A small island in the Ross Sea, passed on 7 November.",
+   "via": {
+    "adare": [
+     [
+      170.0,
+      -74.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0029"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "mcmurdo",
+   "name": "McMurdo Sound and Mt. Erebus",
+   "lat": -77.85,
+   "lon": 166.66,
+   "region": "Victoria Land and the Ross Sea",
+   "about": "The expedition’s landing place and sea base. The volcano Erebus smokes overhead and the ships stay in the sound while the planes fly inland. Scott and Shackleton had camped on Ross Island before.",
+   "major": true,
+   "via": {
+    "franklin": [
+     [
+      167.5,
+      -77.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0025",
+    "c002-p0004",
+    "c003-p0002",
+    "c010-p0005"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "beardmore",
+   "name": "Beardmore Glacier",
+   "lat": -83.8,
+   "lon": 171.0,
+   "region": "The plateau and the mountains",
+   "about": "One of the great glaciers of the world, the path up to the polar plateau. The planes follow it south. The story’s southern base lies above it, close to the pole and off the edge of this map.",
+   "via": {
+    "mcmurdo": [
+     [
+      168.0,
+      -80.0
+     ],
+     [
+      170.0,
+      -82.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0043"
+   ],
+   "first": "c001-p0043"
+  },
+  {
+   "id": "qa",
+   "name": "Queen Alexandra Range",
+   "lat": -84.0,
+   "lon": 168.0,
+   "region": "The plateau and the mountains",
+   "about": "Mountains beside the Beardmore Glacier. The first strange fossil markings are found in slate fragments from near here.",
+   "approx": true,
+   "named": [
+    "c001-p0052"
+   ],
+   "first": "c001-p0052"
+  },
+  {
+   "id": "madness",
+   "name": "The mountains of madness",
+   "lat": -76.25,
+   "lon": 113.17,
+   "region": "The plateau and the mountains",
+   "about": "Lake sights the range here, at about 76°15′ S and 113°10′ E by his message. The range and everything in it are Lovecraft’s invention, set in the unexplored interior of the continent, in country that nobody had yet seen.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "via": {
+    "beardmore": [
+     [
+      160.0,
+      -82.0
+     ],
+     [
+      140.0,
+      -79.0
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0003",
+    "c003-p0014",
+    "c004-p0010",
+    "c005-p0001",
+    "c007-p0011",
+    "c008-p0008",
+    "c009-p0029",
+    "c012-p0022"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "quamary",
+   "name": "Queen Mary Land",
+   "lat": -67.0,
+   "lon": 95.0,
+   "region": "The plateau and the mountains",
+   "about": "A real stretch of the coast of East Antarctica, mentioned as the nearest known coast to the mountains. Mawson’s ships were surveying here in 1930–31.",
+   "approx": true,
+   "named": [
+    "c002-p0008",
+    "c008-p0008",
+    "c012-p0011"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "weddell",
+   "name": "Weddell Sea",
+   "lat": -74.0,
+   "lon": -40.0,
+   "region": "Elsewhere in Antarctica",
+   "about": "The great bay on the far side of the continent, on the Atlantic side. At the time some believed that a frozen channel joined it to the Ross Sea.",
+   "approx": true,
+   "named": [
+    "c008-p0004"
+   ],
+   "first": "c001-p0050"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "scene",
+   "place": "panama"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "scene",
+   "place": "hobart"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "route",
+   "route": [
+    "boston",
+    "panama",
+    "samoa",
+    "hobart"
+   ],
+   "label": "From Boston to Tasmania"
+  },
+  {
+   "at": "c001-p0022",
+   "kind": "route",
+   "route": [
+    "hobart",
+    "adare",
+    "franklin",
+    "mcmurdo"
+   ],
+   "label": "South through the pack ice to Ross Island"
+  },
+  {
+   "at": "c001-p0025",
+   "kind": "scene",
+   "place": "adare"
+  },
+  {
+   "at": "c001-p0025",
+   "kind": "mention",
+   "place": "adare"
+  },
+  {
+   "at": "c001-p0029",
+   "kind": "scene",
+   "place": "franklin"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "scene",
+   "place": "mcmurdo"
+  },
+  {
+   "at": "c001-p0045",
+   "kind": "route",
+   "route": [
+    "mcmurdo",
+    "beardmore"
+   ],
+   "label": "By plane up the Beardmore Glacier"
+  },
+  {
+   "at": "c001-p0046",
+   "kind": "scene",
+   "place": "beardmore"
+  },
+  {
+   "at": "c001-p0050",
+   "kind": "mention",
+   "place": "weddell"
+  },
+  {
+   "at": "c001-p0052",
+   "kind": "mention",
+   "place": "qa"
+  },
+  {
+   "at": "c002-p0008",
+   "kind": "mention",
+   "place": "quamary"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "scene",
+   "place": "madness"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "route",
+   "route": [
+    "beardmore",
+    "madness"
+   ],
+   "label": "The relief flight, northwest from the southern base"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "scene",
+   "place": "madness"
+  },
+  {
+   "at": "c003-p0051",
+   "kind": "scene",
+   "place": "mcmurdo"
+  }
+ ]
+}

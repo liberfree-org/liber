@@ -148,3 +148,6 @@ Run 24 (Charlie 15:10: reading-path first books first): A Journal of the Plague 
 
 ## Run 24 (2026-12-12 15:38 UTC)
 Run 24 cont.: Acres of Diamonds (PG 368) and Literary Taste (PG 13852) via pg_convert (new options start_tag, chapter_labels, footnote_refs, fixes; liberq about() credits Gutenberg). Plague Year read-to-me installed.
+
+## Run 25 (2026-12-12 16:05 UTC)
+Run 25: The Last Post, A Princess of Mars, At the Mountains of Madness (1936, US flags; Lovecraft d.1937 so PD life+70 too; Antarctic map), A Treatise of Human Nature, Alice Adams. READY, smoke PASS.
