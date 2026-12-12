@@ -94,3 +94,6 @@ Pace lowered to 4/hour (Charlie). 6 shipped: The Problems of Philosophy (US-only
 
 ## Run 14 (2026-12-12 09:58 UTC)
 4 shipped: Strong Poison (US-only), The Man Who Was Thursday (map), The Mill on the Floss, The Adventures of Pinocchio. Run 13 merged as PR 90. Runs 11-13 audio transcribing (Actions 48955409790).
+
+## Run 14 (2026-12-12 10:03 UTC)
+Read-to-me installed for 19 run 11-13 books (87-97% matched; Saint Joan reading covers the preface only).
