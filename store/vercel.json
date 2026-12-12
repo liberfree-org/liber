@@ -106,6 +106,10 @@
   ],
   "rewrites": [
     {
+      "source": "/:path*/",
+      "destination": "https://files.bookstream.cloud/:path*/index.html"
+    },
+    {
       "source": "/:path*",
       "destination": "https://files.bookstream.cloud/:path*"
     }
