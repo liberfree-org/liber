@@ -1,0 +1,796 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Seven cases and a farewell: Holmes’s London street by street, Surrey, Cornwall and the Essex coast, and the Continent and beyond.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes’s rooms, where most of these cases begin.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0247",
+    "c004-p0001",
+    "c006-p0070"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "charingcross",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1253,
+   "region": "London",
+   "about": "The station, the post office where a telegram is traced, and the hotel where a buyer is to meet a seller. (Wisteria Lodge, The Bruce-Partington Plans)",
+   "zoom": 16,
+   "named": [
+    "c002-p0011",
+    "c004-p0325"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "greatorme",
+   "name": "Great Orme Street, Bloomsbury",
+   "lat": 51.5225,
+   "lon": -0.1215,
+   "region": "London",
+   "about": "Mrs. Warren’s house and the mysterious lodger. The street is invented; placed approximately in Bloomsbury, northeast of the British Museum. (The Red Circle)",
+   "zoom": 16,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0082"
+   ],
+   "first": "c003-p0082"
+  },
+  {
+   "id": "coventgarden",
+   "name": "Royal Opera House, Covent Garden",
+   "lat": 51.5129,
+   "lon": -0.1224,
+   "region": "London",
+   "about": "Where a Wagner night is on. (The Red Circle)",
+   "zoom": 16,
+   "named": [
+    "c003-p0170"
+   ],
+   "first": "c003-p0170"
+  },
+  {
+   "id": "tottenham",
+   "name": "Tottenham Court Road",
+   "lat": 51.5215,
+   "lon": -0.131,
+   "region": "London",
+   "about": "Where Mr. Warren works as a timekeeper. (The Red Circle)",
+   "zoom": 16,
+   "named": [
+    "c003-p0067"
+   ],
+   "first": "c003-p0067"
+  },
+  {
+   "id": "woolwich",
+   "name": "Woolwich Arsenal",
+   "lat": 51.49,
+   "lon": 0.069,
+   "region": "London",
+   "about": "The government’s gun and ammunition works, east of London on the Thames. (The Bruce-Partington Plans)",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0034"
+   ],
+   "first": "c004-p0034"
+  },
+  {
+   "id": "aldgate",
+   "name": "Aldgate Station",
+   "lat": 51.5143,
+   "lon": -0.0755,
+   "region": "London",
+   "about": "On the Underground at the eastern edge of the City. (The Bruce-Partington Plans)",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c004-p0036"
+   ],
+   "first": "c004-p0036"
+  },
+  {
+   "id": "caulfield",
+   "name": "Caulfield Gardens, Kensington",
+   "lat": 51.494,
+   "lon": -0.183,
+   "region": "London",
+   "about": "Hugo Oberstein’s house. The street is invented; placed approximately in Kensington, near Gloucester Road station. (The Bruce-Partington Plans)",
+   "zoom": 16,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0218"
+   ],
+   "first": "c004-p0218"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5072,
+   "lon": -0.1357,
+   "region": "London",
+   "about": "The street of London’s gentlemen’s clubs, where Mycroft keeps his lodgings and the Diogenes Club (invented) stands. (The Bruce-Partington Plans)",
+   "zoom": 16,
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall and the Admiralty",
+   "lat": 51.5042,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "The government offices where Mycroft works, and the Admiralty that runs the Navy. (The Bruce-Partington Plans)",
+   "zoom": 16,
+   "named": [
+    "c004-p0013",
+    "c008-p0031"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "lowerburke",
+   "name": "Lower Burke Street",
+   "lat": 51.509,
+   "lon": -0.196,
+   "region": "London",
+   "about": "Where Mr. Culverton Smith lives, on the border of Notting Hill and Kensington. The street is invented; placed approximately. (The Dying Detective)",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c005-p0061"
+   ],
+   "first": "c005-p0061"
+  },
+  {
+   "id": "rotherhithe",
+   "name": "Rotherhithe",
+   "lat": 51.501,
+   "lon": -0.052,
+   "region": "London",
+   "about": "A riverside district of docks on the south bank of the Thames, east of the Tower. (The Dying Detective)",
+   "zoom": 15,
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "poultney",
+   "name": "Poultney Square, Brixton",
+   "lat": 51.4613,
+   "lon": -0.1156,
+   "region": "London",
+   "about": "Where the trail ends in south London. The square is invented; placed approximately in Brixton. (Lady Frances Carfax)",
+   "zoom": 16,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0097"
+   ],
+   "first": "c006-p0097"
+  },
+  {
+   "id": "camberwell",
+   "name": "Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "London",
+   "about": "Where Miss Dobney lives in retirement. (Lady Frances Carfax)",
+   "zoom": 15,
+   "named": [
+    "c006-p0022"
+   ],
+   "first": "c006-p0022"
+  },
+  {
+   "id": "langham",
+   "name": "The Langham Hotel",
+   "lat": 51.518,
+   "lon": -0.1437,
+   "region": "London",
+   "about": "A grand hotel on Portland Place, where a client waits for news. (Lady Frances Carfax)",
+   "zoom": 16,
+   "named": [
+    "c006-p0068"
+   ],
+   "first": "c006-p0068"
+  },
+  {
+   "id": "claridges",
+   "name": "Claridge’s Hotel",
+   "lat": 51.512,
+   "lon": -0.1475,
+   "region": "London",
+   "about": "The Mayfair hotel where Von Bork says he will be tomorrow. (His Last Bow)",
+   "zoom": 16,
+   "named": [
+    "c008-p0122"
+   ],
+   "first": "c008-p0122"
+  },
+  {
+   "id": "wisteria",
+   "name": "Wisteria Lodge, near Esher",
+   "lat": 51.368,
+   "lon": -0.365,
+   "region": "England",
+   "about": "The house where Mr. Scott Eccles spends a night as a guest. Invented; placed between Esher and Oxshott in Surrey, as the text says. (Wisteria Lodge)",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-h"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.2362,
+   "lon": -0.5704,
+   "region": "England",
+   "about": "The county town of Surrey, where the Assizes sit. (Wisteria Lodge)",
+   "zoom": 12,
+   "named": [
+    "c002-p0246"
+   ],
+   "first": "c002-p0246"
+  },
+  {
+   "id": "poldhu",
+   "name": "Poldhu Bay, Cornwall",
+   "lat": 50.0426,
+   "lon": -5.237,
+   "region": "England",
+   "about": "Where Holmes and Watson take a cottage for his health, on the west side of the Lizard. (The Devil’s Foot)",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c007-p0006"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "tredannick",
+   "name": "Tredannick Wollas",
+   "lat": 50.03,
+   "lon": -5.215,
+   "region": "England",
+   "about": "The hamlet near the cottage, with the Tregennis house and the old stone cross. Invented; placed approximately on the Lizard. (The Devil’s Foot)",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0010"
+   ],
+   "first": "c007-p0010"
+  },
+  {
+   "id": "helston",
+   "name": "Helston",
+   "lat": 50.102,
+   "lon": -5.274,
+   "region": "England",
+   "about": "The market town of the Lizard district. (The Devil’s Foot)",
+   "zoom": 13,
+   "named": [
+    "c007-p0051"
+   ],
+   "first": "c007-p0051"
+  },
+  {
+   "id": "redruth",
+   "name": "Redruth",
+   "lat": 50.233,
+   "lon": -5.226,
+   "region": "England",
+   "about": "A Cornish tin-mining town. (The Devil’s Foot)",
+   "zoom": 12,
+   "named": [
+    "c007-p0033"
+   ],
+   "first": "c007-p0033"
+  },
+  {
+   "id": "stives",
+   "name": "St. Ives",
+   "lat": 50.211,
+   "lon": -5.48,
+   "region": "England",
+   "about": "A fishing town on the north Cornish coast. (The Devil’s Foot)",
+   "zoom": 12,
+   "named": [
+    "c007-p0053"
+   ],
+   "first": "c007-p0053"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "England",
+   "about": "The Devon port where Dr. Sterndale begins a voyage. (The Devil’s Foot)",
+   "zoom": 11,
+   "named": [
+    "c007-p0066"
+   ],
+   "first": "c007-p0066"
+  },
+  {
+   "id": "vonbork",
+   "name": "Von Bork’s house, near Harwich",
+   "lat": 51.93,
+   "lon": 1.28,
+   "region": "England",
+   "about": "A house on a cliff by the sea, near Harwich, where a spy keeps his papers. Invented; the text puts it near Harwich. (His Last Bow)",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [],
+   "first": "c008-h"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.946,
+   "lon": 1.287,
+   "region": "England",
+   "about": "The Essex port on the North Sea. (His Last Bow)",
+   "zoom": 13,
+   "named": [
+    "c008-p0049"
+   ],
+   "first": "c008-p0049"
+  },
+  {
+   "id": "eastbourne",
+   "name": "Eastbourne and the South Downs",
+   "lat": 50.76,
+   "lon": 0.23,
+   "region": "England",
+   "about": "Holmes’s retirement, on a small farm on the Downs five miles from Eastbourne. (Preface, His Last Bow)",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c008-p0131"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "portland",
+   "name": "Portland Prison",
+   "lat": 50.55,
+   "lon": -2.45,
+   "region": "England",
+   "about": "A convict prison in Dorset. (His Last Bow)",
+   "zoom": 11,
+   "named": [
+    "c008-p0078"
+   ],
+   "first": "c008-p0078"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The city where a letter will find Oberstein. (The Bruce-Partington Plans)",
+   "zoom": 8,
+   "named": [
+    "c002-p0233",
+    "c004-p0319"
+   ],
+   "first": "c002-p0233"
+  },
+  {
+   "id": "naples",
+   "name": "Naples and Posilippo",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "Abroad",
+   "about": "Where Emilia Lucca was born and where an Italian society began. (The Red Circle)",
+   "zoom": 7,
+   "named": [
+    "c003-p0159"
+   ],
+   "first": "c003-p0159"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "Abroad",
+   "about": "Where the Luccas lived and Gorgiano did his work. (The Red Circle)",
+   "zoom": 7,
+   "named": [
+    "c003-p0121",
+    "c008-p0100"
+   ],
+   "first": "c003-p0121"
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "lat": 1.95,
+   "lon": 99.1,
+   "region": "Abroad",
+   "about": "The Dutch-ruled island that Mr. Culverton Smith knows. (The Dying Detective)",
+   "zoom": 6,
+   "named": [
+    "c005-p0023"
+   ],
+   "first": "c005-p0023"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.5197,
+   "lon": 6.6323,
+   "region": "Abroad",
+   "about": "A Swiss city on Lake Geneva, where Lady Frances stayed at the Hotel National. (Lady Frances Carfax)",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c006-p0015"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.7606,
+   "lon": 8.2398,
+   "region": "Abroad",
+   "about": "A spa town in the Black Forest. (Lady Frances Carfax)",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c006-p0033"
+   ],
+   "first": "c006-p0031"
+  },
+  {
+   "id": "montpellier",
+   "name": "Montpellier",
+   "lat": 43.6108,
+   "lon": 3.8767,
+   "region": "Abroad",
+   "about": "A university city in the south of France. (Lady Frances Carfax)",
+   "zoom": 8,
+   "named": [
+    "c006-p0026"
+   ],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide",
+   "lat": -34.9285,
+   "lon": 138.6007,
+   "region": "Abroad",
+   "about": "The Australian city where Holy Peters has a record. (Lady Frances Carfax)",
+   "zoom": 5,
+   "named": [
+    "c006-p0076"
+   ],
+   "first": "c006-p0076"
+  },
+  {
+   "id": "holland",
+   "name": "The Netherlands",
+   "lat": 52.2,
+   "lon": 5.3,
+   "region": "Abroad",
+   "about": "The neutral country where a spy hopes to escape. (His Last Bow)",
+   "zoom": 8,
+   "named": [
+    "c008-p0098"
+   ],
+   "first": "c008-p0098"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "eastbourne"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "eastbourne"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "mention",
+   "place": "charingcross"
+  },
+  {
+   "at": "c002-p0051",
+   "kind": "scene",
+   "place": "wisteria"
+  },
+  {
+   "at": "c002-p0246",
+   "kind": "mention",
+   "place": "guildford"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0067",
+   "kind": "mention",
+   "place": "tottenham"
+  },
+  {
+   "at": "c003-p0082",
+   "kind": "scene",
+   "place": "greatorme"
+  },
+  {
+   "at": "c003-p0121",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c003-p0159",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c003-p0170",
+   "kind": "mention",
+   "place": "coventgarden"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "pallmall"
+  },
+  {
+   "at": "c004-p0034",
+   "kind": "mention",
+   "place": "woolwich"
+  },
+  {
+   "at": "c004-p0049",
+   "kind": "mention",
+   "place": "whitehall"
+  },
+  {
+   "at": "c004-p0092",
+   "kind": "scene",
+   "place": "aldgate"
+  },
+  {
+   "at": "c004-p0218",
+   "kind": "mention",
+   "place": "caulfield"
+  },
+  {
+   "at": "c004-p0236",
+   "kind": "scene",
+   "place": "caulfield"
+  },
+  {
+   "at": "c004-p0319",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c004-p0325",
+   "kind": "mention",
+   "place": "charingcross"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "rotherhithe"
+  },
+  {
+   "at": "c005-p0023",
+   "kind": "mention",
+   "place": "sumatra"
+  },
+  {
+   "at": "c005-p0078",
+   "kind": "scene",
+   "place": "lowerburke"
+  },
+  {
+   "at": "c005-p0078",
+   "kind": "route",
+   "route": [
+    "bakerst",
+    "lowerburke"
+   ],
+   "label": "By cab to Lower Burke Street"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c006-p0022",
+   "kind": "mention",
+   "place": "camberwell"
+  },
+  {
+   "at": "c006-p0026",
+   "kind": "mention",
+   "place": "montpellier"
+  },
+  {
+   "at": "c006-p0031",
+   "kind": "scene",
+   "place": "lausanne"
+  },
+  {
+   "at": "c006-p0031",
+   "kind": "route",
+   "route": [
+    "bakerst",
+    "lausanne",
+    "baden"
+   ],
+   "label": "Watson’s journey from Baker Street to Lausanne and on to Baden"
+  },
+  {
+   "at": "c006-p0034",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c006-p0068",
+   "kind": "mention",
+   "place": "langham"
+  },
+  {
+   "at": "c006-p0076",
+   "kind": "mention",
+   "place": "adelaide"
+  },
+  {
+   "at": "c006-p0097",
+   "kind": "scene",
+   "place": "poultney"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "poldhu"
+  },
+  {
+   "at": "c007-p0010",
+   "kind": "scene",
+   "place": "tredannick"
+  },
+  {
+   "at": "c007-p0033",
+   "kind": "mention",
+   "place": "redruth"
+  },
+  {
+   "at": "c007-p0051",
+   "kind": "mention",
+   "place": "helston"
+  },
+  {
+   "at": "c007-p0053",
+   "kind": "mention",
+   "place": "stives"
+  },
+  {
+   "at": "c007-p0066",
+   "kind": "mention",
+   "place": "plymouth"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "vonbork"
+  },
+  {
+   "at": "c008-p0049",
+   "kind": "mention",
+   "place": "harwich"
+  },
+  {
+   "at": "c008-p0078",
+   "kind": "mention",
+   "place": "portland"
+  },
+  {
+   "at": "c008-p0098",
+   "kind": "mention",
+   "place": "holland"
+  },
+  {
+   "at": "c008-p0122",
+   "kind": "mention",
+   "place": "claridges"
+  }
+ ]
+}

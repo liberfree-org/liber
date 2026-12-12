@@ -1,0 +1,1113 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Thirteen cases across Holmes’s London, the English counties and the world his clients and enemies come from.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes’s rooms, where nearly every case begins with a client on the stairs.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0034",
+    "c002-p0004",
+    "c003-p0022",
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0127",
+    "c008-p0078",
+    "c009-p0006",
+    "c010-p0002",
+    "c011-p0001",
+    "c012-p0122",
+    "c013-p0002"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "parklane",
+   "name": "427 Park Lane",
+   "lat": 51.5118,
+   "lon": -0.1587,
+   "region": "London",
+   "about": "Ronald Adair’s house, in one of the grandest streets of London, beside Hyde Park. The number is Doyle’s. (The Empty House)",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "camdenhouse",
+   "name": "Camden House, opposite Baker Street",
+   "lat": 51.5224,
+   "lon": -0.1578,
+   "region": "London",
+   "about": "The empty house across the road from Holmes’s old rooms. Invented; placed on the other side of Baker Street. (The Empty House)",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c001-p0041"
+   ],
+   "first": "c001-p0041"
+  },
+  {
+   "id": "cavendish",
+   "name": "Cavendish Square",
+   "lat": 51.5174,
+   "lon": -0.1448,
+   "region": "London",
+   "about": "Where Holmes leaves the cab on his way to the empty house. (The Empty House)",
+   "zoom": 16,
+   "named": [
+    "c001-p0037"
+   ],
+   "first": "c001-p0037"
+  },
+  {
+   "id": "lowernorwood",
+   "name": "Deep Dene House, Lower Norwood",
+   "lat": 51.4235,
+   "lon": -0.0905,
+   "region": "London",
+   "about": "Jonas Oldacre’s villa at the Sydenham end of the road of that name. Invented; placed in Lower Norwood. (The Norwood Builder)",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0013"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "blackheath",
+   "name": "Torrington Lodge, Blackheath",
+   "lat": 51.465,
+   "lon": 0.0085,
+   "region": "London",
+   "about": "The McFarlane family’s home. Invented house; placed in Blackheath. (The Norwood Builder)",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c002-p0026"
+   ],
+   "first": "c002-p0026"
+  },
+  {
+   "id": "anerley",
+   "name": "The Anerley Arms",
+   "lat": 51.4125,
+   "lon": -0.065,
+   "region": "London",
+   "about": "A pub where the young solicitor says he spent the night. (The Norwood Builder)",
+   "zoom": 16,
+   "named": [
+    "c002-p0050"
+   ],
+   "first": "c002-p0050"
+  },
+  {
+   "id": "liverpoolst",
+   "name": "Liverpool Street Station",
+   "lat": 51.5178,
+   "lon": -0.0823,
+   "region": "London",
+   "about": "The terminus for Norfolk and the east. (The Dancing Men)",
+   "zoom": 16,
+   "named": [
+    "c003-p0045"
+   ],
+   "first": "c003-p0045"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5033,
+   "lon": -0.1145,
+   "region": "London",
+   "about": "The terminus for the south-western lines, including Farnham. (The Solitary Cyclist)",
+   "zoom": 16,
+   "named": [
+    "c004-p0055",
+    "c012-p0100"
+   ],
+   "first": "c004-p0055"
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross Station",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The terminus for Kent. (The Abbey Grange, The Second Stain)",
+   "zoom": 16,
+   "named": [
+    "c001-p0099",
+    "c010-p0014",
+    "c012-p0003",
+    "c013-p0127"
+   ],
+   "first": "c001-p0099"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5107,
+   "lon": -0.12,
+   "region": "London",
+   "about": "The telegram’s postmark. (The Missing Three-Quarter)",
+   "zoom": 16,
+   "named": [
+    "c011-p0004"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5069,
+   "lon": -0.1344,
+   "region": "London",
+   "about": "Where the Adelaide-Southampton shipping office stands. (The Abbey Grange)",
+   "zoom": 16,
+   "named": [
+    "c004-p0059",
+    "c012-p0119"
+   ],
+   "first": "c004-p0059"
+  },
+  {
+   "id": "appledore",
+   "name": "Appledore Towers, Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "Charles Augustus Milverton’s big house on Hampstead’s edge. Invented; placed on the hill. (Charles Augustus Milverton)",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0005"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "pittst",
+   "name": "131 Pitt Street, Kensington",
+   "lat": 51.503,
+   "lon": -0.1925,
+   "region": "London",
+   "about": "Horace Harker’s house, where the first trouble comes. Invented number; placed in Kensington. (The Six Napoleons)",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c008-p0032"
+   ],
+   "first": "c008-p0032"
+  },
+  {
+   "id": "kenningtonrd",
+   "name": "Kennington Road",
+   "lat": 51.49,
+   "lon": -0.1105,
+   "region": "London",
+   "about": "Morse Hudson’s shop of pictures and statues. (The Six Napoleons)",
+   "zoom": 16,
+   "named": [
+    "c008-p0016"
+   ],
+   "first": "c008-p0016"
+  },
+  {
+   "id": "stepney",
+   "name": "Church Street, Stepney",
+   "lat": 51.515,
+   "lon": -0.042,
+   "region": "London",
+   "about": "Gelder & Co., makers of plaster casts. Invented; placed in Stepney. (The Six Napoleons)",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c008-p0082"
+   ],
+   "first": "c008-p0082"
+  },
+  {
+   "id": "chiswick",
+   "name": "Laburnum Vale, Chiswick",
+   "lat": 51.4925,
+   "lon": -0.26,
+   "region": "London",
+   "about": "Where Mr. Josiah Brown lives. Invented street; placed in Chiswick. (The Six Napoleons)",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c008-p0098"
+   ],
+   "first": "c008-p0098"
+  },
+  {
+   "id": "dacre",
+   "name": "The Dacre Hotel",
+   "lat": 51.51,
+   "lon": -0.14,
+   "region": "London",
+   "about": "A West End hotel where a jewel was once lost. Invented; placed roughly. (The Six Napoleons)",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c008-p0146"
+   ],
+   "first": "c008-p0146"
+  },
+  {
+   "id": "godolphin",
+   "name": "Godolphin Street, Westminster",
+   "lat": 51.4985,
+   "lon": -0.1335,
+   "region": "London",
+   "about": "A quiet street near the Houses of Parliament. (The Second Stain)",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c013-p0079"
+   ],
+   "first": "c013-p0079"
+  },
+  {
+   "id": "whitehallterrace",
+   "name": "Whitehall Terrace",
+   "lat": 51.504,
+   "lon": -0.125,
+   "region": "London",
+   "about": "The Secretary’s London house, near Whitehall. Placed roughly. (The Second Stain)",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c013-p0009"
+   ],
+   "first": "c013-p0009"
+  },
+  {
+   "id": "brixton",
+   "name": "46 Lord Street, Brixton",
+   "lat": 51.4613,
+   "lon": -0.1145,
+   "region": "London",
+   "about": "Stanley Hopkins’s lodging. Invented number; placed in Brixton. (Black Peter)",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c006-p0136"
+   ],
+   "first": "c006-p0136"
+  },
+  {
+   "id": "ratcliff",
+   "name": "Ratcliff Highway",
+   "lat": 51.51,
+   "lon": -0.055,
+   "region": "London",
+   "about": "The dock road of the East End. (Black Peter)",
+   "zoom": 15,
+   "named": [
+    "c006-p0136"
+   ],
+   "first": "c006-p0136"
+  },
+  {
+   "id": "sydenham",
+   "name": "Sydenham",
+   "lat": 51.426,
+   "lon": -0.054,
+   "region": "London",
+   "about": "A south London suburb, scene of an earlier burglary. (The Abbey Grange)",
+   "zoom": 14,
+   "named": [
+    "c002-p0022",
+    "c012-p0021"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "farnham",
+   "name": "Farnham",
+   "lat": 51.2147,
+   "lon": -0.799,
+   "region": "England",
+   "about": "The Surrey town where Violet Smith lives with her mother. (The Solitary Cyclist)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c004-p0010"
+   ],
+   "first": "c004-p0010"
+  },
+  {
+   "id": "chiltern",
+   "name": "Chiltern Grange",
+   "lat": 51.205,
+   "lon": -0.765,
+   "region": "England",
+   "about": "A house six miles from Farnham. Invented; placed on the heath near Farnham. (The Solitary Cyclist)",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c004-p0020"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "charlington",
+   "name": "Charlington Heath",
+   "lat": 51.199,
+   "lon": -0.74,
+   "region": "England",
+   "about": "The lonely stretch of road where the cyclist is followed. Invented; placed near Farnham in Surrey. (The Solitary Cyclist)",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "ridlingthorpe",
+   "name": "Riding Thorpe Manor, Norfolk",
+   "lat": 52.78,
+   "lon": 1.4,
+   "region": "England",
+   "about": "Hilton Cubitt’s old family home. Invented; placed in Norfolk near North Walsham. (The Dancing Men)",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0021"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "northwalsham",
+   "name": "North Walsham",
+   "lat": 52.8213,
+   "lon": 1.386,
+   "region": "England",
+   "about": "The station for the manor. (The Dancing Men)",
+   "zoom": 14,
+   "named": [
+    "c003-p0077"
+   ],
+   "first": "c003-p0077"
+  },
+  {
+   "id": "eastruston",
+   "name": "East Ruston, Norfolk",
+   "lat": 52.8,
+   "lon": 1.46,
+   "region": "England",
+   "about": "The village of Elrige’s Farm, where a certain American is staying. (The Dancing Men)",
+   "zoom": 14,
+   "named": [
+    "c003-p0145"
+   ],
+   "first": "c003-p0145"
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.6309,
+   "lon": 1.2974,
+   "region": "England",
+   "about": "The county town. (The Dancing Men)",
+   "zoom": 11,
+   "named": [
+    "c003-p0084"
+   ],
+   "first": "c003-p0084"
+  },
+  {
+   "id": "priory",
+   "name": "The Priory School, near Mackleton",
+   "lat": 53.35,
+   "lon": -1.85,
+   "region": "England",
+   "about": "Dr. Huxtable’s school in the Peak country. Invented; placed roughly in the Peak District. (The Priory School)",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-h"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "fightingcock",
+   "name": "The Fighting Cock Inn",
+   "lat": 53.36,
+   "lon": -1.8,
+   "region": "England",
+   "about": "A rough inn on the moor. Invented; placed on the Peak moors. (The Priory School)",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c005-p0245"
+   ],
+   "first": "c005-p0245"
+  },
+  {
+   "id": "holdernesse",
+   "name": "Holdernesse Hall",
+   "lat": 53.33,
+   "lon": -1.75,
+   "region": "England",
+   "about": "The Duke’s house in Hallamshire. Invented; placed in the Peak District. (The Priory School)",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "chesterfield",
+   "name": "Chesterfield",
+   "lat": 53.235,
+   "lon": -1.421,
+   "region": "England",
+   "about": "The Derbyshire town on the high road. (The Priory School)",
+   "zoom": 12,
+   "named": [
+    "c005-p0128"
+   ],
+   "first": "c005-p0128"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "England",
+   "about": "The port where a false trail leads. (The Priory School)",
+   "zoom": 11,
+   "named": [
+    "c003-p0045",
+    "c005-p0030"
+   ],
+   "first": "c003-p0045"
+  },
+  {
+   "id": "woodmanslee",
+   "name": "Woodman’s Lee, near Forest Row",
+   "lat": 51.11,
+   "lon": 0.02,
+   "region": "England",
+   "about": "Peter Carey’s house in Sussex. Invented; placed near Forest Row. (Black Peter)",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "yoxley",
+   "name": "Yoxley Old Place, Kent",
+   "lat": 51.345,
+   "lon": 0.55,
+   "region": "England",
+   "about": "Professor Coram’s home, seven miles from Chatham. Invented; placed roughly. (The Golden Pince-Nez)",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1218,
+   "region": "England",
+   "about": "The university town where the missing man’s friends look for him. (The Missing Three-Quarter)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c010-p0019",
+    "c011-p0006"
+   ],
+   "first": "c010-p0019"
+  },
+  {
+   "id": "trinity",
+   "name": "Trinity College, Cambridge",
+   "lat": 52.2065,
+   "lon": 0.1175,
+   "region": "England",
+   "about": "The college of Overton and Dixon. (The Missing Three-Quarter)",
+   "zoom": 16,
+   "named": [
+    "c011-p0006"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "univtown",
+   "name": "The university town",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "about": "Doyle hides which university. Placed roughly at Oxford for the map. (The Three Students)",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0002"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "abbeygrange",
+   "name": "Abbey Grange, Marsham, Kent",
+   "lat": 51.305,
+   "lon": 0.73,
+   "region": "England",
+   "about": "The Brackenstalls’ house in Kent. Invented; placed roughly in Kent. (The Abbey Grange)",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c012-h",
+    "c013-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.9707,
+   "region": "Abroad",
+   "about": "The Scottish port of the whaling fleet. (Black Peter)",
+   "zoom": 9,
+   "named": [
+    "c006-p0028"
+   ],
+   "first": "c006-p0028"
+  },
+  {
+   "id": "reichenbach",
+   "name": "Reichenbach Fall, Switzerland",
+   "lat": 46.7122,
+   "lon": 8.197,
+   "region": "Abroad",
+   "about": "The waterfall where Holmes vanished in “The Final Problem”. (The Empty House)",
+   "zoom": 8,
+   "named": [
+    "c001-p0030"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "lhasa",
+   "name": "Lhasa, Tibet",
+   "lat": 29.65,
+   "lon": 91.1,
+   "region": "Abroad",
+   "about": "Holmes’s claimed visit during his absence. (The Empty House)",
+   "zoom": 5,
+   "named": [
+    "c001-p0034"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum, Sudan",
+   "lat": 15.5007,
+   "lon": 32.5599,
+   "region": "Abroad",
+   "about": "Holmes’s claimed visit to the Khalifa. (The Empty House)",
+   "zoom": 6,
+   "named": [
+    "c001-p0034"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "montpellier",
+   "name": "Montpellier, France",
+   "lat": 43.6108,
+   "lon": 3.8767,
+   "region": "Abroad",
+   "about": "Where Holmes worked in a laboratory. (The Empty House)",
+   "zoom": 8,
+   "named": [
+    "c001-p0034"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "region": "Abroad",
+   "about": "The American city of Elsie Patrick’s past. (The Dancing Men)",
+   "zoom": 7,
+   "named": [
+    "c003-p0173"
+   ],
+   "first": "c003-p0173"
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.2041,
+   "lon": 28.0473,
+   "region": "Abroad",
+   "about": "The gold-mining city of the Transvaal. (The Solitary Cyclist)",
+   "zoom": 6,
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide, South Australia",
+   "lat": -34.9285,
+   "lon": 138.6007,
+   "region": "Abroad",
+   "about": "Where Lady Brackenstall was born. (The Abbey Grange)",
+   "zoom": 6,
+   "named": [
+    "c012-p0037"
+   ],
+   "first": "c012-p0037"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9097,
+   "lon": -1.4044,
+   "region": "England",
+   "about": "The port for Australian ships. (The Abbey Grange)",
+   "zoom": 8,
+   "named": [
+    "c012-p0119"
+   ],
+   "first": "c012-p0119"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Where a certain letter might be sold. (The Second Stain)",
+   "zoom": 8,
+   "named": [
+    "c008-p0084",
+    "c013-p0125"
+   ],
+   "first": "c008-p0084"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "mention",
+   "place": "reichenbach"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "mention",
+   "place": "lhasa"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "mention",
+   "place": "khartoum"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "mention",
+   "place": "montpellier"
+  },
+  {
+   "at": "c001-p0037",
+   "kind": "scene",
+   "place": "cavendish"
+  },
+  {
+   "at": "c001-p0041",
+   "kind": "scene",
+   "place": "camdenhouse"
+  },
+  {
+   "at": "c001-p0041",
+   "kind": "mention",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0017",
+   "kind": "mention",
+   "place": "lowernorwood"
+  },
+  {
+   "at": "c002-p0026",
+   "kind": "scene",
+   "place": "blackheath"
+  },
+  {
+   "at": "c002-p0050",
+   "kind": "mention",
+   "place": "anerley"
+  },
+  {
+   "at": "c002-p0097",
+   "kind": "scene",
+   "place": "lowernorwood"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0045",
+   "kind": "mention",
+   "place": "liverpoolst"
+  },
+  {
+   "at": "c003-p0077",
+   "kind": "route",
+   "route": [
+    "liverpoolst",
+    "northwalsham"
+   ],
+   "label": "By train from Liverpool Street to North Walsham"
+  },
+  {
+   "at": "c003-p0081",
+   "kind": "scene",
+   "place": "northwalsham"
+  },
+  {
+   "at": "c003-p0084",
+   "kind": "mention",
+   "place": "norwich"
+  },
+  {
+   "at": "c003-p0152",
+   "kind": "scene",
+   "place": "eastruston"
+  },
+  {
+   "at": "c003-p0176",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "mention",
+   "place": "farnham"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "johannesburg"
+  },
+  {
+   "at": "c004-p0020",
+   "kind": "scene",
+   "place": "chiltern"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "scene",
+   "place": "charlington"
+  },
+  {
+   "at": "c004-p0055",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "farnham"
+   ],
+   "label": "By train from Waterloo to Farnham"
+  },
+  {
+   "at": "c004-p0055",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c005-p0082",
+   "kind": "scene",
+   "place": "priory"
+  },
+  {
+   "at": "c005-p0128",
+   "kind": "mention",
+   "place": "chesterfield"
+  },
+  {
+   "at": "c005-p0245",
+   "kind": "scene",
+   "place": "fightingcock"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c006-p0028",
+   "kind": "scene",
+   "place": "woodmanslee"
+  },
+  {
+   "at": "c006-p0028",
+   "kind": "mention",
+   "place": "dundee"
+  },
+  {
+   "at": "c006-p0136",
+   "kind": "mention",
+   "place": "brixton"
+  },
+  {
+   "at": "c006-p0136",
+   "kind": "mention",
+   "place": "ratcliff"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "scene",
+   "place": "appledore"
+  },
+  {
+   "at": "c007-p0115",
+   "kind": "mention",
+   "place": "appledore"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "scene",
+   "place": "kenningtonrd"
+  },
+  {
+   "at": "c008-p0032",
+   "kind": "scene",
+   "place": "pittst"
+  },
+  {
+   "at": "c008-p0082",
+   "kind": "mention",
+   "place": "stepney"
+  },
+  {
+   "at": "c008-p0098",
+   "kind": "mention",
+   "place": "chiswick"
+  },
+  {
+   "at": "c008-p0146",
+   "kind": "mention",
+   "place": "dacre"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "univtown"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c010-p0014",
+   "kind": "scene",
+   "place": "yoxley"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "mention",
+   "place": "strand"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "scene",
+   "place": "trinity"
+  },
+  {
+   "at": "c011-p0127",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "mention",
+   "place": "charingx"
+  },
+  {
+   "at": "c012-p0004",
+   "kind": "route",
+   "route": [
+    "charingx",
+    "abbeygrange"
+   ],
+   "label": "By train from Charing Cross to Kent"
+  },
+  {
+   "at": "c012-p0006",
+   "kind": "scene",
+   "place": "abbeygrange"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "sydenham"
+  },
+  {
+   "at": "c012-p0037",
+   "kind": "mention",
+   "place": "adelaide"
+  },
+  {
+   "at": "c012-p0119",
+   "kind": "mention",
+   "place": "pallmall"
+  },
+  {
+   "at": "c012-p0119",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "scene",
+   "place": "whitehallterrace"
+  },
+  {
+   "at": "c013-p0079",
+   "kind": "scene",
+   "place": "godolphin"
+  },
+  {
+   "at": "c013-p0127",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c013-p0127",
+   "kind": "mention",
+   "place": "charingx"
+  }
+ ]
+}
