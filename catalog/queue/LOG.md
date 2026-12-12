@@ -73,3 +73,6 @@ Newest last. One block per run.
 
 ## Run 7 (2026-12-12 04:13 UTC)
 10 of 10 shipped: The Blacker the Berry, I Will Repay (map), Sir Percy Hits Back (map, no recording found), The Elusive Pimpernel (map), The Crock of Gold, Huntingtower (map), Bellarion the Fortunate (map), The Practice and Theory of Bolshevism (map, US-only), The Door with Seven Locks, The Square Emerald. Ralestone Luck (1938) held. All gates pass. Run 6 merged as PR 83; its books verified live.
+
+## Run 8 (2026-12-12 06:47 UTC)
+10 of 10 shipped: The Demi-Gods, The Mirror of the Sea (map), With the Empress Dowager of China, Vanity Fair (map), To the Lighthouse, A Passage to India (map, US-only), A Farewell to Arms (map, US-only), Bleak House (map), A Portrait of the Artist as a Young Man, Paradise Lost (map of places named). Parked: Running a Thousand Miles for Freedom (SE 404), Tristram Shandy (word check: ch-117 gain). Read-to-me installed for 17 run 5-6 books. Paused 04:30-06:30 UTC on the plan limit.
