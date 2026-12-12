@@ -192,6 +192,151 @@ def prep(slugs):
         save_state(state)
 
 
+MAP_FILES = ["basemap.json", "coast.geojson", "lib", "liber-map.js", "readme.md"]
+
+
+def about(slug, man, src, layers):
+    """The 'About this edition' paragraphs, from what the book actually has."""
+    a = [x["name"] for x in man["authors"] if x.get("role") == "author"]
+    t = [x["name"] for x in man["authors"] if x.get("role") == "translator"]
+    text = (f"<strong>Text.</strong> {', '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
+            + (f", translated by {' and '.join(t)}" if t else "") + f". The transcription comes from "
+            f"<a href=\"{man['source']}\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). "
+            "Only the text and metadata were used.")
+    made = [n for n, k in (("the notes", "notes"), ("who’s who", "people"), ("timeline", "timeline"), ("story map", "places"))
+            if k in layers]
+    lay = "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button."
+    if "plates" in layers:
+        lay += f" The illustrations: {src.get('plates_by', '')}"
+    if made:
+        lay += f" {', '.join(made[:-1]) + ' and ' + made[-1] if len(made) > 1 else made[0]} were written by Claude, an AI, and are labelled as such (CC BY 4.0)."
+        lay = lay.replace(" the notes", " The notes", 1) if made[0] == "the notes" else lay
+    if "audio" in layers:
+        lay += f" Read to me plays {layers['audio']}’s LibriVox recording (public domain), streamed from the Internet Archive."
+    if "places" in layers:
+        lay += " The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain)."
+    return ["This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
+            text, lay,
+            "<strong>Rights.</strong> The text is in the public domain" + (" in the United States; check before you download it elsewhere" if "US-ONLY" in man.get("rights_check", "") else "")
+            + ". The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+            "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."]
+
+
+def store_entry(slug, man, st, r, counts):
+    cat_p = Path("store/catalog.json")
+    cat = json.loads(cat_p.read_text(encoding="utf-8"))
+    t = [x["name"] for x in man["authors"] if x.get("role") == "translator"]
+    hl = []
+    feats = []
+    if counts.get("plates"):
+        hl.append(f"{counts['plates']} illustrations by {st.get('illustrator') or 'the first illustrators'}, beside the moments they show")
+        feats.append("pictures")
+    hl.append("Send any line as a link that opens at that exact sentence, or as a picture")
+    if counts.get("notes"):
+        hl.append(f"{st.get('notes_line', 'Notes')}, one tap away ({counts['notes']} notes, written by AI and labelled)")
+    if counts.get("places"):
+        hl.append("A story map that follows the book as you read (written by AI and labelled)")
+        feats.append("map")
+    if counts.get("people"):
+        hl.append("Who’s who and a timeline, spoiler-safe: nothing past the page you have reached")
+    hl.append("Keep the whole book on your phone: it opens offline, at your page")
+    if t:
+        hl.append(f"Translated by {' and '.join(t)}")
+    entry = {"slug": slug, "title": man["title"], "author": r["author"], "year": int(str(man["published"])[:4]) if str(man["published"])[:4].isdigit() else man["published"],
+             "edition": "The Liber edition", "price": 0, "stripePriceId": None, "blurb": st["blurb"], "features": feats,
+             "genres": st.get("genres", [])[:2], "lang": man["language"][:2], "highlights": hl}
+    if r["rights"] == "US-ONLY":
+        entry["rights"] = "US-ONLY"
+        entry["highlights"].append(f"Public domain in the United States. {r['rights_note']}: check before you download it in the UK or EU")
+    cat["books"] = [b for b in cat["books"] if b["slug"] != slug] + [entry]
+    cat_p.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def fix_people(p):
+    """Every person must sit in a family, or the who's-who page links to a card that is not there."""
+    if not p.exists():
+        return
+    d = json.loads(p.read_text(encoding="utf-8"))
+    ids = {x["id"] for x in d.get("people", [])}
+    d["families"] = [f for f in d.get("families", []) if f["id"] != "others"]
+    placed = {i for f in d["families"] for i in f.get("parents", []) + f.get("children", []) + f.get("also", [])}
+    seen = set()
+    for f in d.get("families", []):        # a person listed in two families makes a duplicate card ID
+        for k in ("parents", "children", "also"):
+            f[k] = [i for i in f.get(k, []) if not (i in seen or seen.add(i))]
+    loose = [i for i in ids if i not in placed]
+    d["marriages"] = [m for m in d.get("marriages", []) if m.get("a") in ids and m.get("b") in ids]
+    if loose:
+        d["families"].append({"id": "others", "title": "Others", "parents": [], "children": sorted(loose)})
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def fix_places(p):
+    """Map group IDs become HTML IDs: no spaces."""
+    if not p.exists():
+        return
+    d = json.loads(p.read_text(encoding="utf-8"))
+    for g in d.get("groups", []):
+        g[0] = re.sub(r"[^a-z0-9-]+", "-", g[0].lower()).strip("-")
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def finish(slugs):
+    by = {r["slug"]: r for r in rows()}
+    state = load_state()
+    for slug in slugs:
+        r, book, src = by[slug], Path("books") / slug, Path("tools") / slug
+        try:
+            fix_people(src / "people.json")
+            fix_places(src / "places.json")
+            out = run(["python3", "tools/liber-layers.py", str(book), str(src)])
+            counts = {k.split()[0].rstrip(":").replace("events", ""): int(v) for k, v in
+                      (l.rsplit(":", 1) for l in out.splitlines() if ":" in l and l.rsplit(":", 1)[1].strip().isdigit())}
+            counts = {("places" if k.startswith("places") else k): v for k, v in counts.items()}
+            if (book / "layers/places.json").exists():
+                counts["places"] = len(json.loads((book / "layers/places.json").read_text(encoding="utf-8")).get("places", [])) or 1
+                (book / "map").mkdir(exist_ok=True)
+                for f in MAP_FILES:
+                    s_ = Path("books/around-the-world-in-eighty-days/map") / f
+                    (shutil.copytree(s_, book / "map" / f, dirs_exist_ok=True) if s_.is_dir() else shutil.copy(s_, book / "map" / f))
+            man = json.loads((book / "book.json").read_text(encoding="utf-8"))
+            cfg = json.loads((src / "book.json").read_text(encoding="utf-8"))
+            st = json.loads((src / "store.json").read_text(encoding="utf-8"))
+            plates = json.loads((src / "plates.json").read_text(encoding="utf-8")) if (src / "plates.json").exists() else {}
+            st["illustrator"] = st.get("illustrator") or (re.sub(r"^made: \d+ by ", "", st.get("pictures", "")) if st.get("pictures", "").startswith("made") else "")
+            layers = {l["id"]: True for l in cfg.get("layers", []) if (book / l["file"]).exists()}
+            reader = None
+            if (book / "layers/audio.json").exists():
+                reader = json.loads((book / "layers/audio.json").read_text(encoding="utf-8"))["reader"]
+                layers["audio"] = reader
+            if (book / "timeline.html").exists():
+                layers["timeline"] = True
+            cfg["_about"] = about(slug, man, {"plates_by": plates.get("by", "")}, layers)
+            (src / "book.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            run(["python3", "tools/liber-book-config.py", str(book), str(src)])
+            store_entry(slug, man, st, r, counts)
+            feats = [k for k in ("notes", "people", "timeline", "places", "plates") if k in layers or counts.get(k)]
+            if reader:
+                run(["python3", "tools/audio/install.py", slug])
+                feats.append("audio")
+            lock = Path("books") / f"{slug}.ids.json"
+            if lock.exists():
+                shutil.move(str(lock), f"catalog/ids/{slug}.ids.json")
+            run(["node", "tools/covers/make-covers.mjs", slug])
+            run(["python3", "tools/liber-pack.py", str(book)])
+            run(["node", "tools/libercheck/cli.mjs", str(book), "--ids", f"catalog/ids/{slug}.ids.json"])
+            run(["node", "tools/epub/cli.mjs", str(book), "-o", f"/tmp/liber-queue/{slug}.epub"])
+            if Path("/tmp/epubcheck/epubcheck.jar").exists():
+                run(["java", "-jar", "/tmp/epubcheck/epubcheck.jar", "--failonwarnings", "-q", f"/tmp/liber-queue/{slug}.epub"])
+            state[slug] = {**state.get(slug, {}), "status": "ready", "features": feats, "updated": now(), "counts": counts}
+            state[slug].pop("reason", None)
+            print(slug, "READY", feats, counts)
+        except Exception as e:
+            state[slug] = {**state.get(slug, {}), "status": "parked", "reason": f"finish: {str(e)[-400:]}", "updated": now()}
+            print(slug, "PARKED", str(e)[-400:])
+        save_state(state)
+
+
 def run(cmd, env=None):
     import os
     p = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **(env or {})})
@@ -235,6 +380,6 @@ def log(run_id, text):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"build": lambda: build(), "next": lambda: nxt(a[1], a[2]), "prep": lambda: prep(a[1:]),
+    {"build": lambda: build(), "next": lambda: nxt(a[1], a[2]), "prep": lambda: prep(a[1:]), "finish": lambda: finish(a[1:]),
      "set": lambda: set_status(a[1], a[2], " ".join(a[3:])), "feature": lambda: feature(a[1], a[2:]),
      "status": lambda: status(), "log": lambda: log(a[1], a[2])}[a[0]]()
