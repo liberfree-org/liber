@@ -1,0 +1,319 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From London and Dover to the jungle and the Algerian desert.",
+ "by": "Places, positions and sea lanes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Burroughs’s jungle places are invented, so those are placed roughly and marked approximate; sea lanes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Burroughs",
+ "view": {
+  "world": false,
+  "center": [
+   12.0,
+   22.0
+  ],
+  "zoom": 2.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "zoom": 7,
+   "about": "Jack’s home, where the ape is shown on the stage and Paulvitch dies.",
+   "named": [
+    "c002-p0019",
+    "c004-p0018",
+    "c005-p0002",
+    "c007-p0020",
+    "c008-p0005",
+    "c009-p0014",
+    "c010-p0012",
+    "c012-p0044",
+    "c017-p0023",
+    "c018-p0031",
+    "c019-p0056",
+    "c020-p0025",
+    "c024-p0015",
+    "c025-p0042",
+    "c026-p0003",
+    "c027-p0005"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "zoom": 7,
+   "about": "The Channel port where the boy takes ship for Africa with the ape.",
+   "via": {
+    "london": [
+     [
+      0.5,
+      51.4
+     ]
+    ]
+   },
+   "named": [
+    "c004-p0025",
+    "c005-p0004"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "coast",
+   "name": "The west-coast port",
+   "lat": -1.0,
+   "lon": 9.2,
+   "region": "West Africa",
+   "zoom": 7,
+   "about": "A small unnamed trading station a little south of the equator, where the steamer lands. Burroughs gives no name, so the position is a guess.",
+   "approx": true,
+   "via": {
+    "dover": [
+     [
+      -4.0,
+      49.0
+     ],
+     [
+      -10.0,
+      40.0
+     ],
+     [
+      -14.0,
+      28.0
+     ],
+     [
+      -17.5,
+      15.0
+     ],
+     [
+      -10.0,
+      4.0
+     ]
+    ]
+   },
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "ugambi",
+   "name": "The Ugambi",
+   "lat": -0.5,
+   "lon": 12.5,
+   "region": "Central Africa",
+   "zoom": 7,
+   "about": "Burroughs’s invented river, along which Paulvitch is rescued. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "jungle",
+   "name": "The great jungle",
+   "lat": -1.5,
+   "lon": 17.5,
+   "region": "Central Africa",
+   "zoom": 7,
+   "about": "The forest where the boy lives with the apes and meets Meriem. It is not named; the position is a guess.",
+   "approx": true,
+   "named": [
+    "c012-p0041",
+    "c013-p0003",
+    "c014-p0001",
+    "c015-p0040",
+    "c016-p0030",
+    "c017-p0001",
+    "c019-p0007",
+    "c021-p0007"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "farm",
+   "name": "Bwana’s farm",
+   "lat": -0.5,
+   "lon": 23.0,
+   "region": "Central Africa",
+   "zoom": 7,
+   "about": "The English family’s bungalow and farm in the interior. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c015-p0053",
+    "c018-p0028",
+    "c019-p0001",
+    "c020-p0004",
+    "c021-p0022",
+    "c022-p0042",
+    "c026-p0017",
+    "c027-p0052",
+    "c028-p0019"
+   ],
+   "first": "c015-p0053"
+  },
+  {
+   "id": "algeria",
+   "name": "The Algerian desert",
+   "lat": 33.0,
+   "lon": 3.5,
+   "region": "Algeria",
+   "zoom": 7,
+   "about": "Where Captain Jacot’s Foreign Legion patrol camps at an oasis. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c028-p0051"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "sahara",
+   "name": "The Sahara",
+   "lat": 23.0,
+   "lon": 8.0,
+   "region": "Algeria",
+   "zoom": 7,
+   "about": "The great desert, south of French Algeria, into which the Sheik’s nephew’s band disappears.",
+   "approx": true,
+   "named": [
+    "c006-p0026",
+    "c019-p0018"
+   ],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.753,
+   "lon": 3.059,
+   "region": "Algeria",
+   "zoom": 7,
+   "about": "Capital of French Algeria, where the Sheik tells Baynes to send his letter.",
+   "named": [
+    "c026-p0017"
+   ],
+   "first": "c026-p0017"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "zoom": 7,
+   "about": "Where the French general hears of the Arab who says he knows his lost daughter.",
+   "named": [
+    "c018-p0048",
+    "c023-p0011",
+    "c024-p0026",
+    "c028-p0052"
+   ],
+   "first": "c018-p0048"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "ugambi"
+  },
+  {
+   "at": "c002-p0032",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c004-p0030",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "route",
+   "route": [
+    "dover",
+    "coast"
+   ],
+   "label": "Jack and Akut sail south from Dover"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "scene",
+   "place": "coast"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "algeria"
+  },
+  {
+   "at": "c006-p0026",
+   "kind": "mention",
+   "place": "sahara"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "jungle"
+  },
+  {
+   "at": "c015-p0061",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c024-p0026",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c026-p0017",
+   "kind": "scene",
+   "place": "algiers"
+  },
+  {
+   "at": "c028-p0040",
+   "kind": "route",
+   "route": [
+    "farm",
+    "coast",
+    "london"
+   ],
+   "label": "The family returns to England"
+  },
+  {
+   "at": "c028-p0051",
+   "kind": "mention",
+   "place": "algeria"
+  },
+  {
+   "at": "c028-p0052",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}
