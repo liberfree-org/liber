@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.mjs",
+  "buildCommand": "BOOKS_ON_R2=1 node build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
@@ -102,6 +102,16 @@
           "value": "*"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path*/",
+      "destination": "https://files.bookstream.cloud/:path*/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://files.bookstream.cloud/:path*"
     }
   ]
 }
