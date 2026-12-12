@@ -1381,6 +1381,7 @@
       else speakFrom(i);
     }
     mediaSession();
+    setTimeout(fetchAhead, 3000);
   }
   function play() {
     if (!listen) return;
@@ -1514,11 +1515,102 @@
       speechSynthesis.speak(u);
     })();
   }
-  function nextChapter() {
+  /* Listening carries on into the next chapter without leaving the page: the next chapter is
+     fetched ahead, swapped in when this one ends, and the same audio element plays on. A new page
+     would drop the sound, and iPhones won't start sound on a page the reader hasn't tapped. */
+  var ahead = null, softNav = false;
+  function nextHref() {
     var href = next && next.getAttribute("href");
-    if (!href || !/^ch-\d+\.html$/.test(href)) { stopListening(); toast("The end."); return; }
-    try { sessionStorage.setItem("liber:listen", "1"); } catch (e) {}
-    location.href = href;
+    return href && /^ch-\d+\.html$/.test(href) ? href : null;
+  }
+  function fetchAhead() {
+    var href = nextHref();
+    if (!href || !listen) return Promise.resolve(null);
+    if (ahead && ahead.href === href) return ahead.job;
+    var a = ahead = { href: href };
+    a.job = fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      a.doc = new DOMParser().parseFromString(html, "text/html");
+      var d = layerData.audio, ch = d && d.chapters && d.chapters[href];
+      if (ch) return fetch(ch.file).then(function (r) { return r.json(); }).then(function (t) { a.times = t; a.ch = ch; }, function () {});
+    }).then(function () { a.ready = true; return a; }, function () { if (ahead === a) ahead = null; return null; });
+    return a.job;
+  }
+  function swapIn(a) {
+    var doc = a.doc, ns = doc && doc.querySelector("main .chapter, main .flow"), m = /^ch-(\d+)\.html$/.exec(a.href);
+    if (!ns || !m) return false;
+    closeSheet();
+    if (pill) { pill.remove(); pill = null; }
+    pageMedia = []; swapped = null; root.classList.remove("lx-translated");
+    section.innerHTML = ns.innerHTML;
+    section.className = ns.className;
+    if (ns.id) section.id = ns.id; else section.removeAttribute("id");
+    file = a.href; chapterNo = parseInt(m[1], 10);
+    document.title = doc.title;
+    function link(rel, mine) {
+      var l = doc.querySelector('link[rel="' + rel + '"]');
+      if (!l) { if (mine) mine.remove(); return null; }
+      if (!mine) { mine = document.createElement("link"); mine.rel = rel; document.head.appendChild(mine); }
+      mine.setAttribute("href", l.getAttribute("href"));
+      return mine;
+    }
+    next = link("next", next); prev = link("prev", prev);
+    var nb = doc.querySelector(".chapter-nav.bottom");
+    if (nb) document.querySelectorAll(".chapter-nav.bottom, .lx-end-nav").forEach(function (n) { n.innerHTML = nb.innerHTML; });
+    pageLinks(document.querySelectorAll(".chapter-nav.bottom a[rel]"));
+    if (chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
+    try { history.pushState({ liber: file }, "", file); softNav = true; } catch (e) {}
+    chapterHeading();
+    (manifest && manifest.layers || []).forEach(function (l) {
+      if (usable(l) && isOn(l.id) && layerData[l.id]) LAYERS[kindOf(l.id)].apply(layerData[l.id], l.id);
+    });
+    relabel();
+    var w = document.querySelector(".lx-bar .lx-where");
+    if (w && !(structure && entryOf(chapterNo))) { w.firstChild.textContent = headingShort(); w.setAttribute("aria-label", headingShort() + ". Go to another chapter"); }
+    audioTimes = null;
+    if (a.times) {
+      audioTimes = a.times.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
+        .filter(function (it) { return it.el; });
+      audioTimes.end = a.times.end || a.ch.duration;
+      if (!audioTimes.length) audioTimes = null;
+    }
+    layout();
+    if (scrollMode) main.scrollTop = 0;
+    listen.turning = true; show(0); listen.turning = false;
+    remember();
+    return true;
+  }
+  /* The new chapter is on the page: read it from the top, with the same voice. */
+  function carryOn() {
+    var rec = recording();
+    listen.idx = -1; listen.moved = false; listen.ending = false;
+    if (listen.mode === "audio" && rec) {
+      var a = listen.audio;
+      listen.segs = segmentsOf(rec); listen.segAt = [];
+      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
+      var s0 = listen.segs[0];
+      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
+        /* The next chapter runs on in the same file: keep playing. */
+        listen.seg = 0;
+        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
+      } else { listen.seg = -1; seekAudio(0); }
+      setReading(0, 0);
+      play();
+    } else if (listen.mode === "voice") speakFrom(0);
+    else { stopListening(); startListening(blocks()[0]); return; }   /* no recording for this chapter: the device reads it */
+    mediaSession();
+    setTimeout(fetchAhead, 3000);
+  }
+  function nextChapter() {
+    var href = nextHref();
+    if (!href) { stopListening(); toast("The end."); return; }
+    function onward(a) {
+      if (!listen) return;
+      if (a && a.href === href && swapIn(a)) return carryOn();
+      try { sessionStorage.setItem("liber:listen", "1"); } catch (e) {}   /* couldn't fetch it: open the page instead */
+      location.href = href;
+    }
+    if (ahead && ahead.ready && ahead.href === href) onward(ahead);
+    else fetchAhead().then(onward);
   }
   function cycleRate(b) {
     listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
@@ -1987,8 +2079,15 @@
   }
 
   /* On pages without the toolbar, Previous and Next links still turn pages. */
-  document.querySelectorAll(".chapter-nav a[rel]").forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); go(a.rel === "prev" ? -1 : 1); });
+  function pageLinks(list) {
+    list.forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); go(a.rel === "prev" ? -1 : 1); });
+    });
+  }
+  pageLinks(document.querySelectorAll(".chapter-nav a[rel]"));
+  /* Back after listening on into later chapters: open the chapter the address now names. */
+  window.addEventListener("popstate", function () {
+    if (softNav && (location.pathname.split("/").pop() || "index.html") !== file) location.reload();
   });
   var resizeTimer;
   window.addEventListener("resize", function () {
@@ -2001,9 +2100,12 @@
   toolbar();
   extrasBar();
   /* The chapter heading on the page is a way in to the chapter list too. */
-  var heading = isChapter && section.querySelector(":scope > h1");
-  if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
-    heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
+  function chapterHeading() {
+    var heading = isChapter && section.querySelector(":scope > h1");
+    if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
+      heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
+  }
+  chapterHeading();
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
   layout();
