@@ -4,9 +4,9 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v4";
+var SHELL = "liber-shell-v5";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
-var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js"];
+var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js", "liber.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {
@@ -46,6 +46,21 @@ function withSync(res) {
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf(BASE) !== 0) return;
+  /* A saved book's reader script: the app's own, newest liber.js, so reader updates (Scroll,
+     fixes) reach books kept before them. The book's text never changes; its own copy is the fallback. */
+  if (/^\/?books\/[^\/]+\/liber\.js$/.test(url.pathname.slice(BASE.length))) {
+    e.respondWith(caches.open(SHELL).then(function (c) {
+      return c.match(BASE + "liber.js").then(function (hit) {
+        var fresh = fetch(BASE + "liber.js").then(function (r) { if (r && r.ok) c.put(BASE + "liber.js", r.clone()); return r; });
+        if (hit) { e.waitUntil(fresh.catch(function () {})); return hit; }
+        return fresh.then(function (r) { if (r && r.ok) return r; throw 0; }).catch(function () {
+          return caches.open(BOOKS).then(function (b) { return b.match(bookFile(req.url)); })
+            .then(function (own) { return own || new Response("", { status: 404 }); });
+        });
+      });
+    }));
+    return;
+  }
   /* A saved book: always from the device. */
   if (url.pathname.indexOf(BASE + "books/") === 0) {
     e.respondWith(caches.open(BOOKS).then(function (c) {
