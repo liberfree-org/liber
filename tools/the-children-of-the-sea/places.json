@@ -1,0 +1,345 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Narcissus’s voyage from Bombay to London.",
+ "by": "Places, positions and sea lanes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes are drawn by hand and are approximate. St Helena and Ascension are not named in the book.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Conrad",
+ "start": "bombay",
+ "view": {
+  "world": true,
+  "center": [
+   10,
+   15
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "india",
+   "Where it starts",
+   [
+    "India"
+   ]
+  ],
+  [
+   "indian-ocean",
+   "Bombay to the Cape",
+   [
+    "Indian Ocean",
+    "South Africa"
+   ]
+  ],
+  [
+   "atlantic",
+   "The long way home",
+   [
+    "South Atlantic",
+    "West Indies"
+   ]
+  ],
+  [
+   "home",
+   "The Channel and the Thames",
+   [
+    "English Channel",
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.94,
+   "lon": 72.84,
+   "region": "India",
+   "major": true,
+   "names": [
+    "Bombay"
+   ],
+   "about": "Where the book begins: the Narcissus lies in Bombay Harbour, loading and taking on her crew, and sails next morning."
+  },
+  {
+   "id": "mauritius",
+   "name": "Mauritius",
+   "lat": -20.2,
+   "lon": 57.5,
+   "region": "Indian Ocean",
+   "names": [
+    "Mauritius"
+   ],
+   "about": "An island east of Madagascar. The ship passes outside it, out of sight."
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar",
+   "lat": -19.0,
+   "lon": 46.7,
+   "region": "Indian Ocean",
+   "approx": true,
+   "names": [
+    "Madagascar"
+   ],
+   "about": "A large island off Africa’s south-east coast. The ship passes outside it, without sight of land."
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "South Africa",
+   "via": {
+    "bombay": [
+     [
+      65,
+      10
+     ],
+     [
+      62,
+      -8
+     ],
+     [
+      55,
+      -24
+     ],
+     [
+      40,
+      -33
+     ],
+     [
+      26,
+      -36
+     ]
+    ]
+   },
+   "names": [
+    "the Cape",
+    "Cape of Good Hope"
+   ],
+   "about": "The great storm off the Cape nearly sinks the ship, in the middle of the book. Much of her food is spoiled there."
+  },
+  {
+   "id": "st-helena",
+   "name": "St Helena",
+   "lat": -15.95,
+   "lon": -5.7,
+   "region": "South Atlantic",
+   "approx": true,
+   "via": {
+    "cape": [
+     [
+      10,
+      -32
+     ],
+     [
+      3,
+      -24
+     ]
+    ]
+   },
+   "names": [
+    "St Helena"
+   ],
+   "about": "A lonely British island in the South Atlantic where homeward ships often called, but the book does not name it; it is on the route only."
+  },
+  {
+   "id": "ascension",
+   "name": "Ascension Island",
+   "lat": -7.95,
+   "lon": -14.36,
+   "region": "South Atlantic",
+   "approx": true,
+   "via": {
+    "st-helena": [
+     [
+      -10,
+      -11
+     ]
+    ]
+   },
+   "names": [
+    "Ascension"
+   ],
+   "about": "Another island on the homeward route, not named in the book. The ship crosses the equator not far west of it."
+  },
+  {
+   "id": "channel",
+   "name": "The English Channel",
+   "lat": 49.8,
+   "lon": -5.2,
+   "region": "English Channel",
+   "via": {
+    "ascension": [
+     [
+      -20,
+      0
+     ],
+     [
+      -28,
+      10
+     ],
+     [
+      -30,
+      25
+     ],
+     [
+      -24,
+      38
+     ],
+     [
+      -12,
+      46
+     ]
+    ]
+   },
+   "names": [
+    "the Channel"
+   ],
+   "about": "The ship enters the Channel, a week after Wait’s burial, in bright weather."
+  },
+  {
+   "id": "south-foreland",
+   "name": "South Foreland",
+   "lat": 51.14,
+   "lon": 1.37,
+   "region": "England",
+   "via": {
+    "channel": [
+     [
+      -3,
+      49.6
+     ],
+     [
+      0.5,
+      50.3
+     ]
+    ]
+   },
+   "names": [
+    "South Foreland",
+    "the Downs"
+   ],
+   "about": "The Kent headland near Dover. After it the ship is towed up the river."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.078,
+   "region": "England",
+   "via": {
+    "south-foreland": [
+     [
+      1.6,
+      51.35
+     ],
+     [
+      0.9,
+      51.5
+     ]
+    ]
+   },
+   "names": [
+    "London",
+    "Tower Hill"
+   ],
+   "about": "The ship is towed up the Thames to the docks and the crew are paid at the shipping office near Tower Hill."
+  },
+  {
+   "id": "st-kitts",
+   "name": "St Kitts",
+   "lat": 17.35,
+   "lon": -62.75,
+   "region": "West Indies",
+   "names": [
+    "Kitt’s"
+   ],
+   "about": "Wait’s home island, in the British West Indies. It is named once."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "bombay"
+  ],
+  [
+   6,
+   "It was a bad winter off the Cape that year",
+   "cape"
+  ],
+  [
+   8,
+   "chops of the Channel",
+   "channel"
+  ],
+  [
+   8,
+   "rounded the South Foreland",
+   "south-foreland"
+  ],
+  [
+   8,
+   "in tow, entered the river",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "Next morning, at daylight",
+   [
+    "bombay",
+    "cape"
+   ],
+   "Bombay to the Cape, by way of the Indian Ocean"
+  ],
+  [
+   7,
+   "famous shove to the northward",
+   [
+    "cape",
+    "st-helena",
+    "ascension",
+    "channel"
+   ],
+   "Up the Atlantic towards the Channel; the book names no landfalls"
+  ],
+  [
+   8,
+   "rounded the South Foreland",
+   [
+    "channel",
+    "south-foreland",
+    "london"
+   ],
+   "The Channel and the river"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "Kitt’s",
+   "st-kitts"
+  ],
+  [
+   6,
+   "outside Madagascar",
+   "madagascar"
+  ],
+  [
+   6,
+   "Mauritius without a glimpse",
+   "mauritius"
+  ]
+ ]
+}

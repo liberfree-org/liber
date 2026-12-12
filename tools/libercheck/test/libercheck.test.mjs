@@ -137,6 +137,13 @@ test("a picture as content (figure with ID, alt, caption) passes and is locked l
   assert.deepEqual(rules(rep).filter((r) => /figure/.test(r)), []);
 });
 
+test("a post-1930 book passes when it is flagged US-only for non-renewal", async () => {
+  const rep = await run(editBook((b) => { b.published = "1936"; b.rightsRegion = "US"; b.rightsNote = "US public domain: copyright not renewed."; }));
+  assert.ok(!rules(rep).includes("rights/public-domain"));
+  const bare = await run(editBook((b) => { b.published = "1936"; b.rightsRegion = "US"; }));
+  assert.ok(rules(bare).includes("rights/public-domain"));
+});
+
 test("--strict turns warnings into a fail", async () => {
   const rep = await run(editBook((b) => { b.edition = "Dec 2026"; }), { strict: true });
   assert.equal(rep.status, "fail");
