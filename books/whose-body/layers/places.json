@@ -1,0 +1,428 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Lord Peter’s London, from Piccadilly to Battersea and the City, with trips to Salisbury and Norfolk.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "piccadilly",
+ "author": "Sayers",
+ "view": {
+  "center": [
+   -0.13,
+   51.5
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "piccadilly",
+   "name": "110 Piccadilly",
+   "lat": 51.5066,
+   "lon": -0.143,
+   "region": "London",
+   "about": "Lord Peter’s flat opposite Green Park, from which he and Bunter set out on every errand.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c004-p0019",
+    "c005-p0013",
+    "c006-p0007",
+    "c010-p0001",
+    "c011-p0002",
+    "c012-p0056",
+    "c013-p0071"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "mansions",
+   "name": "Queen Caroline Mansions, Battersea",
+   "lat": 51.48,
+   "lon": -0.162,
+   "region": "London",
+   "about": "The block of flats where Mr. Thipps lives, looking out on Battersea Park. Invented, placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0033",
+    "c003-p0034",
+    "c004-p0022",
+    "c005-p0092",
+    "c006-p0029",
+    "c007-p0077",
+    "c008-p0051",
+    "c009-p0035",
+    "c010-p0004",
+    "c011-p0170",
+    "c012-p0148",
+    "c014-p0004"
+   ],
+   "first": "c002-p0033"
+  },
+  {
+   "id": "stluke",
+   "name": "St. Luke’s Hospital, Prince of Wales Road",
+   "lat": 51.479,
+   "lon": -0.164,
+   "region": "London",
+   "about": "A teaching hospital and the houses round it in Battersea. Invented, placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0065",
+    "c004-p0051",
+    "c007-p0058",
+    "c009-p0003",
+    "c010-p0004",
+    "c011-p0002",
+    "c013-p0039",
+    "c014-p0007"
+   ],
+   "first": "c002-p0065"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5085,
+   "lon": -0.1585,
+   "region": "London",
+   "about": "Sir Reuben Levy’s house, in the street of London’s grandest town houses.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0046",
+    "c004-p0049",
+    "c005-p0024",
+    "c006-p0058",
+    "c011-p0188",
+    "c014-p0034"
+   ],
+   "first": "c003-p0046"
+  },
+  {
+   "id": "lombard",
+   "name": "Lombard Street",
+   "lat": 51.5128,
+   "lon": -0.0868,
+   "region": "London",
+   "about": "The heart of the City’s banking, where Mr. Milligan has his office.",
+   "zoom": 14,
+   "named": [
+    "c005-p0144"
+   ],
+   "first": "c005-p0144"
+  },
+  {
+   "id": "ormond",
+   "name": "Great Ormond Street",
+   "lat": 51.523,
+   "lon": -0.121,
+   "region": "London",
+   "about": "Parker’s modest flat in Bloomsbury.",
+   "zoom": 14,
+   "named": [
+    "c006-p0001",
+    "c007-p0205",
+    "c008-p0077"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5058,
+   "lon": -0.1226,
+   "region": "London",
+   "about": "The Metropolitan Police headquarters on the Embankment, where Parker works.",
+   "zoom": 14,
+   "named": [
+    "c002-p0059",
+    "c003-p0076",
+    "c004-p0031",
+    "c006-p0051",
+    "c007-p0001",
+    "c010-p0004"
+   ],
+   "first": "c002-p0059"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.149,
+   "region": "London",
+   "about": "The street of the grand consulting rooms of London’s famous doctors.",
+   "zoom": 14,
+   "named": [
+    "c002-p0065",
+    "c007-p0159",
+    "c009-p0041",
+    "c012-p0020",
+    "c014-p0023"
+   ],
+   "first": "c002-p0065"
+  },
+  {
+   "id": "stpancras",
+   "name": "St. Pancras station",
+   "lat": 51.531,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The great railway terminus in the north of central London, where Mr. Thipps arrives home.",
+   "zoom": 14,
+   "named": [
+    "c004-p0053",
+    "c007-p0004"
+   ],
+   "first": "c004-p0053"
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz",
+   "lat": 51.507,
+   "lon": -0.1416,
+   "region": "London",
+   "about": "The hotel on Piccadilly where Sir Reuben dined on the night he vanished.",
+   "zoom": 14,
+   "named": [
+    "c003-p0046",
+    "c005-p0061"
+   ],
+   "first": "c003-p0046"
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lat": 51.443,
+   "lon": -0.1525,
+   "region": "London",
+   "about": "A south London suburb, much more modest than Park Lane.",
+   "zoom": 13,
+   "named": [
+    "c006-p0045",
+    "c008-p0001"
+   ],
+   "first": "c006-p0045"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.0688,
+   "lon": -1.7945,
+   "region": "Britain",
+   "about": "The cathedral city in Wiltshire where Lord Peter travels to meet Mr. Crimplesham.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c006-p0037",
+    "c007-p0171",
+    "c008-p0020",
+    "c010-p0002"
+   ],
+   "first": "c006-p0037"
+  },
+  {
+   "id": "denver",
+   "name": "Denver Castle, Norfolk",
+   "lat": 52.6,
+   "lon": 0.38,
+   "region": "Britain",
+   "about": "The Wimsey family seat in Norfolk, with the Dowager Duchess’s Dower House. Invented, placed roughly.",
+   "zoom": 11,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0012",
+    "c004-p0045",
+    "c005-p0151",
+    "c007-p0001",
+    "c008-p0004",
+    "c009-p0012",
+    "c010-p0002",
+    "c011-p0218",
+    "c013-p0007",
+    "c014-p0004"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "mentone",
+   "name": "Menton",
+   "lat": 43.7745,
+   "lon": 7.4975,
+   "region": "Abroad",
+   "about": "The French Riviera resort where Lady Levy is staying for her health.",
+   "zoom": 11,
+   "named": [
+    "c003-p0056"
+   ],
+   "first": "c003-p0056"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c002-p0050",
+   "kind": "scene",
+   "place": "mansions"
+  },
+  {
+   "at": "c002-p0050",
+   "kind": "route",
+   "route": [
+    "piccadilly",
+    "mansions"
+   ],
+   "label": "Lord Peter’s taxi to Battersea"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c003-p0046",
+   "kind": "mention",
+   "place": "ritz"
+  },
+  {
+   "at": "c003-p0056",
+   "kind": "mention",
+   "place": "mentone"
+  },
+  {
+   "at": "c003-p0076",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "scene",
+   "place": "mansions"
+  },
+  {
+   "at": "c004-p0045",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c005-p0024",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c005-p0144",
+   "kind": "scene",
+   "place": "lombard"
+  },
+  {
+   "at": "c005-p0144",
+   "kind": "mention",
+   "place": "lombard"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "ormond"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "ormond"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c006-p0104",
+   "kind": "scene",
+   "place": "salisbury"
+  },
+  {
+   "at": "c006-p0104",
+   "kind": "route",
+   "route": [
+    "ormond",
+    "piccadilly",
+    "salisbury"
+   ],
+   "label": "By train to Salisbury"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "mention",
+   "place": "stpancras"
+  },
+  {
+   "at": "c007-p0077",
+   "kind": "mention",
+   "place": "stluke"
+  },
+  {
+   "at": "c007-p0155",
+   "kind": "scene",
+   "place": "stluke"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "balham"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c010-p0023",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c012-p0020",
+   "kind": "scene",
+   "place": "harley"
+  }
+ ]
+}

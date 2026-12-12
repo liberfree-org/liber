@@ -1,0 +1,507 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Hannay’s road from London to the Turkish front, winter 1915 to 1916.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Buchan",
+ "start": "london",
+ "view": {
+  "center": [
+   22,
+   45
+  ],
+  "zoom": 3.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "London and home",
+   [
+    "England"
+   ]
+  ],
+  [
+   "west",
+   "Lisbon and Rotterdam",
+   [
+    "Portugal",
+    "Netherlands"
+   ]
+  ],
+  [
+   "germany",
+   "Germany",
+   [
+    "Germany"
+   ]
+  ],
+  [
+   "danube",
+   "Down the Danube",
+   [
+    "Austria",
+    "Hungary",
+    "Serbia",
+    "Bulgaria"
+   ]
+  ],
+  [
+   "turkey",
+   "Constantinople and the east",
+   [
+    "Turkey"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Egypt",
+    "Greece",
+    "Iraq",
+    "Saudi Arabia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "furling",
+   "name": "Furling",
+   "lat": 51.12,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Furling"
+   ],
+   "about": "Hannay’s convalescence house in Hampshire. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Foreign Office"
+   ],
+   "about": "The Foreign Office in Whitehall, where Sir Walter proposes the mission, and the Savoy on the Strand, where Hannay meets Blenkiron.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "Port from which Hannay sails on 3 December, on a ship bound for Argentina by way of Lisbon.",
+   "zoom": 7
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.722,
+   "lon": -9.139,
+   "region": "Portugal",
+   "names": [
+    "Lisbon"
+   ],
+   "about": "Neutral Lisbon, a meeting place for adventurers from Africa. Hannay finds Peter Pienaar here and builds his cover story.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.924,
+   "lon": 4.478,
+   "region": "Netherlands",
+   "names": [
+    "Rotterdam",
+    "Holland"
+   ],
+   "about": "The Dutch port where the two ‘Boers’ land before crossing the German frontier.",
+   "zoom": 7
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "names": [
+    "Berlin"
+   ],
+   "about": "The German capital, where Hannay is cross-examined, put to work and made to wait.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "schwandorf",
+   "name": "Schwandorf",
+   "lat": 49.33,
+   "lon": 12.11,
+   "region": "Germany",
+   "names": [
+    "Schwandorf",
+    "Bavaria"
+   ],
+   "about": "A Bavarian rail town named on Hannay’s ticket. The castle he is taken to is not named, so this is a rough guide.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria",
+   "names": [
+    "Vienna"
+   ],
+   "about": "Capital of Austria-Hungary, passed on the Danube on the way east.",
+   "zoom": 7
+  },
+  {
+   "id": "budapest",
+   "name": "Buda",
+   "lat": 47.498,
+   "lon": 19.04,
+   "region": "Hungary",
+   "names": [
+    "Buda"
+   ],
+   "about": "The Hungarian city on the Danube, seen from the river as Buda.",
+   "zoom": 7
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "lat": 44.817,
+   "lon": 20.457,
+   "region": "Serbia",
+   "names": [
+    "Belgrade"
+   ],
+   "about": "Taken by the Central Powers in October 1915, just before Hannay passes. The Danube is a supply road to Turkey.",
+   "zoom": 7
+  },
+  {
+   "id": "rustchuk",
+   "name": "Rustchuk",
+   "lat": 43.85,
+   "lon": 25.954,
+   "region": "Bulgaria",
+   "names": [
+    "Rustchuk"
+   ],
+   "about": "Bulgarian port on the Danube, now Ruse. Hannay leaves the river here and goes on by rail.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chataldja",
+   "name": "Chataldja",
+   "lat": 41.28,
+   "lon": 28.46,
+   "region": "Turkey",
+   "names": [
+    "Chataldja"
+   ],
+   "about": "The defence lines west of Constantinople, and the end of the railway journey with the cargo.",
+   "zoom": 7
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.978,
+   "region": "Turkey",
+   "names": [
+    "Constantinople",
+    "Stamboul"
+   ],
+   "about": "The Turkish capital, now Istanbul, the goal of the first half of the book.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "angora",
+   "name": "Angora",
+   "lat": 39.93,
+   "lon": 32.86,
+   "region": "Turkey",
+   "names": [
+    "Angora"
+   ],
+   "about": "Now Ankara. The last railway station on the road to the eastern front.",
+   "zoom": 7
+  },
+  {
+   "id": "erzerum",
+   "name": "Erzerum",
+   "lat": 39.906,
+   "lon": 41.275,
+   "region": "Turkey",
+   "names": [
+    "Erzerum"
+   ],
+   "about": "The fortress town of eastern Turkey, now Erzurum, the Turkish base against Russia in the Caucasus.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Where Sandy is posted as King’s Messenger, and where Hannay was to be sent according to the Germans.",
+   "zoom": 7
+  },
+  {
+   "id": "salonika",
+   "name": "Salonika",
+   "lat": 40.64,
+   "lon": 22.944,
+   "region": "Greece",
+   "names": [
+    "Salonika"
+   ],
+   "about": "Greek port where British and French troops landed in October 1915.",
+   "zoom": 7
+  },
+  {
+   "id": "gallipoli",
+   "name": "Gallipoli",
+   "lat": 40.4,
+   "lon": 26.67,
+   "region": "Turkey",
+   "names": [
+    "Gallipoli"
+   ],
+   "about": "The peninsula where Allied troops landed in 1915.",
+   "zoom": 7
+  },
+  {
+   "id": "smyrna",
+   "name": "Smyrna",
+   "lat": 38.42,
+   "lon": 27.14,
+   "region": "Turkey",
+   "names": [
+    "Smyrna"
+   ],
+   "about": "Aegean port, now Izmir, from which Sandy took the railway to the Sea of Marmara.",
+   "zoom": 7
+  },
+  {
+   "id": "baghdad",
+   "name": "Baghdad",
+   "lat": 33.315,
+   "lon": 44.366,
+   "region": "Iraq",
+   "names": [
+    "Baghdad"
+   ],
+   "about": "The goal of the German-built railway. The British were fighting nearer Baghdad in Mesopotamia.",
+   "zoom": 7
+  },
+  {
+   "id": "mecca",
+   "name": "Mecca",
+   "lat": 21.389,
+   "lon": 39.826,
+   "region": "Saudi Arabia",
+   "names": [
+    "Mecca"
+   ],
+   "about": "Holiest city of Islam, goal of the annual pilgrimage.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "furling"
+  ],
+  [
+   2,
+   "took a taxi and drove straight to the Foreign Office",
+   "london"
+  ],
+  [
+   4,
+   "We dropped anchor off the quays of Lisbon",
+   "lisbon"
+  ],
+  [
+   5,
+   "A man met us on the quay at Rotterdam",
+   "rotterdam"
+  ],
+  [
+   5,
+   "My chief recollection of our journey to Berlin",
+   "berlin"
+  ],
+  [
+   7,
+   "big black castle",
+   "schwandorf"
+  ],
+  [
+   10,
+   "which the captain told me was Vienna",
+   "vienna"
+  ],
+  [
+   10,
+   "when we had passed Buda",
+   "budapest"
+  ],
+  [
+   10,
+   "quays at Belgrade",
+   "belgrade"
+  ],
+  [
+   11,
+   "We reached Rustchuk on January",
+   "rustchuk"
+  ],
+  [
+   11,
+   "We got safely to Chataldja",
+   "chataldja"
+  ],
+  [
+   11,
+   "Golden Horn",
+   "constantinople"
+  ],
+  [
+   17,
+   "we came to Angora",
+   "angora"
+  ],
+  [
+   19,
+   null,
+   "erzerum"
+  ],
+  [
+   20,
+   null,
+   "erzerum"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "I sailed on December 3rd from Liverpool",
+   [
+    "liverpool",
+    "lisbon"
+   ],
+   "Hannay’s ship to Lisbon"
+  ],
+  [
+   5,
+   "A man met us on the quay at Rotterdam",
+   [
+    "rotterdam",
+    "berlin"
+   ],
+   "By rail across Holland to Berlin"
+  ],
+  [
+   10,
+   "which the captain told me was Vienna",
+   [
+    "vienna",
+    "budapest",
+    "belgrade",
+    "rustchuk"
+   ],
+   "Down the Danube"
+  ],
+  [
+   11,
+   "We got safely to Chataldja",
+   [
+    "rustchuk",
+    "chataldja",
+    "constantinople"
+   ],
+   "By rail to Constantinople"
+  ],
+  [
+   17,
+   "we came to Angora",
+   [
+    "constantinople",
+    "angora",
+    "erzerum"
+   ],
+   "East by rail, car and road"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Cairo",
+   "cairo"
+  ],
+  [
+   2,
+   "Mecca",
+   "mecca"
+  ],
+  [
+   6,
+   "Salonika",
+   "salonika"
+  ],
+  [
+   6,
+   "the Baghdad and Syrian railways",
+   "baghdad"
+  ],
+  [
+   9,
+   "hell in Gallipoli",
+   "gallipoli"
+  ],
+  [
+   13,
+   "travelled from Smyrna",
+   "smyrna"
+  ],
+  [
+   7,
+   "Schwandorf",
+   "schwandorf"
+  ]
+ ]
+}
