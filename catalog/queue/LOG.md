@@ -82,3 +82,6 @@ Newest last. One block per run.
 
 ## Run 10 (2026-12-12 07:39 UTC)
 9 shipped: Mansfield Park (map), The Secret Agent, The Rainbow (map), An American Tragedy (map), Measure for Measure, The Golden Bowl (map), On Liberty, The Mystery of Edwin Drood, Daniel Deronda (map). Parked: The Federalist Papers (SE download 404). Read-to-me installed for 18 run 7-8 books (87-97% matched). Run 9 merged as PR 86.
+
+## Run 11 (2026-12-12 08:00 UTC)
+10 shipped: Women in Love, The Turn of the Screw, Villette, The Bridge of San Luis Rey (US-only), Little Dorrit (map), Our Mutual Friend, Dombey and Son, The Way of All Flesh, The Mayor of Casterbridge, Red Harvest (US-only; published year fixed 1923 -> 1929). Run 10 merged as PR 87.
