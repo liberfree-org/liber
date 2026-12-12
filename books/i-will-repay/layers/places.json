@@ -1,0 +1,210 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris to the Channel coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Orczy",
+ "view": {
+  "world": true,
+  "center": [
+   3,
+   48.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Almost all the story happens here: the Marny town house in 1783, then Déroulède’s house, the prisons, the Tribunal and the streets in the Terror of 1793.",
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c003-h",
+    "c004-p0013",
+    "c005-p0028",
+    "c007-p0006",
+    "c008-p0005",
+    "c010-p0006",
+    "c011-p0009",
+    "c012-p0041",
+    "c014-p0018",
+    "c016-p0002",
+    "c018-p0032",
+    "c020-p0001",
+    "c021-p0002",
+    "c022-p0061",
+    "c023-p0023",
+    "c024-p0002",
+    "c026-p0002",
+    "c027-p0027",
+    "c028-p0010",
+    "c029-p0005",
+    "c030-p0013",
+    "c031-p0004",
+    "c032-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "France",
+   "about": "The royal court, where the young Vicomte de Marny moved in 1783.",
+   "named": [
+    "c002-p0006"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "France",
+   "about": "Mediterranean naval port, held by a British fleet in 1793 and a danger the Republic feared.",
+   "named": [
+    "c010-p0007",
+    "c026-p0005"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "France",
+   "about": "Atlantic naval port where convicts were sent to hard labour.",
+   "named": [
+    "c026-p0005"
+   ],
+   "first": "c026-p0005"
+  },
+  {
+   "id": "le-havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "France",
+   "about": "The port on the Channel where the rescued board Sir Percy’s yacht.",
+   "named": [
+    "c032-p0017"
+   ],
+   "first": "c032-p0014"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "about": "Channel port in the north. A provincial butcher from there is mentioned among the visitors at the Cheval Borgne.",
+   "named": [
+    "c023-p0047"
+   ],
+   "first": "c023-p0047"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where aristocrats driven out of France ply trades and where Sir Percy’s fashionable friends live.",
+   "major": true,
+   "named": [
+    "c003-p0019",
+    "c030-p0044",
+    "c032-p0008"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lon": 9.994,
+   "region": "Germany",
+   "about": "A refuge for French émigrés.",
+   "named": [
+    "c003-p0019"
+   ],
+   "first": "c003-p0019"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c003-p0019",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0019",
+   "kind": "mention",
+   "place": "hamburg"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "mention",
+   "place": "toulon"
+  },
+  {
+   "at": "c023-p0047",
+   "kind": "mention",
+   "place": "calais"
+  },
+  {
+   "at": "c026-p0005",
+   "kind": "mention",
+   "place": "brest"
+  },
+  {
+   "at": "c029-p0002",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c032-p0014",
+   "kind": "route",
+   "route": [
+    "paris",
+    "le-havre",
+    "london"
+   ],
+   "label": "The escape by chaise to Le Havre and by yacht to England"
+  },
+  {
+   "at": "c032-p0017",
+   "kind": "mention",
+   "place": "le-havre"
+  }
+ ]
+}

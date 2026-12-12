@@ -1,0 +1,275 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris and Richmond across the Channel to Boulogne.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Orczy",
+ "start": "richmond",
+ "view": {
+  "world": true,
+  "center": [
+   1.5,
+   49.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "The Thames and Dover",
+   [
+    "England"
+   ]
+  ],
+  [
+   "coast",
+   "The Channel coast",
+   [
+    "Channel coast"
+   ]
+  ],
+  [
+   "france",
+   "Paris and the south",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Terror is run from. The Committee of Public Safety meets in the Tuileries, and Chauvelin takes his orders from Robespierre here. The Marguerite of the story left it years before to marry.",
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The capital, where Chauvelin lodges and holds meetings with French sympathisers, and where the Prince of Wales keeps his court at Carlton House."
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "England",
+   "names": [
+    "Richmond"
+   ],
+   "about": "The riverside town where Sir Percy and Marguerite have their country home, Blakeney Manor, and where the charity gala and the great rout take place.",
+   "major": true
+  },
+  {
+   "id": "tilbury",
+   "name": "Tilbury",
+   "lat": 51.455,
+   "lon": 0.36,
+   "region": "England",
+   "names": [
+    "Tilbury"
+   ],
+   "about": "The old fort on the Essex bank of the Thames, where Sir Percy’s yacht the Daydream lies ready to sail for France."
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The nearest English port to France. Marguerite posts here and takes the tidal boat to follow her husband."
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.856,
+   "region": "Channel coast",
+   "names": [
+    "Calais"
+   ],
+   "about": "The scene of the year before, in the first book, when Marguerite crossed to find her husband. Its inn and its soup are still a joke between Sir Percy and Chauvelin."
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Channel coast",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "A fishing port and walled upper town on the French coast. The duel is set here, and most of the second half of the story, in the old fort of Gayole and on the ramparts.",
+   "major": true
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.034,
+   "lon": 2.377,
+   "region": "Channel coast",
+   "names": [
+    "Dunkirk"
+   ],
+   "about": "A Channel port near the front line of the war with the allies. Its guns can be heard far out at sea."
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.835,
+   "region": "France",
+   "names": [
+    "Lyons"
+   ],
+   "about": "A great city that rose against the Convention in 1793, and was besieged and punished. It is a warning of what happens to those who rebel."
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "France",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "A southern port that also rebelled against the Convention in 1793. In the story its fate is a threat to other towns."
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "France",
+   "names": [
+    "Toulon"
+   ],
+   "about": "The naval port that opened its harbour to British ships in 1793 and was retaken after a siege, in which Napoleon Bonaparte first made his name."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   null,
+   "richmond"
+  ],
+  [
+   10,
+   "met at the “Cercle des Jacobins Francais”",
+   "london"
+  ],
+  [
+   18,
+   null,
+   "boulogne"
+  ],
+  [
+   21,
+   null,
+   "paris"
+  ],
+  [
+   22,
+   null,
+   "boulogne"
+  ]
+ ],
+ "routes": [
+  [
+   17,
+   "but to Tilbury Fort",
+   [
+    "richmond",
+    "tilbury",
+    "boulogne"
+   ],
+   "Sir Percy goes by river and sea in the yacht Daydream"
+  ],
+  [
+   17,
+   "she could get the tidal boat",
+   [
+    "richmond",
+    "dover",
+    "boulogne"
+   ],
+   "Marguerite posts to Dover and crosses by the packet"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "so successful at Lyons and Marseilles",
+   "lyons"
+  ],
+  [
+   2,
+   "so successful at Lyons and Marseilles",
+   "marseilles"
+  ],
+  [
+   3,
+   "neighbourhood of Calais",
+   "calais"
+  ],
+  [
+   8,
+   "a year ago on the cliffs of Calais",
+   "calais"
+  ],
+  [
+   29,
+   "Marseilles and Toulon opened their ports",
+   "toulon"
+  ],
+  [
+   30,
+   "in the direction of Dunkirk",
+   "dunkirk"
+  ],
+  [
+   18,
+   "posted to Dover",
+   "dover"
+  ],
+  [
+   6,
+   "You crossed over from Calais?",
+   "calais"
+  ],
+  [
+   2,
+   "Paris this September 1793",
+   "paris"
+  ]
+ ]
+}
