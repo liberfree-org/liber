@@ -84,9 +84,11 @@ jobs:
         run: xargs node tools/media.mjs pull < /tmp/dirs
         env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Converter tests
-        # They need P&P's pictures, which are only pulled when some book is checked.
-        if: steps.pick.outputs.count != '0'
-        run: node --test tools/epub/test/*.test.mjs
+        # The tests build P&P and the Divine Comedy, so they need those two books' pictures whatever else is checked.
+        run: |
+          node tools/media.mjs pull books/pride-and-prejudice books/the-divine-comedy
+          node --test tools/epub/test/*.test.mjs
+        env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Make the classic editions
         if: steps.pick.outputs.count != '0'
         run: xargs node tools/epub/cli.mjs --out /tmp/epubs < /tmp/dirs
