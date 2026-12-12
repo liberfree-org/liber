@@ -112,3 +112,6 @@ Merged PR 92. Audio installed: Way We Live Now 95%, Justified Sinner 93%, The Mo
 
 ## Run 16 (2026-12-12 12:03 UTC)
 Merged PR 93. Audio installed: Arrowsmith 94%, Aspects 96%, Nightmare Abbey 92%, Looking-Glass 94%.
+
+## Run 17 (2026-12-12 12:41 UTC)
+4 READY, smoke PASS: The Time Machine, Don Juan (map), Hadrian the Seventh (map, no LibriVox solo recording found), Clouds of Witness (map, US-ONLY: Sayers d.1957).
