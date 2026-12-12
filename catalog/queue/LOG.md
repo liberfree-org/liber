@@ -85,3 +85,6 @@ Newest last. One block per run.
 
 ## Run 11 (2026-12-12 08:00 UTC)
 10 shipped: Women in Love, The Turn of the Screw, Villette, The Bridge of San Luis Rey (US-only), Little Dorrit (map), Our Mutual Friend, Dombey and Son, The Way of All Flesh, The Mayor of Casterbridge, Red Harvest (US-only; published year fixed 1923 -> 1929). Run 10 merged as PR 87.
+
+## Run 12 (2026-12-12 08:14 UTC)
+Pace lowered to 4/hour (Charlie). 6 shipped: The Problems of Philosophy (US-only), Saint Joan (map), Babbitt, Point Counter Point (US-only), Zuleika Dobson, The House of Mirth (map). Old Curiosity Shop, Main Street, Principia Ethica, Education of Henry Adams re-queued. Run 11 merged as PR 88.

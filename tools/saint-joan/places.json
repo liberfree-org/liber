@@ -1,0 +1,259 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Shaw",
+ "description": "Joan’s road from Lorraine to Chinon, Orléans, Rheims and Rouen.",
+ "start": "vaucouleurs",
+ "view": {
+  "center": [
+   2.5,
+   48.6
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "lorraine",
+   "Lorraine",
+   [
+    "Lorraine"
+   ]
+  ],
+  [
+   "loire",
+   "The Loire",
+   [
+    "Loire"
+   ]
+  ],
+  [
+   "north",
+   "The north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "normandy",
+   "Normandy",
+   [
+    "Normandy"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "domremy",
+   "name": "Domrémy",
+   "lat": 48.4425,
+   "lon": 5.6672,
+   "region": "Lorraine",
+   "names": [
+    "Domrémy"
+   ],
+   "about": "Joan’s home village in Lorraine, where she heard her voices.",
+   "zoom": 7
+  },
+  {
+   "id": "vaucouleurs",
+   "name": "Vaucouleurs",
+   "lat": 48.6,
+   "lon": 5.6667,
+   "region": "Lorraine",
+   "names": [
+    "Vaucouleurs"
+   ],
+   "about": "The loyal castle on the Meuse where Baudricourt holds out.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chinon",
+   "name": "Chinon",
+   "lat": 47.1667,
+   "lon": 0.2333,
+   "region": "Loire",
+   "names": [
+    "Chinon"
+   ],
+   "about": "The castle of the Dauphin’s court.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "orleans",
+   "name": "Orléans",
+   "lat": 47.9029,
+   "lon": 1.9093,
+   "region": "Loire",
+   "names": [
+    "Orleans"
+   ],
+   "about": "The city on the Loire that Joan relieves.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "patay",
+   "name": "Patay",
+   "lat": 48.0517,
+   "lon": 1.6989,
+   "region": "Loire",
+   "names": [
+    "Patay"
+   ],
+   "about": "Where the French beat the English in open field, June 1429.",
+   "zoom": 7
+  },
+  {
+   "id": "rheims",
+   "name": "Rheims",
+   "lat": 49.2583,
+   "lon": 4.0317,
+   "region": "North",
+   "names": [
+    "Rheims"
+   ],
+   "about": "The coronation city of French kings.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "North",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital, held by the English and Burgundians in the play.",
+   "zoom": 7
+  },
+  {
+   "id": "compiegne",
+   "name": "Compiègne",
+   "lat": 49.4179,
+   "lon": 2.8261,
+   "region": "North",
+   "names": [
+    "Compiègne"
+   ],
+   "about": "The town where Joan is taken prisoner by the Burgundians.",
+   "zoom": 7
+  },
+  {
+   "id": "beauvais",
+   "name": "Beauvais",
+   "lat": 49.4295,
+   "lon": 2.0807,
+   "region": "North",
+   "names": [
+    "Beauvais"
+   ],
+   "about": "Cauchon’s bishopric.",
+   "zoom": 7
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.4432,
+   "lon": 1.0993,
+   "region": "Normandy",
+   "names": [
+    "Rouen"
+   ],
+   "about": "The English headquarters, where Joan is tried and burned.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "vaucouleurs"
+  ],
+  [
+   4,
+   null,
+   "chinon"
+  ],
+  [
+   5,
+   null,
+   "orleans"
+  ],
+  [
+   7,
+   null,
+   "rheims"
+  ],
+  [
+   8,
+   null,
+   "rouen"
+  ],
+  [
+   9,
+   null,
+   "chinon"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "the Dauphin in Rheims Cathedral",
+   [
+    "vaucouleurs",
+    "chinon",
+    "orleans",
+    "rheims"
+   ],
+   "Joan’s road to the coronation"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "From Domrémy.",
+   "domremy"
+  ],
+  [
+   6,
+   "Jargeau, Meung, Beugency",
+   "orleans"
+  ],
+  [
+   6,
+   "waiting at present for the Bishop of Beauvais",
+   "beauvais"
+  ],
+  [
+   7,
+   "make a dash at Compiègne",
+   "compiegne"
+  ],
+  [
+   7,
+   "back to the farm when I have taken Paris",
+   "paris"
+  ],
+  [
+   1,
+   "Meuse",
+   "vaucouleurs"
+  ]
+ ]
+}
