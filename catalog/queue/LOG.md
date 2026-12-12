@@ -91,3 +91,6 @@ Pace lowered to 4/hour (Charlie). 6 shipped: The Problems of Philosophy (US-only
 
 ## Run 13 (2026-12-12 09:01 UTC)
 4 shipped (pace 4/hour): The Old Curiosity Shop, Main Street (map), Principia Ethica (US-only), The Education of Henry Adams (map). Read-to-me installed for 19 run 9-10 books (82-97% matched). Run 12 merged as PR 89.
+
+## Run 14 (2026-12-12 09:58 UTC)
+4 shipped: Strong Poison (US-only), The Man Who Was Thursday (map), The Mill on the Floss, The Adventures of Pinocchio. Run 13 merged as PR 90. Runs 11-13 audio transcribing (Actions 48955409790).
