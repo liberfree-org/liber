@@ -136,3 +136,6 @@ Run 20: Black Beauty (map), Island of Doctor Moreau, Faerie Queene, Age of Reaso
 
 ## Run 21 (2026-12-12 14:02 UTC)
 Run 21: Greenmantle (map), Pollyanna, Castle of Otranto, One of Ours (map), Winnie-the-Pooh (US-only, no Shepard drawings). READY, smoke PASS.
+
+## Run 22 (2026-12-12 14:36 UTC)
+Run 22: Agnes Grey, The Black Arrow (map), Anne of Avonlea, Progress and Poverty, The Lost Girl (map). Lyrical Ballads parked (SE 404). READY, smoke PASS. Runs 19-21 audio installed (13 books, 61-96%).
