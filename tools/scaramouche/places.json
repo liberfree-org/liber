@@ -1,0 +1,410 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Gavrillac and Rennes to Paris and Meudon, on the roads of the Revolution.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Sabatini",
+ "start": "gavrillac",
+ "view": {
+  "center": [
+   0.2,
+   47.8
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "brittany",
+   "Brittany",
+   [
+    "Brittany"
+   ]
+  ],
+  [
+   "loire",
+   "The Loire",
+   [
+    "The Loire"
+   ]
+  ],
+  [
+   "paris",
+   "Paris and Versailles",
+   [
+    "Paris and Versailles"
+   ]
+  ],
+  [
+   "beyond",
+   "Beyond France",
+   [
+    "Beyond France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "gavrillac",
+   "name": "Gavrillac",
+   "lat": 48.02,
+   "lon": -1.93,
+   "region": "Brittany",
+   "names": [
+    "Gavrillac"
+   ],
+   "about": "An invented village in a loop of the River Meu, with a granite château, where André-Louis grew up. It lies near the Rennes road; its position here is a guess.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "rennes",
+   "name": "Rennes",
+   "lat": 48.1173,
+   "lon": -1.6778,
+   "region": "Brittany",
+   "names": [
+    "Rennes"
+   ],
+   "about": "The old capital of Brittany, seat of its Parlement and of the King’s Lieutenant. Here André-Louis seeks justice and finds a city in revolt.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "guichen",
+   "name": "Guichen",
+   "lat": 47.9667,
+   "lon": -1.8,
+   "region": "Brittany",
+   "names": [
+    "Guichen"
+   ],
+   "about": "A market town south of Rennes, where the Binet troupe gives its first performance with André-Louis.",
+   "zoom": 10
+  },
+  {
+   "id": "redon",
+   "name": "Redon",
+   "lat": 47.65,
+   "lon": -2.0833,
+   "region": "Brittany",
+   "names": [
+    "Rédon"
+   ],
+   "about": "A river port in the south of Brittany. André-Louis takes the Redon road as he flees.",
+   "zoom": 9
+  },
+  {
+   "id": "nantes",
+   "name": "Nantes",
+   "lat": 47.2184,
+   "lon": -1.5536,
+   "region": "The Loire",
+   "names": [
+    "Nantes"
+   ],
+   "about": "A great port on the Loire. André-Louis stirs its people to protest, and returns as Scaramouche to play at the Théâtre Feydau.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "sautron",
+   "name": "Château de Sautron",
+   "lat": 47.26,
+   "lon": -1.68,
+   "region": "The Loire",
+   "names": [
+    "Sautron"
+   ],
+   "about": "An invented château near Nantes, home of Aline’s aunt. Its position is a guess.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "ancenis",
+   "name": "Ancenis",
+   "lat": 47.3667,
+   "lon": -1.1769,
+   "region": "The Loire",
+   "names": [
+    "Ancenis"
+   ],
+   "about": "A town on the Loire, upriver of Nantes, whose voters send André-Louis to the Assembly.",
+   "zoom": 10
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Paris and Versailles",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital and the heart of the Revolution: the Rue du Hasard, the Palais-Royal, the Manège and the Tuileries.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "region": "Paris and Versailles",
+   "names": [
+    "Versailles"
+   ],
+   "about": "The royal palace, where the States General opened in May 1789.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "meudon",
+   "name": "Meudon",
+   "lat": 48.8137,
+   "lon": 2.2357,
+   "region": "Paris and Versailles",
+   "names": [
+    "Meudon"
+   ],
+   "about": "A village on the heights above the Seine, where M. de Kercadiou’s brother had his villa. M. de Kercadiou moves in, and so does the story.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "koblenz",
+   "name": "Koblenz",
+   "lat": 50.3569,
+   "lon": 7.589,
+   "region": "Beyond France",
+   "names": [
+    "Koblenz",
+    "Coblentz"
+   ],
+   "about": "On the Rhine, where the émigré nobles and their army gathered. Many of the Court looked to it for rescue.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "gavrillac"
+  ],
+  [
+   3,
+   null,
+   "gavrillac"
+  ],
+  [
+   4,
+   null,
+   "gavrillac"
+  ],
+  [
+   5,
+   null,
+   "gavrillac"
+  ],
+  [
+   6,
+   null,
+   "gavrillac"
+  ],
+  [
+   7,
+   null,
+   "rennes"
+  ],
+  [
+   8,
+   null,
+   "rennes"
+  ],
+  [
+   9,
+   null,
+   "rennes"
+  ],
+  [
+   9,
+   "Nantes soon after noon",
+   "nantes"
+  ],
+  [
+   10,
+   null,
+   "gavrillac"
+  ],
+  [
+   12,
+   null,
+   "redon"
+  ],
+  [
+   14,
+   "The company’s entrance into the township of Guichen",
+   "guichen"
+  ],
+  [
+   18,
+   null,
+   "nantes"
+  ],
+  [
+   19,
+   null,
+   "nantes"
+  ],
+  [
+   20,
+   null,
+   "nantes"
+  ],
+  [
+   21,
+   null,
+   "sautron"
+  ],
+  [
+   22,
+   "Leaving his host",
+   "nantes"
+  ],
+  [
+   24,
+   null,
+   "paris"
+  ],
+  [
+   25,
+   null,
+   "paris"
+  ],
+  [
+   26,
+   null,
+   "paris"
+  ],
+  [
+   26,
+   "drove out to Versailles",
+   "versailles"
+  ],
+  [
+   27,
+   null,
+   "paris"
+  ],
+  [
+   28,
+   null,
+   "meudon"
+  ],
+  [
+   29,
+   null,
+   "meudon"
+  ],
+  [
+   30,
+   null,
+   "paris"
+  ],
+  [
+   31,
+   null,
+   "paris"
+  ],
+  [
+   32,
+   null,
+   "paris"
+  ],
+  [
+   33,
+   null,
+   "meudon"
+  ],
+  [
+   34,
+   null,
+   "meudon"
+  ],
+  [
+   35,
+   null,
+   "paris"
+  ],
+  [
+   36,
+   null,
+   "paris"
+  ],
+  [
+   37,
+   null,
+   "paris"
+  ],
+  [
+   38,
+   null,
+   "paris"
+  ],
+  [
+   39,
+   null,
+   "paris"
+  ],
+  [
+   40,
+   null,
+   "paris"
+  ],
+  [
+   41,
+   null,
+   "meudon"
+  ]
+ ],
+ "routes": [
+  [
+   9,
+   "Nantes soon after noon",
+   [
+    "rennes",
+    "nantes"
+   ],
+   "André-Louis rides from Rennes to Nantes"
+  ],
+  [
+   17,
+   "After Rédon, Nantes",
+   [
+    "guichen",
+    "redon",
+    "nantes"
+   ],
+   "The Binet troupe plays its way south to Nantes"
+  ],
+  [
+   24,
+   "found in a house in the Rue du Hasard",
+   [
+    "nantes",
+    "paris"
+   ],
+   "To Paris and the fencing school"
+  ]
+ ],
+ "mentions": []
+}
