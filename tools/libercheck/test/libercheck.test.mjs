@@ -119,6 +119,9 @@ const cases = [
   ["a11y/heading", (m) => { m["ch-002.html"] = m["ch-002.html"].replace(/<h1[^>]*>.*<\/h1>/, ""); }],
   ["certified/no-drm", (m) => { m["meta-inf/encryption.xml"] = "<encryption/>"; }],
   ["certified/no-drm", editBook((b) => { b.drm = "adobe"; })],
+  ["ids/figure", (m) => { m["ch-002.html"] = m["ch-002.html"].replace("</section>", '<figure><img src="images/one.jpg" alt="A plate"><figcaption>Plate</figcaption></figure></section>'); }],
+  ["a11y/figure-alt", (m) => { m["ch-002.html"] = m["ch-002.html"].replace("</section>", '<figure id="c002-p0090"><img src="images/one.jpg" alt=""><figcaption>Plate</figcaption></figure></section>'); }],
+  ["a11y/figure-caption", (m) => { m["ch-002.html"] = m["ch-002.html"].replace("</section>", '<figure id="c002-p0090"><img src="images/one.jpg" alt="A plate"></figure></section>'); }],
   ["certified/plain-start", (m) => { m["index.html"] = m["index.html"].replace('<a href="ch-001.html">Start reading</a>', "Start"); }],
 ];
 for (const [rule, mutate] of cases) {
@@ -128,6 +131,11 @@ for (const [rule, mutate] of cases) {
     if (rep.results.find((r) => r.rule === rule).level === "fail") assert.equal(rep.status, "fail");
   });
 }
+
+test("a picture as content (figure with ID, alt, caption) passes and is locked like a paragraph", async () => {
+  const rep = await run((m) => { m["ch-002.html"] = m["ch-002.html"].replace("</section>", '<figure class="plate" id="c002-p0090"><img src="images/one.jpg" alt="A plate of ovals"><figcaption>Plate 1</figcaption></figure></section>'); }, { hashIds: true });
+  assert.deepEqual(rules(rep).filter((r) => /figure/.test(r)), []);
+});
 
 test("--strict turns warnings into a fail", async () => {
   const rep = await run(editBook((b) => { b.edition = "Dec 2026"; }), { strict: true });
