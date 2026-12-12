@@ -569,3 +569,20 @@ html[data-theme="dark"] main img { filter: brightness(0.85); }
 .lx-theme button.on { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lx-lines { font-style: normal; line-height: 1.5; }
 span.line.lx-shared-p { border-radius: 2px; }
+
+/* Tables (lists, accounts): each row is its own block so long tables can run over a page
+   (Chrome can't split a real table across page columns), and cells always wrap inside the page. */
+.chapter table, .chapter thead, .chapter tbody, .chapter tfoot, .chapter caption { display: block; max-width: 100%; }
+.chapter table { margin: 0.8rem 0; font-size: 0.92em; }
+.chapter caption { font-style: italic; text-align: left; margin: 0 0 0.3em; }
+.chapter tr { display: flex; gap: 0 0.75em; max-width: 100%; padding: 0.3em 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.chapter tr:last-child { border-bottom: 0; }
+.chapter td, .chapter th, .chapter td:last-child { display: block; flex: 1 1 0; min-width: 0; padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
+.chapter tr > :first-child:nth-last-child(2) { flex: 0 0 38%; }
+.chapter tr:has(> :nth-child(3)) { gap: 0 0.4em; font-size: 0.9em; }
+.chapter tr:has(> :nth-child(3)) > * { flex: 1 0 auto; min-width: min-content; overflow-wrap: normal; }
+.chapter tr:has(> :nth-child(3)) { flex-wrap: wrap; }
+.chapter th { font-weight: normal; }
+.chapter thead th { font-weight: 600; }
+/* Toolbar chapter label stays on one line ("Ch. 3", not "Ch." over "3") */
+.lx-bar .lx-where { white-space: nowrap; }
