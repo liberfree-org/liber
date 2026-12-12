@@ -173,6 +173,7 @@ export async function check(src, opts = {}) {
   let size = 0;
   for (const f of pkg) {
     const base = f.split("/").pop();
+    if (f === ".media.json") continue; // the media manifest (tools/media.mjs): kept in git, never packed
     if (/(^|\/)(\.|__MACOSX\/)/.test(f) || /^(thumbs\.db|desktop\.ini)$/i.test(base)) { add("package/junk", f, "System or hidden file."); continue; }
     if (f !== f.toLowerCase() || !/^[a-z0-9._/-]+$/.test(f)) add("package/names", f, "Name is not lowercase ASCII.");
     if (/(^|\/)(encryption\.xml|rights\.xml)$/i.test(f) || /\.(drm|lcpl)$/i.test(f)) add("certified/no-drm", f, "Looks like a DRM or encryption file.");

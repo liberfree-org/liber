@@ -1,0 +1,33 @@
+# Media: upload every picture, plate, cover and map tile in the repo to Cloudflare R2 (bucket liber-media,
+# public at https://media.bookstream.cloud), stored by sha256, and check every manifest entry is there.
+# tools/media.mjs keeps a .media.json per folder (file -> fingerprint). Files in liber-media never change
+# and are never deleted. Step 3 of the R2 plan: https://claude.ai/artifact/RjAc9w9Arz4hvhb89oNdJD
+name: Media to R2
+on:
+  push:
+    branches: [main]
+    paths: ["books/**", "store/site/covers/**", "tools/media.mjs", ".github/workflows/media.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: media
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Upload new media (only files R2 doesn't have yet)
+        run: node tools/media.mjs push --all
+      - name: Manifests in git that are behind the files
+        run: git status --short -- '*.media.json' | tee /tmp/behind.txt; if [ -s /tmp/behind.txt ]; then echo "::warning::$(wc -l < /tmp/behind.txt) .media.json files are behind their pictures. Run node tools/media.mjs index --all and commit."; fi
+      - name: Every manifest entry is public
+        run: node tools/media.mjs verify --all --remote
