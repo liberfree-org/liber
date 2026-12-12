@@ -162,7 +162,9 @@
   function remember() {
     if (!ready || !isChapter) return;
     var b = currentBlock();
-    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: page + 1, pages: pages });
+    var e = entryOf(chapterNo);
+    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: page + 1, pages: pages,
+      label: e ? e.full : undefined, short: e ? e.short : undefined });
   }
   if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
 
@@ -781,13 +783,136 @@
     author = ((m && m.authors) || []).filter(function (a) { return !a.role || a.role === "author"; })
       .map(function (a) { return a.name; }).join(" and ");
   }
-  function chapterInfo() { return isChapter && manifest && manifest.chapters ? manifest.chapters[chapterNo - 1] || null : null; }
-  function chapterLabel() { var c = chapterInfo(); return isChapter ? (c && c.label) || "Chapter " + chapterNo : ""; }
+  /* ---------- the book's own structure: parts, volumes, cantos ---------- */
+  /* Chapter files are numbered straight through (ch-010.html), but books aren't: A Study in
+     Scarlet's tenth file is Part II, Chapter I. Labels follow the book. Parts come from
+     book.json "parts" ([{title, from}]), from part pages (no words, titled "Part II",
+     "Book the First"...), or from the title page's contents. A chapter's "label" in
+     book.json always wins (plays: the publisher's choice). */
+  var ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  var ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+  var ROMANS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  var SHORT = { chapter: "Ch.", part: "Pt.", book: "Bk.", volume: "Vol." };
+  var MATTER = /\b(preface|introduction|foreword|dedication|epigraph|prologue|epilogue|afterword|conclusion|advertisement|postscript|appendix|notes?)$/i;
+  function toNum(s) {
+    if (/^\d+$/.test(s)) return +s;
+    var n = 0;
+    for (var i = 0; i < s.length; i++) { var v = ROMAN[s[i]], w = ROMAN[s[i + 1]] || 0; if (!v) return null; n += v < w ? -v : v; }
+    return n;
+  }
+  /* "Chapter VII" -> {type: "Chapter", numeral: "VII", n: 7}; "Book the First" -> Book I. */
+  function parseTitle(t) {
+    t = String(t || "").trim();
+    var m = t.match(/^([A-Za-z]+) the ([A-Za-z]+)$/), k = m ? ORDINALS.indexOf(m[2].toLowerCase()) : -1;
+    if (k >= 0) return { type: m[1], numeral: ROMANS[k], n: k + 1 };
+    m = t.match(/^([A-Za-z]+)\.?\s+([IVXLCDM]+|\d+)\.?$/);
+    if (m && toNum(m[2])) return { type: m[1], numeral: m[2], n: toNum(m[2]) };
+    return null;
+  }
+  function isPartTitle(t) { var p = parseTitle(t); return !!p && /^(part|book|volume)$/i.test(p.type); }
+  var structure = null, structureJob = null;
+  function buildStructure(m, tocParts) {
+    var list = ((m && m.chapters) || []).filter(function (c) { return /^ch-\d+\.html$/.test(c.file); });
+    var entries = list.map(function (c, i) { return { n: i + 1, file: c.file, title: c.title || "", label: c.label, part: -1 }; });
+    var parts = [];
+    if (m && m.parts && m.parts.length) {
+      m.parts.forEach(function (p) { parts.push({ title: p.title, from: p.from, page: null }); });
+    } else {
+      entries.forEach(function (e, i) {
+        if (list[i].words === 0 && isPartTitle(e.title)) { e.isPart = true; parts.push({ title: e.title, from: e.n, page: e.n }); }
+      });
+      if (!parts.length && tocParts) tocParts.forEach(function (p) { parts.push({ title: p.title, from: p.from, page: null }); });
+    }
+    /* Two levels (Les Misérables: Volume I > Book I): the first part's kind is the outer one. */
+    var outerType = parts.length && parseTitle(parts[0].title) ? parseTitle(parts[0].title).type : null, lastOuter = -1;
+    var nested = outerType && parts.some(function (p) { var q = parseTitle(p.title); return q && q.type !== outerType; });
+    parts.forEach(function (p, k) {
+      var to = k + 1 < parts.length ? parts[k + 1].from - 1 : entries.length;
+      for (var n = p.from; n <= to; n++) if (entries[n - 1]) entries[n - 1].part = k;
+      p.parsed = parseTitle(p.title);
+      p.isOuter = !!nested && !!p.parsed && p.parsed.type === outerType;
+      if (p.isOuter) lastOuter = k; else if (nested) p.outer = lastOuter;
+    });
+    var named = !entries.some(function (e) { return parseTitle(e.title); });
+    var k = 0;
+    entries.forEach(function (e) {
+      var p = parseTitle(e.title);
+      e.matter = !p && MATTER.test(e.title);
+      e.num = p ? p.n : null;
+      if (e.isPart) e.short = p ? p.type + " " + p.numeral : e.title;
+      else if (p) e.short = (p.type.toLowerCase() === "chapter" ? "Ch." : p.type) + " " + p.numeral;
+      else if (e.matter) e.short = e.title.length <= 20 ? e.title : e.title.match(MATTER)[1].replace(/^./, function (c) { return c.toUpperCase(); });
+      else if (named) { e.num = ++k; e.short = "Ch. " + k; }
+      else e.short = e.title.length <= 16 ? e.title : e.title.slice(0, 14).trim() + "…";
+      e.parsed = p;
+    });
+    /* Numbering that restarts in each part ("Chapter I" twice) needs the part in front, for
+       every chapter in a part; a repeated "Preface" gets it only where it repeats. */
+    var seen = {}, restarts = false;
+    entries.forEach(function (e) { seen[e.short] = (seen[e.short] || 0) + 1; });
+    entries.forEach(function (e) { if (e.part >= 0 && e.parsed && !e.isPart && seen[e.short] > 1) restarts = true; });
+    entries.forEach(function (e) {
+      var part = e.part >= 0 && !e.isPart ? parts[e.part] : null, pp = part && part.parsed;
+      if (e.label) { e.short = e.full = e.label; return; }
+      var outer = part && part.outer >= 0 ? parts[part.outer] : null;
+      e.full = part && e.parsed ? (outer ? outer.title + ", " : "") + part.title + ", " + e.title : e.title;
+      var po = e.isPart && parts[e.part].outer >= 0 ? parts[parts[e.part].outer] : null;
+      if (po) {
+        e.full = po.title + ", " + e.title;
+        if (po.parsed && e.parsed) e.short = (SHORT[po.parsed.type.toLowerCase()] || po.parsed.type) + " " + po.parsed.numeral + " · " +
+          (SHORT[e.parsed.type.toLowerCase()] || e.parsed.type) + " " + e.parsed.numeral;
+      }
+      if (part && !e.parsed && seen[e.short] > 1) e.full = part.title + ", " + e.title;
+      if (part && e.parsed && restarts) {
+        /* Short enough for a phone's toolbar: "Pt. II · 1" (Part II, Chapter I), "Bk. III · 13". */
+        e.short = outer && outer.parsed ? (SHORT[outer.parsed.type.toLowerCase()] || outer.parsed.type) + " " + outer.parsed.numeral + " · " + (pp ? pp.n : "") + " · " + e.parsed.n
+          : pp ? (SHORT[pp.type.toLowerCase()] || pp.type) + " " + pp.numeral + " · " + e.parsed.n
+          : (part.title.length > 8 ? part.title.slice(0, 4) + "." : part.title) + " " + e.parsed.n;   /* "Inferno 4", "Purg. 33" */
+      }
+    });
+    return { entries: entries, parts: parts };
+  }
+  function tocPartsOf(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html"), parts = [], cur = null;
+    doc.querySelectorAll(".toc .part h3, .toc .toc-part, .toc a[href]").forEach(function (x) {
+      if (x.tagName !== "A") { cur = { title: x.textContent.trim(), from: 0 }; parts.push(cur); return; }
+      var m = (x.getAttribute("href") || "").match(/^ch-(\d+)\.html/);
+      if (m && cur && !cur.from) cur.from = parseInt(m[1], 10);
+    });
+    return parts.filter(function (p) { return p.from; });
+  }
+  /* Resolves to the structure; also fetches the title page's contents when book.json has no parts. */
+  function getStructure() {
+    if (structureJob) return structureJob;
+    var m0 = manifest ? Promise.resolve(manifest) : fetch("book.json").then(function (r) { return r.json(); });
+    structureJob = m0.then(function (m) {
+      structure = buildStructure(m, null);
+      if (structure.parts.length) return structure;
+      return fetch("index.html").then(function (r) { return r.text(); }).then(function (html) {
+        var tp = tocPartsOf(html);
+        if (tp.length) structure = buildStructure(m, tp);
+        return structure;
+      }).catch(function () { return structure; });
+    }).catch(function () { structureJob = null; return null; });
+    return structureJob;
+  }
+  function entryOf(n) { return structure && structure.entries[n - 1] || null; }
+  /* Before book.json arrives: read the page's own heading ("Chapter I") for the toolbar. */
+  function headingShort() {
+    var h = section && section.querySelector(":scope > h1");
+    if (!h) return "Ch. " + chapterNo;
+    var c = h.cloneNode(true), s = c.querySelector(".sub");
+    if (s) s.remove();
+    var p = parseTitle(c.textContent.replace(/\s+/g, " "));
+    return p ? (p.type.toLowerCase() === "chapter" ? "Ch." : p.type) + " " + p.numeral : "Ch. " + chapterNo;
+  }
+  function chapterLabel() { var e = isChapter && entryOf(chapterNo); return isChapter ? (e ? e.full : "Chapter " + chapterNo) : ""; }
   function relabel() {
-    var w = document.querySelector(".lx-bar .lx-where"), c = chapterInfo();
-    if (!w || !isChapter || !c || !c.label) return;
-    w.firstChild.textContent = c.label;
-    w.setAttribute("aria-label", c.label + ". Go to another chapter");
+    var w = document.querySelector(".lx-bar .lx-where"), e = isChapter && entryOf(chapterNo);
+    if (!w || !e) return;
+    w.firstChild.textContent = e.short;
+    w.style.fontSize = e.short.length > 13 ? "0.75rem" : e.short.length > 10 ? "0.8rem" : "";
+    w.setAttribute("aria-label", e.full + ". Go to another chapter");
   }
   function shareUrl(id, quote) {
     var top = null;
@@ -999,8 +1124,9 @@
   }
 
   /* ---------- read to me ---------- */
-  /* A human recording (the "audio" layer: one file per chapter plus the second each paragraph
-     starts), streamed from where it lives. The page highlights the paragraph being read and turns
+  /* A human recording (the "audio" layer: per chapter, one or more stretches of audio files, plus
+     the second each paragraph starts), streamed from where it lives. A chapter can share a file
+     with the next one, or run over two files: "segments" [{src, from, to}] says which part to play. The page highlights the paragraph being read and turns
      itself. Without a recording, or if it can't load, the device's own voice reads instead. */
   var listen = null, listenBtn = null, audioTimes = null;
   var RATES = [1, 1.25, 1.5, 0.75];
@@ -1031,6 +1157,28 @@
       if (cont) startListening(blocks()[0], true);
     });
   }
+  /* Chapter time ("t" in the timings) runs across the chapter's segments, end to end. */
+  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
+  function audioNow() {
+    var s = listen.segs[listen.seg];
+    return listen.segAt[listen.seg] + Math.max(0, listen.audio.currentTime - s.from);
+  }
+  function seekAudio(v) {
+    var k = 0, a = listen.audio;
+    while (k + 1 < listen.segs.length && v >= listen.segAt[k + 1]) k++;
+    var s = listen.segs[k], at = s.from + Math.max(0, v - listen.segAt[k]);
+    if (k !== listen.seg || !a.getAttribute("src")) {
+      listen.seg = k; listen.seekTo = at;
+      a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
+    } else a.currentTime = at;
+  }
+  /* The end of this segment: go on to the next one, or to the next chapter. */
+  function segmentEnd() {
+    if (!listen || listen.ending) return;
+    if (listen.seg + 1 < listen.segs.length) { seekAudio(listen.segAt[listen.seg + 1]); play(); return; }
+    listen.ending = true;
+    nextChapter();
+  }
   function readingIndex(block) {
     var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : [].slice.call(blocks());
     var i = list.indexOf(block);
@@ -1047,12 +1195,19 @@
       a.preload = "auto";
       a.playbackRate = listen.rate;
       var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
-      a.src = rec.src + (t0 ? "#t=" + t0.toFixed(1) : "");
-      a.addEventListener("loadedmetadata", function () { if (t0 && a.currentTime < t0 - 1) a.currentTime = t0; a.playbackRate = listen && listen.rate; });
+      listen.segs = segmentsOf(rec); listen.segAt = []; listen.seg = -1;
+      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
+      a.addEventListener("loadedmetadata", function () {
+        if (!listen) return;
+        if (listen.seekTo && Math.abs(a.currentTime - listen.seekTo) > 1) a.currentTime = listen.seekTo;
+        listen.seekTo = 0;
+        a.playbackRate = listen.rate;
+      });
       a.addEventListener("timeupdate", audioTick);
       a.addEventListener("play", function () { setPlaying(true); });
-      a.addEventListener("pause", function () { setPlaying(false); });
-      a.addEventListener("ended", nextChapter);
+      a.addEventListener("pause", function () { if (!a.ended) setPlaying(false); });
+      a.addEventListener("ended", segmentEnd);
+      seekAudio(t0);
       a.addEventListener("error", function () {
         if (!listen || listen.audio !== a) return;
         var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
@@ -1097,7 +1252,7 @@
     var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
     i = Math.max(0, Math.min(max, i));
     if (listen.mode === "audio") {
-      listen.audio.currentTime = audioTimes[i].t;
+      seekAudio(audioTimes[i].t);
       setReading(i, 0);
       if (andPlay) play();
     } else if (listen.playing || andPlay) speakFrom(i);
@@ -1160,7 +1315,10 @@
   }
   function audioTick() {
     if (!listen || listen.mode !== "audio") return;
-    var t = listen.audio.currentTime + 0.15, i = 0;
+    if (listen.seekTo) return;
+    var s = listen.segs[listen.seg];
+    if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
+    var t = audioNow() + 0.15, i = 0;
     while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
     var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
     setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
@@ -1231,7 +1389,7 @@
     if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
     var d = layerData.audio;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: "Chapter " + chapterNo, album: bookTitle,
+      title: chapterLabel(), album: bookTitle,
       artist: author + (listen.mode === "audio" && d ? " · read by " + d.reader : "")
     });
     [["play", play], ["pause", pause],
@@ -1482,8 +1640,9 @@
     nav.appendChild(btn("‹", "Previous page", function () { go(-1); }, "lx-turn"));
     var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
     nav.appendChild(contents);
-    nav.appendChild(btn("Ch. " + chapterNo + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
-      "Chapter " + chapterNo + ". Go to another chapter", chapterPicker, "lx-where"));
+    nav.appendChild(btn(headingShort() + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      headingShort() + ". Go to another chapter", chapterPicker, "lx-where"));
+    nav.lastChild.style.whiteSpace = "nowrap";
     listenBtn = btn(ICON_EARS, "Read to me", function () { startListening(null); }, "lx-listen");
     nav.appendChild(listenBtn);
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
@@ -1506,7 +1665,7 @@
     var place = load(bookKey + "place", null);
     nav.innerHTML = "";
     nav.classList.add("lx-bar", "lx-xbar");
-    var back = el("a", "lx-back", place && place.file ? "‹ Back to Chapter " + place.ch : "‹ Contents");
+    var back = el("a", "lx-back", place && place.file ? "‹ Back to " + (place.short || "Chapter " + place.ch) : "‹ Contents");
     back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
     nav.appendChild(back);
     var pick = el("button", "lx-where", "Chapters" + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
@@ -1515,35 +1674,48 @@
     nav.appendChild(pick);
   }
 
-  /* ---------- chapter picker (tap "Ch. n") ---------- */
+  /* ---------- chapter picker (tap the chapter label) ---------- */
+  /* One group per part, volume or canticle, numbered the way the book numbers them; prefaces,
+     dedications and epilogues sit as links beside the grid, and a part's own page is its heading. */
   function chapterPicker() {
     var furthest = load(bookKey + "furthest", 0);
-    function cell(n) {
-      var f = "ch-" + ("00" + n).slice(-3) + ".html";
-      return '<a href="' + f + '" class="lx-ch' + (n === chapterNo ? " lx-ch-now" : n <= furthest ? " lx-ch-read" : "") + '"' +
-        (n === chapterNo ? ' aria-current="page"' : "") + ">" + n + "</a>";
+    function state(n) { return n === chapterNo ? " lx-ch-now" : n <= furthest ? " lx-ch-read" : ""; }
+    function cur(n) { return n === chapterNo ? ' aria-current="page"' : ""; }
+    function cell(e) {
+      return '<a href="' + e.file + '" class="lx-ch' + state(e.n) + '"' + cur(e.n) + ' aria-label="' + esc(e.full) + '">' + (e.num || e.n) + "</a>";
     }
-    function render(parts) {
-      var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + parts.map(function (pt) {
-        var cells = "";
-        for (var n = pt.from; n <= pt.to; n++) cells += cell(n);
-        return (pt.title ? '<p class="lx-part">' + esc(pt.title) + "</p>" : "") + '<div class="lx-chgrid">' + cells + "</div>";
+    function link(e) {
+      return '<a href="' + e.file + '"' + cur(e.n) + (e.n === chapterNo ? ' style="font-weight:600"' : "") + ">" + esc(e.title) + "</a>";
+    }
+    function render(st) {
+      var groups = [], g = null;
+      st.entries.forEach(function (e) {
+        if (!g || g.key !== e.part) {
+          g = { key: e.part, title: e.part >= 0 ? st.parts[e.part].title : "", page: null, cells: [], links: [] };
+          groups.push(g);
+        }
+        if (e.isPart) { g.page = e.n; return; }
+        (e.num ? g.cells : g.links).push(e);
+      });
+      var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + groups.map(function (g) {
+        var big = g.key >= 0 && st.parts[g.key].isOuter ? ' style="font-size:0.9rem;color:var(--ink);margin-top:1rem"' : "";
+        var head = g.page ? '<p class="lx-part"' + big + '><a href="' + st.entries[g.page - 1].file + '"' + cur(g.page) +
+            ' style="color:inherit' + (g.page === chapterNo ? ";text-decoration:underline" : "") + '">' + esc(g.title) + "</a></p>"
+          : g.title ? '<p class="lx-part">' + esc(g.title) + "</p>" : "";
+        return head + (g.links.length ? '<div class="lx-extras" style="flex-wrap:wrap;gap:0.3rem 1.1rem;padding:0.4rem 0 0">' + g.links.map(link).join("") + "</div>" : "") +
+          (g.cells.length ? '<div class="lx-chgrid">' + g.cells.map(cell).join("") + "</div>" : "");
       }).join("") + '<div class="lx-extras"><a href="index.html">Title page ›</a>' +
         (manifest && manifest.extras ? manifest.extras.map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>"; }).join("") : "") +
         "</div>", "lx-chapters");
-      var now = s.querySelector(".lx-ch-now");
+      var now = s.querySelector('[aria-current="page"]');
       if (now) now.focus();
     }
-    /* Volumes come from the title page's contents, so any book's parts work; else one grid. */
-    var total = manifest && manifest.chapters ? manifest.chapters.length : chapterNo;
-    fetch("index.html").then(function (r) { return r.text(); }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, "text/html"), parts = [];
-      doc.querySelectorAll(".toc .part").forEach(function (sec) {
-        var ol = sec.querySelector("ol"), h = sec.querySelector("h3"), from = +(ol && ol.getAttribute("start") || 1);
-        parts.push({ title: h ? h.textContent : "", from: from, to: from + (ol ? ol.children.length : 0) - 1 });
-      });
-      render(parts.length ? parts : [{ title: "", from: 1, to: total }]);
-    }).catch(function () { render([{ title: "", from: 1, to: total }]); });
+    getStructure().then(function (st) {
+      if (st && st.entries.length) return render(st);
+      var total = chapterNo || 1, entries = [];
+      for (var n = 1; n <= total; n++) entries.push({ n: n, file: "ch-" + ("00" + n).slice(-3) + ".html", title: "Chapter " + n, full: "Chapter " + n, part: -1 });
+      render({ entries: entries, parts: [] });
+    });
   }
 
   /* ---------- title page, characters, timeline ---------- */
@@ -1552,7 +1724,7 @@
     if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
     var place = load(bookKey + "place", null);
     if (start && place && place.file) {
-      var c = el("a", "start continue", "Continue · Chapter " + place.ch);
+      var c = el("a", "start continue", "Continue · " + (place.label || "Chapter " + place.ch));
       c.href = place.file + (place.id ? "#" + place.id : "");
       start.parentNode.insertBefore(c, start);
       start.classList.add("secondary");
@@ -1639,7 +1811,7 @@
   if (file === "index.html" || file === "") titlePage();
   layout();
   fromHash();
-  startLayers().then(function () {
+  startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
     relabel();
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
