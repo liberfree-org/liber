@@ -1,0 +1,967 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Twelve cases across Holmes’s London, the English counties and the road to Switzerland.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes’s rooms, where most of the stories begin or end.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0003",
+    "c004-p0002",
+    "c007-p0003",
+    "c008-p0082",
+    "c009-p0002",
+    "c010-p0136",
+    "c011-p0009",
+    "c012-p0078"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "about": "The Great Western terminus, where Holmes and Watson catch trains for Dartmoor and Birmingham. Watson’s own practice, in The Stockbroker’s Clerk, is in this district. (Silver Blaze; The Stockbroker’s Clerk)",
+   "zoom": 15,
+   "named": [
+    "c001-p0006",
+    "c004-p0001"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "The terminus for trains to Surrey, including Woking. (The Naval Treaty)",
+   "zoom": 15,
+   "named": [
+    "c008-p0011",
+    "c011-p0021"
+   ],
+   "first": "c008-p0011"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Where Holmes tells Watson to be in time for the Continental express. (The Final Problem)",
+   "zoom": 15,
+   "named": [
+    "c001-p0240",
+    "c010-p0109",
+    "c012-p0062"
+   ],
+   "first": "c001-p0240"
+  },
+  {
+   "id": "lowther",
+   "name": "Lowther Arcade",
+   "lat": 51.5097,
+   "lon": -0.1253,
+   "region": "London",
+   "about": "A covered arcade off the Strand, demolished in 1902. Holmes’s plan of escape runs through it. (The Final Problem)",
+   "zoom": 16,
+   "named": [
+    "c012-p0062"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "pallmall",
+   "name": "The Diogenes Club, Pall Mall",
+   "lat": 51.5069,
+   "lon": -0.1348,
+   "region": "London",
+   "about": "The club where Mycroft Holmes sits every evening. The club is invented; Pall Mall is real. (The Greek Interpreter)",
+   "zoom": 16,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0014",
+    "c012-p0055"
+   ],
+   "first": "c010-p0014"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5033,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "The street of government offices, and the home of the Foreign Office. Mycroft walks here each morning, and Phelps works here. (The Greek Interpreter; The Naval Treaty)",
+   "zoom": 15,
+   "named": [
+    "c010-p0022",
+    "c011-p0067"
+   ],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "scotlandyard",
+   "name": "Scotland Yard",
+   "lat": 51.5011,
+   "lon": -0.1228,
+   "region": "London",
+   "about": "The headquarters of the Metropolitan Police. (The Greek Interpreter)",
+   "zoom": 15,
+   "named": [
+    "c002-p0060",
+    "c009-p0178",
+    "c010-p0148",
+    "c011-p0100"
+   ],
+   "first": "c002-p0060"
+  },
+  {
+   "id": "brook",
+   "name": "403 Brook Street",
+   "lat": 51.5115,
+   "lon": -0.1475,
+   "region": "London",
+   "about": "Dr. Trevelyan’s house, in a fashionable street in Mayfair. (The Resident Patient)",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c009-p0011"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "cavendish",
+   "name": "Cavendish Square",
+   "lat": 51.5167,
+   "lon": -0.1442,
+   "region": "London",
+   "about": "The doctors’ quarter, whose rents Dr. Trevelyan says are heavy. (The Resident Patient)",
+   "zoom": 16,
+   "named": [
+    "c009-p0020"
+   ],
+   "first": "c009-p0020"
+  },
+  {
+   "id": "montague",
+   "name": "Montague Street",
+   "lat": 51.5195,
+   "lon": -0.1265,
+   "region": "London",
+   "about": "Holmes’s first rooms in London, beside the British Museum. (The Musgrave Ritual)",
+   "zoom": 16,
+   "named": [
+    "c006-p0018"
+   ],
+   "first": "c006-p0018"
+  },
+  {
+   "id": "draper",
+   "name": "Draper’s Gardens",
+   "lat": 51.5155,
+   "lon": -0.0875,
+   "region": "London",
+   "about": "The City street where Hall Pycroft once had a post as a clerk. (The Stockbroker’s Clerk)",
+   "zoom": 16,
+   "named": [
+    "c004-p0042"
+   ],
+   "first": "c004-p0042"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.499,
+   "lon": -0.1938,
+   "region": "London",
+   "about": "Where Mr. Melas says he is taken. (The Greek Interpreter)",
+   "zoom": 15,
+   "named": [
+    "c010-p0057"
+   ],
+   "first": "c010-p0057"
+  },
+  {
+   "id": "wandsworth",
+   "name": "Wandsworth Common",
+   "lat": 51.4529,
+   "lon": -0.1712,
+   "region": "London",
+   "about": "A common in south-west London where Melas is set down after his strange night. (The Greek Interpreter)",
+   "zoom": 15,
+   "named": [
+    "c010-p0107"
+   ],
+   "first": "c010-p0107"
+  },
+  {
+   "id": "norbury",
+   "name": "Norbury",
+   "lat": 51.4115,
+   "lon": -0.1215,
+   "region": "London",
+   "about": "The suburb where Grant Munro and his wife live. (The Yellow Face)",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0038"
+   ],
+   "first": "c003-p0038"
+  },
+  {
+   "id": "crystalpalace",
+   "name": "Crystal Palace",
+   "lat": 51.4225,
+   "lon": -0.075,
+   "region": "London",
+   "about": "The glass exhibition hall rebuilt on the hill at Sydenham, a day out for the Munros. (The Yellow Face)",
+   "zoom": 15,
+   "named": [
+    "c003-p0066"
+   ],
+   "first": "c003-p0066"
+  },
+  {
+   "id": "croydon",
+   "name": "Cross Street, Croydon",
+   "lat": 51.3762,
+   "lon": -0.0982,
+   "region": "London",
+   "about": "Miss Cushing’s house. Cross Street is a real Croydon street name; placed at the town centre. (The Cardboard Box)",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0020"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "wallington",
+   "name": "Wallington",
+   "lat": 51.359,
+   "lon": -0.15,
+   "region": "London",
+   "about": "Where Miss Cushing’s sister Sarah lives, a short drive from Croydon. (The Cardboard Box)",
+   "zoom": 15,
+   "named": [
+    "c002-p0079"
+   ],
+   "first": "c002-p0079"
+  },
+  {
+   "id": "beckenham",
+   "name": "The Myrtles, Beckenham",
+   "lat": 51.4088,
+   "lon": -0.0256,
+   "region": "London",
+   "about": "The house where Melas is held. The house is invented; placed in Beckenham, then in Kent. (The Greek Interpreter)",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0146"
+   ],
+   "first": "c010-p0146"
+  },
+  {
+   "id": "tavistock",
+   "name": "Tavistock",
+   "lat": 50.5503,
+   "lon": -4.1426,
+   "region": "England",
+   "about": "The Devon market town on the edge of Dartmoor where the train from Paddington ends. (Silver Blaze)",
+   "zoom": 11,
+   "named": [
+    "c001-p0019"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "pyland",
+   "name": "King’s Pyland, Dartmoor",
+   "lat": 50.565,
+   "lon": -4.09,
+   "region": "England",
+   "about": "The training stable where Silver Blaze is kept. Invented; placed on the edge of Dartmoor east of Tavistock. (Silver Blaze)",
+   "zoom": 11,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "mapleton",
+   "name": "Mapleton Stables",
+   "lat": 50.53,
+   "lon": -4.045,
+   "region": "England",
+   "about": "The rival training stable, owned by Lord Backwater. Invented; placed on Dartmoor a couple of miles from King’s Pyland. (Silver Blaze)",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c001-p0019"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.0632,
+   "lon": -1.3081,
+   "region": "England",
+   "about": "Where the Wessex Cup is run. (Silver Blaze)",
+   "zoom": 11,
+   "named": [
+    "c001-p0179"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.4543,
+   "lon": -0.9781,
+   "region": "England",
+   "about": "The railway town where the Great Western line to Devon and Birmingham passes. (Silver Blaze)",
+   "zoom": 11,
+   "named": [
+    "c001-p0007"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "birmingham",
+   "name": "Corporation Street, Birmingham",
+   "lat": 52.4812,
+   "lon": -1.8963,
+   "region": "England",
+   "about": "Where the Franco-Midland Hardware Company has its temporary offices. (The Stockbroker’s Clerk)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c004-p0011",
+    "c005-p0016"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "donnithorpe",
+   "name": "Donnithorpe, Norfolk",
+   "lat": 52.7,
+   "lon": 1.45,
+   "region": "England",
+   "about": "Mr. Trevor’s estate, where Holmes spends a summer vacation. Invented; placed in the Norfolk Broads. (The “Gloria Scott”)",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0013"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.1532,
+   "lon": -5.0713,
+   "region": "England",
+   "about": "The Cornish port where the Gloria Scott sails from in October 1855. (The “Gloria Scott”)",
+   "zoom": 11,
+   "named": [
+    "c005-p0108"
+   ],
+   "first": "c005-p0108"
+  },
+  {
+   "id": "hurlstone",
+   "name": "Hurlstone, Sussex",
+   "lat": 50.99,
+   "lon": -0.73,
+   "region": "England",
+   "about": "The Musgrave family’s ancient manor house. Invented; placed in western Sussex near Midhurst. (The Musgrave Ritual)",
+   "zoom": 11,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0019"
+   ],
+   "first": "c006-p0019"
+  },
+  {
+   "id": "reigate",
+   "name": "Reigate, Surrey",
+   "lat": 51.237,
+   "lon": -0.206,
+   "region": "England",
+   "about": "Where Colonel Hayter’s house lies, and Holmes recovers. (The Reigate Puzzle)",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c007-h"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "aldershot",
+   "name": "Aldershot",
+   "lat": 51.248,
+   "lon": -0.759,
+   "region": "England",
+   "about": "The great army camp where Colonel Barclay’s regiment is based. (The Crooked Man)",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c008-p0021"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "woking",
+   "name": "Briarbrae, Woking",
+   "lat": 51.319,
+   "lon": -0.5589,
+   "region": "England",
+   "about": "Percy Phelps’s future father-in-law’s house. The house is invented; placed in the town of Woking in Surrey. (The Naval Treaty)",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c011-p0004"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "lat": 51.2802,
+   "lon": 1.0789,
+   "region": "England",
+   "about": "Where Holmes and Watson leave the train to shake off a pursuer. (The Final Problem)",
+   "zoom": 11,
+   "named": [
+    "c012-p0096"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "England",
+   "about": "The port where Mary Browner lived and her husband’s ship came in. (The Cardboard Box)",
+   "zoom": 9,
+   "named": [
+    "c002-p0068"
+   ],
+   "first": "c002-p0068"
+  },
+  {
+   "id": "belfast",
+   "name": "Belfast",
+   "lat": 54.5973,
+   "lon": -5.9301,
+   "region": "Abroad",
+   "about": "The postmark on the cardboard box. (The Cardboard Box)",
+   "zoom": 9,
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta, Georgia",
+   "lat": 33.749,
+   "lon": -84.388,
+   "region": "Abroad",
+   "about": "The American city where Effie once lived. (The Yellow Face)",
+   "zoom": 5,
+   "named": [
+    "c003-p0037"
+   ],
+   "first": "c003-p0037"
+  },
+  {
+   "id": "atlantic",
+   "name": "The Atlantic off Cape Verde",
+   "lat": 15.33,
+   "lon": -25.23,
+   "region": "Abroad",
+   "about": "Where the Gloria Scott is lost, in the position the story gives. (The “Gloria Scott”)",
+   "zoom": 5,
+   "named": [
+    "c005-p0108"
+   ],
+   "first": "c005-p0108"
+  },
+  {
+   "id": "australia",
+   "name": "Australia",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "region": "Abroad",
+   "about": "The ship’s destination. Marked at Sydney. (The “Gloria Scott”)",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c005-p0113"
+   ],
+   "first": "c005-p0113"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "Abroad",
+   "about": "Where Holmes lies ill in a hotel after his exertions. (The Reigate Puzzle)",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.8503,
+   "lon": 4.3517,
+   "region": "Abroad",
+   "about": "Holmes and Watson spend two days here. (The Final Problem)",
+   "zoom": 8,
+   "named": [
+    "c004-p0069",
+    "c012-p0110"
+   ],
+   "first": "c004-p0069"
+  },
+  {
+   "id": "strasburg",
+   "name": "Strasbourg",
+   "lat": 48.5734,
+   "lon": 7.7521,
+   "region": "Abroad",
+   "about": "Where Holmes telegraphs the London police. (The Final Problem)",
+   "zoom": 8,
+   "named": [
+    "c012-p0110"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "basle",
+   "name": "Basle",
+   "lat": 47.5596,
+   "lon": 7.5886,
+   "region": "Abroad",
+   "about": "On the way into Switzerland. (The Final Problem)",
+   "zoom": 8,
+   "named": [
+    "c012-p0102"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "gemmi",
+   "name": "Gemmi Pass",
+   "lat": 46.41,
+   "lon": 7.62,
+   "region": "Abroad",
+   "about": "The mountain pass, still under snow, that they cross on foot. (The Final Problem)",
+   "zoom": 8,
+   "named": [
+    "c012-p0117"
+   ],
+   "first": "c012-p0117"
+  },
+  {
+   "id": "interlaken",
+   "name": "Interlaken",
+   "lat": 46.6863,
+   "lon": 7.8632,
+   "region": "Abroad",
+   "about": "The lake town on the way to Meiringen. (The Final Problem)",
+   "zoom": 8,
+   "named": [
+    "c012-p0117"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "meiringen",
+   "name": "Meiringen",
+   "lat": 46.7274,
+   "lon": 8.1869,
+   "region": "Abroad",
+   "about": "The Swiss village where they stay at the Englischer Hof. (The Final Problem)",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c012-p0117"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "reichenbach",
+   "name": "The Reichenbach Falls",
+   "lat": 46.7119,
+   "lon": 8.1983,
+   "region": "Abroad",
+   "about": "The waterfall above Meiringen. (The Final Problem)",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c012-p0122"
+   ],
+   "first": "c012-p0122"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "scene",
+   "place": "pyland"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "winchester"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "reading",
+    "tavistock"
+   ],
+   "label": "By train from Paddington to Tavistock"
+  },
+  {
+   "at": "c001-p0019",
+   "kind": "scene",
+   "place": "mapleton"
+  },
+  {
+   "at": "c001-p0179",
+   "kind": "scene",
+   "place": "winchester"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "belfast"
+  },
+  {
+   "at": "c002-p0068",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c002-p0081",
+   "kind": "scene",
+   "place": "wallington"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "mention",
+   "place": "atlanta"
+  },
+  {
+   "at": "c003-p0038",
+   "kind": "scene",
+   "place": "norbury"
+  },
+  {
+   "at": "c003-p0066",
+   "kind": "mention",
+   "place": "crystalpalace"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c004-p0029",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "birmingham"
+   ],
+   "label": "By train to Birmingham"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "mention",
+   "place": "draper"
+  },
+  {
+   "at": "c004-p0080",
+   "kind": "scene",
+   "place": "birmingham"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "scene",
+   "place": "donnithorpe"
+  },
+  {
+   "at": "c005-p0113",
+   "kind": "mention",
+   "place": "australia"
+  },
+  {
+   "at": "c005-p0114",
+   "kind": "mention",
+   "place": "falmouth"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c006-p0018",
+   "kind": "scene",
+   "place": "montague"
+  },
+  {
+   "at": "c006-p0019",
+   "kind": "scene",
+   "place": "hurlstone"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "lyons"
+  },
+  {
+   "at": "c007-p0003",
+   "kind": "scene",
+   "place": "reigate"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "scene",
+   "place": "aldershot"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c009-p0020",
+   "kind": "mention",
+   "place": "cavendish"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c010-p0014",
+   "kind": "scene",
+   "place": "pallmall"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "mention",
+   "place": "pallmall"
+  },
+  {
+   "at": "c010-p0057",
+   "kind": "mention",
+   "place": "kensington"
+  },
+  {
+   "at": "c010-p0107",
+   "kind": "mention",
+   "place": "wandsworth"
+  },
+  {
+   "at": "c010-p0146",
+   "kind": "scene",
+   "place": "beckenham"
+  },
+  {
+   "at": "c010-p0148",
+   "kind": "mention",
+   "place": "scotlandyard"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "whitehall"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "mention",
+   "place": "woking"
+  },
+  {
+   "at": "c011-p0020",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "woking"
+   ],
+   "label": "By train from Waterloo to Woking"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c012-p0062",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "canterbury",
+    "brussels",
+    "strasburg",
+    "basle",
+    "interlaken",
+    "meiringen"
+   ],
+   "label": "Holmes and Watson’s flight across Europe"
+  },
+  {
+   "at": "c012-p0062",
+   "kind": "mention",
+   "place": "lowther"
+  },
+  {
+   "at": "c012-p0100",
+   "kind": "scene",
+   "place": "canterbury"
+  },
+  {
+   "at": "c012-p0110",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c012-p0110",
+   "kind": "scene",
+   "place": "strasburg"
+  },
+  {
+   "at": "c012-p0117",
+   "kind": "mention",
+   "place": "gemmi"
+  },
+  {
+   "at": "c012-p0117",
+   "kind": "mention",
+   "place": "interlaken"
+  },
+  {
+   "at": "c012-p0122",
+   "kind": "scene",
+   "place": "meiringen"
+  },
+  {
+   "at": "c012-p0133",
+   "kind": "scene",
+   "place": "reichenbach"
+  }
+ ]
+}
