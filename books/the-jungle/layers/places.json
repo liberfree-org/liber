@@ -1,0 +1,474 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Lithuanian forest to Chicago’s Packingtown, and the streets of the city.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the Atlantic and rail routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "back-of-the-yards",
+ "author": "Sinclair",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   47
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "brelovicz",
+   "major": true,
+   "name": "Brelovicz",
+   "lat": 52.7,
+   "lon": 23.87,
+   "region": "Lithuania",
+   "zoom": 6,
+   "about": "Jurgis’s home: the “Imperial Forest”, a hunting preserve of the tsar. Sinclair places it in Lithuania. The name matches the old imperial forest of Białowieża, on today’s Polish–Belarusian border, so the position is approximate.",
+   "approx": true,
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "vilna",
+   "name": "Vilna",
+   "lat": 54.687,
+   "lon": 25.283,
+   "region": "Lithuania",
+   "zoom": 7,
+   "about": "Today’s Vilnius. Marija worked for a rich farmer near here before she ran away to join the party.",
+   "named": [
+    "c003-p0008"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "smolensk",
+   "name": "Smolensk",
+   "lat": 54.78,
+   "lon": 32.045,
+   "region": "Russia",
+   "zoom": 7,
+   "about": "A Russian city far to the east. Jurgis tramped there with a work gang to build a railroad and earn his fare.",
+   "named": [
+    "c003-p0007"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "new-york",
+   "major": true,
+   "name": "New York",
+   "lat": 40.706,
+   "lon": -74.012,
+   "region": "New York",
+   "via": {
+    "brelovicz": [
+     [
+      18.0,
+      52.4
+     ],
+     [
+      8.0,
+      53.3
+     ],
+     [
+      -3.0,
+      50.5
+     ],
+     [
+      -25.0,
+      47.0
+     ],
+     [
+      -55.0,
+      42.5
+     ]
+    ]
+   },
+   "zoom": 7,
+   "about": "The arrival point, where the party meets an agent who takes more of their money. The text names no port in Europe, so the sea route on the map is only a guide.",
+   "named": [
+    "c002-p0036",
+    "c003-p0009",
+    "c021-p0034",
+    "c025-p0074",
+    "c027-p0005",
+    "c031-p0018"
+   ],
+   "first": "c002-p0036"
+  },
+  {
+   "id": "chicago",
+   "major": true,
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.629,
+   "region": "Chicago",
+   "via": {
+    "new-york": [
+     [
+      -76.0,
+      42.6
+     ],
+     [
+      -80.0,
+      42.3
+     ],
+     [
+      -84.0,
+      41.8
+     ]
+    ]
+   },
+   "zoom": 7,
+   "about": "The great meat-packing city of the American Midwest, reached by rail from New York. The whole book after the arrival is set here, apart from Jurgis’s time on the road.",
+   "named": [
+    "c002-p0003",
+    "c003-p0001",
+    "c006-p0004",
+    "c010-p0005",
+    "c012-p0001",
+    "c014-p0002",
+    "c017-p0006",
+    "c019-p0004",
+    "c021-p0034",
+    "c022-p0010",
+    "c023-p0036",
+    "c024-p0001",
+    "c026-p0065",
+    "c027-p0004",
+    "c028-p0003",
+    "c029-p0051",
+    "c030-p0024",
+    "c031-p0002",
+    "c032-p0006"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "packingtown",
+   "name": "Packingtown",
+   "lat": 41.8155,
+   "lon": -87.649,
+   "region": "Chicago: the yards",
+   "zoom": 7,
+   "about": "The district around the Union Stock Yards, opened in 1865, where Brown’s and Durham’s stand. Huge numbers of cattle and hogs arrived by rail and left as meat.",
+   "named": [
+    "c003-p0018",
+    "c004-p0018",
+    "c005-p0002",
+    "c006-p0002",
+    "c007-p0002",
+    "c008-p0013",
+    "c009-p0004",
+    "c010-p0007",
+    "c011-p0005",
+    "c012-p0003",
+    "c013-p0006",
+    "c014-p0003",
+    "c015-p0001",
+    "c017-p0001",
+    "c020-p0053",
+    "c021-p0034",
+    "c023-p0014",
+    "c024-p0022",
+    "c026-p0086",
+    "c027-p0001",
+    "c028-p0020",
+    "c030-p0030",
+    "c031-p0032",
+    "c032-p0048"
+   ],
+   "first": "c003-p0018"
+  },
+  {
+   "id": "back-of-the-yards",
+   "name": "Back of the Yards",
+   "lat": 41.8125,
+   "lon": -87.6655,
+   "region": "Chicago: the yards",
+   "zoom": 7,
+   "about": "The streets west of the stockyards where the packinghouse workers lived, in wooden tenements. The wedding takes place in a saloon back room here.",
+   "named": [
+    "c002-p0003",
+    "c003-p0017",
+    "c007-p0009",
+    "c019-p0055"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "bubbly-creek",
+   "name": "Bubbly Creek",
+   "lat": 41.8225,
+   "lon": -87.6565,
+   "region": "Chicago: the yards",
+   "zoom": 7,
+   "about": "An arm of the Chicago River that formed the southern edge of the yards, into which waste was dumped. The gas from the rotting matter made it bubble.",
+   "named": [
+    "c010-p0006"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "hyde-park",
+   "name": "Hyde Park",
+   "lat": 41.794,
+   "lon": -87.59,
+   "region": "Chicago: the city",
+   "zoom": 7,
+   "about": "A comfortable neighbourhood on the South Side, by the lake and some distance from Packingtown.",
+   "named": [
+    "c021-p0015"
+   ],
+   "first": "c021-p0015"
+  },
+  {
+   "id": "levee",
+   "name": "The Levee",
+   "lat": 41.855,
+   "lon": -87.625,
+   "region": "Chicago: the city",
+   "zoom": 7,
+   "about": "Chicago’s vice district, just south of the downtown Loop, run with the protection of the police and the politicians. The position is approximate.",
+   "approx": true,
+   "named": [
+    "c014-p0014",
+    "c024-p0027",
+    "c026-p0085",
+    "c027-p0039",
+    "c028-p0009"
+   ],
+   "first": "c014-p0014"
+  },
+  {
+   "id": "bridewell",
+   "name": "The Bridewell",
+   "lat": 41.8445,
+   "lon": -87.694,
+   "region": "Chicago: the city",
+   "zoom": 7,
+   "about": "The Chicago House of Correction, where prisoners of Cook County served short sentences. The position is approximate.",
+   "approx": true,
+   "named": [
+    "c018-p0066",
+    "c019-p0001",
+    "c026-p0060",
+    "c028-p0009"
+   ],
+   "first": "c018-p0066"
+  },
+  {
+   "id": "lake-shore-drive",
+   "name": "Lake Shore Drive",
+   "lat": 41.9,
+   "lon": -87.62,
+   "region": "Chicago: the city",
+   "zoom": 7,
+   "about": "The lakefront boulevard on the north side, lined with the mansions of the rich.",
+   "named": [
+    "c025-p0031"
+   ],
+   "first": "c025-p0031"
+  },
+  {
+   "id": "lake-michigan",
+   "name": "Lake Michigan",
+   "lat": 43.2,
+   "lon": -87.0,
+   "region": "Chicago: the city",
+   "zoom": 5,
+   "about": "The great lake on Chicago’s eastern edge, four or five miles from the yards, but out of reach of the people who live there. The position is the middle of the lake.",
+   "approx": true,
+   "named": [
+    "c011-p0006"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.579,
+   "region": "The country",
+   "zoom": 7,
+   "about": "Another packing centre that the family considers before choosing Chicago.",
+   "named": [
+    "c003-p0018",
+    "c021-p0034",
+    "c024-p0008",
+    "c027-p0005"
+   ],
+   "first": "c003-p0018"
+  },
+  {
+   "id": "missouri",
+   "name": "Missouri",
+   "lat": 38.6,
+   "lon": -92.5,
+   "region": "The country",
+   "zoom": 6,
+   "about": "Where Jurgis finds harvest work in the summer on the road. The position is the middle of the state.",
+   "approx": true,
+   "named": [
+    "c023-p0054"
+   ],
+   "first": "c023-p0054"
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "The country",
+   "zoom": 7,
+   "about": "Another meat-packing city, where the blacklisted man’s name has already travelled.",
+   "named": [
+    "c021-p0034",
+    "c027-p0005"
+   ],
+   "first": "c021-p0034"
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "lat": 41.26,
+   "lon": -95.94,
+   "region": "The country",
+   "zoom": 7,
+   "about": "One of the other big stockyard cities of the Midwest.",
+   "named": [
+    "c021-p0034",
+    "c027-p0005"
+   ],
+   "first": "c021-p0034"
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "lat": 39.103,
+   "lon": -84.512,
+   "region": "The country",
+   "zoom": 7,
+   "about": "A river city, mentioned in the story as a place to hire workers.",
+   "named": [
+    "c027-p0042"
+   ],
+   "first": "c027-p0042"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "back-of-the-yards"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "brelovicz"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "scene",
+   "place": "smolensk"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "route",
+   "route": [
+    "brelovicz",
+    "new-york",
+    "chicago"
+   ],
+   "label": "The family’s journey to America, by sea and rail (route drawn by hand; the text names no ports)"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "mention",
+   "place": "vilna"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "scene",
+   "place": "packingtown"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "mention",
+   "place": "kansas-city"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "bubbly-creek"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "mention",
+   "place": "lake-michigan"
+  },
+  {
+   "at": "c014-p0014",
+   "kind": "scene",
+   "place": "levee"
+  },
+  {
+   "at": "c018-p0066",
+   "kind": "scene",
+   "place": "bridewell"
+  },
+  {
+   "at": "c021-p0015",
+   "kind": "scene",
+   "place": "hyde-park"
+  },
+  {
+   "at": "c021-p0034",
+   "kind": "mention",
+   "place": "st-louis"
+  },
+  {
+   "at": "c021-p0034",
+   "kind": "mention",
+   "place": "omaha"
+  },
+  {
+   "at": "c023-p0054",
+   "kind": "scene",
+   "place": "missouri"
+  },
+  {
+   "at": "c025-p0031",
+   "kind": "scene",
+   "place": "lake-shore-drive"
+  },
+  {
+   "at": "c027-p0042",
+   "kind": "mention",
+   "place": "cincinnati"
+  }
+ ]
+}
