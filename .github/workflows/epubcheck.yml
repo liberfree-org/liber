@@ -28,6 +28,15 @@ jobs:
         run: |
           curl -sSfL -o /tmp/ec.zip "https://github.com/w3c/epubcheck/releases/download/v$EPUBCHECK/epubcheck-$EPUBCHECK.zip"
           unzip -q /tmp/ec.zip -d /tmp
+      - name: Pictures from R2 (cached by fingerprint)
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/liber-media
+          key: media-${{ hashFiles('**/.media.json') }}
+          restore-keys: media-
+      - name: Get the pictures
+        run: node tools/media.mjs pull --all
+        env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Converter tests
         run: node --test tools/epub/test/*.test.mjs
       - name: Make every book's classic edition

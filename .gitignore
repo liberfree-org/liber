@@ -3,3 +3,16 @@ catalog/covers-cache/
 catalog/scan-cache/
 # .liber files are build outputs: the Bookstream build and CI pack them with tools/liber-pack.mjs.
 books/*.liber
+
+# Pictures, covers and map tiles live in Cloudflare R2 by fingerprint (tools/media.mjs); git keeps a
+# .media.json per folder. Get them with: node tools/media.mjs pull --all
+books/**/*.jpg
+books/**/*.jpeg
+books/**/*.png
+books/**/*.webp
+books/**/*.gif
+books/**/*.avif
+books/**/*.pmtiles
+!books/read/**
+store/site/covers/*.jpg
+store/site/covers/*.webp

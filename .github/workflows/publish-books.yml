@@ -7,7 +7,7 @@ name: Publish books
 on:
   push:
     branches: [main]
-    paths: ["books/**", "store/**", "catalog/**", "tools/epub/**", "tools/liber-pack.mjs", "tools/libercheck/**", ".github/workflows/publish-books.yml"]
+    paths: ["books/**", "store/**", "catalog/**", "tools/epub/**", "tools/liber-pack.mjs", "tools/media.mjs", "tools/libercheck/**", ".github/workflows/publish-books.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +31,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - name: Pictures from R2 (cached by fingerprint)
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/liber-media
+          key: media-${{ hashFiles('**/.media.json') }}
+          restore-keys: media-
+      - name: Get the pictures
+        run: node tools/media.mjs pull --all
+        env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Install rclone
         run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone && rclone version | head -1
       - name: Build every book (libercheck gate, .liber, EPUB, tiles)
