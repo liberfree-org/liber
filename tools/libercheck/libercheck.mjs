@@ -54,6 +54,7 @@ export const RULES = {
   "ids/heading":            ["warn", "Headings inside a chapter have IDs", "Give the heading an ID (c012-h2, or the next block number) so it can be linked and shared."],
   "ids/duplicate":          ["fail", "IDs are unique across the book", "Give the second one a new ID (e.g. add a suffix: c012-p0045b)."],
   "ids/pattern":            ["warn", "Paragraph IDs follow c###-p#### (suffix a-z allowed)", "Use the pattern c012-p0045; split paragraphs get c012-p0045b."],
+  "ids/figure":             ["fail", "Every picture that is content has an ID", 'A <figure> with a picture in a chapter is a block like a paragraph: give it the next paragraph ID, e.g. <figure id="c004-p0012">.'],
   "ids/poem-lines":         ["fail", "Every poem line (span.line) has its own ID", "Give each line an ID inside its stanza's: c012-p0003-l02."],
   "ids/frozen":             ["fail", "Published IDs never vanish", "Put the paragraph back under its old ID. IDs are permanent: shared links point at them."],
   "ids/changed":            ["info", "Some paragraphs changed text under the same ID", "Fine for typo fixes. If a paragraph was replaced, give the new text a new ID."],
@@ -78,6 +79,8 @@ export const RULES = {
   "a11y/lang-match":        ["warn", "Page language matches book.json", "Make <html lang> and book.json language the same (translations may differ)."],
   "a11y/title":             ["warn", "Every page has a <title>", "Add <title>Chapter 1 · Book title</title>."],
   "a11y/alt":               ["fail", "Every image has alt text", 'Add alt="what the picture shows" (alt="" only for decoration).'],
+  "a11y/figure-alt":        ["fail", "Pictures that are content describe themselves", 'A figure with an ID is content, not decoration: its <img> needs alt text that says what the picture shows (and transcribes any words in it).'],
+  "a11y/figure-caption":    ["warn", "Pictures that are content have a caption", "Add a <figcaption> (shown under the picture, and used on share cards)."],
   "a11y/viewport":          ["warn", "Pages set a phone viewport and allow zoom", 'Use <meta name="viewport" content="width=device-width, initial-scale=1"> without user-scalable=no.'],
   "a11y/heading":           ["warn", "Each chapter starts with a heading", "Begin the chapter with <h1> or <h2>."],
   // Liber-certified
@@ -221,6 +224,18 @@ export async function check(src, opts = {}) {
     if (missing > 1) add("ids/missing", f, `${missing - 1} more without ID in this chapter.`);
     if (headings) add("ids/heading", f, `${headings} heading${headings > 1 ? "s" : ""} without an ID.`);
     if (badPattern.length) add("ids/pattern", f, `${badPattern.length} paragraph IDs off the pattern, e.g. ${badPattern.slice(0, 3).join(", ")}.`);
+    // Pictures as content: a figure with a picture is a block with an ID, alt text and a caption.
+    let figNoId = 0;
+    for (const m of main.matchAll(/<figure(\s[^>]*)?>([\s\S]*?)<\/figure>/gi)) {
+      const img = m[2].match(/<img\b([^>]*)>/i);
+      if (!img) continue;
+      const id = attr(m[1] || "", "id");
+      if (!id) { figNoId++; continue; }
+      if (!BLOCK_ID.test(id)) badPattern.push(id);
+      if (!(attr(img[1], "alt") || "").trim()) add("a11y/figure-alt", f, `${id}: picture without a description.`);
+      if (!/<figcaption\b/i.test(m[2])) add("a11y/figure-caption", f, `${id}: no caption.`);
+    }
+    if (figNoId) add("ids/figure", f, `${figNoId} picture${figNoId > 1 ? "s" : ""} in <figure> without an ID.`);
     for (const m of main.matchAll(/<span(\s[^>]*)>/gi)) {
       if (/class\s*=\s*["'][^"']*\bline\b/.test(m[1]) && !attr(m[1], "id")) { add("ids/poem-lines", f, "A poem line has no ID."); break; }
     }
@@ -247,6 +262,8 @@ export async function check(src, opts = {}) {
     if (opts.hashIds) {
       for (const m of h.matchAll(/<p id="(c\d{3}-p\d+)"[^>]*>([\s\S]*?)<\/p>/g)) lockHashes[m[1]] = (await sha1(TEXT(m[2]))).slice(0, 10);
       for (const m of h.matchAll(/<span id="(c\d{3}-p\d+-l\d+)"[^>]*>([\s\S]*?)<\/span>/g)) lockHashes[m[1]] = (await sha1(TEXT(m[2]))).slice(0, 10);
+      // A picture's identity is its image file: a new caption is a fix, a new picture is a new block.
+      for (const m of h.matchAll(/<figure\b[^>]*\bid="(c\d{3}-p\d+)"[^>]*>[\s\S]*?<img\b([^>]*)>/g)) lockHashes[m[1]] = (await sha1("img:" + (attr(m[2], "src") || ""))).slice(0, 10);
     }
   }
   stats.ids = seen.size;

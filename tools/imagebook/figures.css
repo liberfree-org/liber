@@ -1,0 +1,36 @@
+
+/* Pictures as content (image-first books): a plate is a block with its own ID, like a paragraph.
+   It never splits across pages and always fits one page; tap it to see it full size. */
+.chapter figure.plate, .chapter figure.photo { margin: 0.4rem 0 1.2rem; break-inside: avoid; text-align: center; text-indent: 0; }
+/* width/height attributes give the box its shape before the picture arrives, so pages never reflow. */
+.chapter figure.plate img, .chapter figure.photo img {
+  display: block; width: 100%; height: auto; margin: 0 auto;
+  max-height: calc(var(--page-height, 100vh) - 9.5rem); object-fit: contain;
+}
+.paged .chapter figure[id] img { cursor: zoom-in; }
+.chapter figure.photo img { max-height: calc(var(--page-height, 100vh) - 8rem); background: none; }
+.chapter figure figcaption { font-family: var(--sans); font-size: 0.8em; line-height: 1.35; color: var(--muted); margin: 0.4rem 0.5rem 0; }
+.chapter h2 + figure { margin-top: 0.2rem; }
+.chapter h2 { break-after: avoid; }
+.chapter .keep { break-inside: avoid; }
+.chapter .keep h2 { margin: 0.5em 0 0.3em; }
+/* A chapter title may stand alone on its page rather than split a lesson from its plate. */
+.paged .chapter h1:has(+ .keep) { break-after: auto; }
+.ed-note { font-family: var(--sans); font-size: 0.85em; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 0.7rem; text-indent: 0; }
+.ed-label { font-weight: 600; }
+.book-subtitle { font-style: italic; margin: -0.3rem 0 0.6rem; }
+.ai-label { font-family: var(--sans); font-size: 0.85em; color: var(--muted); }
+/* Shared plate: a frame, since a picture has no text to highlight. */
+.chapter figure.lx-shared-p img { outline: 3px solid var(--accent, #b5651d); outline-offset: 3px; }
+/* Dark: line art reads as light ink on dark paper (photographs only dim). */
+html[data-theme="dark"] .chapter figure.lineart img { filter: invert(0.9); }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .chapter figure.lineart img { filter: invert(0.9); } }
+/* Full-size plate: tap the picture to zoom in, drag (or scroll) to look around, tap again to fit. */
+.lx-fig-light .lx-light-fig { max-width: min(100%, 90rem); }
+.lx-fig-light .lx-zoomwrap { max-width: 100%; overflow: hidden; border-radius: 3px; }
+.lx-fig-light img { cursor: zoom-in; max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); }
+.lx-fig-light.lx-zoomed .lx-zoomwrap { overflow: auto; width: 96vw; max-height: calc(100dvh - 8rem); -webkit-overflow-scrolling: touch; }
+.lx-fig-light.lx-zoomed img { cursor: zoom-out; max-width: none; max-height: none; width: 260%; transition: none; }
+@media (orientation: landscape) { .lx-fig-light.lx-zoomed img { width: 180%; } }
+.lx-card-pic img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto; background: #fff; }
+html[data-theme="dark"] .lx-fig-light img, html[data-theme="dark"] .lx-card-pic img { filter: none; }
