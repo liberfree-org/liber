@@ -70,3 +70,6 @@ Newest last. One block per run.
 
 ## Run 6 (2026-12-12 03:50 UTC)
 8 of 10 shipped: The Small Bachelor, Memoirs of a Revolutionist (map), The Man Who Knew, Marius the Epicurean (map), The Mucker (map), The Just Men of Cordova (map), The Three Just Men, Uneasy Money (map). No pictures in this run. Parked Voodoo Planet (1959) and Triplanetary (1934): US public domain only by non-renewal, outside the 1930 rule; 23 more such queued titles moved to held. Read-to-me installed for 18 run 3-4 books (83-96% matched). All gates pass: word check, libercheck with ID locks, EPUBCheck, phone and e-ink smoke.
+
+## Run 7 (2026-12-12 04:13 UTC)
+10 of 10 shipped: The Blacker the Berry, I Will Repay (map), Sir Percy Hits Back (map, no recording found), The Elusive Pimpernel (map), The Crock of Gold, Huntingtower (map), Bellarion the Fortunate (map), The Practice and Theory of Bolshevism (map, US-only), The Door with Seven Locks, The Square Emerald. Ralestone Luck (1938) held. All gates pass. Run 6 merged as PR 83; its books verified live.
