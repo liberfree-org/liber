@@ -1,0 +1,311 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Worcestershire to Paris, the front and Tenerife.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the sea lane is drawn by hand and is approximate; Morton Hall is invented and placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hall",
+ "start": "morton",
+ "view": {
+  "world": true,
+  "center": [
+   -4,
+   43
+  ],
+  "zoom": 3.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "worcestershire",
+   "Morton and the Malverns",
+   [
+    "Worcestershire"
+   ]
+  ],
+  [
+   "britain",
+   "London, Cornwall and Scotland",
+   [
+    "England",
+    "Scotland"
+   ]
+  ],
+  [
+   "france",
+   "Paris and the front",
+   [
+    "France"
+   ]
+  ],
+  [
+   "tenerife",
+   "Orotava",
+   [
+    "Tenerife (Spain)"
+   ]
+  ],
+  [
+   "switzerland",
+   "The Engadine",
+   [
+    "Switzerland"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "morton",
+   "name": "Morton Hall",
+   "lat": 52.07,
+   "lon": -2.21,
+   "region": "Worcestershire",
+   "names": [
+    "Morton"
+   ],
+   "about": "The Gordons’ country house, near Upton-on-Severn. It is invented; the position is approximate.",
+   "major": true,
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "malvern",
+   "name": "Great Malvern",
+   "lat": 52.11,
+   "lon": -2.33,
+   "region": "Worcestershire",
+   "names": [
+    "Great Malvern",
+    "Malvern"
+   ],
+   "about": "The spa town under the hills where the Gordons shop, and the station for London."
+  },
+  {
+   "id": "worcester",
+   "name": "Worcester",
+   "lat": 52.19,
+   "lon": -2.22,
+   "region": "Worcestershire",
+   "names": [
+    "Worcester"
+   ],
+   "about": "The county city, mentioned as the end of a run with the hunt."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Stephen’s first home after leaving Morton: a house with Puddle, her writing, and later the ambulance column.",
+   "major": true
+  },
+  {
+   "id": "cornwall",
+   "name": "Cornwall",
+   "lat": 50.27,
+   "lon": -5.05,
+   "region": "England",
+   "names": [
+    "Cornwall"
+   ],
+   "about": "Where Stephen takes her mother for a rest."
+  },
+  {
+   "id": "scotland",
+   "name": "Scotland",
+   "lat": 56.5,
+   "lon": -4.2,
+   "region": "Scotland",
+   "names": [
+    "Scotland"
+   ],
+   "about": "Where the Crossbys go for the autumn, and stay on."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Stephen’s house in the Rue Jacob, on the Left Bank, is her home from her twenties.",
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "France",
+   "names": [
+    "palace"
+   ],
+   "about": "The palace of Louis XIV, which Brockett shows to Stephen and Puddle."
+  },
+  {
+   "id": "compiegne",
+   "name": "Compiègne",
+   "lat": 49.417,
+   "lon": 2.826,
+   "region": "France",
+   "names": [
+    "Compiègne"
+   ],
+   "about": "A town near the front in the spring of 1918, where the Unit is ordered to retire."
+  },
+  {
+   "id": "st-quentin",
+   "name": "St. Quentin",
+   "lat": 49.848,
+   "lon": 3.288,
+   "region": "France",
+   "names": [
+    "St. Quentin"
+   ],
+   "about": "Where the Unit is stationed when the Armistice comes.",
+   "approx": true
+  },
+  {
+   "id": "orotava",
+   "name": "Orotava, Tenerife",
+   "lat": 28.39,
+   "lon": -16.52,
+   "region": "Tenerife (Spain)",
+   "names": [
+    "Orotava",
+    "Teneriffe"
+   ],
+   "about": "A valley and town on Tenerife’s north coast. Stephen and Mary rent a villa above the port, and are happy there.",
+   "major": true,
+   "via": {
+    "paris": [
+     [
+      -5.0,
+      45.5
+     ],
+     [
+      -9.8,
+      38.5
+     ],
+     [
+      -14.5,
+      31.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pontresina",
+   "name": "Pontresina",
+   "lat": 46.49,
+   "lon": 9.9,
+   "region": "Switzerland",
+   "names": [
+    "Pontresina"
+   ],
+   "about": "A Swiss mountain village in the Engadine valley, where the three go for a summer."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   "Upton-on-Severn",
+   "morton"
+  ],
+  [
+   6,
+   "Great Malvern",
+   "malvern"
+  ],
+  [
+   28,
+   "West End tailor’s",
+   "london"
+  ],
+  [
+   36,
+   "Roi Soleil",
+   "versailles"
+  ],
+  [
+   36,
+   "I know of one in the Rue Jacob",
+   "paris"
+  ],
+  [
+   42,
+   "Germans got perilously near to Compiègne",
+   "compiegne"
+  ],
+  [
+   43,
+   "By November the Unit was stationed at",
+   "st-quentin"
+  ],
+  [
+   44,
+   "at Orotava was built on a headland",
+   "orotava"
+  ],
+  [
+   47,
+   "Early in April Stephen and Mary returned",
+   "paris"
+  ],
+  [
+   61,
+   "That summer they went to Pontresina",
+   "pontresina"
+  ]
+ ],
+ "routes": [
+  [
+   43,
+   "We’ve taken a villa at Orotava",
+   [
+    "paris",
+    "orotava"
+   ],
+   "Stephen and Mary leave for the sun, a long voyage south"
+  ],
+  [
+   47,
+   "Early in April Stephen and Mary returned",
+   [
+    "orotava",
+    "paris"
+   ],
+   "The return home"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "not so very far from Worcester",
+   "worcester"
+  ],
+  [
+   25,
+   "to Cornwall with her mother",
+   "cornwall"
+  ],
+  [
+   25,
+   "went up to Scotland",
+   "scotland"
+  ]
+ ]
+}

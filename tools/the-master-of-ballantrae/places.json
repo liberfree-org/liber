@@ -1,0 +1,364 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Solway to the Adirondacks, with stops among exiles, pirates and India.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; Durrisdeer, the sea and India are placed roughly, and sea lanes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stevenson",
+ "start": "durrisdeer",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   42
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "scotland",
+   "Durrisdeer and the Rising",
+   [
+    "Scotland",
+    "England"
+   ]
+  ],
+  [
+   "france",
+   "The exiles’ France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "at-sea",
+   "Pirates and the Atlantic",
+   [
+    "North Atlantic"
+   ]
+  ],
+  [
+   "india",
+   "The Master in the Indies",
+   [
+    "India"
+   ]
+  ],
+  [
+   "america",
+   "New York and the Wilderness",
+   [
+    "New York"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "durrisdeer",
+   "name": "Durrisdeer",
+   "lat": 54.88,
+   "lon": -3.55,
+   "region": "Scotland",
+   "names": [
+    "Durrisdeer"
+   ],
+   "about": "The Duries’ house on the Solway shore, near the invented town of St. Bride’s. The place is invented and set here roughly, on the Dumfriesshire coast. Almost every page of the first half is written from it.",
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "culloden",
+   "name": "Culloden",
+   "lat": 57.48,
+   "lon": -4.09,
+   "region": "Scotland",
+   "names": [
+    "Culloden"
+   ],
+   "about": "Culloden Moor, by Inverness, where the Jacobite army was broken on 16 April 1746. The news reaches Durrisdeer with only one survivor to tell it.",
+   "major": true
+  },
+  {
+   "id": "ruthven",
+   "name": "Ruthven",
+   "lat": 57.07,
+   "lon": -4.03,
+   "region": "Scotland",
+   "names": [
+    "Ruthven"
+   ],
+   "about": "Ruthven Barracks in the central Highlands, where the beaten army gathered and then dispersed. Here Burke’s memoir begins."
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.89,
+   "lon": -2.93,
+   "region": "England",
+   "names": [
+    "Carlisle"
+   ],
+   "about": "The border city the Highland army took in November 1745. A letter from home finds the Master there, in the Prince’s favour."
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.188,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "The Scots capital: the College where Mackellar studied, the lawyers who hold the old papers, and the money-lenders Durrisdeer must go to."
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.86,
+   "lon": -4.25,
+   "region": "Scotland",
+   "names": [
+    "Glascow",
+    "Glasgow"
+   ],
+   "about": "The Clyde port where the family sails for America, in the ship Nonesuch."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Master lives on a pension among the Scots and Irish exiles, and from which his letters and demands come.",
+   "major": true
+  },
+  {
+   "id": "le-havre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.108,
+   "region": "France",
+   "names": [
+    "Havre-de-Grace",
+    "Havre de Grace"
+   ],
+   "about": "The Norman port, then called Havre-de-Grace, where the French ship from the Highlands is bound."
+  },
+  {
+   "id": "north-atlantic",
+   "name": "North Atlantic",
+   "lat": 38.0,
+   "lon": -55.0,
+   "region": "North Atlantic",
+   "names": [
+    "North Atlantic"
+   ],
+   "about": "Where the pirate ship Burke and the Master are aboard lives by taking prizes. The spot is a rough guess: the book gives no position.",
+   "approx": true,
+   "zoom": 3
+  },
+  {
+   "id": "india",
+   "name": "India",
+   "lat": 12.5,
+   "lon": 79.9,
+   "region": "India",
+   "names": [
+    "the Indies",
+    "Indies"
+   ],
+   "about": "The Master’s travels in the Indies, and the French and English wars in the south. Burke’s city goes unnamed; the east coast is a rough guess.",
+   "approx": true,
+   "zoom": 4
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "The port the brothers sail to, then a British colony. Mackellar finds Henry settled and the Master a hard enemy to follow.",
+   "major": true,
+   "zoom": 7,
+   "via": {
+    "glasgow": [
+     [
+      -9.5,
+      56.6
+     ],
+     [
+      -30,
+      52
+     ],
+     [
+      -55,
+      44.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.652,
+   "lon": -73.757,
+   "region": "New York",
+   "names": [
+    "Albany"
+   ],
+   "about": "The trading town up the Hudson, near the edge of the frontier. The voyage up the river takes them there for the last stage.",
+   "zoom": 7
+  },
+  {
+   "id": "crown-point",
+   "name": "Crown Point",
+   "lat": 44.03,
+   "lon": -73.42,
+   "region": "New York",
+   "names": [
+    "Crown Point"
+   ],
+   "about": "The French fort on Lake Champlain, at the limit of Burke’s first journey."
+  },
+  {
+   "id": "adirondacks",
+   "name": "Adirondacks",
+   "lat": 44.0,
+   "lon": -74.2,
+   "region": "New York",
+   "names": [
+    "Adirondack",
+    "the Wilderness",
+    "Wilderness"
+   ],
+   "about": "The wild country north of Albany, among lakes and pine forest. The road ends here.",
+   "approx": true,
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "durrisdeer"
+  ],
+  [
+   5,
+   "out of the port of Havre-de-Grace",
+   "le-havre"
+  ],
+  [
+   5,
+   "keep the sea in the North Atlantic",
+   "north-atlantic"
+  ],
+  [
+   5,
+   "Before we had reached the town of New York",
+   "new-york"
+  ],
+  [
+   6,
+   "refugee in Paris",
+   "paris"
+  ],
+  [
+   9,
+   "streets of that city",
+   "india"
+  ],
+  [
+   12,
+   null,
+   "new-york"
+  ],
+  [
+   13,
+   "At Albany we had our residence",
+   "albany"
+  ],
+  [
+   14,
+   "frozen lake",
+   "adirondacks"
+  ]
+ ],
+ "routes": [
+  [
+   11,
+   "a fair wind out of the Clyde",
+   [
+    "glasgow",
+    "new-york"
+   ],
+   "The Nonesuch, from the Clyde to New York"
+  ],
+  [
+   13,
+   "We made a prosperous voyage up that fine river",
+   [
+    "new-york",
+    "albany"
+   ],
+   "Up the Hudson to Albany"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "news of Culloden",
+   "culloden"
+  ],
+  [
+   3,
+   "the Highlanders before Carlisle",
+   "carlisle"
+  ],
+  [
+   5,
+   "I left Ruthven",
+   "ruthven"
+  ],
+  [
+   6,
+   "ride to Edinburgh, and there raise",
+   "edinburgh"
+  ],
+  [
+   5,
+   "Crown Point, where the French had",
+   "crown-point"
+  ],
+  [
+   5,
+   "country of the Adirondack Indians",
+   "adirondacks"
+  ],
+  [
+   8,
+   "Indian travels",
+   "india"
+  ],
+  [
+   11,
+   "close upon the city of Glascow",
+   "glasgow"
+  ]
+ ]
+}
