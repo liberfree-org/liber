@@ -1,0 +1,294 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Wiltshire village to London, New York and the settlement of Eden.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "start": "village",
+ "view": {
+  "world": true,
+  "center": [
+   -38,
+   45
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "Wiltshire and London",
+   [
+    "England"
+   ]
+  ],
+  [
+   "crossing",
+   "The Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "america",
+   "The United States",
+   [
+    "United States"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "village",
+   "name": "Pecksniff’s village",
+   "lat": 51.09,
+   "lon": -1.86,
+   "region": "England",
+   "names": [
+    "Wiltshire village"
+   ],
+   "about": "An invented Wiltshire village a short way from Salisbury, where Pecksniff lives and the Blue Dragon stands.",
+   "major": true,
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "England",
+   "names": [
+    "Salisbury"
+   ],
+   "about": "The old cathedral town near Pecksniff’s village. Tom Pinch drives in to meet coaches there."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Todgers’s, the Monument, Pall Mall, the Temple and Fleet Street are all in the capital."
+  },
+  {
+   "id": "hounslow",
+   "name": "Hounslow",
+   "lat": 51.469,
+   "lon": -0.358,
+   "region": "England",
+   "names": [
+    "Hounslow"
+   ],
+   "about": "A coaching stop west of London, where a night’s walk ends for Martin."
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.991,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The port where Martin takes ship for America."
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.441,
+   "lon": 0.37,
+   "region": "England",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A Thames port town in Kent where a ship waits to sail."
+  },
+  {
+   "id": "atlantic",
+   "name": "The Atlantic",
+   "lat": 46.0,
+   "lon": -38.0,
+   "region": "Atlantic",
+   "names": [
+    "Atlantic"
+   ],
+   "about": "Martin and Mark cross in the packet ship The Screw. The point is only a rough guide to the route.",
+   "approx": true
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "names": [
+    "New York"
+   ],
+   "about": "Where Martin lands and sees the American press. The city of Broadway, Wall Street and the Rowdy Journal."
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "United States",
+   "names": [
+    "Washington"
+   ],
+   "about": "The capital, with the Capitol where Congress meets."
+  },
+  {
+   "id": "mississippi",
+   "name": "The Mississippi",
+   "lat": 36.5,
+   "lon": -89.7,
+   "region": "United States",
+   "names": [
+    "Mississippi"
+   ],
+   "about": "The great river that Martin travels toward Eden. The point is an approximation, on its lower course.",
+   "approx": true
+  },
+  {
+   "id": "ohio",
+   "name": "The Ohio",
+   "lat": 37.0,
+   "lon": -88.7,
+   "region": "United States",
+   "names": [
+    "Ohio"
+   ],
+   "about": "The text does not name this river, but Eden lies where it meets the Mississippi in Dickens’s source, Cairo, Illinois. The point is approximate.",
+   "approx": true
+  },
+  {
+   "id": "new-thermopylae",
+   "name": "New Thermopylae",
+   "lat": 37.7,
+   "lon": -89.3,
+   "region": "United States",
+   "names": [
+    "New Thermopylae"
+   ],
+   "about": "A settlement on the river, three days short of Eden. Invented, and placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "eden",
+   "name": "Eden",
+   "lat": 37.005,
+   "lon": -89.176,
+   "region": "United States",
+   "names": [
+    "Eden"
+   ],
+   "about": "The settlement Martin buys into. Dickens invents it and models it on Cairo, Illinois, at the junction of the Ohio and Mississippi. Placed roughly.",
+   "major": true,
+   "approx": true,
+   "fictional": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   "little Wiltshire village",
+   "village"
+  ],
+  [
+   10,
+   "paved yard near the Monument",
+   "london"
+  ],
+  [
+   15,
+   "Hounslow, ten miles this side London",
+   "hounslow"
+  ],
+  [
+   16,
+   "We leave for Liverpool tonight",
+   "liverpool"
+  ],
+  [
+   18,
+   "Some trifling excitement prevailed upon the very brink",
+   "new-york"
+  ],
+  [
+   23,
+   "better name, sir, than the Walley of Eden",
+   "eden"
+  ],
+  [
+   25,
+   "At length they drew near New Thermopylae",
+   "new-thermopylae"
+  ],
+  [
+   36,
+   "Capitol at Washington",
+   "washington"
+  ]
+ ],
+ "routes": [
+  [
+   17,
+   "A dark and dreary night",
+   [
+    "liverpool",
+    "atlantic",
+    "new-york"
+   ],
+   "The packet ship The Screw, Liverpool to New York"
+  ],
+  [
+   25,
+   "On they toiled through great solitudes",
+   [
+    "new-york",
+    "new-thermopylae",
+    "eden"
+   ],
+   "By steamboat to Eden (route approximate)"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "pursued his way to Salisbury",
+   "salisbury"
+  ],
+  [
+   24,
+   "(or Father of Waters)",
+   "mississippi"
+  ],
+  [
+   25,
+   "a day’s journey nearer Eden",
+   "eden"
+  ],
+  [
+   42,
+   "bound for Gravesend",
+   "gravesend"
+  ],
+  [
+   3,
+   "Parliament House at Westminster",
+   "london"
+  ]
+ ]
+}
