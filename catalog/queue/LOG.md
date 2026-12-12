@@ -109,3 +109,6 @@ Merged PR 92. Audio installed: Way We Live Now 95%, Justified Sinner 93%, The Mo
 
 ## Run 16 (2026-12-12 11:41 UTC)
 4 READY, smoke PASS: Aspects of the Novel (US-ONLY, Forster d.1970), Through the Looking-Glass (Tenniel plates not fetched: PG 12 has none; follow-up via archive.org), Nightmare Abbey, Arrowsmith. No maps (lectures/dream/one house/invented towns).
+
+## Run 16 (2026-12-12 12:03 UTC)
+Merged PR 93. Audio installed: Arrowsmith 94%, Aspects 96%, Nightmare Abbey 92%, Looking-Glass 94%.
