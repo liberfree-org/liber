@@ -316,11 +316,10 @@ def finish(slugs):
             cfg["_about"] = about(slug, man, {"plates_by": plates.get("by", "")}, layers)
             (src / "book.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             run(["python3", "tools/liber-book-config.py", str(book), str(src)])
-            store_entry(slug, man, st, r, counts)
             feats = [k for k in ("notes", "people", "timeline", "places", "plates") if k in layers or counts.get(k)]
-            if reader:
-                run(["python3", "tools/audio/install.py", slug])
-                feats.append("audio")
+            # The store entry goes in only after every gate passes (a catalog entry with no book
+            # folder breaks the Bookstream build); install.py needs the entry, so it comes after.
+            pending_audio = bool(reader)
             lock = Path("books") / f"{slug}.ids.json"
             if lock.exists():
                 shutil.move(str(lock), f"catalog/ids/{slug}.ids.json")
@@ -330,6 +329,12 @@ def finish(slugs):
             run(["node", "tools/epub/cli.mjs", str(book), "-o", f"/tmp/liber-queue/{slug}.epub"])
             if Path("/tmp/epubcheck/epubcheck.jar").exists():
                 run(["java", "-jar", "/tmp/epubcheck/epubcheck.jar", "--failonwarnings", "-q", f"/tmp/liber-queue/{slug}.epub"])
+            store_entry(slug, man, st, r, counts)
+            if pending_audio:
+                run(["python3", "tools/audio/install.py", slug])
+                run(["python3", "tools/liber-pack.py", str(book)])
+                run(["node", "tools/libercheck/cli.mjs", str(book), "--ids", f"catalog/ids/{slug}.ids.json"])
+                feats.append("audio")
             state[slug] = {**state.get(slug, {}), "status": "ready", "features": feats, "updated": now(), "counts": counts}
             state[slug].pop("reason", None)
             print(slug, "READY", feats, counts)
