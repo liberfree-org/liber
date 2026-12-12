@@ -12,6 +12,7 @@ The Liber reader must work with a screen reader. This is the pass/fail list for 
 | 2 | Turning pages: the previous and next page buttons are announced and work; the page count is announced after a turn | | |
 | 3 | Every toolbar button has a spoken name: Previous page, chapter list, Read to me, Pictures, Settings, Share, Next page | | |
 | 4 | Settings: text size, theme, two pages and layers can be changed, and each control says its state (checked, selected) | | |
+| 4b | Panels (Settings, Note, Chapters, Share, Pictures) are named modal dialogs: opening one moves focus inside, Tab stays inside, Escape closes it and returns focus to the button that opened it | | |
 | 5 | Share: the panel opens, the step buttons and Copy link work, Escape or Close returns to the page | | |
 | 6 | Notes: an underlined word can be reached and opened from the keyboard (Enter) and by double tap | | |
 | 7 | Chapter list: opens, the current chapter is announced as current, any chapter can be chosen | | |
