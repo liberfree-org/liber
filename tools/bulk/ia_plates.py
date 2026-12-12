@@ -148,6 +148,22 @@ def crop_picture(img, pg, rotate=0, box=None):
     W, H = img.size
     if box:
         # a hand-set box (fractions of the page) for layouts the automatic cut gets wrong: trim to its ink
+        import numpy as np
+        if len(box) > 4 and box[4]:
+            # a 5th value (1) whites out printed words inside the box (text wrapped round the picture)
+            sx, sy = W / pg["W"], H / pg["H"]
+            img = img.copy()
+            arr = np.asarray(img)
+            for (l, t, r, bt) in pg["words"]:
+                if (bt - t) < 0.05 * pg["H"]:
+                    x0, y0, x1, y1 = max(0, int(l * sx) - 8), max(0, int(t * sy) - 8), int(r * sx) + 8, int(bt * sy) + 8
+                    bgc = tuple(int(v) for v in np.percentile(arr[max(0, y0 - 12):y1 + 12, max(0, x0 - 12):x1 + 12].reshape(-1, 3), 90, axis=0))
+                    img.paste(bgc, (x0, y0, x1, y1))
+        for extra in box[5:]:
+            # further values: [x0, y0, x1, y1] rectangles (page fractions) to white out (stray page numbers, words OCR missed)
+            img = img.copy()
+            img.paste(tuple(int(v) for v in np.percentile(np.asarray(img).reshape(-1, 3), 92, axis=0)),
+                      (int(extra[0] * W), int(extra[1] * H), int(extra[2] * W), int(extra[3] * H)))
         pic = img.crop((int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)))
         g = np.asarray(pic.convert("L"), dtype=np.float32)
         ink = g < np.percentile(g, 92) - 70
