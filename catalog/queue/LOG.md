@@ -139,3 +139,6 @@ Run 21: Greenmantle (map), Pollyanna, Castle of Otranto, One of Ours (map), Winn
 
 ## Run 22 (2026-12-12 14:36 UTC)
 Run 22: Agnes Grey, The Black Arrow (map), Anne of Avonlea, Progress and Poverty, The Lost Girl (map). Lyrical Ballads parked (SE 404). READY, smoke PASS. Runs 19-21 audio installed (13 books, 61-96%).
+
+## Run 23 (2026-12-12 14:57 UTC)
+Run 23: Barchester Towers, The Jungle (US-only, Chicago map), Eminent Victorians (map), Lady into Fox (US-only), No More Parades (map). READY, smoke PASS. Run 22 audio installed (5 books, 92-96%).
