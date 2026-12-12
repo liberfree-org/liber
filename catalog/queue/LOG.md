@@ -97,3 +97,9 @@ Pace lowered to 4/hour (Charlie). 6 shipped: The Problems of Philosophy (US-only
 
 ## Run 14 (2026-12-12 10:03 UTC)
 Read-to-me installed for 19 run 11-13 books (87-97% matched; Saint Joan reading covers the preface only).
+
+## Run 14 (2026-12-12 10:23 UTC)
+Audio: Strong Poison 94%, Thursday 96%, Mill on the Floss 93% installed. Pinocchio skipped: LibriVox reads a different translation (27% matched); audio.json renamed audio.skipped.json.
+
+## Run 15 (2026-12-12 10:36 UTC)
+4 READY, smoke PASS: The Way We Live Now (map), Justified Sinner, The Monk (map), Death Comes for the Archbishop (map). Notes 56-60 each, all AI-labelled.
