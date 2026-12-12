@@ -88,6 +88,27 @@ source's paragraphs; no text is lost (compared whole-page text). Cover: The Wind
 Mrs Dalloway, Moll Flanders and Father Goriot have no chapters in the original, so each is one long page
 (458 to 866 screens); they open in under a second.
 
+## Batch 4 (12 Dec 2026): 25 more titles
+
+Same steps as batch 1; configs in `catalog/batch4/`, ID locks in `catalog/ids/`. Taken from `catalog/batches.csv`
+batch 4, minus War and Peace, Moll Flanders and Fathers and Children (moved into batch 3). Backfilled from the seed
+catalogue by show-off score, one title per author not already in the batch: The Voyage of the Beagle, The Marvelous
+Land of Oz, Captain Blood. No author died in 1956. Rights gate: 23 WORLD, 2 US-ONLY (A High Wind in Jamaica, Hughes
+died 1976; Round the Moon, the Mercier translation's translator has no reliable dates), flagged on their store pages
+and in `catalog.json`. Notes by Claude Sonnet 5.5 (1,066 notes, labelled). Every book carries the reader script with
+part-aware labels (PR 66) and figures (PR 69).
+
+Just So Stories gets a plates layer: Kipling's own 21 drawings (1902) keyed to his captions, and Joseph M. Gleeson's
+12 colour plates (1912, Gleeson died 1917), from Project Gutenberg 32488 (not from Standard Ebooks, whose images we
+don't use). Source in `catalog/batch4/just-so-stories.plates.json`; rebuild with `tools/liber-layers.py` (pictures
+downloaded from `https://www.gutenberg.org/cache/epub/32488/images/`).
+
+Converter change: a picture caption of several paragraphs (Just So Stories, She) was written as `<p>` inside `<p>`,
+which EPUBCheck rejects; it is now a `<blockquote class="caption">` that keeps the caption's ID. libercheck is stricter
+than `notes_tool.py check` about quotes across verse lines and hyphens: four quotes were shortened. Cover: Captain
+Blood's Standard Ebooks picture is an illustration (Howard Pyle, 1907, died 1911), so `catalog/covers.json` sets it
+framed; three gallery covers use the cream band to keep the title off a face.
+
 ## Seed: the 7reads title database (11 Dec 2026)
 
 `seed_7reads.py` folds the 7reads database (1,536 Standard Ebooks titles, tagged with
