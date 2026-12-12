@@ -72,7 +72,7 @@ export const RULES = {
   // Pictures and rights
   "rights/picture-credit":  ["fail", "Every picture has a credit", 'Add "credit" to the item (artist, edition, year, "Public domain") or "by" to the layer.'],
   "rights/picture-date":    ["warn", "Pictures are from before 1929", "Only pre-1929 illustrations are allowed. Check the date and remove the picture if it is later."],
-  "rights/public-domain":   ["fail", "Public-domain books were published in 1930 or earlier", "In 2026 US public domain covers works published by 1930. Fix \"published\" or \"rights\"."],
+  "rights/public-domain":   ["fail", "Public-domain books were published in 1930 or earlier", "In 2026 US public domain covers works published by 1930. Fix \"published\" or \"rights\", or, for a later US book whose copyright was never renewed, add \"rightsRegion\": \"US\" and a \"rightsNote\" saying so."],
   "rights/uncredited-image":["warn", "Images in the package are used and credited", "Credit the image in a layer or a figure caption, or delete it if unused."],
   // Accessibility
   "a11y/lang":              ["warn", "Every page declares its language", '<html lang="en-GB">, matching book.json language.'],
@@ -306,7 +306,10 @@ export async function check(src, opts = {}) {
 
   // Rights
   const year = parseInt(String(book.published ?? "").match(/\d{3,4}/)?.[0] ?? "", 10);
-  if (book.rights === "public-domain" && year > 1930) add("rights/public-domain", "book.json", `Published ${year} but marked public-domain.`);
+  // A book published after 1930 is US public domain only if its copyright was never renewed; it must say so
+  // ("rightsRegion": "US" plus a "rightsNote" naming the non-renewal) and is sold flagged US-only.
+  const usNonRenewal = book.rightsRegion === "US" && /renew/i.test(String(book.rightsNote ?? ""));
+  if (book.rights === "public-domain" && year > 1930 && !usNonRenewal) add("rights/public-domain", "book.json", `Published ${year} but marked public-domain.`);
   for (const k of ["drm", "encryption", "license-key", "licenseKey"]) if (k in book) add("certified/no-drm", "book.json", `book.json has "${k}".`);
 
   return finish();
