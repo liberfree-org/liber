@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+// Pictures, plates, covers and map tiles live in Cloudflare R2 (bucket liber-media),
+// stored by fingerprint: sha256/ab/abcdef….jpg. Git keeps a small manifest per folder,
+// .media.json, that maps each file to its fingerprint. Files there never change and are
+// never deleted, so every version stays available and duplicates collapse.
+//
+//   node tools/media.mjs pull   [--all | <folder>…]   fetch missing files (public, no keys)
+//   node tools/media.mjs push   [--all | <folder>…]   fingerprint local files, upload new ones,
+//                                                     update .media.json (needs R2 keys)
+//   node tools/media.mjs index  [--all | <folder>…]   update .media.json only (no upload)
+//   node tools/media.mjs verify [--all | <folder>…] [--remote]
+//                                                     local files match their manifest;
+//                                                     --remote also checks every file is in R2
+//   node tools/media.mjs files  [--all | <folder>…]   print media paths (for git rm and so on)
+//
+// Folders: every book folder (books/<slug>/ with book.json), books/tiles, store/site/covers.
+// Keys for push: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (GitHub secrets).
+// MEDIA_BASE overrides the public address (default https://media.bookstream.cloud).
+
+import { createHash, createHmac } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const MEDIA_BASE = (process.env.MEDIA_BASE || "https://media.bookstream.cloud").replace(/\/$/, "");
+export const BUCKET = "liber-media";
+export const MANIFEST = ".media.json";
+export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles)$/i;
+const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles" };
+
+/** Every folder that keeps a media manifest, relative to the repo root. */
+export function mediaFolders(root = ROOT) {
+  const out = [];
+  const books = join(root, "books");
+  for (const d of readdirSync(books).sort()) {
+    if (existsSync(join(books, d, "book.json"))) out.push(join("books", d));
+  }
+  if (existsSync(join(books, "tiles"))) out.push(join("books", "tiles"));
+  if (existsSync(join(root, "store", "site", "covers"))) out.push(join("store", "site", "covers"));
+  return out;
+}
+
+const walk = (dir, base = dir, acc = []) => {
+  if (!existsSync(dir)) return acc;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.name.startsWith(".")) continue;
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walk(p, base, acc);
+    else if (e.isFile() && MEDIA_EXT.test(e.name)) acc.push(relative(base, p).split(sep).join("/"));
+  }
+  return acc.sort();
+};
+
+export const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+export const keyFor = (hash, path) => `sha256/${hash.slice(0, 2)}/${hash}${extname(path).toLowerCase()}`;
+export const urlFor = (hash, path) => `${MEDIA_BASE}/${keyFor(hash, path)}`;
+
+export function readManifest(folder) {
+  const f = join(folder, MANIFEST);
+  return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).files || {} : {};
+}
+
+export function writeManifest(folder, files) {
+  const sorted = Object.fromEntries(Object.keys(files).sort().map((k) => [k, files[k]]));
+  const body = JSON.stringify({ about: "Media for this folder, stored by sha256 in liber-media. Fetch with: node tools/media.mjs pull " + relative(ROOT, folder).split(sep).join("/"), files: sorted }, null, 1) + "\n";
+  const f = join(folder, MANIFEST);
+  if (!existsSync(f) || readFileSync(f, "utf8") !== body) { writeFileSync(f, body); return true; }
+  return false;
+}
+
+/** Local media merged over the manifest. A file missing locally keeps its entry (it just isn't pulled). */
+export function indexFolder(folder) {
+  const files = { ...readManifest(folder) };
+  for (const p of walk(folder)) files[p] = sha256(readFileSync(join(folder, p)));
+  return files;
+}
+
+// ---- R2 (S3 API), signed with AWS Signature Version 4 ------------------------------------
+const hmac = (k, s) => createHmac("sha256", k).update(s).digest();
+function s3(method, key, body, headers = {}) {
+  const acct = process.env.R2_ACCOUNT_ID, id = process.env.R2_ACCESS_KEY_ID, secret = process.env.R2_SECRET_ACCESS_KEY;
+  if (!acct || !id || !secret) throw new Error("push needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY");
+  const host = `${acct}.r2.cloudflarestorage.com`;
+  const path = `/${BUCKET}/${key.split("/").map(encodeURIComponent).join("/")}`;
+  const now = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const day = now.slice(0, 8);
+  const payload = body ? sha256(body) : sha256("");
+  const h = { ...headers, host, "x-amz-content-sha256": payload, "x-amz-date": now };
+  const names = Object.keys(h).map((k) => k.toLowerCase()).sort();
+  const lower = Object.fromEntries(Object.entries(h).map(([k, v]) => [k.toLowerCase(), String(v).trim()]));
+  const canonical = [method, path, "", ...names.map((n) => `${n}:${lower[n]}`), "", names.join(";"), payload].join("\n");
+  const scope = `${day}/auto/s3/aws4_request`;
+  const toSign = ["AWS4-HMAC-SHA256", now, scope, sha256(canonical)].join("\n");
+  const kSign = hmac(hmac(hmac(hmac("AWS4" + secret, day), "auto"), "s3"), "aws4_request");
+  const sig = createHmac("sha256", kSign).update(toSign).digest("hex");
+  const auth = `AWS4-HMAC-SHA256 Credential=${id}/${scope}, SignedHeaders=${names.join(";")}, Signature=${sig}`;
+  return fetch(`https://${host}${path}`, { method, body, headers: { ...lower, authorization: auth } });
+}
+
+async function inBucket(key) {
+  const r = await s3("HEAD", key);
+  if (r.status === 200) return true;
+  if (r.status === 404) return false;
+  throw new Error(`R2 HEAD ${key}: ${r.status}`);
+}
+
+async function upload(hash, path, buf) {
+  const key = keyFor(hash, path);
+  if (await inBucket(key)) return false;
+  const ext = extname(path).slice(1).toLowerCase();
+  const r = await s3("PUT", key, buf, { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "public, max-age=31536000, immutable" });
+  if (!r.ok) throw new Error(`R2 PUT ${key}: ${r.status} ${await r.text()}`);
+  return true;
+}
+
+// ---- helpers ------------------------------------------------------------------------------
+async function pool(items, n, fn) {
+  let i = 0;
+  const next = async () => { while (i < items.length) { const it = items[i++]; await fn(it); } };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, next));
+}
+
+async function fetchRetry(url, tries = 4) {
+  for (let a = 1; ; a++) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return Buffer.from(await r.arrayBuffer());
+      if (r.status === 404 || a >= tries) throw new Error(`${r.status} ${url}`);
+    } catch (e) { if (a >= tries || /^404 /.test(e.message)) throw e; }
+    await new Promise((res) => setTimeout(res, 500 * 2 ** a));
+  }
+}
+
+function folderArgs(args) {
+  const list = args.filter((a) => !a.startsWith("--"));
+  if (args.includes("--all") || !list.length) return mediaFolders().map((f) => join(ROOT, f));
+  return list.map((f) => {
+    const p = resolve(f);
+    if (existsSync(p)) return p;
+    if (existsSync(join(ROOT, "books", f))) return join(ROOT, "books", f); // a bare slug
+    throw new Error(`no such folder: ${f}`);
+  });
+}
+
+// ---- commands -----------------------------------------------------------------------------
+export async function pull(folders, { quiet = false } = {}) {
+  const jobs = [];
+  for (const folder of folders) {
+    for (const [p, hash] of Object.entries(readManifest(folder))) {
+      const f = join(folder, p);
+      if (existsSync(f) && sha256(readFileSync(f)) === hash) continue;
+      jobs.push({ f, p, hash });
+    }
+  }
+  let bytes = 0;
+  await pool(jobs, 16, async ({ f, p, hash }) => {
+    const buf = await fetchRetry(urlFor(hash, p));
+    if (sha256(buf) !== hash) throw new Error(`fingerprint mismatch for ${f}`);
+    mkdirSync(dirname(f), { recursive: true });
+    writeFileSync(f, buf);
+    bytes += buf.length;
+  });
+  if (!quiet) console.log(`pull: ${jobs.length} files fetched (${(bytes / 1e6).toFixed(1)} MB) across ${folders.length} folders`);
+  return jobs.length;
+}
+
+export async function push(folders) {
+  let changed = 0, uploaded = 0, bytes = 0;
+  const jobs = [];
+  for (const folder of folders) {
+    const files = indexFolder(folder);
+    if (writeManifest(folder, files)) changed++;
+    for (const [p, hash] of Object.entries(files)) {
+      const f = join(folder, p);
+      if (existsSync(f)) jobs.push({ f, p, hash });
+    }
+  }
+  const seen = new Set();
+  await pool(jobs, 16, async ({ f, p, hash }) => {
+    const key = keyFor(hash, p);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const buf = readFileSync(f);
+    if (await upload(hash, p, buf)) { uploaded++; bytes += buf.length; }
+  });
+  console.log(`push: ${uploaded} new files uploaded (${(bytes / 1e6).toFixed(1)} MB), ${changed} manifests changed, ${seen.size} files checked`);
+}
+
+export function index(folders) {
+  let changed = 0;
+  for (const folder of folders) if (writeManifest(folder, indexFolder(folder))) changed++;
+  console.log(`index: ${changed} manifests changed`);
+  return changed;
+}
+
+export async function verify(folders, { remote = false } = {}) {
+  const problems = [];
+  const all = [];
+  for (const folder of folders) {
+    const man = readManifest(folder);
+    const rel = relative(ROOT, folder).split(sep).join("/");
+    for (const p of walk(folder)) {
+      if (!man[p]) problems.push(`${rel}/${p}: not in ${MANIFEST} (run: node tools/media.mjs index ${rel})`);
+      else if (sha256(readFileSync(join(folder, p))) !== man[p]) problems.push(`${rel}/${p}: changed since ${MANIFEST} (run: node tools/media.mjs index ${rel})`);
+    }
+    for (const [p, hash] of Object.entries(man)) all.push({ p, hash, rel });
+  }
+  if (remote) {
+    const seen = new Set();
+    await pool(all, 24, async ({ p, hash, rel }) => {
+      const url = urlFor(hash, p);
+      if (seen.has(url)) return;
+      seen.add(url);
+      const r = await fetch(url, { method: "HEAD" });
+      if (r.status !== 200) problems.push(`${rel}/${p}: ${r.status} at ${url}`);
+    });
+  }
+  for (const m of problems) console.error(m);
+  console.log(`verify: ${all.length} manifest entries in ${folders.length} folders, ${problems.length} problems`);
+  return problems.length === 0;
+}
+
+export function files(folders) {
+  const out = [];
+  for (const folder of folders) {
+    const rel = relative(ROOT, folder).split(sep).join("/");
+    for (const p of walk(folder)) out.push(`${rel}/${p}`);
+  }
+  return out;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [cmd, ...args] = process.argv.slice(2);
+  try {
+    const folders = cmd ? folderArgs(args) : [];
+    if (cmd === "pull") await pull(folders);
+    else if (cmd === "push") await push(folders);
+    else if (cmd === "index") index(folders);
+    else if (cmd === "verify") process.exit((await verify(folders, { remote: args.includes("--remote") })) ? 0 : 1);
+    else if (cmd === "files") console.log(files(folders).join("\n"));
+    else { console.error("usage: node tools/media.mjs pull|push|index|verify|files [--all | <folder>…]"); process.exit(2); }
+  } catch (e) { console.error(`media: ${e.message}`); process.exit(1); }
+}
