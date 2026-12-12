@@ -84,6 +84,8 @@ jobs:
         run: xargs node tools/media.mjs pull < /tmp/dirs
         env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Converter tests
+        # They need P&P's pictures, which are only pulled when some book is checked.
+        if: steps.pick.outputs.count != '0'
         run: node --test tools/epub/test/*.test.mjs
       - name: Make the classic editions
         if: steps.pick.outputs.count != '0'
