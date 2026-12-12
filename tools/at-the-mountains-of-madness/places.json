@@ -1,0 +1,420 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "description": "From Boston to the foot of the mountains.",
+ "author": "Lovecraft",
+ "start": "boston",
+ "view": {
+  "world": true,
+  "center": [
+   150,
+   -45
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "atlantic-and-pacific",
+   "Boston to Tasmania",
+   [
+    "Atlantic and Pacific"
+   ]
+  ],
+  [
+   "victoria-land-and-the-ross-sea",
+   "The coast of the Ross Sea",
+   [
+    "Victoria Land and the Ross Sea"
+   ]
+  ],
+  [
+   "the-plateau-and-the-mountains",
+   "Into the interior",
+   [
+    "The plateau and the mountains"
+   ]
+  ],
+  [
+   "elsewhere-in-antarctica",
+   "Elsewhere",
+   [
+    "Elsewhere in Antarctica"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Atlantic and Pacific",
+   "names": [
+    "Boston"
+   ],
+   "about": "Port of departure. The ships were loaded here with the dogs, sledges and the unassembled planes. The expedition sailed on 2 September 1930.",
+   "major": true
+  },
+  {
+   "id": "panama",
+   "name": "Panama Canal",
+   "lat": 9.08,
+   "lon": -79.68,
+   "region": "Atlantic and Pacific",
+   "names": [
+    "Panama Canal"
+   ],
+   "about": "The short cut from the Atlantic to the Pacific, open since 1914.",
+   "via": {
+    "boston": [
+     [
+      -75.0,
+      35.0
+     ],
+     [
+      -77.0,
+      24.0
+     ],
+     [
+      -79.9,
+      9.4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa",
+   "lat": -13.83,
+   "lon": -171.75,
+   "region": "Atlantic and Pacific",
+   "names": [
+    "Samoa"
+   ],
+   "about": "Island group in the South Pacific where the ships stopped.",
+   "via": {
+    "panama": [
+     [
+      -95.0,
+      2.0
+     ],
+     [
+      -130.0,
+      -8.0
+     ],
+     [
+      -160.0,
+      -13.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Atlantic and Pacific",
+   "names": [
+    "Hobart"
+   ],
+   "about": "Capital of Tasmania, the last port of call. Final supplies were taken on here.",
+   "via": {
+    "samoa": [
+     [
+      -175.0,
+      -20.0
+     ],
+     [
+      170.0,
+      -33.0
+     ],
+     [
+      155.0,
+      -40.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "adare",
+   "name": "Cape Adare",
+   "lat": -71.3,
+   "lon": 170.2,
+   "region": "Victoria Land and the Ross Sea",
+   "names": [
+    "Cape Adare"
+   ],
+   "about": "Northeastern tip of Victoria Land, at the foot of the Admiralty Range. The ships round it to go south.",
+   "via": {
+    "hobart": [
+     [
+      155.0,
+      -52.0
+     ],
+     [
+      165.0,
+      -62.0
+     ],
+     [
+      169.0,
+      -68.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "franklin",
+   "name": "Franklin Island",
+   "lat": -76.08,
+   "lon": 168.3,
+   "region": "Victoria Land and the Ross Sea",
+   "names": [
+    "Franklin Island"
+   ],
+   "about": "A small island in the Ross Sea, passed on 7 November.",
+   "via": {
+    "adare": [
+     [
+      170.0,
+      -74.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mcmurdo",
+   "name": "McMurdo Sound and Mt. Erebus",
+   "lat": -77.85,
+   "lon": 166.66,
+   "region": "Victoria Land and the Ross Sea",
+   "names": [
+    "McMurdo Sound",
+    "Erebus"
+   ],
+   "about": "The expedition’s landing place and sea base. The volcano Erebus smokes overhead and the ships stay in the sound while the planes fly inland. Scott and Shackleton had camped on Ross Island before.",
+   "major": true,
+   "via": {
+    "franklin": [
+     [
+      167.5,
+      -77.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "beardmore",
+   "name": "Beardmore Glacier",
+   "lat": -83.8,
+   "lon": 171.0,
+   "region": "The plateau and the mountains",
+   "names": [
+    "Beardmore Glacier",
+    "Beardmore"
+   ],
+   "about": "One of the great glaciers of the world, the path up to the polar plateau. The planes follow it south. The story’s southern base lies above it, close to the pole and off the edge of this map.",
+   "via": {
+    "mcmurdo": [
+     [
+      168.0,
+      -80.0
+     ],
+     [
+      170.0,
+      -82.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "qa",
+   "name": "Queen Alexandra Range",
+   "lat": -84.0,
+   "lon": 168.0,
+   "region": "The plateau and the mountains",
+   "names": [
+    "Queen Alexandra Range"
+   ],
+   "about": "Mountains beside the Beardmore Glacier. The first strange fossil markings are found in slate fragments from near here.",
+   "approx": true
+  },
+  {
+   "id": "madness",
+   "name": "The mountains of madness",
+   "lat": -76.25,
+   "lon": 113.17,
+   "region": "The plateau and the mountains",
+   "names": [
+    "mountains of madness"
+   ],
+   "about": "Lake sights the range here, at about 76°15′ S and 113°10′ E by his message. The range and everything in it are Lovecraft’s invention, set in the unexplored interior of the continent, in country that nobody had yet seen.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "via": {
+    "beardmore": [
+     [
+      160.0,
+      -82.0
+     ],
+     [
+      140.0,
+      -79.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "quamary",
+   "name": "Queen Mary Land",
+   "lat": -67.0,
+   "lon": 95.0,
+   "region": "The plateau and the mountains",
+   "names": [
+    "Queen Mary Land",
+    "Queen Mary"
+   ],
+   "about": "A real stretch of the coast of East Antarctica, mentioned as the nearest known coast to the mountains. Mawson’s ships were surveying here in 1930–31.",
+   "approx": true
+  },
+  {
+   "id": "weddell",
+   "name": "Weddell Sea",
+   "lat": -74.0,
+   "lon": -40.0,
+   "region": "Elsewhere in Antarctica",
+   "names": [
+    "Weddell Sea"
+   ],
+   "about": "The great bay on the far side of the continent, on the Atlantic side. At the time some believed that a frozen channel joined it to the Ross Sea.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "boston"
+  ],
+  [
+   1,
+   "through the Panama Canal",
+   "panama"
+  ],
+  [
+   1,
+   "stopping at Samoa and Hobart",
+   "hobart"
+  ],
+  [
+   1,
+   "round Cape Adare",
+   "adare"
+  ],
+  [
+   1,
+   "we passed Franklin Island",
+   "franklin"
+  ],
+  [
+   1,
+   "we entered McMurdo Sound",
+   "mcmurdo"
+  ],
+  [
+   1,
+   "we knew we had reached Beardmore Glacier",
+   "beardmore"
+  ],
+  [
+   2,
+   "have spied mountain range ahead higher than any hitherto seen",
+   "madness"
+  ],
+  [
+   3,
+   "Everyone, of course, has read the brief",
+   "madness"
+  ],
+  [
+   3,
+   "on the 28th we made McMurdo Sound",
+   "mcmurdo"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "we sailed from Boston Harbor",
+   [
+    "boston",
+    "panama",
+    "samoa",
+    "hobart"
+   ],
+   "From Boston to Tasmania"
+  ],
+  [
+   1,
+   "At about 62° South Latitude we sighted",
+   [
+    "hobart",
+    "adare",
+    "franklin",
+    "mcmurdo"
+   ],
+   "South through the pack ice to Ross Island"
+  ],
+  [
+   1,
+   "on November 21st",
+   [
+    "mcmurdo",
+    "beardmore"
+   ],
+   "By plane up the Beardmore Glacier"
+  ],
+  [
+   3,
+   "At seven fifteen a.m., January 25th",
+   [
+    "beardmore",
+    "madness"
+   ],
+   "The relief flight, northwest from the southern base"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "Admiralty Range discovered by Ross",
+   "adare"
+  ],
+  [
+   1,
+   "Queen Alexandra Range",
+   "qa"
+  ],
+  [
+   2,
+   "Queen Mary and Knox Lands",
+   "quamary"
+  ],
+  [
+   1,
+   "Ross and Weddell Seas",
+   "weddell"
+  ]
+ ]
+}
