@@ -1,0 +1,557 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Baker Street to the moated manor at Birlstone, and back twenty years to a coal valley in Pennsylvania.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.1,
+   51.35
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "England",
+   "about": "Where a cipher from Porlock arrives on the seventh of January, and where the news of the ending comes.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c008-p0123"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.124,
+   "region": "England",
+   "about": "Inspector MacDonald’s headquarters, then on the Embankment.",
+   "zoom": 15,
+   "named": [
+    "c002-p0075",
+    "c003-p0080",
+    "c005-p0001"
+   ],
+   "first": "c002-p0075"
+  },
+  {
+   "id": "camberwell",
+   "name": "Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "England",
+   "about": "Where Porlock’s second letter was posted.",
+   "zoom": 14,
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1439,
+   "region": "England",
+   "about": "Trains from here run south into Sussex.",
+   "zoom": 15,
+   "named": [
+    "c003-p0048"
+   ],
+   "first": "c003-p0048"
+  },
+  {
+   "id": "birlstone",
+   "name": "Birlstone Manor House",
+   "lat": 51.115,
+   "lon": 0.183,
+   "region": "England",
+   "about": "The moated manor on the northern border of Sussex where John Douglas lives. Birlstone is invented; Doyle drew it from Groombridge Place, near his home at Crowborough, where it is placed.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-p0021",
+    "c003-p0006",
+    "c004-h",
+    "c005-p0001",
+    "c006-p0004",
+    "c008-p0018",
+    "c017-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.263,
+   "region": "England",
+   "about": "The nearest town of any size, ten or twelve miles away by the book.",
+   "zoom": 13,
+   "named": [
+    "c004-p0002",
+    "c006-p0005",
+    "c007-p0060",
+    "c008-p0013"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "vermissa",
+   "name": "Vermissa",
+   "lat": 40.818,
+   "lon": -76.2,
+   "region": "Valley",
+   "about": "The coal-and-iron town at the head of the valley, ruled by the Scowrers. Invented; placed at Shenandoah, in the Pennsylvania anthracite country of the real Molly Maguires.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c008-p0083",
+    "c010-p0001",
+    "c011-p0121",
+    "c012-h",
+    "c013-p0079",
+    "c014-p0037",
+    "c015-p0001"
+   ],
+   "first": "c008-p0083"
+  },
+  {
+   "id": "unionhouse",
+   "name": "The Union House",
+   "lat": 40.822,
+   "lon": -76.196,
+   "region": "Valley",
+   "about": "McGinty’s saloon and the lodge’s meeting place. Invented.",
+   "zoom": 15,
+   "named": [
+    "c010-p0051",
+    "c011-p0010",
+    "c012-p0026",
+    "c013-p0094",
+    "c014-p0038",
+    "c016-p0003"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "stagville",
+   "name": "Stagville",
+   "lat": 40.685,
+   "lon": -76.195,
+   "region": "Valley",
+   "about": "The town on the plain below, where the valley line begins. Invented; placed near Pottsville.",
+   "zoom": 12,
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "gilmerton",
+   "name": "Gilmerton Mountains",
+   "lat": 40.79,
+   "lon": -76.32,
+   "region": "Valley",
+   "about": "The snowy ridges around the valley, and the mining district beyond. Invented.",
+   "zoom": 11,
+   "named": [
+    "c010-p0001",
+    "c012-p0106",
+    "c014-p0063"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "hobson",
+   "name": "Hobson’s Patch",
+   "lat": 40.81,
+   "lon": -76.14,
+   "region": "Valley",
+   "about": "A mining settlement farther down the line. Invented.",
+   "zoom": 13,
+   "named": [
+    "c010-p0051",
+    "c014-p0037",
+    "c015-p0086",
+    "c016-p0003"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "stakeroyal",
+   "name": "Stake Royal",
+   "lat": 40.84,
+   "lon": -76.05,
+   "region": "Valley",
+   "about": "Home of the mine owner William Hales. Invented.",
+   "zoom": 13,
+   "named": [
+    "c014-p0063"
+   ],
+   "first": "c014-p0063"
+  },
+  {
+   "id": "crowhill",
+   "name": "Crow Hill mine",
+   "lat": 40.8,
+   "lon": -76.25,
+   "region": "Valley",
+   "about": "A big colliery run by Josiah H. Dunn. Invented.",
+   "zoom": 13,
+   "named": [
+    "c014-p0051"
+   ],
+   "first": "c014-p0051"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "America",
+   "about": "Where McMurdo says he comes from.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c006-p0024",
+    "c008-p0105",
+    "c010-p0014",
+    "c011-p0006",
+    "c012-p0012",
+    "c013-p0025",
+    "c016-p0003"
+   ],
+   "first": "c006-p0024"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.33,
+   "lon": -83.05,
+   "region": "America",
+   "about": "One of the northern cities McMurdo knows.",
+   "zoom": 10,
+   "named": [
+    "c011-p0006"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.165,
+   "region": "America",
+   "about": "The big city east of the valley.",
+   "zoom": 10,
+   "named": [
+    "c011-p0167",
+    "c012-p0108",
+    "c013-p0031",
+    "c014-p0026"
+   ],
+   "first": "c011-p0167"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "America",
+   "about": "Where the mining companies’ directors sit, far from the Scowrers’ threats.",
+   "zoom": 10,
+   "named": [
+    "c012-p0100",
+    "c014-p0026",
+    "c015-p0088"
+   ],
+   "first": "c012-p0100"
+  },
+  {
+   "id": "benito",
+   "name": "Benito Canyon, California",
+   "lat": 38.5,
+   "lon": -120.6,
+   "region": "America",
+   "about": "The mining claim where Douglas and Barker struck it rich. Invented; placed in the gold country of the Sierra foothills.",
+   "zoom": 8,
+   "named": [
+    "c004-p0007",
+    "c006-p0015",
+    "c008-p0105",
+    "c016-p0066",
+    "c017-p0010"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Voyage",
+   "about": "Where a ship bound for South Africa puts in.",
+   "zoom": 8,
+   "named": [
+    "c017-p0012"
+   ],
+   "first": "c017-p0012"
+  },
+  {
+   "id": "sthelena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.72,
+   "region": "Voyage",
+   "about": "The lonely island in the South Atlantic, near where a ship meets a gale.",
+   "zoom": 8,
+   "named": [
+    "c017-p0014"
+   ],
+   "first": "c017-p0014"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0075",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "mention",
+   "place": "camberwell"
+  },
+  {
+   "at": "c003-p0048",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c003-p0080",
+   "kind": "route",
+   "route": [
+    "bakerst",
+    "victoria",
+    "birlstone"
+   ],
+   "label": "By train from Victoria down into Sussex"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "birlstone"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "tunbridge"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "mention",
+   "place": "benito"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "birlstone"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "birlstone"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "mention",
+   "place": "benito"
+  },
+  {
+   "at": "c006-p0024",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "birlstone"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "birlstone"
+  },
+  {
+   "at": "c008-p0083",
+   "kind": "mention",
+   "place": "vermissa"
+  },
+  {
+   "at": "c008-p0123",
+   "kind": "mention",
+   "place": "bakerst"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "gilmerton"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "stagville",
+    "vermissa"
+   ],
+   "label": "The night train up the valley from Stagville"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "mention",
+   "place": "stagville"
+  },
+  {
+   "at": "c010-p0014",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c010-p0051",
+   "kind": "mention",
+   "place": "hobson"
+  },
+  {
+   "at": "c010-p0051",
+   "kind": "mention",
+   "place": "unionhouse"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "mention",
+   "place": "detroit"
+  },
+  {
+   "at": "c011-p0167",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "unionhouse"
+  },
+  {
+   "at": "c012-p0100",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c014-p0051",
+   "kind": "scene",
+   "place": "crowhill"
+  },
+  {
+   "at": "c014-p0063",
+   "kind": "mention",
+   "place": "stakeroyal"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "vermissa"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c017-p0012",
+   "kind": "mention",
+   "place": "capetown"
+  },
+  {
+   "at": "c017-p0014",
+   "kind": "mention",
+   "place": "sthelena"
+  }
+ ]
+}
