@@ -9,6 +9,7 @@ on:
       - "store/catalog.json"
       - "catalog/ids/**"
       - "tools/libercheck/**"
+      - "tools/liber-pack.mjs"
       - ".github/workflows/libercheck.yml"
   push:
     branches: [main]
@@ -29,6 +30,8 @@ jobs:
           done
       - name: libercheck's own tests
         run: node --test tools/libercheck/test/*.test.mjs
+      - name: Pack every .liber (build outputs, not committed)
+        run: node tools/liber-pack.mjs --all books
       - name: Check every book, its .liber and every extension
         run: node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids --github
       - name: Every book has an ID lock
