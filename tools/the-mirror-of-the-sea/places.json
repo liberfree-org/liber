@@ -1,0 +1,603 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The seas and ports of Conrad’s essays.",
+ "by": "Places and positions chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Conrad",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   30
+  ],
+  "zoom": 0.7,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "home-waters",
+   "The Channel and the Thames",
+   [
+    "London",
+    "Thames Estuary",
+    "Gravesend",
+    "Tilbury",
+    "Spithead",
+    "Isle of Wight",
+    "English Channel",
+    "Isles of Scilly",
+    "Dundee",
+    "Swansea",
+    "Amsterdam"
+   ]
+  ],
+  [
+   "atlantic",
+   "Round the Cape and the Horn",
+   [
+    "Bay of Biscay",
+    "Azores",
+    "St. Helena",
+    "Cape of Good Hope",
+    "Cape Horn",
+    "Tenerife",
+    "Cape Trafalgar"
+   ]
+  ],
+  [
+   "mediterranean",
+   "The Tremolino’s coast",
+   [
+    "Gulf of Lyons",
+    "Marseilles",
+    "Corsica",
+    "Savona",
+    "Gulf of Rosas",
+    "Cape Creux",
+    "Barcelona",
+    "Strait of Gibraltar"
+   ]
+  ],
+  [
+   "east",
+   "Calcutta to the Pacific",
+   [
+    "Calcutta",
+    "Gulf of Siam",
+    "Semarang",
+    "Sydney"
+   ]
+  ],
+  [
+   "north",
+   "Nelson’s Copenhagen",
+   [
+    "Copenhagen"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.1,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Conrad’s home port as a seaman. The lower Thames and its docks fill many pages, from the Nore to the West India Docks.",
+   "major": true
+  },
+  {
+   "id": "thames",
+   "name": "Thames Estuary",
+   "lat": 51.5,
+   "lon": 0.9,
+   "region": "England",
+   "names": [
+    "Thames Estuary",
+    "the Nore"
+   ],
+   "about": "The wide mouth of the Thames, with the Nore sand, the Swin and the Medway running into it.",
+   "approx": true
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.442,
+   "lon": 0.368,
+   "region": "Kent",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "The town where ships going up to London took a river pilot."
+  },
+  {
+   "id": "tilbury",
+   "name": "Tilbury",
+   "lat": 51.455,
+   "lon": 0.36,
+   "region": "Essex",
+   "names": [
+    "Tilbury"
+   ],
+   "about": "Site of the great dock opened in 1886 on the Essex shore of the Thames."
+  },
+  {
+   "id": "spithead",
+   "name": "Spithead",
+   "lat": 50.77,
+   "lon": -1.1,
+   "region": "England",
+   "names": [
+    "Spithead"
+   ],
+   "about": "The Royal Navy’s anchorage between Portsmouth and the Isle of Wight."
+  },
+  {
+   "id": "wight",
+   "name": "Isle of Wight",
+   "lat": 50.67,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Isle of Wight"
+   ],
+   "about": "An island on the south coast, passed by ships running up the Channel."
+  },
+  {
+   "id": "channel",
+   "name": "English Channel",
+   "lat": 50.0,
+   "lon": -2.0,
+   "region": "Europe",
+   "names": [
+    "the Channel"
+   ],
+   "about": "The narrow seas between England and France, where ships took their departure or made their landfall.",
+   "approx": true
+  },
+  {
+   "id": "scilly",
+   "name": "Isles of Scilly",
+   "lat": 49.92,
+   "lon": -6.3,
+   "region": "England",
+   "names": [
+    "Scilly"
+   ],
+   "about": "Off Cornwall; the light was a first sight of home for ships from the south and east."
+  },
+  {
+   "id": "biscay",
+   "name": "Bay of Biscay",
+   "lat": 45.0,
+   "lon": -5.0,
+   "region": "Atlantic",
+   "names": [
+    "Bay of Biscay"
+   ],
+   "about": "The great bay off western France and northern Spain, famed for its seas.",
+   "approx": true
+  },
+  {
+   "id": "azores",
+   "name": "Azores",
+   "lat": 38.7,
+   "lon": -27.2,
+   "region": "Atlantic",
+   "names": [
+    "Azores"
+   ],
+   "about": "A group of Portuguese islands in the mid-Atlantic, once called the Western Islands by sailors."
+  },
+  {
+   "id": "stHelena",
+   "name": "St. Helena",
+   "lat": -15.95,
+   "lon": -5.7,
+   "region": "South Atlantic",
+   "names": [
+    "St. Helena"
+   ],
+   "about": "A lonely island in the South Atlantic on the homeward route from India."
+  },
+  {
+   "id": "good-hope",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "South Africa",
+   "names": [
+    "Cape of Good Hope"
+   ],
+   "about": "The southern tip of Africa, rounded by ships between the Atlantic and the Indian Ocean."
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Chile",
+   "names": [
+    "Cape Horn",
+    "the Horn"
+   ],
+   "about": "The southern tip of South America, which Conrad treats almost as a character in itself."
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "region": "Australia",
+   "names": [
+    "Sydney"
+   ],
+   "about": "Where the wool clippers moored at Circular Quay; Conrad stood night watches there.",
+   "major": true
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.37,
+   "lon": 4.9,
+   "region": "Netherlands",
+   "names": [
+    "Amsterdam"
+   ],
+   "about": "Where a young chief mate waited out a frozen winter."
+  },
+  {
+   "id": "semarang",
+   "name": "Semarang",
+   "lat": -6.97,
+   "lon": 110.42,
+   "region": "Java",
+   "names": [
+    "Samarang"
+   ],
+   "about": "A port on Java, the Dutch East Indies destination of a badly stowed ship."
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.46,
+   "lon": -2.97,
+   "region": "Scotland",
+   "names": [
+    "Dundee"
+   ],
+   "about": "The jute port where Conrad’s ship from Calcutta was paid off."
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "India",
+   "names": [
+    "Calcutta"
+   ],
+   "about": "The port in Bengal that sent jute to Dundee; ships took a pilot at the Sand Heads."
+  },
+  {
+   "id": "siam",
+   "name": "Gulf of Siam",
+   "lat": 10.0,
+   "lon": 101.5,
+   "region": "Southeast Asia",
+   "names": [
+    "Gulf of Siam"
+   ],
+   "about": "A bay of the South China Sea among islands where Conrad once manoeuvred a ship.",
+   "approx": true
+  },
+  {
+   "id": "swansea",
+   "name": "Swansea",
+   "lat": 51.62,
+   "lon": -3.94,
+   "region": "Wales",
+   "names": [
+    "Swansea"
+   ],
+   "about": "Where Chilean copper ore was smelted, brought in by ships that took coal out."
+  },
+  {
+   "id": "lyons",
+   "name": "Gulf of Lyons",
+   "lat": 43.0,
+   "lon": 4.0,
+   "region": "France",
+   "names": [
+    "Gulf of Lyons"
+   ],
+   "about": "The stormy gulf off southern France where Conrad spent his first Christmas at sea.",
+   "approx": true
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "France",
+   "names": [
+    "the Prado"
+   ],
+   "about": "The home port of the Tremolino and her syndicate, though the book names only its Prado."
+  },
+  {
+   "id": "corsica",
+   "name": "Corsica",
+   "lat": 42.2,
+   "lon": 9.1,
+   "region": "Mediterranean",
+   "names": [
+    "Corsica"
+   ],
+   "about": "Dominic Cervoni’s island, where the little Tremolino was rigged.",
+   "approx": true
+  },
+  {
+   "id": "savona",
+   "name": "Savona",
+   "lat": 44.31,
+   "lon": 8.48,
+   "region": "Italy",
+   "names": [
+    "Savona"
+   ],
+   "about": "The Ligurian port where the Tremolino’s hull was built."
+  },
+  {
+   "id": "rosas",
+   "name": "Gulf of Rosas",
+   "lat": 42.15,
+   "lon": 3.2,
+   "region": "Spain",
+   "names": [
+    "Gulf of Rosas"
+   ],
+   "about": "A bay on the Catalan coast where the Tremolino landed her cargo for the Carlists.",
+   "approx": true
+  },
+  {
+   "id": "creux",
+   "name": "Cape Creux",
+   "lat": 42.32,
+   "lon": 3.32,
+   "region": "Spain",
+   "names": [
+    "Cape Creux"
+   ],
+   "about": "The rocky headland near the French border where the chase of the Tremolino comes to its end."
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "lat": 41.39,
+   "lon": 2.17,
+   "region": "Spain",
+   "names": [
+    "Barcelona"
+   ],
+   "about": "The Spanish port named in Dominic’s story."
+  },
+  {
+   "id": "pillars",
+   "name": "Strait of Gibraltar",
+   "lat": 35.96,
+   "lon": -5.6,
+   "region": "Mediterranean",
+   "names": [
+    "Pillars of Hercules"
+   ],
+   "about": "The ancient Pillars of Hercules; beyond them the Atlantic opens.",
+   "approx": true
+  },
+  {
+   "id": "trafalgar",
+   "name": "Cape Trafalgar",
+   "lat": 36.18,
+   "lon": -6.04,
+   "region": "Spain",
+   "names": [
+    "Trafalgar"
+   ],
+   "about": "Off this Spanish cape Nelson’s fleet defeated the French and Spanish in 1805."
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "lat": 55.68,
+   "lon": 12.57,
+   "region": "Denmark",
+   "names": [
+    "Copenhagen"
+   ],
+   "about": "Where Nelson attacked the Danish fleet in 1801."
+  },
+  {
+   "id": "teneriffe",
+   "name": "Tenerife",
+   "lat": 28.46,
+   "lon": -16.25,
+   "region": "Canary Islands",
+   "names": [
+    "Teneriffe"
+   ],
+   "about": "The Atlantic island where Nelson lost his arm in 1797."
+  }
+ ],
+ "scenes": [
+  [
+   6,
+   "Sand Heads in the Bay of Bengal",
+   "calcutta"
+  ],
+  [
+   8,
+   "in the dock in Dundee",
+   "dundee"
+  ],
+  [
+   8,
+   "between Swansea and the Chilean coast",
+   "swansea"
+  ],
+  [
+   10,
+   "The fleet anchored at Spithead",
+   "spithead"
+  ],
+  [
+   11,
+   "islands of the Gulf of Siam",
+   "siam"
+  ],
+  [
+   16,
+   "Circular Quay in Sydney",
+   "sydney"
+  ],
+  [
+   18,
+   "not very far from the Azores",
+   "azores"
+  ],
+  [
+   23,
+   "winter landscape in Amsterdam",
+   "amsterdam"
+  ],
+  [
+   24,
+   "passage from Amsterdam to Samarang",
+   "semarang"
+  ],
+  [
+   35,
+   "Cape Horn is as much an island",
+   "horn"
+  ],
+  [
+   35,
+   "the Cape of Good Hope, the Cape of Storms",
+   "good-hope"
+  ],
+  [
+   40,
+   "Bay of Biscay",
+   "biscay"
+  ],
+  [
+   44,
+   "Isle of Thanet",
+   "thames"
+  ],
+  [
+   45,
+   "The houses of Gravesend crowd",
+   "gravesend"
+  ],
+  [
+   45,
+   "from London Bridge to the Albert Docks",
+   "london"
+  ],
+  [
+   46,
+   "great basins in Tilbury",
+   "tilbury"
+  ],
+  [
+   56,
+   "Gulf of Lyons gale",
+   "lyons"
+  ],
+  [
+   58,
+   "rigged in Corsica",
+   "corsica"
+  ],
+  [
+   58,
+   "River of Savona",
+   "savona"
+  ],
+  [
+   59,
+   "Gulf of Rosas",
+   "rosas"
+  ],
+  [
+   60,
+   "the Prado",
+   "marseilles"
+  ],
+  [
+   62,
+   "Barcelona",
+   "barcelona"
+  ],
+  [
+   63,
+   "Cape Creux closed the view",
+   "creux"
+  ],
+  [
+   65,
+   "Trafalgar",
+   "trafalgar"
+  ],
+  [
+   66,
+   "at Copenhagen",
+   "copenhagen"
+  ],
+  [
+   67,
+   "Teneriffe expedition",
+   "teneriffe"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   6,
+   "Scilly’s light",
+   "scilly"
+  ],
+  [
+   7,
+   "narrow waters of the Channel",
+   "channel"
+  ],
+  [
+   8,
+   "Helena; was laid up for a time",
+   "stHelena"
+  ],
+  [
+   40,
+   "the Isle of Wight",
+   "wight"
+  ],
+  [
+   55,
+   "Pillars of Hercules",
+   "pillars"
+  ]
+ ]
+}

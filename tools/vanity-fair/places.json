@@ -1,0 +1,423 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Chiswick to Brussels and Pumpernickel, page by page.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Thackeray",
+ "start": "chiswick",
+ "view": {
+  "world": true,
+  "center": [
+   10,
+   48
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "belgium",
+   "Belgium and Waterloo",
+   [
+    "Belgium"
+   ]
+  ],
+  [
+   "germany",
+   "The Rhine and Pumpernickel",
+   [
+    "Netherlands",
+    "Germany"
+   ]
+  ],
+  [
+   "india",
+   "India",
+   [
+    "India"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Coventry Island",
+   [
+    "Caribbean"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "London"
+   ],
+   "about": "Where most of the story takes place: Russell Square for the Sedleys and Osbornes, Curzon Street and Gaunt House for the fashionable Crawleys.",
+   "major": true
+  },
+  {
+   "id": "chiswick",
+   "name": "Chiswick Mall",
+   "lat": 51.489,
+   "lon": -0.256,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Chiswick"
+   ],
+   "about": "Miss Pinkerton’s academy, where the story starts in June 1813."
+  },
+  {
+   "id": "queens-crawley",
+   "name": "Queen’s Crawley",
+   "lat": 51.2,
+   "lon": -1.1,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Queen’s Crawley"
+   ],
+   "about": "Sir Pitt Crawley’s house and estate in Hampshire, where Becky is governess. Thackeray’s invention, placed here roughly.",
+   "approx": true
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Brighton"
+   ],
+   "about": "The seaside resort where Miss Crawley goes to recover, and where the Osbornes and the Crawleys follow her.",
+   "major": true
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham",
+   "lat": 51.381,
+   "lon": 0.527,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Chatham"
+   ],
+   "about": "An army garrison town in Kent where George’s regiment is based before being sent abroad."
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.459,
+   "lon": -0.307,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Richmond"
+   ],
+   "about": "On the Thames, with the Star and Garter hotel on the hill."
+  },
+  {
+   "id": "cheltenham",
+   "name": "Cheltenham",
+   "lat": 51.9,
+   "lon": -2.078,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Cheltenham"
+   ],
+   "about": "A spa town in Gloucestershire; people in the book go here for their health."
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.23,
+   "lon": 2.912,
+   "region": "Belgium",
+   "zoom": 7,
+   "names": [
+    "Ostend"
+   ],
+   "about": "The port where the regiment and its followers land in 1815."
+  },
+  {
+   "id": "bruges",
+   "name": "Bruges",
+   "lat": 51.209,
+   "lon": 3.225,
+   "region": "Belgium",
+   "zoom": 7,
+   "names": [
+    "Bruges",
+    "Ghent"
+   ],
+   "about": "The canal town the regiment passes through on its way to Brussels."
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.352,
+   "region": "Belgium",
+   "zoom": 7,
+   "names": [
+    "Brussels"
+   ],
+   "about": "The city where the army and its families wait in June 1815, and where Amelia and Becky hear the guns of Waterloo.",
+   "major": true
+  },
+  {
+   "id": "quatre-bras",
+   "name": "Quatre Bras",
+   "lat": 50.567,
+   "lon": 4.455,
+   "region": "Belgium",
+   "zoom": 7,
+   "names": [
+    "Quatre Bras"
+   ],
+   "about": "Crossroads where the British army fights the French on 16 June 1815."
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 50.715,
+   "lon": 4.399,
+   "region": "Belgium",
+   "zoom": 7,
+   "names": [
+    "Waterloo"
+   ],
+   "about": "Battlefield south of Brussels where Napoleon is defeated on 18 June 1815.",
+   "major": true
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.924,
+   "lon": 4.478,
+   "region": "Netherlands",
+   "zoom": 7,
+   "names": [
+    "Rotterdam"
+   ],
+   "about": "Where the English party lands on its way to the Rhine and Pumpernickel in the 1830s."
+  },
+  {
+   "id": "pumpernickel",
+   "name": "Pumpernickel",
+   "lat": 50.2,
+   "lon": 8.6,
+   "region": "Germany",
+   "zoom": 7,
+   "names": [
+    "Pumpernickel"
+   ],
+   "about": "Thackeray’s imaginary small German capital, with a Grand Duke, an opera, and a shabby court. Placed roughly on the Rhine, near Frankfurt.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "boggley-wollah",
+   "name": "Boggley Wollah",
+   "lat": 24.0,
+   "lon": 88.4,
+   "region": "India",
+   "zoom": 7,
+   "names": [
+    "Boggley Wollah"
+   ],
+   "about": "Jos Sedley’s district in Bengal, where he is a tax collector. Invented; placed roughly north of Calcutta.",
+   "approx": true
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.572,
+   "lon": 88.364,
+   "region": "India",
+   "zoom": 7,
+   "names": [
+    "Calcutta"
+   ],
+   "about": "The capital of British India, the seat of the East India Company’s Bengal government."
+  },
+  {
+   "id": "madras",
+   "name": "Madras",
+   "lat": 13.083,
+   "lon": 80.27,
+   "region": "India",
+   "zoom": 7,
+   "names": [
+    "Madras"
+   ],
+   "about": "Where Major Dobbin is posted, a long way from Amelia and Georgy.",
+   "major": true
+  },
+  {
+   "id": "coventry-island",
+   "name": "Coventry Island",
+   "lat": 13.9,
+   "lon": -61.0,
+   "region": "Caribbean",
+   "zoom": 7,
+   "names": [
+    "Coventry Island"
+   ],
+   "about": "An invented British colony to which Rawdon is sent as governor. Placed roughly in the Caribbean.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "chiswick"
+  ],
+  [
+   3,
+   "Kensington turnpike",
+   "london"
+  ],
+  [
+   12,
+   null,
+   "queens-crawley"
+  ],
+  [
+   20,
+   "recommended Brighton very strongly",
+   "brighton"
+  ],
+  [
+   28,
+   null,
+   "chatham"
+  ],
+  [
+   29,
+   "proceeded under convoy to Ostend",
+   "ostend"
+  ],
+  [
+   30,
+   null,
+   "brussels"
+  ],
+  [
+   38,
+   "Raggles rose from the knife-board",
+   "london"
+  ],
+  [
+   39,
+   "Major being in Madras",
+   "madras"
+  ],
+  [
+   56,
+   "Governor of Coventry Island",
+   "coventry-island"
+  ],
+  [
+   63,
+   "quays of Rotterdam",
+   "rotterdam"
+  ],
+  [
+   64,
+   "Monplaisir",
+   "pumpernickel"
+  ]
+ ],
+ "routes": [
+  [
+   29,
+   "proceeded under convoy to Ostend",
+   [
+    "chatham",
+    "ostend",
+    "bruges",
+    "brussels"
+   ],
+   "The regiment crosses to Belgium"
+  ],
+  [
+   63,
+   "quays of Rotterdam",
+   [
+    "rotterdam",
+    "pumpernickel"
+   ],
+   "By steamer to Rotterdam and up the Rhine to Pumpernickel"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "collector of Boggley Wollah",
+   "boggley-wollah"
+  ],
+  [
+   4,
+   "to Calcutta",
+   "calcutta"
+  ],
+  [
+   7,
+   "I leave town today for Cheltenham",
+   "cheltenham"
+  ],
+  [
+   10,
+   "Legation at Pumpernickel",
+   "pumpernickel"
+  ],
+  [
+   17,
+   "Star and Garter",
+   "richmond"
+  ],
+  [
+   29,
+   "canal boats to Bruges and Ghent",
+   "bruges"
+  ],
+  [
+   33,
+   "combat of Quatre Bras",
+   "quatre-bras"
+  ],
+  [
+   36,
+   "journey of Waterloo and Quatre Bras",
+   "waterloo"
+  ],
+  [
+   60,
+   "letters to Calcutta and Madras",
+   "madras"
+  ]
+ ]
+}
