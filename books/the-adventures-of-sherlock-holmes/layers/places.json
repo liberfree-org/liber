@@ -1,0 +1,1083 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Twelve cases across Holmes’s London, the English counties and the world beyond.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bakerst",
+ "author": "Doyle",
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "bakerst",
+   "name": "221B Baker Street",
+   "lat": 51.5238,
+   "lon": -0.1584,
+   "region": "London",
+   "about": "Holmes’s rooms, where nearly every case begins with a client on the stairs.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0162",
+    "c003-p0001",
+    "c004-p0132",
+    "c005-p0003",
+    "c006-p0078",
+    "c007-p0065",
+    "c008-p0001",
+    "c009-p0002",
+    "c010-p0002",
+    "c011-p0002",
+    "c012-p0006"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "briony",
+   "name": "Briony Lodge, St. John’s Wood",
+   "lat": 51.532,
+   "lon": -0.174,
+   "region": "London",
+   "about": "Irene Adler’s villa. Serpentine Avenue is invented; placed in St. John’s Wood. (A Scandal in Bohemia)",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0118"
+   ],
+   "first": "c001-p0118"
+  },
+  {
+   "id": "langham",
+   "name": "The Langham Hotel",
+   "lat": 51.518,
+   "lon": -0.1437,
+   "region": "London",
+   "about": "Where the King of Bohemia stays as “Count Von Kramm”. Real, on Portland Place. (A Scandal in Bohemia)",
+   "zoom": 16,
+   "named": [
+    "c001-p0106"
+   ],
+   "first": "c001-p0106"
+  },
+  {
+   "id": "stmonica",
+   "name": "Church of St. Monica, Edgware Road",
+   "lat": 51.5205,
+   "lon": -0.17,
+   "region": "London",
+   "about": "Where Holmes, disguised as a groom, is pulled in as a witness to a wedding. The church is invented. (A Scandal in Bohemia)",
+   "zoom": 15,
+   "named": [
+    "c001-p0135"
+   ],
+   "first": "c001-p0135"
+  },
+  {
+   "id": "innertemple",
+   "name": "Inner Temple",
+   "lat": 51.5125,
+   "lon": -0.11,
+   "region": "London",
+   "about": "Where the lawyer Godfrey Norton has his chambers. (A Scandal in Bohemia)",
+   "zoom": 16,
+   "named": [
+    "c001-p0131"
+   ],
+   "first": "c001-p0131"
+  },
+  {
+   "id": "saxecoburg",
+   "name": "Saxe-Coburg Square",
+   "lat": 51.5175,
+   "lon": -0.0975,
+   "region": "London",
+   "about": "Jabez Wilson’s pawnshop and, behind it, a bank. The square is invented; placed near Aldersgate, where Holmes and Watson leave the Underground. (The Red-Headed League)",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c002-p0035"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "popescourt",
+   "name": "7 Pope’s Court, Fleet Street",
+   "lat": 51.5141,
+   "lon": -0.106,
+   "region": "London",
+   "about": "The offices of the League, where red-headed men crowd the street. Invented court. (The Red-Headed League)",
+   "zoom": 16,
+   "named": [
+    "c002-p0030"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "stjameshall",
+   "name": "St. James’s Hall",
+   "lat": 51.5104,
+   "lon": -0.1368,
+   "region": "London",
+   "about": "Concert hall off Piccadilly where Holmes hears Sarasate play the violin. Demolished in 1905. (The Red-Headed League)",
+   "zoom": 16,
+   "named": [
+    "c002-p0137"
+   ],
+   "first": "c002-p0137"
+  },
+  {
+   "id": "lyonplace",
+   "name": "31 Lyon Place, Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "London",
+   "about": "Mary Sutherland’s home. Lyon Place is invented. (A Case of Identity)",
+   "zoom": 15,
+   "named": [
+    "c003-p0075",
+    "c005-p0002"
+   ],
+   "first": "c003-p0075"
+  },
+  {
+   "id": "leadenhall",
+   "name": "Leadenhall Street",
+   "lat": 51.5135,
+   "lon": -0.081,
+   "region": "London",
+   "about": "Where Hosmer Angel says he works as a cashier. (A Case of Identity)",
+   "zoom": 16,
+   "named": [
+    "c003-p0041"
+   ],
+   "first": "c003-p0041"
+  },
+  {
+   "id": "stsaviour",
+   "name": "St. Saviour’s, near King’s Cross",
+   "lat": 51.531,
+   "lon": -0.123,
+   "region": "London",
+   "about": "The church where the wedding was to be. (A Case of Identity)",
+   "zoom": 15,
+   "named": [
+    "c003-p0057"
+   ],
+   "first": "c003-p0057"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "about": "Trains west: to Herefordshire for Boscombe Valley and to Berkshire for Eyford.",
+   "zoom": 15,
+   "named": [
+    "c004-p0002",
+    "c009-p0002"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "Trains south-west: John Openshaw takes the train home to Horsham from here, and Helen Stoner comes in from Leatherhead.",
+   "zoom": 15,
+   "named": [
+    "c005-p0106",
+    "c006-p0171",
+    "c008-p0017"
+   ],
+   "first": "c005-p0106"
+  },
+  {
+   "id": "waterloobridge",
+   "name": "Waterloo Bridge",
+   "lat": 51.5085,
+   "lon": -0.1166,
+   "region": "London",
+   "about": "Where a young man is found drowned on a stormy night. (The Five Orange Pips)",
+   "zoom": 16,
+   "named": [
+    "c005-p0152",
+    "c006-p0171"
+   ],
+   "first": "c005-p0152"
+  },
+  {
+   "id": "albertdock",
+   "name": "Albert Dock",
+   "lat": 51.507,
+   "lon": 0.07,
+   "region": "London",
+   "about": "Where the barque Lone Star lay before she sailed. (The Five Orange Pips)",
+   "zoom": 14,
+   "named": [
+    "c005-p0181"
+   ],
+   "first": "c005-p0181"
+  },
+  {
+   "id": "swandam",
+   "name": "The Bar of Gold, Upper Swandam Lane",
+   "lat": 51.5085,
+   "lon": -0.083,
+   "region": "London",
+   "about": "An opium den on the north side of the river, east of London Bridge, where Watson finds Holmes in disguise. Invented. (The Man with the Twisted Lip)",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c006-p0012"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street police court",
+   "lat": 51.5134,
+   "lon": -0.1222,
+   "region": "London",
+   "about": "Where Holmes washes a prisoner’s face. (The Man with the Twisted Lip)",
+   "zoom": 16,
+   "named": [
+    "c006-p0171"
+   ],
+   "first": "c006-p0171"
+  },
+  {
+   "id": "alpha",
+   "name": "The Alpha Inn, Bloomsbury",
+   "lat": 51.5185,
+   "lon": -0.126,
+   "region": "London",
+   "about": "A pub near the British Museum with a goose club. Invented. (The Blue Carbuncle)",
+   "zoom": 16,
+   "named": [
+    "c007-p0095"
+   ],
+   "first": "c007-p0095"
+  },
+  {
+   "id": "coventgarden",
+   "name": "Covent Garden Market",
+   "lat": 51.5117,
+   "lon": -0.1229,
+   "region": "London",
+   "about": "Where the poulterer Breckinridge sold the geese. (The Blue Carbuncle)",
+   "zoom": 16,
+   "named": [
+    "c007-p0106"
+   ],
+   "first": "c007-p0106"
+  },
+  {
+   "id": "brixton",
+   "name": "117 Brixton Road",
+   "lat": 51.468,
+   "lon": -0.113,
+   "region": "London",
+   "about": "Mrs. Oakshott’s, who raised the geese. (The Blue Carbuncle)",
+   "zoom": 15,
+   "named": [
+    "c007-p0143"
+   ],
+   "first": "c007-p0143"
+  },
+  {
+   "id": "cosmopolitan",
+   "name": "Hotel Cosmopolitan",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "London",
+   "about": "Where the Countess of Morcar’s blue carbuncle was stolen. Invented. (The Blue Carbuncle)",
+   "zoom": 16,
+   "named": [
+    "c007-p0059"
+   ],
+   "first": "c007-p0059"
+  },
+  {
+   "id": "victoriast",
+   "name": "16A Victoria Street",
+   "lat": 51.498,
+   "lon": -0.134,
+   "region": "London",
+   "about": "Victor Hatherley’s office, where a strange client calls. (The Engineer’s Thumb)",
+   "zoom": 16,
+   "named": [
+    "c009-p0009"
+   ],
+   "first": "c009-p0009"
+  },
+  {
+   "id": "stgeorges",
+   "name": "St. George’s, Hanover Square",
+   "lat": 51.5131,
+   "lon": -0.1426,
+   "region": "London",
+   "about": "The society church where Lord St. Simon marries. Real. (The Noble Bachelor)",
+   "zoom": 16,
+   "named": [
+    "c006-p0001",
+    "c010-p0030"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "lancastergate",
+   "name": "Lancaster Gate",
+   "lat": 51.5118,
+   "lon": -0.1755,
+   "region": "London",
+   "about": "The house where the wedding breakfast is held, and from which the bride vanishes. (The Noble Bachelor)",
+   "zoom": 16,
+   "named": [
+    "c010-p0030"
+   ],
+   "first": "c010-p0030"
+  },
+  {
+   "id": "serpentine",
+   "name": "The Serpentine, Hyde Park",
+   "lat": 51.505,
+   "lon": -0.166,
+   "region": "London",
+   "about": "Lestrade drags the lake for the bride. (The Noble Bachelor)",
+   "zoom": 15,
+   "named": [
+    "c001-p0118",
+    "c010-p0115"
+   ],
+   "first": "c001-p0118"
+  },
+  {
+   "id": "gordonsq",
+   "name": "Gordon Square",
+   "lat": 51.5244,
+   "lon": -0.131,
+   "region": "London",
+   "about": "Where a pair of lodgers are traced. (The Noble Bachelor)",
+   "zoom": 16,
+   "named": [
+    "c010-p0211"
+   ],
+   "first": "c010-p0211"
+  },
+  {
+   "id": "threadneedle",
+   "name": "Threadneedle Street",
+   "lat": 51.5143,
+   "lon": -0.086,
+   "region": "London",
+   "about": "Holder & Stevenson, the bank. (The Beryl Coronet)",
+   "zoom": 16,
+   "named": [
+    "c006-p0064",
+    "c011-p0015"
+   ],
+   "first": "c006-p0064"
+  },
+  {
+   "id": "streatham",
+   "name": "Fairbank, Streatham",
+   "lat": 51.428,
+   "lon": -0.131,
+   "region": "London",
+   "about": "Alexander Holder’s house, where the coronet is damaged in the night. (The Beryl Coronet)",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c011-p0036"
+   ],
+   "first": "c011-p0036"
+  },
+  {
+   "id": "lee",
+   "name": "The Cedars, near Lee",
+   "lat": 51.456,
+   "lon": 0.013,
+   "region": "England",
+   "about": "Neville St. Clair’s house in Kent, seven miles from Baker Street. (The Man with the Twisted Lip)",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0036",
+    "c006-p0045"
+   ],
+   "first": "c005-p0036"
+  },
+  {
+   "id": "ross",
+   "name": "Boscombe Pool, near Ross",
+   "lat": 51.914,
+   "lon": -2.584,
+   "region": "England",
+   "about": "A country district near Ross-on-Wye in Herefordshire. Boscombe Pool is invented. (The Boscombe Valley Mystery)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0030",
+    "c004-h"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "horsham",
+   "name": "Horsham, Sussex",
+   "lat": 51.0629,
+   "lon": -0.3259,
+   "region": "England",
+   "about": "The Openshaws’ house. (The Five Orange Pips)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c005-p0013"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "portsdown",
+   "name": "Portsdown Hill",
+   "lat": 50.861,
+   "lon": -1.07,
+   "region": "England",
+   "about": "Near Fareham, where an uncle’s friend commands a fort. (The Five Orange Pips)",
+   "zoom": 12,
+   "named": [
+    "c005-p0065"
+   ],
+   "first": "c005-p0065"
+  },
+  {
+   "id": "stokemoran",
+   "name": "Stoke Moran, Surrey",
+   "lat": 51.26,
+   "lon": -0.37,
+   "region": "England",
+   "about": "The Roylotts’ crumbling manor, a drive from Leatherhead station. Invented; placed near Leatherhead. (The Speckled Band)",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "harrow",
+   "name": "Harrow",
+   "lat": 51.58,
+   "lon": -0.34,
+   "region": "England",
+   "about": "Where the Stoner sisters’ aunt lives. (The Speckled Band)",
+   "zoom": 13,
+   "named": [
+    "c008-p0030"
+   ],
+   "first": "c008-p0030"
+  },
+  {
+   "id": "eyford",
+   "name": "Eyford, Berkshire",
+   "lat": 51.49,
+   "lon": -1.05,
+   "region": "England",
+   "about": "A little place “within seven miles of Reading”, where a hydraulic press is not what it seems. Invented. (The Engineer’s Thumb)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c009-p0068"
+   ],
+   "first": "c009-p0068"
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.4543,
+   "lon": -0.9781,
+   "region": "England",
+   "about": "The railway town between London and the west.",
+   "zoom": 12,
+   "named": [
+    "c004-p0009",
+    "c008-p0067",
+    "c009-p0068"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "winchester",
+   "name": "The Copper Beeches, near Winchester",
+   "lat": 51.04,
+   "lon": -1.39,
+   "region": "England",
+   "about": "The Rucastles’ house, five miles past Winchester. Invented. (The Copper Beeches)",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c012-h"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "bohemia",
+   "name": "Prague, Bohemia",
+   "lat": 50.0755,
+   "lon": 14.4378,
+   "region": "Abroad",
+   "about": "The King of Bohemia comes from here, incognito. (A Scandal in Bohemia)",
+   "zoom": 8,
+   "named": [
+    "c001-h",
+    "c003-p0007",
+    "c012-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.2297,
+   "lon": 21.0122,
+   "region": "Abroad",
+   "about": "Where the King met Irene Adler, prima donna of the Imperial Opera. (A Scandal in Bohemia)",
+   "zoom": 8,
+   "named": [
+    "c001-p0061"
+   ],
+   "first": "c001-p0061"
+  },
+  {
+   "id": "lebanon",
+   "name": "Lebanon, Pennsylvania",
+   "lat": 40.3409,
+   "lon": -76.4113,
+   "region": "Abroad",
+   "about": "Home of Ezekiah Hopkins, the League’s supposed founder. (The Red-Headed League)",
+   "zoom": 8,
+   "named": [
+    "c002-p0030"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland, New Zealand",
+   "lat": -36.8485,
+   "lon": 174.7633,
+   "region": "Abroad",
+   "about": "Where Mary Sutherland’s uncle left her money. (A Case of Identity)",
+   "zoom": 6,
+   "named": [
+    "c003-p0027"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "ballarat",
+   "name": "Ballarat, Victoria",
+   "lat": -37.5622,
+   "lon": 143.8503,
+   "region": "Abroad",
+   "about": "The gold diggings of the 1860s, where two men’s pasts meet. (The Boscombe Valley Mystery)",
+   "zoom": 7,
+   "named": [
+    "c004-p0017",
+    "c009-p0009"
+   ],
+   "first": "c004-p0017"
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah, Georgia",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "region": "Abroad",
+   "about": "Home port of the barque Lone Star. (The Five Orange Pips)",
+   "zoom": 7,
+   "named": [
+    "c005-p0036"
+   ],
+   "first": "c005-p0036"
+  },
+  {
+   "id": "pondicherry",
+   "name": "Pondicherry",
+   "lat": 11.9416,
+   "lon": 79.8083,
+   "region": "Abroad",
+   "about": "A postmark from India. (The Five Orange Pips)",
+   "zoom": 7,
+   "named": [
+    "c005-p0038"
+   ],
+   "first": "c005-p0038"
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.9707,
+   "region": "Abroad",
+   "about": "A postmark from Scotland. (The Five Orange Pips)",
+   "zoom": 9,
+   "named": [
+    "c005-p0058"
+   ],
+   "first": "c005-p0058"
+  },
+  {
+   "id": "amoy",
+   "name": "Amoy River, China",
+   "lat": 24.48,
+   "lon": 118.09,
+   "region": "Abroad",
+   "about": "Where the blue carbuncle was found. (The Blue Carbuncle)",
+   "zoom": 6,
+   "named": [
+    "c007-p0072"
+   ],
+   "first": "c007-p0072"
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "region": "Abroad",
+   "about": "Where Dr. Roylott practised and married. (The Speckled Band)",
+   "zoom": 6,
+   "named": [
+    "c005-p0038",
+    "c008-p0024"
+   ],
+   "first": "c005-p0038"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "region": "Abroad",
+   "about": "Hatty Doran’s home city. (The Noble Bachelor)",
+   "zoom": 7,
+   "named": [
+    "c010-p0026"
+   ],
+   "first": "c010-p0026"
+  },
+  {
+   "id": "montana",
+   "name": "Montana and Arizona",
+   "lat": 45.0,
+   "lon": -110.0,
+   "region": "Abroad",
+   "about": "Where Frank went prospecting. (The Noble Bachelor)",
+   "zoom": 5,
+   "named": [
+    "c010-p0209"
+   ],
+   "first": "c010-p0209"
+  },
+  {
+   "id": "mauritius",
+   "name": "Mauritius",
+   "lat": -20.3484,
+   "lon": 57.5522,
+   "region": "Abroad",
+   "about": "Where Mr. Fowler gets a government post. (The Copper Beeches)",
+   "zoom": 7,
+   "named": [
+    "c012-p0216"
+   ],
+   "first": "c012-p0216"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c001-p0059",
+   "kind": "mention",
+   "place": "bohemia"
+  },
+  {
+   "at": "c001-p0061",
+   "kind": "mention",
+   "place": "warsaw"
+  },
+  {
+   "at": "c001-p0106",
+   "kind": "mention",
+   "place": "langham"
+  },
+  {
+   "at": "c001-p0118",
+   "kind": "mention",
+   "place": "briony"
+  },
+  {
+   "at": "c001-p0123",
+   "kind": "scene",
+   "place": "briony"
+  },
+  {
+   "at": "c001-p0131",
+   "kind": "mention",
+   "place": "innertemple"
+  },
+  {
+   "at": "c001-p0135",
+   "kind": "scene",
+   "place": "stmonica"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "mention",
+   "place": "popescourt"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "mention",
+   "place": "lebanon"
+  },
+  {
+   "at": "c002-p0137",
+   "kind": "scene",
+   "place": "stjameshall"
+  },
+  {
+   "at": "c002-p0140",
+   "kind": "scene",
+   "place": "saxecoburg"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c003-p0027",
+   "kind": "mention",
+   "place": "auckland"
+  },
+  {
+   "at": "c003-p0041",
+   "kind": "mention",
+   "place": "leadenhall"
+  },
+  {
+   "at": "c003-p0057",
+   "kind": "mention",
+   "place": "stsaviour"
+  },
+  {
+   "at": "c003-p0075",
+   "kind": "mention",
+   "place": "lyonplace"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "paddington"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "scene",
+   "place": "ross"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "reading",
+    "ross"
+   ],
+   "label": "By train from Paddington to Herefordshire"
+  },
+  {
+   "at": "c004-p0168",
+   "kind": "mention",
+   "place": "ballarat"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "mention",
+   "place": "horsham"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "mention",
+   "place": "savannah"
+  },
+  {
+   "at": "c005-p0038",
+   "kind": "mention",
+   "place": "pondicherry"
+  },
+  {
+   "at": "c005-p0058",
+   "kind": "mention",
+   "place": "dundee"
+  },
+  {
+   "at": "c005-p0065",
+   "kind": "mention",
+   "place": "portsdown"
+  },
+  {
+   "at": "c005-p0106",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c005-p0181",
+   "kind": "mention",
+   "place": "albertdock"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "swandam"
+  },
+  {
+   "at": "c006-p0049",
+   "kind": "scene",
+   "place": "lee"
+  },
+  {
+   "at": "c006-p0171",
+   "kind": "scene",
+   "place": "bowstreet"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c007-p0059",
+   "kind": "mention",
+   "place": "cosmopolitan"
+  },
+  {
+   "at": "c007-p0072",
+   "kind": "mention",
+   "place": "amoy"
+  },
+  {
+   "at": "c007-p0100",
+   "kind": "scene",
+   "place": "alpha"
+  },
+  {
+   "at": "c007-p0106",
+   "kind": "scene",
+   "place": "coventgarden"
+  },
+  {
+   "at": "c007-p0143",
+   "kind": "mention",
+   "place": "brixton"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c008-p0017",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "mention",
+   "place": "calcutta"
+  },
+  {
+   "at": "c008-p0030",
+   "kind": "mention",
+   "place": "harrow"
+  },
+  {
+   "at": "c008-p0116",
+   "kind": "scene",
+   "place": "stokemoran"
+  },
+  {
+   "at": "c008-p0116",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "stokemoran"
+   ],
+   "label": "By train to Leatherhead and trap to Stoke Moran"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c009-p0009",
+   "kind": "mention",
+   "place": "victoriast"
+  },
+  {
+   "at": "c009-p0068",
+   "kind": "scene",
+   "place": "eyford"
+  },
+  {
+   "at": "c009-p0068",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "reading",
+    "eyford"
+   ],
+   "label": "The night train to Eyford"
+  },
+  {
+   "at": "c009-p0068",
+   "kind": "mention",
+   "place": "reading"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c010-p0026",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "mention",
+   "place": "stgeorges"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "mention",
+   "place": "lancastergate"
+  },
+  {
+   "at": "c010-p0151",
+   "kind": "mention",
+   "place": "serpentine"
+  },
+  {
+   "at": "c010-p0209",
+   "kind": "mention",
+   "place": "montana"
+  },
+  {
+   "at": "c010-p0211",
+   "kind": "mention",
+   "place": "gordonsq"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "mention",
+   "place": "threadneedle"
+  },
+  {
+   "at": "c011-p0036",
+   "kind": "mention",
+   "place": "streatham"
+  },
+  {
+   "at": "c011-p0106",
+   "kind": "scene",
+   "place": "streatham"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c012-p0041",
+   "kind": "mention",
+   "place": "winchester"
+  },
+  {
+   "at": "c012-p0090",
+   "kind": "scene",
+   "place": "winchester"
+  },
+  {
+   "at": "c012-p0216",
+   "kind": "mention",
+   "place": "mauritius"
+  }
+ ]
+}
