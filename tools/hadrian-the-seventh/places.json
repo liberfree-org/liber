@@ -1,0 +1,268 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Rolfe",
+ "description": "From a London garret to the Vatican, with the cities the Pope’s story touches.",
+ "start": "london",
+ "view": {
+  "center": [
+   12,
+   47
+  ],
+  "zoom": 3.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3.4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "britain",
+   "Britain",
+   [
+    "England",
+    "Scotland"
+   ]
+  ],
+  [
+   "rome",
+   "Rome and its hills",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "europe",
+   "Elsewhere in Europe",
+   [
+    "Germany",
+    "Russia",
+    "Bohemia"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Pimlico"
+   ],
+   "about": "George Rose’s lodging-house garret is in a drab London suburb. This is where the story starts, and where the cardinal and the bishop come to find him.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.453,
+   "region": "Italy",
+   "names": [
+    "Rome",
+    "Vatican"
+   ],
+   "about": "The Vatican, the Sistine Chapel (Rolfe writes “Xystine”) and the Apostolic Palace, where nearly all of the book takes place.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "castel",
+   "name": "Castel Gandolfo",
+   "lat": 41.748,
+   "lon": 12.649,
+   "region": "Italy",
+   "names": [
+    "Castel Gandolfo",
+    "Lake Albano"
+   ],
+   "about": "The popes’ summer villa in the Alban hills, above Lake Albano. Hadrian goes there to write and to deal with His first visitors.",
+   "zoom": 7
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "names": [
+    "Berlin"
+   ],
+   "about": "The Kaiser’s capital, where he decides to travel to Rome.",
+   "zoom": 7
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.934,
+   "lon": 30.335,
+   "region": "Russia",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The Russian capital. The newspaper cuttings in the first chapter report unrest here.",
+   "zoom": 6
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa",
+   "lat": 46.483,
+   "lon": 30.723,
+   "region": "Russia",
+   "names": [
+    "Odessa"
+   ],
+   "about": "A Black Sea port, named in the newspaper cuttings as the scene of an assassination.",
+   "zoom": 7
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "lat": 50.088,
+   "lon": 14.42,
+   "region": "Bohemia",
+   "names": [
+    "Prague"
+   ],
+   "about": "The seat of Cardinal Nefski’s archdiocese.",
+   "zoom": 7
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "The home of the American priest whom the Pope summons.",
+   "zoom": 6
+  },
+  {
+   "id": "maryvale",
+   "name": "Maryvale (Old Oscott)",
+   "lat": 52.55,
+   "lon": -1.87,
+   "region": "England",
+   "names": [
+    "Maryvale"
+   ],
+   "about": "A Catholic seminary near Birmingham. George remembers it as the place where his troubles began, though in the book he stays only a year.",
+   "zoom": 7
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.484,
+   "lon": -0.604,
+   "region": "England",
+   "names": [
+    "Windsor"
+   ],
+   "about": "The royal castle west of London, named when the Pope and the King of England exchange messages.",
+   "zoom": 7
+  },
+  {
+   "id": "gowffs",
+   "name": "St. Gowff’s",
+   "lat": 56.34,
+   "lon": -2.79,
+   "region": "Scotland",
+   "names": [
+    "St. Gowff’s"
+   ],
+   "about": "A Scottish university town. Rolfe’s name for it is a joke on golf, and the place seems to be modelled on St Andrews, so its position here is approximate.",
+   "zoom": 7,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "london"
+  ],
+  [
+   4,
+   null,
+   "rome"
+  ],
+  [
+   9,
+   null,
+   "castel"
+  ],
+  [
+   10,
+   "Early on the morning of the thirtieth",
+   "rome"
+  ],
+  [
+   16,
+   null,
+   "berlin"
+  ],
+  [
+   16,
+   "The lay-Majordomo of the Apostolic Palace",
+   "rome"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   3,
+   "Secret Police of Petersburg",
+   "petersburg"
+  ],
+  [
+   3,
+   "assassinated at Odessa",
+   "odessa"
+  ],
+  [
+   3,
+   "my career at Maryvale",
+   "maryvale"
+  ],
+  [
+   7,
+   "Gowff’s, North Britain",
+   "gowffs"
+  ],
+  [
+   7,
+   "2023 Madison Avenue, New York",
+   "newyork"
+  ],
+  [
+   10,
+   "remove him from Prague",
+   "prague"
+  ],
+  [
+   24,
+   "Windsor Castle",
+   "windsor"
+  ]
+ ]
+}
