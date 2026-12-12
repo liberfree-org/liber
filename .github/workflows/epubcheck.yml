@@ -1,16 +1,29 @@
 # epubcheck: every book's EPUB classic edition must pass the W3C's EPUBCheck with no errors or warnings.
 # Bookstream makes these EPUBs at build time (tools/epub), so a book change can break them.
 # Same check on your computer: node tools/epub/cli.mjs books/<slug> -o /tmp/x.epub && java -jar epubcheck.jar /tmp/x.epub
+#
+# Speed: pull requests and pushes check only the books whose EPUB inputs changed. Reader-only files
+# (liber.js, style.css, packed .liber files) never go into the EPUB, so a reader update that touches
+# every book checks none of them. A change to tools/epub, tools/media.mjs or this file checks every book,
+# and so do the nightly run and "Run workflow" (Actions > epubcheck > Run workflow).
 name: epubcheck
 on:
   pull_request:
     paths:
       - "books/**"
       - "tools/epub/**"
+      - "tools/media.mjs"
       - ".github/workflows/epubcheck.yml"
   push:
     branches: [main]
-    paths: ["books/**", "tools/epub/**"]
+    paths: ["books/**", "tools/epub/**", "tools/media.mjs"]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      books:
+        description: "Book slugs to check, space-separated (blank = every book)"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -20,32 +33,65 @@ jobs:
       EPUBCHECK: "5.2.1"
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Pick the books to check
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ONLY: ${{ github.event.inputs.books }}
+        run: |
+          # Files that never reach the EPUB: a change to only these needs no check.
+          reader_only='(^|/)(liber\.js|style\.css|sw\.js|[^/]*\.liber)$'
+          full=0
+          if [ "$EVENT" = schedule ]; then full=1
+          elif [ "$EVENT" = workflow_dispatch ]; then
+            if [ -n "$ONLY" ]; then printf '%s\n' $ONLY > /tmp/slugs; else full=1; fi
+          elif [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then full=1
+          else
+            git diff --name-only "$BASE" HEAD > /tmp/changed
+            if grep -qE '^(tools/epub/|tools/media\.mjs$|\.github/workflows/epubcheck\.yml$)' /tmp/changed; then full=1
+            else
+              grep -E '^books/[^/]+/' /tmp/changed | grep -vE "$reader_only" | cut -d/ -f2 | sort -u > /tmp/slugs || true
+            fi
+          fi
+          if [ $full = 1 ]; then ls books > /tmp/slugs; fi
+          : > /tmp/dirs
+          while read -r s; do [ -n "$s" ] && [ -f "books/$s/book.json" ] && echo "books/$s" >> /tmp/dirs; done < /tmp/slugs
+          n=$(wc -l < /tmp/dirs)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ $full = 1 ]; then echo "Full run: $n books"; else echo "Books with EPUB changes: $n"; cat /tmp/dirs; fi
+          [ "$n" -gt 0 ] || echo "::notice::No book's EPUB inputs changed (reader-only files are skipped). Nothing to check."
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - uses: actions/setup-java@v4
+        if: steps.pick.outputs.count != '0'
         with: { distribution: temurin, java-version: "21" }
       - name: Get EPUBCheck
+        if: steps.pick.outputs.count != '0'
         run: |
           curl -sSfL -o /tmp/ec.zip "https://github.com/w3c/epubcheck/releases/download/v$EPUBCHECK/epubcheck-$EPUBCHECK.zip"
           unzip -q /tmp/ec.zip -d /tmp
       - name: Pictures from R2 (cached by fingerprint)
+        if: steps.pick.outputs.count != '0'
         uses: actions/cache@v4
         with:
           path: /home/runner/.cache/liber-media
           key: media-${{ hashFiles('**/.media.json') }}
           restore-keys: media-
       - name: Get the pictures
-        run: node tools/media.mjs pull --all
+        if: steps.pick.outputs.count != '0'
+        run: xargs node tools/media.mjs pull < /tmp/dirs
         env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Converter tests
         run: node --test tools/epub/test/*.test.mjs
-      - name: Make every book's classic edition
-        run: node tools/epub/cli.mjs --all books --out /tmp/epubs
+      - name: Make the classic editions
+        if: steps.pick.outputs.count != '0'
+        run: xargs node tools/epub/cli.mjs --out /tmp/epubs < /tmp/dirs
       - name: Check them
+        if: steps.pick.outputs.count != '0'
         run: |
-          fail=0
-          for f in /tmp/epubs/*.epub; do
-            if java -jar /tmp/epubcheck-$EPUBCHECK/epubcheck.jar --failonwarnings -q "$f"; then echo "pass: $(basename "$f")"
-            else echo "::error::EPUBCheck failed for $(basename "$f")"; fail=1; fi
-          done
-          exit $fail
+          # One EPUBCheck per file, several at a time; a failing file is named in the log.
+          ls /tmp/epubs/*.epub | xargs -P "$(nproc)" -I{} sh -c '
+            if java -jar /tmp/epubcheck-$EPUBCHECK/epubcheck.jar --failonwarnings -q "{}" > "{}.log" 2>&1; then echo "pass: $(basename "{}")"
+            else cat "{}.log"; echo "::error::EPUBCheck failed for $(basename "{}")"; exit 1; fi'
