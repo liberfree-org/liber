@@ -1,0 +1,231 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the story happens: London, the country houses of Kent and the west, Paris, Rome and an invented American City.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "James",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   45
+  ],
+  "zoom": 2.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "London and the country",
+   [
+    "England"
+   ]
+  ],
+  [
+   "the-continent",
+   "Paris, Rome and Florence",
+   [
+    "France",
+    "Italy"
+   ]
+  ],
+  [
+   "america",
+   "Across the Atlantic",
+   [
+    "United States"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "London"
+   ],
+   "about": "The setting of Parts First and Third and of much else: the Prince’s walk through Bond Street, the Assinghams in Cadogan Place, the Ververs in Portland Place and Eaton Square, and the Bloomsbury shop where the bowl is found."
+  },
+  {
+   "id": "fawns",
+   "fictional": true,
+   "approx": true,
+   "name": "Fawns",
+   "lat": 51.2,
+   "lon": 0.5,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Fawns"
+   ],
+   "about": "Adam Verver’s country house in Kent, with its park and eighty rooms, where the family and guests gather. Invented; the position is a guess."
+  },
+  {
+   "id": "matcham",
+   "fictional": true,
+   "approx": true,
+   "name": "Matcham",
+   "lat": 51.7,
+   "lon": -1.6,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Matcham"
+   ],
+   "about": "The country house of the Castledeans, where an Easter party gathers. Invented, and placed roughly in the west of England, within reach of Gloucester."
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.864,
+   "lon": -2.244,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Gloucester"
+   ],
+   "about": "A cathedral city in the west of England, where the Prince and Charlotte spend a day."
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Brighton"
+   ],
+   "about": "The seaside resort on the Sussex coast where Adam spends three days with Charlotte."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "zoom": 7,
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Prince’s backers wait before the wedding, and where Adam and Charlotte talk of waiting."
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.496,
+   "region": "Italy",
+   "zoom": 7,
+   "names": [
+    "Rome"
+   ],
+   "about": "The Prince’s home, where the family palace stands and where he first met Charlotte and Maggie."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.255,
+   "region": "Italy",
+   "zoom": 7,
+   "names": [
+    "Florence"
+   ],
+   "about": "Charlotte’s birthplace and the city where she spent her childhood."
+  },
+  {
+   "id": "american-city",
+   "fictional": true,
+   "approx": true,
+   "name": "American City",
+   "lat": 41.5,
+   "lon": -96.0,
+   "region": "United States",
+   "zoom": 7,
+   "names": [
+    "American City"
+   ],
+   "about": "Adam Verver’s western home town, an invented place for which he collects. The position is a guess in the Middle West."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "london"
+  ],
+  [
+   10,
+   "Adam Verver, at Fawns, that autumn Sunday",
+   "fawns"
+  ],
+  [
+   15,
+   "It was at Brighton, above all",
+   "brighton"
+  ],
+  [
+   16,
+   "He had talked to her of their waiting in Paris",
+   "paris"
+  ],
+  [
+   24,
+   "at Matcham during the Easter days",
+   "matcham"
+  ],
+  [
+   26,
+   "He had kept saying to himself",
+   "gloucester"
+  ],
+  [
+   42,
+   "After the little party was again constituted at Fawns",
+   "fawns"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   3,
+   "fresh from Rome",
+   "rome"
+  ],
+  [
+   4,
+   "had reached Paris the morning before",
+   "paris"
+  ],
+  [
+   5,
+   "her birth in Florence",
+   "florence"
+  ],
+  [
+   3,
+   "American City isn’t, by the way",
+   "american-city"
+  ],
+  [
+   44,
+   "What do you make of what I’ve done for American City?",
+   "american-city"
+  ]
+ ]
+}
