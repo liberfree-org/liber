@@ -1,0 +1,636 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Marseilles cell to the Marshalsea, Bleeding Heart Yard and the Dorrits’ road over the Alps to Venice and Rome.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "marshalsea",
+ "author": "Dickens",
+ "view": {
+  "center": [
+   6.5,
+   46.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "region": "France",
+   "about": "The French port where the story begins in a hot, bright prison cell, and where English travellers sit out quarantine.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0006",
+    "c005-p0002",
+    "c008-p0004",
+    "c013-p0024",
+    "c015-p0156",
+    "c018-p0029",
+    "c029-p0089",
+    "c030-p0045",
+    "c032-p0040",
+    "c057-p0071",
+    "c061-p0054",
+    "c067-p0073",
+    "c069-p0161"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.4056,
+   "lon": 8.9463,
+   "region": "Italy",
+   "about": "The Italian port on the coast road from Marseilles, where the smuggler Cavalletto’s ship was bound.",
+   "zoom": 6,
+   "named": [
+    "c003-p0018",
+    "c004-p0069",
+    "c050-p0018",
+    "c057-p0072"
+   ],
+   "first": "c003-p0018"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "Named for its Foundling institution, and as the place the villain Rigaud sets out for.",
+   "zoom": 6,
+   "named": [
+    "c004-p0036",
+    "c013-p0080",
+    "c032-p0017",
+    "c040-p0164",
+    "c042-p0003",
+    "c045-p0006",
+    "c046-p0050",
+    "c054-p0092",
+    "c056-p0067",
+    "c057-p0062",
+    "c058-p0060",
+    "c072-p0010"
+   ],
+   "first": "c004-p0036"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "France",
+   "about": "The Channel port where steam-packets from Dover land passengers for Paris and the Continent.",
+   "zoom": 7,
+   "named": [
+    "c026-p0040",
+    "c032-p0143",
+    "c057-p0061",
+    "c059-p0001",
+    "c061-p0001",
+    "c072-p0011"
+   ],
+   "first": "c026-p0040"
+  },
+  {
+   "id": "marshalsea",
+   "name": "The Marshalsea, Southwark",
+   "lat": 51.5008,
+   "lon": -0.0925,
+   "region": "London",
+   "about": "The debtors’ prison where William Dorrit lives and Amy was born. Dickens’s own father was held there in 1824.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c008-h",
+    "c009-h",
+    "c010-p0005",
+    "c011-p0001",
+    "c012-p0049",
+    "c014-p0037",
+    "c015-p0002",
+    "c016-p0082",
+    "c018-p0003",
+    "c020-p0001",
+    "c021-h",
+    "c022-p0003",
+    "c023-p0049",
+    "c024-p0001",
+    "c025-p0122",
+    "c026-p0089",
+    "c027-p0007",
+    "c033-p0003",
+    "c034-p0001",
+    "c037-p0001",
+    "c038-h",
+    "c042-p0072",
+    "c043-p0010",
+    "c044-p0002",
+    "c046-p0068",
+    "c052-p0056",
+    "c054-p0035",
+    "c055-p0056",
+    "c057-p0001",
+    "c058-p0046",
+    "c059-p0004",
+    "c065-p0062",
+    "c066-h",
+    "c067-h",
+    "c068-h",
+    "c069-p0001",
+    "c070-p0006",
+    "c071-p0001",
+    "c072-p0002",
+    "c073-p0001"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "clennam-house",
+   "name": "The Clennam house",
+   "lat": 51.5095,
+   "lon": -0.087,
+   "region": "London",
+   "about": "The tall, dark, crooked old house where Mrs Clennam keeps her business. Invented; placed roughly in the old City near the river.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0002",
+    "c007-p0078",
+    "c011-p0007",
+    "c012-p0013",
+    "c014-p0052",
+    "c015-p0001",
+    "c017-p0002",
+    "c018-p0019",
+    "c019-p0047",
+    "c024-p0007",
+    "c025-p0015",
+    "c026-p0050",
+    "c028-p0002",
+    "c030-p0034",
+    "c031-p0006",
+    "c032-p0005",
+    "c033-p0121",
+    "c034-p0084",
+    "c036-p0027",
+    "c037-p0018",
+    "c043-p0010",
+    "c048-p0041",
+    "c049-p0010",
+    "c052-p0056",
+    "c056-p0032",
+    "c059-p0043",
+    "c062-p0013",
+    "c065-p0001",
+    "c067-p0071",
+    "c068-p0005",
+    "c069-p0006",
+    "c070-p0015",
+    "c072-p0024"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "bleeding",
+   "name": "Bleeding Heart Yard",
+   "lat": 51.5199,
+   "lon": -0.1076,
+   "region": "London",
+   "about": "A real courtyard near Hatton Garden, in Holborn, where Doyce’s works and Plornish’s house stand in the story.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c011-p0086",
+    "c012-p0170",
+    "c014-h",
+    "c015-p0087",
+    "c018-p0001",
+    "c025-p0006",
+    "c026-p0086",
+    "c027-p0036",
+    "c033-p0005",
+    "c034-p0075",
+    "c047-p0001",
+    "c052-p0003",
+    "c061-p0026",
+    "c065-p0053",
+    "c066-p0122",
+    "c071-p0001"
+   ],
+   "first": "c011-p0086"
+  },
+  {
+   "id": "grosvenor",
+   "name": "Grosvenor Square",
+   "lat": 51.5126,
+   "lon": -0.1536,
+   "region": "London",
+   "about": "The smart West End square where the Barnacle family lives, near the great houses of the day.",
+   "zoom": 7,
+   "named": [
+    "c011-p0074",
+    "c012-p0027",
+    "c036-p0030",
+    "c055-p0005"
+   ],
+   "first": "c011-p0074"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.5187,
+   "lon": -0.1479,
+   "region": "London",
+   "about": "A fashionable street in Marylebone, where the Merdles and then Fanny Dorrit and her husband live.",
+   "zoom": 7,
+   "named": [
+    "c022-p0032",
+    "c023-p0001",
+    "c035-p0043",
+    "c045-p0078",
+    "c051-p0075",
+    "c055-p0001",
+    "c064-p0049"
+   ],
+   "first": "c022-p0032"
+  },
+  {
+   "id": "pentonville",
+   "name": "Pentonville",
+   "lat": 51.5322,
+   "lon": -0.1111,
+   "region": "London",
+   "about": "A north London suburb where Pancks lodges with Mr Rugg.",
+   "zoom": 7,
+   "named": [
+    "c015-p0003",
+    "c027-p0001",
+    "c034-p0095",
+    "c065-p0035"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "lat": 51.4468,
+   "lon": -0.3261,
+   "region": "Thames",
+   "about": "A village on the Thames west of London, home of the Meagleses’ cottage.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c018-p0001",
+    "c025-p0010",
+    "c028-p0003",
+    "c030-p0002",
+    "c036-p0005",
+    "c047-p0025",
+    "c072-p0064"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.4036,
+   "lon": -0.3378,
+   "region": "Thames",
+   "about": "The old royal palace upriver, where Bohemian hangers-on and old ladies hold their grace-and-favour rooms.",
+   "zoom": 7,
+   "named": [
+    "c014-p0053",
+    "c019-p0046",
+    "c028-p0062",
+    "c035-p0004",
+    "c047-p0031"
+   ],
+   "first": "c014-p0053"
+  },
+  {
+   "id": "martigny",
+   "name": "Martigny",
+   "lat": 46.1019,
+   "lon": 7.0725,
+   "region": "Switzerland",
+   "about": "The Swiss town in the Rhône valley where the Dorrit carriages gather before the climb over the Alps.",
+   "zoom": 7,
+   "named": [
+    "c040-p0022",
+    "c042-p0043",
+    "c044-p0101",
+    "c045-p0076",
+    "c046-p0072"
+   ],
+   "first": "c040-p0022"
+  },
+  {
+   "id": "stbernard",
+   "name": "Great St Bernard Pass",
+   "lat": 45.8686,
+   "lon": 7.1712,
+   "region": "Switzerland",
+   "about": "The high pass and hospice above Martigny, where the Dorrits’ journey begins in the autumn mist.",
+   "zoom": 7,
+   "named": [
+    "c040-p0002",
+    "c041-p0027",
+    "c042-p0041",
+    "c044-p0078",
+    "c045-p0031"
+   ],
+   "first": "c040-h"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "region": "Italy",
+   "about": "Where the Dorrits take a palace for the winter and go about in their own gondolas.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c018-p0036",
+    "c042-p0079",
+    "c043-p0003",
+    "c044-p0001",
+    "c045-p0006",
+    "c046-p0046",
+    "c047-p0001",
+    "c048-p0074",
+    "c050-p0004",
+    "c053-p0060",
+    "c056-p0025",
+    "c059-p0070"
+   ],
+   "first": "c018-p0036"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Italy",
+   "about": "The last stop on the Dorrits’ Italian tour, where Fanny marries and the family’s fortunes turn.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c019-p0038",
+    "c028-p0085",
+    "c036-p0030",
+    "c044-p0104",
+    "c045-p0016",
+    "c046-p0046",
+    "c047-p0001",
+    "c048-p0011",
+    "c050-p0003",
+    "c051-p0006",
+    "c052-p0047",
+    "c053-p0056",
+    "c054-p0092",
+    "c055-p0019",
+    "c057-p0072",
+    "c058-p0001",
+    "c063-p0002"
+   ],
+   "first": "c019-p0038"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "marseilles"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "mention",
+   "place": "genoa"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "marseilles"
+  },
+  {
+   "at": "c004-p0036",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "clennam-house"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "clennam-house"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "clennam-house"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c012-p0027",
+   "kind": "mention",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "bleeding"
+  },
+  {
+   "at": "c014-p0053",
+   "kind": "mention",
+   "place": "hampton"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bleeding"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "mention",
+   "place": "pentonville"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "twickenham"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "twickenham"
+  },
+  {
+   "at": "c019-p0046",
+   "kind": "mention",
+   "place": "hampton"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "harley"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "bleeding"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "pentonville"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "stbernard"
+  },
+  {
+   "at": "c040-p0002",
+   "kind": "mention",
+   "place": "stbernard"
+  },
+  {
+   "at": "c040-p0022",
+   "kind": "mention",
+   "place": "martigny"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "martigny"
+  },
+  {
+   "at": "c042-p0074",
+   "kind": "route",
+   "route": [
+    "martigny",
+    "venice"
+   ],
+   "label": "Over the Simplon to Venice"
+  },
+  {
+   "at": "c042-p0079",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c046-p0070",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "harley"
+  },
+  {
+   "at": "c057-p0061",
+   "kind": "mention",
+   "place": "calais"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c070-h",
+   "kind": "scene",
+   "place": "clennam-house"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "marshalsea"
+  }
+ ]
+}
