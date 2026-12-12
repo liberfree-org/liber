@@ -481,6 +481,9 @@ class Book:
                           **({"kind": u.kind} if u.kind != "chapter" else {}), "words": u.words}
                          for u in self.units],
         }
+        for k in ("rightsRegion", "rightsNote"):   # post-1930 US books whose copyright was never renewed
+            if e.get(k):
+                manifest[k] = e[k]
         manifest["chapters"] = self.split_notes(manifest["chapters"])
         if self.parts:
             manifest["parts"] = self.parts

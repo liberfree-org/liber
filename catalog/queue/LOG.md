@@ -124,3 +124,6 @@ Retitled the parked Narcissus book to The Children of the Sea (Conrad's 1897 US 
 
 ## Run 18 (2026-12-12 13:25 UTC)
 5 READY, smoke PASS: Roman Hat Mystery (US-ONLY), Dubliners (Dublin map 47 places), Voyage to Arcturus, Prince and the Pauper (Tudor London map; 1881 plates skipped, illustrator death years unconfirmed), The Prophet (12 Gibran drawings, PG 58585). Pace now 5/hour (Charlie 13:09).
+
+## Run 18 (2026-12-12 13:27 UTC)
+Charlie 12 Dec 'flag and add': 58 held books released to the queue as US-ONLY. libercheck now passes a post-1930 book only with rightsRegion US + a rightsNote naming non-renewal; prep adds both when published > 1930. Voodoo Planet (1959) and Triplanetary (1934) shipped flagged.

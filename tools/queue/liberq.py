@@ -167,6 +167,11 @@ def prep(slugs):
                    "edition": datetime.date.today().isoformat(), "source": r["source_url"],
                    "rights_check": f"{r['rights']} (rights_gate.py, {datetime.date.today():%d %b %Y})"
                    + (f"; flagged UK/EU risk: {r['rights_note']}" if r["rights"] == "US-ONLY" else "")}
+            pub = cfg["published"] if isinstance(cfg["published"], int) else 0
+            if pub > 1930:   # US public domain only because the copyright was never renewed (Charlie, 12 Dec 2026)
+                cfg["rightsRegion"] = "US"
+                cfg["rightsNote"] = (f"US public domain: first published {pub}, copyright not renewed "
+                                     "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
