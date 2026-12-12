@@ -1,0 +1,529 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Grand Banks to Gloucester, and across America by private car.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; fishing banks are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Kipling",
+ "start": "grand-banks",
+ "view": {
+  "world": false,
+  "center": [
+   -72,
+   42
+  ],
+  "zoom": 3.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "the-banks",
+   "The Banks",
+   [
+    "The Banks"
+   ]
+  ],
+  [
+   "atlantic-canada",
+   "Newfoundland and Nova Scotia",
+   [
+    "Newfoundland and Nova Scotia"
+   ]
+  ],
+  [
+   "massachusetts",
+   "Massachusetts",
+   [
+    "Massachusetts"
+   ]
+  ],
+  [
+   "california",
+   "California",
+   [
+    "California"
+   ]
+  ],
+  [
+   "west",
+   "The Southwest and the Plains",
+   [
+    "The Southwest",
+    "The Plains"
+   ]
+  ],
+  [
+   "east",
+   "The Great Lakes and East",
+   [
+    "The Great Lakes and East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "grand-banks",
+   "major": true,
+   "name": "Grand Banks",
+   "lat": 45.0,
+   "lon": -50.0,
+   "region": "The Banks",
+   "names": [
+    "Grand Banks",
+    "Grand Bank",
+    "the Banks"
+   ],
+   "about": "The great shallow fishing grounds off Newfoundland, where the liner passes through the fleet and the We’re Here fishes."
+  },
+  {
+   "id": "virgin",
+   "name": "The Virgin Rocks",
+   "lat": 46.45,
+   "lon": -50.9,
+   "region": "The Banks",
+   "names": [
+    "the Virgin",
+    "Virgin Rocks"
+   ],
+   "about": "A shoal on the east side of the Banks, dangerous to ships and rich in fish. The We’re Here anchors near it in fog."
+  },
+  {
+   "id": "banquereau",
+   "name": "Banquereau",
+   "lat": 44.5,
+   "lon": -58.7,
+   "region": "The Banks",
+   "names": [
+    "Banquereau"
+   ],
+   "about": "One of the banks off Nova Scotia that Disko and the crew know by heart."
+  },
+  {
+   "id": "lahave",
+   "approx": true,
+   "name": "Le Have Bank",
+   "lat": 43.0,
+   "lon": -63.0,
+   "region": "The Banks",
+   "names": [
+    "Le Have"
+   ],
+   "about": "A bank off Nova Scotia, where Manuel’s friend Otto was lost overboard."
+  },
+  {
+   "id": "st-pierre",
+   "name": "St. Pierre and Miquelon",
+   "lat": 46.8,
+   "lon": -56.2,
+   "region": "Newfoundland and Nova Scotia",
+   "names": [
+    "Miquelon",
+    "St. Pierre"
+   ],
+   "about": "French islands near Newfoundland, a base for French fishing boats; the dory crews meet Frenchmen from here."
+  },
+  {
+   "id": "sable",
+   "name": "Sable Island",
+   "lat": 43.93,
+   "lon": -59.9,
+   "region": "Newfoundland and Nova Scotia",
+   "names": [
+    "Sable Island"
+   ],
+   "about": "A long, low sandbar off Nova Scotia, a danger to shipping. Disko sights its light on the way home."
+  },
+  {
+   "id": "bay-of-bulls",
+   "name": "Bay of Bulls",
+   "lat": 47.31,
+   "lon": -52.8,
+   "region": "Newfoundland and Nova Scotia",
+   "names": [
+    "Bay of Bulls"
+   ],
+   "about": "A Newfoundland harbour, a bait port, named once when a dead man is recalled."
+  },
+  {
+   "id": "gloucester",
+   "major": true,
+   "name": "Gloucester",
+   "lat": 42.61,
+   "lon": -70.66,
+   "region": "Massachusetts",
+   "names": [
+    "Gloucester"
+   ],
+   "about": "The Massachusetts fishing port, home of the We’re Here. The story ends at Wouverman’s wharf and Eastern Point."
+  },
+  {
+   "id": "eastern-point",
+   "name": "Eastern Point",
+   "lat": 42.58,
+   "lon": -70.66,
+   "region": "Massachusetts",
+   "names": [
+    "Eastern Point"
+   ],
+   "about": "The headland at the east side of Gloucester harbour, the fishermen’s landmark for home."
+  },
+  {
+   "id": "marblehead",
+   "name": "Marblehead",
+   "lat": 42.5,
+   "lon": -70.86,
+   "region": "Massachusetts",
+   "names": [
+    "Marblehead"
+   ],
+   "about": "An old fishing town up the coast, remembered for its fishermen’s skill and its disasters."
+  },
+  {
+   "id": "provincetown",
+   "name": "Provincetown",
+   "lat": 42.05,
+   "lon": -70.19,
+   "region": "Massachusetts",
+   "names": [
+    "Provincetown"
+   ],
+   "about": "On Cape Cod, home to some of the Bank boats in the fleet."
+  },
+  {
+   "id": "boston",
+   "major": true,
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Massachusetts",
+   "names": [
+    "Boston"
+   ],
+   "about": "Where the Cheynes’ private car ends its journey and Harvey meets his parents."
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Harvey’s telegram is repeated from here to Cheyne’s house."
+  },
+  {
+   "id": "san-diego",
+   "major": true,
+   "name": "San Diego",
+   "lat": 32.72,
+   "lon": -117.16,
+   "region": "California",
+   "names": [
+    "San Diego"
+   ],
+   "about": "Cheyne’s home on the Pacific. He starts the dash east from here."
+  },
+  {
+   "id": "los-angeles",
+   "name": "Los Angeles",
+   "lat": 34.05,
+   "lon": -118.24,
+   "region": "California",
+   "names": [
+    "Los Angeles"
+   ],
+   "about": "Where Cheyne’s private car Constance is waiting when the telegram comes."
+  },
+  {
+   "id": "barstow",
+   "name": "Barstow",
+   "lat": 34.9,
+   "lon": -117.02,
+   "region": "California",
+   "names": [
+    "Barstow"
+   ],
+   "about": "A desert junction on the railway out of southern California."
+  },
+  {
+   "id": "needles",
+   "name": "The Needles",
+   "lat": 34.85,
+   "lon": -114.61,
+   "region": "The Southwest",
+   "names": [
+    "the Needles",
+    "Needles"
+   ],
+   "about": "The Colorado River crossing into Arizona."
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "lat": 35.08,
+   "lon": -106.65,
+   "region": "The Southwest",
+   "names": [
+    "Albuquerque"
+   ],
+   "about": "The special climbs out of this New Mexico city towards the Raton Tunnel."
+  },
+  {
+   "id": "raton",
+   "name": "Raton Tunnel",
+   "lat": 36.9,
+   "lon": -104.44,
+   "region": "The Southwest",
+   "names": [
+    "Raton Tunnel"
+   ],
+   "about": "The tunnel on the New Mexico–Colorado line, the summit of the run before the plains."
+  },
+  {
+   "id": "la-junta",
+   "name": "La Junta",
+   "lat": 37.99,
+   "lon": -103.54,
+   "region": "The Plains",
+   "names": [
+    "La Junta"
+   ],
+   "about": "A Colorado railway town on the Arkansas River."
+  },
+  {
+   "id": "dodge-city",
+   "name": "Dodge City",
+   "lat": 37.75,
+   "lon": -100.02,
+   "region": "The Plains",
+   "names": [
+    "Dodge City"
+   ],
+   "about": "A Kansas cattle town, now a railway stop where a newspaper is thrown into the car."
+  },
+  {
+   "id": "fort-madison",
+   "name": "Fort Madison",
+   "lat": 40.63,
+   "lon": -91.31,
+   "region": "The Plains",
+   "names": [
+    "Fort Madison"
+   ],
+   "about": "An Iowa town where the engines are changed."
+  },
+  {
+   "id": "chicago",
+   "major": true,
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "The Great Lakes and East",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The special hands the car to the New York Limited here, Tuesday evening."
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "lat": 42.89,
+   "lon": -78.88,
+   "region": "The Great Lakes and East",
+   "names": [
+    "Buffalo"
+   ],
+   "about": "Where the car passes to the New York Central."
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.65,
+   "lon": -73.76,
+   "region": "The Great Lakes and East",
+   "names": [
+    "Albany"
+   ],
+   "about": "Where the car passes to the Boston and Albany line."
+  },
+  {
+   "id": "new-york",
+   "approx": true,
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "The Great Lakes and East",
+   "names": [
+    "New York",
+    "Noo York"
+   ],
+   "about": "Probably the liner’s port of departure; the book does not say."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "grand-banks"
+  ],
+  [
+   11,
+   null,
+   "san-diego"
+  ],
+  [
+   11,
+   "They feasted the returned prodigal behind drawn curtains",
+   "boston"
+  ],
+  [
+   11,
+   "full of fishermen’s oilskins to Wouverman’s wharf",
+   "gloucester"
+  ],
+  [
+   12,
+   null,
+   "gloucester"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "We’ll be on the Grand Bank tonight",
+   [
+    "new-york",
+    "grand-banks"
+   ],
+   "The liner’s likely course; the book does not name the port"
+  ],
+  [
+   10,
+   "The last letters pitched on deck",
+   [
+    "grand-banks",
+    "sable",
+    "gloucester"
+   ],
+   "The We’re Here sails home, loaded"
+  ],
+  [
+   11,
+   "as they rolled out of San Diego in the dawn of Sunday",
+   [
+    "san-diego",
+    "barstow",
+    "needles",
+    "albuquerque"
+   ],
+   "Cheyne’s special: San Diego to New Mexico"
+  ],
+  [
+   11,
+   "swung her over the great lift from Albuquerque",
+   [
+    "albuquerque",
+    "raton",
+    "la-junta",
+    "dodge-city"
+   ],
+   "Over the Raton Pass and across the plains"
+  ],
+  [
+   11,
+   "as they changed engines at Fort Madison",
+   [
+    "dodge-city",
+    "fort-madison",
+    "chicago"
+   ],
+   "On to Chicago, 57 hours from San Diego"
+  ],
+  [
+   11,
+   "into Buffalo and the arms of the New York Central",
+   [
+    "chicago",
+    "buffalo",
+    "albany",
+    "boston"
+   ],
+   "Chicago, Buffalo and Albany to Boston"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "I live to Gloucester",
+   "gloucester"
+  ],
+  [
+   3,
+   "went overboard on Le Have",
+   "lahave"
+  ],
+  [
+   3,
+   "declared war on Sable Island",
+   "sable"
+  ],
+  [
+   3,
+   "Eastern Point about September",
+   "eastern-point"
+  ],
+  [
+   3,
+   "Ner Boston",
+   "boston"
+  ],
+  [
+   6,
+   "Bay of Bulls",
+   "bay-of-bulls"
+  ],
+  [
+   6,
+   "the last o’ the old Marblehead heel-tappers",
+   "marblehead"
+  ],
+  [
+   7,
+   "Le Have, Western, Banquereau",
+   "banquereau"
+  ],
+  [
+   7,
+   "Frenchman,” said Uncle Salters, scornfully",
+   "st-pierre"
+  ],
+  [
+   7,
+   "Provincetown, Harwich, Chatham",
+   "provincetown"
+  ],
+  [
+   9,
+   "make the shoals by the Virgin",
+   "virgin"
+  ],
+  [
+   11,
+   "repeated from San Francisco",
+   "san-francisco"
+  ],
+  [
+   11,
+   "is at Los Angeles, isn’t she",
+   "los-angeles"
+  ]
+ ]
+}
