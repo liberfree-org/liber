@@ -115,3 +115,6 @@ Merged PR 93. Audio installed: Arrowsmith 94%, Aspects 96%, Nightmare Abbey 92%,
 
 ## Run 17 (2026-12-12 12:41 UTC)
 4 READY, smoke PASS: The Time Machine, Don Juan (map), Hadrian the Seventh (map, no LibriVox solo recording found), Clouds of Witness (map, US-ONLY: Sayers d.1957).
+
+## Run 17 (2026-12-12 13:08 UTC)
+Merged PR 94. Audio: Time Machine 96%, Clouds of Witness 91% installed; Don Juan skipped (recording covers 1 of 42 chapters). Through the Looking-Glass: 50 Tenniel plates added from IA throughlookinggl00carruoft (1899 Macmillan).
