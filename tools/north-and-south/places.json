@@ -1,0 +1,521 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Gaskell",
+ "description": "From a Hampshire parsonage to the cotton mills of Milton, and from Harley Street to Cadiz and Corfu.",
+ "start": "harley",
+ "view": {
+  "center": [
+   -1.8,
+   52.8
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "south",
+   "Hampshire and the south",
+   [
+    "South"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "north",
+   "Milton and the north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "harley",
+   "name": "Harley Street, London",
+   "lat": 51.5205,
+   "lon": -0.15,
+   "region": "London",
+   "names": [
+    "Harley Street"
+   ],
+   "about": "The Shaws’ town house, where Margaret has lived since childhood and where the book opens and ends.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The capital, where Margaret was brought up with her aunt and cousin and where Henry Lennox practises law.",
+   "zoom": 11
+  },
+  {
+   "id": "helstone",
+   "name": "Helstone",
+   "lat": 50.99,
+   "lon": -1.45,
+   "region": "South",
+   "names": [
+    "Helstone"
+   ],
+   "about": "An invented Hampshire village on the edge of the New Forest, where Mr. Hale is the parson. Placed roughly: Gaskell never says exactly where it lies.",
+   "zoom": 10,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "newforest",
+   "name": "The New Forest",
+   "lat": 50.88,
+   "lon": -1.58,
+   "region": "South",
+   "names": [
+    "New Forest"
+   ],
+   "about": "The ancient royal forest in Hampshire that Gaskell had in mind when she imagined Helstone.",
+   "zoom": 9
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "South",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Home of Mr. Bell’s college and the world of Mr. Hale’s youth.",
+   "zoom": 11
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "South",
+   "names": [
+    "Plymouth"
+   ],
+   "about": "The Devon seaport where Edith and her new husband are seen aboard ship for the voyage to Corfu.",
+   "zoom": 10
+  },
+  {
+   "id": "milton",
+   "name": "Milton-Northern",
+   "lat": 53.48,
+   "lon": -2.24,
+   "region": "North",
+   "names": [
+    "Milton-Northern",
+    "Milton"
+   ],
+   "about": "Gaskell’s invented cotton town in the northern county of “Darkshire”, closely modelled on Manchester. Placed roughly near Manchester.",
+   "zoom": 11,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "heston",
+   "name": "Heston",
+   "lat": 53.65,
+   "lon": -3.0,
+   "region": "North",
+   "names": [
+    "Heston"
+   ],
+   "about": "An invented seaside town near Milton, standing in for the Lancashire resorts. Placed roughly on that coast.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "North",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port of the north-west, from where ships sailed for Spain and the Mediterranean.",
+   "zoom": 11
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.527,
+   "lon": -6.2886,
+   "region": "Abroad",
+   "names": [
+    "Cadiz"
+   ],
+   "about": "A port on Spain’s Atlantic coast, in Andalusia, where British merchants had long done business.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "corfu",
+   "name": "Corfu",
+   "lat": 39.6243,
+   "lon": 19.9217,
+   "region": "Abroad",
+   "names": [
+    "Corfu"
+   ],
+   "about": "The largest of the Ionian Islands, then a British protectorate with an army garrison.",
+   "zoom": 9
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "Abroad",
+   "names": [
+    "Naples"
+   ],
+   "about": "The great city of southern Italy, a favourite place for English families to spend the winter.",
+   "zoom": 9
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.9068,
+   "lon": -43.1729,
+   "region": "Abroad",
+   "names": [
+    "Rio"
+   ],
+   "about": "The capital of Brazil and a busy harbour for ships from Europe.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "harley"
+  ],
+  [
+   2,
+   null,
+   "helstone"
+  ],
+  [
+   3,
+   null,
+   "helstone"
+  ],
+  [
+   4,
+   null,
+   "helstone"
+  ],
+  [
+   5,
+   null,
+   "helstone"
+  ],
+  [
+   6,
+   null,
+   "helstone"
+  ],
+  [
+   7,
+   null,
+   "milton"
+  ],
+  [
+   8,
+   null,
+   "milton"
+  ],
+  [
+   9,
+   null,
+   "milton"
+  ],
+  [
+   10,
+   null,
+   "milton"
+  ],
+  [
+   11,
+   null,
+   "milton"
+  ],
+  [
+   12,
+   null,
+   "milton"
+  ],
+  [
+   13,
+   null,
+   "milton"
+  ],
+  [
+   14,
+   null,
+   "milton"
+  ],
+  [
+   15,
+   null,
+   "milton"
+  ],
+  [
+   16,
+   null,
+   "milton"
+  ],
+  [
+   17,
+   null,
+   "milton"
+  ],
+  [
+   18,
+   null,
+   "milton"
+  ],
+  [
+   19,
+   null,
+   "milton"
+  ],
+  [
+   20,
+   null,
+   "milton"
+  ],
+  [
+   21,
+   null,
+   "milton"
+  ],
+  [
+   22,
+   null,
+   "milton"
+  ],
+  [
+   23,
+   null,
+   "milton"
+  ],
+  [
+   24,
+   null,
+   "milton"
+  ],
+  [
+   25,
+   null,
+   "milton"
+  ],
+  [
+   26,
+   null,
+   "milton"
+  ],
+  [
+   27,
+   null,
+   "milton"
+  ],
+  [
+   28,
+   null,
+   "milton"
+  ],
+  [
+   29,
+   null,
+   "milton"
+  ],
+  [
+   30,
+   null,
+   "milton"
+  ],
+  [
+   31,
+   null,
+   "milton"
+  ],
+  [
+   32,
+   null,
+   "milton"
+  ],
+  [
+   33,
+   null,
+   "milton"
+  ],
+  [
+   34,
+   null,
+   "milton"
+  ],
+  [
+   35,
+   null,
+   "milton"
+  ],
+  [
+   36,
+   null,
+   "milton"
+  ],
+  [
+   37,
+   null,
+   "milton"
+  ],
+  [
+   38,
+   null,
+   "milton"
+  ],
+  [
+   39,
+   null,
+   "milton"
+  ],
+  [
+   40,
+   null,
+   "milton"
+  ],
+  [
+   41,
+   null,
+   "milton"
+  ],
+  [
+   42,
+   null,
+   "milton"
+  ],
+  [
+   44,
+   null,
+   "harley"
+  ],
+  [
+   46,
+   null,
+   "helstone"
+  ],
+  [
+   47,
+   null,
+   "harley"
+  ],
+  [
+   48,
+   null,
+   "harley"
+  ],
+  [
+   50,
+   null,
+   "milton"
+  ],
+  [
+   51,
+   null,
+   "harley"
+  ],
+  [
+   52,
+   null,
+   "harley"
+  ],
+  [
+   43,
+   "My niece will reside with me in Harley Street",
+   "harley"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   1,
+   "Corfu, where his regiment",
+   "corfu"
+  ],
+  [
+   1,
+   "after the New Forest",
+   "newforest"
+  ],
+  [
+   2,
+   "he was still at Rio",
+   "rio"
+  ],
+  [
+   3,
+   "embarked at Plymouth",
+   "plymouth"
+  ],
+  [
+   4,
+   "your old tutor at Oxford",
+   "oxford"
+  ],
+  [
+   7,
+   "branch railway that led to Heston",
+   "heston"
+  ],
+  [
+   14,
+   "At Cadiz, or somewhere near it",
+   "cadiz"
+  ],
+  [
+   18,
+   "She has got to Naples",
+   "naples"
+  ],
+  [
+   31,
+   "sail from London as well as from Liverpool",
+   "liverpool"
+  ]
+ ]
+}
