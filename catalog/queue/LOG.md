@@ -88,3 +88,6 @@ Newest last. One block per run.
 
 ## Run 12 (2026-12-12 08:14 UTC)
 Pace lowered to 4/hour (Charlie). 6 shipped: The Problems of Philosophy (US-only), Saint Joan (map), Babbitt, Point Counter Point (US-only), Zuleika Dobson, The House of Mirth (map). Old Curiosity Shop, Main Street, Principia Ethica, Education of Henry Adams re-queued. Run 11 merged as PR 88.
+
+## Run 13 (2026-12-12 09:01 UTC)
+4 shipped (pace 4/hour): The Old Curiosity Shop, Main Street (map), Principia Ethica (US-only), The Education of Henry Adams (map). Read-to-me installed for 19 run 9-10 books (82-97% matched). Run 12 merged as PR 89.
