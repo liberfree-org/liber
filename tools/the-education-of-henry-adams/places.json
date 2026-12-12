@@ -1,0 +1,359 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Adams’s education, from Boston to Berlin, Rome, London, Washington and Paris.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Adams",
+ "start": "boston",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   45
+  ],
+  "zoom": 1.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "massachusetts",
+   "Boston and Harvard",
+   [
+    "Massachusetts"
+   ]
+  ],
+  [
+   "washington",
+   "Washington",
+   [
+    "District of Columbia"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Germany",
+    "Italy",
+    "England",
+    "France"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Illinois",
+    "Caribbean",
+    "Egypt"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "major": true,
+   "name": "Boston",
+   "lat": 42.358,
+   "lon": -71.064,
+   "region": "Massachusetts",
+   "names": [
+    "Boston",
+    "Beacon Hill",
+    "Mount Vernon Street",
+    "Beacon Street"
+   ],
+   "about": "Henry’s birthplace, on Beacon Hill. His summer home was the Adams house in Quincy, and his Boston grandfather’s houses are in the town."
+  },
+  {
+   "id": "quincy",
+   "name": "Quincy",
+   "lat": 42.253,
+   "lon": -71.002,
+   "region": "Massachusetts",
+   "names": [
+    "Quincy"
+   ],
+   "about": "The Adams family seat, south of Boston: the old President’s house, the church and the family tombs. It is where Henry spent his summers and thought of home."
+  },
+  {
+   "id": "cambridge",
+   "name": "Harvard College",
+   "lat": 42.374,
+   "lon": -71.117,
+   "region": "Massachusetts",
+   "names": [
+    "Harvard",
+    "Cambridge"
+   ],
+   "about": "Across the Charles River from Boston. Henry studies there from 1854 to 1858, and teaches there again in the 1870s."
+  },
+  {
+   "id": "washington",
+   "major": true,
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "District of Columbia",
+   "names": [
+    "Washington"
+   ],
+   "about": "The capital, where Henry visits as a boy, comes back in 1860 and 1868, and lives through the later chapters, near La Fayette Square and the White House."
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "names": [
+    "Berlin"
+   ],
+   "about": "Where Henry went in 1858 to study civil law and learn German, and found neither."
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.738,
+   "region": "Germany",
+   "names": [
+    "Dresden"
+   ],
+   "about": "Henry and his sister moved here from Berlin in 1859 to continue the German education."
+  },
+  {
+   "id": "rome",
+   "major": true,
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.496,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Henry spends the winter of 1859 to 1860 here and returns in 1865. It is where he looks at Gibbon’s ruins and fails to learn what he expected."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Henry reaches Naples in June 1860 as Garibaldi’s expedition begins to overturn the old Kingdom of the Two Sicilies."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.255,
+   "region": "Italy",
+   "names": [
+    "Florence"
+   ],
+   "about": "Henry joins his sister here in 1860 before heading north."
+  },
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Henry lives here from 1861 to 1868 as his father’s secretary at the American Legation, in Portland Place."
+  },
+  {
+   "id": "paris",
+   "major": true,
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Henry visits the Paris of 1867 and 1868, and returns in 1900 for the Great Exposition and the dynamos."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Site of the World’s Columbian Exposition in 1893, where Adams tries to read the future in the new machinery."
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "lat": 23.113,
+   "lon": -82.366,
+   "region": "Caribbean",
+   "names": [
+    "Cuba",
+    "Havana"
+   ],
+   "about": "Adams visits the island with Clarence King in 1894, four years before the Spanish-American War."
+  },
+  {
+   "id": "nile",
+   "name": "The Nile at Assouan",
+   "lat": 24.088,
+   "lon": 32.9,
+   "region": "Egypt",
+   "names": [
+    "Assouan"
+   ],
+   "about": "On a winter journey in 1898 Adams hears by telegram that the United States is going to war."
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.5,
+   "lon": 14.0,
+   "region": "Italy",
+   "names": [
+    "Sicily"
+   ],
+   "about": "In 1901 Adams and the Lodges tour the island, which for him is a lesson in catastrophe."
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.487,
+   "region": "France",
+   "names": [
+    "Chartres"
+   ],
+   "about": "The cathedral that Adams makes his symbol of the unity of the twelfth century, in contrast to the dynamo."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "boston"
+  ],
+  [
+   3,
+   "The President’s place at Quincy",
+   "quincy"
+  ],
+  [
+   6,
+   null,
+   "cambridge"
+  ],
+  [
+   5,
+   null,
+   "washington"
+  ],
+  [
+   7,
+   null,
+   "berlin"
+  ],
+  [
+   8,
+   "A few days at Dresden in the spring weather",
+   "dresden"
+  ],
+  [
+   8,
+   "to Naples",
+   "naples"
+  ],
+  [
+   8,
+   "joined his sister in Florence",
+   "florence"
+  ],
+  [
+   8,
+   null,
+   "rome"
+  ],
+  [
+   10,
+   null,
+   "london"
+  ],
+  [
+   24,
+   "to Chicago to see the Exposition",
+   "chicago"
+  ],
+  [
+   25,
+   "to go to Cuba",
+   "cuba"
+  ],
+  [
+   25,
+   "set across the Nile from Assouan",
+   "nile"
+  ],
+  [
+   26,
+   "April in Sicily and Rome",
+   "sicily"
+  ],
+  [
+   27,
+   "Gallery of Machines at the Great Exposition",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "He went on to Naples",
+   [
+    "rome",
+    "naples",
+    "florence"
+   ],
+   "Italy in the summer of 1860"
+  ]
+ ],
+ "mentions": [
+  [
+   16,
+   "while they were at Rome",
+   "rome"
+  ],
+  [
+   16,
+   "Rue du Bac",
+   "paris"
+  ],
+  [
+   34,
+   "from Chartres to Rouen",
+   "chartres"
+  ],
+  [
+   27,
+   "at the Louvre and at Chartres",
+   "chartres"
+  ]
+ ]
+}
