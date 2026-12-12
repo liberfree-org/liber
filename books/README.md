@@ -3,7 +3,7 @@
 Each Liber book lives here twice:
 
 - `pride-and-prejudice/` is the **source package** and the streamed edition. Serve the folder and it reads. This folder is the source of truth: edit it directly, and keep paragraph IDs stable.
-- `pride-and-prejudice.liber` is the same folder zipped, built with `tools/liber-pack.py`.
+- `pride-and-prejudice.liber` is the same folder zipped. .liber files are build outputs and aren't committed: the Bookstream build and CI pack them with `node tools/liber-pack.mjs <folder>` (or `--all books`). `tools/liber-pack.py` does the same with Python and also checks the folder.
 
 ## Rebuild
 

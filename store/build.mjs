@@ -8,6 +8,7 @@ import { checkBook } from "../tools/libercheck/node.mjs";
 import { formatText } from "../tools/libercheck/libercheck.mjs";
 import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
+import { packTo } from "../tools/liber-pack.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -45,11 +46,17 @@ const shown = books.filter((b) => b.status === "live" || SHOW_SOON);
 const bySlug = new Map(books.map((b) => [b.slug, b]));
 const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.book === slug));
 
-// ---------- 0. libercheck gate: Bookstream never publishes a book that fails the Liber spec ----------
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist, { recursive: true });
+
+// ---------- 0. pack every .liber here (they're build outputs, not committed), then the libercheck gate:
+// Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
   const failed = [];
   for (const b of cat.books) {
-    const { reports } = await checkBook(join(booksDir, b.slug), { lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
+    const liber = join(dist, b.slug + ".liber");
+    packTo(join(booksDir, b.slug), liber);
+    const { reports } = await checkBook(join(booksDir, b.slug), { liber, lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
     for (const r of reports) if (r.status === "fail") failed.push(formatText(r));
   }
   if (failed.length) {
@@ -64,13 +71,9 @@ const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.b
   if (noCover.length) { console.error(`covers: not publishing. No cover for ${noCover.join(", ")}. Run: node tools/covers/make-covers.mjs <slug>`); process.exit(1); }
 }
 
-rmSync(dist, { recursive: true, force: true });
-mkdirSync(dist, { recursive: true });
-
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
 for (const b of cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
-  cpSync(join(booksDir, b.slug + ".liber"), join(dist, b.slug + ".liber"));
   // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
