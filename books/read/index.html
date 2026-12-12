@@ -71,14 +71,20 @@
   .theme button[aria-checked="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   footer { margin-top: 2.5rem; }
+  .home-wrap { display: flex; align-items: baseline; gap: 0.8rem; }
+  a.home { font: 0.95rem var(--sans); text-decoration: none; white-space: nowrap; padding: 0.4rem 0; }
+  a.home:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <h1>LIBER</h1>
-    <span class="note" id="offline" hidden>Offline</span>
+    <span class="home-wrap"><span class="note" id="offline" hidden>Offline</span>
+    <a class="home" id="home" href="/">&larr; <span id="home-name">Home</span></a></span>
   </header>
+  <script>(function () { var h = location.hostname, n = /bookstream/.test(h) ? "Bookstream" : /liberfree/.test(h) ? "Liber home" : "Home";
+    document.getElementById("home-name").textContent = n; document.getElementById("home").setAttribute("aria-label", "Back to " + (n === "Home" ? "the home page" : n)); })();</script>
   <p class="note" style="margin-top:0.2rem">Your books, kept on this device. They open with no signal.</p>
 
   <div id="tip"></div>
