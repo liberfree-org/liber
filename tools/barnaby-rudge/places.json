@@ -1,0 +1,784 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "description": "From the Maypole in Epping Forest to the Golden Key in Clerkenwell, and across London in the riot week of June 1780.",
+ "start": "maypole",
+ "view": {
+  "center": [
+   -0.06,
+   51.55
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "essex",
+   "Chigwell and the forest",
+   [
+    "Essex"
+   ]
+  ],
+  [
+   "city",
+   "The City and Clerkenwell",
+   [
+    "City"
+   ]
+  ],
+  [
+   "west",
+   "Westminster and the west",
+   [
+    "West"
+   ]
+  ],
+  [
+   "south",
+   "South of the river",
+   [
+    "South"
+   ]
+  ],
+  [
+   "north",
+   "North of the town",
+   [
+    "North"
+   ]
+  ],
+  [
+   "east",
+   "The east end",
+   [
+    "East"
+   ]
+  ],
+  [
+   "far",
+   "Further afield",
+   [
+    "Far"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "maypole",
+   "name": "The Maypole, Chigwell",
+   "lat": 51.617,
+   "lon": 0.086,
+   "region": "Essex",
+   "names": [
+    "Maypole",
+    "Chigwell"
+   ],
+   "about": "The old inn on the edge of Epping Forest where the story opens in 1775. Chigwell is a real Essex village, and the inn is set there, but its exact position is a guess.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true
+  },
+  {
+   "id": "warren",
+   "name": "The Warren",
+   "lat": 51.615,
+   "lon": 0.066,
+   "region": "Essex",
+   "names": [
+    "the Warren",
+    "Warren"
+   ],
+   "about": "The Haredale family’s old red-brick house, a short way from the Maypole. Dickens invented it, so its position on the map is rough.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "epping",
+   "name": "Epping Forest",
+   "lat": 51.665,
+   "lon": 0.05,
+   "region": "Essex",
+   "names": [
+    "Epping Forest"
+   ],
+   "about": "The ancient woodland north-east of London that gives the Maypole its lonely setting.",
+   "zoom": 7
+  },
+  {
+   "id": "goldenkey",
+   "name": "The Golden Key, Clerkenwell",
+   "lat": 51.5235,
+   "lon": -0.1055,
+   "region": "City",
+   "names": [
+    "Golden Key",
+    "Clerkenwell"
+   ],
+   "about": "The locksmith Gabriel Varden’s house and workshop, named for the huge gilded key over his door. Clerkenwell is real. The house is invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true
+  },
+  {
+   "id": "barbican",
+   "name": "Barbican",
+   "lat": 51.52,
+   "lon": -0.0935,
+   "region": "City",
+   "names": [
+    "Barbican"
+   ],
+   "about": "A narrow-streeted district just inside the City wall, where Sim Tappertit and his fellow apprentices hold their secret meetings.",
+   "zoom": 7
+  },
+  {
+   "id": "smithfield",
+   "name": "Smithfield",
+   "lat": 51.5185,
+   "lon": -0.1015,
+   "region": "City",
+   "names": [
+    "Smithfield"
+   ],
+   "about": "London’s old livestock and meat market, north-west of the City. It lies close to Newgate.",
+   "zoom": 7
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.5155,
+   "lon": -0.1021,
+   "region": "City",
+   "names": [
+    "Newgate"
+   ],
+   "about": "London’s main prison, beside the Old Bailey courts, where condemned prisoners awaited execution.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5112,
+   "lon": -0.11,
+   "region": "City",
+   "names": [
+    "the Temple",
+    "Temple Gardens"
+   ],
+   "about": "The legal precinct by the Thames, where Sir John Chester keeps his elegant chambers.",
+   "zoom": 7
+  },
+  {
+   "id": "temple-bar",
+   "name": "Temple Bar",
+   "lat": 51.5131,
+   "lon": -0.1113,
+   "region": "City",
+   "names": [
+    "Temple Bar"
+   ],
+   "about": "The stone gateway between Fleet Street and the Strand, and the western boundary of the City of London.",
+   "zoom": 7
+  },
+  {
+   "id": "fleet-street",
+   "name": "Fleet Street",
+   "lat": 51.5142,
+   "lon": -0.1075,
+   "region": "City",
+   "names": [
+    "Fleet Street",
+    "Saint Dunstan"
+   ],
+   "about": "The street running west from Ludgate, home to St Dunstan’s church and its clock with striking giants.",
+   "zoom": 7
+  },
+  {
+   "id": "fleet-prison",
+   "name": "The Fleet Prison",
+   "lat": 51.5135,
+   "lon": -0.1054,
+   "region": "City",
+   "names": [
+    "Fleet Prison"
+   ],
+   "about": "A prison for debtors beside the Fleet ditch. Before 1754 it was also a place for hurried marriages.",
+   "zoom": 7
+  },
+  {
+   "id": "holborn",
+   "name": "Holborn",
+   "lat": 51.5174,
+   "lon": -0.11,
+   "region": "City",
+   "names": [
+    "Holborn"
+   ],
+   "about": "The long street running west from the City. The vintner Mr. Langdale keeps his shop and distillery on Holborn Hill.",
+   "zoom": 7
+  },
+  {
+   "id": "london-bridge",
+   "name": "London Bridge",
+   "lat": 51.5079,
+   "lon": -0.0877,
+   "region": "City",
+   "names": [
+    "London Bridge"
+   ],
+   "about": "For centuries the City’s only bridge across the Thames, linking it to Southwark.",
+   "zoom": 7
+  },
+  {
+   "id": "moorfields",
+   "name": "Moorfields",
+   "lat": 51.5195,
+   "lon": -0.087,
+   "region": "City",
+   "names": [
+    "Moorfields"
+   ],
+   "about": "An open space north of the City, near a Catholic chapel that the rioters attack.",
+   "zoom": 7
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "West",
+   "names": [
+    "Westminster"
+   ],
+   "about": "Home of Parliament, a separate town to the west of the City. The great crowd gathers here on 2 June 1780.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "westminster-bridge",
+   "name": "Westminster Bridge",
+   "lat": 51.5008,
+   "lon": -0.1219,
+   "region": "West",
+   "names": [
+    "Westminster Bridge"
+   ],
+   "about": "The stone bridge, completed in 1750, by which the Westminster division of the crowd approaches the Houses of Parliament.",
+   "zoom": 7
+  },
+  {
+   "id": "covent-garden",
+   "name": "Covent Garden",
+   "lat": 51.5129,
+   "lon": -0.1243,
+   "region": "West",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "A fashionable district of coffeehouses, theatres and gaming-tables, with a famous fruit and vegetable market.",
+   "zoom": 7
+  },
+  {
+   "id": "lincolns-inn",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.516,
+   "lon": -0.117,
+   "region": "West",
+   "names": [
+    "Lincoln’s Inn Fields"
+   ],
+   "about": "A large square beside the Inns of Court, where one of the Catholic embassy chapels stood.",
+   "zoom": 7
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury Square",
+   "lat": 51.5203,
+   "lon": -0.1225,
+   "region": "West",
+   "names": [
+    "Bloomsbury Square"
+   ],
+   "about": "A fashionable square in the north-west of the town, where Lord Mansfield, the Lord Chief Justice, had his house.",
+   "zoom": 7
+  },
+  {
+   "id": "st-giles",
+   "name": "St Giles",
+   "lat": 51.5163,
+   "lon": -0.1262,
+   "region": "West",
+   "names": [
+    "Saint Giles"
+   ],
+   "about": "A poor and crowded district west of Holborn, near Tottenham Court Road.",
+   "zoom": 7
+  },
+  {
+   "id": "tyburn",
+   "name": "Tyburn",
+   "lat": 51.5131,
+   "lon": -0.1589,
+   "region": "West",
+   "names": [
+    "Tyburn"
+   ],
+   "about": "The gallows on the Oxford Road, near today’s Marble Arch, where London’s condemned prisoners were hanged in public until 1783.",
+   "zoom": 7
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "West",
+   "names": [
+    "Chelsea"
+   ],
+   "about": "A village on the Thames west of London, reached by the road through Kensington.",
+   "zoom": 7
+  },
+  {
+   "id": "southwark",
+   "name": "Southwark",
+   "lat": 51.504,
+   "lon": -0.09,
+   "region": "South",
+   "names": [
+    "Southwark"
+   ],
+   "about": "The crowded district south of London Bridge, full of inns, prisons and cheap lodgings.",
+   "zoom": 7
+  },
+  {
+   "id": "st-georges",
+   "name": "St. George’s Fields",
+   "lat": 51.4985,
+   "lon": -0.1063,
+   "region": "South",
+   "names": [
+    "St. George’s Fields"
+   ],
+   "about": "Open ground on the south bank of the Thames, where the crowd gathers before marching on Parliament.",
+   "zoom": 7
+  },
+  {
+   "id": "blackfriars",
+   "name": "Blackfriars Bridge",
+   "lat": 51.5098,
+   "lon": -0.104,
+   "region": "South",
+   "names": [
+    "Blackfriars"
+   ],
+   "about": "A toll bridge over the Thames, opened in 1769.",
+   "zoom": 7
+  },
+  {
+   "id": "kings-bench",
+   "name": "King’s Bench Prison",
+   "lat": 51.4975,
+   "lon": -0.0975,
+   "region": "South",
+   "names": [
+    "King’s Bench"
+   ],
+   "about": "A prison for debtors in Southwark.",
+   "zoom": 7
+  },
+  {
+   "id": "lambeth",
+   "name": "Lambeth Palace",
+   "lat": 51.4954,
+   "lon": -0.1195,
+   "region": "South",
+   "names": [
+    "Lambeth"
+   ],
+   "about": "The Archbishop of Canterbury’s London residence, on the south bank opposite Westminster.",
+   "zoom": 7
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.147,
+   "region": "North",
+   "names": [
+    "Highgate"
+   ],
+   "about": "A village on a hill north of London, outside the built-up town.",
+   "zoom": 7
+  },
+  {
+   "id": "caen-wood",
+   "name": "Caen Wood (Kenwood)",
+   "lat": 51.5712,
+   "lon": -0.1653,
+   "region": "North",
+   "names": [
+    "Caen Wood"
+   ],
+   "about": "Lord Mansfield’s country house, between Hampstead and Highgate.",
+   "zoom": 7
+  },
+  {
+   "id": "whitechapel",
+   "name": "The Black Lion, Whitechapel",
+   "lat": 51.5154,
+   "lon": -0.0659,
+   "region": "East",
+   "names": [
+    "Black Lion",
+    "Whitechapel"
+   ],
+   "about": "The inn where the Maypole’s landlord stays on his trips to London. Whitechapel is a real district east of the City. The inn is invented and placed roughly.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "tower",
+   "name": "Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "East",
+   "names": [
+    "Tower of London",
+    "Tower Street"
+   ],
+   "about": "The old fortress by the river, east of the City. Tower Street leads from it to the Monument.",
+   "zoom": 7
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.4545,
+   "lon": -2.5879,
+   "region": "Far",
+   "names": [
+    "Bristol"
+   ],
+   "about": "A busy western port, about 120 miles from London by the mail coach.",
+   "zoom": 7
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "region": "Far",
+   "names": [
+    "Savannah"
+   ],
+   "about": "A port in Georgia, held by the British in the American War of Independence and besieged in 1779.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "maypole"
+  ],
+  [
+   3,
+   null,
+   "maypole"
+  ],
+  [
+   5,
+   null,
+   "goldenkey"
+  ],
+  [
+   6,
+   "not far from London Bridge",
+   "southwark"
+  ],
+  [
+   8,
+   null,
+   "goldenkey"
+  ],
+  [
+   9,
+   "he hurried on to Barbican",
+   "barbican"
+  ],
+  [
+   11,
+   null,
+   "maypole"
+  ],
+  [
+   14,
+   "frugal dinner at the Black Lion",
+   "whitechapel"
+  ],
+  [
+   16,
+   null,
+   "temple"
+  ],
+  [
+   20,
+   null,
+   "goldenkey"
+  ],
+  [
+   21,
+   null,
+   "warren"
+  ],
+  [
+   24,
+   null,
+   "temple"
+  ],
+  [
+   29,
+   null,
+   "covent-garden"
+  ],
+  [
+   31,
+   null,
+   "maypole"
+  ],
+  [
+   32,
+   "made the best of his way to the Crooked Billet",
+   "tower"
+  ],
+  [
+   34,
+   null,
+   "maypole"
+  ],
+  [
+   38,
+   "went down on foot to Westminster",
+   "westminster"
+  ],
+  [
+   41,
+   "Saint Dunstan’s giants",
+   "fleet-street"
+  ],
+  [
+   42,
+   null,
+   "goldenkey"
+  ],
+  [
+   44,
+   "pass through Westminster Hall into Palace Yard",
+   "westminster"
+  ],
+  [
+   48,
+   "alighted at the foot of Westminster Bridge",
+   "westminster-bridge"
+  ],
+  [
+   50,
+   "At the head of that division",
+   "westminster"
+  ],
+  [
+   56,
+   null,
+   "maypole"
+  ],
+  [
+   60,
+   "disperse from about the Warren",
+   "warren"
+  ],
+  [
+   65,
+   null,
+   "newgate"
+  ],
+  [
+   67,
+   "Bloomsbury Square",
+   "bloomsbury"
+  ],
+  [
+   69,
+   null,
+   "smithfield"
+  ],
+  [
+   73,
+   null,
+   "whitechapel"
+  ],
+  [
+   76,
+   null,
+   "temple"
+  ],
+  [
+   80,
+   "did not walk near the Golden Key",
+   "goldenkey"
+  ],
+  [
+   82,
+   "mail-coach office at Bristol",
+   "bristol"
+  ],
+  [
+   83,
+   null,
+   "maypole"
+  ]
+ ],
+ "routes": [
+  [
+   50,
+   "for its approach to the scene of action",
+   [
+    "st-georges",
+    "westminster-bridge",
+    "westminster"
+   ],
+   "The march on Parliament, 2 June 1780"
+  ],
+  [
+   67,
+   "marched away to Lord Mansfield’s country seat",
+   [
+    "bloomsbury",
+    "caen-wood"
+   ],
+   "From Lord Mansfield’s town house to his country house"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "when she set out for Tyburn",
+   "tyburn"
+  ],
+  [
+   2,
+   "borders of Epping Forest",
+   "epping"
+  ],
+  [
+   2,
+   "owner of the Warren",
+   "warren"
+  ],
+  [
+   5,
+   "busy trades in Clerkenwell",
+   "goldenkey"
+  ],
+  [
+   5,
+   "connecting Highgate with Whitechapel",
+   "highgate"
+  ],
+  [
+   5,
+   "connecting Highgate with Whitechapel",
+   "whitechapel"
+  ],
+  [
+   9,
+   "Temple Bar",
+   "temple-bar"
+  ],
+  [
+   9,
+   "marry her at the Fleet",
+   "fleet-prison"
+  ],
+  [
+   9,
+   "Fleet Market",
+   "fleet-street"
+  ],
+  [
+   17,
+   "Kensington or Chelsea",
+   "chelsea"
+  ],
+  [
+   32,
+   "Islington and so on to Highgate",
+   "highgate"
+  ],
+  [
+   45,
+   "Saint Giles’s",
+   "st-giles"
+  ],
+  [
+   53,
+   "towards Moorfields",
+   "moorfields"
+  ],
+  [
+   62,
+   "Holborn Hill",
+   "holborn"
+  ],
+  [
+   64,
+   "poured into Lincoln’s Inn Fields",
+   "lincolns-inn"
+  ],
+  [
+   44,
+   "take boat to London Bridge",
+   "london-bridge"
+  ],
+  [
+   67,
+   "Caen Wood",
+   "caen-wood"
+  ],
+  [
+   68,
+   "Lambeth Palace",
+   "lambeth"
+  ],
+  [
+   68,
+   "Tollhouses on Blackfriars Bridge",
+   "blackfriars"
+  ],
+  [
+   68,
+   "gates of the King’s Bench",
+   "kings-bench"
+  ],
+  [
+   68,
+   "Fleet Prisons being opened",
+   "fleet-prison"
+  ],
+  [
+   73,
+   "defence of the Savannah, father",
+   "savannah"
+  ]
+ ]
+}
