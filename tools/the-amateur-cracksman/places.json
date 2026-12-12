@@ -1,0 +1,610 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Raffles’s London, the Dorset cricket week, an Australian ride and a voyage to the Red Sea.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hornung",
+ "start": "albany",
+ "view": {
+  "center": [
+   5,
+   45
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "Raffles’s London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "The English country",
+   [
+    "England"
+   ]
+  ],
+  [
+   "australia",
+   "Melbourne and the bush",
+   [
+    "Australia"
+   ]
+  ],
+  [
+   "at-sea",
+   "The voyage of the Uhlan",
+   [
+    "At sea"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5086,
+   "lon": -0.1405,
+   "region": "London",
+   "names": [
+    "Albany"
+   ],
+   "about": "Raffles’s rooms, in a set of bachelor chambers off Piccadilly. Most of the stories begin or end here.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5074,
+   "lon": -0.14,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "The great street along which Raffles and Bunny walk between the Albany and Bond Street, often in fog."
+  },
+  {
+   "id": "bond-street",
+   "name": "Bond Street",
+   "lat": 51.5114,
+   "lon": -0.144,
+   "region": "London",
+   "names": [
+    "Bond Street"
+   ],
+   "about": "The street of jewellers in Mayfair, and the scene of the first burglary and of a later quarrel."
+  },
+  {
+   "id": "mount-street",
+   "name": "Mount Street",
+   "lat": 51.5101,
+   "lon": -0.1503,
+   "region": "London",
+   "names": [
+    "Mount Street"
+   ],
+   "about": "Where Bunny keeps the flat he cannot afford."
+  },
+  {
+   "id": "st-johns-wood",
+   "name": "St. John’s Wood",
+   "lat": 51.534,
+   "lon": -0.174,
+   "region": "London",
+   "names": [
+    "St. John’s Wood"
+   ],
+   "about": "The suburb of big villas where the diamond millionaire Rosenthall has made his home."
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "London",
+   "names": [
+    "Chelsea"
+   ],
+   "about": "The artists’ quarter, where Raffles keeps a studio as a place to change clothes."
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s",
+   "lat": 51.5294,
+   "lon": -0.1727,
+   "region": "London",
+   "names": [
+    "Lord’s"
+   ],
+   "about": "The home of English cricket, where Raffles bowls and is noticed by Lord Amersteth."
+  },
+  {
+   "id": "willesden",
+   "name": "Willesden",
+   "lat": 51.547,
+   "lon": -0.242,
+   "region": "London",
+   "names": [
+    "Willesden"
+   ],
+   "about": "The north-west edge of London, where the miser Baird lives behind a spiked wall."
+  },
+  {
+   "id": "strand",
+   "name": "Wellington Street, Strand",
+   "lat": 51.5125,
+   "lon": -0.119,
+   "region": "London",
+   "names": [
+    "Wellington Street, Strand"
+   ],
+   "about": "The lawyer Addenbrooke’s offices, near the law courts."
+  },
+  {
+   "id": "cafe-royal",
+   "name": "Café Royal",
+   "lat": 51.51,
+   "lon": -0.1337,
+   "region": "London",
+   "names": [
+    "Café Royal"
+   ],
+   "about": "The restaurant where the picture bargain is sealed over lunch."
+  },
+  {
+   "id": "metropole",
+   "name": "The Métropole",
+   "lat": 51.5068,
+   "lon": -0.125,
+   "region": "London",
+   "names": [
+    "Métropole"
+   ],
+   "about": "The grand hotel in Northumberland Avenue where the Queenslander stays."
+  },
+  {
+   "id": "thames-ditton",
+   "name": "Thames Ditton",
+   "lat": 51.3879,
+   "lon": -0.3369,
+   "region": "London",
+   "names": [
+    "Thames Ditton"
+   ],
+   "about": "A riverside village in Surrey, where Bunny has taken cheap rooms."
+  },
+  {
+   "id": "hampton-court",
+   "name": "Hampton Court",
+   "lat": 51.4037,
+   "lon": -0.3377,
+   "region": "London",
+   "names": [
+    "Hampton Court"
+   ],
+   "about": "The Tudor palace by the river, passed as Bunny sculls Raffles upstream."
+  },
+  {
+   "id": "esher",
+   "name": "Esher",
+   "lat": 51.369,
+   "lon": -0.364,
+   "region": "England",
+   "names": [
+    "Esher"
+   ],
+   "about": "The Surrey village where Sir Bernard Debenham lives at Broom Hall."
+  },
+  {
+   "id": "henley",
+   "name": "Henley",
+   "lat": 51.536,
+   "lon": -0.903,
+   "region": "England",
+   "names": [
+    "Henley"
+   ],
+   "about": "On the Thames, home of the summer regatta, mentioned among Raffles’s earlier robberies."
+  },
+  {
+   "id": "milchester",
+   "name": "Milchester Abbey",
+   "lat": 50.9,
+   "lon": -2.3,
+   "region": "England",
+   "names": [
+    "Milchester Abbey",
+    "Milchester"
+   ],
+   "about": "Lord Amersteth’s country house in Dorset, where the cricket week is held. The place is invented, so it is only roughly placed.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor Prison",
+   "lat": 50.57,
+   "lon": -3.99,
+   "region": "England",
+   "names": [
+    "Dartmoor"
+   ],
+   "about": "The convict prison at Princetown, high on the moor in Devon."
+  },
+  {
+   "id": "totnes",
+   "name": "Totnes",
+   "lat": 50.432,
+   "lon": -3.686,
+   "region": "England",
+   "names": [
+    "Totnes"
+   ],
+   "about": "The Devon town where the escaped convict is first traced."
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.8998,
+   "lon": -1.4044,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port where the German liner Uhlan takes on her English passengers."
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great Atlantic port, where a fugitive might take ship."
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "lat": 53.3,
+   "lon": -7.8,
+   "region": "Elsewhere",
+   "names": [
+    "Ireland"
+   ],
+   "about": "Where Raffles and Bunny have been on a short trip before the story at Willesden.",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "region": "Australia",
+   "names": [
+    "Melbourne"
+   ],
+   "about": "The Australian city where Raffles went on a cricket tour and where his first crime begins.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "whittlesea",
+   "name": "Whittlesea",
+   "lat": -37.513,
+   "lon": 145.122,
+   "region": "Australia",
+   "names": [
+    "Whittlesea"
+   ],
+   "about": "A bush township on the edge of the Plenty Ranges, on Raffles’s ride north."
+  },
+  {
+   "id": "solent",
+   "name": "The Solent",
+   "lat": 50.77,
+   "lon": -1.3,
+   "region": "At sea",
+   "names": [
+    "Solent"
+   ],
+   "about": "The strait between the Isle of Wight and the English mainland, the first stretch of the voyage."
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.1408,
+   "lon": -5.3536,
+   "region": "At sea",
+   "names": [
+    "Gibraltar"
+   ],
+   "about": "The British rock at the western door of the Mediterranean."
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.4056,
+   "lon": 8.9463,
+   "region": "At sea",
+   "names": [
+    "Genoa"
+   ],
+   "about": "The Italian port where Raffles says the job must be done.",
+   "zoom": 8
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "At sea",
+   "names": [
+    "Naples"
+   ],
+   "about": "The Italian port the liner reaches after Genoa."
+  },
+  {
+   "id": "red-sea",
+   "name": "The Red Sea",
+   "lat": 20.0,
+   "lon": 38.0,
+   "region": "At sea",
+   "names": [
+    "Red Sea"
+   ],
+   "about": "The hot sea between Egypt and Arabia, traversed by ships going from Europe to Australia.",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Elsewhere",
+   "names": [
+    "Berlin"
+   ],
+   "about": "The German capital, where Raffles has been to find out about the pearl.",
+   "zoom": 7
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.0504,
+   "lon": 13.7373,
+   "region": "Elsewhere",
+   "names": [
+    "Dresden"
+   ],
+   "about": "The Saxon city where a young German passenger went to school.",
+   "zoom": 7
+  },
+  {
+   "id": "st-moritz",
+   "name": "St. Moritz",
+   "lat": 46.4908,
+   "lon": 9.8355,
+   "region": "Elsewhere",
+   "names": [
+    "St. Moritz"
+   ],
+   "about": "The Swiss winter resort Bunny cannot afford.",
+   "zoom": 7
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.9249,
+   "lon": 18.4241,
+   "region": "Elsewhere",
+   "names": [
+    "Capetown"
+   ],
+   "about": "The South African port where convicts built the breakwater.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "albany"
+  ],
+  [
+   2,
+   "We had turned into Bond Street",
+   "bond-street"
+  ],
+  [
+   3,
+   "John’s Wood district",
+   "st-johns-wood"
+  ],
+  [
+   3,
+   "over at Chelsea",
+   "chelsea"
+  ],
+  [
+   4,
+   "Lord’s",
+   "lords"
+  ],
+  [
+   4,
+   "the tenth of August",
+   "milchester"
+  ],
+  [
+   5,
+   null,
+   "albany"
+  ],
+  [
+   5,
+   "after passing the place called Whittlesea",
+   "whittlesea"
+  ],
+  [
+   5,
+   "Melbourne Cup",
+   "melbourne"
+  ],
+  [
+   6,
+   "Yes, out Willesden way",
+   "willesden"
+  ],
+  [
+   7,
+   "Wellington Street, Strand",
+   "strand"
+  ],
+  [
+   7,
+   "The bargain was clinched at the Café Royal",
+   "cafe-royal"
+  ],
+  [
+   7,
+   "Esher and the Métropole",
+   "metropole"
+  ],
+  [
+   8,
+   "I had turned into Piccadilly",
+   "piccadilly"
+  ],
+  [
+   8,
+   "on his staircase in the Albany",
+   "albany"
+  ],
+  [
+   9,
+   "taken inexpensive quarters at Thames Ditton",
+   "thames-ditton"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "traced to Totnes",
+   [
+    "dartmoor",
+    "totnes",
+    "albany"
+   ],
+   "Crawshay’s road from Dartmoor to London"
+  ],
+  [
+   9,
+   "not a word since the Solent",
+   [
+    "southampton",
+    "solent",
+    "gibraltar",
+    "genoa",
+    "naples",
+    "red-sea"
+   ],
+   "The Uhlan’s course towards Australia"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "the Dormer houseboat at Henley",
+   "henley"
+  ],
+  [
+   2,
+   "Mount Street",
+   "mount-street"
+  ],
+  [
+   3,
+   "the breakwater at Capetown",
+   "cape-town"
+  ],
+  [
+   5,
+   "the National Bank",
+   "melbourne"
+  ],
+  [
+   6,
+   "first train to Liverpool",
+   "liverpool"
+  ],
+  [
+   6,
+   "after our return from Ireland",
+   "ireland"
+  ],
+  [
+   7,
+   "Esher and the Métropole",
+   "esher"
+  ],
+  [
+   9,
+   "old red wall of Hampton Court",
+   "hampton-court"
+  ],
+  [
+   9,
+   "Moritz, or do you recommend Cannes",
+   "st-moritz"
+  ],
+  [
+   9,
+   "school in Dresden",
+   "dresden"
+  ],
+  [
+   9,
+   "No, in Berlin",
+   "berlin"
+  ],
+  [
+   9,
+   "chit from Southampton",
+   "southampton"
+  ],
+  [
+   9,
+   "near Gibraltar",
+   "gibraltar"
+  ],
+  [
+   9,
+   "Genoa to Naples",
+   "naples"
+  ]
+ ]
+}
