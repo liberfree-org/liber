@@ -22,6 +22,10 @@ const notes = read("notes.json").books; // "Why it matters" notes from 7reads Bo
 // Planned titles show on previews so the store can be tested at scale; production shows finished books only.
 const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : process.env.VERCEL_ENV !== "production";
 
+// BOOKS_ON_R2=1: the book files (folders, .liber, .epub, map tiles) are published to Cloudflare R2 by the
+// "Publish books" GitHub Action, and bookstream.global rewrites those paths there. The Vercel build then
+// makes only the store pages. Without the flag (the Action, local runs) it builds everything.
+const BOOKS_ON_R2 = process.env.BOOKS_ON_R2 === "1";
 const SYNC = '<script defer src="/shelf/sync.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
@@ -49,6 +53,7 @@ const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.b
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
+if (!BOOKS_ON_R2) {
 // ---------- 0. pack every .liber here (they're build outputs, not committed), then the libercheck gate:
 // Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
@@ -65,6 +70,7 @@ mkdirSync(dist, { recursive: true });
   }
   console.log(`libercheck: ${cat.books.length} books pass.`);
 }
+}
 // Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
 {
   const noCover = cat.books.filter((b) => !existsSync(join(here, "site", "covers", b.slug + ".jpg")) || !JSON.parse(readFileSync(join(booksDir, b.slug, "book.json"), "utf8")).cover).map((b) => b.slug);
@@ -72,7 +78,7 @@ mkdirSync(dist, { recursive: true });
 }
 
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
-for (const b of cat.books) {
+for (const b of BOOKS_ON_R2 ? [] : cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
   // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
@@ -90,13 +96,14 @@ const epubs = new Set();
   const t = Date.now();
   for (const b of cat.books) {
     if (b.price) continue;
+    epubs.add(b.slug); // the OPDS feed links every free book's EPUB, wherever it's hosted
+    if (BOOKS_ON_R2) continue;
     const r = buildEpub(join(booksDir, b.slug), { web: `${SITE}/${b.slug}/`, store: "Bookstream" });
     writeFileSync(join(dist, b.slug + ".epub"), r.bytes);
-    epubs.add(b.slug);
   }
   console.log(`EPUB classic editions: ${epubs.size} books in ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
-cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
+if (!BOOKS_ON_R2) cpSync(join(booksDir, "tiles"), join(dist, "tiles"), { recursive: true, filter: (p) => !p.endsWith(".md") });
 cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true, filter: (p) => !p.endsWith("index.html") });
 
 // The Liber reader app (shelf + offline), the same code liberfree.org serves at /read/, kept here at /shelf/.

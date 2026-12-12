@@ -1,0 +1,87 @@
+# Publish books: on every merge to main, build the store with every book (libercheck gate included) and
+# copy the book files to Cloudflare R2 (bucket bookstream-books, served at https://files.bookstream.cloud).
+# bookstream.global serves its store pages from Vercel and rewrites every other path to R2, so the book
+# URLs never change. Only changed files are uploaded (checksums). See the R2 plan:
+# https://claude.ai/artifact/RjAc9w9Arz4hvhb89oNdJD
+name: Publish books
+on:
+  push:
+    branches: [main]
+    paths: ["books/**", "store/**", "catalog/**", "tools/epub/**", "tools/liber-pack.mjs", "tools/libercheck/**", ".github/workflows/publish-books.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-books
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+      BUCKET: r2:bookstream-books
+      PUBLIC: https://files.bookstream.cloud
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install rclone
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone && rclone version | head -1
+      - name: Build every book (libercheck gate, .liber, EPUB, tiles)
+        working-directory: store
+        run: node build.mjs
+        env: { VERCEL_ENV: production }
+      - name: Choose the book files
+        working-directory: store
+        run: |
+          # One rclone filter per kind of file (first matching rule wins), so each kind gets its own headers.
+          node -e '
+            const fs = require("fs"), books = require("./catalog.json").books;
+            const w = (name, lines) => fs.writeFileSync("/tmp/" + name + ".filter", [...lines, "- **"].join("\n") + "\n");
+            w("pages", ["- *.liber", "- *.epub", "- *.pmtiles", ...books.map((b) => `+ /${b.slug}/**`)]);
+            w("liber", books.map((b) => `+ /${b.slug}.liber`));
+            w("epub", books.map((b) => `+ /${b.slug}.epub`));
+            w("tiles", ["+ /tiles/*.pmtiles"]);
+            console.log(books.length + " books");
+          '
+      - name: Upload changed files to R2
+        working-directory: store
+        run: |
+          common="--checksum --fast-list --transfers 32 --checkers 64 --stats-one-line --stats 30s"
+          # Book pages, JSON and pictures: a short cache, so a fixed typo shows within minutes.
+          rclone copy dist "$BUCKET" --filter-from /tmp/pages.filter $common --header-upload "Cache-Control: public, max-age=300"
+          rclone copy dist "$BUCKET" --filter-from /tmp/liber.filter $common \
+            --header-upload "Cache-Control: public, max-age=300" --header-upload "Content-Type: application/vnd.liber+zip"
+          rclone copy dist "$BUCKET" --filter-from /tmp/epub.filter $common \
+            --header-upload "Cache-Control: public, max-age=300" --header-upload "Content-Type: application/epub+zip"
+          rclone copy dist "$BUCKET" --filter-from /tmp/tiles.filter $common \
+            --header-upload "Cache-Control: public, max-age=86400" --header-upload "Content-Type: application/vnd.pmtiles"
+      - name: Remove files that left a book (never whole books)
+        working-directory: store
+        run: |
+          # Inside each live book's folder only, so a book dropped from the catalog keeps working at its old links.
+          node -e 'for (const b of require("./catalog.json").books) console.log(b.slug)' | while read -r slug; do
+            rclone sync "dist/$slug" "$BUCKET/$slug" --checksum --fast-list --header-upload "Cache-Control: public, max-age=300" -q
+          done
+      - name: Smoke test the public copy
+        working-directory: store
+        run: |
+          fail=0
+          for slug in $(node -e 'const b=require("./catalog.json").books; const s=new Set([b[0].slug,b[b.length-1].slug]); while (s.size<12) s.add(b[Math.floor(Math.random()*b.length)].slug); console.log([...s].join(" "))'); do
+            for path in "$slug/index.html" "$slug/book.json" "$slug.liber" "$slug.epub"; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$PUBLIC/$path?v=$GITHUB_RUN_ID")
+              [ "$code" = 200 ] || { echo "::error::$PUBLIC/$path returned $code"; fail=1; }
+            done
+          done
+          for t in $(ls dist/tiles); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -r 0-99 "$PUBLIC/tiles/$t")
+            [ "$code" = 206 ] || { echo "::error::$PUBLIC/tiles/$t range request returned $code"; fail=1; }
+          done
+          [ $fail = 0 ] && echo "Smoke test passed."
+          exit $fail
