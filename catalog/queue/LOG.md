@@ -106,3 +106,6 @@ Audio: Strong Poison 94%, Thursday 96%, Mill on the Floss 93% installed. Pinocch
 
 ## Run 15 (2026-12-12 11:02 UTC)
 Merged PR 92. Audio installed: Way We Live Now 95%, Justified Sinner 93%, The Monk 95%, Death Comes for the Archbishop 95%.
+
+## Run 16 (2026-12-12 11:41 UTC)
+4 READY, smoke PASS: Aspects of the Novel (US-ONLY, Forster d.1970), Through the Looking-Glass (Tenniel plates not fetched: PG 12 has none; follow-up via archive.org), Nightmare Abbey, Arrowsmith. No maps (lectures/dream/one house/invented towns).
