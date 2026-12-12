@@ -15,8 +15,13 @@
   root.classList.add("paged");
   /* Scroll (a setting, off by default): the chapter is one long page that scrolls inside
      the same frame. Everything else (toolbar, layers, sharing, place) works the same. */
-  var scrollMode = false;
-  try { scrollMode = JSON.parse(localStorage.getItem("liber:scroll") || "false") === true; } catch (e) {}
+  var scrollMode = false, scrollPref = false;
+  try { scrollPref = JSON.parse(localStorage.getItem("liber:scroll") || "false") === true; } catch (e) {}
+  /* Extras (timeline, characters, places, notes, pictures) are reference pages, not the book:
+     they always scroll, even when the book is paged. */
+  var pageName = location.pathname.split("/").pop() || "index.html";
+  var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName);
+  scrollMode = scrollPref || alwaysScroll;
   root.classList.toggle("lx-scroll", scrollMode);
   (function () {
     var st = document.createElement("style");
@@ -1690,9 +1695,9 @@
         var on = (load("liber:theme", "") || "") === t[0];
         return '<button type="button" role="radio" data-theme="' + t[0] + '" aria-checked="' + on + '"' + (on ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>" +
-      '<label class="lx-toggle"><input type="checkbox" data-scroll' + (scrollMode ? " checked" : "") + '><span><strong>Scroll</strong>' +
+      '<label class="lx-toggle"><input type="checkbox" data-scroll' + (scrollPref ? " checked" : "") + '><span><strong>Scroll</strong>' +
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
-      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollMode ? " disabled" : "") + '><span><strong>Two pages</strong>' +
+      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       layersBlock +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
@@ -1746,7 +1751,7 @@
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
     var scr = s.querySelector("[data-scroll]");
-    scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollMode; });
+    scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
     function syncFollow() {
       var f = s.querySelector("[data-follow]");
       if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
@@ -1973,8 +1978,9 @@
   }
   function setScroll(on) {
     var anchor = currentBlock();
-    scrollMode = !!on;
-    save("liber:scroll", scrollMode);
+    scrollPref = !!on;
+    scrollMode = scrollPref || alwaysScroll;
+    save("liber:scroll", scrollPref);
     root.classList.toggle("lx-scroll", scrollMode);
     if (!scrollMode) main.scrollTop = 0;
     layout(); goTo(anchor);
