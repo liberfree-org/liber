@@ -17,7 +17,7 @@ Any store may sell Liber books; this one gets no special treatment from the form
 Data is kept feed-ready (see "Catalog feed" below): each book has a stable slug, title, author, year, language, genres and features, which map onto
 OPDS 2.0 publication metadata (title, author, published, language, subject) when the store publishes a public catalog feed.
 
-Before publishing, `build.mjs` runs [libercheck](../tools/libercheck/README.md) on every catalog book and its `.liber`, with the ID locks in `catalog/ids/`. A failing book stops the build: Bookstream never publishes a book that fails the Liber spec.
+Before publishing, `build.mjs` packs every `.liber` with `tools/liber-pack.mjs` (they're build outputs, not committed) and runs [libercheck](../tools/libercheck/README.md) on every catalog book and its `.liber`, with the ID locks in `catalog/ids/`. A failing book stops the build: Bookstream never publishes a book that fails the Liber spec.
 
 ## Catalog feed (OPDS)
 
