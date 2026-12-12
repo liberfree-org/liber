@@ -1,5 +1,6 @@
 /* Liber reader. Optional: without this script every page is plain, scrolling HTML.
-   With it: screen-sized pages (tap, swipe, arrow keys), text size, remembered place,
+   With it: screen-sized pages (tap, swipe, arrow keys) or, if the reader picks Scroll,
+   one long scrolling page; text size, remembered place,
    share a paragraph or a quote as a link or a picture, and layers (illustrations,
    notes, who's who) that sit on top of the text and never change it.
    MIT licence, The Liber contributors. */
@@ -12,6 +13,22 @@
   var section = document.querySelector("main .chapter, main .flow");
   if (!main || !section || !("columnWidth" in root.style || "webkitColumnWidth" in root.style)) return;
   root.classList.add("paged");
+  /* Scroll (a setting, off by default): the chapter is one long page that scrolls inside
+     the same frame. Everything else (toolbar, layers, sharing, place) works the same. */
+  var scrollMode = false;
+  try { scrollMode = JSON.parse(localStorage.getItem("liber:scroll") || "false") === true; } catch (e) {}
+  root.classList.toggle("lx-scroll", scrollMode);
+  (function () {
+    var st = document.createElement("style");
+    st.textContent =
+      ".paged.lx-scroll main{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:auto}" +
+      ".paged.lx-scroll .chapter,.paged.lx-scroll .flow{height:auto;column-width:auto;columns:auto;column-gap:normal;transform:none!important;will-change:auto;padding-bottom:1rem}" +
+      ".paged.lx-scroll .lx-map-slot{height:min(55vh,460px)}" +
+      ".lx-end-nav{display:flex;justify-content:space-between;gap:1rem;margin:0 var(--page-margin,20px);padding:1.25rem 0 2.5rem;border-top:1px solid var(--rule,#ccc);font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-end-nav a{color:var(--accent,inherit);text-decoration:none;font-weight:600;padding:.4rem 0}" +
+      "html:not(.lx-scroll) .lx-end-nav{display:none}";
+    document.head.appendChild(st);
+  })();
 
   /* ---------- storage (never fatal: private modes and sandboxes may refuse) ---------- */
   var bookKey = "liber:" + location.pathname.replace(/[^\/]*$/, "");
@@ -75,6 +92,17 @@
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
   function layout() {
+    if (scrollMode) {
+      var sw = main.clientWidth;
+      spread = false; root.classList.remove("lx-spread");
+      var sm = Math.max(20, (sw - 600) / 2);
+      root.style.setProperty("--page-margin", sm + "px");
+      root.style.setProperty("--page-column", (sw - 2 * sm) + "px");
+      root.style.setProperty("--page-height", main.clientHeight + "px");
+      width = sw; section.style.transform = "none";
+      columns = 1; pages = 1; main.scrollLeft = 0;
+      return;
+    }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
     spread = wantSpread(w, main.clientHeight);
     root.classList.toggle("lx-spread", spread);
@@ -93,9 +121,9 @@
   }
   function show(n) {
     page = Math.max(0, Math.min(n, pages - 1));
-    section.style.transform = "translateX(" + (-page * width) + "px)";
+    if (!scrollMode) section.style.transform = "translateX(" + (-page * width) + "px)";
     updateCounter();
-    if (listen && !listen.turning) listen.moved = true;
+    if (listen && !listen.turning && !scrollMode) listen.moved = true;
     remember();
     updateMedia();
   }
@@ -104,6 +132,9 @@
     if (spread) {
       var a = page * 2 + 1, b = Math.min(a + 1, columns);
       t = (b > a ? a + "–" + b : a) + " / " + columns;
+    } else if (scrollMode) {
+      var room = main.scrollHeight - main.clientHeight;
+      t = (room > 0 ? Math.round(Math.min(1, main.scrollTop / room) * 100) : 100) + "%";
     } else t = (page + 1) + " / " + pages;
     var c = clockText();
     if (swapped) t = (swappedBadge || (layerInfo("translation") || {}).badge || "Original") + " · " + t;
@@ -123,15 +154,31 @@
     return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
   }
   function go(dir) {
+    if (scrollMode) {
+      /* One screen at a time (keys, toolbar arrows); past either end, the next or previous chapter. */
+      var room = main.scrollHeight - main.clientHeight;
+      if (dir > 0 && main.scrollTop >= room - 2) { if (next) location.href = next.getAttribute("href"); return; }
+      if (dir < 0 && main.scrollTop <= 2) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
+      main.scrollTop += dir * Math.max(40, main.clientHeight - 48);
+      return;
+    }
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
     if (dir < 0 && page <= 0) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
     show(page + dir);
   }
-  function blocks() { return section.querySelectorAll("p[id], h1[id]"); }
+  /* A picture that is content (figure with an ID) is a block like a paragraph (Spec: Pictures as content). */
+  function blocks() { return section.querySelectorAll("p[id], h1[id], figure[id]"); }
   /* The paragraph a reader would call "this page": the first one that starts here,
      or the one running over from the page before. */
+  function mainTop() { return main.getBoundingClientRect().top; }
   function currentBlock() {
     var list = blocks(), before = null;
+    if (scrollMode) {
+      /* The first block still showing at the top of the screen. */
+      var top = mainTop() + 1;
+      for (var j = 0; j < list.length; j++) if (list[j].getBoundingClientRect().bottom > top) return list[j];
+      return list[list.length - 1] || null;
+    }
     for (var i = 0; i < list.length; i++) {
       var p = pageOf(list[i]);
       if (p === page) return list[i];
@@ -141,20 +188,29 @@
   }
   function relayout() {
     var anchor = currentBlock();
+    var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     layout();
-    show(anchor ? pageOf(anchor) : 0);
+    if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
+    else show(anchor ? pageOf(anchor) : 0);
+  }
+  /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
+  function goTo(el) {
+    if (!scrollMode) return show(el ? pageOf(el) : 0);
+    if (el) main.scrollTop += el.getBoundingClientRect().top - mainTop() - 12;
+    else main.scrollTop = 0;
+    show(0);
   }
   /* #c012-p0003-l02~c012-p0003-l05 is a run of poetry lines; the first ID is where it starts. */
   function hashIds() { return decodeURIComponent(location.hash.slice(1)).split("~"); }
   function fromHash() {
     var id = hashIds()[0];
-    if (id === "end") return show(pages - 1);
+    if (id === "end") { if (scrollMode) { main.scrollTop = main.scrollHeight; return show(0); } return show(pages - 1); }
     var el = id && document.getElementById(id);
     if (!el && isChapter && !id) {
       var place = load(bookKey + "place", null);
       if (place && place.file === file && place.id) el = document.getElementById(place.id);
     }
-    show(el ? pageOf(el) : 0);
+    goTo(el);
   }
 
   /* ---------- remember place ---------- */
@@ -163,7 +219,12 @@
     if (!ready || !isChapter) return;
     var b = currentBlock();
     var e = entryOf(chapterNo);
-    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: page + 1, pages: pages,
+    var pg = page + 1, pgs = pages;
+    if (scrollMode) {   /* Scroll: how far down the chapter, as page n of 100, so shelves can show progress */
+      var room = main.scrollHeight - main.clientHeight;
+      pgs = 100; pg = Math.max(1, room > 0 ? Math.round(main.scrollTop / room * 100) : 1);
+    }
+    save(bookKey + "place", { file: file, id: b ? b.id : null, ch: chapterNo, page: pg, pages: pgs,
       label: e ? e.full : undefined, short: e ? e.short : undefined });
   }
   if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
@@ -544,6 +605,10 @@
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
   var pageMedia = [], mediaBtn = null;
   function onThisPage(p) {
+    if (scrollMode) {
+      var r = p.getBoundingClientRect(), mr = main.getBoundingClientRect();
+      return (r.width || r.height) && r.bottom > mr.top && r.top < mr.bottom;
+    }
     var rects = p.getClientRects(), base = section.getBoundingClientRect().left;
     if (!rects.length) return false;
     var first = Math.floor((rects[0].left - base + 2) / width), last = Math.floor((rects[rects.length - 1].left - base + 2) / width);
@@ -640,7 +705,10 @@
   /* The last paragraph that starts on this page, and the places this page names. */
   function lastBlock() {
     var list = blocks(), last = null;
-    for (var i = 0; i < list.length; i++) { if (pageOf(list[i]) <= page) last = list[i]; else break; }
+    var bottom = scrollMode ? main.getBoundingClientRect().bottom : 0;
+    for (var i = 0; i < list.length; i++) {
+      if (scrollMode ? list[i].getBoundingClientRect().top < bottom : pageOf(list[i]) <= page) last = list[i]; else break;
+    }
     return last || currentBlock();
   }
   function pagePlaces() {
@@ -666,7 +734,7 @@
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
-    layout(); show(anchor ? pageOf(anchor) : 0);
+    layout(); goTo(anchor);
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
@@ -679,7 +747,7 @@
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");
-    layout(); show(anchor ? pageOf(anchor) : 0);
+    layout(); goTo(anchor);
   }
   function placeDock() {
     var nav = document.querySelector(".chapter-nav.top");
@@ -933,10 +1001,11 @@
   function shareSheet(block, quote) {
     if (!quote && block && block.querySelector("span.line[id]")) return lineSheet(block.querySelector("span.line[id]"));
     if (!quote && block && block.matches && block.matches("span.line[id]")) return lineSheet(block);
-    var list = Array.prototype.slice.call(section.querySelectorAll("p[id]"));
-    var idx = Math.max(0, list.indexOf(block));
+    var list = Array.prototype.slice.call(section.querySelectorAll("p[id], figure[id]"));
+    var idx = Math.max(0, list.indexOf(block)), hasFigs = list.some(isFigure);
     function render() {
       if (!quote && list[idx].querySelector("span.line[id]")) { closeSheet(); return lineSheet(list[idx].querySelector("span.line[id]")); }
+      if (!quote && isFigure(list[idx])) return figureCard();
       var p = list[idx], q = quote || p.textContent, shown = trimQuote(q), url = shareUrl(p.id, quote ? norm(quote).trim() : null);
       var text = "“" + shown + "” — " + author + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
@@ -953,7 +1022,7 @@
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(author) + " · <cite>" +
         esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
-          "<span>Paragraph " + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
+          "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
@@ -971,6 +1040,89 @@
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
+    /* A plate: the card shows the picture; the link opens the book at it. */
+    function figureCard() {
+      var f = list[idx], img = f.querySelector("img"), cap = figCaption(f), url = shareUrl(f.id, null);
+      var text = (cap ? cap + " — " : "") + author + ", " + bookTitle;
+      var native = !!navigator.share && !inFrame;
+      var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
+        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
+          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+      var s = sheet(
+        '<div class="lx-kicker">Share this picture</div>' +
+        '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
+        "<figcaption>" + (cap ? esc(cap) + "<br>" : "") + esc(author) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
+        '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
+        '</span><button data-step="1" aria-label="Next">›</button></div>' +
+        '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a></div>' +
+        '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
+      s.querySelectorAll("[data-step]").forEach(function (b) {
+        b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
+      });
+      s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
+      var shareBtn = s.querySelector('[data-act="link"]');
+      if (shareBtn) shareBtn.addEventListener("click", function () {
+        navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== "AbortError") copy(url, s);
+        });
+      });
+      s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
+    }
+    render();
+  }
+  function isFigure(b) { return !!b && b.nodeName === "FIGURE"; }
+  function figCaption(f) { var c = f.querySelector("figcaption"); return c ? norm(c.textContent).trim() : ""; }
+  /* Tap a plate: it opens full size, ‹ › through the chapter's plates; tap the picture to zoom in, drag to look around. */
+  function showFigure(fig) {
+    var figs = [].slice.call(section.querySelectorAll("figure[id]")).filter(function (f) { return f.querySelector("img"); });
+    var pos = Math.max(0, figs.indexOf(fig));
+    closeSheet();
+    var box = el("div", "lx-ui lx-light lx-fig-light",
+      '<button class="lx-close" aria-label="Close">×</button>' +
+      '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
+      '<figure class="lx-light-fig"><div class="lx-zoomwrap"><img alt=""></div><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
+    box.setAttribute("role", "dialog");
+    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), wrap = box.querySelector(".lx-zoomwrap");
+    function render() {
+      var f = figs[pos], src = f.querySelector("img");
+      box.classList.remove("lx-in", "lx-zoomed");
+      img.onload = function () { box.classList.add("lx-in"); };
+      img.src = src.getAttribute("src"); img.alt = src.alt;
+      cap.innerHTML = '<span class="lx-light-title">' + esc(figCaption(f)) + "</span>" +
+        '<span class="lx-light-meta">' + (figs.length > 1 ? (pos + 1) + " of " + figs.length : "") +
+        ' <a href="#' + esc(f.id) + '" data-share>Share ›</a></span>';
+      cap.querySelector("[data-share]").addEventListener("click", function (e) { e.preventDefault(); var ff = figs[pos]; closeSheet(); shareSheet(ff, null); });
+      box.querySelector(".prev").disabled = pos === 0;
+      box.querySelector(".next").disabled = pos === figs.length - 1;
+      if (img.complete) box.classList.add("lx-in");
+    }
+    function step(n) { var p = pos + n; if (p < 0 || p >= figs.length) return; pos = p; render(); }
+    box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+    box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+    box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
+    img.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var zoomed = box.classList.toggle("lx-zoomed");
+      if (zoomed) { var r = img.getBoundingClientRect(); wrap.scrollLeft = (e.clientX - r.left) / r.width * wrap.scrollWidth - wrap.clientWidth / 2; }
+    });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button, img")) closeSheet(); });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = box.classList.contains("lx-zoomed") ? null : e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    box._key = function (e) {
+      if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") closeSheet(); else return;
+      e.preventDefault(); e.stopPropagation();
+    };
+    document.addEventListener("keydown", box._key, true);
+    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
+    document.body.appendChild(box);
+    openSheet = box;
     render();
   }
   /* Poetry: every line has its own ID, so share one line, or extend to the next few. */
@@ -1102,13 +1254,13 @@
       var at = norm(p.textContent).indexOf(norm(sharedQuote));
       if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
     } else p.classList.add("lx-shared-p");
-    var notesOn = isOn("notes");
+    var notesOn = isOn("notes") || !layerInfo("notes");   /* no notes layer: no button */
     var b = el("div", "lx-ui lx-welcome",
-      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
+      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : isFigure(p) ? "picture" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
       ". It is free to read, here, with no app.</p>" +
       '<div class="lx-actions">' + (notesOn ? "" : '<button data-w="notes" class="lx-primary">Turn on notes</button>') +
       '<button data-w="read">Keep reading</button><a href="index.html">From the beginning</a></div>');
-    function back() { layout(); show(pageOf(p)); }
+    function back() { layout(); goTo(p); }
     b.querySelector('[data-w="read"]').addEventListener("click", function () { b.remove(); back(); });
     var nb = b.querySelector('[data-w="notes"]');
     if (nb) nb.addEventListener("click", function () {
@@ -1298,6 +1450,12 @@
       listen.moved = false;
     }
     if (listen.moved) return;
+    if (scrollMode) {
+      /* Keep the words being read on screen, a quarter of the way down. */
+      var r = p.getBoundingClientRect(), mr = main.getBoundingClientRect(), y = r.top + (frac || 0) * r.height;
+      if (y < mr.top + 16 || y > mr.bottom - 48) main.scrollTop += y - mr.top - main.clientHeight / 4;
+      return;
+    }
     var target = pageAt(p, frac || 0);
     if (target !== page) { listen.turning = true; show(target); listen.turning = false; }
   }
@@ -1532,7 +1690,9 @@
         var on = (load("liber:theme", "") || "") === t[0];
         return '<button type="button" role="radio" data-theme="' + t[0] + '" aria-checked="' + on + '"' + (on ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>" +
-      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + '><span><strong>Two pages</strong>' +
+      '<label class="lx-toggle"><input type="checkbox" data-scroll' + (scrollMode ? " checked" : "") + '><span><strong>Scroll</strong>' +
+      "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
+      '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollMode ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       layersBlock +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
@@ -1585,6 +1745,8 @@
     });
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    var scr = s.querySelector("[data-scroll]");
+    scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollMode; });
     function syncFollow() {
       var f = s.querySelector("[data-follow]");
       if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
@@ -1756,8 +1918,10 @@
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
-    var third = main.clientWidth / 3, para = t.closest("main p[id]");
+    var third = main.clientWidth / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
+    if (fig && fig.querySelector("img") && e.clientX >= third && e.clientX <= 2 * third) { showFigure(fig); return; }
     if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
+    if (scrollMode) { if (listen && para) listenFrom(para); return; }   /* Scroll: taps never turn pages */
     go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
@@ -1765,7 +1929,7 @@
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
-    if (e.target.closest(".lx-map")) { startX = null; return; }
+    if (scrollMode || e.target.closest(".lx-map")) { startX = null; return; }
     startX = e.touches[0].clientX; startY = e.touches[0].clientY;
   }, { passive: true });
   main.addEventListener("touchend", function (e) {
@@ -1778,16 +1942,43 @@
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input") || e.target.closest(".lx-map")) return;
     if (e.key === "Escape") return closeSheet();
+    if (scrollMode && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); main.scrollTop += e.key === "ArrowDown" ? 48 : -48; return; }
     if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
     if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
   });
-  /* The page never scrolls: undo any scroll the browser makes (find, focus, text selection). */
+  /* Paged, the page never scrolls: undo any scroll the browser makes (find, focus, text selection).
+     Scroll: the chapter scrolls inside main; keep the counter, place and media button in step. */
+  var scrollTick = false;
   function unscroll() {
-    if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
+    if (scrollMode) {
+      if (main.scrollLeft) main.scrollLeft = 0;
+      if (!scrollTick) { scrollTick = true; requestAnimationFrame(function () { scrollTick = false; show(0); }); }
+    } else if (main.scrollLeft || main.scrollTop) { main.scrollLeft = 0; main.scrollTop = 0; }
     if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
   }
   main.addEventListener("scroll", unscroll);
   window.addEventListener("scroll", unscroll);
+  /* Scrolling by hand while listening stops the page following the voice (the player can jump back). */
+  ["wheel", "touchmove"].forEach(function (ev) {
+    main.addEventListener(ev, function () { if (scrollMode && listen) listen.moved = true; }, { passive: true });
+  });
+  /* Scroll: at the end of a chapter, a plain link on to the next one. */
+  var bottomNav = document.querySelector(".chapter-nav.bottom");
+  if (bottomNav && (next || prev)) {
+    var endNav = bottomNav.cloneNode(true);
+    endNav.className = "lx-ui lx-end-nav";
+    endNav.removeAttribute("aria-label");
+    endNav.setAttribute("aria-label", "Next and previous");
+    main.appendChild(endNav);
+  }
+  function setScroll(on) {
+    var anchor = currentBlock();
+    scrollMode = !!on;
+    save("liber:scroll", scrollMode);
+    root.classList.toggle("lx-scroll", scrollMode);
+    if (!scrollMode) main.scrollTop = 0;
+    layout(); goTo(anchor);
+  }
 
   /* On pages without the toolbar, Previous and Next links still turn pages. */
   document.querySelectorAll(".chapter-nav a[rel]").forEach(function (a) {
