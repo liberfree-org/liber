@@ -38,7 +38,8 @@ for (const slug of rest) {
     });
     const m = r.counter.match(/(\d+) \/ (\d+)/);
     if (errs.length) problems.push(`${c.file}: script error ${errs[0]}`);
-    if (!m) problems.push(`${c.file}: no page counter (${r.counter})`);
+    // endnotes pages are extras and scroll since PR 103, so they have no page counter
+    if (!m && !/^notes(-[^/]*)?\.html$/.test(c.file)) problems.push(`${c.file}: no page counter (${r.counter})`);
     if (r.wide.length) problems.push(`${c.file}: wider than the page: ${r.wide.join(", ")}`);
     if (m && +m[2] > 1) {
       await page.keyboard.press("ArrowRight"); await page.waitForTimeout(60);
