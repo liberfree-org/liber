@@ -11,12 +11,19 @@
 //   node tools/media.mjs verify [--all | <folder>…] [--remote]
 //                                                     local files match their manifest;
 //                                                     --remote also checks every file is in R2
-//   node tools/media.mjs files  [--all | <folder>…]   print media paths (for git rm and so on)
+//   node tools/media.mjs files  [--all | <folder>…]   print media paths on disk
+//   node tools/media.mjs stage  [--all | <folder>…]   git add -f new or changed pictures (a PR's first push)
+//   node tools/media.mjs drop   [--all | <folder>…]   after the "Media to R2" check uploaded them: index,
+//                                                     git rm --cached every picture, stage the manifests
+//   node tools/media.mjs tracked [--all | <folder>…]  list pictures git still tracks (exit 1 if any)
+//
+// MEDIA_CACHE=<dir> keeps a copy of every pulled file by fingerprint (CI caches it between runs).
 //
 // Folders: every book folder (books/<slug>/ with book.json), books/tiles, store/site/covers.
 // Keys for push: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (GitHub secrets).
 // MEDIA_BASE overrides the public address (default https://media.bookstream.cloud).
 
+import { execFileSync } from "node:child_process";
 import { createHash, createHmac } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -153,15 +160,22 @@ export async function pull(folders, { quiet = false } = {}) {
       jobs.push({ f, p, hash });
     }
   }
-  let bytes = 0;
+  let bytes = 0, cached = 0;
+  const cache = process.env.MEDIA_CACHE;
   await pool(jobs, 16, async ({ f, p, hash }) => {
-    const buf = await fetchRetry(urlFor(hash, p));
-    if (sha256(buf) !== hash) throw new Error(`fingerprint mismatch for ${f}`);
+    const c = cache && join(cache, keyFor(hash, p));
+    let buf = c && existsSync(c) ? readFileSync(c) : null;
+    if (buf && sha256(buf) === hash) cached++;
+    else {
+      buf = await fetchRetry(urlFor(hash, p));
+      if (sha256(buf) !== hash) throw new Error(`fingerprint mismatch for ${f}`);
+      bytes += buf.length;
+      if (c) { mkdirSync(dirname(c), { recursive: true }); writeFileSync(c, buf); }
+    }
     mkdirSync(dirname(f), { recursive: true });
     writeFileSync(f, buf);
-    bytes += buf.length;
   });
-  if (!quiet) console.log(`pull: ${jobs.length} files fetched (${(bytes / 1e6).toFixed(1)} MB) across ${folders.length} folders`);
+  if (!quiet) console.log(`pull: ${jobs.length} files placed (${cached} from MEDIA_CACHE, ${(bytes / 1e6).toFixed(1)} MB downloaded) across ${folders.length} folders`);
   return jobs.length;
 }
 
@@ -221,6 +235,40 @@ export async function verify(folders, { remote = false } = {}) {
   return problems.length === 0;
 }
 
+// Git: pictures are not tracked (see .gitignore). A pull request can carry new ones for one round:
+// "stage" adds them on purpose, the "Media to R2" check uploads them, then "drop" takes them back out
+// of git (they stay on disk) and records them in .media.json, so they never reach main.
+const git = (args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
+
+export function stage(folders) {
+  const add = [];
+  for (const folder of folders) {
+    const man = readManifest(folder);
+    const rel = relative(ROOT, folder).split(sep).join("/");
+    for (const p of walk(folder)) if (man[p] !== sha256(readFileSync(join(folder, p)))) add.push(`${rel}/${p}`);
+  }
+  for (let i = 0; i < add.length; i += 200) git(["add", "-f", "--", ...add.slice(i, i + 200)]);
+  console.log(`stage: ${add.length} new or changed pictures added to git for upload (then run: node tools/media.mjs drop)`);
+  return add;
+}
+
+export function tracked(folders) {
+  const rels = folders.map((f) => relative(ROOT, f).split(sep).join("/"));
+  if (!rels.length) return [];
+  const out = [];
+  for (let i = 0; i < rels.length; i += 200) out.push(...git(["ls-files", "-z", "--", ...rels.slice(i, i + 200)]).split("\0").filter((f) => MEDIA_EXT.test(f)));
+  return out;
+}
+
+export function drop(folders) {
+  index(folders);
+  const t = tracked(folders);
+  for (let i = 0; i < t.length; i += 200) git(["rm", "-q", "--cached", "--", ...t.slice(i, i + 200)]);
+  for (let i = 0; i < folders.length; i += 200) git(["add", "-f", "--", ...folders.slice(i, i + 200).map((f) => join(f, MANIFEST)).filter(existsSync)]);
+  console.log(`drop: ${t.length} pictures taken out of git (still on disk), manifests staged`);
+  return t.length;
+}
+
 export function files(folders) {
   const out = [];
   for (const folder of folders) {
@@ -239,6 +287,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else if (cmd === "index") index(folders);
     else if (cmd === "verify") process.exit((await verify(folders, { remote: args.includes("--remote") })) ? 0 : 1);
     else if (cmd === "files") console.log(files(folders).join("\n"));
-    else { console.error("usage: node tools/media.mjs pull|push|index|verify|files [--all | <folder>…]"); process.exit(2); }
+    else if (cmd === "stage") stage(folders);
+    else if (cmd === "drop") drop(folders);
+    else if (cmd === "tracked") { const t = tracked(folders); if (t.length) console.log(t.join("\n")); process.exit(t.length ? 1 : 0); }
+    else { console.error("usage: node tools/media.mjs pull|push|index|verify|files|stage|drop|tracked [--all | <folder>…]"); process.exit(2); }
   } catch (e) { console.error(`media: ${e.message}`); process.exit(1); }
 }
