@@ -100,3 +100,14 @@ picture { display: contents; }
 .why { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .why .tagline { font-style: italic; }
 .why ul { padding-left: 1.2rem; }
+/* phones: no sideways scroll from long addresses; Read now visible without scrolling on book pages */
+code { overflow-wrap: anywhere; }
+main, .foot { overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  .book { gap: 1rem; }
+  .book .cv.cover { max-width: 7.5rem; max-height: 32vh; width: auto; }
+  .book h1 { font-size: 1.6rem; }
+  .book .price { margin: 0.6rem 0 0.6rem; }
+}
+.nohits a { font-weight: 600; }
+.search { min-width: 0; } .search input { width: 0; }
