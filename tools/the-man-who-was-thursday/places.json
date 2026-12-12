@@ -1,0 +1,239 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Chesterton",
+ "description": "From a London garden suburb to the Thames, Leicester Square and across the Channel to France.",
+ "start": "saffron",
+ "view": {
+  "center": [
+   0.4,
+   50.7
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "across-the-channel",
+   "Dover, Calais and Paris",
+   [
+    "England",
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "saffron",
+   "name": "Saffron Park (Bedford Park, Chiswick)",
+   "lat": 51.4955,
+   "lon": -0.2625,
+   "region": "London",
+   "names": [
+    "Saffron Park"
+   ],
+   "about": "An artists’ garden suburb in the west of London, with Chinese lanterns in the gardens. Chesterton modelled it on Bedford Park, Chiswick. Syme and Gregory first meet here.",
+   "approx": true,
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "embankment",
+   "name": "Thames Embankment and Westminster",
+   "lat": 51.5007,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "the Embankment",
+    "Westminster"
+   ],
+   "about": "The river road by Scotland Yard, where Syme is recruited and from where he sails up the Thames to the Council.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "London",
+   "names": [
+    "Leicester Square"
+   ],
+   "about": "The hotel in the square where the Council has breakfast on a balcony.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street and Ludgate Circus",
+   "lat": 51.5139,
+   "lon": -0.1049,
+   "region": "London",
+   "names": [
+    "Fleet Street",
+    "Ludgate Circus"
+   ],
+   "about": "The street of newspapers, and the junction below St. Paul’s, where Syme is followed through the City.",
+   "zoom": 10
+  },
+  {
+   "id": "surrey",
+   "name": "The Surrey side",
+   "lat": 51.5045,
+   "lon": -0.095,
+   "region": "London",
+   "names": [
+    "the Surrey side"
+   ],
+   "about": "The south bank of the Thames, where Dr. Bull has his rooms.",
+   "approx": true,
+   "zoom": 10
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.51,
+   "lon": -0.1347,
+   "region": "London",
+   "names": [
+    "Piccadilly Circus"
+   ],
+   "about": "The West End hotel where the party spends a night.",
+   "zoom": 10
+  },
+  {
+   "id": "earlscourt",
+   "name": "Earl’s Court Exhibition",
+   "lat": 51.4906,
+   "lon": -0.1976,
+   "region": "London",
+   "names": [
+    "Earl’s Court"
+   ],
+   "about": "The exhibition grounds with the great Wheel and the captive balloon.",
+   "zoom": 10
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The Channel port from which the boat leaves for France.",
+   "zoom": 9
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port where the chase moves on land.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The place of the planned meeting of the Czar with the French President, and the aim of the plot.",
+   "zoom": 8,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "saffron"
+  ],
+  [
+   5,
+   "As he paced the Thames embankment",
+   "embankment"
+  ],
+  [
+   6,
+   "If we walk up towards Leicester Square",
+   "leicester"
+  ],
+  [
+   8,
+   "the beginning of Fleet Street",
+   "fleet"
+  ],
+  [
+   9,
+   "On the Surrey side",
+   "surrey"
+  ],
+  [
+   10,
+   "on the Calais boat",
+   "calais"
+  ],
+  [
+   14,
+   "an hotel in Piccadilly Circus",
+   "piccadilly"
+  ],
+  [
+   14,
+   "the Earl’s Court Exhibition",
+   "earlscourt"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "trains for Dover",
+   [
+    "surrey",
+    "dover",
+    "calais"
+   ],
+   "Syme’s party crosses to France"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "meet the President of the French Republic in Paris",
+   "paris"
+  ],
+  [
+   14,
+   "took the boat for Dover",
+   "dover"
+  ]
+ ]
+}
