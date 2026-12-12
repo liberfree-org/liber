@@ -9,6 +9,7 @@ import { formatText } from "../tools/libercheck/libercheck.mjs";
 import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { packTo } from "../tools/liber-pack.mjs";
+import { pull, mediaFolders } from "../tools/media.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -26,6 +27,9 @@ const SHOW_SOON = process.env.SHOW_SOON ? process.env.SHOW_SOON === "1" : proces
 // "Publish books" GitHub Action, and bookstream.global rewrites those paths there. The Vercel build then
 // makes only the store pages. Without the flag (the Action, local runs) it builds everything.
 const BOOKS_ON_R2 = process.env.BOOKS_ON_R2 === "1";
+// Pictures, covers and map tiles are not in git: fetch them from R2 by fingerprint (tools/media.mjs).
+// Store covers always; every book's pictures only when this build makes the books.
+await pull(BOOKS_ON_R2 ? [join(here, "site", "covers")] : mediaFolders().map((f) => join(here, "..", f)));
 const SYNC = '<script defer src="/shelf/sync.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
