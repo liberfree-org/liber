@@ -1,0 +1,540 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Cotswolds to the Hebrides, the Western Front and the Swiss Alps.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Buchan",
+ "start": "fosse",
+ "view": {
+  "center": [
+   0.5,
+   51.0
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "scotland",
+   "Scotland, the Clyde and the Hebrides",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "front",
+   "Flanders and France",
+   [
+    "Belgium",
+    "France"
+   ]
+  ],
+  [
+   "alps",
+   "The Alps and Italy",
+   [
+    "Switzerland",
+    "Italy"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "fosse",
+   "name": "Fosse Manor",
+   "lat": 51.7,
+   "lon": -1.85,
+   "region": "England",
+   "names": [
+    "Fosse Manor"
+   ],
+   "about": "The country house where Hannay first meets Mary Lamington. Invented, so placed roughly in the Cotswolds on the old Fosse Way.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "biggleswick",
+   "name": "Biggleswick",
+   "lat": 51.86,
+   "lon": -1.56,
+   "region": "England",
+   "names": [
+    "Biggleswick"
+   ],
+   "about": "The ‘Garden City’ of reformers and pacifists where Hannay lodges as Mr. Brand. Invented; the text puts it on a Midland common within an easy train ride of London, so it is placed roughly.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Westminster"
+   ],
+   "about": "Hannay’s rooms in Westminster, Blenkiron at Claridge’s, and the offices of the secret service. Zeppelins and Gothas raid the city.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.188,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "Hannay leaves a change of clothes at an Edinburgh hotel before his Scottish trip.",
+   "zoom": 9
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.864,
+   "lon": -4.252,
+   "region": "Scotland",
+   "names": [
+    "Glasgow",
+    "Clyde"
+   ],
+   "about": "Munitions and shipbuilding capital, and Hannay’s first stop in the north. Scottish radicals, shop stewards and the Clyde’s unrest.",
+   "zoom": 9
+  },
+  {
+   "id": "greenock",
+   "name": "Greenock",
+   "lat": 55.949,
+   "lon": -4.765,
+   "region": "Scotland",
+   "names": [
+    "Greenock"
+   ],
+   "about": "Where Hannay joins the coasting steamer Tobermory, bound for the Hebrides.",
+   "zoom": 9
+  },
+  {
+   "id": "oban",
+   "name": "Oban",
+   "lat": 56.415,
+   "lon": -5.471,
+   "region": "Scotland",
+   "names": [
+    "Oban"
+   ],
+   "about": "The main port for the Inner Hebrides, and a place where Hannay’s lack of a passport matters.",
+   "zoom": 9
+  },
+  {
+   "id": "lochaline",
+   "name": "Lochaline",
+   "lat": 56.54,
+   "lon": -5.77,
+   "region": "Scotland",
+   "names": [
+    "Lochaline"
+   ],
+   "about": "A small port on the Sound of Mull. Hannay goes ashore here and then into the hills.",
+   "zoom": 10
+  },
+  {
+   "id": "kyle",
+   "name": "Kyle of Lochalsh",
+   "lat": 57.28,
+   "lon": -5.71,
+   "region": "Scotland",
+   "names": [
+    "the Kyle",
+    "Kyle"
+   ],
+   "about": "The narrows between Skye and the mainland.",
+   "zoom": 10
+  },
+  {
+   "id": "coolin",
+   "name": "The Coolin, Skye",
+   "lat": 57.2,
+   "lon": -6.22,
+   "region": "Scotland",
+   "names": [
+    "the Coolin",
+    "Coolin",
+    "Skye"
+   ],
+   "about": "The jagged Cuillin range of Skye, where Hannay climbs and hides.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "mallaig",
+   "name": "Mallaig",
+   "lat": 57.005,
+   "lon": -5.83,
+   "region": "Scotland",
+   "names": [
+    "Mallaig"
+   ],
+   "about": "The railhead for Skye; Hannay takes the boat from here.",
+   "zoom": 10
+  },
+  {
+   "id": "ypres",
+   "name": "Ypres and Polygon Wood",
+   "lat": 50.85,
+   "lon": 2.93,
+   "region": "Belgium",
+   "names": [
+    "Ypres",
+    "Polygon Wood"
+   ],
+   "about": "The Ypres salient, where Hannay’s brigade and later his division fight in Third Ypres.",
+   "zoom": 9
+  },
+  {
+   "id": "cambrai",
+   "name": "Cambrai",
+   "lat": 50.176,
+   "lon": 3.236,
+   "region": "France",
+   "names": [
+    "Cambrai"
+   ],
+   "about": "The first great tank battle, November 1917.",
+   "zoom": 10
+  },
+  {
+   "id": "peronne",
+   "name": "Péronne",
+   "lat": 49.93,
+   "lon": 2.93,
+   "region": "France",
+   "names": [
+    "Peronne"
+   ],
+   "about": "A town on the Somme, in the zone of the German withdrawal in 1917.",
+   "zoom": 10
+  },
+  {
+   "id": "picardy",
+   "name": "Douvecourt and the Picardy château",
+   "lat": 49.98,
+   "lon": 2.7,
+   "region": "France",
+   "names": [
+    "Douvecourt",
+    "Eaucourt Sainte-Anne",
+    "Picardy"
+   ],
+   "about": "Invented Picardy villages on the British front, where Hannay finds his quarry in a château.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.727,
+   "lon": 1.614,
+   "region": "France",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "The Channel port through which supplies and officers moved.",
+   "zoom": 10
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "names": [
+    "Amiens"
+   ],
+   "about": "The communications hub on the Somme, threatened by the German offensive in March 1918.",
+   "zoom": 10
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Hannay is called here for special service in the new year of 1918.",
+   "zoom": 10
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.55,
+   "lon": 7.01,
+   "region": "France",
+   "names": [
+    "Cannes"
+   ],
+   "about": "The Riviera resort named on a convalescent’s ticket, part of a false trail.",
+   "zoom": 9
+  },
+  {
+   "id": "berne",
+   "name": "Berne",
+   "lat": 46.948,
+   "lon": 7.447,
+   "region": "Switzerland",
+   "names": [
+    "Berne"
+   ],
+   "about": "The Swiss capital, and a stage on a journey into the Alps.",
+   "zoom": 10
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.377,
+   "lon": 8.54,
+   "region": "Switzerland",
+   "names": [
+    "Zurich"
+   ],
+   "about": "Switzerland’s great city, and a place of spies on both sides.",
+   "zoom": 10
+  },
+  {
+   "id": "stanton",
+   "name": "St. Anton and the Pink Chalet",
+   "lat": 46.8,
+   "lon": 9.75,
+   "region": "Switzerland",
+   "names": [
+    "St. Anton",
+    "Staubthal",
+    "Grunewald"
+   ],
+   "about": "An invented Swiss mountain village in the Grisons, with a lake, a col, and a chalet. Placed roughly, not the real Austrian St Anton.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Where Mary is working at a hospital when she gets her summons.",
+   "zoom": 10
+  },
+  {
+   "id": "gavrelle",
+   "name": "Gavrelle",
+   "lat": 50.337,
+   "lon": 2.9,
+   "region": "France",
+   "names": [
+    "Gavrelle"
+   ],
+   "about": "A village near Arras on the line of the March 1918 fighting.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "fosse"
+  ],
+  [
+   5,
+   null,
+   "biggleswick"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   7,
+   null,
+   "edinburgh"
+  ],
+  [
+   7,
+   "Dumbarton Road",
+   "glasgow"
+  ],
+  [
+   8,
+   null,
+   "greenock"
+  ],
+  [
+   8,
+   "Lochaline",
+   "lochaline"
+  ],
+  [
+   9,
+   "That is the Coolin",
+   "coolin"
+  ],
+  [
+   10,
+   "narrows of the Kyle",
+   "kyle"
+  ],
+  [
+   11,
+   "Mallaig boat",
+   "mallaig"
+  ],
+  [
+   13,
+   "nearly ten when we reached",
+   "london"
+  ],
+  [
+   15,
+   null,
+   "ypres"
+  ],
+  [
+   15,
+   "down to Cambrai",
+   "cambrai"
+  ],
+  [
+   17,
+   null,
+   "picardy"
+  ],
+  [
+   18,
+   null,
+   "paris"
+  ],
+  [
+   19,
+   null,
+   "stanton"
+  ],
+  [
+   22,
+   "She was at Milan",
+   "milan"
+  ],
+  [
+   24,
+   null,
+   "stanton"
+  ],
+  [
+   25,
+   null,
+   "amiens"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "Sound of Mull",
+   [
+    "greenock",
+    "oban",
+    "lochaline"
+   ],
+   "The Tobermory’s trip up the west coast"
+  ],
+  [
+   19,
+   "Paris-Mediterranean Express",
+   [
+    "paris",
+    "berne",
+    "zurich",
+    "stanton"
+   ],
+   "A false-bearded traveller’s road from Paris to the Alps"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "Marylebone station",
+   "london"
+  ],
+  [
+   6,
+   "Haymarket",
+   "london"
+  ],
+  [
+   7,
+   "King’s Cross",
+   "london"
+  ],
+  [
+   8,
+   "back to Oban through",
+   "oban"
+  ],
+  [
+   13,
+   "Third Ypres",
+   "ypres"
+  ],
+  [
+   15,
+   "Boulogne to fetch",
+   "boulogne"
+  ],
+  [
+   17,
+   "Peronne",
+   "peronne"
+  ],
+  [
+   19,
+   "Cannes",
+   "cannes"
+  ],
+  [
+   19,
+   "At Berne",
+   "berne"
+  ],
+  [
+   19,
+   "at Zurich",
+   "zurich"
+  ],
+  [
+   25,
+   "close by the farm of Gavrelle",
+   "gavrelle"
+  ]
+ ]
+}

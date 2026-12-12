@@ -54,3 +54,16 @@ Newest last. One block per run.
 - **the-rescue**: 60 notes, 15 people, 17 places, 25 timeline
 - **the-skylark-of-space**: 41 notes, 15 people, 20 timeline
 - Catriona: PG's illustrated edition names no illustrator, so its 9 pictures were left out. Skylark of Space is US-only (flagged). Runs 3–4 read-to-me follow in a later PR.
+
+## Run 5 (2026-12-12 03:22 UTC)
+- **jungle-tales-of-tarzan**: 41 notes, 18 people, 12 timeline
+- **the-voyages-of-doctor-dolittle**: 50 notes, 22 people, 16 plates, 30 timeline
+- **riders-of-the-purple-sage**: 46 notes, 18 people, 22 timeline
+- **tarzan-lord-of-the-jungle**: 60 notes, 22 people, 26 timeline
+- **the-cave-girl**: 43 notes, 16 people, 24 timeline
+- **parnassus-on-wheels**: 60 notes, 13 people, 16 timeline
+- **mr-standfast**: 59 notes, 16 people, 24 places, 23 timeline
+- **the-rover**: 49 notes, 12 people, 19 timeline
+- **the-land-of-little-rain**: 57 notes, 18 people, 21 places, 4 plates
+- Voyages of Doctor Dolittle: 3 Lofting caricature pictures left out. Riders of the Purple Sage: 1912 Duer pictures fail the rule (died 1964). Parnassus on Wheels is US-only (flagged). Romance (Conrad/Ford) parked: SE download 404.
+- Incident: PR 80 carried a store entry for the parked Narcissus book and broke the Bookstream build from about 02:50 to 03:30 UTC; PR 81 removed it, and finish now writes the store entry only after every gate passes.
