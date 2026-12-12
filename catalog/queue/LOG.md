@@ -79,3 +79,6 @@ Newest last. One block per run.
 
 ## Run 9 (2026-12-12 07:15 UTC)
 10 of 10 shipped: The Moonstone (map), As I Lay Dying (US-only), The Woman in White (map), Lord Jim (map), Jude the Obscure (Wessex map with real towns), Sons and Lovers (map), The Wealth of Nations (places-discussed map), Howards End (map, US-only), The Good Soldier (map), Martin Eden (map). All gates pass. Run 8 merged as PR 85.
+
+## Run 10 (2026-12-12 07:39 UTC)
+9 shipped: Mansfield Park (map), The Secret Agent, The Rainbow (map), An American Tragedy (map), Measure for Measure, The Golden Bowl (map), On Liberty, The Mystery of Edwin Drood, Daniel Deronda (map). Parked: The Federalist Papers (SE download 404). Read-to-me installed for 18 run 7-8 books (87-97% matched). Run 9 merged as PR 86.
