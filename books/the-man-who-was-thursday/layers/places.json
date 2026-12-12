@@ -1,0 +1,242 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a London garden suburb to the Thames, Leicester Square and across the Channel to France.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "saffron",
+ "author": "Chesterton",
+ "view": {
+  "center": [
+   0.4,
+   50.7
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "saffron",
+   "name": "Saffron Park (Bedford Park, Chiswick)",
+   "lat": 51.4955,
+   "lon": -0.2625,
+   "region": "London",
+   "about": "An artists’ garden suburb in the west of London, with Chinese lanterns in the gardens. Chesterton modelled it on Bedford Park, Chiswick. Syme and Gregory first meet here.",
+   "approx": true,
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c003-p0033",
+    "c005-p0005",
+    "c011-p0062",
+    "c015-p0001",
+    "c016-p0050"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "embankment",
+   "name": "Thames Embankment and Westminster",
+   "lat": 51.5007,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "The river road by Scotland Yard, where Syme is recruited and from where he sails up the Thames to the Council.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c005-p0004",
+    "c006-p0001"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "The hotel in the square where the Council has breakfast on a balcony.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c006-p0006",
+    "c008-p0025",
+    "c011-p0012",
+    "c014-p0011"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street and Ludgate Circus",
+   "lat": 51.5139,
+   "lon": -0.1049,
+   "region": "London",
+   "about": "The street of newspapers, and the junction below St. Paul’s, where Syme is followed through the City.",
+   "zoom": 10,
+   "named": [
+    "c008-p0031"
+   ],
+   "first": "c008-p0031"
+  },
+  {
+   "id": "surrey",
+   "name": "The Surrey side",
+   "lat": 51.5045,
+   "lon": -0.095,
+   "region": "London",
+   "about": "The south bank of the Thames, where Dr. Bull has his rooms.",
+   "approx": true,
+   "zoom": 10,
+   "named": [
+    "c009-p0081"
+   ],
+   "first": "c009-p0081"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.51,
+   "lon": -0.1347,
+   "region": "London",
+   "about": "The West End hotel where the party spends a night.",
+   "zoom": 10,
+   "named": [
+    "c014-p0011"
+   ],
+   "first": "c014-p0011"
+  },
+  {
+   "id": "earlscourt",
+   "name": "Earl’s Court Exhibition",
+   "lat": 51.4906,
+   "lon": -0.1976,
+   "region": "London",
+   "about": "The exhibition grounds with the great Wheel and the captive balloon.",
+   "zoom": 10,
+   "named": [
+    "c014-p0090"
+   ],
+   "first": "c014-p0090"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "about": "The Channel port from which the boat leaves for France.",
+   "zoom": 9,
+   "named": [
+    "c010-p0104",
+    "c014-p0001"
+   ],
+   "first": "c010-p0104"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "France",
+   "about": "The French port where the chase moves on land.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c010-p0104"
+   ],
+   "first": "c010-p0104"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "The place of the planned meeting of the Czar with the French President, and the aim of the plot.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c007-p0002",
+    "c009-p0065",
+    "c010-p0047",
+    "c011-p0041",
+    "c012-p0006"
+   ],
+   "first": "c007-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "saffron"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c009-p0081",
+   "kind": "scene",
+   "place": "surrey"
+  },
+  {
+   "at": "c010-p0104",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c010-p0104",
+   "kind": "route",
+   "route": [
+    "surrey",
+    "dover",
+    "calais"
+   ],
+   "label": "Syme’s party crosses to France"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c014-p0011",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c014-p0091",
+   "kind": "scene",
+   "place": "earlscourt"
+  }
+ ]
+}
