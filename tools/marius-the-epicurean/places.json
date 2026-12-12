@@ -1,0 +1,161 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Etruscan coast to Rome and its hills.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Pater",
+ "start": "white-nights",
+ "view": {
+  "center": [
+   11.4,
+   42.8
+  ],
+  "zoom": 6,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "etruria",
+   "Etruria",
+   [
+    "Etruria"
+   ]
+  ],
+  [
+   "latium",
+   "Rome and the hills",
+   [
+    "Latium"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "white-nights",
+   "name": "White-nights",
+   "lat": 44.03,
+   "lon": 10.1,
+   "region": "Etruria",
+   "names": [
+    "White-nights"
+   ],
+   "about": "Marius’s boyhood home, an invented country house on the slope above the marshes and the sea, within sight of Luna and the Port of Venus. Its position here is a guess.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "pisa",
+   "name": "Pisa",
+   "lat": 43.716,
+   "lon": 10.401,
+   "region": "Etruria",
+   "names": [
+    "Pisa"
+   ],
+   "about": "The nearest town, where Marius goes to school and finds Flavian, and the starting point of his road to Rome.",
+   "zoom": 9
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.485,
+   "region": "Latium",
+   "names": [
+    "Rome"
+   ],
+   "about": "The capital of the empire and the centre of the book: the court of Marcus Aurelius, the lecture-halls, the arena and the houses of the first Christians.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "tibur",
+   "name": "Tibur",
+   "lat": 41.963,
+   "lon": 12.797,
+   "region": "Latium",
+   "names": [
+    "Tibur"
+   ],
+   "about": "Now Tivoli, a hill town east of Rome with the villas of the rich. Marius rides there for a day of quiet.",
+   "zoom": 10
+  },
+  {
+   "id": "sabine",
+   "name": "The Sabine hills",
+   "lat": 42.25,
+   "lon": 12.85,
+   "region": "Latium",
+   "names": [
+    "Sabine"
+   ],
+   "about": "The pastoral hill country north-east of Rome, from which sacrificial animals were brought and where Marius sometimes goes for a quiet day.",
+   "zoom": 8,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "white-nights"
+  ],
+  [
+   5,
+   null,
+   "white-nights"
+  ],
+  [
+   6,
+   null,
+   "white-nights"
+  ],
+  [
+   7,
+   "Pisa, where Marius",
+   "pisa"
+  ],
+  [
+   15,
+   "fortunate in the time of his coming to Rome",
+   "rome"
+  ],
+  [
+   24,
+   "rode towards Tibur",
+   "tibur"
+  ]
+ ],
+ "routes": [
+  [
+   14,
+   "Pisa, by the",
+   [
+    "pisa",
+    "rome"
+   ],
+   "Marius and Cornelius travel from Pisa to Rome"
+  ]
+ ],
+ "mentions": [
+  [
+   23,
+   "Sabine mountains, and",
+   "sabine"
+  ],
+  [
+   27,
+   "Tibur﻿—a serenity that",
+   "tibur"
+  ]
+ ]
+}

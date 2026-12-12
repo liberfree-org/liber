@@ -1,0 +1,234 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a London lunch to a bee farm on Long Island.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented village of Brookport is placed roughly, and the sea lane is drawn by hand and approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wodehouse",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   46
+  ],
+  "zoom": 1.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "London and the south coast",
+   [
+    "England"
+   ]
+  ],
+  [
+   "america",
+   "New York and Long Island",
+   [
+    "New York",
+    "Illinois",
+    "Michigan"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "London"
+   ],
+   "about": "Where it starts: Bill Dawlish and Claire quarrel off Shaftesbury Avenue, and the lawyers’ office in Lincoln’s Inn Fields holds the news that changes his life."
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port where Atlantic liners sailed. Claire’s touring company is playing here when Bill’s letter is sent after her."
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.805,
+   "lon": -1.087,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The next date on Claire’s tour, and where Bill’s letter is first sent."
+  },
+  {
+   "id": "new-york",
+   "major": true,
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "zoom": 7,
+   "via": {
+    "southampton": [
+     [
+      -3.5,
+      49.7
+     ],
+     [
+      -12,
+      49.4
+     ],
+     [
+      -30,
+      46.5
+     ],
+     [
+      -50,
+      42.5
+     ],
+     [
+      -66,
+      40.5
+     ]
+    ]
+   },
+   "names": [
+    "New York"
+   ],
+   "about": "Bill arrives under a false name and borrows a friend’s apartment on East Twenty-seventh Street. Broadway, its restaurants and its cabarets are where Nutty and Claire turn up."
+  },
+  {
+   "id": "brookport",
+   "name": "Brookport",
+   "lat": 40.74,
+   "lon": -73.1,
+   "region": "New York",
+   "approx": true,
+   "names": [
+    "Brookport"
+   ],
+   "about": "An invented summer village on the Great South Bay, Long Island. Elizabeth Boyd’s bee farm is here, and so is much of the story. Placed roughly."
+  },
+  {
+   "id": "islip",
+   "name": "Islip",
+   "lat": 40.73,
+   "lon": -73.21,
+   "region": "New York",
+   "names": [
+    "Islip"
+   ],
+   "about": "A station on the Long Island Railroad that Bill and Elizabeth pass on the way back to the city."
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "lat": 40.69,
+   "lon": -73.8,
+   "region": "New York",
+   "names": [
+    "Jamaica"
+   ],
+   "about": "The railway junction in Queens where trains from Long Island meet the lines into New York."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Where Ira Nutcombe lived before he moved to London. It is only mentioned."
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Michigan",
+   "names": [
+    "Detroit"
+   ],
+   "about": "The car-making city where Dudley Pickering’s money comes from, and where he thinks of taking Claire as his bride. It is only mentioned."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   4,
+   "leaving Southampton on the twenty-fourth",
+   "southampton"
+  ],
+  [
+   7,
+   "Lord Dawlish sat in the apartment on East Twenty-seventh Street",
+   "new-york"
+  ],
+  [
+   6,
+   null,
+   "brookport"
+  ],
+  [
+   26,
+   "We’ve just passed Islip",
+   "islip"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "If you could possibly sail by the Atlantic",
+   [
+    "london",
+    "southampton",
+    "new-york"
+   ],
+   "Claire’s letter from New York, and Bill’s own crossing"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "go on to Portsmouth with them",
+   "portsmouth"
+  ],
+  [
+   5,
+   "formerly of Chicago",
+   "chicago"
+  ],
+  [
+   11,
+   "go back to Detroit",
+   "detroit"
+  ],
+  [
+   26,
+   "till we get to Jamaica",
+   "jamaica"
+  ]
+ ]
+}
