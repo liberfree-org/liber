@@ -1,0 +1,331 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Fifth Avenue drawing-room to the Riviera, and the resorts in between.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wharton",
+ "start": "new-york",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   42
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "new-york",
+   "New York and the Hudson",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "rhode-island",
+   "Rhode Island",
+   [
+    "Rhode Island"
+   ]
+  ],
+  [
+   "south",
+   "The South and the Caribbean",
+   [
+    "South Carolina",
+    "Cuba"
+   ]
+  ],
+  [
+   "riviera",
+   "The Riviera",
+   [
+    "Monaco",
+    "France"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7527,
+   "lon": -73.9772,
+   "region": "New York",
+   "names": [
+    "New York",
+    "Fifth Avenue"
+   ],
+   "about": "Lily’s home ground. Selden’s rooms at the Benedick, Mrs. Peniston’s house on Fifth Avenue, the Brys’ ball, the hat shop and the boarding-house all lie within a few miles of each other.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "bellomont",
+   "name": "Bellomont",
+   "lat": 41.55,
+   "lon": -73.95,
+   "region": "New York",
+   "names": [
+    "Bellomont"
+   ],
+   "about": "The Trenors’ country house, reached by train from New York. Invented by Wharton, and placed roughly in the Hudson Valley.",
+   "zoom": 9,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "tuxedo",
+   "name": "Tuxedo Park",
+   "lat": 41.1957,
+   "lon": -74.19,
+   "region": "New York",
+   "names": [
+    "Tuxedo"
+   ],
+   "about": "A private country colony for rich New Yorkers. Lily and her friends are often in or near it.",
+   "zoom": 9
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "lat": 41.4901,
+   "lon": -71.3128,
+   "region": "Rhode Island",
+   "names": [
+    "Newport"
+   ],
+   "about": "The summer capital of American high society, where the season ends in September.",
+   "zoom": 9
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 40.8843,
+   "lon": -72.3895,
+   "region": "New York",
+   "names": [
+    "Southampton"
+   ],
+   "about": "A fashionable seaside resort on Long Island.",
+   "zoom": 9
+  },
+  {
+   "id": "long-island",
+   "name": "Long Island",
+   "lat": 40.85,
+   "lon": -73.0,
+   "region": "New York",
+   "names": [
+    "Long Island"
+   ],
+   "about": "Where the Gormers are building a country-house, and where Lily’s later months are spent.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.6526,
+   "lon": -73.7562,
+   "region": "New York",
+   "names": [
+    "Albany"
+   ],
+   "about": "The state capital up the Hudson, home town of the Gryces.",
+   "zoom": 9
+  },
+  {
+   "id": "aiken",
+   "name": "Aiken",
+   "lat": 33.5604,
+   "lon": -81.7196,
+   "region": "South Carolina",
+   "names": [
+    "Aiken"
+   ],
+   "about": "A winter resort for rich Northerners.",
+   "zoom": 8
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.1136,
+   "lon": -82.3666,
+   "region": "Cuba",
+   "names": [
+    "Havana"
+   ],
+   "about": "A port of call on the cruises that rich New Yorkers take in winter.",
+   "zoom": 8
+  },
+  {
+   "id": "monte-carlo",
+   "name": "Monte Carlo",
+   "lat": 43.7384,
+   "lon": 7.4246,
+   "region": "Monaco",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The gambling resort on the Riviera. Selden and Lily meet again at the Casino and the Hotel de Paris.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7102,
+   "lon": 7.262,
+   "region": "France",
+   "names": [
+    "Nice"
+   ],
+   "about": "A Riviera city along the coast, visited by Lily’s party on their yacht cruise.",
+   "zoom": 10
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.5528,
+   "lon": 7.0174,
+   "region": "France",
+   "names": [
+    "Cannes"
+   ],
+   "about": "A fashionable resort on the French Riviera.",
+   "zoom": 10
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Lily’s gowns come from, and the place the rich go to shop.",
+   "zoom": 9
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Mentioned as the centre of English society that American hostesses imitate.",
+   "zoom": 9
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "new-york"
+  ],
+  [
+   4,
+   null,
+   "bellomont"
+  ],
+  [
+   10,
+   null,
+   "new-york"
+  ],
+  [
+   18,
+   null,
+   "monte-carlo"
+  ],
+  [
+   21,
+   null,
+   "new-york"
+  ],
+  [
+   23,
+   null,
+   "long-island"
+  ]
+ ],
+ "routes": [
+  [
+   19,
+   "the weeks at Cannes and Nice",
+   [
+    "monte-carlo",
+    "cannes",
+    "nice"
+   ],
+   "The Dorsets’ cruise on the Sabrina"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Tuxedo",
+   "tuxedo"
+  ],
+  [
+   4,
+   "Southampton",
+   "southampton"
+  ],
+  [
+   3,
+   "The Gryces were from Albany",
+   "albany"
+  ],
+  [
+   16,
+   "Aiken and Tuxedo",
+   "aiken"
+  ],
+  [
+   16,
+   "Havana and the West Indies",
+   "havana"
+  ],
+  [
+   18,
+   "took her everywhere in Cannes",
+   "cannes"
+  ],
+  [
+   19,
+   "went on to Nice last night",
+   "nice"
+  ],
+  [
+   28,
+   "their departure for Europe",
+   "paris"
+  ],
+  [
+   2,
+   "Newport season",
+   "newport"
+  ]
+ ]
+}
