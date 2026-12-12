@@ -230,7 +230,9 @@ export function buildEpub(dir, o = {}) {
   if (rec) enhanced.push(`read-to-me${rec.reader ? ` with ${rec.reader}’s recording` : ""}, in step with the page`);
   if (layers.places) enhanced.push("a map that follows the story");
   if (layers.translation) enhanced.push("the original language beside the text");
-  enhanced.push("notes and layers you turn on and off", "links to any sentence you want to share");
+  if (m.kind === "image-first") enhanced.push("every plate full size, zoomable, with its own link to share");
+  if (Object.keys(layers).length) enhanced.push("notes and layers you turn on and off");
+  enhanced.push("links to any sentence you want to share");
   const credits = [];
   for (const [kind, L] of Object.entries(layers)) {
     if (!["plates", "notes", "people", "timeline", "money", "places"].includes(kind) || !L.by) continue;
@@ -244,6 +246,7 @@ export function buildEpub(dir, o = {}) {
     el("p", { class: "web-edition" }, [el("a", { href: web }, [`Read the enhanced edition free at ${store}`])]),
     ...(m.source ? [el("p", {}, ["Text: ", el("a", { href: m.source }, [m.source.replace(/^https?:\/\//, "")]), m.rights === "public-domain" ? ". The text is in the public domain." : "."])] : []),
     ...(credits.length ? [el("ul", { class: "credits" }, credits)] : []),
+    ...(m.descriptions?.by ? [el("p", {}, [m.descriptions.by])] : []),
     el("p", {}, ["Paragraph IDs match the web edition, so a link to any paragraph there finds the same place here. Notes marked “AI note” were written by an AI and labelled as such."]),
     el("p", {}, ["Original notes and design: CC BY 4.0. No DRM: this book is yours to keep. Learn about Liber at ", el("a", { href: "https://liberfree.org" }, ["liberfree.org"]), "."]),
   ])], "made");
