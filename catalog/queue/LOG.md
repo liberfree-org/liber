@@ -121,3 +121,6 @@ Merged PR 94. Audio: Time Machine 96%, Clouds of Witness 91% installed; Don Juan
 
 ## Run 17 (2026-12-12 13:10 UTC)
 Retitled the parked Narcissus book to The Children of the Sea (Conrad's 1897 US title; Charlie OK 12 Dec); slug the-children-of-the-sea, About notes the British title. READY, libercheck + smoke PASS.
+
+## Run 18 (2026-12-12 13:25 UTC)
+5 READY, smoke PASS: Roman Hat Mystery (US-ONLY), Dubliners (Dublin map 47 places), Voyage to Arcturus, Prince and the Pauper (Tudor London map; 1881 plates skipped, illustrator death years unconfirmed), The Prophet (12 Gibran drawings, PG 58585). Pace now 5/hour (Charlie 13:09).
