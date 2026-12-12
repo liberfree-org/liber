@@ -25,6 +25,21 @@ python3 tools/queue/liberq.py finish <slugs>         # layers, map files, About,
 node tools/bulk/smoke.mjs http://localhost:8765 <slug> --sample 8   # phone + e-ink (serve books/)
 ```
 
+Pictures, covers and map tiles are not tracked in git: they live in Cloudflare R2 by fingerprint, with a
+`.media.json` per folder (`tools/media.mjs`). The queue needs no R2 keys. Commit a run like this:
+
+```
+git add <everything as usual>                         # pictures are ignored by .gitignore
+node tools/media.mjs stage --all                      # adds the run's new pictures on purpose
+git commit && git push                                # open the PR
+# wait for the "Media to R2" check: it uploads the pictures, then fails on purpose
+node tools/media.mjs drop --all                       # pictures out of git, manifests in
+git commit -m "Pictures to R2" && git push            # now every check can go green; squash merge
+```
+
+`node tools/media.mjs pull --all` fetches every picture after a fresh checkout (finish pulls the
+book it is working on).
+
 Gates: the word check (losses over 1% fail; gains from headings allowed to 3%, 6% for poetry and
 short books), libercheck with the ID lock, EPUBCheck (`/tmp/epubcheck/epubcheck.jar` if present;
 CI runs it anyway), and the phone/e-ink smoke test. A failure parks the book with its reason; the
