@@ -1,0 +1,669 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Boston by rail, San Francisco and the Pacific crossing to Honolulu and Waikiki.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The street-level places in Honolulu are approximate and overlap at the zoom this map allows.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "waikiki",
+ "author": "Biggers",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   28
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "New England",
+   "about": "The Winterslips’ home: banks on State Street, Beacon Street, the Common. John Quincy’s thoughts keep returning there.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c003-p0004",
+    "c004-p0008",
+    "c005-p0021",
+    "c006-p0048",
+    "c007-p0002",
+    "c008-p0016",
+    "c009-p0003",
+    "c010-p0134",
+    "c011-p0085",
+    "c012-p0064",
+    "c013-p0062",
+    "c014-p0019",
+    "c015-p0003",
+    "c016-p0059",
+    "c017-p0013",
+    "c018-p0025",
+    "c019-p0067",
+    "c020-p0003",
+    "c021-p0005",
+    "c022-p0002",
+    "c024-p0017"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Across America",
+   "about": "Where John Quincy changes trains on the six-day journey west.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "des-moines",
+   "name": "Des Moines",
+   "lat": 41.59,
+   "lon": -93.62,
+   "region": "Across America",
+   "about": "The Iowa city a hotel guest claims as home.",
+   "named": [
+    "c012-p0141",
+    "c017-p0040",
+    "c019-p0147",
+    "c020-p0006"
+   ],
+   "first": "c012-p0141"
+  },
+  {
+   "id": "wyoming",
+   "name": "Wyoming",
+   "lat": 43.0,
+   "lon": -107.5,
+   "region": "Across America",
+   "about": "Agatha Parker’s first trip west, to a ranch. Position approximate: the book does not say where.",
+   "approx": true,
+   "named": [
+    "c015-p0027",
+    "c020-p0040"
+   ],
+   "first": "c015-p0027"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.8,
+   "lon": -122.27,
+   "region": "San Francisco",
+   "about": "The railway terminal on the east side of San Francisco Bay, where passengers took the ferry across.",
+   "named": [
+    "c003-p0001",
+    "c010-p0092",
+    "c018-p0048",
+    "c019-p0104"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.418,
+   "region": "San Francisco",
+   "about": "John Quincy’s one night on the mainland: lunch at a club, a revue, and an errand after dark. Next morning he sails.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0003",
+    "c003-p0008",
+    "c004-p0001",
+    "c005-p0027",
+    "c006-p0072",
+    "c007-p0036",
+    "c008-p0066",
+    "c009-p0002",
+    "c010-p0106",
+    "c011-p0082",
+    "c015-p0016",
+    "c016-p0094",
+    "c017-p0015",
+    "c019-p0135",
+    "c020-p0082",
+    "c021-p0053",
+    "c022-p0035",
+    "c023-p0088",
+    "c024-p0020"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "russian-hill",
+   "name": "Dan’s house on Russian Hill",
+   "lat": 37.8,
+   "lon": -122.42,
+   "region": "San Francisco",
+   "about": "A big stone house, shut up and shrouded in white sheets, where the errand goes wrong. At this scale the point falls on San Francisco; the street is approximate.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c003-p0035",
+    "c004-h"
+   ],
+   "first": "c003-p0035"
+  },
+  {
+   "id": "at-sea",
+   "name": "The Pacific crossing",
+   "lat": 30.0,
+   "lon": -140.0,
+   "region": "The Pacific",
+   "about": "Six days at sea, with the ship’s doctor, a missionary and a steward. The position is only a point on the way; the ship’s track is not drawn.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 3,
+   "named": [
+    "c002-p0111",
+    "c004-p0077",
+    "c005-p0031",
+    "c006-p0057",
+    "c007-p0003",
+    "c008-p0018",
+    "c009-p0001",
+    "c011-p0131",
+    "c013-p0084",
+    "c015-p0060",
+    "c016-p0094",
+    "c021-p0145",
+    "c022-p0004",
+    "c023-p0011",
+    "c024-p0003"
+   ],
+   "first": "c002-p0111"
+  },
+  {
+   "id": "fanning",
+   "name": "Fanning Island",
+   "lat": 3.85,
+   "lon": -159.37,
+   "region": "The Pacific",
+   "about": "A small British island in the Line Islands, with a Pacific cable station. Captain Cope is bound there.",
+   "named": [
+    "c004-p0030",
+    "c020-p0070"
+   ],
+   "first": "c004-p0030"
+  },
+  {
+   "id": "apiang",
+   "name": "Apiang",
+   "lat": 1.88,
+   "lon": 173.0,
+   "region": "The Pacific",
+   "about": "The atoll in the Gilbert Islands where Dan Winterslip, as a young first officer, buried his captain thirty-odd years before.",
+   "named": [
+    "c006-p0036",
+    "c013-p0084",
+    "c014-p0018",
+    "c016-p0101"
+   ],
+   "first": "c006-p0036"
+  },
+  {
+   "id": "kauai",
+   "name": "Kauai",
+   "lat": 22.05,
+   "lon": -159.5,
+   "region": "The Pacific",
+   "about": "The northwestern island that Barbara visits.",
+   "named": [
+    "c020-p0058",
+    "c022-p0006"
+   ],
+   "first": "c020-p0058"
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.31,
+   "lon": -157.86,
+   "region": "Honolulu",
+   "about": "The Territory’s capital: police headquarters, the courts, Chinatown and the harbour. Everything in the next few places is within a few miles, so at this zoom the points overlap.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0006",
+    "c003-p0032",
+    "c004-p0021",
+    "c005-p0008",
+    "c006-p0029",
+    "c007-p0002",
+    "c008-p0011",
+    "c009-p0001",
+    "c010-p0044",
+    "c011-p0029",
+    "c012-p0114",
+    "c013-p0041",
+    "c014-p0002",
+    "c015-p0051",
+    "c016-p0036",
+    "c017-p0103",
+    "c018-h",
+    "c019-p0045",
+    "c020-p0001",
+    "c021-p0013",
+    "c022-p0011",
+    "c023-p0116",
+    "c024-p0028"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "waterfront",
+   "name": "Honolulu waterfront",
+   "lat": 21.307,
+   "lon": -157.866,
+   "region": "Honolulu",
+   "about": "The wharves and pier-sheds, where ships arrive on steamer day and reporters complain about the old days.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c016-p0036",
+    "c020-p0125",
+    "c021-p0013"
+   ],
+   "first": "c016-p0036"
+  },
+  {
+   "id": "river-district",
+   "name": "River District",
+   "lat": 21.312,
+   "lon": -157.862,
+   "region": "Honolulu",
+   "about": "The crowded alleys by the river at the edge of Chinatown, with shops, a gambling den and a jeweller.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c020-p0100",
+    "c021-p0120",
+    "c023-p0077"
+   ],
+   "first": "c020-p0092"
+  },
+  {
+   "id": "punchbowl",
+   "name": "Punchbowl Hill",
+   "lat": 21.314,
+   "lon": -157.847,
+   "region": "Honolulu",
+   "about": "The old volcanic crater behind the town. Chan’s bungalow clings to its side.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c019-p0149",
+    "c020-p0001"
+   ],
+   "first": "c019-p0149"
+  },
+  {
+   "id": "oahu-college",
+   "name": "Oahu College",
+   "lat": 21.298,
+   "lon": -157.826,
+   "region": "Honolulu",
+   "about": "The school campus on the way to the beach, with its stone walls.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c018-p0068"
+   ],
+   "first": "c018-p0068"
+  },
+  {
+   "id": "waikiki",
+   "name": "Waikiki",
+   "lat": 21.277,
+   "lon": -157.827,
+   "region": "Waikiki",
+   "about": "The long beach east of town. The sea, the palms and Diamond Head frame most of the story.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0002",
+    "c007-p0007",
+    "c008-p0050",
+    "c010-p0002",
+    "c011-p0069",
+    "c012-p0053",
+    "c013-p0056",
+    "c014-p0003",
+    "c015-p0003",
+    "c016-p0170",
+    "c017-p0023",
+    "c018-p0050",
+    "c020-p0038",
+    "c022-p0001",
+    "c023-p0009",
+    "c024-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "dans-house",
+   "name": "Dan’s house, Kalia Road",
+   "lat": 21.279,
+   "lon": -157.83,
+   "region": "Waikiki",
+   "about": "A big, rambling house on the beach with a screened lanai. Its fence stops short of the waterline. The position is approximate; the book describes it as on the beach near Kalia Road.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0034",
+    "c009-p0134",
+    "c012-p0051",
+    "c014-p0049",
+    "c020-p0058",
+    "c022-p0044"
+   ],
+   "first": "c002-p0033"
+  },
+  {
+   "id": "reef-and-palm",
+   "name": "The Reef and Palm Hotel",
+   "lat": 21.278,
+   "lon": -157.828,
+   "region": "Waikiki",
+   "about": "A shabby old beach hotel with a sagging gate. Invented; the position is approximate.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7,
+   "named": [
+    "c008-p0083",
+    "c010-h",
+    "c011-p0009",
+    "c012-p0112",
+    "c014-p0027",
+    "c015-p0062",
+    "c016-p0085",
+    "c017-p0055",
+    "c018-p0021",
+    "c019-p0040",
+    "c020-p0020",
+    "c021-p0035"
+   ],
+   "first": "c008-p0083"
+  },
+  {
+   "id": "compton-cottage",
+   "name": "Arlene Compton’s cottage",
+   "lat": 21.278,
+   "lon": -157.829,
+   "region": "Waikiki",
+   "about": "A cottage buried in yellow alamander blossom, between Dan’s house and the hotel. Invented; the position is approximate.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7,
+   "named": [
+    "c014-p0032",
+    "c017-p0067"
+   ],
+   "first": "c012-p0051"
+  },
+  {
+   "id": "diamond-head",
+   "name": "Diamond Head",
+   "lat": 21.262,
+   "lon": -157.806,
+   "region": "Waikiki",
+   "about": "The extinct volcano at the east end of the beach, with a lighthouse on it that ships look for.",
+   "named": [
+    "c002-p0002",
+    "c006-p0013",
+    "c009-p0001",
+    "c010-p0009",
+    "c011-p0030",
+    "c012-p0097",
+    "c015-p0062",
+    "c022-p0072",
+    "c023-p0116",
+    "c024-p0050"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "Far away",
+   "about": "Where Brade worked for the British civil service in India.",
+   "named": [
+    "c013-p0083",
+    "c014-p0046"
+   ],
+   "first": "c013-p0083"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Far away",
+   "about": "A port where several threads of the older story come together.",
+   "named": [
+    "c006-p0050",
+    "c016-p0101",
+    "c019-p0094"
+   ],
+   "first": "c006-p0050"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Far away",
+   "about": "Where Egan was a bank teller in the 1880s.",
+   "named": [
+    "c002-p0101",
+    "c010-p0050",
+    "c013-p0004",
+    "c019-p0093"
+   ],
+   "first": "c002-p0101"
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.32,
+   "lon": 114.17,
+   "region": "Far away",
+   "about": "Where Dan’s big rattan chair was made.",
+   "named": [
+    "c002-p0039",
+    "c012-p0011"
+   ],
+   "first": "c002-p0039"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "waikiki"
+  },
+  {
+   "at": "c002-p0033",
+   "kind": "scene",
+   "place": "dans-house"
+  },
+  {
+   "at": "c002-p0039",
+   "kind": "mention",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "boston",
+    "chicago",
+    "oakland",
+    "san-francisco"
+   ],
+   "label": "John Quincy’s six days by rail"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c004-p0030",
+   "kind": "mention",
+   "place": "fanning"
+  },
+  {
+   "at": "c004-p0088",
+   "kind": "scene",
+   "place": "russian-hill"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "at-sea",
+    "honolulu"
+   ],
+   "label": "The President Tyler from San Francisco to Honolulu, about six days"
+  },
+  {
+   "at": "c006-p0029",
+   "kind": "mention",
+   "place": "diamond-head"
+  },
+  {
+   "at": "c006-p0043",
+   "kind": "mention",
+   "place": "apiang"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c007-p0008",
+   "kind": "scene",
+   "place": "dans-house"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c010-p0010",
+   "kind": "scene",
+   "place": "reef-and-palm"
+  },
+  {
+   "at": "c011-p0069",
+   "kind": "scene",
+   "place": "honolulu"
+  },
+  {
+   "at": "c012-p0051",
+   "kind": "scene",
+   "place": "compton-cottage"
+  },
+  {
+   "at": "c012-p0141",
+   "kind": "mention",
+   "place": "des-moines"
+  },
+  {
+   "at": "c014-p0031",
+   "kind": "scene",
+   "place": "reef-and-palm"
+  },
+  {
+   "at": "c015-p0027",
+   "kind": "mention",
+   "place": "wyoming"
+  },
+  {
+   "at": "c016-p0036",
+   "kind": "scene",
+   "place": "waterfront"
+  },
+  {
+   "at": "c016-p0105",
+   "kind": "route",
+   "route": [
+    "calcutta",
+    "sydney",
+    "honolulu"
+   ],
+   "label": "Brade’s journey to Honolulu"
+  },
+  {
+   "at": "c018-p0068",
+   "kind": "scene",
+   "place": "oahu-college"
+  },
+  {
+   "at": "c019-p0093",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c019-p0094",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "scene",
+   "place": "punchbowl"
+  },
+  {
+   "at": "c020-p0058",
+   "kind": "mention",
+   "place": "kauai"
+  },
+  {
+   "at": "c020-p0092",
+   "kind": "scene",
+   "place": "river-district"
+  },
+  {
+   "at": "c022-p0045",
+   "kind": "scene",
+   "place": "waikiki"
+  }
+ ]
+}

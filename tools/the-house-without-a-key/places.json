@@ -1,0 +1,554 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Boston by rail, San Francisco and the Pacific crossing to Honolulu and Waikiki.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The street-level places in Honolulu are approximate and overlap at the zoom this map allows.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Biggers",
+ "start": "waikiki",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   28
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "new-england",
+   "Boston",
+   [
+    "New England"
+   ]
+  ],
+  [
+   "mainland",
+   "Across America",
+   [
+    "Across America",
+    "San Francisco"
+   ]
+  ],
+  [
+   "pacific",
+   "The Pacific",
+   [
+    "The Pacific"
+   ]
+  ],
+  [
+   "honolulu",
+   "Honolulu",
+   [
+    "Honolulu"
+   ]
+  ],
+  [
+   "waikiki",
+   "Waikiki",
+   [
+    "Waikiki"
+   ]
+  ],
+  [
+   "far",
+   "Far away",
+   [
+    "Far away"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "New England",
+   "names": [
+    "Boston",
+    "Beacon Street"
+   ],
+   "about": "The Winterslips’ home: banks on State Street, Beacon Street, the Common. John Quincy’s thoughts keep returning there.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Across America",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Where John Quincy changes trains on the six-day journey west."
+  },
+  {
+   "id": "des-moines",
+   "name": "Des Moines",
+   "lat": 41.59,
+   "lon": -93.62,
+   "region": "Across America",
+   "names": [
+    "Des Moines"
+   ],
+   "about": "The Iowa city a hotel guest claims as home."
+  },
+  {
+   "id": "wyoming",
+   "name": "Wyoming",
+   "lat": 43.0,
+   "lon": -107.5,
+   "region": "Across America",
+   "names": [
+    "Wyoming"
+   ],
+   "about": "Agatha Parker’s first trip west, to a ranch. Position approximate: the book does not say where.",
+   "approx": true
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.8,
+   "lon": -122.27,
+   "region": "San Francisco",
+   "names": [
+    "Oakland"
+   ],
+   "about": "The railway terminal on the east side of San Francisco Bay, where passengers took the ferry across."
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.418,
+   "region": "San Francisco",
+   "names": [
+    "San Francisco",
+    "’Frisco"
+   ],
+   "about": "John Quincy’s one night on the mainland: lunch at a club, a revue, and an errand after dark. Next morning he sails.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "russian-hill",
+   "name": "Dan’s house on Russian Hill",
+   "lat": 37.8,
+   "lon": -122.42,
+   "region": "San Francisco",
+   "names": [
+    "Russian Hill"
+   ],
+   "about": "A big stone house, shut up and shrouded in white sheets, where the errand goes wrong. At this scale the point falls on San Francisco; the street is approximate.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "at-sea",
+   "name": "The Pacific crossing",
+   "lat": 30.0,
+   "lon": -140.0,
+   "region": "The Pacific",
+   "names": [
+    "President Tyler"
+   ],
+   "about": "Six days at sea, with the ship’s doctor, a missionary and a steward. The position is only a point on the way; the ship’s track is not drawn.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 3
+  },
+  {
+   "id": "fanning",
+   "name": "Fanning Island",
+   "lat": 3.85,
+   "lon": -159.37,
+   "region": "The Pacific",
+   "names": [
+    "Fanning Group"
+   ],
+   "about": "A small British island in the Line Islands, with a Pacific cable station. Captain Cope is bound there."
+  },
+  {
+   "id": "apiang",
+   "name": "Apiang",
+   "lat": 1.88,
+   "lon": 173.0,
+   "region": "The Pacific",
+   "names": [
+    "Apiang"
+   ],
+   "about": "The atoll in the Gilbert Islands where Dan Winterslip, as a young first officer, buried his captain thirty-odd years before."
+  },
+  {
+   "id": "kauai",
+   "name": "Kauai",
+   "lat": 22.05,
+   "lon": -159.5,
+   "region": "The Pacific",
+   "names": [
+    "Kauai"
+   ],
+   "about": "The northwestern island that Barbara visits."
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.31,
+   "lon": -157.86,
+   "region": "Honolulu",
+   "names": [
+    "Honolulu"
+   ],
+   "about": "The Territory’s capital: police headquarters, the courts, Chinatown and the harbour. Everything in the next few places is within a few miles, so at this zoom the points overlap.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "waterfront",
+   "name": "Honolulu waterfront",
+   "lat": 21.307,
+   "lon": -157.866,
+   "region": "Honolulu",
+   "names": [
+    "harbor of Honolulu",
+    "Honolulu waterfront"
+   ],
+   "about": "The wharves and pier-sheds, where ships arrive on steamer day and reporters complain about the old days.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "river-district",
+   "name": "River District",
+   "lat": 21.312,
+   "lon": -157.862,
+   "region": "Honolulu",
+   "names": [
+    "River District",
+    "Maunakea Street"
+   ],
+   "about": "The crowded alleys by the river at the edge of Chinatown, with shops, a gambling den and a jeweller.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "punchbowl",
+   "name": "Punchbowl Hill",
+   "lat": 21.314,
+   "lon": -157.847,
+   "region": "Honolulu",
+   "names": [
+    "Punchbowl Hill"
+   ],
+   "about": "The old volcanic crater behind the town. Chan’s bungalow clings to its side.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "oahu-college",
+   "name": "Oahu College",
+   "lat": 21.298,
+   "lon": -157.826,
+   "region": "Honolulu",
+   "names": [
+    "Oahu College"
+   ],
+   "about": "The school campus on the way to the beach, with its stone walls.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "waikiki",
+   "name": "Waikiki",
+   "lat": 21.277,
+   "lon": -157.827,
+   "region": "Waikiki",
+   "names": [
+    "Waikiki"
+   ],
+   "about": "The long beach east of town. The sea, the palms and Diamond Head frame most of the story.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "dans-house",
+   "name": "Dan’s house, Kalia Road",
+   "lat": 21.279,
+   "lon": -157.83,
+   "region": "Waikiki",
+   "names": [
+    "Kalia Road"
+   ],
+   "about": "A big, rambling house on the beach with a screened lanai. Its fence stops short of the waterline. The position is approximate; the book describes it as on the beach near Kalia Road.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7
+  },
+  {
+   "id": "reef-and-palm",
+   "name": "The Reef and Palm Hotel",
+   "lat": 21.278,
+   "lon": -157.828,
+   "region": "Waikiki",
+   "names": [
+    "Reef and Palm"
+   ],
+   "about": "A shabby old beach hotel with a sagging gate. Invented; the position is approximate.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7
+  },
+  {
+   "id": "compton-cottage",
+   "name": "Arlene Compton’s cottage",
+   "lat": 21.278,
+   "lon": -157.829,
+   "region": "Waikiki",
+   "names": [
+    "Arlene Compton’s cottage"
+   ],
+   "about": "A cottage buried in yellow alamander blossom, between Dan’s house and the hotel. Invented; the position is approximate.",
+   "approx": true,
+   "fictional": true,
+   "zoom": 7
+  },
+  {
+   "id": "diamond-head",
+   "name": "Diamond Head",
+   "lat": 21.262,
+   "lon": -157.806,
+   "region": "Waikiki",
+   "names": [
+    "Diamond Head"
+   ],
+   "about": "The extinct volcano at the east end of the beach, with a lighthouse on it that ships look for."
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "Far away",
+   "names": [
+    "Calcutta"
+   ],
+   "about": "Where Brade worked for the British civil service in India."
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Far away",
+   "names": [
+    "Sydney"
+   ],
+   "about": "A port where several threads of the older story come together."
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Far away",
+   "names": [
+    "Melbourne"
+   ],
+   "about": "Where Egan was a bank teller in the 1880s."
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.32,
+   "lon": 114.17,
+   "region": "Far away",
+   "names": [
+    "Hong-Kong"
+   ],
+   "about": "Where Dan’s big rattan chair was made."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "waikiki"
+  ],
+  [
+   2,
+   "Dan’s great rambling house of many rooms",
+   "dans-house"
+  ],
+  [
+   3,
+   "walked aboard the ferry at Oakland",
+   "oakland"
+  ],
+  [
+   3,
+   "scattered blithely over its many hills",
+   "san-francisco"
+  ],
+  [
+   4,
+   "They had climbed Russian Hill",
+   "russian-hill"
+  ],
+  [
+   5,
+   "They had reached the Embarcadero",
+   "san-francisco"
+  ],
+  [
+   7,
+   "Pale golden Chinese lanterns",
+   "honolulu"
+  ],
+  [
+   7,
+   "The iron gates that guarded the drive at Dan’s house",
+   "dans-house"
+  ],
+  [
+   9,
+   "his first look at Honolulu",
+   "honolulu"
+  ],
+  [
+   10,
+   "ramshackle old building came into view",
+   "reef-and-palm"
+  ],
+  [
+   11,
+   "turned on to King Street",
+   "honolulu"
+  ],
+  [
+   12,
+   "Night had fallen over the island when he reached Kalia Road",
+   "compton-cottage"
+  ],
+  [
+   14,
+   "approached the Reef and Palm by way of the beach",
+   "reef-and-palm"
+  ],
+  [
+   16,
+   "harbor of Honolulu",
+   "waterfront"
+  ],
+  [
+   18,
+   "On the stone walls surrounding the campus of Oahu College",
+   "oahu-college"
+  ],
+  [
+   20,
+   "Charlie Chan lived in a bungalow that clung precariously to the side of Punchbowl Hill",
+   "punchbowl"
+  ],
+  [
+   20,
+   "the establishment of Liu Yin",
+   "river-district"
+  ],
+  [
+   22,
+   "Mrs. Maynard’s big house",
+   "waikiki"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "marooned on sleepers",
+   [
+    "boston",
+    "chicago",
+    "oakland",
+    "san-francisco"
+   ],
+   "John Quincy’s six days by rail"
+  ],
+  [
+   5,
+   "Sailing too, Mr. Winterslip?",
+   [
+    "san-francisco",
+    "at-sea",
+    "honolulu"
+   ],
+   "The President Tyler from San Francisco to Honolulu, about six days"
+  ],
+  [
+   16,
+   "Four months ago I resigned my post in India",
+   [
+    "calcutta",
+    "sydney",
+    "honolulu"
+   ],
+   "Brade’s journey to Honolulu"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Hong-Kong",
+   "hong-kong"
+  ],
+  [
+   4,
+   "Fanning Group",
+   "fanning"
+  ],
+  [
+   6,
+   "lonely station on Apiang",
+   "apiang"
+  ],
+  [
+   12,
+   "Des Moines",
+   "des-moines"
+  ],
+  [
+   15,
+   "ranch in Wyoming",
+   "wyoming"
+  ],
+  [
+   19,
+   "I was teller in a bank in Melbourne",
+   "melbourne"
+  ],
+  [
+   19,
+   "gone to Sydney",
+   "sydney"
+  ],
+  [
+   20,
+   "Kauai",
+   "kauai"
+  ],
+  [
+   6,
+   "Makapuu Point",
+   "diamond-head"
+  ]
+ ]
+}
