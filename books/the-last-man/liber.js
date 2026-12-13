@@ -33,7 +33,11 @@
       ".lx-end-nav a{color:var(--accent,inherit);text-decoration:none;font-weight:600;padding:.4rem 0}" +
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
-      ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}";
+      ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
+      ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
+      "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
+      ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
+      ".lx-mynote-form .lx-actions{margin-top:.6rem}";
     document.head.appendChild(st);
   })();
 
@@ -338,6 +342,7 @@
     money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
+    mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
         if (!d.clock) return;
@@ -360,7 +365,7 @@
     if (swapped) return;
     /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
     if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
-    ["notes", "people", "wiki"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
+    ["notes", "people", "wiki", "mynotes"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
     swapped = []; swappedBadge = d.badge || "";
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
@@ -390,7 +395,7 @@
     });
     swapped = null;
     root.classList.remove("lx-translated");
-    reapply(["notes", "people", "wiki"]);
+    reapply(["notes", "people", "wiki", "mynotes"]);
   }
 
   /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
@@ -415,10 +420,11 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var at = norm(p.textContent).indexOf(norm(it.quote));
-      if (at < 0) at = p.textContent.indexOf(it.quote);
+      var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
+      var at = norm(p.textContent).indexOf(norm(q));
+      if (at < 0) at = p.textContent.indexOf(q);
       if (at < 0) return;
-      wrap(p, at, at + it.quote.length, function () {
+      wrap(p, at, at + q.length, function () {
         var s = el("span", "lx-note");
         s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
@@ -505,6 +511,128 @@
     });
   }
 
+  /* ---------- my notes: the reader's own notes, a layer like any other ----------
+     Kept on this device, keyed to paragraph IDs, sitting on top of the text and never inside it.
+     Export gives a plain notes layer file that any Liber reader can load as an extension. */
+  function myNotes() { return load(bookKey + "mynotes", []); }
+  function saveMyNotes(list) {
+    save(bookKey + "mynotes", list); save(bookKey + "mynotes:t", Date.now());
+    delete layerData.mynotes; if (manifest) withExtensions(manifest);
+    var A = window.LiberAccount;   /* a store's optional account backs notes up (Bookstream: see store/site/account.js) */
+    if (A && A.signedIn()) A.pushNotes(bookDir(), bookSlug(), manifest && manifest.id).catch(function () {});
+  }
+  function bookDir() { return location.pathname.replace(/[^\/]*$/, ""); }
+  /* When a store's account is present: sync this book's notes, and open notes someone shared by link (?notes=). */
+  function accountHooks() {
+    var A = window.LiberAccount;
+    if (!A || !manifest) return;
+    if (A.signedIn()) A.syncNotes(bookDir(), bookSlug(), manifest.id).then(function (changed) {
+      if (!changed) return;
+      saveMyNotesQuiet(); reapplyKind("mynotes").then(relayout);
+    }).catch(function () {});
+    var sid = new URLSearchParams(location.search).get("notes");
+    if (sid && !installed().some(function (x) { return x.id === "shared-" + sid; })) A.sharedNotes(sid).then(function (d) {
+      if (!d || !Array.isArray(d.items) || (d.book_id && d.book_id !== manifest.id)) return;
+      var list = installed();
+      list.push({ id: "shared-" + sid, kind: "notes", title: "Shared notes", description: "A reader’s notes, shared by link.",
+        by: "A reader’s own notes, shared from " + (A.name || "a store") + ".", ai: false,
+        data: { items: d.items.filter(function (n) { return n && n.at && n.text; }), ai: false, title: "Shared notes" } });
+      save(bookKey + "ext", list); withExtensions(manifest);
+      reapplyKind("notes").then(relayout); toast("Showing a reader’s shared notes. Turn them off in ⚙ › Extensions.");
+    });
+  }
+  function saveMyNotesQuiet() { delete layerData.mynotes; if (manifest) withExtensions(manifest); layerOn = layerOn || {}; if (!("mynotes" in layerOn)) layerOn.mynotes = true; }
+  function applyMyNotes(d) {
+    d.items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (!p || !section.contains(p)) return;
+      var text = norm(p.textContent), q = norm(it.quote || "").trim(), at = q ? text.indexOf(q) : -1;
+      if (at < 0) { q = text.trim().split(" ").slice(0, 6).join(" "); at = text.indexOf(q); }
+      if (at < 0 || !q) return;
+      wrap(p, at, at + q.length, function () {
+        var s = el("span", "lx-mynote");
+        s.dataset.mynote = i; s.tabIndex = 0; s.setAttribute("role", "button"); s.setAttribute("aria-label", "Your note");
+        return s;
+      });
+    });
+  }
+  function showMyNote(span) { var it = myNotes()[+span.dataset.mynote]; if (it) myNoteSheet(document.getElementById(it.at), it.quote, +span.dataset.mynote); }
+  function myNoteSheet(p, quote, index) {
+    if (!p) return;
+    var list = myNotes(), it = index != null ? list[index] : null;
+    quote = quote ? norm(quote).trim() : "";
+    var shown = trimQuote(quote || p.textContent);
+    if (shown.length > 160) shown = shown.slice(0, 157).replace(/\s+\S*$/, "") + " …";
+    var s = sheet('<div class="lx-kicker">My note</div><form class="lx-mynote-form">' +
+      '<p class="lx-hint">On: “' + esc(shown) + "”" + (isChapter ? " · " + esc(chapterLabel()) : "") + "</p>" +
+      '<textarea name="text" rows="5" maxlength="4000" required aria-label="Your note" placeholder="Write a note. Only you see it.">' + esc(it ? it.text : "") + "</textarea>" +
+      '<div class="lx-actions"><button type="submit" class="lx-primary">Save</button>' + (it ? '<button type="button" data-del>Delete</button>' : "") + "</div>" +
+      '<p class="lx-hint">Kept on this device. Export your notes from ⚙ to keep or share them.</p></form>', "lx-settings", "My note");
+    var f = s.querySelector("form"), ta = f.querySelector("textarea");
+    setTimeout(function () { ta.focus(); }, 50);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = ta.value.trim(), all = myNotes();
+      if (!text) return;
+      if (it) { all[index] = { at: it.at, quote: it.quote, text: text, t: Date.now() }; }
+      else all.push({ at: p.id, quote: quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" "), text: text, t: Date.now() });
+      saveMyNotes(all);
+      layerOn = layerOn || {}; layerOn.mynotes = true; save(bookKey + "layers", layerOn);
+      closeSheet(); reapplyKind("mynotes").then(relayout); toast("Note saved");
+    });
+    var del = f.querySelector("[data-del]");
+    if (del) del.addEventListener("click", function () {
+      var all = myNotes(); all.splice(index, 1); saveMyNotes(all);
+      closeSheet(); reapplyKind("mynotes").then(relayout); toast("Note deleted");
+    });
+  }
+  function bookSlug() { return (manifest && manifest.id || "").split(":")[2] || location.pathname.split("/").filter(Boolean).slice(-1)[0] || "book"; }
+  function exportMyNotes() {
+    var list = myNotes();
+    if (!list.length) { toast("No notes in this book yet"); return; }
+    var file = { "liber-layer": "0.1", kind: "notes", id: bookSlug() + "-my-notes", book: manifest && manifest.id,
+      title: "My notes on " + bookTitle, description: "A reader’s own notes.", by: "A reader’s notes, written by hand.",
+      ai: false, mine: true, exported: new Date().toISOString().slice(0, 10),
+      items: list.map(function (n) { return { at: n.at, quote: n.quote || undefined, text: n.text }; }) };
+    var blob = new Blob([JSON.stringify(file, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = bookSlug() + ".notes.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast("Notes exported");
+  }
+  /* Import a notes file: your own (merged back into My notes) or someone else's (added as an extension, under their name). */
+  function importNotes(done) {
+    var inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".json,application/json";
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      f.text().then(function (txt) {
+        var d = JSON.parse(txt);
+        if (d.kind !== "notes" || !Array.isArray(d.items)) throw new Error("not notes");
+        if (d.book && manifest && manifest.id && d.book !== manifest.id) { toast("Those notes are for another book"); return; }
+        var items = d.items.filter(function (it) { return it && typeof it.at === "string" && typeof it.text === "string"; })
+          .map(function (it) { return { at: it.at, quote: typeof it.quote === "string" ? it.quote : null, text: it.text.slice(0, 4000) }; });
+        if (d.mine) {
+          var all = myNotes(), have = {};
+          all.forEach(function (n) { have[n.at + "|" + n.text] = 1; });
+          items.forEach(function (n) { if (!have[n.at + "|" + n.text]) all.push({ at: n.at, quote: n.quote, text: n.text, t: Date.now() }); });
+          saveMyNotes(all); layerOn = layerOn || {}; layerOn.mynotes = true; save(bookKey + "layers", layerOn);
+          reapplyKind("mynotes").then(relayout); toast(items.length + " notes added to My notes");
+        } else {
+          var id = "file-" + Date.now().toString(36), list = installed();
+          list.push({ id: id, kind: "notes", title: String(d.title || f.name).slice(0, 80), description: String(d.description || "").slice(0, 200),
+            by: String(d.by || "Imported from a file").slice(0, 120), ai: !!d.ai, data: { items: items, ai: !!d.ai, title: String(d.title || f.name).slice(0, 80) } });
+          save(bookKey + "ext", list); withExtensions(manifest);
+          reapplyKind("notes").then(relayout); toast("Added “" + String(d.title || f.name).slice(0, 40) + "” to Extensions");
+        }
+        if (done) done();
+      }).catch(function () { toast("That file isn’t a Liber notes file"); });
+    });
+    inp.click();
+  }
+
   function layerInfo(id) {
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
@@ -544,6 +672,8 @@
     if (layerData[id]) return Promise.resolve(layerData[id]);
     var l = layerInfo(id);
     if (!l) return Promise.resolve(null);
+    if (l.mine) return Promise.resolve(layerData[id] = { items: myNotes(), mine: true });
+    if (l.data) { layerData[id] = l.data; l.data.ext = true; l.data.title = l.data.title || l.title; return Promise.resolve(l.data); }
     return fetch(l.file).then(function (r) { return r.json(); }).then(function (d) {
       if (l.ext) { d.ext = true; d.title = d.title || l.title; }
       layerData[id] = d; return d;
@@ -562,9 +692,12 @@
     m.layers = (m.layers || []).filter(function (l) { return !l.ext; }).concat(installed().filter(function (x) {
       return EXT_KINDS[x.kind];
     }).map(function (x) {
-      return { id: "ext-" + x.id, kind: x.kind, file: x.file, title: x.title, about: x.description, ai: x.ai,
+      return { id: "ext-" + x.id, kind: x.kind, file: x.file, data: x.data, title: x.title, about: x.description, ai: x.ai,
         by: x.by, lang: x.lang, badge: x.badge, ext: true, on: true };
     }));
+    m.layers = m.layers.filter(function (l) { return l.id !== "mynotes"; });
+    if (myNotes().length) m.layers.push({ id: "mynotes", kind: "mynotes", title: "My notes",
+      about: "Your own notes, kept on this device.", ai: false, mine: true, on: true });
     return m;
   }
   function libraryUrl() {
@@ -637,7 +770,9 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
-      return Promise.all(jobs).then(notesHint);
+      return Promise.all(jobs).then(notesHint).then(function () {
+        if (window.LiberAccount) accountHooks(); else window.addEventListener("liber-account", accountHooks, { once: true });
+      });
     }).catch(function () { manifest = manifest || null; });
   }
   /* Notes stay off so the page stays clean; say once, on this device, that they are one tap away. */
@@ -671,7 +806,7 @@
     if (!it) return;
     span.classList.add("lx-active");
     sheet('<div class="lx-kicker">' + (d.ext ? esc(d.title || "Extension") : "Note") + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
-      '<p class="lx-quote">“' + esc(it.quote) + '”</p><p>' + esc(it.text) + "</p>", "lx-pop");
+      (it.quote ? '<p class="lx-quote">“' + esc(it.quote) + '”</p>' : "") + "<p>" + esc(it.text) + "</p>", "lx-pop");
   }
   /* Money: 1813 pounds -> today's pounds, 1813 dollars, today's dollars. Two measures, because they differ hugely. */
   function money(n, sym, exact) {
@@ -1133,6 +1268,7 @@
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback">Feedback</button>';
+  var MYNOTE_BTN = '<button data-act="mynote">Note</button>';
   function onFeedback(s, block, passage) {
     var b = s.querySelector('[data-act="feedback"]');
     if (b) b.addEventListener("click", function () { noteSheet(block, passage); });
@@ -1163,7 +1299,8 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + FEEDBACK_BTN + "</div>" +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN +
+        (window.LiberAccount ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1178,6 +1315,15 @@
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
+      s.querySelector('[data-act="mynote"]').addEventListener("click", function () { myNoteSheet(p, quote); });
+      var keep = s.querySelector('[data-act="keep"]');
+      if (keep) keep.addEventListener("click", function () {
+        keep.disabled = true;
+        window.LiberAccount.saveQuote({ bookId: manifest && manifest.id, slug: bookSlug(), title: bookTitle, author: author, at: p.id,
+          quote: quote ? norm(quote).trim() : norm(p.textContent).trim(), url: url })
+          .then(function (msg) { toast(msg); closeSheet(); })
+          .catch(function (e) { keep.disabled = false; toast("Couldn’t save: " + e.message); });
+      });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     /* A plate: the card shows the picture; the link opens the book at it. */
@@ -1793,7 +1939,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Wikipedia links" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Wikipedia links", mynotes: "My notes" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -1811,6 +1957,7 @@
       return Object.keys(seen).length || null;
     }
     if (kindOf(id) === "wiki") return section.querySelectorAll(".lx-wiki").length || null;
+    if (id === "mynotes") return section.querySelectorAll(".lx-mynote").length || null;
     return d.items.filter(function (it) { return (it.at || "").indexOf(pre) === 0; }).length;
   }
   /* Turn several layers on or off at once, then make the change visible. */
@@ -1832,6 +1979,7 @@
         if (id === "places") return "the story map";
         if (id === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
+        if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
@@ -1841,6 +1989,19 @@
         if (mediaBtn) { mediaBtn.classList.remove("lx-pulse"); void mediaBtn.offsetWidth; mediaBtn.classList.add("lx-pulse"); }
       }
     });
+  }
+  /* Members: only when a store offers an account (window.LiberAccount). The store says what each tier includes. */
+  function membersBlock() {
+    var A = window.LiberAccount;
+    if (!A) return "";
+    var tiers = (A.tiers || []).map(function (t) {
+      return '<p class="lx-hint"><strong>' + esc(t.name) + "</strong> · " + esc(t.price || "") + "<br>" + (t.items || []).map(esc).join(" · ") + "</p>";
+    }).join("");
+    return '<div class="lx-kicker">Members</div>' +
+      (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
+      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' :
+        '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
+      '<p class="lx-hint">Reading never needs an account.</p>';
   }
   function layerRows() {
     var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates" && !l.ext; }) : [];
@@ -1938,6 +2099,16 @@
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       layersBlock +
+      (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
+        (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
+          "Tap <strong>Share</strong>, then <strong>Note</strong>, to write a note on any paragraph. Only you see it.") +
+        '</p><div class="lx-extras">' + (myNotes().length ? '<a href="#" data-mynotes-export>Export my notes ›</a>' : "") +
+        '<a href="#" data-mynotes-import>Import notes from a file ›</a></div>' +
+        (window.LiberAccount ? (window.LiberAccount.signedIn() ?
+          '<p class="lx-hint">Backed up to your ' + esc(window.LiberAccount.name) + " account.</p>" +
+            (myNotes().length ? '<div class="lx-extras"><a href="#" data-mynotes-share>Share my notes as a link ›</a></div>' : "") :
+          '<div class="lx-extras"><a href="' + esc(window.LiberAccount.accountUrl) + '?then=' + encodeURIComponent(location.pathname) + '">Back up and share notes with a free ' +
+            esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
@@ -1948,9 +2119,23 @@
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
+      membersBlock() +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
       "", "lx-settings");
+    var mnx = s.querySelector("[data-mynotes-export]"), mni = s.querySelector("[data-mynotes-import]");
+    if (mnx) mnx.addEventListener("click", function (e) { e.preventDefault(); exportMyNotes(); });
+    if (mni) mni.addEventListener("click", function (e) { e.preventDefault(); importNotes(function () { closeSheet(); settingsPanel(); }); });
+    var mns = s.querySelector("[data-mynotes-share]");
+    if (mns) mns.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.LiberAccount.shareNotes(bookDir(), bookSlug(), manifest && manifest.id).then(function (u) {
+        if (!u) return;
+        if (navigator.share && !inFrame) navigator.share({ title: "My notes on " + bookTitle, url: u }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Link to your notes copied"); });
+        else window.prompt("Link to your notes", u);
+      }).catch(function (x) { toast("Couldn’t share: " + x.message); });
+    });
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
@@ -2155,9 +2340,9 @@
   main.addEventListener("click", function (e) {
     var t = e.target;
     if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
-    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money, .lx-wiki");
+    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money, .lx-wiki, .lx-mynote");
     if (plate) { e.preventDefault(); showPlate(plate); return; }
-    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else if (hit.classList.contains("lx-wiki")) showWiki(hit); else showPerson(hit); return; }
+    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else if (hit.classList.contains("lx-wiki")) showWiki(hit); else if (hit.classList.contains("lx-mynote")) showMyNote(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
@@ -2168,7 +2353,7 @@
     go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money, .lx-wiki")) e.target.click();
+    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money, .lx-wiki, .lx-mynote")) e.target.click();
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
