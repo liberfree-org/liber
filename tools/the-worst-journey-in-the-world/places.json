@@ -1,0 +1,699 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Cardiff to Cape Evans and the Pole: the Terra Nova’s voyage and the sledge journeys, place by place.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the depots and the Pole are placed approximately, and the Pole sits at the map’s southern edge.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Cherry-Garrard",
+ "start": "cape-evans",
+ "view": {
+  "world": true,
+  "center": [
+   168,
+   -62
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "the-voyage",
+   "Cardiff to New Zealand",
+   [
+    "The voyage"
+   ]
+  ],
+  [
+   "ross-island",
+   "Ross Island and McMurdo Sound",
+   [
+    "Ross Island"
+   ]
+  ],
+  [
+   "the-barrier",
+   "The Great Ice Barrier",
+   [
+    "The Barrier"
+   ]
+  ],
+  [
+   "glacier-and-pole",
+   "The Beardmore Glacier and the Pole",
+   [
+    "Glacier and Pole"
+   ]
+  ],
+  [
+   "victoria-land",
+   "Victoria Land: the Northern Party",
+   [
+    "Victoria Land"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.02,
+   "region": "The voyage",
+   "names": [
+    "London",
+    "West India Dock"
+   ],
+   "about": "The Terra Nova sailed from the West India Dock on 1 June 1910. Scott and most of the scientific staff left by mail steamer later."
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.46,
+   "lon": -3.17,
+   "region": "The voyage",
+   "names": [
+    "Cardiff"
+   ],
+   "about": "The ship’s last British port, where the expedition was given coal and a great send-off. She sailed on 15 June 1910."
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "The voyage",
+   "names": [
+    "Madeira",
+    "Funchal"
+   ],
+   "about": "The first stop, at Funchal. Amundsen’s telegram to Scott would later be dated from here."
+  },
+  {
+   "id": "south-trinidad",
+   "name": "South Trinidad",
+   "lat": -20.51,
+   "lon": -29.32,
+   "region": "The voyage",
+   "names": [
+    "South Trinidad"
+   ],
+   "about": "A bare volcanic island in the South Atlantic, well off the sailing track. The naturalists spent a day collecting birds and rock specimens."
+  },
+  {
+   "id": "simons-bay",
+   "name": "Simon’s Bay",
+   "lat": -34.19,
+   "lon": 18.43,
+   "region": "The voyage",
+   "names": [
+    "Simon’s Bay"
+   ],
+   "about": "The Royal Navy’s base near Cape Town, where Scott joined the ship."
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "The voyage",
+   "names": [
+    "Melbourne"
+   ],
+   "about": "Scott left the ship here to arrange business matters, and Wilson, who had gone ahead, rejoined her. Amundsen’s telegram reached Scott here."
+  },
+  {
+   "id": "lyttelton",
+   "name": "Lyttelton",
+   "lat": -43.6,
+   "lon": 172.72,
+   "region": "The voyage",
+   "names": [
+    "Lyttelton"
+   ],
+   "about": "The port of Christchurch, where the Terra Nova refitted and took on ponies, dogs and motor sledges. She sailed for the ice on 26 November 1910.",
+   "major": true
+  },
+  {
+   "id": "oamaru",
+   "name": "Oamaru",
+   "lat": -45.1,
+   "lon": 170.97,
+   "region": "The voyage",
+   "names": [
+    "Oamaru"
+   ],
+   "about": "The New Zealand harbour where the Terra Nova landed on 10 February 1913 to bring home the news of Scott’s death."
+  },
+  {
+   "id": "cape-evans",
+   "name": "Cape Evans",
+   "lat": -77.64,
+   "lon": 166.41,
+   "region": "Ross Island",
+   "names": [
+    "Cape Evans"
+   ],
+   "about": "Winter quarters of the Main Party in a hut on the western tip of Ross Island. Home for two winters.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "cape-royds",
+   "name": "Cape Royds",
+   "lat": -77.55,
+   "lon": 166.17,
+   "region": "Ross Island",
+   "names": [
+    "Cape Royds"
+   ],
+   "about": "Shackleton’s winter quarters of 1908. A few miles north of Cape Evans."
+  },
+  {
+   "id": "hut-point",
+   "name": "Hut Point",
+   "lat": -77.85,
+   "lon": 166.65,
+   "region": "Ross Island",
+   "names": [
+    "Hut Point",
+    "Discovery Hut"
+   ],
+   "about": "The hut left by Scott’s Discovery expedition, the starting point for all southward journeys over the Barrier. Sea-ice cut it off from Cape Evans for much of each autumn."
+  },
+  {
+   "id": "glacier-tongue",
+   "name": "Glacier Tongue",
+   "lat": -77.7,
+   "lon": 166.5,
+   "region": "Ross Island",
+   "names": [
+    "Glacier Tongue"
+   ],
+   "about": "A long spit of glacier ice jutting into McMurdo Sound, used as a landing place for stores.",
+   "approx": true
+  },
+  {
+   "id": "mount-erebus",
+   "name": "Mount Erebus",
+   "lat": -77.53,
+   "lon": 167.15,
+   "region": "Ross Island",
+   "names": [
+    "Mount Erebus",
+    "Erebus"
+   ],
+   "about": "The active volcano that dominates Ross Island. Its plume of steam was a daily feature of life at Cape Evans."
+  },
+  {
+   "id": "cape-crozier",
+   "name": "Cape Crozier",
+   "lat": -77.52,
+   "lon": 169.3,
+   "region": "Ross Island",
+   "names": [
+    "Cape Crozier"
+   ],
+   "about": "The eastern tip of Ross Island, where the Emperor penguins breed through the winter. Goal of the Winter Journey.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "corner-camp",
+   "name": "Corner Camp",
+   "lat": -78.3,
+   "lon": 167.0,
+   "region": "The Barrier",
+   "names": [
+    "Corner Camp"
+   ],
+   "about": "The first depot out on the Barrier, where sledges turned south. Reached again and again through the book.",
+   "approx": true
+  },
+  {
+   "id": "bluff-depot",
+   "name": "Bluff Depot",
+   "lat": -78.75,
+   "lon": 167.6,
+   "region": "The Barrier",
+   "names": [
+    "Bluff Depot"
+   ],
+   "about": "A depot laid at the south end of Minna Bluff in 1911.",
+   "approx": true
+  },
+  {
+   "id": "one-ton",
+   "name": "One Ton Depot",
+   "lat": -79.48,
+   "lon": 169.0,
+   "region": "The Barrier",
+   "names": [
+    "One Ton Depot",
+    "One Ton Camp",
+    "One Ton"
+   ],
+   "about": "The main depot of the Polar Journey, laid on the Barrier in February 1911. The Polar Party were to be met at or near here on their way home.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "bay-of-whales",
+   "name": "Bay of Whales",
+   "lat": -78.5,
+   "lon": -164.0,
+   "region": "The Barrier",
+   "names": [
+    "Bay of Whales"
+   ],
+   "about": "An indentation in the eastern Barrier, where Amundsen’s Fram was moored. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "king-edward-land",
+   "name": "King Edward VII’s Land",
+   "lat": -77.5,
+   "lon": -155.0,
+   "region": "The Barrier",
+   "names": [
+    "King Edward VII’s Land"
+   ],
+   "about": "Land on the east of the Barrier where Campbell’s party was to have landed. The ship could not reach it, which led to the finding of the Fram.",
+   "approx": true
+  },
+  {
+   "id": "beardmore",
+   "name": "Beardmore Glacier",
+   "lat": -83.5,
+   "lon": 171.0,
+   "region": "Glacier and Pole",
+   "names": [
+    "Beardmore Glacier",
+    "Beardmore"
+   ],
+   "about": "The great glacier, first climbed by Shackleton, that leads up from the Barrier to the polar plateau.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "buckley-island",
+   "name": "Buckley Island",
+   "lat": -84.88,
+   "lon": 166.4,
+   "region": "Glacier and Pole",
+   "names": [
+    "Buckley Island"
+   ],
+   "about": "A rocky island on the upper glacier where fossil coal was found on the return journey.",
+   "approx": true
+  },
+  {
+   "id": "south-pole",
+   "name": "The South Pole",
+   "lat": -85.0,
+   "lon": 170.0,
+   "region": "Glacier and Pole",
+   "names": [
+    "the South Pole"
+   ],
+   "about": "The goal. At 90° S it lies off the edge of this map projection, so the marker is placed at the map’s southern edge.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "cape-adare",
+   "name": "Cape Adare",
+   "lat": -71.3,
+   "lon": 170.2,
+   "region": "Victoria Land",
+   "names": [
+    "Cape Adare"
+   ],
+   "about": "The northern tip of Victoria Land. Campbell’s Northern Party first wintered here beside Borchgrevink’s old hut.",
+   "major": true
+  },
+  {
+   "id": "evans-coves",
+   "name": "Evans Coves",
+   "lat": -74.4,
+   "lon": 164.5,
+   "region": "Victoria Land",
+   "names": [
+    "Evans Coves"
+   ],
+   "about": "A rocky bay on the Victoria Land coast where the Northern Party was put ashore and then stranded.",
+   "approx": true
+  },
+  {
+   "id": "inexpressible-island",
+   "name": "Inexpressible Island",
+   "lat": -74.87,
+   "lon": 163.73,
+   "region": "Victoria Land",
+   "names": [
+    "Inexpressible Island"
+   ],
+   "about": "A windswept rock where the Northern Party spent the winter of 1912 in an ice cave.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "cardiff"
+  ],
+  [
+   4,
+   "in Funchal Harbour",
+   "madeira"
+  ],
+  [
+   4,
+   "We began to make preparations for a run ashore",
+   "south-trinidad"
+  ],
+  [
+   4,
+   "joined the ship from Simon",
+   "simons-bay"
+  ],
+  [
+   5,
+   "Cape Otway light",
+   "melbourne"
+  ],
+  [
+   5,
+   "we sailed through Lyttel",
+   "lyttelton"
+  ],
+  [
+   6,
+   null,
+   "lyttelton"
+  ],
+  [
+   7,
+   "At 8:30 on Monday night, January 2, we sighted Erebus",
+   "mount-erebus"
+  ],
+  [
+   7,
+   "We started to live in the hut on January 18",
+   "cape-evans"
+  ],
+  [
+   7,
+   "started for Hut Point",
+   "hut-point"
+  ],
+  [
+   8,
+   null,
+   "cape-evans"
+  ],
+  [
+   8,
+   "This halt was called Corner Camp",
+   "corner-camp"
+  ],
+  [
+   8,
+   "we laid the Bluff Depot",
+   "bluff-depot"
+  ],
+  [
+   9,
+   null,
+   "cape-evans"
+  ],
+  [
+   10,
+   null,
+   "cape-evans"
+  ],
+  [
+   10,
+   "lunched at Hut Point",
+   "hut-point"
+  ],
+  [
+   10,
+   "the Knoll, which is a big hill",
+   "cape-crozier"
+  ],
+  [
+   11,
+   null,
+   "cape-evans"
+  ],
+  [
+   12,
+   null,
+   "cape-evans"
+  ],
+  [
+   13,
+   null,
+   "beardmore"
+  ],
+  [
+   14,
+   "He changed his mind and went forward a party of five",
+   "beardmore"
+  ],
+  [
+   15,
+   null,
+   "cape-evans"
+  ],
+  [
+   16,
+   null,
+   "cape-evans"
+  ],
+  [
+   16,
+   "On the day after we arrived at One Ton",
+   "one-ton"
+  ],
+  [
+   17,
+   null,
+   "cape-evans"
+  ],
+  [
+   18,
+   null,
+   "cape-evans"
+  ],
+  [
+   19,
+   null,
+   "hut-point"
+  ],
+  [
+   19,
+   "We are here at Corner Camp",
+   "corner-camp"
+  ],
+  [
+   19,
+   "The tent had been pitched as well as ever",
+   "one-ton"
+  ],
+  [
+   20,
+   "We camped on the Pole itself",
+   "south-pole"
+  ],
+  [
+   21,
+   "Monday, March 19. Lunch",
+   "one-ton"
+  ],
+  [
+   22,
+   null,
+   "cape-evans"
+  ],
+  [
+   22,
+   "crept like a phantom ship into the little harbour of Oamaru",
+   "oamaru"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "out from Cardiff into the Atlantic",
+   [
+    "cardiff",
+    "madeira",
+    "south-trinidad",
+    "simons-bay"
+   ],
+   "Cardiff to the Cape, June–July 1910"
+  ],
+  [
+   5,
+   "Cape Otway light",
+   [
+    "simons-bay",
+    "melbourne"
+   ],
+   "The Cape to Melbourne, with the Southern Ocean’s gales"
+  ],
+  [
+   5,
+   "we sailed through Lyttel",
+   [
+    "melbourne",
+    "lyttelton"
+   ],
+   "Melbourne to New Zealand, October 1910"
+  ],
+  [
+   7,
+   "At 8:30 on Monday night, January 2, we sighted Erebus",
+   [
+    "lyttelton",
+    "cape-crozier",
+    "cape-evans"
+   ],
+   "Lyttelton to McMurdo Sound, through the pack, 29 November 1910 to 4 January 1911"
+  ],
+  [
+   10,
+   "Pulling out from Hut Point that evening",
+   [
+    "cape-evans",
+    "hut-point",
+    "cape-crozier"
+   ],
+   "The Winter Journey, June–July 1911"
+  ],
+  [
+   12,
+   "departure from Cape Evans",
+   [
+    "cape-evans",
+    "hut-point",
+    "corner-camp",
+    "bluff-depot",
+    "one-ton",
+    "beardmore"
+   ],
+   "The Polar Journey south over the Barrier, from 1 November 1911"
+  ],
+  [
+   14,
+   "He changed his mind and went forward a party of five",
+   [
+    "beardmore",
+    "buckley-island",
+    "south-pole"
+   ],
+   "Up the glacier and across the plateau to the Pole"
+  ],
+  [
+   19,
+   "This is the start of the Search Journey",
+   [
+    "cape-evans",
+    "hut-point",
+    "corner-camp",
+    "one-ton"
+   ],
+   "The Search Journey, October–November 1912"
+  ],
+  [
+   22,
+   "crept like a phantom ship into the little harbour of Oamaru",
+   [
+    "cape-evans",
+    "oamaru"
+   ],
+   "Home to New Zealand, February 1913"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Melbourne at Evans Coves",
+   "evans-coves"
+  ],
+  [
+   3,
+   "called Inexpressible Island",
+   "inexpressible-island"
+  ],
+  [
+   3,
+   "afterwards Cape Adare",
+   "cape-adare"
+  ],
+  [
+   3,
+   "Bay of Whales",
+   "bay-of-whales"
+  ],
+  [
+   3,
+   "as King Edward",
+   "king-edward-land"
+  ],
+  [
+   3,
+   "at Cape Royds",
+   "cape-royds"
+  ],
+  [
+   3,
+   "from Cape Crozier",
+   "cape-crozier"
+  ],
+  [
+   3,
+   "West India Dock",
+   "london"
+  ],
+  [
+   7,
+   "mainland, the Glacier Tongue",
+   "glacier-tongue"
+  ],
+  [
+   7,
+   "Crozier to Cape Royds",
+   "cape-royds"
+  ],
+  [
+   8,
+   "Amundsen established in the Bay of Whales",
+   "bay-of-whales"
+  ],
+  [
+   13,
+   "see Buckley Island",
+   "buckley-island"
+  ],
+  [
+   12,
+   "of the Beardmore Glacier",
+   "beardmore"
+  ],
+  [
+   20,
+   "Beardmore Glacier",
+   "beardmore"
+  ]
+ ]
+}
