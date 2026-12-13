@@ -1,0 +1,791 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Grant’s road from an Ohio tannery to Appomattox: West Point, the Mexican War, the western rivers and Virginia.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Grant",
+ "start": "point-pleasant",
+ "view": {
+  "center": [
+   -90,
+   33
+  ],
+  "zoom": 3.3,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "youth",
+   "Ohio, New York and the frontier",
+   [
+    "Ohio",
+    "New York",
+    "Louisiana"
+   ]
+  ],
+  [
+   "mexico",
+   "Texas and the Mexican War",
+   [
+    "Texas",
+    "Mexico"
+   ]
+  ],
+  [
+   "west",
+   "Panama, California and Galena",
+   [
+    "Panama",
+    "California",
+    "Illinois"
+   ]
+  ],
+  [
+   "rivers",
+   "The war on the western rivers",
+   [
+    "Missouri",
+    "Kentucky",
+    "Tennessee",
+    "Mississippi"
+   ]
+  ],
+  [
+   "east",
+   "Georgia and Virginia, to Appomattox",
+   [
+    "Georgia",
+    "District of Columbia",
+    "Virginia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "point-pleasant",
+   "name": "Point Pleasant, Ohio",
+   "lat": 38.8975,
+   "lon": -84.2324,
+   "region": "Ohio",
+   "names": [
+    "Point Pleasant"
+   ],
+   "about": "Grant’s birthplace on the Ohio River, 27 April 1822. The family left within the year.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "georgetown",
+   "name": "Georgetown, Ohio",
+   "lat": 38.8645,
+   "lon": -83.904,
+   "region": "Ohio",
+   "names": [
+    "Georgetown"
+   ],
+   "about": "The village where Grant grew up, working on his father’s farm and in the tannery he disliked.",
+   "zoom": 7
+  },
+  {
+   "id": "west-point",
+   "name": "West Point, New York",
+   "lat": 41.3915,
+   "lon": -73.956,
+   "region": "New York",
+   "names": [
+    "West Point"
+   ],
+   "about": "The U.S. Military Academy on the Hudson, where Grant studied from 1839 to 1843 and discovered he was a good horseman.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Missouri",
+   "names": [
+    "St. Louis",
+    "Jefferson Barracks"
+   ],
+   "about": "The big river city nearby was Grant’s first posting (Jefferson Barracks), the home of Julia Dent, and the site of Camp Jackson’s capture in 1861.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "camp-salubrity",
+   "name": "Camp Salubrity, Louisiana",
+   "lat": 31.6,
+   "lon": -93.0,
+   "region": "Louisiana",
+   "names": [
+    "Camp Salubrity"
+   ],
+   "about": "A camp near the Texas line where Grant’s regiment waited and watched the frontier in 1844–45.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "lat": 29.951,
+   "lon": -90.072,
+   "region": "Louisiana",
+   "names": [
+    "New Orleans"
+   ],
+   "about": "The port from which Grant’s regiment sailed for Texas in 1845.",
+   "zoom": 7
+  },
+  {
+   "id": "corpus-christi",
+   "name": "Corpus Christi, Texas",
+   "lat": 27.8,
+   "lon": -97.4,
+   "region": "Texas",
+   "names": [
+    "Corpus Christi"
+   ],
+   "about": "Taylor’s Army of Occupation camped here through the winter of 1845–46.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "matamoros",
+   "name": "Matamoros",
+   "lat": 25.87,
+   "lon": -97.5,
+   "region": "Mexico",
+   "names": [
+    "Matamoras",
+    "Matamoros"
+   ],
+   "about": "Mexican town across the Rio Grande from Fort Brown, Texas; the army crossed here in 1846.",
+   "zoom": 7
+  },
+  {
+   "id": "palo-alto",
+   "name": "Palo Alto",
+   "lat": 25.96,
+   "lon": -97.48,
+   "region": "Texas",
+   "names": [
+    "Palo Alto"
+   ],
+   "about": "Site of the first major battle of the Mexican War, 8 May 1846, on a coastal prairie near the Rio Grande.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "monterrey",
+   "name": "Monterrey",
+   "lat": 25.686,
+   "lon": -100.316,
+   "region": "Mexico",
+   "names": [
+    "Monterey",
+    "Monterrey"
+   ],
+   "about": "The city in the Sierra Madre taken by Taylor in September 1846 after street-by-street fighting.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "veracruz",
+   "name": "Veracruz",
+   "lat": 19.173,
+   "lon": -96.134,
+   "region": "Mexico",
+   "names": [
+    "Vera Cruz",
+    "Veracruz"
+   ],
+   "about": "Mexico’s chief Gulf port. Scott landed 10,000 men in March 1847 and took the city after a siege.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "cerro-gordo",
+   "name": "Cerro Gordo",
+   "lat": 19.5,
+   "lon": -96.6,
+   "region": "Mexico",
+   "names": [
+    "Cerro Gordo"
+   ],
+   "about": "The mountain pass where Scott beat Santa Anna in April 1847.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "puebla",
+   "name": "Puebla",
+   "lat": 19.04,
+   "lon": -98.206,
+   "region": "Mexico",
+   "names": [
+    "Puebla"
+   ],
+   "about": "Scott’s army rested here from May to August 1847 before the final march on the capital.",
+   "zoom": 7
+  },
+  {
+   "id": "mexico-city",
+   "name": "Mexico City",
+   "lat": 19.433,
+   "lon": -99.133,
+   "region": "Mexico",
+   "names": [
+    "City of Mexico",
+    "Mexico City"
+   ],
+   "about": "The capital, entered on 14 September 1847 after the battles of Contreras, Churubusco and Chapultepec.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "panama",
+   "name": "Isthmus of Panama",
+   "lat": 9.0,
+   "lon": -79.5,
+   "region": "Panama",
+   "names": [
+    "Isthmus",
+    "Panama"
+   ],
+   "about": "In 1852 Grant’s regiment crossed the isthmus by river and mule trail, and many soldiers died of cholera on the way.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.774,
+   "lon": -122.419,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Gold-rush San Francisco, where Grant arrived in 1852 and where he found prices ruinous.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "galena",
+   "name": "Galena, Illinois",
+   "lat": 42.417,
+   "lon": -90.43,
+   "region": "Illinois",
+   "names": [
+    "Galena"
+   ],
+   "about": "Grant clerked in his father’s leather store here from 1860, and was drilling volunteers within a year.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo, Illinois",
+   "lat": 37.005,
+   "lon": -89.176,
+   "region": "Illinois",
+   "names": [
+    "Cairo"
+   ],
+   "about": "The junction of the Ohio and Mississippi, Grant’s headquarters in 1861 and the starting-point of his river campaigns.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "belmont",
+   "name": "Belmont, Missouri",
+   "lat": 36.68,
+   "lon": -89.15,
+   "region": "Missouri",
+   "names": [
+    "Belmont"
+   ],
+   "about": "The small Confederate camp across the river from Columbus, Kentucky, attacked on 7 November 1861.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "paducah",
+   "name": "Paducah, Kentucky",
+   "lat": 37.083,
+   "lon": -88.6,
+   "region": "Kentucky",
+   "names": [
+    "Paducah"
+   ],
+   "about": "Seized by Grant in September 1861 before the Confederates could fortify it.",
+   "zoom": 7
+  },
+  {
+   "id": "fort-henry",
+   "name": "Fort Henry",
+   "lat": 36.52,
+   "lon": -88.0,
+   "region": "Tennessee",
+   "names": [
+    "Fort Henry"
+   ],
+   "about": "Captured by gunboats on 6 February 1862, opening the Tennessee River.",
+   "zoom": 7
+  },
+  {
+   "id": "fort-donelson",
+   "name": "Fort Donelson",
+   "lat": 36.48,
+   "lon": -87.85,
+   "region": "Tennessee",
+   "names": [
+    "Fort Donelson",
+    "Donelson"
+   ],
+   "about": "Surrendered on 16 February 1862, with about 12,000 men, making Grant a national figure.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "shiloh",
+   "name": "Shiloh (Pittsburg Landing)",
+   "lat": 35.15,
+   "lon": -88.32,
+   "region": "Tennessee",
+   "names": [
+    "Shiloh",
+    "Pittsburg Landing",
+    "Pittsburg landing"
+   ],
+   "about": "The surprise attack on Grant’s camp on 6 April 1862 and the Union counter-attack the next day.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth, Mississippi",
+   "lat": 34.934,
+   "lon": -88.522,
+   "region": "Mississippi",
+   "names": [
+    "Corinth"
+   ],
+   "about": "An important railroad junction, taken in May 1862 and successfully defended in October.",
+   "zoom": 7
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 35.149,
+   "lon": -90.049,
+   "region": "Tennessee",
+   "names": [
+    "Memphis"
+   ],
+   "about": "Taken by the Union navy in June 1862 and Grant’s headquarters for part of the Vicksburg preparations.",
+   "zoom": 7
+  },
+  {
+   "id": "vicksburg",
+   "name": "Vicksburg",
+   "lat": 32.353,
+   "lon": -90.878,
+   "region": "Mississippi",
+   "names": [
+    "Vicksburg"
+   ],
+   "about": "The Confederate fortress on the bluffs above the Mississippi. After a 47-day siege it surrendered on 4 July 1863.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "jackson",
+   "name": "Jackson, Mississippi",
+   "lat": 32.299,
+   "lon": -90.185,
+   "region": "Mississippi",
+   "names": [
+    "Jackson"
+   ],
+   "about": "The state capital, captured by Sherman and McPherson on 14 May 1863 to cut Vicksburg off.",
+   "zoom": 7
+  },
+  {
+   "id": "chattanooga",
+   "name": "Chattanooga",
+   "lat": 35.046,
+   "lon": -85.309,
+   "region": "Tennessee",
+   "names": [
+    "Chattanooga"
+   ],
+   "about": "A rail hub in the mountains. Grant relieved the besieged Union army here in October and November 1863.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "lat": 36.163,
+   "lon": -86.784,
+   "region": "Tennessee",
+   "names": [
+    "Nashville"
+   ],
+   "about": "Grant’s base in early 1864; Thomas destroyed Hood’s army before it in December.",
+   "zoom": 7
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "region": "Georgia",
+   "names": [
+    "Atlanta"
+   ],
+   "about": "Sherman took the city on 2 September 1864 and marched from it to the sea.",
+   "zoom": 7
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "lat": 32.081,
+   "lon": -81.091,
+   "region": "Georgia",
+   "names": [
+    "Savannah"
+   ],
+   "about": "The end of Sherman’s March to the Sea, December 1864.",
+   "zoom": 7
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "District of Columbia",
+   "names": [
+    "Washington"
+   ],
+   "about": "The capital, where Grant took the lieutenant-general’s commission in March 1864 and the army paraded in May 1865.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "wilderness",
+   "name": "The Wilderness",
+   "lat": 38.33,
+   "lon": -77.71,
+   "region": "Virginia",
+   "names": [
+    "Wilderness"
+   ],
+   "about": "A tangled forest where Grant and Lee first fought, 5–7 May 1864.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "spotsylvania",
+   "name": "Spotsylvania",
+   "lat": 38.2,
+   "lon": -77.6,
+   "region": "Virginia",
+   "names": [
+    "Spottsylvania",
+    "Spotsylvania"
+   ],
+   "about": "Two weeks of trench fighting in May 1864, including the bloody assault on the salient.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "cold-harbor",
+   "name": "Cold Harbor",
+   "lat": 37.59,
+   "lon": -77.29,
+   "region": "Virginia",
+   "names": [
+    "Cold Harbor"
+   ],
+   "about": "The costly Union assault on 3 June 1864.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.541,
+   "lon": -77.436,
+   "region": "Virginia",
+   "names": [
+    "Richmond"
+   ],
+   "about": "The Confederate capital, abandoned on the night of 2 April 1865.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "petersburg",
+   "name": "Petersburg",
+   "lat": 37.228,
+   "lon": -77.402,
+   "region": "Virginia",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The railroad centre south of Richmond, besieged from June 1864 to April 1865.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "five-forks",
+   "name": "Five Forks",
+   "lat": 37.12,
+   "lon": -77.64,
+   "region": "Virginia",
+   "names": [
+    "Five Forks"
+   ],
+   "about": "The road junction where Sheridan’s victory on 1 April 1865 forced Lee out of Petersburg.",
+   "zoom": 7
+  },
+  {
+   "id": "appomattox",
+   "name": "Appomattox Court House",
+   "lat": 37.38,
+   "lon": -78.8,
+   "region": "Virginia",
+   "names": [
+    "Appomattox"
+   ],
+   "about": "Where Lee surrendered his army to Grant on 9 April 1865.",
+   "zoom": 6,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "Point Pleasant, Clermont County, Ohio. In the fall of",
+   "point-pleasant"
+  ],
+  [
+   3,
+   "we moved to Georgetown, the county seat",
+   "georgetown"
+  ],
+  [
+   4,
+   "To West Point; I have applied for it",
+   "west-point"
+  ],
+  [
+   5,
+   "I reported for duty at Jefferson Barracks",
+   "st-louis"
+  ],
+  [
+   5,
+   "The place was given the name of Camp Salubrity",
+   "camp-salubrity"
+  ],
+  [
+   6,
+   "the regiment left New Orleans for Corpus Christi",
+   "new-orleans"
+  ],
+  [
+   6,
+   "Mexico showing no willingness to come to the Nueces",
+   "corpus-christi"
+  ],
+  [
+   9,
+   "as Palo Alto was approached, an army",
+   "palo-alto"
+  ],
+  [
+   10,
+   "Walnut Springs, within three miles of Monterey",
+   "monterrey"
+  ],
+  [
+   11,
+   "Vera Cruz and San Juan de Ulloa were occupied by Scott’s army",
+   "veracruz"
+  ],
+  [
+   12,
+   "Cerro Gordo is one of the higher spurs",
+   "cerro-gordo"
+  ],
+  [
+   12,
+   "we entered the city of Puebla",
+   "puebla"
+  ],
+  [
+   14,
+   "On entering the city the troops were fired upon",
+   "mexico-city"
+  ],
+  [
+   16,
+   "Altogether, on the Isthmus and on the Pacific side",
+   "panama"
+  ],
+  [
+   16,
+   "we reached San Francisco early in",
+   "san-francisco"
+  ],
+  [
+   18,
+   "removed to Galena, Illinois",
+   "galena"
+  ],
+  [
+   21,
+   "Cairo was to become my headquarters",
+   "cairo"
+  ],
+  [
+   21,
+   "to seize Paducah, at the mouth of the Tennessee",
+   "paducah"
+  ],
+  [
+   22,
+   "I knew there was a small camp of Confederates at Belmont",
+   "belmont"
+  ],
+  [
+   23,
+   "With Fort Henry in our hands",
+   "fort-henry"
+  ],
+  [
+   24,
+   "No terms except an unconditional and immediate surrender",
+   "fort-donelson"
+  ],
+  [
+   26,
+   "was a log meetinghouse called Shiloh",
+   "shiloh"
+  ],
+  [
+   28,
+   "the evacuation of Corinth when the enemy",
+   "corinth"
+  ],
+  [
+   37,
+   "turn the whole column towards Jackson",
+   "jackson"
+  ],
+  [
+   39,
+   "I now determined upon a regular siege",
+   "vicksburg"
+  ],
+  [
+   43,
+   "march up by Whitesides and Wauhatchie to Brown’s Ferry",
+   "chattanooga"
+  ],
+  [
+   48,
+   "The bill restoring the grade of lieutenant-general",
+   "washington"
+  ],
+  [
+   52,
+   "like the Wilderness and along the Chickahominy",
+   "wilderness"
+  ],
+  [
+   54,
+   "Spottsylvania is on the ridge dividing these two streams",
+   "spotsylvania"
+  ],
+  [
+   57,
+   "The enemy well knew the importance of Cold Harbor to us",
+   "cold-harbor"
+  ],
+  [
+   58,
+   "seize and hold Petersburg",
+   "petersburg"
+  ],
+  [
+   61,
+   "The possession of Atlanta by us narrowed the territory",
+   "atlanta"
+  ],
+  [
+   66,
+   "capturing Five Forks, driving the enemy",
+   "five-forks"
+  ],
+  [
+   67,
+   "he was actually at that time drawing his troops from Richmond",
+   "richmond"
+  ],
+  [
+   69,
+   "I found him at the house of a",
+   "appomattox"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   "we entered the city of Puebla",
+   [
+    "veracruz",
+    "cerro-gordo",
+    "puebla",
+    "mexico-city"
+   ],
+   "Scott’s march from Veracruz to Mexico City, 1847"
+  ],
+  [
+   58,
+   "seize and hold Petersburg",
+   [
+    "wilderness",
+    "spotsylvania",
+    "cold-harbor",
+    "petersburg"
+   ],
+   "The Overland Campaign, May to June 1864"
+  ],
+  [
+   23,
+   "With Fort Henry in our hands",
+   [
+    "cairo",
+    "fort-henry",
+    "fort-donelson",
+    "shiloh",
+    "corinth"
+   ],
+   "Grant’s river campaign, February to May 1862"
+  ]
+ ],
+ "mentions": []
+}

@@ -1,0 +1,816 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Berry Hill to the pleasure gardens of London and the spa at Bristol.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented or uncertain places are marked approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "berry-hill",
+ "author": "Burney",
+ "view": {
+  "center": [
+   -1.4,
+   51.4
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "berry-hill",
+   "major": true,
+   "name": "Berry Hill",
+   "lat": 50.8,
+   "lon": -2.45,
+   "region": "Dorsetshire",
+   "about": "Mr. Villars’s parish in Dorsetshire, where Evelina grew up and where the book ends. The village is invented, so its position here is a guess.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c016-p0120",
+    "c017-p0044",
+    "c018-p0005",
+    "c024-p0001",
+    "c026-p0081",
+    "c039-p0012",
+    "c041-p0002",
+    "c045-p0055",
+    "c059-p0001",
+    "c060-p0002",
+    "c062-p0008",
+    "c064-p0005",
+    "c065-p0067",
+    "c069-p0001",
+    "c073-p0038",
+    "c075-p0007",
+    "c078-p0077",
+    "c080-p0124",
+    "c081-p0030",
+    "c082-p0004",
+    "c087-p0002"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "howard-grove",
+   "major": true,
+   "name": "Howard Grove",
+   "lat": 51.3,
+   "lon": 0.6,
+   "region": "Kent",
+   "about": "Lady Howard’s country house, home to the Mirvans, the first place Evelina stays away from home. It is invented and said to be in Kent, so its position is a guess.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c004-p0007",
+    "c005-p0019",
+    "c006-p0002",
+    "c007-p0008",
+    "c010-p0002",
+    "c015-p0049",
+    "c016-p0120",
+    "c017-p0026",
+    "c018-p0001",
+    "c025-p0015",
+    "c026-p0001",
+    "c027-p0001",
+    "c028-p0002",
+    "c036-p0001",
+    "c037-p0022",
+    "c040-p0005",
+    "c041-p0001",
+    "c043-p0001",
+    "c049-p0008",
+    "c050-p0016",
+    "c051-p0029",
+    "c052-p0008",
+    "c053-p0004",
+    "c055-p0038",
+    "c059-p0001",
+    "c060-p0002",
+    "c064-p0003",
+    "c075-p0133",
+    "c082-p0034"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "Where Evelina spends two stays: first as a guest of the Mirvans in Queen Ann Street, then for a month with Madame Duval and the Branghtons.",
+   "zoom": 9,
+   "named": [
+    "c006-p0003",
+    "c007-p0002",
+    "c010-p0002",
+    "c011-p0006",
+    "c015-p0027",
+    "c016-p0119",
+    "c017-p0001",
+    "c018-p0001",
+    "c020-p0021",
+    "c021-p0006",
+    "c024-p0061",
+    "c025-p0011",
+    "c026-p0001",
+    "c027-p0001",
+    "c028-p0002",
+    "c029-p0002",
+    "c035-p0001",
+    "c036-p0027",
+    "c041-p0005",
+    "c043-p0006",
+    "c044-p0002",
+    "c045-p0040",
+    "c047-p0035",
+    "c054-p0019",
+    "c060-p0003",
+    "c061-p0005",
+    "c062-p0004",
+    "c063-p0043",
+    "c072-p0013",
+    "c078-p0077",
+    "c079-p0093",
+    "c080-p0126",
+    "c085-p0033"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "queen-ann",
+   "name": "Queen Ann Street",
+   "lat": 51.5185,
+   "lon": -0.149,
+   "region": "London",
+   "about": "The Mirvans’ lodging in Marylebone, from which Evelina goes out to the theatres and gardens.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c017-p0043",
+    "c021-p0020",
+    "c022-p0036",
+    "c024-p0048",
+    "c027-p0003",
+    "c028-p0004"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "drury-lane",
+   "name": "Drury Lane Theatre",
+   "lat": 51.513,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "One of the two chief London theatres, where Evelina sees Garrick in her first week and, later, a comedy by Congreve.",
+   "zoom": 14,
+   "named": [
+    "c013-p0001",
+    "c022-p0036",
+    "c024-p0096"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "haymarket",
+   "name": "The Haymarket",
+   "lat": 51.5083,
+   "lon": -0.1318,
+   "region": "London",
+   "about": "The Opera-house and the small summer playhouse both stood here. Evelina is taken to the opera and, later, to a play by the Branghtons’ party.",
+   "zoom": 14,
+   "named": [
+    "c024-p0001",
+    "c047-p0049"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Gardens",
+   "lat": 51.4868,
+   "lon": -0.1587,
+   "region": "London",
+   "about": "The pleasure gardens at Chelsea, with a great round hall where the fashionable walked and took tea. A rainy night here ends in a broken carriage.",
+   "zoom": 14,
+   "named": [
+    "c011-p0006",
+    "c015-p0030",
+    "c019-p0006",
+    "c021-p0002",
+    "c022-p0002",
+    "c024-p0044",
+    "c026-p0002"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "pantheon",
+   "name": "The Pantheon",
+   "lat": 51.5155,
+   "lon": -0.14,
+   "region": "London",
+   "about": "The great domed hall in Oxford Street for concerts and balls, the last entertainment of Evelina’s first stay.",
+   "zoom": 14,
+   "named": [
+    "c011-p0006",
+    "c025-p0017",
+    "c026-p0002",
+    "c027-p0004",
+    "c065-p0005",
+    "c066-p0027"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "cox",
+   "name": "Cox’s Museum",
+   "lat": 51.507,
+   "lon": -0.1275,
+   "region": "London",
+   "about": "A showroom of mechanical wonders near Charing Cross. Its exact site in Spring Gardens is approximate.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c022-p0020",
+    "c026-p0037"
+   ],
+   "first": "c022-p0020"
+  },
+  {
+   "id": "holborn",
+   "name": "Holborn",
+   "lat": 51.5175,
+   "lon": -0.119,
+   "region": "London",
+   "about": "Where Madame Duval takes lodgings for the second stay in town, close to her relations.",
+   "zoom": 14,
+   "named": [
+    "c043-p0055",
+    "c049-p0162",
+    "c055-p0044",
+    "c057-p0029",
+    "c058-p0014"
+   ],
+   "first": "c043-p0001"
+  },
+  {
+   "id": "snow-hill",
+   "name": "Snow Hill",
+   "lat": 51.5172,
+   "lon": -0.1035,
+   "region": "London",
+   "about": "Mr. Branghton’s silversmith’s shop and house, in the old City.",
+   "zoom": 14,
+   "named": [
+    "c020-p0013",
+    "c043-p0026",
+    "c045-p0001",
+    "c051-p0002",
+    "c057-p0036",
+    "c058-p0002",
+    "c069-p0007"
+   ],
+   "first": "c020-p0013"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Gardens",
+   "lat": 51.4855,
+   "lon": -0.123,
+   "region": "London",
+   "about": "The pleasure gardens on the south bank, with lamps, music and dark walks. The Branghtons’ choice for a night out.",
+   "zoom": 14,
+   "named": [
+    "c047-p0042",
+    "c048-p0035",
+    "c049-p0001",
+    "c051-p0001",
+    "c057-p0003"
+   ],
+   "first": "c047-p0042"
+  },
+  {
+   "id": "marybone",
+   "name": "Marybone Gardens",
+   "lat": 51.5195,
+   "lon": -0.15,
+   "region": "London",
+   "about": "The smaller pleasure gardens north of Oxford Street, where the fireworks are held. Their exact site is approximate.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c047-p0042",
+    "c051-p0001",
+    "c055-p0002",
+    "c056-p0024",
+    "c061-p0020",
+    "c084-p0028"
+   ],
+   "first": "c047-p0042"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.5063,
+   "lon": -0.17,
+   "region": "London",
+   "about": "The royal gardens west of Hyde Park, where the Branghtons take Evelina to walk.",
+   "zoom": 14,
+   "named": [
+    "c013-p0014",
+    "c057-p0002"
+   ],
+   "first": "c013-p0014"
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "London",
+   "about": "A sight for visitors to the City. The Branghtons offer to show it to Evelina, and a prank concerning it is played on Madame Duval.",
+   "zoom": 14,
+   "named": [
+    "c020-p0028",
+    "c036-p0003",
+    "c037-p0023",
+    "c043-p0024",
+    "c047-p0035",
+    "c050-p0039"
+   ],
+   "first": "c020-p0028"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A village north of London with public assembly rooms. Mr. Smith urges Evelina to a dance there.",
+   "zoom": 12,
+   "named": [
+    "c046-p0001",
+    "c047-p0026",
+    "c053-p0007",
+    "c058-p0003"
+   ],
+   "first": "c046-p0001"
+  },
+  {
+   "id": "bristol",
+   "major": true,
+   "name": "Bristol Hotwells",
+   "lat": 51.4505,
+   "lon": -2.623,
+   "region": "Bristol",
+   "about": "The spa below Clifton, on the Avon, where Mrs. Selwyn brings Evelina for her health. The pump-room and the walks are the setting for much of the third part of the book.",
+   "zoom": 11,
+   "named": [
+    "c062-p0008",
+    "c064-p0004",
+    "c065-p0063",
+    "c066-p0029",
+    "c067-p0006",
+    "c069-p0002",
+    "c070-p0014",
+    "c073-p0002",
+    "c075-p0040",
+    "c076-p0001",
+    "c079-p0016",
+    "c080-p0090",
+    "c081-p0033",
+    "c082-p0002",
+    "c083-p0001",
+    "c085-p0007"
+   ],
+   "first": "c062-p0008"
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton Hill",
+   "lat": 51.457,
+   "lon": -2.611,
+   "region": "Bristol",
+   "about": "The hill above the Hotwells, where Mrs. Beaumont has a house. Evelina lodges there for the rest of her stay.",
+   "zoom": 13,
+   "named": [
+    "c065-p0062",
+    "c066-p0003",
+    "c067-p0001",
+    "c069-p0002",
+    "c073-p0017",
+    "c074-p0002",
+    "c075-p0140",
+    "c079-p0001",
+    "c080-p0002",
+    "c081-p0026",
+    "c084-p0028"
+   ],
+   "first": "c065-p0062"
+  },
+  {
+   "id": "bath",
+   "major": true,
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "Bath",
+   "about": "The fashionable spa city, about twelve miles from Bristol, where a party takes Evelina to see the sights.",
+   "zoom": 10,
+   "named": [
+    "c068-p0015",
+    "c085-p0002"
+   ],
+   "first": "c068-p0015"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "Where Madame Duval has lived, and where Sir John Belmont has been. Evelina does not go there.",
+   "zoom": 9,
+   "named": [
+    "c004-p0003",
+    "c005-p0008",
+    "c019-p0016",
+    "c020-p0007",
+    "c029-p0006",
+    "c033-p0001",
+    "c037-p0019",
+    "c039-p0007",
+    "c041-p0002",
+    "c043-p0008",
+    "c054-p0011",
+    "c056-p0027",
+    "c058-p0021",
+    "c069-p0007",
+    "c074-p0001",
+    "c080-p0078"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "France",
+   "about": "The French city, famous for its silk, where Mr. Macartney meets a friend on his way home.",
+   "zoom": 9,
+   "named": [
+    "c019-p0055",
+    "c020-p0004",
+    "c021-p0020",
+    "c054-p0010",
+    "c085-p0008"
+   ],
+   "first": "c019-p0055"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "berry-hill",
+    "howard-grove"
+   ],
+   "label": "Evelina goes to Howard Grove"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "mention",
+   "place": "haymarket"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "mention",
+   "place": "pantheon"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "drury-lane"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c017-p0043",
+   "kind": "mention",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c019-p0006",
+   "kind": "mention",
+   "place": "ranelagh"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "scene",
+   "place": "ranelagh"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c020-p0028",
+   "kind": "mention",
+   "place": "tower"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "queen-ann"
+  },
+  {
+   "at": "c022-p0020",
+   "kind": "scene",
+   "place": "cox"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "drury-lane"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "haymarket"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "route",
+   "route": [
+    "queen-ann",
+    "howard-grove"
+   ],
+   "label": "Back to Kent"
+  },
+  {
+   "at": "c026-p0002",
+   "kind": "scene",
+   "place": "pantheon"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c036-p0003",
+   "kind": "mention",
+   "place": "tower"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "howard-grove"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c043-p0001",
+   "kind": "route",
+   "route": [
+    "howard-grove",
+    "holborn"
+   ],
+   "label": "To London with Madame Duval"
+  },
+  {
+   "at": "c043-p0055",
+   "kind": "scene",
+   "place": "holborn"
+  },
+  {
+   "at": "c045-p0001",
+   "kind": "scene",
+   "place": "snow-hill"
+  },
+  {
+   "at": "c046-p0001",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c047-p0042",
+   "kind": "mention",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c049-p0001",
+   "kind": "scene",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c051-p0001",
+   "kind": "scene",
+   "place": "marybone"
+  },
+  {
+   "at": "c053-p0007",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c054-p0010",
+   "kind": "mention",
+   "place": "lyons"
+  },
+  {
+   "at": "c055-p0002",
+   "kind": "scene",
+   "place": "marybone"
+  },
+  {
+   "at": "c057-p0002",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c060-p0007",
+   "kind": "route",
+   "route": [
+    "holborn",
+    "berry-hill"
+   ],
+   "label": "Home with Mrs. Clinton"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "berry-hill"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c064-p0001",
+   "kind": "route",
+   "route": [
+    "berry-hill",
+    "bristol"
+   ],
+   "label": "To the Hotwells with Mrs. Selwyn"
+  },
+  {
+   "at": "c065-p0002",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c066-p0003",
+   "kind": "scene",
+   "place": "clifton"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "clifton"
+  },
+  {
+   "at": "c073-p0002",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c078-h",
+   "kind": "scene",
+   "place": "clifton"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "clifton"
+  },
+  {
+   "at": "c080-h",
+   "kind": "scene",
+   "place": "clifton"
+  },
+  {
+   "at": "c085-p0002",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c085-p0002",
+   "kind": "route",
+   "route": [
+    "clifton",
+    "bath"
+   ],
+   "label": "The phaeton party to Bath"
+  },
+  {
+   "at": "c087-p0002",
+   "kind": "scene",
+   "place": "berry-hill"
+  }
+ ]
+}

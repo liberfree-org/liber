@@ -150,6 +150,7 @@ class Book:
             if content:
                 self.r.add("part-intro-text")
                 self.units.append(Unit(len(self.units) + 1, fname, el, title))
+                self.units[-1].intro = True   # the part's own opening text; its chapters follow as units
             for k in kids:
                 self.collect(fname, k, title)
             return
@@ -370,7 +371,8 @@ class Book:
             # A bridgehead (a chapter's summary, as in Bryant's Iliad) is reading text: keep it as a
             # shareable paragraph under the heading, not as a subtitle.
             bridge = [c for c in h if tag(c) == "p" and "se:bridgehead" in types(c)] if h is not None and tag(h) == "header" else []
-            blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h]
+            blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h
+                                                                             and not (getattr(u, "intro", False) and tag(c) in ("section", "article"))]
         kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")
         extra_cls = " ".join(CLASS_MAP[x] for x in types(u.el) if x in CLASS_MAP)
         body = (nav(prev_f, next_f, "top") + "\n<main>\n"
