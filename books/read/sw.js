@@ -4,9 +4,9 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v11";
+var SHELL = "liber-shell-v12";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
-var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js", "liber.js"];
+var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js", "liber.js", "map/liber-map.js", "map/basemap.json"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {
@@ -54,12 +54,15 @@ function scriptType(res, path) {
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf(BASE) !== 0) return;
-  /* A saved book's reader script: the app's own, newest liber.js, so reader updates (Scroll,
-     fixes) reach books kept before them. The book's text never changes; its own copy is the fallback. */
-  if (/^\/?books\/[^\/]+\/liber\.js$/.test(url.pathname.slice(BASE.length))) {
+  /* A saved book's reader script and map code (liber.js, map/liber-map.js, map/basemap.json): the app's
+     own, newest copies, so reader and map updates (Scroll, full-screen maps, fixes) reach books kept
+     before them. The book's text never changes; its own copy is the fallback. */
+  var code = url.pathname.slice(BASE.length).match(/^\/?books\/[^\/]+\/(liber\.js|map\/liber-map\.js|map\/basemap\.json)$/);
+  if (code) {
+    var mine = BASE + code[1];
     e.respondWith(caches.open(SHELL).then(function (c) {
-      return c.match(BASE + "liber.js").then(function (hit) {
-        var fresh = fetch(BASE + "liber.js").then(function (r) { if (r && r.ok) c.put(BASE + "liber.js", r.clone()); return r; });
+      return c.match(mine).then(function (hit) {
+        var fresh = fetch(mine).then(function (r) { if (r && r.ok) c.put(mine, r.clone()); return r; });
         if (hit) { e.waitUntil(fresh.catch(function () {})); return hit; }
         return fresh.then(function (r) { if (r && r.ok) return r; throw 0; }).catch(function () {
           return caches.open(BOOKS).then(function (b) { return b.match(bookFile(req.url)); })

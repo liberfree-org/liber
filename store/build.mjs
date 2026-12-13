@@ -83,9 +83,14 @@ if (!BOOKS_ON_R2) {
   if (noCover.length) { console.error(`covers: not publishing. No cover for ${noCover.join(", ")}. Run: node tools/covers/make-covers.mjs <slug>`); process.exit(1); }
 }
 
+// The map code every book's map/ folder should carry (the queue copies the same template into new books).
+const MAP_TEMPLATE = join(booksDir, "around-the-world-in-eighty-days", "map");
+const MAP_CODE = ["liber-map.js", "basemap.json"];
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
 for (const b of BOOKS_ON_R2 ? [] : cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
+  // Every story map runs the newest map code and style, even in a book copied before a map fix landed.
+  for (const f of MAP_CODE) if (existsSync(join(dist, b.slug, "map", f))) cpSync(join(MAP_TEMPLATE, f), join(dist, b.slug, "map", f));
   // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
@@ -116,6 +121,7 @@ cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true
 // Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
 // (Restored: PR 43 dropped it by accident.)
 cpSync(join(booksDir, "read"), join(dist, "shelf"), { recursive: true });
+for (const f of MAP_CODE) cpSync(join(MAP_TEMPLATE, f), join(dist, "shelf", "map", f)); // kept books get the newest map code (see shelf sw.js)
 { // Same app as liberfree.org/read; here it is Bookstream's shelf, so the tab says so.
   const f = join(dist, "shelf", "index.html");
   writeFileSync(f, readFileSync(f, "utf8").replace(/<title>[^<]*<\/title>/, "<title>Your shelf · Bookstream</title>").replace("<h1>LIBER</h1>", "<h1>BOOKSTREAM</h1>")
