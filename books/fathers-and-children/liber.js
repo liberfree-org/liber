@@ -40,7 +40,7 @@
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
       /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
       ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
-      "@media (max-width:430px){.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:auto}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
+      "@media (max-width:430px){.lx-bar{justify-content:space-evenly;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:.25rem;padding-right:.25rem;box-sizing:border-box}.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:0}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
       "@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}" +
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
       ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
