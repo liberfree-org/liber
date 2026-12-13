@@ -1,0 +1,373 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a camp in East Africa to London, Norfolk and Berlin, on the eve of war.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Oppenheim",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   15,
+   30
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "Home counties and Norfolk",
+   [
+    "England"
+   ]
+  ],
+  [
+   "africa",
+   "East Africa and the Cape",
+   [
+    "Africa"
+   ]
+  ],
+  [
+   "germany",
+   "Berlin and Potsdam",
+   [
+    "Germany"
+   ]
+  ],
+  [
+   "central-europe",
+   "Vienna to Belgrade",
+   [
+    "Austria",
+    "Austria-Hungary",
+    "Balkans",
+    "Russia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "London"
+   ],
+   "about": "The capital, where much of the story’s first half unfolds: the lawyer’s office at Lincoln’s Inn, the Carlton Hotel, a duchess’s house in Regent’s Park and the German Embassy at Carlton House Terrace."
+  },
+  {
+   "id": "norfolk",
+   "name": "Norfolk",
+   "lat": 52.65,
+   "lon": 1.0,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Norfolk"
+   ],
+   "about": "The low, windswept English county of the Hall, with its woods, its sea mists and its pheasant shoots."
+  },
+  {
+   "id": "dominey-hall",
+   "name": "Dominey Hall",
+   "lat": 52.87,
+   "lon": 1.05,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Dominey Hall",
+    "Black Wood"
+   ],
+   "about": "The Elizabethan red-brick country house of the family, with its park and the Black Wood beside it. Invented, placed roughly on the Norfolk coast.",
+   "approx": true
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.63,
+   "lon": 1.297,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Norwich"
+   ],
+   "about": "The county town, where a train meets the road to the coast; visitors and servants arrive from here."
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.94,
+   "lon": 1.29,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Harwich"
+   ],
+   "about": "The Essex port where the steamer leaves for the Continent."
+  },
+  {
+   "id": "east-africa",
+   "major": true,
+   "name": "East Africa",
+   "lat": -6.5,
+   "lon": 36.0,
+   "region": "Africa",
+   "zoom": 5,
+   "names": [
+    "East Africa",
+    "German East Africa"
+   ],
+   "about": "German East Africa, the colony where the story opens; a camp on the Iriwarri River in the bush, seventy-two miles from a settlement. Placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "dar-es-salaam",
+   "name": "Dar es Salaam",
+   "lat": -6.8,
+   "lon": 39.28,
+   "region": "Africa",
+   "zoom": 6,
+   "names": [
+    "Dar es Salaam"
+   ],
+   "about": "Capital and chief port of German East Africa."
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Africa",
+   "zoom": 6,
+   "names": [
+    "Cape Town"
+   ],
+   "about": "South Africa’s port on the Cape, where two characters first met by arrangement."
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.2,
+   "lon": 28.05,
+   "region": "Africa",
+   "zoom": 6,
+   "names": [
+    "Johannesburg",
+    "Johannesberg"
+   ],
+   "about": "The Rand gold-mining city, and with Pretoria and Kimberley a scene of prospecting and business."
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.75,
+   "lon": 28.19,
+   "region": "Africa",
+   "zoom": 6,
+   "names": [
+    "Pretoria"
+   ],
+   "about": "The administrative capital of South Africa."
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.74,
+   "lon": 24.77,
+   "region": "Africa",
+   "zoom": 6,
+   "names": [
+    "Kimberley"
+   ],
+   "about": "The diamond-mining town of the Cape interior."
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "zoom": 6,
+   "names": [
+    "Berlin",
+    "Wilhelmstrasse"
+   ],
+   "about": "The German capital, home of the Foreign Office on the Wilhelmstrasse."
+  },
+  {
+   "id": "potsdam",
+   "name": "Potsdam",
+   "lat": 52.4,
+   "lon": 13.06,
+   "region": "Germany",
+   "zoom": 6,
+   "names": [
+    "Potsdam"
+   ],
+   "about": "The Kaiser’s residence near Berlin, from which orders flow."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Austria",
+   "zoom": 6,
+   "names": [
+    "Vienna"
+   ],
+   "about": "Capital of Austria-Hungary, named in the talk of the Balkan crisis."
+  },
+  {
+   "id": "hungary",
+   "name": "Hungary",
+   "lat": 47.5,
+   "lon": 19.04,
+   "region": "Austria-Hungary",
+   "zoom": 6,
+   "names": [
+    "Hungary"
+   ],
+   "about": "The Hungarian half of the Austro-Hungarian empire, where a personal history was made. Placed at Budapest."
+  },
+  {
+   "id": "serbia",
+   "name": "Serbia",
+   "lat": 44.8,
+   "lon": 20.46,
+   "region": "Balkans",
+   "zoom": 6,
+   "names": [
+    "Serbia"
+   ],
+   "about": "The Balkan kingdom whose quarrel with Austria-Hungary is the spark in the book’s last chapters. Placed at Belgrade."
+  },
+  {
+   "id": "russia",
+   "name": "Russia",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Russia",
+   "zoom": 4,
+   "names": [
+    "Russia"
+   ],
+   "about": "The great power whose mobilisation is dreaded, placed at Moscow."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "east-africa"
+  ],
+  [
+   2,
+   "Dar es Salaam",
+   "dar-es-salaam"
+  ],
+  [
+   3,
+   "Lincoln’s Inn",
+   "london"
+  ],
+  [
+   8,
+   "Elizabethan",
+   "dominey-hall"
+  ],
+  [
+   13,
+   "Harwich",
+   "norwich"
+  ],
+  [
+   14,
+   "Berlin",
+   "berlin"
+  ],
+  [
+   27,
+   "James’s Street",
+   "london"
+  ],
+  [
+   28,
+   null,
+   "dominey-hall"
+  ]
+ ],
+ "routes": [
+  [
+   13,
+   "Norwich by motorcar and thence to Harwich",
+   [
+    "dominey-hall",
+    "norwich",
+    "harwich"
+   ],
+   "Dominey and Seaman leave for Germany"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "Johannesburg and Pretoria",
+   "johannesburg"
+  ],
+  [
+   4,
+   "Johannesburg and Pretoria",
+   "pretoria"
+  ],
+  [
+   4,
+   "in Kimberley and Cape Town",
+   "kimberley"
+  ],
+  [
+   6,
+   "hotel in Cape Town",
+   "cape-town"
+  ],
+  [
+   16,
+   "present myself at Potsdam",
+   "potsdam"
+  ],
+  [
+   25,
+   "Russian mobilisation",
+   "russia"
+  ],
+  [
+   26,
+   "Serbia crawls to Vienna",
+   "vienna"
+  ],
+  [
+   25,
+   "Serbia must be punished",
+   "serbia"
+  ],
+  [
+   12,
+   "Norwich",
+   "norwich"
+  ]
+ ]
+}
