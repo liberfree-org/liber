@@ -109,8 +109,8 @@
   }
 
   /* ---------- reading a .liber (a zip) ---------- */
-  var TYPES = { html: "text/html; charset=utf-8", htm: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
-    json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
+  var TYPES = { html: "text/html; charset=utf-8", htm: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8",
+    json: "application/json; charset=utf-8", geojson: "application/geo+json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
     gif: "image/gif", avif: "image/avif", mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", woff2: "font/woff2", woff: "font/woff",
     txt: "text/plain; charset=utf-8", xml: "application/xml", pmtiles: "application/octet-stream", vtt: "text/vtt" };
   function typeOf(name) { return TYPES[(name.split(".").pop() || "").toLowerCase()] || "application/octet-stream"; }

@@ -1,0 +1,223 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Santa Marina and its mountain and river are invented and are not placed on the map.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Woolf",
+ "description": "The real places of The Voyage Out: the Thames at Waterloo Bridge, Richmond, Cambridge, Lisbon and the other cities the characters pass through or remember. Santa Marina is fictional and is not shown.",
+ "start": "waterloo",
+ "view": {
+  "center": [
+   -2,
+   46
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "Home in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "continent",
+   "Europe and the voyage",
+   [
+    "Continent"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "waterloo",
+   "name": "Waterloo Bridge and the Embankment",
+   "lat": 51.5087,
+   "lon": -0.1166,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Waterloo Bridge",
+    "Embankment"
+   ],
+   "about": "The Thames-side walk where the book opens, with the ship waiting downriver.",
+   "major": true
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4613,
+   "lon": -0.3037,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Richmond"
+   ],
+   "about": "Rachel’s home with her aunts, on the edge of Richmond Park and the Thames, south-west of London."
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1218,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Cambridge"
+   ],
+   "about": "The university town where Ridley Ambrose, Richard Dalloway and St. John Hirst all studied or taught."
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Oxford"
+   ],
+   "about": "The other ancient university town, home of Hughling Elliot."
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "zoom": 7,
+   "names": [
+    "Dover"
+   ],
+   "about": "The Kent port with the white cliffs, remembered as the first sight of England on returning from abroad."
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.7223,
+   "lon": -9.1393,
+   "region": "Continent",
+   "zoom": 7,
+   "names": [
+    "Lisbon"
+   ],
+   "about": "The Portuguese capital, where the Euphrosyne calls and takes the Dalloways on board.",
+   "major": true
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "region": "Continent",
+   "zoom": 7,
+   "names": [
+    "Madrid"
+   ],
+   "about": "The Dalloways’ stop in Spain on their long continental tour, to see the pictures."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "region": "Continent",
+   "zoom": 7,
+   "names": [
+    "Venice"
+   ],
+   "about": "Remembered by a character as the place of a ruined honeymoon."
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "region": "Continent",
+   "zoom": 7,
+   "names": [
+    "Moscow"
+   ],
+   "about": "A destination one character plans to visit."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "waterloo"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "Willoughby disappeared over the vessel’s side",
+   [
+    "waterloo",
+    "lisbon"
+   ],
+   "The Euphrosyne’s voyage from the Thames to Lisbon"
+  ],
+  [
+   3,
+   "Finally they arrived in Lisbon",
+   [
+    "madrid",
+    "lisbon"
+   ],
+   "The Dalloways’ tour ends at Lisbon"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "road-makers of Richmond Park",
+   "richmond"
+  ],
+  [
+   3,
+   "kept in Lisbon doing business",
+   "lisbon"
+  ],
+  [
+   3,
+   "a day or two at Madrid",
+   "madrid"
+  ],
+  [
+   3,
+   "I saw it at Cambridge",
+   "cambridge"
+  ],
+  [
+   10,
+   "even at Oxford it’s almost impossible",
+   "oxford"
+  ],
+  [
+   23,
+   "brown crescent of houses above Dover",
+   "dover"
+  ],
+  [
+   24,
+   "typhoid at Venice",
+   "venice"
+  ],
+  [
+   26,
+   "I’m going to Moscow",
+   "moscow"
+  ]
+ ]
+}

@@ -607,3 +607,8 @@ p.caption { font-style: italic; text-align: center; text-indent: 0; }
 .lx-bar .lx-where { white-space: nowrap; }
 /* Chapter summaries kept as text (bridgeheads) */
 .chapter p.bridgehead { font-style: italic; text-indent: 0; margin: 0 0 1.2em; }
+
+/* Paged reading: the chapter stays hidden until liber.js has laid out the first page, so a
+   two-page spread never flashes as one page first. Shown after 2 seconds whatever happens. */
+@media (scripting: enabled) { html:not(.lx-up) main { visibility: hidden; animation: lx-up 0s 2s forwards; } }
+@keyframes lx-up { to { visibility: visible; } }
