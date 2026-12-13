@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your Liber store · Liber</title>
+<meta name="description" content="Sell or give away Liber books? Ask to be listed on liberfree.org. Every listed store keeps books free of locks: download, no DRM, opens anywhere.">
+<style>
+  :root { color-scheme: light dark; --bg: #fbf8f2; --fg: #1f1b16; --muted: #6b6257; --line: #e2d9cb; --accent: #7a2e2a; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #e8e1d6; --muted: #a59a8c; --line: #3a332b; --accent: #d99a84; --card: #1d1a17; } }
+  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  a { color: var(--accent); }
+  .brand { letter-spacing: 0.08em; text-decoration: none; color: var(--fg); }
+  h1 { font-weight: normal; margin: 1.5rem 0 0.5rem; }
+  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1.1rem; }
+  .rules li { margin: 0.25rem 0; }
+  form { display: grid; gap: 1rem; margin-top: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+  label { display: grid; gap: 0.3rem; }
+  label small, .hint { color: var(--muted); font-size: 0.85rem; }
+  input, textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .check { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .check input { margin-top: 0.25rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  button { justify-self: start; font: inherit; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #status { min-height: 1.5em; font-family: system-ui, sans-serif; }
+  #status.ok { color: #2f6b3a; } #status.err { color: #a3262a; }
+  @media (prefers-color-scheme: dark) { #status.ok { color: #7fc28c; } #status.err { color: #ef8a86; } button { color: #141210; } }
+  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">LIBER</a>
+  <h1>Add your Liber store</h1>
+  <p>Liber is an open standard, and any store can sell or give away Liber books. We list every store that keeps the Liber promise, on equal terms. No store pays to be listed, and no store gets a better place.</p>
+  <p>To be listed, a store must meet the Liber-certified rule:</p>
+  <ul class="rules">
+    <li><strong>Download:</strong> buyers can download every book as a <code>.liber</code> file.</li>
+    <li><strong>No DRM:</strong> no locks, no accounts needed to open a book once it is downloaded.</li>
+    <li><strong>Opens anywhere:</strong> books open in any Liber reader or plain web browser.</li>
+  </ul>
+  <p>Tell us about your store. We check each store by hand and reply by email.</p>
+
+  <form id="f" novalidate>
+    <label>Store name
+      <input name="store_name" required minlength="2" maxlength="120" autocomplete="organization">
+    </label>
+    <label>Store website
+      <input name="store_url" type="url" required maxlength="500" placeholder="https://">
+    </label>
+    <label>Contact email
+      <input name="contact_email" type="email" required maxlength="254" autocomplete="email">
+      <small>Only for us to reply. Never shown or shared.</small>
+    </label>
+    <label>OPDS catalog feed (optional)
+      <input name="opds_url" type="url" maxlength="500" placeholder="https://">
+      <small>If your store has an OPDS 2.0 feed, reading apps can browse it directly.</small>
+    </label>
+    <label>Anything else (optional)
+      <textarea name="about" rows="4" maxlength="2000" placeholder="What kind of books you carry, languages, who runs the store"></textarea>
+    </label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="certified" required>
+      <span>My store meets the Liber-certified rule: every book can be downloaded, has no DRM, and opens anywhere.</span>
+    </label>
+    <button type="submit">Send</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="hint">We store these details only to review your store and reply, and delete them on request.</p>
+  </form>
+
+  <footer><p><a href="/">‹ Back to Liber</a></p></footer>
+</main>
+<script>
+(function () {
+  var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/store_submissions",
+      KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  var f = document.getElementById("f"), st = document.getElementById("status"), btn = f.querySelector("button");
+  function say(msg, cls) { st.textContent = msg; st.className = cls || ""; }
+  function url(v) { return /^https?:\/\/\S+\.\S+/i.test(v); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (n) { return f[n].value.trim(); };
+    if (f.website.value) { f.reset(); return say("Thanks, sent. We will be in touch.", "ok"); }
+    if (v("store_name").length < 2) { f.store_name.focus(); return say("Please add your store's name.", "err"); }
+    if (!url(v("store_url"))) { f.store_url.focus(); return say("Please add your store's web address, starting with https://", "err"); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("contact_email"))) { f.contact_email.focus(); return say("Please add an email we can reply to.", "err"); }
+    if (v("opds_url") && !url(v("opds_url"))) { f.opds_url.focus(); return say("The OPDS feed should be a web address starting with https://", "err"); }
+    if (!f.certified.checked) { f.certified.focus(); return say("Listed stores must meet the Liber-certified rule. Please confirm it.", "err"); }
+    btn.disabled = true; btn.textContent = "Sending…"; say("");
+    fetch(API, {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        store_name: v("store_name"), store_url: v("store_url"), contact_email: v("contact_email"),
+        opds_url: v("opds_url") || null, about: v("about") || null, certified: true
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); say("Thanks, your store is sent. We will check it and reply by email.", "ok");
+    }).catch(function () {
+      say("Couldn’t send just now. Please try again in a few minutes.", "err");
+    }).then(function () { btn.disabled = false; btn.textContent = "Send"; });
+  });
+})();
+</script>
+</body>
+</html>

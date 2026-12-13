@@ -1,7 +1,7 @@
 # Story map
 
 - `liber-map.js` (MIT): draws `../layers/places.json` with MapLibre. Loaded by `liber.js` only when a reader opens a map.
-- `basemap.json`: the "paper" map style (no labels, no modern roads), built by `tools/liber-map-style.mjs` from `@protomaps/basemaps` (BSD-3-Clause).
+- `basemap.json`: the "paper" map style (muted roads, railways, buildings and place names that appear as you zoom in), built by `tools/liber-map-style.mjs` from `@protomaps/basemaps` (BSD-3-Clause). Label glyphs (Noto Sans, OFL) come from `/tiles/fonts/`.
 - `coast.geojson`: world coastline from Natural Earth 1:50m land, rounded to 0.01° (public domain). Drawn first, so a map still shows if the tiles can't load (offline, blocked).
 - Tiles: OpenStreetMap data via Protomaps, © OpenStreetMap contributors, ODbL. The tile file is set in `places.json` under `basemap.pmtiles`.
 
