@@ -172,7 +172,7 @@ ${body}
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: free classics now, more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
-  <p><a href="${depth}about/">About Bookstream</a> · We count visits without cookies or personal data.</p>
+  <p><a href="${depth}about/">About Bookstream</a> · <a href="https://liberfree.org/help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
 </html>
