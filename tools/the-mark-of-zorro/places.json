@@ -1,0 +1,261 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The pueblo of Los Angeles and the mission road, from San Diego to San Francisco.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "McCulley",
+ "start": "reina",
+ "view": {
+  "center": [
+   -119.3,
+   35.4
+  ],
+  "zoom": 5.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "los-angeles",
+   "Los Angeles and its missions",
+   [
+    "Los Angeles"
+   ]
+  ],
+  [
+   "south-coast",
+   "The south, toward San Diego",
+   [
+    "South coast"
+   ]
+  ],
+  [
+   "north",
+   "North on El Camino Real",
+   [
+    "North"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "reina",
+   "name": "Reina de Los Angeles",
+   "lat": 34.0577,
+   "lon": -118.2377,
+   "region": "Los Angeles",
+   "names": [
+    "Reina de Los Angeles"
+   ],
+   "about": "The small pueblo round its plaza, with a tavern, a presidio on the hill and the Vega house. Most of the story happens here. Position is the old plaza.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "singabriel",
+   "name": "San Gabriel",
+   "lat": 34.0959,
+   "lon": -118.108,
+   "region": "Los Angeles",
+   "names": [
+    "San Gabriel"
+   ],
+   "about": "Mission San Gabriel Arcángel, a short ride east of the pueblo. The soldiers and Zorro both use the San Gabriel trail.",
+   "zoom": 7
+  },
+  {
+   "id": "sanfernando",
+   "name": "San Fernando",
+   "lat": 34.2724,
+   "lon": -118.4669,
+   "region": "Los Angeles",
+   "names": [
+    "San Fernando"
+   ],
+   "about": "Mission San Fernando Rey de España, north of Los Angeles on El Camino Real, where the courier changes horses.",
+   "zoom": 7
+  },
+  {
+   "id": "sanjuan",
+   "name": "San Juan Capistrano",
+   "lat": 33.5014,
+   "lon": -117.6623,
+   "region": "South coast",
+   "names": [
+    "San Juan Capistrano"
+   ],
+   "about": "The mission that gave Zorro his nickname, “the Curse of Capistrano”.",
+   "zoom": 7
+  },
+  {
+   "id": "sanluisrey",
+   "name": "San Luis Rey",
+   "lat": 33.2231,
+   "lon": -117.3197,
+   "region": "South coast",
+   "names": [
+    "San Luis Rey"
+   ],
+   "about": "Mission San Luis Rey de Francia, near the coast north of San Diego, named by Gonzales as a place where Zorro robbed.",
+   "zoom": 7
+  },
+  {
+   "id": "pala",
+   "name": "Pala",
+   "lat": 33.3694,
+   "lon": -117.0731,
+   "region": "South coast",
+   "names": [
+    "Pala"
+   ],
+   "about": "The inland mission outpost, on the road the soldiers take when they chase Zorro.",
+   "zoom": 7
+  },
+  {
+   "id": "sandiego",
+   "name": "San Diego de Alcála",
+   "lat": 32.784,
+   "lon": -117.1061,
+   "region": "South coast",
+   "names": [
+    "San Diego de Alcála"
+   ],
+   "about": "The first California mission (1769), at the southern end of the highway.",
+   "zoom": 7
+  },
+  {
+   "id": "santabarbara",
+   "name": "Santa Barbara",
+   "lat": 34.4208,
+   "lon": -119.6982,
+   "region": "North",
+   "names": [
+    "Santa Barbara"
+   ],
+   "about": "A presidio and mission on the coast, where the governor is found on his trip of inspection.",
+   "zoom": 7
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco de Asis",
+   "lat": 37.7646,
+   "lon": -122.4269,
+   "region": "North",
+   "names": [
+    "San Francisco de Asis"
+   ],
+   "about": "The northern end of the road. In the story the governor’s house is here; in real history the capital was Monterey.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "reina"
+  ],
+  [
+   27,
+   null,
+   "santabarbara"
+  ],
+  [
+   28,
+   null,
+   "reina"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   "took the highway toward Pala and San Luis Rey",
+   [
+    "reina",
+    "pala",
+    "sanluisrey"
+   ],
+   "The troopers ride toward Pala and San Luis Rey"
+  ],
+  [
+   14,
+   "toward the north, toward San Fernando and Santa Barbara",
+   [
+    "reina",
+    "sanfernando",
+    "santabarbara",
+    "sanfrancisco"
+   ],
+   "Captain Ramón’s courier rides north with his letter"
+  ],
+  [
+   27,
+   "on a trip of inspection",
+   [
+    "sanfrancisco",
+    "santabarbara",
+    "reina"
+   ],
+   "The governor’s trip south"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "duty at San Juan Capistrano",
+   "sanjuan"
+  ],
+  [
+   1,
+   "left a placard at Santa Barbara",
+   "santabarbara"
+  ],
+  [
+   1,
+   "takes a fat purse at San Luis Rey",
+   "sanluisrey"
+  ],
+  [
+   1,
+   "I dine at San Gabriel",
+   "singabriel"
+  ],
+  [
+   1,
+   "robs at San Diego de Alcála",
+   "sandiego"
+  ],
+  [
+   2,
+   "to San Francisco de Asis!",
+   "sanfrancisco"
+  ],
+  [
+   3,
+   "the mission at San Gabriel",
+   "singabriel"
+  ],
+  [
+   17,
+   "vicinity of San Juan Capistrano",
+   "sanjuan"
+  ],
+  [
+   22,
+   "we whipped one at San Fernando",
+   "sanfernando"
+  ],
+  [
+   36,
+   "Down the Pala road",
+   "pala"
+  ]
+ ]
+}
