@@ -587,6 +587,11 @@ span.line.lx-shared-p { border-radius: 2px; }
 /* Toolbar chapter label stays on one line ("Ch. 3", not "Ch." over "3") */
 .lx-bar .lx-where { white-space: nowrap; }
 
+/* Paged reading: the chapter stays hidden until liber.js has laid out the first page, so a
+   two-page spread never flashes as one page first. Shown after 2 seconds whatever happens. */
+@media (scripting: enabled) { html:not(.lx-up) main { visibility: hidden; animation: lx-up 0s 2s forwards; } }
+@keyframes lx-up { to { visibility: visible; } }
+
 /* ---- Shapes from the bulk pipeline: poems, plays, notes (tools/bulk/shapes.css) ---- */
 .poem p, .verse p, p.verse { text-indent: 0; margin: 0 0 1em; padding-left: 1.5em; }
 .poem p > span, .verse p > span { display: inline-block; text-indent: -1.5em; }
