@@ -1,0 +1,660 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Berry Hill to the pleasure gardens of London and the spa at Bristol.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented or uncertain places are marked approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burney",
+ "start": "berry-hill",
+ "view": {
+  "center": [
+   -1.4,
+   51.4
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "country",
+   "Berry Hill and Howard Grove",
+   [
+    "Dorsetshire",
+    "Kent"
+   ]
+  ],
+  [
+   "london",
+   "London and its entertainments",
+   [
+    "London"
+   ]
+  ],
+  [
+   "west",
+   "Bristol and Bath",
+   [
+    "Bristol",
+    "Bath"
+   ]
+  ],
+  [
+   "france",
+   "Abroad",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "berry-hill",
+   "major": true,
+   "name": "Berry Hill",
+   "lat": 50.8,
+   "lon": -2.45,
+   "region": "Dorsetshire",
+   "names": [
+    "Berry Hill"
+   ],
+   "about": "Mr. Villars’s parish in Dorsetshire, where Evelina grew up and where the book ends. The village is invented, so its position here is a guess.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "howard-grove",
+   "major": true,
+   "name": "Howard Grove",
+   "lat": 51.3,
+   "lon": 0.6,
+   "region": "Kent",
+   "names": [
+    "Howard Grove"
+   ],
+   "about": "Lady Howard’s country house, home to the Mirvans, the first place Evelina stays away from home. It is invented and said to be in Kent, so its position is a guess.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "Where Evelina spends two stays: first as a guest of the Mirvans in Queen Ann Street, then for a month with Madame Duval and the Branghtons.",
+   "zoom": 9
+  },
+  {
+   "id": "queen-ann",
+   "name": "Queen Ann Street",
+   "lat": 51.5185,
+   "lon": -0.149,
+   "region": "London",
+   "names": [
+    "Queen Ann Street"
+   ],
+   "about": "The Mirvans’ lodging in Marylebone, from which Evelina goes out to the theatres and gardens.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "drury-lane",
+   "name": "Drury Lane Theatre",
+   "lat": 51.513,
+   "lon": -0.1205,
+   "region": "London",
+   "names": [
+    "Drury Lane"
+   ],
+   "about": "One of the two chief London theatres, where Evelina sees Garrick in her first week and, later, a comedy by Congreve.",
+   "zoom": 14
+  },
+  {
+   "id": "haymarket",
+   "name": "The Haymarket",
+   "lat": 51.5083,
+   "lon": -0.1318,
+   "region": "London",
+   "names": [
+    "Haymarket"
+   ],
+   "about": "The Opera-house and the small summer playhouse both stood here. Evelina is taken to the opera and, later, to a play by the Branghtons’ party.",
+   "zoom": 14
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Gardens",
+   "lat": 51.4868,
+   "lon": -0.1587,
+   "region": "London",
+   "names": [
+    "Ranelagh"
+   ],
+   "about": "The pleasure gardens at Chelsea, with a great round hall where the fashionable walked and took tea. A rainy night here ends in a broken carriage.",
+   "zoom": 14
+  },
+  {
+   "id": "pantheon",
+   "name": "The Pantheon",
+   "lat": 51.5155,
+   "lon": -0.14,
+   "region": "London",
+   "names": [
+    "Pantheon"
+   ],
+   "about": "The great domed hall in Oxford Street for concerts and balls, the last entertainment of Evelina’s first stay.",
+   "zoom": 14
+  },
+  {
+   "id": "cox",
+   "name": "Cox’s Museum",
+   "lat": 51.507,
+   "lon": -0.1275,
+   "region": "London",
+   "names": [
+    "Cox’s Museum"
+   ],
+   "about": "A showroom of mechanical wonders near Charing Cross. Its exact site in Spring Gardens is approximate.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "holborn",
+   "name": "Holborn",
+   "lat": 51.5175,
+   "lon": -0.119,
+   "region": "London",
+   "names": [
+    "Holborn"
+   ],
+   "about": "Where Madame Duval takes lodgings for the second stay in town, close to her relations.",
+   "zoom": 14
+  },
+  {
+   "id": "snow-hill",
+   "name": "Snow Hill",
+   "lat": 51.5172,
+   "lon": -0.1035,
+   "region": "London",
+   "names": [
+    "Snow Hill",
+    "Snow-Hill"
+   ],
+   "about": "Mr. Branghton’s silversmith’s shop and house, in the old City.",
+   "zoom": 14
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Gardens",
+   "lat": 51.4855,
+   "lon": -0.123,
+   "region": "London",
+   "names": [
+    "Vauxhall"
+   ],
+   "about": "The pleasure gardens on the south bank, with lamps, music and dark walks. The Branghtons’ choice for a night out.",
+   "zoom": 14
+  },
+  {
+   "id": "marybone",
+   "name": "Marybone Gardens",
+   "lat": 51.5195,
+   "lon": -0.15,
+   "region": "London",
+   "names": [
+    "Marybone"
+   ],
+   "about": "The smaller pleasure gardens north of Oxford Street, where the fireworks are held. Their exact site is approximate.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.5063,
+   "lon": -0.17,
+   "region": "London",
+   "names": [
+    "Kensington Gardens"
+   ],
+   "about": "The royal gardens west of Hyde Park, where the Branghtons take Evelina to walk.",
+   "zoom": 14
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "London",
+   "names": [
+    "Tower"
+   ],
+   "about": "A sight for visitors to the City. The Branghtons offer to show it to Evelina, and a prank concerning it is played on Madame Duval.",
+   "zoom": 14
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "A village north of London with public assembly rooms. Mr. Smith urges Evelina to a dance there.",
+   "zoom": 12
+  },
+  {
+   "id": "bristol",
+   "major": true,
+   "name": "Bristol Hotwells",
+   "lat": 51.4505,
+   "lon": -2.623,
+   "region": "Bristol",
+   "names": [
+    "Bristol",
+    "Hot Wells",
+    "Hotwells"
+   ],
+   "about": "The spa below Clifton, on the Avon, where Mrs. Selwyn brings Evelina for her health. The pump-room and the walks are the setting for much of the third part of the book.",
+   "zoom": 11
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton Hill",
+   "lat": 51.457,
+   "lon": -2.611,
+   "region": "Bristol",
+   "names": [
+    "Clifton Hill",
+    "Clifton"
+   ],
+   "about": "The hill above the Hotwells, where Mrs. Beaumont has a house. Evelina lodges there for the rest of her stay.",
+   "zoom": 13
+  },
+  {
+   "id": "bath",
+   "major": true,
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "Bath",
+   "names": [
+    "Bath"
+   ],
+   "about": "The fashionable spa city, about twelve miles from Bristol, where a party takes Evelina to see the sights.",
+   "zoom": 10
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Madame Duval has lived, and where Sir John Belmont has been. Evelina does not go there.",
+   "zoom": 9
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "France",
+   "names": [
+    "Lyons"
+   ],
+   "about": "The French city, famous for its silk, where Mr. Macartney meets a friend on his way home.",
+   "zoom": 9
+  }
+ ],
+ "scenes": [
+  [
+   5,
+   null,
+   "berry-hill"
+  ],
+  [
+   9,
+   null,
+   "howard-grove"
+  ],
+  [
+   10,
+   null,
+   "howard-grove"
+  ],
+  [
+   11,
+   null,
+   "howard-grove"
+  ],
+  [
+   12,
+   null,
+   "berry-hill"
+  ],
+  [
+   13,
+   null,
+   "queen-ann"
+  ],
+  [
+   13,
+   "Drury Lane Theatre",
+   "drury-lane"
+  ],
+  [
+   14,
+   null,
+   "queen-ann"
+  ],
+  [
+   17,
+   null,
+   "queen-ann"
+  ],
+  [
+   19,
+   null,
+   "queen-ann"
+  ],
+  [
+   19,
+   "when we met at Ranelagh",
+   "ranelagh"
+  ],
+  [
+   20,
+   null,
+   "queen-ann"
+  ],
+  [
+   21,
+   null,
+   "queen-ann"
+  ],
+  [
+   22,
+   "go to Cox’s Museum",
+   "cox"
+  ],
+  [
+   23,
+   "Our places were in the front row of a side-box",
+   "drury-lane"
+  ],
+  [
+   24,
+   "to attend us to the Haymarket",
+   "haymarket"
+  ],
+  [
+   26,
+   "About eight o’clock we went to the Pantheon",
+   "pantheon"
+  ],
+  [
+   28,
+   null,
+   "howard-grove"
+  ],
+  [
+   29,
+   null,
+   "howard-grove"
+  ],
+  [
+   35,
+   null,
+   "howard-grove"
+  ],
+  [
+   36,
+   null,
+   "howard-grove"
+  ],
+  [
+   37,
+   null,
+   "howard-grove"
+  ],
+  [
+   41,
+   null,
+   "berry-hill"
+  ],
+  [
+   43,
+   "lodgings were in Holborn",
+   "holborn"
+  ],
+  [
+   45,
+   "called to conduct us to Snow Hill",
+   "snow-hill"
+  ],
+  [
+   49,
+   "party for Vauxhall",
+   "vauxhall"
+  ],
+  [
+   51,
+   "proceed to Marybone Gardens",
+   "marybone"
+  ],
+  [
+   55,
+   "spend the evening in Marybone Gardens",
+   "marybone"
+  ],
+  [
+   57,
+   "party to Kensington Gardens",
+   "kensington"
+  ],
+  [
+   59,
+   null,
+   "berry-hill"
+  ],
+  [
+   60,
+   null,
+   "berry-hill"
+  ],
+  [
+   63,
+   null,
+   "berry-hill"
+  ],
+  [
+   64,
+   null,
+   "bristol"
+  ],
+  [
+   65,
+   "way to the pump-room",
+   "bristol"
+  ],
+  [
+   66,
+   "Clifton Hill, where, beautifully situated",
+   "clifton"
+  ],
+  [
+   68,
+   null,
+   "clifton"
+  ],
+  [
+   73,
+   "walking party to the Hot Wells",
+   "bristol"
+  ],
+  [
+   78,
+   null,
+   "clifton"
+  ],
+  [
+   79,
+   null,
+   "clifton"
+  ],
+  [
+   80,
+   null,
+   "clifton"
+  ],
+  [
+   85,
+   "As I had never had an opportunity of seeing Bath",
+   "bath"
+  ],
+  [
+   87,
+   "dear Berry Hill",
+   "berry-hill"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "This letter will be delivered to you by my child",
+   [
+    "berry-hill",
+    "howard-grove"
+   ],
+   "Evelina goes to Howard Grove"
+  ],
+  [
+   26,
+   "packing and preparations for our journey",
+   [
+    "queen-ann",
+    "howard-grove"
+   ],
+   "Back to Kent"
+  ],
+  [
+   43,
+   "I quitted the dear inhabitants",
+   [
+    "howard-grove",
+    "holborn"
+   ],
+   "To London with Madame Duval"
+  ],
+  [
+   60,
+   "when we arrived at Berry Hill",
+   [
+    "holborn",
+    "berry-hill"
+   ],
+   "Home with Mrs. Clinton"
+  ],
+  [
+   64,
+   "hither, but earnestly desired",
+   [
+    "berry-hill",
+    "bristol"
+   ],
+   "To the Hotwells with Mrs. Selwyn"
+  ],
+  [
+   85,
+   "we set out in three phaetons",
+   [
+    "clifton",
+    "bath"
+   ],
+   "The phaeton party to Bath"
+  ]
+ ],
+ "mentions": [
+  [
+   33,
+   "Lady Howard has written to Paris",
+   "paris"
+  ],
+  [
+   36,
+   "party of country friends at the Tower",
+   "tower"
+  ],
+  [
+   20,
+   "whether I had seen the Tower, or",
+   "tower"
+  ],
+  [
+   46,
+   "next Hampstead assembly",
+   "hampstead"
+  ],
+  [
+   53,
+   "Hampstead assembly was to be held that evening",
+   "hampstead"
+  ],
+  [
+   54,
+   "arrived at Lyons in his way home",
+   "lyons"
+  ],
+  [
+   17,
+   "Queen Ann Street",
+   "queen-ann"
+  ],
+  [
+   47,
+   "how do you like Vauxhall and Marybone",
+   "vauxhall"
+  ],
+  [
+   19,
+   "a party to Ranelagh",
+   "ranelagh"
+  ],
+  [
+   11,
+   "the Opera-house",
+   "haymarket"
+  ],
+  [
+   11,
+   "and the Pantheon",
+   "pantheon"
+  ]
+ ]
+}
