@@ -92,7 +92,7 @@ jobs:
               [ "$code" = 200 ] || { echo "::error::$PUBLIC/$path returned $code"; fail=1; }
             done
           done
-          for t in $(ls dist/tiles); do
+          for t in $(cd dist/tiles && ls *.pmtiles); do
             code=$(curl -s -o /dev/null -w "%{http_code}" -r 0-99 "$PUBLIC/tiles/$t")
             [ "$code" = 206 ] || { echo "::error::$PUBLIC/tiles/$t range request returned $code"; fail=1; }
           done
