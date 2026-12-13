@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/thomas-paine/the-rights-of-man",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Portrait du Chanteur Simon Chenard en Costume de Sans-Culotte",
+    "artist": "Louis-Léopold Boilly",
+    "year": "1792",
+    "source": "https://standardebooks.org/ebooks/thomas-paine/the-rights-of-man",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -133,6 +142,34 @@
       "title": "Notes",
       "kind": "notes",
       "words": 8302
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Burke and his Reflections, the Bastille, the National Assembly, English constitutional terms, old money and period words, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The French revolutionaries, British politicians, kings and Americans Paine names. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

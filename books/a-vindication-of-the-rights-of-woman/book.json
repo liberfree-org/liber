@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/mary-wollstonecraft/a-vindication-of-the-rights-of-woman",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Portrait of Mary Wollstonecraft",
+    "artist": "John Opie",
+    "year": "1791",
+    "source": "https://standardebooks.org/ebooks/mary-wollstonecraft/a-vindication-of-the-rights-of-woman",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -95,6 +104,30 @@
       "title": "Notes",
       "kind": "notes",
       "words": 1401
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "The writers she answers, from Rousseau to Dr. Gregory, along with 18th-century words, customs and allusions, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "People",
+      "about": "The writers, thinkers and characters she names, grouped by kind. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
     }
   ]
 }

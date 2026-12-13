@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/edward-whymper/scrambles-amongst-the-alps-in-the-years-1860-69",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "The Matterhorn",
+    "artist": "John Ferguson Weir",
+    "year": "1871",
+    "source": "https://standardebooks.org/ebooks/edward-whymper/scrambles-amongst-the-alps-in-the-years-1860-69",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -225,6 +234,57 @@
       "title": "Notes",
       "kind": "notes",
       "words": 23156
+    }
+  ],
+  "layers": [
+    {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Whymper’s own wood engravings from the first edition of 1871: peaks, passes, guides and the climb itself. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Mountain words, Alpine geography, the early Alpine Club and the science of glaciers, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The climbers, guides and rivals of Whymper’s seasons, and the four who did not come home from the Matterhorn. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Zermatt and Breuil to Dauphiné and Mont Blanc, with the Matterhorn routes drawn. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     }
   ]
 }

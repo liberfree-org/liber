@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/thomas-hobbes/leviathan",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Thomas Hobbes",
+    "artist": "John Michael Wright",
+    "year": "between 1669 and 1670",
+    "source": "https://standardebooks.org/ebooks/thomas-hobbes/leviathan",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -335,6 +344,30 @@
       "file": "ch-054.html",
       "title": "A Review, and Conclusion",
       "words": 3928
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Hobbes’s key terms, seventeenth-century words, the Civil War background, and the ancient and Biblical figures he cites, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The philosophers, Romans, prophets, churchmen and lawyers Hobbes names. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
     }
   ]
 }

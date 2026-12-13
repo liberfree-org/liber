@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "David Hume",
+    "artist": "Allan Ramsay",
+    "year": "1766",
+    "source": "https://standardebooks.org/ebooks/david-hume/an-enquiry-concerning-human-understanding",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -92,6 +101,30 @@
       "title": "Notes",
       "kind": "notes",
       "words": 5647
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Hume’s key terms (impressions, custom, necessary connection, Pyrrhonism), 18th-century words, and the people and stories he cites.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The philosophers, historians and others Hume names. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
     }
   ]
 }

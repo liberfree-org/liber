@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/w-e-b-du-bois/the-souls-of-black-folk",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Trompe-l’Oeil Still Life with a Flower Garland and a Curtain",
+    "artist": "Adriaen van der Spelt and Frans van Mieris",
+    "year": "1658",
+    "source": "https://standardebooks.org/ebooks/w-e-b-du-bois/the-souls-of-black-folk",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 13 Dec 2026); flagged UK/EU risk: author died 1963: life+70 runs to 2033; US public domain (published 1903); reading-path book",
   "chapters": [
     {
@@ -113,6 +122,30 @@
       "file": "ch-017.html",
       "title": "The Afterthought",
       "words": 96
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Reconstruction, the Freedmen’s Bureau, the Black Belt, Fisk and Atlanta, and the words of the time, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "People",
+      "about": "Douglass, Washington, Crummell, Howard and the others Du Bois names. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
     }
   ]
 }

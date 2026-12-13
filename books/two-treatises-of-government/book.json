@@ -13,6 +13,15 @@
   "edition": "2026-12-13",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/john-locke/two-treatises-of-government",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Vanitas Still Life",
+    "artist": "Gerrit van Vucht",
+    "year": "1697",
+    "source": "https://standardebooks.org/ebooks/john-locke/two-treatises-of-government",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 13 Dec 2026)",
   "chapters": [
     {
@@ -215,6 +224,30 @@
       "title": "Notes",
       "kind": "notes",
       "words": 1196
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Filmer’s Patriarcha, Adam’s dominion, property and consent, the Bible passages and seventeenth-century words, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: Filmer and his allies, Locke’s authorities, the patriarchs, kings and rebels.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "People"
     }
   ]
 }
