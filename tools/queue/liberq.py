@@ -15,6 +15,7 @@ State lives in catalog/queue/state.json, so any session (or a person) can pick u
 last one stopped. MIT licence. Python 3 standard library only.
 """
 import csv
+import os
 import datetime
 import json
 import re
@@ -26,7 +27,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-Q = Path("catalog/queue")
+# LIBERQ_DIR lets a second worker keep its own queue.csv/state.json (e.g. catalog/paths/a) so two
+# branches never edit the same state file.
+Q = Path(os.environ.get("LIBERQ_DIR", "catalog/queue"))
 STATE = Q / "state.json"
 WORK = Path("/tmp/liber-queue")
 UA = {"User-Agent": "liber-queue-bot (+https://liberfree.org)"}
@@ -161,7 +164,10 @@ def prep(slugs):
             authors = [{"name": r["author"], "role": "author"}]
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
-            seed = {x["slug"]: x for x in csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8"))}[slug]
+            seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}[slug]
+            if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
+                seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
                    "published": int(seed["pub"]) if seed["pub"].lstrip("-").isdigit() else seed["pub"],
                    "edition": datetime.date.today().isoformat(), "source": r["source_url"],
