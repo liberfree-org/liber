@@ -1,0 +1,268 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Russell Square to Dijon, with Paris, Monte Carlo and the Alps on the way.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Mason",
+ "start": "london",
+ "view": {
+  "center": [
+   4.0,
+   47.5
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England",
+    "London"
+   ]
+  ],
+  [
+   "france",
+   "France, Burgundy and the Alps",
+   [
+    "France",
+    "The Alps"
+   ]
+  ],
+  [
+   "riviera",
+   "The Riviera",
+   [
+    "The Riviera"
+   ]
+  ],
+  [
+   "africa",
+   "Africa",
+   [
+    "Africa"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "Frobisher & Haslitt, the solicitors, have their offices on Russell Square. The story opens here and sends Jim across the Channel.",
+   "zoom": 6,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "norfolk",
+   "name": "Norfolk",
+   "lat": 52.65,
+   "lon": 1.0,
+   "region": "England",
+   "names": [
+    "an estate in Norfolk"
+   ],
+   "about": "Simon Harlowe’s English estate, Blackman’s, is in Norfolk. Its position here is only rough.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The Channel port where Hanaud imagines a visitor’s police file beginning.",
+   "zoom": 8
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Hanaud’s headquarters, the Sûreté on the Quai de l’Horloge by the law courts. Jim breaks his journey here to ask for his help.",
+   "zoom": 8
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.041,
+   "region": "France",
+   "names": [
+    "Dijon"
+   ],
+   "about": "Capital of Burgundy and the Côte-d’Or, once the seat of the Dukes. The Maison Grenelle stands in the rue Charles-Robert; Jim stays at a hotel on the Place Darcy; the notary lives on the Place Etienne Dolet; and the Prefecture is where Waberski lays his charge.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "clos",
+   "name": "Clos du Prince",
+   "lat": 47.22,
+   "lon": 4.99,
+   "region": "France",
+   "names": [
+    "Clos du Prince"
+   ],
+   "about": "Simon Harlowe’s vineyards on the Côte-d’Or. The text gives only their name, so the position is approximate.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "val-terzon",
+   "name": "Val Terzon",
+   "lat": 47.42,
+   "lon": 4.93,
+   "region": "France",
+   "names": [
+    "the Val Terzon"
+   ],
+   "about": "A valley with a stream and a rough road in the hills outside Dijon. The name is Mason’s; the real Val Suzon lies in the same direction, so the position is approximate.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "mont-blanc",
+   "name": "Mont Blanc",
+   "lat": 45.8326,
+   "lon": 6.8652,
+   "region": "The Alps",
+   "names": [
+    "Mont Blanc"
+   ],
+   "about": "The highest peak of the Alps, seen from Dijon on exceptionally clear days.",
+   "zoom": 8
+  },
+  {
+   "id": "monte-carlo",
+   "name": "Monte Carlo",
+   "lat": 43.7384,
+   "lon": 7.4246,
+   "region": "The Riviera",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The casino town where the Harlowes keep a villa, and where Jim called in the winter.",
+   "zoom": 8
+  },
+  {
+   "id": "aix",
+   "name": "Aix-les-Bains",
+   "lat": 45.688,
+   "lon": 5.915,
+   "region": "The Alps",
+   "names": [
+    "Aix-les-Bains"
+   ],
+   "about": "The spa where Hanaud and Julius Ricardo met in an earlier case.",
+   "zoom": 8
+  },
+  {
+   "id": "shire",
+   "name": "Shiré River",
+   "lat": -15.9,
+   "lon": 35.2,
+   "region": "Africa",
+   "names": [
+    "the Shiré River"
+   ],
+   "about": "In the Kombé country, now Malawi, where the Harlowe family friend got a curiosity for Simon’s collection.",
+   "zoom": 5,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   2,
+   "just behind the Palais de Justice",
+   "paris"
+  ],
+  [
+   4,
+   "little street of Charles-Robert",
+   "dijon"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "Jim broke his journey, therefore, at Paris",
+   [
+    "london",
+    "paris",
+    "dijon"
+   ],
+   "Jim’s journey from London to Dijon, by way of Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "Jim, you were at Monte Carlo this winter",
+   "monte-carlo"
+  ],
+  [
+   2,
+   "an estate in Norfolk",
+   "norfolk"
+  ],
+  [
+   2,
+   "famous Clos du Prince vineyards",
+   "clos"
+  ],
+  [
+   2,
+   "at Aix-les-Bains, I think",
+   "aix"
+  ],
+  [
+   3,
+   "The moment you land for the first time at Calais",
+   "calais"
+  ],
+  [
+   8,
+   "a trader on the Shiré River",
+   "shire"
+  ],
+  [
+   11,
+   "the great mass of Mont Blanc",
+   "mont-blanc"
+  ],
+  [
+   21,
+   "They have not yet reached the Val Terzon",
+   "val-terzon"
+  ]
+ ]
+}
