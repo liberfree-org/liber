@@ -1,0 +1,807 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Katharine’s Chelsea, Ralph’s Highgate and Mary’s Strand, the lawyers’ squares between, the day trips out of town, and Lincolnshire at Christmas.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cheyne",
+ "author": "Woolf",
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "cheyne",
+   "name": "Cheyne Walk, Chelsea",
+   "lat": 51.4838,
+   "lon": -0.1712,
+   "region": "London",
+   "about": "The Hilberys’ tall house, on a quiet row of old brick houses facing the river. Sunday teas, the great poet’s portrait and manuscripts, and Mr. Hilbery’s study are all here.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0010",
+    "c004-p0015",
+    "c011-p0011",
+    "c013-p0001",
+    "c017-p0026",
+    "c025-p0024",
+    "c026-p0008",
+    "c027-p0002",
+    "c028-p0043",
+    "c029-p0049",
+    "c030-p0103",
+    "c032-p0065",
+    "c033-p0028",
+    "c034-p0058",
+    "c035-p0042"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.5717,
+   "lon": -0.1465,
+   "region": "London",
+   "about": "The hilltop suburb in north London where Ralph Denham’s large family lives, with its long train ride from the city centre.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0052",
+    "c003-p0005",
+    "c013-p0038",
+    "c028-p0042",
+    "c032-p0096",
+    "c034-p0030",
+    "c035-p0041"
+   ],
+   "first": "c002-p0052"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.511,
+   "lon": -0.12,
+   "region": "London",
+   "about": "The long street between the City and Westminster. Mary Datchet’s rooms are in a side street off it, and Katharine hurries along it on her way to William’s.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0002",
+    "c011-p0009",
+    "c012-p0009",
+    "c014-p0002",
+    "c015-p0027",
+    "c021-p0011",
+    "c022-p0010",
+    "c023-p0001",
+    "c024-p0016",
+    "c029-p0049",
+    "c032-p0168",
+    "c035-p0042"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "lif",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.5159,
+   "lon": -0.1175,
+   "region": "London",
+   "about": "The great lawyers’ square, where Ralph works as a solicitor’s clerk and takes his lunch among the sparrows.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c007-p0004",
+    "c011-p0001",
+    "c014-p0001",
+    "c015-p0004",
+    "c016-p0025",
+    "c019-p0014",
+    "c021-p0010",
+    "c032-p0094",
+    "c034-p0059"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "kingsway",
+   "name": "Kingsway",
+   "lat": 51.517,
+   "lon": -0.12,
+   "region": "London",
+   "about": "The broad new street from the Strand towards Holborn, which Mary and Katharine walk on their way to work and tea.",
+   "zoom": 15,
+   "named": [
+    "c007-p0004",
+    "c032-p0094",
+    "c035-p0027"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "russell",
+   "name": "Russell Square",
+   "lat": 51.5217,
+   "lon": -0.1257,
+   "region": "London",
+   "about": "Mary’s office and the suffrage society’s headquarters, in an old house in Bloomsbury.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c007-p0004",
+    "c008-p0024",
+    "c014-p0034",
+    "c015-p0015",
+    "c021-p0002",
+    "c027-p0098",
+    "c029-p0006"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "bm",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "Where Mary stops at lunchtime to sit beneath the Elgin marbles.",
+   "zoom": 15,
+   "named": [
+    "c007-p0016"
+   ],
+   "first": "c007-p0016"
+  },
+  {
+   "id": "embankment",
+   "name": "Victoria Embankment",
+   "lat": 51.5095,
+   "lon": -0.1213,
+   "region": "London",
+   "about": "The riverside road along the north bank of the Thames, where Katharine and William Rodney walk in the moonlight.",
+   "zoom": 15,
+   "named": [
+    "c006-p0007",
+    "c013-p0100",
+    "c019-p0018",
+    "c021-p0014",
+    "c022-p0010",
+    "c024-p0061",
+    "c026-p0049",
+    "c029-p0050",
+    "c031-p0062"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5128,
+   "lon": -0.1105,
+   "region": "London",
+   "about": "The lawyers’ quarter by the river. William Rodney has rooms here, overlooking King’s Bench Walk.",
+   "zoom": 15,
+   "named": [
+    "c007-p0095",
+    "c012-p0001",
+    "c022-p0009",
+    "c035-p0006"
+   ],
+   "first": "c007-p0095"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The junction at the foot of Trafalgar Square, with a Tube station.",
+   "zoom": 15,
+   "named": [
+    "c006-p0048",
+    "c021-p0012"
+   ],
+   "first": "c006-p0048"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Bridge",
+   "lat": 51.5086,
+   "lon": -0.117,
+   "region": "London",
+   "about": "The bridge from the Strand to the south bank, beside the great Waterloo railway terminus.",
+   "zoom": 15,
+   "named": [
+    "c024-p0061",
+    "c033-p0028"
+   ],
+   "first": "c024-p0061"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The Houses of Parliament, whose great clock strikes the hours across the story’s London.",
+   "zoom": 15,
+   "named": [
+    "c005-p0006",
+    "c025-p0104",
+    "c034-p0069"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "The great park in the West End, where Ralph remarks that the sparrows are less tame than in Lincoln’s Inn Fields.",
+   "zoom": 14,
+   "named": [
+    "c014-p0010",
+    "c015-p0004"
+   ],
+   "first": "c014-p0010"
+  },
+  {
+   "id": "knightsbridge",
+   "name": "Knightsbridge",
+   "lat": 51.5015,
+   "lon": -0.1607,
+   "region": "London",
+   "about": "The district beside Hyde Park, on the way to Chelsea.",
+   "zoom": 15,
+   "named": [
+    "c003-p0005",
+    "c033-p0053"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "southken",
+   "name": "South Kensington",
+   "lat": 51.4941,
+   "lon": -0.1738,
+   "region": "London",
+   "about": "A quiet district of tall terraced houses and officers’ widows, where Katharine pays a call.",
+   "zoom": 15,
+   "named": [
+    "c025-p0037"
+   ],
+   "first": "c025-p0037"
+  },
+  {
+   "id": "bondst",
+   "name": "Bond Street",
+   "lat": 51.5142,
+   "lon": -0.1494,
+   "region": "London",
+   "about": "The street of picture dealers and fashionable shops.",
+   "zoom": 15,
+   "named": [
+    "c022-p0009",
+    "c028-p0001"
+   ],
+   "first": "c022-p0009"
+  },
+  {
+   "id": "blackfriars",
+   "name": "Blackfriars",
+   "lat": 51.512,
+   "lon": -0.104,
+   "region": "London",
+   "about": "The site of Shakespeare’s indoor theatre, which Mrs. Hilbery longs to visit.",
+   "zoom": 15,
+   "named": [
+    "c010-p0026",
+    "c025-p0004"
+   ],
+   "first": "c010-p0026"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Cathedral",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "London",
+   "about": "Wren’s cathedral, with its dome above Ludgate Hill.",
+   "zoom": 15,
+   "named": [
+    "c034-p0070"
+   ],
+   "first": "c034-p0070"
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End Road",
+   "lat": 51.5217,
+   "lon": -0.0332,
+   "region": "London",
+   "about": "A busy road in the working-class East End, mentioned in the talk of the theatre.",
+   "zoom": 14,
+   "named": [
+    "c033-p0015"
+   ],
+   "first": "c033-p0015"
+  },
+  {
+   "id": "liverpoolst",
+   "name": "Liverpool Street",
+   "lat": 51.5178,
+   "lon": -0.0823,
+   "region": "London",
+   "about": "The terminus for trains to the east of England.",
+   "zoom": 15,
+   "named": [
+    "c027-p0001"
+   ],
+   "first": "c027-p0001"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "The hilltop village and heath in north London, once said to be a haunt of highwaymen.",
+   "zoom": 14,
+   "named": [
+    "c033-p0023"
+   ],
+   "first": "c033-p0023"
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoological Gardens",
+   "lat": 51.5353,
+   "lon": -0.1534,
+   "region": "Outer London",
+   "about": "London Zoo, in Regent’s Park, one of Cassandra’s chosen outings.",
+   "zoom": 14,
+   "named": [
+    "c028-p0003"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "kew",
+   "name": "Kew Gardens",
+   "lat": 51.4787,
+   "lon": -0.2956,
+   "region": "Outer London",
+   "about": "The Royal Botanic Gardens beside the Thames, with lake, lawns and glasshouses, where a Saturday appointment is made.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c024-p0067",
+    "c026-p0001",
+    "c027-p0122",
+    "c028-p0003",
+    "c029-p0002",
+    "c031-p0073",
+    "c034-p0087"
+   ],
+   "first": "c024-p0067"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.4037,
+   "lon": -0.3377,
+   "region": "Outer London",
+   "about": "The Tudor palace and gardens on the Thames above London, a standard day out.",
+   "zoom": 14,
+   "named": [
+    "c010-p0025",
+    "c028-p0003",
+    "c033-p0023"
+   ],
+   "first": "c010-p0025"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.4769,
+   "lon": -0.0005,
+   "region": "London",
+   "about": "The riverside district with the Royal Naval College and the Observatory, visited on a Saturday afternoon.",
+   "zoom": 14,
+   "named": [
+    "c028-p0003",
+    "c033-p0020"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "lat": 53.2307,
+   "lon": -0.5406,
+   "region": "Lincolnshire",
+   "about": "The old county town, on its hill with the great cathedral. The party from Stogdon House drives in to see the town, and the visitors wander its streets.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c016-p0001",
+    "c018-p0040",
+    "c019-p0001",
+    "c020-p0001",
+    "c024-p0035",
+    "c027-p0031"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "disham",
+   "name": "Disham",
+   "lat": 53.285,
+   "lon": -0.32,
+   "region": "Lincolnshire",
+   "about": "The village where Mary’s father is Rector. Invented by Woolf: the text places it only somewhere in the countryside around Lincoln.",
+   "zoom": 11,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c014-p0033",
+    "c016-p0001"
+   ],
+   "first": "c014-p0033"
+  },
+  {
+   "id": "lampsher",
+   "name": "Lampsher and Stogdon House",
+   "lat": 53.23,
+   "lon": -0.59,
+   "region": "Lincolnshire",
+   "about": "The village and the old country house of Sir Francis Otway, not three miles from Lincoln. Invented by Woolf, so the position is rough.",
+   "zoom": 11,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c016-p0018",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0100",
+    "c023-p0004",
+    "c027-p0051",
+    "c030-p0073",
+    "c033-p0026"
+   ],
+   "first": "c016-p0018"
+  },
+  {
+   "id": "stratford",
+   "name": "Stratford-on-Avon",
+   "lat": 52.1917,
+   "lon": -1.7083,
+   "region": "England",
+   "about": "Shakespeare’s home town, where Mrs. Hilbery travels on a pilgrimage.",
+   "zoom": 11,
+   "named": [
+    "c025-p0001",
+    "c032-p0001",
+    "c034-p0061"
+   ],
+   "first": "c025-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "knightsbridge"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "westminster"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "route",
+   "route": [
+    "strand",
+    "embankment"
+   ],
+   "label": "Rodney and Katharine walk from Mary’s rooms down to the river"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c006-p0048",
+   "kind": "mention",
+   "place": "charing"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "scene",
+   "place": "russell"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "route",
+   "route": [
+    "lif",
+    "kingsway",
+    "russell"
+   ],
+   "label": "Mary walks to work"
+  },
+  {
+   "at": "c007-p0016",
+   "kind": "mention",
+   "place": "bm"
+  },
+  {
+   "at": "c007-p0022",
+   "kind": "scene",
+   "place": "kingsway"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c010-p0026",
+   "kind": "mention",
+   "place": "blackfriars"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "lif"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "lif"
+  },
+  {
+   "at": "c014-p0010",
+   "kind": "mention",
+   "place": "hydepark"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "russell"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "disham"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "lampsher"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "lampsher"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "lincoln"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "lincoln"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "russell"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c024-p0061",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c024-p0067",
+   "kind": "mention",
+   "place": "kew"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c025-p0004",
+   "kind": "mention",
+   "place": "blackfriars"
+  },
+  {
+   "at": "c025-p0037",
+   "kind": "mention",
+   "place": "southken"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "kew"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "mention",
+   "place": "liverpoolst"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "zoo"
+  },
+  {
+   "at": "c028-p0043",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "mention",
+   "place": "stratford"
+  },
+  {
+   "at": "c033-p0015",
+   "kind": "mention",
+   "place": "mileend"
+  },
+  {
+   "at": "c033-p0020",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c033-p0023",
+   "kind": "scene",
+   "place": "hampton"
+  },
+  {
+   "at": "c033-p0023",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c033-p0028",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c034-p0072",
+   "kind": "mention",
+   "place": "stpauls"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c035-p0006",
+   "kind": "mention",
+   "place": "temple"
+  }
+ ]
+}

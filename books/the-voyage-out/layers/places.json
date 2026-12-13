@@ -1,0 +1,231 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places of The Voyage Out: the Thames at Waterloo Bridge, Richmond, Cambridge, Lisbon and the other cities the characters pass through or remember. Santa Marina is fictional and is not shown.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Santa Marina and its mountain and river are invented and are not placed on the map.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "waterloo",
+ "author": "Woolf",
+ "view": {
+  "center": [
+   -2,
+   46
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "waterloo",
+   "name": "Waterloo Bridge and the Embankment",
+   "lat": 51.5087,
+   "lon": -0.1166,
+   "region": "England",
+   "zoom": 7,
+   "about": "The Thames-side walk where the book opens, with the ship waiting downriver.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c022-p0066"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4613,
+   "lon": -0.3037,
+   "region": "England",
+   "zoom": 7,
+   "about": "Rachel’s home with her aunts, on the edge of Richmond Park and the Thames, south-west of London.",
+   "named": [
+    "c002-p0007",
+    "c004-p0080",
+    "c006-p0091",
+    "c011-p0050",
+    "c016-p0031",
+    "c020-p0002"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1218,
+   "region": "England",
+   "zoom": 7,
+   "about": "The university town where Ridley Ambrose, Richard Dalloway and St. John Hirst all studied or taught.",
+   "named": [
+    "c001-p0078",
+    "c003-p0056",
+    "c009-p0051",
+    "c011-p0078",
+    "c012-p0022",
+    "c014-p0026",
+    "c015-p0089",
+    "c016-p0020",
+    "c022-p0017"
+   ],
+   "first": "c001-p0078"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "zoom": 7,
+   "about": "The other ancient university town, home of Hughling Elliot.",
+   "named": [
+    "c003-p0100",
+    "c009-p0086",
+    "c010-p0084",
+    "c014-p0015"
+   ],
+   "first": "c003-p0100"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "zoom": 7,
+   "about": "The Kent port with the white cliffs, remembered as the first sight of England on returning from abroad.",
+   "named": [
+    "c023-p0025"
+   ],
+   "first": "c023-p0025"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.7223,
+   "lon": -9.1393,
+   "region": "Continent",
+   "zoom": 7,
+   "about": "The Portuguese capital, where the Euphrosyne calls and takes the Dalloways on board.",
+   "major": true,
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "region": "Continent",
+   "zoom": 7,
+   "about": "The Dalloways’ stop in Spain on their long continental tour, to see the pictures.",
+   "named": [
+    "c003-p0007"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "region": "Continent",
+   "zoom": 7,
+   "about": "Remembered by a character as the place of a ruined honeymoon.",
+   "named": [
+    "c024-p0020"
+   ],
+   "first": "c024-p0020"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "region": "Continent",
+   "zoom": 7,
+   "about": "A destination one character plans to visit.",
+   "named": [
+    "c024-p0029",
+    "c026-p0077"
+   ],
+   "first": "c024-p0029"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "mention",
+   "place": "richmond"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "lisbon"
+   ],
+   "label": "The Euphrosyne’s voyage from the Thames to Lisbon"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "lisbon"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "route",
+   "route": [
+    "madrid",
+    "lisbon"
+   ],
+   "label": "The Dalloways’ tour ends at Lisbon"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "mention",
+   "place": "madrid"
+  },
+  {
+   "at": "c003-p0056",
+   "kind": "mention",
+   "place": "cambridge"
+  },
+  {
+   "at": "c010-p0084",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c023-p0025",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c024-p0020",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c026-p0077",
+   "kind": "mention",
+   "place": "moscow"
+  }
+ ]
+}
