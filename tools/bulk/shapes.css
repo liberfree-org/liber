@@ -28,7 +28,7 @@ p.caption { font-style: italic; text-align: center; text-indent: 0; }
 .chapter td, .chapter th, .chapter td:last-child { display: block; flex: 1 1 0; min-width: 0; padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
 .chapter tr > :first-child:nth-last-child(2) { flex: 0 0 38%; }
 .chapter tr:has(> :nth-child(3)) { gap: 0 0.4em; font-size: 0.9em; }
-.chapter tr:has(> :nth-child(3)) > * { flex: 1 0 auto; min-width: min-content; overflow-wrap: normal; }
+.chapter tr:has(> :nth-child(3)) > * { flex: 1 0 auto; min-width: min-content; overflow-wrap: normal; max-width: 100%; }
 .chapter tr:has(> :nth-child(3)) { flex-wrap: wrap; }
 .chapter th { font-weight: normal; }
 .chapter thead th { font-weight: 600; }
