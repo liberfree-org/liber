@@ -11,7 +11,7 @@ const live = new Set(catalog.books.map((b) => b.slug));
 const bookPages = new Set([...live, ...upcoming.books.map((b) => b.slug), ...pathsData.books.map((b) => b.slug)]);
 const paths = new Set(pathsData.paths.map((p) => p.slug));
 // Top-level store folders and files (store/site, store/build.mjs, Vercel's own).
-const STORE = new Set(["browse", "search", "about", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
+const STORE = new Set(["browse", "search", "about", "account", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
   "store.css", "store.js", "favicon.svg", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
 
 export const config = {
@@ -54,7 +54,7 @@ const PAGE = `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="/browse/">Browse</a><a href="/paths/">Paths</a><a href="/about/">About</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/browse/">Browse</a><a href="/paths/">Paths</a><a href="/about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="/account/">Account</a></nav>
   <form class="search" action="/search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">
