@@ -57,6 +57,7 @@ jobs:
             w("liber", books.map((b) => `+ /${b.slug}.liber`));
             w("epub", books.map((b) => `+ /${b.slug}.epub`));
             w("tiles", ["+ /tiles/*.pmtiles"]);
+            w("fonts", ["+ /tiles/fonts/**"]);
             console.log(books.length + " books");
           '
       - name: Upload changed files to R2
@@ -71,6 +72,9 @@ jobs:
             --header-upload "Cache-Control: public, max-age=300" --header-upload "Content-Type: application/epub+zip"
           rclone copy dist "$BUCKET" --filter-from /tmp/tiles.filter $common \
             --header-upload "Cache-Control: public, max-age=86400" --header-upload "Content-Type: application/vnd.pmtiles"
+          # Map label glyphs (Noto Sans, OFL) for the story maps.
+          rclone copy dist "$BUCKET" --filter-from /tmp/fonts.filter $common \
+            --header-upload "Cache-Control: public, max-age=86400" --header-upload "Content-Type: application/x-protobuf"
       - name: Remove files that left a book (never whole books)
         working-directory: store
         run: |

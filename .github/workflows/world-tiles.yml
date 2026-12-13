@@ -1,6 +1,7 @@
-# One-off (re-runnable): cut a low-zoom world extract of the Protomaps OpenStreetMap basemap
-# and commit it as books/tiles/world.pmtiles, for books whose story maps cross the globe
-# (Around the World in Eighty Days). Tries the deepest zoom that stays under GitHub's file limit.
+# One-off (re-runnable): cut a world extract of the Protomaps OpenStreetMap basemap as
+# books/tiles/world.pmtiles, for every story map outside the regional close-ups (England, London,
+# Dartmoor). Tiles live in Cloudflare R2 (tools/media.mjs), so it goes as deep as zoom 8 (towns,
+# main roads, railways); git only gets the .media.json fingerprint and world.md.
 # Data © OpenStreetMap contributors, ODbL. Run again from the Actions tab to refresh.
 name: World map tiles
 on:
@@ -12,8 +13,15 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - name: Install pmtiles CLI (latest release)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,27 +41,31 @@ jobs:
           test -n "$BUILD"
           echo "BUILD=$BUILD" >> $GITHUB_ENV
           echo "Using $BUILD"
-      - name: Extract the world (deepest zoom under 90 MB)
+      - name: Extract the world (deepest zoom under 1.2 GB)
         run: |
           mkdir -p books/tiles
-          for Z in 7 6 5; do
+          for Z in 8 7 6; do
             rm -f books/tiles/world.pmtiles
-            ./pmtiles extract "https://build.protomaps.com/$BUILD" books/tiles/world.pmtiles --maxzoom=$Z
+            ./pmtiles extract "https://build.protomaps.com/$BUILD" books/tiles/world.pmtiles --maxzoom=$Z --download-threads=8
             SIZE=$(stat -c %s books/tiles/world.pmtiles)
             echo "zoom 0-$Z: $SIZE bytes"
-            if [ "$SIZE" -lt 90000000 ]; then echo "ZMAX=$Z" >> $GITHUB_ENV; break; fi
+            if [ "$SIZE" -lt 1200000000 ]; then echo "ZMAX=$Z" >> $GITHUB_ENV; break; fi
           done
-          test "$(stat -c %s books/tiles/world.pmtiles)" -lt 90000000
+          test "$(stat -c %s books/tiles/world.pmtiles)" -lt 1200000000
           cat > books/tiles/world.md <<MD
           # World map tiles
           world.pmtiles: OpenStreetMap basemap for the whole world, zoom 0-$Z,
           cut from the Protomaps daily build $BUILD by .github/workflows/world-tiles.yml.
+          Stored in Cloudflare R2 by fingerprint (books/tiles/.media.json, tools/media.mjs).
           Data © OpenStreetMap contributors, licensed ODbL (https://www.openstreetmap.org/copyright).
           MD
+      - name: Upload to R2 and update the fingerprint
+        run: node tools/media.mjs push books/tiles
       - name: Commit
         run: |
           git config user.name "liber-map-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add books/tiles
+          git add books/tiles/.media.json books/tiles/world.md
           git commit -m "Map tiles: world extract (zoom 0-$ZMAX) from Protomaps build $BUILD (© OpenStreetMap contributors, ODbL)" || exit 0
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
