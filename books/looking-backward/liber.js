@@ -11,7 +11,7 @@
   try { var th = JSON.parse(localStorage.getItem("liber:theme") || "null"); if (th) root.setAttribute("data-theme", th); } catch (e) {}
   var main = document.querySelector("main");
   var section = document.querySelector("main .chapter, main .flow");
-  if (!main || !section || !("columnWidth" in root.style || "webkitColumnWidth" in root.style)) return;
+  if (!main || !section || !("columnWidth" in root.style || "webkitColumnWidth" in root.style)) { root.classList.add("lx-up"); return; }
   root.classList.add("paged");
   /* Scroll (a setting, off by default): the chapter is one long page that scrolls inside
      the same frame. Everything else (toolbar, layers, sharing, place) works the same. */
@@ -37,7 +37,26 @@
       ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
       "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
-      ".lx-mynote-form .lx-actions{margin-top:.6rem}";
+      ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
+      /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
+      ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
+      "@media (max-width:430px){.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:auto}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
+      "@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}" +
+      /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
+      ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
+      ".lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}" +
+      /* Feedback in Share: its own row, set off from the sharing buttons. */
+      ".lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}" +
+      ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;" +
+        "border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink,inherit);cursor:pointer}" +
+      ".lx-fbrow small{display:block;margin-top:.35rem;color:var(--muted,#888);font:.8rem var(--sans,system-ui,sans-serif)}" +
+      /* Tables (lists, accounts) wrap inside the page, also in books kept with an older style.css. */
+      ".chapter table,.chapter thead,.chapter tbody,.chapter tfoot,.chapter caption{display:block;max-width:100%}" +
+      ".chapter tr{display:flex;gap:0 .75em;max-width:100%;padding:.3em 0;border-bottom:1px solid var(--rule);break-inside:avoid}.chapter tr:last-child{border-bottom:0}" +
+      ".chapter td,.chapter th,.chapter td:last-child{display:block;flex:1 1 0;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:break-word;hyphens:auto}" +
+      ".chapter tr>:first-child:nth-last-child(2){flex:0 0 38%}" +
+      ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
+        "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
   })();
 
@@ -1242,10 +1261,11 @@
     t = t.replace(/\b([A-Za-z]{11,})\b(…)?/g, function (w, x, e) { return x.slice(0, 7) + (e || "."); });   /* any other very long word */
     return t.length > 16 ? t.slice(0, 14).trim() + "…" : t;
   }
+  function narrowBar() { return !!(window.matchMedia && matchMedia("(max-width: 430px)").matches); }
   function relabel() {
     var w = document.querySelector(".lx-bar .lx-where"), e = isChapter && entryOf(chapterNo);
     if (!w || !e) return;
-    var bar = barLabel(e.short);
+    var p = e.parsed, bar = narrowBar() && p && !e.isPart && !e.label && p.type.toLowerCase() === "chapter" ? "Ch. " + p.n : barLabel(e.short);
     w.firstChild.textContent = bar;
     w.style.fontSize = bar.length > 13 ? "0.75rem" : bar.length > 10 ? "0.8rem" : "";
     w.setAttribute("aria-label", e.full + ". Go to another chapter");
@@ -1267,11 +1287,16 @@
     return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
-  var FEEDBACK_BTN = '<button data-act="feedback">Feedback</button>';
+  var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
   var MYNOTE_BTN = '<button data-act="mynote">Note</button>';
   function onFeedback(s, block, passage) {
     var b = s.querySelector('[data-act="feedback"]');
-    if (b) b.addEventListener("click", function () { noteSheet(block, passage); });
+    if (!b) return;
+    var row = el("div", "lx-fbrow");
+    row.appendChild(b);
+    row.appendChild(el("small", "", "A typo, a bug or an idea about this passage. No account needed."));
+    s.appendChild(row);
+    b.addEventListener("click", function () { noteSheet(block, passage); });
   }
   function shareSheet(block, quote) {
     if (!quote && block && block.querySelector("span.line[id]")) return lineSheet(block.querySelector("span.line[id]"));
@@ -2086,6 +2111,7 @@
     var rows = layerRows();
     var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. The author’s words never change.</p>' + rows : "";
     var s = sheet(
+      (storeHref() ? '<a class="lx-store" href="' + storeHref() + '"><span>‹ Bookstream</span><span>More books ›</span></a>' : "") +
       '<div class="lx-extras lx-help"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">Help: how to read here ›</a></div>' +
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
@@ -2202,6 +2228,9 @@
   }
 
   /* Back to the shelf: the reader app's shelf for a kept copy, the store's shelf for a book read online there. */
+  function storeHref() {
+    return /(^|\.)bookstream\.global$|^bookstream-[\w-]+\.vercel\.app$/.test(location.hostname) ? "/" : null;
+  }
   function shelfHref() {
     if (inApp) return "../../";
     if (/(^|\.)bookstream\.global$|^bookstream-[\w-]+\.vercel\.app$/.test(location.hostname)) return "/shelf/";
@@ -2312,6 +2341,7 @@
   function titlePage() {
     var start = document.querySelector(".book-head .start");
     if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
+    if (storeHref() && start) { var st = el("a", "start secondary", "‹ Bookstream"); st.href = storeHref(); start.parentNode.appendChild(st); }
     var place = load(bookKey + "place", null);
     if (start && place && place.file) {
       var c = el("a", "start continue", "Continue · " + (place.label || "Chapter " + place.ch));
@@ -2425,7 +2455,7 @@
   var resizeTimer;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { placeDock(); relayout(); if (dockMap) dockMap.resize(); }, 120);
+    resizeTimer = setTimeout(function () { relabel(); placeDock(); relayout(); if (dockMap) dockMap.resize(); }, 120);
   });
   window.addEventListener("hashchange", function () { fromHash(); });
 
@@ -2443,6 +2473,7 @@
   if (file === "index.html" || file === "") titlePage();
   layout();
   fromHash();
+  root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
     relabel();
     if (isChapter && arrivedShared) welcome();
