@@ -1,0 +1,25 @@
+# Reading-path build queues
+
+Every book on a Bookstream reading path (`store/paths.json`) that is not live yet, split into four
+worker queues so parallel sessions never edit the same state file:
+
+- `a/` Stoicism, Learn to write clearly, Founder's mindset, Birth of the detective
+- `b/` The novel grows up, Modernism, Bennett's 18th-century novel, Found America, Bennett's 19th-century shelf
+- `c/` Into the wild, How we govern, Fight for freedom, The examined life
+- `d/` Rise and fall of Rome, Understand money
+
+Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
+
+```
+LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py next 4 PA1
+LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Standard Ebooks rows
+```
+
+Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write
+`catalog/gutenberg/<slug>.json` and run `tools/bulk/pg_convert.py` instead of `prep`, then
+`liberq.py set <slug> building`. `published` is the hand-checked year of the edition used (wins over
+the seed). Rights per row: US-ONLY rows ship flagged (UK/EU risk), as the project allows.
+
+Path rules (Charlie, 13 Dec 2026): publication order, one title per author. Applied 13 Dec: Stoicism
+(Discourses out, Montaigne in), Modernism (Swann's Way, Ulysses, A Farewell to Arms in; Portrait and
+To the Lighthouse out), Bennett's 19th-century shelf (Ivanhoe out, De Quincey in; the guide stays first).
