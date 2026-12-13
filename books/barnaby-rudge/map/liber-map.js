@@ -121,6 +121,10 @@
       if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       if (d.period) map.addControl(periodControl(d.period), "top-left");
       return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); });
+    }).catch(function () {
+      /* Never leave "Loading the map…" up for ever: say so, and let the next open try again. */
+      libPromise = null; extrasPromise = null;
+      if (!destroyed && !map) box.innerHTML = '<div class="lx-map-wait">The map didn’t load. Close it and open it again to retry.</div>';
     });
 
     /* "Today | 1796": lay a period map over the modern one. The image loads only when asked for. */
