@@ -515,7 +515,33 @@
      Kept on this device, keyed to paragraph IDs, sitting on top of the text and never inside it.
      Export gives a plain notes layer file that any Liber reader can load as an extension. */
   function myNotes() { return load(bookKey + "mynotes", []); }
-  function saveMyNotes(list) { save(bookKey + "mynotes", list); delete layerData.mynotes; if (manifest) withExtensions(manifest); }
+  function saveMyNotes(list) {
+    save(bookKey + "mynotes", list); save(bookKey + "mynotes:t", Date.now());
+    delete layerData.mynotes; if (manifest) withExtensions(manifest);
+    var A = window.LiberAccount;   /* a store's optional account backs notes up (Bookstream: see store/site/account.js) */
+    if (A && A.signedIn()) A.pushNotes(bookDir(), bookSlug(), manifest && manifest.id).catch(function () {});
+  }
+  function bookDir() { return location.pathname.replace(/[^\/]*$/, ""); }
+  /* When a store's account is present: sync this book's notes, and open notes someone shared by link (?notes=). */
+  function accountHooks() {
+    var A = window.LiberAccount;
+    if (!A || !manifest) return;
+    if (A.signedIn()) A.syncNotes(bookDir(), bookSlug(), manifest.id).then(function (changed) {
+      if (!changed) return;
+      saveMyNotesQuiet(); reapplyKind("mynotes").then(relayout);
+    }).catch(function () {});
+    var sid = new URLSearchParams(location.search).get("notes");
+    if (sid && !installed().some(function (x) { return x.id === "shared-" + sid; })) A.sharedNotes(sid).then(function (d) {
+      if (!d || !Array.isArray(d.items) || (d.book_id && d.book_id !== manifest.id)) return;
+      var list = installed();
+      list.push({ id: "shared-" + sid, kind: "notes", title: "Shared notes", description: "A reader’s notes, shared by link.",
+        by: "A reader’s own notes, shared from " + (A.name || "a store") + ".", ai: false,
+        data: { items: d.items.filter(function (n) { return n && n.at && n.text; }), ai: false, title: "Shared notes" } });
+      save(bookKey + "ext", list); withExtensions(manifest);
+      reapplyKind("notes").then(relayout); toast("Showing a reader’s shared notes. Turn them off in ⚙ › Extensions.");
+    });
+  }
+  function saveMyNotesQuiet() { delete layerData.mynotes; if (manifest) withExtensions(manifest); layerOn = layerOn || {}; if (!("mynotes" in layerOn)) layerOn.mynotes = true; }
   function applyMyNotes(d) {
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
@@ -744,7 +770,9 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
-      return Promise.all(jobs).then(notesHint);
+      return Promise.all(jobs).then(notesHint).then(function () {
+        if (window.LiberAccount) accountHooks(); else window.addEventListener("liber-account", accountHooks, { once: true });
+      });
     }).catch(function () { manifest = manifest || null; });
   }
   /* Notes stay off so the page stays clean; say once, on this device, that they are one tap away. */
@@ -1271,7 +1299,8 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN + FEEDBACK_BTN + "</div>" +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN +
+        (window.LiberAccount ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1287,6 +1316,14 @@
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
       s.querySelector('[data-act="mynote"]').addEventListener("click", function () { myNoteSheet(p, quote); });
+      var keep = s.querySelector('[data-act="keep"]');
+      if (keep) keep.addEventListener("click", function () {
+        keep.disabled = true;
+        window.LiberAccount.saveQuote({ bookId: manifest && manifest.id, slug: bookSlug(), title: bookTitle, author: author, at: p.id,
+          quote: quote ? norm(quote).trim() : norm(p.textContent).trim(), url: url })
+          .then(function (msg) { toast(msg); closeSheet(); })
+          .catch(function (e) { keep.disabled = false; toast("Couldn’t save: " + e.message); });
+      });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     /* A plate: the card shows the picture; the link opens the book at it. */
@@ -2052,7 +2089,12 @@
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
           "Tap <strong>Share</strong>, then <strong>Note</strong>, to write a note on any paragraph. Only you see it.") +
         '</p><div class="lx-extras">' + (myNotes().length ? '<a href="#" data-mynotes-export>Export my notes ›</a>' : "") +
-        '<a href="#" data-mynotes-import>Import notes from a file ›</a></div>' : "") +
+        '<a href="#" data-mynotes-import>Import notes from a file ›</a></div>' +
+        (window.LiberAccount ? (window.LiberAccount.signedIn() ?
+          '<p class="lx-hint">Backed up to your ' + esc(window.LiberAccount.name) + " account.</p>" +
+            (myNotes().length ? '<div class="lx-extras"><a href="#" data-mynotes-share>Share my notes as a link ›</a></div>' : "") :
+          '<div class="lx-extras"><a href="' + esc(window.LiberAccount.accountUrl) + '?then=' + encodeURIComponent(location.pathname) + '">Back up and share notes with a free ' +
+            esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
@@ -2071,6 +2113,16 @@
     var mnx = s.querySelector("[data-mynotes-export]"), mni = s.querySelector("[data-mynotes-import]");
     if (mnx) mnx.addEventListener("click", function (e) { e.preventDefault(); exportMyNotes(); });
     if (mni) mni.addEventListener("click", function (e) { e.preventDefault(); importNotes(function () { closeSheet(); settingsPanel(); }); });
+    var mns = s.querySelector("[data-mynotes-share]");
+    if (mns) mns.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.LiberAccount.shareNotes(bookDir(), bookSlug(), manifest && manifest.id).then(function (u) {
+        if (!u) return;
+        if (navigator.share && !inFrame) navigator.share({ title: "My notes on " + bookTitle, url: u }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Link to your notes copied"); });
+        else window.prompt("Link to your notes", u);
+      }).catch(function (x) { toast("Couldn’t share: " + x.message); });
+    });
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
