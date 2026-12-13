@@ -242,18 +242,51 @@
     return e;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var openSheet = null;
+  var openSheet = null, sheetOpener = null;
   function closeSheet() {
+    var back = sheetOpener;
+    sheetOpener = null;
     if (openSheet) { if (openSheet._cleanup) openSheet._cleanup(); openSheet.remove(); openSheet = null; }
     document.querySelectorAll(".lx-active").forEach(function (a) { a.classList.remove("lx-active"); });
+    /* Focus goes back to whatever opened the panel (WCAG 2.4.3), unless something else already has it. */
+    var a = document.activeElement;
+    if (back && back.isConnected && (!a || a === document.body || !a.isConnected)) { try { back.focus({ preventScroll: true }); } catch (e) {} }
   }
-  function sheet(html, cls) {
+  /* Panels are modal dialogs: named, focus moves in on open, Tab stays inside, focus returns on close. */
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function focusables(box) {
+    return [].filter.call(box.querySelectorAll(FOCUSABLE), function (x) { return x.getClientRects().length > 0; });
+  }
+  var DIALOG_NAMES = { "lx-settings": "Settings", "lx-chapters": "Chapters", "lx-light": "Picture", "lx-media-win": "On this page" };
+  function modal(box, name) {
+    if (!name) for (var c in DIALOG_NAMES) if (box.classList.contains(c)) { name = DIALOG_NAMES[c]; break; }
+    if (!name) { var k = box.querySelector(".lx-kicker"); name = k ? k.textContent.split("·")[0].trim() : "Panel"; }
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", name);
+    var a = document.activeElement;
+    if (a && a !== document.body && !box.contains(a)) sheetOpener = a;
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = focusables(box);
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+    setTimeout(function () {
+      if (!box.isConnected || box.contains(document.activeElement)) return;
+      var f = focusables(box), pick = f.filter(function (x) { return !x.classList.contains("lx-close"); })[0] || f[0];
+      if (pick) pick.focus({ preventScroll: true });
+    }, 0);
+  }
+  function sheet(html, cls, name) {
     closeSheet();
     var s = el("div", "lx-ui lx-sheet " + (cls || ""), '<button class="lx-close" aria-label="Close">×</button>' + html);
-    s.setAttribute("role", "dialog");
     s.querySelector(".lx-close").addEventListener("click", closeSheet);
     document.body.appendChild(s);
     openSheet = s;
+    modal(s, name);
     return s;
   }
   function toast(msg) {
@@ -500,6 +533,15 @@
     /* Same site when served from liberfree.org or a preview; the public library otherwise (a downloaded book). */
     return /^https?:/.test(location.protocol) ? "/extensions/index.json" : EXT_LIBRARY;
   }
+  /* The library, fetched once per page, narrowed to extensions made for this book. */
+  var extLibJob = null;
+  function extensionsForBook() {
+    if (!extLibJob) extLibJob = fetch(libraryUrl()).then(function (r) { return r.json(); }).then(function (lib) {
+      var bookId = manifest && manifest.id;
+      return (lib.extensions || []).filter(function (x) { return EXT_KINDS[x.kind] && (x.book === bookId || x.book === "*"); });
+    }).catch(function (e) { extLibJob = null; throw e; });
+    return extLibJob;
+  }
   function extensionRows() {
     var list = installed();
     if (!list.length) return '<p class="lx-hint">None yet. Extensions are layers made by readers and contributors: extra notes, guides, other languages.</p>';
@@ -513,7 +555,7 @@
   function extensionsSheet() {
     var s = sheet('<div class="lx-kicker">Extensions library</div>' +
       '<p class="lx-hint">Layers made by readers and contributors for this book. They sit on top of the text and never change it.</p>' +
-      '<input class="lx-ext-search" type="search" placeholder="Search extensions" aria-label="Search extensions">' +
+      '<input class="lx-ext-search" type="search" placeholder="Search extensions" aria-label="Search extensions" hidden>' +
       '<div class="lx-ext-list"><p class="lx-hint">Loading the library…</p></div>' +
       '<p class="lx-hint"><a href="' + EXT_HOW + '" target="_blank" rel="noopener">Make your own extension ›</a></p>', "lx-settings lx-ext");
     var listBox = s.querySelector(".lx-ext-list"), all = [];
@@ -527,7 +569,7 @@
         return '<div class="lx-ext-item"><div><strong>' + esc(x.title) + "</strong><small>" + esc(x.description) + "<br>" +
           esc(x.by || "") + (x.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</small></div>" +
           (have[x.id] ? '<button type="button" disabled>Added</button>' : '<button type="button" data-ext-add="' + esc(x.id) + '">Add</button>') + "</div>";
-      }).join("") : '<p class="lx-hint">' + (all.length ? "Nothing matches." : "No extensions for this book yet. Be the first!") + "</p>";
+      }).join("") : '<p class="lx-hint">' + (all.length ? "Nothing matches “" + esc(q) + "”." : "No extensions for this book yet. Be the first!") + "</p>";
       listBox.querySelectorAll("[data-ext-add]").forEach(function (b) {
         b.addEventListener("click", function () {
           var x = all.filter(function (e) { return e.id === b.dataset.extAdd; })[0];
@@ -543,9 +585,10 @@
       });
     }
     s.querySelector(".lx-ext-search").addEventListener("input", draw);
-    fetch(libraryUrl()).then(function (r) { return r.json(); }).then(function (lib) {
-      var bookId = manifest && manifest.id;
-      all = (lib.extensions || []).filter(function (x) { return EXT_KINDS[x.kind] && (x.book === bookId || x.book === "*"); });
+    extensionsForBook().then(function (list) {
+      all = list;
+      /* A search box only earns its place when there is a list worth searching. */
+      s.querySelector(".lx-ext-search").hidden = all.length < 6;
       draw();
     }).catch(function () { listBox.innerHTML = '<p class="lx-hint">The library needs an internet connection.</p>'; });
   }
@@ -556,8 +599,32 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
-      return Promise.all(jobs);
+      return Promise.all(jobs).then(notesHint);
     }).catch(function () { manifest = manifest || null; });
+  }
+  /* Notes stay off so the page stays clean; say once, on this device, that they are one tap away. */
+  function notesHint() {
+    var l = layerInfo("notes");
+    if (!l || !usable(l) || isOn("notes") || load("liber:notes-hint", 0)) return;
+    getLayer("notes").then(function () { if (chapterCount("notes") && !isOn("notes")) showNotesHint(); });
+  }
+  function showNotesHint() {
+    save("liber:notes-hint", 1);
+    var h = el("div", "lx-ui lx-toast lx-notes-hint",
+      '<span>This book has notes. They’re off, so the page stays clean.</span> ' +
+      '<button type="button" data-on>Turn on</button><button type="button" data-no aria-label="Dismiss">×</button>');
+    h.setAttribute("role", "status");
+    h.style.cssText = "display:flex;align-items:center;gap:0.6rem;width:max-content;max-width:calc(100vw - 2rem);border-radius:1rem;bottom:4.5rem";
+    h.querySelectorAll("button").forEach(function (b) {
+      b.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:1rem;padding:0.2rem 0.7rem;min-height:2rem;cursor:pointer;flex:none";
+    });
+    var done = function () { h.remove(); };
+    h.querySelector("[data-on]").addEventListener("click", function () {
+      done(); applyLayers(toggleable().filter(function (id) { return isOn(id) || id === "notes"; }));
+    });
+    h.querySelector("[data-no]").addEventListener("click", done);
+    document.body.appendChild(h);
+    setTimeout(done, 12000);
   }
 
   /* ---------- popups for notes, names and pictures ---------- */
@@ -655,7 +722,6 @@
         return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
           '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
       }).join(""));
-    box.setAttribute("role", "dialog");
     box.style.width = w + "px";
     box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
     box.style.top = (r.bottom + 8) + "px";
@@ -663,6 +729,7 @@
     box.querySelectorAll("[data-plate]").forEach(function (x) { x.addEventListener("click", function () { showPlate(x); }); });
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     if (hasMap) {
       var f = box.querySelector("[data-follow]");
       f.addEventListener("click", function () { closeSheet(); openDock(); });
@@ -799,7 +866,6 @@
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
       '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    box.setAttribute("role", "dialog");
     var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
     function render() {
       var k = list[pos], it = d.items[k];
@@ -834,6 +900,7 @@
     box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     render();
   }
   function galleryPage() {
@@ -977,14 +1044,28 @@
     var c = h.cloneNode(true), s = c.querySelector(".sub");
     if (s) s.remove();
     var p = parseTitle(c.textContent.replace(/\s+/g, " "));
-    return p ? (p.type.toLowerCase() === "chapter" ? "Ch." : p.type) + " " + p.numeral : "Ch. " + chapterNo;
+    return barLabel(p ? (p.type.toLowerCase() === "chapter" ? "Ch." : p.type) + " " + p.numeral : "Ch. " + chapterNo);
   }
   function chapterLabel() { var e = isChapter && entryOf(chapterNo); return isChapter ? (e ? e.full : "Chapter " + chapterNo) : ""; }
+  /* Top bar only: long words like "Introduction" break the toolbar on a phone, so shorten them there.
+     The contents, the shelf and "Back to" keep the full names. */
+  var BAR = { introduction: "Intro", prologue: "Pro", epilogue: "Epi", preface: "Pref", foreword: "Fwd",
+    dedication: "Ded", afterword: "Aftwd", advertisement: "Advt", postscript: "PS", appendix: "App", conclusion: "Concl",
+    epigraph: "Epig", acknowledgments: "Ack", acknowledgements: "Ack" };
+  function barLabel(t) {
+    t = String(t || "");
+    /* "Translator’s Introduction" -> "Intro", "Prologue II" -> "Pro II" */
+    var m = t.match(/\b(introduction|prologue|epilogue|preface|foreword|dedication|afterword|advertisement|postscript|appendix|conclusion|epigraph|acknowledge?ments)\b\.?(\s+([IVXLCDM]+|\d+|[A-Z])\.?)?\s*$/i);
+    if (m) return BAR[m[1].toLowerCase()] + (m[3] ? " " + m[3] : "");
+    t = t.replace(/\b([A-Za-z]{11,})\b(…)?/g, function (w, x, e) { return x.slice(0, 7) + (e || "."); });   /* any other very long word */
+    return t.length > 16 ? t.slice(0, 14).trim() + "…" : t;
+  }
   function relabel() {
     var w = document.querySelector(".lx-bar .lx-where"), e = isChapter && entryOf(chapterNo);
     if (!w || !e) return;
-    w.firstChild.textContent = e.short;
-    w.style.fontSize = e.short.length > 13 ? "0.75rem" : e.short.length > 10 ? "0.8rem" : "";
+    var bar = barLabel(e.short);
+    w.firstChild.textContent = bar;
+    w.style.fontSize = bar.length > 13 ? "0.75rem" : bar.length > 10 ? "0.8rem" : "";
     w.setAttribute("aria-label", e.full + ". Go to another chapter");
   }
   function shareUrl(id, quote) {
@@ -1002,6 +1083,12 @@
     if (text.length <= 320) return text;
     var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
     return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+  }
+  /* Feedback lives in the Share window: one tap, about the passage on screen. */
+  var FEEDBACK_BTN = '<button data-act="feedback">Feedback</button>';
+  function onFeedback(s, block, passage) {
+    var b = s.querySelector('[data-act="feedback"]');
+    if (b) b.addEventListener("click", function () { noteSheet(block, passage); });
   }
   function shareSheet(block, quote) {
     if (!quote && block && block.querySelector("span.line[id]")) return lineSheet(block.querySelector("span.line[id]"));
@@ -1029,7 +1116,7 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + "</div>" +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + FEEDBACK_BTN + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1043,6 +1130,7 @@
         });
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
+      onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     /* A plate: the card shows the picture; the link opens the book at it. */
@@ -1061,12 +1149,13 @@
         '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
         '</span><button data-step="1" aria-label="Next">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a></div>' +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + FEEDBACK_BTN + "</div>" +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
       });
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
+      onFeedback(s, f, cap || "Picture");
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
         navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
@@ -1089,7 +1178,6 @@
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
       '<figure class="lx-light-fig"><div class="lx-zoomwrap"><img alt=""></div><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    box.setAttribute("role", "dialog");
     var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), wrap = box.querySelector(".lx-zoomwrap");
     function render() {
       var f = figs[pos], src = f.querySelector("img");
@@ -1128,6 +1216,7 @@
     box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     render();
   }
   /* Poetry: every line has its own ID, so share one line, or extend to the next few. */
@@ -1151,7 +1240,7 @@
         "<span>Line " + (idx + 1) + (n > 1 ? "–" + (idx + n) : "") + " of " + lines.length + '</span><button data-step="1" aria-label="Next line">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (idx + n < lines.length && n < 12 ? '<button data-more="1">+ Next line</button>' : "") +
-        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + "</div>" +
+        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + FEEDBACK_BTN + "</div>" +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to ' + (n > 1 ? "these lines" : "this line") + '">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(lines.length - n, idx + +b.dataset.step)); render(); });
@@ -1159,6 +1248,7 @@
       s.querySelectorAll("[data-more]").forEach(function (b) {
         b.addEventListener("click", function () { n = Math.max(1, Math.min(lines.length - idx, n + +b.dataset.more)); render(); });
       });
+      onFeedback(s, run[0], shown);
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
@@ -1713,37 +1803,43 @@
   }
   /* No-GitHub feedback: a short note stored in Liber's Supabase table (insert-only, nobody can read it publicly). */
   var NOTE_API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/feedback", NOTE_KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
-  function noteSheet() {
-    var s = sheet('<div class="lx-kicker">Send a note</div><form class="lx-fb">' +
-      '<div class="lx-fb-kind"><label><input type="radio" name="kind" value="bug" checked> Bug</label>' +
-      '<label><input type="radio" name="kind" value="idea"> Idea</label></div>' +
-      '<textarea name="message" rows="5" maxlength="4000" required placeholder="What happened, or what would you like?"></textarea>' +
+  function noteSheet(block, passage) {
+    var b = block || (section ? currentBlock() : null);
+    var about = passage ? trimQuote(passage) : "";
+    if (about.length > 160) about = about.slice(0, 157).replace(/\s+\S*$/, "") + " …";
+    var s = sheet('<div class="lx-kicker">Feedback</div><form class="lx-fb">' +
+      (about ? '<p class="lx-hint">About: “' + esc(about) + "”" + (isChapter ? " · " + esc(chapterLabel()) : "") + "</p>" : "") +
+      '<textarea name="message" rows="5" maxlength="3700" required aria-label="Your feedback" placeholder="Anything at all: a typo, a bug, an idea, a question."></textarea>' +
       '<input name="email" type="email" maxlength="254" placeholder="Email, if you want a reply (optional)">' +
       '<input name="website" tabindex="-1" autocomplete="off" class="lx-hp" aria-hidden="true">' +
       '<button type="submit">Send</button>' +
-      '<p class="lx-hint">We store your note and email only to read and answer it, never share them, and delete them on request.</p>' +
-      "</form>", "lx-settings");
+      '<p class="lx-hint">No account needed. We attach this page and passage, store your note and email only to read and answer it, never share them, and delete them on request.</p>' +
+      '<p class="lx-hint">On GitHub? <a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug</a>, ' +
+      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">suggest an idea</a> or ' +
+      '<a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">join the discussion</a>.</p>' +
+      "</form>", "lx-settings", "Feedback");
     var f = s.querySelector("form");
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var btnS = f.querySelector("button");
+      var btnS = f.querySelector('button[type="submit"]');
       function done(msg) { closeSheet(); toast(msg); }
       if (f.website.value) return done("Thanks, sent.");
       var last = +load("liber:note", 0);
       if (Date.now() - last < 60000) return done("Please wait a minute before sending another.");
-      var b = section ? currentBlock() : null;
+      var msg = f.message.value.trim();
+      if (about) msg = "[" + (bookTitle ? bookTitle + " · " : "") + (isChapter ? chapterLabel() + " · " : "") + "“" + about + "”]\n\n" + msg;
       btnS.disabled = true; btnS.textContent = "Sending…";
       fetch(NOTE_API, {
         method: "POST",
         headers: { apikey: NOTE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify({
-          kind: f.kind.value, message: f.message.value.trim(), email: f.email.value.trim() || null,
+          kind: "note", message: msg.slice(0, 4000), email: f.email.value.trim() || null,
           page: (location.origin + location.pathname + (b && b.id ? "#" + b.id : "")).slice(0, 500),
           device: navigator.userAgent.slice(0, 400)
         })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        save("liber:note", Date.now()); done("Thanks, your note is sent.");
+        save("liber:note", Date.now()); done("Thanks, your feedback is sent.");
       }).catch(function () {
         btnS.disabled = false; btnS.textContent = "Send";
         toast("Couldn’t send just now. Please try again later.");
@@ -1800,18 +1896,20 @@
         "><span><strong>" + esc((layerData.audio && layerData.audio.reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
-      (isChapter && manifest ? '<div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
-        '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div>' : "") +
+      (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
+        '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
-      '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
-      '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
-      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a>' +
-      '<a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">Discuss ›</a></div>' +
-      '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
-    s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
+      '<div class="lx-kicker">Help</div><div class="lx-extras"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">How to read here ›</a></div>' +
+      (isChapter ? '<div class="lx-kicker">Feedback</div><p class="lx-hint">Tap <strong>Share</strong>, then <strong>Feedback</strong>, to tell us anything about the page you’re on.</p>' :
+        '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback"><a href="#" data-note>Send feedback ›</a></div>'), "lx-settings");
+    var noteLink = s.querySelector("[data-note]");
+    if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
     if (find) find.addEventListener("click", function (e) { e.preventDefault(); extensionsSheet(); });
+    /* Extensions show only for a book that has some (or that has some added). */
+    var extBlock = s.querySelector(".lx-ext-block");
+    if (extBlock && extBlock.hidden) extensionsForBook().then(function (list) { if (list.length) extBlock.hidden = false; }).catch(function () {});
     s.querySelectorAll("[data-ext-remove]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
@@ -2037,8 +2135,10 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input") || e.target.closest(".lx-map")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".lx-map")) return;
     if (e.key === "Escape") return closeSheet();
+    /* Inside a panel or a form field, keys belong to the control, not to page turning. */
+    if (e.target.matches("input, select, textarea") || e.target.closest('[role="dialog"]')) return;
     if (scrollMode && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); main.scrollTop += e.key === "ArrowDown" ? 48 : -48; return; }
     if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
     if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
