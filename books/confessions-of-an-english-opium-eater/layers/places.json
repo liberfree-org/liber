@@ -1,0 +1,238 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "De Quincey’s road: from school to Wales, London, Eton and the hills.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; unnamed places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "school",
+ "author": "De Quincey",
+ "view": {
+  "center": [
+   -2.2,
+   53.0
+  ],
+  "zoom": 5.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "school",
+   "name": "His school (north of England)",
+   "lat": 53.48,
+   "lon": -2.24,
+   "region": "England",
+   "about": "The ancient grammar school he flees in July 1802. De Quincey leaves its name blank; his own schooling was in the Manchester area, and this position is approximate.",
+   "approx": true,
+   "named": [
+    "c002-p0014"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "wales",
+   "name": "North Wales",
+   "lat": 52.9,
+   "lon": -3.8,
+   "region": "Wales",
+   "about": "Where he wanders for months after leaving school, sleeping in cottages and, when the money ran out, on little food.",
+   "major": true,
+   "named": [
+    "c002-p0019"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "England",
+   "about": "The city where he lives hungry in 1802–03, and again at the time of writing.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c001-p0006",
+    "c002-p0021",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0008",
+    "c006-p0005",
+    "c007-p0002"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "oxford-st",
+   "name": "Oxford Street",
+   "lat": 51.515,
+   "lon": -0.142,
+   "region": "London",
+   "about": "The long street of shops and terraces where he walks with Ann, and where he buys opium in 1804.",
+   "named": [
+    "c002-p0024",
+    "c003-p0001",
+    "c004-p0001",
+    "c006-p0039"
+   ],
+   "first": "c002-p0024"
+  },
+  {
+   "id": "soho",
+   "name": "Soho Square",
+   "lat": 51.5153,
+   "lon": -0.1322,
+   "region": "London",
+   "about": "Where he sits down faint with Ann, who runs for wine.",
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "eton",
+   "name": "Eton",
+   "lat": 51.4959,
+   "lon": -0.6103,
+   "region": "England",
+   "about": "Where he goes by mail coach to seek a young nobleman’s guarantee for the loan.",
+   "named": [
+    "c002-p0031"
+   ],
+   "first": "c002-p0031"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "region": "England",
+   "about": "The cotton town where, he is told, the mill workers eat opium on Saturday evenings.",
+   "named": [
+    "c001-p0006",
+    "c005-p0002"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "westmoreland",
+   "name": "Westmoreland (the Lakes)",
+   "lat": 54.45,
+   "lon": -2.95,
+   "region": "England",
+   "about": "The mountain country he had first meant to wander to, and where he settles later in life.",
+   "named": [
+    "c002-p0019"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "about": "The university city to which his guardians would not let him go early.",
+   "named": [
+    "c002-p0012",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0007",
+    "c006-p0039"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.188,
+   "region": "Scotland",
+   "about": "Where a friend sends him Ricardo’s book in 1819.",
+   "named": [
+    "c006-p0012"
+   ],
+   "first": "c006-p0012"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "manchester"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "school"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "scene",
+   "place": "wales"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "route",
+   "route": [
+    "school",
+    "wales",
+    "london"
+   ],
+   "label": "School to Wales, then up to London"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "westmoreland"
+  },
+  {
+   "at": "c002-p0020",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "scene",
+   "place": "oxford-st"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c002-p0029",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0039",
+   "kind": "scene",
+   "place": "eton"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "westmoreland"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "scene",
+   "place": "edinburgh"
+  }
+ ]
+}
