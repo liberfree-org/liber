@@ -93,6 +93,8 @@
         ]
       };
       if (tiles) {
+        /* Place and road names: glyphs sit beside the tiles, in fonts/ (Noto Sans, OFL). */
+        style.glyphs = new URL("fonts/", new URL(tiles, location.href)).href + "{fontstack}/{range}.pbf";
         style.sources.protomaps = { type: "vector", url: "pmtiles://" + new URL(tiles, location.href).href,
           attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' };
         basemap.forEach(function (l) { if (l.id !== "background") style.layers.push(l); });
