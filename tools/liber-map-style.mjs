@@ -32,8 +32,9 @@ const paper = {
   ocean_label: "#6f8f95", subplace_label: "#8a7b6b", subplace_label_halo: "#f8f3e8",
   city_label: ink, city_label_halo: "#f8f3e8", state_label: "#a2937f", state_label_halo: "#f8f3e8", country_label: "#9a8a74",
 };
-const drop = /^(pois|roads_shields|roads_oneway|address_label|boundaries$)/;
+const drop = /^(pois|roads_shields|roads_oneway|address_label)$/;
 const out = layers("protomaps", paper, { lang: "en" }).filter(l => !drop.test(l.id));
 for (const l of out) if (l.layout) { delete l.layout["icon-image"]; delete l.layout["icon-size"]; } /* town dots need a sprite */
 for (const l of out) if (l.id === "boundaries_country") l.paint = { "line-color": "#b9a98c", "line-width": 1, "line-dasharray": [3, 2] };
+for (const l of out) if (l.id === "boundaries") l.paint = { "line-color": "#cbbda3", "line-width": 0.8, "line-dasharray": [2, 2] }; /* states, provinces, counties */
 process.stdout.write(JSON.stringify(out));
