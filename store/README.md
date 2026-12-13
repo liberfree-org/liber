@@ -7,6 +7,7 @@ for now so the store build can read the open book sources in `../books`; it can 
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
+  Book files are rewritten to R2 (`files.bookstream.cloud`). Vercel must not cache those rewrites (`x-vercel-enable-rewrite-caching: 0`): its cache ignores the Range header (map tiles, audio) and serves R2's zstd copy to browsers without zstd (iOS Safari before 26.3).
 - `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (15, from 7reads). `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
 
 Books keep the same paths they had on liberfree.org (`/pride-and-prejudice/ch-001.html#c001-p0001`),
