@@ -1876,6 +1876,7 @@
     var rows = layerRows();
     var layersBlock = rows ? '<div class="lx-kicker">Layers</div><p class="lx-hint">Layers sit on top of the text. The author’s words never change.</p>' + rows : "";
     var s = sheet(
+      '<div class="lx-extras lx-help"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">Help: how to read here ›</a></div>' +
       '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
       "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
       '<div class="lx-kicker">Theme</div><div class="lx-theme" role="radiogroup" aria-label="Theme">' +
@@ -1900,9 +1901,7 @@
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
-      '<div class="lx-kicker">Help</div><div class="lx-extras"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">How to read here ›</a></div>' +
-      (isChapter ? '<div class="lx-kicker">Feedback</div><p class="lx-hint">Tap <strong>Share</strong>, then <strong>Feedback</strong>, to tell us anything about the page you’re on.</p>' :
-        '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback"><a href="#" data-note>Send feedback ›</a></div>'), "lx-settings");
+      "", "lx-settings");
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
