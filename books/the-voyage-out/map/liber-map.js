@@ -38,6 +38,16 @@
     ]);
     return extrasPromise;
   }
+  function fullCss() {
+    if (document.getElementById("lx-map-full-css")) return;
+    var s = document.createElement("style"); s.id = "lx-map-full-css";
+    s.textContent = ".lx-map.lx-map-full{position:fixed!important;inset:0!important;z-index:1000;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important}" +
+      ".lx-map-full .maplibregl-ctrl-top-right{top:env(safe-area-inset-top,0);right:env(safe-area-inset-right,0)}" +
+      ".lx-map-full .maplibregl-ctrl-top-left{top:env(safe-area-inset-top,0);left:env(safe-area-inset-left,0)}" +
+      ".lx-map-full .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom,0)}" +
+      ".lx-full-ctrl button{display:flex;align-items:center;justify-content:center;color:#3b2f27}";
+    document.head.appendChild(s);
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* What the story has reached at paragraph `at` (null = everything). */
@@ -83,6 +93,8 @@
         ]
       };
       if (tiles) {
+        /* Place and road names: glyphs sit beside the tiles, in fonts/ (Noto Sans, OFL). */
+        style.glyphs = new URL("fonts/", new URL(tiles, location.href)).href + "{fontstack}/{range}.pbf";
         style.sources.protomaps = { type: "vector", url: "pmtiles://" + new URL(tiles, location.href).href,
           attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' };
         basemap.forEach(function (l) { if (l.id !== "background") style.layers.push(l); });
@@ -118,9 +130,14 @@
       /* Zoomed out, only the big places and the highlighted ones keep their names. */
       var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
       map.on("zoom", zoomClass); zoomClass();
+      map.addControl(fullControl(), "top-right");
       if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       if (d.period) map.addControl(periodControl(d.period), "top-left");
       return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); });
+    }).catch(function () {
+      /* Never leave "Loading the map…" up for ever: say so, and let the next open try again. */
+      libPromise = null; extrasPromise = null;
+      if (!destroyed && !map) box.innerHTML = '<div class="lx-map-wait">The map didn’t load. Close it and open it again to retry.</div>';
     });
 
     /* "Today | 1796": lay a period map over the modern one. The image loads only when asked for. */
@@ -272,7 +289,52 @@
       });
     }
     function resize() { if (map) map.resize(); }
-    function destroy() { destroyed = true; if (map) map.remove(); map = null; }
+    function destroy() { destroyed = true; if (full) setFull(false, true); if (map) map.remove(); map = null; }
+
+    /* Full screen: the map leaves its window and covers the page (works on iPhone, which has no
+       fullscreen API for pages). Close with the button, Escape, or the phone's Back. */
+    var full = null, fullBtn = null;
+    var ICON_EXPAND = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var ICON_SHRINK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function fullControl() {
+      fullCss();
+      return { onAdd: function () {
+        var c = document.createElement("div");
+        c.className = "maplibregl-ctrl maplibregl-ctrl-group lx-full-ctrl";
+        c.innerHTML = '<button type="button" aria-label="Full screen map" title="Full screen">' + ICON_EXPAND + "</button>";
+        fullBtn = c.querySelector("button");
+        fullBtn.addEventListener("click", function (e) { e.stopPropagation(); setFull(!full); });
+        return c;
+      }, onRemove: function () {} };
+    }
+    function onKey(e) { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); setFull(false); } }
+    function onBack() { if (full) setFull(false, true); }
+    function setFull(on, fromBack) {
+      if (!!on === !!full) return;
+      if (on) {
+        full = document.createComment("map");
+        box.parentNode.insertBefore(full, box);
+        document.body.appendChild(box);
+        box.classList.add("lx-map-full");
+        box.addEventListener("keydown", onKey);
+        try { history.pushState({ lxMapFull: 1 }, ""); addEventListener("popstate", onBack); } catch (x) {}
+      } else {
+        var spot = full; full = null;
+        box.classList.remove("lx-map-full");
+        box.removeEventListener("keydown", onKey);
+        removeEventListener("popstate", onBack);
+        if (spot.parentNode) spot.parentNode.replaceChild(box, spot); else box.remove();
+        if (!fromBack && history.state && history.state.lxMapFull) try { history.back(); } catch (x) {}
+      }
+      if (fullBtn) {
+        fullBtn.innerHTML = on ? ICON_SHRINK : ICON_EXPAND;
+        fullBtn.setAttribute("aria-label", on ? "Close full screen map" : "Full screen map");
+        fullBtn.title = on ? "Close full screen" : "Full screen";
+        if (on) fullBtn.focus({ preventScroll: true });
+      }
+      /* Safari clears a WebGL canvas that moves in the page: redraw it once it has settled. */
+      if (map) [0, 120, 400].forEach(function (t) { setTimeout(function () { if (map) { map.resize(); map.triggerRepaint(); } }, t); });
+    }
     function sceneAt(at) { var s = state(d, at); return s.byId[s.scene]; }
     function fly(id) {
       return ready.then(function () {
