@@ -1900,6 +1900,7 @@
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Help</div><div class="lx-extras"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">How to read here ›</a></div>' +
       (isChapter ? '<div class="lx-kicker">Feedback</div><p class="lx-hint">Tap <strong>Share</strong>, then <strong>Feedback</strong>, to tell us anything about the page you’re on.</p>' :
         '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback"><a href="#" data-note>Send feedback ›</a></div>'), "lx-settings");
     var noteLink = s.querySelector("[data-note]");
