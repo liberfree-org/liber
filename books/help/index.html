@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read with Liber · Liber help</title>
+<meta name="description" content="Tips for reading Liber books on a phone, tablet, computer or e-reader.">
+<link rel="stylesheet" href="help.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+<header class="top"><a class="brand" href="https://liberfree.org/">LIBER</a><a href="https://bookstream.global/">Find a book ›</a></header>
+<p class="crumbs">Help</p>
+<h1>How to read with Liber</h1>
+<p class="lede">Liber books open in your web browser. No app to install, no account. Pick your device for the steps that fit it, or start with the basics.</p>
+
+<ul class="cards" id="devices">
+  <li><a href="iphone/" data-dev="ios"><span class="t">iPhone and iPad</span><span class="d">Safari, Home Screen app, offline</span></a></li>
+  <li><a href="android/" data-dev="android"><span class="t">Android</span><span class="d">Chrome or Samsung Internet, install, offline</span></a></li>
+  <li><a href="computer/" data-dev="desktop"><span class="t">Windows and Mac</span><span class="d">Any browser, keyboard keys, two pages</span></a></li>
+  <li><a href="e-readers/" data-dev="ereader"><span class="t">Kindle and e-readers</span><span class="d">Kobo, Nook, Apple Books, via EPUB</span></a></li>
+</ul>
+
+<h2>The basics</h2>
+<p>These work the same on every device. <a href="basics/">Read them all on one page ›</a></p>
+<ul class="toc">
+  <li><a href="basics/#toolbar">What the buttons do</a></li>
+  <li><a href="basics/#pages">Turn pages</a></li>
+  <li><a href="basics/#scroll">Scroll instead</a></li>
+  <li><a href="basics/#chapters">Jump to a chapter</a></li>
+  <li><a href="basics/#size">Text size and theme</a></li>
+  <li><a href="basics/#share">Share a line</a></li>
+  <li><a href="basics/#quote">Share a quote or picture</a></li>
+  <li><a href="basics/#notes">Notes and layers</a></li>
+  <li><a href="basics/#pictures">Pictures and maps</a></li>
+  <li><a href="basics/#listen">Read to me</a></li>
+  <li><a href="basics/#extensions">Extensions</a></li>
+  <li><a href="basics/#offline">Keep a book offline</a></li>
+  <li><a href="basics/#sync">Sync your devices</a></li>
+  <li><a href="basics/#file">Keep the file</a></li>
+  <li><a href="basics/#feedback">Tell us what’s wrong</a></li>
+</ul>
+
+<h2>Quick answers</h2>
+<h3>Do I need an account?</h3>
+<p>No. Your place, settings and shelf are kept on your device. To carry them to another device, <a href="basics/#sync">pair it with a code</a>.</p>
+<h3>Do I need an app?</h3>
+<p>No. Any up-to-date browser works. If you like an icon on your home screen, you can add the Liber reader there: see <a href="iphone/#home">iPhone</a>, <a href="android/#install">Android</a> or <a href="computer/#install">computer</a>.</p>
+<h3>Can I read with no signal?</h3>
+<p>Yes, once you keep the book on your device. <a href="basics/#offline">Here’s how ›</a></p>
+<h3>Can I read on my Kindle?</h3>
+<p>Yes. Download the classic edition (EPUB) and send it to your Kindle. <a href="e-readers/">Step by step ›</a></p>
+<h3>Is the book really mine?</h3>
+<p>Yes. Every book is a DRM-free <code>.liber</code> file you can download, copy and open anywhere, even without Liber. <a href="basics/#file">More ›</a></p>
+
+<script>
+/* Light up the card for this device. Works without it. */
+(function () {
+  var u = navigator.userAgent, d = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? "ios"
+    : /Android/.test(u) ? "android" : /Kindle|Kobo|Nook/.test(u) ? "ereader" : "desktop";
+  var a = document.querySelector('[data-dev="' + d + '"]');
+  if (a) { a.classList.add("you"); a.parentNode.parentNode.insertBefore(a.parentNode, a.parentNode.parentNode.firstChild); }
+})();
+</script>
+<footer>
+  <p><a href="">All help</a> · <a href="basics/">The basics</a> · <a href="iphone/">iPhone and iPad</a> · <a href="android/">Android</a> · <a href="computer/">Computer</a> · <a href="e-readers/">Kindle and e-readers</a></p>
+  <p>Still stuck? Open any book, tap <span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18.99 10.29 L21.49 10.57 L21.49 13.43 L18.99 13.71 L18.16 15.74 L19.73 17.70 L17.70 19.73 L15.74 18.16 L13.71 18.99 L13.43 21.49 L10.57 21.49 L10.29 18.99 L8.26 18.16 L6.30 19.73 L4.27 17.70 L5.84 15.74 L5.01 13.71 L2.51 13.43 L2.51 10.57 L5.01 10.29 L5.84 8.26 L4.27 6.30 L6.30 4.27 L8.26 5.84 L10.29 5.01 L10.57 2.51 L13.43 2.51 L13.71 5.01 L15.74 5.84 L17.70 4.27 L19.73 6.30 L18.16 8.26Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span> and choose <span class="ui">Send a note</span>. No account needed. Or <a href="https://github.com/liberfree-org/liber/discussions">ask in the discussion</a>.</p>
+  <p>Liber is an open book format. These pages are CC BY 4.0. We count visits without cookies or personal data.</p>
+</footer>
+</main>
+</body>
+</html>

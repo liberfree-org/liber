@@ -1861,6 +1861,7 @@
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div>' : "") +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Help</div><div class="lx-extras"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">How to read here ›</a></div>' +
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
       '<a href="#" data-note>Send a note ›</a></div>' +
       '<p class="lx-hint">No account needed. On GitHub? ' +

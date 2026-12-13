@@ -242,18 +242,51 @@
     return e;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var openSheet = null;
+  var openSheet = null, sheetOpener = null;
   function closeSheet() {
+    var back = sheetOpener;
+    sheetOpener = null;
     if (openSheet) { if (openSheet._cleanup) openSheet._cleanup(); openSheet.remove(); openSheet = null; }
     document.querySelectorAll(".lx-active").forEach(function (a) { a.classList.remove("lx-active"); });
+    /* Focus goes back to whatever opened the panel (WCAG 2.4.3), unless something else already has it. */
+    var a = document.activeElement;
+    if (back && back.isConnected && (!a || a === document.body || !a.isConnected)) { try { back.focus({ preventScroll: true }); } catch (e) {} }
   }
-  function sheet(html, cls) {
+  /* Panels are modal dialogs: named, focus moves in on open, Tab stays inside, focus returns on close. */
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function focusables(box) {
+    return [].filter.call(box.querySelectorAll(FOCUSABLE), function (x) { return x.getClientRects().length > 0; });
+  }
+  var DIALOG_NAMES = { "lx-settings": "Settings", "lx-chapters": "Chapters", "lx-light": "Picture", "lx-media-win": "On this page" };
+  function modal(box, name) {
+    if (!name) for (var c in DIALOG_NAMES) if (box.classList.contains(c)) { name = DIALOG_NAMES[c]; break; }
+    if (!name) { var k = box.querySelector(".lx-kicker"); name = k ? k.textContent.split("·")[0].trim() : "Panel"; }
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", name);
+    var a = document.activeElement;
+    if (a && a !== document.body && !box.contains(a)) sheetOpener = a;
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = focusables(box);
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+    setTimeout(function () {
+      if (!box.isConnected || box.contains(document.activeElement)) return;
+      var f = focusables(box), pick = f.filter(function (x) { return !x.classList.contains("lx-close"); })[0] || f[0];
+      if (pick) pick.focus({ preventScroll: true });
+    }, 0);
+  }
+  function sheet(html, cls, name) {
     closeSheet();
     var s = el("div", "lx-ui lx-sheet " + (cls || ""), '<button class="lx-close" aria-label="Close">×</button>' + html);
-    s.setAttribute("role", "dialog");
     s.querySelector(".lx-close").addEventListener("click", closeSheet);
     document.body.appendChild(s);
     openSheet = s;
+    modal(s, name);
     return s;
   }
   function toast(msg) {
@@ -556,8 +589,32 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
-      return Promise.all(jobs);
+      return Promise.all(jobs).then(notesHint);
     }).catch(function () { manifest = manifest || null; });
+  }
+  /* Notes stay off so the page stays clean; say once, on this device, that they are one tap away. */
+  function notesHint() {
+    var l = layerInfo("notes");
+    if (!l || !usable(l) || isOn("notes") || load("liber:notes-hint", 0)) return;
+    getLayer("notes").then(function () { if (chapterCount("notes") && !isOn("notes")) showNotesHint(); });
+  }
+  function showNotesHint() {
+    save("liber:notes-hint", 1);
+    var h = el("div", "lx-ui lx-toast lx-notes-hint",
+      '<span>This book has notes. They’re off, so the page stays clean.</span> ' +
+      '<button type="button" data-on>Turn on</button><button type="button" data-no aria-label="Dismiss">×</button>');
+    h.setAttribute("role", "status");
+    h.style.cssText = "display:flex;align-items:center;gap:0.6rem;width:max-content;max-width:calc(100vw - 2rem);border-radius:1rem;bottom:4.5rem";
+    h.querySelectorAll("button").forEach(function (b) {
+      b.style.cssText = "font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:1rem;padding:0.2rem 0.7rem;min-height:2rem;cursor:pointer;flex:none";
+    });
+    var done = function () { h.remove(); };
+    h.querySelector("[data-on]").addEventListener("click", function () {
+      done(); applyLayers(toggleable().filter(function (id) { return isOn(id) || id === "notes"; }));
+    });
+    h.querySelector("[data-no]").addEventListener("click", done);
+    document.body.appendChild(h);
+    setTimeout(done, 12000);
   }
 
   /* ---------- popups for notes, names and pictures ---------- */
@@ -655,7 +712,6 @@
         return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
           '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
       }).join(""));
-    box.setAttribute("role", "dialog");
     box.style.width = w + "px";
     box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
     box.style.top = (r.bottom + 8) + "px";
@@ -663,6 +719,7 @@
     box.querySelectorAll("[data-plate]").forEach(function (x) { x.addEventListener("click", function () { showPlate(x); }); });
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     if (hasMap) {
       var f = box.querySelector("[data-follow]");
       f.addEventListener("click", function () { closeSheet(); openDock(); });
@@ -799,7 +856,6 @@
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
       '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    box.setAttribute("role", "dialog");
     var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
     function render() {
       var k = list[pos], it = d.items[k];
@@ -834,6 +890,7 @@
     box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     render();
   }
   function galleryPage() {
@@ -1089,7 +1146,6 @@
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
       '<figure class="lx-light-fig"><div class="lx-zoomwrap"><img alt=""></div><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    box.setAttribute("role", "dialog");
     var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), wrap = box.querySelector(".lx-zoomwrap");
     function render() {
       var f = figs[pos], src = f.querySelector("img");
@@ -1128,6 +1184,7 @@
     box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
+    modal(box);
     render();
   }
   /* Poetry: every line has its own ID, so share one line, or extend to the next few. */
@@ -1804,11 +1861,13 @@
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div>' : "") +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
+      '<div class="lx-kicker">Help</div><div class="lx-extras"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">How to read here ›</a></div>' +
       '<div class="lx-kicker">Feedback</div><div class="lx-extras lx-feedback">' +
-      '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug ›</a>' +
-      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">Suggest an idea ›</a>' +
-      '<a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">Discuss ›</a></div>' +
-      '<p class="lx-hint">These open GitHub. No account? <a href="#" data-note>Send a note ›</a></p>', "lx-settings");
+      '<a href="#" data-note>Send a note ›</a></div>' +
+      '<p class="lx-hint">No account needed. On GitHub? ' +
+      '<a href="' + esc(feedbackUrl("bug")) + '" target="_blank" rel="noopener">Report a bug</a>, ' +
+      '<a href="' + esc(feedbackUrl("idea")) + '" target="_blank" rel="noopener">suggest an idea</a> or ' +
+      '<a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">join the discussion</a>.</p>', "lx-settings");
     s.querySelector("[data-note]").addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
     if (find) find.addEventListener("click", function (e) { e.preventDefault(); extensionsSheet(); });
@@ -2037,8 +2096,10 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input") || e.target.closest(".lx-map")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".lx-map")) return;
     if (e.key === "Escape") return closeSheet();
+    /* Inside a panel or a form field, keys belong to the control, not to page turning. */
+    if (e.target.matches("input, select, textarea") || e.target.closest('[role="dialog"]')) return;
     if (scrollMode && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); main.scrollTop += e.key === "ArrowDown" ? 48 : -48; return; }
     if (["ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); go(e.shiftKey && e.key === " " ? -1 : 1); }
     if (["ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); go(-1); }
