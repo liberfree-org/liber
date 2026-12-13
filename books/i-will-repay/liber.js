@@ -31,7 +31,9 @@
       ".paged.lx-scroll .lx-map-slot{height:min(55vh,460px)}" +
       ".lx-end-nav{display:flex;justify-content:space-between;gap:1rem;margin:0 var(--page-margin,20px);padding:1.25rem 0 2.5rem;border-top:1px solid var(--rule,#ccc);font-family:var(--sans,system-ui,sans-serif)}" +
       ".lx-end-nav a{color:var(--accent,inherit);text-decoration:none;font-weight:600;padding:.4rem 0}" +
-      "html:not(.lx-scroll) .lx-end-nav{display:none}";
+      "html:not(.lx-scroll) .lx-end-nav{display:none}" +
+      ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
+      ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}";
     document.head.appendChild(st);
   })();
 
@@ -335,6 +337,7 @@
     notes: { apply: applyNotes, remove: function () { unwrap(".lx-note"); } },
     money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
+    wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
         if (!d.clock) return;
@@ -357,7 +360,7 @@
     if (swapped) return;
     /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
     if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
-    ["notes", "people"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
+    ["notes", "people", "wiki"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
     swapped = []; swappedBadge = d.badge || "";
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
@@ -387,7 +390,7 @@
     });
     swapped = null;
     root.classList.remove("lx-translated");
-    reapply(["notes", "people"]);
+    reapply(["notes", "people", "wiki"]);
   }
 
   /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
@@ -460,6 +463,41 @@
           wrap(p, f[0], f[1], function () {
             var s = el("span", "lx-name");
             s.dataset.person = f[2]; s.tabIndex = 0; s.setAttribute("role", "button");
+            return s;
+          });
+        })(found[k]);
+      }
+    });
+  }
+
+  /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
+     so the page never fills up with underlines. Summaries are Liber's own writing; the link goes to Wikipedia. */
+  function applyWiki(d, id) {
+    if (!d.re) {
+      var alts = [];
+      d.items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, i: i }); }); });
+      alts.sort(function (a, b) { return b.n.length - a.n.length; });
+      d.reIdx = alts.map(function (a) { return a.i; });
+      d.re = new RegExp("\\b(?:" + alts.map(function (a) {
+        return "(" + a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + ")";
+      }).join("|") + ")\\b", "g");
+    }
+    var seen = {};
+    section.querySelectorAll("p[id]").forEach(function (p) {
+      var text = p.textContent, m, found = [];
+      d.re.lastIndex = 0;
+      while ((m = d.re.exec(text))) {
+        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
+          var i = d.reIdx[g - 1];
+          if (!seen[i]) { seen[i] = 1; found.push([m.index, m.index + m[0].length, i]); }
+          break;
+        }
+      }
+      for (var k = found.length - 1; k >= 0; k--) {
+        (function (f) {
+          wrap(p, f[0], f[1], function () {
+            var s = el("span", "lx-wiki");
+            s.dataset.wiki = f[2]; s.dataset.layer = id || "wiki"; s.tabIndex = 0; s.setAttribute("role", "button");
             return s;
           });
         })(found[k]);
@@ -672,6 +710,15 @@
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
       '<p><a href="people.html#' + esc(person.id) + '">All characters ›</a></p>', "lx-pop");
+  }
+  function showWiki(span) {
+    var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
+    if (!it) return;
+    span.classList.add("lx-active");
+    sheet('<div class="lx-kicker">Wikipedia' + (d.ai ? ' · <span class="lx-ai">AI-written summary</span>' : "") + "</div>" +
+      '<p class="lx-name-title">' + esc(it.name) + "</p><p>" + esc(it.about) + "</p>" +
+      (it.wikipedia ? '<p><a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a></p>' : "") +
+      '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>', "lx-pop");
   }
   /* "Media on this page": one toolbar button that lights up when the page has pictures
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
@@ -1746,7 +1793,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Wikipedia links" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -1763,6 +1810,7 @@
       section.querySelectorAll(".lx-name").forEach(function (x) { seen[x.dataset.person] = 1; });
       return Object.keys(seen).length || null;
     }
+    if (kindOf(id) === "wiki") return section.querySelectorAll(".lx-wiki").length || null;
     return d.items.filter(function (it) { return (it.at || "").indexOf(pre) === 0; }).length;
   }
   /* Turn several layers on or off at once, then make the change visible. */
@@ -1784,6 +1832,7 @@
         if (id === "places") return "the story map";
         if (id === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
+        if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
       });
@@ -2107,9 +2156,9 @@
   main.addEventListener("click", function (e) {
     var t = e.target;
     if (isChapter && t.closest(".chapter > h1")) { chapterPicker(); return; }
-    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money");
+    var plate = t.closest("[data-plate]"), hit = t.closest(".lx-note, .lx-name, .lx-money, .lx-wiki");
     if (plate) { e.preventDefault(); showPlate(plate); return; }
-    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else showPerson(hit); return; }
+    if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else if (hit.classList.contains("lx-wiki")) showWiki(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
     /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
@@ -2120,7 +2169,7 @@
     go(e.clientX < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money")) e.target.click();
+    if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money, .lx-wiki")) e.target.click();
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
