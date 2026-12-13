@@ -1,0 +1,500 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris to the Algerian desert, the African coast and the lost city of Opar.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "start": "paris",
+ "view": {
+  "world": true,
+  "center": [
+   5,
+   30
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "france",
+   "Paris and the ports",
+   [
+    "France"
+   ]
+  ],
+  [
+   "algeria",
+   "French Algeria",
+   [
+    "Algeria"
+   ]
+  ],
+  [
+   "at-sea",
+   "The Atlantic and the Strait",
+   [
+    "At sea"
+   ]
+  ],
+  [
+   "elsewhere-in-the-world",
+   "America, England and the Cape",
+   [
+    "United States",
+    "England",
+    "South Africa"
+   ]
+  ],
+  [
+   "africa",
+   "The coast and the forest",
+   [
+    "Equatorial Africa"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "atlantic",
+   "name": "The Atlantic",
+   "lat": 35.0,
+   "lon": -35.0,
+   "region": "At sea",
+   "names": [
+    "Atlantic"
+   ],
+   "about": "Where the story begins, on a liner bound for France, and where the yacht’s survivors later drift in an open boat. Placed roughly: it is a whole ocean.",
+   "approx": true
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "names": [
+    "New York"
+   ],
+   "about": "The liner’s port of departure. The book names it only in passing.",
+   "approx": false
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Tarzan’s city for the first half of the book: a flat with D’Arnot, a count’s house, a dangerous back street and a duel. Paris was then the capital of a republic and, by common agreement, of fashion.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "le-havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "France",
+   "names": [
+    "Havre"
+   ],
+   "about": "The Channel port where New York liners landed passengers for Paris. The book mentions it once, as the port D’Arnot’s ship sails from.",
+   "approx": false
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "France",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "France’s great Mediterranean port and the usual departure point for Algeria. Tarzan crosses from here to Oran.",
+   "major": true
+  },
+  {
+   "id": "oran",
+   "name": "Oran",
+   "lat": 35.697,
+   "lon": -0.633,
+   "region": "Algeria",
+   "names": [
+    "Oran"
+   ],
+   "about": "A French-built port in western Algeria, where Tarzan lands before going east and south."
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.754,
+   "lon": 3.059,
+   "region": "Algeria",
+   "names": [
+    "Algiers"
+   ],
+   "about": "The capital of French Algeria. Tarzan leaves the country from its harbour for Cape Town.",
+   "major": true
+  },
+  {
+   "id": "bouira",
+   "name": "Bouira",
+   "lat": 36.375,
+   "lon": 3.902,
+   "region": "Algeria",
+   "names": [
+    "Bouira"
+   ],
+   "about": "A town on the railway south-east of Algiers, where Tarzan’s unit leaves the train and takes to the saddle."
+  },
+  {
+   "id": "aumale",
+   "name": "Aumale",
+   "lat": 36.157,
+   "lon": 3.693,
+   "region": "Algeria",
+   "names": [
+    "Aumale"
+   ],
+   "about": "A French garrison town in the hills, today Sour El-Ghozlane."
+  },
+  {
+   "id": "sidi-aissa",
+   "name": "Sidi Aissa",
+   "lat": 35.88,
+   "lon": 3.73,
+   "region": "Algeria",
+   "names": [
+    "Sidi Aissa"
+   ],
+   "about": "A market town at the edge of the high plateau, with a café where the Ouled-Nail dance. The position is only approximate."
+  },
+  {
+   "id": "bou-saada",
+   "name": "Bou Saada",
+   "lat": 35.21,
+   "lon": 4.18,
+   "region": "Algeria",
+   "names": [
+    "Bou Saada"
+   ],
+   "about": "An oasis town on the edge of the Sahara, where the French garrison is posted. Today Bou Saâda.",
+   "major": true
+  },
+  {
+   "id": "djelfa",
+   "name": "Djelfa",
+   "lat": 34.673,
+   "lon": 3.263,
+   "region": "Algeria",
+   "names": [
+    "Djelfa"
+   ],
+   "about": "A military post on the high plateau, from which columns march out into the desert."
+  },
+  {
+   "id": "strait",
+   "name": "Strait of Gibraltar",
+   "lat": 35.97,
+   "lon": -5.6,
+   "region": "At sea",
+   "names": [
+    "Strait of Gibraltar"
+   ],
+   "about": "The gate between the Mediterranean and the Atlantic. Two ships carrying many of the cast pass here."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Clayton’s home city and the base of the English half of the story, where the Porters are expected to end up."
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "United States",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "The Maryland home of Professor Porter and of Hazel Strong’s family."
+  },
+  {
+   "id": "wisconsin",
+   "name": "Northern Wisconsin",
+   "lat": 45.5,
+   "lon": -89.5,
+   "region": "United States",
+   "names": [
+    "Wisconsin"
+   ],
+   "about": "The forest country where the story’s American chapters open, with a small railway station. Placed roughly: the book names only the state.",
+   "approx": true
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "South Africa",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "The port at the southern tip of Africa, then in the Union of South Africa. Tarzan is sent here, and the yacht calls here.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "west-coast",
+   "name": "Tarzan’s beach, West Africa",
+   "lat": 0.2,
+   "lon": 9.4,
+   "region": "Equatorial Africa",
+   "names": [
+    "West Coast"
+   ],
+   "about": "The coast where Tarzan lived in the first book, and where he is cast ashore again. The book gives no coordinates. Placed roughly on the Gabon coast, where the first book is usually thought to be set.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "waziri",
+   "name": "Waziri country",
+   "lat": 0.5,
+   "lon": 17.0,
+   "region": "Equatorial Africa",
+   "names": [
+    "Waziri"
+   ],
+   "about": "The inland village of the Waziri, some days from the coast by forest and river. Invented, and placed roughly.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "opar",
+   "name": "Opar",
+   "lat": 1.0,
+   "lon": 20.5,
+   "region": "Equatorial Africa",
+   "names": [
+    "Opar"
+   ],
+   "about": "The ruined city of a lost people, with a temple of the sun, in the hills beyond the Waziri. Invented, and placed roughly.",
+   "approx": true,
+   "fictional": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "atlantic"
+  ],
+  [
+   3,
+   null,
+   "paris"
+  ],
+  [
+   7,
+   "At Bouira the detachment detrained",
+   "bouira"
+  ],
+  [
+   7,
+   "It was market day at Sidi Aissa",
+   "sidi-aissa"
+  ],
+  [
+   8,
+   "The front of the Hotel du Petit Sahara",
+   "bou-saada"
+  ],
+  [
+   9,
+   "After camping at Djelfa for two days",
+   "djelfa"
+  ],
+  [
+   11,
+   "Two days later Tarzan reached Algiers",
+   "algiers"
+  ],
+  [
+   12,
+   "a railway station in northern Wisconsin",
+   "wisconsin"
+  ],
+  [
+   12,
+   "two vessels passed in the Strait of Gibraltar",
+   "strait"
+  ],
+  [
+   13,
+   "had put in at Cape Town for at least a week’s stay",
+   "cape-town"
+  ],
+  [
+   14,
+   null,
+   "west-coast"
+  ],
+  [
+   15,
+   null,
+   "waziri"
+  ],
+  [
+   18,
+   null,
+   "atlantic"
+  ],
+  [
+   19,
+   "That night they camped outside the city",
+   "opar"
+  ],
+  [
+   20,
+   null,
+   "opar"
+  ],
+  [
+   21,
+   null,
+   "west-coast"
+  ],
+  [
+   24,
+   null,
+   "opar"
+  ],
+  [
+   26,
+   null,
+   "west-coast"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "en route for Marseilles and Oran",
+   [
+    "paris",
+    "marseilles",
+    "oran"
+   ],
+   "Tarzan’s way to his first post, by train and Mediterranean steamer"
+  ],
+  [
+   7,
+   "The march to Aumale",
+   [
+    "bouira",
+    "aumale",
+    "sidi-aissa"
+   ],
+   "The detachment’s march south from the railway"
+  ],
+  [
+   8,
+   "And darkness came before they reached Bou Saada",
+   [
+    "sidi-aissa",
+    "bou-saada"
+   ],
+   "Tarzan and the sheik’s party ride south"
+  ],
+  [
+   9,
+   "When the column rode south from Bou Saada the next morning",
+   [
+    "bou-saada",
+    "djelfa"
+   ],
+   "The French column marches out to the plateau"
+  ],
+  [
+   11,
+   "Two days later Tarzan reached Algiers",
+   [
+    "bou-saada",
+    "bouira",
+    "algiers"
+   ],
+   "Tarzan’s way north to the sea"
+  ],
+  [
+   12,
+   "boarded the ship at Algiers",
+   [
+    "algiers",
+    "strait",
+    "cape-town"
+   ],
+   "Tarzan’s steamer, bound for Cape Town"
+  ],
+  [
+   13,
+   "this time up the West Coast",
+   [
+    "cape-town",
+    "west-coast"
+   ],
+   "The yacht’s course after Cape Town, as Jane describes it"
+  ],
+  [
+   19,
+   "Almost immediately upon his return to the village Tarzan commenced making preparations",
+   [
+    "waziri",
+    "opar"
+   ],
+   "The Waziri march to Opar"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "three days out from New York",
+   "new-york"
+  ],
+  [
+   9,
+   "sails from Havre in two days",
+   "le-havre"
+  ],
+  [
+   11,
+   "hasten to Cape Town by the first steamer",
+   "cape-town"
+  ],
+  [
+   12,
+   "days after they reached Baltimore",
+   "baltimore"
+  ],
+  [
+   12,
+   "his guest in London",
+   "london"
+  ]
+ ]
+}
