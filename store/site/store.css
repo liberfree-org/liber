@@ -111,3 +111,20 @@ main, .foot { overflow-wrap: break-word; }
 }
 .nohits a { font-weight: 600; }
 .search { min-width: 0; } .search input { width: 0; }
+
+/* Account and My quotes */
+.acct .acct-form { display: grid; gap: 0.6rem; max-width: 26rem; margin: 1rem 0; }
+.acct .acct-form input { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; width: 100%; box-sizing: border-box; }
+.acct .acct-form label { display: grid; gap: 0.3rem; }
+.acct .note { color: var(--muted, #666); }
+.acct .err { color: #b3261e; }
+.acct .perks li { margin: 0.35rem 0; }
+.acct .q-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.acct .q-tools input, .acct .q-tools select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+.acct .q-tools input { flex: 1 1 14rem; }
+.acct .q { margin: 0 0 1.25rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); }
+.acct .q blockquote { margin: 0 0 0.4rem; font-family: Georgia, serif; font-size: 1.1rem; line-height: 1.5; }
+.acct .q figcaption, .acct .q-act { color: var(--muted, #666); font-size: 0.9rem; }
+.acct .q-note { margin: 0.4rem 0; font-style: italic; }
+.acct button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.acct [hidden] { display: none; }

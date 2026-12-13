@@ -31,6 +31,8 @@ const BOOKS_ON_R2 = process.env.BOOKS_ON_R2 === "1";
 // Store covers always; every book's pictures only when this build makes the books.
 await pull(BOOKS_ON_R2 ? [join(here, "site", "covers")] : mediaFolders().map((f) => join(here, "..", f)));
 const SYNC = '<script defer src="/shelf/sync.js"></script>';
+// Bookstream's free account (quotes, notes backup and sharing): Bookstream pages only, never in book sources or .liber files.
+const ACCOUNT = '<script defer src="/account.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [9999, "1900 to 1930"]];
@@ -89,7 +91,7 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
     // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n</head>"));
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n</head>"));
   }
 }
 // The classic edition: an EPUB of every free book, for reading apps that can't open Liber books yet
@@ -163,7 +165,7 @@ ${ANALYTICS}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${depth}">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a></nav>
+  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/">Account</a></nav>
   <form class="search" action="${depth}search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">
@@ -379,11 +381,23 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <h2>Use Bookstream in your reading app</h2>
 <p>Our whole catalog is a public <a href="../opds/">OPDS feed</a>, the open standard reading apps use to browse a bookstore. Add <code>${SITE}/opds/catalog.json</code> to any app that supports OPDS.</p>
 <h2>Your privacy</h2>
-<p>We count visits without cookies or personal data. No account is needed to read.</p>
+<p>We count visits without cookies or personal data. No account is needed to read. A free <a href="../account/">account</a> is optional: it keeps your quotes and backs up your notes, private to you, and you can export or delete them any time.</p>
 <h2>Contact</h2>
 <p>Questions, corrections, or a book you'd like us to publish: <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>
 </article>`,
 }));
+
+// ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
+for (const [dir, title, desc, body] of [
+  ["account", "Account · Bookstream", "Your free Bookstream account: quotes, notes backup and sharing, Premium free for the first year.",
+    `<article class="about acct"><h1>Your account</h1><div id="account"><p>Loading…</p></div></article>`],
+  ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
+    `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
+]) {
+  mkdirSync(join(dist, dir), { recursive: true });
+  writeFileSync(join(dist, dir, "index.html"), page({ title, desc, depth: "../", noindex: true,
+    body: body + `\n<script src="../account.js"></script>\n<script src="../account-page.js"></script>` }));
+}
 
 // ---------- the feed's own page: what it is and how to add it ----------
 mkdirSync(join(dist, "opds"), { recursive: true });
