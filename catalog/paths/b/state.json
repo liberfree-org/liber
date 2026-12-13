@@ -6,11 +6,23 @@
   "updated": "2026-12-13 17:56"
  },
  "confessions-of-an-english-opium-eater": {
+  "counts": {
+   "notes": 55,
+   "people": 17,
+   "places": 10,
+   "timeline": 24
+  },
+  "features": [
+   "notes",
+   "people",
+   "timeline",
+   "places",
+   "audio"
+  ],
   "note": "converted, recording 3609",
-  "reason": "prep: python3 tools/bulk/check_book.py: FAIL Confessions of an English Opium-Eater: 8 chapters, 265 IDs, 38895 words\n  error: ids/frozen  91 published IDs vanished, e.g. c003-p0004, c003-p0005, c003-p0006.\n  warn:  manifest/cover book.json No cover.",
   "run": "PB1",
-  "status": "building",
-  "updated": "2026-12-13 17:57"
+  "status": "ready",
+  "updated": "2026-12-13 22:15"
  },
  "essays-thoreau": {
   "counts": {
@@ -132,12 +144,13 @@
   "features": [
    "notes",
    "people",
-   "timeline"
+   "timeline",
+   "audio"
   ],
   "note": "converted, recording 17195",
   "run": "PB1",
   "status": "ready",
-  "updated": "2026-12-13 18:13"
+  "updated": "2026-12-13 22:06"
  },
  "the-life-and-opinions-of-tristram-shandy-gentleman": {
   "reason": "word check +10.9% is a counting artifact: libercheck splits em-dash-joined words (Sterne's dashes); plain split gives +2.5%",
@@ -180,9 +193,21 @@
   "updated": "2026-12-13 18:13"
  },
  "waverley": {
+  "counts": {
+   "notes": 60,
+   "people": 26,
+   "places": 21,
+   "timeline": 22
+  },
+  "features": [
+   "notes",
+   "people",
+   "timeline",
+   "places"
+  ],
   "note": "converted",
   "run": "PB1",
-  "status": "building",
-  "updated": "2026-12-13 17:56"
+  "status": "ready",
+  "updated": "2026-12-13 22:11"
  }
 }
