@@ -4,7 +4,7 @@
    relative to this file. */
 "use strict";
 var BASE = new URL("./", self.location).pathname;          /* e.g. /read/ */
-var SHELL = "liber-shell-v10";
+var SHELL = "liber-shell-v11";
 var BOOKS = "liber-books-v1";                               /* app.js writes books here */
 var SHELL_FILES = ["", "index.html", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "catalog.json", "sync.js", "qrcode.js", "liber.js"];
 
@@ -43,6 +43,14 @@ function withSync(res) {
   });
 }
 
+/* Books kept before the app knew .mjs stored the map library as application/octet-stream,
+   and browsers refuse to run a module with that type, so the map never loaded. Serve it as JavaScript. */
+function scriptType(res, path) {
+  if (!/\.mjs$/i.test(path) || /javascript/.test(res.headers.get("Content-Type") || "")) return res;
+  var h = new Headers(res.headers); h.set("Content-Type", "text/javascript; charset=utf-8");
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.indexOf(BASE) !== 0) return;
@@ -65,7 +73,7 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.indexOf(BASE + "books/") === 0) {
     e.respondWith(caches.open(BOOKS).then(function (c) {
       return c.match(bookFile(req.url)).then(function (hit) {
-        if (hit) return req.mode === "navigate" ? withSync(hit) : hit;
+        if (hit) return req.mode === "navigate" ? withSync(hit) : scriptType(hit, url.pathname);
         return req.mode === "navigate" ? notHere(url.pathname) : new Response("", { status: 404 });
       });
     }));
