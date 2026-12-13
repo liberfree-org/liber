@@ -25,6 +25,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.(js|mjs|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.liber",
       "headers": [
         {
