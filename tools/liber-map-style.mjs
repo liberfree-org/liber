@@ -6,7 +6,7 @@
 // Left out: points of interest, road shields, one-way arrows and house numbers (they need a sprite or add noise).
 import { layers, namedFlavor } from "@protomaps/basemaps";
 const light = namedFlavor("light");
-const ink = "#6b5d4f", road = "#fbf7ee", casing = "#dccfb8";
+const ink = "#6b5d4f", road = "#fbf7ee", casing = "#d4c4a6";
 const paper = {
   ...light,
   background: "#efe6d2", earth: "#f3ecdc",
@@ -21,13 +21,13 @@ const paper = {
   boundaries: "#b9a98c",
   buildings: "#e3d7c1",
   tunnel_other_casing: casing, tunnel_minor_casing: casing, tunnel_link_casing: casing, tunnel_major_casing: casing, tunnel_highway_casing: casing,
-  tunnel_other: "#f6f0e2", tunnel_minor: "#f6f0e2", tunnel_link: "#f6f0e2", tunnel_major: "#f6f0e2", tunnel_highway: "#f1e3c2",
-  minor_service_casing: casing, minor_casing: casing, link_casing: casing, major_casing_late: casing, highway_casing_late: "#d3bf98",
-  major_casing_early: casing, highway_casing_early: "#d3bf98",
-  other: road, minor_service: road, minor_a: road, minor_b: road, link: road, major: road, highway: "#f6e7c4",
+  tunnel_other: "#f6f0e2", tunnel_minor: "#f6f0e2", tunnel_link: "#f6f0e2", tunnel_major: "#f6f0e2", tunnel_highway: "#efdcb4",
+  minor_service_casing: casing, minor_casing: casing, link_casing: casing, major_casing_late: casing, highway_casing_late: "#c9a86f",
+  major_casing_early: casing, highway_casing_early: "#c9a86f",
+  other: road, minor_service: road, minor_a: road, minor_b: road, link: road, major: road, highway: "#e6c88f",
   railway: "#a8998a",
-  bridges_other_casing: casing, bridges_minor_casing: casing, bridges_link_casing: casing, bridges_major_casing: casing, bridges_highway_casing: "#d3bf98",
-  bridges_other: road, bridges_minor: road, bridges_link: road, bridges_major: road, bridges_highway: "#f6e7c4",
+  bridges_other_casing: casing, bridges_minor_casing: casing, bridges_link_casing: casing, bridges_major_casing: casing, bridges_highway_casing: "#c9a86f",
+  bridges_other: road, bridges_minor: road, bridges_link: road, bridges_major: road, bridges_highway: "#e6c88f",
   roads_label_minor: "#8a7b6b", roads_label_minor_halo: "#f8f3e8", roads_label_major: "#7a6b5b", roads_label_major_halo: "#f8f3e8",
   ocean_label: "#6f8f95", subplace_label: "#8a7b6b", subplace_label_halo: "#f8f3e8",
   city_label: ink, city_label_halo: "#f8f3e8", state_label: "#a2937f", state_label_halo: "#f8f3e8", country_label: "#9a8a74",
