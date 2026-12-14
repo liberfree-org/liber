@@ -173,7 +173,7 @@ def main():
 
     manifest = {k: CONF[k] for k in ["liber", "id", "title", "subtitle", "authors", "language", "published"]}
     manifest["edition"] = CONF["edition"]
-    for k in ["rights", "rightsNote", "ai", "aiNote", "source", "cover", "coverArt", "parts", "layers", "extras"]:
+    for k in ["fiction", "rights", "rightsNote", "ai", "aiNote", "source", "cover", "coverArt", "parts", "layers", "extras"]:
         if k in CONF:
             manifest[k] = CONF[k]
     manifest["chapters"] = chapters
