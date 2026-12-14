@@ -1,0 +1,297 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Conrad",
+ "description": "From St Petersburg to the Russian colony in Geneva, with the other cities that are mentioned along the way.",
+ "start": "stp",
+ "view": {
+  "center": [
+   20.0,
+   52.0
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "russia",
+   "Russia",
+   [
+    "Russia"
+   ]
+  ],
+  [
+   "switzerland",
+   "Switzerland",
+   [
+    "Switzerland"
+   ]
+  ],
+  [
+   "elsewhere-in-europe",
+   "Elsewhere in Europe",
+   [
+    "Elsewhere in Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "stp",
+   "name": "St Petersburg",
+   "lat": 59.9343,
+   "lon": 30.3351,
+   "region": "Russia",
+   "names": [
+    "St. Petersburg",
+    "Petersburg"
+   ],
+   "about": "The imperial capital, where the university and the ministries are and where the story begins.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "siberia",
+   "name": "Siberia",
+   "lat": 60.0,
+   "lon": 100.0,
+   "region": "Russia",
+   "names": [
+    "Siberia"
+   ],
+   "about": "The vast eastern region where the empire sent its exiles and prisoners.",
+   "zoom": 4,
+   "approx": true
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2044,
+   "lon": 6.1432,
+   "region": "Switzerland",
+   "names": [
+    "Geneva",
+    "Petite Russie"
+   ],
+   "about": "A lakeside city of free speech and refuge, where exiles of every party met and where most of the book is set.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.3769,
+   "lon": 8.5417,
+   "region": "Switzerland",
+   "names": [
+    "Zurich"
+   ],
+   "about": "Where the Haldin women stayed first, and where an important meeting took place.",
+   "zoom": 7
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.5197,
+   "lon": 6.6323,
+   "region": "Switzerland",
+   "names": [
+    "Lausanne"
+   ],
+   "about": "A lakeside university town along the shore from Geneva.",
+   "zoom": 7
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Elsewhere in Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "Mentioned as the home of someone who matters in the plot.",
+   "zoom": 6
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Elsewhere in Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where a famous exile’s book was printed.",
+   "zoom": 6
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Elsewhere in Europe",
+   "names": [
+    "London"
+   ],
+   "about": "Where the narrator gets his newspaper, and where one exile’s friend writes for a review.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "geneva"
+  ],
+  [
+   5,
+   null,
+   "stp"
+  ],
+  [
+   6,
+   null,
+   "stp"
+  ],
+  [
+   7,
+   null,
+   "stp"
+  ],
+  [
+   9,
+   null,
+   "geneva"
+  ],
+  [
+   10,
+   null,
+   "geneva"
+  ],
+  [
+   11,
+   null,
+   "geneva"
+  ],
+  [
+   12,
+   null,
+   "geneva"
+  ],
+  [
+   13,
+   null,
+   "geneva"
+  ],
+  [
+   15,
+   null,
+   "geneva"
+  ],
+  [
+   16,
+   null,
+   "geneva"
+  ],
+  [
+   17,
+   null,
+   "geneva"
+  ],
+  [
+   18,
+   null,
+   "geneva"
+  ],
+  [
+   20,
+   null,
+   "stp"
+  ],
+  [
+   21,
+   null,
+   "geneva"
+  ],
+  [
+   22,
+   null,
+   "geneva"
+  ],
+  [
+   23,
+   null,
+   "geneva"
+  ],
+  [
+   24,
+   null,
+   "geneva"
+  ]
+ ],
+ "routes": [
+  [
+   9,
+   "straight to Switzerland",
+   [
+    "stp",
+    "zurich",
+    "geneva"
+   ],
+   "The Haldin women’s road out of Russia"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "on account of many Russians residing there",
+   "geneva"
+  ],
+  [
+   6,
+   "Siberia in chains",
+   "siberia"
+  ],
+  [
+   9,
+   "From Zurich, which they did not like",
+   "zurich"
+  ],
+  [
+   9,
+   "A friend of mine in Lausanne",
+   "lausanne"
+  ],
+  [
+   12,
+   "professor of Lausanne University",
+   "lausanne"
+  ],
+  [
+   12,
+   "published in Paris",
+   "paris"
+  ],
+  [
+   18,
+   "a friend of his in London",
+   "london"
+  ],
+  [
+   21,
+   "living in Vienna",
+   "vienna"
+  ]
+ ]
+}
