@@ -27,7 +27,7 @@ for f in ["people.html", "timeline.html", "places.html", "illustrations.html"]:
         s = p.read_text(encoding="utf-8")
         s = s.replace('<h1 class="extra-title">Characters</h1>', '<h1 class="extra-title">People of the book</h1>')
         s = s.replace("‹ Characters<", "‹ People<").replace(">Characters ›", ">People ›").replace("<span>Characters</span>", "<span>People</span>")
-        s = s.replace("<title>Characters ·", "<title>People ·").replace("Illustrations", "Diagrams")
+        s = s.replace("<title>Characters ·", "<title>People ·").replace("Illustrations", "Pictures")
         p.write_text(s, encoding="utf-8")
 # Hand-written layers (Wikipedia links, glossary) are copied as they are; the translation is paired by order.
 import shutil, subprocess, sys
