@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/edgar-rice-burroughs/pirates-of-venus",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Birch and Pine Tree No. 1",
+    "artist": "Georgia O’Keeffe",
+    "year": "1927",
+    "source": "https://standardebooks.org/ebooks/edgar-rice-burroughs/pirates-of-venus",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 14 Dec 2026); flagged UK/EU risk: Charlie 12 Dec: publish flagged US-only. Was: Krenkel, Roy G. (died 1983): confirm the pictures predate 1929; date sources disagree (SE editions are US public domain; found 1932): check",
   "chapters": [
     {
@@ -101,5 +110,33 @@
     }
   ],
   "rightsRegion": "US",
-  "rightsNote": "US public domain: first published 1932, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU."
+  "rightsNote": "US public domain: first published 1932, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU.",
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "The 1930s science, the Earth frame and the invented words of Venus, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    }
+  ]
 }
