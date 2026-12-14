@@ -852,11 +852,18 @@
   }
 
   /* ---------- popups for notes, names and pictures ---------- */
+  /* A notes popup is headed by its layer: "Note" for the book's own notes, the layer's title for any other
+     notes-kind layer (Gatsby's "Analysis") or an extension. */
+  function noteKicker(id, d) {
+    if (d && d.ext) return d.title || "Extension";
+    var l = id !== "notes" && layerInfo(id);
+    return l && l.title || "Note";
+  }
   function showNote(span) {
-    var d = layerData[span.dataset.layer || "notes"], it = d && d.items[+span.dataset.note];
+    var id = span.dataset.layer || "notes", d = layerData[id], it = d && d.items[+span.dataset.note];
     if (!it) return;
     span.classList.add("lx-active");
-    sheet('<div class="lx-kicker">' + (d.ext ? esc(d.title || "Extension") : "Note") + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
+    sheet('<div class="lx-kicker">' + esc(noteKicker(id, d)) + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       (it.quote ? '<p class="lx-quote">“' + esc(it.quote) + '”</p>' : "") + "<p>" + esc(it.text) + "</p>", "lx-pop");
   }
   /* Money: 1813 pounds -> today's pounds, 1813 dollars, today's dollars. Two measures, because they differ hugely. */
@@ -3094,7 +3101,7 @@
       box.innerHTML = head + itemsHtml(list, function (x, n) {
         return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-go="' + n + '">' + hereTag(x.now) +
           (x.it.quote ? '<span class="lx-tp-q">“' + esc(x.it.quote) + '”</span>' : "") + "<p>" + esc(x.it.text) + "</p>" +
-          (x.d.ext ? '<small style="color:var(--muted)">' + esc(x.d.title || "Extension") + "</small> " : "") +
+          (x.d.ext || x.layer !== "notes" ? '<small style="color:var(--muted)">' + esc(noteKicker(x.layer, x.d)) + "</small> " : "") +
           '<span class="lx-tp-go">' + (x.now ? "On this page" : "Go to this passage") + " ›</span></button>";
       });
       hookGo(box, list);
