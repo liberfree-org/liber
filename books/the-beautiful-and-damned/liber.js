@@ -2783,7 +2783,7 @@
     var n = {};
     (journey.all || []).forEach(function (d) { (d.who || []).forEach(function (w) { w.toLowerCase().split(" and ").forEach(function (k) { k = k.trim(); if (k) n[k] = (n[k] || 0) + 1; }); }); });
     var first = ["lewis", "clark"];
-    return Object.keys(n).sort(function (a, b) {
+    return Object.keys(n).filter(function (k) { return n[k] >= 10; }).sort(function (a, b) {
       var ia = first.indexOf(a), ib = first.indexOf(b);
       if (ia >= 0 || ib >= 0) return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib);
       return n[b] - n[a];
