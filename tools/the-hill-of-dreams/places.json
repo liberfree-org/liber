@@ -1,0 +1,257 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; Caermaen is Machen’s name for the real town of Caerleon.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Machen",
+ "description": "From the Roman ruins of Caerleon in the Welsh border country to a lodging at the western edge of London.",
+ "start": "caermaen",
+ "view": {
+  "center": [
+   -1.7,
+   52.2
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "wales",
+   "Wales",
+   [
+    "Wales"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "caermaen",
+   "name": "Caermaen (Caerleon)",
+   "lat": 51.6088,
+   "lon": -2.9567,
+   "region": "Wales",
+   "names": [
+    "Caermaen"
+   ],
+   "about": "Machen’s name for Caerleon-on-Usk, the Roman fortress of Isca, where he was born. Lucian’s parish lies in the hills nearby.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gwent",
+   "name": "Gwent",
+   "lat": 51.72,
+   "lon": -2.85,
+   "region": "Wales",
+   "names": [
+    "Gwent"
+   ],
+   "about": "The old name for south-east Wales, between the Wye and the Usk. The hills, woods and lanes Machen loved.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "The university where Mr. Taylor took his degree and where Edward Dixon is sent.",
+   "zoom": 7
+  },
+  {
+   "id": "wight",
+   "name": "Isle of Wight",
+   "lat": 50.67,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Isle of Wight"
+   ],
+   "about": "The island off the south coast of England where Cousin Edward lived and died.",
+   "zoom": 7
+  },
+  {
+   "id": "shepherds",
+   "name": "Shepherd’s Bush and Acton Vale",
+   "lat": 51.505,
+   "lon": -0.226,
+   "region": "London",
+   "names": [
+    "Shepherd’s Bush",
+    "Acton Vale"
+   ],
+   "about": "The western edge of London where Lucian takes his lodging. The Uxbridge Road runs through it.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nottinghill",
+   "name": "Notting Hill",
+   "lat": 51.509,
+   "lon": -0.205,
+   "region": "London",
+   "names": [
+    "Notting Hill"
+   ],
+   "about": "A district a mile or two east along the Uxbridge Road, where Lucian walks.",
+   "zoom": 7
+  },
+  {
+   "id": "islington",
+   "name": "Islington",
+   "lat": 51.5362,
+   "lon": -0.103,
+   "region": "London",
+   "names": [
+    "Islington"
+   ],
+   "about": "A north London district, where his cousin tells Lucian to find a cheap eating-house.",
+   "zoom": 7
+  },
+  {
+   "id": "grays",
+   "name": "Gray’s Inn",
+   "lat": 51.5204,
+   "lon": -0.1126,
+   "region": "London",
+   "names": [
+    "Gray’s Inn"
+   ],
+   "about": "The lawyers’ Inn off Holborn where Machen had his chambers when he planned the book.",
+   "zoom": 7
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "region": "London",
+   "names": [
+    "Westminster Abbey"
+   ],
+   "about": "The coronation church of England, named in Lucian’s thoughts about the music of a building.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "my native Gwent",
+   "gwent"
+  ],
+  [
+   2,
+   null,
+   "caermaen"
+  ],
+  [
+   3,
+   null,
+   "caermaen"
+  ],
+  [
+   4,
+   null,
+   "caermaen"
+  ],
+  [
+   5,
+   null,
+   "caermaen"
+  ],
+  [
+   6,
+   "the retreat in the waste places of London",
+   "shepherds"
+  ],
+  [
+   7,
+   null,
+   "shepherds"
+  ],
+  [
+   8,
+   null,
+   "shepherds"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "came to the retreat in the waste places of London",
+   [
+    "caermaen",
+    "shepherds"
+   ],
+   "Lucian leaves for London"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "Vernlam Buildings, Gray’s Inn",
+   "grays"
+  ],
+  [
+   1,
+   "native Gwent",
+   "gwent"
+  ],
+  [
+   4,
+   "Oxford",
+   "oxford"
+  ],
+  [
+   6,
+   "Isle of Wight",
+   "wight"
+  ],
+  [
+   6,
+   "Shepherd’s Bush",
+   "shepherds"
+  ],
+  [
+   6,
+   "Water Street, Islington",
+   "islington"
+  ],
+  [
+   6,
+   "towards Notting Hill",
+   "nottinghill"
+  ],
+  [
+   8,
+   "Westminster Abbey",
+   "abbey"
+  ]
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s Wessex names are shown here by the real places they are standardly taken to be; Little Hintock itself is placed only roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hardy",
+ "description": "The Hintock woods and the Dorset market towns around them, with the real places behind Hardy’s Wessex names, and the cities that his characters visit or talk about.",
+ "start": "hintock",
+ "view": {
+  "center": [
+   -2.3,
+   50.9
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "dorset",
+   "Hardy’s Dorset",
+   [
+    "Dorset"
+   ]
+  ],
+  [
+   "beyond-dorset",
+   "Further afield",
+   [
+    "Beyond Dorset"
+   ]
+  ],
+  [
+   "germany",
+   "Germany",
+   [
+    "Germany"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hintock",
+   "name": "Little Hintock",
+   "lat": 50.882,
+   "lon": -2.568,
+   "region": "Dorset",
+   "names": [
+    "Little Hintock",
+    "Hintock"
+   ],
+   "about": "Hardy’s invented woodland hamlet. It is usually placed in the Blackmoor Vale hills of north-west Dorset around Melbury Osmond, his mother’s home village; the identification is a matter of tradition, not of the text, so the position here is only approximate.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "sherton",
+   "name": "Sherborne (Hardy’s Sherton Abbas)",
+   "lat": 50.947,
+   "lon": -2.516,
+   "region": "Dorset",
+   "names": [
+    "Sherton Abbas",
+    "Sherton-Abbas",
+    "Sherton"
+   ],
+   "about": "Hardy’s name for Sherborne, Dorset, with its great abbey church. The identification is the standard one.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "shottsford",
+   "name": "Blandford Forum (Hardy’s Shottsford-Forum)",
+   "lat": 50.857,
+   "lon": -2.162,
+   "region": "Dorset",
+   "names": [
+    "Shottsford-Forum",
+    "Shottsford"
+   ],
+   "about": "Hardy’s name for Blandford Forum, a market town in east Dorset. The identification is the standard one.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "budmouth",
+   "name": "Weymouth (Hardy’s Budmouth)",
+   "lat": 50.614,
+   "lon": -2.457,
+   "region": "Dorset",
+   "names": [
+    "Budmouth"
+   ],
+   "about": "Hardy’s name for the seaside town of Weymouth, which he also calls Budmouth Regis. The identification is the standard one.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bridport",
+   "name": "Bridport (Hardy’s Port-Bredy)",
+   "lat": 50.733,
+   "lon": -2.759,
+   "region": "Dorset",
+   "names": [
+    "Port-Bredy"
+   ],
+   "about": "Hardy’s name for Bridport on the Dorset coast. The identification is the standard one.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter (Hardy’s Exbury)",
+   "lat": 50.718,
+   "lon": -3.534,
+   "region": "Beyond Dorset",
+   "names": [
+    "Exbury"
+   ],
+   "about": "Hardy’s name for the cathedral city of Exeter, Devon, usually written Exonbury in his other books. The identification is the standard one.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "Beyond Dorset",
+   "names": [
+    "Bristol"
+   ],
+   "about": "The old coach road in the opening runs between Bristol and the south coast.",
+   "zoom": 6,
+   "major": false
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "Beyond Dorset",
+   "names": [
+    "Bath"
+   ],
+   "about": "The Somerset spa city named among the places Grace might know.",
+   "zoom": 6,
+   "major": false
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Beyond Dorset",
+   "names": [
+    "London"
+   ],
+   "about": "The capital, where Fitzpiers goes on professional business.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "heidelberg",
+   "name": "Heidelberg",
+   "lat": 49.399,
+   "lon": 8.672,
+   "region": "Germany",
+   "names": [
+    "Heidelberg"
+   ],
+   "about": "The German university town where a young Fitzpiers once studied.",
+   "zoom": 6,
+   "major": false
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Germany",
+   "names": [
+    "Baden"
+   ],
+   "about": "The German spa town, a favourite resort of rich English visitors.",
+   "zoom": 6,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "hintock"
+  ],
+  [
+   5,
+   "sped on his way to Sherton Abbas",
+   "sherton"
+  ],
+  [
+   25,
+   "The chief hotel at Sherton-Abbas",
+   "sherton"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   1,
+   "from Bristol to the south shore",
+   "bristol"
+  ],
+  [
+   4,
+   "Shottsford yesterday",
+   "shottsford"
+  ],
+  [
+   4,
+   "ordered ’em direct from London",
+   "london"
+  ],
+  [
+   6,
+   "Bath or Cheltenham",
+   "bath"
+  ],
+  [
+   26,
+   "when you were studying at Heidelberg",
+   "heidelberg"
+  ],
+  [
+   26,
+   "spirited me away to Baden",
+   "baden"
+  ],
+  [
+   27,
+   "Middleton Abbey, near Shottsford",
+   "shottsford"
+  ],
+  [
+   34,
+   "just returned from London",
+   "london"
+  ],
+  [
+   36,
+   "Shottsford or Port-Bredy",
+   "bridport"
+  ],
+  [
+   36,
+   "or still better, Budmouth",
+   "budmouth"
+  ],
+  [
+   40,
+   "and so to Exbury",
+   "exeter"
+  ],
+  [
+   25,
+   "practice in Budmouth",
+   "budmouth"
+  ]
+ ]
+}
