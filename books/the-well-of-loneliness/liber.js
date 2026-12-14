@@ -658,6 +658,9 @@
     inp.click();
   }
 
+  /* Non-fiction books ("fiction": false in book.json) get plain labels: places, people and a timeline, not a story,
+     characters and spoilers. */
+  function nonFiction() { return !!(manifest && manifest.fiction === false); }
   function layerInfo(id) {
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
@@ -869,7 +872,7 @@
     span.classList.add("lx-active");
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
-      '<p><a href="people.html#' + esc(person.id) + '">All characters ›</a></p>', "lx-pop");
+      '<p><a href="people.html#' + esc(person.id) + '">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>', "lx-pop");
   }
   function showWiki(span) {
     var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
@@ -947,7 +950,7 @@
         if (!m) return;
         box._map = m;
         var now = m.sceneAt(here.at), cap = box.querySelector(".lx-map-now");
-        if (cap && now) cap.innerHTML = "The story is at <strong>" + esc(now.name) + "</strong>" +
+        if (cap && now) cap.innerHTML = (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" +
           (now.fictional ? " <small>(invented by " + esc(author.split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
           (here.ids.length ? '. Also on this page: ' + here.ids.map(function (id) {
             var p = placeById(id); return p ? esc(p.name) : ""; }).join(", ") : "") + ".";
@@ -1903,6 +1906,7 @@
       if (!audioTimes.length) audioTimes = null;
     }
     layout();
+    if (tabsBar) { if (!section.id) section.id = "lx-text"; tabsBar.querySelectorAll('[aria-controls]:not([aria-controls="lx-tabpanel"])').forEach(function (b) { b.setAttribute("aria-controls", section.id); }); tabEmpties(); }
     if (scrollMode) main.scrollTop = 0;
     listen.turning = true; show(0); listen.turning = false;
     remember();
@@ -2438,7 +2442,7 @@
     var furthest = load(bookKey + "furthest", 0), count = 0;
     hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
     if (!count) return;
-    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    var b = el("button", "lx-ui lx-reveal", (nonFiction() ? "Show everything · " : "Show everything (spoilers) · ") + count + " hidden");
     b.addEventListener("click", function () {
       section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
       b.remove(); relayout();
@@ -2601,6 +2605,12 @@
       ".lx-tabs::-webkit-scrollbar{display:none}" +
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
+      ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
+      ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
+      /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
+      ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
+      ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem);mask-image:linear-gradient(90deg,transparent,#000 2.6rem)}" +
+      ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent)}" +
       ".lx-tabs button[aria-selected=true]{color:var(--accent,#7a2e2a);border-top-color:var(--accent,#7a2e2a);font-weight:700}" +
       ".lx-tabs button.lx-dot::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:.42rem;height:.42rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
       ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
@@ -2652,12 +2662,30 @@
     root.classList.add("lx-tabs-on");
     tabsBar = el("nav", "lx-ui lx-tabs");
     tabsBar.setAttribute("role", "tablist"); tabsBar.setAttribute("aria-label", "Layers");
+    if (!section.id) section.id = "lx-text";
     tabList.forEach(function (t) {
       var b = el("button", "", tabIcon(t.key) + "<span>" + esc(t.label) + "</span>");
-      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id;
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id; b.id = "lx-tab-" + t.id;
+      b.setAttribute("aria-controls", t.textLike ? section.id : "lx-tabpanel");
       b.addEventListener("click", function () { openTab(t.id); });
       tabsBar.appendChild(b);
     });
+    /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
+       Enter or Space opens the one with focus. */
+    tabsBar.addEventListener("keydown", function (e) {
+      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement), to = -1;
+      if (i < 0) return;
+      if (e.key === "ArrowRight") to = (i + 1) % bs.length;
+      else if (e.key === "ArrowLeft") to = (i - 1 + bs.length) % bs.length;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = bs.length - 1;
+      else { if (e.key === " " || e.key === "Enter") e.stopPropagation(); return; }   /* the button opens its tab; the page does not turn */
+      e.preventDefault(); e.stopPropagation();
+      bs.forEach(function (b, k) { b.tabIndex = k === to ? 0 : -1; });
+      bs[to].focus();
+      if (bs[to].scrollIntoView) bs[to].scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    tabsBar.addEventListener("scroll", tabFade, { passive: true });
     document.body.appendChild(tabsBar);
     layout(); goTo(keep);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
@@ -2666,13 +2694,48 @@
     if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
     markTabs();
     relayout();
+    tabEmpties();
   }
   function markTabs() {
     if (!tabsBar) return;
+    var focusIn = tabsBar.contains(document.activeElement);
     tabsBar.querySelectorAll("[data-tab]").forEach(function (b) {
       var on = b.dataset.tab === tabNow;
       b.setAttribute("aria-selected", String(on));
+      if (!focusIn || on) b.tabIndex = on ? 0 : -1;
       if (on && b.scrollIntoView && tabsBar.scrollWidth > tabsBar.clientWidth) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    tabFade();
+  }
+  /* Fade the edge of the bar that has more tabs past it. */
+  function tabFade() {
+    if (!tabsBar) return;
+    var x = Math.abs(tabsBar.scrollLeft), more = tabsBar.scrollWidth - tabsBar.clientWidth;
+    tabsBar.classList.toggle("lx-more-l", more > 2 && x > 2);
+    tabsBar.classList.toggle("lx-more-r", more > 2 && x < more - 2);
+  }
+  /* A tab with nothing in this chapter is dimmed (still there, so the bar keeps its shape from chapter to chapter)
+     and says so to screen readers. */
+  function tabEmpty(t, ds) {
+    var d = ds[0];
+    if (t.id === "text" || t.who) return false;
+    if (!d) return false;
+    if (t.id === "people" || t.id === "wiki") return !mentioned(d).length;
+    if (t.id === "timeline") return !(d.items || []).some(function (it) { return it.ch === chapterNo; });
+    if (t.id === "notes") return !ds.some(function (x) { return x && chapterItems(x).length; });
+    return !chapterItems(d).length;
+  }
+  function tabEmpties() {
+    if (!tabsBar || journey) return;
+    tabList.forEach(function (t) {
+      if (t.textLike && t.id !== "text2") return;
+      var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
+      Promise.all(ids.map(getLayer)).then(function (ds) {
+        var b = tabsBar && tabsBar.querySelector('[data-tab="' + t.id + '"]'), empty = tabEmpty(t, ds);
+        if (!b) return;
+        b.classList.toggle("lx-empty", empty);
+        if (empty) b.setAttribute("aria-description", "Nothing in this chapter"); else b.removeAttribute("aria-description");
+      });
     });
   }
   /* A dot on a tab when this page has something for it (a picture, a note, a move on the map). */
@@ -2720,7 +2783,7 @@
     tabNow = id; markTabs(); tabDots();
     closePanel();
     tabPanel = el("div", "lx-ui lx-tabpanel", '<div class="lx-tp"></div>');
-    tabPanel.setAttribute("role", "tabpanel");
+    tabPanel.setAttribute("role", "tabpanel"); tabPanel.id = "lx-tabpanel"; tabPanel.setAttribute("aria-labelledby", "lx-tab-" + id); tabPanel.tabIndex = -1;
     document.body.appendChild(tabPanel);
     placePanel();
     var box = tabPanel.querySelector(".lx-tp");
@@ -2905,7 +2968,7 @@
       list = nowFirst(list);
       box.innerHTML = head + itemsHtml(list, function (x) {
         return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p></div>";
-      }) + '<p class="lx-tp-foot"><a href="people.html">All characters ›</a></p>';
+      }) + '<p class="lx-tp-foot"><a href="people.html">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>';
     },
     wiki: function (box, head, ds) {
       var list = nowFirst(mentioned(ds[0]).map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
@@ -2916,11 +2979,11 @@
     },
     timeline: function (box, head, ds) {
       var d = ds[0], so = (d.items || []).filter(function (it) { return it.ch <= chapterNo; });
-      box.innerHTML = head.replace(/<h2>.*?<\/h2>/, "<h2>The story so far</h2>") + (so.length ? so.map(function (it) {
+      box.innerHTML = head.replace(/<h2>.*?<\/h2>/, nonFiction() ? "<h2>The timeline so far</h2>" : "<h2>The story so far</h2>") + (so.length ? so.map(function (it) {
         var here = it.ch === chapterNo, p = here && inChapter(it.at), now = p && onThisPage(p);
         return '<div class="lx-tp-item' + (here ? " lx-tp-now" : "") + '">' + (here ? '<span class="lx-tp-here">' + (now ? "On this page" : "This chapter") + "</span>" : "") +
           "<strong>" + esc(it.when || "") + (d.clock && typeof it.day === "number" && !/\bday\b/i.test(it.when || "") ? " · " + esc(d.clock.label || "Day") + " " + it.day + (d.clock.of ? " of " + d.clock.of : "") : "") + "</strong><p>" + esc(it.text) + "</p></div>";
-      }).join("") : '<p class="lx-tp-empty">Nothing yet.</p>') + '<p class="lx-tp-foot"><a href="timeline.html">Whole timeline (spoilers hidden) ›</a></p>';
+      }).join("") : '<p class="lx-tp-empty">Nothing yet.</p>') + '<p class="lx-tp-foot"><a href="timeline.html">' + (nonFiction() ? "Whole timeline" : "Whole timeline (spoilers hidden)") + ' ›</a></p>';
       var cur = box.querySelectorAll(".lx-tp-now");
       if (cur.length) setTimeout(function () { cur[0].scrollIntoView({ block: "center" }); }, 30);
     },
@@ -2974,7 +3037,7 @@
         if (!tabPanel) { m.destroy(); return; }
         tabMap = m;
         var now = m.sceneAt(here.at), cap = box.querySelector(".lx-tp-at");
-        if (cap && now) cap.innerHTML = "The story is at <strong>" + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? ", " + esc(now.region) : "");
+        if (cap && now) cap.innerHTML = (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? ", " + esc(now.region) : "");
         m.update(here.prevAt, [], false).then(function () { setTimeout(function () { if (tabMap === m) m.update(here.at, here.ids); }, 250); });
       });
       box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); box.scrollTop = 0; tabPanel.scrollTop = 0; } }); });
@@ -3005,11 +3068,11 @@
   }
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
-    if (!tabPanel) return;
+    if (!tabPanel || e.target.closest(".lx-tabs")) return;
     if (e.key === "Escape" && !openSheet) { e.preventDefault(); openTab(tabText); return; }
     if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " "].indexOf(e.key) >= 0 && !e.target.closest('[role="dialog"]')) e.stopPropagation();
   }, true);
-  window.addEventListener("resize", function () { setTimeout(function () { placePanel(); if (tabMap) tabMap.resize(); }, 140); });
+  window.addEventListener("resize", function () { setTimeout(function () { placePanel(); tabFade(); if (tabMap) tabMap.resize(); }, 140); });
 
   /* ---------- start ---------- */
   toolbar();

@@ -309,7 +309,7 @@ mark.lx-shared { color: inherit; }
 .gallery .pic a[data-plate]:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,0.14), 0 10px 24px rgba(0,0,0,0.14); }
 .gallery img { display: block; width: 100%; height: auto; max-height: 13rem; object-fit: contain; }
 .gallery figcaption { font: italic 0.82rem/1.35 var(--serif, Georgia, serif); color: var(--ink); margin-top: 0.45rem; }
-.gallery figcaption .ch { display: block; font: normal 0.72rem var(--sans); color: var(--muted); text-decoration: none; margin-top: 0.15rem; }
+.gallery figcaption .ch { display: block; width: fit-content; min-height: 24px; box-sizing: border-box; padding: 0.35rem 0.6rem 0.35rem 0; font: normal 0.72rem var(--sans); color: var(--muted); text-decoration: none; }
 .lx-welcome {
   flex: none; max-width: 34rem; margin: 0.25rem auto 0; padding: 0.6rem 1rem;
   background: color-mix(in srgb, #e8b84a 18%, var(--paper)); border: 1px solid var(--rule); border-radius: 0.75rem;
