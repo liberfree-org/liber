@@ -1,0 +1,310 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From St Petersburg to the Russian colony in Geneva, with the other cities that are mentioned along the way.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stp",
+ "author": "Conrad",
+ "view": {
+  "center": [
+   20.0,
+   52.0
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "stp",
+   "name": "St Petersburg",
+   "lat": 59.9343,
+   "lon": 30.3351,
+   "region": "Russia",
+   "about": "The imperial capital, where the university and the ministries are and where the story begins.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c004-p0008",
+    "c005-p0014",
+    "c009-p0005",
+    "c010-p0018",
+    "c011-p0039",
+    "c013-p0032",
+    "c016-p0001",
+    "c017-p0151",
+    "c018-p0032",
+    "c020-p0001",
+    "c021-p0072",
+    "c022-p0067",
+    "c023-p0008",
+    "c024-p0062"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "siberia",
+   "name": "Siberia",
+   "lat": 60.0,
+   "lon": 100.0,
+   "region": "Russia",
+   "about": "The vast eastern region where the empire sent its exiles and prisoners.",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c006-p0178",
+    "c007-p0201",
+    "c010-p0006",
+    "c018-p0073"
+   ],
+   "first": "c006-p0178"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2044,
+   "lon": 6.1432,
+   "region": "Switzerland",
+   "about": "A lakeside city of free speech and refuge, where exiles of every party met and where most of the book is set.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0005",
+    "c004-p0004",
+    "c009-p0004",
+    "c010-p0001",
+    "c011-p0039",
+    "c012-p0109",
+    "c013-p0106",
+    "c015-p0039",
+    "c016-p0037",
+    "c020-p0045",
+    "c021-p0022",
+    "c022-p0044",
+    "c024-p0038"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.3769,
+   "lon": 8.5417,
+   "region": "Switzerland",
+   "about": "Where the Haldin women stayed first, and where an important meeting took place.",
+   "zoom": 7,
+   "named": [
+    "c009-p0004",
+    "c017-p0002",
+    "c020-p0095"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.5197,
+   "lon": 6.6323,
+   "region": "Switzerland",
+   "about": "A lakeside university town along the shore from Geneva.",
+   "zoom": 7,
+   "named": [
+    "c009-p0004",
+    "c012-p0108"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Elsewhere in Europe",
+   "about": "Mentioned as the home of someone who matters in the plot.",
+   "zoom": 6,
+   "named": [
+    "c021-p0004"
+   ],
+   "first": "c021-p0004"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Elsewhere in Europe",
+   "about": "Where a famous exile’s book was printed.",
+   "zoom": 6,
+   "named": [
+    "c012-p0108"
+   ],
+   "first": "c012-p0108"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Elsewhere in Europe",
+   "about": "Where the narrator gets his newspaper, and where one exile’s friend writes for a review.",
+   "zoom": 6,
+   "named": [
+    "c009-p0075",
+    "c018-p0122"
+   ],
+   "first": "c009-p0075"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "geneva"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "stp"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "stp"
+  },
+  {
+   "at": "c006-p0178",
+   "kind": "mention",
+   "place": "siberia"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "stp"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "route",
+   "route": [
+    "stp",
+    "zurich",
+    "geneva"
+   ],
+   "label": "The Haldin women’s road out of Russia"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "mention",
+   "place": "zurich"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "mention",
+   "place": "lausanne"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c012-p0108",
+   "kind": "mention",
+   "place": "lausanne"
+  },
+  {
+   "at": "c012-p0108",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c018-p0122",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "stp"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c021-p0004",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "geneva"
+  }
+ ]
+}
