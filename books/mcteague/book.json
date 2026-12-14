@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/frank-norris/mcteague",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Portrait of a Young Man",
+    "artist": "Ferdinand von Wright",
+    "year": "the 1860s",
+    "source": "https://standardebooks.org/ebooks/frank-norris/mcteague",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -129,6 +138,53 @@
       "file": "ch-023.html",
       "title": "Chapter XXII",
       "words": 3245
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "San Francisco in the 1890s, early dentistry, gold mining, lotteries and the words of the time, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Polk Street across the bay to the Big Dipper mine, and McTeague’s flight south to Keeler and Death Valley. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Jeff Robinson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }

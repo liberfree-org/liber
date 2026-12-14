@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/elizabeth-von-arnim/the-enchanted-april",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Untitled",
+    "artist": "An Unknown Artist",
+    "year": "1923",
+    "source": "https://standardebooks.org/ebooks/elizabeth-von-arnim/the-enchanted-april",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -124,6 +133,41 @@
       "file": "ch-022.html",
       "title": "Chapter XXII",
       "words": 3768
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Hampstead and Kensington, the train to Italy, the Victorian writers Mrs. Fisher claims to have known, money, and the flowers of the garden, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: four guests, an owner and the castle’s servants.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Diana Kiesners’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
