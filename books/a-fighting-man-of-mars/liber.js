@@ -384,14 +384,35 @@
   /* The original-language edition (a "translation" layer): shown in place of the text while it is on,
      paragraph by paragraph at the same place. The book's own files never change; turning it off
      puts the text back exactly as it was. Notes and names are taken off first and put back after. */
-  var swapped = null, swappedBadge = "";
+  var swapped = null, swappedBadge = "", swappedData = null;
+  /* A translation's text is plain, with two marks: **bold** and [a link](href). Built as nodes, never as HTML,
+     so a layer (or an extension) can't slip in markup or script. Links stay inside the book or go to https. */
+  function putInline(target, text) {
+    text.split("\n").forEach(function (line, i) {
+      if (i) target.appendChild(document.createElement("br"));
+      var re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g, at = 0, m;
+      while ((m = re.exec(line))) {
+        if (m.index > at) target.appendChild(document.createTextNode(line.slice(at, m.index)));
+        if (m[1] != null) { var b = document.createElement("strong"); b.textContent = m[1]; target.appendChild(b); }
+        else if (/^(https:\/\/|[\w.-]+\.html\b|#)/.test(m[3])) { var a = document.createElement("a"); a.href = m[3]; a.textContent = m[2]; target.appendChild(a); }
+        else target.appendChild(document.createTextNode(m[2]));
+        at = re.lastIndex;
+      }
+      if (at < line.length) target.appendChild(document.createTextNode(line.slice(at)));
+    });
+  }
+  /* A picture's caption in the edition on the page (a translation layer may carry "captions" by image file). */
+  function capOf(it) {
+    var c = swappedData && swappedData.captions;
+    return (c && it && (c[it.full] || c[it.thumb])) || (it && it.caption) || "";
+  }
   function reapply(kinds) { kinds.forEach(function (k) { reapplyKind(k); }); }
   function applyTranslation(d) {
     if (swapped) return;
     /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
     if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
     ["notes", "people", "wiki", "mynotes"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
-    swapped = []; swappedBadge = d.badge || "";
+    swapped = []; swappedBadge = d.badge || ""; swappedData = d;
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
     section.querySelectorAll("p[id], table[id], h1[id], h2[id], h3[id]").forEach(function (el) {
@@ -399,11 +420,13 @@
       if (!target) return;
       swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
       if (it) {
+        var tl = target.querySelector(".try-label"), text = it.text;
         target.textContent = "";
-        it.text.split("\n").forEach(function (t, i) {
-          if (i) target.appendChild(document.createElement("br"));
-          target.appendChild(document.createTextNode(t));
-        });
+        if (tl && d.tryLabel && text.indexOf(d.tryLabel) === 0) {   /* "Try it" boxes keep their label, in the other language */
+          var lab = document.createElement("span"); lab.className = "try-label"; lab.textContent = d.tryLabel; target.appendChild(lab); target.appendChild(document.createTextNode(" "));
+          text = text.slice(d.tryLabel.length).replace(/^[.:!]?\s*/, "");
+        }
+        putInline(target, text);
         target.setAttribute("lang", d.lang || "fr");
         (it.span || []).slice(1).forEach(function (sid) { var o = document.getElementById(sid); if (o) { swapped.push({ el: o, html: o.innerHTML, lang: o.getAttribute("lang"), hidden: o.style.display }); o.style.display = "none"; } });
       } else if (!/^H\d$/.test(el.tagName) && target.style.display !== "none") {   /* headings without a counterpart stay */
@@ -418,7 +441,7 @@
       x.el.innerHTML = x.html; x.el.style.display = x.hidden;
       if (x.lang) x.el.setAttribute("lang", x.lang); else x.el.removeAttribute("lang");
     });
-    swapped = null;
+    swapped = null; swappedData = null;
     root.classList.remove("lx-translated");
     reapply(["notes", "people", "wiki", "mynotes"]);
   }
@@ -930,8 +953,8 @@
         '<div class="lx-map-acts"><button class="lx-primary" data-follow>Keep the map open</button><a href="places.html">All places ›</a></div>' : "") +
       pics.map(function (m) {
         var it = d.items[m.i];
-        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
-          '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
+        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(capOf(it)) + '">' +
+          '<figcaption>' + esc(capOf(it)) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
       }).join(""));
     box.style.width = w + "px";
     box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
@@ -1082,9 +1105,9 @@
       var k = list[pos], it = d.items[k];
       box.classList.remove("lx-in");
       img.onload = function () { box.classList.add("lx-in"); };
-      img.src = it.full; img.alt = it.caption;
+      img.src = it.full; img.alt = capOf(it);
       var here = isChapter && it.ch === chapterNo;
-      cap.innerHTML = '<span class="lx-light-title">' + esc(it.caption) + "</span>" +
+      cap.innerHTML = '<span class="lx-light-title">' + esc(capOf(it)) + "</span>" +
         '<small>' + esc(it.credit || d.by || "") + "</small>" +
         '<span class="lx-light-meta">' + (list.length > 1 ? (pos + 1) + " of " + list.length : "") +
         (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
@@ -2027,7 +2050,7 @@
         var n = chapterCount(id), name = LAYER_NAMES[id] || id;
         if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
         if (id === "places") return "the story map";
-        if (id === "translation") return (layerInfo(id) || {}).title || "the original";
+        if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
@@ -2053,9 +2076,54 @@
         '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
+  /* The book's other editions (translation layers). With two or more, they are one choice, not a row of switches. */
+  function editions(withExt) {
+    return manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && kindOf(l.id) === "translation" && (withExt || !l.ext); }) : [];
+  }
+  function originalName() {
+    var code = String(manifest && manifest.language || "").split("-")[0];
+    try { var n = code && new Intl.DisplayNames([code], { type: "language" }).of(code); if (n) return "Original (" + n.charAt(0).toUpperCase() + n.slice(1) + ")"; } catch (e) {}
+    return "Original";
+  }
+  function editionOn(list) { return (list || editions(true)).filter(function (l) { return isOn(l.id); })[0]; }
+  /* Show one edition (or the original, with id ""): one at a time, the rest of the layers as they were. */
+  function chooseEdition(id) {
+    return applyLayers(toggleable().filter(function (x) { return kindOf(x) !== "translation" ? isOn(x) : x === id; }));
+  }
+  var langStyled = false;
+  function langStyle() {
+    if (langStyled) return; langStyled = true;
+    var st = document.createElement("style");
+    st.textContent =
+      ".lx-lang{align-items:center;cursor:default}.lx-lang>span{flex:1}" +
+      ".lx-lang select{flex:none;max-width:12rem;font:600 .95rem var(--sans,system-ui,sans-serif);color:var(--ink,inherit);background:var(--paper,#fff);" +
+        "border:1px solid var(--rule,#ccc);border-radius:.5rem;padding:.45rem .5rem;min-height:2.6rem}" +
+      ".lx-langmenu{position:fixed;z-index:8;min-width:11rem;background:var(--paper,#fff);color:var(--ink,inherit);border:1px solid var(--rule,#ccc);border-radius:.7rem;" +
+        "box-shadow:0 8px 28px rgba(0,0,0,.18);padding:.3rem;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-langmenu .lx-lm-h{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777);padding:.55rem .7rem .35rem}" +
+      ".lx-langmenu button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;border:0;background:none;color:inherit;font:500 1rem var(--sans,system-ui,sans-serif);" +
+        "text-align:left;padding:.5rem .7rem;border-radius:.45rem;cursor:pointer}" +
+      ".lx-langmenu button::before{content:'';width:1rem;flex:none;text-align:center}" +
+      ".lx-langmenu button[aria-checked=true]{color:var(--accent,#7a2e2a);font-weight:700}.lx-langmenu button[aria-checked=true]::before{content:'✓'}" +
+      ".lx-langmenu button:hover,.lx-langmenu button:focus-visible{background:color-mix(in srgb,var(--accent,#7a2e2a) 9%,transparent);outline:none}" +
+      ".lx-langmenu .lx-lm-ai{font-size:.72rem;color:var(--muted,#777);padding:.35rem .7rem .45rem;border-top:1px solid var(--rule,#ddd);margin-top:.25rem}" +
+      ".lx-tabs button .lx-caret{font-size:.6rem;margin-left:.15rem}";
+    document.head.appendChild(st);
+  }
+  function languageRow() {
+    langStyle();
+    var eds = editions(false), on = editionOn(eds);
+    return '<label class="lx-toggle lx-lang"><span><strong>Language</strong><small>The whole book in another language, paragraph by paragraph, at the same place. ' +
+      '<span class="lx-ai">AI-translated</span></small></span><select data-edition aria-label="Language">' +
+      '<option value="">' + esc(originalName()) + "</option>" +
+      eds.map(function (l) { return '<option value="' + esc(l.id) + '"' + (on && on.id === l.id ? " selected" : "") + ' lang="' + esc(l.lang || "") + '">' + esc(l.badge || l.title) + "</option>"; }).join("") +
+      "</select></label>";
+  }
   function layerRows() {
     var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates" && !l.ext; }) : [];
+    var menu = editions(false).length > 1, placed = false;
     return layers.map(function (l) {
+      if (menu && kindOf(l.id) === "translation") { if (placed) return ""; placed = true; return languageRow(); }
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
         "</small></span></label>";
@@ -2239,6 +2307,8 @@
     }
     function syncAll() {
       s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
+      var ed = s.querySelector("[data-edition]"), now = editionOn(editions(false));
+      if (ed) ed.value = now ? now.id : "";
       syncFollow();
     }
     s.querySelectorAll("[data-layer]").forEach(function (box) {
@@ -2247,6 +2317,8 @@
                                 : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
       });
     });
+    var edSel = s.querySelector("[data-edition]");
+    if (edSel) edSel.addEventListener("change", function () { chooseEdition(edSel.value).then(function () { syncAll(); if (tabsBar) { tabNow = tabText = edSel.value ? "text2" : "text"; relabelLang(); markTabs(); } }); });
     s.querySelectorAll('[name="lx-voice"]').forEach(function (r) {
       r.addEventListener("change", function () {
         save("liber:voice", r.value);
@@ -2584,7 +2656,11 @@
     }
     function first(test) { return ls.filter(test)[0]; }
     var tr = first(function (l) { return kindOf(l.id) === "translation"; });
-    if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2", textLike: true });
+    var eds = ls.filter(function (l) { return kindOf(l.id) === "translation"; });
+    if (eds.length > 1) {
+      var edOn = editionOn(eds);
+      out.push({ id: "text2", key: "text2", layer: (edOn || eds[0]).id, label: edOn ? edOn.badge || edOn.title : "Language", textLike: true, menu: true });
+    } else if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2", textLike: true });
     if (layerInfo("places")) out.push({ id: "map", key: "map", label: "Map" });
     if (layerInfo("plates")) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
     var notes = ls.filter(function (l) { return kindOf(l.id) === "notes"; });
@@ -2664,10 +2740,11 @@
     tabsBar.setAttribute("role", "tablist"); tabsBar.setAttribute("aria-label", "Layers");
     if (!section.id) section.id = "lx-text";
     tabList.forEach(function (t) {
-      var b = el("button", "", tabIcon(t.key) + "<span>" + esc(t.label) + "</span>");
+      var b = el("button", "", tabIcon(t.key) + "<span>" + esc(t.label) + (t.menu ? '<span class="lx-caret" aria-hidden="true">▾</span>' : "") + "</span>");
       b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id; b.id = "lx-tab-" + t.id;
+      if (t.menu) { langStyle(); b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false"); }
       b.setAttribute("aria-controls", t.textLike ? section.id : "lx-tabpanel");
-      b.addEventListener("click", function () { openTab(t.id); });
+      b.addEventListener("click", function () { openTab(t.id, true); });
       tabsBar.appendChild(b);
     });
     /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
@@ -2689,7 +2766,7 @@
     document.body.appendChild(tabsBar);
     layout(); goTo(keep);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
-    tabNow = tabText = tr && isOn(tr.layer) ? "text2" : "text";
+    tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
     if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
     markTabs();
@@ -2766,11 +2843,20 @@
     if (tabMap) { tabMap.destroy(); tabMap = null; }
     if (tabPanel) { tabPanel.remove(); tabPanel = null; }
   }
-  function openTab(id) {
+  function openTab(id, tapped) {
     var t = tabList.filter(function (x) { return x.id === id; })[0];
     if (!t) return;
     closeSheet();
     var tr = tabList.filter(function (x) { return x.id === "text2"; })[0];
+    if (t.menu && tapped) { langMenu(); return; }
+    if (t.menu) { closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return; }
+    closeLangMenu();
+    if (t.textLike && tr && tr.menu) {   /* Text: back to the original edition */
+      closePanel();
+      tabNow = tabText = id; markTabs();
+      (editionOn() ? chooseEdition("") : Promise.resolve()).then(function () { relabelLang(); relayout(); tabDots(); });
+      return;
+    }
     if (t.textLike) {
       closePanel();
       tabNow = tabText = id; markTabs();
@@ -2796,6 +2882,65 @@
       var by = '<p class="lx-tp-sub">' + esc(t.label) + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</p>";
       TAB_PANELS[id](box, head + by, ds, { anchor: anchor, last: last, t: t });
     });
+  }
+  /* The Language tab: a short menu above it (Original and each edition), instead of one tab per language. */
+  var langMenuBox = null;
+  function relabelLang() {
+    var t = tabList.filter(function (x) { return x.menu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    if (!b) return;
+    var on = editionOn();
+    t.label = on ? on.badge || on.title : "Language"; if (on) t.layer = on.id;
+    b.querySelector("span").firstChild.nodeValue = t.label;
+  }
+  function closeLangMenu(back) {
+    if (!langMenuBox) return;
+    langMenuBox.remove(); langMenuBox = null;
+    document.removeEventListener("pointerdown", langOutside, true);
+    var b = tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    if (b) { b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  }
+  function langOutside(e) {
+    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="text2"]'))) closeLangMenu();
+  }
+  function langMenu() {
+    if (langMenuBox) { closeLangMenu(true); return; }
+    var b = tabsBar.querySelector('[data-tab="text2"]'), eds = editions(true), on = editionOn(eds);
+    var opts = [{ id: "", label: originalName() }].concat(eds.map(function (l) { return { id: l.id, label: l.badge || l.title, lang: l.lang }; }));
+    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">Language</div>' +
+      opts.map(function (o) {
+        var cur = on ? on.id === o.id : !o.id;
+        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + cur + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
+      }).join("") + '<div class="lx-lm-ai">Machine translations · <span class="lx-ai">AI-written</span></div>');
+    langMenuBox.setAttribute("role", "menu"); langMenuBox.setAttribute("aria-labelledby", "lx-lm-h");
+    document.body.appendChild(langMenuBox);
+    var r = b.getBoundingClientRect(), w = langMenuBox.offsetWidth;
+    langMenuBox.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    langMenuBox.style.bottom = (innerHeight - r.top + 6) + "px";
+    b.setAttribute("aria-expanded", "true");
+    var items = [].slice.call(langMenuBox.querySelectorAll("[data-ed]"));
+    items.forEach(function (x) {
+      x.addEventListener("click", function () {
+        var id = x.dataset.ed;
+        closeLangMenu(true);
+        closePanel();
+        tabNow = tabText = id ? "text2" : "text"; markTabs();
+        chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+      });
+    });
+    langMenuBox.addEventListener("keydown", function (e) {
+      var i = items.indexOf(document.activeElement), to = -1;
+      if (e.key === "ArrowDown") to = (i + 1) % items.length;
+      else if (e.key === "ArrowUp") to = (i - 1 + items.length) % items.length;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = items.length - 1;
+      else if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); closeLangMenu(true); }
+      else { if (e.key === " " || e.key === "Enter") e.stopPropagation(); return; }
+      e.stopPropagation();
+      if (to >= 0) { e.preventDefault(); items[to].focus(); }
+    });
+    var cur = items.filter(function (x) { return x.getAttribute("aria-checked") === "true"; })[0] || items[0];
+    setTimeout(function () { cur.focus(); }, 0);
+    document.addEventListener("pointerdown", langOutside, true);
   }
   /* Back to the text at a paragraph, with a short flash so the eye finds it. */
   function backTo(p) {
@@ -2934,8 +3079,8 @@
     pictures: function (box, head, ds) {
       var list = nowFirst(chapterItems(ds[0]));
       box.innerHTML = head + (list.length ? '<div class="lx-tp-grid">' + list.map(function (x) {
-        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(x.it.caption) + '">' +
-          "<figcaption>" + esc(x.it.caption) + "</figcaption></figure>";
+        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">' +
+          "<figcaption>" + esc(capOf(x.it)) + "</figcaption></figure>";
       }).join("") + "</div>" : '<p class="lx-tp-empty">No pictures in this chapter.</p>') +
         (layerInfo("plates") ? '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>' : "");
       var order = list.map(function (x) { return x.i; });
