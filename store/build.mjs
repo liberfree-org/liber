@@ -99,6 +99,16 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
     writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n</head>"));
   }
 }
+// Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
+// preview link can show a book before it is in the catalog. Production never serves them from here.
+if (process.env.VERCEL_ENV === "preview") {
+  const review = read("preview-books.json").books;
+  await pull(review.map((slug) => join(booksDir, slug))); // their pictures, from R2 by fingerprint
+  for (const slug of review) {
+    cpSync(join(booksDir, slug), join(dist, slug), { recursive: true });
+    console.log(`preview: copied ${slug}`);
+  }
+}
 // The classic edition: an EPUB of every free book, for reading apps that can't open Liber books yet
 // (Apple Books, Kobo, KOReader, Thorium). It points readers back to the enhanced edition here.
 const SITE = "https://bookstream.global";
@@ -255,6 +265,9 @@ writeFileSync(join(dist, "index.html"), page({
 </section>
 ${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
   ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
+</section>` : ""}
+${bySlug.get("the-journals-of-lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
+  ${botdCard(bySlug.get("the-journals-of-lewis-and-clark"), "", "New · The Lewis and Clark journals, day by day")}
 </section>` : ""}
 <section class="botd" id="botd" aria-label="Book of the Day">
   ${botdCard(botdToday, "", "Book of the Day")}
