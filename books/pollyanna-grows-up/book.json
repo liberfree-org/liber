@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/eleanor-h-porter/pollyanna-grows-up",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Nini in the Garden (Nini Lopez)",
+    "artist": "Pierre-Auguste Renoir",
+    "year": "1876",
+    "source": "https://standardebooks.org/ebooks/eleanor-h-porter/pollyanna-grows-up",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -217,6 +226,41 @@
       "title": "Notes",
       "kind": "notes",
       "words": 6
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "1910s Boston, New England summer boarders, the glad game, money and motorcars, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Mary Anderson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

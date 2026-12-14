@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/g-k-chesterton/the-club-of-queer-trades",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Édouard Manet",
+    "artist": "Henri Fantin-Latour",
+    "year": "1867",
+    "source": "https://standardebooks.org/ebooks/g-k-chesterton/the-club-of-queer-trades",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -50,6 +59,41 @@
       "title": "Chapter VI",
       "subtitle": "The Eccentric Seclusion of the Old Lady",
       "words": 8932
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Edwardian London’s clubs, coins and suburbs, and the soldiers, sects and writers Chesterton mentions, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, without giving away any trade.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "David Barnes’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

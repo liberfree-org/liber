@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/george-bernard-shaw/back-to-methuselah",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "The Garden of Eden",
+    "artist": "Roelant Savery",
+    "year": "1622",
+    "source": "https://standardebooks.org/ebooks/george-bernard-shaw/back-to-methuselah",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -79,6 +88,41 @@
       "title": "Part V",
       "subtitle": "As Far as Thought Can Reach AD 31,920",
       "words": 18215
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Lamarck, Darwin and Weismann, Lloyd George and Asquith, the First World War and Shaw’s allusions, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, part by part from Eden to AD 31,920.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Thomas A. Copeland’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
