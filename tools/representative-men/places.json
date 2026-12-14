@@ -1,0 +1,277 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The cities and battlefields of the seven lives, in the order Emerson reaches them.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Emerson",
+ "start": "athens",
+ "view": {
+  "world": false,
+  "center": [
+   12,
+   45
+  ],
+  "zoom": 3.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "greece-and-egypt",
+   "Plato’s world",
+   [
+    "Greece",
+    "Egypt"
+   ]
+  ],
+  [
+   "italy",
+   "Italy and Sicily",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "sweden-and-england",
+   "Swedenborg and Shakespeare",
+   [
+    "Sweden",
+    "England"
+   ]
+  ],
+  [
+   "france",
+   "Montaigne and Napoleon",
+   [
+    "France"
+   ]
+  ],
+  [
+   "central-europe",
+   "Goethe and Austerlitz",
+   [
+    "Germany",
+    "Moravia"
+   ]
+  ],
+  [
+   "atlantic",
+   "Napoleon in exile",
+   [
+    "Atlantic"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "region": "Greece",
+   "names": [
+    "Athens"
+   ],
+   "about": "The city of Socrates and Plato, where Plato taught in the Academy.",
+   "major": true
+  },
+  {
+   "id": "megara",
+   "name": "Megara",
+   "lat": 37.99,
+   "lon": 23.35,
+   "region": "Greece",
+   "names": [
+    "Megara"
+   ],
+   "about": "A Greek city west of Athens where Plato went after Socrates died."
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 28.0,
+   "lon": 30.8,
+   "region": "Egypt",
+   "names": [
+    "Egypt"
+   ],
+   "about": "Where Plato is said to have studied, and later the scene of Napoleon’s campaign.",
+   "approx": true
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.6,
+   "lon": 14.0,
+   "region": "Italy",
+   "names": [
+    "Sicily"
+   ],
+   "about": "The island whose ruler at Syracuse invited Plato to his court.",
+   "approx": true
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.33,
+   "lon": 18.07,
+   "region": "Sweden",
+   "names": [
+    "Stockholm"
+   ],
+   "about": "Swedenborg’s birthplace and the capital of Sweden.",
+   "major": true
+  },
+  {
+   "id": "stratford",
+   "name": "Stratford",
+   "lat": 52.19,
+   "lon": -1.71,
+   "region": "England",
+   "names": [
+    "Stratford"
+   ],
+   "about": "Shakespeare’s home town on the river Avon."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The city where Shakespeare worked in the theatre and where Swedenborg died.",
+   "major": true
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.58,
+   "region": "France",
+   "names": [
+    "Bordeaux"
+   ],
+   "about": "The region of Montaigne’s estate and his early career in the law."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, named across the book as the centre of Napoleon’s power and of fashion.",
+   "major": true
+  },
+  {
+   "id": "austerlitz",
+   "name": "Austerlitz",
+   "lat": 49.14,
+   "lon": 16.88,
+   "region": "Moravia",
+   "names": [
+    "Austerlitz"
+   ],
+   "about": "Site of Napoleon’s great victory of 1805, in present-day Czechia."
+  },
+  {
+   "id": "weimar",
+   "name": "Weimar",
+   "lat": 50.98,
+   "lon": 11.33,
+   "region": "Germany",
+   "names": [
+    "Weimar"
+   ],
+   "about": "The small court town where Goethe lived for most of his life.",
+   "major": true
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.71,
+   "region": "Atlantic",
+   "names": [
+    "St. Helena"
+   ],
+   "about": "The remote South Atlantic island where Napoleon was held after his fall."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "Returning to Athens, he gave lessons, in the Academy",
+   "athens"
+  ],
+  [
+   2,
+   "He then went to Megara",
+   "megara"
+  ],
+  [
+   2,
+   "then into Egypt, where he stayed a long time",
+   "egypt"
+  ],
+  [
+   2,
+   "to the court of Sicily",
+   "sicily"
+  ],
+  [
+   3,
+   "born in Stockholm, in 1688",
+   "stockholm"
+  ],
+  [
+   3,
+   "died at London, March 29, 1772",
+   "london"
+  ],
+  [
+   4,
+   "retired from the practice of law, at Bordeaux",
+   "bordeaux"
+  ],
+  [
+   4,
+   "when in Paris, in 1833",
+   "paris"
+  ],
+  [
+   5,
+   "when he left Stratford, and went up to London",
+   "stratford"
+  ],
+  [
+   6,
+   "scene after the battle of Austerlitz",
+   "austerlitz"
+  ],
+  [
+   6,
+   "Memoirs, dictated at",
+   "st-helena"
+  ],
+  [
+   7,
+   "after his settlement at Weimar",
+   "weimar"
+  ]
+ ],
+ "routes": [],
+ "mentions": []
+}
