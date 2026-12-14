@@ -1,0 +1,224 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From San Francisco to a small town on the Pacific coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town of Quesada is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hammett",
+ "start": "san-francisco",
+ "view": {
+  "world": false,
+  "center": [
+   -105,
+   38.5
+  ],
+  "zoom": 2.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "california",
+   "The California coast",
+   [
+    "California"
+   ]
+  ],
+  [
+   "east",
+   "New York, Virginia and Nevada",
+   [
+    "New York",
+    "Virginia",
+    "Nevada"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "The city where the Continental Agency has its office and where the Leggetts live. Nob Hill, Geary Street and the Hall of Justice are all here.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "lat": 37.8716,
+   "lon": -122.2727,
+   "region": "California",
+   "names": [
+    "Berkeley"
+   ],
+   "about": "Across the bay from San Francisco. A former housekeeper of the Leggetts is said to be with a family here.",
+   "zoom": 7
+  },
+  {
+   "id": "los-angeles",
+   "name": "Los Angeles",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "region": "California",
+   "names": [
+    "Los Angeles"
+   ],
+   "about": "Where friends of Gabrielle’s, a Mr. and Mrs. Harper, are said to live.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "Where the Continental Agency has another office, which the Op wires for news of a dead man, and where Fitzstephan and the Op first met.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sing-sing",
+   "name": "Sing Sing",
+   "lat": 41.1625,
+   "lon": -73.8576,
+   "region": "New York",
+   "names": [
+    "Sing Sing"
+   ],
+   "about": "The state prison at Ossining on the Hudson, named in a telegram about the dead man’s past.",
+   "zoom": 7
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester, Virginia",
+   "lat": 39.1857,
+   "lon": -78.1633,
+   "region": "Virginia",
+   "names": [
+    "Winchester"
+   ],
+   "about": "The town in the Shenandoah Valley that Minnie Hershey is said to have come from.",
+   "zoom": 7
+  },
+  {
+   "id": "reno",
+   "name": "Reno",
+   "lat": 39.5296,
+   "lon": -119.8138,
+   "region": "Nevada",
+   "names": [
+    "Reno"
+   ],
+   "about": "Nevada’s quick marriage and divorce city, mentioned as the place people ran off to marry.",
+   "zoom": 7
+  },
+  {
+   "id": "san-mateo",
+   "name": "San Mateo",
+   "lat": 37.563,
+   "lon": -122.3255,
+   "region": "California",
+   "names": [
+    "San Mateo"
+   ],
+   "about": "A town south of San Francisco, where a family named Jeffries lives.",
+   "zoom": 7
+  },
+  {
+   "id": "napa",
+   "name": "Napa",
+   "lat": 38.2975,
+   "lon": -122.2869,
+   "region": "California",
+   "names": [
+    "Napa"
+   ],
+   "about": "Site of the state asylum for the insane, north of San Francisco.",
+   "zoom": 7
+  },
+  {
+   "id": "quesada",
+   "name": "Quesada",
+   "lat": 37.15,
+   "lon": -122.35,
+   "region": "California",
+   "names": [
+    "Quesada"
+   ],
+   "about": "A small invented town on the Pacific coast. Placed roughly: Hammett never says exactly where it is, only that it lies south of San Francisco by rail and road.",
+   "zoom": 7,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "san-francisco"
+  ],
+  [
+   17,
+   "Eric Collinson wired me from Quesada",
+   "quesada"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   5,
+   "Berkeley section of the telephone directory",
+   "berkeley"
+  ],
+  [
+   4,
+   "Winchester, Virginia",
+   "winchester"
+  ],
+  [
+   6,
+   "drove up from Los Angeles",
+   "los-angeles"
+  ],
+  [
+   7,
+   "released from Sing Sing",
+   "sing-sing"
+  ],
+  [
+   7,
+   "New York office",
+   "new-york"
+  ],
+  [
+   15,
+   "Reno",
+   "reno"
+  ],
+  [
+   22,
+   "Napa will get it",
+   "napa"
+  ],
+  [
+   24,
+   "Jeffries’ place in San Mateo",
+   "san-mateo"
+  ]
+ ]
+}
