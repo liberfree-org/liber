@@ -1,0 +1,224 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places on the way to Caspak.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Caspak and Caprona are invented and are not mapped.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "start": "santa-monica",
+ "view": {
+  "world": true,
+  "center": [
+   -60,
+   25
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "home",
+   "California and the college",
+   [
+    "California",
+    "Illinois",
+    "Hawaii"
+   ]
+  ],
+  [
+   "europe",
+   "The war at sea and in Germany",
+   [
+    "Greenland",
+    "English Channel",
+    "Germany",
+    "France"
+   ]
+  ],
+  [
+   "the-atlantic-and-pacific",
+   "South America and the Pacific",
+   [
+    "British Guiana",
+    "Pacific Ocean"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "greenland",
+   "name": "Greenland",
+   "lat": 68.7,
+   "lon": -52.9,
+   "region": "Greenland",
+   "names": [
+    "Greenland"
+   ],
+   "about": "The frame story opens here, with a summer visitor who finds a bottle on the shore.",
+   "approx": true
+  },
+  {
+   "id": "santa-monica",
+   "name": "Santa Monica",
+   "lat": 34.019,
+   "lon": -118.491,
+   "region": "California",
+   "names": [
+    "Santa Monica"
+   ],
+   "about": "Tyler’s home town and his father’s shipyard. The story ends where it began.",
+   "major": true
+  },
+  {
+   "id": "channel",
+   "name": "English Channel",
+   "lat": 50.2,
+   "lon": -1.0,
+   "region": "English Channel",
+   "names": [
+    "Channel"
+   ],
+   "about": "The sea between England and France, where the tug finds the survivors and the U-33 is taken.",
+   "approx": true
+  },
+  {
+   "id": "kiel",
+   "name": "Kiel",
+   "lat": 54.323,
+   "lon": 10.14,
+   "region": "Germany",
+   "names": [
+    "Kiel"
+   ],
+   "about": "The German naval port. Von Schoenvorts offers to take the submarine there."
+  },
+  {
+   "id": "georgetown",
+   "name": "Georgetown",
+   "lat": 6.8,
+   "lon": -58.16,
+   "region": "British Guiana",
+   "names": [
+    "Georgetown"
+   ],
+   "about": "The port the U-33 hopes to reach on the coast of South America."
+  },
+  {
+   "id": "south-pacific",
+   "name": "South Pacific",
+   "lat": -25.0,
+   "lon": -135.0,
+   "region": "Pacific Ocean",
+   "names": [
+    "South Pacific"
+   ],
+   "about": "Open ocean where the U-33 hunts shipping after the Germans retake her.",
+   "approx": true
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "Hawaii",
+   "names": [
+    "Honolulu"
+   ],
+   "about": "Port of call for the steamer that brings Mr. Tyler Sr. home."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Brady’s home town, mentioned in passing."
+  },
+  {
+   "id": "la-chapelle",
+   "name": "La Chapelle-aux-Saints",
+   "lat": 45.0,
+   "lon": 1.7,
+   "region": "France",
+   "names": [
+    "La Chapelle-aux-Saints"
+   ],
+   "about": "The village in the Corrèze where the skeleton of an old Neanderthal man was found in 1908."
+  },
+  {
+   "id": "stanford",
+   "name": "Stanford University",
+   "lat": 37.428,
+   "lon": -122.17,
+   "region": "California",
+   "names": [
+    "Leland-Stanford"
+   ],
+   "about": "Where Tyler went to college and, he says, a hopeless time with girls."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "I had come to Greenland",
+   "greenland"
+  ],
+  [
+   2,
+   "My home is in Santa Monica",
+   "santa-monica"
+  ],
+  [
+   3,
+   "peace upon the Channel",
+   "channel"
+  ],
+  [
+   3,
+   "There is only one place you can go",
+   "kiel"
+  ],
+  [
+   4,
+   "Georgetown, British Guiana",
+   "georgetown"
+  ],
+  [
+   4,
+   "The very first day we entered the South Pacific",
+   "south-pacific"
+  ],
+  [
+   13,
+   "The last steamer in from Honolulu",
+   "honolulu"
+  ],
+  [
+   6,
+   "the traffic-squad of the Chicago police force",
+   "chicago"
+  ],
+  [
+   7,
+   "the so-called Neanderthal man of",
+   "la-chapelle"
+  ],
+  [
+   2,
+   "Leland-Stanford",
+   "stanford"
+  ]
+ ],
+ "routes": [],
+ "mentions": []
+}
