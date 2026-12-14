@@ -35,7 +35,7 @@ const SYNC = '<script defer src="/shelf/sync.js"></script>';
 const ACCOUNT = '<script defer src="/account.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
-const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [9999, "1900 to 1930"]];
+const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
 const yearLabel = (y) => (y < 0 ? `c. ${-y} BC` : y < 1000 ? `c. ${y}` : String(y));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -253,6 +253,9 @@ writeFileSync(join(dist, "index.html"), page({
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. Free to read, and yours to keep.</p>
 </section>
+${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
+  ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
+</section>` : ""}
 <section class="botd" id="botd" aria-label="Book of the Day">
   ${botdCard(botdToday, "", "Book of the Day")}
   <script type="application/json" id="botd-data">${JSON.stringify(live.map((b) => b.slug))}</script>
