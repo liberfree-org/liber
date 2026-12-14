@@ -183,7 +183,7 @@ export function buildBook(model, opts = {}) {
   };
   if (notes.length) {
     report.notes = notes.length;
-    manifest.layers = [{ id: "notes", file: "layers/notes.json", title: "Notes", about: `${authorLine ? authorLine + "’s" : "The author’s"} own notes. Tap an underlined phrase to read one.`, ai: false, on: true }];
+    manifest.layers = [{ id: "notes", file: "layers/notes.json", title: "Notes", about: `${authorLine ? authorLine + (/s$/i.test(authorLine) ? "’" : "’s") : "The author’s"} own notes. Tap an underlined phrase to read one.`, ai: false, on: true }];
     files.set("layers/notes.json", JSON.stringify({ "liber-layer": "0.1", kind: "notes", id: "notes", title: "Notes",
       description: "The author’s notes, from the footnotes of the manuscript.", by: authorLine || "The author", ai: false,
       licence: rights === "all-rights-reserved" ? "all-rights-reserved" : rights, items: notes }, null, 2) + "\n");
