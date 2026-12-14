@@ -2365,14 +2365,12 @@
   }
 
   /* ---------- bookplate: "From the Library of …" on the title page ----------
-     Drawn on this device only: the reader's own name (⚙ › Bookplate) or, failing that, the email of the store
-     account they're signed in to. Never written into the book, its .liber file, an export or a share. */
+     Members only (signed in to a store account). Drawn on this device only: the member's own name (⚙ › Bookplate)
+     or, failing that, their account email. Never written into the book, its .liber file, an export or a share. */
   function plateName() {
-    var p = load("liber:bookplate", {}) || {};
-    if (p.off) return "";
-    if (p.name) return String(p.name);
-    var A = window.LiberAccount;
-    return A && A.signedIn() && A.email() ? A.email() : "";
+    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount;
+    if (p.off || !(A && A.signedIn())) return "";   /* members only: no account, no plate */
+    return p.name ? String(p.name) : A.email() || "";
   }
   function bookplate() {
     var head = document.querySelector(".title-page .book-head");
@@ -2390,6 +2388,7 @@
   }
   function plateBlock() {
     var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount, mail = A && A.signedIn() && A.email();
+    if (!(A && A.signedIn())) return "";
     return '<div class="lx-kicker">Bookplate</div>' +
       '<label class="lx-toggle"><input type="checkbox" data-plate-on' + (p.off ? "" : " checked") + '><span><strong>From the Library of …</strong>' +
       "<small>Shown on each book’s title page, on this device only. Never written into the book or anything you share.</small></span></label>" +
