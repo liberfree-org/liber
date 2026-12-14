@@ -1146,6 +1146,8 @@
     t = String(t || "").trim();
     var m = t.match(/^([A-Za-z]+) the ([A-Za-z]+)$/), k = m ? ORDINALS.indexOf(m[2].toLowerCase()) : -1;
     if (k >= 0) return { type: m[1], numeral: ROMANS[k], n: k + 1 };
+    m = t.match(/^(Part|Book|Volume) ([A-Za-z]+)$/i); k = m ? ORDINALS.indexOf(m[2].toLowerCase()) : -1;   /* "Book First" (Henry James) */
+    if (k >= 0) return { type: m[1], numeral: ROMANS[k], n: k + 1 };
     m = t.match(/^([A-Za-z]+)\.?\s+([IVXLCDM]+|\d+)\.?$/);
     if (m && toNum(m[2])) return { type: m[1], numeral: m[2], n: toNum(m[2]) };
     return null;
@@ -1157,10 +1159,21 @@
     var entries = list.map(function (c, i) { return { n: i + 1, file: c.file, title: c.title || "", label: c.label, part: -1 }; });
     var parts = [];
     if (m && m.parts && m.parts.length) {
-      m.parts.forEach(function (p) { parts.push({ title: p.title, from: p.from, page: null }); });
+      m.parts.forEach(function (p) {
+        /* A listed part that starts on its own page ("Book II") uses that page as its heading. */
+        var e = entries[p.from - 1], own = !!e && (e.title === p.title || isPartTitle(e.title));
+        if (own) e.isPart = true;
+        parts.push({ title: p.title, from: p.from, page: own ? p.from : null });
+      });
     } else {
       entries.forEach(function (e, i) {
-        if (list[i].words === 0 && isPartTitle(e.title)) { e.isPart = true; parts.push({ title: e.title, from: e.n, page: e.n }); }
+        /* A part page may carry an epigraph or a short verse (Tristram Shandy's Book III, Tom
+           Jones's books): still a part, as long as chapters follow it rather than another part. */
+        var next = entries[i + 1], w = list[i].words || 0;
+        var sameKind = next && isPartTitle(e.title) && isPartTitle(next.title) && parseTitle(next.title).type.toLowerCase() === parseTitle(e.title).type.toLowerCase();
+        if (isPartTitle(e.title) && (w === 0 || (w <= 600 && next && !sameKind))) {
+          e.isPart = true; parts.push({ title: e.title, from: e.n, page: e.n });
+        }
       });
       if (!parts.length && tocParts) tocParts.forEach(function (p) { parts.push({ title: p.title, from: p.from, page: null }); });
     }
@@ -2310,19 +2323,25 @@
       var groups = [], g = null;
       st.entries.forEach(function (e) {
         if (!g || g.key !== e.part) {
-          g = { key: e.part, title: e.part >= 0 ? st.parts[e.part].title : "", page: null, cells: [], links: [] };
+          g = { key: e.part, title: e.part >= 0 ? st.parts[e.part].title : "", page: null, runs: [] };
           groups.push(g);
         }
         if (e.isPart) { g.page = e.n; return; }
-        (e.num ? g.cells : g.links).push(e);
+        /* Runs in reading order: a preface between two chapters (Tristram Shandy) or an
+           epilogue sits where the book puts it, not above the grid. */
+        var kind = e.num ? "cells" : "links", last = g.runs[g.runs.length - 1];
+        if (!last || last.kind !== kind) g.runs.push(last = { kind: kind, items: [] });
+        last.items.push(e);
       });
       var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + groups.map(function (g) {
         var big = g.key >= 0 && st.parts[g.key].isOuter ? ' style="font-size:0.9rem;color:var(--ink);margin-top:1rem"' : "";
         var head = g.page ? '<p class="lx-part"' + big + '><a href="' + st.entries[g.page - 1].file + '"' + cur(g.page) +
             ' style="color:inherit' + (g.page === chapterNo ? ";text-decoration:underline" : "") + '">' + esc(g.title) + "</a></p>"
           : g.title ? '<p class="lx-part">' + esc(g.title) + "</p>" : "";
-        return head + (g.links.length ? '<div class="lx-extras" style="flex-wrap:wrap;gap:0.3rem 1.1rem;padding:0.4rem 0 0">' + g.links.map(link).join("") + "</div>" : "") +
-          (g.cells.length ? '<div class="lx-chgrid">' + g.cells.map(cell).join("") + "</div>" : "");
+        return head + g.runs.map(function (r) {
+          return r.kind === "links" ? '<div class="lx-extras" style="flex-wrap:wrap;gap:0.3rem 1.1rem;padding:0.4rem 0">' + r.items.map(link).join("") + "</div>"
+            : '<div class="lx-chgrid">' + r.items.map(cell).join("") + "</div>";
+        }).join("");
       }).join("") + '<div class="lx-extras"><a href="index.html">Title page ›</a>' +
         (manifest && manifest.extras ? manifest.extras.map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>"; }).join("") : "") +
         "</div>", "lx-chapters");
