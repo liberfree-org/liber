@@ -142,7 +142,7 @@ html,body{margin:0}body{font-family:G;-webkit-font-smoothing:antialiased}
 .b .win{position:absolute;left:90px;right:90px;top:84px;height:450px;background-size:100% 100%;border:1px solid var(--c);box-shadow:0 0 0 8px #f4ede1,0 0 0 9px var(--c)}
 .b .win.oval{border-radius:50%}
 .b .tb{position:absolute;top:556px;left:60px;right:60px;height:190px;display:flex;flex-direction:column;justify-content:center}
-.b .au{position:absolute;top:762px;width:100%;font-size:23px;letter-spacing:7px;text-transform:uppercase}
+.b .au{position:absolute;top:762px;width:100%;font-size:23px;letter-spacing:7px;text-transform:uppercase;white-space:nowrap;padding:0 70px;box-sizing:border-box}
 .b .mk{position:absolute;top:818px;width:100%;font-size:14px;letter-spacing:8px;color:var(--c)}
 h1{font-weight:400;line-height:1.02;margin:0}
 h1 .w{display:block;text-wrap:balance}h1 i{display:block;font-size:.5em;color:var(--c);line-height:1.15}
@@ -196,7 +196,9 @@ window.ink = async (src, fallbackSeed) => {
 window.fit = () => { const box = document.querySelector(".tb"), h = box.querySelector("h1");
   let size = document.querySelector(".cv.c") ? 64 : document.querySelector(".cv.vc") ? 66 : document.querySelector(".cv.a") ? 60 : 64; h.style.fontSize = size + "px";
   while ((h.scrollHeight > box.clientHeight || h.scrollWidth > box.clientWidth) && size > 30) h.style.fontSize = (size -= 2) + "px";
-  const au = document.querySelector(".au"); let a = 23; while (au.scrollWidth > au.clientWidth + 1 && a > 14) au.style.fontSize = (a -= 1) + "px"; };
+  const au = document.querySelector(".au"), cs = getComputedStyle(au), rg = document.createRange(); rg.selectNodeContents(au);
+  const room = au.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let a = 23;
+  while (rg.getBoundingClientRect().width > room + 1 && a > 14) { au.style.fontSize = (a -= 1) + "px"; au.style.letterSpacing = Math.max(3, a * 0.3) + "px"; } };
 </script></body></html>`;
 
 // ---------- render ----------

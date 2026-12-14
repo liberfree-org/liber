@@ -1824,6 +1824,7 @@
   }
   function speakFrom(i) {
     var list = blocks(), p = list[i];
+    while (p && !p.getClientRects().length) p = list[++i];   /* skip what is set aside (another journal keeper's entries) */
     listen.gen = (listen.gen || 0) + 1;
     var gen = listen.gen;
     speechSynthesis.cancel();
@@ -2635,6 +2636,8 @@
     document.head.appendChild(st);
   }
   function startTabs() {
+    /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
+    if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
     if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(buildTabs);
   }
@@ -2642,6 +2645,9 @@
     if (tabsBar) return;
     tabList = tabsFor();
     if (tabList.length < 2) return;
+    /* The bar takes room from the page, so the text reflows: keep the reader's place (a shared link's paragraph first). */
+    var hashEl = hashIds()[0] && document.getElementById(hashIds()[0]);
+    var keep = hashEl && onThisPage(hashEl) ? hashEl : currentBlock();
     tabsStyle();
     root.classList.add("lx-tabs-on");
     tabsBar = el("nav", "lx-ui lx-tabs");
@@ -2653,6 +2659,7 @@
       tabsBar.appendChild(b);
     });
     document.body.appendChild(tabsBar);
+    layout(); goTo(keep);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && isOn(tr.layer) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
@@ -2793,6 +2800,12 @@
   /* One journal keeper at a time: other keepers' entries, and days with none of theirs, step aside (never removed). */
   function setWho(k) {
     var anchor = dayOf(currentBlock());
+    /* A day that starts on this page is the place to keep (the page's first block may be the day before's tail). */
+    if (!scrollMode) Array.prototype.some.call(section.querySelectorAll("section.day"), function (d) {
+      var h = d.querySelector("h2");
+      if (d.style.display === "none" || !h || pageOf(h) !== page) return false;
+      anchor = d; return true;
+    });
     section.querySelectorAll("article.entry").forEach(function (a) {
       a.style.display = !k || (a.dataset.who || "").split("-and-").indexOf(k) >= 0 ? "" : "none";
     });

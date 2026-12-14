@@ -6,8 +6,11 @@
 import catalog from "./catalog.json";
 import upcoming from "./upcoming.json";
 import pathsData from "./paths.json";
+import previewBooks from "./preview-books.json";
 
 const live = new Set(catalog.books.map((b) => b.slug));
+// Books in review are known on preview deployments only (see preview-books.json).
+if (process.env.VERCEL_ENV === "preview") for (const s of previewBooks.books) live.add(s);
 const bookPages = new Set([...live, ...upcoming.books.map((b) => b.slug), ...pathsData.books.map((b) => b.slug)]);
 const paths = new Set(pathsData.paths.map((p) => p.slug));
 // Top-level store folders and files (store/site, store/build.mjs, Vercel's own).
