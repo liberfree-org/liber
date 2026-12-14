@@ -110,7 +110,7 @@ function titleHtml(title) {
   if (the) return `<i>${esc(the[1])}</i> <span class="w">${esc(the[2])}</span>`;
   return `<span class="w">${esc(t)}</span>`;
 }
-const authorOf = (b) => (b.authors || []).filter((a) => !a.role || a.role === "author").map((a) => a.name).join(" & ") || "";
+const authorOf = (b) => b.coverAuthor || (b.authors || []).filter((a) => !a.role || a.role === "author").map((a) => a.name).join(" & ") || "";
 
 // Type-only covers: a geometric pattern of the book's own (seeded from its slug), title on a plate.
 // Four pattern families x random sizes and fills, in the book's colour (--c) and a light tint (--d).

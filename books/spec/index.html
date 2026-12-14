@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Liber spec v0.1 · An open, HTML book format</title>
+<meta name="description" content="The Liber book format, version 0.1: a book is a folder of plain HTML chapters, a book.json manifest and permanent paragraph IDs. Zipped, it is a .liber file you own. For authors and developers.">
+<link rel="stylesheet" href="../help/help.css">
+<link rel="stylesheet" href="spec.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+<header class="top"><a class="brand" href="https://liberfree.org/">LIBER</a><a href="../write/">Make a book ›</a></header>
+<p class="crumbs">Spec · version 0.1 · draft for comment · 14 December 2026</p>
+<h1>The Liber spec</h1>
+<p class="lede">Liber is an open book format. A book is a folder of plain HTML chapters, one small manifest and a permanent ID on every paragraph. Served as it is, the folder streams; zipped, it is a <code>.liber</code> file the reader owns and can open in any browser, with no DRM.</p>
+
+<div class="tip"><strong>For authors:</strong> You don’t need to read this page. <a href="../write/">Liber Studio</a> turns a Word, Markdown or EPUB manuscript into a valid Liber book in your browser, and the <a href="../write/guide/">Studio guide</a> explains it in plain words. Read on if you want to know what’s inside, or you’re building a tool, a reader or a store.</div>
+
+<nav aria-label="On this page">
+<ol class="toc">
+  <li><a href="#principles">Principles</a></li>
+  <li><a href="#folder">A book is a folder</a></li>
+  <li><a href="#manifest">book.json</a></li>
+  <li><a href="#chapters">Chapters</a></li>
+  <li><a href="#ids">Paragraph IDs</a></li>
+  <li><a href="#pictures">Pictures</a></li>
+  <li><a href="#liber-file">The .liber file</a></li>
+  <li><a href="#layers">Layers</a></li>
+  <li><a href="#extensions">Extensions</a></li>
+  <li><a href="#rights">Rights, credits and AI</a></li>
+  <li><a href="#ownership">Ownership without DRM</a></li>
+  <li><a href="#opening">How a book opens</a></li>
+  <li><a href="#catalogs">Catalogs (OPDS)</a></li>
+  <li><a href="#epub">EPUB export</a></li>
+  <li><a href="#validation">Validation</a></li>
+  <li><a href="#versions">Versions and names</a></li>
+  <li><a href="#open">Open questions</a></li>
+  <li><a href="#help">Help shape it</a></li>
+</ol>
+</nav>
+
+<p class="small">The words <em>must</em>, <em>should</em> and <em>may</em> are used in their usual standards sense: <em>must</em> is required for a valid book, <em>should</em> is strongly recommended, <em>may</em> is optional.</p>
+
+<h2 id="principles">Principles</h2>
+<ul>
+  <li><strong>Plain HTML:</strong> a Liber book is made of the same HTML as any web page, so it opens in every browser today and will in fifty years.</li>
+  <li><strong>One source, two states:</strong> the folder you stream and the file you download are the same files. Nothing is converted between them.</li>
+  <li><strong>Every paragraph has an address:</strong> stable IDs let anyone link to a sentence, and let notes, maps, audio and translations attach to the text.</li>
+  <li><strong>Extras sit on top:</strong> layers point at paragraph IDs and never change the text. The page stays clean; enhancements are one tap away.</li>
+  <li><strong>Yours to keep:</strong> no DRM, no account needed to read, no remote deletion.</li>
+  <li><strong>Honest about AI:</strong> anything a machine wrote says so.</li>
+</ul>
+
+<h2 id="folder">A book is a folder</h2>
+<p>The source package is a folder. Serve it from any web host and it reads; that is the streamed edition. Zip it and it is the <code>.liber</code> file.</p>
+<pre><code>the-lamp-room/
+  mimetype            application/vnd.liber+zip
+  book.json           the manifest (required)
+  index.html          title page and contents (required)
+  ch-001.html         chapters, in reading order
+  ch-002.html
+  style.css
+  liber.js            optional reader script
+  images/cover.jpg    cover and pictures
+  layers/notes.json   layers (optional)
+  media/              audio, maps and other media (optional)</code></pre>
+<ul>
+  <li>File and folder names <em>must</em> be lowercase ASCII: <code>a–z</code>, <code>0–9</code>, <code>.</code>, <code>_</code> and <code>-</code>.</li>
+  <li>Chapter files <em>should</em> be named <code>ch-001.html</code>, <code>ch-002.html</code> and so on, so they sort in reading order.</li>
+  <li>All links inside the package <em>must</em> be relative, so the folder works from any host or straight from disk.</li>
+  <li><code>index.html</code> <em>must</em> exist, <em>must</em> work from disk and <em>should</em> link to the first chapter, so any browser can start reading without a reader app.</li>
+  <li>The <code>mimetype</code> file holds exactly <code>application/vnd.liber+zip</code>. Keeping it in the folder makes the folder and the zip identical.</li>
+</ul>
+
+<h2 id="manifest">book.json</h2>
+<p>The manifest is the only metadata a reader, store or catalog needs. Nothing else has to be parsed.</p>
+<pre><code>{
+  "liber": "0.1",
+  "id": "urn:liber:the-lamp-room:first",
+  "title": "The Lamp Room",
+  "authors": [{ "name": "Ada Keeper", "role": "author" }],
+  "language": "en",
+  "edition": "2026-12-14",
+  "rights": "all-rights-reserved",
+  "cover": "images/cover.jpg",
+  "coverArt": { "title": "The Lamp Room", "artist": "Ada Keeper", "licence": "all-rights-reserved" },
+  "chapters": [
+    { "file": "ch-001.html", "title": "The Keeper", "words": 106 },
+    { "file": "ch-002.html", "title": "The Letter", "words": 76 }
+  ],
+  "layers": [
+    { "id": "notes", "file": "layers/notes.json", "title": "Notes", "ai": false, "on": true }
+  ]
+}</code></pre>
+<table>
+  <thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>liber</code></td><td>Yes</td><td>The spec version the book follows, such as <code>"0.1"</code>.</td></tr>
+    <tr><td><code>id</code></td><td>Yes</td><td>A permanent URN, <code>urn:liber:&lt;slug&gt;:&lt;edition-line&gt;</code>. It names the work and its edition line, never a file, and never changes across builds.</td></tr>
+    <tr><td><code>title</code></td><td>Yes</td><td>The title. <code>subtitle</code> is optional.</td></tr>
+    <tr><td><code>authors</code></td><td>Yes</td><td>A list of <code>{ "name", "role" }</code>. Roles include <code>author</code>, <code>translator</code>, <code>illustrator</code>, <code>editor</code>.</td></tr>
+    <tr><td><code>language</code></td><td>Yes</td><td>A BCP 47 tag: <code>en</code>, <code>en-GB</code>, <code>fr</code>.</td></tr>
+    <tr><td><code>edition</code></td><td>Yes</td><td>The date of this build. A new build gets a new date and keeps the same <code>id</code>.</td></tr>
+    <tr><td><code>rights</code></td><td>Yes</td><td><code>public-domain</code>, <code>all-rights-reserved</code>, or an SPDX licence name such as <code>CC-BY-4.0</code>. See <a href="#rights">Rights</a>.</td></tr>
+    <tr><td><code>chapters</code></td><td>Yes</td><td>Reading order. Each entry has <code>file</code> and <code>title</code>, and may have <code>subtitle</code>, <code>words</code> and <code>label</code> (for example <code>"Act 2"</code>, shown in place of “Ch. n”; meant for plays).</td></tr>
+    <tr><td><code>cover</code></td><td>Should</td><td>A JPEG or PNG at 2:3, at least 600 × 900 (1200 × 1800 recommended). Not SVG: many reading apps need a raster image.</td></tr>
+    <tr><td><code>coverArt</code></td><td>With a cover</td><td>Credit for the cover picture: <code>title</code>, <code>artist</code>, <code>year</code>, <code>source</code>, <code>licence</code>. <code>null</code> for a type-only cover.</td></tr>
+    <tr><td><code>layers</code></td><td>No</td><td>Layers that ship with the book: <code>id</code>, <code>file</code>, <code>title</code>, <code>about</code>, <code>ai</code>, and <code>on</code> (shown by default or not). See <a href="#layers">Layers</a>.</td></tr>
+    <tr><td><code>parts</code></td><td>No</td><td>Volumes or parts: <code>[{ "title": "Book Two", "from": 13 }]</code>, where <code>from</code> is the first chapter’s number.</td></tr>
+    <tr><td><code>published</code>, <code>description</code>, <code>source</code></td><td>No</td><td>First publication year, a short blurb, and where the text came from.</td></tr>
+    <tr><td><code>ai</code>, <code>aiNote</code></td><td>When AI wrote any of the text</td><td><code>"ai": true</code> and a sentence saying what it did.</td></tr>
+    <tr><td><code>sale</code></td><td>No</td><td>Where the author sells the book directly. <code>null</code> for free books.</td></tr>
+  </tbody>
+</table>
+<p>Readers <em>must</em> ignore fields they don’t know, so tools can add their own (Liber Studio adds <code>"made"</code>).</p>
+
+<h2 id="chapters">Chapters</h2>
+<p>Each chapter is one plain, semantic HTML5 file, so any browser renders it and any tool can read it.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;The Letter · The Lamp Room&lt;/title&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;script src="liber.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;&lt;a href="ch-001.html" rel="prev"&gt;‹ Previous&lt;/a&gt; &lt;a href="index.html"&gt;Contents&lt;/a&gt; &lt;a href="ch-003.html" rel="next"&gt;Next ›&lt;/a&gt;&lt;/nav&gt;
+&lt;main&gt;
+&lt;section class="chapter" id="c002"&gt;
+  &lt;h1 id="c002-h"&gt;The Letter&lt;/h1&gt;
+  &lt;p id="c002-p0001"&gt;The envelope was dry, though it had rained all evening.&lt;/p&gt;
+  &lt;blockquote id="c002-p0002"&gt;&lt;p&gt;Keeper, the light you tend is seen farther than you think.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+  <li><strong>Allowed:</strong> headings, paragraphs, lists, blockquotes, tables, figures with images, links, emphasis, SVG, and footnotes as <code>&lt;aside role="doc-footnote"&gt;</code>. A plain <code>&lt;nav&gt;</code> of previous, contents and next links lets any browser page through the book.</li>
+  <li><strong>Not allowed:</strong> forms, iframes, objects, embeds, inline scripts, and remote resources (fonts, images, styles or scripts from another site). A book <em>must</em> read the same offline.</li>
+  <li><strong>One optional script:</strong> a chapter <em>may</em> load one script file from inside the package (by convention <code>liber.js</code>) for paging, layers and sharing. The book <em>must</em> still read, as a plain scrolling page, with scripts off.</li>
+  <li><strong>Viewport:</strong> chapters <em>should</em> carry the viewport line shown above, or phones show tiny text.</li>
+  <li><strong>Colours:</strong> books <em>must not</em> hard-code text or background colours. Readers offer Light, Sepia and Dark themes and follow the device by default.</li>
+  <li><strong>Size:</strong> chapters <em>should</em> stay under about 40,000 words, so they page quickly on a phone.</li>
+</ul>
+
+<h2 id="ids">Paragraph IDs</h2>
+<p>Paragraph IDs are the backbone of the format. They make every paragraph linkable, and they are what layers, highlights, reading position and audio attach to.</p>
+<ul>
+  <li>Every block a reader can highlight (paragraph, list item, quote, table, figure) <em>must</em> have an <code>id</code>.</li>
+  <li>The pattern is <code>c</code> + three-digit chapter + <code>-p</code> + four-digit block number: <code>c012-p0045</code>.</li>
+  <li>Headings <em>should</em> have IDs too: <code>c012-h</code> for the chapter title, <code>c012-h2</code> and so on for headings inside it.</li>
+  <li>Poetry has one ID per line, inside its stanza’s ID: <code>&lt;span class="line" id="c012-p0003-l02"&gt;</code>.</li>
+</ul>
+<h3>IDs are permanent</h3>
+<ul>
+  <li>Fixing a typo keeps the ID.</li>
+  <li>Splitting a paragraph keeps the first ID and gives the new part a letter: <code>c012-p0045b</code>.</li>
+  <li>A deleted ID is never reused.</li>
+  <li>Once a book is published, its IDs are frozen. Checkers compare a new edition with an ID lock of the old one and fail if a published ID disappears. Shared links never break.</li>
+  <li>Convert once, then treat the Liber folder as the source. Re-importing a revised manuscript <em>must</em> keep the IDs of unchanged paragraphs (Liber Studio does this when given the previous <code>.liber</code>).</li>
+</ul>
+<h3>Addresses</h3>
+<table>
+  <tbody>
+    <tr><td>A paragraph</td><td><code>&lt;book-url&gt;/ch-012.html#c012-p0045</code></td></tr>
+    <tr><td>A run of poem lines</td><td><code>ch-012.html#c012-p0003-l02~c012-p0003-l05</code> (first and last ID joined by <code>~</code>; readers that don’t know ranges land on the first line)</td></tr>
+    <tr><td>A phrase in a paragraph</td><td><code>ch-012.html#c012-p0045:~:text=a%20single%20man</code> (a standard browser text fragment)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="pictures">Pictures</h2>
+<ul>
+  <li><strong>Pictures that are content:</strong> plates, maps, copybook pages and music are blocks like paragraphs: a <code>&lt;figure&gt;</code> with the next ID in the chapter’s sequence, an <code>&lt;img&gt;</code> whose <code>alt</code> says what it shows and transcribes any words in it, and a <code>&lt;figcaption&gt;</code>. Give <code>width</code> and <code>height</code> so pages keep their shape while pictures load. A corrected caption keeps the ID; a different picture gets a new one.</li>
+  <li><strong>Decorative images:</strong> use <code>alt=""</code> and no ID.</li>
+  <li><strong>Thumbnails:</strong> a small image linked to the full one, so they work as a plain link with no reader: <code>&lt;a href="images/plate-12.jpg"&gt;&lt;img src="images/plate-12-thumb.jpg" alt="…"&gt;&lt;/a&gt;</code>.</li>
+</ul>
+<pre><code>&lt;figure id="c005-p0001"&gt;
+  &lt;img src="images/plate-05.jpg" width="1200" height="1600"
+       alt="Elizabeth reading a letter by a window. Caption: 'She read it twice.'"&gt;
+  &lt;figcaption&gt;She read it twice. Hugh Thomson, 1894.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h2 id="liber-file">The .liber file</h2>
+<p>A <code>.liber</code> file is the source package folder, zipped. Streaming and download are the same folder in two states: open for streaming, zipped for transport.</p>
+<ul>
+  <li>The zip holds the folder exactly as it streams. Nothing is rewritten, so packing and unpacking are lossless.</li>
+  <li><code>mimetype</code> <em>must</em> be the first entry, stored uncompressed, so tools can identify a <code>.liber</code> file without unzipping it.</li>
+  <li>The folder’s files sit at the root of the zip, not inside a wrapping folder.</li>
+  <li>The package <em>should</em> stay under 150 MB. Long audio can stream from a URL instead of being packed.</li>
+  <li>Media type: <code>application/vnd.liber+zip</code>.</li>
+  <li>To read one with no reader app, unzip it (a double-click on Windows or Mac) and open <code>index.html</code>. Phones may need the file renamed to <code>.zip</code> first; a Liber reader avoids that.</li>
+</ul>
+<p>Why a zip and not one HTML file: enhanced books carry pictures, audio, maps and layers alongside the text. A folder holds all of that cleanly, and any computer can open a zip.</p>
+
+<h2 id="layers">Layers</h2>
+<p>A layer is anything added on top of the text: notes, a translation, a story map, narration, a timeline. Layers never modify the book. They point at paragraph IDs, and a reader can switch each one on or off.</p>
+<pre><code>{
+  "liber-layer": "0.1",
+  "kind": "notes",
+  "id": "notes",
+  "title": "Notes",
+  "by": "Ada Keeper",
+  "ai": false,
+  "licence": "CC-BY-4.0",
+  "items": [
+    { "at": "c001-p0002", "quote": "slowly, and more than once",
+      "text": "Lighthouse keepers really did keep logbooks." }
+  ]
+}</code></pre>
+<ul>
+  <li>Every layer <em>must</em> say <code>"ai": true</code> or <code>false</code>, both in the layer file and in its <code>book.json</code> entry. An AI layer <em>should</em> also say so in words in <code>by</code>, such as “Written by Claude (AI). Not yet reviewed by a person.”</li>
+  <li>Every layer <em>should</em> state a <code>licence</code>.</li>
+  <li><code>at</code> <em>must</em> be a real paragraph ID in the book. <code>quote</code>, when present, is a phrase copied exactly from that paragraph; readers underline it and open the note there.</li>
+  <li>Layer files live in <code>layers/</code> inside the package, and media they use in <code>media/</code> (or at a URL). A layer shared on its own travels as a <code>.liber-layers.json</code> file.</li>
+</ul>
+<table>
+  <thead><tr><th>Kind</th><th>What it adds</th></tr></thead>
+  <tbody>
+    <tr><td><code>notes</code></td><td>Notes on a phrase, shown as a popup. Footnotes from a manuscript become a notes layer.</td></tr>
+    <tr><td><code>translation</code></td><td>The book in another language, paragraph by paragraph, at the same place.</td></tr>
+    <tr><td><code>places</code></td><td>A map that follows the story: each place has a name, <code>lat</code> and <code>lon</code>, and the paragraphs that mention it. Invented places are marked <code>"fictional": true</code> and drawn as areas, not pins. Base maps <em>must</em> be open data (such as OpenStreetMap), credited on screen.</td></tr>
+    <tr><td><code>recording</code></td><td>Read-to-me: audio files plus a timing map, so the reader highlights the text as it is read and can start from any paragraph. Timing is per paragraph in v0.1. Listeners are always told whether a voice is human or AI.</td></tr>
+    <tr><td><code>people</code>, <code>timeline</code>, <code>wiki</code>, <code>money</code></td><td>Characters, dates, a glossary, and old prices in today’s money, linked into the text.</td></tr>
+    <tr><td><code>plates</code></td><td>Pictures attached to paragraphs, opened with one tap.</td></tr>
+  </tbody>
+</table>
+<p>The full shape of each kind is in the <a href="https://github.com/liberfree-org/liber/tree/main/books">example books in the repository</a>. A reader <em>must</em> ignore a layer kind it doesn’t know.</p>
+
+<h2 id="extensions">Extensions</h2>
+<p>An extension is a layer anyone can publish for one book, and readers add it with one tap from ⚙ › Find extensions. Extensions are data, not code: they cannot run scripts, track readers or change the text. Authors never type paragraph IDs; each entry names a chapter and a phrase copied from it, and a tool finds the paragraph.</p>
+<ul>
+  <li><strong>Kinds in v0.1:</strong> <code>notes</code> and <code>translation</code>.</li>
+  <li><strong>Licence:</strong> <code>CC-BY-4.0</code>, <code>CC0-1.0</code> or <code>public-domain</code>.</li>
+  <li><strong>AI:</strong> <code>"ai": true</code> if AI wrote any of it; readers see an “AI-written” label.</li>
+  <li><strong>Links:</strong> none to stores or trackers.</li>
+</ul>
+<p>How to make one: <a href="https://github.com/liberfree-org/liber/blob/main/EXTENSIONS.md">EXTENSIONS.md</a>. Browse them: <a href="../extensions/">the extensions library</a>. Extensions that run code are not part of v0.1.</p>
+
+<h2 id="rights">Rights, credits and AI</h2>
+<ul>
+  <li><strong>The <code>rights</code> field:</strong> tells readers what they may do with the text. It describes permission; it never locks anything. Use <code>all-rights-reserved</code> for an ordinary in-copyright book, <code>public-domain</code>, or a licence such as <code>CC-BY-4.0</code>.</li>
+  <li><strong>Pictures:</strong> any that aren’t the author’s own <em>should</em> be credited with artist, year and source, in the caption or the book’s credits.</li>
+  <li><strong>Public-domain claims:</strong> a person should check them. The reference checker can only flag pictures with no credit or date.</li>
+  <li><strong>AI is always labelled:</strong> in the book (<code>ai</code>, <code>aiNote</code>), in every layer, and to readers on screen. Readers always know what the author wrote and what a machine added.</li>
+</ul>
+
+<h2 id="ownership">Ownership without DRM</h2>
+<p>Liber has no DRM: no encryption, no account needed to open a book, no remote deletion. A seller <em>may</em> add marks that discourage sharing without locking anyone out:</p>
+<ul>
+  <li><strong>Visible stamp:</strong> a line on the title page, such as “This copy belongs to Jane Smith, bought from the author on 10 December 2026”, stored in <code>book.json</code> as <code>"owner": { "name", "order", "date" }</code>.</li>
+  <li><strong>Invisible fingerprint:</strong> a per-copy identifier in <code>book.json</code> and <code>signature.json</code>, so a leaked copy can be traced to its order. It <em>must not</em> change the text a reader sees.</li>
+  <li><strong>Proof of origin:</strong> <code>signature.json</code> lets a reader confirm that a copy came from its author or publisher.</li>
+</ul>
+<p>None of these may stop the file opening anywhere. Living extras (new audio, updated layers) may be delivered through a seller’s account, but the book file itself always opens without one.</p>
+<h3>Liber-certified stores</h3>
+<p>The format is open to anyone. The Liber name and mark are not: a store may call itself Liber-certified only if it never locks a book to its own shelf. The buyer can always download the <code>.liber</code> file, the file carries no DRM, and it opens in any Liber reader. Stores that keep these rules can <a href="../stores/">ask to be listed</a>.</p>
+
+<h2 id="opening">How a book opens</h2>
+<p>A Liber book opens three ways, from richest to simplest. Each works without the others.</p>
+<table>
+  <thead><tr><th>Way</th><th>What it gives</th></tr></thead>
+  <tbody>
+    <tr><td>A Liber reader app, such as the free, open-source <a href="../read/">reader at liberfree.org/read</a></td><td>A shelf, offline books, opening <code>.liber</code> files, layers, notes, sync between devices.</td></tr>
+    <tr><td>The streamed folder in a browser</td><td>The book, paged, with its layers, via the optional <code>liber.js</code>.</td></tr>
+    <tr><td>A plain browser, scripts off</td><td>Unzip the file and open <code>index.html</code>: the text, pictures and links. No extras, still the whole book.</td></tr>
+  </tbody>
+</table>
+<p>Any site can hand a book to the reader at liberfree.org/read with a link: <code>https://liberfree.org/read/#add=&lt;url of the .liber&gt;&amp;at=&lt;chapter file&gt;#&lt;id&gt;</code>. The reader downloads the whole file, keeps it on the device and opens it at that paragraph.</p>
+
+<h2 id="catalogs">Catalogs (OPDS)</h2>
+<p>Stores and libraries publish their catalogs as <a href="https://drafts.opds.io/opds-2.0">OPDS 2.0</a> feeds built from each book’s <code>book.json</code>, so one reader can browse many stores. Each book’s acquisition link is its <code>.liber</code> file, typed <code>application/vnd.liber+zip</code>. A feed <em>may</em> also link an EPUB edition, so today’s OPDS apps (Thorium, KOReader, Palace) can open it. A Liber-certified store publishes a public feed of its Liber books. A reference feed builder is in the repository at <code>store/opds.mjs</code>.</p>
+
+<h2 id="epub">EPUB export</h2>
+<p>Every Liber book can be exported as an EPUB 3 “classic edition” for devices that can’t open <code>.liber</code>, such as Kindle and Kobo. EPUB 3 is HTML underneath, so most of the book carries over.</p>
+<table>
+  <thead><tr><th></th><th>What</th></tr></thead>
+  <tbody>
+    <tr><td>Kept</td><td>Text, chapters, contents, chapter labels, illustrations with captions, notes as EPUB footnotes, read-to-me as EPUB 3 Media Overlays, people, timeline and gallery as appendix pages, paragraph IDs as anchors.</td></tr>
+    <tr><td>Partly</td><td>Maps, as still images. Translations, as a separate edition.</td></tr>
+    <tr><td>Lost</td><td>Layer switches, extensions, live maps, themes, tap-to-hear.</td></tr>
+  </tbody>
+</table>
+<p>The export ends with one line in its colophon pointing to the book’s enhanced web edition, wherever the publisher hosts it. Liber Studio and the command-line tools make the EPUB alongside the <code>.liber</code> file.</p>
+
+<h2 id="validation">Validation</h2>
+<p>A book is valid Liber when it passes <strong>libercheck</strong>, the reference checker (MIT licence). It checks a book folder or a <code>.liber</code> file and reports each problem with its fix.</p>
+<ul>
+  <li><strong>fail:</strong> the book is not valid Liber.</li>
+  <li><strong>warn:</strong> fix it soon.</li>
+  <li><strong>info:</strong> just a note.</li>
+</ul>
+<p>It checks the package and names, the zip, <code>book.json</code>, the content rules, paragraph IDs (present, unique, on pattern, one per poem line, none lost since the last edition), layers (real anchors, AI labels, licences, files present), picture credits, accessibility basics, and the no-DRM rule.</p>
+<ul>
+  <li><strong>In your browser:</strong> <a href="../check/">liberfree.org/check</a>. Drop a file or folder; nothing is uploaded.</li>
+  <li><strong>On your computer:</strong> <code>node tools/libercheck/cli.mjs &lt;book&gt;</code> in <a href="https://github.com/liberfree-org/liber/tree/main/tools/libercheck">the repository</a>.</li>
+  <li><strong>Every rule, with its fix:</strong> <a href="https://github.com/liberfree-org/liber/blob/main/tools/libercheck/README.md#rules">libercheck rules</a>.</li>
+</ul>
+<p>A checker can’t judge notes, tone or rights claims. Those need a person.</p>
+<p>Accessibility: books follow the checklist in <a href="https://github.com/liberfree-org/liber/blob/main/ACCESSIBILITY.md">ACCESSIBILITY.md</a>. Real headings, real lists, <code>alt</code> text on every picture that is content, and a <code>lang</code> on every chapter.</p>
+
+<h2 id="versions">Versions and names</h2>
+<ul>
+  <li><strong>Spec versions:</strong> 0.x while drafting; 1.0 once two independent readers implement it. A reader <em>must</em> open any book with the same major version.</li>
+  <li><strong>File extensions:</strong> <code>.liber</code> for the zipped book, <code>.liber-layers.json</code> for a layer file shared on its own.</li>
+  <li><strong>Media types (proposed):</strong> <code>application/vnd.liber+zip</code> and <code>application/vnd.liber-layer+json</code>, to be registered with IANA at 1.0.</li>
+  <li><strong>Licences:</strong> this spec is CC BY 4.0. The reference tools (Liber Studio, libercheck, the reader) are MIT. A book’s own licence is whatever its author chooses.</li>
+</ul>
+
+<h2 id="open">Open questions</h2>
+<p>These are not settled. Opinions welcome.</p>
+<ol>
+  <li>Enhanced books: should some scripts beyond the one optional reader script be allowed, and how would they be sandboxed?</li>
+  <li>Audio: word-level timing for read-to-me in v0.2?</li>
+  <li>Code extensions: a sealed frame with a small set of approved actions, or never?</li>
+  <li>Governance after 1.0: a foundation, or an open working group?</li>
+  <li>Should <code>book.json</code> carry series and series order?</li>
+</ol>
+
+<h2 id="help">Help shape it</h2>
+<p>The spec is written in the open, and plain-language feedback counts as much as code.</p>
+<ul>
+  <li><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a> an idea or ask a question.</li>
+  <li><a href="https://github.com/liberfree-org/liber/issues/new?template=idea.yml&amp;where=Spec%20(liberfree.org%2Fspec)">Suggest a change</a> or <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Spec%20(liberfree.org%2Fspec)">report a mistake</a>.</li>
+  <li>Edit this page: it is <a href="https://github.com/liberfree-org/liber/blob/main/books/spec/index.html">one HTML file</a> in the repository. Pull requests welcome.</li>
+</ul>
+
+<footer>
+  <p>The Liber spec v0.1 · © The Liber contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  <p><a href="../">liberfree.org</a> · <a href="../write/">Liber Studio</a> · <a href="../check/">Check a book</a> · <a href="../help/">Help</a> · <a href="https://github.com/liberfree-org/liber">GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>

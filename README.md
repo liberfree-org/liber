@@ -45,7 +45,7 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 
 Check any book: `node tools/libercheck/cli.mjs <book-folder or .liber>` (Node 18+, nothing to install).
 
-The reader is a small script inside each book, so a book works on its own. The spec (v0.1) is being written in the open; ask in an issue to see the draft.
+The reader is a small script inside each book, so a book works on its own. The spec (v0.1) is public at [liberfree.org/spec](https://liberfree.org/spec/) and written in the open: its source is [books/spec/index.html](books/spec/index.html), and changes come by issue or pull request.
 
 ## Licences
 
