@@ -1,0 +1,212 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London’s streets, a stay on the Kent coast, and the country house.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "MacDonald",
+ "start": "london",
+ "view": {
+  "center": [
+   0.6,
+   50.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "kent",
+   "The Kent coast and country",
+   [
+    "Kent"
+   ]
+  ],
+  [
+   "beyond",
+   "Day trips and travels",
+   [
+    "Essex",
+    "Switzerland"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "Most of the story happens here: the Colemans’ house, the mews, the cab stands of Pall Mall and Cockspur Street, the hospital.",
+   "major": true
+  },
+  {
+   "id": "primrose",
+   "name": "Primrose Hill",
+   "lat": 51.5395,
+   "lon": -0.1608,
+   "region": "London",
+   "names": [
+    "Primrose Hill"
+   ],
+   "about": "North Wind sets Diamond down here on their first flight over London."
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4412,
+   "lon": 0.3686,
+   "region": "Kent",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A town on the Thames estuary, named by a passenger on a bad night."
+  },
+  {
+   "id": "sandwich",
+   "name": "Sandwich",
+   "lat": 51.2757,
+   "lon": 1.3407,
+   "region": "Kent",
+   "names": [
+    "Sandwich"
+   ],
+   "about": "An old Kent town, once a great seaport, where Diamond stays with his aunt.",
+   "major": true
+  },
+  {
+   "id": "ramsgate",
+   "name": "Ramsgate",
+   "lat": 51.3355,
+   "lon": 1.4195,
+   "region": "Kent",
+   "names": [
+    "Ramsgate"
+   ],
+   "about": "A seaside town a few miles up the coast, named as the place Diamond’s uncle has business."
+  },
+  {
+   "id": "epping",
+   "name": "Epping Forest",
+   "lat": 51.66,
+   "lon": 0.05,
+   "region": "Essex",
+   "names": [
+    "Epping Forest",
+    "Epping"
+   ],
+   "about": "Woodland north-east of London where Joseph once took Diamond."
+  },
+  {
+   "id": "kent",
+   "name": "Kent countryside",
+   "lat": 51.2,
+   "lon": 0.75,
+   "region": "Kent",
+   "names": [
+    "Kent"
+   ],
+   "about": "Where Mr. Raymond buys his country house. The house, The Mound, is invented, so its position here is rough.",
+   "approx": true
+  },
+  {
+   "id": "switzerland",
+   "name": "Switzerland",
+   "lat": 46.8,
+   "lon": 8.2,
+   "region": "Switzerland",
+   "names": [
+    "Switzerland"
+   ],
+   "about": "Where Mr. Raymond is ill and kept away from London."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   3,
+   "It was Primrose Hill, in fact",
+   "primrose"
+  ],
+  [
+   9,
+   "quaint old streets, and the shops",
+   "sandwich"
+  ],
+  [
+   12,
+   null,
+   "sandwich"
+  ],
+  [
+   15,
+   null,
+   "london"
+  ],
+  [
+   34,
+   null,
+   "kent"
+  ]
+ ],
+ "routes": [
+  [
+   15,
+   "It was late in the afternoon when Diamond and his mother",
+   [
+    "sandwich",
+    "london"
+   ],
+   "Home from the Kent coast by road"
+  ]
+ ],
+ "mentions": [
+  [
+   12,
+   "further on at Ramsgate",
+   "ramsgate"
+  ],
+  [
+   13,
+   "that day I went to Epping Forest",
+   "epping"
+  ],
+  [
+   26,
+   "I have walked from Gravesend",
+   "gravesend"
+  ],
+  [
+   33,
+   "I’ve bought a small place in Kent",
+   "kent"
+  ],
+  [
+   33,
+   "taken ill in Switzerland",
+   "switzerland"
+  ]
+ ]
+}

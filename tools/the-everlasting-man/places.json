@@ -1,0 +1,291 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Chesterton",
+ "description": "The places Chesterton returns to: Egypt and Babylon, Troy and Crete, Carthage and Rome, Bethlehem and Jerusalem.",
+ "start": "bethlehem",
+ "view": {
+  "center": [
+   25,
+   34
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "east",
+   "The Near East",
+   [
+    "east"
+   ]
+  ],
+  [
+   "med",
+   "The Mediterranean",
+   [
+    "med"
+   ]
+  ],
+  [
+   "britain",
+   "Britain",
+   [
+    "britain"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 27.0,
+   "lon": 30.8,
+   "region": "east",
+   "names": [
+    "Egypt",
+    "Egyptian"
+   ],
+   "about": "Chesterton’s first example of ancient civilisation, along with Babylon. He questions what its age proves.",
+   "zoom": 5,
+   "major": true
+  },
+  {
+   "id": "babylon",
+   "name": "Babylon",
+   "lat": 32.54,
+   "lon": 44.42,
+   "region": "east",
+   "names": [
+    "Babylon"
+   ],
+   "about": "The great Mesopotamian city, long used as proof of antiquity and later the place of the Jewish captivity.",
+   "zoom": 5,
+   "major": true
+  },
+  {
+   "id": "nineveh",
+   "name": "Nineveh",
+   "lat": 36.36,
+   "lon": 43.15,
+   "region": "east",
+   "names": [
+    "Nineveh"
+   ],
+   "about": "Capital of the Assyrians on the Tigris.",
+   "zoom": 6
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.2,
+   "lon": 24.9,
+   "region": "med",
+   "names": [
+    "Crete"
+   ],
+   "about": "Island seat of an early Bronze Age civilisation, and the source of the Philistines.",
+   "zoom": 6
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 39.96,
+   "lon": 26.24,
+   "region": "med",
+   "names": [
+    "Troy",
+    "Ilion"
+   ],
+   "about": "The walled town whose fall began the story the Romans claimed as their own.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.48,
+   "lon": 22.5,
+   "region": "med",
+   "names": [
+    "Delphi"
+   ],
+   "about": "Home of Apollo’s shrine in Greece.",
+   "zoom": 6
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre and Sidon",
+   "lat": 33.4,
+   "lon": 35.3,
+   "region": "east",
+   "names": [
+    "Tyre"
+   ],
+   "about": "The Phoenician trading cities that planted Carthage.",
+   "zoom": 6
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "med",
+   "names": [
+    "Carthage",
+    "Carthaginian"
+   ],
+   "about": "The North African trading city that fought Rome, and, for Chesterton, the end of a cruel kind of religion.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "med",
+   "names": [
+    "Rome"
+   ],
+   "about": "Capital of the empire in which the Gospel was first heard, and where the book ends.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "bethlehem",
+   "name": "Bethlehem",
+   "lat": 31.7,
+   "lon": 35.2,
+   "region": "east",
+   "names": [
+    "Bethlehem"
+   ],
+   "about": "The village where Christ was born. Chesterton asks why the story had a cave and a stable.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.7,
+   "lon": 35.3,
+   "region": "east",
+   "names": [
+    "Nazareth"
+   ],
+   "about": "The town in Galilee where Jesus grew up.",
+   "zoom": 7
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.78,
+   "lon": 35.22,
+   "region": "east",
+   "names": [
+    "Jerusalem"
+   ],
+   "about": "The city of the Temple, where Jesus was tried and killed.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "stonehenge",
+   "name": "Stonehenge",
+   "lat": 51.18,
+   "lon": -1.83,
+   "region": "britain",
+   "names": [
+    "Stonehenge"
+   ],
+   "about": "The prehistoric stone ring. Chesterton compares its ruin to the way the faith has survived changes.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   13,
+   null,
+   "bethlehem"
+  ],
+  [
+   15,
+   "Pontius Pilate",
+   "jerusalem"
+  ],
+  [
+   10,
+   null,
+   "carthage"
+  ],
+  [
+   6,
+   null,
+   "egypt"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   6,
+   "Babylon and Egypt as antiquities",
+   "babylon"
+  ],
+  [
+   6,
+   "Nineveh the arrogant kingdom of the Assyrians",
+   "nineveh"
+  ],
+  [
+   6,
+   "The island of Crete was the centre",
+   "crete"
+  ],
+  [
+   6,
+   "It was called Ilion",
+   "troy"
+  ],
+  [
+   8,
+   "Delphi",
+   "delphi"
+  ],
+  [
+   9,
+   "Tyre and Sidon",
+   "tyre"
+  ],
+  [
+   10,
+   "Hannibal marched down the road to Rome",
+   "rome"
+  ],
+  [
+   14,
+   "Bethsaida",
+   "nazareth"
+  ],
+  [
+   18,
+   "Stonehenge has not been rebuilt",
+   "stonehenge"
+  ],
+  [
+   13,
+   "Chaldea",
+   "babylon"
+  ]
+ ]
+}

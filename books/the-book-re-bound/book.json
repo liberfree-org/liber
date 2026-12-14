@@ -1,0 +1,229 @@
+{
+ "liber": "0.1",
+ "id": "urn:liber:the-book-re-bound:first",
+ "title": "The Book, Re-bound",
+ "subtitle": "A Liber book about Liber, for readers, authors, publishers and developers",
+ "authors": [
+  {
+   "name": "The Liber contributors",
+   "role": "author"
+  },
+  {
+   "name": "Claude (AI)",
+   "role": "author"
+  }
+ ],
+ "language": "en-GB",
+ "published": "2026",
+ "edition": "2026-12-14",
+ "rights": "CC-BY-4.0",
+ "rightsNote": "Original work. Text, layers, diagrams and cover by the Liber contributors, licensed CC BY 4.0.",
+ "ai": true,
+ "aiNote": "Written by Claude (AI) for the Liber project, from the project's manifesto, spec and documents. Not yet reviewed in full by a person.",
+ "source": "https://github.com/liberfree-org/liber/tree/main/tools/the-book-re-bound",
+ "cover": "images/cover.jpg",
+ "coverArt": {
+  "title": "The Book, Re-bound",
+  "artist": "The Liber contributors, with Claude (AI); drawn with code",
+  "source": "https://github.com/liberfree-org/liber/tree/main/tools/the-book-re-bound/art",
+  "licence": "CC-BY-4.0"
+ },
+ "parts": [
+  {
+   "title": "For readers",
+   "from": 3
+  },
+  {
+   "title": "For authors",
+   "from": 8
+  },
+  {
+   "title": "For publishers",
+   "from": 11
+  },
+  {
+   "title": "For developers",
+   "from": 13
+  }
+ ],
+ "layers": [
+  {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Diagrams",
+   "about": "Diagrams drawn for this book. The picture button lights up when a page has one.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "notes",
+   "file": "layers/notes.json",
+   "title": "Notes",
+   "about": "Facts, sources and asides, a line or two each.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "people",
+   "file": "layers/people.json",
+   "title": "People of the book",
+   "about": "Tap a name to meet the people who shaped the book, from Gutenberg to Berners-Lee.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "wiki",
+   "file": "layers/wiki.json",
+   "title": "Wikipedia links",
+   "about": "Real places, things and organisations: tap one for a short summary and a link to Wikipedia.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Liber’s own words, like layer, paragraph ID and .liber, explained where they appear.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "timeline",
+   "file": "layers/timeline.json",
+   "title": "Year",
+   "about": "Keeps the year beside the page number, from the history chapter on.",
+   "ai": true,
+   "on": true,
+   "clock": true
+  },
+  {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Story map",
+   "about": "The history of the book in nine places. The picture button lights up when the story moves.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "translation",
+   "file": "layers/translation.json",
+   "title": "En español",
+   "badge": "Español",
+   "about": "The prologue and Chapter 1 in Spanish, paragraph by paragraph, at the same place. Machine translation.",
+   "lang": "es",
+   "ai": true,
+   "on": false
+  }
+ ],
+ "extras": [
+  {
+   "file": "people.html",
+   "title": "People"
+  },
+  {
+   "file": "timeline.html",
+   "title": "Timeline"
+  },
+  {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Diagrams"
+  }
+ ],
+ "chapters": [
+  {
+   "file": "ch-001.html",
+   "title": "Prologue",
+   "subtitle": "Open this book",
+   "words": 456
+  },
+  {
+   "file": "ch-002.html",
+   "title": "Chapter 1",
+   "subtitle": "Free the book",
+   "words": 586
+  },
+  {
+   "file": "ch-003.html",
+   "title": "Chapter 2",
+   "subtitle": "Send someone a sentence",
+   "words": 481
+  },
+  {
+   "file": "ch-004.html",
+   "title": "Chapter 3",
+   "subtitle": "One tap away",
+   "words": 486
+  },
+  {
+   "file": "ch-005.html",
+   "title": "Chapter 4",
+   "subtitle": "The map follows the story",
+   "words": 822
+  },
+  {
+   "file": "ch-006.html",
+   "title": "Chapter 5",
+   "subtitle": "Read to me",
+   "words": 461
+  },
+  {
+   "file": "ch-007.html",
+   "title": "Chapter 6",
+   "subtitle": "Yours to keep",
+   "words": 475
+  },
+  {
+   "file": "ch-008.html",
+   "title": "Chapter 7",
+   "subtitle": "A book is a folder",
+   "words": 500
+  },
+  {
+   "file": "ch-009.html",
+   "title": "Chapter 8",
+   "subtitle": "Pictures, maps and sound",
+   "words": 452
+  },
+  {
+   "file": "ch-010.html",
+   "title": "Chapter 9",
+   "subtitle": "Books that grow",
+   "words": 421
+  },
+  {
+   "file": "ch-011.html",
+   "title": "Chapter 10",
+   "subtitle": "One file, every store",
+   "words": 465
+  },
+  {
+   "file": "ch-012.html",
+   "title": "Chapter 11",
+   "subtitle": "The enhanced edition",
+   "words": 473
+  },
+  {
+   "file": "ch-013.html",
+   "title": "Chapter 12",
+   "subtitle": "Inside the folder",
+   "words": 449
+  },
+  {
+   "file": "ch-014.html",
+   "title": "Chapter 13",
+   "subtitle": "Build on it",
+   "words": 471
+  },
+  {
+   "file": "ch-015.html",
+   "title": "Epilogue",
+   "subtitle": "A book that belongs to many",
+   "words": 338
+  }
+ ]
+}

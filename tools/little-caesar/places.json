@@ -1,0 +1,245 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burnett",
+ "description": "Chicago’s Little Italy and downtown, and the other cities the gangsters mention.",
+ "start": "palermo",
+ "view": {
+  "center": [
+   -86.5,
+   41.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "chicago",
+   "Chicago",
+   [
+    "Chicago"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "palermo",
+   "name": "Club Palermo, Halsted Street",
+   "lat": 41.8695,
+   "lon": -87.647,
+   "region": "Chicago",
+   "about": "The gang’s dance club, with the jazz band downstairs and Vettori’s office above. Invented; placed roughly on Halsted Street near Little Italy.",
+   "names": [
+    "Club Palermo",
+    "Halsted Street"
+   ],
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "littleitaly",
+   "name": "Little Italy",
+   "lat": 41.869,
+   "lon": -87.65,
+   "region": "Chicago",
+   "about": "The Italian neighbourhood on Chicago’s Near West Side where the gang lives and works.",
+   "names": [
+    "Little Italy"
+   ],
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "michigan",
+   "name": "Michigan Boulevard",
+   "lat": 41.89,
+   "lon": -87.6244,
+   "region": "Chicago",
+   "about": "The grand downtown street. The car turns on to it on the way to the Casa Alvarado, and Rico rides along it after dinner with the Big Boy.",
+   "names": [
+    "Michigan Boulevard"
+   ],
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tribune",
+   "name": "Tribune Tower",
+   "lat": 41.8904,
+   "lon": -87.6232,
+   "region": "Chicago",
+   "about": "The Chicago Tribune’s Gothic skyscraper, finished in 1925. Vettori boasts that Tony can drive straight up it.",
+   "names": [
+    "Tribune Tower"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "goldcoast",
+   "name": "Gold Coast",
+   "lat": 41.904,
+   "lon": -87.629,
+   "region": "Chicago",
+   "about": "The rich lakefront district where Joe and Olga dine out.",
+   "names": [
+    "Gold Coast"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "laforest",
+   "name": "Lake Forest",
+   "lat": 42.2586,
+   "lon": -87.8407,
+   "region": "Chicago",
+   "about": "A wealthy suburb on the lake, whose families the newspaper compares with the gangsters’.",
+   "names": [
+    "Lake Forest"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "hammond",
+   "name": "Hammond, Indiana",
+   "lat": 41.5834,
+   "lon": -87.5,
+   "region": "Elsewhere",
+   "about": "An industrial town just over the state line, where one of Little Arnie’s men goes.",
+   "names": [
+    "Hammond"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.3314,
+   "lon": -83.0458,
+   "region": "Elsewhere",
+   "about": "The motor city, where Little Arnie’s hired men come from.",
+   "names": [
+    "Detroit"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo, Ohio",
+   "lat": 41.6528,
+   "lon": -83.5379,
+   "region": "Elsewhere",
+   "about": "An Ohio city on Lake Erie where Rico once worked small jobs and found Otero.",
+   "names": [
+    "Toledo"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "youngstown",
+   "name": "Youngstown, Ohio",
+   "lat": 41.0998,
+   "lon": -80.6495,
+   "region": "Elsewhere",
+   "about": "The steel town where Rico was born.",
+   "names": [
+    "Youngstown"
+   ],
+   "zoom": 7
+  },
+  {
+   "id": "florida",
+   "name": "Florida",
+   "lat": 28.0,
+   "lon": -82.0,
+   "region": "Elsewhere",
+   "about": "Where Joe once posed as a count and charmed a rich widow.",
+   "names": [
+    "Florida"
+   ],
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "palermo"
+  ],
+  [
+   7,
+   null,
+   "littleitaly"
+  ],
+  [
+   11,
+   "Michigan Boulevard",
+   "michigan"
+  ],
+  [
+   23,
+   "Gold Coast",
+   "goldcoast"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   5,
+   "Tribune Tower",
+   "tribune"
+  ],
+  [
+   5,
+   "Little Italy",
+   "littleitaly"
+  ],
+  [
+   5,
+   "Florida",
+   "florida"
+  ],
+  [
+   19,
+   "Toledo",
+   "toledo"
+  ],
+  [
+   29,
+   "Lake Forest",
+   "laforest"
+  ],
+  [
+   30,
+   "I was born in Youngstown",
+   "youngstown"
+  ],
+  [
+   36,
+   "them Detroit bums",
+   "detroit"
+  ],
+  [
+   37,
+   "went to Hammond",
+   "hammond"
+  ]
+ ]
+}

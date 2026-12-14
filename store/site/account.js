@@ -139,14 +139,125 @@
   }
   function afterSignIn() {
     savePending().catch(function () {});
+    seeDevice(true); syncList();
     var then = new URLSearchParams(location.search).get("then");
     if (then && then.charAt(0) === "/" && then.charAt(1) !== "/") location.href = then;
     else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
   }
 
+  /* ---------- the reader page's data: book lists, reading days, shares, devices ----------
+     Kept on this device first (so readers without an account have a page too); book lists and devices
+     also go to the account when signed in. Shares and reading days stay on this device. */
+  var LIST = "bookstream:list", DAYS = "bookstream:days", SHARES = "bookstream:shares", DEV = "bookstream:device";
+  function devName() {
+    var u = navigator.userAgent;
+    if (/iPhone/.test(u)) return "iPhone";
+    if (/iPad/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iPad";
+    if (/Android/.test(u)) return /Mobile/.test(u) ? "Android phone" : "Android tablet";
+    if (/Windows/.test(u)) return "Windows PC";
+    if (/Mac/.test(u)) return "Mac";
+    if (/CrOS/.test(u)) return "Chromebook";
+    if (/Linux/.test(u)) return "Linux PC";
+    return "Other device";
+  }
+  function browserName() {
+    var u = navigator.userAgent;
+    if (navigator.brave) return "Brave";
+    if (/Edg\//.test(u)) return "Edge";
+    if (/Firefox|FxiOS/.test(u)) return "Firefox";
+    if (/OPR\//.test(u)) return "Opera";
+    if (/CriOS|Chrome\//.test(u)) return "Chrome";
+    if (/Safari/.test(u)) return navigator.standalone ? "Home Screen app" : "Safari";
+    return "browser";
+  }
+  function device() {
+    var d = load(DEV, null);
+    if (!d || !d.id) { d = { id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), since: Date.now() }; save(DEV, d); }
+    return { id: d.id, since: d.since, name: devName() + " · " + browserName() };
+  }
+  function seeDevice(force) {
+    if (!signedIn()) return Promise.resolve();
+    var d = load(DEV, null) || {}, me = device();
+    if (!force && d.sent && Date.now() - d.sent < 6 * 3600000) return Promise.resolve();
+    return rest("member_devices?on_conflict=user_id,device_id", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
+      body: { device_id: me.id, name: me.name, last_seen: new Date().toISOString() } })
+      .then(function () { var x = load(DEV, {}); x.sent = Date.now(); save(DEV, x); }).catch(function () {});
+  }
+  function list() { return load(LIST, {}); }
+  function setStatus(slug, status) {
+    var l = list(), t = Date.now();
+    l[slug] = { s: status || "none", t: t }; save(LIST, l);
+    if (!signedIn()) return Promise.resolve();
+    return rest("reading_list?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
+      body: { book_slug: slug, status: status || "none", updated_at: new Date(t).toISOString() } }).catch(function () {});
+  }
+  /* Latest change wins, per book, between this device and the account. */
+  function syncList() {
+    if (!signedIn()) return Promise.resolve(list());
+    return rest("reading_list?select=book_slug,status,updated_at").then(function (rows) {
+      var l = list(), seen = {}, push = [];
+      (rows || []).forEach(function (r) {
+        var t = Date.parse(r.updated_at), x = l[r.book_slug]; seen[r.book_slug] = 1;
+        if (!x || t > x.t) l[r.book_slug] = { s: r.status, t: t };
+        else if (x.t > t && x.s !== r.status) push.push(r.book_slug);
+      });
+      Object.keys(l).forEach(function (k) { if (!seen[k]) push.push(k); });
+      save(LIST, l);
+      if (!push.length) return l;
+      return rest("reading_list?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
+        body: push.map(function (k) { return { book_slug: k, status: l[k].s, updated_at: new Date(l[k].t).toISOString() }; }) })
+        .then(function () { return l; }, function () { return l; });
+    }).catch(function () { return list(); });
+  }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function readToday() {
+    var days = load(DAYS, []), t = today();
+    if (days[days.length - 1] !== t) { days.push(t); save(DAYS, days.slice(-400)); }
+  }
+
+  /* Inside a book read online here: note reading days, Reading / Read, and what you share. */
+  (function inBook() {
+    if (!document.querySelector('script[src$="liber.js"]')) return;
+    var here = location.pathname.replace(/[^\/]*$/, ""), m = /^\/([a-z0-9-]+)\/$/.exec(here);
+    if (!m) return;
+    var slug = m[1], pk = "liber:" + here + "place", start = null, touched = false, chapters = 0;
+    try { start = localStorage.getItem(pk); } catch (e) {}
+    fetch(here + "book.json").then(function (r) { return r.json(); }).then(function (b) { chapters = (b.chapters || []).length; }).catch(function () {});
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, function () { touched = true; }, { capture: true, passive: true });
+    });
+    function check() {
+      var now = null; try { now = localStorage.getItem(pk); } catch (e) {}
+      if (!touched || now === start) return;
+      start = now; readToday();
+      var p = null; try { p = JSON.parse(now); } catch (e) {}
+      var cur = list()[slug], s = cur && cur.s;
+      var done = p && chapters && p.ch >= chapters && p.pages && p.page >= p.pages;
+      if (done && s !== "read") setStatus(slug, "read");
+      else if (!done && s !== "reading" && s !== "read") setStatus(slug, "reading");
+    }
+    setInterval(check, 15000);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) check(); });
+    window.addEventListener("pagehide", check);
+    /* Shares: the Share window's buttons. The log stays on this device. */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".lx-sheet .lx-actions a, .lx-sheet .lx-actions button");
+      if (!b) return;
+      var act = b.getAttribute("data-act");
+      if (act && ["link", "copy", "image"].indexOf(act) < 0) return;
+      var sh = b.closest(".lx-sheet"), u = sh.querySelector(".lx-url"), q = sh.querySelector(".lx-card blockquote, .lx-card figcaption");
+      var how = act === "copy" ? "Copied link" : act === "image" ? "Picture" : act === "link" ? "Shared" : b.textContent.trim();
+      var log = load(SHARES, []);
+      log.unshift({ slug: slug, title: (document.querySelector('meta[property="og:title"]') || {}).content || document.title.split(" · ")[0],
+        url: u ? u.value : location.href, quote: q ? q.textContent.trim().slice(0, 300) : "", how: how, t: Date.now() });
+      save(SHARES, log.slice(0, 200));
+    }, true);
+  })();
+  if (signedIn()) setTimeout(function () { seeDevice(); syncList(); }, 1500);
+
   /* What each tier includes: shown in the reader's ⚙ › Members and on the Account page. Edit freely. */
   var TIERS = [
-    { name: "Free", price: "Free account", items: ["Save to my quotes", "My notes backed up and synced", "Share your notes by link"] },
+    { name: "Free", price: "Free account", items: ["Your books, notes and quotes on every device", "Save to my quotes", "Share your notes by link"] },
     { name: "Premium", price: "Free for your first year, then $5 a month or $50 a year", items: ["Premium layers and features as we build them"] }
   ];
 
@@ -156,6 +267,9 @@
     membership: membership, premium: premium,
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, shareNotes: shareNotes, sharedNotes: sharedNotes,
     rest: rest, signOut: signOut,
+    device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
+    days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
+    clearShares: function () { save(SHARES, null); },
     sendLink: function (email) {
       var back = location.origin + ACCOUNT_URL + (location.search || "");
       return auth("otp?redirect_to=" + encodeURIComponent(back), { email: email, create_user: true });
