@@ -81,12 +81,36 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Photographs, maps and magazine art of the period: Great Neck, the valley of ashes, Penn Station, the Plaza, the Queensboro Bridge, Louisville and more, placed where the book mentions them.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Money, Prohibition, Long Island and New York places, 1922 slang and the real history behind the Jazz Age story, explained in a line or two, with a few pointers to what Fitzgerald is doing.",
+      "about": "Prohibition, Jazz Age money, cars, songs, the 1919 World Series fix and the real places of Long Island and New York, explained in a line or two.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From West Egg and East Egg to the valley of ashes, the Plaza and Pennsylvania Station, with Louisville, Chicago, Lake Superior and Oxford further off. The map button lights up when the story names a place.",
+      "ai": true,
+      "on": true
     },
     {
       "id": "audio",
@@ -94,6 +118,24 @@
       "title": "Read to me",
       "about": "Kara Shallenberg’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
       "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     }
   ]
 }

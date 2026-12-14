@@ -41,6 +41,8 @@
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
       /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
       ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
+      /* Tap targets: every toolbar control at least 44 x 44 px (most readers are on phones). */
+      ".lx-bar button,.lx-bar a{min-height:44px;min-width:44px!important;justify-content:center;box-sizing:border-box}.lx-plate-form button{min-height:44px}" +
       "@media (max-width:430px){.lx-bar{justify-content:space-evenly;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:.25rem;padding-right:.25rem;box-sizing:border-box}.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:0}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
       "@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}" +
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
@@ -298,6 +300,7 @@
     var a = document.activeElement;
     if (a && a !== document.body && !box.contains(a)) sheetOpener = a;
     box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); e.stopPropagation(); if (box === openSheet) closeSheet(); return; }
       if (e.key !== "Tab") return;
       var f = focusables(box);
       if (!f.length) return;
@@ -384,14 +387,35 @@
   /* The original-language edition (a "translation" layer): shown in place of the text while it is on,
      paragraph by paragraph at the same place. The book's own files never change; turning it off
      puts the text back exactly as it was. Notes and names are taken off first and put back after. */
-  var swapped = null, swappedBadge = "";
+  var swapped = null, swappedBadge = "", swappedData = null;
+  /* A translation's text is plain, with two marks: **bold** and [a link](href). Built as nodes, never as HTML,
+     so a layer (or an extension) can't slip in markup or script. Links stay inside the book or go to https. */
+  function putInline(target, text) {
+    text.split("\n").forEach(function (line, i) {
+      if (i) target.appendChild(document.createElement("br"));
+      var re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g, at = 0, m;
+      while ((m = re.exec(line))) {
+        if (m.index > at) target.appendChild(document.createTextNode(line.slice(at, m.index)));
+        if (m[1] != null) { var b = document.createElement("strong"); b.textContent = m[1]; target.appendChild(b); }
+        else if (/^(https:\/\/|[\w.-]+\.html\b|#)/.test(m[3])) { var a = document.createElement("a"); a.href = m[3]; a.textContent = m[2]; target.appendChild(a); }
+        else target.appendChild(document.createTextNode(m[2]));
+        at = re.lastIndex;
+      }
+      if (at < line.length) target.appendChild(document.createTextNode(line.slice(at)));
+    });
+  }
+  /* A picture's caption in the edition on the page (a translation layer may carry "captions" by image file). */
+  function capOf(it) {
+    var c = swappedData && swappedData.captions;
+    return (c && it && (c[it.full] || c[it.thumb])) || (it && it.caption) || "";
+  }
   function reapply(kinds) { kinds.forEach(function (k) { reapplyKind(k); }); }
   function applyTranslation(d) {
     if (swapped) return;
     /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
     if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
     ["notes", "people", "wiki", "mynotes"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
-    swapped = []; swappedBadge = d.badge || "";
+    swapped = []; swappedBadge = d.badge || ""; swappedData = d;
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
     section.querySelectorAll("p[id], table[id], h1[id], h2[id], h3[id]").forEach(function (el) {
@@ -399,11 +423,13 @@
       if (!target) return;
       swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
       if (it) {
+        var tl = target.querySelector(".try-label"), text = it.text;
         target.textContent = "";
-        it.text.split("\n").forEach(function (t, i) {
-          if (i) target.appendChild(document.createElement("br"));
-          target.appendChild(document.createTextNode(t));
-        });
+        if (tl && d.tryLabel && text.indexOf(d.tryLabel) === 0) {   /* "Try it" boxes keep their label, in the other language */
+          var lab = document.createElement("span"); lab.className = "try-label"; lab.textContent = d.tryLabel; target.appendChild(lab); target.appendChild(document.createTextNode(" "));
+          text = text.slice(d.tryLabel.length).replace(/^[.:!]?\s*/, "");
+        }
+        putInline(target, text);
         target.setAttribute("lang", d.lang || "fr");
         (it.span || []).slice(1).forEach(function (sid) { var o = document.getElementById(sid); if (o) { swapped.push({ el: o, html: o.innerHTML, lang: o.getAttribute("lang"), hidden: o.style.display }); o.style.display = "none"; } });
       } else if (!/^H\d$/.test(el.tagName) && target.style.display !== "none") {   /* headings without a counterpart stay */
@@ -418,7 +444,7 @@
       x.el.innerHTML = x.html; x.el.style.display = x.hidden;
       if (x.lang) x.el.setAttribute("lang", x.lang); else x.el.removeAttribute("lang");
     });
-    swapped = null;
+    swapped = null; swappedData = null;
     root.classList.remove("lx-translated");
     reapply(["notes", "people", "wiki", "mynotes"]);
   }
@@ -658,6 +684,9 @@
     inp.click();
   }
 
+  /* Non-fiction books ("fiction": false in book.json) get plain labels: places, people and a timeline, not a story,
+     characters and spoilers. */
+  function nonFiction() { return !!(manifest && manifest.fiction === false); }
   function layerInfo(id) {
     return manifest && (manifest.layers || []).filter(function (l) { return l.id === id; })[0];
   }
@@ -803,7 +832,7 @@
   /* Notes stay off so the page stays clean; say once, on this device, that they are one tap away. */
   function notesHint() {
     var l = layerInfo("notes");
-    if (!l || !usable(l) || isOn("notes") || load("liber:notes-hint", 0)) return;
+    if (!l || !usable(l) || isOn("notes") || load("liber:notes-hint", 0) || tabsWanted) return;   /* with tabs, Notes is a tab */
     getLayer("notes").then(function () { if (chapterCount("notes") && !isOn("notes")) showNotesHint(); });
   }
   function showNotesHint() {
@@ -826,11 +855,18 @@
   }
 
   /* ---------- popups for notes, names and pictures ---------- */
+  /* A notes popup is headed by its layer: "Note" for the book's own notes, the layer's title for any other
+     notes-kind layer (Gatsby's "Analysis") or an extension. */
+  function noteKicker(id, d) {
+    if (d && d.ext) return d.title || "Extension";
+    var l = id !== "notes" && layerInfo(id);
+    return l && l.title || "Note";
+  }
   function showNote(span) {
-    var d = layerData[span.dataset.layer || "notes"], it = d && d.items[+span.dataset.note];
+    var id = span.dataset.layer || "notes", d = layerData[id], it = d && d.items[+span.dataset.note];
     if (!it) return;
     span.classList.add("lx-active");
-    sheet('<div class="lx-kicker">' + (d.ext ? esc(d.title || "Extension") : "Note") + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
+    sheet('<div class="lx-kicker">' + esc(noteKicker(id, d)) + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       (it.quote ? '<p class="lx-quote">“' + esc(it.quote) + '”</p>' : "") + "<p>" + esc(it.text) + "</p>", "lx-pop");
   }
   /* Money: 1813 pounds -> today's pounds, 1813 dollars, today's dollars. Two measures, because they differ hugely. */
@@ -869,7 +905,7 @@
     span.classList.add("lx-active");
     sheet('<div class="lx-kicker">Who’s who' + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</div>" +
       '<p class="lx-name-title">' + esc(person.name) + "</p><p>" + esc(person.about) + "</p>" +
-      '<p><a href="people.html#' + esc(person.id) + '">All characters ›</a></p>', "lx-pop");
+      '<p><a href="people.html#' + esc(person.id) + '">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>', "lx-pop");
   }
   function showWiki(span) {
     var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
@@ -911,6 +947,7 @@
     if (map) label.push("the map");
     mediaBtn.setAttribute("aria-label", n ? label.join(" and ") + " for this page" : "Nothing to show on this page");
     if (dock) followDock();
+    tabDots();
   }
   function showPageMedia() {
     var d = layerData.plates, items = currentMedia();
@@ -926,8 +963,8 @@
         '<div class="lx-map-acts"><button class="lx-primary" data-follow>Keep the map open</button><a href="places.html">All places ›</a></div>' : "") +
       pics.map(function (m) {
         var it = d.items[m.i];
-        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(it.caption) + '">' +
-          '<figcaption>' + esc(it.caption) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
+        return '<figure><img data-plate="' + m.i + '" src="' + esc(it.thumb) + '" alt="' + esc(capOf(it)) + '">' +
+          '<figcaption>' + esc(capOf(it)) + ' <button class="lx-mini-full" data-plate="' + m.i + '">Full size ›</button></figcaption></figure>';
       }).join(""));
     box.style.width = w + "px";
     box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
@@ -946,7 +983,7 @@
         if (!m) return;
         box._map = m;
         var now = m.sceneAt(here.at), cap = box.querySelector(".lx-map-now");
-        if (cap && now) cap.innerHTML = "The story is at <strong>" + esc(now.name) + "</strong>" +
+        if (cap && now) cap.innerHTML = (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" +
           (now.fictional ? " <small>(invented by " + esc(author.split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
           (here.ids.length ? '. Also on this page: ' + here.ids.map(function (id) {
             var p = placeById(id); return p ? esc(p.name) : ""; }).join(", ") : "") + ".";
@@ -1078,9 +1115,9 @@
       var k = list[pos], it = d.items[k];
       box.classList.remove("lx-in");
       img.onload = function () { box.classList.add("lx-in"); };
-      img.src = it.full; img.alt = it.caption;
+      img.src = it.full; img.alt = capOf(it);
       var here = isChapter && it.ch === chapterNo;
-      cap.innerHTML = '<span class="lx-light-title">' + esc(it.caption) + "</span>" +
+      cap.innerHTML = '<span class="lx-light-title">' + esc(capOf(it)) + "</span>" +
         '<small>' + esc(it.credit || d.by || "") + "</small>" +
         '<span class="lx-light-meta">' + (list.length > 1 ? (pos + 1) + " of " + list.length : "") +
         (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
@@ -1823,6 +1860,7 @@
   }
   function speakFrom(i) {
     var list = blocks(), p = list[i];
+    while (p && !p.getClientRects().length) p = list[++i];   /* skip what is set aside (another journal keeper's entries) */
     listen.gen = (listen.gen || 0) + 1;
     var gen = listen.gen;
     speechSynthesis.cancel();
@@ -1901,6 +1939,7 @@
       if (!audioTimes.length) audioTimes = null;
     }
     layout();
+    if (tabsBar) { if (!section.id) section.id = "lx-text"; tabsBar.querySelectorAll('[aria-controls]:not([aria-controls="lx-tabpanel"])').forEach(function (b) { b.setAttribute("aria-controls", section.id); }); tabEmpties(); }
     if (scrollMode) main.scrollTop = 0;
     listen.turning = true; show(0); listen.turning = false;
     remember();
@@ -2021,7 +2060,7 @@
         var n = chapterCount(id), name = LAYER_NAMES[id] || id;
         if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
         if (id === "places") return "the story map";
-        if (id === "translation") return (layerInfo(id) || {}).title || "the original";
+        if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
@@ -2047,9 +2086,54 @@
         '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
+  /* The book's other editions (translation layers). With two or more, they are one choice, not a row of switches. */
+  function editions(withExt) {
+    return manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && kindOf(l.id) === "translation" && (withExt || !l.ext); }) : [];
+  }
+  function originalName() {
+    var code = String(manifest && manifest.language || "").split("-")[0];
+    try { var n = code && new Intl.DisplayNames([code], { type: "language" }).of(code); if (n) return "Original (" + n.charAt(0).toUpperCase() + n.slice(1) + ")"; } catch (e) {}
+    return "Original";
+  }
+  function editionOn(list) { return (list || editions(true)).filter(function (l) { return isOn(l.id); })[0]; }
+  /* Show one edition (or the original, with id ""): one at a time, the rest of the layers as they were. */
+  function chooseEdition(id) {
+    return applyLayers(toggleable().filter(function (x) { return kindOf(x) !== "translation" ? isOn(x) : x === id; }));
+  }
+  var langStyled = false;
+  function langStyle() {
+    if (langStyled) return; langStyled = true;
+    var st = document.createElement("style");
+    st.textContent =
+      ".lx-lang{align-items:center;cursor:default}.lx-lang>span{flex:1}" +
+      ".lx-lang select{flex:none;max-width:12rem;font:600 .95rem var(--sans,system-ui,sans-serif);color:var(--ink,inherit);background:var(--paper,#fff);" +
+        "border:1px solid var(--rule,#ccc);border-radius:.5rem;padding:.45rem .5rem;min-height:2.6rem}" +
+      ".lx-langmenu{position:fixed;z-index:8;min-width:11rem;background:var(--paper,#fff);color:var(--ink,inherit);border:1px solid var(--rule,#ccc);border-radius:.7rem;" +
+        "box-shadow:0 8px 28px rgba(0,0,0,.18);padding:.3rem;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-langmenu .lx-lm-h{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777);padding:.55rem .7rem .35rem}" +
+      ".lx-langmenu button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;border:0;background:none;color:inherit;font:500 1rem var(--sans,system-ui,sans-serif);" +
+        "text-align:left;padding:.5rem .7rem;border-radius:.45rem;cursor:pointer}" +
+      ".lx-langmenu button::before{content:'';width:1rem;flex:none;text-align:center}" +
+      ".lx-langmenu button[aria-checked=true]{color:var(--accent,#7a2e2a);font-weight:700}.lx-langmenu button[aria-checked=true]::before{content:'✓'}" +
+      ".lx-langmenu button:hover,.lx-langmenu button:focus-visible{background:color-mix(in srgb,var(--accent,#7a2e2a) 9%,transparent);outline:none}" +
+      ".lx-langmenu .lx-lm-ai{font-size:.72rem;color:var(--muted,#777);padding:.35rem .7rem .45rem;border-top:1px solid var(--rule,#ddd);margin-top:.25rem}" +
+      ".lx-tabs button .lx-caret{font-size:.6rem;margin-left:.15rem}";
+    document.head.appendChild(st);
+  }
+  function languageRow() {
+    langStyle();
+    var eds = editions(false), on = editionOn(eds);
+    return '<label class="lx-toggle lx-lang"><span><strong>Language</strong><small>The whole book in another language, paragraph by paragraph, at the same place. ' +
+      '<span class="lx-ai">AI-translated, corrections welcome</span></small></span><select data-edition aria-label="Language">' +
+      '<option value="">' + esc(originalName()) + "</option>" +
+      eds.map(function (l) { return '<option value="' + esc(l.id) + '"' + (on && on.id === l.id ? " selected" : "") + ' lang="' + esc(l.lang || "") + '">' + esc(l.badge || l.title) + "</option>"; }).join("") +
+      "</select></label>";
+  }
   function layerRows() {
     var layers = manifest ? (manifest.layers || []).filter(function (l) { return usable(l) && l.id !== "plates" && !l.ext; }) : [];
+    var menu = editions(false).length > 1, placed = false;
     return layers.map(function (l) {
+      if (menu && kindOf(l.id) === "translation") { if (placed) return ""; placed = true; return languageRow(); }
       return '<label class="lx-toggle"><input type="checkbox" data-layer="' + esc(l.id) + '"' + (isOn(l.id) ? " checked" : "") +
         "><span><strong>" + esc(l.title) + "</strong><small>" + esc(l.about || "") + (l.ai ? ' · <span class="lx-ai">AI-written</span>' : "") +
         "</small></span></label>";
@@ -2143,6 +2227,8 @@
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
+      (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs <em style="font-weight:400">(experiment)</em></strong>' +
+        "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more.</small></span></label>" : "") +
       layersBlock +
       (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
@@ -2220,6 +2306,9 @@
     });
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    var tabsBox = s.querySelector("[data-tabs]");
+    if (tabsBox) tabsBox.addEventListener("change", function () { save("liber:tabs", tabsBox.checked);
+      location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
     var scr = s.querySelector("[data-scroll]");
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
     function syncFollow() {
@@ -2228,6 +2317,8 @@
     }
     function syncAll() {
       s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
+      var ed = s.querySelector("[data-edition]"), now = editionOn(editions(false));
+      if (ed) ed.value = now ? now.id : "";
       syncFollow();
     }
     s.querySelectorAll("[data-layer]").forEach(function (box) {
@@ -2236,6 +2327,8 @@
                                 : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
       });
     });
+    var edSel = s.querySelector("[data-edition]");
+    if (edSel) edSel.addEventListener("change", function () { chooseEdition(edSel.value).then(function () { syncAll(); if (tabsBar) { tabNow = tabText = edSel.value ? "text2" : "text"; relabelLang(); markTabs(); } }); });
     s.querySelectorAll('[name="lx-voice"]').forEach(function (r) {
       r.addEventListener("change", function () {
         save("liber:voice", r.value);
@@ -2365,12 +2458,12 @@
   }
 
   /* ---------- bookplate: "From the Library of …" on the title page ----------
-     Members only (signed in to a store account). Drawn on this device only: the member's own name (⚙ › Bookplate)
-     or, failing that, their account email. Never written into the book, its .liber file, an export or a share. */
+     Members only (signed in to a store account). Drawn on this device only, and only once the member types a name
+     (⚙ › Bookplate). Never written into the book, its .liber file, an export or a share. */
   function plateName() {
     var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount;
     if (p.off || !(A && A.signedIn())) return "";   /* members only: no account, no plate */
-    return p.name ? String(p.name) : A.email() || "";
+    return p.name ? String(p.name) : "";   /* a name the member typed; never the account email, which a screenshot would show */
   }
   function bookplate() {
     var head = document.querySelector(".title-page .book-head");
@@ -2387,14 +2480,14 @@
     if (ready) relayout();
   }
   function plateBlock() {
-    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount, mail = A && A.signedIn() && A.email();
+    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount;
     if (!(A && A.signedIn())) return "";
     return '<div class="lx-kicker">Bookplate</div>' +
       '<label class="lx-toggle"><input type="checkbox" data-plate-on' + (p.off ? "" : " checked") + '><span><strong>From the Library of …</strong>' +
       "<small>Shown on each book’s title page, on this device only. Never written into the book or anything you share.</small></span></label>" +
-      '<form class="lx-plate-form"' + (p.off ? " hidden" : "") + '><input name="plate" maxlength="80" autocomplete="name" aria-label="Name on your bookplate" value="' +
-      esc(p.name || "") + '" placeholder="' + esc(mail || "Your name") + '"><button type="submit">Save</button></form>' +
-      (mail && !p.name && !p.off ? '<p class="lx-hint">Showing your account email. Type a name to use instead.</p>' : "");
+      '<form class="lx-plate-form"' + (p.off ? " hidden" : "") + '><input name="plate" maxlength="80" autocomplete="off" aria-label="Name on your bookplate" value="' +
+      esc(p.name || "") + '" placeholder="Your name"><button type="submit">Save</button></form>' +
+      (!p.name && !p.off ? '<p class="lx-hint">Type the name to show on your title pages.</p>' : "");
   }
   function plateHooks(s) {
     var on = s.querySelector("[data-plate-on]"), form = s.querySelector(".lx-plate-form");
@@ -2405,7 +2498,7 @@
       e.preventDefault();
       var v = form.plate.value.replace(/\s+/g, " ").trim();
       put(function (p) { if (v) p.name = v; else delete p.name; });
-      toast(v ? "Bookplate saved" : (plateName() ? "Bookplate shows your account email" : "Bookplate cleared"));
+      toast(v ? "Bookplate saved" : "Bookplate cleared");
     });
   }
 
@@ -2431,7 +2524,7 @@
     var furthest = load(bookKey + "furthest", 0), count = 0;
     hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
     if (!count) return;
-    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    var b = el("button", "lx-ui lx-reveal", (nonFiction() ? "Show everything · " : "Show everything (spoilers) · ") + count + " hidden");
     b.addEventListener("click", function () {
       section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
       b.remove(); relayout();
@@ -2533,6 +2626,622 @@
   });
   window.addEventListener("hashchange", function () { fromHash(); });
 
+  /* ---------- tabs (experiment): one tab per layer ----------
+     Opt-in: ?tabs=1 (or ⚙ › Tabs) turns it on for this device, ?tabs=0 turns it off. Text is the clean page;
+     a second edition (a translation layer) swaps in at the same place, still in pages; every other tab is a
+     panel over the page that shows only what belongs to this chapter, with what is on this page first. */
+  var tabsWanted = false;
+  (function () {
+    var q = /[?&]tabs=([01])/.exec(location.search);
+    if (q) save("liber:tabs", q[1] === "1");
+    tabsWanted = load("liber:tabs", false) === true;
+  })();
+  var tabsBar = null, tabPanel = null, tabNow = "text", tabText = "text", tabMap = null, tabList = [];
+  var TAB_ICON = {
+    text: '<path d="M5 4h14M5 9h14M5 14h14M5 19h9"/>',
+    text2: '<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5"/>',
+    map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',
+    pictures: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
+    notes: '<path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 11h8 M8 15h8"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/>',
+    wiki: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
+    timeline: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    money: '<path d="M15 6.5c-.8-1-2-1.5-3.3-1.5C9.6 5 8.5 6.3 8.5 8c0 4 0 6-2 9.5h9.5 M6.5 12h7"/>',
+    mynotes: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17 M8 3v4 M16 3v4 M7.5 14h2 M11 14h2 M14.5 14h2 M7.5 17h2 M11 17h2"/>'
+  };
+  function tabIcon(k) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + TAB_ICON[k] + "</svg>";
+  }
+  function inChapter(at) { var p = at && document.getElementById(at); return p && section.contains(p) ? p : null; }
+  /* The tabs this book can show, in a fixed order: Text, the other edition, Map, Pictures, Notes, then the rest. */
+  function tabsFor() {
+    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: journey ? "All" : "Text", textLike: true }];
+    if (journey) {
+      keepers().forEach(function (k) { out.push({ id: "who-" + k, key: "text", label: k.charAt(0).toUpperCase() + k.slice(1), textLike: true, who: k }); });
+      out.push({ id: "map", key: "map", label: "Map" });
+      if (layerData.plates && layerData.plates.items.length) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
+      out.push({ id: "calendar", key: "calendar", label: "Calendar" });
+      return out;
+    }
+    function first(test) { return ls.filter(test)[0]; }
+    var tr = first(function (l) { return kindOf(l.id) === "translation"; });
+    var eds = ls.filter(function (l) { return kindOf(l.id) === "translation"; });
+    if (eds.length > 1) {
+      var edOn = editionOn(eds);
+      out.push({ id: "text2", key: "text2", layer: (edOn || eds[0]).id, label: edOn ? edOn.badge || edOn.title : "Language", textLike: true, menu: true });
+    } else if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2", textLike: true });
+    if (layerInfo("places")) out.push({ id: "map", key: "map", label: "Map" });
+    if (layerInfo("plates")) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
+    var notes = ls.filter(function (l) { return kindOf(l.id) === "notes"; });
+    if (notes.length) out.push({ id: "notes", key: "notes", label: "Notes", layers: notes.map(function (l) { return l.id; }) });
+    if (layerInfo("people")) out.push({ id: "people", key: "people", label: "People" });
+    var wk = first(function (l) { return kindOf(l.id) === "wiki"; });
+    if (wk) out.push({ id: "wiki", key: "wiki", layer: wk.id, label: "Wikipedia" });
+    if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
+    if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
+    if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
+    return out;
+  }
+  function tabsStyle() {
+    var st = document.createElement("style");
+    st.textContent =
+      ".lx-tabs{flex:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule,#ccc);" +
+        "background:var(--paper,#fff);padding:0 max(.25rem,env(safe-area-inset-left)) max(.3rem,env(safe-area-inset-bottom));font-family:var(--sans,system-ui,sans-serif);z-index:6;position:relative}" +
+      ".lx-tabs::-webkit-scrollbar{display:none}" +
+      ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent)}" +
+      ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent)}" +
+      ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}" +
+      ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
+        "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
+      ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
+      ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
+      /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
+      ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
+      ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem);mask-image:linear-gradient(90deg,transparent,#000 2.6rem)}" +
+      ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent)}" +
+      ".lx-tabs button[aria-selected=true]{color:var(--accent,#7a2e2a);border-top-color:var(--accent,#7a2e2a);font-weight:700}" +
+      ".lx-tabs button.lx-dot::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:.42rem;height:.42rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
+      "@media (max-width:430px){.lx-tabs button{flex:1 1 auto;min-width:0;padding-left:.15rem;padding-right:.15rem;letter-spacing:-.01em}}" +
+      ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
+      ".lx-tabs-on .lx-bar .lx-media{display:none}" +
+      ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);" +
+        "font-family:var(--sans,system-ui,sans-serif);color:var(--ink,inherit)}" +
+      ".lx-tabpanel .lx-tp{max-width:680px;margin:0 auto;padding:.9rem 1.1rem 2rem}" +
+      ".lx-tp h2{font:700 1.05rem/1.3 var(--sans,system-ui,sans-serif);margin:.2rem 0 .1rem}" +
+      ".lx-tp .lx-tp-sub{color:var(--muted,#777);font-size:.8rem;margin:0 0 .9rem}" +
+      ".lx-tp .lx-tp-sub .lx-ai{font-weight:600}" +
+      ".lx-tp-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule,#ddd);background:none;color:inherit;font:inherit;padding:.75rem 0;cursor:pointer}" +
+      ".lx-tp-item:last-child{border-bottom:0}" +
+      ".lx-tp-item q,.lx-tp-item .lx-tp-q{display:block;font:italic 1rem/1.4 var(--serif,Georgia,serif);color:var(--muted,#666);margin-bottom:.2rem;quotes:'“' '”'}" +
+      ".lx-tp-item strong{display:block;font-size:.98rem;margin-bottom:.15rem}" +
+      ".lx-tp-item p{margin:0;font-size:.92rem;line-height:1.45}" +
+      ".lx-tp-item .lx-tp-go{display:inline-block;margin-top:.35rem;color:var(--accent,#7a2e2a);font-size:.8rem;font-weight:600}" +
+      ".lx-tp-here{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .3rem;display:block}" +
+      ".lx-tp-now{background:color-mix(in srgb,var(--accent,#7a2e2a) 7%,transparent);border-radius:.5rem;padding-left:.6rem;padding-right:.6rem;border-bottom-color:transparent;margin-bottom:.15rem}" +
+      ".lx-tp-later{opacity:.55}" +
+      ".lx-tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem}" +
+      ".lx-tp-grid figure{margin:0;cursor:pointer}.lx-tp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.35rem;background:var(--rule,#eee);display:block}" +
+      ".lx-tp-grid figcaption{font-size:.78rem;line-height:1.3;margin-top:.3rem}" +
+      ".lx-tp-grid figure.lx-tp-now{padding:.35rem}" +
+      ".lx-tp-map{height:52vh;height:52dvh;min-height:220px;border-radius:.5rem;overflow:hidden;margin-bottom:.6rem}" +
+      ".lx-tp-empty{color:var(--muted,#777);font-size:.92rem;padding:1rem 0}" +
+      "p.lx-flashp{animation:lx-flashp 1.8s ease-out}@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
+      ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
+      ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
+      ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
+      ".lx-cal-d em{position:absolute;top:.15rem;right:.3rem;font-style:normal;color:var(--accent,#7a2e2a);font-size:.7rem}" +
+      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}" +
+      ".lx-tp-foot{margin-top:1rem;font-size:.85rem}.lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
+    document.head.appendChild(st);
+  }
+  function startTabs() {
+    /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
+    if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
+    if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
+    loadJourney().then(buildTabs);
+  }
+  function buildTabs() {
+    if (tabsBar) return;
+    tabList = tabsFor();
+    if (tabList.length < 2) return;
+    /* The bar takes room from the page, so the text reflows: keep the reader's place (a shared link's paragraph first). */
+    var hashEl = hashIds()[0] && document.getElementById(hashIds()[0]);
+    var keep = hashEl && onThisPage(hashEl) ? hashEl : currentBlock();
+    tabsStyle();
+    root.classList.add("lx-tabs-on");
+    tabsBar = el("nav", "lx-ui lx-tabs");
+    tabsBar.setAttribute("role", "tablist"); tabsBar.setAttribute("aria-label", "Layers");
+    if (!section.id) section.id = "lx-text";
+    tabList.forEach(function (t) {
+      var b = el("button", "", tabIcon(t.key) + "<span>" + esc(t.label) + (t.menu ? '<span class="lx-caret" aria-hidden="true">▾</span>' : "") + "</span>");
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id; b.id = "lx-tab-" + t.id;
+      if (t.menu) { langStyle(); b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false"); }
+      b.setAttribute("aria-controls", t.textLike ? section.id : "lx-tabpanel");
+      b.addEventListener("click", function () { openTab(t.id, true); });
+      tabsBar.appendChild(b);
+    });
+    /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
+       Enter or Space opens the one with focus. */
+    tabsBar.addEventListener("keydown", function (e) {
+      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement), to = -1;
+      if (i < 0) return;
+      if (e.key === "ArrowRight") to = (i + 1) % bs.length;
+      else if (e.key === "ArrowLeft") to = (i - 1 + bs.length) % bs.length;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = bs.length - 1;
+      else { if (e.key === " " || e.key === "Enter") e.stopPropagation(); return; }   /* the button opens its tab; the page does not turn */
+      e.preventDefault(); e.stopPropagation();
+      bs.forEach(function (b, k) { b.tabIndex = k === to ? 0 : -1; });
+      bs[to].focus();
+      if (bs[to].scrollIntoView) bs[to].scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    tabsBar.addEventListener("scroll", tabFade, { passive: true });
+    document.body.appendChild(tabsBar);
+    /* More tabs than fit: fade the edge they hide behind, so the bar reads as one that scrolls. */
+    var tabsFade = function () {
+      var x = tabsBar.scrollLeft, more = tabsBar.scrollWidth - tabsBar.clientWidth > 2;
+      tabsBar.classList.toggle("lx-more-r", more && x < tabsBar.scrollWidth - tabsBar.clientWidth - 2);
+      tabsBar.classList.toggle("lx-more-l", more && x > 2);
+    };
+    tabsBar.addEventListener("scroll", tabsFade, { passive: true });
+    window.addEventListener("resize", tabsFade);
+    setTimeout(tabsFade, 0);
+    layout(); goTo(keep);
+    var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
+    tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
+    var who = journey && load(bookKey + "who", "");
+    if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
+    markTabs();
+    relayout();
+    tabEmpties();
+  }
+  function markTabs() {
+    if (!tabsBar) return;
+    var focusIn = tabsBar.contains(document.activeElement);
+    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) {
+      var on = b.dataset.tab === tabNow;
+      b.setAttribute("aria-selected", String(on));
+      if (!focusIn || on) b.tabIndex = on ? 0 : -1;
+      if (on && b.scrollIntoView && tabsBar.scrollWidth > tabsBar.clientWidth) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    tabFade();
+  }
+  /* Fade the edge of the bar that has more tabs past it. */
+  function tabFade() {
+    if (!tabsBar) return;
+    var x = Math.abs(tabsBar.scrollLeft), more = tabsBar.scrollWidth - tabsBar.clientWidth;
+    tabsBar.classList.toggle("lx-more-l", more > 2 && x > 2);
+    tabsBar.classList.toggle("lx-more-r", more > 2 && x < more - 2);
+  }
+  /* A tab with nothing in this chapter is dimmed (still there, so the bar keeps its shape from chapter to chapter)
+     and says so to screen readers. */
+  function tabEmpty(t, ds) {
+    var d = ds[0];
+    if (t.id === "text" || t.who) return false;
+    if (!d) return false;
+    if (t.id === "people" || t.id === "wiki") return !mentioned(d).length;
+    if (t.id === "timeline") return !(d.items || []).some(function (it) { return it.ch === chapterNo; });
+    if (t.id === "notes") return !ds.some(function (x) { return x && chapterItems(x).length; });
+    return !chapterItems(d).length;
+  }
+  function tabEmpties() {
+    if (!tabsBar || journey) return;
+    tabList.forEach(function (t) {
+      if (t.textLike && t.id !== "text2") return;
+      var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
+      Promise.all(ids.map(getLayer)).then(function (ds) {
+        var b = tabsBar && tabsBar.querySelector('[data-tab="' + t.id + '"]'), empty = tabEmpty(t, ds);
+        if (!b) return;
+        b.classList.toggle("lx-empty", empty);
+        if (empty) b.setAttribute("aria-description", "Nothing in this chapter"); else b.removeAttribute("aria-description");
+      });
+    });
+  }
+  /* A dot on a tab when this page has something for it (a picture, a note, a move on the map). */
+  function tabDots() {
+    if (!tabsBar || !ready) return;
+    var has = { pictures: 0, notes: 0, map: 0 };
+    ["plates", "places"].forEach(function (id) {
+      var d = layerData[id];
+      (d && d.items || []).forEach(function (it) {
+        var p = inChapter(it.at);
+        if (p && onThisPage(p)) has[id === "plates" ? "pictures" : "map"] += (id === "places" && it.kind === "scene" ? 0 : 1);
+      });
+    });
+    var nt = tabList.filter(function (t) { return t.id === "notes"; })[0];
+    (nt ? nt.layers : []).forEach(function (id) {
+      var d = layerData[id];
+      (d && d.items || []).forEach(function (it) { var p = inChapter(it.at); if (p && onThisPage(p)) has.notes++; });
+    });
+    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("lx-dot", !!has[b.dataset.tab] && b.dataset.tab !== tabNow); });
+  }
+  function placePanel() {
+    if (!tabPanel) return;
+    var top = main.getBoundingClientRect().top, bottom = tabsBar.getBoundingClientRect().top;
+    tabPanel.style.top = top + "px";
+    tabPanel.style.height = Math.max(120, bottom - top) + "px";
+  }
+  function closePanel() {
+    if (tabMap) { tabMap.destroy(); tabMap = null; }
+    if (tabPanel) { tabPanel.remove(); tabPanel = null; }
+  }
+  function openTab(id, tapped) {
+    var t = tabList.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    closeSheet();
+    var tr = tabList.filter(function (x) { return x.id === "text2"; })[0];
+    if (t.menu && tapped) { langMenu(); return; }
+    if (t.menu) { closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return; }
+    closeLangMenu();
+    if (t.textLike && tr && tr.menu) {   /* Text: back to the original edition */
+      closePanel();
+      tabNow = tabText = id; markTabs();
+      (editionOn() ? chooseEdition("") : Promise.resolve()).then(function () { relabelLang(); relayout(); tabDots(); });
+      return;
+    }
+    if (t.textLike) {
+      closePanel();
+      tabNow = tabText = id; markTabs();
+      var want = id === "text2";
+      var job = tr && isOn(tr.layer) !== want ? setLayer(tr.layer, want) : Promise.resolve();
+      job.then(function () { if (journey) { save(bookKey + "who", t.who || ""); setWho(t.who || ""); } else relayout(); tabDots(); });
+      return;
+    }
+    var anchor = currentBlock(), last = lastBlock();
+    tabNow = id; markTabs(); tabDots();
+    closePanel();
+    tabPanel = el("div", "lx-ui lx-tabpanel", '<div class="lx-tp"></div>');
+    tabPanel.setAttribute("role", "tabpanel"); tabPanel.id = "lx-tabpanel"; tabPanel.setAttribute("aria-labelledby", "lx-tab-" + id); tabPanel.tabIndex = -1;
+    document.body.appendChild(tabPanel);
+    placePanel();
+    var box = tabPanel.querySelector(".lx-tp");
+    var head = '<h2>' + esc(chapterLabel() || "This chapter") + "</h2>";
+    var ids = t.layers || [t.layer || (id === "map" ? "places" : id === "pictures" ? "plates" : id)];
+    (journey ? Promise.resolve([id === "pictures" ? layerData.plates : journey]) : Promise.all(ids.map(getLayer))).then(function (ds) {
+      if (!tabPanel || tabNow !== id) return;
+      var d = ds[0];
+      if (!d) { box.innerHTML = head + '<p class="lx-tp-empty">This layer could not load.</p>'; return; }
+      var by = '<p class="lx-tp-sub">' + esc(t.label) + (d.ai ? ' · <span class="lx-ai">AI-written</span>' : "") + "</p>";
+      TAB_PANELS[id](box, head + by, ds, { anchor: anchor, last: last, t: t });
+    });
+  }
+  /* The Language tab: a short menu above it (Original and each edition), instead of one tab per language. */
+  var langMenuBox = null;
+  function relabelLang() {
+    var t = tabList.filter(function (x) { return x.menu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    if (!b) return;
+    var on = editionOn();
+    t.label = on ? on.badge || on.title : "Language"; if (on) t.layer = on.id;
+    b.querySelector("span").firstChild.nodeValue = t.label;
+  }
+  function closeLangMenu(back) {
+    if (!langMenuBox) return;
+    langMenuBox.remove(); langMenuBox = null;
+    document.removeEventListener("pointerdown", langOutside, true);
+    var b = tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    if (b) { b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  }
+  function langOutside(e) {
+    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="text2"]'))) closeLangMenu();
+  }
+  function langMenu() {
+    if (langMenuBox) { closeLangMenu(true); return; }
+    var b = tabsBar.querySelector('[data-tab="text2"]'), eds = editions(true), on = editionOn(eds);
+    var opts = [{ id: "", label: originalName() }].concat(eds.map(function (l) { return { id: l.id, label: l.badge || l.title, lang: l.lang }; }));
+    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">Language</div>' +
+      opts.map(function (o) {
+        var cur = on ? on.id === o.id : !o.id;
+        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + cur + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
+      }).join("") + '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>');
+    langMenuBox.setAttribute("role", "menu"); langMenuBox.setAttribute("aria-labelledby", "lx-lm-h");
+    document.body.appendChild(langMenuBox);
+    var r = b.getBoundingClientRect(), w = langMenuBox.offsetWidth;
+    langMenuBox.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    langMenuBox.style.bottom = (innerHeight - r.top + 6) + "px";
+    b.setAttribute("aria-expanded", "true");
+    var items = [].slice.call(langMenuBox.querySelectorAll("[data-ed]"));
+    items.forEach(function (x) {
+      x.addEventListener("click", function () {
+        var id = x.dataset.ed;
+        closeLangMenu(true);
+        closePanel();
+        tabNow = tabText = id ? "text2" : "text"; markTabs();
+        chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+      });
+    });
+    langMenuBox.addEventListener("keydown", function (e) {
+      var i = items.indexOf(document.activeElement), to = -1;
+      if (e.key === "ArrowDown") to = (i + 1) % items.length;
+      else if (e.key === "ArrowUp") to = (i - 1 + items.length) % items.length;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = items.length - 1;
+      else if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); closeLangMenu(true); }
+      else { if (e.key === " " || e.key === "Enter") e.stopPropagation(); return; }
+      e.stopPropagation();
+      if (to >= 0) { e.preventDefault(); items[to].focus(); }
+    });
+    var cur = items.filter(function (x) { return x.getAttribute("aria-checked") === "true"; })[0] || items[0];
+    setTimeout(function () { cur.focus(); }, 0);
+    document.addEventListener("pointerdown", langOutside, true);
+  }
+  /* Back to the text at a paragraph, with a short flash so the eye finds it. */
+  function backTo(p) {
+    if (!p) return;
+    openTab(journey && !p.getClientRects().length ? "text" : tabText);
+    if (journey && !p.getClientRects().length) { section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
+    setTimeout(function () {
+      goTo(p);
+      p.classList.add("lx-flashp");
+      setTimeout(function () { p.classList.remove("lx-flashp"); }, 1800);
+    }, 80);
+  }
+  function hereTag(now) { return now ? '<span class="lx-tp-here">On this page</span>' : ""; }
+  /* Items of a layer that sit in this chapter, those on this page first, then in reading order. */
+  function chapterItems(d) {
+    var out = [];
+    (d.items || []).forEach(function (it, i) { var p = inChapter(it.at); if (p) out.push({ it: it, i: i, p: p, now: onThisPage(p) }); });
+    return out;
+  }
+  function nowFirst(list) { return list.filter(function (x) { return x.now; }).concat(list.filter(function (x) { return !x.now; })); }
+  function mentioned(d) {
+    var text = norm(section.textContent);
+    return (d.items || []).map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
+      return (x.it.names || [x.it.name]).some(function (n) {
+        return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(text);
+      });
+    });
+  }
+  function onPage(names) {
+    var list = blocks();
+    for (var i = 0; i < list.length; i++) {
+      if (!onThisPage(list[i])) continue;
+      var t = norm(list[i].textContent);
+      if (names.some(function (n) { return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(t); })) return true;
+    }
+    return false;
+  }
+  function itemsHtml(list, row) { return list.length ? list.map(row).join("") : '<p class="lx-tp-empty">Nothing in this chapter.</p>'; }
+  function hookGo(box, list) {
+    box.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { backTo(list[+b.dataset.go].p); }); });
+  }
+  /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
+     Tabs per journal keeper (All, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
+  var journey = null;
+  function loadJourney() {
+    if (!section.querySelector("section.day[id^='d']")) return Promise.resolve(null);
+    return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.days) return null;
+      journey = j;
+      journeyPlates();
+      return j;
+    }).catch(function () { return null; });
+  }
+  function keepers() {
+    var n = {};
+    (journey.all || []).forEach(function (d) { (d.who || []).forEach(function (w) { w.toLowerCase().split(" and ").forEach(function (k) { k = k.trim(); if (k) n[k] = (n[k] || 0) + 1; }); }); });
+    var first = ["lewis", "clark"];
+    return Object.keys(n).filter(function (k) { return n[k] >= 10; }).sort(function (a, b) {
+      var ia = first.indexOf(a), ib = first.indexOf(b);
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib);
+      return n[b] - n[a];
+    });
+  }
+  function dayOf(b) { var s = b && b.closest && b.closest("section.day"); return s || section.querySelector("section.day"); }
+  /* One journal keeper at a time: other keepers' entries, and days with none of theirs, step aside (never removed). */
+  function setWho(k) {
+    var anchor = dayOf(currentBlock());
+    /* A day that starts on this page is the place to keep (the page's first block may be the day before's tail). */
+    if (!scrollMode) Array.prototype.some.call(section.querySelectorAll("section.day"), function (d) {
+      var h = d.querySelector("h2");
+      if (d.style.display === "none" || !h || pageOf(h) !== page) return false;
+      anchor = d; return true;
+    });
+    section.querySelectorAll("article.entry").forEach(function (a) {
+      a.style.display = !k || (a.dataset.who || "").split("-and-").indexOf(k) >= 0 ? "" : "none";
+    });
+    var days = section.querySelectorAll("section.day"), to = null, passed = false;
+    days.forEach(function (d) {
+      var any = !k || Array.prototype.some.call(d.querySelectorAll("article.entry"), function (a) { return a.style.display !== "none"; });
+      d.style.display = any ? "" : "none";
+      if (d === anchor) passed = true;
+      if (passed && any && !to) to = d;
+    });
+    layout();
+    var h = to && to.querySelector("h2");
+    if (h) goTo(h); else show(0);
+  }
+  function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
+  function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
+  /* The book's pictures, placed on the day they belong to: animals and woodcuts on their day,
+     Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
+  function journeyPlates() {
+    var P = journey.pictures || {}, items = [], firstIn = {};
+    journey.days.forEach(function (d) { if (d.h && !firstIn[d.ch]) firstIn[d.ch] = d; });
+    function put(file, caption, credit, d) { if (d && d.h) items.push({ at: d.h, ch: d.ch, full: file, thumb: file, caption: caption, credit: credit, date: d.date }); }
+    function ranged(x, caption, credit) {
+      var seen = {};
+      journey.days.forEach(function (d) { if (d.h && d.date >= x.from && d.date <= x.to && !seen[d.ch]) { seen[d.ch] = 1; put(x.file, caption, credit, d); } });
+    }
+    ((P.woodcuts || {}).woodcuts || []).forEach(function (a) { put(a.file, "“" + a.title + "”" + (a.note ? " " + a.note : ""), P.woodcuts.credit, journeyDay(a.date)); });
+    ((P.animals || {}).animals || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), (P.animals.credit || "") + (a.plate ? ", plate " + a.plate : ""), journeyDay(a.date)); });
+    (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
+    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain."); });
+    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    layerData.plates = { items: items, by: "", ai: false };
+  }
+  /* A places layer made from the camps, for the shared map code: named places are pins, the line follows the camps,
+     and today's camp is the moving "you are here". */
+  function journeyMapData(today) {
+    var J = journey, byId = {}, places = [], items = [], trail = [], prev = null;
+    J.places.forEach(function (p) { if (p.track !== "lewis-1806") byId[p.id] = { id: p.id, name: p.name, about: p.about, lat: p.lat, lon: p.lon, region: "", via: {} }; });
+    Object.keys(byId).forEach(function (k) { places.push(byId[k]); });
+    J.days.forEach(function (d) {
+      if (today && d.date > today.date) return;
+      var isToday = today && d.date === today.date;
+      if (d.place && byId[d.place] && d.place !== prev && !isToday) {
+        if (prev) byId[d.place].via[prev] = trail.slice();
+        items.push({ at: d.h, kind: "scene", place: d.place }); prev = d.place; trail = [];
+      } else trail.push(d.camp);
+      if (isToday && !(d.place && byId[d.place] && d.place === prev)) {
+        var now = { id: "lx-today", name: d.label || "Camp, " + niceDate(d.date).replace(/ \d{4}$/, ""), about: "Camp on " + d.date + (d.approx ? " (position approximate)" : "") + ".", lat: d.camp[1], lon: d.camp[0], region: "", approx: d.approx, via: {}, zoom: 8 };
+        if (d.place && byId[d.place]) { now = byId[d.place]; now.zoom = 8; }
+        else places.push(now);
+        if (prev && now.id !== prev) now.via[prev] = trail.slice(0, -1);
+        items.push({ at: d.h, kind: "scene", place: now.id });
+      }
+    });
+    return { places: places, items: items, start: null, ai: true, author: "",
+      view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
+  }
+  function nowDate() {
+    var d = dayOf(lastBlock());
+    return d ? d.id.slice(1) : null;
+  }
+  var TAB_PANELS = {
+    pictures: function (box, head, ds) {
+      var list = nowFirst(chapterItems(ds[0]));
+      box.innerHTML = head + (list.length ? '<div class="lx-tp-grid">' + list.map(function (x) {
+        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">' +
+          "<figcaption>" + esc(capOf(x.it)) + "</figcaption></figure>";
+      }).join("") + "</div>" : '<p class="lx-tp-empty">No pictures in this chapter.</p>') +
+        (layerInfo("plates") ? '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>' : "");
+      var order = list.map(function (x) { return x.i; });
+      box.querySelectorAll("figure[data-plate]").forEach(function (f) { f.addEventListener("click", function () { showPlate(f, order); }); });
+    },
+    notes: function (box, head, ds, o) {
+      var list = [];
+      ds.forEach(function (d, k) { if (d) chapterItems(d).forEach(function (x) { x.d = d; x.layer = o.t.layers[k]; list.push(x); }); });
+      list.sort(function (a, b) { return a.p.compareDocumentPosition(b.p) & 2 ? 1 : a.p === b.p ? 0 : -1; });
+      list = nowFirst(list);
+      box.innerHTML = head + itemsHtml(list, function (x, n) {
+        return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-go="' + n + '">' + hereTag(x.now) +
+          (x.it.quote ? '<span class="lx-tp-q">“' + esc(x.it.quote) + '”</span>' : "") + "<p>" + esc(x.it.text) + "</p>" +
+          (x.d.ext || x.layer !== "notes" ? '<small style="color:var(--muted)">' + esc(noteKicker(x.layer, x.d)) + "</small> " : "") +
+          '<span class="lx-tp-go">' + (x.now ? "On this page" : "Go to this passage") + " ›</span></button>";
+      });
+      hookGo(box, list);
+    },
+    money: function (box, head, ds) {
+      var list = nowFirst(chapterItems(ds[0])), d = ds[0];
+      box.innerHTML = head + itemsHtml(list, function (x, n) {
+        return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-m="' + x.i + '" data-n="' + n + '">' + hereTag(x.now) +
+          '<span class="lx-tp-q">“' + esc(x.it.quote) + '”</span><p>' + esc(x.it.label.charAt(0).toUpperCase() + x.it.label.slice(1)) + ". In today’s money ›</p></button>";
+      });
+      box.querySelectorAll("[data-m]").forEach(function (b) { b.addEventListener("click", function () { var s = document.createElement("span"); s.dataset.money = b.dataset.m; showMoney(s); }); });
+      void d;
+    },
+    people: function (box, head, ds) {
+      var list = mentioned(ds[0]).map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; });
+      list = nowFirst(list);
+      box.innerHTML = head + itemsHtml(list, function (x) {
+        return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p></div>";
+      }) + '<p class="lx-tp-foot"><a href="people.html">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>';
+    },
+    wiki: function (box, head, ds) {
+      var list = nowFirst(mentioned(ds[0]).map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
+      box.innerHTML = head + itemsHtml(list, function (x) {
+        return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p>" +
+          (x.it.wikipedia ? '<a class="lx-tp-go" href="' + esc(x.it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a>' : "") + "</div>";
+      });
+    },
+    timeline: function (box, head, ds) {
+      var d = ds[0], so = (d.items || []).filter(function (it) { return it.ch <= chapterNo; });
+      box.innerHTML = head.replace(/<h2>.*?<\/h2>/, nonFiction() ? "<h2>The timeline so far</h2>" : "<h2>The story so far</h2>") + (so.length ? so.map(function (it) {
+        var here = it.ch === chapterNo, p = here && inChapter(it.at), now = p && onThisPage(p);
+        return '<div class="lx-tp-item' + (here ? " lx-tp-now" : "") + '">' + (here ? '<span class="lx-tp-here">' + (now ? "On this page" : "This chapter") + "</span>" : "") +
+          "<strong>" + esc(it.when || "") + (d.clock && typeof it.day === "number" && !/\bday\b/i.test(it.when || "") ? " · " + esc(d.clock.label || "Day") + " " + it.day + (d.clock.of ? " of " + d.clock.of : "") : "") + "</strong><p>" + esc(it.text) + "</p></div>";
+      }).join("") : '<p class="lx-tp-empty">Nothing yet.</p>') + '<p class="lx-tp-foot"><a href="timeline.html">' + (nonFiction() ? "Whole timeline" : "Whole timeline (spoilers hidden)") + ' ›</a></p>';
+      var cur = box.querySelectorAll(".lx-tp-now");
+      if (cur.length) setTimeout(function () { cur[0].scrollIntoView({ block: "center" }); }, 30);
+    },
+    mynotes: function (box, head, ds) {
+      var list = nowFirst(chapterItems(ds[0]));
+      box.innerHTML = head + itemsHtml(list, function (x, n) {
+        return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-go="' + n + '">' + hereTag(x.now) +
+          (x.it.quote ? '<span class="lx-tp-q">“' + esc(x.it.quote) + '”</span>' : "") + "<p>" + esc(x.it.text || "") + '</p><span class="lx-tp-go">Go to this passage ›</span></button>';
+      });
+      hookGo(box, list);
+    },
+    calendar: function (box, head) {
+      var days = (journey.all || []).filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+      var pics = {};
+      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.ch === chapterNo) pics[it.date] = 1; });
+      var lead = days.length ? (new Date(days[0].date + "T12:00:00Z").getUTCDay() + 6) % 7 : 0;
+      var cells = [];
+      for (var i = 0; i < lead; i++) cells.push("<span></span>");
+      days.forEach(function (d) {
+        var n = +d.date.slice(8), who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
+        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (d.h ? "" : " lx-cal-none") + '" data-h="' + esc(d.h || "") + '"' + (d.h ? "" : " disabled") + ">" +
+          "<b>" + n + "</b>" + (pics[d.date] ? '<em aria-label="pictures">▪</em>' : "") + "<span>" + who + "</span></button>");
+      });
+      var dt = days.length ? new Date(days[0].date + "T12:00:00Z") : null;
+      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') +
+        '<div class="lx-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>' + cells.join("") + "</div>" +
+        '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
+      void dt;
+      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () { backTo(document.getElementById(b.dataset.h)); }); });
+    },
+    map: function (box, head, ds, o) {
+      if (journey) return journeyMap(box, head);
+      var d = ds[0], here = pagePlaces(), seen = {}, list = [];
+      (d.items || []).forEach(function (it) {
+        var p = inChapter(it.at);
+        if (!p) return;
+        (it.route || [it.place]).forEach(function (pid) {
+          if (!pid || seen[pid]) return; seen[pid] = 1;
+          var pl = placeById(pid); if (pl) list.push({ pl: pl, p: p, now: onThisPage(p) });
+        });
+      });
+      list = nowFirst(list);
+      box.innerHTML = head + '<div class="lx-tp-map"></div><p class="lx-tp-sub lx-tp-at"></p>' +
+        itemsHtml(list, function (x, n) {
+          return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-fly="' + esc(x.pl.id) + '" data-n="' + n + '">' + hereTag(x.now) +
+            "<strong>" + esc(x.pl.name) + (x.pl.region && x.pl.region !== x.pl.name ? ' <small style="font-weight:400;color:var(--muted)">' + esc(x.pl.region) + "</small>" : "") + "</strong>" +
+            (x.pl.about ? "<p>" + esc(x.pl.about) + "</p>" : "") + "</button>";
+        }) + '<p class="lx-tp-foot"><a href="places.html">All places ›</a></p>';
+      mapOn(box.querySelector(".lx-tp-map"), false).then(function (m) {
+        if (!m) return;
+        if (!tabPanel) { m.destroy(); return; }
+        tabMap = m;
+        var now = m.sceneAt(here.at), cap = box.querySelector(".lx-tp-at");
+        if (cap && now) cap.innerHTML = (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? ", " + esc(now.region) : "");
+        m.update(here.prevAt, [], false).then(function () { setTimeout(function () { if (tabMap === m) m.update(here.at, here.ids); }, 250); });
+      });
+      box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); box.scrollTop = 0; tabPanel.scrollTop = 0; } }); });
+      void o;
+    }
+  };
+  function journeyMap(box, head) {
+    var date = nowDate(), today = journeyDay(date), data = journeyMapData(today);
+    var list = [], seen = {};
+    journey.days.forEach(function (d) {
+      if (d.ch !== chapterNo || !d.place || seen[d.place]) return;
+      var p = journey.places.filter(function (x) { return x.id === d.place; })[0];
+      if (p) { seen[d.place] = 1; list.push({ p: p, d: d, now: d.date === date }); }
+    });
+    box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Map · <span class="lx-ai">camps placed by AI, approximate</span></p>') +
+      '<div class="lx-tp-map"></div><p class="lx-tp-sub lx-tp-at">' + (today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "") + "</p>" +
+      itemsHtml(list, function (x) {
+        return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-fly="' + esc(x.p.id) + '">' + hereTag(x.now) + "<strong>" + esc(x.p.name) +
+          ' <small style="font-weight:400;color:var(--muted)">' + esc(niceDate(x.d.date)) + "</small></strong>" + (x.p.about ? "<p>" + esc(x.p.about) + "</p>" : "") + "</button>";
+      }) + '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
+    loadMapScript().then(function (L) {
+      if (!L || !tabPanel) return;
+      var m = L.create(box.querySelector(".lx-tp-map"), { data: data, compact: false });
+      tabMap = m;
+      m.update(today ? today.h : null, [], false);
+    }).catch(function () {});
+    box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); tabPanel.scrollTop = 0; } }); });
+  }
+  /* While a panel is open, keys belong to it: no page turning underneath. */
+  document.addEventListener("keydown", function (e) {
+    if (!tabPanel || e.target.closest(".lx-tabs")) return;
+    if (e.key === "Escape" && !openSheet) { e.preventDefault(); openTab(tabText); return; }
+    if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " "].indexOf(e.key) >= 0 && !e.target.closest('[role="dialog"]')) e.stopPropagation();
+  }, true);
+  window.addEventListener("resize", function () { setTimeout(function () { placePanel(); tabFade(); if (tabMap) tabMap.resize(); }, 140); });
+
   /* ---------- start ---------- */
   toolbar();
   extrasBar();
@@ -2554,6 +3263,7 @@
     layout(); fromHash(); ready = true; remember();
     prefetchAudio();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
+    startTabs();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
 })();
