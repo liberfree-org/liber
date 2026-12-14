@@ -14,8 +14,8 @@ if (process.env.VERCEL_ENV === "preview") for (const s of previewBooks.books) li
 const bookPages = new Set([...live, ...upcoming.books.map((b) => b.slug), ...pathsData.books.map((b) => b.slug)]);
 const paths = new Set(pathsData.paths.map((p) => p.slug));
 // Top-level store folders and files (store/site, store/build.mjs, Vercel's own).
-const STORE = new Set(["browse", "search", "about", "account", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
-  "store.css", "store.js", "favicon.svg", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
+const STORE = new Set(["browse", "search", "about", "help", "account", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
+  "store.css", "store.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
 
 export const config = {
   // Pages and downloads only: pictures, styles, scripts, tiles and audio go straight through.
@@ -52,12 +52,13 @@ const PAGE = `<!doctype html>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/store.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="/browse/">Browse</a><a href="/paths/">Paths</a><a href="/about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="/account/">Account</a></nav>
+  <nav class="nav" aria-label="Main"><a href="/browse/">Browse</a><a href="/paths/">Paths</a><a href="/about/">About</a><a href="/help/">Help</a><a class="me-link" href="/account/" aria-label="Me: my books, notes and account">Me</a></nav>
   <form class="search" action="/search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">

@@ -41,6 +41,8 @@
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
       /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
       ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
+      /* Tap targets: every toolbar control at least 44 x 44 px (most readers are on phones). */
+      ".lx-bar button,.lx-bar a{min-height:44px;min-width:44px!important;justify-content:center;box-sizing:border-box}.lx-plate-form button{min-height:44px}" +
       "@media (max-width:430px){.lx-bar{justify-content:space-evenly;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:.25rem;padding-right:.25rem;box-sizing:border-box}.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:0}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
       "@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}" +
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
@@ -298,6 +300,7 @@
     var a = document.activeElement;
     if (a && a !== document.body && !box.contains(a)) sheetOpener = a;
     box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); e.stopPropagation(); if (box === openSheet) closeSheet(); return; }
       if (e.key !== "Tab") return;
       var f = focusables(box);
       if (!f.length) return;
@@ -2455,12 +2458,12 @@
   }
 
   /* ---------- bookplate: "From the Library of …" on the title page ----------
-     Members only (signed in to a store account). Drawn on this device only: the member's own name (⚙ › Bookplate)
-     or, failing that, their account email. Never written into the book, its .liber file, an export or a share. */
+     Members only (signed in to a store account). Drawn on this device only, and only once the member types a name
+     (⚙ › Bookplate). Never written into the book, its .liber file, an export or a share. */
   function plateName() {
     var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount;
     if (p.off || !(A && A.signedIn())) return "";   /* members only: no account, no plate */
-    return p.name ? String(p.name) : A.email() || "";
+    return p.name ? String(p.name) : "";   /* a name the member typed; never the account email, which a screenshot would show */
   }
   function bookplate() {
     var head = document.querySelector(".title-page .book-head");
@@ -2477,14 +2480,14 @@
     if (ready) relayout();
   }
   function plateBlock() {
-    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount, mail = A && A.signedIn() && A.email();
+    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount;
     if (!(A && A.signedIn())) return "";
     return '<div class="lx-kicker">Bookplate</div>' +
       '<label class="lx-toggle"><input type="checkbox" data-plate-on' + (p.off ? "" : " checked") + '><span><strong>From the Library of …</strong>' +
       "<small>Shown on each book’s title page, on this device only. Never written into the book or anything you share.</small></span></label>" +
-      '<form class="lx-plate-form"' + (p.off ? " hidden" : "") + '><input name="plate" maxlength="80" autocomplete="name" aria-label="Name on your bookplate" value="' +
-      esc(p.name || "") + '" placeholder="' + esc(mail || "Your name") + '"><button type="submit">Save</button></form>' +
-      (mail && !p.name && !p.off ? '<p class="lx-hint">Showing your account email. Type a name to use instead.</p>' : "");
+      '<form class="lx-plate-form"' + (p.off ? " hidden" : "") + '><input name="plate" maxlength="80" autocomplete="off" aria-label="Name on your bookplate" value="' +
+      esc(p.name || "") + '" placeholder="Your name"><button type="submit">Save</button></form>' +
+      (!p.name && !p.off ? '<p class="lx-hint">Type the name to show on your title pages.</p>' : "");
   }
   function plateHooks(s) {
     var on = s.querySelector("[data-plate-on]"), form = s.querySelector(".lx-plate-form");
@@ -2495,7 +2498,7 @@
       e.preventDefault();
       var v = form.plate.value.replace(/\s+/g, " ").trim();
       put(function (p) { if (v) p.name = v; else delete p.name; });
-      toast(v ? "Bookplate saved" : (plateName() ? "Bookplate shows your account email" : "Bookplate cleared"));
+      toast(v ? "Bookplate saved" : "Bookplate cleared");
     });
   }
 
@@ -2686,6 +2689,9 @@
       ".lx-tabs{flex:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule,#ccc);" +
         "background:var(--paper,#fff);padding:0 max(.25rem,env(safe-area-inset-left)) max(.3rem,env(safe-area-inset-bottom));font-family:var(--sans,system-ui,sans-serif);z-index:6;position:relative}" +
       ".lx-tabs::-webkit-scrollbar{display:none}" +
+      ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent)}" +
+      ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent)}" +
+      ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}" +
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
@@ -2696,6 +2702,7 @@
       ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent)}" +
       ".lx-tabs button[aria-selected=true]{color:var(--accent,#7a2e2a);border-top-color:var(--accent,#7a2e2a);font-weight:700}" +
       ".lx-tabs button.lx-dot::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:.42rem;height:.42rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
+      "@media (max-width:430px){.lx-tabs button{flex:1 1 auto;min-width:0;padding-left:.15rem;padding-right:.15rem;letter-spacing:-.01em}}" +
       ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
       ".lx-tabs-on .lx-bar .lx-media{display:none}" +
       ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);" +
@@ -2771,6 +2778,15 @@
     });
     tabsBar.addEventListener("scroll", tabFade, { passive: true });
     document.body.appendChild(tabsBar);
+    /* More tabs than fit: fade the edge they hide behind, so the bar reads as one that scrolls. */
+    var tabsFade = function () {
+      var x = tabsBar.scrollLeft, more = tabsBar.scrollWidth - tabsBar.clientWidth > 2;
+      tabsBar.classList.toggle("lx-more-r", more && x < tabsBar.scrollWidth - tabsBar.clientWidth - 2);
+      tabsBar.classList.toggle("lx-more-l", more && x > 2);
+    };
+    tabsBar.addEventListener("scroll", tabsFade, { passive: true });
+    window.addEventListener("resize", tabsFade);
+    setTimeout(tabsFade, 0);
     layout(); goTo(keep);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
