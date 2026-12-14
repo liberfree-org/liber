@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liber Studio · Make your own Liber book</title>
+<meta name="description" content="Turn your Word, Markdown or EPUB manuscript into a Liber book: a .liber file, a folder to host anywhere and an EPUB. Free, open source, and it runs on your device: nothing is uploaded.">
+<meta property="og:title" content="Liber Studio: make your own Liber book">
+<meta property="og:description" content="Word, Markdown or EPUB in; a book anyone can read, keep and quote line by line out. Free, no account, nothing uploaded.">
+<link rel="stylesheet" href="studio.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../">Liber</a>
+  <span class="name">Studio <span class="beta">new</span></span>
+  <a class="help" href="guide/">Guide</a>
+  <button type="button" class="fb-open fb-top" data-fb>Send feedback</button>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Make your own Liber book</h1>
+    <p>Bring your manuscript as a Word file, Markdown or a DRM-free EPUB. You get back a Liber book: a <code>.liber</code> file anyone can open, a folder you can put on any website, and an EPUB for other stores. Every paragraph gets its own permanent link, so readers can share the exact line they love.</p>
+    <p class="assure"><strong>Free, no account, and nothing is uploaded:</strong> your book is made here, on your own device.</p>
+    <div class="newbox">
+      <p><strong>Liber Studio is brand new.</strong> If anything is confusing, broken or missing, please tell us. One line is plenty.</p>
+      <button type="button" class="fb-open" data-fb>Tell us how it went</button>
+    </div>
+  </section>
+
+  <!-- 1. Manuscript -->
+  <section class="step" id="s1">
+    <h2><span class="n">1</span> Your manuscript</h2>
+    <label id="drop" tabindex="0">
+      <strong>Drop your manuscript here</strong><br>
+      <small>Word (.docx), Markdown (.md or .txt) or EPUB. With Markdown, drop its pictures too.</small>
+      <span class="pick"><button type="button" id="pick">Choose a file</button></span>
+      <input type="file" id="file" multiple accept=".docx,.md,.markdown,.txt,.epub,.jpg,.jpeg,.png,.gif,.webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/epub+zip,text/markdown,text/plain,image/*">
+    </label>
+    <p class="samples">No manuscript to hand? Try a sample: <a href="#" data-sample="samples/the-lamp-room.docx">Word</a> · <a href="#" data-sample="samples/the-lamp-room.md">Markdown</a>. Or download them to see how they are set up: <a href="samples/the-lamp-room.docx" download>.docx</a>, <a href="samples/the-lamp-room.md" download>.md</a>.</p>
+    <details class="revise">
+      <summary>Revising a book you already published?</summary>
+      <p>Add the <code>.liber</code> file of the published edition as well. Paragraphs you didn’t change keep their IDs, so links people have shared still land on the right line.</p>
+      <label class="btn">Add the published .liber <input type="file" id="prevFile" accept=".liber"></label>
+      <span id="prevName" class="small"></span>
+    </details>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. Chapters -->
+  <section class="step" id="s2" hidden>
+    <h2><span class="n">2</span> Chapters</h2>
+    <p id="how" class="small"></p>
+    <ul id="warnings" class="warnings"></ul>
+    <ol id="chapters" class="chapters"></ol>
+    <p class="small">Rename a chapter by typing over its title. To change where chapters start, use Heading 1 for chapter titles in Word (or <code>#</code> in Markdown) and add the file again.</p>
+  </section>
+
+  <!-- 3. Details -->
+  <section class="step" id="s3" hidden>
+    <h2><span class="n">3</span> Details</h2>
+    <form id="details" class="form" autocomplete="off">
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Subtitle <span class="opt">(optional)</span> <input name="subtitle" maxlength="200"></label>
+      <label>Author <span class="opt">(several? separate with commas)</span> <input name="authors" maxlength="300"></label>
+      <div class="row">
+        <label>Language <select name="language">
+          <option value="en">English</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option>
+          <option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="it">Italian</option>
+          <option value="pt">Portuguese</option><option value="nl">Dutch</option><option value="sv">Swedish</option><option value="da">Danish</option>
+          <option value="nb">Norwegian</option><option value="fi">Finnish</option><option value="pl">Polish</option><option value="cs">Czech</option>
+          <option value="el">Greek</option><option value="tr">Turkish</option><option value="ru">Russian</option><option value="uk">Ukrainian</option>
+          <option value="he">Hebrew</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="ja">Japanese</option>
+          <option value="zh">Chinese</option><option value="ko">Korean</option><option value="other">Other…</option>
+        </select></label>
+        <label class="langOther" hidden>Language code <input name="languageOther" placeholder="e.g. cy, ga, eu" maxlength="20"></label>
+        <label>Year <input name="published" inputmode="numeric" maxlength="4" pattern="\d{4}"></label>
+      </div>
+      <label>Description <span class="opt">(optional, a line or two for the title page and stores)</span> <textarea name="description" rows="3" maxlength="2000"></textarea></label>
+      <label>Rights <select name="rights">
+        <option value="all-rights-reserved">All rights reserved (the usual choice for books you sell)</option>
+        <option value="CC-BY-4.0">Creative Commons BY: anyone may share and adapt, with credit</option>
+        <option value="CC-BY-SA-4.0">Creative Commons BY-SA: share and adapt, with credit, same licence</option>
+        <option value="CC-BY-NC-4.0">Creative Commons BY-NC: share and adapt, not for money</option>
+        <option value="CC-BY-NC-ND-4.0">Creative Commons BY-NC-ND: share as is, not for money</option>
+        <option value="CC0-1.0">CC0: no rights reserved</option>
+        <option value="public-domain">Public domain (an old book out of copyright)</option>
+      </select></label>
+      <p class="small">Rights say what readers may do with the text. Liber books never have DRM, whatever you choose: readers can always keep and open their copy.</p>
+
+      <fieldset class="cover">
+        <legend>Cover</legend>
+        <div class="coverRow">
+          <canvas id="coverCanvas" width="600" height="900" aria-label="Cover preview"></canvas>
+          <img id="coverImg" alt="Your cover" hidden>
+          <div>
+            <label class="btn">Upload a cover <input type="file" id="coverFile" accept="image/jpeg,image/png"></label>
+            <p class="small">JPEG or PNG, tall (2:3), at least 600 × 900 pixels.</p>
+            <p class="small" id="coverWhat">No cover yet, so Liber Studio makes a simple one from your title. Pick a colour:</p>
+            <div id="swatches" class="swatches" role="radiogroup" aria-label="Cover colour"></div>
+            <button type="button" id="coverClear" class="linkish" hidden>Use a simple cover instead</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset id="picsBox" class="pics" hidden>
+        <legend>Describe your pictures</legend>
+        <p class="small">A sentence each, for readers who use screen readers or can’t load pictures. Say what the picture shows.</p>
+        <div id="pics"></div>
+      </fieldset>
+      <div class="go"><button type="submit" class="primary">Make my book and preview it</button></div>
+    </form>
+  </section>
+
+  <!-- 4. Preview and check -->
+  <section class="step" id="s4" hidden>
+    <h2><span class="n">4</span> Preview</h2>
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" data-size="phone" aria-pressed="true">Phone</button>
+      <button type="button" data-size="desktop" aria-pressed="false">Computer</button>
+      <a id="openTab" href="preview/" target="_blank" rel="noopener">Open in a new tab ↗</a>
+    </div>
+    <div id="frameWrap" class="frame phone"><iframe id="frame" title="Your book in the Liber reader"></iframe></div>
+    <p id="noPreview" class="small" hidden>Your browser can’t show the preview here (private windows sometimes block it). Download the .liber file below and open it at <a href="../read/">liberfree.org/read</a> instead.</p>
+    <div id="verdict" class="verdict"></div>
+    <ol id="results" class="results"></ol>
+    <p id="summary" class="small"></p>
+  </section>
+
+  <!-- 5. Download -->
+  <section class="step" id="s5" hidden>
+    <h2><span class="n">5</span> Download</h2>
+    <div class="downloads">
+      <button type="button" class="primary" id="dlLiber">Download the .liber file</button>
+      <button type="button" id="dlFolder">Download the folder (.zip)</button>
+      <button type="button" id="dlEpub">Download an EPUB</button>
+    </div>
+    <dl class="what">
+      <dt>The .liber file</dt><dd>Your whole book in one file. Readers open it at <a href="../read/">liberfree.org/read</a> or in any app that reads Liber. Send it, sell it, give it away.</dd>
+      <dt>The folder</dt><dd>The same book as plain web pages. Unzip it onto any web host (your own site, GitHub Pages, Netlify, Cloudflare Pages) and people can read it in the browser, link to any paragraph, and keep it offline.</dd>
+      <dt>The EPUB</dt><dd>A classic edition for today’s e-book stores and apps (Apple Books, Kobo, Google Play Books, Thorium). Same text and paragraph IDs; the notes become footnotes.</dd>
+    </dl>
+    <h3>Where to sell or share it</h3>
+    <p>Anywhere you like: your own website, a newsletter, a shop that sells digital files (Gumroad, Payhip, Shopify, Ko-fi, itch.io), any e-book store with the EPUB, or a store that sells Liber books (see <a href="../#stores">Bookstores</a>). Liber Studio isn’t tied to any store and never takes a cut.</p>
+    <div class="newbox">
+      <p><strong>Did it work?</strong> We’d love to hear what you made, how long it took and what got in the way.</p>
+      <button type="button" class="fb-open" data-fb>Send feedback</button>
+    </div>
+  </section>
+
+  <footer><small>Liber Studio <span id="ver"></span> · MIT licence · <a href="https://github.com/liberfree-org/liber/tree/main/books/write">source on GitHub</a> · <a href="guide/">Guide</a> · <a href="../check/">Check a book</a> · <a href="../">liberfree.org</a></small></footer>
+</main>
+
+<button type="button" class="fb-float" data-fb aria-label="Send feedback about Liber Studio">Feedback</button>
+
+<dialog id="fb" class="fb">
+  <form method="dialog" id="fbForm">
+    <h2>Feedback on Liber Studio</h2>
+    <p class="small">What worked, what didn’t, what you wish it did. No account needed.</p>
+    <textarea name="message" rows="6" maxlength="3700" required aria-label="Your feedback" placeholder="Anything at all: a step that confused you, a file that didn’t convert, an idea."></textarea>
+    <input name="email" type="email" maxlength="254" placeholder="Email, if you want a reply (optional)" aria-label="Your email (optional)">
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="chk"><input type="checkbox" name="context" checked> Include what I was doing (step, file type, browser). Never your book’s text.</label>
+    <div class="fbButtons"><button type="submit" class="primary" value="send">Send</button><button type="button" id="fbCancel">Cancel</button></div>
+    <p class="small">We store your note and email only to read and answer it, never share them, and delete them on request.
+    On GitHub? <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)" target="_blank" rel="noopener">Report a bug</a> ·
+    <a href="https://github.com/liberfree-org/liber/issues/new?template=idea.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)" target="_blank" rel="noopener">Suggest an idea</a> ·
+    <a href="https://github.com/liberfree-org/liber/discussions" target="_blank" rel="noopener">Discuss</a></p>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
