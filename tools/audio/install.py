@@ -18,7 +18,7 @@ def main():
     for slug in sys.argv[1:]:
         book = Path("books") / slug
         layer = json.loads((book / "layers" / "audio.json").read_text(encoding="utf-8"))
-        reader, many = layer["reader"], len(layer.get("readers", [])) > 1
+        reader, many = layer["reader"], len(layer.get("readers", [])) > 1 or len(layer.get("recordings", [])) > 1
         about = (f"Read by {reader}, in step with the page." if many else
                  f"{reader}’s LibriVox recording, in step with the page.") + " Your device’s voice where there is none."
         mpath = book / "book.json"
