@@ -1,0 +1,196 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places the story names, from London and Paris to the coast of West Africa. The island and the river are invented, so they are not marked.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Jungle Island and the Ugambi River are invented and are not drawn.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Burroughs",
+ "view": {
+  "center": [
+   -5,
+   25
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Home of the Claytons’ town house, from which the baby is snatched, and where the story ends.",
+   "major": true,
+   "zoom": 6,
+   "named": [
+    "c002-p0005",
+    "c003-p0079",
+    "c004-p0090",
+    "c006-p0010",
+    "c009-p0057",
+    "c010-p0067",
+    "c014-p0016",
+    "c017-p0020",
+    "c019-p0001",
+    "c022-p0078"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where Tarzan is visiting D’Arnot when the news breaks.",
+   "zoom": 6,
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.129,
+   "lon": 1.308,
+   "region": "England",
+   "about": "Channel port where the Kincaid waits, and the setting of the trap.",
+   "major": true,
+   "zoom": 6,
+   "named": [
+    "c002-p0011",
+    "c018-p0068"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "channel",
+   "name": "English Channel",
+   "lat": 50.2,
+   "lon": 0.0,
+   "region": "England",
+   "about": "The narrow sea between England and France. Tarzan crosses it to see D’Arnot.",
+   "zoom": 6,
+   "named": [
+    "c002-p0006"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "United States",
+   "about": "Jane’s home town, mentioned in passing.",
+   "zoom": 6,
+   "named": [
+    "c010-p0067"
+   ],
+   "first": "c010-p0067"
+  },
+  {
+   "id": "capegh",
+   "name": "Cape of Good Hope",
+   "lat": -34.357,
+   "lon": 18.474,
+   "region": "South Africa",
+   "about": "The southern tip of Africa. Tarzan reasons that the Kincaid could not have sailed so far.",
+   "zoom": 6,
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.165,
+   "lon": 39.202,
+   "region": "Tanzania",
+   "about": "East African island port, named as the far end of a journey across the continent.",
+   "zoom": 6,
+   "named": [
+    "c012-p0014"
+   ],
+   "first": "c012-p0014"
+  },
+  {
+   "id": "westafrica",
+   "name": "West Coast of Africa",
+   "lat": 3.0,
+   "lon": 8.0,
+   "region": "Africa",
+   "about": "The coast where Jungle Island and the Ugambi lie. Both are invented, so this marks only the general region.",
+   "major": true,
+   "approx": true,
+   "zoom": 6,
+   "named": [
+    "c005-p0003",
+    "c006-p0032",
+    "c010-p0072"
+   ],
+   "first": "c005-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "mention",
+   "place": "channel"
+  },
+  {
+   "at": "c002-p0008",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0052",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "westafrica"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "mention",
+   "place": "capegh"
+  },
+  {
+   "at": "c010-p0067",
+   "kind": "mention",
+   "place": "baltimore"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "mention",
+   "place": "zanzibar"
+  }
+ ]
+}
