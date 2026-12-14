@@ -1,0 +1,1041 @@
+{
+ "liber-layer": "0.1",
+ "kind": "translation",
+ "id": "translation-fr",
+ "lang": "fr",
+ "badge": "Français",
+ "title": "En français",
+ "description": "",
+ "by": "Machine translation by Claude (AI) for this book. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "note": "The whole book in French, paragraph by paragraph, with picture captions. Machine translation: corrections welcome.",
+ "tryLabel": "À essayer",
+ "captions": {
+  "images/plates/three-locks.jpg": "Trois verrous : l’EPUB, une boîte de pages web que les navigateurs ne savent pas ouvrir ; le PDF, une page figée trop grande pour un téléphone ; et la boutique fermée, où boutique, application et appareil forment une seule boucle.",
+  "images/plates/paragraph-address.jpg": "Anatomie d’un lien de paragraphe : l’hôte, le livre, le fichier du chapitre et l’identifiant du paragraphe. Le lien ouvre un téléphone exactement à la bonne phrase.",
+  "images/plates/layers.jpg": "Des calques empilés au-dessus du texte de l’auteur : notes, personnes et glossaire, images, carte et traduction. Chaque élément désigne un identifiant de paragraphe.",
+  "images/plates/timeline.jpg": "Une chronologie du livre, d’Alexandrie en 300 av. J.-C. à Liber en 2026, en passant par Mayence, Westminster, Venise, Urbana, Genève, San Francisco et Seattle.",
+  "images/plates/vatican-library.jpg": "Le grand couloir de la Bibliothèque vaticane, à Rome, en 1897. Fondée en 1475, une génération après Gutenberg, elle est toujours ouverte aux chercheurs : une bibliothèque qui a duré parce qu’on n’a jamais cessé de s’en servir.",
+  "images/plates/trinity-college-library.jpg": "La Long Room de la bibliothèque du Trinity College, à Dublin, en 1903. Parmi ses trésors figure le Livre de Kells, écrit sur vélin de veau vers 800, mille ans avant cette photographie.",
+  "images/plates/escorial-library.jpg": "La bibliothèque de l’Escurial, près de Madrid, en 1908. Philippe II l’emplit de manuscrits et de livres imprimés à la fin du XVIe siècle, le siècle où les livres devinrent assez petits pour être emportés.",
+  "images/plates/bodleian-library.jpg": "La tour des Cinq Ordres de la Bodleian Library, à Oxford, entre 1880 et 1905. Le Statut d’Anne comptait la bibliothèque d’Oxford parmi celles qui devaient recevoir un exemplaire de chaque nouveau livre, un droit que la Bodleian détient toujours.",
+  "images/plates/new-york-public-library.jpg": "La grande salle de lecture de la New York Public Library, entre 1910 et 1920. Elle a ouvert en 1911, gratuite pour quiconque y entrait.",
+  "images/plates/in-step.jpg": "La forme d’onde d’un enregistrement au-dessus de trois paragraphes : chaque paragraphe connaît la seconde où il est prononcé, et celui qui est lu est surligné.",
+  "images/plates/keep.jpg": "Quatre façons de tenir un même livre : le lire en ligne, le garder sur cet appareil, télécharger le fichier .liber, ou l’EPUB classique pour les liseuses à encre électronique.",
+  "images/plates/british-museum-reading-room.jpg": "La salle de lecture du British Museum, dans une gravure de 1859, deux ans après son ouverture. Les lecteurs munis d’une carte pouvaient demander presque n’importe quel livre publié en Grande-Bretagne, car la bibliothèque en gardait un exemplaire de chacun.",
+  "images/plates/folder.jpg": "Le dossier de ce livre même : index.html, book.json, un fichier HTML par chapitre, les calques, les images, le script de lecture facultatif et la feuille de style.",
+  "images/plates/pictures.jpg": "Une page nette dont le bouton image s’allume ; une touche montre l’image avec sa légende et son crédit, une autre la montre en grand.",
+  "images/plates/editions.jpg": "Un texte, cinq éditions : simple, illustrée, annotée, traduite, et les notes d’une classe, chacune étant un calque activé sur la même page.",
+  "images/plates/every-store.jpg": "Un fichier .liber vendu par n’importe quelle boutique (Bookstream, une librairie de quartier, le site d’un auteur) et ouvert par n’importe quel navigateur, n’importe quelle application de lecture OPDS ou, en EPUB classique, n’importe quelle liseuse à encre électronique.",
+  "images/plates/pillars.jpg": "Trois piliers sous un même toit, « Libérez le livre » : la norme (un organisme à but non lucratif), la librairie (Bookstream) et l’éditeur (Bookstream, pour l’instant).",
+  "images/plates/pieces.jpg": "Comment les pièces s’assemblent : les livres alimentent le script de lecture, les extensions, libercheck et la boutique ; le lecteur fait tourner l’étagère ; la boutique publie un catalogue OPDS.",
+  "images/plates/library-of-congress.jpg": "La grande salle de lecture de la Bibliothèque du Congrès, à Washington, vers 1901. Les grandes bibliothèques survivent à ceux qui les fondent. Liber est construit pour faire de même."
+ },
+ "items": [
+  {
+   "at": "c001-h",
+   "text": "Ouvrez ce livre"
+  },
+  {
+   "at": "c001-p0001",
+   "text": "Vous tenez entre vos mains un livre sur un format de livre, écrit dans ce format. Chaque chapitre fait ce qu’il décrit. Quand un chapitre parle de partager une phrase, vous pouvez en partager une. Quand il parle de cartes, une carte vous attend. Quand il parle d’une voix qui lit à haute voix, une voix vous fera la lecture."
+  },
+  {
+   "at": "c001-p0002",
+   "text": "Rien de tout cela n’a demandé de boutique d’applications, de compte ni d’appareil spécial. Vous avez ouvert un lien, et le livre était là. Si vous l’avez gardé, il est à vous désormais : un seul fichier que n’importe quel navigateur peut ouvrir, aujourd’hui ou dans cinquante ans."
+  },
+  {
+   "at": "c001-p0003",
+   "text": "C’est le premier tour de magie, et c’est tout l’enjeu. Un livre Liber est fait du même HTML simple que n’importe quelle page web. En latin, liber signifie à la fois « livre » et « libre ». Nous avons saisi l’allusion."
+  },
+  {
+   "at": "c001-h2",
+   "text": "Comment le lire"
+  },
+  {
+   "at": "c001-p0004",
+   "text": "Touchez le côté droit de la page, ou balayez vers la gauche, pour avancer. Touchez le côté gauche, ou balayez vers la droite, pour revenir. Au clavier, les flèches fonctionnent. Le livre se lit par pages parce que les livres sont ainsi faits, mais si vous préférez faire défiler le texte, un interrupteur est prévu pour cela."
+  },
+  {
+   "at": "c001-p0005",
+   "text": "En haut court une fine barre d’outils. Le nom du chapitre ouvre la table des matières. Le casque vous fait la lecture. Le bouton image s’allume quand une page contient une image ou un lieu sur la carte. La roue dentée réunit vos réglages, vos calques et vos extensions. Le bouton de partage envoie ce que vous lisez à quelqu’un d’autre."
+  },
+  {
+   "at": "c001-p0006",
+   "text": "Tout le reste se fait discret. La page est faite pour lire. Les compléments sont à portée de doigt. Nous appelons cette règle préserver le livre, tout en le mettant en valeur, et vous la verrez à l’œuvre dans chaque chapitre."
+  },
+  {
+   "at": "c001-h3",
+   "text": "Quatre parties, quatre lecteurs"
+  },
+  {
+   "at": "c001-p0007",
+   "text": "Après un court manifeste, le livre se divise en quatre."
+  },
+  {
+   "at": "c001-p0008",
+   "text": "**Pour les lecteurs :** ce que c’est que de lire un livre Liber. Envoyer une phrase à un ami, activer les notes et les cartes, se faire lire le livre, et garder ses livres pour toujours."
+  },
+  {
+   "at": "c001-p0009",
+   "text": "**Pour les auteurs :** comment se fabrique un livre Liber, et pourquoi vous pourriez en vouloir un. Un dossier de chapitres, d’images, de cartes et de sons, et un livre qui peut grandir après sa parution."
+  },
+  {
+   "at": "c001-p0010",
+   "text": "**Pour les éditeurs :** le modèle économique. Un seul fichier que toutes les librairies peuvent vendre, aucun verrou, des catalogues ouverts, et l’édition enrichie comme service."
+  },
+  {
+   "at": "c001-p0011",
+   "text": "**Pour les développeurs :** l’intérieur du dossier. La spécification, le lecteur, le vérificateur, et les moyens de construire sur tout cela."
+  },
+  {
+   "at": "c001-p0012",
+   "text": "Lisez d’une traite, ou sautez à la partie qui vous concerne. Chacune se suffit à elle-même."
+  },
+  {
+   "at": "c001-p0013",
+   "text": "À essayer. Touchez la roue dentée maintenant et regardez la liste des calques. Quelques-uns sont déjà activés. Activez **Notes**, puis revenez à cette page : une ligne pointillée marque chaque expression qui a une note. Touchez-en une."
+  },
+  {
+   "at": "c002-h",
+   "text": "Libérer le livre"
+  },
+  {
+   "at": "c002-p0001",
+   "text": "Le livre est la plus ancienne technologie dont nous disposions pour partager des idées. C’est aujourd’hui la chose la plus verrouillée d’internet."
+  },
+  {
+   "at": "c002-p0002",
+   "text": "Une page web s’ouvre partout, instantanément, sur n’importe quel appareil, pour quiconque a le lien. Un livre numérique, non. Il est enfermé dans un format de fichier conçu pour le matériel de 2007, derrière une boutique qui fixe le prix, prend sa marge et décide qui peut le lire, et où."
+  },
+  {
+   "at": "c002-p0003",
+   "text": "Nous pouvons lire dans un navigateur tous les articles jamais écrits. Nous ne pouvons toujours pas le faire avec les livres. Cela doit changer."
+  },
+  {
+   "at": "c002-h2",
+   "text": "Trois verrous"
+  },
+  {
+   "at": "c002-p0004",
+   "text": "Les livres sont tenus en place par deux formats et un type de boutique. Chacun a un jour résolu un vrai problème. Chacun limite aujourd’hui ce qu’un livre peut être."
+  },
+  {
+   "at": "c002-p0005",
+   "text": "**EPUB :** un ensemble de pages web compressées dans un fichier que les navigateurs refusent d’ouvrir. Il lui faut une application spéciale, il s’affiche différemment dans chacune, et une fois publié, il est figé."
+  },
+  {
+   "at": "c002-p0006",
+   "text": "**PDF :** l’image d’une page imprimée. Sur un téléphone, il faut plisser les yeux et pincer l’écran. Son texte ne peut ni se réorganiser, ni s’adapter, ni être bien cherché."
+  },
+  {
+   "at": "c002-p0007",
+   "text": "**La boutique fermée :** la librairie, la liseuse et l’appareil réunis en une seule boucle. Les auteurs touchent entre 35 et 70 pour cent du prix. Les lecteurs louent des livres qu’ils croient posséder. En 2009, une boutique est entrée dans les appareils de ses clients pour effacer des exemplaires de 1984 de George Orwell qu’ils avaient payés."
+  },
+  {
+   "at": "c002-p0008",
+   "text": "L’ironie, c’est que l’EPUB est déjà fait de pages web. Le livre a toujours été natif du web. Quelqu’un l’a simplement enfermé dans une boîte verrouillée."
+  },
+  {
+   "at": "c002-h3",
+   "text": "Liber, le livre libéré"
+  },
+  {
+   "at": "c002-p0009",
+   "text": "Liber est un format de livre ouvert, fondé sur du HTML simple. Il fait trois promesses."
+  },
+  {
+   "at": "c002-p0010",
+   "text": "**Un livre est une page web :** lisez-le en ligne depuis un lien, chapitre par chapitre, sur n’importe quel appareil."
+  },
+  {
+   "at": "c002-p0011",
+   "text": "**Un livre est un fichier qui vous appartient :** téléchargez-le en un seul fichier .liber. Décompressez-le et il s’ouvre dans n’importe quel navigateur, sans application spéciale, sans compte et sans boutique, pour toujours."
+  },
+  {
+   "at": "c002-p0012",
+   "text": "**Un livre est une chose vivante :** notes, traductions, cartes et calques d’IA se posent sur le texte, jamais à l’intérieur. L’original reste intact."
+  },
+  {
+   "at": "c002-p0013",
+   "text": "Le format est ouvert et libre d’utilisation pour tous. Aucune entreprise, pas même celle qui vend des livres Liber, ne le contrôle."
+  },
+  {
+   "at": "c002-h4",
+   "text": "Six libertés"
+  },
+  {
+   "at": "c002-p0014",
+   "text": "**Libre d’ouvrir :** n’importe quel navigateur lit un livre Liber."
+  },
+  {
+   "at": "c002-p0015",
+   "text": "**Libre de posséder :** un livre que vous achetez est un fichier que vous gardez. Pas de suppression à distance, pas de licence qui expire."
+  },
+  {
+   "at": "c002-p0016",
+   "text": "**Libre de circuler :** emportez vos livres, vos notes et vos surlignages vers n’importe quel lecteur compatible avec le format."
+  },
+  {
+   "at": "c002-p0017",
+   "text": "**Libre de vendre :** les auteurs vendent depuis leur propre lien et gardent l’essentiel du prix."
+  },
+  {
+   "at": "c002-p0018",
+   "text": "**Libre d’enrichir :** chacun peut créer des lecteurs, des outils et des calques sur la spécification ouverte."
+  },
+  {
+   "at": "c002-p0019",
+   "text": "**Libre de durer :** le HTML simple restera lisible aussi longtemps que le web existera, que nous soyons encore là ou non."
+  },
+  {
+   "at": "c002-h5",
+   "text": "Ce qui devient possible"
+  },
+  {
+   "at": "c002-p0020",
+   "text": "Dès lors qu’un livre est une page web, tout ce que le web sait faire, un livre le peut aussi. Vous pouvez envoyer une seule phrase à quelqu’un et la faire s’ouvrir exactement à cette phrase. Vous pouvez lire l’original et une traduction en parallèle, un paragraphe à la fois. Une carte peut suivre l’histoire. Les notes d’un club de lecture peuvent prendre place dans la marge. Un auteur peut envoyer un chapitre supplémentaire à tous ceux qui possèdent déjà le livre."
+  },
+  {
+   "at": "c002-p0021",
+   "text": "L’imprimerie a libéré le livre du monastère. Le web peut le libérer de la boutique."
+  },
+  {
+   "at": "c002-p0022",
+   "text": "À essayer. Ce chapitre existe aussi en espagnol, en français et en allemand. Ouvrez la roue dentée et, sous **Language**, choisissez **Español**, **Français** ou **Deutsch**. La page change de langue sur place. Choisissez **Original** et vous revenez là où vous étiez."
+  },
+  {
+   "at": "c003-h",
+   "text": "Envoyer une phrase à quelqu’un"
+  },
+  {
+   "at": "c003-p0001",
+   "text": "Essayez de partager une phrase d’un livre numérique avec un ami. Sur la plupart des appareils, vous pouvez copier quelques mots, si l’éditeur le permet, et les coller dans un message. Votre ami reçoit un fragment de texte sans aucun chemin de retour vers le livre. S’il veut poursuivre, il doit l’acheter, trouver le chapitre et chercher la ligne."
+  },
+  {
+   "at": "c003-p0002",
+   "text": "Sur le web, partager, c’est un lien. Chaque paragraphe Liber a sa propre adresse, si bien qu’un lien peut ouvrir un livre exactement à la phrase que vous voulez dire."
+  },
+  {
+   "at": "c003-h2",
+   "text": "Chaque paragraphe a une adresse"
+  },
+  {
+   "at": "c003-p0003",
+   "text": "Chaque paragraphe d’un livre Liber porte un nom court et permanent. Celui-ci s’appelle c003-p0003 : fichier de chapitre trois, paragraphe trois. Ajoutez-le à l’adresse du chapitre après un dièse et vous avez un lien qui mène droit ici. Ce nom ne change jamais, même quand le livre est corrigé ou mis à jour, si bien qu’un lien envoyé aujourd’hui atterrira encore au bon endroit dans des années."
+  },
+  {
+   "at": "c003-p0004",
+   "text": "Le lecteur fait le travail pour vous. Touchez un paragraphe, ou sélectionnez quelques mots, et appuyez sur le bouton de partage. Vous obtenez un lien, une carte-image avec la citation mise en page, et un bouton pour copier. Envoyez le lien et la personne qui l’ouvre arrive sur votre phrase, surlignée, avec un petit mot d’accueil qui lui dit où elle se trouve et dans quel livre."
+  },
+  {
+   "at": "c003-p0005",
+   "text": "[Ce lien](ch-003.html?s=1#c003-p0003) est l’un de ces liens ; il pointe vers le paragraphe ci-dessus. Touchez-le et voyez ce que verrait votre ami."
+  },
+  {
+   "at": "c003-h3",
+   "text": "Des citations qui restent des citations"
+  },
+  {
+   "at": "c003-p0006",
+   "text": "Quand vous sélectionnez une expression plutôt qu’un paragraphe entier, le lien retient aussi les mots. La personne à qui vous l’envoyez voit votre citation exacte, marquée sur place, et pas seulement le paragraphe qui l’entoure. Si vous voulez garder quelque chose, la carte de citation est une image : publiez-la partout où une image peut aller."
+  },
+  {
+   "at": "c003-p0007",
+   "text": "Les lecteurs qui ont un compte Bookstream gratuit peuvent aussi enregistrer des citations dans une collection personnelle, réunies depuis tous les livres qu’ils lisent, chacune étant un lien vers sa page. Lire ne demande jamais de compte ; la collection est un plus pour ceux qui le souhaitent."
+  },
+  {
+   "at": "c003-h4",
+   "text": "Pourquoi c’est important"
+  },
+  {
+   "at": "c003-p0008",
+   "text": "C’est par une phrase que la plupart des gens découvrent un livre. Quelqu’un lit une ligne qui l’arrête, et il la transmet. Les formats verrouillés brisent cette chaîne dès le premier maillon. Liber fait de cette chaîne la chose la plus facile du livre."
+  },
+  {
+   "at": "c003-p0009",
+   "text": "Cela change aussi ce qu’est une citation. Un étudiant peut citer un paragraphe, et non un numéro de page qui diffère dans chaque édition. Un enseignant peut envoyer sa classe au passage exact pour le lendemain. Un critique peut renvoyer à la ligne qu’il conteste. Un ami peut vous envoyer une seule phrase à minuit, et vous pouvez lire la suivante."
+  },
+  {
+   "at": "c003-p0010",
+   "text": "À essayer. Sélectionnez quelques mots de cette phrase, puis appuyez sur le bouton de partage de la barre d’outils. Copiez le lien et ouvrez-le dans un nouvel onglet, ou envoyez-le-vous."
+  },
+  {
+   "at": "c004-h",
+   "text": "À portée de doigt"
+  },
+  {
+   "at": "c004-p0001",
+   "text": "Une bonne édition d’un classique s’accompagne d’aides : des notes en fin de volume, une liste des personnages, une carte sur les pages de garde, une introduction. À l’impression, toutes ces aides se disputent la place. Dans la plupart des livres numériques, elles sont reléguées à la fin du fichier, et personne ne va les chercher."
+  },
+  {
+   "at": "c004-p0002",
+   "text": "Liber place ces aides au-dessus du texte, en calques. Vous choisissez les calques à afficher. Le texte en dessous ne change jamais."
+  },
+  {
+   "at": "c004-h2",
+   "text": "Ce qu’est un calque"
+  },
+  {
+   "at": "c004-p0003",
+   "text": "Un calque est un petit fichier posé à côté du livre. Chacun de ses éléments désigne un paragraphe par son adresse permanente et dit quoi y ajouter : une note, un nom, une image, un lieu sur une carte, une traduction, un instant d’un enregistrement. Le lecteur dessine le calque par-dessus la page quand vous l’activez, et le retire quand vous le désactivez."
+  },
+  {
+   "at": "c004-p0004",
+   "text": "Parce que les calques vivent en dehors du texte, n’importe qui peut en créer, à tout moment, sans toucher au livre. L’éditeur peut en fournir. Un enseignant peut en écrire un pour sa classe. Un traducteur peut ajouter une langue. Les mots de l’auteur restent exactement tels que l’auteur les a écrits."
+  },
+  {
+   "at": "c004-h3",
+   "text": "Les calques de ce livre"
+  },
+  {
+   "at": "c004-p0005",
+   "text": "Ouvrez la roue dentée pour les voir. Ce livre porte plus de calques qu’aucun lecteur n’en a besoin à la fois, parce qu’il fait sa démonstration."
+  },
+  {
+   "at": "c004-p0006",
+   "text": "**Notes :** une expression est soulignée. Touchez-la et une note s’ouvre, avec un fait, une source ou un aparté."
+  },
+  {
+   "at": "c004-p0007",
+   "text": "**People of the book (les personnes du livre) :** les noms des personnes réelles de l’histoire du livre sont marqués, de Johannes Gutenberg à Tim Berners-Lee. Touchez un nom pour découvrir qui elles étaient."
+  },
+  {
+   "at": "c004-p0008",
+   "text": "**Wikipedia links (liens Wikipédia) :** des lieux, des objets et des organisations réels, comme la bibliothèque d’Alexandrie ou l’Internet Archive, reçoivent un résumé d’une ligne avec un lien pour en savoir plus."
+  },
+  {
+   "at": "c004-p0009",
+   "text": "**Glossary (glossaire) :** les mots propres à Liber, comme calque, identifiant de paragraphe et .liber, sont expliqués là où ils apparaissent pour la première fois dans un chapitre."
+  },
+  {
+   "at": "c004-p0010",
+   "text": "**Chronologie, carte et langues :** une année s’affiche à côté du numéro de page une fois l’histoire commencée, une carte suit l’histoire du livre à travers le monde, et le menu Language traduit tout le livre en espagnol, en français ou en allemand."
+  },
+  {
+   "at": "c004-h4",
+   "text": "Des étiquettes honnêtes"
+  },
+  {
+   "at": "c004-p0011",
+   "text": "Certains de ces calques ont été écrits par une IA. Chacun d’eux le dit, dans la liste des calques et dans le fichier du calque lui-même, en toutes lettres. C’est une règle du format, pas une politesse : le contenu d’IA dans un livre Liber est toujours étiqueté, et un vérificateur refuse les livres qui le cachent."
+  },
+  {
+   "at": "c004-p0012",
+   "text": "Le livre lui-même est étiqueté aussi. Son colophon dit qui l’a écrit, et comment."
+  },
+  {
+   "at": "c004-h5",
+   "text": "Trop ?"
+  },
+  {
+   "at": "c004-p0013",
+   "text": "Désactivez tout et la page n’est plus qu’une page. C’est l’autre moitié de la règle. Un calque désactivé ne laisse aucune trace : ni pointillés, ni badges, ni encombrement. La plupart des lecteurs en garderont un ou deux, et c’est exactement ce qu’il faut."
+  },
+  {
+   "at": "c004-p0014",
+   "text": "À essayer. Activez **People of the book**, **Wikipedia links** et **Glossary**, puis tournez la page. Les noms, les lieux et les termes se soulignent de pointillés. Touchez Johannes Gutenberg au chapitre suivant, ou la bibliothèque d’Alexandrie."
+  },
+  {
+   "at": "c005-h",
+   "text": "La carte suit l’histoire"
+  },
+  {
+   "at": "c005-p0001",
+   "text": "Dans un livre imprimé, une carte est fixée à une page. Dans un livre Liber, une carte peut vous suivre. Quand l’histoire se déplace, la carte se déplace avec elle. Les lieux s’illuminent quand le texte les nomme. Un itinéraire se dessine tout seul quand les personnages voyagent."
+  },
+  {
+   "at": "c005-p0002",
+   "text": "Ce chapitre est une brève histoire du livre en neuf lieux. Appuyez sur le bouton image chaque fois qu’il s’allume, et la carte vous y emmènera. Laissez-la ouverte, et elle voyagera avec vous."
+  },
+  {
+   "at": "c005-h2",
+   "text": "Alexandrie"
+  },
+  {
+   "at": "c005-p0003",
+   "text": "Vers 300 av. J.-C., les rois d’Égypte entreprirent de rassembler tous les livres du monde. La bibliothèque d’Alexandrie contenait des centaines de milliers de rouleaux de papyrus, copiés à la main. Les navires qui accostaient au port, raconte-t-on, se voyaient prendre leurs livres, qui étaient copiés puis rendus, la bibliothèque gardant les originaux."
+  },
+  {
+   "at": "c005-p0004",
+   "text": "La bibliothèque n’a pas brûlé en une seule nuit, comme le veut la légende. Elle a décliné au fil des siècles, privée d’argent et de savants. La leçon est moins spectaculaire et plus utile : un savoir gardé en un seul lieu, par un seul propriétaire, est fragile."
+  },
+  {
+   "at": "c005-h3",
+   "text": "Pergame"
+  },
+  {
+   "at": "c005-p0005",
+   "text": "De l’autre côté de la mer, la bibliothèque rivale de Pergame avait besoin d’un support pour écrire. L’auteur romain Pline raconte que l’Égypte cessa de lui vendre du papyrus ; Pergame perfectionna donc un support d’écriture fait de peau animale. Nous l’appelons encore parchemin, d’après la ville. Le parchemin pouvait être plié et relié, et avec le temps le rouleau céda la place au codex : des pages, un dos, un livre que l’on pouvait ouvrir à n’importe quel endroit."
+  },
+  {
+   "at": "c005-h4",
+   "text": "Mayence"
+  },
+  {
+   "at": "c005-p0006",
+   "text": "À Mayence, vers 1455, Johannes Gutenberg acheva d’imprimer une Bible en caractères métalliques mobiles. Il en tira peut-être 180 exemplaires ; 49 nous sont parvenus. En cinquante ans, des presses tournaient dans plus de deux cents villes, et l’Europe comptait des millions de livres imprimés. Un livre n’avait plus à être copié à la main. Il pouvait être multiplié."
+  },
+  {
+   "at": "c005-h5",
+   "text": "Westminster"
+  },
+  {
+   "at": "c005-p0007",
+   "text": "William Caxton apprit l’imprimerie sur le continent et la rapporta chez lui, installant la première presse d’Angleterre à Westminster en 1476. Il y imprima les Contes de Canterbury de Chaucer, et une centaine d’autres livres, dont beaucoup de ses propres traductions. Les livres imprimés dans un même anglais de Londres contribuèrent à fixer l’orthographe de la langue."
+  },
+  {
+   "at": "c005-h6",
+   "text": "Venise"
+  },
+  {
+   "at": "c005-p0008",
+   "text": "À Venise, Alde Manuce rendit le livre petit. En 1501, il imprima Virgile dans une édition de poche, composée dans un nouveau caractère penché que nous appelons aujourd’hui italique, gravé pour lui par Francesco Griffo. Avant Alde, les livres sérieux étaient lourds et vivaient sur des lutrins. Après lui, un lecteur pouvait porter un classique dans la poche de son manteau."
+  },
+  {
+   "at": "c005-h7",
+   "text": "Westminster, encore"
+  },
+  {
+   "at": "c005-p0009",
+   "text": "Deux siècles après Caxton, à quelques pas de l’endroit où s’était dressée sa presse, le Parlement adopta en 1710 le Statut d’Anne, la première loi sur le droit d’auteur. Elle donnait aux auteurs, et non aux imprimeurs, le droit sur leur œuvre pour une durée limitée. Ensuite, l’œuvre appartenait à tous. Cette idée, le domaine public, explique pourquoi les classiques sont gratuits aujourd’hui."
+  },
+  {
+   "at": "c005-h8",
+   "text": "Urbana"
+  },
+  {
+   "at": "c005-p0010",
+   "text": "Le 4 juillet 1971, un étudiant de l’université de l’Illinois nommé Michael Hart saisit la Déclaration d’indépendance américaine sur un ordinateur central et l’offrit à quiconque était relié au réseau. Il donna au projet le nom de l’imprimeur de Mayence. Celui-ci compte aujourd’hui plus de soixante-dix mille livres gratuits, saisis et vérifiés par des bénévoles."
+  },
+  {
+   "at": "c005-h9",
+   "text": "Genève"
+  },
+  {
+   "at": "c005-p0011",
+   "text": "En 1989, au CERN, Tim Berners-Lee proposa un moyen de relier des documents entre ordinateurs. En 1991, le premier site web était en ligne. En 1993, le CERN offrit le World Wide Web au public, gratuitement, pour que chacun puisse l’utiliser et bâtir dessus. Le HTML, la langue du web, a été fait pour les documents. Il a été fait, pourrait-on dire, pour les livres."
+  },
+  {
+   "at": "c005-h10",
+   "text": "San Francisco"
+  },
+  {
+   "at": "c005-p0012",
+   "text": "En 1996, Brewster Kahle fonda l’Internet Archive à San Francisco pour faire pour le web ce qu’Alexandrie avait tenté de faire pour les rouleaux : garder une copie de tout. Elle conserve aujourd’hui des milliards de pages web, des millions de livres numérisés, et les enregistrements LibriVox que vous entendrez au chapitre suivant."
+  },
+  {
+   "at": "c005-h11",
+   "text": "Seattle"
+  },
+  {
+   "at": "c005-p0013",
+   "text": "En novembre 2007, une entreprise de Seattle lança une liseuse et la boutique qui allait avec. Elle fut épuisée en quelques heures. Elle rendit la lecture des livres numériques facile, et elle fit de ces livres une boucle fermée : une boutique, un format, un appareil. La même année, le format EPUB était publié comme norme ouverte. C’était une bonne idée qui n’a jamais trouvé de navigateur pour l’ouvrir."
+  },
+  {
+   "at": "c005-h12",
+   "text": "Partout"
+  },
+  {
+   "at": "c005-p0014",
+   "text": "Ce qui nous amène à aujourd’hui. Les outils des cinq derniers siècles sont tous sur la table : le codex, la presse, le livre de poche, le domaine public, la bibliothèque gratuite, le web. Un livre Liber les réunit. C’est un codex que l’on peut ouvrir à n’importe quelle page, imprimé autant de fois qu’on le souhaite, assez léger pour tenir dans un téléphone, libre quand le temps de son auteur est passé, et lisible par le lecteur le plus universel jamais conçu : un navigateur web."
+  },
+  {
+   "at": "c005-p0015",
+   "text": "À essayer. Ouvrez la roue dentée et choisissez **Keep the map open while reading** (garder la carte ouverte pendant la lecture). Sur un grand écran, la carte se place à côté de la page ; sur un téléphone, en dessous. Puis feuilletez ce chapitre à rebours et regardez-la voyager d’Alexandrie à Seattle."
+  },
+  {
+   "at": "c006-h",
+   "text": "Lis-moi"
+  },
+  {
+   "at": "c006-p0001",
+   "text": "Appuyez sur le casque de la barre d’outils et ce livre se lira tout seul pour vous. Le paragraphe en cours de lecture est doucement surligné, et la page se tourne d’elle-même quand la voix arrive en bas. Touchez la page pour reprendre la main ; appuyez sur lecture pour continuer."
+  },
+  {
+   "at": "c006-p0002",
+   "text": "Ce livre utilise la voix de votre appareil. Tous les téléphones, tablettes et ordinateurs vendus depuis dix ans en ont une intégrée, et le lecteur demande au navigateur de s’en servir. Cela ne coûte rien, fonctionne hors ligne et parle toutes les langues que connaît votre appareil."
+  },
+  {
+   "at": "c006-h2",
+   "text": "Une voix humaine, au rythme de la page"
+  },
+  {
+   "at": "c006-p0003",
+   "text": "Pour les classiques, les livres Liber peuvent faire mieux. Les bénévoles de LibriVox ont enregistré des milliers de livres du domaine public, lus à voix haute par des gens qui les aiment, et ont offert ces enregistrements au monde. Un livre Liber peut porter un calque audio qui renvoie à l’un de ces enregistrements et indique, pour chaque paragraphe, la seconde à laquelle le lecteur le commence."
+  },
+  {
+   "at": "c006-p0004",
+   "text": "Les minutages sont trouvés par la machine. Un logiciel de reconnaissance vocale écoute l’enregistrement, note chaque mot et le moment où il a été prononcé, et un petit outil aligne ces mots sur ceux de la page. Pour la plupart des livres, plus de neuf mots sur dix correspondent, ce qui suffit pour que le surlignage suive la voix du premier chapitre au dernier."
+  },
+  {
+   "at": "c006-p0005",
+   "text": "L’enregistrement lui-même n’est pas copié dans le livre. Il est diffusé depuis l’endroit où il se trouve, et le livre ne contient que les petits fichiers de minutage. Si l’enregistrement est inaccessible, la voix de l’appareil prend le relais au même paragraphe."
+  },
+  {
+   "at": "c006-h3",
+   "text": "Lire et écouter ne font qu’un"
+  },
+  {
+   "at": "c006-p0006",
+   "text": "Dans la plupart des applications, le livre audio et le livre numérique sont deux produits, vendus séparément, qui s’ignorent. Dans un livre Liber, ils ne forment qu’un seul livre. Écoutez en voiture, puis ouvrez le livre chez vous : la page est là où la voix s’est arrêtée. Lisez un chapitre, puis confiez le suivant à la voix. La voix enchaîne d’elle-même sur le chapitre suivant."
+  },
+  {
+   "at": "c006-p0007",
+   "text": "C’est le plus important pour ceux pour qui ce n’est pas du tout un confort : les lecteurs malvoyants, les lecteurs dyslexiques, ceux qui apprennent une langue, les enfants qui apprennent à lire. Suivre les mots surlignés tout en les entendant est l’une des plus anciennes et des meilleures façons d’apprendre."
+  },
+  {
+   "at": "c006-h4",
+   "text": "Vitesse, voix et position"
+  },
+  {
+   "at": "c006-p0008",
+   "text": "La barre de lecture remplace le compteur de pages pendant l’écoute. Elle a des boutons pour le paragraphe précédent et le suivant, lecture et pause, et la vitesse. Dans la roue dentée, vous pouvez choisir entre un enregistrement, quand le livre en a un, et la voix de votre appareil."
+  },
+  {
+   "at": "c006-p0009",
+   "text": "Sur un téléphone, l’écran verrouillé montre ce qui est en cours de lecture, pour que vous puissiez mettre en pause sans déverrouiller."
+  },
+  {
+   "at": "c006-p0010",
+   "text": "À essayer. Appuyez sur le casque maintenant. Laissez la voix lire ce paragraphe, puis tournez la page d’une touche et remarquez qu’elle se met en pause et vous attend. Appuyez sur lecture pour qu’elle continue."
+  },
+  {
+   "at": "c007-h",
+   "text": "À vous pour toujours"
+  },
+  {
+   "at": "c007-p0001",
+   "text": "Quand vous achetez la plupart des livres numériques, vous achetez une permission. Le fichier reste sur les serveurs de la boutique, dans le format de la boutique, lisible seulement dans l’application de la boutique, aussi longtemps que la boutique le décide. Fermez votre compte et votre bibliothèque part avec lui."
+  },
+  {
+   "at": "c007-p0002",
+   "text": "Un livre Liber est un fichier. Quand vous le gardez, vous le gardez."
+  },
+  {
+   "at": "c007-h2",
+   "text": "Le garder sur cet appareil"
+  },
+  {
+   "at": "c007-p0003",
+   "text": "Ouvrez la roue dentée et choisissez **Keep on this device** (garder sur cet appareil). Le livre entier, ses chapitres, ses images et ses calques, est enregistré sur l’étagère du lecteur Liber. Dès lors, il s’ouvre sans aucune connexion : en avion, dans un tunnel, dans un chalet sans réseau. Votre position est mémorisée, chapitre et page."
+  },
+  {
+   "at": "c007-p0004",
+   "text": "L’étagère est elle-même une page web que vous pouvez ajouter à votre écran d’accueil. Sur un iPhone, ouvrez-la dans Safari, appuyez sur le bouton de partage et choisissez **Sur l’écran d’accueil**. Elle s’ouvre alors comme une application, en plein écran, avec vos livres dessus."
+  },
+  {
+   "at": "c007-h3",
+   "text": "Votre position, sur chaque appareil"
+  },
+  {
+   "at": "c007-p0005",
+   "text": "Lisez sur votre téléphone à midi et reprenez sur votre ordinateur le soir. L’étagère peut associer vos appareils avec un code court ou un QR code. Pas de compte, pas d’e-mail, pas de mot de passe. Votre position, votre étagère et votre thème voyagent de l’un à l’autre, chiffrés sur l’appareil avant de le quitter, si bien que le serveur au milieu ne détient que des octets brouillés qu’il ne peut pas lire."
+  },
+  {
+   "at": "c007-h4",
+   "text": "Faites-en le vôtre"
+  },
+  {
+   "at": "c007-p0006",
+   "text": "Tout ce qui touche à la page se règle à votre goût. Dans la roue dentée : la taille du texte, de petite à très grande ; une page claire, sépia ou sombre, ou qui suit votre appareil ; des pages ou le défilement. Tournez votre tablette ou votre ordinateur en mode paysage et activez **Two pages** (deux pages) pour une double page, comme un livre ouvert."
+  },
+  {
+   "at": "c007-p0007",
+   "text": "**Mes notes :** écrivez vos propres notes sur n’importe quel paragraphe. Elles restent sur votre appareil, et vous pouvez les exporter dans un fichier et les réimporter plus tard, ou dans un autre exemplaire du livre. Vos notes sont un calque, comme les autres : elles se posent sur le texte et jamais à l’intérieur."
+  },
+  {
+   "at": "c007-h5",
+   "text": "Un fichier que vous pouvez emporter partout"
+  },
+  {
+   "at": "c007-p0008",
+   "text": "Sur la page du livre dans la boutique, il y a un lien de téléchargement. Vous obtenez un fichier qui se termine par .liber. C’est une archive zip ordinaire. Décompressez-la, ouvrez index.html dans n’importe quel navigateur, et le livre se lit, sans aucune application de lecture. Le fichier n’a ni verrou, ni date d’expiration, ni lien avec un compte. Copiez-le sur un disque, envoyez-le-vous par e-mail, gardez-le dans cinquante ans."
+  },
+  {
+   "at": "c007-p0009",
+   "text": "Pour les appareils qui ne lisent que l’EPUB, comme beaucoup de liseuses à encre électronique, Bookstream propose aussi une édition classique : le même texte en EPUB, sans les calques. Liber veut remplacer l’EPUB, pas laisser en plan ceux qui en ont encore besoin."
+  },
+  {
+   "at": "c007-p0010",
+   "text": "À essayer. Tournez votre appareil en mode paysage, ou élargissez votre fenêtre, puis ouvrez la roue dentée et activez **Two pages**. Désactivez-le quand vous avez fini ; votre choix est mémorisé sur cet appareil."
+  },
+  {
+   "at": "c008-h",
+   "text": "Un livre est un dossier"
+  },
+  {
+   "at": "c008-p0001",
+   "text": "Si vous savez écrire une page web, vous savez faire un livre Liber. Sinon, vous pouvez quand même en faire un : les outils convertissent les fichiers que vous avez déjà, et un bon éditeur peut vous aider. Mais il vaut la peine de savoir ce qu’il y a dedans, car c’est bien plus simple que vous ne l’imaginez."
+  },
+  {
+   "at": "c008-p0002",
+   "text": "Un livre Liber est un dossier. On y trouve une page d’accueil nommée index.html, un fichier HTML par chapitre, un court manifeste nommé book.json, et des dossiers pour les images et les calques. C’est tout. Servez le dossier depuis n’importe quel hébergeur web et le livre se lit en ligne. Compressez-le et vous avez un fichier .liber à vendre ou à offrir."
+  },
+  {
+   "at": "c008-h2",
+   "text": "Les chapitres sont du HTML simple"
+  },
+  {
+   "at": "c008-p0003",
+   "text": "Chaque chapitre est une page web ordinaire. Les paragraphes sont des paragraphes, les titres sont des titres, l’emphase est de l’emphase. Il n’y a pas de balisage spécial à apprendre, ni de format propriétaire pour lequel acheter un logiciel. Un chapitre écrit en 2026 s’ouvrira dans un navigateur en 2076, tout comme les pages web de 1991 s’ouvrent encore aujourd’hui."
+  },
+  {
+   "at": "c008-p0004",
+   "text": "La seule règle qu’un auteur doit respecter, c’est que chaque paragraphe ait un identifiant : un nom court et permanent comme c008-p0004. Les outils les ajoutent pour vous. Une fois un livre publié, ses identifiants ne changent jamais, car les liens partagés et les calques en dépendent. Corrigez une coquille et l’identifiant reste. Ajoutez un paragraphe et il reçoit un nouvel identifiant bien à lui. Rien de ce qui a été lié ne se casse jamais."
+  },
+  {
+   "at": "c008-h3",
+   "text": "Le manifeste"
+  },
+  {
+   "at": "c008-p0005",
+   "text": "Le fichier book.json dit ce qu’est le livre : son titre, ses auteurs, sa langue, sa licence, l’ordre de ses chapitres et les calques qu’il porte. Il est assez court pour se lire en une minute, et le lecteur s’en sert pour construire la table des matières, les réglages et la liste des calques."
+  },
+  {
+   "at": "c008-p0006",
+   "text": "Le manifeste de ce livre nomme ses auteurs honnêtement. Il a été écrit par Claude, une IA, en collaboration avec les contributeurs de Liber, et il le dit."
+  },
+  {
+   "at": "c008-h4",
+   "text": "Votre mise en page, préservée"
+  },
+  {
+   "at": "c008-p0007",
+   "text": "Parce qu’un chapitre est une page web, il peut avoir l’allure que vous voulez. Un poème garde ses retours à la ligne et ses retraits, avec un identifiant pour chaque vers afin que chacun puisse être cité. Une pièce de théâtre peut nommer ses actes. Un livre de cuisine peut avoir des tableaux. Un manuel peut avoir des schémas. Le lecteur ajoute la pagination, la barre d’outils et les calques ; il n’aplatit pas votre mise en page dans un modèle générique."
+  },
+  {
+   "at": "c008-p0008",
+   "text": "Et parce que le lecteur est un petit script facultatif à l’intérieur du livre, le livre se lit même quand les scripts sont désactivés. Les chapitres défilent simplement, comme n’importe quelle page web. Rien n’est caché derrière du code."
+  },
+  {
+   "at": "c008-h5",
+   "text": "Écrire une seule fois"
+  },
+  {
+   "at": "c008-p0009",
+   "text": "Aujourd’hui, la plupart des auteurs produisent le même livre plusieurs fois : un fichier pour l’impression, un EPUB, peut-être un PDF, peut-être un site web pour les compléments. Un livre Liber est à la fois le site, le livre numérique et le fichier, et un EPUB classique peut en être tiré pour les appareils qui en ont besoin."
+  },
+  {
+   "at": "c008-p0010",
+   "text": "À essayer. Ouvrez la table des matières, puis choisissez **Glossary** dans la roue dentée s’il n’est pas déjà activé. Des termes comme book.json et identifiant de paragraphe se soulignent de pointillés. Touchez-en un pour une définition en langage clair."
+  },
+  {
+   "at": "c009-h",
+   "text": "Images, cartes et son"
+  },
+  {
+   "at": "c009-p0001",
+   "text": "Un livre imprimé rationne ses images. Chaque planche coûte du papier et de l’argent, si bien qu’elle a sa propre page, souvent loin des mots qu’elle illustre. Un livre numérique fait souvent pire, en comprimant les images dans le fil du texte où elles cassent la page."
+  },
+  {
+   "at": "c009-p0002",
+   "text": "Un livre Liber peut faire les deux, ou aucun. Une image peut se placer dans le texte, comme élément de la mise en page de l’auteur. Ou elle peut attendre dans un calque, à portée de doigt, pour que la page reste nette jusqu’à ce que le lecteur la veuille."
+  },
+  {
+   "at": "c009-h2",
+   "text": "Des images à portée de doigt"
+  },
+  {
+   "at": "c009-p0003",
+   "text": "Les schémas et les photographies de ce livre vivent dans un calque d’images. Quand une page en a une, le bouton image de la barre d’outils s’allume. Touchez-le pour voir une vignette et une légende ; touchez la vignette pour l’image entière, et faites défiler toutes les images du chapitre. Il existe aussi une galerie de toutes les images du livre, qui ne montre que celles des chapitres que vous avez atteints, pour ne rien dévoiler."
+  },
+  {
+   "at": "c009-p0004",
+   "text": "Les éditions enrichies de Bookstream utilisent le même calque pour les illustrations d’époque : les dessins de Hugh Thomson pour Orgueil et Préjugés, les gravures de 1873 du Tour du monde en quatre-vingts jours, le Sherlock Holmes de Sidney Paget. Chaque image porte un crédit, et chacune est vérifiée pour sa date et ses droits avant d’être admise."
+  },
+  {
+   "at": "c009-h3",
+   "text": "Des cartes qui bougent"
+  },
+  {
+   "at": "c009-p0005",
+   "text": "Une carte de l’histoire est aussi un calque. Ses éléments indiquent dans quel lieu se passe un paragraphe, quels lieux il nomme et quels voyages il décrit. Le lecteur les dessine sur une carte qui l’accompagne à travers le livre."
+  },
+  {
+   "at": "c009-p0006",
+   "text": "Les cartes sont faites à partir d’OpenStreetMap, la carte libre du monde construite par des millions de bénévoles, et les tuiles de carte sont servies depuis l’hébergement de Liber, et non par une régie publicitaire. Elles sont dessinées dans des couleurs calmes, comme une carte d’atlas, pour que l’histoire reste au premier plan."
+  },
+  {
+   "at": "c009-h4",
+   "text": "Le son en mesure"
+  },
+  {
+   "at": "c009-p0007",
+   "text": "Un calque audio associe le texte à un enregistrement, paragraphe par paragraphe, comme l’a montré le dernier chapitre. Pour un livre nouveau, ce peut être l’auteur lisant ses propres mots, ou un narrateur professionnel. Le même fichier peut être un livre audio et un livre numérique, et le lecteur peut passer de l’un à l’autre à n’importe quel paragraphe."
+  },
+  {
+   "at": "c009-h5",
+   "text": "Les règles qui gardent tout propre"
+  },
+  {
+   "at": "c009-p0008",
+   "text": "Il y en a trois, et le vérificateur les fait toutes respecter. Chaque image a un crédit et une description pour les personnes qui ne peuvent pas la voir. Rien ne se charge depuis un autre site web, si bien que le livre fonctionne hors ligne et que personne ne suit le lecteur à travers lui. Et aucune image, carte ou son n’est jamais écrit dans le texte de l’auteur : tout se pose par-dessus, en calques, rattaché aux identifiants de paragraphe."
+  },
+  {
+   "at": "c009-p0009",
+   "text": "À essayer. Appuyez sur le bouton image quand il brille, puis touchez la vignette. Balayez à gauche et à droite pour passer d’une image à l’autre. La galerie de toutes les images se trouve dans la table des matières."
+  },
+  {
+   "at": "c010-h",
+   "text": "Des livres qui grandissent"
+  },
+  {
+   "at": "c010-p0001",
+   "text": "Un livre imprimé est terminé quand il paraît. Un livre numérique aussi, en grande partie : une mise à jour signifie un nouveau fichier, et la plupart des lecteurs ne le reçoivent jamais. Corrections, nouveaux chapitres, postface écrite dix ans plus tard : tout cela attend le prochain tirage."
+  },
+  {
+   "at": "c010-p0002",
+   "text": "Un livre Liber se publie comme le web. Quand l’auteur corrige une coquille, le prochain lecteur qui ouvre le livre voit la correction. Quand l’auteur ajoute une postface, on peut la proposer aux lecteurs qui possèdent déjà le livre. Comme les identifiants de paragraphe ne changent jamais, chaque lien partagé, chaque note et chaque calque continue de pointer au bon endroit."
+  },
+  {
+   "at": "c010-h2",
+   "text": "Les éditions comme calques"
+  },
+  {
+   "at": "c010-p0003",
+   "text": "Bien des choses que nous appelons éditions sont en réalité des calques. Annotée, illustrée, traduite, abrégée pour les jeunes lecteurs, expliquée pour les étudiants : chacune est le même texte avec quelque chose par-dessus. Dans Liber, chacune peut être un calque que le lecteur active, plutôt qu’un livre séparé à acheter et à trouver."
+  },
+  {
+   "at": "c010-p0004",
+   "text": "Essayez avec ce livre. Un calque de traduction remplace l’anglais paragraphe par paragraphe, au même endroit : espagnol, français ou allemand. Choisissez Original et vous êtes exactement là où vous étiez. Un livre, quatre langues, une touche."
+  },
+  {
+   "at": "c010-h3",
+   "text": "Les extensions : des calques que tout le monde peut faire"
+  },
+  {
+   "at": "c010-p0005",
+   "text": "Une extension est un calque créé par quelqu’un d’autre que l’éditeur, et proposé à tous les lecteurs d’un livre. Les questions d’un enseignant pour sa classe. Les notes d’un historien. Un glossaire pour un livre technique. Une traduction dans une langue que l’éditeur n’avait jamais prévue."
+  },
+  {
+   "at": "c010-p0006",
+   "text": "Les extensions sont des données, pas du code. Elles peuvent souligner des expressions et y attacher des notes, ou montrer le livre dans une autre langue ; elles ne peuvent pas exécuter de scripts, suivre les lecteurs ni modifier le texte. C’est ce qui permet de les ajouter sans risque, d’une seule touche."
+  },
+  {
+   "at": "c010-p0007",
+   "text": "En créer une ne demande qu’un court fichier. Chaque note nomme un chapitre, une expression copiée exactement du texte, et ce qu’il faut en dire. Vous ne tapez jamais d’identifiants de paragraphe ; un outil les trouve. Envoyez le fichier au dépôt Liber et, une fois vérifié et fusionné, il apparaît pour tous les lecteurs de ce livre sous **Find extensions** (trouver des extensions)."
+  },
+  {
+   "at": "c010-p0008",
+   "text": "Ce livre en a déjà une : **Talk about it** (parlons-en), une poignée de questions pour un club de lecture ou une classe, une à la fin de chaque partie."
+  },
+  {
+   "at": "c010-h4",
+   "text": "L’auteur reste l’auteur"
+  },
+  {
+   "at": "c010-p0009",
+   "text": "Rien de tout cela ne touche aux mots de l’auteur. Les calques se posent par-dessus ; les extensions se posent par-dessus les calques. Un lecteur peut toujours tout désactiver et lire le livre exactement tel qu’il a été écrit. Grandir sans abîmer, voilà le but."
+  },
+  {
+   "at": "c010-p0010",
+   "text": "À essayer. Ouvrez la roue dentée, touchez **Find extensions** et ajoutez **Talk about it**. Cherchez ensuite ses pointillés à la fin de chaque partie."
+  },
+  {
+   "at": "c010-p0011",
+   "text": "**À vous de jouer :** Liber Studio transforme votre manuscrit en livre Liber, directement dans le navigateur. Lisez le [guide](https://liberfree.org/write/guide/), puis ouvrez [Liber Studio](https://liberfree.org/write/) et lancez-vous."
+  },
+  {
+   "at": "c011-h",
+   "text": "Un fichier, toutes les librairies"
+  },
+  {
+   "at": "c011-p0001",
+   "text": "Pour un éditeur, le marché du livre numérique ressemble à une série de jardins clos. Chaque boutique veut son propre format, sa propre protection contre la copie, ses propres métadonnées, sa propre commission. La plus grande boutique impose des conditions auxquelles les autres doivent répondre, et les lecteurs qui achètent dans un jardin ne peuvent pas emporter leurs livres dans le suivant."
+  },
+  {
+   "at": "c011-p0002",
+   "text": "Liber offre aux éditeurs un seul fichier que toutes les librairies peuvent vendre et que tous les lecteurs peuvent ouvrir."
+  },
+  {
+   "at": "c011-h2",
+   "text": "Aucun verrou"
+  },
+  {
+   "at": "c011-p0003",
+   "text": "Un livre Liber ne porte pas de DRM. Ce n’est pas un oubli ; c’est la règle. Les boutiques qui utilisent le nom Liber ne doivent jamais verrouiller un livre : l’acheteur peut le télécharger, il n’a pas de protection contre la copie, et il s’ouvre dans n’importe quel lecteur qui suit la spécification, y compris un simple navigateur."
+  },
+  {
+   "at": "c011-p0004",
+   "text": "Les éditeurs craignent souvent qu’un livre non verrouillé soit copié. L’expérience des vingt dernières années montre que les verrous arrêtent les lecteurs honnêtes bien plus que les pirates. La plus grande boutique de musique a retiré les DRM de ses morceaux en 2009, et la musique a continué de se vendre. Plusieurs grands éditeurs de science-fiction et de livres techniques vendent depuis des années des livres numériques sans DRM. Les lecteurs qui savent qu’ils possèdent ce qu’ils achètent en achètent davantage."
+  },
+  {
+   "at": "c011-h3",
+   "text": "Des catalogues ouverts"
+  },
+  {
+   "at": "c011-p0005",
+   "text": "Les boutiques et les applications de lecture trouvent les livres grâce à des catalogues. Liber utilise OPDS, la norme ouverte de catalogue que parlent déjà de nombreuses applications de lecture. Une boutique publie un flux qui liste ses livres, avec couvertures, descriptions et liens de téléchargement, et toute application qui lit l’OPDS peut le parcourir, y chercher et récupérer les livres. Le flux de Bookstream est public, si bien que toute application compatible peut afficher ses classiques gratuits dès aujourd’hui."
+  },
+  {
+   "at": "c011-h4",
+   "text": "Une édition classique, pour tous les autres"
+  },
+  {
+   "at": "c011-p0006",
+   "text": "Tous les appareils n’ont pas un navigateur moderne. Beaucoup de liseuses à encre électronique ne parlent que l’EPUB. Chaque livre Liber peut donc être exporté en édition EPUB classique : le même texte, les mêmes chapitres, la même table des matières et la même couverture, sans les calques. Les boutiques peuvent proposer les deux fichiers côte à côte. L’édition Liber est celle qui fait tout ; l’édition classique garantit que personne n’est laissé de côté."
+  },
+  {
+   "at": "c011-h5",
+   "text": "Vérifié avant d’être vendu"
+  },
+  {
+   "at": "c011-p0007",
+   "text": "Chaque livre Liber peut passer par libercheck, un outil gratuit qui le teste par rapport à la spécification : le manifeste, les identifiants de paragraphe, les liens, les crédits de chaque image, les étiquettes de chaque calque d’IA, l’absence de verrous. Il donne une correction en langage clair pour chaque problème qu’il trouve. Bookstream refuse de publier un livre qui échoue, et toute boutique peut faire de même."
+  },
+  {
+   "at": "c011-h6",
+   "text": "Toutes les librairies sont bienvenues"
+  },
+  {
+   "at": "c011-p0008",
+   "text": "Le format appartient à un organisme de normalisation à but non lucratif, pas à une boutique. N’importe quelle librairie peut vendre des livres Liber, et le lecteur de référence ne favorise jamais une boutique plutôt qu’une autre. Une librairie à Lisbonne, une presse universitaire, le site personnel d’un auteur : chacun peut vendre le même fichier aux mêmes conditions."
+  },
+  {
+   "at": "c011-p0009",
+   "text": "À essayer. Partagez ce paragraphe sous forme de carte-image : touchez-le, appuyez sur partager et regardez la carte. Cette carte est une publicité gratuite pour le livre, faite par le lecteur, qui renvoie directement à la page."
+  },
+  {
+   "at": "c012-h",
+   "text": "L’édition enrichie"
+  },
+  {
+   "at": "c012-p0001",
+   "text": "Une simple édition Liber d’un livre vaut déjà mieux qu’un EPUB : elle s’ouvre partout, on peut la partager une phrase à la fois, on peut la garder pour toujours. Mais le véritable argument du format, c’est l’édition enrichie, la version d’un livre qui ne pourrait exister que parce que le livre est en HTML."
+  },
+  {
+   "at": "c012-h2",
+   "text": "Ce que veut dire enrichie"
+  },
+  {
+   "at": "c012-p0002",
+   "text": "Une édition enrichie ajoute des calques qui rendent le livre plus riche sans en changer un mot. Des illustrations d’époque, placées à côté des scènes qu’elles montrent. Une carte qui suit l’histoire. Une horloge, comme le compteur de jours du Tour du monde en quatre-vingts jours, qui garde la course présente à chaque page. Une lecture humaine au rythme du texte. Des notes qui expliquent une somme d’argent en valeur d’aujourd’hui, ou un mot qui a changé de sens. La langue originale, à portée de doigt."
+  },
+  {
+   "at": "c012-p0003",
+   "text": "Rien de tout cela n’est nouveau en tant qu’idée. Les bonnes éditions imprimées ont toujours eu des notes, des cartes et des planches. Ce qui est nouveau, c’est qu’elles peuvent toutes se trouver dans un seul livre à la fois, activées et désactivées par le lecteur, sans encombrer la page."
+  },
+  {
+   "at": "c012-h3",
+   "text": "L’édition comme service"
+  },
+  {
+   "at": "c012-p0004",
+   "text": "La plupart des éditeurs et des auteurs ne veulent pas devenir cartographes, ingénieurs du son et iconographes. Le modèle de Liber comprend donc un éditeur qui le fait pour eux. La maison d’édition réalise des éditions enrichies pour des auteurs et d’autres éditeurs, contre rémunération ou une part des ventes : recherche, calques, images, cartes, alignement audio, et les vérifications qui gardent le tout honnête."
+  },
+  {
+   "at": "c012-p0005",
+   "text": "Elle n’a aucune longueur d’avance. Elle reçoit la spécification au même moment que tout le monde, et toute maison, tout studio ou tout indépendant peut proposer le même service aux mêmes conditions. Sa mission est de faire la preuve : montrer ce qu’un livre Liber sait faire, pour que beaucoup d’autres le fassent aussi."
+  },
+  {
+   "at": "c012-h4",
+   "text": "Trois piliers"
+  },
+  {
+   "at": "c012-p0006",
+   "text": "Liber repose sur trois piliers. Une norme ouverte, tenue par un organisme à but non lucratif, pour que le format reste neutre. Une librairie, Bookstream, qui vend des livres Liber sans verrous. Et une maison d’édition qui réalise les éditions enrichies. Pour l’instant, la librairie et l’éditeur ne forment qu’une entreprise, sous son propre nom ; ils pourront se séparer en grandissant."
+  },
+  {
+   "at": "c012-p0007",
+   "text": "Firefox fonctionne de façon semblable : une fondation porte la mission et une entreprise fait le travail rémunéré. Un format qui appartient à tous a besoin des deux."
+  },
+  {
+   "at": "c012-h5",
+   "text": "Les classiques gratuits d’abord"
+  },
+  {
+   "at": "c012-p0008",
+   "text": "Bookstream a commencé par le domaine public : des centaines de classiques en éditions Liber soignées, gratuits à lire et gratuits à garder, beaucoup enrichis d’images, de cartes et d’enregistrements. Ils prouvent que le format fonctionne à grande échelle, et ils sont une invitation. Les prochains livres devraient être nouveaux, écrits par des auteurs vivants, qui gardent l’essentiel de ce qu’ils gagnent."
+  },
+  {
+   "at": "c012-p0009",
+   "text": "À essayer. Regardez le compteur de pages pendant que le calque de chronologie est activé. Depuis le chapitre d’histoire, il affiche une année à côté de la page. C’est le même genre d’horloge qu’un roman enrichi utilise pour les jours de son histoire."
+  },
+  {
+   "at": "c013-h",
+   "text": "Dans le dossier"
+  },
+  {
+   "at": "c013-p0001",
+   "text": "Cette partie s’adresse à ceux qui construisent. Elle parcourt le format avec de vrais fichiers, puis le lecteur, le vérificateur et les endroits par où commencer. La spécification complète est ouverte, écrite en public et sous licence CC BY 4.0, pour que chacun puisse la mettre en œuvre."
+  },
+  {
+   "at": "c013-h2",
+   "text": "Le paquet"
+  },
+  {
+   "at": "c013-p0002",
+   "text": "Un livre Liber est un dossier, diffusé tel quel ou compressé en un fichier .liber. La première entrée du zip est un fichier nommé mimetype, stocké sans compression, pour qu’un programme puisse reconnaître le format dès ses premiers octets."
+  },
+  {
+   "at": "c013-h3",
+   "text": "Le manifeste"
+  },
+  {
+   "at": "c013-p0004",
+   "text": "book.json est du JSON simple. Voici les champs les plus importants :"
+  },
+  {
+   "at": "c013-p0006",
+   "text": "L’id est un URN permanent : il ne change jamais, même d’une édition à l’autre, pour que les extensions et les étagères puissent reconnaître le livre."
+  },
+  {
+   "at": "c013-h4",
+   "text": "Les identifiants de paragraphe"
+  },
+  {
+   "at": "c013-p0007",
+   "text": "Chaque paragraphe, citation, titre et image d’un chapitre a un identifiant de la forme c012-p0045 : chapitre douze, bloc quarante-cinq. Les poèmes donnent à chaque vers son propre identifiant. Les identifiants sont permanents. Un vérificateur compare chaque nouvelle version avec un fichier de verrouillage des identifiants publiés et échoue si l’un d’eux a disparu."
+  },
+  {
+   "at": "c013-p0008",
+   "text": "L’adresse d’un paragraphe est le fichier du chapitre plus l’identifiant, si bien qu’un lien vers ce paragraphe est simplement ch-013.html#c013-p0008. C’est tout ce que fait le bouton de partage, plus une citation facultative et un drapeau qui affiche le mot d’accueil."
+  },
+  {
+   "at": "c013-h5",
+   "text": "Les calques"
+  },
+  {
+   "at": "c013-p0009",
+   "text": "Un calque est un fichier JSON. Chaque élément désigne un paragraphe avec at et y ajoute quelque chose :"
+  },
+  {
+   "at": "c013-p0011",
+   "text": "Les types utilisés aujourd’hui sont notes, personnes, liens wiki, images, lieux, chronologie, traduction et audio. Chacun est une petite structure documentée. Comme le texte ne contient jamais de données de calque, un calque peut être ajouté, remplacé ou retiré sans reconstruire le livre."
+  },
+  {
+   "at": "c013-h6",
+   "text": "Aucun code nécessaire"
+  },
+  {
+   "at": "c013-p0012",
+   "text": "Les chapitres peuvent charger un script facultatif depuis l’intérieur du paquet, et doivent se lire sans lui. Ils ne peuvent rien charger depuis un autre site, ni utiliser de formulaires ou de cadres, ni contenir de scripts intégrés. Un livre Liber est d’abord un document. C’est ce qui permet de le vérifier automatiquement, de le garder hors ligne et de lui faire confiance."
+  },
+  {
+   "at": "c013-p0013",
+   "text": "À essayer. Appuyez longuement sur l’un des exemples de code ci-dessus, ou sélectionnez-le, et partagez-le. Le code est du texte, et un lien vers lui fonctionne comme un lien vers n’importe quel paragraphe."
+  },
+  {
+   "at": "c014-h",
+   "text": "Bâtir dessus"
+  },
+  {
+   "at": "c014-p0001",
+   "text": "Tout ce qui se trouve dans ce livre est open source. Le lecteur, les outils, le vérificateur, le code de la boutique et les livres eux-mêmes vivent dans un seul dépôt public sur GitHub. Le code est sous licence MIT ; la spécification, la documentation et les textes originaux, y compris ce livre, sont sous CC BY 4.0."
+  },
+  {
+   "at": "c014-h2",
+   "text": "Le lecteur"
+  },
+  {
+   "at": "c014-p0002",
+   "text": "Le lecteur est un seul petit script, liber.js, livré à l’intérieur de chaque livre. Il transforme un chapitre défilant en pages, dessine la barre d’outils, applique les calques, joue l’audio en mesure, partage les paragraphes et mémorise votre position. Il n’a aucune dépendance et ne demande aucune étape de compilation. Parce qu’il voyage avec le livre, un livre ne dépend jamais d’un serveur ou d’une application pour être lu."
+  },
+  {
+   "at": "c014-p0003",
+   "text": "L’étagère sur liberfree.org/read est une application web progressive construite sur le même script. Elle garde des livres entiers pour la lecture hors ligne dans le stockage du navigateur lui-même, et associe les appareils pour la synchronisation avec un chiffrement de bout en bout. Installez-la depuis le navigateur ; aucune boutique d’applications n’intervient."
+  },
+  {
+   "at": "c014-p0004",
+   "text": "N’importe qui peut écrire un autre lecteur. La spécification fait office de contrat : un dossier, un manifeste, des identifiants et des calques. Un lecteur qui les respecte peut ouvrir tous les livres Liber."
+  },
+  {
+   "at": "c014-h3",
+   "text": "libercheck"
+  },
+  {
+   "at": "c014-p0005",
+   "text": "libercheck teste un livre ou un fichier .liber par rapport à la spécification et donne une correction pour chaque problème. Il tourne avec Node sans rien installer, et le même code tourne dans le navigateur sur la page de vérification de liberfree.org, où vous pouvez déposer un fichier et voir le rapport sans l’envoyer nulle part. Chaque pull request qui touche un livre le lance, et Bookstream ne publiera pas un livre qui échoue."
+  },
+  {
+   "at": "c014-h4",
+   "text": "Convertisseurs et outils"
+  },
+  {
+   "at": "c014-p0006",
+   "text": "Le dépôt comprend des outils qui transforment les textes des grandes bibliothèques bénévoles de livres numériques en livres Liber, construisent des calques à partir de sources faciles à éditer, alignent les enregistrements LibriVox sur le texte, découpent des tuiles de carte auto-hébergées depuis OpenStreetMap, fabriquent des couvertures et exportent des éditions EPUB classiques. Ils sont volontairement simples : des scripts Python et Node que vous pouvez lire en un après-midi."
+  },
+  {
+   "at": "c014-h5",
+   "text": "Extensions et catalogues"
+  },
+  {
+   "at": "c014-p0007",
+   "text": "Une extension est un fichier JSON contenant des notes ou une traduction rattachées à des expressions d’un livre. Un outil résout les expressions en identifiants et construit la bibliothèque que les lecteurs parcourent sous **Find extensions**. Les boutiques publient des catalogues OPDS 2.0 ; celui de Bookstream est public à l’adresse bookstream.global/opds, et n’importe quel client OPDS peut le lire."
+  },
+  {
+   "at": "c014-h6",
+   "text": "Par où commencer"
+  },
+  {
+   "at": "c014-p0008",
+   "text": "Lisez un livre sur votre téléphone et signalez ce qui vous semble faux. Écrivez une extension de notes pour un chapitre que vous aimez. Vérifiez une traduction d’IA par rapport à l’original et corrigez-la. Construisez un lecteur pour une plateforme que nous n’avons pas encore atteinte. Choisissez une « good first issue » sur GitHub, ou lancez une discussion avec une idée."
+  },
+  {
+   "at": "c014-p0009",
+   "text": "Le dépôt est github.com/liberfree-org/liber. Tout ce dont parle ce chapitre s’y trouve."
+  },
+  {
+   "at": "c014-p0010",
+   "text": "À essayer. Touchez n’importe quel paragraphe et choisissez **Share**, puis **Send feedback** pour signaler un bug ou proposer une idée, sans compte. L’adresse du paragraphe est jointe, pour que nous sachions exactement de quoi vous parlez."
+  },
+  {
+   "at": "c015-h",
+   "text": "Un livre qui appartient à beaucoup"
+  },
+  {
+   "at": "c015-p0001",
+   "text": "Liber est fait pour survivre à ses fondateurs. C’est pourquoi le format est du HTML simple, pourquoi la spécification est ouverte, pourquoi la norme appartiendra à un organisme à but non lucratif doté d’un conseil indépendant, et pourquoi les livres ne portent aucun verrou. Un format contrôlé par une seule entreprise n’est libre que jusqu’à la prochaine décision de cette entreprise."
+  },
+  {
+   "at": "c015-p0002",
+   "text": "Le travail accompli jusqu’ici n’est qu’un début : une spécification, un lecteur, un vérificateur, une étagère, une boutique avec des centaines de classiques gratuits, une poignée d’éditions enrichies qui montrent ce qu’un livre sait faire. Le reste sera construit par des gens qui ne sont pas encore là."
+  },
+  {
+   "at": "c015-h2",
+   "text": "Comment vous pouvez aider"
+  },
+  {
+   "at": "c015-p0003",
+   "text": "**Lecteurs :** ouvrez un classique dans votre navigateur, gardez ceux que vous aimez, et envoyez une phrase à quelqu’un. Dites-nous ce qui vous semble faux."
+  },
+  {
+   "at": "c015-p0004",
+   "text": "**Auteurs :** imaginez votre prochain livre en édition Liber. Que mettriez-vous à portée de doigt ?"
+  },
+  {
+   "at": "c015-p0005",
+   "text": "**Éditeurs :** essayez un titre. Vendez-le sans verrous, à côté des formats que vous vendez aujourd’hui, et observez ce que les lecteurs en font."
+  },
+  {
+   "at": "c015-p0006",
+   "text": "**Développeurs :** lisez la spécification, lancez le vérificateur, construisez un lecteur, un outil ou un calque."
+  },
+  {
+   "at": "c015-h3",
+   "text": "À propos de ce livre"
+  },
+  {
+   "at": "c015-p0007",
+   "text": "Ce livre a été écrit par Claude, une IA créée par Anthropic, pour le projet Liber, à partir du manifeste, de la spécification et des documents du projet, et n’a pas encore été relu en entier par une personne. Les notes, les personnes, les résumés Wikipédia, le glossaire, la chronologie, la carte et les traductions en espagnol, en français et en allemand ont aussi été écrits par Claude et sont étiquetés comme tels. Les schémas ont été dessinés pour ce livre avec du code. Les corrections sont bienvenues : utilisez Feedback sur n’importe quel paragraphe."
+  },
+  {
+   "at": "c015-p0008",
+   "text": "Le texte, les calques et les schémas sont sous licence CC BY 4.0, par les contributeurs de Liber. Copiez-le, traduisez-le, adaptez-le, vendez-le ; dites simplement d’où il vient."
+  },
+  {
+   "at": "c015-p0009",
+   "text": "L’imprimerie a libéré le livre du monastère. Le web peut le libérer de la boutique."
+  },
+  {
+   "at": "c015-p0010",
+   "text": "**Libérez le livre.**"
+  },
+  {
+   "at": "c015-p0011",
+   "text": "À essayer. Avant de partir, ouvrez la roue dentée et choisissez **Keep on this device**. Ce livre est à vous désormais. Il s’ouvrira encore, hors ligne, longtemps après que vous aurez oublié où vous l’avez trouvé."
+  }
+ ]
+}
