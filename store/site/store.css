@@ -160,7 +160,7 @@ main, .foot { overflow-wrap: break-word; }
 .me-bar i, .me-meter i { display: block; height: 100%; background: var(--accent); }
 .me-meter i { background: #b8860b; }
 .me-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
-.me-move select { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
+.me-move select { font: inherit; font-size: 16px; padding: 0.5rem 0.6rem; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
 .me-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.9rem; margin: 0.5rem 0; }
 .me-dl dt { color: var(--muted); }
 .me-dl dd { margin: 0; }
@@ -178,3 +178,9 @@ main, .foot { overflow-wrap: break-word; }
 .me-check { display: flex !important; gap: 0.5rem; align-items: center; grid-template-columns: none; }
 .me-check input { width: auto !important; }
 .me .q blockquote { font-size: 1rem; }
+/* Phone tap targets (Karin 12-14): main buttons and header links at least 44 px; selects at 16 px so iPhones don't zoom. */
+.btn, .btn.small { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.nav a.me-link { min-width: 44px; justify-content: center; }
+select { font-size: 16px; }
+@media (max-width: 40rem) { input, select, textarea { font-size: 16px; } }
