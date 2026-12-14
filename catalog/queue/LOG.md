@@ -151,3 +151,7 @@ Run 24 cont.: Acres of Diamonds (PG 368) and Literary Taste (PG 13852) via pg_co
 
 ## Run 25 (2026-12-12 16:05 UTC)
 Run 25: The Last Post, A Princess of Mars, At the Mountains of Madness (1936, US flags; Lovecraft d.1937 so PD life+70 too; Antarctic map), A Treatise of Human Nature, Alice Adams. READY, smoke PASS.
+
+## Handoff (2026-12-14 17:25 UTC)
+Runs 26-64 shipped (see PRs up to 189). Last run: 64 (PR 189 merged): Unnatural Death (US-ONLY), The Phoenix and the Carpet, both with read-to-me. First Lensman parked (copyright renewed, R685744). The Stainless Steel Rat and The Big Time unpublished (store/unpublished.json, PR 184). No audio pending. Queue stopped here at Charlie's request; production moves to the Sideways coworker.
+Resume: `python3 tools/queue/liberq.py next 3 65` gives pellucidar, pirates-of-venus, summer. Pirates of Venus (1932-34) is post-1930 US-only: run the renewal check (book + Argosy serial) before it ships. Status: 284 live, 248 queued, 8 parked, 1 held.
