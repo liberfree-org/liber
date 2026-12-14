@@ -17,6 +17,6 @@ for ch, texts in src["chapters"].items():
         raise SystemExit(f"chapter {ch}: {len(ids)} blocks, {len(texts)} translations")
     items += [{"at": i, "text": t} for i, t in zip(ids, texts)]
 layer = {"liber-layer": "0.1", "kind": "translation", "id": "translation", "lang": src["lang"], "badge": src["badge"],
-         "title": src["title"], "by": src["by"], "ai": True, "licence": "CC-BY-4.0", "note": src["note"], "items": items}
+         "title": src["title"], "description": src.get("description", ""), "by": src["by"], "ai": True, "licence": "CC-BY-4.0", "note": src["note"], "items": items}
 (BOOK / "layers" / "translation.json").write_text(json.dumps(layer, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print("translation:", len(items))
