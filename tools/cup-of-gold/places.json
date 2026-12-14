@@ -1,0 +1,350 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Welsh farm to the Spanish Main, page by page.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Steinbeck",
+ "start": "wales",
+ "view": {
+  "world": true,
+  "center": [
+   -70,
+   16
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "wales-and-bristol",
+   "Wales and the Bristol Channel",
+   [
+    "Wales",
+    "England"
+   ]
+  ],
+  [
+   "barbados",
+   "The sugar island",
+   [
+    "Barbados"
+   ]
+  ],
+  [
+   "jamaica",
+   "Jamaica and Cuba",
+   [
+    "Jamaica",
+    "Cuba"
+   ]
+  ],
+  [
+   "hispaniola",
+   "The pirates’ coast",
+   [
+    "Hispaniola"
+   ]
+  ],
+  [
+   "main",
+   "The Spanish Main",
+   [
+    "Spanish Main"
+   ]
+  ],
+  [
+   "panama",
+   "The isthmus of Panama",
+   [
+    "Panama"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "wales",
+   "name": "Morgan farm (Welsh hills)",
+   "lat": 51.8,
+   "lon": -3.45,
+   "region": "Wales",
+   "names": [
+    "Cambria"
+   ],
+   "about": "Henry’s home: a stone farmhouse in the black glens of Wales, with Crag-top and Merlin above it. The farm is invented; it is placed roughly north of Cardiff.",
+   "major": true,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.481,
+   "lon": -3.179,
+   "region": "Wales",
+   "names": [
+    "Cardiff"
+   ],
+   "about": "The Welsh port where Henry first sees ships and meets Tim."
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "England",
+   "names": [
+    "Bristol"
+   ],
+   "about": "The English port that gives the Bristol Girl her name. The ship sails to Barbados from the Bristol Channel."
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.6,
+   "region": "Barbados",
+   "names": [
+    "Barbados"
+   ],
+   "about": "English sugar island in the eastern Caribbean. Henry serves on the plantation of James Flower for three years."
+  },
+  {
+   "id": "port-royal",
+   "name": "Port Royal",
+   "lat": 17.937,
+   "lon": -76.842,
+   "region": "Jamaica",
+   "names": [
+    "Port Royal"
+   ],
+   "about": "The English buccaneers’ port in Jamaica, where Henry meets his uncle and buys a ship. Later he returns to it famous.",
+   "major": true
+  },
+  {
+   "id": "tortuga",
+   "name": "Tortuga",
+   "lat": 20.05,
+   "lon": -72.8,
+   "region": "Hispaniola",
+   "names": [
+    "Tortuga"
+   ],
+   "about": "Island off the north of Hispaniola, a French and English pirate base: the home of the Brotherhood of the Coast."
+  },
+  {
+   "id": "goaves",
+   "name": "Goaves (Petit-Goâve)",
+   "lat": 18.43,
+   "lon": -72.87,
+   "region": "Hispaniola",
+   "names": [
+    "Goaves"
+   ],
+   "about": "A buccaneer harbour on the western coast of Hispaniola."
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.13,
+   "lon": -82.38,
+   "region": "Cuba",
+   "names": [
+    "Havana"
+   ],
+   "about": "The chief Spanish port of Cuba and the gathering point of the treasure fleets."
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "lat": 10.42,
+   "lon": -75.55,
+   "region": "Spanish Main",
+   "names": [
+    "Cartagena"
+   ],
+   "about": "One of the richest ports on the Spanish Main, on the coast of present-day Colombia."
+  },
+  {
+   "id": "maracaibo",
+   "name": "Maracaibo",
+   "lat": 10.65,
+   "lon": -71.64,
+   "region": "Spanish Main",
+   "names": [
+    "Maracaibo"
+   ],
+   "about": "Spanish town on a lake in what is now Venezuela, raided by the real Morgan in 1669."
+  },
+  {
+   "id": "puerto-bello",
+   "name": "Puerto Bello",
+   "lat": 9.555,
+   "lon": -79.655,
+   "region": "Panama",
+   "names": [
+    "Puerto Bello"
+   ],
+   "about": "The Caribbean-side treasure port of Panama (Portobelo), taken by Morgan in 1668."
+  },
+  {
+   "id": "chagres",
+   "name": "River Chagres",
+   "lat": 9.31,
+   "lon": -79.99,
+   "region": "Panama",
+   "names": [
+    "River Chagres",
+    "Chagres"
+   ],
+   "about": "The river the buccaneers follow inland in flatboats, from its mouth on the Caribbean toward the Pacific side."
+  },
+  {
+   "id": "panama",
+   "name": "Panama",
+   "lat": 8.996,
+   "lon": -79.486,
+   "region": "Panama",
+   "names": [
+    "Panama"
+   ],
+   "about": "The Spanish city on the Pacific side of the isthmus: the “Cup of Gold” of the title, rich with the treasure of Peru. Placed at Panamá Viejo, the original city, east of modern Panama City.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "wales"
+  ],
+  [
+   2,
+   "Henry was in the outskirts of Cardiff",
+   "cardiff"
+  ],
+  [
+   2,
+   "Bristol Girl painted in letters of gold",
+   "bristol"
+  ],
+  [
+   2,
+   "the ship came in to Barbados",
+   "barbados"
+  ],
+  [
+   2,
+   "narrow ways of Port Royal were deep",
+   "port-royal"
+  ],
+  [
+   3,
+   "When Henry Morgan came at last to Tortuga",
+   "tortuga"
+  ],
+  [
+   3,
+   "Maracaibo lay pleading at his feet",
+   "maracaibo"
+  ],
+  [
+   3,
+   "Spring had come to Cambria",
+   "wales"
+  ],
+  [
+   4,
+   null,
+   "panama"
+  ],
+  [
+   4,
+   "An army of flatboats was floating",
+   "chagres"
+  ],
+  [
+   4,
+   "Onward the buccaneers drove themselves toward Panama",
+   "panama"
+  ],
+  [
+   5,
+   null,
+   "port-royal"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "Porlock they passed on the port side",
+   [
+    "cardiff",
+    "barbados"
+   ],
+   "The Bristol Girl crosses the Atlantic"
+  ],
+  [
+   2,
+   "To Jamaica. My uncle, Sir Edward",
+   [
+    "barbados",
+    "port-royal"
+   ],
+   "By ship to Port Royal"
+  ],
+  [
+   4,
+   "army of flatboats was floating",
+   [
+    "chagres",
+    "panama"
+   ],
+   "Up the Chagres and across the isthmus"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "to Goaves and to Tortuga",
+   "goaves"
+  ],
+  [
+   2,
+   "slave dock at Port Royal",
+   "port-royal"
+  ],
+  [
+   3,
+   "took them home to Goaves",
+   "goaves"
+  ],
+  [
+   3,
+   "near the port of Cartagena",
+   "cartagena"
+  ],
+  [
+   3,
+   "went up against Puerto Bello",
+   "puerto-bello"
+  ],
+  [
+   3,
+   "wrecked near the city of Havana",
+   "havana"
+  ],
+  [
+   3,
+   "woman in Panama and she is lovely",
+   "panama"
+  ]
+ ]
+}
