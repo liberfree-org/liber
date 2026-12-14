@@ -140,7 +140,7 @@ def main():
     sources = [f"https://www.gutenberg.org/ebooks/{s['pg']}" if "pg" in s else s["se_url"] for s in CONF["stories"]]
     manifest = {
         "liber": "0.1", "id": f"urn:liber:{SLUG}:sideways", "title": CONF["title"], "subtitle": CONF["subtitle"],
-        "authors": authors, "coverAuthor": CONF["coverAuthor"], "publisher": "Sideways", "language": CONF["language"],
+        "authors": authors, "byline": CONF["byline"], "coverAuthor": CONF["coverAuthor"], "publisher": "Sideways", "language": CONF["language"],
         "published": f"{CONF['stories'][0]['year'] if False else min(s['year'] for s in CONF['stories'])}–{max(s['year'] for s in CONF['stories'])}",
         "edition": CONF["edition"], "rights": "public-domain", "source": sources[0], "sources": sources,
         "rights_check": "WORLD: every author died by 1936 (Sideways, 14 Dec 2026)",

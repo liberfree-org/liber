@@ -12,6 +12,8 @@ word runs that occur once in each (anchors), then each chapter is matched word b
 stretch of the recording (difflib). A chapter becomes one or more segments: {src, from, to}.
 Item times ("t") count seconds from the start of the chapter's first segment, across segments.
 Chapters the reader did not record (a preface, a part title) get no entry.
+An anthology's audio.json can join several recordings (librivox.py --add): each section says which
+("rec"), the layer lists them in "recordings" and each chapter says whose it is ("rec").
 MIT licence. Python 3 standard library only.
 """
 import bisect
@@ -214,6 +216,7 @@ def main():
         return max(0, bisect.bisect_right(offs, g + 1e-6) - 1)
 
     layer_ch = {}
+    rec_of = {x["src"]: x.get("rec", 0) for x in sections}
     (book_dir / "layers" / "audio").mkdir(parents=True, exist_ok=True)
     # Where each chapter starts: at the top of its file (keeping the LibriVox announcement) when
     # no earlier chapter is read in that file, else just before its first paragraph.
@@ -265,6 +268,8 @@ def main():
             del sg["_g"]
         layer_ch[ch["file"]] = {"src": segs[0]["src"], "segments": segs, "duration": round(virt, 2),
                                 "file": name, "matched": round(ch["matched"], 3)}
+        if "recordings" in rec:
+            layer_ch[ch["file"]]["rec"] = rec_of[segs[0]["src"]]
         nums = {x["src"]: x["n"] for x in sections}
         report.append(f"{ch['file']}: {len(items)} blocks, {ch['matched']:.0%} matched, {virt/60:.1f} min, "
                       f"section {', '.join(str(nums[sg['src']]) for sg in segs)}")
@@ -304,6 +309,8 @@ def main():
         (book_dir / name).write_text(json.dumps({"items": items, "end": round(dur, 2)}, separators=(",", ":")) + "\n", encoding="utf-8")
         layer_ch[ch["file"]] = {"src": sections[k]["src"], "segments": [{"src": sections[k]["src"], "from": 0.0, "to": round(dur, 2)}],
                                 "duration": round(dur, 2), "file": name, "matched": round(score, 3)}
+        if "recordings" in rec:
+            layer_ch[ch["file"]]["rec"] = rec_of[sections[k]["src"]]
         used_n.add(sections[k]["n"])
         report.append(f"{ch['file']}: {len(items)} blocks, {score:.0%} matched, {dur/60:.1f} min, section {sections[k]['n']} (out of order)")
         del ch["skip"]
@@ -322,6 +329,9 @@ def main():
              "chapters": layer_ch}
     if len(rec.get("readers", [])) > 1:
         layer["readers"] = rec["readers"]
+    if "recordings" in rec:
+        layer["recordings"] = [{"reader": r["reader"], "title": r["recording"], "page": r["page"], "archive": r.get("archive", "")}
+                               for r in rec["recordings"]]
     (book_dir / "layers" / "audio.json").write_text(json.dumps(layer, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     summary = (f"{slug}: {len(layer_ch)}/{len(chapters)} chapters with audio, {matched:.0%} of words matched, "
                f"{len(chain)} anchors; sections unused: {unused or 'none'}; transcripts missing: {missing or 'none'}")

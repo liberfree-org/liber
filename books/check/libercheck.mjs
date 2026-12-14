@@ -38,6 +38,7 @@ export const RULES = {
   "manifest/layer-ids":     ["fail", "Layer ids in book.json are unique", "Give each layer its own id."],
   "manifest/cover":         ["warn", "The book has a raster cover (JPEG or PNG) named in book.json", 'Make one with tools/covers/make-covers.mjs <slug>, or add images/cover.jpg (2:3, at least 600 x 900) and set "cover" in book.json. Reading apps cannot show SVG covers.'],
   "rights/cover-credit":    ["warn", "Cover art is credited in book.json coverArt", 'Add "coverArt": {"title", "artist", "year", "source", "licence"}. Type-only covers need no credit: set "coverArt": null.'],
+  "manifest/byline":        ["warn", "A chapter's author and the book's byline, when present, are text", 'Give a story its own author as "author": "Charles Dickens" (or a list of names); a short book-wide credit as "byline": "Dickens, Gaskell and others".'],
   "manifest/label":         ["warn", "A chapter label, when present, is short text", 'Use a label such as "Act 2" (plays only, at the publisher\'s choice).'],
   // Content
   "content/banned":         ["fail", "No forms, iframes, objects or embeds", "Remove the element: books must read the same offline and cannot collect data."],
@@ -347,6 +348,7 @@ function checkManifest(b, pkg, add) {
   if (typeof b.id === "string" && !/^urn:liber:[a-z0-9-]+(:[a-z0-9-]+)*$/.test(b.id)) add("manifest/id", "book.json", `id is "${b.id}".`);
   if ("authors" in b && (!Array.isArray(b.authors) || !b.authors.length || b.authors.some((a) => !a || typeof a.name !== "string" || !a.name.trim())))
     add("manifest/authors", "book.json", "authors must be a non-empty list of {name, role}.");
+  for (const k of ["byline", "coverAuthor"]) if (k in b && !(typeof b[k] === "string" && b[k].trim() && b[k].length <= 80)) add("manifest/byline", "book.json", `${k} should be short text (80 characters at most).`);
   if ("language" in b && !/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(String(b.language))) add("manifest/language", "book.json", `language is "${b.language}".`);
   if ("edition" in b && !/^\d{4}-\d{2}-\d{2}$/.test(String(b.edition))) add("manifest/edition", "book.json", `edition is "${b.edition}".`);
   if ("rights" in b && !/^(public-domain|all-rights-reserved|CC0-1\.0|CC-BY(-SA|-NC|-ND|-NC-SA|-NC-ND)?-\d\.\d|[A-Za-z0-9.+-]+)$/.test(String(b.rights))) add("manifest/rights", "book.json", `rights is "${b.rights}".`);
@@ -360,6 +362,8 @@ function checkManifest(b, pkg, add) {
         if (seen.has(c.file)) add("manifest/chapters", "book.json", `${c.file} is listed twice.`);
         seen.add(c.file);
         if (!c.title || typeof c.title !== "string") add("manifest/chapters", "book.json", `${c.file} has no title.`);
+        if ("author" in c && !(typeof c.author === "string" && c.author.trim()) && !(Array.isArray(c.author) && c.author.length && c.author.every((a) => typeof a === "string" && a.trim())))
+          add("manifest/byline", "book.json", `${c.file}: author should be a name or a list of names.`);
         if ("label" in c && (typeof c.label !== "string" || c.label.length > 40)) add("manifest/label", "book.json", `${c.file}: label should be short text.`);
         if (!/^ch-\d{3}\.html$/.test(c.file) && c.kind !== "notes") add("package/chapter-names", c.file, "Not named ch-###.html.");
       });
@@ -477,6 +481,11 @@ async function checkLayer(L, data, ctx) {
   if (data.chapters && typeof data.chapters === "object" && !Array.isArray(data.chapters)) {
     const bad = Object.keys(data.chapters).filter((k) => /\.html$/.test(k) && !chapterFiles.includes(k));
     if (bad.length) add("layers/chapters", f, `Unknown chapters: ${bad.slice(0, 3).join(", ")}.`);
+    // Several recordings (an anthology): each chapter's "rec" points into "recordings", which credit a reader.
+    const recs = Array.isArray(data.recordings) ? data.recordings : null;
+    if (recs && recs.some((r) => !r || typeof r.reader !== "string" || !r.reader.trim())) add("layers/chapters", f, "Every entry in recordings needs a reader.");
+    const badRec = Object.entries(data.chapters).filter(([, c]) => c && "rec" in c && !(recs && Number.isInteger(c.rec) && recs[c.rec])).map(([k]) => k);
+    if (badRec.length) add("layers/chapters", f, `"rec" points to no recording: ${badRec.slice(0, 3).join(", ")}.`);
   }
   await walk(data, f, null, null);
   if (badAnchors.length) add("layers/anchors", f, `${badAnchors.length} ${badAnchors.length > 1 ? "items point" : "item points"} at IDs that don't exist, e.g. ${[...new Set(badAnchors)].slice(0, 3).join(", ")}.`);
