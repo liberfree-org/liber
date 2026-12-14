@@ -1,0 +1,144 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places the Rackrents’ story reaches: Dublin, Bath, the Curragh, Cork, London and the Scottish border.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Castle Rackrent and Mount Juliet’s Town are invented and are not shown.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dublin",
+ "author": "Edgeworth",
+ "view": {
+  "center": [
+   -5.0,
+   53.3
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Ireland",
+   "about": "Ireland’s capital, home of its parliament before the Union. Sir Condy sits there as a member, and household goods go there by cart.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0009",
+    "c003-p0001"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The fashionable English spa town where Sir Kit gambles and meets his bride.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0010"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "curragh",
+   "name": "The Curragh",
+   "lat": 53.1496,
+   "lon": -6.8,
+   "region": "Ireland",
+   "about": "The great plain of Kildare, centre of Irish racing, where Sir Kit’s horses were known.",
+   "zoom": 7,
+   "named": [
+    "c002-p0014"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "cork",
+   "name": "Cork",
+   "lat": 51.8985,
+   "lon": -8.4756,
+   "region": "Ireland",
+   "about": "The largest city of the south of Ireland.",
+   "zoom": 7,
+   "named": [
+    "c003-p0017"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "scotland",
+   "name": "Scotland",
+   "lat": 55.0,
+   "lon": -3.0,
+   "region": "Britain",
+   "about": "Where runaway couples married without leave. Sir Condy and Isabella go there; the point is only the Scottish border country.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "England",
+   "about": "Where Condy studies at the Temple, one of the Inns of Court.",
+   "zoom": 7,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "dublin"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "mention",
+   "place": "curragh"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "scotland"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "cork"
+  }
+ ]
+}
