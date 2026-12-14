@@ -44,6 +44,7 @@
   <div class="voices" id="voices" role="tablist"></div>
   <div class="scene-actions">
     <button id="read" type="button">▶ Read to me</button>
+    <button id="cmap" type="button" hidden>Clark’s map</button>
     <a id="inbook" href="#">Open in the book</a>
     <button id="up" type="button">Take off ▴</button>
   </div>
@@ -57,6 +58,12 @@
     <div id="ribbon" class="ribbon" tabindex="0" aria-label="Calendar: scroll to travel through the days"></div>
   </div>
 </footer>
+
+<div id="mapview" class="mapview" hidden>
+  <div class="mapview-bar"><span id="mvtitle"></span><button id="mvzoom" type="button">Zoom</button><button id="mvclose" type="button">Close</button></div>
+  <div class="mapview-scroll"><img id="mvimg" alt=""></div>
+  <p id="mvcredit" class="mapview-credit"></p>
+</div>
 
 <div id="today" class="today" hidden>
   <div class="today-card">

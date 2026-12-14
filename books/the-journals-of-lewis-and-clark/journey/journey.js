@@ -204,6 +204,15 @@ async function showScene(i) {
     fig.querySelector("img").alt = pic.title;
     fig.querySelector("figcaption").textContent = `${pic.title}. ${route.pictures.artist}, ${pic.year}, some thirty years after the Corps passed.`;
   } else fig.hidden = true;
+  const cm = (route.pictures?.maps?.maps || []).find((x) => !x.number.startsWith("14") && x.from <= s && s <= x.to)
+    || (route.pictures?.maps?.maps || []).find((x) => x.from <= s && s <= x.to);
+  $("cmap").hidden = !cm;
+  $("cmap").onclick = () => {
+    $("mvtitle").textContent = `Clark’s map ${cm.number}: ${cm.title}`;
+    $("mvimg").src = "../" + cm.file; $("mvimg").alt = cm.title;
+    $("mvcredit").textContent = "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain.";
+    $("mapview").classList.remove("zoom"); $("mapview").hidden = false;
+  };
   const place = m && m.place ? route.places.find((p) => p.id === m.place) : null;
   const note = $("snote");
   if (place && place.from === s || place && m.date === place.from) {
@@ -234,6 +243,8 @@ function renderEntry() {
   $("stext").scrollTop = 0;
   $("voices").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.k === voice)));
 }
+$("mvclose").onclick = () => ($("mapview").hidden = true);
+$("mvzoom").onclick = () => $("mapview").classList.toggle("zoom");
 $("spic").addEventListener("click", () => $("spic").classList.toggle("big"));
 $("voices").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; stopReading(); voice = +b.dataset.k; renderEntry(); });
 
