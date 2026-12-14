@@ -10,6 +10,7 @@ read-to-me, and a cover. Books lacking a feature still ship with what they have.
   (with `reason`), `held` (author or translator died 1956: wait for 1 Jan 2027), `skip` (live already,
   batch 4, or Holmes, which has its own thread).
 - `catalog/queue/LOG.md`: one block per run, for a person to skim.
+- [RUNBOOK.md](RUNBOOK.md): the whole run in order, with the thresholds and parking rules from runs 1–25. Start there.
 
 ## One run (about ten books)
 
