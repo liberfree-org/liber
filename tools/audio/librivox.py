@@ -105,12 +105,12 @@ def main():
         k = len(old["recordings"])
         old["recordings"].append({k2: v for k2, v in rec.items() if k2 not in ("sections", "prompt")})
         old["sections"] += [dict(x, rec=k) for x in sections]
-        names = []
+        all_readers = []
         for r in old["recordings"]:
             for n in r.get("readers") or [r["reader"]]:
-                if n not in names:
-                    names.append(n)
-        rec = {"reader": credit_of(names), "readers": names, "recording": "Several LibriVox recordings",
+                if n not in all_readers:
+                    all_readers.append(n)
+        rec = {"reader": credit_of(all_readers), "readers": all_readers, "recording": "Several LibriVox recordings",
                "page": old["recordings"][0]["page"], "archive": old["recordings"][0]["archive"], "rights": "public-domain",
                "prompt": old["prompt"], "recordings": old["recordings"], "sections": old["sections"]}
         sections = rec["sections"]
