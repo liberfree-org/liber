@@ -1,0 +1,53 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The history of the book in nine places.",
+ "by": "Places, positions and notes chosen by Claude (AI) for this book. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "the book",
+ "start": "alexandria",
+ "view": {"world": true, "center": [10, 35], "zoom": 1.2, "minZoom": 0, "maxBounds": null, "placeZoom": 5},
+ "basemap": {"pmtiles": "/tiles/world.pmtiles", "note": "Self-hosted world extract, built by .github/workflows/world-tiles.yml. Data © OpenStreetMap contributors, ODbL."},
+ "groups": [
+  ["Ancient", "The ancient libraries", ["Egypt", "Anatolia"]],
+  ["Print", "The age of print", ["Germany", "England", "Italy"]],
+  ["Digital", "The digital library", ["Illinois", "Switzerland", "California", "Washington"]]
+ ],
+ "places": [
+  {"id": "alexandria", "major": true, "name": "Alexandria", "lat": 31.2089, "lon": 29.9092, "region": "Egypt", "zoom": 6, "names": ["Alexandria"],
+   "about": "Seat of the Ptolemies and of the greatest library of the ancient world, which tried to hold a copy of every book. The modern Bibliotheca Alexandrina opened near the old site in 2002."},
+  {"id": "pergamon", "name": "Pergamon", "lat": 39.1325, "lon": 27.1840, "region": "Anatolia", "zoom": 6, "names": ["Pergamon"],
+   "about": "Hilltop capital of the Attalid kings, near modern Bergama in Turkey. Its library was Alexandria’s great rival, and its name lives on in parchment."},
+  {"id": "mainz", "major": true, "name": "Mainz", "lat": 49.9990, "lon": 8.2710, "region": "Germany", "zoom": 6, "names": ["Mainz"],
+   "about": "Gutenberg’s city on the Rhine. The Gutenberg Museum there keeps two copies of his Bible and a working replica of his press."},
+  {"id": "westminster", "major": true, "name": "Westminster", "lat": 51.4994, "lon": -0.1273, "region": "England", "zoom": 7, "names": ["Westminster"],
+   "about": "Caxton’s press stood in the precincts of Westminster Abbey, a short walk from the Parliament that passed the Statute of Anne in 1710."},
+  {"id": "venice", "major": true, "name": "Venice", "lat": 45.4380, "lon": 12.3358, "region": "Italy", "zoom": 6, "names": ["Venice"],
+   "about": "By 1500 the busiest printing city in Europe, with about 150 presses. Aldus Manutius worked near the Rialto."},
+  {"id": "urbana", "name": "Urbana", "lat": 40.1020, "lon": -88.2272, "region": "Illinois", "zoom": 6, "names": ["Urbana", "University of Illinois"],
+   "about": "Home of the University of Illinois, where a Xerox Sigma V mainframe hosted the first Project Gutenberg text in 1971."},
+  {"id": "geneva", "major": true, "name": "Geneva (CERN)", "lat": 46.2330, "lon": 6.0557, "region": "Switzerland", "zoom": 6, "names": ["CERN", "Geneva"],
+   "about": "CERN, the European laboratory for particle physics, straddles the French–Swiss border outside Geneva. The web was invented there to help physicists share papers."},
+  {"id": "san-francisco", "name": "San Francisco", "lat": 37.7820, "lon": -122.4710, "region": "California", "zoom": 6, "names": ["San Francisco"],
+   "about": "The Internet Archive works from a former church in the Richmond District, with racks of servers and a hall of clay statues of its staff."},
+  {"id": "seattle", "name": "Seattle", "lat": 47.6062, "lon": -122.3321, "region": "Washington", "zoom": 6, "names": ["Seattle"],
+   "about": "Where the e-reader that sold out in hours, and the closed store behind it, were launched in 2007."}
+ ],
+ "scenes": [
+  [5, "Around 300 BC, the kings of Egypt", "alexandria"],
+  [5, "the rival library at Pergamon", "pergamon"],
+  [5, "In Mainz, around 1455", "mainz"],
+  [5, "brought it home, setting up the first press in England", "westminster"],
+  [5, "In Venice, Aldus Manutius made the book small", "venice"],
+  [5, "Two centuries after Caxton", "westminster"],
+  [5, "On 4 July 1971", "urbana"],
+  [5, "In 1989, at CERN", "geneva"],
+  [5, "In 1996 Brewster Kahle founded", "san-francisco"],
+  [5, "In November 2007 a Seattle company launched", "seattle"]
+ ],
+ "routes": [
+  [5, "Within fifty years presses were running", ["mainz", "venice", "westminster"], "The press spreads across Europe"]
+ ],
+ "mentions": []
+}
