@@ -1,0 +1,234 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the Bastables seek their treasure, in London and beyond.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Nesbit",
+ "start": "lewisham",
+ "view": {
+  "world": false,
+  "center": [
+   0.0,
+   51.4
+  ],
+  "zoom": 7,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "The children’s London",
+   [
+    "South-east London",
+    "Central London"
+   ]
+  ],
+  [
+   "away",
+   "Seaside and further afield",
+   [
+    "South coast",
+    "North of England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "lewisham",
+   "name": "Lewisham Road, Lewisham",
+   "lat": 51.4515,
+   "lon": -0.0118,
+   "region": "South-east London",
+   "names": [
+    "Lewisham Road",
+    "Lewisham"
+   ],
+   "about": "The Bastables’ home, a semidetached house with a garden, in a south-east London suburb.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "blackheath",
+   "name": "Blackheath",
+   "lat": 51.4659,
+   "lon": 0.0091,
+   "region": "South-east London",
+   "names": [
+    "Blackheath",
+    "the Heath"
+   ],
+   "about": "The wide, open heath beside Greenwich, once a haunt of highwaymen. The children go there to practise being bandits and to watch a famous grandee.",
+   "zoom": 7
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.4826,
+   "lon": -0.0077,
+   "region": "South-east London",
+   "names": [
+    "Greenwich"
+   ],
+   "about": "A riverside town next to Blackheath, with a famous royal park, a market and a station on the line to London.",
+   "zoom": 7
+  },
+  {
+   "id": "cannon-street",
+   "name": "Cannon Street",
+   "lat": 51.5113,
+   "lon": -0.0904,
+   "region": "Central London",
+   "names": [
+    "Cannon Street"
+   ],
+   "about": "The City railway terminus where trains from Lewisham and Blackheath arrived. It is where the boys’ journey to Fleet Street begins.",
+   "zoom": 7
+  },
+  {
+   "id": "fleet-street",
+   "name": "Fleet Street",
+   "lat": 51.5142,
+   "lon": -0.1085,
+   "region": "Central London",
+   "names": [
+    "Fleet Street"
+   ],
+   "about": "The London street of newspaper offices, where the boys go to find an editor.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "charing-cross",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "Central London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "The West End railway terminus, near Whitehall and the heart of London.",
+   "zoom": 7
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings",
+   "lat": 50.8543,
+   "lon": 0.5729,
+   "region": "South coast",
+   "names": [
+    "Hastings"
+   ],
+   "about": "The Sussex seaside town where Albert’s uncle goes on holiday.",
+   "zoom": 7
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.2825,
+   "lon": -0.4005,
+   "region": "North of England",
+   "names": [
+    "Scarborough"
+   ],
+   "about": "The Yorkshire seaside resort where the neighbours are said to be spending the summer.",
+   "zoom": 6
+  },
+  {
+   "id": "sheerness",
+   "name": "Sheerness",
+   "lat": 51.4417,
+   "lon": 0.7618,
+   "region": "South coast",
+   "names": [
+    "Sheerness"
+   ],
+   "about": "A Kentish town at the mouth of the Thames, thought a dull place for a holiday.",
+   "zoom": 7
+  },
+  {
+   "id": "crystal-palace",
+   "name": "Crystal Palace",
+   "lat": 51.4223,
+   "lon": -0.075,
+   "region": "South-east London",
+   "names": [
+    "Crystal Palace"
+   ],
+   "about": "The great glass exhibition hall on Sydenham Hill, a favourite family outing.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "lewisham"
+  ],
+  [
+   6,
+   "We asked the way to Fleet Street",
+   "fleet-street"
+  ],
+  [
+   11,
+   "Oswald is a boy of firm and unswerving character",
+   "blackheath"
+  ],
+  [
+   13,
+   "Father was away at Liverpool on business",
+   "hastings"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "we got nearly to Cannon Street",
+   [
+    "blackheath",
+    "cannon-street"
+   ],
+   "By train into the City"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Blackheath",
+   "blackheath"
+  ],
+  [
+   4,
+   "Their servant told Eliza they were all going to",
+   "scarborough"
+  ],
+  [
+   4,
+   "Sheerness",
+   "sheerness"
+  ],
+  [
+   4,
+   "it is four ounces a penny",
+   "greenwich"
+  ],
+  [
+   10,
+   "We went to Charing Cross",
+   "charing-cross"
+  ],
+  [
+   17,
+   "Crystal Palace",
+   "crystal-palace"
+  ]
+ ]
+}
