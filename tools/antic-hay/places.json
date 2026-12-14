@@ -1,0 +1,245 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London in 1922, and the places the characters mention.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Huxley",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   2,
+   49
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "London and the south",
+   [
+    "London",
+    "Oxford",
+    "Cambridge",
+    "Dover",
+    "Robertsbridge",
+    "Portsmouth",
+    "Harwich"
+   ]
+  ],
+  [
+   "abroad",
+   "Places the characters mention",
+   [
+    "Paris",
+    "Valley of Mexico",
+    "Behistun",
+    "Nineveh"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Almost all the story takes place here: Gumbril Senior’s house near Paddington, Soho restaurants, Sloane Street, Pimlico and the mews studios north of Tottenham Court Road.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Mercaptan’s ideal of civilised taste, and the city where Mrs. Viveash was “finished” as a girl."
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Gumbril’s university. The narrator’s opinion of the town’s architecture is not polite."
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "England",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "Named in Shearwater’s dream of a long ride across England."
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The Channel port. Shearwater’s imaginary bicycle ride reaches it."
+  },
+  {
+   "id": "robertsbridge",
+   "name": "Robertsbridge",
+   "lat": 50.985,
+   "lon": 0.47,
+   "region": "England",
+   "names": [
+    "Robertsbridge"
+   ],
+   "about": "A village in East Sussex, reached from London by the line from Charing Cross."
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.805,
+   "lon": -1.087,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The south-coast naval port, one of the places Shearwater imagines passing."
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.288,
+   "region": "England",
+   "names": [
+    "Harwich"
+   ],
+   "about": "A port on the Essex coast, named in the same imagined ride."
+  },
+  {
+   "id": "mexico",
+   "name": "Valley of Mexico",
+   "lat": 19.43,
+   "lon": -99.13,
+   "region": "Mexico",
+   "names": [
+    "Mexico"
+   ],
+   "about": "The setting of Lypiatt’s poem “The Conquistador”: the Aztec lake cities that Cortés looked down on in 1519."
+  },
+  {
+   "id": "behistun",
+   "name": "Behistun",
+   "lat": 34.39,
+   "lon": 47.44,
+   "region": "Iran",
+   "names": [
+    "Behistun"
+   ],
+   "about": "The cliff where King Darius of Persia had his great inscription carved, a comparison made by Gumbril Senior."
+  },
+  {
+   "id": "nineveh",
+   "name": "Nineveh",
+   "lat": 36.36,
+   "lon": 43.15,
+   "region": "Iraq",
+   "names": [
+    "Nineveh"
+   ],
+   "about": "The ancient Assyrian city of the Bible, where the prophet Jonah was sent to preach."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "not far from Paddington",
+   "london"
+  ],
+  [
+   18,
+   "taking the train, like this, to Robertsbridge",
+   "robertsbridge"
+  ],
+  [
+   23,
+   "He was at Dover now",
+   "dover"
+  ]
+ ],
+ "routes": [
+  [
+   15,
+   "the two o’clock from Charing Cross",
+   [
+    "london",
+    "robertsbridge"
+   ],
+   "By the afternoon train from Charing Cross to Sussex"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "as in most of the colleges of Oxford",
+   "oxford"
+  ],
+  [
+   3,
+   "Like the colossal writing of Darius",
+   "behistun"
+  ],
+  [
+   5,
+   "the towered cities of Tlacopan and Chalco",
+   "mexico"
+  ],
+  [
+   6,
+   "like a prophet in Nineveh",
+   "nineveh"
+  ],
+  [
+   16,
+   "‘finished’ in Paris",
+   "paris"
+  ],
+  [
+   23,
+   "He would be nearly at Portsmouth",
+   "portsmouth"
+  ],
+  [
+   23,
+   "He would be nearly at Harwich",
+   "harwich"
+  ],
+  [
+   23,
+   "He would be past Cambridge",
+   "cambridge"
+  ]
+ ]
+}
