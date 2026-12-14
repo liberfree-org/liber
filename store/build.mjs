@@ -171,7 +171,7 @@ ${ANALYTICS}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${depth}">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/">Account</a></nav>
+  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/" aria-label="Me: my books, notes and account">Me</a></nav>
   <form class="search" action="${depth}search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">
@@ -398,14 +398,15 @@ writeFileSync(join(dist, "about", "index.html"), page({
 
 // ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
 for (const [dir, title, desc, body] of [
-  ["account", "Account · Bookstream", "Your free Bookstream account: quotes, notes backup and sharing, Premium free for the first year.",
-    `<article class="about acct"><h1>Your account</h1><div id="account"><p>Loading…</p></div></article>`],
+  ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
+    `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div></article>`],
   ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
     `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
 ]) {
   mkdirSync(join(dist, dir), { recursive: true });
   writeFileSync(join(dist, dir, "index.html"), page({ title, desc, depth: "../", noindex: true,
-    body: body + `\n<script src="../account.js"></script>\n<script src="../account-page.js"></script>` }));
+    body: body + (dir === "account" ? `\n<script src="../shelf/sync.js" data-app></script>` : "") +
+      `\n<script src="../account.js"></script>\n<script src="../account-page.js"></script>` }));
 }
 
 // ---------- the feed's own page: what it is and how to add it ----------
@@ -461,7 +462,7 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}</div>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
     ${b.price ? "" : `<p class="keep"><a class="btn" href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book on your Bookstream shelf, so it opens with no signal. Using the free <a href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Liber reader</a> for books from other stores too? Keep it there instead.</span></p>`}
     ${epubs.has(b.slug) ? `<p class="keep small epub">Using another reading app? <a href="../../${b.slug}.epub" download>Download the classic edition (EPUB)</a> for Apple Books, Kobo, KOReader or Thorium. It has the text, pictures and notes; the enhanced edition stays free here.</p>` : ""}` : `<p class="price">Coming soon</p>`}
@@ -476,7 +477,9 @@ for (const b of books) {
     ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
     ${isLive ? coverCredit(b.slug) : ""}
   </div>
-</div>`,
+</div>
+<script defer src="../../account.js"></script>
+<script defer src="../../want.js"></script>`,
   }));
 }
 
