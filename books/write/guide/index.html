@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Make your own Liber book · Liber Studio</title>
+<meta name="description" content="How to get your manuscript ready for Liber Studio, what you get back, and where to put your Liber book.">
+<link rel="stylesheet" href="../studio.css">
+<style>
+  main h2 { display: block; margin-top: 2.25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 .85rem system-ui, sans-serif; color: var(--muted); }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .88rem; }
+  .toc a { margin-right: .8rem; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../../">Liber</a>
+  <span class="name">Studio guide</span>
+  <a class="help" href="../">Open Liber Studio</a>
+  <button type="button" class="fb-open fb-top" onclick="location.href='../#feedback'">Send feedback</button>
+</header>
+<main>
+  <h1>Make your own Liber book</h1>
+  <p>Liber Studio turns a manuscript into a Liber book in a few minutes. This page explains how to get the manuscript ready, what you get back, and where it can go. <a href="../">Open Liber Studio</a> in another tab and follow along.</p>
+  <p class="toc small"><a href="#prepare">Prepare</a><a href="#word">Word</a><a href="#markdown">Markdown</a><a href="#epub">EPUB</a><a href="#steps">The five steps</a><a href="#revise">Revising</a><a href="#publish">Publishing</a><a href="#faq">Questions</a></p>
+
+  <h2 id="prepare">Prepare your manuscript</h2>
+  <p>Liber Studio reads your book’s structure, not its looks. Fonts, sizes, margins and page breaks are left behind: a Liber book is clean text that every reader sets up their own way. What matters is:</p>
+  <ul>
+    <li><strong>Chapter titles:</strong> mark each one as a heading (Heading 1 in Word, <code>#</code> in Markdown). Each heading starts a new chapter.</li>
+    <li><strong>Scene breaks:</strong> a line with just <code>* * *</code> or <code>#</code>.</li>
+    <li><strong>Footnotes:</strong> use real footnotes (Word’s Insert › Footnote, or <code>[^1]</code> in Markdown). They become notes readers tap open.</li>
+    <li><strong>Front matter:</strong> leave the title page and copyright page out. Liber Studio makes them from the details you type in step 3.</li>
+  </ul>
+  <p>Download a sample to see a ready manuscript: <a href="../samples/the-lamp-room.docx" download>Word</a> · <a href="../samples/the-lamp-room.md" download>Markdown</a>.</p>
+
+  <h2 id="word">Word, Google Docs, Pages, LibreOffice</h2>
+  <p>Save or export as <strong>.docx</strong> (Google Docs: File › Download › Microsoft Word). Old <code>.doc</code> files and PDFs can’t be read. Liber Studio understands Word’s built-in styles:</p>
+  <table>
+    <tr><th>In Word</th><th>In your Liber book</th></tr>
+    <tr><td>Title, Subtitle</td><td>The book’s title and subtitle (you can change them in step 3)</td></tr>
+    <tr><td>Heading 1</td><td>A new chapter, with this as its title</td></tr>
+    <tr><td>Heading 2, Heading 3</td><td>A section heading inside the chapter</td></tr>
+    <tr><td>Quote, Intense Quote</td><td>A quotation, set off from the text</td></tr>
+    <tr><td>Bulleted and numbered lists</td><td>Lists</td></tr>
+    <tr><td>Italic, bold, superscript, links</td><td>Kept as they are</td></tr>
+    <tr><td>Pictures, with a Caption paragraph under them</td><td>Pictures with captions; you add a short description of each in step 3</td></tr>
+    <tr><td>Footnotes and endnotes</td><td>A Notes layer: readers tap the underlined words</td></tr>
+    <tr><td>Tables</td><td>Plain paragraphs for now</td></tr>
+  </table>
+  <p>No headings at all? Liber Studio looks for lines like “Chapter 4” or “IV” and starts chapters there. If it still finds none, the book is one long chapter, and step 2 tells you so.</p>
+
+  <h2 id="markdown">Markdown</h2>
+  <p>Plain text with a little markup. Optional details at the top go straight into step 3:</p>
+<pre>---
+title: The Lamp Room
+author: Jane Writer
+language: en
+---
+
+# Chapter One
+
+A paragraph with *italics*, **bold** and a [link](https://example.org).
+A footnote goes here.[^1]
+
+&gt; A quotation.
+
+- a list item
+
+* * *
+
+![What the picture shows](harbour.jpg "A caption")
+
+[^1]: The note's text.</pre>
+  <p>Drop the pictures the manuscript refers to together with the .md file.</p>
+
+  <h2 id="epub">EPUB</h2>
+  <p>Any EPUB without DRM: one you made with Vellum, Atticus, Calibre, Reedsy or Sigil, or the DRM-free file from your distributor. Each part of the EPUB becomes a chapter (long parts are split at their headings), its pictures and footnotes come along, and its cover is used unless you upload another. The publisher’s styling is left behind. Locked EPUBs from a store can’t be converted.</p>
+
+  <h2 id="steps">The five steps</h2>
+  <ol>
+    <li><strong>Your manuscript:</strong> drop the file. Nothing is uploaded: everything happens in your browser.</li>
+    <li><strong>Chapters:</strong> check the list. Rename, reorder, join a chapter to the one before, or leave one out.</li>
+    <li><strong>Details:</strong> title, author, language, year, a short description and the rights. Upload a cover (JPEG or PNG, 2:3, at least 600 × 900) or let Liber Studio make a simple one. Describe any pictures.</li>
+    <li><strong>Preview:</strong> your book opens in the real Liber reader, at phone or computer size. The same checks that guard every Liber book run on it, with a plain fix for anything wrong.</li>
+    <li><strong>Download:</strong> the .liber file, the folder for the web, and an EPUB.</li>
+  </ol>
+
+  <h2 id="revise">Revising a published book</h2>
+  <p>Every paragraph in a Liber book has a permanent link, and readers share them. When you correct or revise the book, open “Revising a book you already published?” in step 1 and add the .liber file of the published edition with your new manuscript. Paragraphs that didn’t change, and small edits to a paragraph, keep their links. New paragraphs get new ones, and a link to a paragraph you cut opens its chapter. The book keeps its identity, so readers’ apps see it as a new edition of the same book.</p>
+
+  <h2 id="publish">Publishing it</h2>
+  <ul>
+    <li><strong>The .liber file:</strong> one file holding the whole book. Readers open it at <a href="../../read/">liberfree.org/read</a> (it works offline and on phones) or in any app that reads Liber.</li>
+    <li><strong>The folder:</strong> the same book as plain web pages. Unzip it onto any web host (your own site, GitHub Pages, Netlify, Cloudflare Pages). Readers can read it in the browser, link to any paragraph and keep it offline. Put the .liber file next to the folder so readers can download it.</li>
+    <li><strong>The EPUB:</strong> for today’s e-book stores and apps. Same text and paragraph IDs; notes become footnotes.</li>
+  </ul>
+  <p>Sell it or give it away wherever you like: your website, a newsletter, a shop for digital files (Gumroad, Payhip, Shopify, Ko-fi, itch.io), any e-book store with the EPUB, or a store that sells Liber books (see <a href="../../#stores">Bookstores</a>). Liber Studio isn’t tied to any store and takes nothing. If you want help, for example an enhanced edition with maps, audio or notes, some publishers offer that as a paid service; you never need one to make a Liber book.</p>
+
+  <h2 id="faq">Questions</h2>
+  <p><strong>Is my manuscript uploaded anywhere?</strong> No. Liber Studio runs in your browser. Your text never leaves your device. Only feedback you choose to send is sent.</p>
+  <p><strong>Does it add DRM?</strong> Never. Liber books can always be kept, copied by their owner and opened anywhere. The rights you choose tell readers what they may do with the text; they don’t lock it.</p>
+  <p><strong>Does it use AI?</strong> No. Conversion follows your manuscript’s structure. Nothing is written or changed by AI, and your notes are marked as yours.</p>
+  <p><strong>What does it cost?</strong> Nothing. Liber Studio is open source (MIT licence) and part of the Liber standard.</p>
+  <p><strong>Something went wrong.</strong> Please tell us with the Feedback button in Liber Studio, or <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)">report a bug on GitHub</a>. A note on what you tried and what happened is all we need.</p>
+  <p><strong>I’m a developer.</strong> The same code runs on the command line: <code>node tools/studio/cli.mjs manuscript.docx --epub</code> in <a href="https://github.com/liberfree-org/liber/tree/main/tools/studio">the repository</a>. The format is in the <a href="https://github.com/liberfree-org/liber">Liber spec</a>.</p>
+
+  <footer><small><a href="../">Liber Studio</a> · <a href="../../check/">Check a book</a> · <a href="../../">liberfree.org</a> · Text CC BY 4.0, The Liber contributors</small></footer>
+</main>
+</body>
+</html>

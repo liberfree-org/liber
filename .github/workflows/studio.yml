@@ -1,0 +1,25 @@
+# Liber Studio (liberfree.org/write): its tests, and the browser copies of the EPUB exporter staying in step.
+# Same tests on your computer: node --test tools/studio/test/*.test.mjs
+name: studio
+on:
+  pull_request:
+    paths: ["books/write/**", "books/check/**", "tools/studio/**", "tools/epub/**", ".github/workflows/studio.yml"]
+  push:
+    branches: [main]
+    paths: ["books/write/**", "tools/studio/**", "tools/epub/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Liber Studio uses the same EPUB code as tools/epub
+        run: |
+          for f in epub-core.mjs html.mjs; do
+            cmp tools/epub/$f books/write/lib/$f || { echo "::error file=books/write/lib/$f::Out of date. Run: cp tools/epub/$f books/write/lib/"; exit 1; }
+          done
+      - name: Liber Studio tests
+        run: node --test tools/studio/test/*.test.mjs
