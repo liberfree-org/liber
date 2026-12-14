@@ -112,7 +112,10 @@ const marker = new maplibregl.Marker({ element: Object.assign(document.createEle
 const ribbon = $("ribbon");
 const beasts = route.pictures?.animals?.animals || [];
 const beastDays = {};
-beasts.forEach((a) => (beastDays[a.date] = (beastDays[a.date] || []).concat(a)));
+beasts.forEach((a) => (beastDays[a.date] = (beastDays[a.date] || []).concat({ ...a,
+  cap: `${a.title}. ${route.pictures.animals.credit}, plate ${a.plate}.` })));
+(route.pictures?.woodcuts?.woodcuts || []).forEach((a) => (beastDays[a.date] = [{ ...a,
+  cap: `“${a.title}.” ${route.pictures.woodcuts.credit}.` }].concat(beastDays[a.date] || [])));
 {
   const parts = ['<span class="pad"></span>'];
   for (let i = 0; i < NDAYS; i++) {
@@ -233,8 +236,7 @@ async function showScene(i) {
   if (m && m.lewis) pl = "Clark: " + (m.label || "approximate camp") + " · Lewis: " + (m.lewis.label || "approximate camp");
   $("splace").textContent = pl;
   // pictures for the day: the animals first described today, then a Bodmer plate for the stretch
-  pics = (beastDays[s] || []).map((a) => ({ file: a.file, alt: a.title,
-    cap: `${a.title}. ${route.pictures.animals.credit}, plate ${a.plate}.`, note: a.note }));
+  pics = (beastDays[s] || []).map((a) => ({ file: a.file, alt: a.title, cap: a.cap, note: a.note }));
   const bp = (route.pictures?.pictures || []).find((x) => x.from <= s && s <= x.to);
   if (bp) pics.push({ file: bp.file, alt: bp.title, cap: `${bp.title}. ${route.pictures.artist}, ${bp.year}, some thirty years after the Corps passed.` });
   picAt = 0; showPic();
