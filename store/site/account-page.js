@@ -370,8 +370,8 @@
     var el = document.getElementById("me-plate");
     if (!el || el.querySelector("form")) return;
     var b = load("liber:bookplate", {}) || {};
-    el.innerHTML = '<p>Your books open with <em>From the Library of</em> and your name on the title page. It stays on this device and never goes into a book file or a share.</p>' +
-      '<form class="acct-form" id="plate"><label>Name on your bookplate <input name="name" maxlength="60" autocomplete="name" value="' + esc(b.name || "") + '" placeholder="' + esc(A.signedIn() ? A.email() || "" : "Your name") + '"></label>' +
+    el.innerHTML = '<p>Type a name and your books open with <em>From the Library of</em> and that name on the title page. We never show your email there. It stays on this device and never goes into a book file or a share.</p>' +
+      '<form class="acct-form" id="plate"><label>Name on your bookplate <input name="name" maxlength="60" autocomplete="name" value="' + esc(b.name || "") + '" placeholder="Your name"></label>' +
       '<label class="me-check"><input type="checkbox" name="off"' + (b.off ? " checked" : "") + "> Hide the bookplate</label>" +
       '<button class="btn" type="submit">Save</button> <span class="note" id="plate-ok" role="status"></span></form>';
     el.querySelector("form").addEventListener("submit", function (e) {

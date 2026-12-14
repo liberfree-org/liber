@@ -174,6 +174,7 @@ const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
 <meta property="og:description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${depth}apple-touch-icon.png">
 <link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">
 ${ANALYTICS}
 </head>
@@ -181,7 +182,7 @@ ${ANALYTICS}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${depth}">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/" aria-label="Me: my books, notes and account">Me</a></nav>
+  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="${depth}help/">Help</a><a class="me-link" href="${depth}account/" aria-label="Me: my books, notes and account">Me</a></nav>
   <form class="search" action="${depth}search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">
@@ -190,7 +191,7 @@ ${body}
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: free classics now, more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
-  <p><a href="${depth}about/">About Bookstream</a> · <a href="https://liberfree.org/help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
+  <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
 </html>
@@ -409,6 +410,34 @@ writeFileSync(join(dist, "about", "index.html"), page({
 </article>`,
 }));
 
+// ---------- help: the store's own page (reading, keeping, accounts, contact); device steps live on liberfree.org ----------
+mkdirSync(join(dist, "help"), { recursive: true });
+writeFileSync(join(dist, "help", "index.html"), page({
+  title: "Help · Bookstream",
+  desc: "How to read, keep and download Bookstream books, what an account does, and how to reach us.",
+  depth: "../",
+  body: `
+<article class="about">
+<h1>Help</h1>
+<p class="lede">Bookstream books open in your web browser. No app to install, and no account needed to read.</p>
+<h2>Read a book</h2>
+<p>Pick a book and tap <strong>Read now</strong>. Tap the right side of the page, swipe, or press the arrow keys to turn pages. The toolbar at the top has your shelf, read to me, settings (text size, theme, scrolling) and share.</p>
+<p>Some books have <strong>layers</strong>: a translation, a story map, pictures, notes, people and a timeline. They sit in a tab bar along the bottom; on a phone, swipe the bar sideways to see them all.</p>
+<h2>Keep a book</h2>
+<ul class="features">
+<li><strong>On this device, for reading with no signal:</strong> on the book's page tap <em>Keep on this device</em>. It goes to <a href="../shelf/">your shelf</a>.</li>
+<li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it anywhere.</li>
+</ul>
+<h2>Your account</h2>
+<p>An account is optional and free. It keeps your books, notes and quotes on every device, and includes a free year of Premium. There is no password: we email you a sign-in link. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
+<p>To carry your place and notes to another device, open <a href="../shelf/#sync">Sync</a> on your shelf and pair the device with a short code.</p>
+<h2>Step-by-step guides</h2>
+<p>Bookstream runs on the free, open Liber reader, so its guides fit our books too: <a href="https://liberfree.org/help/">iPhone and iPad, Android, computer, and Kindle</a>.</p>
+<h2 id="contact">Still stuck?</h2>
+<p>Email <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>, or in any book tap <strong>Share</strong>, then <strong>Feedback</strong>. We read every message.</p>
+</article>`,
+}));
+
 // ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
@@ -498,7 +527,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "paths/", "about/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`),
+  const urls = ["", "browse/", "paths/", "about/", "help/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`),
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
