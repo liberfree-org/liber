@@ -73,6 +73,8 @@ const cases = [
   ["manifest/authors", editBook((b) => { b.authors = "A. Writer"; })],
   ["manifest/language", editBook((b) => { b.language = "English"; })],
   ["manifest/edition", editBook((b) => { b.edition = "Dec 2026"; })],
+  ["manifest/byline", editBook((b) => { b.chapters[0].author = 42; })],
+  ["manifest/byline", editBook((b) => { b.byline = ""; })],
   ["manifest/chapters", editBook((b) => { b.chapters.push({ file: "ch-003.html", title: "Chapter 3" }); })],
   ["manifest/words", editBook((b) => { b.chapters[0].words = 900; })],
   ["manifest/files", editBook((b) => { b.cover = "images/nope.jpg"; })],

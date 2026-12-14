@@ -166,7 +166,7 @@
         });
         return chain;
       }).then(function () {
-        var author = (m.authors || []).filter(function (a) { return !a.role || a.role === "author"; }).map(function (a) { return a.name; }).join(" and ");
+        var author = m.byline || (m.authors || []).filter(function (a) { return !a.role || a.role === "author"; }).map(function (a) { return a.name; }).join(" and ");
         var entry = { slug: slug, id: m.id || null, title: m.title || slug, author: author, cover: m.cover || "images/cover.jpg",
           edition: m.edition || null, chapters: (m.chapters || []).length, source: source || null,
           update: source && /\.liber(\?|$)/.test(source) ? source.replace(/\.liber(\?.*)?$/, "/book.json") : null,
