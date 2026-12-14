@@ -1,0 +1,245 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London in 1922, and the places the characters mention.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Huxley",
+ "view": {
+  "world": true,
+  "center": [
+   2,
+   49
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Almost all the story takes place here: Gumbril Senior’s house near Paddington, Soho restaurants, Sloane Street, Pimlico and the mews studios north of Tottenham Court Road.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c004-p0084",
+    "c012-p0030",
+    "c013-p0008",
+    "c015-p0010",
+    "c018-p0007",
+    "c022-p0051",
+    "c023-p0018"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Mercaptan’s ideal of civilised taste, and the city where Mrs. Viveash was “finished” as a girl.",
+   "named": [
+    "c005-p0018",
+    "c006-p0004",
+    "c016-p0014",
+    "c022-p0021"
+   ],
+   "first": "c005-p0018"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "about": "Gumbril’s university. The narrator’s opinion of the town’s architecture is not polite.",
+   "named": [
+    "c002-p0024",
+    "c012-p0008",
+    "c023-p0006"
+   ],
+   "first": "c002-p0024"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "England",
+   "about": "Named in Shearwater’s dream of a long ride across England.",
+   "named": [
+    "c023-p0006"
+   ],
+   "first": "c023-p0006"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The Channel port. Shearwater’s imaginary bicycle ride reaches it.",
+   "named": [
+    "c023-p0013"
+   ],
+   "first": "c023-p0013"
+  },
+  {
+   "id": "robertsbridge",
+   "name": "Robertsbridge",
+   "lat": 50.985,
+   "lon": 0.47,
+   "region": "England",
+   "about": "A village in East Sussex, reached from London by the line from Charing Cross.",
+   "named": [
+    "c015-p0026",
+    "c018-p0004",
+    "c022-p0019"
+   ],
+   "first": "c015-p0026"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.805,
+   "lon": -1.087,
+   "region": "England",
+   "about": "The south-coast naval port, one of the places Shearwater imagines passing.",
+   "named": [
+    "c006-p0100",
+    "c023-p0006"
+   ],
+   "first": "c006-p0100"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.288,
+   "region": "England",
+   "about": "A port on the Essex coast, named in the same imagined ride.",
+   "named": [
+    "c023-p0006"
+   ],
+   "first": "c023-p0006"
+  },
+  {
+   "id": "mexico",
+   "name": "Valley of Mexico",
+   "lat": 19.43,
+   "lon": -99.13,
+   "region": "Mexico",
+   "about": "The setting of Lypiatt’s poem “The Conquistador”: the Aztec lake cities that Cortés looked down on in 1519.",
+   "named": [
+    "c005-p0003",
+    "c007-p0041",
+    "c023-p0019"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "behistun",
+   "name": "Behistun",
+   "lat": 34.39,
+   "lon": 47.44,
+   "region": "Iran",
+   "about": "The cliff where King Darius of Persia had his great inscription carved, a comparison made by Gumbril Senior.",
+   "named": [
+    "c003-p0071"
+   ],
+   "first": "c003-p0071"
+  },
+  {
+   "id": "nineveh",
+   "name": "Nineveh",
+   "lat": 36.36,
+   "lon": 43.15,
+   "region": "Iraq",
+   "about": "The ancient Assyrian city of the Bible, where the prophet Jonah was sent to preach.",
+   "named": [
+    "c006-p0104"
+   ],
+   "first": "c006-p0104"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0024",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0071",
+   "kind": "mention",
+   "place": "behistun"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "mention",
+   "place": "mexico"
+  },
+  {
+   "at": "c006-p0104",
+   "kind": "mention",
+   "place": "nineveh"
+  },
+  {
+   "at": "c015-p0026",
+   "kind": "route",
+   "route": [
+    "london",
+    "robertsbridge"
+   ],
+   "label": "By the afternoon train from Charing Cross to Sussex"
+  },
+  {
+   "at": "c016-p0014",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c018-p0008",
+   "kind": "scene",
+   "place": "robertsbridge"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "mention",
+   "place": "harwich"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "mention",
+   "place": "cambridge"
+  },
+  {
+   "at": "c023-p0013",
+   "kind": "scene",
+   "place": "dover"
+  }
+ ]
+}
