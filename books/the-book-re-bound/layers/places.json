@@ -1,0 +1,214 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The history of the book in nine places.",
+ "by": "Places, positions and notes chosen by Claude (AI) for this book. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "alexandria",
+ "author": "the book",
+ "view": {
+  "world": true,
+  "center": [
+   10,
+   35
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract, built by .github/workflows/world-tiles.yml. Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "alexandria",
+   "major": true,
+   "name": "Alexandria",
+   "lat": 31.2089,
+   "lon": 29.9092,
+   "region": "Egypt",
+   "zoom": 6,
+   "about": "Seat of the Ptolemies and of the greatest library of the ancient world, which tried to hold a copy of every book. The modern Bibliotheca Alexandrina opened near the old site in 2002.",
+   "named": [
+    "c004-p0008",
+    "c005-p0003"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "pergamon",
+   "name": "Pergamon",
+   "lat": 39.1325,
+   "lon": 27.184,
+   "region": "Anatolia",
+   "zoom": 6,
+   "about": "Hilltop capital of the Attalid kings, near modern Bergama in Turkey. Its library was Alexandria’s great rival, and its name lives on in parchment.",
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "mainz",
+   "major": true,
+   "name": "Mainz",
+   "lat": 49.999,
+   "lon": 8.271,
+   "region": "Germany",
+   "zoom": 6,
+   "about": "Gutenberg’s city on the Rhine. The Gutenberg Museum there keeps two copies of his Bible and a working replica of his press.",
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "westminster",
+   "major": true,
+   "name": "Westminster",
+   "lat": 51.4994,
+   "lon": -0.1273,
+   "region": "England",
+   "zoom": 7,
+   "about": "Caxton’s press stood in the precincts of Westminster Abbey, a short walk from the Parliament that passed the Statute of Anne in 1710.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "venice",
+   "major": true,
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.3358,
+   "region": "Italy",
+   "zoom": 6,
+   "about": "By 1500 the busiest printing city in Europe, with about 150 presses. Aldus Manutius worked near the Rialto.",
+   "named": [
+    "c005-p0008"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "urbana",
+   "name": "Urbana",
+   "lat": 40.102,
+   "lon": -88.2272,
+   "region": "Illinois",
+   "zoom": 6,
+   "about": "Home of the University of Illinois, where a Xerox Sigma V mainframe hosted the first Project Gutenberg text in 1971.",
+   "named": [
+    "c005-p0010"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "geneva",
+   "major": true,
+   "name": "Geneva (CERN)",
+   "lat": 46.233,
+   "lon": 6.0557,
+   "region": "Switzerland",
+   "zoom": 6,
+   "about": "CERN, the European laboratory for particle physics, straddles the French–Swiss border outside Geneva. The web was invented there to help physicists share papers.",
+   "named": [
+    "c005-p0011"
+   ],
+   "first": "c005-p0011"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.782,
+   "lon": -122.471,
+   "region": "California",
+   "zoom": 6,
+   "about": "The Internet Archive works from a former church in the Richmond District, with racks of servers and a hall of clay statues of its staff.",
+   "named": [
+    "c005-p0012"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "lat": 47.6062,
+   "lon": -122.3321,
+   "region": "Washington",
+   "zoom": 6,
+   "about": "Where the e-reader that sold out in hours, and the closed store behind it, were launched in 2007.",
+   "named": [
+    "c005-p0013"
+   ],
+   "first": "c005-p0013"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "scene",
+   "place": "pergamon"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "mainz"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "route",
+   "route": [
+    "mainz",
+    "venice",
+    "westminster"
+   ],
+   "label": "The press spreads across Europe"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "scene",
+   "place": "urbana"
+  },
+  {
+   "at": "c005-p0011",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "scene",
+   "place": "seattle"
+  }
+ ]
+}

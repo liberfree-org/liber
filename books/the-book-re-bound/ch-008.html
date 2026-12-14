@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: A book is a folder · The Book, Re-bound</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<link rel="prev" href="ch-007.html">
+<link rel="next" href="ch-009.html">
+<script src="liber.js" defer></script>
+</head>
+<body>
+<nav class="chapter-nav top" aria-label="Chapters"><a href="ch-007.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><a href="ch-009.html" rel="next">Next ›</a></nav>
+<main>
+<section class="chapter" id="c008">
+  <h1 id="c008-h"><span class="label">Chapter 7</span> <span class="sub">A book is a folder</span></h1>
+  <p id="c008-p0001">If you can write a web page, you can make a Liber book. If you cannot, you can still make one: the tools convert the files you already have, and a good editor can help. But it is worth knowing what is inside, because it is far simpler than you might expect.</p>
+  <p id="c008-p0002">A Liber book is a folder. In it are a front page called <em>index.html</em>, one HTML file for each chapter, a short manifest called <em>book.json</em>, and folders for pictures and layers. That is all. Serve the folder from any web host and the book reads online. Zip it and you have a <em>.liber</em> file to sell or give away.</p>
+  <h2 id="c008-h2">Chapters are plain HTML</h2>
+  <p id="c008-p0003">Each chapter is an ordinary web page. Paragraphs are paragraphs, headings are headings, emphasis is emphasis. There is no special markup to learn and no proprietary format to buy software for. A chapter written in 2026 will open in a browser in 2076, just as web pages from 1991 still open today.</p>
+  <p id="c008-p0004">The only rule an author must keep is that every paragraph has an ID: a short, permanent name like c008-p0004. The tools add these for you. Once a book is published, its IDs never change, because shared links and layers depend on them. Fix a typo and the ID stays. Add a paragraph and it gets a new ID of its own. Nothing anyone has linked to ever breaks.</p>
+  <h2 id="c008-h3">The manifest</h2>
+  <p id="c008-p0005">The <em>book.json</em> file says what the book is: its title, its authors, its language, its licence, the order of its chapters and the layers it carries. It is short enough to read in a minute, and the reader uses it to build the contents, the settings and the layer list.</p>
+  <p id="c008-p0006">This book’s own manifest names its authors honestly. It was written by Claude, an AI, working with the Liber contributors, and it says so.</p>
+  <h2 id="c008-h4">Your design, kept</h2>
+  <p id="c008-p0007">Because a chapter is a web page, it can look the way you want. A poem keeps its line breaks and indents, with an ID for every line so each can be quoted. A play can label its acts. A cookbook can have tables. A textbook can have diagrams. The reader adds the paging, the toolbar and the layers; it does not flatten your design into a generic template.</p>
+  <p id="c008-p0008">And because the reader is a small optional script inside the book, the book still reads with scripts turned off. The chapters simply scroll, like any web page. Nothing is hidden behind code.</p>
+  <h2 id="c008-h5">Write once</h2>
+  <p id="c008-p0009">Today most authors produce the same book several times: a print file, an EPUB, perhaps a PDF, perhaps a website for the extras. A Liber book is the website, the e-book and the file in one, and a classic EPUB can be generated from it for devices that need one.</p>
+  <p id="c008-p0010" class="try"><span class="try-label">Try it</span> Open the contents, then choose <strong>Glossary</strong> in the gear if it is not already on. Terms like <em>book.json</em> and <em>paragraph ID</em> gain a dotted line. Tap one for a plain-English definition.</p>
+</section>
+</main>
+<nav class="chapter-nav bottom" aria-label="Chapters"><a href="ch-007.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><a href="ch-009.html" rel="next">Next ›</a></nav>
+</body>
+</html>

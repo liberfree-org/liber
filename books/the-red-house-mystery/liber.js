@@ -388,7 +388,7 @@
     swapped = []; swappedBadge = d.badge || "";
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
-    section.querySelectorAll("p[id], table[id], h1[id]").forEach(function (el) {
+    section.querySelectorAll("p[id], table[id], h1[id], h2[id], h3[id]").forEach(function (el) {
       var it = byAt[el.id], target = el.tagName === "H1" ? el.querySelector(".sub") || (it && el.querySelector(".label")) : el;
       if (!target) return;
       swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
@@ -400,7 +400,7 @@
         });
         target.setAttribute("lang", d.lang || "fr");
         (it.span || []).slice(1).forEach(function (sid) { var o = document.getElementById(sid); if (o) { swapped.push({ el: o, html: o.innerHTML, lang: o.getAttribute("lang"), hidden: o.style.display }); o.style.display = "none"; } });
-      } else if (el.tagName !== "H1" && target.style.display !== "none") {
+      } else if (!/^H\d$/.test(el.tagName) && target.style.display !== "none") {   /* headings without a counterpart stay */
         target.style.display = "none";   /* no counterpart in the other edition */
       }
     });

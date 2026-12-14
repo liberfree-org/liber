@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13: Build on it · The Book, Re-bound</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<link rel="prev" href="ch-013.html">
+<link rel="next" href="ch-015.html">
+<script src="liber.js" defer></script>
+</head>
+<body>
+<nav class="chapter-nav top" aria-label="Chapters"><a href="ch-013.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><a href="ch-015.html" rel="next">Next ›</a></nav>
+<main>
+<section class="chapter" id="c014">
+  <h1 id="c014-h"><span class="label">Chapter 13</span> <span class="sub">Build on it</span></h1>
+  <p id="c014-p0001">Everything in this book is open source. The reader, the tools, the checker, the store’s code and the books themselves live in one public repository on GitHub. The code is MIT licensed; the spec, documentation and original writing, including this book, are CC BY 4.0.</p>
+  <h2 id="c014-h2">The reader</h2>
+  <p id="c014-p0002">The reader is one small script, <em>liber.js</em>, that ships inside every book. It turns a scrolling chapter into pages, draws the toolbar, applies layers, plays audio in step, shares paragraphs and remembers your place. It has no dependencies and needs no build step. Because it travels with the book, a book never depends on a server or an app to be read.</p>
+  <p id="c014-p0003">The shelf at liberfree.org/read is a progressive web app built on the same script. It keeps whole books for offline reading in the browser’s own storage, and pairs devices for sync with end-to-end encryption. Install it from the browser; no app store is involved.</p>
+  <p id="c014-p0004">Anyone can write another reader. The spec is the contract: a folder, a manifest, IDs and layers. A reader that honours them can open every Liber book.</p>
+  <h2 id="c014-h3">libercheck</h2>
+  <p id="c014-p0005"><em>libercheck</em> tests a book or a <em>.liber</em> file against the spec and gives a fix for every problem. It runs with Node and needs nothing installed, and the same code runs in the browser on the check page at liberfree.org, where you can drop a file and see the report without uploading it anywhere. Every pull request that touches a book runs it, and Bookstream will not publish a book that fails.</p>
+  <h2 id="c014-h4">Converters and tools</h2>
+  <p id="c014-p0006">The repository includes tools that turn texts from the great volunteer e-book libraries into Liber books, build layers from editor-friendly sources, align LibriVox recordings to the text, cut self-hosted map tiles from OpenStreetMap, make covers and export classic EPUB editions. They are deliberately plain: Python and Node scripts you can read in an afternoon.</p>
+  <h2 id="c014-h5">Extensions and catalogs</h2>
+  <p id="c014-p0007">An extension is a JSON file with notes or a translation keyed to phrases in one book. A tool resolves the phrases to IDs and builds the library that readers browse under <strong>Find extensions</strong>. Stores publish OPDS 2.0 catalogs; Bookstream’s is public at bookstream.global/opds, and any OPDS client can read it.</p>
+  <h2 id="c014-h6">Where to start</h2>
+  <p id="c014-p0008">Read a book on your phone and report what feels wrong. Write a notes extension for a chapter you love. Check an AI translation against the original and fix it. Build a reader for a platform we have not reached. Pick a good first issue on GitHub, or start a discussion with an idea.</p>
+  <p id="c014-p0009">The repository is github.com/liberfree-org/liber. Everything in this chapter is there.</p>
+  <p id="c014-p0010" class="try"><span class="try-label">Try it</span> Open the gear and scroll to the bottom. <strong>Feedback</strong> lets you report a bug or suggest an idea from any paragraph, with no account. It attaches the paragraph’s address, so we know exactly what you mean.</p>
+</section>
+</main>
+<nav class="chapter-nav bottom" aria-label="Chapters"><a href="ch-013.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><a href="ch-015.html" rel="next">Next ›</a></nav>
+</body>
+</html>
