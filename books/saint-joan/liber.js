@@ -2560,7 +2560,8 @@
     wiki: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
     timeline: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     money: '<path d="M15 6.5c-.8-1-2-1.5-3.3-1.5C9.6 5 8.5 6.3 8.5 8c0 4 0 6-2 9.5h9.5 M6.5 12h7"/>',
-    mynotes: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>'
+    mynotes: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17 M8 3v4 M16 3v4 M7.5 14h2 M11 14h2 M14.5 14h2 M7.5 17h2 M11 17h2"/>'
   };
   function tabIcon(k) {
     return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + TAB_ICON[k] + "</svg>";
@@ -2568,10 +2569,17 @@
   function inChapter(at) { var p = at && document.getElementById(at); return p && section.contains(p) ? p : null; }
   /* The tabs this book can show, in a fixed order: Text, the other edition, Map, Pictures, Notes, then the rest. */
   function tabsFor() {
-    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: "Text" }];
+    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: journey ? "All" : "Text", textLike: true }];
+    if (journey) {
+      keepers().forEach(function (k) { out.push({ id: "who-" + k, key: "text", label: k.charAt(0).toUpperCase() + k.slice(1), textLike: true, who: k }); });
+      out.push({ id: "map", key: "map", label: "Map" });
+      if (layerData.plates && layerData.plates.items.length) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
+      out.push({ id: "calendar", key: "calendar", label: "Calendar" });
+      return out;
+    }
     function first(test) { return ls.filter(test)[0]; }
     var tr = first(function (l) { return kindOf(l.id) === "translation"; });
-    if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2" });
+    if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2", textLike: true });
     if (layerInfo("places")) out.push({ id: "map", key: "map", label: "Map" });
     if (layerInfo("plates")) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
     var notes = ls.filter(function (l) { return kindOf(l.id) === "notes"; });
@@ -2618,11 +2626,20 @@
       ".lx-tp-map{height:52vh;height:52dvh;min-height:220px;border-radius:.5rem;overflow:hidden;margin-bottom:.6rem}" +
       ".lx-tp-empty{color:var(--muted,#777);font-size:.92rem;padding:1rem 0}" +
       "p.lx-flashp{animation:lx-flashp 1.8s ease-out}@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
+      ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
+      ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
+      ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
+      ".lx-cal-d em{position:absolute;top:.15rem;right:.3rem;font-style:normal;color:var(--accent,#7a2e2a);font-size:.7rem}" +
+      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}" +
       ".lx-tp-foot{margin-top:1rem;font-size:.85rem}.lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
     document.head.appendChild(st);
   }
   function startTabs() {
     if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
+    loadJourney().then(buildTabs);
+  }
+  function buildTabs() {
+    if (tabsBar) return;
     tabList = tabsFor();
     if (tabList.length < 2) return;
     tabsStyle();
@@ -2638,6 +2655,8 @@
     document.body.appendChild(tabsBar);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && isOn(tr.layer) ? "text2" : "text";
+    var who = journey && load(bookKey + "who", "");
+    if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
     markTabs();
     relayout();
   }
@@ -2682,12 +2701,12 @@
     if (!t) return;
     closeSheet();
     var tr = tabList.filter(function (x) { return x.id === "text2"; })[0];
-    if (id === "text" || id === "text2") {
+    if (t.textLike) {
       closePanel();
       tabNow = tabText = id; markTabs();
       var want = id === "text2";
       var job = tr && isOn(tr.layer) !== want ? setLayer(tr.layer, want) : Promise.resolve();
-      job.then(function () { relayout(); tabDots(); });
+      job.then(function () { if (journey) { save(bookKey + "who", t.who || ""); setWho(t.who || ""); } else relayout(); tabDots(); });
       return;
     }
     var anchor = currentBlock(), last = lastBlock();
@@ -2700,7 +2719,7 @@
     var box = tabPanel.querySelector(".lx-tp");
     var head = '<h2>' + esc(chapterLabel() || "This chapter") + "</h2>";
     var ids = t.layers || [t.layer || (id === "map" ? "places" : id === "pictures" ? "plates" : id)];
-    Promise.all(ids.map(getLayer)).then(function (ds) {
+    (journey ? Promise.resolve([id === "pictures" ? layerData.plates : journey]) : Promise.all(ids.map(getLayer))).then(function (ds) {
       if (!tabPanel || tabNow !== id) return;
       var d = ds[0];
       if (!d) { box.innerHTML = head + '<p class="lx-tp-empty">This layer could not load.</p>'; return; }
@@ -2711,7 +2730,8 @@
   /* Back to the text at a paragraph, with a short flash so the eye finds it. */
   function backTo(p) {
     if (!p) return;
-    openTab(tabText);
+    openTab(journey && !p.getClientRects().length ? "text" : tabText);
+    if (journey && !p.getClientRects().length) { section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
     setTimeout(function () {
       goTo(p);
       p.classList.add("lx-flashp");
@@ -2747,6 +2767,93 @@
   function hookGo(box, list) {
     box.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { backTo(list[+b.dataset.go].p); }); });
   }
+  /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
+     Tabs per journal keeper (All, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
+  var journey = null;
+  function loadJourney() {
+    if (!section.querySelector("section.day[id^='d']")) return Promise.resolve(null);
+    return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.days) return null;
+      journey = j;
+      journeyPlates();
+      return j;
+    }).catch(function () { return null; });
+  }
+  function keepers() {
+    var n = {};
+    (journey.all || []).forEach(function (d) { (d.who || []).forEach(function (w) { w.toLowerCase().split(" and ").forEach(function (k) { k = k.trim(); if (k) n[k] = (n[k] || 0) + 1; }); }); });
+    var first = ["lewis", "clark"];
+    return Object.keys(n).sort(function (a, b) {
+      var ia = first.indexOf(a), ib = first.indexOf(b);
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib);
+      return n[b] - n[a];
+    });
+  }
+  function dayOf(b) { var s = b && b.closest && b.closest("section.day"); return s || section.querySelector("section.day"); }
+  /* One journal keeper at a time: other keepers' entries, and days with none of theirs, step aside (never removed). */
+  function setWho(k) {
+    var anchor = dayOf(currentBlock());
+    section.querySelectorAll("article.entry").forEach(function (a) {
+      a.style.display = !k || (a.dataset.who || "").split("-and-").indexOf(k) >= 0 ? "" : "none";
+    });
+    var days = section.querySelectorAll("section.day"), to = null, passed = false;
+    days.forEach(function (d) {
+      var any = !k || Array.prototype.some.call(d.querySelectorAll("article.entry"), function (a) { return a.style.display !== "none"; });
+      d.style.display = any ? "" : "none";
+      if (d === anchor) passed = true;
+      if (passed && any && !to) to = d;
+    });
+    layout();
+    var h = to && to.querySelector("h2");
+    if (h) goTo(h); else show(0);
+  }
+  function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
+  function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
+  /* The book's pictures, placed on the day they belong to: animals and woodcuts on their day,
+     Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
+  function journeyPlates() {
+    var P = journey.pictures || {}, items = [], firstIn = {};
+    journey.days.forEach(function (d) { if (d.h && !firstIn[d.ch]) firstIn[d.ch] = d; });
+    function put(file, caption, credit, d) { if (d && d.h) items.push({ at: d.h, ch: d.ch, full: file, thumb: file, caption: caption, credit: credit, date: d.date }); }
+    function ranged(x, caption, credit) {
+      var seen = {};
+      journey.days.forEach(function (d) { if (d.h && d.date >= x.from && d.date <= x.to && !seen[d.ch]) { seen[d.ch] = 1; put(x.file, caption, credit, d); } });
+    }
+    ((P.woodcuts || {}).woodcuts || []).forEach(function (a) { put(a.file, "“" + a.title + "”" + (a.note ? " " + a.note : ""), P.woodcuts.credit, journeyDay(a.date)); });
+    ((P.animals || {}).animals || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), (P.animals.credit || "") + (a.plate ? ", plate " + a.plate : ""), journeyDay(a.date)); });
+    (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
+    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain."); });
+    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    layerData.plates = { items: items, by: "", ai: false };
+  }
+  /* A places layer made from the camps, for the shared map code: named places are pins, the line follows the camps,
+     and today's camp is the moving "you are here". */
+  function journeyMapData(today) {
+    var J = journey, byId = {}, places = [], items = [], trail = [], prev = null;
+    J.places.forEach(function (p) { if (p.track !== "lewis-1806") byId[p.id] = { id: p.id, name: p.name, about: p.about, lat: p.lat, lon: p.lon, region: "", via: {} }; });
+    Object.keys(byId).forEach(function (k) { places.push(byId[k]); });
+    J.days.forEach(function (d) {
+      if (today && d.date > today.date) return;
+      var isToday = today && d.date === today.date;
+      if (d.place && byId[d.place] && d.place !== prev && !isToday) {
+        if (prev) byId[d.place].via[prev] = trail.slice();
+        items.push({ at: d.h, kind: "scene", place: d.place }); prev = d.place; trail = [];
+      } else trail.push(d.camp);
+      if (isToday && !(d.place && byId[d.place] && d.place === prev)) {
+        var now = { id: "lx-today", name: d.label || "Camp, " + niceDate(d.date).replace(/ \d{4}$/, ""), about: "Camp on " + d.date + (d.approx ? " (position approximate)" : "") + ".", lat: d.camp[1], lon: d.camp[0], region: "", approx: d.approx, via: {}, zoom: 8 };
+        if (d.place && byId[d.place]) { now = byId[d.place]; now.zoom = 8; }
+        else places.push(now);
+        if (prev && now.id !== prev) now.via[prev] = trail.slice(0, -1);
+        items.push({ at: d.h, kind: "scene", place: now.id });
+      }
+    });
+    return { places: places, items: items, start: null, ai: true, author: "",
+      view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
+  }
+  function nowDate() {
+    var d = dayOf(lastBlock());
+    return d ? d.id.slice(1) : null;
+  }
   var TAB_PANELS = {
     pictures: function (box, head, ds) {
       var list = nowFirst(chapterItems(ds[0]));
@@ -2754,7 +2861,7 @@
         return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(x.it.caption) + '">' +
           "<figcaption>" + esc(x.it.caption) + "</figcaption></figure>";
       }).join("") + "</div>" : '<p class="lx-tp-empty">No pictures in this chapter.</p>') +
-        '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>';
+        (layerInfo("plates") ? '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>' : "");
       var order = list.map(function (x) { return x.i; });
       box.querySelectorAll("figure[data-plate]").forEach(function (f) { f.addEventListener("click", function () { showPlate(f, order); }); });
     },
@@ -2812,7 +2919,27 @@
       });
       hookGo(box, list);
     },
+    calendar: function (box, head) {
+      var days = (journey.all || []).filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+      var pics = {};
+      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.ch === chapterNo) pics[it.date] = 1; });
+      var lead = days.length ? (new Date(days[0].date + "T12:00:00Z").getUTCDay() + 6) % 7 : 0;
+      var cells = [];
+      for (var i = 0; i < lead; i++) cells.push("<span></span>");
+      days.forEach(function (d) {
+        var n = +d.date.slice(8), who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
+        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (d.h ? "" : " lx-cal-none") + '" data-h="' + esc(d.h || "") + '"' + (d.h ? "" : " disabled") + ">" +
+          "<b>" + n + "</b>" + (pics[d.date] ? '<em aria-label="pictures">▪</em>' : "") + "<span>" + who + "</span></button>");
+      });
+      var dt = days.length ? new Date(days[0].date + "T12:00:00Z") : null;
+      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') +
+        '<div class="lx-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>' + cells.join("") + "</div>" +
+        '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
+      void dt;
+      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () { backTo(document.getElementById(b.dataset.h)); }); });
+    },
     map: function (box, head, ds, o) {
+      if (journey) return journeyMap(box, head);
       var d = ds[0], here = pagePlaces(), seen = {}, list = [];
       (d.items || []).forEach(function (it) {
         var p = inChapter(it.at);
@@ -2841,6 +2968,28 @@
       void o;
     }
   };
+  function journeyMap(box, head) {
+    var date = nowDate(), today = journeyDay(date), data = journeyMapData(today);
+    var list = [], seen = {};
+    journey.days.forEach(function (d) {
+      if (d.ch !== chapterNo || !d.place || seen[d.place]) return;
+      var p = journey.places.filter(function (x) { return x.id === d.place; })[0];
+      if (p) { seen[d.place] = 1; list.push({ p: p, d: d, now: d.date === date }); }
+    });
+    box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Map · <span class="lx-ai">camps placed by AI, approximate</span></p>') +
+      '<div class="lx-tp-map"></div><p class="lx-tp-sub lx-tp-at">' + (today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "") + "</p>" +
+      itemsHtml(list, function (x) {
+        return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-fly="' + esc(x.p.id) + '">' + hereTag(x.now) + "<strong>" + esc(x.p.name) +
+          ' <small style="font-weight:400;color:var(--muted)">' + esc(niceDate(x.d.date)) + "</small></strong>" + (x.p.about ? "<p>" + esc(x.p.about) + "</p>" : "") + "</button>";
+      }) + '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
+    loadMapScript().then(function (L) {
+      if (!L || !tabPanel) return;
+      var m = L.create(box.querySelector(".lx-tp-map"), { data: data, compact: false });
+      tabMap = m;
+      m.update(today ? today.h : null, [], false);
+    }).catch(function () {});
+    box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); tabPanel.scrollTop = 0; } }); });
+  }
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
     if (!tabPanel) return;
