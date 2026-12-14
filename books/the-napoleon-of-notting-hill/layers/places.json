@@ -1,0 +1,634 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Real West London streets in an imagined 1980s: Pump Street on the slope of Notting Hill, the Waterworks Tower on Campden Hill, and Kensington Gardens.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented or uncertain places are marked approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "pump",
+ "author": "Chesterton",
+ "view": {
+  "center": [
+   -0.195,
+   51.505
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "pump",
+   "name": "Pump Street",
+   "lat": 51.5103,
+   "lon": -0.1952,
+   "region": "Notting Hill",
+   "about": "Chesterton’s invented little street of shops, which a footnote in the book places between Clanricarde Gardens and Pembridge Square, just north of Notting Hill Gate. Grocer, chemist, barber, curiosity shop and toyshop stand at its top.",
+   "zoom": 15,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c006-p0042",
+    "c007-p0016",
+    "c008-p0014",
+    "c009-p0058",
+    "c010-p0001",
+    "c011-p0015",
+    "c012-p0017",
+    "c013-p0011",
+    "c014-p0010"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "nhgate",
+   "name": "Notting Hill Gate and Pembridge Road",
+   "lat": 51.5091,
+   "lon": -0.1963,
+   "region": "Notting Hill",
+   "about": "The main road over the hill and the street running north from it, with the station: the front line round Pump Street.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c011-p0050",
+    "c012-p0056",
+    "c013-p0008"
+   ],
+   "first": "c011-p0050"
+  },
+  {
+   "id": "portobello",
+   "name": "Portobello Road",
+   "lat": 51.5122,
+   "lon": -0.2007,
+   "region": "Notting Hill",
+   "about": "A long street running north from Notting Hill Gate, where two side streets meet it face to face.",
+   "zoom": 15,
+   "named": [
+    "c011-p0025"
+   ],
+   "first": "c011-p0015"
+  },
+  {
+   "id": "westbourne",
+   "name": "Westbourne Grove and Chepstow Place",
+   "lat": 51.5145,
+   "lon": -0.196,
+   "region": "Notting Hill",
+   "about": "A shopping street on the Bayswater side of Notting Hill, where the new road was meant to end.",
+   "zoom": 15,
+   "named": [
+    "c006-p0023",
+    "c011-p0051",
+    "c013-p0008",
+    "c014-p0040"
+   ],
+   "first": "c006-p0023"
+  },
+  {
+   "id": "campden",
+   "name": "Campden Hill and the Waterworks Tower",
+   "lat": 51.5052,
+   "lon": -0.1995,
+   "region": "Kensington",
+   "about": "The ridge between Notting Hill and Kensington, crowned by the tall water tower that stood there until 1970. Aubrey Road climbs it from the north like a flight of stairs.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c013-p0007"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "holland",
+   "name": "Holland Walk and Holland Park",
+   "lat": 51.503,
+   "lon": -0.2025,
+   "region": "Kensington",
+   "about": "The wooded park of Holland House, with Holland Walk running between high palings along its east side.",
+   "zoom": 15,
+   "named": [
+    "c010-p0086",
+    "c011-p0015"
+   ],
+   "first": "c010-p0086"
+  },
+  {
+   "id": "kgardens",
+   "name": "Kensington Gardens",
+   "lat": 51.507,
+   "lon": -0.179,
+   "region": "Kensington",
+   "about": "The royal park west of Hyde Park, with lawns, avenues and a low hill.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c013-p0008",
+    "c015-p0001"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "kpalace",
+   "name": "Kensington Palace",
+   "lat": 51.5051,
+   "lon": -0.1877,
+   "region": "Kensington",
+   "about": "The old royal palace on the west side of Kensington Gardens, the King’s home in the story.",
+   "zoom": 15,
+   "named": [
+    "c004-p0067",
+    "c012-p0003",
+    "c014-p0001"
+   ],
+   "first": "c004-p0067"
+  },
+  {
+   "id": "khigh",
+   "name": "Kensington High Street and Church Street",
+   "lat": 51.5018,
+   "lon": -0.192,
+   "region": "Kensington",
+   "about": "Kensington’s main shopping street, with St Mary Abbots church at the corner of Church Street, which climbs north towards Notting Hill.",
+   "zoom": 15,
+   "named": [
+    "c006-p0023",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0056"
+   ],
+   "first": "c006-p0023"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater and Queen’s Road",
+   "lat": 51.5115,
+   "lon": -0.1878,
+   "region": "Bayswater",
+   "about": "The district north of Kensington Gardens. Queen’s Road (today’s Queensway) runs through it.",
+   "zoom": 14,
+   "named": [
+    "c005-p0034",
+    "c006-p0023",
+    "c007-p0001",
+    "c008-p0060",
+    "c010-p0033",
+    "c011-p0053",
+    "c012-p0041",
+    "c013-p0007",
+    "c014-p0060",
+    "c015-p0012",
+    "c016-p0030"
+   ],
+   "first": "c005-p0034"
+  },
+  {
+   "id": "nken",
+   "name": "North Kensington",
+   "lat": 51.5205,
+   "lon": -0.211,
+   "region": "West London",
+   "about": "The streets north of Notting Hill towards Kensal Green, which the King imagines as a snowbound land of eagles.",
+   "zoom": 14,
+   "named": [
+    "c006-p0020",
+    "c008-p0060",
+    "c010-p0026",
+    "c011-p0051",
+    "c013-p0068",
+    "c015-p0011"
+   ],
+   "first": "c006-p0020"
+  },
+  {
+   "id": "sken",
+   "name": "South Kensington",
+   "lat": 51.495,
+   "lon": -0.1755,
+   "region": "West London",
+   "about": "The district of museums and handsome squares south of Kensington Gardens.",
+   "zoom": 14,
+   "named": [
+    "c005-p0039",
+    "c006-p0014",
+    "c007-p0001",
+    "c010-p0026",
+    "c011-p0041",
+    "c013-h",
+    "c014-p0038"
+   ],
+   "first": "c005-p0039"
+  },
+  {
+   "id": "wken",
+   "name": "West Kensington",
+   "lat": 51.4905,
+   "lon": -0.2065,
+   "region": "West London",
+   "about": "A newer suburb between Kensington and Hammersmith.",
+   "zoom": 14,
+   "named": [
+    "c005-p0047",
+    "c006-p0019",
+    "c007-p0007",
+    "c012-p0041",
+    "c013-p0007",
+    "c015-p0024"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "hammersmith",
+   "name": "Hammersmith Broadway",
+   "lat": 51.4925,
+   "lon": -0.224,
+   "region": "West London",
+   "about": "The busy road junction at the heart of Hammersmith, where the new road was to begin.",
+   "zoom": 14,
+   "named": [
+    "c005-p0047",
+    "c006-p0023",
+    "c008-p0013",
+    "c012-p0059",
+    "c013-p0027",
+    "c014-p0060"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "ravenscourt",
+   "name": "Ravenscourt Park",
+   "lat": 51.495,
+   "lon": -0.2365,
+   "region": "West London",
+   "about": "A park west of Hammersmith, given a mock-heroic history by the King.",
+   "zoom": 14,
+   "named": [
+    "c005-p0047",
+    "c014-p0060"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "shepherds",
+   "name": "Shepherd’s Bush",
+   "lat": 51.5045,
+   "lon": -0.22,
+   "region": "West London",
+   "about": "The district west of Holland Park around its common, given shepherds’ dress by the King.",
+   "zoom": 14,
+   "named": [
+    "c005-p0039",
+    "c006-p0021",
+    "c015-p0014"
+   ],
+   "first": "c005-p0039"
+  },
+  {
+   "id": "knightsbridge",
+   "name": "Knightsbridge",
+   "lat": 51.5015,
+   "lon": -0.1605,
+   "region": "Central and south London",
+   "about": "The road along the south side of Hyde Park, east of Kensington.",
+   "zoom": 14,
+   "named": [
+    "c005-p0047",
+    "c010-p0099",
+    "c014-p0060"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.134,
+   "region": "Central and south London",
+   "about": "The central London quarter of foreign exiles and small restaurants.",
+   "zoom": 14,
+   "named": [
+    "c003-p0113"
+   ],
+   "first": "c003-p0113"
+  },
+  {
+   "id": "stjohns",
+   "name": "St. John’s Wood",
+   "lat": 51.534,
+   "lon": -0.1745,
+   "region": "Central and south London",
+   "about": "A leafy suburb north of Regent’s Park, of villas and artists’ studios.",
+   "zoom": 14,
+   "named": [
+    "c006-p0003",
+    "c007-p0026"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Green",
+   "lat": 51.5203,
+   "lon": -0.1733,
+   "region": "Central and south London",
+   "about": "An old green north-east of Bayswater.",
+   "zoom": 14,
+   "named": [
+    "c015-p0014"
+   ],
+   "first": "c015-p0014"
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "Central and south London",
+   "about": "The riverside district south of Kensington, of flats and studios.",
+   "zoom": 14,
+   "named": [
+    "c005-p0043",
+    "c007-p0026"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "battersea",
+   "name": "Battersea",
+   "lat": 51.47,
+   "lon": -0.168,
+   "region": "Central and south London",
+   "about": "Across the river from Chelsea, home of the Dogs’ Home.",
+   "zoom": 14,
+   "named": [
+    "c005-p0043",
+    "c015-p0004"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 51.4613,
+   "lon": -0.2165,
+   "region": "Central and south London",
+   "about": "A riverside suburb on the south bank, upstream from Battersea.",
+   "zoom": 14,
+   "named": [
+    "c005-p0045",
+    "c015-p0004"
+   ],
+   "first": "c005-p0045"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0113",
+   "kind": "mention",
+   "place": "soho"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "kgardens"
+  },
+  {
+   "at": "c004-p0067",
+   "kind": "mention",
+   "place": "kpalace"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c005-p0047",
+   "kind": "mention",
+   "place": "hammersmith"
+  },
+  {
+   "at": "c005-p0047",
+   "kind": "mention",
+   "place": "knightsbridge"
+  },
+  {
+   "at": "c005-p0047",
+   "kind": "mention",
+   "place": "ravenscourt"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "kpalace"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "stjohns"
+  },
+  {
+   "at": "c006-p0014",
+   "kind": "mention",
+   "place": "sken"
+  },
+  {
+   "at": "c006-p0019",
+   "kind": "mention",
+   "place": "wken"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "mention",
+   "place": "nken"
+  },
+  {
+   "at": "c006-p0021",
+   "kind": "mention",
+   "place": "shepherds"
+  },
+  {
+   "at": "c006-p0023",
+   "kind": "mention",
+   "place": "hammersmith"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "kpalace"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "mention",
+   "place": "chelsea"
+  },
+  {
+   "at": "c008-p0023",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c010-p0086",
+   "kind": "scene",
+   "place": "holland"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "khigh"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "route",
+   "route": [
+    "holland",
+    "portobello",
+    "pump"
+   ],
+   "label": "Barker’s march on Pump Street"
+  },
+  {
+   "at": "c011-p0025",
+   "kind": "mention",
+   "place": "portobello"
+  },
+  {
+   "at": "c011-p0050",
+   "kind": "scene",
+   "place": "nhgate"
+  },
+  {
+   "at": "c011-p0051",
+   "kind": "mention",
+   "place": "westbourne"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "kpalace"
+  },
+  {
+   "at": "c012-p0065",
+   "kind": "scene",
+   "place": "bayswater"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "scene",
+   "place": "campden"
+  },
+  {
+   "at": "c013-p0014",
+   "kind": "scene",
+   "place": "nhgate"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "route",
+   "route": [
+    "pump",
+    "nhgate",
+    "campden"
+   ],
+   "label": "Wayne’s sortie to Campden Hill"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "scene",
+   "place": "campden"
+  },
+  {
+   "at": "c013-p0056",
+   "kind": "mention",
+   "place": "sken"
+  },
+  {
+   "at": "c013-p0064",
+   "kind": "scene",
+   "place": "khigh"
+  },
+  {
+   "at": "c014-p0010",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c014-p0040",
+   "kind": "mention",
+   "place": "westbourne"
+  },
+  {
+   "at": "c014-p0060",
+   "kind": "mention",
+   "place": "hammersmith"
+  },
+  {
+   "at": "c014-p0060",
+   "kind": "mention",
+   "place": "knightsbridge"
+  },
+  {
+   "at": "c014-p0060",
+   "kind": "mention",
+   "place": "ravenscourt"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "kgardens"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "mention",
+   "place": "battersea"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "mention",
+   "place": "putney"
+  },
+  {
+   "at": "c015-p0014",
+   "kind": "mention",
+   "place": "paddington"
+  },
+  {
+   "at": "c015-p0018",
+   "kind": "mention",
+   "place": "shepherds"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "kgardens"
+  }
+ ]
+}
