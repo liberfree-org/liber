@@ -37,6 +37,7 @@
       ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
       "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
+      ".lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}" +
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
       /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
       ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
@@ -55,6 +56,11 @@
       ".chapter tr{display:flex;gap:0 .75em;max-width:100%;padding:.3em 0;border-bottom:1px solid var(--rule);break-inside:avoid}.chapter tr:last-child{border-bottom:0}" +
       ".chapter td,.chapter th,.chapter td:last-child{display:block;flex:1 1 0;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:break-word;hyphens:auto}" +
       ".chapter tr>:first-child:nth-last-child(2){flex:0 0 38%}" +
+      ".lx-bookplate{display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;margin:.2rem auto 1.4rem;padding:.7rem 1.4rem;" +
+        "border:1px solid var(--rule,#ccc);outline:1px solid var(--rule,#ccc);outline-offset:3px;border-radius:2px;text-align:center;max-width:100%;cursor:pointer}" +
+      ".lx-bookplate span{font:600 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#777)}" +
+      ".lx-bookplate strong{font:italic 400 1.15rem/1.3 var(--serif,Georgia,serif);overflow-wrap:anywhere}" +
+      ".lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}.lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}" +
       ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
         "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
@@ -2158,10 +2164,12 @@
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
+      plateBlock() +
       membersBlock() +
       keepRow() +
       (extras ? '<div class="lx-kicker">Explore</div><div class="lx-extras">' + extras + "</div>" : "") +
       "", "lx-settings");
+    plateHooks(s);
     var mnx = s.querySelector("[data-mynotes-export]"), mni = s.querySelector("[data-mynotes-import]");
     if (mnx) mnx.addEventListener("click", function (e) { e.preventDefault(); exportMyNotes(); });
     if (mni) mni.addEventListener("click", function (e) { e.preventDefault(); importNotes(function () { closeSheet(); settingsPanel(); }); });
@@ -2356,8 +2364,56 @@
     });
   }
 
+  /* ---------- bookplate: "From the Library of …" on the title page ----------
+     Drawn on this device only: the reader's own name (⚙ › Bookplate) or, failing that, the email of the store
+     account they're signed in to. Never written into the book, its .liber file, an export or a share. */
+  function plateName() {
+    var p = load("liber:bookplate", {}) || {};
+    if (p.off) return "";
+    if (p.name) return String(p.name);
+    var A = window.LiberAccount;
+    return A && A.signedIn() && A.email() ? A.email() : "";
+  }
+  function bookplate() {
+    var head = document.querySelector(".title-page .book-head");
+    if (!head) return;
+    var old = head.querySelector(".lx-bookplate"), name = plateName();
+    if (old) old.remove();
+    if (name) {
+      var b = el("p", "lx-ui lx-bookplate", "<span>From the Library of</span><strong>" + esc(name) + "</strong>");
+      b.title = "Change your bookplate";
+      b.addEventListener("click", function (e) { e.stopPropagation(); settingsPanel(); });
+      var at = head.querySelector(".book-meta") || head.querySelector(".book-author") || head.querySelector(".book-title");
+      if (at) at.after(b); else head.appendChild(b);
+    }
+    if (ready) relayout();
+  }
+  function plateBlock() {
+    var p = load("liber:bookplate", {}) || {}, A = window.LiberAccount, mail = A && A.signedIn() && A.email();
+    return '<div class="lx-kicker">Bookplate</div>' +
+      '<label class="lx-toggle"><input type="checkbox" data-plate-on' + (p.off ? "" : " checked") + '><span><strong>From the Library of …</strong>' +
+      "<small>Shown on each book’s title page, on this device only. Never written into the book or anything you share.</small></span></label>" +
+      '<form class="lx-plate-form"' + (p.off ? " hidden" : "") + '><input name="plate" maxlength="80" autocomplete="name" aria-label="Name on your bookplate" value="' +
+      esc(p.name || "") + '" placeholder="' + esc(mail || "Your name") + '"><button type="submit">Save</button></form>' +
+      (mail && !p.name && !p.off ? '<p class="lx-hint">Showing your account email. Type a name to use instead.</p>' : "");
+  }
+  function plateHooks(s) {
+    var on = s.querySelector("[data-plate-on]"), form = s.querySelector(".lx-plate-form");
+    if (!on || !form) return;
+    function put(ch) { var p = load("liber:bookplate", {}) || {}; ch(p); save("liber:bookplate", p); bookplate(); }
+    on.addEventListener("change", function () { put(function (p) { if (on.checked) delete p.off; else p.off = true; }); form.hidden = !on.checked; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = form.plate.value.replace(/\s+/g, " ").trim();
+      put(function (p) { if (v) p.name = v; else delete p.name; });
+      toast(v ? "Bookplate saved" : (plateName() ? "Bookplate shows your account email" : "Bookplate cleared"));
+    });
+  }
+
   /* ---------- title page, characters, timeline ---------- */
   function titlePage() {
+    bookplate();
+    if (!window.LiberAccount) window.addEventListener("liber-account", bookplate, { once: true });
     var start = document.querySelector(".book-head .start");
     if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
     if (storeHref() && start) { var st = el("a", "start secondary", "‹ Bookstream"); st.href = storeHref(); start.parentNode.appendChild(st); }
