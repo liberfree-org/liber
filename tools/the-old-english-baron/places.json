@@ -1,0 +1,208 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Reeve",
+ "description": "The real places the story names, from Kent and Yorkshire to the war in Normandy and the Greek emperor’s court. The Castle of Lovel itself is invented and is not on the map.",
+ "start": "yorkshire",
+ "view": {
+  "center": [
+   -1.0,
+   51.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "britain",
+   "Britain",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "east",
+   "The East",
+   [
+    "The East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "kent",
+   "name": "Kent",
+   "lat": 51.2,
+   "lon": 0.8,
+   "region": "England",
+   "names": [
+    "Kent"
+   ],
+   "about": "Where Sir Philip lands, the English county nearest France.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The seat of the king and his council. Sir Philip goes there to see the king at the end of the story.",
+   "zoom": 7
+  },
+  {
+   "id": "yorkshire",
+   "name": "Yorkshire",
+   "lat": 54.0,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Yorkshire"
+   ],
+   "about": "Sir Philip Harclay’s home county, far to the north of the Castle of Lovel.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "wales",
+   "name": "Wales",
+   "lat": 52.3,
+   "lon": -3.8,
+   "region": "Britain",
+   "names": [
+    "Wales"
+   ],
+   "about": "The baron’s family has ties here: he takes his household to visit a family in Wales, and keeps a castle there.",
+   "zoom": 6
+  },
+  {
+   "id": "marches",
+   "name": "The Scottish marches",
+   "lat": 55.4,
+   "lon": -2.7,
+   "region": "Britain",
+   "names": [
+    "Scottish marches"
+   ],
+   "about": "The border country between England and Scotland, under a warden who can authorise a combat on his ground.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.4432,
+   "lon": 1.0993,
+   "region": "France",
+   "names": [
+    "Rouen"
+   ],
+   "about": "The Norman capital, then held by the English. The young men of the castle are sent to the war here.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "levant",
+   "name": "The Levant",
+   "lat": 34.0,
+   "lon": 36.0,
+   "region": "The East",
+   "names": [
+    "Levant"
+   ],
+   "about": "The eastern Mediterranean coast, where Sir Philip’s story starts and Zadisky’s ends. The word is used for the lands the story calls the East and the Holy Land.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.0082,
+   "lon": 28.9784,
+   "region": "The East",
+   "names": [
+    "Greek emperor"
+   ],
+   "about": "The capital of the Greek (Byzantine) emperor, whom Sir Philip served in his youth. The book never names the city.",
+   "zoom": 6,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "yorkshire"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   3,
+   "He landed in Kent",
+   "kent"
+  ],
+  [
+   3,
+   "Sir Philip went to London",
+   "london"
+  ],
+  [
+   3,
+   "to visit a family in Wales",
+   "wales"
+  ],
+  [
+   3,
+   "the warden of the Scottish marches",
+   "marches"
+  ],
+  [
+   3,
+   "the relief of Rouen",
+   "rouen"
+  ],
+  [
+   3,
+   "a ship bound for the Levant",
+   "levant"
+  ],
+  [
+   3,
+   "the Greek emperor, and distinguished",
+   "constantinople"
+  ],
+  [
+   3,
+   "his family seat in Yorkshire",
+   "yorkshire"
+  ]
+ ]
+}
