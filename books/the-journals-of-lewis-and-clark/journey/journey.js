@@ -61,6 +61,7 @@ const style = {
     dem: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium",
       tileSize: 256, maxzoom: 12, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>' },
     river: { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: river } } },
+    lewis: { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: route.tracks["lewis-1806"].line } } },
     trail: { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: [river[0], river[0]] } } },
     camps: { type: "geojson", data: { type: "FeatureCollection", features: route.days.map((d) => ({ type: "Feature", properties: { date: d.date }, geometry: { type: "Point", coordinates: d.camp } })) } },
     places: { type: "geojson", data: { type: "FeatureCollection", features: route.places.map((p) => ({ type: "Feature", properties: { name: p.name, from: p.from }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } })) } },
@@ -74,6 +75,7 @@ basemap.forEach((l) => { if (l.id !== "background") style.layers.push(l); });
 style.layers.push(
   { id: "hillshade", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.35, "hillshade-shadow-color": "#5b4a3a" } },
   { id: "river-ahead", type: "line", source: "river", layout: { "line-cap": "round" }, paint: { "line-color": "#7a2e2a", "line-width": 2, "line-opacity": 0.35, "line-dasharray": [2, 2] } },
+  { id: "lewis", type: "line", source: "lewis", layout: { "line-cap": "round", visibility: "none" }, paint: { "line-color": "#2f5d7a", "line-width": 3, "line-opacity": 0.8 } },
   { id: "trail", type: "line", source: "trail", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#7a2e2a", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 3, 12, 6] } },
   { id: "camps", type: "circle", source: "camps", minzoom: 7, paint: { "circle-radius": 3, "circle-color": "#fff", "circle-stroke-color": "#7a2e2a", "circle-stroke-width": 1.5 } },
   { id: "places", type: "circle", source: "places", paint: { "circle-radius": 5, "circle-color": "#7a2e2a", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } },
@@ -94,6 +96,16 @@ const setTerrain = () => {
 map.on("load", () => { setTerrain(); try { map.setSky({ "sky-color": "#c9dbe6", "horizon-color": "#efe6d2", "sky-horizon-blend": 0.6 }); } catch (e) {} });
 $("b3d").onclick = () => { terrainOn = !terrainOn; setTerrain(); };
 
+const marker2 = new maplibregl.Marker({ element: Object.assign(document.createElement("div"), { className: "camp-marker lewis", title: "Lewis" }) }).setLngLat(posAt(0));
+const L2 = route.tracks["lewis-1806"], l0 = idx(L2.from), l1 = idx(L2.to);
+let lewisShown = false;
+function lewisAt(f) {
+  if (f < l0 || f > l1) return null;
+  const a = mapped[iso(Math.floor(f))]?.lewis, b = mapped[iso(Math.ceil(f))]?.lewis || a;
+  if (!a) return null;
+  const u = f - Math.floor(f);
+  return [a.camp[0] + (b.camp[0] - a.camp[0]) * u, a.camp[1] + (b.camp[1] - a.camp[1]) * u];
+}
 const marker = new maplibregl.Marker({ element: Object.assign(document.createElement("div"), { className: "camp-marker" }) }).setLngLat(posAt(0)).addTo(map);
 
 /* ---------- calendar ribbon ---------- */
@@ -131,6 +143,13 @@ function follow() {
   const n = Math.max(2, Math.floor(km / 2) + 1);
   map.getSource("trail")?.setData({ type: "Feature", geometry: { type: "LineString", coordinates: river.slice(0, n).concat([p]) } });
   marker.setLngLat(p);
+  const lp = lewisAt(f);
+  if (lp) marker2.setLngLat(lp);
+  if (!!lp !== lewisShown) {
+    lewisShown = !!lp;
+    lewisShown ? marker2.addTo(map) : marker2.remove();
+    if (map.getLayer("lewis")) map.setLayoutProperty("lewis", "visibility", lewisShown ? "visible" : "none");
+  }
   if (!landed && !flying) {
     const w = clamp((z - 7) / 3, 0, 1);  // north up from the sky, heading up near the ground
     map.jumpTo({ center: p, bearing: w * heading(km) });
@@ -195,7 +214,8 @@ async function showScene(i) {
   sceneDay = i; stopReading();
   $("scene").hidden = false;
   $("sdate").textContent = nice(s);
-  const pl = m ? (m.label || "On the river (approximate camp)") : (i < m0 || i > m1 ? "Not on the map yet in this first cut" : "");
+  let pl = m ? (m.label || "Approximate camp") : "";
+  if (m && m.lewis) pl = "Clark: " + (m.label || "approximate camp") + " · Lewis: " + (m.lewis.label || "approximate camp");
   $("splace").textContent = pl;
   const pic = (route.pictures?.pictures || []).find((x) => x.from <= s && s <= x.to), fig = $("spic");
   if (pic) {
@@ -213,9 +233,10 @@ async function showScene(i) {
     $("mvcredit").textContent = "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain.";
     $("mapview").classList.remove("zoom"); $("mapview").hidden = false;
   };
-  const place = m && m.place ? route.places.find((p) => p.id === m.place) : null;
+  const place = (m && m.place ? route.places.find((p) => p.id === m.place) : null)
+    || route.places.find((p) => p.track === "lewis-1806" && p.from === s);
   const note = $("snote");
-  if (place && place.from === s || place && m.date === place.from) {
+  if (place && place.from === s) {
     note.hidden = false;
     note.innerHTML = esc(place.about) + '<span class="ai">Note by Claude (AI), not yet reviewed.</span>';
   } else note.hidden = true;
@@ -305,14 +326,14 @@ function start(i, open) {
 const hash = location.hash.slice(1);
 if (/^\d{4}-\d\d-\d\d$/.test(hash) && idx(hash) >= 0 && idx(hash) < NDAYS) start(idx(hash), true);
 else {
-  start(idx("1805-04-07"), false);
+  start(idx(`1805-${String(new Date().getMonth() + 1).padStart(2, "0")}-${String(new Date().getDate()).padStart(2, "0")}`), false);
   const now = new Date(), y = 1805, s = `${y}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   const j = byDate[s];
   if (j) {
     $("tyear").textContent = y + " · " + (now.getFullYear() - y) + " years ago";
     $("tdate").textContent = nice(s);
-    $("twho").textContent = "Written by " + j.who.join(" and ");
-    $("tnote").textContent = mapped[s] ? "" : "The map in this first cut covers 7 April to 31 July 1805, so today’s entry opens as text.";
+    $("twho").textContent = "Written by " + (j.who.length > 1 ? j.who.slice(0, -1).join(", ") + " and " + j.who.at(-1) : j.who[0]);
+    $("tnote").textContent = mapped[s] && mapped[s].label ? "They were at " + mapped[s].label + "." : "";
     $("today").hidden = false;
     chapter(j.ch).then((doc) => {
       const p = doc.getElementById("d" + s)?.querySelector("article.entry p");
@@ -320,6 +341,6 @@ else {
       $("tquote").textContent = words.slice(0, 60).join(" ") + (words.length > 60 ? " …" : "");
     });
     $("tread").onclick = () => { $("today").hidden = true; start(idx(s), true); };
-    $("tgo").onclick = () => { $("today").hidden = true; fly({ center: posAt(0), zoom: Z_SKY + 0.6, pitch: 40 }); };
+    $("tgo").onclick = () => { $("today").hidden = true; start(0, false); fly({ center: posAt(0), zoom: Z_SKY + 0.6, pitch: 40 }); };
   }
 }
