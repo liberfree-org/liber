@@ -82,6 +82,19 @@ jobs:
           node -e 'for (const b of require("./catalog.json").books) console.log(b.slug)' | while read -r slug; do
             rclone sync "dist/$slug" "$BUCKET/$slug" --checksum --fast-list --header-upload "Cache-Control: public, max-age=300" -q
           done
+      - name: Take down unpublished books (store/unpublished.json)
+        working-directory: store
+        run: |
+          # A book listed here was withdrawn (e.g. a rights risk): delete its folder, .liber and .epub from R2.
+          [ -f unpublished.json ] || exit 0
+          node -e 'for (const b of require("./unpublished.json").books) console.log(b.slug)' | while read -r slug; do
+            [ -n "$slug" ] || continue
+            rclone purge "$BUCKET/$slug" -q 2>/dev/null || true
+            rclone deletefile "$BUCKET/$slug.liber" -q 2>/dev/null || true
+            rclone deletefile "$BUCKET/$slug.epub" -q 2>/dev/null || true
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$PUBLIC/$slug/index.html?v=$GITHUB_RUN_ID")
+            echo "$slug: taken down (public index.html now $code)"
+          done
       - name: Smoke test the public copy
         working-directory: store
         run: |
