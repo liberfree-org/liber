@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/nathaniel-hawthorne/the-blithedale-romance",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Cider Making",
+    "artist": "William Sidney Mount",
+    "year": "1859",
+    "source": "https://standardebooks.org/ebooks/nathaniel-hawthorne/the-blithedale-romance",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -193,6 +202,41 @@
       "title": "Chapter XXIX",
       "subtitle": "Miles Coverdale’s Confession",
       "words": 911
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Brook Farm, Fourier’s socialism, mesmerism, reform movements and the books and words of the 1840s, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Jacquerie’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

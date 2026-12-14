@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/p-g-wodehouse/right-ho-jeeves",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "View of Sir David Wilkie’s House in Vicarage Place, Kensington",
+    "artist": "William Collins",
+    "year": "1841",
+    "source": "https://standardebooks.org/ebooks/p-g-wodehouse/right-ho-jeeves",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 14 Dec 2026); flagged UK/EU risk: Charlie 12 Dec: publish flagged US-only. Was: author died 1975: life+70 runs to 2045; date sources disagree (SE editions are US public domain; found 1934): check",
   "chapters": [
     {
@@ -137,5 +146,40 @@
     }
   ],
   "rightsRegion": "US",
-  "rightsNote": "US public domain: first published 1934, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU."
+  "rightsNote": "US public domain: first published 1934, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU.",
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Bertie’s slang, the Drones Club, the Riviera, country-house life, money, and the Shakespeare, Tennyson and Bible verses he half remembers, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: Bertie and Jeeves, Aunt Dahlia’s household and her guests at Brinkley Court.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Mark Nelson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    }
+  ]
 }
