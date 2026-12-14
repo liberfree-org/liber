@@ -11,6 +11,7 @@
   var STATE = "liber:sync", SEEN = "liber:sync:seen", BOOKS = "liber:sync:books";
   var SETTINGS = ["liber:theme", "liber:voice", "liber:rate"];   /* text size and two pages stay per device */
   var me = document.currentScript && document.currentScript.src;
+  var appPage = !!(document.currentScript && document.currentScript.hasAttribute("data-app"));   /* a store page (not a book) that shows sync status */
   var BASE = me ? new URL("./", me).pathname : "/read/";          /* the reader app: /read/ or /shelf/ */
   var here = location.pathname.replace(/[^\/]*$/, "");
   var touched = false;   /* has the reader done anything on this page yet? */
@@ -75,6 +76,15 @@
     if (/Mac/.test(u)) return "Mac";
     return "other device";
   }
+  function browserName() {
+    var u = navigator.userAgent;
+    if (navigator.brave) return "Brave";
+    if (/Edg\//.test(u)) return "Edge";
+    if (/Firefox|FxiOS/.test(u)) return "Firefox";
+    if (/CriOS|Chrome\//.test(u)) return "Chrome";
+    if (/Safari/.test(u)) return navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? "Home Screen app" : "Safari";
+    return "browser";
+  }
   function state() { return load(STATE, null); }
 
   /* Every book this device knows: kept books on the shelf, and books read online here. */
@@ -118,7 +128,12 @@
   /* Merge this device into the group, and the group into this device. Latest change wins. */
   function merge(doc, local, dev) {
     var changed = false, applied = [];
-    doc.books = doc.books || {}; doc.settings = doc.settings || {};
+    doc.books = doc.books || {}; doc.settings = doc.settings || {}; doc.devices = doc.devices || {};
+    /* The group's devices, so a reader can see where they read (kind of device and browser, last seen). */
+    var d = doc.devices[dev.id], now = Date.now();
+    if (dev.id && (!d || d.name !== dev.name || d.browser !== dev.browser || now - (d.seen || 0) > 6 * 3600000)) {
+      doc.devices[dev.id] = { name: dev.name, browser: dev.browser, seen: now }; changed = true;
+    }
     Object.keys(local.books).forEach(function (id) {
       var l = local.books[id], r = doc.books[id];
       if (!r) { r = doc.books[id] = { title: l.title, author: l.author, source: l.source, place: null, t: 0 }; changed = true; }
@@ -162,7 +177,7 @@
     if (!st || !st.secret) return Promise.resolve(null);
     if (!navigator.onLine) return Promise.resolve(null);
     if (running) return running;
-    var dev = { name: st.dev || devName(), id: st.devId };
+    var dev = { name: st.dev || devName(), id: st.devId, browser: browserName() };
     running = groupOf(st.secret).then(function (g) {
       function round(tries) {
         return rpc("sync_get", { gid: g.gid }).then(function (row) {
@@ -221,7 +236,7 @@
   }
   function stop() { try { localStorage.removeItem(STATE); } catch (e) {} window.dispatchEvent(new CustomEvent("liber-sync", { detail: {} })); }
 
-  window.LiberSync = { sync: sync, start: start, offer: offer, join: join, stop: stop, state: state, doc: function () { return last.doc; }, base: BASE };
+  window.LiberSync = { devName: devName, browserName: browserName, sync: sync, start: start, offer: offer, join: join, stop: stop, state: state, doc: function () { return last.doc; }, base: BASE };
 
   /* ---------- inside a book ---------- */
   function registerOnline(dir) {
@@ -289,7 +304,7 @@
     try { if (here === BASE) for (var i = 0; i < localStorage.length; i++) {
       var m = /^liber:(\/[a-z0-9-]+\/)place$/.exec(localStorage.key(i) || ""); if (m) dirs.push(m[1]);
     } } catch (e) {}
-    return Promise.all(dirs.filter(function (d) { return d !== BASE; }).map(registerOnline));
+    return Promise.all(dirs.filter(function (d) { return d !== BASE && !(appPage && d === here); }).map(registerOnline));
   }
   if (state()) learn().then(function () { sync(); });
   window.addEventListener("online", function () { if (state()) soon(500); });
