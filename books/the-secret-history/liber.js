@@ -2121,7 +2121,7 @@
     langStyle();
     var eds = editions(false), on = editionOn(eds);
     return '<label class="lx-toggle lx-lang"><span><strong>Language</strong><small>The whole book in another language, paragraph by paragraph, at the same place. ' +
-      '<span class="lx-ai">AI-translated</span></small></span><select data-edition aria-label="Language">' +
+      '<span class="lx-ai">AI-translated, corrections welcome</span></small></span><select data-edition aria-label="Language">' +
       '<option value="">' + esc(originalName()) + "</option>" +
       eds.map(function (l) { return '<option value="' + esc(l.id) + '"' + (on && on.id === l.id ? " selected" : "") + ' lang="' + esc(l.lang || "") + '">' + esc(l.badge || l.title) + "</option>"; }).join("") +
       "</select></label>";
@@ -2917,7 +2917,7 @@
       opts.map(function (o) {
         var cur = on ? on.id === o.id : !o.id;
         return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + cur + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
-      }).join("") + '<div class="lx-lm-ai">Machine translations · <span class="lx-ai">AI-written</span></div>');
+      }).join("") + '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>');
     langMenuBox.setAttribute("role", "menu"); langMenuBox.setAttribute("aria-labelledby", "lx-lm-h");
     document.body.appendChild(langMenuBox);
     var r = b.getBoundingClientRect(), w = langMenuBox.offsetWidth;
