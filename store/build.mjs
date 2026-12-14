@@ -102,7 +102,9 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
 // preview link can show a book before it is in the catalog. Production never serves them from here.
 if (process.env.VERCEL_ENV === "preview") {
-  for (const slug of read("preview-books.json").books) {
+  const review = read("preview-books.json").books;
+  await pull(review.map((slug) => join(booksDir, slug))); // their pictures, from R2 by fingerprint
+  for (const slug of review) {
     cpSync(join(booksDir, slug), join(dist, slug), { recursive: true });
     console.log(`preview: copied ${slug}`);
   }

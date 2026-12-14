@@ -197,6 +197,13 @@ async function showScene(i) {
   $("sdate").textContent = nice(s);
   const pl = m ? (m.label || "On the river (approximate camp)") : (i < m0 || i > m1 ? "Not on the map yet in this first cut" : "");
   $("splace").textContent = pl;
+  const pic = (route.pictures?.pictures || []).find((x) => x.from <= s && s <= x.to), fig = $("spic");
+  if (pic) {
+    fig.hidden = false; fig.classList.remove("big");
+    fig.querySelector("img").src = "../" + pic.file;
+    fig.querySelector("img").alt = pic.title;
+    fig.querySelector("figcaption").textContent = `${pic.title}. ${route.pictures.artist}, ${pic.year}, some thirty years after the Corps passed.`;
+  } else fig.hidden = true;
   const place = m && m.place ? route.places.find((p) => p.id === m.place) : null;
   const note = $("snote");
   if (place && place.from === s || place && m.date === place.from) {
@@ -227,6 +234,7 @@ function renderEntry() {
   $("stext").scrollTop = 0;
   $("voices").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.k === voice)));
 }
+$("spic").addEventListener("click", () => $("spic").classList.toggle("big"));
 $("voices").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; stopReading(); voice = +b.dataset.k; renderEntry(); });
 
 /* ---------- read aloud (device voice) ---------- */

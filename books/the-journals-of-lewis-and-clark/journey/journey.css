@@ -73,3 +73,8 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); borde
 @media (prefers-reduced-motion: reduce) { .camp-marker { animation: none; } }
 .scene-top, .snote, .voices, .scene-actions { flex-shrink: 0; }
 .voices button { white-space: nowrap; }
+.spic { margin: 4px 14px; flex-shrink: 0; }
+.spic[hidden] { display: none; }
+.spic img { display: block; width: 100%; max-height: 22vh; object-fit: cover; border-radius: 8px; background: #e8dfcc; cursor: zoom-in; }
+.spic.big img { max-height: 48vh; object-fit: contain; cursor: zoom-out; }
+.spic figcaption { font-size: 12px; color: var(--muted); margin-top: 3px; }

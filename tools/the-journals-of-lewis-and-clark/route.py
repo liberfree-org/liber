@@ -87,6 +87,7 @@ def main(river_file):
         "places": places,
         "days": out,
         "all": alldays,
+        "pictures": json.loads((HERE / "pictures.json").read_text()),
     }
     (BOOK / "journey").mkdir(exist_ok=True)
     (BOOK / "journey" / "route.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
