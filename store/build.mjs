@@ -99,6 +99,14 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
     writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n</head>"));
   }
 }
+// Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
+// preview link can show a book before it is in the catalog. Production never serves them from here.
+if (process.env.VERCEL_ENV === "preview") {
+  for (const slug of read("preview-books.json").books) {
+    cpSync(join(booksDir, slug), join(dist, slug), { recursive: true });
+    console.log(`preview: copied ${slug}`);
+  }
+}
 // The classic edition: an EPUB of every free book, for reading apps that can't open Liber books yet
 // (Apple Books, Kobo, KOReader, Thorium). It points readers back to the enhanced edition here.
 const SITE = "https://bookstream.global";
