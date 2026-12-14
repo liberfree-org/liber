@@ -2635,6 +2635,8 @@
     document.head.appendChild(st);
   }
   function startTabs() {
+    /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
+    if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
     if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(buildTabs);
   }

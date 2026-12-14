@@ -266,6 +266,9 @@ writeFileSync(join(dist, "index.html"), page({
 ${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
   ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
 </section>` : ""}
+${bySlug.get("the-journals-of-lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
+  ${botdCard(bySlug.get("the-journals-of-lewis-and-clark"), "", "New · The Lewis and Clark journals, day by day")}
+</section>` : ""}
 <section class="botd" id="botd" aria-label="Book of the Day">
   ${botdCard(botdToday, "", "Book of the Day")}
   <script type="application/json" id="botd-data">${JSON.stringify(live.map((b) => b.slug))}</script>
