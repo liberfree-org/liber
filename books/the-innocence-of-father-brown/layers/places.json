@@ -1,0 +1,238 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Harwich boat to Hampstead, the real places of Father Brown’s London and Europe.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Chesterton",
+ "view": {
+  "center": [
+   2.0,
+   51.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "major": true,
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "about": "Where most of the stories begin. Father Brown’s own parish lies in the south, and the cases carry him to Hampstead, the Thames and the West End.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c004-p0003",
+    "c005-p0044",
+    "c006-p0032",
+    "c007-p0049",
+    "c008-p0001",
+    "c011-p0012",
+    "c013-p0042"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.287,
+   "region": "England",
+   "about": "The Essex port where the night boat from Holland lands in the first story, the way into England for many continental travellers.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "ghent",
+   "name": "Ghent",
+   "lat": 51.054,
+   "lon": 3.722,
+   "region": "Belgium",
+   "about": "The Belgian city where, the police say, Flambeau was last seen before he moved on.",
+   "zoom": 7,
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.352,
+   "region": "Belgium",
+   "about": "The next stop in the police’s chase of Flambeau.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "hook",
+   "name": "Hook of Holland",
+   "lat": 51.978,
+   "lon": 4.133,
+   "region": "Netherlands",
+   "about": "The Dutch port at the mouth of the Maas, where ferries leave for Harwich.",
+   "zoom": 7,
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "paris",
+   "major": true,
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Valentin’s city, and the setting for his dinner party in The Secret Garden.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c005-p0081",
+    "c008-p0007",
+    "c009-p0002"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.864,
+   "lon": -4.252,
+   "region": "Scotland",
+   "about": "The Scottish city whose business takes Father Brown north before he reaches Glengyle.",
+   "zoom": 7,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.5,
+   "lon": -0.126,
+   "region": "London",
+   "about": "The seat of Parliament, the Abbey and the river bridge, and the scene of The Eye of Apollo.",
+   "zoom": 7,
+   "named": [
+    "c002-p0067",
+    "c009-p0001",
+    "c011-p0001",
+    "c012-p0014"
+   ],
+   "first": "c002-p0067"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A leafy hill suburb of north London, home to the heath and, in the last story, a tall house beside a railway line.",
+   "zoom": 7,
+   "named": [
+    "c002-p0034",
+    "c006-p0049",
+    "c013-p0003"
+   ],
+   "first": "c002-p0034"
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 51.461,
+   "lon": -0.216,
+   "region": "London",
+   "about": "A suburb in south-west London where the Christmas story is set.",
+   "zoom": 7,
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "harwich"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "ghent"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "route",
+   "route": [
+    "ghent",
+    "brussels",
+    "hook"
+   ],
+   "label": "Flambeau’s flight across the Low Countries, as the police tracked him"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "hook"
+  },
+  {
+   "at": "c002-p0061",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c002-p0067",
+   "kind": "mention",
+   "place": "westminster"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "putney"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "scene",
+   "place": "hampstead"
+  }
+ ]
+}
