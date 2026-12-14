@@ -1,0 +1,452 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented or uncertain places are marked approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Norris",
+ "description": "From Polk Street across the bay, and then south and east through the Sierra and the Nevada desert to Death Valley.",
+ "start": "polk",
+ "view": {
+  "center": [
+   -119.4,
+   37.4
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "sf",
+   "San Francisco and the bay",
+   [
+    "San Francisco",
+    "East Bay"
+   ]
+  ],
+  [
+   "gold",
+   "The gold country and the Sierra",
+   [
+    "Gold country"
+   ]
+  ],
+  [
+   "desert",
+   "Nevada and Owens Valley",
+   [
+    "Nevada and Owens Valley"
+   ]
+  ],
+  [
+   "valley",
+   "Panamint and Death Valley",
+   [
+    "Panamint and Death Valley"
+   ]
+  ],
+  [
+   "south",
+   "Southern California",
+   [
+    "Southern California"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "polk",
+   "name": "Polk Street, San Francisco",
+   "lat": 37.7925,
+   "lon": -122.4208,
+   "region": "San Francisco",
+   "names": [
+    "Polk Street",
+    "San Francisco"
+   ],
+   "about": "McTeague’s Dental Parlors, the flat above, the saloons and shops, and most of the story.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "presidio",
+   "name": "The Presidio and Cliff House",
+   "lat": 37.786,
+   "lon": -122.49,
+   "region": "San Francisco",
+   "names": [
+    "Presidio Reservation",
+    "Cliff House",
+    "Golden Gate"
+   ],
+   "about": "Where Marcus and McTeague walk on a Sunday, from the army post to the Golden Gate and the seaside resort at the Pacific.",
+   "zoom": 7
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland and the East Bay",
+   "lat": 37.8044,
+   "lon": -122.2712,
+   "region": "East Bay",
+   "names": [
+    "Oakland",
+    "B Street station"
+   ],
+   "about": "The Sieppes live across the bay, reached by ferry and local train.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "schuetzen",
+   "name": "Schuetzen Park",
+   "lat": 37.76,
+   "lon": -122.2,
+   "region": "East Bay",
+   "names": [
+    "Schuetzen Park"
+   ],
+   "about": "A picnic ground of the German rifle clubs across the bay. Position rough.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "lat": 38.5816,
+   "lon": -121.4944,
+   "region": "Gold country",
+   "names": [
+    "Sacramento"
+   ],
+   "about": "A railroad city, where Marcus served as a deputy during the strike and where McTeague once bought his steel engraving.",
+   "zoom": 7
+  },
+  {
+   "id": "colfax",
+   "name": "Colfax",
+   "lat": 39.1007,
+   "lon": -120.9533,
+   "region": "Gold country",
+   "names": [
+    "Colfax"
+   ],
+   "about": "The railroad stop where McTeague leaves the Overland train on his way back to the mine.",
+   "zoom": 7
+  },
+  {
+   "id": "bigdipper",
+   "name": "Big Dipper mine, Iowa Hill",
+   "lat": 39.1,
+   "lon": -120.86,
+   "region": "Gold country",
+   "names": [
+    "Big Dipper",
+    "Iowa Hill",
+    "Placer County"
+   ],
+   "about": "The gold mine in Placer County where McTeague grew up as a carboy, and where he hides. The mine is invented and placed near Iowa Hill.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "emigrant",
+   "name": "Emigrant Gap",
+   "lat": 39.3071,
+   "lon": -120.6446,
+   "region": "Gold country",
+   "names": [
+    "Emigrant Gap"
+   ],
+   "about": "A pass on the Overland railroad line, where McTeague crosses the Sierra on foot.",
+   "zoom": 7
+  },
+  {
+   "id": "truckee",
+   "name": "Truckee",
+   "lat": 39.328,
+   "lon": -120.1833,
+   "region": "Gold country",
+   "names": [
+    "Truckee"
+   ],
+   "about": "A railroad town where, a freight crew says, a man killed a livery-stable keeper.",
+   "zoom": 7
+  },
+  {
+   "id": "reno",
+   "name": "Reno",
+   "lat": 39.5296,
+   "lon": -119.8138,
+   "region": "Nevada and Owens Valley",
+   "names": [
+    "Reno"
+   ],
+   "about": "McTeague takes a southbound freight here.",
+   "zoom": 7
+  },
+  {
+   "id": "walker",
+   "name": "Walker Lake",
+   "lat": 38.7,
+   "lon": -118.72,
+   "region": "Nevada and Owens Valley",
+   "names": [
+    "Walker Lake"
+   ],
+   "about": "A desert lake in western Nevada along the freight line south.",
+   "zoom": 7
+  },
+  {
+   "id": "independence",
+   "name": "Independence",
+   "lat": 36.8031,
+   "lon": -118.2018,
+   "region": "Nevada and Owens Valley",
+   "names": [
+    "Independence"
+   ],
+   "about": "The nearest large town to Keeler, seat of Inyo County.",
+   "zoom": 7
+  },
+  {
+   "id": "whitney",
+   "name": "Mount Whitney",
+   "lat": 36.5786,
+   "lon": -118.2923,
+   "region": "Nevada and Owens Valley",
+   "names": [
+    "Mount Whitney"
+   ],
+   "about": "The Sierra’s highest peak, seen from the train.",
+   "zoom": 7
+  },
+  {
+   "id": "keeler",
+   "name": "Keeler",
+   "lat": 36.4891,
+   "lon": -117.8731,
+   "region": "Nevada and Owens Valley",
+   "names": [
+    "Keeler",
+    "Owen Lake"
+   ],
+   "about": "A one-street town at the end of the railroad on Owens Lake, where McTeague meets Cribbens.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "panamint",
+   "name": "Panamint Valley",
+   "lat": 36.1,
+   "lon": -117.3,
+   "region": "Panamint and Death Valley",
+   "names": [
+    "Panamint Valley",
+    "Panamint",
+    "Panamint Range"
+   ],
+   "about": "Cattle country and then mountains, where McTeague and Cribbens go prospecting.",
+   "zoom": 7
+  },
+  {
+   "id": "modoc",
+   "name": "Modoc",
+   "lat": 35.9,
+   "lon": -117.35,
+   "region": "Panamint and Death Valley",
+   "names": [
+    "Modoc"
+   ],
+   "about": "Marcus’s ranch headquarters, at the lower end of the Panamint Valley. Position rough.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "deathvalley",
+   "name": "Death Valley",
+   "lat": 36.3,
+   "lon": -116.9,
+   "region": "Panamint and Death Valley",
+   "names": [
+    "Death Valley"
+   ],
+   "about": "The salt flat and desert where the story ends.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gold-mountain",
+   "name": "Gold Mountain, Armagosa hills",
+   "lat": 36.3,
+   "lon": -116.5,
+   "region": "Panamint and Death Valley",
+   "names": [
+    "Gold Mountain",
+    "Armagosa",
+    "Armagosa Range"
+   ],
+   "about": "Cribbens’s goal beyond Death Valley, in the Amargosa hills, which the book spells Armagosa. Position rough.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "la",
+   "name": "Los Angeles",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "region": "Southern California",
+   "names": [
+    "Los Angeles"
+   ],
+   "about": "The Sieppes plan to buy an upholstering business in the suburbs here.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "polk"
+  ],
+  [
+   5,
+   "across the Presidio Reservation to the Golden Gate",
+   "presidio"
+  ],
+  [
+   6,
+   "to go to Schuetzen Park",
+   "schuetzen"
+  ],
+  [
+   6,
+   "edge of the town of Oakland",
+   "oakland"
+  ],
+  [
+   21,
+   null,
+   "bigdipper"
+  ],
+  [
+   22,
+   "He reached Reno Monday night",
+   "reno"
+  ],
+  [
+   22,
+   "At a place called Keeler it stopped definitely",
+   "keeler"
+  ],
+  [
+   22,
+   "that’s Death Valley",
+   "deathvalley"
+  ],
+  [
+   23,
+   null,
+   "modoc"
+  ]
+ ],
+ "routes": [
+  [
+   22,
+   "McTeague crossed the mountains on foot",
+   [
+    "bigdipper",
+    "emigrant",
+    "reno",
+    "walker",
+    "independence",
+    "keeler"
+   ],
+   "McTeague’s flight, on foot over the Sierra and then by freight"
+  ],
+  [
+   22,
+   "By noon they were climbing the eastern slope of the Panamint Range",
+   [
+    "keeler",
+    "panamint",
+    "deathvalley"
+   ],
+   "Toward Death Valley"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "I was in Sacramento once",
+   "sacramento"
+  ],
+  [
+   12,
+   "spent a memorable week in Sacramento",
+   "sacramento"
+  ],
+  [
+   8,
+   "gasfitter in Oakland",
+   "oakland"
+  ],
+  [
+   10,
+   "suburbs of Los Angeles",
+   "la"
+  ],
+  [
+   21,
+   "McTeague had left the Overland train at Colfax",
+   "colfax"
+  ],
+  [
+   22,
+   "done for” a livery-stable keeper at Truckee",
+   "truckee"
+  ],
+  [
+   22,
+   "Mount Whitney leaped over the horizon",
+   "whitney"
+  ],
+  [
+   22,
+   "After leaving Walker Lake",
+   "walker"
+  ],
+  [
+   22,
+   "Gold Mountain",
+   "gold-mountain"
+  ],
+  [
+   22,
+   "Walker Lake",
+   "walker"
+  ],
+  [
+   23,
+   "Independence, the nearest large town",
+   "independence"
+  ],
+  [
+   23,
+   "Modoc",
+   "modoc"
+  ],
+  [
+   22,
+   "Panamint Valley",
+   "panamint"
+  ]
+ ]
+}
