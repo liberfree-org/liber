@@ -1,0 +1,204 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Jungle Island and the Ugambi River are invented and are not drawn.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "description": "The real places the story names, from London and Paris to the coast of West Africa. The island and the river are invented, so they are not marked.",
+ "start": "london",
+ "view": {
+  "center": [
+   -5,
+   25
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "britain",
+   "England and France",
+   [
+    "England",
+    "France"
+   ]
+  ],
+  [
+   "africa",
+   "Africa",
+   [
+    "Africa",
+    "South Africa",
+    "Tanzania"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "United States"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Home of the Claytons’ town house, from which the baby is snatched, and where the story ends.",
+   "major": true,
+   "zoom": 6
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Tarzan is visiting D’Arnot when the news breaks.",
+   "zoom": 6
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.129,
+   "lon": 1.308,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "Channel port where the Kincaid waits, and the setting of the trap.",
+   "major": true,
+   "zoom": 6
+  },
+  {
+   "id": "channel",
+   "name": "English Channel",
+   "lat": 50.2,
+   "lon": 0.0,
+   "region": "England",
+   "names": [
+    "Channel"
+   ],
+   "about": "The narrow sea between England and France. Tarzan crosses it to see D’Arnot.",
+   "zoom": 6
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "United States",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "Jane’s home town, mentioned in passing.",
+   "zoom": 6
+  },
+  {
+   "id": "capegh",
+   "name": "Cape of Good Hope",
+   "lat": -34.357,
+   "lon": 18.474,
+   "region": "South Africa",
+   "names": [
+    "Cape of Good Hope"
+   ],
+   "about": "The southern tip of Africa. Tarzan reasons that the Kincaid could not have sailed so far.",
+   "zoom": 6
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.165,
+   "lon": 39.202,
+   "region": "Tanzania",
+   "names": [
+    "Zanzibar"
+   ],
+   "about": "East African island port, named as the far end of a journey across the continent.",
+   "zoom": 6
+  },
+  {
+   "id": "westafrica",
+   "name": "West Coast of Africa",
+   "lat": 3.0,
+   "lon": 8.0,
+   "region": "Africa",
+   "names": [
+    "West Coast",
+    "west coast"
+   ],
+   "about": "The coast where Jungle Island and the Ugambi lie. Both are invented, so this marks only the general region.",
+   "major": true,
+   "approx": true,
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   2,
+   "As these two talked in Paris",
+   "paris"
+  ],
+  [
+   2,
+   "It was nine-forty-five that night",
+   "dover"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   2,
+   "to his London town house",
+   "london"
+  ],
+  [
+   2,
+   "across the Channel",
+   "channel"
+  ],
+  [
+   10,
+   "both in Baltimore and London",
+   "baltimore"
+  ],
+  [
+   5,
+   "round the Cape of Good Hope",
+   "capegh"
+  ],
+  [
+   12,
+   "to Zanzibar",
+   "zanzibar"
+  ],
+  [
+   5,
+   "west coast of the African continent",
+   "westafrica"
+  ]
+ ]
+}
