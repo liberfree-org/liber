@@ -5,7 +5,7 @@ FIRST BUILD ONLY for the chapter text: once the book's paragraph IDs are locked
 
   python3 tools/the-journals-of-lewis-and-clark/build.py pg8419.txt
 
-Writes one chapter per month (ch-001 = May 1804 ... ch-029 = September 1806).
+Writes one chapter per half month (ch-001 = 14-15 May 1804 ... last = 16-26 September 1806).
 Each day is a <section class="day" id="dYYYY-MM-DD">; each journal-keeper's entry an
 <article class="entry"> with an <h3> naming the writer. Spelling is the writers' own.
 """
@@ -17,7 +17,7 @@ BOOK = ROOT / "books" / "the-journals-of-lewis-and-clark"
 TITLE = "The Journals of Lewis and Clark"
 MONTHS = "January February March April May June July August September October November December".split()
 FULL = {"Clark": "William Clark", "Lewis": "Meriwether Lewis", "Ordway": "John Ordway",
-        "Whitehouse": "Joseph Whitehouse", "Lewis and Clark": "Lewis and Clark",
+        "Whitehouse": "Joseph Whitehouse", "Gass": "Patrick Gass", "Lewis and Clark": "Lewis and Clark",
         "Clark and Whitehouse": "Clark and Whitehouse"}
 HEAD = re.compile(r"^\[([A-Za-z ]+), ([A-Z][a-z]+) (\d{1,2})(?:st|nd|rd|th)?, (18\d\d)\]\s*$")
 
@@ -75,11 +75,22 @@ def page(title, n, total, body):
 """
 
 
+VOICES = {"ordway": "Ordway", "gass": "Gass"}  # voices/<file>.json from voices.py
+
+
 def main(src):
     entries = parse(Path(src).read_text(encoding="utf-8"))
+    # Sergeants' diaries go after the captains' entries for the same day.
+    for f, who in VOICES.items():
+        p = Path(__file__).resolve().parent / "voices" / f"{f}.json"
+        if p.exists():
+            for v in json.loads(p.read_text(encoding="utf-8")):
+                entries.append({"who": who, "date": datetime.date.fromisoformat(v["date"]), "paras": v["paras"]})
+    order = {"Clark": 0, "Lewis": 0, "Lewis and Clark": 0, "Clark and Whitehouse": 0, "Ordway": 1, "Gass": 2}
+    entries.sort(key=lambda e: (e["date"], order.get(e["who"], 3)))
     months = []
     for e in entries:
-        key = (e["date"].year, e["date"].month)
+        key = (e["date"].year, e["date"].month, e["date"].day > 15)  # half a month per chapter keeps pages fast on phones
         if not months or months[-1]["key"] != key:
             months.append({"key": key, "days": []})
         days = months[-1]["days"]
@@ -91,8 +102,9 @@ def main(src):
     chapters = []
     for n, mo in enumerate(months, 1):
         c = f"c{n:03d}"
-        y, m = mo["key"]
-        title = f"{MONTHS[m-1]} {y}"
+        y, m, late = mo["key"]
+        first, last = mo["days"][0]["date"].day, mo["days"][-1]["date"].day
+        title = f"{first}–{last} {MONTHS[m-1]} {y}" if first != last else f"{first} {MONTHS[m-1]} {y}"
         out = [f'<section class="chapter month" id="{c}">',
                f'  <h1 id="{c}-h">{title}</h1>']
         pn = 0

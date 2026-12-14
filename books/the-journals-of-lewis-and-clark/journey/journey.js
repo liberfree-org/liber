@@ -13,7 +13,7 @@ const END = Date.UTC(1806, 8, 26);     // last journal day
 const DAY = 86400000;
 const NDAYS = Math.round((END - START) / DAY) + 1;
 const Z_SKY = 5.0, Z_GROUND = 12.4;
-const WHO = { clark: "Clark", lewis: "Lewis", ordway: "Ordway", whitehouse: "Whitehouse", "lewis-and-clark": "Lewis and Clark", "clark-and-whitehouse": "Clark and Whitehouse" };
+const WHO = { clark: "Clark", lewis: "Lewis", ordway: "Ordway", gass: "Gass", whitehouse: "Whitehouse", "lewis-and-clark": "Lewis and Clark", "clark-and-whitehouse": "Clark and Whitehouse" };
 const MONTHS = "January February March April May June July August September October November December".split(" ");
 
 const iso = (i) => new Date(START + i * DAY).toISOString().slice(0, 10);
