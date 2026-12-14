@@ -13,6 +13,15 @@
   "edition": "2026-12-14",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/edgar-wallace/the-crimson-circle",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Clockmaker",
+    "artist": "Yrjö Ollila",
+    "year": "1921",
+    "source": "https://standardebooks.org/ebooks/edgar-wallace/the-crimson-circle",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 14 Dec 2026)",
   "chapters": [
     {
@@ -283,6 +292,41 @@
       "title": "Chapter XLIII",
       "subtitle": "The Story Continued",
       "words": 1995
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "1920s London and its police, money, banks and crime slang, the guillotine and the gold rushes, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, without giving away who leads the Circle.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Anna Simon’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
