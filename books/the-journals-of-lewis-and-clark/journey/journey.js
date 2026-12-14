@@ -110,11 +110,14 @@ const marker = new maplibregl.Marker({ element: Object.assign(document.createEle
 
 /* ---------- calendar ribbon ---------- */
 const ribbon = $("ribbon");
+const beasts = route.pictures?.animals?.animals || [];
+const beastDays = {};
+beasts.forEach((a) => (beastDays[a.date] = (beastDays[a.date] || []).concat(a)));
 {
   const parts = ['<span class="pad"></span>'];
   for (let i = 0; i < NDAYS; i++) {
     const s = iso(i), d = new Date(START + i * DAY), j = byDate[s];
-    const cls = ["day", j ? "" : "none", mapped[s] ? "" : "off"].join(" ");
+    const cls = ["day", j ? "" : "none", mapped[s] ? "" : "off", beastDays[s] ? "beast" : ""].join(" ");
     const mon = d.getUTCDate() === 1 || i === 0 ? `<span class="mon">${MONTHS[d.getUTCMonth()].slice(0, 3)} ${d.getUTCFullYear()}</span>` : "";
     const dots = j ? j.who.map((w) => `<i class="${esc(w.toLowerCase().split(" ")[0])}"></i>`).join("") : "";
     parts.push(`<span class="${cls}" data-i="${i}">${mon}${d.getUTCDate()}<span class="wd">${"SMTWTFS"[d.getUTCDay()]}</span><span class="dots">${dots}</span></span>`);
@@ -208,7 +211,19 @@ function chapter(n) {
   if (!chapters[n]) chapters[n] = fetch(`../ch-${String(n).padStart(3, "0")}.html`).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, "text/html"));
   return chapters[n];
 }
-let entries = [], voice = 0, sceneDay = -1;
+let entries = [], voice = 0, sceneDay = -1, pics = [], picAt = 0;
+function showPic() {
+  const fig = $("spic"), p = pics[picAt];
+  fig.hidden = !p; if (!p) return;
+  fig.classList.remove("big");
+  fig.querySelector("img").src = "../" + p.file;
+  fig.querySelector("img").alt = p.alt;
+  $("spcap").textContent = p.cap;
+  $("spnote").hidden = !p.note;
+  if (p.note) $("spnote").innerHTML = esc(p.note) + ' <span class="ai">Note by Claude (AI).</span>';
+  $("spnext").hidden = pics.length < 2;
+  $("spnext").textContent = `Picture ${picAt + 1} of ${pics.length} ›`;
+}
 async function showScene(i) {
   const s = iso(i), j = byDate[s], m = mapped[s];
   sceneDay = i; stopReading();
@@ -217,13 +232,12 @@ async function showScene(i) {
   let pl = m ? (m.label || "Approximate camp") : "";
   if (m && m.lewis) pl = "Clark: " + (m.label || "approximate camp") + " · Lewis: " + (m.lewis.label || "approximate camp");
   $("splace").textContent = pl;
-  const pic = (route.pictures?.pictures || []).find((x) => x.from <= s && s <= x.to), fig = $("spic");
-  if (pic) {
-    fig.hidden = false; fig.classList.remove("big");
-    fig.querySelector("img").src = "../" + pic.file;
-    fig.querySelector("img").alt = pic.title;
-    fig.querySelector("figcaption").textContent = `${pic.title}. ${route.pictures.artist}, ${pic.year}, some thirty years after the Corps passed.`;
-  } else fig.hidden = true;
+  // pictures for the day: the animals first described today, then a Bodmer plate for the stretch
+  pics = (beastDays[s] || []).map((a) => ({ file: a.file, alt: a.title,
+    cap: `${a.title}. ${route.pictures.animals.credit}, plate ${a.plate}.`, note: a.note }));
+  const bp = (route.pictures?.pictures || []).find((x) => x.from <= s && s <= x.to);
+  if (bp) pics.push({ file: bp.file, alt: bp.title, cap: `${bp.title}. ${route.pictures.artist}, ${bp.year}, some thirty years after the Corps passed.` });
+  picAt = 0; showPic();
   const cm = (route.pictures?.maps?.maps || []).find((x) => !x.number.startsWith("14") && x.from <= s && s <= x.to)
     || (route.pictures?.maps?.maps || []).find((x) => x.from <= s && s <= x.to);
   $("cmap").hidden = !cm;
@@ -266,7 +280,8 @@ function renderEntry() {
 }
 $("mvclose").onclick = () => ($("mapview").hidden = true);
 $("mvzoom").onclick = () => $("mapview").classList.toggle("zoom");
-$("spic").addEventListener("click", () => $("spic").classList.toggle("big"));
+$("spic").querySelector("img").addEventListener("click", () => $("spic").classList.toggle("big"));
+$("spnext").onclick = () => { picAt = (picAt + 1) % pics.length; showPic(); };
 $("voices").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; stopReading(); voice = +b.dataset.k; renderEntry(); });
 
 /* ---------- read aloud (device voice) ---------- */

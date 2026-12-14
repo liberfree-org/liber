@@ -78,6 +78,10 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); borde
 .spic img { display: block; width: 100%; max-height: 22vh; object-fit: cover; border-radius: 8px; background: #e8dfcc; cursor: zoom-in; }
 .spic.big img { max-height: 48vh; object-fit: contain; cursor: zoom-out; }
 .spic figcaption { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.spnext { font: inherit; font-size: 12px; border: 1px solid #cdbfa6; background: none; color: var(--ink); border-radius: 10px; padding: 0 8px; margin-left: 4px; cursor: pointer; }
+.spnote { display: block; color: var(--ink); font-style: italic; margin-top: 2px; }
+.spnote .ai { font-style: normal; color: var(--muted); font-size: 11px; }
+.day.beast::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 10px; height: 3px; margin-left: -5px; border-radius: 2px; background: #8a5a2b; }
 .mapview { position: fixed; inset: 0; z-index: 20; background: #2b2420; color: #f6f0e3; display: flex; flex-direction: column; }
 .mapview[hidden] { display: none; }
 .mapview-bar { display: flex; gap: 8px; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px; font-size: 14px; }
