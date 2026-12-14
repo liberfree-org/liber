@@ -171,7 +171,7 @@ ${ANALYTICS}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="${depth}">Bookstream</a>
-  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/">Account</a></nav>
+  <nav class="nav" aria-label="Main"><a href="${depth}browse/">Browse</a><a href="${depth}paths/">Paths</a><a href="${depth}about/">About</a><a href="https://liberfree.org/help/">Help</a><a href="${depth}account/" aria-label="Me: my books, notes and account">Me</a></nav>
   <form class="search" action="${depth}search/" role="search"><input type="search" name="q" placeholder="Search titles, authors, genres" aria-label="Search books"><button aria-label="Search">Search</button></form>
 </header>
 <main id="main">
