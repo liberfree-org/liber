@@ -1,0 +1,209 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London’s streets, a stay on the Kent coast, and the country house.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "MacDonald",
+ "view": {
+  "center": [
+   0.6,
+   50.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "about": "Most of the story happens here: the Colemans’ house, the mews, the cab stands of Pall Mall and Cockspur Street, the hospital.",
+   "major": true,
+   "named": [
+    "c003-p0084",
+    "c004-p0001",
+    "c005-p0004",
+    "c015-p0001",
+    "c017-p0011",
+    "c021-p0086",
+    "c026-p0033",
+    "c027-p0002",
+    "c035-p0015",
+    "c036-p0029"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "primrose",
+   "name": "Primrose Hill",
+   "lat": 51.5395,
+   "lon": -0.1608,
+   "region": "London",
+   "about": "North Wind sets Diamond down here on their first flight over London.",
+   "named": [
+    "c003-p0084"
+   ],
+   "first": "c003-p0084"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4412,
+   "lon": 0.3686,
+   "region": "Kent",
+   "about": "A town on the Thames estuary, named by a passenger on a bad night.",
+   "named": [
+    "c026-p0012"
+   ],
+   "first": "c026-p0012"
+  },
+  {
+   "id": "sandwich",
+   "name": "Sandwich",
+   "lat": 51.2757,
+   "lon": 1.3407,
+   "region": "Kent",
+   "about": "An old Kent town, once a great seaport, where Diamond stays with his aunt.",
+   "major": true,
+   "named": [
+    "c009-p0009",
+    "c011-p0020",
+    "c012-h",
+    "c013-p0077",
+    "c015-p0008",
+    "c017-p0043",
+    "c018-p0010"
+   ],
+   "first": "c009-p0009"
+  },
+  {
+   "id": "ramsgate",
+   "name": "Ramsgate",
+   "lat": 51.3355,
+   "lon": 1.4195,
+   "region": "Kent",
+   "about": "A seaside town a few miles up the coast, named as the place Diamond’s uncle has business.",
+   "named": [
+    "c012-p0017"
+   ],
+   "first": "c012-p0017"
+  },
+  {
+   "id": "epping",
+   "name": "Epping Forest",
+   "lat": 51.66,
+   "lon": 0.05,
+   "region": "Essex",
+   "about": "Woodland north-east of London where Joseph once took Diamond.",
+   "named": [
+    "c013-p0031"
+   ],
+   "first": "c013-p0031"
+  },
+  {
+   "id": "kent",
+   "name": "Kent countryside",
+   "lat": 51.2,
+   "lon": 0.75,
+   "region": "Kent",
+   "about": "Where Mr. Raymond buys his country house. The house, The Mound, is invented, so its position here is rough.",
+   "approx": true,
+   "named": [
+    "c033-p0090",
+    "c034-p0038"
+   ],
+   "first": "c033-p0090"
+  },
+  {
+   "id": "switzerland",
+   "name": "Switzerland",
+   "lat": 46.8,
+   "lon": 8.2,
+   "region": "Switzerland",
+   "about": "Where Mr. Raymond is ill and kept away from London.",
+   "named": [
+    "c033-p0100"
+   ],
+   "first": "c033-p0100"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0084",
+   "kind": "scene",
+   "place": "primrose"
+  },
+  {
+   "at": "c009-p0030",
+   "kind": "scene",
+   "place": "sandwich"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "sandwich"
+  },
+  {
+   "at": "c012-p0017",
+   "kind": "mention",
+   "place": "ramsgate"
+  },
+  {
+   "at": "c013-p0031",
+   "kind": "mention",
+   "place": "epping"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "route",
+   "route": [
+    "sandwich",
+    "london"
+   ],
+   "label": "Home from the Kent coast by road"
+  },
+  {
+   "at": "c026-p0012",
+   "kind": "mention",
+   "place": "gravesend"
+  },
+  {
+   "at": "c033-p0090",
+   "kind": "mention",
+   "place": "kent"
+  },
+  {
+   "at": "c033-p0100",
+   "kind": "mention",
+   "place": "switzerland"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "kent"
+  }
+ ]
+}
