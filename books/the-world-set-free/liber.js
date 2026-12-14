@@ -2371,8 +2371,6 @@
       nav.appendChild(sh);
     }
     nav.appendChild(btn("‹", "Previous page", function () { go(-1); }, "lx-turn"));
-    var contents = el("a", "lx-contents", "Contents"); contents.href = "index.html";
-    nav.appendChild(contents);
     nav.appendChild(btn(headingShort() + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       headingShort() + ". Go to another chapter", chapterPicker, "lx-where"));
     nav.lastChild.style.whiteSpace = "nowrap";
