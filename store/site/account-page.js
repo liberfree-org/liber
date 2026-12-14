@@ -6,62 +6,405 @@
   var params = new URLSearchParams(location.search);
   function fmtDate(d) { return new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); }
 
-  /* ---------- Account ---------- */
-  function signInForm() {
-    var why = params.get("why");
-    box.innerHTML =
-      (why === "quote" ? '<p class="note">Create a free account to keep your quotes. Your quote is saved as soon as you sign in.</p>' :
-        why === "share" ? '<p class="note">Create a free account to share your notes by link.</p>' : "") +
-      '<p>Sign in or create your free account with your email. No password: we email you a sign-in link.</p>' +
-      '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" maxlength="254"></label>' +
-      '<button class="btn primary" type="submit">Email me a sign-in link</button></form>' +
-      '<form class="acct-form" id="code" hidden><p class="note" id="sent"></p>' +
-      '<label>Or type the code from the email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>' +
-      '<button class="btn" type="submit">Sign in with code</button></form>' +
-      '<p class="err" id="err" role="alert"></p>' +
-      '<h2>What you get</h2><ul class="perks">' +
-      "<li><strong>My quotes:</strong> save any passage from Share, find it again on any device.</li>" +
-      "<li><strong>My notes everywhere:</strong> your notes back up and follow you when you sign in on another device.</li>" +
-      "<li><strong>Share your notes</strong> as a link anyone can open.</li>" +
-      "<li><strong>Premium free for your first year:</strong> new features as we build them. After that, $5 a month or $50 a year, or stay on Free.</li></ul>" +
-      '<p class="note">Reading never needs an account. Your quotes and notes are private to you; export or delete them any time.</p>';
-    var email = "";
-    document.getElementById("send").addEventListener("submit", function (e) {
-      e.preventDefault();
-      email = e.target.email.value.trim();
-      var b = e.target.querySelector("button"); b.disabled = true;
-      A.sendLink(email).then(function () {
-        document.getElementById("sent").textContent = "Check " + email + " for your sign-in link. It works on this device.";
-        document.getElementById("code").hidden = false; err("");
-      }).catch(function (x) { err(x.message); }).then(function () { b.disabled = false; });
+  /* ---------- Account: the reader page ----------
+     One page for everything a reader has here: books (Reading, Want to read, Read), notes, quotes,
+     shares, membership, devices and sync, bookplate, and their data. Without an account it shows what
+     this device knows, and nothing leaves the device. No reading-time estimates, ever. */
+  function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ago(t) {
+    var s = (Date.now() - t) / 1000;
+    if (s < 90) return "just now";
+    if (s < 5400) return Math.round(s / 60) + " minutes ago";
+    if (s < 129600) return Math.round(s / 3600) + " hours ago";
+    if (s < 3888000) return Math.round(s / 86400) + " days ago";
+    return fmtDate(t);
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
+
+  var cat = null, catP = null;
+  function catalog() {
+    if (!catP) catP = fetch("/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
+      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); return cat;
+    }).catch(function () { cat = {}; return cat; });
+    return catP;
+  }
+  var manifests = {};
+  function manifest(slug) {
+    if (!manifests[slug]) manifests[slug] = fetch("/" + slug + "/book.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return manifests[slug];
+  }
+
+  /* Everything this device knows about your books. */
+  function localData() {
+    var places = {}, notes = {}, keys = [];
+    try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) {}
+    keys.forEach(function (k) {
+      var m = /^liber:\/(?:shelf\/books\/)?([a-z0-9-]+)\/(place|mynotes)$/.exec(k || "");
+      if (!m) return;
+      var v = load(k, null);
+      if (m[2] === "place" && v && v.file) {
+        var old = places[m[1]];
+        if (!old || (v.ch || 0) > (old.ch || 0)) places[m[1]] = v;
+      }
+      if (m[2] === "mynotes" && v && v.length) notes[m[1]] = (notes[m[1]] || []).concat(v);
     });
-    document.getElementById("code").addEventListener("submit", function (e) {
-      e.preventDefault();
-      A.verifyCode(email, e.target.code.value.trim()).catch(function (x) { err(x.message); });
+    var kept = {};
+    load("liber:shelf", []).forEach(function (b) { kept[b.slug] = b; });
+    return { places: places, notes: notes, kept: kept };
+  }
+  function pct(p, total) {
+    if (!p || !p.ch || !total) return 0;
+    return Math.max(1, Math.min(100, Math.round(((p.ch - 1) + (p.pages ? (p.page || 1) / p.pages : 0)) / total * 100)));
+  }
+  function streak(days) {
+    var set = {}, n = 0, d = new Date();
+    days.forEach(function (x) { set[x] = 1; });
+    function key(dt) { return dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2); }
+    if (!set[key(d)]) d.setDate(d.getDate() - 1);   /* today not read yet: the streak still counts to yesterday */
+    while (set[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  var state = { tab: "reading", member: null, quotes: null, serverNotes: [], devices: null, syncDoc: null };
+
+  function shell() {
+    box.innerHTML =
+      '<header class="me-head"><div class="me-avatar" id="me-av" aria-hidden="true"></div><div><p class="me-name" id="me-name"></p>' +
+        '<p class="me-sub" id="me-sub"></p></div></header>' +
+      '<div class="me-stats" id="me-stats"></div>' +
+      '<section class="me-sec" aria-labelledby="h-books"><h2 id="h-books">My books</h2>' +
+        '<div class="me-tabs" role="tablist" id="me-tabs"></div><div id="me-books"><p class="note">Loading…</p></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-member"><h2 id="h-member">Membership</h2><div id="me-member"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-notes"><h2 id="h-notes">My notes</h2><div id="me-notes"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-quotes"><h2 id="h-quotes">My quotes</h2><div id="me-quotes"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-shares"><h2 id="h-shares">My shares</h2><div id="me-shares"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-dev"><h2 id="h-dev">Devices and sync</h2><div id="me-dev"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-plate"><h2 id="h-plate">Bookplate</h2><div id="me-plate"></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-data"><h2 id="h-data">My data</h2><div id="me-data"></div></section>' +
+      '<p class="err" id="err" role="alert"></p>';
+  }
+
+  function render() {
+    if (qbox) quotesView();
+    if (!box) return;
+    shell();
+    drawAll();
+    catalog().then(drawAll);
+    if (A.signedIn()) {
+      A.membership().then(function (m) { state.member = m || { plan: "free" }; drawAll(); })
+        .catch(function (x) { state.member = { error: x.message }; drawAll(); });
+      A.rest("quotes?select=id,quote,book_title,book_slug,author,url,created_at&order=created_at.desc").then(function (r) { state.quotes = r || []; drawAll(); })
+        .catch(function () { state.quotes = []; drawAll(); });
+      A.rest("book_notes?select=book_slug,items,updated_at,share_id").then(function (r) { state.serverNotes = r || []; drawAll(); }).catch(function () {});
+      A.rest("member_devices?select=device_id,name,first_seen,last_seen&order=last_seen.desc").then(function (r) { state.devices = r || []; drawAll(); }).catch(function () { state.devices = []; });
+      A.seeDevice();
+      A.syncList().then(drawAll);
+    }
+    window.addEventListener("liber-sync", function (e) { state.syncDoc = (e.detail && e.detail.doc) || state.syncDoc; drawDevices(); drawBooks(); });
+    if (window.LiberSync && window.LiberSync.state()) window.LiberSync.sync();
+  }
+  function drawAll() { drawHead(); drawBooks(); drawMember(); drawNotes(); drawQuotes(); drawShares(); drawDevices(); drawPlate(); drawData(); }
+
+  /* ---------- who ---------- */
+  function plateName() { var b = load("liber:bookplate", {}) || {}; return (b.name || "").trim(); }
+  function tier() {
+    if (!A.signedIn()) return { name: "Private", cls: "private" };
+    var m = state.member;
+    if (!m || m.error) return { name: "Free", cls: "free" };
+    if (m.plan === "premium") return { name: "Premium", cls: "premium" };
+    if (new Date(m.premium_until) > new Date()) return { name: "Premium · free year", cls: "premium" };
+    return { name: "Free", cls: "free" };
+  }
+  function drawHead() {
+    var name = plateName() || (A.signedIn() ? A.email() : "") || "Your reading", t = tier();
+    document.getElementById("me-av").textContent = (name.charAt(0) || "B").toUpperCase();
+    document.getElementById("me-name").textContent = name;
+    document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
+      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "") : "Reading privately on this device");
+    var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
+    var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
+      [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
+    document.getElementById("me-stats").innerHTML = tiles.map(function (x) {
+      return '<div class="me-stat"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>";
+    }).join("");
+  }
+
+  /* ---------- books ---------- */
+  function books() {
+    var L = localData(), list = A.list(), out = { reading: [], want: [], read: [] }, seen = {};
+    var other = {};
+    var doc = state.syncDoc || (window.LiberSync && window.LiberSync.doc && window.LiberSync.doc());
+    if (doc && doc.books) Object.keys(doc.books).forEach(function (id) {
+      var b = doc.books[id], m = /\/([a-z0-9-]+)\.liber(\?|$)/.exec(b.source || "") || /:([a-z0-9-]+)$/.exec(id);
+      if (m && b.place) other[m[1]] = { place: b.place, dev: b.dev, title: b.title, author: b.author };
+    });
+    function add(slug) {
+      if (seen[slug]) return; seen[slug] = 1;
+      var st = list[slug] && list[slug].s, p = L.places[slug], o = other[slug];
+      if (st === "none") return;
+      var s = st || (p || o ? "reading" : null);
+      if (!s) return;
+      var c = (cat && cat[slug]) || {}, k = L.kept[slug] || {};
+      out[s].push({ slug: slug, s: s, t: (list[slug] && list[slug].t) || 0, title: c.t || k.title || (o && o.title) || slug, author: c.a || k.author || (o && o.author) || "",
+        place: p || (o && o.place) || null, elsewhere: !p && o ? o.dev : null, kept: !!L.kept[slug], chapters: k.chapters || 0 });
+    }
+    Object.keys(list).forEach(add); Object.keys(L.places).forEach(add); Object.keys(L.kept).forEach(add); Object.keys(other).forEach(add);
+    out.reading.sort(function (a, b) { return b.t - a.t; }); out.want.sort(function (a, b) { return b.t - a.t; }); out.read.sort(function (a, b) { return b.t - a.t; });
+    return out;
+  }
+  var TABS = [["reading", "Reading"], ["want", "Want to read"], ["read", "Read"]];
+  function drawBooks() {
+    var d = books(), tabs = document.getElementById("me-tabs");
+    if (!tabs) return;
+    tabs.innerHTML = TABS.map(function (t) {
+      return '<button role="tab" type="button" data-tab="' + t[0] + '" aria-selected="' + (state.tab === t[0]) + '">' + t[1] + " <span>" + d[t[0]].length + "</span></button>";
+    }).join("");
+    tabs.querySelectorAll("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { state.tab = b.dataset.tab; drawBooks(); }); });
+    var rows = d[state.tab], el = document.getElementById("me-books");
+    if (!rows.length) {
+      el.innerHTML = '<p class="note">' + (state.tab === "reading" ? "Books you open here show up as you read. <a href=\"/browse/\">Find a book ›</a>" :
+        state.tab === "want" ? "Tap <strong>Want to read</strong> on any book’s page to keep it here. <a href=\"/browse/\">Browse ›</a>" :
+        "Books you finish land here. You can also move a book here yourself.") + "</p>";
+      return;
+    }
+    el.innerHTML = '<ul class="me-books">' + rows.map(function (b) {
+      var href = "/" + b.slug + "/" + (b.place && b.place.file && !b.elsewhere ? b.place.file + (b.place.id ? "#" + b.place.id : "") : "");
+      var where = b.place && b.place.ch ? (b.place.label || "Chapter " + b.place.ch) : (b.s === "want" ? "Not started" : "");
+      return '<li data-slug="' + esc(b.slug) + '"><a class="me-cover" href="/books/' + esc(b.slug) + '/"><img src="/covers/' + esc(b.slug) + '.jpg" alt="" loading="lazy"></a>' +
+        '<div class="me-bk"><a class="me-t" href="/books/' + esc(b.slug) + '/">' + esc(b.title) + '</a><div class="me-a">' + esc(b.author) + "</div>" +
+        '<div class="me-where" data-where>' + esc(where) + (b.elsewhere ? " · on your " + esc(b.elsewhere) : "") + (b.kept ? " · kept offline" : "") + "</div>" +
+        (b.place && b.place.ch && b.s === "reading" ? '<div class="me-bar" aria-hidden="true"><i data-bar style="width:0"></i></div>' : "") +
+        '<div class="me-row"><a class="btn small primary" href="' + esc(href) + '">' + (b.s === "read" ? "Read again" : b.place ? "Continue" : "Start") + "</a>" +
+        '<label class="me-move"><span class="sr">Move ' + esc(b.title) + '</span><select data-move>' +
+          '<option value="">Move to…</option><option value="reading">Reading</option><option value="want">Want to read</option><option value="read">Read</option><option value="none">Remove from my books</option>' +
+        "</select></label></div></div></li>";
+    }).join("") + "</ul>";
+    el.querySelectorAll("[data-move]").forEach(function (s) {
+      s.addEventListener("change", function () {
+        if (!s.value) return;
+        A.setStatus(s.closest("li").dataset.slug, s.value).then(drawAll);
+        drawAll();
+      });
+    });
+    /* Chapter counts come from each book's own book.json. */
+    rows.forEach(function (b) {
+      if (!b.place || !b.place.ch) return;
+      (b.chapters ? Promise.resolve({ chapters: { length: b.chapters } }) : manifest(b.slug)).then(function (m) {
+        var total = m && m.chapters ? m.chapters.length : 0, li = el.querySelector('li[data-slug="' + b.slug + '"]');
+        if (!li || !total) return;
+        var w = li.querySelector("[data-where]");
+        if (!b.place.label) w.firstChild && (w.firstChild.textContent = "Chapter " + b.place.ch + " of " + total + w.firstChild.textContent.replace(/^Chapter \d+/, ""));
+        var bar = li.querySelector("[data-bar]"); if (bar) bar.style.width = pct(b.place, total) + "%";
+      });
     });
   }
-  function err(m) { var e = document.getElementById("err"); if (e) e.textContent = m; }
-  function accountView() {
-    box.innerHTML = '<p>Signed in as <strong>' + esc(A.email() || "you") + "</strong>.</p><p id=\"plan\">Checking your plan…</p>" +
-      '<p><a class="btn primary" href="/quotes/">My quotes</a> <a class="btn" href="/shelf/">My shelf</a></p>' +
-      "<h2>Your data</h2><p>Your notes sync with each book you open while signed in. Export them from ⚙ › My notes in any book.</p>" +
-      '<p><button class="btn" id="out">Sign out</button> <button class="btn" id="del">Delete my account</button></p>' +
-      '<p class="err" id="err" role="alert"></p>';
-    A.membership().then(function (m) {
-      var p = document.getElementById("plan");
-      if (!m) { p.textContent = "Free account."; return; }
-      var until = new Date(m.premium_until);
-      p.innerHTML = m.plan === "premium" ? "<strong>Premium.</strong>" :
-        until > new Date() ? "<strong>Free, with Premium included until " + esc(fmtDate(until)) + ".</strong> Member since " + esc(fmtDate(m.created_at)) + "." :
-        "<strong>Free.</strong> Premium is $5 a month or $50 a year (coming soon).";
-    }).catch(function (x) { document.getElementById("plan").textContent = "Couldn’t load your plan: " + x.message; });
-    document.getElementById("out").addEventListener("click", function () { A.signOut().then(render); });
-    document.getElementById("del").addEventListener("click", function () {
-      if (!window.confirm("Delete your account, quotes and backed-up notes? Notes on this device stay.")) return;
+
+  /* ---------- membership ---------- */
+  function perks() {
+    return (A.tiers || []).map(function (t) {
+      return '<div class="me-tier"><strong>' + esc(t.name) + '</strong> <span class="note">' + esc(t.price) + "</span><ul>" +
+        t.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
+    }).join("");
+  }
+  function drawMember() {
+    var el = document.getElementById("me-member");
+    if (!el) return;
+    if (!A.signedIn()) {
+      if (el.querySelector("#send")) return;   /* keep a half-typed email */
+      el.innerHTML = '<p><span class="me-badge private">Private</span> No account. Everything on this page lives only on this device, and nothing about your reading leaves it.</p>' +
+        '<p>A free account keeps your books, notes and quotes on every device, and includes <strong>a free year of Premium</strong>. No password: we email you a sign-in link.</p>' +
+        (params.get("why") === "quote" ? '<p class="note">Your quote is saved as soon as you sign in.</p>' : params.get("why") === "share" ? '<p class="note">Sign in to share your notes by link.</p>' : "") +
+        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" maxlength="254"></label>' +
+        '<button class="btn primary" type="submit">Email me a sign-in link</button></form>' +
+        '<form class="acct-form" id="code" hidden><p class="note" id="sent"></p>' +
+        '<label>Or type the code from the email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>' +
+        '<button class="btn" type="submit">Sign in with code</button></form>' + perks() +
+        '<p class="note">Reading never needs an account.</p>';
+      var email = "";
+      el.querySelector("#send").addEventListener("submit", function (e) {
+        e.preventDefault();
+        email = e.target.email.value.trim();
+        var b = e.target.querySelector("button"); b.disabled = true;
+        A.sendLink(email).then(function () {
+          document.getElementById("sent").textContent = "Check " + email + " for your sign-in link. It works on this device.";
+          document.getElementById("code").hidden = false; err("");
+        }).catch(function (x) { err(x.message); }).then(function () { b.disabled = false; });
+      });
+      el.querySelector("#code").addEventListener("submit", function (e) {
+        e.preventDefault();
+        A.verifyCode(email, e.target.code.value.trim()).catch(function (x) { err(x.message); });
+      });
+      return;
+    }
+    var m = state.member;
+    if (!m) { el.innerHTML = '<p class="note">Checking your membership…</p>'; return; }
+    if (m.error) { el.innerHTML = '<p class="err">Couldn’t load your membership: ' + esc(m.error) + "</p>"; return; }
+    var until = m.premium_until ? new Date(m.premium_until) : null, now = new Date(), left = until ? Math.ceil((until - now) / 86400000) : 0;
+    var html = "";
+    if (m.plan === "premium") html = '<p><span class="me-badge premium">Premium</span></p>';
+    else if (until && until > now) html =
+      '<p><span class="me-badge premium">Premium · free year</span></p>' +
+      '<dl class="me-dl"><dt>Plan</dt><dd>Free account, with Premium included</dd>' +
+      "<dt>Premium included until</dt><dd>" + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>" +
+      "<dt>After that</dt><dd>$5 a month or $50 a year, or stay on Free. Nothing renews by itself: there is no card on file.</dd>" +
+      (m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "") + "</dl>" +
+      '<div class="me-meter" aria-label="Free year of Premium used"><i style="width:' + Math.max(2, Math.min(100, Math.round((365 - left) / 365 * 100))) + '%"></i></div>';
+    else html = '<p><span class="me-badge free">Free</span></p><dl class="me-dl"><dt>Premium</dt><dd>$5 a month or $50 a year (coming soon)</dd>' +
+      (m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "") + "</dl>";
+    el.innerHTML = html + "<details><summary>What each plan includes</summary>" + perks() + "</details>";
+  }
+
+  /* ---------- notes ---------- */
+  function notesList() {
+    var L = localData(), by = {};
+    function add(slug, items, extra) {
+      var b = by[slug] || (by[slug] = { slug: slug, items: [], share: null, keys: {} });
+      (items || []).forEach(function (n) { var k = n.at + "|" + n.text; if (!b.keys[k]) { b.keys[k] = 1; b.items.push(n); } });
+      if (extra && extra.share_id) b.share = extra.share_id;
+    }
+    Object.keys(L.notes).forEach(function (s) { add(s, L.notes[s]); });
+    state.serverNotes.forEach(function (r) { add(r.book_slug, r.items, r); });
+    return Object.keys(by).map(function (k) { return by[k]; }).filter(function (b) { return b.items.length; })
+      .sort(function (a, b) { return Math.max.apply(null, b.items.map(function (n) { return n.t || 0; })) - Math.max.apply(null, a.items.map(function (n) { return n.t || 0; })); });
+  }
+  function noteHref(slug, m, at) {
+    var c = /^c(\d+)-/.exec(at || ""), ch = m && m.chapters && c ? m.chapters[+c[1] - 1] : null;
+    return "/" + slug + "/" + (ch ? ch.file : "") + "#" + at;
+  }
+  function drawNotes() {
+    var el = document.getElementById("me-notes"), all = notesList();
+    if (!el) return;
+    if (!all.length) { el.innerHTML = '<p class="note">While you read, tap a paragraph, then <strong>Share › Note</strong>. Your notes gather here, book by book.</p>'; return; }
+    el.innerHTML = all.map(function (b) {
+      var c = (cat && cat[b.slug]) || {};
+      return '<details class="me-nb" data-slug="' + esc(b.slug) + '"><summary><strong>' + esc(c.t || b.slug) + "</strong> · " + plural(b.items.length, "note") +
+        (b.share ? ' · <span class="me-badge free">Shared</span>' : "") + "</summary><ul>" +
+        b.items.slice().sort(function (x, y) { return (y.t || 0) - (x.t || 0); }).map(function (n) {
+          return '<li><span class="me-q">“' + esc(n.quote || "") + '…”</span><p>' + esc(n.text) + '</p><a data-at="' + esc(n.at) + '" href="/' + esc(b.slug) + '/#' + esc(n.at) + '">Open in the book ›</a>' +
+            (n.t ? ' <span class="note">' + esc(ago(n.t)) + "</span>" : "") + "</li>";
+        }).join("") + "</ul>" +
+        (b.share ? '<p class="note">Shared link: <a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(location.host + "/" + b.slug + "/?notes=…") + '</a> <button class="link" data-unshare>Stop sharing</button></p>' : "") +
+        "</details>";
+    }).join("") + '<p class="note">Edit, export or share notes from ⚙ › My notes inside each book.' + (A.signedIn() ? " Backed up to your account." : " On this device only.") + "</p>";
+    el.querySelectorAll(".me-nb").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        manifest(d.dataset.slug).then(function (m) { d.querySelectorAll("[data-at]").forEach(function (a) { a.href = noteHref(d.dataset.slug, m, a.dataset.at); }); });
+      });
+      var u = d.querySelector("[data-unshare]");
+      if (u) u.addEventListener("click", function () {
+        A.rest("rpc/unshare_notes", { method: "POST", body: { p_book_slug: d.dataset.slug } }).then(function () {
+          state.serverNotes.forEach(function (r) { if (r.book_slug === d.dataset.slug) r.share_id = null; }); drawNotes();
+        }).catch(function (x) { err(x.message); });
+      });
+    });
+  }
+
+  /* ---------- quotes ---------- */
+  function drawQuotes() {
+    var el = document.getElementById("me-quotes");
+    if (!el) return;
+    if (!A.signedIn()) { el.innerHTML = '<p class="note">Save any passage with <strong>Share › Save to my quotes</strong>. Quotes need a free account, so they follow you to every device.</p>'; return; }
+    if (!state.quotes) { el.innerHTML = '<p class="note">Loading…</p>'; return; }
+    if (!state.quotes.length) { el.innerHTML = '<p class="note">No quotes yet. While you read, tap <strong>Share</strong>, then <strong>Save to my quotes</strong>.</p>'; return; }
+    el.innerHTML = state.quotes.slice(0, 3).map(function (q) {
+      return '<figure class="q"><blockquote>' + esc(q.quote.length > 280 ? q.quote.slice(0, 277) + "…" : q.quote) + "</blockquote><figcaption>" + esc(q.author || "") +
+        (q.book_title ? " · <cite>" + esc(q.book_title) + "</cite>" : "") + (q.url ? ' · <a href="' + esc(q.url) + '">Open ›</a>' : "") + "</figcaption></figure>";
+    }).join("") + '<p><a class="btn" href="/quotes/">All ' + plural(state.quotes.length, "quote") + ": search and export</a></p>";
+  }
+
+  /* ---------- shares ---------- */
+  function drawShares() {
+    var el = document.getElementById("me-shares");
+    if (!el) return;
+    var log = A.shares(), shared = notesList().filter(function (b) { return b.share; });
+    if (!log.length && !shared.length) {
+      el.innerHTML = '<p class="note">Lines, quotes and pictures you share from a book are listed here, so you can find them again. The list stays on this device.</p>';
+      return;
+    }
+    el.innerHTML = (log.length ? '<ul class="me-shares">' + log.slice(0, 10).map(function (x) {
+      return "<li>" + (x.quote ? '<span class="me-q">“' + esc(x.quote.length > 140 ? x.quote.slice(0, 137) + "…" : x.quote.replace(/^“|”$/g, "")) + '”</span>' : "") +
+        '<span class="note">' + esc(x.title || x.slug) + " · " + esc(x.how) + " · " + esc(ago(x.t)) + '</span> <a href="' + esc(x.url) + '">Open ›</a></li>';
+    }).join("") + "</ul>" + (log.length > 10 ? '<p class="note">Showing the latest 10 of ' + log.length + ".</p>" : "") : "") +
+      (shared.length ? "<p>Notes you share by link: " + shared.map(function (b) { var c = (cat && cat[b.slug]) || {}; return '<a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(c.t || b.slug) + "</a>"; }).join(", ") + ".</p>" : "") +
+      (log.length ? '<p><button class="link" id="clear-shares">Clear this list</button> <span class="note">(on this device only)</span></p>' : "");
+    var c = document.getElementById("clear-shares");
+    if (c) c.addEventListener("click", function () { A.clearShares(); drawShares(); drawHead(); });
+  }
+
+  /* ---------- devices and sync ---------- */
+  function drawDevices() {
+    var el = document.getElementById("me-dev");
+    if (!el) return;
+    var me = A.device(), S = window.LiberSync, st = S && S.state(), doc = state.syncDoc || (S && S.doc && S.doc());
+    var rows = [], ids = {};
+    rows.push({ name: me.name, note: "This device", t: Date.now(), me: true });
+    if (state.devices) state.devices.forEach(function (d) {
+      if (d.device_id === me.id) return;
+      ids[d.name] = 1; rows.push({ name: d.name, note: "Signed in", t: Date.parse(d.last_seen) });
+    });
+    if (doc && doc.devices) Object.keys(doc.devices).forEach(function (id) {
+      var d = doc.devices[id];
+      if (st && id === st.devId) return;
+      var n = d.name + (d.browser ? " · " + d.browser : "");
+      rows.push({ name: n, note: "Synced", t: d.seen || 0 });
+    });
+    var sync = !S ? '<p class="note">Sync isn’t available in this browser.</p>' :
+      st ? '<p><span class="me-dot ok" aria-hidden="true"></span><strong>Sync is on.</strong> ' +
+          (st.error ? '<span class="err">' + esc(st.error) + "</span>" : st.last ? "Last synced " + esc(ago(st.last)) + "." : "Syncing…") +
+          ' Your place, shelf and theme follow you between paired devices, encrypted on each device.</p>' +
+          '<p><button class="btn small" id="sync-now" type="button">Sync now</button> <a class="btn small" href="/shelf/#sync">Add a device</a></p>' :
+        '<p><span class="me-dot" aria-hidden="true"></span><strong>Sync is off.</strong> Pair your phone and computer with a code to pick up where you left off. No account needed.</p>' +
+          '<p><a class="btn small" href="/shelf/#sync">Set up sync</a></p>';
+    el.innerHTML = '<ul class="me-devs">' + rows.map(function (r) {
+      return "<li><strong>" + esc(r.name) + '</strong> <span class="note">' + esc(r.note) + (r.me ? "" : " · " + esc(ago(r.t))) + "</span></li>";
+    }).join("") + "</ul>" + sync +
+      (A.signedIn() ? '<p class="note">Signed in, your book lists, notes and quotes follow your account to any device.</p>' : "");
+    var b = document.getElementById("sync-now");
+    if (b) b.addEventListener("click", function () { b.disabled = true; S.sync().then(function () { b.disabled = false; drawDevices(); }); });
+  }
+
+  /* ---------- bookplate ---------- */
+  function drawPlate() {
+    var el = document.getElementById("me-plate");
+    if (!el || el.querySelector("form")) return;
+    var b = load("liber:bookplate", {}) || {};
+    el.innerHTML = '<p>Your books open with <em>From the Library of</em> and your name on the title page. It stays on this device and never goes into a book file or a share.</p>' +
+      '<form class="acct-form" id="plate"><label>Name on your bookplate <input name="name" maxlength="60" autocomplete="name" value="' + esc(b.name || "") + '" placeholder="' + esc(A.signedIn() ? A.email() || "" : "Your name") + '"></label>' +
+      '<label class="me-check"><input type="checkbox" name="off"' + (b.off ? " checked" : "") + "> Hide the bookplate</label>" +
+      '<button class="btn" type="submit">Save</button> <span class="note" id="plate-ok" role="status"></span></form>';
+    el.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, v = load("liber:bookplate", {}) || {};
+      v.name = f.name.value.trim(); v.off = f.off.checked; save("liber:bookplate", v);
+      document.getElementById("plate-ok").textContent = "Saved"; drawHead();
+    });
+  }
+
+  /* ---------- my data ---------- */
+  function drawData() {
+    var el = document.getElementById("me-data");
+    if (!el) return;
+    el.innerHTML = '<p>Your reading is yours. Download all of it, any time.' + (A.signedIn() ? " Delete your account and everything stored with it, any time." : "") + "</p>" +
+      '<p class="me-row"><button class="btn small" id="export" type="button">Download my data (JSON)</button>' +
+      (A.signedIn() ? '<button class="btn small" id="out" type="button">Sign out</button><button class="btn small" id="del" type="button">Delete my account</button>' : "") + "</p>";
+    document.getElementById("export").addEventListener("click", function () {
+      var L = localData(), d = books();
+      download("my-bookstream-data.json", "application/json", JSON.stringify({
+        exported: new Date().toISOString(), account: A.signedIn() ? { email: A.email(), membership: state.member } : null,
+        books: { reading: d.reading, want_to_read: d.want, read: d.read }, notes: notesList().map(function (b) { return { book: b.slug, items: b.items, shared: !!b.share }; }),
+        quotes: state.quotes || [], shares: A.shares(), reading_days: A.days(), bookplate: load("liber:bookplate", null), places: L.places
+      }, null, 2) + "\n");
+    });
+    var out = document.getElementById("out"), del = document.getElementById("del");
+    if (out) out.addEventListener("click", function () { A.signOut().then(render); });
+    if (del) del.addEventListener("click", function () {
+      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes? Notes on this device stay.")) return;
       A.deleteAccount().then(render).catch(function (x) { err(x.message); });
     });
   }
-  function render() { if (box) (A.signedIn() ? accountView : signInForm)(); if (qbox) quotesView(); }
+  function err(m) { var e = document.getElementById("err"); if (e) e.textContent = m; }
   window.bookstreamAccountPage = render;
 
   /* ---------- My quotes ---------- */
