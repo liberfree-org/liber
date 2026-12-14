@@ -26,7 +26,7 @@
 <main>
   <h1>Make your own Liber book</h1>
   <p>Liber Studio turns a manuscript into a Liber book in a few minutes. This page explains how to get the manuscript ready, what you get back, and where it can go. <a href="../">Open Liber Studio</a> in another tab and follow along.</p>
-  <p class="toc small"><a href="#prepare">Prepare</a><a href="#word">Word</a><a href="#markdown">Markdown</a><a href="#epub">EPUB</a><a href="#steps">The five steps</a><a href="#revise">Revising</a><a href="#publish">Publishing</a><a href="#faq">Questions</a></p>
+  <p class="toc small"><a href="#prepare">Prepare</a><a href="#word">Word</a><a href="#markdown">Markdown</a><a href="#epub">EPUB</a><a href="#steps">The five steps</a><a href="#revise">Revising</a><a href="#publish">Publishing</a><a href="#faq">Questions</a><a href="../../spec/">The spec ›</a></p>
 
   <h2 id="prepare">Prepare your manuscript</h2>
   <p>Liber Studio reads your book’s structure, not its looks. Fonts, sizes, margins and page breaks are left behind: a Liber book is clean text that every reader sets up their own way. What matters is:</p>
@@ -105,9 +105,10 @@ A footnote goes here.[^1]
   <p><strong>Is my manuscript uploaded anywhere?</strong> No. Liber Studio runs in your browser. Your text never leaves your device. Only feedback you choose to send is sent.</p>
   <p><strong>Does it add DRM?</strong> Never. Liber books can always be kept, copied by their owner and opened anywhere. The rights you choose tell readers what they may do with the text; they don’t lock it.</p>
   <p><strong>Does it use AI?</strong> No. Conversion follows your manuscript’s structure. Nothing is written or changed by AI, and your notes are marked as yours.</p>
+  <p><strong>What’s inside a Liber book?</strong> A folder of plain HTML chapters, a short <code>book.json</code> describing the book, and an ID on every paragraph so anyone can link to it. <a href="../../spec/">The Liber spec</a> has the details, for the curious and for developers.</p>
   <p><strong>What does it cost?</strong> Nothing. Liber Studio is open source (MIT licence) and part of the Liber standard.</p>
-  <p><strong>Something went wrong.</strong> Please tell us with the Feedback button in Liber Studio, or <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)">report a bug on GitHub</a>. A note on what you tried and what happened is all we need.</p>
-  <p><strong>I’m a developer.</strong> The same code runs on the command line: <code>node tools/studio/cli.mjs manuscript.docx --epub</code> in <a href="https://github.com/liberfree-org/liber/tree/main/tools/studio">the repository</a>. The format is in the <a href="https://github.com/liberfree-org/liber">Liber spec</a>.</p>
+  <p><strong>Something went wrong:</strong> please tell us with the Feedback button in Liber Studio, or <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)">report a bug on GitHub</a>. A note on what you tried and what happened is all we need.</p>
+  <p><strong>For developers:</strong> the same code runs on the command line: <code>node tools/studio/cli.mjs manuscript.docx --epub</code> in <a href="https://github.com/liberfree-org/liber/tree/main/tools/studio">the repository</a>. The format itself is described in <a href="../../spec/">the Liber spec</a>.</p>
 
   <footer><small><a href="../">Liber Studio</a> · <a href="../../check/">Check a book</a> · <a href="../../">liberfree.org</a> · Text CC BY 4.0, The Liber contributors</small></footer>
 </main>
