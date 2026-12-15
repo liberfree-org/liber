@@ -1,0 +1,319 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Iola’s America, from the Mississippi to New England, page by page.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; towns Harper leaves unnamed are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Harper",
+ "start": "c-town",
+ "view": {
+  "world": false,
+  "center": [
+   -82.5,
+   36.5
+  ],
+  "zoom": 4.3,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "south",
+   "The South",
+   [
+    "North Carolina",
+    "Mississippi",
+    "Louisiana",
+    "Georgia",
+    "South Carolina",
+    "Virginia"
+   ]
+  ],
+  [
+   "north",
+   "The North",
+   [
+    "Ohio",
+    "New England",
+    "Maine",
+    "The North"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "c-town",
+   "major": true,
+   "approx": true,
+   "name": "C——, North Carolina",
+   "lat": 35.8,
+   "lon": -78.9,
+   "region": "North Carolina",
+   "names": [
+    "North Carolina"
+   ],
+   "about": "The town where the story opens, in the middle of the war. Harper hides its name behind a dash; it is placed here roughly."
+  },
+  {
+   "id": "plantation",
+   "major": true,
+   "approx": true,
+   "name": "The Leroy plantation",
+   "lat": 32.6,
+   "lon": -91.1,
+   "region": "Mississippi",
+   "names": [
+    "Mississippi"
+   ],
+   "about": "Eugene Leroy’s old French-style house on the Mississippi River, in the cotton country of the Delta. Placed roughly."
+  },
+  {
+   "id": "vicksburg",
+   "name": "Vicksburg",
+   "lat": 32.353,
+   "lon": -90.878,
+   "region": "Mississippi",
+   "names": [
+    "Vicksburg"
+   ],
+   "about": "The river city the Confederates held until July 1863, when Grant took it after a siege of forty-seven days."
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "lat": 29.951,
+   "lon": -90.072,
+   "region": "Louisiana",
+   "names": [
+    "New Orleans"
+   ],
+   "about": "The South’s largest city and its biggest slave market."
+  },
+  {
+   "id": "port-hudson",
+   "name": "Port Hudson",
+   "lat": 30.69,
+   "lon": -91.27,
+   "region": "Louisiana",
+   "names": [
+    "Port Hudson"
+   ],
+   "about": "A Confederate fort on the Mississippi that surrendered days after Vicksburg."
+  },
+  {
+   "id": "ohio",
+   "approx": true,
+   "name": "Ohio",
+   "lat": 39.96,
+   "lon": -82.99,
+   "region": "Ohio",
+   "names": [
+    "Ohio"
+   ],
+   "about": "A free state across the Ohio River from slavery. Marie goes to an academy here. Placed roughly."
+  },
+  {
+   "id": "new-england",
+   "approx": true,
+   "name": "Mr. Galen’s academy, New England",
+   "lat": 42.4,
+   "lon": -72.5,
+   "region": "New England",
+   "names": [
+    "New England"
+   ],
+   "about": "The village school Iola attends, run by an abolitionist. Placed roughly."
+  },
+  {
+   "id": "maine",
+   "approx": true,
+   "name": "Maine",
+   "lat": 44.9,
+   "lon": -69.2,
+   "region": "Maine",
+   "names": [
+    "Maine"
+   ],
+   "about": "Captain Sybil’s home state, far to the north-east."
+  },
+  {
+   "id": "p-city",
+   "major": true,
+   "approx": true,
+   "name": "The city of P——",
+   "lat": 40.0,
+   "lon": -75.2,
+   "region": "The North",
+   "names": [
+    "the city of P"
+   ],
+   "about": "The Northern city where Robert settles after the war. Harper does not name it; it is placed roughly."
+  },
+  {
+   "id": "georgia",
+   "approx": true,
+   "name": "Georgia",
+   "lat": 33.5,
+   "lon": -83.5,
+   "region": "Georgia",
+   "names": [
+    "Georgia"
+   ],
+   "about": "Where Robert hears his mother was sold, and later a place of schools and teachers. Placed roughly."
+  },
+  {
+   "id": "fort-sumter",
+   "name": "Fort Sumter",
+   "lat": 32.752,
+   "lon": -79.874,
+   "region": "South Carolina",
+   "names": [
+    "Fort Sumter"
+   ],
+   "about": "The Union fort in Charleston harbour where the war began in April 1861."
+  },
+  {
+   "id": "fort-wagner",
+   "name": "Fort Wagner",
+   "lat": 32.733,
+   "lon": -79.888,
+   "region": "South Carolina",
+   "names": [
+    "Fort Wagner"
+   ],
+   "about": "The sand fort near Charleston stormed by the 54th Massachusetts in July 1863."
+  },
+  {
+   "id": "bull-run",
+   "name": "Bull Run",
+   "lat": 38.812,
+   "lon": -77.522,
+   "region": "Virginia",
+   "names": [
+    "Bull’s Run"
+   ],
+   "about": "The stream in northern Virginia where the Union lost the first big battle of the war, in July 1861."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "c-town"
+  ],
+  [
+   11,
+   null,
+   "plantation"
+  ],
+  [
+   12,
+   "Arriving in Ohio, he immediately repaired",
+   "ohio"
+  ],
+  [
+   12,
+   "In a few days Marie returned as mistress",
+   "plantation"
+  ],
+  [
+   14,
+   null,
+   "new-england"
+  ],
+  [
+   15,
+   null,
+   "c-town"
+  ],
+  [
+   20,
+   "Quickly he trod the old familiar streets",
+   "c-town"
+  ],
+  [
+   23,
+   null,
+   "p-city"
+  ],
+  [
+   24,
+   "A school was offered him in Georgia",
+   "georgia"
+  ],
+  [
+   26,
+   null,
+   "p-city"
+  ],
+  [
+   26,
+   "Iola, on arriving in H",
+   "new-england"
+  ],
+  [
+   27,
+   null,
+   "p-city"
+  ],
+  [
+   35,
+   null,
+   "c-town"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "Grant began the task of opening the Mississippi",
+   [
+    "vicksburg",
+    "port-hudson"
+   ],
+   "Grant’s campaign to open the Mississippi, 1863"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Dey’ve fired on Fort Sumter",
+   "fort-sumter"
+  ],
+  [
+   3,
+   "wen dem Yankees run’d away",
+   "bull-run"
+  ],
+  [
+   8,
+   "Colonel Shaw led his charge at Fort Wagner",
+   "fort-wagner"
+  ],
+  [
+   8,
+   "my dear, old mother who lives in Maine",
+   "maine"
+  ],
+  [
+   12,
+   "The last time I was in New Orleans",
+   "new-orleans"
+  ],
+  [
+   13,
+   "before they reached Vicksburg",
+   "vicksburg"
+  ],
+  [
+   16,
+   "Port Hudson, after the surrender of Vicksburg",
+   "port-hudson"
+  ]
+ ]
+}
