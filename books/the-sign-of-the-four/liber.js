@@ -360,6 +360,22 @@
     });
   }
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
+     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
+     highlight lands early by one character per word-joiner before it. [start, end) or null. */
+  function findQuote(p, q) {
+    var raw = p.textContent, ns = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
+      map.push(i); ns += c;
+    }
+    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
+    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
+    at = q ? raw.indexOf(q) : -1;
+    return at >= 0 ? [at, at + q.length] : null;
+  }
 
   /* ---------- layers ---------- */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
@@ -472,10 +488,9 @@
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
       var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var at = norm(p.textContent).indexOf(norm(q));
-      if (at < 0) at = p.textContent.indexOf(q);
-      if (at < 0) return;
-      wrap(p, at, at + q.length, function () {
+      var r = findQuote(p, q);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-note");
         s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
@@ -486,23 +501,32 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var at = norm(p.textContent).indexOf(norm(it.quote));
-      if (at < 0) at = p.textContent.indexOf(it.quote);
-      if (at < 0) return;
-      wrap(p, at, at + it.quote.length, function () {
+      var r = findQuote(p, it.quote);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-money");
         s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
       });
     });
   }
-  var nameRe = null, nameIds = [];
+  /* An anthology's people belong to their own story: a person (or their family) can say which
+     chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
+     taken for another story's Gabriel. Without "in", a name counts anywhere in the book. */
+  function inScope(it, d) {
+    var fam = it.family && (d.families || []).filter(function (f) { return f.id === it.family; })[0];
+    var only = it.in || (fam && fam.in);
+    return !Array.isArray(only) || only.indexOf(file) >= 0;
+  }
+  var nameRe = null, nameIds = [], nameFile = null;
   function applyPeople(d) {
+    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
     if (!nameRe) {
       var alts = [];
       d.items.forEach(function (person) {
-        person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
+        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
       });
+      if (!alts.length) return;
       alts.sort(function (a, b) { return b.n.length - a.n.length; });
       nameIds = alts.map(function (a) { return a.id; });
       nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
@@ -597,10 +621,10 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var text = norm(p.textContent), q = norm(it.quote || "").trim(), at = q ? text.indexOf(q) : -1;
-      if (at < 0) { q = text.trim().split(" ").slice(0, 6).join(" "); at = text.indexOf(q); }
-      if (at < 0 || !q) return;
-      wrap(p, at, at + q.length, function () {
+      var q = norm(it.quote || "").trim(), r = q ? findQuote(p, q) : null;
+      if (!r) { q = norm(p.textContent).trim().split(" ").slice(0, 6).join(" "); r = q ? findQuote(p, q) : null; }
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-mynote");
         s.dataset.mynote = i; s.tabIndex = 0; s.setAttribute("role", "button"); s.setAttribute("aria-label", "Your note");
         return s;
@@ -1634,8 +1658,8 @@
       if (a >= 0 && z >= a) all.slice(a, z + 1).forEach(function (l) { l.classList.add("lx-shared-p"); });
       else p.classList.add("lx-shared-p");
     } else if (sharedQuote) {
-      var at = norm(p.textContent).indexOf(norm(sharedQuote));
-      if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
+      var r = findQuote(p, sharedQuote);
+      if (r) wrap(p, r[0], r[1], function () { return el("mark", "lx-shared"); });
     } else p.classList.add("lx-shared-p");
     var notesOn = isOn("notes") || !layerInfo("notes");   /* no notes layer: no button */
     var b = el("div", "lx-ui lx-welcome",
@@ -3011,7 +3035,7 @@
   function mentioned(d) {
     var text = norm(section.textContent);
     return (d.items || []).map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
-      return (x.it.names || [x.it.name]).some(function (n) {
+      return inScope(x.it, d) && (x.it.names || [x.it.name]).some(function (n) {
         return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(text);
       });
     });
