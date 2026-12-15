@@ -264,6 +264,10 @@ writeFileSync(join(dist, "index.html"), page({
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. Free to read, and yours to keep.</p>
 </section>
+${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
+  ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside")}
+  <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
+</section>` : ""}
 ${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
   ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
 </section>` : ""}
