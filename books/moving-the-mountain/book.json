@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charlotte-perkins-gilman/moving-the-mountain",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "A Mountain Climber",
+    "artist": "Jens Ferdinand Willumsen",
+    "year": "1912",
+    "source": "https://standardebooks.org/ebooks/charlotte-perkins-gilman/moving-the-mountain",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -79,6 +88,41 @@
       "file": "ch-013.html",
       "title": "Chapter XII",
       "words": 4117
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Suffrage, eugenics, kitchenless homes, 1910 prices and the books John half-remembers, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Elizabeth Klett’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
