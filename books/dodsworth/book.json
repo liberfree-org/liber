@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/sinclair-lewis/dodsworth",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "L’Eléphant pris au piège de Frémiet et la Tour Eiffel",
+    "artist": "Jules Ernest Renoux",
+    "year": "1922",
+    "source": "https://standardebooks.org/ebooks/sinclair-lewis/dodsworth",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -199,6 +208,53 @@
       "file": "ch-037.html",
       "title": "Chapter XXXVI",
       "words": 2394
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "The 1920s car business, liners, Prohibition, francs and marks, titled Europeans and Weimar Berlin, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Zenith across the Atlantic to London and Paris, the Swiss and Italian lakes, Berlin, Venice and the Bay of Naples. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Mark Nelson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }
