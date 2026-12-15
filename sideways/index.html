@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideways: a publisher of Liber books</title>
+<meta name="description" content="Sideways makes and releases Liber editions of great books, and publishes authors' books in the Liber format.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a2e2a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fbf8f2' text-anchor='middle' transform='rotate(-12 16 16)'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: #fbf8f2; color: #1f1b16; line-height: 1.55; }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  h1 { font-weight: normal; letter-spacing: 0.08em; margin: 0; }
+  .tag { color: #6b6257; margin-top: 0.25rem; }
+  .sec { font-weight: normal; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 2.5rem 0 0; }
+  a { color: #7a2e2a; }
+  ul { padding-left: 1.2rem; } li { margin: 0.5rem 0; }
+  .links a { display: inline-block; margin: 0.4rem 1rem 0 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+  form { margin-top: 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+  label { display: block; margin: 0.9rem 0 0.25rem; }
+  input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.55rem 0.65rem; border: 1px solid #c9bfb1; border-radius: 6px; background: #fff; color: inherit; }
+  textarea { min-height: 5rem; resize: vertical; }
+  button { margin-top: 1rem; font: inherit; padding: 0.6rem 1.2rem; border: 0; border-radius: 6px; background: #7a2e2a; color: #fff; cursor: pointer; }
+  button[disabled] { opacity: 0.6; cursor: default; }
+  .hp { position: absolute; left: -9999px; }
+  .msg { margin-top: 0.8rem; } .msg.err { color: #a0302a; }
+  .note, footer { font-size: 0.9rem; color: #6b6257; }
+  footer { margin-top: 3rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141210; color: #e8e1d6; } a { color: #d99a84; }
+    input, textarea { background: #1e1b18; border-color: #4a433b; }
+    button { background: #9b443d; } .msg.err { color: #e48a80; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>SIDEWAYS</h1>
+  <p class="tag">A publisher for the Liber format.</p>
+
+  <h2 class="sec">What we do</h2>
+  <ul>
+    <li><strong>We make Liber editions of great books.</strong> We pick public-domain classics and give them what a printed page can't: pictures, maps, notes, read-to-me audio and translations. The author's text is never changed, and anything made with AI is labelled.</li>
+    <li><strong>We release them free to read</strong> on <a href="https://bookstream.global">BookStream</a>.</li>
+    <li><strong>We publish for authors.</strong> Bring your book and we'll make it a Liber edition and release it.</li>
+  </ul>
+  <p>Liber is the open book format we publish in: a book that's also a website, readable on any phone or computer, with nothing to install. <a href="https://liberfree.org">Learn about Liber</a>.</p>
+
+  <h2 class="sec" id="authors">Publish your book in Liber</h2>
+  <p>Leave your email and we'll be in touch when we're taking on new author books.</p>
+  <form id="signup" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+    <label for="name">Your name <span class="note">(optional)</span></label>
+    <input id="name" name="name" type="text" autocomplete="name" maxlength="120">
+    <label for="book">About your book <span class="note">(optional)</span></label>
+    <textarea id="book" name="book" maxlength="2000" placeholder="Title, genre, and whether it's published yet"></textarea>
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">Keep me posted</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">We use your email only to write to you about publishing with Sideways. No list sharing, ever.</p>
+
+  <h2 class="sec">Elsewhere</h2>
+  <p class="links"><a href="https://bookstream.global">BookStream</a><a href="https://liberfree.org">Liber</a><a href="https://liberfree.org/write/">Liber Studio (make your own)</a></p>
+
+  <footer>Sideways · sideways.com</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/sideways_authors", KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  var f = document.getElementById("signup"), msg = document.getElementById("msg"), btn = f.querySelector("button");
+  function say(t, err) { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f.website.value) { say("Thanks! We'll be in touch."); return; }
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Please enter a valid email address.", true); f.email.focus(); return; }
+    var body = { email: email, name: f.name.value.trim() || null, book: f.book.value.trim() || null };
+    btn.disabled = true; say("Sending…");
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY, Prefer: "return=minimal" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (r.ok) { f.reset(); say("Thanks! You're on the list. We'll be in touch."); }
+        else { say("Sorry, that didn't go through. Please try again in a few minutes.", true); }
+      })
+      .catch(function () { say("Sorry, that didn't go through. Check your connection and try again.", true); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
