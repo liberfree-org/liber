@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-prime-minister",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Das Ballsouper",
+    "artist": "Adolph Menzel",
+    "year": "1878",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/the-prime-minister",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -494,6 +503,41 @@
       "title": "Chapter LXXX",
       "subtitle": "The Last Meeting at Matching",
       "words": 2268
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Coalition cabinets, the Garter, a borough election under the new ballot, guano and time bargains in the City, barristers and clubs, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The Whartons, the Fletchers, Lopez and his partners, and the Prime Minister’s circle, with those who come from earlier Palliser novels. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Deon Gines’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
