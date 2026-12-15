@@ -477,6 +477,10 @@ async function checkLayer(L, data, ctx) {
       }
     }
   }
+  // People (and families) limited to some chapters, as in an anthology: "in" lists chapter files
+  const scoped = [...(Array.isArray(data.items) ? data.items : []), ...(Array.isArray(data.families) ? data.families : [])].filter((x) => x && "in" in x);
+  const badIn = scoped.filter((x) => !Array.isArray(x.in) || x.in.some((c) => !chapterFiles.includes(c))).map((x) => x.id || "?");
+  if (badIn.length) add("layers/chapters", f, `"in" must list chapter files: ${badIn.slice(0, 3).join(", ")}.`);
   // Per-chapter maps (audio): keys must be chapter files
   if (data.chapters && typeof data.chapters === "object" && !Array.isArray(data.chapters)) {
     const bad = Object.keys(data.chapters).filter((k) => /\.html$/.test(k) && !chapterFiles.includes(k));
