@@ -30,3 +30,9 @@ libercheck comes from `books/check/` (itself a checked copy of `tools/libercheck
 - Notes from footnotes are the author's (`"ai": false`), keyed to the paragraph with a short quote of the words before the mark.
 - Rights default to `all-rights-reserved`; no DRM in any case. No Bookstream (or any store) ties: the EPUB is made with `authorEdition` and no web-edition links.
 - Tests: `node --test tools/studio/test/*.test.mjs` (samples in `books/write/samples/`; regenerate the .docx with `python3 tools/studio/make-sample-docx.py`).
+
+## The Claude plugin
+
+`plugins/liber/` carries a copy of this engine for Claude (skill `epub-to-liber`, served as
+[liberfree.org/plugin](https://liberfree.org/plugin/)). After changing anything in `books/write/lib/`, `books/check/`,
+the book stylesheet or `books/read/liber.js`, run `node tools/plugin/sync.mjs` (CI fails until you do).

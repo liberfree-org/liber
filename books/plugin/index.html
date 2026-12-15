@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liber plugin for Claude · Make a Liber book from an EPUB</title>
+<meta name="description" content="A free Claude plugin that turns a DRM-free EPUB, Word or Markdown file into a Liber book, checked with libercheck.">
+<link rel="stylesheet" href="../write/studio.css">
+<style>
+  main h2 { display: block; margin-top: 2.25rem; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .88rem; }
+  .get { display: inline-block; margin: .5rem 0 1rem; padding: .7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font: 600 1rem system-ui, sans-serif; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../">Liber</a>
+  <span class="name">Plugin for Claude</span>
+  <a class="help" href="../write/">Liber Studio</a>
+</header>
+<main>
+  <h1>Make a Liber book in Claude</h1>
+  <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also reads Word (.docx) and Markdown manuscripts.</p>
+  <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
+  <a class="get" href="liber.plugin" download>Download liber.plugin</a>
+  <p class="small">Free and open source (MIT). Version 0.1.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+
+  <h2 id="install">Install it in the Claude desktop app</h2>
+  <ol>
+    <li>Download <a href="liber.plugin" download>liber.plugin</a>.</li>
+    <li>In the Claude desktop app, open <strong>Cowork</strong>, then <strong>Customize</strong> in the sidebar, then <strong>Plugins</strong>.</li>
+    <li>Choose <strong>Add plugin</strong>, then <strong>Upload plugin</strong>, and pick the file you downloaded.</li>
+  </ol>
+  <p>Menu names can differ a little between app versions. Anthropic’s help page: <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a>.</p>
+
+  <h2 id="use">Use it</h2>
+  <ol>
+    <li>Start a task, add your EPUB (or share the folder it’s in), and say <em>“Make a Liber book from this EPUB.”</em></li>
+    <li>Claude asks you to confirm you have the rights to the book: your own, licensed to you, or public domain.</li>
+    <li>It shows what it found (title, author, chapters, pictures, cover) and suggests pages to leave out, such as “Also by” lists and ads. Answer in a word.</li>
+    <li>It builds the book, checks it with <a href="../check/">libercheck</a>, fixes what it can, and hands you the <code>.liber</code> file and a folder for the web.</li>
+  </ol>
+  <p>Read the result in the <a href="../read/">Liber reader</a>. To revise the book later, give Claude the new EPUB and the old <code>.liber</code>: unchanged paragraphs keep their IDs, so links people shared still work.</p>
+
+  <h2 id="drm">Locked books</h2>
+  <p>EPUBs locked with DRM can’t be converted, and the plugin will not try to unlock them. Use the DRM-free file from your publisher or the tool you wrote the book in (Vellum, Atticus, Reedsy, Draft2Digital and most others export one).</p>
+
+  <h2 id="code">Claude Code</h2>
+  <p>Developers can add it from this repository:</p>
+  <pre>/plugin marketplace add liberfree-org/liber
+/plugin install liber@liber</pre>
+  <p>It needs Node 18 or later. The converter on its own: <code>node scripts/epub2liber.mjs book.epub --inspect</code>, then <code>-o out/</code>.</p>
+</main>
+</body>
+</html>
