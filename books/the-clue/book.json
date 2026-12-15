@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/carolyn-wells/the-clue",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "The Clue",
+    "artist": "Frances Rogers",
+    "year": "1909",
+    "source": "https://standardebooks.org/ebooks/carolyn-wells/the-clue",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -158,6 +167,41 @@
       "title": "Chapter XXIV",
       "subtitle": "A Confession",
       "words": 3189
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Chaperons, butlers and wedding presents, coroners and inquests, and the detective-story habits of 1909, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the Van Norman household, the wedding guests, the Carletons and the men of the law.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Roger Melin’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

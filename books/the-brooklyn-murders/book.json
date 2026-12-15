@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/g-d-h-cole/the-brooklyn-murders",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "The Brooklyn Murders",
+    "artist": "An Unknown Artist",
+    "year": "1923",
+    "source": "https://standardebooks.org/ebooks/g-d-h-cole/the-brooklyn-murders",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 15 Dec 2026); flagged UK/EU risk: author died 1959: life+70 runs to 2029; first-publication year not found (Standard Ebooks edition: US public domain)",
   "chapters": [
     {
@@ -236,6 +245,41 @@
       "title": "Chapter XXXVII",
       "subtitle": "A Happy Ending",
       "words": 1831
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Scotland Yard and the coroner’s inquest, wills, trusts and death duties, and the clubs and streets of the 1920s West End, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The Brooklyns, their friends and servants, and the police. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Yoganandh T’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
