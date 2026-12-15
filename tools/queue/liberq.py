@@ -119,13 +119,18 @@ def get(url, binary=False):
 def fetch_epub(row, dest):
     """Standard Ebooks hands out the EPUB after a short-lived token (meta refresh on the download page)."""
     path = urllib.parse.urlparse(row["source_url"]).path.rstrip("/")
-    name = row["se_repo"]
+    tries = [(path, row["se_repo"])]            # single author, or author/title/illustrator
     parts = path.split("/")                     # /ebooks/<author>[/<author2>…]/<title>
     if len(parts) > 4:                          # several authors: SE joins them with "_" in the path, "-" in the file
         authors = parts[2:-1]
-        path = "/ebooks/" + "_".join(authors) + "/" + parts[-1]
-        name = "-".join(authors) + "_" + parts[-1]
-    page = get(f"https://standardebooks.org{path}/downloads/{name}.epub")
+        tries.append(("/ebooks/" + "_".join(authors) + "/" + parts[-1], "-".join(authors) + "_" + parts[-1]))
+    for i, (p, name) in enumerate(tries):
+        try:
+            page = get(f"https://standardebooks.org{p}/downloads/{name}.epub")
+            break
+        except urllib.error.HTTPError:
+            if i == len(tries) - 1:
+                raise
     m = re.search(r'url=([^"\']+download-token[^"\']+)', page)
     data = get("https://standardebooks.org" + m.group(1).replace("&amp;", "&"), binary=True) if m else page.encode()
     if not data.startswith(b"PK"):
