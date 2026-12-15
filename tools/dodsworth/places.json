@@ -1,0 +1,812 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Zenith across the Atlantic to London, Paris, Berlin, Venice and the Bay of Naples.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Lewis",
+ "start": "zenith",
+ "view": {
+  "center": [
+   -30,
+   45
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "america",
+   "Zenith and the East",
+   [
+    "America"
+   ]
+  ],
+  [
+   "atlantic",
+   "The crossing",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "france",
+   "France and Spain",
+   [
+    "France",
+    "Spain"
+   ]
+  ],
+  [
+   "switzerland",
+   "Swiss lakes",
+   [
+    "Switzerland"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "germany",
+   "Berlin and Vienna",
+   [
+    "Germany",
+    "Austria"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "zenith",
+   "name": "Zenith",
+   "lat": 42.0,
+   "lon": -86.0,
+   "region": "America",
+   "names": [
+    "Zenith"
+   ],
+   "about": "Sam’s home city, the capital of Lewis’s invented Midwestern state of Winnemac, a booming place of factories and skyscrapers. Placed roughly, among the real car towns of the Great Lakes.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.33,
+   "lon": -83.05,
+   "region": "America",
+   "names": [
+    "Detroit"
+   ],
+   "about": "The capital of the American car industry, where Alec Kynance keeps his cellar of Burgundies."
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "America",
+   "names": [
+    "New York",
+    "Broadway",
+    "Grand Central"
+   ],
+   "about": "The port where the liners came and went, and the business capital Sam knows from his trips east.",
+   "major": true
+  },
+  {
+   "id": "new-haven",
+   "name": "New Haven",
+   "lat": 41.31,
+   "lon": -72.93,
+   "region": "America",
+   "names": [
+    "New Haven"
+   ],
+   "about": "Home of Yale, Sam’s college, class of 1896."
+  },
+  {
+   "id": "long-island",
+   "name": "Willow Marsh, Long Island",
+   "lat": 40.88,
+   "lon": -73.55,
+   "region": "America",
+   "names": [
+    "Long Island",
+    "Willow Marsh"
+   ],
+   "about": "Elon Richards’ house on the North Shore of Long Island, looking over the Sound. Invented, placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "atlantic",
+   "name": "The Atlantic crossing",
+   "lat": 47.0,
+   "lon": -35.0,
+   "region": "Atlantic",
+   "names": [
+    "Atlantic"
+   ],
+   "about": "About a week at sea between New York and Southampton or Cherbourg, in the little floating village of a great liner.",
+   "approx": true
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9,
+   "lon": -1.4,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port for the big Atlantic liners, with boat trains to London."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Piccadilly",
+    "Savoy"
+   ],
+   "about": "The Dodsworths’ first European city: hotels on Piccadilly, Hurd’s American friends, and London society.",
+   "major": true
+  },
+  {
+   "id": "kent",
+   "name": "Kent",
+   "lat": 51.2,
+   "lon": 0.7,
+   "region": "England",
+   "names": [
+    "Kent"
+   ],
+   "about": "The county south-east of London where Lord Herndon and Sir Francis Ouston have their country houses.",
+   "approx": true
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.95,
+   "lon": 1.85,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The Channel port where the boat from Dover met the train for Paris."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The centre of the book: hotels, the Left Bank, Fran’s smart friends, and the Americans abroad.",
+   "major": true
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.64,
+   "lon": -1.62,
+   "region": "France",
+   "names": [
+    "Cherbourg"
+   ],
+   "about": "Where Atlantic liners called on the French side, with passengers brought out by tender."
+  },
+  {
+   "id": "deauville",
+   "name": "Deauville",
+   "lat": 49.36,
+   "lon": 0.07,
+   "region": "France",
+   "names": [
+    "Deauville"
+   ],
+   "about": "The smart Normandy seaside resort, with its casino and racecourse; Fran writes from there in the summer of 1926."
+  },
+  {
+   "id": "vevey",
+   "name": "Vevey and Montreux",
+   "lat": 46.45,
+   "lon": 6.87,
+   "region": "Switzerland",
+   "names": [
+    "Vevey",
+    "Montreux"
+   ],
+   "about": "Neighbouring resorts on the north shore of Lake Geneva, where Fran shares a villa with Madame de Pénable."
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2,
+   "lon": 6.15,
+   "region": "Switzerland",
+   "names": [
+    "Geneva"
+   ],
+   "about": "Seat of the League of Nations."
+  },
+  {
+   "id": "stresa",
+   "name": "Stresa",
+   "lat": 45.88,
+   "lon": 8.53,
+   "region": "Italy",
+   "names": [
+    "Stresa",
+    "Lake Maggiore"
+   ],
+   "about": "A resort on Lake Maggiore, facing the Borromean Islands."
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.95,
+   "lon": 4.81,
+   "region": "France",
+   "names": [
+    "Avignon"
+   ],
+   "about": "The old papal city on the Rhône, first stop on the long tour of the south."
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.42,
+   "lon": -3.7,
+   "region": "Spain",
+   "names": [
+    "Madrid"
+   ],
+   "about": "Spain’s capital, on the autumn tour."
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.39,
+   "lon": -5.98,
+   "region": "Spain",
+   "names": [
+    "Seville"
+   ],
+   "about": "In Andalusia; Sam buys Fran a shawl there."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.437,
+   "lon": 12.335,
+   "region": "Italy",
+   "names": [
+    "Venice",
+    "Danieli",
+    "Florian",
+    "Grand Canal",
+    "Piazza"
+   ],
+   "about": "Where the Dodsworths meet Edith Cortright, and where Sam later spends the Lido season.",
+   "major": true
+  },
+  {
+   "id": "lido",
+   "name": "The Lido",
+   "lat": 45.41,
+   "lon": 12.37,
+   "region": "Italy",
+   "names": [
+    "Lido"
+   ],
+   "about": "The beach island across the lagoon from Venice, the most fashionable beach in Europe in the 1920s."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.25,
+   "region": "Italy",
+   "names": [
+    "Florence"
+   ],
+   "about": "The Tuscan city of art, full of English and American residents."
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Visited on the winter tour and again by Sam alone."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "names": [
+    "Naples",
+    "Bertolini"
+   ],
+   "about": "The great southern city on its bay under Vesuvius.",
+   "major": true
+  },
+  {
+   "id": "posilipo",
+   "name": "Posillipo",
+   "lat": 40.81,
+   "lon": 14.21,
+   "region": "Italy",
+   "names": [
+    "Posilipo",
+    "Villa Ercole"
+   ],
+   "about": "The villa-covered ridge west of Naples, where Baron Ercole has his estate."
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.55,
+   "lon": 14.24,
+   "region": "Italy",
+   "names": [
+    "Capri"
+   ],
+   "about": "The island at the mouth of the Bay of Naples."
+  },
+  {
+   "id": "pompeii",
+   "name": "Pompeii",
+   "lat": 40.75,
+   "lon": 14.49,
+   "region": "Italy",
+   "names": [
+    "Pompeii"
+   ],
+   "about": "The Roman town buried by Vesuvius in AD 79."
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.4,
+   "region": "Germany",
+   "names": [
+    "Berlin",
+    "Adlon",
+    "Tiergarten"
+   ],
+   "about": "Weimar Berlin in the spring of 1927: the Adlon, the Tiergarten, Fran’s cousins and Count Kurt von Obersdorf.",
+   "major": true
+  },
+  {
+   "id": "potsdam",
+   "name": "Potsdam",
+   "lat": 52.4,
+   "lon": 13.04,
+   "region": "Germany",
+   "names": [
+    "Potsdam"
+   ],
+   "about": "Frederick the Great’s palace of Sans Souci, outside Berlin."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Austria",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The old imperial capital, home of Kurt’s family."
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.55,
+   "lon": 9.99,
+   "region": "Germany",
+   "names": [
+    "Hamburg"
+   ],
+   "about": "Germany’s great port, home of the Hamburg-America liners."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "zenith"
+  ],
+  [
+   3,
+   null,
+   "zenith"
+  ],
+  [
+   4,
+   null,
+   "zenith"
+  ],
+  [
+   5,
+   null,
+   "zenith"
+  ],
+  [
+   6,
+   null,
+   "atlantic"
+  ],
+  [
+   7,
+   null,
+   "atlantic"
+  ],
+  [
+   7,
+   "Just like in the pictures! England!",
+   "southampton"
+  ],
+  [
+   8,
+   null,
+   "london"
+  ],
+  [
+   9,
+   null,
+   "london"
+  ],
+  [
+   10,
+   "driving from the lowering smoke of London",
+   "kent"
+  ],
+  [
+   11,
+   null,
+   "kent"
+  ],
+  [
+   12,
+   null,
+   "london"
+  ],
+  [
+   13,
+   null,
+   "calais"
+  ],
+  [
+   13,
+   "to the Place de la Concorde and the beginning",
+   "paris"
+  ],
+  [
+   14,
+   null,
+   "paris"
+  ],
+  [
+   15,
+   null,
+   "paris"
+  ],
+  [
+   16,
+   null,
+   "paris"
+  ],
+  [
+   17,
+   null,
+   "atlantic"
+  ],
+  [
+   17,
+   "With Ambrose Channel ahead of them",
+   "new-york"
+  ],
+  [
+   18,
+   "on the terrace at Willow Marsh",
+   "long-island"
+  ],
+  [
+   18,
+   "watching his son lope up the inclined",
+   "new-york"
+  ],
+  [
+   19,
+   null,
+   "new-york"
+  ],
+  [
+   19,
+   "But on the Yale campus next afternoon",
+   "new-haven"
+  ],
+  [
+   20,
+   null,
+   "zenith"
+  ],
+  [
+   20,
+   "Twelve days later he was looking",
+   "cherbourg"
+  ],
+  [
+   21,
+   null,
+   "paris"
+  ],
+  [
+   22,
+   "To Avignon, they wandered",
+   "avignon"
+  ],
+  [
+   22,
+   "Twilight in Naples, and from their room",
+   "naples"
+  ],
+  [
+   22,
+   "except in Venice, when they were with",
+   "venice"
+  ],
+  [
+   23,
+   null,
+   "berlin"
+  ],
+  [
+   24,
+   null,
+   "berlin"
+  ],
+  [
+   24,
+   "They went to Sans Souci, where Fran",
+   "potsdam"
+  ],
+  [
+   24,
+   "Three days of museums",
+   "berlin"
+  ],
+  [
+   25,
+   null,
+   "berlin"
+  ],
+  [
+   26,
+   null,
+   "berlin"
+  ],
+  [
+   27,
+   null,
+   "paris"
+  ],
+  [
+   28,
+   null,
+   "paris"
+  ],
+  [
+   30,
+   null,
+   "berlin"
+  ],
+  [
+   31,
+   "He crept over to London",
+   "london"
+  ],
+  [
+   31,
+   "toured along the old Roman road through Kent",
+   "kent"
+  ],
+  [
+   31,
+   "He poked about Rome for a week",
+   "rome"
+  ],
+  [
+   31,
+   "He drifted to Geneva",
+   "geneva"
+  ],
+  [
+   31,
+   "he clanked on toward Venice",
+   "venice"
+  ],
+  [
+   32,
+   null,
+   "lido"
+  ],
+  [
+   32,
+   "He moved back into Venice",
+   "venice"
+  ],
+  [
+   33,
+   null,
+   "venice"
+  ],
+  [
+   34,
+   null,
+   "venice"
+  ],
+  [
+   34,
+   "as they drove from the station",
+   "posilipo"
+  ],
+  [
+   35,
+   null,
+   "posilipo"
+  ],
+  [
+   35,
+   "explored Capri and Sorrento and Pompeii",
+   "capri"
+  ],
+  [
+   35,
+   "They came home, dusty from Naples",
+   "posilipo"
+  ],
+  [
+   36,
+   null,
+   "posilipo"
+  ],
+  [
+   37,
+   null,
+   "atlantic"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "thirty-two thousand tons burden",
+   [
+    "new-york",
+    "atlantic",
+    "southampton"
+   ],
+   "The Ultima, New York to Southampton"
+  ],
+  [
+   13,
+   "in the Calais customs-house he was appalled",
+   [
+    "london",
+    "calais",
+    "paris"
+   ],
+   "London to Paris by boat train and Channel steamer"
+  ],
+  [
+   17,
+   "With Ambrose Channel ahead of them",
+   [
+    "paris",
+    "cherbourg",
+    "atlantic",
+    "new-york"
+   ],
+   "Sam sails home on the Aquitania"
+  ],
+  [
+   20,
+   "that it was not from Vevey, but from Stresa",
+   [
+    "paris",
+    "vevey",
+    "stresa",
+    "deauville"
+   ],
+   "Fran’s summer, by her letters"
+  ],
+  [
+   20,
+   "Twelve days later he was looking",
+   [
+    "new-york",
+    "atlantic",
+    "cherbourg",
+    "paris"
+   ],
+   "Back on the Carmania"
+  ],
+  [
+   22,
+   "To Avignon, they wandered",
+   [
+    "paris",
+    "avignon",
+    "madrid",
+    "seville",
+    "florence",
+    "venice",
+    "naples",
+    "rome",
+    "vienna",
+    "berlin"
+   ],
+   "The long tour, autumn 1926 to spring 1927"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "he had the best cellar of Burgundies in Detroit",
+   "detroit"
+  ],
+  [
+   20,
+   "behind the nice village of Pallanza",
+   "stresa"
+  ],
+  [
+   36,
+   "there is a boat leaving Hamburg",
+   "hamburg"
+  ],
+  [
+   23,
+   "frivolous days of old Vienna",
+   "vienna"
+  ],
+  [
+   32,
+   "the rustling water of the Grand Canal",
+   "venice"
+  ]
+ ]
+}
