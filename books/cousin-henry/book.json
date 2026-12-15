@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/cousin-henry",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Toussaint Lemaistre",
+    "artist": "Jean-Baptiste-Camille Corot",
+    "year": "1833",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/cousin-henry",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -158,6 +167,41 @@
       "title": "Chapter XXIV",
       "subtitle": "Conclusion",
       "words": 2576
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Wills and entails, attorneys and barristers, libel and the assizes, and Welsh country life in the 1870s, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the Squire’s household, his tenants, Carmarthen and the Brodricks of Hereford.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Jean Bascom’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
