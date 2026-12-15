@@ -20,6 +20,7 @@ Attach or point to an EPUB and say "make a Liber book from this". Claude will:
 1. Ask you to confirm you have the rights to the book (yours, licensed to you, or public domain). Locked (DRM) EPUBs are refused.
 2. Show what it found: title, author, chapters, pictures, cover. It suggests leaving out store pages such as "Also by" or ads.
 3. Build the book, run libercheck, fix what it can, and give you the `.liber` file and the web folder.
+4. Ask what's next: save it as a file (the default), or submit it to a bookstore from the list at [liberfree.org/stores/stores.json](https://liberfree.org/stores/stores.json). Nothing is sent without your OK.
 
 Open the result in the [Liber reader](https://liberfree.org/read/) or check it again at [liberfree.org/check](https://liberfree.org/check/).
 
