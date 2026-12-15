@@ -8,8 +8,8 @@ It runs the same code as [Liber Studio](https://liberfree.org/write/), on your o
 
 ## Install
 
-- **Claude desktop app (Cowork):** download [liber.plugin](https://liberfree.org/plugin/liber.plugin), then in Claude open **Customize › Plugins**, choose **Upload plugin** and pick the file. Steps with pictures: [liberfree.org/plugin](https://liberfree.org/plugin/).
-- **Claude Code:** `/plugin marketplace add liberfree-org/liber`, then `/plugin install liber@liber`.
+- **Claude desktop app (Cowork):** download [liber.plugin](https://liberfree.org/plugin/liber.plugin), then in Claude open **Customize › Plugins**, choose **Upload plugin** and pick the file. Or choose **Add marketplace** and enter `liberfree-org/plugins`. Steps with pictures: [liberfree.org/plugin](https://liberfree.org/plugin/).
+- **Claude Code:** `/plugin marketplace add liberfree-org/plugins`, then `/plugin install liber@liber`.
 
 Needs Node 18 or later where Claude runs commands (the Claude desktop app's workspace has it).
 
@@ -33,3 +33,7 @@ Open the result in the [Liber reader](https://liberfree.org/read/) or check it a
 | `skills/epub-to-liber/scripts/engine/` | Copies of `books/write/lib`, `books/check`, the book stylesheet and reader script. Don't edit here: edit the originals and run `node tools/plugin/sync.mjs` |
 
 Licence: MIT, The Liber contributors.
+
+## Publishing
+
+Installing from GitHub uses the small repo [liberfree-org/plugins](https://github.com/liberfree-org/plugins) (this repo is too big for Cowork to download). After a change here, run `node tools/plugin/sync.mjs`, then copy `plugins/liber/` and `.claude-plugin/marketplace.json` into liberfree-org/plugins.
