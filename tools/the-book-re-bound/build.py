@@ -199,7 +199,7 @@ def main():
   <img class="cover" src="images/cover.jpg" width="1200" height="1800" alt="{html.escape(TITLE)}: {html.escape(CONF['subtitle'])}">
   <h1 class="book-title">{html.escape(TITLE)}</h1>
   <p class="book-subtitle">{html.escape(CONF['subtitle'])}</p>
-  <p class="book-author">The Liber contributors, with Claude (AI)</p>
+  <p class="book-author">Designed by Charles Stack, written by Claude (AI) for the Liber project</p>
   <p class="book-meta">First published {CONF['published']} · {len(files)} chapters · <span class="ai-flag">AI-written</span></p>
   <p><a class="start" href="ch-001.html">Start reading</a></p>
   <p class="extras-links">{extras}</p>
