@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/rufus-king/murder-by-the-clock",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Murder by the Clock Cover",
+    "artist": "Edward McKnight Kauffer",
+    "year": "1929",
+    "source": "https://standardebooks.org/ebooks/rufus-king/murder-by-the-clock",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 15 Dec 2026); flagged UK/EU risk: Charlie 12 Dec: publish flagged US-only. Was: author died 1966: life+70 runs to 2036; date sources disagree (SE editions are US public domain; found 1931): check",
   "chapters": [
     {
@@ -200,6 +209,41 @@
       "title": "Chapter XXXI",
       "subtitle": "8:37 p.m.﻿—Five Years Later",
       "words": 804
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Upper East Side money, Prohibition, police ranks and routine, adrenaline and the slang of 1929, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the household, the police, the doctor and the outsiders.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Roger Melin’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

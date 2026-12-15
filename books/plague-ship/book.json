@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/andre-norton/plague-ship",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Dynamism of an Automobile",
+    "artist": "Luigi Russolo",
+    "year": "1911",
+    "source": "https://standardebooks.org/ebooks/andre-norton/plague-ship",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 15 Dec 2026); flagged UK/EU risk: Charlie 12 Dec: publish flagged US-only. Was: author died 2005: life+70 runs to 2075; date sources disagree (SE editions are US public domain; found 1956): check",
   "chapters": [
     {
@@ -125,5 +134,40 @@
     }
   ],
   "rightsRegion": "US",
-  "rightsNote": "US public domain: first published 1956, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU."
+  "rightsNote": "US public domain: first published 1956, copyright not renewed (Standard Ebooks' US research). Still in copyright in the UK and EU.",
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Free Traders, Companies and the Patrol, 1950s ideas of spaceflight, and the real science behind quarantine and immunity, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the Solar Queen’s crew, their Company rivals and the clans of Sargol.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Mark Nelson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    }
+  ]
 }
