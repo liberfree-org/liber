@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/nella-larsen/quicksand",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Jossa",
+    "artist": "Christian Krohg",
+    "year": "between 1915 and 1918",
+    "source": "https://standardebooks.org/ebooks/nella-larsen/quicksand",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 15 Dec 2026); flagged UK/EU risk: author died 1964: life+70 runs to 2034",
   "chapters": [
     {
@@ -149,6 +158,53 @@
       "file": "ch-027.html",
       "title": "Chapter XXV",
       "words": 990
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Naxos and Booker T. Washington’s uplift, Chicago, Harlem in the 1920s, Copenhagen and Alabama church life, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Helga’s journeys from the Southern school to Chicago, Harlem and Copenhagen, and the ship across the Atlantic. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Elizabeth Klett’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }

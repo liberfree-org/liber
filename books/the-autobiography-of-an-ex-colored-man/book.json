@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/james-weldon-johnson/the-autobiography-of-an-ex-colored-man",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "A Man Leaning on a Parapet",
+    "artist": "Georges Seurat",
+    "year": "1881",
+    "source": "https://standardebooks.org/ebooks/james-weldon-johnson/the-autobiography-of-an-ex-colored-man",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -74,6 +83,53 @@
       "file": "ch-012.html",
       "title": "Chapter XI",
       "words": 5160
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Ragtime and the cakewalk, Cuban cigar factories in Jacksonville, Atlanta University, the New York Tenderloin, Europe and the South of the 1890s, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The narrator names almost no one. Tap a description to see who is who, from Red and Shiny to the millionaire.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From a Georgia town to Connecticut, Atlanta, Jacksonville, the New York Tenderloin, Paris, London and Berlin, and back into the rural South. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "James K. White’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }
