@@ -1,0 +1,333 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Helga Crane’s travels: the South, Chicago, Harlem and Copenhagen.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the sea route is drawn by hand and is approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "naxos",
+ "author": "Larsen",
+ "view": {
+  "center": [
+   -38,
+   44
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "naxos",
+   "major": true,
+   "name": "Naxos",
+   "lat": 32.43,
+   "lon": -85.71,
+   "region": "The South",
+   "fictional": true,
+   "about": "The great Black school where Helga teaches, in an unnamed Southern state. Readers have long seen Tuskegee Institute in Alabama behind it; placed there roughly.",
+   "named": [
+    "c003-p0003",
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0002",
+    "c007-p0001",
+    "c008-p0009",
+    "c009-p0004",
+    "c010-p0002",
+    "c011-p0015",
+    "c012-p0002",
+    "c014-p0005",
+    "c020-p0011",
+    "c021-p0004",
+    "c027-p0008"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "region": "The South",
+   "about": "Home of James Vayle’s family, people of standing in Black society.",
+   "named": [
+    "c003-p0025"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "lat": 36.163,
+   "lon": -86.781,
+   "region": "The South",
+   "about": "Where Helga spent lonely years at school before Naxos.",
+   "named": [
+    "c003-p0025"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "chicago",
+   "major": true,
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Chicago",
+   "about": "Helga’s birthplace. Uncle Peter lives on the North Side; the YWCA, the job agencies and Mrs. Hayes-Rore’s Grand Boulevard home are on the South Side and in the Loop.",
+   "named": [
+    "c003-p0021",
+    "c005-p0038",
+    "c006-p0009",
+    "c007-p0001",
+    "c009-p0003",
+    "c010-p0001",
+    "c012-p0002",
+    "c016-p0010"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "newark",
+   "name": "Newark",
+   "lat": 40.736,
+   "lon": -74.172,
+   "region": "New York",
+   "about": "The New Jersey factory city the train passes through on the way into New York.",
+   "named": [
+    "c009-p0005"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "harlem",
+   "major": true,
+   "name": "Harlem, New York",
+   "lat": 40.811,
+   "lon": -73.946,
+   "region": "New York",
+   "about": "The Black city within New York, at its height in the 1920s. Anne Grey’s house is on 139th Street.",
+   "named": [
+    "c008-p0037",
+    "c009-p0004",
+    "c010-p0001",
+    "c011-p0002",
+    "c012-p0002",
+    "c013-p0001",
+    "c014-p0007",
+    "c015-p0004",
+    "c016-p0010",
+    "c017-p0004",
+    "c018-p0013",
+    "c019-p0004",
+    "c020-p0002",
+    "c024-p0001",
+    "c027-p0008"
+   ],
+   "first": "c008-p0037"
+  },
+  {
+   "id": "copenhagen",
+   "major": true,
+   "name": "Copenhagen",
+   "lat": 55.676,
+   "lon": 12.568,
+   "region": "Denmark",
+   "via": {
+    "harlem": [
+     [
+      -70,
+      40.3
+     ],
+     [
+      -50,
+      44
+     ],
+     [
+      -30,
+      53
+     ],
+     [
+      -12,
+      58.6
+     ],
+     [
+      -3,
+      59.2
+     ],
+     [
+      5,
+      58.2
+     ],
+     [
+      10.6,
+      57.9
+     ],
+     [
+      11.6,
+      56.6
+     ]
+    ]
+   },
+   "about": "Helga’s mother’s city, where Aunt Katrina and Uncle Poul Dahl live in style.",
+   "named": [
+    "c012-p0018",
+    "c014-p0007",
+    "c015-p0005",
+    "c016-p0002",
+    "c017-p0001",
+    "c019-p0004",
+    "c020-p0002",
+    "c021-p0003",
+    "c027-p0008"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "aalborg",
+   "name": "Aalborg",
+   "lat": 57.048,
+   "lon": 9.919,
+   "region": "Denmark",
+   "about": "A town in north Jutland, home of the cement factory one of Helga’s suitors has shares in.",
+   "named": [
+    "c016-p0020"
+   ],
+   "first": "c016-p0020"
+  },
+  {
+   "id": "alabama-town",
+   "major": true,
+   "name": "The Alabama town",
+   "lat": 31.6,
+   "lon": -87.4,
+   "region": "The South",
+   "fictional": true,
+   "approx": true,
+   "about": "A tiny, poor town somewhere in Alabama, never named. Placed here very roughly.",
+   "named": [
+    "c024-p0001"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile",
+   "lat": 30.695,
+   "lon": -88.04,
+   "region": "The South",
+   "about": "Alabama’s port city on the Gulf of Mexico.",
+   "named": [
+    "c026-p0004"
+   ],
+   "first": "c026-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "naxos"
+  },
+  {
+   "at": "c003-p0025",
+   "kind": "mention",
+   "place": "atlanta"
+  },
+  {
+   "at": "c003-p0025",
+   "kind": "mention",
+   "place": "nashville"
+  },
+  {
+   "at": "c006-p0009",
+   "kind": "route",
+   "route": [
+    "naxos",
+    "chicago"
+   ],
+   "label": "The train north, Naxos to Chicago"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "newark",
+    "harlem"
+   ],
+   "label": "Chicago to New York with Mrs. Hayes-Rore"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "mention",
+   "place": "newark"
+  },
+  {
+   "at": "c009-p0026",
+   "kind": "scene",
+   "place": "harlem"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "harlem"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "route",
+   "route": [
+    "harlem",
+    "copenhagen"
+   ],
+   "label": "New York to Copenhagen by the Scandinavian America Line"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "scene",
+   "place": "copenhagen"
+  },
+  {
+   "at": "c016-p0020",
+   "kind": "mention",
+   "place": "aalborg"
+  },
+  {
+   "at": "c018-p0020",
+   "kind": "route",
+   "route": [
+    "copenhagen",
+    "harlem"
+   ],
+   "label": "Back across the Atlantic"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "harlem"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "alabama-town"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "mention",
+   "place": "mobile"
+  }
+ ]
+}
