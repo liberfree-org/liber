@@ -360,6 +360,22 @@
     });
   }
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
+     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
+     highlight lands early by one character per word-joiner before it. [start, end) or null. */
+  function findQuote(p, q) {
+    var raw = p.textContent, ns = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
+      map.push(i); ns += c;
+    }
+    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
+    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
+    at = q ? raw.indexOf(q) : -1;
+    return at >= 0 ? [at, at + q.length] : null;
+  }
 
   /* ---------- layers ---------- */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
@@ -472,10 +488,9 @@
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
       var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var at = norm(p.textContent).indexOf(norm(q));
-      if (at < 0) at = p.textContent.indexOf(q);
-      if (at < 0) return;
-      wrap(p, at, at + q.length, function () {
+      var r = findQuote(p, q);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-note");
         s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
@@ -486,23 +501,32 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var at = norm(p.textContent).indexOf(norm(it.quote));
-      if (at < 0) at = p.textContent.indexOf(it.quote);
-      if (at < 0) return;
-      wrap(p, at, at + it.quote.length, function () {
+      var r = findQuote(p, it.quote);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-money");
         s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
       });
     });
   }
-  var nameRe = null, nameIds = [];
+  /* An anthology's people belong to their own story: a person (or their family) can say which
+     chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
+     taken for another story's Gabriel. Without "in", a name counts anywhere in the book. */
+  function inScope(it, d) {
+    var fam = it.family && (d.families || []).filter(function (f) { return f.id === it.family; })[0];
+    var only = it.in || (fam && fam.in);
+    return !Array.isArray(only) || only.indexOf(file) >= 0;
+  }
+  var nameRe = null, nameIds = [], nameFile = null;
   function applyPeople(d) {
+    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
     if (!nameRe) {
       var alts = [];
       d.items.forEach(function (person) {
-        person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
+        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
       });
+      if (!alts.length) return;
       alts.sort(function (a, b) { return b.n.length - a.n.length; });
       nameIds = alts.map(function (a) { return a.id; });
       nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
@@ -597,10 +621,10 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var text = norm(p.textContent), q = norm(it.quote || "").trim(), at = q ? text.indexOf(q) : -1;
-      if (at < 0) { q = text.trim().split(" ").slice(0, 6).join(" "); at = text.indexOf(q); }
-      if (at < 0 || !q) return;
-      wrap(p, at, at + q.length, function () {
+      var q = norm(it.quote || "").trim(), r = q ? findQuote(p, q) : null;
+      if (!r) { q = norm(p.textContent).trim().split(" ").slice(0, 6).join(" "); r = q ? findQuote(p, q) : null; }
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-mynote");
         s.dataset.mynote = i; s.tabIndex = 0; s.setAttribute("role", "button"); s.setAttribute("aria-label", "Your note");
         return s;
@@ -984,7 +1008,7 @@
         box._map = m;
         var now = m.sceneAt(here.at), cap = box.querySelector(".lx-map-now");
         if (cap && now) cap.innerHTML = (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" +
-          (now.fictional ? " <small>(invented by " + esc(author.split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
+          (now.fictional ? " <small>(invented by " + esc(byline().split(" ").pop() || "the author") + ")</small>" : now.region && now.region !== now.name ? ", " + esc(now.region) : "") +
           (here.ids.length ? '. Also on this page: ' + here.ids.map(function (id) {
             var p = placeById(id); return p ? esc(p.name) : ""; }).join(", ") : "") + ".";
         m.update(here.prevAt, [], false).then(function () { setTimeout(function () { m.update(here.at, here.ids); }, 250); });
@@ -1163,9 +1187,23 @@
   /* ---------- share a paragraph or a quote ---------- */
   var bookTitle = (document.title.split(" · ")[1] || document.title);
   var author = "";
+  /* The book's byline: book.json "byline" if it has one (a short credit for many hands:
+     "Dickens, Gaskell, Wilde and others"), else "A and B", "A, B and C", "A, B and others".
+     In an anthology each story can say its own author: see byline(). */
   function setAuthor(m) {
-    author = ((m && m.authors) || []).filter(function (a) { return !a.role || a.role === "author"; })
-      .map(function (a) { return a.name; }).join(" and ");
+    var names = ((m && m.authors) || []).filter(function (a) { return !a.role || a.role === "author"; })
+      .map(function (a) { return a.name; });
+    author = m && typeof m.byline === "string" && m.byline ? m.byline : names.length > 3 ? names.slice(0, 2).join(", ") + " and others"
+      : names.length > 2 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join(" and ");
+  }
+  /* Who wrote the words on this page. In an anthology a chapter (story, essay, poem) can name its
+     own author in book.json ("author": "Charles Dickens", or a list); quote cards, share text and
+     the lock screen use it. Anywhere else, the book's byline. */
+  function byline() {
+    var c = isChapter && manifest && (manifest.chapters || []).filter(function (x) { return x.file === file; })[0];
+    var a = c && c.author;
+    if (Array.isArray(a)) a = a.length > 2 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(" and ");
+    return a || author;
   }
   /* ---------- the book's own structure: parts, volumes, cantos ---------- */
   /* Chapter files are numbered straight through (ch-010.html), but books aren't: A Study in
@@ -1363,7 +1401,7 @@
       if (!quote && list[idx].querySelector("span.line[id]")) { closeSheet(); return lineSheet(list[idx].querySelector("span.line[id]")); }
       if (!quote && isFigure(list[idx])) return figureCard();
       var p = list[idx], q = quote || p.textContent, shown = trimQuote(q), url = shareUrl(p.id, quote ? norm(quote).trim() : null);
-      var text = "“" + shown + "” — " + author + ", " + bookTitle;
+      var text = "“" + shown + "” — " + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       /* With a system share sheet (phones, Macs): one Share button. Without one (many
          desktop browsers): direct buttons, so no two buttons ever do the same thing. */
@@ -1375,7 +1413,7 @@
           "&url=" + encodeURIComponent(url) + '">X</a>';
       var s = sheet(
         '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
-        '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(author) + " · <cite>" +
+        '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(byline()) + " · <cite>" +
         esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
@@ -1400,7 +1438,7 @@
       var keep = s.querySelector('[data-act="keep"]');
       if (keep) keep.addEventListener("click", function () {
         keep.disabled = true;
-        window.LiberAccount.saveQuote({ bookId: manifest && manifest.id, slug: bookSlug(), title: bookTitle, author: author, at: p.id,
+        window.LiberAccount.saveQuote({ bookId: manifest && manifest.id, slug: bookSlug(), title: bookTitle, author: byline(), at: p.id,
           quote: quote ? norm(quote).trim() : norm(p.textContent).trim(), url: url })
           .then(function (msg) { toast(msg); closeSheet(); })
           .catch(function (e) { keep.disabled = false; toast("Couldn’t save: " + e.message); });
@@ -1410,7 +1448,7 @@
     /* A plate: the card shows the picture; the link opens the book at it. */
     function figureCard() {
       var f = list[idx], img = f.querySelector("img"), cap = figCaption(f), url = shareUrl(f.id, null);
-      var text = (cap ? cap + " — " : "") + author + ", " + bookTitle;
+      var text = (cap ? cap + " — " : "") + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
         '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
@@ -1419,7 +1457,7 @@
       var s = sheet(
         '<div class="lx-kicker">Share this picture</div>' +
         '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
-        "<figcaption>" + (cap ? esc(cap) + "<br>" : "") + esc(author) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
+        "<figcaption>" + (cap ? esc(cap) + "<br>" : "") + esc(byline()) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
         '</span><button data-step="1" aria-label="Next">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
@@ -1500,7 +1538,7 @@
     function render() {
       var run = lines.slice(idx, idx + n), shown = run.map(function (l) { return norm(l.textContent).trim(); }).join(" / ");
       var id = run[0].id + (n > 1 ? "~" + run[n - 1].id : ""), url = shareUrl(id, null);
-      var text = "“" + shown + "” — " + author + ", " + bookTitle;
+      var text = "“" + shown + "” — " + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
         '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
@@ -1509,7 +1547,7 @@
       var s = sheet(
         '<div class="lx-kicker">Share ' + (n > 1 ? n + " lines" : "this line") + "</div>" +
         '<figure class="lx-card"><blockquote class="lx-lines">' + run.map(function (l) { return esc(norm(l.textContent).trim()); }).join("<br>") +
-        "</blockquote><figcaption>" + esc(author) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
+        "</blockquote><figcaption>" + esc(byline()) + " · <cite>" + esc(bookTitle) + "</cite> · " + esc(chapterLabel()) + "</figcaption></figure>" +
         '<div class="lx-step"><button data-step="-1" aria-label="Previous line">‹</button>' +
         "<span>Line " + (idx + 1) + (n > 1 ? "–" + (idx + n) : "") + " of " + lines.length + '</span><button data-step="1" aria-label="Next line">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
@@ -1563,7 +1601,7 @@
     var y = 360;
     lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
     x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
-    x.fillText(author + ", " + bookTitle, 120, H - 230);
+    x.fillText(byline() + ", " + bookTitle, 120, H - 230);
     x.font = "34px " + serif; x.fillText(chapterLabel(), 120, H - 180);
     x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
     x.fillText("LIBER · Free the book · liberfree.org", 120, H - 110);
@@ -1620,12 +1658,12 @@
       if (a >= 0 && z >= a) all.slice(a, z + 1).forEach(function (l) { l.classList.add("lx-shared-p"); });
       else p.classList.add("lx-shared-p");
     } else if (sharedQuote) {
-      var at = norm(p.textContent).indexOf(norm(sharedQuote));
-      if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
+      var r = findQuote(p, sharedQuote);
+      if (r) wrap(p, r[0], r[1], function () { return el("mark", "lx-shared"); });
     } else p.classList.add("lx-shared-p");
     var notesOn = isOn("notes") || !layerInfo("notes");   /* no notes layer: no button */
     var b = el("div", "lx-ui lx-welcome",
-      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : isFigure(p) ? "picture" : "passage") + " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author) +
+      '<p><strong>Shared with you:</strong> a ' + (sharedQuote || p.matches("span.line") ? "line" : isFigure(p) ? "picture" : "passage") + (byline() !== author ? " by " + esc(byline()) + " in <cite>" + esc(bookTitle) + "</cite>" : " from <cite>" + esc(bookTitle) + "</cite> by " + esc(author)) +
       ". It is free to read, here, with no app.</p>" +
       '<div class="lx-actions">' + (notesOn ? "" : '<button data-w="notes" class="lx-primary">Turn on notes</button>') +
       '<button data-w="read">Keep reading</button><a href="index.html">From the beginning</a></div>');
@@ -1656,6 +1694,18 @@
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
+  /* An anthology can be read by several people from several LibriVox recordings: the layer lists
+     them in "recordings" [{reader, title, page, archive}] and a chapter says which with "rec" (its
+     index). Without them, the layer's own reader, title and page cover every chapter. */
+  function recordingInfo(ch) {
+    var d = layerData.audio || {}, r = ch && d.recordings && d.recordings[ch.rec];
+    return r ? { reader: r.reader || d.reader, title: r.title || d.title, page: r.page || d.page } : { reader: d.reader, title: d.title, page: d.page };
+  }
+  function creditHtml() {
+    var info = recordingInfo(listen && listen.mode === "audio" ? recording() : null);
+    return listen && listen.mode === "audio" ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a> · LibriVox"
+      : "Your device’s voice";
+  }
   function recording() {
     var d = layerData.audio;
     return d && d.chapters && d.chapters[file] && audioTimes && load("liber:voice", "recording") !== "device" ? d.chapters[file] : null;
@@ -1963,6 +2013,8 @@
       play();
     } else if (listen.mode === "voice") speakFrom(0);
     else { stopListening(); startListening(blocks()[0]); return; }   /* no recording for this chapter: the device reads it */
+    var cr = document.querySelector(".lx-player .lx-credit");
+    if (cr) cr.innerHTML = creditHtml();   /* an anthology's next story can have another reader */
     mediaSession();
     setTimeout(fetchAhead, 3000);
   }
@@ -1986,9 +2038,7 @@
     else if (listen.playing) speakFrom(listen.idx);
   }
   function playerBar() {
-    var d = layerData.audio, rec = listen.mode === "audio";
-    var credit = rec ? '<a href="' + esc(d.page) + '" target="_blank" rel="noopener">' + esc(d.reader) + "</a> · LibriVox"
-                     : "Your device’s voice";
+    var credit = creditHtml();
     var bar = el("div", "lx-ui lx-player",
       '<button class="lx-pb" data-p="-1" aria-label="Previous paragraph"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>' +
       '<button class="lx-pp" aria-label="Play">' + ICON_PLAY + "</button>" +
@@ -2008,10 +2058,10 @@
   }
   function mediaSession() {
     if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
-    var d = layerData.audio;
+    var d = layerData.audio, info = recordingInfo(recording());
     navigator.mediaSession.metadata = new MediaMetadata({
       title: chapterLabel(), album: bookTitle,
-      artist: author + (listen.mode === "audio" && d ? " · read by " + d.reader : "")
+      artist: byline() + (listen.mode === "audio" && d ? " · read by " + info.reader : "")
     });
     [["play", play], ["pause", pause],
      ["previoustrack", function () { jumpTo(listen.idx - 1, listen.playing); }],
@@ -2245,7 +2295,7 @@
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && layerData.audio.reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
@@ -2985,7 +3035,7 @@
   function mentioned(d) {
     var text = norm(section.textContent);
     return (d.items || []).map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
-      return (x.it.names || [x.it.name]).some(function (n) {
+      return inScope(x.it, d) && (x.it.names || [x.it.name]).some(function (n) {
         return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(text);
       });
     });
