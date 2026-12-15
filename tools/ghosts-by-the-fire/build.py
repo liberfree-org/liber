@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""First build of Ghosts by the Fire: a Sideways anthology from several sources.
+"""First build of Ghosts by the Christmas Fire: a Sideways anthology from several sources.
 
 Usage: python3 tools/ghosts-by-the-fire/build.py [--work /tmp/gbf]
 
