@@ -1,0 +1,23 @@
+# The Claude plugin (plugins/liber): its converter tests, its copies of the Studio engine staying in step,
+# and books/plugin/liber.plugin (served at liberfree.org/plugin) matching the plugin folder.
+# Fix drift on your computer: node tools/plugin/sync.mjs
+name: plugin
+on:
+  pull_request:
+    paths: ["plugins/**", ".claude-plugin/**", "books/plugin/**", "books/write/lib/**", "books/write/book/style.css", "books/read/liber.js", "books/check/**", "tools/plugin/**", "tools/studio/**", ".github/workflows/plugin.yml"]
+  push:
+    branches: [main]
+    paths: ["plugins/**", "books/plugin/**", "books/write/lib/**", "books/write/book/style.css", "books/read/liber.js", "books/check/**", "tools/plugin/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Plugin engine and liber.plugin are in step with the repo
+        run: node tools/plugin/sync.mjs --check
+      - name: Plugin converter tests
+        run: node --test tools/plugin/test/*.test.mjs
