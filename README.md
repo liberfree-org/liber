@@ -40,6 +40,7 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 | [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`. Their `.liber` files are packed at build time (`node tools/liber-pack.mjs`), and their pictures live in Cloudflare R2 (`node tools/media.mjs pull --all`); neither is committed. See [books/README.md](books/README.md). |
 | [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
 | [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). |
+| [plugins/liber/](plugins/liber) | **Liber plugin for Claude**: Claude turns a DRM-free EPUB (or Word/Markdown) into a checked Liber book. Download and install steps: [liberfree.org/plugin](https://liberfree.org/plugin/). |
 | [tools/libercheck/](tools/libercheck) | **libercheck**: checks any book or `.liber` file against the spec, with a fix for every problem. Runs on every pull request and before Bookstream publishes. |
 | [skills/liber-book-review/](skills/liber-book-review/SKILL.md) | A Claude skill for the human-judgment review: sample reading, notes accuracy and tone, rights claims, phone test. Use it with your own Claude. |
 

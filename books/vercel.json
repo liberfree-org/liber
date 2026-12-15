@@ -1096,6 +1096,23 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/plugin/(.*)\\.plugin",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }
