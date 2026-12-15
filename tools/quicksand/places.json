@@ -1,0 +1,314 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Helga Crane’s travels: the South, Chicago, Harlem and Copenhagen.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the sea route is drawn by hand and is approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Larsen",
+ "start": "naxos",
+ "view": {
+  "center": [
+   -38,
+   44
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "south",
+   "The South",
+   [
+    "The South"
+   ]
+  ],
+  [
+   "chicago",
+   "Chicago",
+   [
+    "Chicago"
+   ]
+  ],
+  [
+   "newyork",
+   "New York",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "denmark",
+   "Denmark",
+   [
+    "Denmark"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "naxos",
+   "major": true,
+   "name": "Naxos",
+   "lat": 32.43,
+   "lon": -85.71,
+   "region": "The South",
+   "fictional": true,
+   "names": [
+    "Naxos"
+   ],
+   "about": "The great Black school where Helga teaches, in an unnamed Southern state. Readers have long seen Tuskegee Institute in Alabama behind it; placed there roughly."
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "region": "The South",
+   "names": [
+    "Atlanta"
+   ],
+   "about": "Home of James Vayle’s family, people of standing in Black society."
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "lat": 36.163,
+   "lon": -86.781,
+   "region": "The South",
+   "names": [
+    "Nashville"
+   ],
+   "about": "Where Helga spent lonely years at school before Naxos."
+  },
+  {
+   "id": "chicago",
+   "major": true,
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Chicago",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Helga’s birthplace. Uncle Peter lives on the North Side; the YWCA, the job agencies and Mrs. Hayes-Rore’s Grand Boulevard home are on the South Side and in the Loop."
+  },
+  {
+   "id": "newark",
+   "name": "Newark",
+   "lat": 40.736,
+   "lon": -74.172,
+   "region": "New York",
+   "names": [
+    "Newark"
+   ],
+   "about": "The New Jersey factory city the train passes through on the way into New York."
+  },
+  {
+   "id": "harlem",
+   "major": true,
+   "name": "Harlem, New York",
+   "lat": 40.811,
+   "lon": -73.946,
+   "region": "New York",
+   "names": [
+    "Harlem",
+    "New York"
+   ],
+   "about": "The Black city within New York, at its height in the 1920s. Anne Grey’s house is on 139th Street."
+  },
+  {
+   "id": "copenhagen",
+   "major": true,
+   "name": "Copenhagen",
+   "lat": 55.676,
+   "lon": 12.568,
+   "region": "Denmark",
+   "names": [
+    "Copenhagen"
+   ],
+   "via": {
+    "harlem": [
+     [
+      -70,
+      40.3
+     ],
+     [
+      -50,
+      44
+     ],
+     [
+      -30,
+      53
+     ],
+     [
+      -12,
+      58.6
+     ],
+     [
+      -3,
+      59.2
+     ],
+     [
+      5,
+      58.2
+     ],
+     [
+      10.6,
+      57.9
+     ],
+     [
+      11.6,
+      56.6
+     ]
+    ]
+   },
+   "about": "Helga’s mother’s city, where Aunt Katrina and Uncle Poul Dahl live in style."
+  },
+  {
+   "id": "aalborg",
+   "name": "Aalborg",
+   "lat": 57.048,
+   "lon": 9.919,
+   "region": "Denmark",
+   "names": [
+    "Aalborg"
+   ],
+   "about": "A town in north Jutland, home of the cement factory one of Helga’s suitors has shares in."
+  },
+  {
+   "id": "alabama-town",
+   "major": true,
+   "name": "The Alabama town",
+   "lat": 31.6,
+   "lon": -87.4,
+   "region": "The South",
+   "fictional": true,
+   "approx": true,
+   "names": [
+    "Alabama"
+   ],
+   "about": "A tiny, poor town somewhere in Alabama, never named. Placed here very roughly."
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile",
+   "lat": 30.695,
+   "lon": -88.04,
+   "region": "The South",
+   "names": [
+    "Mobile"
+   ],
+   "about": "Alabama’s port city on the Gulf of Mexico."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "naxos"
+  ],
+  [
+   7,
+   null,
+   "chicago"
+  ],
+  [
+   9,
+   "It was one of those vicious mornings",
+   "harlem"
+  ],
+  [
+   14,
+   null,
+   "harlem"
+  ],
+  [
+   14,
+   "On the last morning Helga rose at dawn",
+   "copenhagen"
+  ],
+  [
+   19,
+   null,
+   "harlem"
+  ],
+  [
+   24,
+   null,
+   "alabama-town"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "Ten hours to Chicago",
+   [
+    "naxos",
+    "chicago"
+   ],
+   "The train north, Naxos to Chicago"
+  ],
+  [
+   9,
+   "On the train that carried them to New York",
+   [
+    "chicago",
+    "newark",
+    "harlem"
+   ],
+   "Chicago to New York with Mrs. Hayes-Rore"
+  ],
+  [
+   14,
+   "The liner drew out from churning slate-colored waters",
+   [
+    "harlem",
+    "copenhagen"
+   ],
+   "New York to Copenhagen by the Scandinavian America Line"
+  ],
+  [
+   18,
+   "The gangplank was hoisted",
+   [
+    "copenhagen",
+    "harlem"
+   ],
+   "Back across the Atlantic"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "in nearby Atlanta",
+   "atlanta"
+  ],
+  [
+   3,
+   "her former loneliness in Nashville",
+   "nashville"
+  ],
+  [
+   9,
+   "smoke-infested Newark",
+   "newark"
+  ],
+  [
+   16,
+   "cement-factory at Aalborg",
+   "aalborg"
+  ],
+  [
+   26,
+   "a nurse from Mobile",
+   "mobile"
+  ]
+ ]
+}
