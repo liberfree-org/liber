@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liber plugin for Claude · Make a Liber book from an EPUB</title>
+<title>Liber plugin for Claude and other AI assistants · Make a Liber book from an EPUB</title>
 <meta name="description" content="A free Claude plugin that turns a DRM-free EPUB, Word or Markdown file into a Liber book, checked with libercheck.">
 <link rel="stylesheet" href="../write/studio.css">
 <style>
   main h2 { display: block; margin-top: 2.25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 .85rem system-ui, sans-serif; color: var(--muted); }
   pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .88rem; }
   .get { display: inline-block; margin: .5rem 0 1rem; padding: .7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font: 600 1rem system-ui, sans-serif; }
 </style>
@@ -26,13 +29,50 @@
   <a class="get" href="liber.plugin" download>Download liber.plugin</a>
   <p class="small">Free and open source (MIT). Version 0.1.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
 
-  <h2 id="install">Install it in the Claude desktop app</h2>
+  <h2 id="what">What it does</h2>
+  <ul>
+    <li>Reads a DRM-free EPUB (or a Word .docx or Markdown manuscript) and turns each part into a chapter of plain HTML.</li>
+    <li>Gives every paragraph a stable ID, so readers can link to and share any line.</li>
+    <li>Brings along the cover, pictures and footnotes (footnotes become notes readers tap open).</li>
+    <li>Checks the book with <a href="../check/">libercheck</a>, the same checks as liberfree.org/check, and fixes what it can.</li>
+    <li>Hands you a <code>.liber</code> file (the whole book in one file) and a folder you can put on any website.</li>
+  </ul>
+
+  <h2 id="tools">Which AI tools can use it</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>Works?</th><th>How to install</th></tr></thead>
+    <tbody>
+      <tr><td>Claude desktop app (Cowork)</td><td>Yes</td><td><a href="#cowork">Upload the plugin file</a> or <a href="#cowork-github">add it from GitHub</a></td></tr>
+      <tr><td>Claude Code (terminal, desktop or web)</td><td>Yes, tested</td><td><a href="#code">Two commands</a></td></tr>
+      <tr><td>Other assistants that read Agent Skills (Cursor, GitHub Copilot, Gemini CLI, Codex)</td><td>Should work, not yet tested</td><td><a href="#other">Copy the skill folder</a></td></tr>
+      <tr><td>No AI at all</td><td>Yes</td><td>Use <a href="../write/">Liber Studio</a> in your browser: same converter, no install</td></tr>
+    </tbody>
+  </table>
+  <p class="small">The plugin runs a small Node program on your computer, so the tool needs to be able to run commands. Claude on the web (claude.ai chats) is not supported yet.</p>
+
+  <h2 id="cowork">Install in the Claude desktop app: upload the file</h2>
   <ol>
-    <li>Download <a href="liber.plugin" download>liber.plugin</a>.</li>
+    <li>Download <a href="liber.plugin" download>liber.plugin</a> (also on <a href="https://github.com/liberfree-org/liber/raw/main/books/plugin/liber.plugin">GitHub</a>).</li>
     <li>In the Claude desktop app, open <strong>Cowork</strong>, then <strong>Customize</strong> in the sidebar, then <strong>Plugins</strong>.</li>
     <li>Choose <strong>Add plugin</strong>, then <strong>Upload plugin</strong>, and pick the file you downloaded.</li>
   </ol>
-  <p>Menu names can differ a little between app versions. Anthropic’s help page: <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a>.</p>
+
+  <h2 id="cowork-github">Install in the Claude desktop app: add it from GitHub</h2>
+  <p>This way Claude picks up new versions when you check for updates.</p>
+  <ol>
+    <li>In Cowork, open <strong>Customize</strong>, then <strong>Plugins</strong> (or <strong>Browse plugins</strong>).</li>
+    <li>Choose <strong>Add marketplace</strong> (sometimes a <strong>+</strong> button, then <strong>Add marketplace from GitHub</strong>) and enter <code>liberfree-org/liber</code>.</li>
+    <li>Find <strong>liber</strong> in the list and choose <strong>Install</strong>.</li>
+  </ol>
+  <p class="small">Menu names can differ a little between app versions. Anthropic’s help: <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a> and <a href="https://claude.com/docs/cowork/guide/plugins">Cowork plugins guide</a>.</p>
+
+  <h2 id="code">Install in Claude Code</h2>
+  <pre>/plugin marketplace add liberfree-org/liber
+/plugin install liber@liber</pre>
+  <p>It needs Node 18 or later.</p>
+
+  <h2 id="other">Other AI assistants</h2>
+  <p>The plugin’s skill is a standard <a href="https://agentskills.io">Agent Skills</a> folder. Copy <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber/skills/epub-to-liber">plugins/liber/skills/epub-to-liber</a> (the whole folder, with its <code>scripts</code>) into your assistant’s skills folder, for example <code>.cursor/skills</code>, <code>.github/skills</code> or <code>.gemini/skills</code>. Your assistant needs to be able to run Node 18 or later. Tell us how it went: <a href="https://github.com/liberfree-org/liber/issues">open an issue</a>.</p>
 
   <h2 id="use">Use it</h2>
   <ol>
@@ -46,11 +86,6 @@
   <h2 id="drm">Locked books</h2>
   <p>EPUBs locked with DRM can’t be converted, and the plugin will not try to unlock them. Use the DRM-free file from your publisher or the tool you wrote the book in (Vellum, Atticus, Reedsy, Draft2Digital and most others export one).</p>
 
-  <h2 id="code">Claude Code</h2>
-  <p>Developers can add it from this repository:</p>
-  <pre>/plugin marketplace add liberfree-org/liber
-/plugin install liber@liber</pre>
-  <p>It needs Node 18 or later. The converter on its own: <code>node scripts/epub2liber.mjs book.epub --inspect</code>, then <code>-o out/</code>.</p>
 </main>
 </body>
 </html>
