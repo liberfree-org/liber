@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-w-chesnutt/the-conjure-woman",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Woman and Child (Silence)",
+    "artist": "Jean-François Millet",
+    "year": "1855",
+    "source": "https://standardebooks.org/ebooks/charles-w-chesnutt/the-conjure-woman",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -81,6 +90,41 @@
       "title": "Notes",
       "kind": "notes",
       "words": 23
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Slavery and conjure, the Cape Fear country around Fayetteville, and the words of Julius’s tales, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "James K. White’s LibriVox recording of the seven 1899 stories, in step with the page. Your device’s voice reads the four later tales.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

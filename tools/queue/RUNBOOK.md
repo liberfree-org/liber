@@ -101,6 +101,10 @@ Lyrical Ballads (22). What to do:
 | 60–85% | Read the report. Install if the shortfall is a skipped preface or a few chapters (Saint Joan: preface only; runs 19–21 installed down to 61%). |
 | Under 60%, or most chapters missing | Skip: rename `tools/<slug>/audio.json` to `audio.skipped.json` and say why in the log. |
 
+Dialect books are the exception: speech recognition writes standard spelling, so the match falls
+(The Conjure Woman, run 89: 33%) though the edition is the same. Install if every recorded
+paragraph gets a time and the words-per-second rate per paragraph stays steady (about 2–3.5).
+
 Under about 85% usually means a different translation or edition (Pinocchio: 27%, LibriVox reads
 another translation). Also skip when the recording covers a small part of the book (Don Juan: 1 of
 42 chapters). "No LibriVox solo recording found" is fine: the book ships without read-to-me and the
