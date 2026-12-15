@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/robert-w-service/songs-of-a-sourdough",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Snow II",
+    "artist": "Lawren Harris",
+    "year": "1915",
+    "source": "https://standardebooks.org/ebooks/robert-w-service/songs-of-a-sourdough",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "US-ONLY (rights_gate.py, 15 Dec 2026); flagged UK/EU risk: author died 1958: life+70 runs to 2028",
   "chapters": [
     {
@@ -190,6 +199,49 @@
       "file": "ch-035.html",
       "title": "L’Envoi",
       "words": 165
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "The Klondike Gold Rush, Dawson and the Yukon trail, miners’ words like poke, mush and malamute, and the slang and wars of the 1900s, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Sam McGee, Dan McGrew, the lady that’s known as Lou, “Fighting Mac” and the other figures of the ballads, poem by poem.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Dawson, Bonanza Creek, Lake Lebarge and the Yukon River, with the far-off places the poems reach: Tennessee, London, the Boer War battlefields and the Sudan. The map button lights up when a poem names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Phil Benson’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }
