@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-eustace-diamonds",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "The String of Pearls",
+    "artist": "William McGregor Paxton",
+    "year": "1908",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/the-eustace-diamonds",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -494,6 +503,41 @@
       "title": "Chapter LXXX",
       "subtitle": "What Was Said About It All at Matching",
       "words": 1914
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Heirlooms and paraphernalia, Scottish estates, barristers, the London police, Parliament, hunting and money, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the Greystocks, the Eustaces, the Fawns, the lawyers and detectives, Mrs. Carbuncle’s set and the Pallisers.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Deon Gines’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

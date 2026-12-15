@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/can-you-forgive-her",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Mrs. George Swinton (Elizabeth Ebsworth)",
+    "artist": "John Singer Sargent",
+    "year": "1897",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/can-you-forgive-her",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -500,6 +509,41 @@
       "title": "Notes",
       "kind": "notes",
       "words": 40
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Marriage settlements and a woman’s own money, Parliament and the cost of an election, fox-hunting, Westmoreland, Baden and Lucerne, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: the Vavasors, Mrs. Greenow and her suitors, the Pallisers and their circle, and the men of the Chelsea Districts.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Deon Gines’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

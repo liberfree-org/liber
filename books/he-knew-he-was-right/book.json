@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/he-knew-he-was-right",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "L’Homme blessé",
+    "artist": "Gustave Courbet",
+    "year": "between 1844 and 1854",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/he-knew-he-was-right",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -608,6 +617,53 @@
       "title": "Chapter XCIX",
       "subtitle": "Conclusion",
       "words": 1002
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Victorian marriage and custody law, the Close at Exeter, Devon, private detectives and Italy in the 1860s, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are: Trevelyans, Rowleys, Stanburys, the Frenches of Heavitree and the Americans in Florence.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Curzon Street to the Close at Exeter and the edge of Dartmoor, then over the Alps to Florence, Siena and the Baths of Lucca. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Arielle Lipshaw’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
     }
   ]
 }
