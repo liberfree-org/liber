@@ -226,7 +226,12 @@ export async function verify(folders, { remote = false } = {}) {
       const url = urlFor(hash, p);
       if (seen.has(url)) return;
       seen.add(url);
-      const r = await fetch(url, { method: "HEAD" });
+      // Thousands of HEADs: retry a dropped connection ("fetch failed") a few times before calling it a problem.
+      let r;
+      for (let i = 0; ; i++) {
+        try { r = await fetch(url, { method: "HEAD" }); break; }
+        catch (e) { if (i >= 3) { problems.push(`${rel}/${p}: ${e.message} at ${url}`); return; } await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
+      }
       if (r.status !== 200) problems.push(`${rel}/${p}: ${r.status} at ${url}`);
     });
   }
