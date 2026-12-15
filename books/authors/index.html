@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For authors · Liber</title>
+<meta name="description" content="Publish your book in Liber: every sentence a shareable link, maps, audio and notes one tap away, no DRM, and sell it anywhere. Free and open source.">
+<style>
+  :root { color-scheme: light dark; --bg: #fbf8f2; --fg: #1f1b16; --muted: #6b6257; --line: #e2d9cb; --accent: #7a2e2a; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #e8e1d6; --muted: #a59a8c; --line: #3a332b; --accent: #d99a84; --card: #1d1a17; } }
+  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
+  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  a { color: var(--accent); }
+  .brand { letter-spacing: 0.08em; text-decoration: none; color: var(--fg); }
+  h1 { font-weight: normal; margin: 1.5rem 0 0.5rem; }
+  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1.1rem; }
+  .rules li { margin: 0.25rem 0; }
+  form { display: grid; gap: 1rem; margin-top: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+  label { display: grid; gap: 0.3rem; }
+  label small, .hint { color: var(--muted); font-size: 0.85rem; }
+  input, textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .check { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .check input { margin-top: 0.25rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  button { justify-self: start; font: inherit; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #status { min-height: 1.5em; font-family: system-ui, sans-serif; }
+  #status.ok { color: #2f6b3a; } #status.err { color: #a3262a; }
+  @media (prefers-color-scheme: dark) { #status.ok { color: #7fc28c; } #status.err { color: #ef8a86; } button { color: #141210; } }
+  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
+  h2 { font-weight: normal; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 2.5rem 0 0.5rem; }
+  .lead { font-size: 1.15rem; }
+  ol.steps li, ul.plain li { margin: 0.35rem 0; }
+  .demo { margin: 0.6rem 0; }
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">LIBER</a>
+  <h1>For authors</h1>
+  <p class="lead">Your book, as a website you own: every sentence shareable, every extra one tap away, sold anywhere you like.</p>
+
+  <h2>What you get</h2>
+  <ul class="plain">
+    <li><strong>Every sentence is a link:</strong> a reader shares a line and their friend lands on that exact paragraph, in any browser, with no app or account.</li>
+    <li><strong>Extras only the web can do:</strong> maps that follow the story, read-to-me audio, your own notes and commentary, timelines and character lists. The page stays clean; extras sit one tap away.</li>
+    <li><strong>You own it:</strong> plain HTML chapters and a short book.json you can open in any text editor. No DRM, ever. The format is an <a href="/spec/">open standard</a>.</li>
+    <li><strong>Sell it anywhere:</strong> your own site, a shop for digital files, any store that sells Liber books, or give it away. The same build makes an EPUB for Kindle, Kobo and Apple Books, so trying Liber costs you nothing.</li>
+  </ul>
+
+  <h2>See it working</h2>
+  <p class="demo"><a href="https://bookstream.global/the-book-re-bound/">The Book, Re-bound</a>: a book about the format, written in it, with every kind of layer turned on.</p>
+  <p class="demo"><a href="https://bookstream.global/the-journals-of-lewis-and-clark/">The Journals of Lewis and Clark</a>: a journey book with a map and a calendar, the kind of book an EPUB can’t be.</p>
+  <p class="demo"><a href="https://bookstream.global/pride-and-prejudice/">Pride and Prejudice</a>: a classic with gentle extras.</p>
+  <p class="hint">These examples happen to be published by Bookstream. Your book can live anywhere.</p>
+
+  <h2>Make your book in three steps</h2>
+  <ol class="steps">
+    <li>Open <a href="/write/">Liber Studio</a> and drop in your manuscript: Word, Google Docs export, Markdown or EPUB. It runs in your browser; your text never leaves your device.</li>
+    <li>Check the result with <a href="/check/">Check a book</a>. Studio runs the same check for you.</li>
+    <li>Download the .liber file, the web folder and the EPUB, and publish them wherever you like. The <a href="/write/guide/">Studio guide</a> walks through each step.</li>
+  </ol>
+
+  <h2>Where to sell or share it</h2>
+  <ul class="plain">
+    <li>Your own website (GitHub Pages, Netlify, Cloudflare Pages or any web host): unzip the folder and every paragraph gets its own link.</li>
+    <li>A shop for digital files (Gumroad, Ko-fi, Payhip, Shopify and others): sell the .liber and the EPUB together.</li>
+    <li>Any e-book store, with the EPUB.</li>
+    <li>Any <a href="/#stores">store that sells Liber books</a>. Every listed store keeps books free of locks, and none gets a better place.</li>
+  </ul>
+  <p>Liber takes nothing and is tied to no store. Some publishers offer paid help, such as an enhanced edition with maps or audio; you never need one.</p>
+
+  <h2>Founding authors</h2>
+  <p>The first 25 authors who publish a Liber book get a place in the founding-authors gallery on this site, wherever the book is sold, and a free review of their edition with ideas for layers that suit it.</p>
+  <p>Show us your book:</p>
+
+  <form id="f" novalidate>
+    <label>Your name, as on the book
+      <input name="author_name" required minlength="2" maxlength="120" autocomplete="name">
+    </label>
+    <label>Book title
+      <input name="book_title" required maxlength="200">
+    </label>
+    <label>Link to the book
+      <input name="book_url" type="url" required maxlength="500" placeholder="https://">
+      <small>Where readers can open or buy it.</small>
+    </label>
+    <label>Where it is sold or shared (optional)
+      <input name="where_sold" maxlength="500" placeholder="My website, Payhip, free download…">
+    </label>
+    <label>Contact email
+      <input name="contact_email" type="email" required maxlength="254" autocomplete="email">
+      <small>Only for us to reply. Never shown or shared.</small>
+    </label>
+    <label>Anything else (optional)
+      <textarea name="about" rows="4" maxlength="2000" placeholder="What the book is about, what you liked or found hard in Liber Studio"></textarea>
+    </label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="rights_ok" required>
+      <span>I wrote this book or hold the rights to publish it.</span>
+    </label>
+    <button type="submit">Send</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="hint">We store these details only to review your book and reply, and delete them on request.</p>
+  </form>
+
+  <h2 id="independence">A note on independence</h2>
+  <p>Liber is run in the open by The Liber contributors. Today the same person, Charles Stack, also founded Bookstream, a store and publisher for Liber books. The standard never favours Bookstream: stores are listed on equal terms, Liber Studio has no links or tracking for any store, and the plan is to move the standard to an independent nonprofit. Questions are welcome in <a href="https://github.com/liberfree-org/liber/discussions">Discussions</a>.</p>
+
+  <footer><p><a href="/">‹ Back to Liber</a> · Text CC BY 4.0, The Liber contributors</p></footer>
+</main>
+<script>
+(function () {
+  var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/author_books",
+      KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  var f = document.getElementById("f"), st = document.getElementById("status"), btn = f.querySelector("button");
+  function say(msg, cls) { st.textContent = msg; st.className = cls || ""; }
+  function url(v) { return /^https?:\/\/\S+\.\S+/i.test(v); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (n) { return f[n].value.trim(); };
+    if (f.website.value) { f.reset(); return say("Thanks, sent. We will be in touch.", "ok"); }
+    if (v("author_name").length < 2) { f.author_name.focus(); return say("Please add your name as it appears on the book.", "err"); }
+    if (!v("book_title")) { f.book_title.focus(); return say("Please add the book's title.", "err"); }
+    if (!url(v("book_url"))) { f.book_url.focus(); return say("Please add a link to the book, starting with https://", "err"); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("contact_email"))) { f.contact_email.focus(); return say("Please add an email we can reply to.", "err"); }
+    if (!f.rights_ok.checked) { f.rights_ok.focus(); return say("Please confirm you hold the rights to publish this book.", "err"); }
+    btn.disabled = true; btn.textContent = "Sending…"; say("");
+    fetch(API, {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        author_name: v("author_name"), book_title: v("book_title"), book_url: v("book_url"),
+        where_sold: v("where_sold") || null, contact_email: v("contact_email"), about: v("about") || null, rights_ok: true
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); say("Thanks, your book is sent. We will look at it and reply by email.", "ok");
+    }).catch(function () {
+      say("Couldn’t send just now. Please try again in a few minutes.", "err");
+    }).then(function () { btn.disabled = false; btn.textContent = "Send"; });
+  });
+})();
+</script>
+</body>
+</html>
