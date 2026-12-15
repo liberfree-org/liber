@@ -398,7 +398,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p><strong>A store.</strong> Books in the open Liber format. For now that means classics in the public domain, free to read and free to keep. More are coming.</p>
 <p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
 <h2>Bookstream and Liber</h2>
-<p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike.</p>
+<p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike. Learn more about the format, read its spec, or help build it at <a href="https://liberfree.org">liberfree.org</a>.</p>
 <h2>Where the books come from</h2>
 <p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
 <h2>Use Bookstream in your reading app</h2>
