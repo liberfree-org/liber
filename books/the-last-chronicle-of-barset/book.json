@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-last-chronicle-of-barset",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Wigmore Church, Near Ludlow",
+    "artist": "Samuel Henry Baker",
+    "year": "1892",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/the-last-chronicle-of-barset",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -524,6 +533,41 @@
       "title": "Notes",
       "kind": "notes",
       "words": 26
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Bishops, deans, rural deans and perpetual curates, magistrates and assizes, cheques and clerical poverty, and the London of painters and money-men, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, from Hogglestock to Bayswater.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Steve Gough’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }

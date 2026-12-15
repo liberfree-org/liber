@@ -13,6 +13,15 @@
   "edition": "2026-12-15",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-small-house-at-allington",
+  "cover": "images/cover.jpg",
+  "coverArt": {
+    "title": "Pea Blossoms",
+    "artist": "Edward Poynter",
+    "year": "1890",
+    "source": "https://standardebooks.org/ebooks/anthony-trollope/the-small-house-at-allington",
+    "licence": "public-domain",
+    "note": "Painting in the public domain; crop by Standard Ebooks, released CC0."
+  },
   "rights_check": "WORLD (rights_gate.py, 15 Dec 2026)",
   "chapters": [
     {
@@ -374,6 +383,41 @@
       "title": "Chapter LX",
       "subtitle": "Conclusion",
       "words": 4293
+    }
+  ],
+  "layers": [
+    {
+      "id": "notes",
+      "file": "layers/notes.json",
+      "title": "Notes",
+      "about": "Entails and squires, clerks’ pay and promotion boards, Bloomsbury boardinghouses, earls’ daughters, money, and who’s who from the earlier Barsetshire novels, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, from the Great House and the Small House to Courcy Castle and Burton Crescent.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Nick Whitley’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
+    }
+  ],
+  "extras": [
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     }
   ]
 }
