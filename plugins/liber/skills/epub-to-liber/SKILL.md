@@ -52,17 +52,30 @@ Exit code 0 means libercheck passed (warnings allowed); 1 means it failed.
 
 Then skim one or two chapter files in the output folder to make sure the text looks right (no leftover navigation, no store boilerplate, headings in place). Drop chapters and re-run if needed.
 
-## 5. Hand over
+## 5. Hand over: save it, or submit it to a bookstore
 
-Give the user, briefly:
+Tell the user, briefly, that the book is ready and passed libercheck, then offer two choices as a numbered list (1 is the default if they don't say):
 
-- The `.liber` file (the whole book in one file, to share or sell) and the folder (the same book for a website). Link both.
-- How to read it: open https://liberfree.org/read/ and add the .liber file; or check it again at https://liberfree.org/check/.
-- Next steps, one line each: revise later with Liber Studio at https://liberfree.org/write/ (keeps paragraph IDs), and publishing options at https://liberfree.org/write/guide/#publish.
+1. Save it as a file. Give them the `.liber` file (the whole book in one file, to keep, share or sell anywhere) and the folder (the same book for a website). Link both.
+2. Submit it to a bookstore. See below.
+
+Either way, mention once: read it at https://liberfree.org/read/ (add the .liber file); revise later with Liber Studio at https://liberfree.org/write/ or this plugin with `--previous` (keeps paragraph IDs).
+
+### Submitting to a bookstore
+
+- Get the store list from https://liberfree.org/stores/stores.json (every store there keeps books free of locks). If it can't be fetched, send the user to https://liberfree.org/#stores.
+- Show each store's name, link and one-line `about`, in the file's order, without recommending one. The user picks. If only one store is listed, say so plainly.
+- Before anything goes out, confirm in one line: the book passed libercheck, the user has the rights, and they're happy for that store to review it.
+- Write a short cover note from the book's details: title, author, rights, chapters and word count, the description, and that it was made with the Liber plugin and passed libercheck. Show it to the user and let them change it.
+- Then follow the store's `submit.how`:
+  - `email`: draft an email to `submit.to` with `submit.subject` (put the title in `{title}`), the note as the body and the `.liber` file attached. Use a mail connector's draft if one is connected, otherwise give the user a ready-to-send draft and the file's location so they can attach it. Never send it without the user's explicit OK.
+  - `web`: open or link `submit.url` and tell the user which file to upload and what to paste.
+- If the store has a `note`, pass it on.
+- Never submit to a store that isn't in the list, and never upload the book anywhere else.
 
 ## Rules
 
 - No DRM, ever: Liber books are never locked.
 - Don't change the author's words. Converting is not editing; if Claude notices typos, list them and ask before touching anything.
 - Anything Claude writes into the book (a description, alt text) is labelled as written by Claude when shown to the user, and only added with their OK.
-- Don't upload the book anywhere. Everything stays on the user's computer.
+- Don't upload the book anywhere unless the user chose to submit it to a listed store. Otherwise everything stays on the user's computer.

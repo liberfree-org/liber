@@ -27,7 +27,7 @@
   <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also reads Word (.docx) and Markdown manuscripts.</p>
   <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
   <a class="get" href="liber.plugin" download>Download liber.plugin</a>
-  <p class="small">Free and open source (MIT). Version 0.1.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
+  <p class="small">Free and open source (MIT). Version 0.2.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
 
   <h2 id="what">What it does</h2>
   <ul>
@@ -35,7 +35,7 @@
     <li>Gives every paragraph a stable ID, so readers can link to and share any line.</li>
     <li>Brings along the cover, pictures and footnotes (footnotes become notes readers tap open).</li>
     <li>Checks the book with <a href="../check/">libercheck</a>, the same checks as liberfree.org/check, and fixes what it can.</li>
-    <li>Hands you a <code>.liber</code> file (the whole book in one file) and a folder you can put on any website.</li>
+    <li>Hands you a <code>.liber</code> file (the whole book in one file) and a folder you can put on any website, or helps you submit it to a bookstore.</li>
   </ul>
 
   <h2 id="tools">Which AI tools can use it</h2>
@@ -79,7 +79,13 @@
     <li>Start a task, add your EPUB (or share the folder it’s in), and say <em>“Make a Liber book from this EPUB.”</em></li>
     <li>Claude asks you to confirm you have the rights to the book: your own, licensed to you, or public domain.</li>
     <li>It shows what it found (title, author, chapters, pictures, cover) and suggests pages to leave out, such as “Also by” lists and ads. Answer in a word.</li>
-    <li>It builds the book, checks it with <a href="../check/">libercheck</a>, fixes what it can, and hands you the <code>.liber</code> file and a folder for the web.</li>
+    <li>It builds the book, checks it with <a href="../check/">libercheck</a> and fixes what it can.</li>
+    <li>Then you choose what happens next:
+      <ul>
+        <li><strong>Save it as a file (the default):</strong> you get the <code>.liber</code> file and a folder for the web, to keep, share or sell anywhere.</li>
+        <li><strong>Submit it to a bookstore:</strong> Claude shows the stores that take Liber books (from the <a href="../#stores">Bookstores</a> list), writes a short cover note for you to check, and prepares the submission. Nothing is sent without your OK.</li>
+      </ul>
+    </li>
   </ol>
   <p>Read the result in the <a href="../read/">Liber reader</a>. To revise the book later, give Claude the new EPUB and the old <code>.liber</code>: unchanged paragraphs keep their IDs, so links people shared still work.</p>
 
