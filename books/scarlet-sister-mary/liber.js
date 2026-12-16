@@ -1741,13 +1741,14 @@
     var source = "source" in r ? r.source : "source" in d ? d.source :
       /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
     var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
-    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "" };
+    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "", ai: !!pick("ai") };
   }
   function isLibriVox(info) { return /^librivox$/i.test(info.source); }
   function creditHtml() {
     if (!(listen && listen.mode === "audio")) return "Your device’s voice";
     var info = recordingInfo(recording());
     var name = info.page ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a>" : esc(info.reader);
+    if (info.ai) return "AI narration" + (info.source ? " · " + esc(info.source) : "");   /* machine-made voices are always labelled */
     return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
   }
   /* The small print under the recording in ⚙ > Read to me. */
@@ -1952,6 +1953,13 @@
     if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
     var t = audioNow() + 0.15, i = 0;
     while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    /* A journal keeper the reader has set aside: skip his entries in the recording too. */
+    if (!audioTimes[i].el.getClientRects().length) {
+      var j = i + 1;
+      while (j < audioTimes.length && !audioTimes[j].el.getClientRects().length) j++;
+      if (j < audioTimes.length) seekAudio(audioTimes[j].t); else segmentEnd();
+      return;
+    }
     var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
     setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
   }
@@ -2115,7 +2123,7 @@
     var d = layerData.audio, info = recordingInfo(recording());
     navigator.mediaSession.metadata = new MediaMetadata({
       title: chapterLabel(), album: bookTitle,
-      artist: byline() + (listen.mode === "audio" && d ? " · read by " + info.reader : "")
+      artist: byline() + (listen.mode === "audio" && d ? (info.ai ? " · AI narration" : " · read by " + info.reader) : "")
     });
     [["play", play], ["pause", pause],
      ["previoustrack", function () { jumpTo(listen.idx - 1, listen.playing); }],
