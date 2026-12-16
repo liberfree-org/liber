@@ -48,6 +48,8 @@
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
       ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
       ".lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}" +
+      /* Keyboard open (html.lx-kb): a shorter feedback box so the email field and Send fit above the keys. */
+      "html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}" +
       /* Feedback in Share: its own row, set off from the sharing buttons. */
       ".lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}" +
       ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;" +
@@ -313,6 +315,38 @@
       var f = focusables(box), pick = f.filter(function (x) { return !x.classList.contains("lx-close"); })[0] || f[0];
       if (pick) pick.focus({ preventScroll: true });
     }, 0);
+    keyboardSafe(box);
+  }
+  /* On-screen keyboard: on Android (Boox, phones) and iOS the keyboard covers the page instead of shrinking it,
+     so a bottom sheet with a text box hid its own Send button. Lift the sheet above the keyboard, fit it to the
+     space left, and keep the field being typed in and the form's Send button in view. */
+  function keyboardSafe(box) {
+    var vv = window.visualViewport;
+    if (!vv || !box.classList.contains("lx-sheet")) return;
+    var root = document.documentElement, t = 0;
+    function typing() { var a = document.activeElement; return a && box.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) ? a : null; }
+    function reveal() {
+      var a = typing();
+      if (!a) return;
+      var send = a.form && a.form.querySelector('button[type="submit"]');
+      if (send) send.scrollIntoView({ block: "nearest" });
+      a.scrollIntoView({ block: "nearest" });
+    }
+    function fit() {
+      if (!box.isConnected) { vv.removeEventListener("resize", soon); vv.removeEventListener("scroll", soon); root.classList.remove("lx-kb"); return; }
+      /* Space the keyboard takes at the bottom of the layout viewport; 0 when there is no keyboard or the page already shrank. */
+      var kb = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(root.clientHeight - vv.height - vv.offsetTop));
+      var up = kb > 60;
+      box.style.bottom = up ? kb + "px" : "";
+      box.style.maxHeight = up ? Math.round(vv.height * 0.92) + "px" : "";
+      root.classList.toggle("lx-kb", up);
+      reveal();
+    }
+    function soon() { clearTimeout(t); t = setTimeout(fit, 60); }
+    vv.addEventListener("resize", soon);
+    vv.addEventListener("scroll", soon);
+    box.addEventListener("focusin", function () { soon(); setTimeout(fit, 350); });
+    box.addEventListener("focusout", soon);
   }
   function sheet(html, cls, name) {
     closeSheet();
@@ -1032,7 +1066,7 @@
   function mapOn(container, compact, extra) {
     return Promise.all([loadMapScript(), getLayer("places")]).then(function (r) {
       if (!r[0] || !r[1]) return null;
-      var opts = { data: r[1], compact: compact };
+      var opts = { data: r[1], compact: compact, chapterOnly: nonFiction() };
       for (var k in extra || {}) opts[k] = extra[k];
       return r[0].create(container, opts);
     }).catch(function () { container.textContent = "The map could not load."; return null; });
@@ -1099,6 +1133,7 @@
     clearTimeout(followTimer);
     followTimer = setTimeout(function () {
       var here = pagePlaces(), now = dockMap.sceneAt(here.at), cap = dock && dock.querySelector(".lx-dock-now");
+      if (cap && !now) cap.innerHTML = "";
       if (cap && now) cap.innerHTML = "<strong>" + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? " · " + esc(now.region) : "");
       dockMap.update(here.at, here.ids, animate);
     }, 150);
@@ -1694,17 +1729,36 @@
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
-  /* An anthology can be read by several people from several LibriVox recordings: the layer lists
-     them in "recordings" [{reader, title, page, archive}] and a chapter says which with "rec" (its
-     index). Without them, the layer's own reader, title and page cover every chapter. */
+  /* An anthology can be read by several people from several recordings: the layer lists them in
+     "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
+     "rec" (its index). Without them, the layer's own fields cover every chapter.
+     "source" names where the recording comes from ("" for none, say an author reading their own
+     book); left out, it is LibriVox when the page or archive is LibriVox's, else none.
+     "licence" is shown as written. */
   function recordingInfo(ch) {
-    var d = layerData.audio || {}, r = ch && d.recordings && d.recordings[ch.rec];
-    return r ? { reader: r.reader || d.reader, title: r.title || d.title, page: r.page || d.page } : { reader: d.reader, title: d.title, page: d.page };
+    var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
+    function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
+    var source = "source" in r ? r.source : "source" in d ? d.source :
+      /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
+    var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
+    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "" };
   }
+  function isLibriVox(info) { return /^librivox$/i.test(info.source); }
   function creditHtml() {
-    var info = recordingInfo(listen && listen.mode === "audio" ? recording() : null);
-    return listen && listen.mode === "audio" ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a> · LibriVox"
-      : "Your device’s voice";
+    if (!(listen && listen.mode === "audio")) return "Your device’s voice";
+    var info = recordingInfo(recording());
+    var name = info.page ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a>" : esc(info.reader);
+    return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
+  }
+  /* The small print under the recording in ⚙ > Read to me. */
+  function recordingAbout(ch) {
+    var info = recordingInfo(ch);
+    if (isLibriVox(info)) return "LibriVox, public domain. Streams from archive.org.";
+    var src = ch && ((ch.segments && ch.segments[0] && ch.segments[0].src) || ch.src) || "", m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(src);
+    var bits = [info.source, info.licence].filter(Boolean).join(", ");
+    var where = m ? "Streams from " + m[1] + "." : src ? "Comes with the book." : "";
+    bits = (bits ? bits + ". " : "") + where;
+    return bits.charAt(0).toUpperCase() + bits.slice(1);
   }
   function recording() {
     var d = layerData.audio;
@@ -2292,10 +2346,11 @@
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
-        "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
+        "<small>The map sits beside the page and " + (nonFiction() ? "shows the places each page names." : "follows the story.") + "</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
+        esc(recordingAbout(layerData.audio && layerData.audio.chapters && layerData.audio.chapters[file])) + "</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
@@ -2572,13 +2627,16 @@
     var furthest = load(bookKey + "furthest", 0), count = 0;
     hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
     if (!count) return;
-    var b = el("button", "lx-ui lx-reveal", (nonFiction() ? "Show everything · " : "Show everything (spoilers) · ") + count + " hidden");
-    b.addEventListener("click", function () {
-      section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
-      b.remove(); relayout();
-    });
+    function showAll() { section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); }); relayout(); }
+    /* Hidden first (no flash of spoilers), then book.json decides: non-fiction has nothing to spoil, so everything shows. */
+    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    b.addEventListener("click", function () { b.remove(); showAll(); });
     var lede = section.querySelector(".lede");
     (lede || section.firstElementChild).after(b);
+    (manifest ? Promise.resolve(manifest) : fetch("book.json").then(function (r) { return r.json(); })).then(function (m) {
+      if (!manifest) manifest = m;
+      if (m && m.fiction === false && b.isConnected) { b.remove(); showAll(); }
+    }).catch(function () {});
   }
 
   /* ---------- input ---------- */
