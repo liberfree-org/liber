@@ -21,6 +21,9 @@ node tools/libercheck/cli.mjs books/<slug> --ids catalog/ids/<slug>.ids.json
 If it fails, stop: the verdict is **Fix first**, and the report lists libercheck's errors.
 Note its warnings; you will weigh them below.
 
+Books Sideways writes itself (listed in `tools/sideways-style/books.json`) also need the
+`sideways-copy-edit` grammar and style pass before release. Never run it on public-domain texts.
+
 ## 1. Read a sample
 
 Read, in full: the title page, the first chapter, the last chapter, and three chapters

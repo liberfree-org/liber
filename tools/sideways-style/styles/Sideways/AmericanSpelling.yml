@@ -1,0 +1,37 @@
+# Charlie, 16 Dec 2026: Sideways writes American English. LanguageTool (en-US) catches most
+# British spellings; this catches the ones its speller lets through (labelled, catalogue, towards).
+extends: substitution
+message: "American spelling: use '%s', not '%s'."
+level: warning
+ignorecase: true
+swap:
+  labelled: labeled
+  labelling: labeling
+  modelled: modeled
+  travelled: traveled
+  travelling: traveling
+  cancelled: canceled
+  catalogue: catalog
+  catalogues: catalogs
+  towards: toward
+  licence: license
+  licences: licenses
+  colour: color
+  colours: colors
+  favour: favor
+  favours: favors
+  favourite: favorite
+  honour: honor
+  honours: honors
+  harbour: harbor
+  centre: center
+  theatre: theater
+  grey: gray
+  programme: program
+  organisation: organization
+  organisations: organizations
+  recognise: recognize
+  realise: realize
+  analyse: analyze
+  whilst: while
+  amongst: among

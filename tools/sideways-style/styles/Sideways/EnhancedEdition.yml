@@ -1,0 +1,7 @@
+# Liber rule: a book with AI layers is an "enhanced edition", never a "full edition".
+extends: existence
+message: "Say 'enhanced edition', never '%s'."
+level: error
+ignorecase: true
+tokens:
+  - full edition
