@@ -1694,17 +1694,36 @@
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
-  /* An anthology can be read by several people from several LibriVox recordings: the layer lists
-     them in "recordings" [{reader, title, page, archive}] and a chapter says which with "rec" (its
-     index). Without them, the layer's own reader, title and page cover every chapter. */
+  /* An anthology can be read by several people from several recordings: the layer lists them in
+     "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
+     "rec" (its index). Without them, the layer's own fields cover every chapter.
+     "source" names where the recording comes from ("" for none, say an author reading their own
+     book); left out, it is LibriVox when the page or archive is LibriVox's, else none.
+     "licence" is shown as written. */
   function recordingInfo(ch) {
-    var d = layerData.audio || {}, r = ch && d.recordings && d.recordings[ch.rec];
-    return r ? { reader: r.reader || d.reader, title: r.title || d.title, page: r.page || d.page } : { reader: d.reader, title: d.title, page: d.page };
+    var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
+    function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
+    var source = "source" in r ? r.source : "source" in d ? d.source :
+      /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
+    var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
+    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "" };
   }
+  function isLibriVox(info) { return /^librivox$/i.test(info.source); }
   function creditHtml() {
-    var info = recordingInfo(listen && listen.mode === "audio" ? recording() : null);
-    return listen && listen.mode === "audio" ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a> · LibriVox"
-      : "Your device’s voice";
+    if (!(listen && listen.mode === "audio")) return "Your device’s voice";
+    var info = recordingInfo(recording());
+    var name = info.page ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a>" : esc(info.reader);
+    return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
+  }
+  /* The small print under the recording in ⚙ > Read to me. */
+  function recordingAbout(ch) {
+    var info = recordingInfo(ch);
+    if (isLibriVox(info)) return "LibriVox, public domain. Streams from archive.org.";
+    var src = ch && ((ch.segments && ch.segments[0] && ch.segments[0].src) || ch.src) || "", m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(src);
+    var bits = [info.source, info.licence].filter(Boolean).join(", ");
+    var where = m ? "Streams from " + m[1] + "." : src ? "Comes with the book." : "";
+    bits = (bits ? bits + ". " : "") + where;
+    return bits.charAt(0).toUpperCase() + bits.slice(1);
   }
   function recording() {
     var d = layerData.audio;
@@ -2295,7 +2314,8 @@
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
+        esc(recordingAbout(layerData.audio && layerData.audio.chapters && layerData.audio.chapters[file])) + "</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +

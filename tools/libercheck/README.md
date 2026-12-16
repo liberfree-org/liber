@@ -141,6 +141,7 @@ off. See the [liber-book-review skill](../../skills/liber-book-review/SKILL.md).
 | `layers/media` | fail | Files a layer names exist in the package | Add the file or fix the path. |
 | `layers/outside-package` | info | Some layer files are served by the host, not packed | Fine for streaming; offline readers won't have them. |
 | `layers/chapters` | fail | Per-chapter layer entries name real chapters | Use chapter file names from book.json. |
+| `layers/audio-credit` | warn | A recording not from LibriVox has a licence | Give a recording not from LibriVox a "licence" (e.g. "CC BY 4.0" or "© 2026 Jane Doe") and, if wanted, a "source" to credit after the reader’s name (e.g. "Bookstream"). |
 | `rights/picture-credit` | fail | Every picture has a credit | Add "credit" to the item (artist, edition, year, "Public domain") or "by" to the layer. |
 | `rights/picture-date` | warn | Pictures are from before 1929 | Only pre-1929 illustrations are allowed. Check the date and remove the picture if it is later. |
 | `rights/public-domain` | fail | Public-domain books were published in 1930 or earlier | In 2026 US public domain covers works published by 1930. Fix "published" or "rights". |
