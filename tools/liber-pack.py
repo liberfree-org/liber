@@ -65,7 +65,7 @@ def check(folder):
 
 def pack(folder, out):
     files = sorted(p for p in folder.rglob("*") if p.is_file() and p.name != "mimetype"
-                   and not p.name.startswith("."))
+                   and not p.name.startswith(".") and p.suffix.lower() not in (".mp3", ".m4a"))  # narration streams
     with zipfile.ZipFile(out, "w") as z:
         info = zipfile.ZipInfo("mimetype", FIXED_TIME)
         info.compress_type = zipfile.ZIP_STORED
