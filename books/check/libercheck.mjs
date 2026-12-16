@@ -548,7 +548,8 @@ export async function checkExtension(ext, bookSrc) {
 
 /** Compare a folder source with its packed .liber: same files, same bytes. */
 export async function compareSources(folder, liber) {
-  const a = new Set(folder.files.filter((f) => f !== "mimetype" && !/(^|\/)\./.test(f)));
+  /* Narration audio (mp3, m4a) streams from the media host and is never packed (tools/liber-pack.mjs). */
+  const a = new Set(folder.files.filter((f) => f !== "mimetype" && !/(^|\/)\./.test(f) && !/\.(mp3|m4a)$/i.test(f)));
   const b = new Set(liber.files.filter((f) => f !== "mimetype"));
   const onlyFolder = [...a].filter((f) => !b.has(f));
   const onlyZip = [...b].filter((f) => !a.has(f));
