@@ -221,3 +221,19 @@ test("extensions: anchors must exist in the book", async () => {
   assert.equal(rep.status, "fail");
   assert.ok(rules(rep).includes("layers/anchors"));
 });
+
+test("audio: a recording not from LibriVox has a licence", async () => {
+  const withAudio = (layer) => (m) => {
+    editBook((b) => b.layers.push({ id: "audio", file: "layers/audio.json", title: "Read to me" }))(m);
+    m["layers/audio.json"] = JSON.stringify({ "liber-layer": "0.1", id: "audio", kind: "recording", rights: "all-rights-reserved",
+      chapters: { "ch-001.html": { src: "https://example.org/ch1.mp3" } }, ...layer });
+  };
+  const credit = async (layer) => rules(await run(withAudio(layer))).filter((r) => r === "layers/audio-credit");
+  assert.deepEqual(await credit({ reader: "Karen Savage", page: "https://librivox.org/x/", archive: "https://archive.org/details/x_librivox" }), []);
+  assert.deepEqual(await credit({ reader: "Charles Stack", source: "Bookstream", licence: "© 2026 Charles Stack" }), []);
+  assert.deepEqual(await credit({ reader: "Charles Stack", source: "", licence: "CC BY 4.0" }), []);
+  assert.deepEqual(await credit({ reader: "Charles Stack", page: "https://example.org/me" }), ["layers/audio-credit"]);
+  assert.deepEqual(await credit({ reader: "Charles Stack", source: "Bookstream" }), ["layers/audio-credit"]);
+  assert.deepEqual(await credit({ reader: "Charles Stack", licence: "© 2026 Charles Stack" }), []);
+  assert.deepEqual(await credit({ reader: "Charles Stack", source: 3, licence: "x" }), ["layers/audio-credit"]);
+});
