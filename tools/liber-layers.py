@@ -48,6 +48,7 @@ def load_chapter(book, n):
 
 CACHE = {}
 LABELS = {}   # chapter number -> "Chapter 3", or "Part II, Chapter I" in books with parts
+FICTION = [True]   # book.json "fiction": false -> "book order", and nothing stays hidden (no spoilers to keep)
 
 
 def ch_label(n):
@@ -164,19 +165,21 @@ def build_plates(book, src, src_dir, book_title=""):
     data = header(src, "plates")
     data["items"] = items
     write_json(book / "layers" / "plates.json", data)
-    # Gallery page: every picture, in story order; later chapters stay hidden until read.
+    # Gallery page: every picture, in story order; in fiction, later chapters stay hidden until read.
     figs = []
     for i, it in enumerate(items):
-        figs.append(f'<figure class="pic" data-ch="{it["ch"]}"><a href="{it["full"]}" data-plate="{i}">'
+        dch = f' data-ch="{it["ch"]}"' if FICTION[0] else ""
+        figs.append(f'<figure class="pic"{dch}><a href="{it["full"]}" data-plate="{i}">'
                     f'<img src="{it["thumb"]}" alt="{html.escape(it["caption"])}" loading="lazy" '
                     f'width="{it["w"]}" height="{it["h"]}"></a>'
                     f'<figcaption>{html.escape(it["caption"])}'
                     f' <a class="ch" href="ch-{it["ch"]:03d}.html#{it["at"]}">{ch_label(it["ch"])} ›</a></figcaption></figure>')
     body = ('<h1 class="extra-title">Illustrations</h1>\n'
-            f'<p class="lede">Every picture in <cite>{html.escape(book_title)}</cite>, in story order. '
-            'Tap one to see it full size, or tap its chapter to read that moment. '
-            'Pictures after the furthest chapter you have read stay hidden.</p>\n'
-            '<div class="gallery">\n' + "\n".join(figs) + "\n</div>\n"
+            f'<p class="lede">Every picture in <cite>{html.escape(book_title)}</cite>, in {"story" if FICTION[0] else "book"} order. '
+            + ('Tap one to see it full size, or tap its chapter to read that moment. '
+               'Pictures after the furthest chapter you have read stay hidden.</p>\n' if FICTION[0] else
+               'Tap one to see it full size, or tap its chapter to read that page.</p>\n')
+            + '<div class="gallery">\n' + "\n".join(figs) + "\n</div>\n"
             f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "illustrations.html").write_text(
         page(f"Illustrations · {book_title}", extra_nav("Illustrations", LAST_EXTRA[0], ("index.html", "Contents")), body),
@@ -286,12 +289,13 @@ def build_timeline(book, src, book_title):
         items.append(item)
     rows = []
     for e in items:
-        rows.append(f'<li data-ch="{e["ch"]}"><time>{html.escape(e["when"])}</time>'
+        dch = f' data-ch="{e["ch"]}"' if FICTION[0] else ""
+        rows.append(f'<li{dch}><time>{html.escape(e["when"])}</time>'
                     f'<a href="ch-{e["ch"]:03d}.html#{e["at"]}">{html.escape(e["text"])}</a>'
                     f'<span class="ch">{ch_label(e["ch"])}</span></li>')
     body = ('<h1 class="extra-title">Timeline</h1>\n'
-            f'<p class="lede">{html.escape(src.get("lede", "What happens when, over about fifteen months."))} Tap an event to read it. '
-            'Events after the furthest chapter you have read stay hidden.</p>\n'
+            f'<p class="lede">{html.escape(src.get("lede", "What happens when, over about fifteen months."))} Tap an event to read it.'
+            + (' Events after the furthest chapter you have read stay hidden.' if FICTION[0] else '') + '</p>\n'
             '<ol class="timeline">\n' + "\n".join(rows) + "\n</ol>\n"
             f'<p class="credit">{html.escape(src["by"])}</p>')
     (book / "timeline.html").write_text(
@@ -393,9 +397,11 @@ def build_places(book, src, chapters, book_title):
         group = next((g[0] for g in groups if g[2] and p["region"] in g[2]), "Elsewhere")
         rows[group].append(p)
     out = ['<h1 class="extra-title">Places</h1>',
-           f'<p class="lede">Where <cite>{html.escape(book_title)}</cite> happens. '
-           'Tap a place to read where it first comes into the story. '
-           'Places you have not reached yet stay hidden.</p>',
+           (f'<p class="lede">Where <cite>{html.escape(book_title)}</cite> happens. '
+            'Tap a place to read where it first comes into the story. '
+            'Places you have not reached yet stay hidden.</p>' if FICTION[0] else
+            f'<p class="lede">The places <cite>{html.escape(book_title)}</cite> visits. '
+            'Tap a place to read where the book first names it.</p>'),
            '<div class="lx-map-slot" id="story-map" aria-label="Map of the story"></div>']
     if "Elsewhere" not in [g[0] for g in groups]:
         groups = groups + [("Elsewhere", "Elsewhere", None)]
@@ -412,7 +418,7 @@ def build_places(book, src, chapters, book_title):
             chs = sorted({ch_of(x) for x in p["named"]})
             where = (f'<span class="named">Named in chapter{"s" if len(chs) > 1 else ""} ' +
                      ", ".join(f'<a href="ch-{c:03d}.html">{c}</a>' for c in chs) + "</span>") if chs else ""
-            dch = f' data-ch="{ch_of(first)}"' if first else ""
+            dch = f' data-ch="{ch_of(first)}"' if first and FICTION[0] else ""
             out.append(f'<li id="place-{p["id"]}" data-place="{p["id"]}"{dch}><strong>{name}</strong>{tag}'
                        f'<small>{html.escape(p["about"])}</small>{where}</li>')
         out.append("</ul></section>")
@@ -447,6 +453,7 @@ def main(book, src_dir):
     manifest = json.loads((book / "book.json").read_text(encoding="utf-8"))
     chapters = sum(1 for c in manifest["chapters"] if re.match(r"ch-\d{3}\.html$", c["file"]))
     set_labels(manifest)
+    FICTION[0] = manifest.get("fiction", True) is not False
     title = manifest["title"]
 
     def src(name):
