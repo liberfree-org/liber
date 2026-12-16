@@ -2762,9 +2762,10 @@
   function inChapter(at) { var p = at && document.getElementById(at); return p && section.contains(p) ? p : null; }
   /* The tabs this book can show, in a fixed order: Text, the other edition, Map, Pictures, Notes, then the rest. */
   function tabsFor() {
-    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: journey ? "All" : "Text", textLike: true }];
+    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: "Text", textLike: true }];
     if (journey) {
-      keepers().forEach(function (k) { out.push({ id: "who-" + k, key: "text", label: k.charAt(0).toUpperCase() + k.slice(1), textLike: true, who: k }); });
+      /* One Text tab; its menu picks whose entries to read (all journals, Lewis, Clark…), instead of one tab per keeper. */
+      if (keepers().length) { out[0].whoMenu = true; out[0].menu = true; }
       out.push({ id: "map", key: "map", label: "Map" });
       if (layerData.plates && layerData.plates.items.length) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
       out.push({ id: "calendar", key: "calendar", label: "Calendar" });
@@ -2897,7 +2898,7 @@
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
-    if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
+    if (who && keepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
     markTabs();
     relayout();
     tabEmpties();
@@ -2977,6 +2978,10 @@
     if (!t) return;
     closeSheet();
     var tr = tabList.filter(function (x) { return x.id === "text2"; })[0];
+    if (t.whoMenu) {   /* Text with a keeper menu: from another tab, back to the text; on the text, the menu */
+      if (tapped && tabNow === id) { whoMenu(); return; }
+      closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return;
+    }
     if (t.menu && tapped) { langMenu(); return; }
     if (t.menu) { closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return; }
     closeLangMenu();
@@ -3013,9 +3018,9 @@
     });
   }
   /* The Language tab: a short menu above it (Original and each edition), instead of one tab per language. */
-  var langMenuBox = null;
+  var langMenuBox = null, menuTab = "text2";
   function relabelLang() {
-    var t = tabList.filter(function (x) { return x.menu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    var t = tabList.filter(function (x) { return x.menu && !x.whoMenu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
     if (!b) return;
     var on = editionOn();
     t.label = on ? on.badge || on.title : "Language"; if (on) t.layer = on.id;
@@ -3025,21 +3030,42 @@
     if (!langMenuBox) return;
     langMenuBox.remove(); langMenuBox = null;
     document.removeEventListener("pointerdown", langOutside, true);
-    var b = tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    var b = tabsBar && tabsBar.querySelector('[data-tab="' + menuTab + '"]');
     if (b) { b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
   }
   function langOutside(e) {
-    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="text2"]'))) closeLangMenu();
+    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="' + menuTab + '"]'))) closeLangMenu();
   }
   function langMenu() {
     if (langMenuBox) { closeLangMenu(true); return; }
-    var b = tabsBar.querySelector('[data-tab="text2"]'), eds = editions(true), on = editionOn(eds);
+    var eds = editions(true), on = editionOn(eds);
     var opts = [{ id: "", label: originalName() }].concat(eds.map(function (l) { return { id: l.id, label: l.badge || l.title, lang: l.lang }; }));
-    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">Language</div>' +
+    tabMenu("text2", "Language", opts, on ? on.id : "", '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>', function (id) {
+      closePanel();
+      tabNow = tabText = id ? "text2" : "text"; markTabs();
+      chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+    });
+  }
+  /* The Text tab of a journal: whose entries to read. */
+  function relabelWho(k) {
+    var b = tabsBar && tabsBar.querySelector('[data-tab="text"]');
+    if (b) b.querySelector("span").firstChild.nodeValue = k ? k.charAt(0).toUpperCase() + k.slice(1) : "Text";
+  }
+  function chooseWho(k) { save(bookKey + "who", k); setWho(k); relabelWho(k); }
+  function whoMenu() {
+    if (langMenuBox) { closeLangMenu(true); return; }
+    var opts = [{ id: "", label: "All journals" }].concat(keepers().map(function (k) { return { id: k, label: k.charAt(0).toUpperCase() + k.slice(1) }; }));
+    tabMenu("text", "Journal", opts, load(bookKey + "who", "") || "", "", function (k) { chooseWho(k); tabDots(); });
+  }
+  /* A short menu above a tab (one choice from a list), instead of one tab per choice. */
+  function tabMenu(tab, heading, opts, curId, foot, pick) {
+    langStyle();
+    menuTab = tab;
+    var b = tabsBar.querySelector('[data-tab="' + tab + '"]');
+    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">' + esc(heading) + "</div>" +
       opts.map(function (o) {
-        var cur = on ? on.id === o.id : !o.id;
-        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + cur + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
-      }).join("") + '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>');
+        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + (o.id === curId) + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
+      }).join("") + foot);
     langMenuBox.setAttribute("role", "menu"); langMenuBox.setAttribute("aria-labelledby", "lx-lm-h");
     document.body.appendChild(langMenuBox);
     var r = b.getBoundingClientRect(), w = langMenuBox.offsetWidth;
@@ -3049,11 +3075,8 @@
     var items = [].slice.call(langMenuBox.querySelectorAll("[data-ed]"));
     items.forEach(function (x) {
       x.addEventListener("click", function () {
-        var id = x.dataset.ed;
         closeLangMenu(true);
-        closePanel();
-        tabNow = tabText = id ? "text2" : "text"; markTabs();
-        chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+        pick(x.dataset.ed);
       });
     });
     langMenuBox.addEventListener("keydown", function (e) {
@@ -3075,7 +3098,7 @@
   function backTo(p) {
     if (!p) return;
     openTab(journey && !p.getClientRects().length ? "text" : tabText);
-    if (journey && !p.getClientRects().length) { section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
+    if (journey && !p.getClientRects().length) { save(bookKey + "who", ""); relabelWho(""); section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
     setTimeout(function () {
       goTo(p);
       p.classList.add("lx-flashp");
@@ -3112,7 +3135,7 @@
     box.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { backTo(list[+b.dataset.go].p); }); });
   }
   /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
-     Tabs per journal keeper (All, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
+     A Text tab that picks the journal keeper (all, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
   var journey = null;
   function loadJourney() {
     if (!section.querySelector("section.day[id^='d']")) return Promise.resolve(null);
