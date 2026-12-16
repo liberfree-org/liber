@@ -57,7 +57,8 @@ Write `tools/<slug>/audio.json` by hand instead of step 1, with the MP3s at publ
  "sections": [{"n": 1, "title": "Stave 1", "src": "https://files.bookstream.cloud/audio/a-christmas-carol/stave-01.mp3", "duration": 2315}]}
 ```
 
-`source` is who to credit after the name: the player says "Read by Charles Stack · Bookstream"
-(`""` gives just "Read by Charles Stack"). Leave `source` out only for LibriVox, which is the default.
-`licence` is shown as written in ⚙ > Read to me; `page`, if given, links the reader's name.
+`source` is who to credit after the name: the player says "Read by Charles Stack · Bookstream";
+leave it out (or `""`) for just "Read by Charles Stack". LibriVox is credited only when the
+`page` or `archive` is LibriVox's. `licence` is shown as written in ⚙ > Read to me; `page`, if
+given, links the reader's name.
 Sections may cover only some chapters; the rest fall back to the device voice.

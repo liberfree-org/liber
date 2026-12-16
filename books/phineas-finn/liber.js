@@ -1697,12 +1697,14 @@
   /* An anthology can be read by several people from several recordings: the layer lists them in
      "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
      "rec" (its index). Without them, the layer's own fields cover every chapter.
-     "source" names where the recording comes from; left out, it is LibriVox (every older layer).
-     "" means none (say, an author reading their own book). "licence" is shown as written. */
+     "source" names where the recording comes from ("" for none, say an author reading their own
+     book); left out, it is LibriVox when the page or archive is LibriVox's, else none.
+     "licence" is shown as written. */
   function recordingInfo(ch) {
     var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
     function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
-    var source = "source" in r ? r.source : "source" in d ? d.source : "LibriVox";
+    var source = "source" in r ? r.source : "source" in d ? d.source :
+      /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
     var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
     return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "" };
   }
