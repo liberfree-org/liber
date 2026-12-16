@@ -1,0 +1,7 @@
+# Long sentences are hard on a phone. Not wrong, worth a second look.
+extends: occurrence
+message: "Long sentence (over 35 words): consider splitting it."
+level: suggestion
+scope: sentence
+max: 35
+token: '\b\w+\b'
