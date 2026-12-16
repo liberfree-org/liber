@@ -1032,7 +1032,7 @@
   function mapOn(container, compact, extra) {
     return Promise.all([loadMapScript(), getLayer("places")]).then(function (r) {
       if (!r[0] || !r[1]) return null;
-      var opts = { data: r[1], compact: compact };
+      var opts = { data: r[1], compact: compact, chapterOnly: nonFiction() };
       for (var k in extra || {}) opts[k] = extra[k];
       return r[0].create(container, opts);
     }).catch(function () { container.textContent = "The map could not load."; return null; });
@@ -1099,6 +1099,7 @@
     clearTimeout(followTimer);
     followTimer = setTimeout(function () {
       var here = pagePlaces(), now = dockMap.sceneAt(here.at), cap = dock && dock.querySelector(".lx-dock-now");
+      if (cap && !now) cap.innerHTML = "";
       if (cap && now) cap.innerHTML = "<strong>" + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? " · " + esc(now.region) : "");
       dockMap.update(here.at, here.ids, animate);
     }, 150);
@@ -2311,7 +2312,7 @@
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
-        "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
+        "<small>The map sits beside the page and " + (nonFiction() ? "shows the places each page names." : "follows the story.") + "</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
         "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
@@ -2592,13 +2593,16 @@
     var furthest = load(bookKey + "furthest", 0), count = 0;
     hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
     if (!count) return;
-    var b = el("button", "lx-ui lx-reveal", (nonFiction() ? "Show everything · " : "Show everything (spoilers) · ") + count + " hidden");
-    b.addEventListener("click", function () {
-      section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
-      b.remove(); relayout();
-    });
+    function showAll() { section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); }); relayout(); }
+    /* Hidden first (no flash of spoilers), then book.json decides: non-fiction has nothing to spoil, so everything shows. */
+    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    b.addEventListener("click", function () { b.remove(); showAll(); });
     var lede = section.querySelector(".lede");
     (lede || section.firstElementChild).after(b);
+    (manifest ? Promise.resolve(manifest) : fetch("book.json").then(function (r) { return r.json(); })).then(function (m) {
+      if (!manifest) manifest = m;
+      if (m && m.fiction === false && b.isConnected) { b.remove(); showAll(); }
+    }).catch(function () {});
   }
 
   /* ---------- input ---------- */
