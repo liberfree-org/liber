@@ -34,8 +34,90 @@ function known(pathname) {
   return live.has(top);
 }
 
-export default function middleware(request) {
+// ---------- paid books ----------
+// A priced book's store page, contents page and free preview chapters stay open to everyone; its other
+// chapters and its .liber file need a pass: a cookie the purchase endpoints sign (api/_pass.js).
+// No DRM: once bought, the .liber file is the reader's to keep, and it opens anywhere without an account.
+const paid = new Map(catalog.books.filter((b) => b.price > 0).map((b) => [b.slug, b]));
+
+function lockedSlug(pathname) {
+  const p = decodeURIComponent(pathname);
+  const file = p.match(/^\/([^/]+)\.liber$/);
+  if (file) return paid.has(file[1]) ? file[1] : null;
+  const ch = p.match(/^\/([^/]+)\/(ch-\d+\.html)$/);
+  if (!ch || !paid.has(ch[1])) return null;
+  return (paid.get(ch[1]).preview || []).includes(ch[2]) ? null : ch[1];
+}
+
+const enc = new TextEncoder();
+async function owns(request, slug) {
+  const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)bs_pass=([A-Za-z0-9_-]+)\.([0-9a-f]{64})/);
+  const secret = process.env.PASS_SECRET;
+  if (!m || !secret) return false;
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const sig = new Uint8Array(m[2].match(/../g).map((h) => parseInt(h, 16)));
+  if (!(await crypto.subtle.verify("HMAC", key, sig, enc.encode(m[1])))) return false;
+  try {
+    const body = JSON.parse(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return Array.isArray(body.s) && body.s.includes(slug);
+  } catch (e) { return false; }
+}
+
+const money = (c) => "$" + (c / 100).toFixed(2);
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function paywall(b, path) {
+  const t = escHtml(b.title);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep reading ${t} · Bookstream</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/store.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main id="main">
+<article class="about">
+<p><a href="/${b.slug}/">${t}</a></p>
+<h1>You've finished the free preview</h1>
+<p class="lede">${escHtml(b.previewNote || "The rest of the book comes with the full edition.")} Buy the full edition once and it's yours: read it here on any device, or download the .liber file to keep. No subscription, no DRM.</p>
+<div class="actions">
+<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
+<a class="btn" href="/books/${b.slug}/">About this edition</a>
+</div>
+<p class="small">Already bought it? <a id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in with the email you used</a> and it opens on this device too.</p>
+</article>
+</main>
+<script src="/account.js"></script>
+<script>
+(function () {
+  var A = window.LiberAccount, a = document.getElementById("restore");
+  if (!A || !A.signedIn() || !A.restorePurchases) return;
+  a.textContent = "Open my purchased books on this device";
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    A.restorePurchases().then(function (s) { if (s.indexOf("${b.slug}") >= 0) location.reload(); else a.textContent = "No purchase of this book under " + A.email() + "."; });
+  });
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+export default async function middleware(request) {
   const url = new URL(request.url);
+  const lock = lockedSlug(url.pathname);
+  if (lock && !(await owns(request, lock))) {
+    const b = paid.get(lock);
+    if (url.pathname.endsWith(".liber")) return Response.redirect(new URL(`/books/${lock}/`, url), 303);
+    return new Response(paywall(b, url.pathname), {
+      status: 402,
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
+    });
+  }
   if (known(url.pathname)) return; // carry on: store page, or a book file on R2
   return new Response(PAGE, {
     status: 404,

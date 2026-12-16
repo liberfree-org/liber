@@ -508,7 +508,20 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
+    ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
+    <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
+      <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
+      <p class="small">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p></div>
+    <script>/* Once bought (the bs_owned cookie, set with the reader's pass), swap Buy for Read and Download. */
+    (function () {
+      var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
+      var box = document.querySelector("[data-owned]");
+      if (!box || owned.indexOf(box.getAttribute("data-owned")) < 0) return;
+      box.hidden = false;
+      [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
+      if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
+    })();</script>` : ""}
     ${b.price ? "" : `<p class="keep"><a class="btn" href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book on your Bookstream shelf, so it opens with no signal. Using the free <a href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Liber reader</a> for books from other stores too? Keep it there instead.</span></p>`}
     ${epubs.has(b.slug) ? `<p class="keep small epub">Using another reading app? <a href="../../${b.slug}.epub" download>Download the classic edition (EPUB)</a> for Apple Books, Kobo, KOReader or Thorium. It has the text, pictures and notes; the enhanced edition stays free here.</p>` : ""}` : `<p class="price">Coming soon</p>`}

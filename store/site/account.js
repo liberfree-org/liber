@@ -137,12 +137,23 @@
   function signOut() {
     return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); });
   }
+  /* Books bought with this account's email: the store's API checks and sets this device's pass. */
+  function restorePurchases() {
+    return token().then(function (t) {
+      if (!t) return [];
+      return fetch("/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
+        .then(function (r) { return r.json(); }).then(function (d) { return d.slugs || []; });
+    }).catch(function () { return []; });
+  }
+
   function afterSignIn() {
     savePending().catch(function () {});
     seeDevice(true); syncList();
     var then = new URLSearchParams(location.search).get("then");
-    if (then && then.charAt(0) === "/" && then.charAt(1) !== "/") location.href = then;
-    else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+    restorePurchases().then(function () {
+      if (then && then.charAt(0) === "/" && then.charAt(1) !== "/") location.href = then;
+      else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+    });
   }
 
   /* ---------- the reader page's data: book lists, reading days, shares, devices ----------
@@ -266,7 +277,7 @@
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
     membership: membership, premium: premium,
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, shareNotes: shareNotes, sharedNotes: sharedNotes,
-    rest: rest, signOut: signOut,
+    rest: rest, signOut: signOut, restorePurchases: restorePurchases,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
