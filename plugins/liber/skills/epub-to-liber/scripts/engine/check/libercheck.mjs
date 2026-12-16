@@ -70,6 +70,7 @@ export const RULES = {
   "layers/media":           ["fail", "Files a layer names exist in the package", "Add the file or fix the path."],
   "layers/outside-package": ["info", "Some layer files are served by the host, not packed", "Fine for streaming; offline readers won't have them."],
   "layers/chapters":        ["fail", "Per-chapter layer entries name real chapters", "Use chapter file names from book.json."],
+  "layers/audio-credit":    ["warn", "A recording says where it comes from and its licence", 'A recording not from LibriVox gives "source" (e.g. "Bookstream", or "" for none) and "licence" (e.g. "CC BY 4.0") in its audio layer, so the reader credits it rightly.'],
   // Pictures and rights
   "rights/picture-credit":  ["fail", "Every picture has a credit", 'Add "credit" to the item (artist, edition, year, "Public domain") or "by" to the layer.'],
   "rights/picture-date":    ["warn", "Pictures are from before 1929", "Only pre-1929 illustrations are allowed. Check the date and remove the picture if it is later."],
@@ -488,6 +489,15 @@ async function checkLayer(L, data, ctx) {
     // Several recordings (an anthology): each chapter's "rec" points into "recordings", which credit a reader.
     const recs = Array.isArray(data.recordings) ? data.recordings : null;
     if (recs && recs.some((r) => !r || typeof r.reader !== "string" || !r.reader.trim())) add("layers/chapters", f, "Every entry in recordings needs a reader.");
+    // A recording names its source ("" for none; left out means LibriVox, so a recording from elsewhere must say so).
+    if (data.kind === "recording") {
+      for (const r of [data, ...(recs || [])].filter(Boolean)) {
+        if ("source" in r && typeof r.source !== "string") add("layers/audio-credit", f, '"source" must be text ("" for none).');
+        const lv = /librivox\.org/i.test(`${r.page || ""} ${r.archive || ""}`) || /_librivox\b/i.test(r.archive || "");
+        if (!("source" in r) && !("source" in data) && r.page && !lv) add("layers/audio-credit", f, `${r.reader || "A recording"} is not from LibriVox: give "source" (or "" for none) so it isn't credited to LibriVox.`);
+        if ("source" in r && r.source.toLowerCase() !== "librivox" && !r.licence && !r.license && !data.licence && !data.license) add("layers/audio-credit", f, `${r.reader || "A recording"} needs a "licence" (e.g. "CC BY 4.0" or "© 2026 Jane Doe").`);
+      }
+    }
     const badRec = Object.entries(data.chapters).filter(([, c]) => c && "rec" in c && !(recs && Number.isInteger(c.rec) && recs[c.rec])).map(([k]) => k);
     if (badRec.length) add("layers/chapters", f, `"rec" points to no recording: ${badRec.slice(0, 3).join(", ")}.`);
   }

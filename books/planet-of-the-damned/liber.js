@@ -360,6 +360,22 @@
     });
   }
   function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
+     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
+     highlight lands early by one character per word-joiner before it. [start, end) or null. */
+  function findQuote(p, q) {
+    var raw = p.textContent, ns = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
+      map.push(i); ns += c;
+    }
+    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
+    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
+    at = q ? raw.indexOf(q) : -1;
+    return at >= 0 ? [at, at + q.length] : null;
+  }
 
   /* ---------- layers ---------- */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
@@ -472,10 +488,9 @@
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
       var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var at = norm(p.textContent).indexOf(norm(q));
-      if (at < 0) at = p.textContent.indexOf(q);
-      if (at < 0) return;
-      wrap(p, at, at + q.length, function () {
+      var r = findQuote(p, q);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-note");
         s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
@@ -486,23 +501,32 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var at = norm(p.textContent).indexOf(norm(it.quote));
-      if (at < 0) at = p.textContent.indexOf(it.quote);
-      if (at < 0) return;
-      wrap(p, at, at + it.quote.length, function () {
+      var r = findQuote(p, it.quote);
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-money");
         s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
         return s;
       });
     });
   }
-  var nameRe = null, nameIds = [];
+  /* An anthology's people belong to their own story: a person (or their family) can say which
+     chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
+     taken for another story's Gabriel. Without "in", a name counts anywhere in the book. */
+  function inScope(it, d) {
+    var fam = it.family && (d.families || []).filter(function (f) { return f.id === it.family; })[0];
+    var only = it.in || (fam && fam.in);
+    return !Array.isArray(only) || only.indexOf(file) >= 0;
+  }
+  var nameRe = null, nameIds = [], nameFile = null;
   function applyPeople(d) {
+    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
     if (!nameRe) {
       var alts = [];
       d.items.forEach(function (person) {
-        person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
+        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
       });
+      if (!alts.length) return;
       alts.sort(function (a, b) { return b.n.length - a.n.length; });
       nameIds = alts.map(function (a) { return a.id; });
       nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
@@ -597,10 +621,10 @@
     d.items.forEach(function (it, i) {
       var p = document.getElementById(it.at);
       if (!p || !section.contains(p)) return;
-      var text = norm(p.textContent), q = norm(it.quote || "").trim(), at = q ? text.indexOf(q) : -1;
-      if (at < 0) { q = text.trim().split(" ").slice(0, 6).join(" "); at = text.indexOf(q); }
-      if (at < 0 || !q) return;
-      wrap(p, at, at + q.length, function () {
+      var q = norm(it.quote || "").trim(), r = q ? findQuote(p, q) : null;
+      if (!r) { q = norm(p.textContent).trim().split(" ").slice(0, 6).join(" "); r = q ? findQuote(p, q) : null; }
+      if (!r) return;
+      wrap(p, r[0], r[1], function () {
         var s = el("span", "lx-mynote");
         s.dataset.mynote = i; s.tabIndex = 0; s.setAttribute("role", "button"); s.setAttribute("aria-label", "Your note");
         return s;
@@ -1634,8 +1658,8 @@
       if (a >= 0 && z >= a) all.slice(a, z + 1).forEach(function (l) { l.classList.add("lx-shared-p"); });
       else p.classList.add("lx-shared-p");
     } else if (sharedQuote) {
-      var at = norm(p.textContent).indexOf(norm(sharedQuote));
-      if (at >= 0) wrap(p, at, at + norm(sharedQuote).length, function () { return el("mark", "lx-shared"); });
+      var r = findQuote(p, sharedQuote);
+      if (r) wrap(p, r[0], r[1], function () { return el("mark", "lx-shared"); });
     } else p.classList.add("lx-shared-p");
     var notesOn = isOn("notes") || !layerInfo("notes");   /* no notes layer: no button */
     var b = el("div", "lx-ui lx-welcome",
@@ -1670,17 +1694,34 @@
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
-  /* An anthology can be read by several people from several LibriVox recordings: the layer lists
-     them in "recordings" [{reader, title, page, archive}] and a chapter says which with "rec" (its
-     index). Without them, the layer's own reader, title and page cover every chapter. */
+  /* An anthology can be read by several people from several recordings: the layer lists them in
+     "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
+     "rec" (its index). Without them, the layer's own fields cover every chapter.
+     "source" names where the recording comes from; left out, it is LibriVox (every older layer).
+     "" means none (say, an author reading their own book). "licence" is shown as written. */
   function recordingInfo(ch) {
-    var d = layerData.audio || {}, r = ch && d.recordings && d.recordings[ch.rec];
-    return r ? { reader: r.reader || d.reader, title: r.title || d.title, page: r.page || d.page } : { reader: d.reader, title: d.title, page: d.page };
+    var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
+    function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
+    var source = "source" in r ? r.source : "source" in d ? d.source : "LibriVox";
+    var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
+    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "" };
   }
+  function isLibriVox(info) { return /^librivox$/i.test(info.source); }
   function creditHtml() {
-    var info = recordingInfo(listen && listen.mode === "audio" ? recording() : null);
-    return listen && listen.mode === "audio" ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a> · LibriVox"
-      : "Your device’s voice";
+    if (!(listen && listen.mode === "audio")) return "Your device’s voice";
+    var info = recordingInfo(recording());
+    var name = info.page ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a>" : esc(info.reader);
+    return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
+  }
+  /* The small print under the recording in ⚙ > Read to me. */
+  function recordingAbout(ch) {
+    var info = recordingInfo(ch);
+    if (isLibriVox(info)) return "LibriVox, public domain. Streams from archive.org.";
+    var src = ch && ((ch.segments && ch.segments[0] && ch.segments[0].src) || ch.src) || "", m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(src);
+    var bits = [info.source, info.licence].filter(Boolean).join(", ");
+    var where = m ? "Streams from " + m[1] + "." : src ? "Comes with the book." : "";
+    bits = (bits ? bits + ". " : "") + where;
+    return bits.charAt(0).toUpperCase() + bits.slice(1);
   }
   function recording() {
     var d = layerData.audio;
@@ -2271,7 +2312,8 @@
         "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
+        esc(recordingAbout(layerData.audio && layerData.audio.chapters && layerData.audio.chapters[file])) + "</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
@@ -3011,7 +3053,7 @@
   function mentioned(d) {
     var text = norm(section.textContent);
     return (d.items || []).map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
-      return (x.it.names || [x.it.name]).some(function (n) {
+      return inScope(x.it, d) && (x.it.names || [x.it.name]).some(function (n) {
         return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(text);
       });
     });

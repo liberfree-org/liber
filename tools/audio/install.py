@@ -3,7 +3,7 @@
 
 Usage: python3 tools/audio/install.py <slug> [<slug> ...]
 Adds the "audio" layer to books/<slug>/book.json and, in store/catalog.json, the "audio"
-feature and a "Read to me" highlight crediting the reader. Safe to run twice.
+feature and a "Read to me" highlight crediting the reader (and the source, when not LibriVox). Safe to run twice.
 MIT licence. Python 3 standard library only.
 """
 import json
@@ -19,6 +19,9 @@ def main():
         book = Path("books") / slug
         layer = json.loads((book / "layers" / "audio.json").read_text(encoding="utf-8"))
         reader, many = layer["reader"], len(layer.get("readers", [])) > 1 or len(layer.get("recordings", [])) > 1
+        source = layer.get("source", "LibriVox")   # left out = LibriVox; "" = none (say, the author reading)
+        if source.lower() != "librivox":
+            many = True   # "Read by …" wording, no LibriVox
         about = (f"Read by {reader}, in step with the page." if many else
                  f"{reader}’s LibriVox recording, in step with the page.") + " Your device’s voice where there is none."
         mpath = book / "book.json"
@@ -31,7 +34,9 @@ def main():
                 continue
             if "audio" not in b.get("features", []):
                 b["features"] = b.get("features", []) + ["audio"]
-            line = (f"Read to me: a LibriVox reading by {reader}, in step with the text" if many else
+            line = (f"Read to me: {reader}’s reading{' for ' + source if source else ''}, in step with the text"
+                    if source.lower() != "librivox" else
+                    f"Read to me: a LibriVox reading by {reader}, in step with the text" if many else
                     f"Read to me: {reader}’s LibriVox reading, in step with the text")
             hl = [h for h in b.get("highlights", []) if not h.startswith("Read to me")]
             hl.insert(min(2, len(hl)), line)

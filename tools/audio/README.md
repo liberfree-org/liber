@@ -1,7 +1,8 @@
 # Read-to-me audio
 
 Puts a LibriVox recording (public domain) in step with a Liber book, paragraph by paragraph.
-The reader streams the MP3s from archive.org; no audio is committed.
+The reader streams the MP3s from archive.org; no audio is committed. A recording from anywhere
+else (an author or narrator reading for us) works the same way: see *Your own recording* below.
 
 1. **Pick the recording.** `python3 tools/audio/librivox.py <slug> <librivox-id>` writes
    `tools/<slug>/audio.json`: reader credit, LibriVox page, every section's MP3 and length, and
@@ -42,3 +43,21 @@ Chapters with no entry (a preface the reader skipped, a part title) are read by 
 With several recordings the layer also has `"recordings": [{"reader", "title", "page", "archive"}]`
 and each chapter a `"rec"` (index into it). The player, lock screen and ⚙ credit that chapter's
 reader, and the credit changes when read-to-me carries on into a story read by someone else.
+
+## Your own recording (not LibriVox)
+
+Write `tools/<slug>/audio.json` by hand instead of step 1, with the MP3s at public URLs
+(for example on files.bookstream.cloud), then run steps 2-4 as usual:
+
+```json
+{"reader": "Charles Stack", "readers": ["Charles Stack"], "recording": "A Christmas Carol, read by Charles Stack",
+ "source": "Bookstream", "licence": "© 2026 Charles Stack. All rights reserved.", "rights": "all-rights-reserved",
+ "page": "", "archive": "",
+ "prompt": "Scrooge, Marley, Cratchit, Fezziwig.",
+ "sections": [{"n": 1, "title": "Stave 1", "src": "https://files.bookstream.cloud/audio/a-christmas-carol/stave-01.mp3", "duration": 2315}]}
+```
+
+`source` is who to credit after the name: the player says "Read by Charles Stack · Bookstream"
+(`""` gives just "Read by Charles Stack"). Leave `source` out only for LibriVox, which is the default.
+`licence` is shown as written in ⚙ > Read to me; `page`, if given, links the reader's name.
+Sections may cover only some chapters; the rest fall back to the device voice.
