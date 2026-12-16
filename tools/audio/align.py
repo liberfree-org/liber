@@ -324,9 +324,13 @@ def main():
     words = sum(c["b1"] - c["b0"] for c in chapters if "matched" in c)
     matched = sum(c["matched"] * (c["b1"] - c["b0"]) for c in chapters if "matched" in c) / max(1, words)
     layer = {"liber-layer": "0.1", "id": "audio", "kind": "recording", "reader": rec["reader"],
-             "title": rec["recording"], "page": rec["page"], "archive": rec["archive"], "rights": rec["rights"],
-             "aligned": "Timings found by matching a faster-whisper transcript to the text (tools/audio/align.py).",
-             "chapters": layer_ch}
+             "title": rec["recording"], "page": rec.get("page", ""), "archive": rec.get("archive", ""), "rights": rec["rights"]}
+    # A recording not from LibriVox names its source (or "" for none) and its licence; the reader credits them.
+    for k in ("source", "licence", "licenceUrl"):
+        if k in rec:
+            layer[k] = rec[k]
+    layer.update({"aligned": "Timings found by matching a faster-whisper transcript to the text (tools/audio/align.py).",
+                  "chapters": layer_ch})
     if len(rec.get("readers", [])) > 1:
         layer["readers"] = rec["readers"]
     if "recordings" in rec:
