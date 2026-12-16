@@ -50,15 +50,18 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  /* What the story has reached at paragraph `at` (null = everything). */
-  function state(d, at) {
+  /* What the story has reached at paragraph `at` (null = everything). chapterOnly (non-fiction): the
+     current place comes only from `at`'s own chapter, so a chapter that names no place has none. */
+  function state(d, at, chapterOnly) {
     var byId = {}, known = {}, journey = [], routes = [], scene = d.start, prev = null, onPage = {};
     d.places.forEach(function (p) { byId[p.id] = p; });
     if (d.start) { known[d.start] = true; journey.push(d.start); prev = d.start; }
+    if (chapterOnly && at) scene = null;
     d.items.forEach(function (it) {
       if (at && it.at > at) return;
       if (it.kind === "scene") {
-        scene = it.place; known[it.place] = true;
+        if (!chapterOnly || !at || it.at.split("-")[0] === at.split("-")[0]) scene = it.place;
+        known[it.place] = true;
         if (it.place !== prev) { journey.push(it.place); prev = it.place; }
       } else if (it.kind === "route") {
         it.route.forEach(function (r) { known[r] = true; });
@@ -252,7 +255,7 @@
     function update(at, pageIds, animate) {
       return ready.then(function () {
         if (!map || destroyed) return;
-        var s = state(d, at), key = (at || "*") + "|" + (pageIds || []).join(",");
+        var s = state(d, at, opts.chapterOnly), key = (at || "*") + "|" + (pageIds || []).join(",");
         Object.keys(s.byId).forEach(function (id) {
           var show = !!s.known[id];
           if (show && !markers[id]) markers[id] = marker(s.byId[id]);
@@ -335,7 +338,7 @@
       /* Safari clears a WebGL canvas that moves in the page: redraw it once it has settled. */
       if (map) [0, 120, 400].forEach(function (t) { setTimeout(function () { if (map) { map.resize(); map.triggerRepaint(); } }, t); });
     }
-    function sceneAt(at) { var s = state(d, at); return s.byId[s.scene]; }
+    function sceneAt(at) { var s = state(d, at, opts.chapterOnly); return s.byId[s.scene]; }
     function fly(id) {
       return ready.then(function () {
         var p = map && d.places.filter(function (x) { return x.id === id; })[0];
