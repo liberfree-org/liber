@@ -2765,7 +2765,7 @@
     var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: "Text", textLike: true }];
     if (journey) {
       /* One Text tab; its menu picks whose entries to read (all journals, Lewis, Clark…), instead of one tab per keeper. */
-      if (keepers().length) { out[0].whoMenu = true; out[0].menu = true; }
+      if (hereKeepers().length > 1) { out[0].whoMenu = true; out[0].menu = true; }
       out.push({ id: "map", key: "map", label: "Map" });
       if (layerData.plates && layerData.plates.items.length) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
       out.push({ id: "calendar", key: "calendar", label: "Calendar" });
@@ -2898,7 +2898,7 @@
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
-    if (who && keepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
+    if (who && hereKeepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
     markTabs();
     relayout();
     tabEmpties();
@@ -3054,8 +3054,9 @@
   function chooseWho(k) { save(bookKey + "who", k); setWho(k); relabelWho(k); }
   function whoMenu() {
     if (langMenuBox) { closeLangMenu(true); return; }
-    var opts = [{ id: "", label: "All journals" }].concat(keepers().map(function (k) { return { id: k, label: k.charAt(0).toUpperCase() + k.slice(1) }; }));
-    tabMenu("text", "Journal", opts, load(bookKey + "who", "") || "", "", function (k) { chooseWho(k); tabDots(); });
+    var opts = [{ id: "", label: "All journals" }].concat(hereKeepers().map(function (k) { return { id: k, label: k.charAt(0).toUpperCase() + k.slice(1) }; }));
+    var on = load(bookKey + "who", "") || "";
+    tabMenu("text", "Journal", opts, hereKeepers().indexOf(on) >= 0 ? on : "", "", function (k) { chooseWho(k); tabDots(); });
   }
   /* A short menu above a tab (one choice from a list), instead of one tab per choice. */
   function tabMenu(tab, heading, opts, curId, foot, pick) {
@@ -3145,6 +3146,13 @@
       journeyPlates();
       return j;
     }).catch(function () { return null; });
+  }
+  /* Keepers with at least one entry in this chapter: a journal with nothing here is never offered (it would be a blank page).
+     A reader's pick of such a keeper is kept for later chapters; here the text shows all journals. */
+  function hereKeepers() {
+    var here = {};
+    section.querySelectorAll("article.entry[data-who]").forEach(function (a) { a.dataset.who.split("-and-").forEach(function (k) { here[k] = 1; }); });
+    return keepers().filter(function (k) { return here[k]; });
   }
   function keepers() {
     var n = {};
