@@ -1,0 +1,13 @@
+# Charlie, 15 Dec 2026: write "ebook", never "e-book", in all copy.
+extends: substitution
+message: "House style: use '%s', not '%s'."
+level: error
+ignorecase: false
+swap:
+  '\be-book\b': ebook
+  '\be-books\b': ebooks
+  '\bE-book\b': Ebook
+  '\bE-books\b': Ebooks
+  '\beBook\b': ebook
+  '\beBooks\b': ebooks
+  '\bE-Book\b': Ebook
