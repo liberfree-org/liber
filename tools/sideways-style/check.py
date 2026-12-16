@@ -8,7 +8,7 @@ public-domain source text. Two machines read every paragraph:
 
   A. Vale, with the Sideways house style (styles/Sideways): "ebook" not "e-book",
      plain wording, filler, long sentences, Liber's wording rules.
-  B. LanguageTool (open source, run locally; British English): grammar, spelling,
+  B. LanguageTool (open source, run locally; the book's language, en-US by default): grammar, spelling,
      agreement, punctuation.
 
 It reports and never changes the text: a person (or the Claude copy-edit pass in
@@ -110,6 +110,14 @@ def collect(slugs):
     return units
 
 
+def language(slugs):
+    """The book's own language from book.json (Sideways writes American English); en-US if unset or mixed."""
+    cfg = json.load(open(os.path.join(HERE, "books.json"), encoding="utf-8"))
+    langs = {json.load(open(os.path.join(ROOT, "books", s, "book.json"), encoding="utf-8")).get("language", "en-US")
+             for s in cfg["books"] if not slugs or s in slugs}
+    return langs.pop() if len(langs) == 1 else "en-US"
+
+
 def run_vale(units):
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "book.txt")
@@ -133,10 +141,10 @@ def run_vale(units):
     return found
 
 
-def run_lt(units, url, accept):
+def run_lt(units, url, accept, lang):
     found = []
     for where, text in units:
-        data = urllib.parse.urlencode({"language": "en-GB", "text": text,
+        data = urllib.parse.urlencode({"language": lang, "text": text,
                                        "disabledRules": ",".join(LT_DISABLED)}).encode()
         with urllib.request.urlopen(url.rstrip("/") + "/v2/check", data, timeout=60) as r:
             res = json.load(r)
@@ -203,7 +211,7 @@ def main():
         note = "skipped (--no-lt)"
     else:
         try:
-            lt = run_lt(units, args.lt_url, accept)
+            lt = run_lt(units, args.lt_url, accept, language(args.slugs))
         except OSError as e:
             note = f"skipped: no server at {args.lt_url} ({e})"
     text, errors = report(units, vale, lt, note)

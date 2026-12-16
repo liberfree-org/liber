@@ -32,8 +32,8 @@ what matters most here. Look for:
 - **Awkward or unclear sentences.** Would a reader stumble or read it twice? Ambiguous "it"
   and "they"; one word used for two things in a sentence (a "reader" that is both a person and
   the software); idioms that don't quite land.
-- **Consistency.** One spelling per word across the book (the book's `language`, e.g. en-GB:
-  catalogue, bookshop); one name per feature, matching the reader's buttons; numbers, labels and
+- **Consistency.** One spelling per word across the book (the book's `language`; Sideways writes American English, en-US:
+  catalog, labeled, color); one name per feature, matching the reader's buttons; numbers, labels and
   cross-references that match (chapter labels vs file numbers, "the paragraph above").
 - **Facts in passing.** Dates, counts, names. Cite a source for every factual correction,
   or say "unverified".

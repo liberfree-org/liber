@@ -9,7 +9,7 @@ Three checks, in this order:
 | | Tool | What it catches | Gate |
 |---|---|---|---|
 | A | [Vale](https://vale.sh) with `styles/Sideways` | House style: "ebook" not "e-book", plain wording, filler, long sentences, Liber wording rules ("enhanced edition", no reading times) | Error-level rules fail CI |
-| B | [LanguageTool](https://languagetool.org) (open source, run locally, en-GB) | Grammar, agreement, spelling, punctuation | Advisory |
+| B | [LanguageTool](https://languagetool.org) (open source, run locally, in the book's language: American English) | Grammar, agreement, spelling, punctuation | Advisory |
 | C | Claude copy-edit pass (`skills/sideways-copy-edit`) | Tense, awkward or unclear sentences, consistency, facts in passing | Before every release; a person decides each fix |
 
 Nothing here edits a book. Every finding is a suggestion until a person accepts it.
