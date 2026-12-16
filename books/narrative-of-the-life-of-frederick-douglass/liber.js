@@ -3190,7 +3190,7 @@
   }
   function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
   function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
-  /* The book's pictures, placed on the day they belong to: animals and woodcuts on their day,
+  /* The book's pictures, placed on the day they belong to: animals, woodcuts and other plates on their day,
      Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
   function journeyPlates() {
     var P = journey.pictures || {}, items = [], firstIn = {};
@@ -3203,7 +3203,8 @@
     ((P.woodcuts || {}).woodcuts || []).forEach(function (a) { put(a.file, "“" + a.title + "”" + (a.note ? " " + a.note : ""), P.woodcuts.credit, journeyDay(a.date)); });
     ((P.animals || {}).animals || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), (P.animals.credit || "") + (a.plate ? ", plate " + a.plate : ""), journeyDay(a.date)); });
     (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
-    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain."); });
+    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, x.credit || "William Clark, " + (x.year || 1805) + ", from Thwaites’s Atlas (1905). Public domain."); });
+    ((P.plates || {}).items || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date)); });
     items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     layerData.plates = { items: items, by: "", ai: false };
   }
