@@ -1,11 +1,11 @@
-# Media: pictures, covers and map tiles live in Cloudflare R2 (bucket liber-media, public at
+# Media: pictures, covers, map tiles and narration audio (mp3, m4a) live in Cloudflare R2 (bucket liber-media, public at
 # https://media.bookstream.cloud), stored by sha256. Git keeps a .media.json per folder; tools/media.mjs.
 # Files in liber-media never change and are never deleted.
 #
-# On a pull request: upload any pictures the PR carries (added with `node tools/media.mjs stage`), then
-# fail until they are out of git again (`node tools/media.mjs drop`, commit, push), so pictures never
+# On a pull request: upload any media files the PR carries (added with `node tools/media.mjs stage`), then
+# fail until they are out of git again (`node tools/media.mjs drop`, commit, push), so media files never
 # reach main. The R2 keys stay in GitHub secrets: nobody else needs them.
-# On main: upload anything missing and check every manifest entry is public.
+# On main: upload anything missing and check every manifest entry is public (audio: right type, byte ranges).
 # Step 3 of the R2 plan: https://claude.ai/artifact/RjAc9w9Arz4hvhb89oNdJD
 name: Media to R2
 on:
@@ -37,11 +37,11 @@ jobs:
         run: node tools/media.mjs push --all
       - name: Every manifest entry is public
         run: node tools/media.mjs verify --all --remote
-      - name: No pictures left in git
+      - name: No media files left in git
         run: |
           if ! node tools/media.mjs tracked --all > /tmp/tracked.txt; then
             n=$(wc -l < /tmp/tracked.txt)
-            echo "::error::$n pictures are uploaded to R2 but still in git. Run: node tools/media.mjs drop --all, then commit and push."
+            echo "::error::$n media files are uploaded to R2 but still in git. Run: node tools/media.mjs drop --all, then commit and push."
             head -20 /tmp/tracked.txt
             exit 1
           fi

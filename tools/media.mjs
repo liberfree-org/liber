@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pictures, plates, covers and map tiles live in Cloudflare R2 (bucket liber-media),
+// Pictures, plates, covers, map tiles and narration audio (mp3, m4a) live in Cloudflare R2 (bucket liber-media),
 // stored by fingerprint: sha256/ab/abcdef….jpg. Git keeps a small manifest per folder,
 // .media.json, that maps each file to its fingerprint. Files there never change and are
 // never deleted, so every version stays available and duplicates collapse.
@@ -10,12 +10,13 @@
 //   node tools/media.mjs index  [--all | <folder>…]   update .media.json only (no upload)
 //   node tools/media.mjs verify [--all | <folder>…] [--remote]
 //                                                     local files match their manifest;
-//                                                     --remote also checks every file is in R2
+//                                                     --remote also checks every file is in R2, and that
+//                                                     audio is served with its audio type and byte ranges
 //   node tools/media.mjs files  [--all | <folder>…]   print media paths on disk
-//   node tools/media.mjs stage  [--all | <folder>…]   git add -f new or changed pictures (a PR's first push)
+//   node tools/media.mjs stage  [--all | <folder>…]   git add -f new or changed media files (a PR's first push)
 //   node tools/media.mjs drop   [--all | <folder>…]   after the "Media to R2" check uploaded them: index,
-//                                                     git rm --cached every picture, stage the manifests
-//   node tools/media.mjs tracked [--all | <folder>…]  list pictures git still tracks (exit 1 if any)
+//                                                     git rm --cached every media file, stage the manifests
+//   node tools/media.mjs tracked [--all | <folder>…]  list media files git still tracks (exit 1 if any)
 //
 // MEDIA_CACHE=<dir> keeps a copy of every pulled file by fingerprint (CI caches it between runs).
 //
@@ -33,8 +34,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const MEDIA_BASE = (process.env.MEDIA_BASE || "https://media.bookstream.cloud").replace(/\/$/, "");
 export const BUCKET = "liber-media";
 export const MANIFEST = ".media.json";
-export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles)$/i;
-const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles" };
+export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles|mp3|m4a)$/i;
+export const AUDIO_EXT = /\.(mp3|m4a)$/i;
+export const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles", mp3: "audio/mpeg", m4a: "audio/mp4" };
 
 /** Every folder that keeps a media manifest, relative to the repo root. */
 export function mediaFolders(root = ROOT) {
@@ -232,7 +234,16 @@ export async function verify(folders, { remote = false } = {}) {
         try { r = await fetch(url, { method: "HEAD" }); break; }
         catch (e) { if (i >= 3) { problems.push(`${rel}/${p}: ${e.message} at ${url}`); return; } await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
       }
-      if (r.status !== 200) problems.push(`${rel}/${p}: ${r.status} at ${url}`);
+      if (r.status !== 200) { problems.push(`${rel}/${p}: ${r.status} at ${url}`); return; }
+      // Narration is streamed: players seek with byte ranges, and Safari won't play audio without them.
+      if (AUDIO_EXT.test(p)) {
+        const want = TYPES[extname(p).slice(1).toLowerCase()];
+        const type = r.headers.get("content-type") || "";
+        if (!type.startsWith(want)) problems.push(`${rel}/${p}: served as "${type}", not ${want}, at ${url}`);
+        const g = await fetch(url, { headers: { range: "bytes=0-1" } }).catch((e) => ({ status: e.message }));
+        if (g.status !== 206) problems.push(`${rel}/${p}: a byte-range request got ${g.status}, not 206, at ${url}`);
+        else await g.arrayBuffer();
+      }
     });
   }
   for (const m of problems) console.error(m);
@@ -240,7 +251,7 @@ export async function verify(folders, { remote = false } = {}) {
   return problems.length === 0;
 }
 
-// Git: pictures are not tracked (see .gitignore). A pull request can carry new ones for one round:
+// Git: pictures and audio are not tracked (see .gitignore). A pull request can carry new ones for one round:
 // "stage" adds them on purpose, the "Media to R2" check uploads them, then "drop" takes them back out
 // of git (they stay on disk) and records them in .media.json, so they never reach main.
 const git = (args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
@@ -253,7 +264,7 @@ export function stage(folders) {
     for (const p of walk(folder)) if (man[p] !== sha256(readFileSync(join(folder, p)))) add.push(`${rel}/${p}`);
   }
   for (let i = 0; i < add.length; i += 200) git(["add", "-f", "--", ...add.slice(i, i + 200)]);
-  console.log(`stage: ${add.length} new or changed pictures added to git for upload (then run: node tools/media.mjs drop)`);
+  console.log(`stage: ${add.length} new or changed media files added to git for upload (then run: node tools/media.mjs drop)`);
   return add;
 }
 
@@ -270,7 +281,7 @@ export function drop(folders) {
   const t = tracked(folders);
   for (let i = 0; i < t.length; i += 200) git(["rm", "-q", "--cached", "--", ...t.slice(i, i + 200)]);
   for (let i = 0; i < folders.length; i += 200) git(["add", "-f", "--", ...folders.slice(i, i + 200).map((f) => join(f, MANIFEST)).filter(existsSync)]);
-  console.log(`drop: ${t.length} pictures taken out of git (still on disk), manifests staged`);
+  console.log(`drop: ${t.length} media files taken out of git (still on disk), manifests staged`);
   return t.length;
 }
 
