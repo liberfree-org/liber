@@ -222,6 +222,7 @@ export async function verify(folders, { remote = false } = {}) {
     }
     for (const [p, hash] of Object.entries(man)) all.push({ p, hash, rel });
   }
+  let audio = 0;
   if (remote) {
     const seen = new Set();
     await pool(all, 24, async ({ p, hash, rel }) => {
@@ -237,6 +238,7 @@ export async function verify(folders, { remote = false } = {}) {
       if (r.status !== 200) { problems.push(`${rel}/${p}: ${r.status} at ${url}`); return; }
       // Narration is streamed: players seek with byte ranges, and Safari won't play audio without them.
       if (AUDIO_EXT.test(p)) {
+        audio++;
         const want = TYPES[extname(p).slice(1).toLowerCase()];
         const type = r.headers.get("content-type") || "";
         if (!type.startsWith(want)) problems.push(`${rel}/${p}: served as "${type}", not ${want}, at ${url}`);
@@ -247,7 +249,7 @@ export async function verify(folders, { remote = false } = {}) {
     });
   }
   for (const m of problems) console.error(m);
-  console.log(`verify: ${all.length} manifest entries in ${folders.length} folders, ${problems.length} problems`);
+  console.log(`verify: ${all.length} manifest entries in ${folders.length} folders${remote ? `, ${audio} audio files checked for type and byte ranges` : ""}, ${problems.length} problems`);
   return problems.length === 0;
 }
 
