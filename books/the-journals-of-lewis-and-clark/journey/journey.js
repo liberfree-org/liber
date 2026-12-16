@@ -116,6 +116,8 @@ beasts.forEach((a) => (beastDays[a.date] = (beastDays[a.date] || []).concat({ ..
   cap: `${a.title}. ${route.pictures.animals.credit}, plate ${a.plate}.` })));
 (route.pictures?.woodcuts?.woodcuts || []).forEach((a) => (beastDays[a.date] = [{ ...a,
   cap: `“${a.title}.” ${route.pictures.woodcuts.credit}.` }].concat(beastDays[a.date] || [])));
+(route.pictures?.plates?.items || []).forEach((a) => (beastDays[a.date] = (beastDays[a.date] || []).concat({ ...a,
+  cap: `${a.title}. ${a.credit}.` })));
 {
   const parts = ['<span class="pad"></span>'];
   for (let i = 0; i < NDAYS; i++) {
@@ -246,7 +248,7 @@ async function showScene(i) {
   $("cmap").onclick = () => {
     $("mvtitle").textContent = `Clark’s map ${cm.number}: ${cm.title}`;
     $("mvimg").src = "../" + cm.file; $("mvimg").alt = cm.title;
-    $("mvcredit").textContent = "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain.";
+    $("mvcredit").textContent = cm.credit || `William Clark, ${cm.year || 1805}, from Thwaites’s Atlas (1905). Public domain.`;
     $("mapview").classList.remove("zoom"); $("mapview").hidden = false;
   };
   const place = (m && m.place ? route.places.find((p) => p.id === m.place) : null)
