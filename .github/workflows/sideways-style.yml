@@ -1,0 +1,51 @@
+# Sideways grammar and style gate: only for books Sideways writes itself (tools/sideways-style/books.json).
+# Public-domain source texts are never checked or changed. Vale (house style) and LanguageTool
+# (grammar, en-GB, open source, run here, no account) read every paragraph and layer item.
+# A house-style error (e.g. "e-book") fails the check; LanguageTool findings are advisory.
+# The full report is on the run's Summary page. Same check locally: see tools/sideways-style/README.md
+name: sideways-style
+on:
+  pull_request:
+    paths:
+      # Keep in step with tools/sideways-style/books.json.
+      - "books/the-book-re-bound/**"
+      - "books/extensions/the-book-re-bound-*/**"
+      - "tools/sideways-style/**"
+      - ".github/workflows/sideways-style.yml"
+permissions:
+  contents: read
+env:
+  VALE_VERSION: "3.9.1"
+  LT_VERSION: "6.6"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Cache Vale and LanguageTool
+        uses: actions/cache@v4
+        with:
+          path: ~/style-tools
+          key: style-tools-vale${{ env.VALE_VERSION }}-lt${{ env.LT_VERSION }}
+      - name: Install Vale and LanguageTool
+        run: |
+          mkdir -p ~/style-tools && cd ~/style-tools
+          [ -x vale ] || curl -sSL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" | tar xz vale
+          if [ ! -d "LanguageTool-${LT_VERSION}" ]; then
+            curl -sSL -o lt.zip "https://languagetool.org/download/LanguageTool-${LT_VERSION}.zip" && unzip -q lt.zip && rm lt.zip
+          fi
+          echo "$HOME/style-tools" >> "$GITHUB_PATH"
+      - name: Start LanguageTool
+        run: |
+          java -cp ~/style-tools/LanguageTool-${LT_VERSION}/languagetool-server.jar org.languagetool.server.HTTPServer --port 8081 &
+          for i in $(seq 30); do curl -s localhost:8081/v2/languages >/dev/null && exit 0; sleep 2; done
+          echo "::error::LanguageTool did not start"; exit 1
+      - name: Check our own books
+        run: |
+          set +e
+          python3 tools/sideways-style/check.py --out style-report.md
+          code=$?
+          cat style-report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $code

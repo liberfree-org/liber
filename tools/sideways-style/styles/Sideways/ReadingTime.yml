@@ -1,0 +1,9 @@
+# Liber rule: no reading-time estimates anywhere.
+extends: existence
+message: "No reading-time estimates: remove '%s'."
+level: error
+ignorecase: true
+tokens:
+  - '\d+[- ]min(ute)?s?[- ]read'
+  - '\d+ minutes? to read'
+  - 'reading time'
