@@ -48,6 +48,8 @@
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
       ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
       ".lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}" +
+      /* Keyboard open (html.lx-kb): a shorter feedback box so the email field and Send fit above the keys. */
+      "html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}" +
       /* Feedback in Share: its own row, set off from the sharing buttons. */
       ".lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}" +
       ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;" +
@@ -313,6 +315,38 @@
       var f = focusables(box), pick = f.filter(function (x) { return !x.classList.contains("lx-close"); })[0] || f[0];
       if (pick) pick.focus({ preventScroll: true });
     }, 0);
+    keyboardSafe(box);
+  }
+  /* On-screen keyboard: on Android (Boox, phones) and iOS the keyboard covers the page instead of shrinking it,
+     so a bottom sheet with a text box hid its own Send button. Lift the sheet above the keyboard, fit it to the
+     space left, and keep the field being typed in and the form's Send button in view. */
+  function keyboardSafe(box) {
+    var vv = window.visualViewport;
+    if (!vv || !box.classList.contains("lx-sheet")) return;
+    var root = document.documentElement, t = 0;
+    function typing() { var a = document.activeElement; return a && box.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) ? a : null; }
+    function reveal() {
+      var a = typing();
+      if (!a) return;
+      var send = a.form && a.form.querySelector('button[type="submit"]');
+      if (send) send.scrollIntoView({ block: "nearest" });
+      a.scrollIntoView({ block: "nearest" });
+    }
+    function fit() {
+      if (!box.isConnected) { vv.removeEventListener("resize", soon); vv.removeEventListener("scroll", soon); root.classList.remove("lx-kb"); return; }
+      /* Space the keyboard takes at the bottom of the layout viewport; 0 when there is no keyboard or the page already shrank. */
+      var kb = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(root.clientHeight - vv.height - vv.offsetTop));
+      var up = kb > 60;
+      box.style.bottom = up ? kb + "px" : "";
+      box.style.maxHeight = up ? Math.round(vv.height * 0.92) + "px" : "";
+      root.classList.toggle("lx-kb", up);
+      reveal();
+    }
+    function soon() { clearTimeout(t); t = setTimeout(fit, 60); }
+    vv.addEventListener("resize", soon);
+    vv.addEventListener("scroll", soon);
+    box.addEventListener("focusin", function () { soon(); setTimeout(fit, 350); });
+    box.addEventListener("focusout", soon);
   }
   function sheet(html, cls, name) {
     closeSheet();
