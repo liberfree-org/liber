@@ -121,7 +121,9 @@
     document.getElementById("me-av").textContent = (name.charAt(0) || "B").toUpperCase();
     document.getElementById("me-name").textContent = name;
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
-      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "") : "Reading privately on this device");
+      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) + " · " : "") + '<a href="#" id="me-out">Sign out</a>' : "Reading privately on this device");
+    var out = document.getElementById("me-out");
+    if (out) out.addEventListener("click", function (e) { e.preventDefault(); A.signOut().then(render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
     var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
       [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
