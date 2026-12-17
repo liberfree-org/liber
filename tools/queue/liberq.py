@@ -283,7 +283,10 @@ def store_entry(slug, man, st, r, counts):
              "genres": st.get("genres", [])[:2], "lang": man["language"][:2], "highlights": hl}
     if r["rights"] == "US-ONLY":
         entry["rights"] = "US-ONLY"
-        entry["highlights"].append(f"Public domain in the United States. {r['rights_note']}: check before you download it in the UK or EU")
+        if man.get("rightsNote"):   # the reader-facing note; rights_note in the queue is working notes, not copy
+            entry["highlights"].append(man["rightsNote"])
+        else:
+            entry["highlights"].append(f"Public domain in the United States. {r['rights_note']}: check before you download it in the UK or EU")
     cat["books"] = [b for b in cat["books"] if b["slug"] != slug] + [entry]
     cat_p.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
