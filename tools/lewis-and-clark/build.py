@@ -409,6 +409,7 @@ def route(book_days):
         nd["ch"], nd["h"] = b["ch"], b["h"]
         days.append(nd)
     r["days"] = days
+    r["sites"] = "sites.json"   # "Today" map: sites to visit now (journey/sites.json, kept by hand)
     r["all"] = [{"date": d["date"], "ch": d["ch"], "h": d["h"], "who": by_date[d["date"]]["who"] if d["date"] in by_date else []} for d in days]
     (BOOK / "journey").mkdir(exist_ok=True)
     (BOOK / "journey" / "route.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
