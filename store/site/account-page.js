@@ -75,6 +75,7 @@
       '<div class="me-stats" id="me-stats"></div>' +
       '<section class="me-sec" aria-labelledby="h-books"><h2 id="h-books">My books</h2>' +
         '<div class="me-tabs" role="tablist" id="me-tabs"></div><div id="me-books"><p class="note">Loading…</p></div></section>' +
+      '<section class="me-sec" aria-labelledby="h-bought"><h2 id="h-bought">My purchases</h2><div id="me-bought"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-member"><h2 id="h-member">Membership</h2><div id="me-member"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-notes"><h2 id="h-notes">My notes</h2><div id="me-notes"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-quotes"><h2 id="h-quotes">My quotes</h2><div id="me-quotes"></div></section>' +
@@ -101,10 +102,11 @@
       A.seeDevice();
       A.syncList().then(drawAll);
     }
+    window.addEventListener("bookstream-owned", function () { drawBooks(); drawBought(); });
     window.addEventListener("liber-sync", function (e) { state.syncDoc = (e.detail && e.detail.doc) || state.syncDoc; drawDevices(); drawBooks(); });
     if (window.LiberSync && window.LiberSync.state()) window.LiberSync.sync();
   }
-  function drawAll() { drawHead(); drawBooks(); drawMember(); drawNotes(); drawQuotes(); drawShares(); drawDevices(); drawPlate(); drawData(); }
+  function drawAll() { drawHead(); drawBooks(); drawBought(); drawMember(); drawNotes(); drawQuotes(); drawShares(); drawDevices(); drawPlate(); drawData(); }
 
   /* ---------- who ---------- */
   function plateName() { var b = load("liber:bookplate", {}) || {}; return (b.name || "").trim(); }
@@ -173,7 +175,7 @@
       var where = b.place && b.place.ch ? (b.place.label || "Chapter " + b.place.ch) : (b.s === "want" ? "Not started" : "");
       return '<li data-slug="' + esc(b.slug) + '"><a class="me-cover" href="/books/' + esc(b.slug) + '/"><img src="/covers/' + esc(b.slug) + '.jpg" alt="" loading="lazy"></a>' +
         '<div class="me-bk"><a class="me-t" href="/books/' + esc(b.slug) + '/">' + esc(b.title) + '</a><div class="me-a">' + esc(b.author) + "</div>" +
-        '<div class="me-where" data-where>' + esc(where) + (b.elsewhere ? " · on your " + esc(b.elsewhere) : "") + (b.kept ? " · kept offline" : "") + "</div>" +
+        '<div class="me-where" data-where>' + esc(where) + (b.elsewhere ? " · on your " + esc(b.elsewhere) : "") + (b.kept ? " · kept offline" : "") + (A.owned && A.owned().indexOf(b.slug) >= 0 ? " · purchased" : "") + "</div>" +
         (b.place && b.place.ch && b.s === "reading" ? '<div class="me-bar" aria-hidden="true"><i data-bar style="width:0"></i></div>' : "") +
         '<div class="me-row"><a class="btn small primary" href="' + esc(href) + '">' + (b.s === "read" ? "Read again" : b.place ? "Continue" : "Start") + "</a>" +
         '<label class="me-move"><span class="sr">Move ' + esc(b.title) + '</span><select data-move>' +
@@ -198,6 +200,28 @@
         var bar = li.querySelector("[data-bar]"); if (bar) bar.style.width = pct(b.place, total) + "%";
       });
     });
+  }
+
+  /* ---------- purchases: books bought with this account's email (checked by the store on each visit) ---------- */
+  function drawBought() {
+    var el = document.getElementById("me-bought");
+    if (!el) return;
+    if (!A.signedIn()) {
+      el.innerHTML = '<p class="note">Bought a book? Sign in below with the email you used to buy it, and it opens on this device.</p>';
+      return;
+    }
+    var slugs = A.owned ? A.owned() : [];
+    if (!slugs.length) {
+      el.innerHTML = '<p class="note">Books you buy show up here, ready to read on any device where you sign in. <a href="/browse/">Browse ›</a></p>';
+      return;
+    }
+    el.innerHTML = '<ul class="me-books">' + slugs.map(function (slug) {
+      var c = (cat && cat[slug]) || {};
+      return '<li data-slug="' + esc(slug) + '"><a class="me-cover" href="/books/' + esc(slug) + '/"><img src="/covers/' + esc(slug) + '.jpg" alt="" loading="lazy"></a>' +
+        '<div class="me-bk"><a class="me-t" href="/books/' + esc(slug) + '/">' + esc(c.t || slug) + '</a><div class="me-a">' + esc(c.a || "") + "</div>" +
+        '<div class="me-where">Purchased · yours to keep</div>' +
+        '<div class="me-row"><a class="btn small primary" href="/' + esc(slug) + '/">Read</a><a class="btn small" href="/' + esc(slug) + '.liber" download>Download .liber</a></div></div></li>';
+    }).join("") + "</ul>";
   }
 
   /* ---------- membership ---------- */

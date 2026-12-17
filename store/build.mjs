@@ -514,13 +514,19 @@ for (const b of books) {
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p></div>
     <script>/* Once bought (the bs_owned cookie, set with the reader's pass), swap Buy for Read and Download. */
+    /* Checked again when account.js has asked the store what the signed-in reader owns (bookstream-owned),
+       so a book bought on another device shows as yours here, not as Buy. */
     (function () {
-      var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
-      var box = document.querySelector("[data-owned]");
-      if (!box || owned.indexOf(box.getAttribute("data-owned")) < 0) return;
-      box.hidden = false;
-      [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
-      if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
+      function show() {
+        var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
+        var box = document.querySelector("[data-owned]");
+        if (!box || !box.hidden || owned.indexOf(box.getAttribute("data-owned")) < 0) return;
+        box.hidden = false;
+        [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
+        if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
+      }
+      show();
+      window.addEventListener("bookstream-owned", show);
     })();</script>` : ""}
     ${b.price ? "" : `<p class="keep"><a class="btn" href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book on your Bookstream shelf, so it opens with no signal. Using the free <a href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Liber reader</a> for books from other stores too? Keep it there instead.</span></p>`}
