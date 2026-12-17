@@ -117,7 +117,7 @@ function paywall(b, path) {
   a.textContent = "Open my purchased books on this device";
   a.addEventListener("click", function (e) {
     e.preventDefault();
-    A.restorePurchases().then(function (s) { if (s.indexOf("${b.slug}") >= 0) location.reload(); else a.textContent = "No purchase of this book under " + A.email() + "."; });
+    A.restorePurchases().then(function (s) { if (${JSON.stringify([b.slug, ...(aliases.get(b.slug) || [])])}.some(function (x) { return s.indexOf(x) >= 0; })) location.reload(); else a.textContent = "No purchase of this book under " + A.email() + "."; });
   });
 })();
 </script>

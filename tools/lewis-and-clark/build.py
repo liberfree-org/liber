@@ -115,7 +115,7 @@ def plain(h):
 
 
 WEEKDAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
-MONTHS = "january february march april may june july august september october november december".split()
+GASS_MONTHS = "january february march april may june july august september october november december".split()
 GASS_HEAD = re.compile(r"\W*([A-Za-z]+day)[\s,.]+(\S{1,6}?)(?:st|nd|rd|th|tb|d|/)?[\s,.;]+(?:of\s+)?([A-Za-z]+)?", re.I)
 GASS_PINS = {"Four men set out early with tne horses": "1805-02-14"}  # Clark: robbed by Sioux that day
 RAW_GASS = ROOT / "tools/the-journals-of-lewis-and-clark/voices/gass.json"
@@ -138,7 +138,7 @@ def gass_head(first_para):
         opts = [o + x for o in opts for x in alts] if ch not in "n" else [o + "11" for o in opts] + [o + "12" for o in opts]
     nums = {int(o) for o in opts if o and 1 <= int(o) <= 31}
     mon = (m.group(3) or "").lower()
-    mon = next((i + 1 for i, x in enumerate(MONTHS) if len(mon) >= 3 and x.startswith(mon)), None)
+    mon = next((i + 1 for i, x in enumerate(GASS_MONTHS) if len(mon) >= 3 and x.startswith(mon)), None)
     if mon:  # he names the month only on the 1st ("SUNDAY 15/ Sept." is the OCR of "1st")
         nums = {1}
     return WEEKDAYS.index(m.group(1).capitalize()), nums, mon
@@ -209,7 +209,7 @@ def journal_days():
         n = datetime.date.fromisoformat(t).day
         fixed = f"{n}{'th' if 10 <= n <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
         if e["paras"]:
-            e["paras"][0] = re.sub(r"^(\W*[A-Za-z]+day[\s,.]+)\S+?(?=[.,]?\s)", lambda m: m.group(1) + fixed, e["paras"][0], count=1, flags=re.I)
+            e["paras"][0] = re.sub(r"^(\W*[A-Za-z]+day[\s,.]+)\S+?(?:\s+st\b)?(?=[.,]?\s)", lambda m: m.group(1) + fixed, e["paras"][0], count=1, flags=re.I)
         out.setdefault(t, []).append(e)
     moved = sum(1 for (iso, _), t in zip(gass, dates) if iso != t)
     print("Gass:", len(gass), "entries,", moved, "re-dated; last", dates[-1])
@@ -556,7 +556,7 @@ def package(toc, parts):
   <img class="cover" src="images/cover.jpg" width="1200" height="1800" alt="Lewis and Clark, by William R. Lighton">
   <h1 class="book-title">{TITLE}</h1>
   <p class="book-author">William R. Lighton</p>
-  <p class="book-meta">With the complete journals of Lewis, Clark, Sergeant Ordway and Sergeant Gass · first published 1901</p>
+  <p class="book-meta">With every day of the journals of Lewis, Clark, Sergeant Ordway and Sergeant Gass · first published 1901</p>
   <p><a class="start" href="ch-001.html">Start reading</a></p>
   <p>Lighton tells the whole story in thirteen short chapters. From the start of the journey, every day has its own place: the men’s own journal entries for the day, and Lighton’s story wherever he reaches it. The tabs at the bottom of each page let you read Lighton alone or one journal at a time, follow the camps on the map, see the pictures for the day, or jump to a date on the calendar.</p>
   <p><a href="journey/">Flyover map (experiment)</a></p>
