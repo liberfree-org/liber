@@ -188,6 +188,12 @@ def prep(slugs):
                 cfg["rightsRegion"] = "US"
                 cfg["rightsNote"] = (f"US public domain: first published {pub}, copyright not renewed "
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
+            elif r["rights"] == "US-ONLY":   # US public domain by date, but the author's life+70 term still runs elsewhere
+                cfg["rightsRegion"] = "US"
+                died = r.get("died", "").strip()
+                cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
+                                     + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
+                                        f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
@@ -277,7 +283,10 @@ def store_entry(slug, man, st, r, counts):
              "genres": st.get("genres", [])[:2], "lang": man["language"][:2], "highlights": hl}
     if r["rights"] == "US-ONLY":
         entry["rights"] = "US-ONLY"
-        entry["highlights"].append(f"Public domain in the United States. {r['rights_note']}: check before you download it in the UK or EU")
+        if man.get("rightsNote"):   # the reader-facing note; rights_note in the queue is working notes, not copy
+            entry["highlights"].append(man["rightsNote"])
+        else:
+            entry["highlights"].append(f"Public domain in the United States. {r['rights_note']}: check before you download it in the UK or EU")
     cat["books"] = [b for b in cat["books"] if b["slug"] != slug] + [entry]
     cat_p.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
