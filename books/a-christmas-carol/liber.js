@@ -3415,21 +3415,22 @@
       ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
         "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
       "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
-      ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem}" +
+      ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}" +
+      ".lx-fp-body>*{flex:none}" +
       ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
       ".lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}" +
-      ".lx-fp-fig{margin:0;display:flex;flex-direction:column;align-items:center}" +
-      ".lx-fp-fig button.lx-fp-big{border:0;padding:0;background:none;cursor:zoom-in;max-width:100%;display:block}" +
-      ".lx-fp-fig img{display:block;max-width:100%;max-height:calc(100vh - 21rem);max-height:calc(100dvh - 21rem);object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
-      ".lx-fp-fig figcaption{max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
+      ".lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}" +
+      ".lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}" +
+      ".lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
+      ".lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
       ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
       ".lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}" +
-      ".lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:1.1rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}" +
+      ".lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:.4rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}" +
       ".lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}" +
       ".lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}.lx-fp-strip button:hover{opacity:1}" +
       ".lx-fp-strip img{display:block;height:64px;width:auto;max-width:120px;object-fit:cover;border-radius:.2rem}" +
-      ".lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:1rem 0 0}" +
-      ".lx-fp-empty{color:var(--muted,#777);text-align:center;margin:30vh auto 0;max-width:22rem;font-size:.95rem}" +
+      ".lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:.8rem 0 0}" +
+      ".lx-fp-empty{color:var(--muted,#777);text-align:center;margin:auto;max-width:22rem;font-size:.95rem}" +
       ".lx-fp-map{flex:1;min-height:0}" +
       ".lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}.lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}" +
       ".lx-fp-tabs .lx-fp-swap{flex:0 0 auto;min-width:3.2rem}" +
@@ -3525,10 +3526,24 @@
       if (mb) mb.addEventListener("click", function () { facingShow("map"); });
       return;
     }
-    /* The picture for this page: one placed on it, else the last one before it, else the next one to come. */
-    var here = currentBlock(), pick = null, kicker = "";
-    list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
-    if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
+    /* The picture for this page. Pictures flow like plates in a printed book: each page shows the next picture
+       whose place it has reached, so several pictures placed on one day spread over the pages that follow
+       (none is skipped). A page with none waiting keeps the last one shown; before the first, the next to come. */
+    list = list.filter(function (x) { return x.p.getClientRects().length; });   /* not in a journal the reader has hidden */
+    if (!list.length) list = chapterItems(d);
+    var pick = null, kicker = "";
+    if (scrollMode) {
+      var here = currentBlock();
+      list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
+      if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
+    } else {
+      var queue = [], shown = null, k = 0;
+      for (var pg = 0; pg <= page; pg++) {
+        while (k < list.length && pageOf(list[k].p) <= pg) queue.push(list[k++]);
+        if (queue.length) { shown = queue.shift(); shown.at = pg; }
+      }
+      if (shown) { pick = shown; kicker = pageOf(shown.p) === page ? "On this page" : shown.at === page ? "From this day" : "Earlier in this chapter"; }
+    }
     if (!pick) { pick = list[0]; kicker = "Coming up"; }
     if (facing.pinned !== null) list.forEach(function (x) { if (x.i === facing.pinned) { pick = x; kicker = x.now ? "On this page" : "In this chapter"; } });
     var key = pick.i + "|" + kicker + "|" + list.length;
