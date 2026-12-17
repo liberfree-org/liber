@@ -2758,6 +2758,10 @@
   var tabsBar = null, tabPanel = null, tabNow = "text", tabText = "text", tabMap = null, tabList = [];
   var TAB_ICON = {
     text: '<path d="M5 4h14M5 9h14M5 14h14M5 19h9"/>',
+    /* Text with a choice (whose journal, which language): the lines with a chevron that says "pick one". */
+    textpick: '<path d="M4 5h16M4 10h16M4 15h9"/><path d="M15 16l3 3 3-3"/>',
+    /* Text with nothing to choose: an open book, not a menu icon. */
+    textonly: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
     text2: '<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5"/>',
     map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',
     pictures: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
@@ -2814,6 +2818,7 @@
       ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}" +
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
+      ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
       ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
@@ -2878,7 +2883,7 @@
       b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id; b.id = "lx-tab-" + t.id;
       if (t.menu) { langStyle(); b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false"); }
       b.setAttribute("aria-controls", t.textLike ? section.id : "lx-tabpanel");
-      b.addEventListener("click", function () { openTab(t.id, true); });
+      b.addEventListener("click", function () { if (!b.classList.contains("lx-tab-fixed")) openTab(t.id, true); });
       tabsBar.appendChild(b);
     });
     /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
@@ -2913,8 +2918,26 @@
     var who = journey && load(bookKey + "who", "");
     if (who && hereKeepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
     markTabs();
+    textTabLook();
     relayout();
     tabEmpties();
+  }
+  /* The Text tab shows whether it offers a choice: lines with a chevron (and ▾) when it opens a menu
+     (whose journal, which language), an open book when there is only the one text. Alone on its bar
+     (facing pages put Pictures and Map on the other page) and with no choice, it is a quiet label, not a button. */
+  function textTabLook() {
+    if (!tabsBar) return;
+    var t = tabList.filter(function (x) { return x.id === "text"; })[0], b = tabsBar.querySelector('[data-tab="text"]');
+    if (!t || !b) return;
+    var pick = !!t.menu || tabList.some(function (x) { return x.id === "text2"; });
+    var others = tabList.filter(function (x) { return x.id !== "text" && !(facing && FACING_MEDIA[x.id]); }).length;
+    var svg = b.querySelector("svg"), fresh = document.createElement("span");
+    fresh.innerHTML = tabIcon(pick ? "textpick" : "textonly");
+    if (svg) svg.replaceWith(fresh.firstChild);
+    var fixed = !pick && !others;
+    b.classList.toggle("lx-tab-fixed", fixed);
+    if (fixed) { b.setAttribute("aria-disabled", "true"); b.title = "Only one text here"; }
+    else { b.removeAttribute("aria-disabled"); b.title = pick ? "Choose what to read" : ""; }
   }
   function markTabs() {
     if (!tabsBar) return;
@@ -3474,6 +3497,7 @@
     facing.pane = pane; facing.bar = bar; facing.body = pane.querySelector(".lx-fp-body");
     if (tabNow === "map" || tabNow === "pictures") { closePanel(); tabNow = tabText; markTabs(); }
     root.classList.add("lx-facing");
+    textTabLook();
     facingSides();
     layout(); goTo(keep);
     facingShow(facing.now);
@@ -3489,6 +3513,7 @@
     clearTimeout(facing.timer);
     facing.pane.remove(); facing = null;
     root.classList.remove("lx-facing", "lx-facing-left");
+    textTabLook();
     layout(); goTo(keep); placePanel();
   }
   function facingShow(id) {
@@ -3519,20 +3544,28 @@
     var box = facing.body, list = d ? chapterItems(d) : [];
     box.classList.remove("lx-fp-full");
     if (!list.length) {
-      if (facing.key === "none") return;
-      facing.key = "none";
-      box.innerHTML = '<p class="lx-fp-empty">No pictures for this chapter.' + (facing.tabs.indexOf("map") >= 0 ? ' <button class="lx-fp-go" data-fp-map>Show the map ›</button>' : "") + "</p>";
-      var mb = box.querySelector("[data-fp-map]");
-      if (mb) mb.addEventListener("click", function () { facingShow("map"); });
-      return;
+      /* The facing page is never blank: a chapter with no picture keeps the last picture before it,
+         else shows the map, else the first picture still to come. */
+      var all = d ? (d.items || []).map(function (it, i) { return { it: it, i: i, ch: it.ch || parseInt(String(it.at || "").slice(1, 4), 10) || 0 }; }) : [];
+      var before = all.filter(function (x) { return x.ch && x.ch < chapterNo; }), after = all.filter(function (x) { return x.ch > chapterNo; });
+      if (!before.length && facing.tabs.indexOf("map") >= 0) { facingMap(); return; }
+      var other = before.length ? before[before.length - 1] : after[0];
+      if (!other) {
+        if (facing.key === "none") return;
+        facing.key = "none";
+        box.innerHTML = '<p class="lx-fp-empty">No pictures in this book yet.</p>';
+        return;
+      }
+      list = [{ it: other.it, i: other.i, p: null, now: false, away: before.length ? "From an earlier chapter" : "Coming up in a later chapter" }];
     }
     /* The picture for this page. Pictures flow like plates in a printed book: each page shows the next picture
        whose place it has reached, so several pictures placed on one day spread over the pages that follow
        (none is skipped). A page with none waiting keeps the last one shown; before the first, the next to come. */
-    list = list.filter(function (x) { return x.p.getClientRects().length; });   /* not in a journal the reader has hidden */
-    if (!list.length) list = chapterItems(d);
     var pick = null, kicker = "";
-    if (scrollMode) {
+    var seen = list[0].away ? list : list.filter(function (x) { return x.p.getClientRects().length; });   /* not in a journal the reader has hidden */
+    if (seen.length) list = seen;
+    if (list[0].away) { pick = list[0]; kicker = pick.away; }
+    else if (scrollMode) {
       var here = currentBlock();
       list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
       if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
@@ -3553,7 +3586,8 @@
     box.innerHTML = '<p class="lx-fp-kicker">' + esc(kicker) + "</p>" +
       '<figure class="lx-fp-fig"><button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>' +
       "<figcaption>" + esc(capOf(it)) + (it.credit ? "<small>" + esc(it.credit) + "</small>" : "") +
-      (pick.now ? "" : '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
+      (pick.now ? "" : pick.away ? '<a class="lx-fp-go" href="ch-' + ("00" + (it.ch || String(it.at).slice(1, 4))).slice(-3) + ".html#" + esc(it.at) + '">' + (it.date ? "Read " + esc(niceDate(it.date)) : "Read this moment") + " ›</a>" :
+        '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
       (list.length > 1 ? '<p class="lx-fp-strip-h">' + list.length + " pictures in this chapter</p>" + '<div class="lx-fp-strip">' + list.map(function (x) {
         return '<button type="button" data-pick="' + x.i + '" aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
       }).join("") + "</div>" : "");
