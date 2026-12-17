@@ -270,12 +270,13 @@
       if (on && !labelsWas) {
         labelsWas = layers.map(function (l) {
           return { id: l.id, color: map.getPaintProperty(l.id, "text-color"), halo: map.getPaintProperty(l.id, "text-halo-color"),
-            width: map.getPaintProperty(l.id, "text-halo-width"), size: map.getLayoutProperty(l.id, "text-size"), font: map.getLayoutProperty(l.id, "text-font") };
+            width: map.getPaintProperty(l.id, "text-halo-width"), blur: map.getPaintProperty(l.id, "text-halo-blur"), size: map.getLayoutProperty(l.id, "text-size"), font: map.getLayoutProperty(l.id, "text-font") };
         });
         labelsWas.forEach(function (w) {
           map.setPaintProperty(w.id, "text-color", "#ffffff");
-          map.setPaintProperty(w.id, "text-halo-color", "rgba(10,10,10,0.9)");
-          map.setPaintProperty(w.id, "text-halo-width", 1.8);
+          map.setPaintProperty(w.id, "text-halo-color", "#000000");
+          map.setPaintProperty(w.id, "text-halo-width", 2.6);
+          map.setPaintProperty(w.id, "text-halo-blur", 0);
           if (w.size != null) map.setLayoutProperty(w.id, "text-size", bigger(w.size));
           if (JSON.stringify(w.font || "").indexOf("Italic") < 0) map.setLayoutProperty(w.id, "text-font", ["Noto Sans Medium"]);
         });
@@ -284,6 +285,7 @@
           map.setPaintProperty(w.id, "text-color", w.color);
           map.setPaintProperty(w.id, "text-halo-color", w.halo);
           map.setPaintProperty(w.id, "text-halo-width", w.width);
+          map.setPaintProperty(w.id, "text-halo-blur", w.blur);
           map.setLayoutProperty(w.id, "text-size", w.size);
           map.setLayoutProperty(w.id, "text-font", w.font);
         });
