@@ -462,6 +462,14 @@ PLATES = [  # the chapters off the trail (I-III, XIII) show these; journey chapt
      "Charles Willson Peale, 1807. Independence National Historical Park. Public domain"),
     ("c001-p0012", 1, "images/plates/peale-clark.jpg", 1265, 1600, "William Clark, painted from life by Charles Willson Peale about 1807–08.",
      "Charles Willson Peale, about 1807–08. Independence National Historical Park. Public domain"),
+    ("c002-p0001", 2, "images/plates/trip-map.jpg", 2000, 1250, "The whole journey: up the Missouri from Camp River Dubois near St. Louis in May 1804, over the Rockies to Fort Clatsop on the Pacific, and home again by September 1806. Route and camps drawn by Claude (AI) from the journals; approximate.",
+     "Map by Claude (AI) for this edition, CC BY 4.0. Basemap © OpenStreetMap contributors (ODbL), Protomaps; Natural Earth"),
+    ("c003-p0001", 3, "images/plates/king-map-1803.jpg", 1280, 862, "The map the captains took west: Nicholas King’s 1803 map for the War Department, with notes in Lewis’s hand. Between the Mandan villages and the Pacific it is nearly blank, and the dotted line across the middle is marked “Conjectural.”",
+     "Nicholas King, 1803, annotated by Meriwether Lewis. Library of Congress, Geography and Map Division. Public domain"),
+    ("c003-p0002", 3, "images/plates/jefferson-peale.jpg", 1280, 1527, "Thomas Jefferson, painted by Rembrandt Peale in 1800, the year before he became president and three years before he wrote Lewis’s instructions.",
+     "Rembrandt Peale, 1800. White House Historical Association. Public domain"),
+    ("c003-p0003", 3, "images/plates/peace-medal-1801.jpg", 850, 930, "A silver peace medal of 1801 with Jefferson’s portrait. Lewis and Clark carried medals like this one to give to the chiefs they met; this one was given to an Osage chief.",
+     "Medal 1801, National Museum of American History. Photograph by Daderot, CC0"),
     ("LAST-p0004", 13, "images/plates/st-louis.jpg", 1600, 1136, "St. Louis from the River Below. Lewis was appointed governor of the Louisiana Territory, with its seat at St. Louis, in 1807. George Catlin painted the town in 1832–33.",
      "George Catlin, 1832–33. Smithsonian American Art Museum, gift of Mrs. Joseph Harrison, Jr. Public domain"),
 ]
@@ -470,12 +478,12 @@ PLATES = [  # the chapters off the trail (I-III, XIII) show these; journey chapt
 def plates_layer(last):
     (BOOK / "layers").mkdir(exist_ok=True)
     lay = {"liber-layer": "0.1", "kind": "plates", "id": "plates", "title": "Pictures",
-           "description": "Portraits of the two captains, and St. Louis, for the chapters before and after the journey. The journey chapters show the pictures for the day being read.",
-           "by": "Charles Willson Peale (1807–08) and George Catlin (1832–33). Public domain; credits under each picture.",
-           "ai": False, "licence": "public-domain",
+           "description": "Portraits of the two captains and of Jefferson, a map of the whole journey, a peace medal, and St. Louis, for the chapters before and after the journey. The journey chapters show the pictures for the day being read. The map is AI-made and labeled.",
+           "by": "Charles Willson Peale, Rembrandt Peale, George Catlin; map by Claude (AI). Credits under each picture.",
+           "ai": True, "licence": "CC-BY-4.0",
            "items": [{"at": at.replace("LAST", f"c{last:03d}"), "ch": last if at.startswith("LAST") else ch, "full": f, "thumb": f, "w": w, "h": h, "caption": cap, "credit": cr} for at, ch, f, w, h, cap, cr in PLATES]}
     (BOOK / "layers" / "plates.json").write_text(json.dumps(lay, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return [{"id": "plates", "file": "layers/plates.json", "title": "Pictures", "about": "Portraits of the two captains, and St. Louis, for the chapters before and after the journey.", "on": True}]
+    return [{"id": "plates", "file": "layers/plates.json", "title": "Pictures", "about": "Portraits of the captains and of Jefferson, a map of the whole journey (AI-made, labeled), the 1803 map they carried, a peace medal, and St. Louis.", "ai": True, "on": True}]
 
 
 def package(toc, parts):
