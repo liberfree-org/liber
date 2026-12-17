@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The journey · Lewis and Clark</title>
+<link rel="stylesheet" href="../map/lib/maplibre-gl.css">
+<link rel="stylesheet" href="journey.css">
+<script src="../map/lib/pmtiles.js"></script>
+<script type="module" src="journey.js"></script>
+</head>
+<body>
+<!-- First-cut UI (plain on purpose): one content package (route.json + the chapter pages),
+     so other UI models can be tried on the same content. -->
+<div id="map" aria-label="Map of the route"></div>
+
+<header class="bar">
+  <a class="back" href="../index.html" aria-label="Back to the book">‹ Book</a>
+  <span class="title">Lewis &amp; Clark</span>
+  <span class="spacer"></span>
+  <button id="b3d" type="button" aria-pressed="true" title="3D land">3D</button>
+  <button id="bvoice" type="button" aria-pressed="false" title="Read aloud while travelling">Voice</button>
+</header>
+
+<div class="alt" aria-label="Altitude">
+  <span>Sky</span>
+  <input id="alt" type="range" min="0" max="100" value="0" aria-label="Altitude: drag down to dive to the ground">
+  <span>Ground</span>
+</div>
+
+<button id="land" class="land" type="button">Land here ▾</button>
+
+<section id="scene" class="scene" hidden aria-live="polite">
+  <div class="scene-top">
+    <button id="prev" type="button" aria-label="Previous day">‹</button>
+    <div class="scene-head">
+      <div id="sdate" class="sdate"></div>
+      <div id="splace" class="splace"></div>
+    </div>
+    <button id="next" type="button" aria-label="Next day">›</button>
+  </div>
+  <figure id="spic" class="spic" hidden><img alt=""><figcaption><span id="spcap"></span> <button type="button" id="spnext" class="spnext" hidden></button><span id="spnote" class="spnote" hidden></span></figcaption></figure>
+  <div id="snote" class="snote" hidden></div>
+  <div class="voices" id="voices" role="tablist"></div>
+  <div class="scene-actions">
+    <button id="read" type="button">▶ Read to me</button>
+    <button id="cmap" type="button" hidden>Clark’s map</button>
+    <a id="inbook" href="#">Open in the book</a>
+    <button id="up" type="button">Take off ▴</button>
+  </div>
+  <div id="stext" class="stext"></div>
+</section>
+
+<footer class="cal">
+  <button id="play" type="button" aria-label="Travel day by day">▶</button>
+  <div class="ribbon-wrap">
+    <div class="needle" aria-hidden="true"></div>
+    <div id="ribbon" class="ribbon" tabindex="0" aria-label="Calendar: scroll to travel through the days"></div>
+  </div>
+</footer>
+
+<div id="mapview" class="mapview" hidden>
+  <div class="mapview-bar"><span id="mvtitle"></span><button id="mvzoom" type="button">Zoom</button><button id="mvclose" type="button">Close</button></div>
+  <div class="mapview-scroll"><img id="mvimg" alt=""></div>
+  <p id="mvcredit" class="mapview-credit"></p>
+</div>
+
+<div id="today" class="today" hidden>
+  <div class="today-card">
+    <p class="kicker">Today in <span id="tyear"></span></p>
+    <h1 id="tdate"></h1>
+    <p id="twho" class="twho"></p>
+    <blockquote id="tquote"></blockquote>
+    <p id="tnote" class="tnote"></p>
+    <p class="today-actions">
+      <button id="tread" type="button">Read today’s entry</button>
+      <button id="tgo" type="button">Begin the journey</button>
+    </p>
+  </div>
+</div>
+</body>
+</html>
