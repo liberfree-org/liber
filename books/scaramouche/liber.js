@@ -1168,14 +1168,16 @@
     var box = el("div", "lx-ui lx-light",
       '<button class="lx-close" aria-label="Close">×</button>' +
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
-      '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<figure class="lx-light-fig"><img alt=""><video class="lx-light-vid" controls playsinline preload="metadata" hidden style="max-width:100%;max-height:calc(100vh - 9.5rem);background:#000;box-shadow:0 18px 50px rgba(0,0,0,.55)"></video><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
+    var img = box.querySelector("img"), vid = box.querySelector("video"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
     function render() {
       var k = list[pos], it = d.items[k];
       box.classList.remove("lx-in");
       img.onload = function () { box.classList.add("lx-in"); };
-      img.src = it.full; img.alt = capOf(it);
+      vid.pause();
+      if (it.video) { img.hidden = true; img.removeAttribute("src"); vid.hidden = false; vid.poster = it.full; vid.src = it.video; vid.setAttribute("aria-label", capOf(it)); box.classList.add("lx-in"); }
+      else { vid.hidden = true; vid.removeAttribute("src"); img.hidden = false; img.src = it.full; img.alt = capOf(it); }
       var here = isChapter && it.ch === chapterNo;
       cap.innerHTML = '<span class="lx-light-title">' + esc(capOf(it)) + "</span>" +
         '<small>' + esc(it.credit || d.by || "") + "</small>" +
@@ -1183,13 +1185,13 @@
         (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
       box.querySelector(".prev").disabled = pos === 0;
       box.querySelector(".next").disabled = pos === list.length - 1;
-      if (img.complete) box.classList.add("lx-in");
+      if (img.complete || it.video) box.classList.add("lx-in");
     }
     function step(n) { var p = pos + n; if (p < 0 || p >= list.length) return; pos = p; render(); }
     box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
     box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
     box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
-    box.addEventListener("click", function (e) { if (!e.target.closest("a, button")) closeSheet(); });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button, video")) closeSheet(); });
     var x0 = null;
     box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", function (e) {
@@ -1201,7 +1203,7 @@
       e.preventDefault(); e.stopPropagation();
     };
     document.addEventListener("keydown", box._key, true);
-    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
+    box._cleanup = function () { vid.pause(); document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
     modal(box);
@@ -2851,6 +2853,7 @@
       ".lx-tp-grid figure{margin:0;cursor:pointer}.lx-tp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.35rem;background:var(--rule,#eee);display:block}" +
       ".lx-tp-grid figcaption{font-size:.78rem;line-height:1.3;margin-top:.3rem}" +
       ".lx-tp-grid figure.lx-tp-now{padding:.35rem}" +
+      ".lx-tp-film{position:relative;display:block}.lx-tp-film::after{content:'\\25B6  Film';position:absolute;left:.4rem;bottom:.4rem;padding:.15rem .45rem;border-radius:.3rem;background:rgba(0,0,0,.65);color:#fff;font:600 .7rem/1.2 var(--sans,system-ui,sans-serif);pointer-events:none}" +
       ".lx-tp-map{height:52vh;height:52dvh;min-height:220px;border-radius:.5rem;overflow:hidden;margin-bottom:.6rem}" +
       ".lx-tp-empty{color:var(--muted,#777);font-size:.92rem;padding:1rem 0}" +
       "p.lx-flashp{animation:lx-flashp 1.8s ease-out}@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
@@ -3280,6 +3283,11 @@
     (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
     ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, x.credit || "William Clark, " + (x.year || 1805) + ", from Thwaites’s Atlas (1905). Public domain."); });
     ((P.plates || {}).items || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date)); });
+    /* Films: short silent clips, shown like a picture (the poster) and played where the picture would open. */
+    ((P.films || {}).items || []).forEach(function (a) {
+      var n = items.length; put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date));
+      if (items.length > n) items[n].video = a.video;
+    });
     items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     layerData.plates = { items: items, by: "", ai: false };
   }
@@ -3315,7 +3323,8 @@
     pictures: function (box, head, ds) {
       var list = nowFirst(chapterItems(ds[0]));
       box.innerHTML = head + (list.length ? '<div class="lx-tp-grid">' + list.map(function (x) {
-        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">' +
+        var pic = '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">';
+        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + (x.it.video ? '<span class="lx-tp-film">' + pic + "</span>" : pic) +
           "<figcaption>" + esc(capOf(x.it)) + "</figcaption></figure>";
       }).join("") + "</div>" : '<p class="lx-tp-empty">No pictures in this chapter.</p>') +
         (layerInfo("plates") ? '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>' : "");
@@ -3482,6 +3491,8 @@
       ".lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}" +
       ".lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}" +
       ".lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}" +
+      ".lx-fp-vid{display:block;flex:1 1 auto;min-height:0;width:100%;max-height:100%;object-fit:contain;background:#000;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12)}" +
+      ".lx-film{position:relative}.lx-film::after{content:'\\25B6';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}" +
       ".lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
       ".lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
       ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
@@ -3627,14 +3638,16 @@
     facing.key = key;
     var it = pick.it, order = list.map(function (x) { return x.i; });
     box.innerHTML = '<p class="lx-fp-kicker">' + esc(kicker) + "</p>" +
-      '<figure class="lx-fp-fig"><button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>' +
+      '<figure class="lx-fp-fig">' + (it.video ? '<video class="lx-fp-vid" controls playsinline preload="metadata" poster="' + esc(it.full || it.thumb) + '" src="' + esc(it.video) + '" aria-label="' + esc(capOf(it)) + '"></video>' :
+        '<button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>') +
       "<figcaption>" + esc(capOf(it)) + (it.credit ? "<small>" + esc(it.credit) + "</small>" : "") +
       (pick.now ? "" : pick.away ? '<a class="lx-fp-go" href="ch-' + ("00" + (it.ch || String(it.at).slice(1, 4))).slice(-3) + ".html#" + esc(it.at) + '">' + (it.date ? "Read " + esc(niceDate(it.date)) : "Read this moment") + " ›</a>" :
         '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
       (list.length > 1 ? '<p class="lx-fp-strip-h">' + list.length + " pictures in this chapter</p>" + '<div class="lx-fp-strip">' + list.map(function (x) {
-        return '<button type="button" data-pick="' + x.i + '" aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
+        return '<button type="button" data-pick="' + x.i + '"' + (x.it.video ? ' class="lx-film"' : "") + ' aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
       }).join("") + "</div>" : "");
-    box.querySelector(".lx-fp-big").addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
+    var big = box.querySelector(".lx-fp-big");
+    if (big) big.addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
     var g = box.querySelector("[data-fp-go]");
     if (g) g.addEventListener("click", function () { facing.pinned = null; backTo(pick.p); });
     box.querySelectorAll("[data-pick]").forEach(function (b) {

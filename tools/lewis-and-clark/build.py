@@ -409,6 +409,9 @@ def route(book_days):
         nd["ch"], nd["h"] = b["ch"], b["h"]
         days.append(nd)
     r["days"] = days
+    films = Path(__file__).with_name("films.json")   # silent film clips of the route (kept by hand; media in films/ and images/films/)
+    if films.exists():
+        r["pictures"]["films"] = json.loads(films.read_text(encoding="utf-8"))
     r["sites"] = "sites.json"   # "Today" map: sites to visit now (journey/sites.json, kept by hand)
     r["all"] = [{"date": d["date"], "ch": d["ch"], "h": d["h"], "who": by_date[d["date"]]["who"] if d["date"] in by_date else []} for d in days]
     (BOOK / "journey").mkdir(exist_ok=True)

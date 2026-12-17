@@ -20,7 +20,7 @@ const STORE = new Set(["browse", "search", "about", "help", "account", "quotes",
 
 export const config = {
   // Pages and downloads only: pictures, styles, scripts, tiles and audio go straight through.
-  matcher: ["/((?!_vercel/|api/)(?!.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif|ico|css|js|mjs|json|xml|txt|pmtiles|mp3|m4a|ogg|woff2?)$).*)"],
+  matcher: ["/((?!_vercel/|api/)(?!.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif|ico|css|js|mjs|json|xml|txt|pmtiles|mp3|m4a|mp4|ogg|woff2?)$).*)"],
 };
 
 function known(pathname) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pictures, plates, covers, map tiles and narration audio (mp3, m4a) live in Cloudflare R2 (bucket liber-media),
+// Pictures, plates, covers, map tiles, narration audio (mp3, m4a) and film clips (mp4) live in Cloudflare R2 (bucket liber-media),
 // stored by fingerprint: sha256/ab/abcdef….jpg. Git keeps a small manifest per folder,
 // .media.json, that maps each file to its fingerprint. Files there never change and are
 // never deleted, so every version stays available and duplicates collapse.
@@ -34,9 +34,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const MEDIA_BASE = (process.env.MEDIA_BASE || "https://media.bookstream.cloud").replace(/\/$/, "");
 export const BUCKET = "liber-media";
 export const MANIFEST = ".media.json";
-export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles|mp3|m4a)$/i;
-export const AUDIO_EXT = /\.(mp3|m4a)$/i;
-export const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles", mp3: "audio/mpeg", m4a: "audio/mp4" };
+export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles|mp3|m4a|mp4)$/i;
+export const AUDIO_EXT = /\.(mp3|m4a|mp4)$/i;   /* streamed (narration, film clips): checked for type and byte ranges */
+export const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles", mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
 
 /** Every folder that keeps a media manifest, relative to the repo root. */
 export function mediaFolders(root = ROOT) {
