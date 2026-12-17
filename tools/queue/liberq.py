@@ -188,6 +188,12 @@ def prep(slugs):
                 cfg["rightsRegion"] = "US"
                 cfg["rightsNote"] = (f"US public domain: first published {pub}, copyright not renewed "
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
+            elif r["rights"] == "US-ONLY":   # US public domain by date, but the author's life+70 term still runs elsewhere
+                cfg["rightsRegion"] = "US"
+                died = r.get("died", "").strip()
+                cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
+                                     + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
+                                        f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
