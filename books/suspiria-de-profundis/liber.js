@@ -3181,8 +3181,23 @@
       if (!j || !j.days) return null;
       journey = j;
       journeyPlates();
-      return j;
+      /* A book may add sites to visit today (journey/sites.json): the map then offers a "Today" view. */
+      if (!j.sites) return j;
+      return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+        if (t && t.sites) journey.today = t;
+        return j;
+      }).catch(function () { return j; });
     }).catch(function () { return null; });
+  }
+  function journeyToday() {
+    var t = journey.today;
+    if (!t) return null;
+    return { ai: t.ai, bookLabel: t.bookLabel, basemaps: t.basemaps, sites: t.sites.map(function (x) {
+      var day = journeyDay(x.date), o = {};
+      Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+      if (day && day.h) { o.href = "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h; o.when = niceDate(x.date); }
+      return o;
+    }) };
   }
   /* Keepers with at least one entry in this chapter: a journal with nothing here is never offered (it would be a blank page).
      A reader's pick of such a keeper is kept for later chapters; here the text shows all journals. */
@@ -3266,7 +3281,7 @@
         items.push({ at: d.h, kind: "scene", place: now.id });
       }
     });
-    return { places: places, items: items, start: null, ai: true, author: "",
+    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(),
       view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
   }
   function nowDate() {
