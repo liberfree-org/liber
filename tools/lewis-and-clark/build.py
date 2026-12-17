@@ -114,17 +114,57 @@ def plain(h):
     return html.unescape(re.sub(r"<[^>]+>", "", h)).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("—", "--")
 
 
+GASS_DAY = re.compile(r"\W*(?:([A-Z][a-z]+day),?\s+)?(\d{1,2})(?:st|nd|rd|th|d)?\b")
+WEEKDAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+
+
+def gass_true_date(iso, first_para):
+    """The Journals edition files some of Gass's entries a week or two off (his diary was cut by
+    weekday names). His entries start with the day, e.g. "Tuesday 9th.": find the date within three
+    weeks of where it is filed that has that day number and weekday. None when it can't be read."""
+    text = re.sub(r"<[^>]+>", "", first_para)
+    m = GASS_DAY.match(text)
+    if not m:
+        return None
+    wd, n = m.group(1), int(m.group(2))
+    d0 = datetime.date.fromisoformat(iso)
+    hits = []
+    for k in range(-21, 22):
+        d = d0 + datetime.timedelta(days=k)
+        if d.day == n and (wd is None or WEEKDAYS[d.weekday()] == wd):
+            hits.append((abs(k), d))
+    return min(hits)[1].isoformat() if hits else None
+
+
 def journal_days():
-    """date -> list of entries (who, h3 text, paragraph HTML list), from the live Journals edition."""
-    out = {}
+    """date -> list of entries (who, h3 text, paragraph HTML list), from the live Journals edition.
+    Gass's entries go on the day his own heading names; one whose day can't be read is kept only
+    where the Gass entries just before and after it are filed on their right day."""
+    out, gass = {}, []
     for f in sorted(JOURNALS.glob("ch-*.html")):
         soup = BeautifulSoup(f.read_text(encoding="utf-8"), "html.parser")
         for day in soup.select("section.day"):
             ents = []
             for a in day.select("article.entry"):
-                ents.append({"who": a.get("data-who"), "name": norm(a.h3.get_text()) if a.h3 else "",
-                             "paras": [p.decode_contents().strip() for p in a.find_all("p")]})
+                e = {"who": a.get("data-who"), "name": norm(a.h3.get_text()) if a.h3 else "",
+                     "paras": [p.decode_contents().strip() for p in a.find_all("p")]}
+                if e["who"] == "gass":
+                    gass.append((day["id"][1:], e))
+                else:
+                    ents.append(e)
             out[day["id"][1:]] = ents
+    true = [gass_true_date(iso, e["paras"][0] if e["paras"] else "") for iso, e in gass]
+    for i, (iso, e) in enumerate(gass):
+        t = true[i]
+        if t is None:
+            before = i > 0 and true[i - 1] == gass[i - 1][0]
+            after = i + 1 < len(gass) and true[i + 1] == gass[i + 1][0]
+            if not (before and after):
+                continue
+            t = iso
+        out.setdefault(t, [])
+        if not any(x["who"] == "gass" for x in out[t]):
+            out[t].append(e)
     return out
 
 
@@ -307,6 +347,7 @@ ABOUT_TEXT = (
     "Lewis and Clark as edited by Reuben Gold Thwaites (1904–1905), Sergeant John Ordway (Quaife, 1916) and Sergeant Patrick Gass (1811), "
     "in the writers’ own spelling, from the Liber edition of <a href=\"https://bookstream.global/the-journals-of-lewis-and-clark/\">The Journals of Lewis and Clark</a>. "
     "The days were matched to Lighton’s text by Claude, an AI; dates he gives out of order are left as he wrote them, without entries. "
+    "Sergeant Gass’s entries are placed by the day he names at the head of each one; a few whose day could not be read are left out. "
     "Use the Text tab to read Lighton alone or one journal at a time.</p>\n"
     "  <p><strong>The journey.</strong> The map follows the camps of the day you are reading; between the days Lighton names, "
     "it stays on the last one. The camps were placed by Claude (AI) from general historical reference and are approximate. "
@@ -326,7 +367,7 @@ PLATES = [  # the chapters off the trail (I-III, XIII) show these; journey chapt
      "Charles Willson Peale, 1807. Independence National Historical Park. Public domain"),
     ("c001-p0012", 1, "images/plates/peale-clark.jpg", 1265, 1600, "William Clark, painted from life by Charles Willson Peale about 1807–08.",
      "Charles Willson Peale, about 1807–08. Independence National Historical Park. Public domain"),
-    ("c013-p0004", 13, "images/plates/st-louis.jpg", 1600, 1136, "St. Louis from the River Below, where Lewis governed the Louisiana Territory from 1807. George Catlin painted the town in 1832–33.",
+    ("c013-p0004", 13, "images/plates/st-louis.jpg", 1600, 1136, "St. Louis from the River Below. Lewis was appointed governor of the Louisiana Territory, with its seat at St. Louis, in 1807. George Catlin painted the town in 1832–33.",
      "George Catlin, 1832–33. Smithsonian American Art Museum, gift of Mrs. Joseph Harrison, Jr. Public domain"),
 ]
 
@@ -372,6 +413,8 @@ def package(toc):
         "authors": [{"name": "William R. Lighton", "role": "author"},
                     {"name": "Meriwether Lewis", "role": "contributor"},
                     {"name": "William Clark", "role": "contributor"},
+                    {"name": "John Ordway", "role": "contributor"},
+                    {"name": "Patrick Gass", "role": "contributor"},
                     {"name": "Reuben Gold Thwaites", "role": "editor"}],
         "language": "en-US",
         "published": "1901",
