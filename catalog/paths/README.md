@@ -24,6 +24,6 @@ Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write
 `liberq.py set <slug> building`. `published` is the hand-checked year of the edition used (wins over
 the seed). Rights per row: US-ONLY rows ship flagged (UK/EU risk), as the project allows.
 
-Path rules (Charlie, 13 Dec 2026): publication order, one title per author. Applied 13 Dec: Stoicism
+Path rules (Charlie, 13 Dec 2026): publication order, one title per author. Exception (Charlie, 17 Dec 2026): Travel the world opens with Lewis and Clark. Applied 13 Dec: Stoicism
 (Discourses out, Montaigne in), Modernism (Swann's Way, Ulysses, A Farewell to Arms in; Portrait and
 To the Lighthouse out), Bennett's 19th-century shelf (Ivanhoe out, De Quincey in; the guide stays first).
