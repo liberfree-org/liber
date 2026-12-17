@@ -2819,7 +2819,9 @@
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
-      ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
+      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (slot kept, nothing drawn). */
+      ".lx-tabs button.lx-empty{visibility:hidden;pointer-events:none}" +
+      ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
       ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
@@ -2889,7 +2891,7 @@
     /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
        Enter or Space opens the one with focus. */
     tabsBar.addEventListener("keydown", function (e) {
-      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement), to = -1;
+      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]:not(.lx-empty)")), i = bs.indexOf(document.activeElement), to = -1;
       if (i < 0) return;
       if (e.key === "ArrowRight") to = (i + 1) % bs.length;
       else if (e.key === "ArrowLeft") to = (i - 1 + bs.length) % bs.length;
@@ -2957,8 +2959,12 @@
     tabsBar.classList.toggle("lx-more-l", more > 2 && x > 2);
     tabsBar.classList.toggle("lx-more-r", more > 2 && x < more - 2);
   }
-  /* A tab with nothing in this chapter is dimmed (still there, so the bar keeps its shape from chapter to chapter)
-     and says so to screen readers. */
+  /* Every layer tab is in one of three states, the same in every book:
+       regular – the layer has something here (what the tab shows when opened);
+       bright  – that something changed from the previous page (a new picture, a new stop on the map, new notes or names);
+       empty   – nothing here: the icon is not drawn, but its slot stays, so the tabs never move from page to page.
+     Text, a second edition and the Calendar are always regular. */
+  var tabHas = {}, tabSigNow = { key: null, sigs: {} }, tabSigPrev = {};
   function tabEmpty(t, ds) {
     var d = ds[0];
     if (t.id === "text" || t.who) return false;
@@ -2973,31 +2979,48 @@
     tabList.forEach(function (t) {
       if (t.textLike && t.id !== "text2") return;
       var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
-      Promise.all(ids.map(getLayer)).then(function (ds) {
-        var b = tabsBar && tabsBar.querySelector('[data-tab="' + t.id + '"]'), empty = tabEmpty(t, ds);
-        if (!b) return;
-        b.classList.toggle("lx-empty", empty);
-        if (empty) b.setAttribute("aria-description", "Nothing in this chapter"); else b.removeAttribute("aria-description");
-      });
+      Promise.all(ids.map(getLayer)).then(function (ds) { tabHas[t.id] = !tabEmpty(t, ds); tabDots(); });
     });
   }
-  /* A dot on a tab when this page has something for it (a picture, a note, a move on the map). */
+  /* What a tab has on this page, as a short key: the items anchored here, the camp on the map, the names
+     mentioned. "" when the page has nothing of its own for it. */
+  function tabSigs() {
+    var sigs = {}, onPg = function (d) { return chapterItems(d).filter(function (x) { return x.now; }).map(function (x) { return x.i; }).join(","); };
+    if (layerData.plates) sigs.pictures = onPg(layerData.plates);
+    if (journey) { var day = journeyDay(nowDate()); sigs.map = day && day.place || ""; }
+    else if (layerData.places) sigs.map = (layerData.places.items || []).map(function (it, i) { var p = inChapter(it.at); return p && it.kind !== "scene" && onThisPage(p) ? i : -1; })
+      .filter(function (i) { return i >= 0; }).join(",");
+    var pageText = null;
+    function named(d) {
+      if (pageText === null) pageText = norm([].slice.call(blocks()).filter(onThisPage).map(function (b) { return b.textContent; }).join(" "));
+      return mentioned(d).filter(function (x) {
+        return (x.it.names || [x.it.name]).some(function (n) { return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(pageText); });
+      }).map(function (x) { return x.i; }).join(",");
+    }
+    tabList.forEach(function (t) {
+      if (t.id === "notes") sigs.notes = t.layers.map(function (id) { return layerData[id] ? onPg(layerData[id]) : ""; }).filter(Boolean).join("|");
+      else if ((t.id === "people" || t.id === "wiki") && layerData[t.layer || t.id]) sigs[t.id] = named(layerData[t.layer || t.id]);
+      else if ((t.id === "money" || t.id === "timeline") && layerData[t.id]) sigs[t.id] = onPg(layerData[t.id]);
+    });
+    return sigs;
+  }
   function tabDots() {
-    if (!tabsBar || !ready) return;
-    var has = { pictures: 0, notes: 0, map: 0 };
-    ["plates", "places"].forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) {
-        var p = inChapter(it.at);
-        if (p && onThisPage(p)) has[id === "plates" ? "pictures" : "map"] += (id === "places" && it.kind === "scene" ? 0 : 1);
-      });
-    });
-    var nt = tabList.filter(function (t) { return t.id === "notes"; })[0];
-    (nt ? nt.layers : []).forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) { var p = inChapter(it.at); if (p && onThisPage(p)) has.notes++; });
-    });
-    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("lx-dot", !!has[b.dataset.tab] && b.dataset.tab !== tabNow); });
+    if ((!tabsBar && !facing) || !ready) return;
+    var key = scrollMode ? ((currentBlock() || {}).id || "") : String(page), sigs = tabSigs();
+    if (tabSigNow.key !== key) { if (tabSigNow.key !== null) tabSigPrev = tabSigNow.sigs; tabSigNow = { key: key, sigs: sigs }; }
+    else tabSigNow.sigs = sigs;
+    function paint(b, id, selected) {
+      /* On the facing page, Pictures and Map are never blank (it falls back to an earlier picture or the map). */
+      var has = id === "text" || id === "text2" || id === "calendar" || !!journey || (facing && FACING_MEDIA[id]) || tabHas[id] === true;   /* hidden until its layer has loaded */
+      var bright = has && !selected && !!sigs[id] && sigs[id] !== tabSigPrev[id];
+      b.classList.toggle("lx-empty", !has && !selected);
+      b.classList.toggle("lx-dot", bright);
+      if (!has && !selected) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+      else b.removeAttribute("aria-hidden");
+      if (bright) b.setAttribute("aria-description", "New on this page"); else b.removeAttribute("aria-description");
+    }
+    if (tabsBar) tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { paint(b, b.dataset.tab, b.dataset.tab === tabNow); });
+    if (facing) facing.bar.querySelectorAll("[data-fp]").forEach(function (b) { paint(b, b.dataset.fp, b.dataset.fp === facing.now); });
   }
   function placePanel() {
     if (!tabPanel) return;
@@ -3505,7 +3528,7 @@
     sw.addEventListener("click", function () { facingSide = facingSide === "left" ? "right" : "left"; save(bookKey + "facing-side", facingSide); facingSides(); });
     bar.appendChild(sw);
     bar.addEventListener("keydown", function (e) {
-      var bs = [].slice.call(bar.querySelectorAll("button")), i = bs.indexOf(document.activeElement);
+      var bs = [].slice.call(bar.querySelectorAll("button:not(.lx-empty)")), i = bs.indexOf(document.activeElement);
       if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
       e.preventDefault(); e.stopPropagation();
       bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
@@ -3546,6 +3569,7 @@
     if (id !== "map" && facing.map) { facing.map.destroy(); facing.map = null; facing.mapKey = null; }
     facing.key = null; facing.pinned = null;
     facingRender();
+    tabDots();
   }
   /* After every page turn (and a change of journal keeper): what the facing page shows follows the text. */
   function facingSync() {
