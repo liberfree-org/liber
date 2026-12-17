@@ -7,6 +7,10 @@ worker queues so parallel sessions never edit the same state file:
 - `b/` The novel grows up, Modernism, Bennett's 18th-century novel, Found America, Bennett's 19th-century shelf
 - `c/` Into the wild, How we govern, Fight for freedom, The examined life
 - `d/` Rise and fall of Rome, Understand money
+- `e/` Travel the world (Sideways, 17 Dec 2026): ranks 1–8 are the path's new books, anniversary titles first
+  ("We" for the Lindbergh centennial on 20 May 2027, Earhart for 2 July 2027); ranks 9–12 are the rest of
+  the travel shortlist, queued but not on the path. Keep these books UI-neutral (standard layers only):
+  Charlie is trying different reader UIs for travel titles.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 
