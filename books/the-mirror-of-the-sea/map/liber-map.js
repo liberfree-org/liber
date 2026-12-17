@@ -73,7 +73,7 @@
 
   /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
   function create(box, opts) {
-    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false;
+    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, colours = null;
     box.classList.add("lx-map");
     box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
     var ready = Promise.all([lib(), extras()]).then(function (r) {
@@ -81,7 +81,7 @@
       ml = r[0];
       var basemap = r[1][0], coast = r[1][1];
       /* A paper map in both light and dark mode, like a map tipped into a printed book. */
-      var colours = { sea: "#bfd3d6", land: "#f3ecdc", line: "#7a2e2a" };
+      colours = { sea: "#bfd3d6", land: "#f3ecdc", line: "#7a2e2a" };
       var tiles = d.basemap && d.basemap.pmtiles;
       var style = {
         version: 8,
@@ -136,7 +136,8 @@
       map.addControl(fullControl(), "top-right");
       if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       if (d.period) map.addControl(periodControl(d.period), "top-left");
-      return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); });
+      if (d.today) map.addControl(todayControl(d.today), "top-left");
+      return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); if (d.today && todayPick() !== "book") setToday(todayPick()); });
     }).catch(function () {
       /* Never leave "Loading the map…" up for ever: say so, and let the next open try again. */
       libPromise = null; extrasPromise = null;
@@ -213,6 +214,103 @@
       }, onRemove: function () {} };
     }
 
+    /* "Book | Today | Satellite" (a book opts in with d.today): a modern map to travel the route now, with the
+       sites you can visit today marked. Raster tiles load only when asked for; links open maps elsewhere only on a tap. */
+    var TKEY = "liber:map-today", tbtns = null, todayMode = "book", sitePins = [];
+    function todayPick() { try { var v = localStorage.getItem(TKEY); return v === "map" || v === "satellite" ? v : "book"; } catch (e) { return "book"; } }
+    function setToday(mode) {
+      var t = d.today;
+      if (!map || !t) return;
+      todayCss();
+      todayMode = mode;
+      ["map", "satellite"].forEach(function (k) {
+        var b = t.basemaps && t.basemaps[k], id = "today-" + k;
+        if (!b) return;
+        if (mode === k && !map.getSource(id)) {
+          map.addSource(id, { type: "raster", tiles: [b.tiles], tileSize: b.tileSize || 256, maxzoom: b.maxzoom || 16, attribution: b.attribution || "" });
+          /* From the air, today's place names stay on top (the first label layer); the road map has its own. */
+          var labels = k === "satellite" && map.getStyle().layers.filter(function (l) { return l.type === "symbol"; })[0];
+          map.addLayer({ id: id, type: "raster", source: id, paint: { "raster-fade-duration": 150 } }, labels ? labels.id : "routes");
+        }
+        if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", mode === k ? "visible" : "none");
+      });
+      map.setPaintProperty("journey", "line-opacity", mode === "book" ? 0.55 : 0.95);
+      map.setPaintProperty("journey", "line-width", mode === "book" ? 2.2 : 3.5);
+      map.setPaintProperty("journey", "line-color", mode === "satellite" ? "#ffd54a" : colours.line);
+      if (mode !== "book" && !sitePins.length) (t.sites || []).forEach(function (x) { sitePins.push(siteMarker(x)); });
+      sitePins.forEach(function (m) { if (mode === "book") m.remove(); else m.addTo(map); });
+      box.classList.toggle("lx-today", mode !== "book");
+      box.classList.toggle("lx-today-sat", mode === "satellite");
+      if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+      var legend = box.querySelector(".lx-site-legend");
+      if (mode === "book") { if (legend) legend.remove(); }
+      else if (!legend) {
+        legend = document.createElement("div"); legend.className = "lx-site-legend";
+        legend.innerHTML = Object.keys(SITE_KINDS).map(function (k) { return '<span><i class="lx-site-' + k + '"></i>' + SITE_KINDS[k] + "</span>"; }).join("") +
+          (d.ai || t.ai ? '<small class="lx-ai">Sites chosen by AI</small>' : "");
+        box.appendChild(legend);
+      }
+      if (popup) popup.remove();
+    }
+    var SITE_KINDS = { fort: "Fort", center: "Visitor center", site: "Historic site", camp: "Camp site" };
+    function todayControl(t) {
+      return { onAdd: function () {
+        var c = document.createElement("div");
+        c.className = "maplibregl-ctrl lx-period-ctrl lx-today-ctrl"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Map style");
+        c.innerHTML = '<button type="button" data-mode="book" aria-pressed="true">' + esc(t.bookLabel || "Book") + '</button>' +
+          '<button type="button" data-mode="map" aria-pressed="false" title="Today’s roads and towns, with places you can visit">Today</button>' +
+          (t.basemaps && t.basemaps.satellite ? '<button type="button" data-mode="satellite" aria-pressed="false" title="Today, from the air">Satellite</button>' : "");
+        tbtns = Array.prototype.slice.call(c.querySelectorAll("button"));
+        tbtns.forEach(function (b) { b.addEventListener("click", function (e) {
+          e.stopPropagation(); try { localStorage.setItem(TKEY, b.dataset.mode); } catch (x) {} setToday(b.dataset.mode);
+        }); });
+        return c;
+      }, onRemove: function () {} };
+    }
+    function directions(lat, lon, q) {
+      /* Plain links, opened only when tapped: no map service is loaded into the book. */
+      return '<span class="lx-site-go"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(q || lat + "," + lon) +
+        '" target="_blank" rel="noopener">Directions ›</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=' + lat + "%2C" + lon +
+        '" target="_blank" rel="noopener">Google Maps</a> <a href="https://maps.apple.com/?ll=' + lat + "," + lon + "&amp;q=" + encodeURIComponent(q || "") +
+        '" target="_blank" rel="noopener">Apple Maps</a></span>';
+    }
+    function siteMarker(x) {
+      var e = document.createElement("button");
+      e.type = "button"; e.className = "lx-site lx-site-" + (SITE_KINDS[x.kind] ? x.kind : "site"); e.style.zIndex = "2";
+      e.innerHTML = "<i></i><span>" + esc(x.name) + "</span>";
+      e.setAttribute("aria-label", x.name + ", " + (SITE_KINDS[x.kind] || "site"));
+      e.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        if (popup) popup.remove();
+        popup = new ml.Popup({ closeButton: true, maxWidth: "270px", offset: 12, className: "lx-map-pop" })
+          .setLngLat([x.lon, x.lat])
+          .setHTML("<strong>" + esc(x.name) + '</strong><span class="lx-tag">' + esc(SITE_KINDS[x.kind] || "Site") + (x.near ? " · near " + esc(x.near) : "") +
+            (x.approx ? " · position approximate" : "") + "</span><p>" + esc(x.about || "") + "</p>" +
+            (x.href ? '<a href="' + esc(x.href) + '">Read ' + esc(x.when || "this day") + " in the book ›</a>" : "") +
+            directions(x.lat, x.lon, x.name + (x.near ? ", " + x.near : "")) +
+            (d.ai || d.today.ai ? '<small class="lx-ai">AI-written</small>' : ""))
+          .addTo(map);
+      });
+      return new ml.Marker({ element: e, anchor: "left", offset: [-6, 0] }).setLngLat([x.lon, x.lat]);
+    }
+    function todayCss() {
+      if (document.getElementById("lx-today-css")) return;
+      var s = document.createElement("style"); s.id = "lx-today-css";
+      s.textContent = ".lx-map .lx-today-ctrl{margin-top:10px}" +
+        ".lx-site{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:600 11px/1.2 var(--sans,system-ui);color:#1f2a33}" +
+        ".lx-site i{width:12px;height:12px;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:none}" +
+        ".lx-site span{background:rgba(255,255,255,.88);padding:1px 4px;border-radius:3px;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}" +
+        ".lx-z-low .lx-site span{display:none}.lx-site:hover span,.lx-site:focus span{display:block}" +
+        ".lx-site-fort i{background:#8d3b1e}.lx-site-center i{background:#1f6f8b;border-radius:50%}.lx-site-site i{background:#5b7f2a;transform:rotate(45deg)}.lx-site-camp i{background:#c08a12;border-radius:50% 50% 50% 0}" +
+        ".lx-map .maplibregl-popup{z-index:3}.lx-site-legend{position:absolute;left:10px;top:46px;z-index:1;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 70px);background:rgba(255,255,255,.9);border-radius:6px;padding:4px 8px;font:11px/1.3 var(--sans,system-ui);color:#333;box-shadow:0 1px 3px rgba(0,0,0,.25)}" +
+        ".lx-site-legend span{display:flex;align-items:center;gap:4px}.lx-site-legend i{width:9px;height:9px;display:inline-block;border-radius:2px}" +
+        ".lx-site-legend .lx-site-center{border-radius:50%}.lx-site-legend .lx-site-site{transform:rotate(45deg)}.lx-site-legend .lx-site-camp{border-radius:50% 50% 50% 0}" +
+        ".lx-site-legend .lx-site-fort{background:#8d3b1e}.lx-site-legend .lx-site-center{background:#1f6f8b}.lx-site-legend .lx-site-site{background:#5b7f2a}.lx-site-legend .lx-site-camp{background:#c08a12}" +
+        ".lx-site-legend small{color:#666}" +
+        ".lx-site-go{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}.lx-site-go a{white-space:nowrap}" ;
+      document.head.appendChild(s);
+    }
+
     function marker(p) {
       var e = document.createElement("button");
       e.type = "button";
@@ -230,6 +328,7 @@
       popup = new ml.Popup({ closeButton: true, maxWidth: "260px", offset: 12, className: "lx-map-pop" })
         .setLngLat([p.lon, p.lat])
         .setHTML("<strong>" + esc(p.name) + "</strong>" + tag + "<p>" + esc(p.about) + "</p>" + link +
+          (todayMode !== "book" ? directions(p.lat, p.lon) : "") +
           (d.ai ? '<small class="lx-ai">AI-written</small>' : ""))
         .addTo(map);
     }
