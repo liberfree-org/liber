@@ -3,8 +3,8 @@
  "id": "music",
  "kind": "music",
  "title": "Music",
- "by": "Tunes from period manuscripts and tunebooks, written out and played by Claude (AI) for Sideways on sampled instruments: fiddle with a tambourine (as Clark heard on 1 January 1805), and fife and drum for Yankee Doodle. Samples: VSCO 2 Community Edition, Versilian Studios (CC0).",
- "description": "A ♪ on the days the journals mention the fiddle or dancing. Tap it to hear a fiddle tune of the time; it never plays by itself, and the narration always comes first.",
+ "by": "Tunes and songs from period manuscripts and tunebooks, written out and played by Claude (AI) for Sideways on sampled instruments: fiddle with a tambourine (as Clark heard on 1 January 1805), fife and drum, and the French boatmen’s songs on the fiddle. Samples: VSCO 2 Community Edition, Versilian Studios (CC0).",
+ "description": "A ♪ on the days the journals mention the fiddle or dancing, the French boatmen, or the party on parade. Tap it to hear music of the time; it never plays by itself, and the narration always comes first.",
  "ai": true,
  "licence": "CC0-1.0",
  "sources": {
@@ -12,7 +12,10 @@
   "fishers-hornpipe": "John Treat, Gamut for the Fifes, 1779, p.15",
   "haste-to-the-wedding": "James Winder MS, Wyresdale, 1835–41",
   "girl-i-left-behind-me": "W. H. Giles MS, Bampton, Oxfordshire, 1839",
-  "yankee-doodle": "traditional 1760s–70s form"
+  "yankee-doodle": "traditional 1760s–70s form",
+  "en-roulant-ma-boule": "Ernest Gagnon, Chansons populaires du Canada, Quebec 1865 (5th ed. 1908, p.13)",
+  "a-la-claire-fontaine": "Ernest Gagnon, Chansons populaires du Canada, Quebec 1865 (5th ed. 1908, p.2)",
+  "fishers-hornpipe-fife-drum": "John Treat, Gamut for the Fifes, 1779, p.15"
  },
  "tracks": {
   "soldiers-joy": {
@@ -44,14 +47,50 @@
    "about": "fife and drum, the army tune of the Revolution",
    "duration": 110,
    "src": "https://media.bookstream.cloud/sha256/06/06e2c090df4c538d2227c1943c31951dbd682c1fa16efc71097740e57398d346.mp3"
+  },
+  "en-roulant-ma-boule": {
+   "title": "En roulant ma boule",
+   "about": "paddling song of the French boatmen, from Gagnon’s Chansons populaires du Canada (1865)",
+   "duration": 102,
+   "src": "https://media.bookstream.cloud/sha256/f7/f7b60dae765ac6d94cee6fa8602159f1adb5fd0d8a5d63844b15e2ba99a99e33.mp3"
+  },
+  "a-la-claire-fontaine": {
+   "title": "À la claire fontaine",
+   "about": "the French boatmen’s best-loved song, from Gagnon’s Chansons populaires du Canada (1865)",
+   "duration": 105,
+   "src": "https://media.bookstream.cloud/sha256/f7/f78dd049e884f5f7a0de972e772b6be73ec834afd9be6b9f79a01f1bab2fb48e.mp3"
+  },
+  "fishers-hornpipe-fife-drum": {
+   "title": "Fisher’s Hornpipe",
+   "about": "fife and drum, from John Treat’s American fife book of 1779",
+   "duration": 140,
+   "src": "https://media.bookstream.cloud/sha256/83/8355479d20a02263ec6b1169e0e3ed1f82fb456c807afcdfb8576fc4240c272a.mp3"
   }
  },
  "items": [
+  {
+   "at": "c004-p0011",
+   "quote": "Set out",
+   "track": "en-roulant-ma-boule",
+   "day": "1804-05-14"
+  },
+  {
+   "at": "c005-p0067",
+   "quote": "french men",
+   "track": "a-la-claire-fontaine",
+   "day": "1804-05-22"
+  },
   {
    "at": "c006-p0104",
    "quote": "Danceing",
    "track": "soldiers-joy",
    "day": "1804-06-11"
+  },
+  {
+   "at": "c010-p0034",
+   "quote": "paraded",
+   "track": "fishers-hornpipe-fife-drum",
+   "day": "1804-08-03"
   },
   {
    "at": "c011-p0008",
@@ -90,6 +129,12 @@
    "day": "1804-10-31"
   },
   {
+   "at": "c017-p0036",
+   "quote": "Discharged the french",
+   "track": "a-la-claire-fontaine",
+   "day": "1804-11-03"
+  },
+  {
    "at": "c018-p0075",
    "quote": "Danced",
    "track": "haste-to-the-wedding",
@@ -124,6 +169,12 @@
    "quote": "Dance",
    "track": "fishers-hornpipe",
    "day": "1805-03-31"
+  },
+  {
+   "at": "c028-p0006",
+   "quote": "engages",
+   "track": "en-roulant-ma-boule",
+   "day": "1805-04-07"
   },
   {
    "at": "c029-p0107",
