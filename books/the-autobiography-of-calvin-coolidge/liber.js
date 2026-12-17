@@ -48,6 +48,8 @@
       /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
       ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
       ".lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}" +
+      /* Keyboard open (html.lx-kb): a shorter feedback box so the email field and Send fit above the keys. */
+      "html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}" +
       /* Feedback in Share: its own row, set off from the sharing buttons. */
       ".lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}" +
       ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;" +
@@ -142,10 +144,10 @@
       return;
     }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
-    spread = wantSpread(w, main.clientHeight);
+    spread = !facing && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
     root.classList.toggle("lx-spread", spread);
     var unit = spread ? w / 2 : w;                 /* one column = one book page */
-    var margin = spread ? Math.max(24, (unit - 560) / 2) : Math.max(20, (w - 600) / 2);
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : facing ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
     root.style.setProperty("--page-height", main.clientHeight + "px");
@@ -164,6 +166,7 @@
     if (listen && !listen.turning && !scrollMode) listen.moved = true;
     remember();
     updateMedia();
+    facingSync();
   }
   function updateCounter() {
     var t;
@@ -313,6 +316,38 @@
       var f = focusables(box), pick = f.filter(function (x) { return !x.classList.contains("lx-close"); })[0] || f[0];
       if (pick) pick.focus({ preventScroll: true });
     }, 0);
+    keyboardSafe(box);
+  }
+  /* On-screen keyboard: on Android (Boox, phones) and iOS the keyboard covers the page instead of shrinking it,
+     so a bottom sheet with a text box hid its own Send button. Lift the sheet above the keyboard, fit it to the
+     space left, and keep the field being typed in and the form's Send button in view. */
+  function keyboardSafe(box) {
+    var vv = window.visualViewport;
+    if (!vv || !box.classList.contains("lx-sheet")) return;
+    var root = document.documentElement, t = 0;
+    function typing() { var a = document.activeElement; return a && box.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) ? a : null; }
+    function reveal() {
+      var a = typing();
+      if (!a) return;
+      var send = a.form && a.form.querySelector('button[type="submit"]');
+      if (send) send.scrollIntoView({ block: "nearest" });
+      a.scrollIntoView({ block: "nearest" });
+    }
+    function fit() {
+      if (!box.isConnected) { vv.removeEventListener("resize", soon); vv.removeEventListener("scroll", soon); root.classList.remove("lx-kb"); return; }
+      /* Space the keyboard takes at the bottom of the layout viewport; 0 when there is no keyboard or the page already shrank. */
+      var kb = vv.scale > 1.01 ? 0 : Math.max(0, Math.round(root.clientHeight - vv.height - vv.offsetTop));
+      var up = kb > 60;
+      box.style.bottom = up ? kb + "px" : "";
+      box.style.maxHeight = up ? Math.round(vv.height * 0.92) + "px" : "";
+      root.classList.toggle("lx-kb", up);
+      reveal();
+    }
+    function soon() { clearTimeout(t); t = setTimeout(fit, 60); }
+    vv.addEventListener("resize", soon);
+    vv.addEventListener("scroll", soon);
+    box.addEventListener("focusin", function () { soon(); setTimeout(fit, 350); });
+    box.addEventListener("focusout", soon);
   }
   function sheet(html, cls, name) {
     closeSheet();
@@ -1032,7 +1067,7 @@
   function mapOn(container, compact, extra) {
     return Promise.all([loadMapScript(), getLayer("places")]).then(function (r) {
       if (!r[0] || !r[1]) return null;
-      var opts = { data: r[1], compact: compact };
+      var opts = { data: r[1], compact: compact, chapterOnly: nonFiction() };
       for (var k in extra || {}) opts[k] = extra[k];
       return r[0].create(container, opts);
     }).catch(function () { container.textContent = "The map could not load."; return null; });
@@ -1099,6 +1134,7 @@
     clearTimeout(followTimer);
     followTimer = setTimeout(function () {
       var here = pagePlaces(), now = dockMap.sceneAt(here.at), cap = dock && dock.querySelector(".lx-dock-now");
+      if (cap && !now) cap.innerHTML = "";
       if (cap && now) cap.innerHTML = "<strong>" + esc(now.name) + "</strong>" + (now.region && now.region !== now.name ? " · " + esc(now.region) : "");
       dockMap.update(here.at, here.ids, animate);
     }, 150);
@@ -1694,17 +1730,37 @@
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
-  /* An anthology can be read by several people from several LibriVox recordings: the layer lists
-     them in "recordings" [{reader, title, page, archive}] and a chapter says which with "rec" (its
-     index). Without them, the layer's own reader, title and page cover every chapter. */
+  /* An anthology can be read by several people from several recordings: the layer lists them in
+     "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
+     "rec" (its index). Without them, the layer's own fields cover every chapter.
+     "source" names where the recording comes from ("" for none, say an author reading their own
+     book); left out, it is LibriVox when the page or archive is LibriVox's, else none.
+     "licence" is shown as written. */
   function recordingInfo(ch) {
-    var d = layerData.audio || {}, r = ch && d.recordings && d.recordings[ch.rec];
-    return r ? { reader: r.reader || d.reader, title: r.title || d.title, page: r.page || d.page } : { reader: d.reader, title: d.title, page: d.page };
+    var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
+    function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
+    var source = "source" in r ? r.source : "source" in d ? d.source :
+      /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
+    var licence = pick("licence") || pick("license") || (pick("rights") === "public-domain" ? "public domain" : "");
+    return { reader: pick("reader"), title: pick("title"), page: pick("page"), source: source || "", licence: licence || "", ai: !!pick("ai") };
   }
+  function isLibriVox(info) { return /^librivox$/i.test(info.source); }
   function creditHtml() {
-    var info = recordingInfo(listen && listen.mode === "audio" ? recording() : null);
-    return listen && listen.mode === "audio" ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a> · LibriVox"
-      : "Your device’s voice";
+    if (!(listen && listen.mode === "audio")) return "Your device’s voice";
+    var info = recordingInfo(recording());
+    var name = info.page ? '<a href="' + esc(info.page) + '" target="_blank" rel="noopener">' + esc(info.reader) + "</a>" : esc(info.reader);
+    if (info.ai) return "AI narration" + (info.source ? " · " + esc(info.source) : "");   /* machine-made voices are always labelled */
+    return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
+  }
+  /* The small print under the recording in ⚙ > Read to me. */
+  function recordingAbout(ch) {
+    var info = recordingInfo(ch);
+    if (isLibriVox(info)) return "LibriVox, public domain. Streams from archive.org.";
+    var src = ch && ((ch.segments && ch.segments[0] && ch.segments[0].src) || ch.src) || "", m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(src);
+    var bits = [info.source, info.licence].filter(Boolean).join(", ");
+    var where = m ? "Streams from " + m[1] + "." : src ? "Comes with the book." : "";
+    bits = (bits ? bits + ". " : "") + where;
+    return bits.charAt(0).toUpperCase() + bits.slice(1);
   }
   function recording() {
     var d = layerData.audio;
@@ -1898,6 +1954,13 @@
     if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
     var t = audioNow() + 0.15, i = 0;
     while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    /* A journal keeper the reader has set aside: skip his entries in the recording too. */
+    if (!audioTimes[i].el.getClientRects().length) {
+      var j = i + 1;
+      while (j < audioTimes.length && !audioTimes[j].el.getClientRects().length) j++;
+      if (j < audioTimes.length) seekAudio(audioTimes[j].t); else segmentEnd();
+      return;
+    }
     var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
     setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
   }
@@ -2061,7 +2124,7 @@
     var d = layerData.audio, info = recordingInfo(recording());
     navigator.mediaSession.metadata = new MediaMetadata({
       title: chapterLabel(), album: bookTitle,
-      artist: byline() + (listen.mode === "audio" && d ? " · read by " + info.reader : "")
+      artist: byline() + (listen.mode === "audio" && d ? (info.ai ? " · AI narration" : " · read by " + info.reader) : "")
     });
     [["play", play], ["pause", pause],
      ["previoustrack", function () { jumpTo(listen.idx - 1, listen.playing); }],
@@ -2132,7 +2195,8 @@
     }).join("");
     return '<div class="lx-kicker">Members</div>' +
       (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
-      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' :
+      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' +
+        (A.signOut ? '<a href="#" data-signout>Sign out</a>' : "") :
         '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
@@ -2277,6 +2341,8 @@
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
+      (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
+        "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs <em style="font-weight:400">(experiment)</em></strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more.</small></span></label>" : "") +
       layersBlock +
@@ -2292,10 +2358,11 @@
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
-        "<small>The map sits beside the page and follows the story.</small></span></label>" : "") +
+        "<small>The map sits beside the page and " + (nonFiction() ? "shows the places each page names." : "follows the story.") + "</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
         '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>LibriVox, public domain. Streams from archive.org.</small></span></label>" +
+        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
+        esc(recordingAbout(layerData.audio && layerData.audio.chapters && layerData.audio.chapters[file])) + "</small></span></label>" +
         '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
         "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
@@ -2318,6 +2385,12 @@
         else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Link to your notes copied"); });
         else window.prompt("Link to your notes", u);
       }).catch(function (x) { toast("Couldn’t share: " + x.message); });
+    });
+    var so = s.querySelector("[data-signout]");
+    if (so) so.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.LiberAccount.signOut().then(function () { closeSheet(); settingsPanel(); toast("Signed out"); })
+        .catch(function (x) { toast("Couldn’t sign out: " + x.message); });
     });
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
@@ -2356,6 +2429,8 @@
     });
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    var fBox = s.querySelector("[data-facing]");
+    if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save("liber:tabs", tabsBox.checked);
       location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
@@ -2572,13 +2647,16 @@
     var furthest = load(bookKey + "furthest", 0), count = 0;
     hidden.forEach(function (x) { if (+x.dataset.ch > furthest) { x.classList.add("lx-spoiler"); count++; } });
     if (!count) return;
-    var b = el("button", "lx-ui lx-reveal", (nonFiction() ? "Show everything · " : "Show everything (spoilers) · ") + count + " hidden");
-    b.addEventListener("click", function () {
-      section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); });
-      b.remove(); relayout();
-    });
+    function showAll() { section.querySelectorAll(".lx-spoiler").forEach(function (x) { x.classList.remove("lx-spoiler"); }); relayout(); }
+    /* Hidden first (no flash of spoilers), then book.json decides: non-fiction has nothing to spoil, so everything shows. */
+    var b = el("button", "lx-ui lx-reveal", "Show everything (spoilers) · " + count + " hidden");
+    b.addEventListener("click", function () { b.remove(); showAll(); });
     var lede = section.querySelector(".lede");
     (lede || section.firstElementChild).after(b);
+    (manifest ? Promise.resolve(manifest) : fetch("book.json").then(function (r) { return r.json(); })).then(function (m) {
+      if (!manifest) manifest = m;
+      if (m && m.fiction === false && b.isConnected) { b.remove(); showAll(); }
+    }).catch(function () {});
   }
 
   /* ---------- input ---------- */
@@ -2687,6 +2765,10 @@
   var tabsBar = null, tabPanel = null, tabNow = "text", tabText = "text", tabMap = null, tabList = [];
   var TAB_ICON = {
     text: '<path d="M5 4h14M5 9h14M5 14h14M5 19h9"/>',
+    /* Text with a choice (whose journal, which language): the lines with a chevron that says "pick one". */
+    textpick: '<path d="M4 5h16M4 10h16M4 15h9"/><path d="M15 16l3 3 3-3"/>',
+    /* Text with nothing to choose: an open book, not a menu icon. */
+    textonly: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
     text2: '<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5"/>',
     map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',
     pictures: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
@@ -2704,9 +2786,10 @@
   function inChapter(at) { var p = at && document.getElementById(at); return p && section.contains(p) ? p : null; }
   /* The tabs this book can show, in a fixed order: Text, the other edition, Map, Pictures, Notes, then the rest. */
   function tabsFor() {
-    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: journey ? "All" : "Text", textLike: true }];
+    var ls = (manifest && manifest.layers || []).filter(usable), out = [{ id: "text", key: "text", label: "Text", textLike: true }];
     if (journey) {
-      keepers().forEach(function (k) { out.push({ id: "who-" + k, key: "text", label: k.charAt(0).toUpperCase() + k.slice(1), textLike: true, who: k }); });
+      /* One Text tab; its menu picks whose entries to read (all journals, Lewis, Clark…), instead of one tab per keeper. */
+      if (hereKeepers().length > 1) { out[0].whoMenu = true; out[0].menu = true; }
       out.push({ id: "map", key: "map", label: "Map" });
       if (layerData.plates && layerData.plates.items.length) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
       out.push({ id: "calendar", key: "calendar", label: "Calendar" });
@@ -2742,7 +2825,10 @@
       ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}" +
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
-      ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
+      ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
+      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (slot kept, nothing drawn). */
+      ".lx-tabs button.lx-empty{visibility:hidden;pointer-events:none}" +
+      ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
       ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
@@ -2786,8 +2872,8 @@
   function startTabs() {
     /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
     if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
-    if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
-    loadJourney().then(buildTabs);
+    if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
+    loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
   }
   function buildTabs() {
     if (tabsBar) return;
@@ -2806,13 +2892,13 @@
       b.type = "button"; b.setAttribute("role", "tab"); b.dataset.tab = t.id; b.id = "lx-tab-" + t.id;
       if (t.menu) { langStyle(); b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false"); }
       b.setAttribute("aria-controls", t.textLike ? section.id : "lx-tabpanel");
-      b.addEventListener("click", function () { openTab(t.id, true); });
+      b.addEventListener("click", function () { if (!b.classList.contains("lx-tab-fixed")) openTab(t.id, true); });
       tabsBar.appendChild(b);
     });
     /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
        Enter or Space opens the one with focus. */
     tabsBar.addEventListener("keydown", function (e) {
-      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement), to = -1;
+      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]:not(.lx-empty)")), i = bs.indexOf(document.activeElement), to = -1;
       if (i < 0) return;
       if (e.key === "ArrowRight") to = (i + 1) % bs.length;
       else if (e.key === "ArrowLeft") to = (i - 1 + bs.length) % bs.length;
@@ -2839,10 +2925,28 @@
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
-    if (who && tabList.some(function (t) { return t.who === who; })) { tabNow = tabText = "who-" + who; setWho(who); }
+    if (who && hereKeepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
     markTabs();
+    textTabLook();
     relayout();
     tabEmpties();
+  }
+  /* The Text tab shows whether it offers a choice: lines with a chevron (and ▾) when it opens a menu
+     (whose journal, which language), an open book when there is only the one text. Alone on its bar
+     (facing pages put Pictures and Map on the other page) and with no choice, it is a quiet label, not a button. */
+  function textTabLook() {
+    if (!tabsBar) return;
+    var t = tabList.filter(function (x) { return x.id === "text"; })[0], b = tabsBar.querySelector('[data-tab="text"]');
+    if (!t || !b) return;
+    var pick = !!t.menu || tabList.some(function (x) { return x.id === "text2"; });
+    var others = tabList.filter(function (x) { return x.id !== "text" && !(facing && FACING_MEDIA[x.id]); }).length;
+    var svg = b.querySelector("svg"), fresh = document.createElement("span");
+    fresh.innerHTML = tabIcon(pick ? "textpick" : "textonly");
+    if (svg) svg.replaceWith(fresh.firstChild);
+    var fixed = !pick && !others;
+    b.classList.toggle("lx-tab-fixed", fixed);
+    if (fixed) { b.setAttribute("aria-disabled", "true"); b.title = "Only one text here"; }
+    else { b.removeAttribute("aria-disabled"); b.title = pick ? "Choose what to read" : ""; }
   }
   function markTabs() {
     if (!tabsBar) return;
@@ -2862,8 +2966,12 @@
     tabsBar.classList.toggle("lx-more-l", more > 2 && x > 2);
     tabsBar.classList.toggle("lx-more-r", more > 2 && x < more - 2);
   }
-  /* A tab with nothing in this chapter is dimmed (still there, so the bar keeps its shape from chapter to chapter)
-     and says so to screen readers. */
+  /* Every layer tab is in one of three states, the same in every book:
+       regular – the layer has something here (what the tab shows when opened);
+       bright  – that something changed from the previous page (a new picture, a new stop on the map, new notes or names);
+       empty   – nothing here: the icon is not drawn, but its slot stays, so the tabs never move from page to page.
+     Text, a second edition and the Calendar are always regular. */
+  var tabHas = {}, tabSigNow = { key: null, sigs: {} }, tabSigPrev = {};
   function tabEmpty(t, ds) {
     var d = ds[0];
     if (t.id === "text" || t.who) return false;
@@ -2878,31 +2986,48 @@
     tabList.forEach(function (t) {
       if (t.textLike && t.id !== "text2") return;
       var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
-      Promise.all(ids.map(getLayer)).then(function (ds) {
-        var b = tabsBar && tabsBar.querySelector('[data-tab="' + t.id + '"]'), empty = tabEmpty(t, ds);
-        if (!b) return;
-        b.classList.toggle("lx-empty", empty);
-        if (empty) b.setAttribute("aria-description", "Nothing in this chapter"); else b.removeAttribute("aria-description");
-      });
+      Promise.all(ids.map(getLayer)).then(function (ds) { tabHas[t.id] = !tabEmpty(t, ds); tabDots(); });
     });
   }
-  /* A dot on a tab when this page has something for it (a picture, a note, a move on the map). */
+  /* What a tab has on this page, as a short key: the items anchored here, the camp on the map, the names
+     mentioned. "" when the page has nothing of its own for it. */
+  function tabSigs() {
+    var sigs = {}, onPg = function (d) { return chapterItems(d).filter(function (x) { return x.now; }).map(function (x) { return x.i; }).join(","); };
+    if (layerData.plates) sigs.pictures = onPg(layerData.plates);
+    if (journey) { var day = journeyDay(nowDate()); sigs.map = day && day.place || ""; }
+    else if (layerData.places) sigs.map = (layerData.places.items || []).map(function (it, i) { var p = inChapter(it.at); return p && it.kind !== "scene" && onThisPage(p) ? i : -1; })
+      .filter(function (i) { return i >= 0; }).join(",");
+    var pageText = null;
+    function named(d) {
+      if (pageText === null) pageText = norm([].slice.call(blocks()).filter(onThisPage).map(function (b) { return b.textContent; }).join(" "));
+      return mentioned(d).filter(function (x) {
+        return (x.it.names || [x.it.name]).some(function (n) { return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(pageText); });
+      }).map(function (x) { return x.i; }).join(",");
+    }
+    tabList.forEach(function (t) {
+      if (t.id === "notes") sigs.notes = t.layers.map(function (id) { return layerData[id] ? onPg(layerData[id]) : ""; }).filter(Boolean).join("|");
+      else if ((t.id === "people" || t.id === "wiki") && layerData[t.layer || t.id]) sigs[t.id] = named(layerData[t.layer || t.id]);
+      else if ((t.id === "money" || t.id === "timeline") && layerData[t.id]) sigs[t.id] = onPg(layerData[t.id]);
+    });
+    return sigs;
+  }
   function tabDots() {
-    if (!tabsBar || !ready) return;
-    var has = { pictures: 0, notes: 0, map: 0 };
-    ["plates", "places"].forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) {
-        var p = inChapter(it.at);
-        if (p && onThisPage(p)) has[id === "plates" ? "pictures" : "map"] += (id === "places" && it.kind === "scene" ? 0 : 1);
-      });
-    });
-    var nt = tabList.filter(function (t) { return t.id === "notes"; })[0];
-    (nt ? nt.layers : []).forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) { var p = inChapter(it.at); if (p && onThisPage(p)) has.notes++; });
-    });
-    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("lx-dot", !!has[b.dataset.tab] && b.dataset.tab !== tabNow); });
+    if ((!tabsBar && !facing) || !ready) return;
+    var key = scrollMode ? ((currentBlock() || {}).id || "") : String(page), sigs = tabSigs();
+    if (tabSigNow.key !== key) { if (tabSigNow.key !== null) tabSigPrev = tabSigNow.sigs; tabSigNow = { key: key, sigs: sigs }; }
+    else tabSigNow.sigs = sigs;
+    function paint(b, id, selected) {
+      /* On the facing page, Pictures and Map are never blank (it falls back to an earlier picture or the map). */
+      var has = id === "text" || id === "text2" || id === "calendar" || !!journey || (facing && FACING_MEDIA[id]) || tabHas[id] === true;   /* hidden until its layer has loaded */
+      var bright = has && !selected && !!sigs[id] && sigs[id] !== tabSigPrev[id];
+      b.classList.toggle("lx-empty", !has && !selected);
+      b.classList.toggle("lx-dot", bright);
+      if (!has && !selected) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+      else b.removeAttribute("aria-hidden");
+      if (bright) b.setAttribute("aria-description", "New on this page"); else b.removeAttribute("aria-description");
+    }
+    if (tabsBar) tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { paint(b, b.dataset.tab, b.dataset.tab === tabNow); });
+    if (facing) facing.bar.querySelectorAll("[data-fp]").forEach(function (b) { paint(b, b.dataset.fp, b.dataset.fp === facing.now); });
   }
   function placePanel() {
     if (!tabPanel) return;
@@ -2915,10 +3040,15 @@
     if (tabPanel) { tabPanel.remove(); tabPanel = null; }
   }
   function openTab(id, tapped) {
+    if (facing && FACING_MEDIA[id]) { save(bookKey + "facing-pick", id); facingShow(id); return; }   /* pictures and map live on the facing page */
     var t = tabList.filter(function (x) { return x.id === id; })[0];
     if (!t) return;
     closeSheet();
     var tr = tabList.filter(function (x) { return x.id === "text2"; })[0];
+    if (t.whoMenu) {   /* Text with a keeper menu: from another tab, back to the text; on the text, the menu */
+      if (tapped && tabNow === id) { whoMenu(); return; }
+      closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return;
+    }
     if (t.menu && tapped) { langMenu(); return; }
     if (t.menu) { closeLangMenu(); closePanel(); tabNow = tabText = id; markTabs(); relayout(); tabDots(); return; }
     closeLangMenu();
@@ -2955,9 +3085,9 @@
     });
   }
   /* The Language tab: a short menu above it (Original and each edition), instead of one tab per language. */
-  var langMenuBox = null;
+  var langMenuBox = null, menuTab = "text2";
   function relabelLang() {
-    var t = tabList.filter(function (x) { return x.menu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    var t = tabList.filter(function (x) { return x.menu && !x.whoMenu; })[0], b = t && tabsBar && tabsBar.querySelector('[data-tab="text2"]');
     if (!b) return;
     var on = editionOn();
     t.label = on ? on.badge || on.title : "Language"; if (on) t.layer = on.id;
@@ -2967,21 +3097,43 @@
     if (!langMenuBox) return;
     langMenuBox.remove(); langMenuBox = null;
     document.removeEventListener("pointerdown", langOutside, true);
-    var b = tabsBar && tabsBar.querySelector('[data-tab="text2"]');
+    var b = tabsBar && tabsBar.querySelector('[data-tab="' + menuTab + '"]');
     if (b) { b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
   }
   function langOutside(e) {
-    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="text2"]'))) closeLangMenu();
+    if (langMenuBox && !langMenuBox.contains(e.target) && !(e.target.closest && e.target.closest('[data-tab="' + menuTab + '"]'))) closeLangMenu();
   }
   function langMenu() {
     if (langMenuBox) { closeLangMenu(true); return; }
-    var b = tabsBar.querySelector('[data-tab="text2"]'), eds = editions(true), on = editionOn(eds);
+    var eds = editions(true), on = editionOn(eds);
     var opts = [{ id: "", label: originalName() }].concat(eds.map(function (l) { return { id: l.id, label: l.badge || l.title, lang: l.lang }; }));
-    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">Language</div>' +
+    tabMenu("text2", "Language", opts, on ? on.id : "", '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>', function (id) {
+      closePanel();
+      tabNow = tabText = id ? "text2" : "text"; markTabs();
+      chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+    });
+  }
+  /* The Text tab of a journal: whose entries to read. */
+  function relabelWho(k) {
+    var b = tabsBar && tabsBar.querySelector('[data-tab="text"]');
+    if (b) b.querySelector("span").firstChild.nodeValue = k ? k.charAt(0).toUpperCase() + k.slice(1) : "Text";
+  }
+  function chooseWho(k) { save(bookKey + "who", k); setWho(k); relabelWho(k); }
+  function whoMenu() {
+    if (langMenuBox) { closeLangMenu(true); return; }
+    var opts = [{ id: "", label: "All journals" }].concat(hereKeepers().map(function (k) { return { id: k, label: k.charAt(0).toUpperCase() + k.slice(1) }; }));
+    var on = load(bookKey + "who", "") || "";
+    tabMenu("text", "Journal", opts, hereKeepers().indexOf(on) >= 0 ? on : "", "", function (k) { chooseWho(k); tabDots(); });
+  }
+  /* A short menu above a tab (one choice from a list), instead of one tab per choice. */
+  function tabMenu(tab, heading, opts, curId, foot, pick) {
+    langStyle();
+    menuTab = tab;
+    var b = tabsBar.querySelector('[data-tab="' + tab + '"]');
+    langMenuBox = el("div", "lx-ui lx-langmenu", '<div class="lx-lm-h" id="lx-lm-h">' + esc(heading) + "</div>" +
       opts.map(function (o) {
-        var cur = on ? on.id === o.id : !o.id;
-        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + cur + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
-      }).join("") + '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>');
+        return '<button type="button" role="menuitemradio" data-ed="' + esc(o.id) + '" aria-checked="' + (o.id === curId) + '" tabindex="-1"' + (o.lang ? ' lang="' + esc(o.lang) + '"' : "") + ">" + esc(o.label) + "</button>";
+      }).join("") + foot);
     langMenuBox.setAttribute("role", "menu"); langMenuBox.setAttribute("aria-labelledby", "lx-lm-h");
     document.body.appendChild(langMenuBox);
     var r = b.getBoundingClientRect(), w = langMenuBox.offsetWidth;
@@ -2991,11 +3143,8 @@
     var items = [].slice.call(langMenuBox.querySelectorAll("[data-ed]"));
     items.forEach(function (x) {
       x.addEventListener("click", function () {
-        var id = x.dataset.ed;
         closeLangMenu(true);
-        closePanel();
-        tabNow = tabText = id ? "text2" : "text"; markTabs();
-        chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });
+        pick(x.dataset.ed);
       });
     });
     langMenuBox.addEventListener("keydown", function (e) {
@@ -3017,7 +3166,7 @@
   function backTo(p) {
     if (!p) return;
     openTab(journey && !p.getClientRects().length ? "text" : tabText);
-    if (journey && !p.getClientRects().length) { section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
+    if (journey && !p.getClientRects().length) { save(bookKey + "who", ""); relabelWho(""); section.querySelectorAll("section.day, article.entry").forEach(function (x) { x.style.display = ""; }); relayout(); }
     setTimeout(function () {
       goTo(p);
       p.classList.add("lx-flashp");
@@ -3054,7 +3203,7 @@
     box.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { backTo(list[+b.dataset.go].p); }); });
   }
   /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
-     Tabs per journal keeper (All, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
+     A Text tab that picks the journal keeper (all, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
   var journey = null;
   function loadJourney() {
     if (!section.querySelector("section.day[id^='d']")) return Promise.resolve(null);
@@ -3062,8 +3211,30 @@
       if (!j || !j.days) return null;
       journey = j;
       journeyPlates();
-      return j;
+      /* A book may add sites to visit today (journey/sites.json): the map then offers a "Today" view. */
+      if (!j.sites) return j;
+      return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+        if (t && t.sites) journey.today = t;
+        return j;
+      }).catch(function () { return j; });
     }).catch(function () { return null; });
+  }
+  function journeyToday() {
+    var t = journey.today;
+    if (!t) return null;
+    return { ai: t.ai, bookLabel: t.bookLabel, basemaps: t.basemaps, sites: t.sites.map(function (x) {
+      var day = journeyDay(x.date), o = {};
+      Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+      if (day && day.h) { o.href = "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h; o.when = niceDate(x.date); }
+      return o;
+    }) };
+  }
+  /* Keepers with at least one entry in this chapter: a journal with nothing here is never offered (it would be a blank page).
+     A reader's pick of such a keeper is kept for later chapters; here the text shows all journals. */
+  function hereKeepers() {
+    var here = {};
+    section.querySelectorAll("article.entry[data-who]").forEach(function (a) { a.dataset.who.split("-and-").forEach(function (k) { here[k] = 1; }); });
+    return keepers().filter(function (k) { return here[k]; });
   }
   function keepers() {
     var n = {};
@@ -3101,7 +3272,7 @@
   }
   function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
   function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
-  /* The book's pictures, placed on the day they belong to: animals and woodcuts on their day,
+  /* The book's pictures, placed on the day they belong to: animals, woodcuts and other plates on their day,
      Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
   function journeyPlates() {
     var P = journey.pictures || {}, items = [], firstIn = {};
@@ -3114,7 +3285,8 @@
     ((P.woodcuts || {}).woodcuts || []).forEach(function (a) { put(a.file, "“" + a.title + "”" + (a.note ? " " + a.note : ""), P.woodcuts.credit, journeyDay(a.date)); });
     ((P.animals || {}).animals || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), (P.animals.credit || "") + (a.plate ? ", plate " + a.plate : ""), journeyDay(a.date)); });
     (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
-    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, "William Clark, 1805, from Thwaites’s Atlas (1905). Public domain."); });
+    ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, x.credit || "William Clark, " + (x.year || 1805) + ", from Thwaites’s Atlas (1905). Public domain."); });
+    ((P.plates || {}).items || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date)); });
     items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     layerData.plates = { items: items, by: "", ai: false };
   }
@@ -3139,7 +3311,7 @@
         items.push({ at: d.h, kind: "scene", place: now.id });
       }
     });
-    return { places: places, items: items, start: null, ai: true, author: "",
+    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(),
       view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
   }
   function nowDate() {
@@ -3282,6 +3454,239 @@
     }).catch(function () {});
     box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); tabPanel.scrollTop = 0; } }); });
   }
+  /* ---------- facing pages (a book opts in with "layout": "facing" in book.json) ----------
+     On a computer or tablet the screen is an open book: the text on one page and, on the facing page,
+     the pictures and the map for the part being read. The text's tabs (Text, Calendar, Notes…) sit under
+     the text; the picture tabs (Pictures, Map) sit under the facing page. Phones keep one page and one bar.
+     On by default for such a book; the reader can turn it off in settings (⚙) or swap the two sides.
+     Pictures stay out of the text flow: the facing page shows them beside it. */
+  var FACING_MEDIA = { pictures: "Pictures", map: "Map" };
+  var facing = null, facingPref = load(bookKey + "facing", true) !== false, facingSide = load(bookKey + "facing-side", "right") === "left" ? "left" : "right";
+  function facingBook() { return isChapter && !!manifest && manifest.layout === "facing"; }
+  function facingFits() { return innerWidth >= 720 && innerHeight >= 460; }
+  function facingWanted() { return facingBook() && facingPref && facingFits(); }
+  function facingTabs() {
+    var out = [];
+    var plates = layerData.plates || null;
+    if ((journey && plates && plates.items.length) || (!journey && layerInfo("plates"))) out.push("pictures");
+    if (journey || layerInfo("places")) out.push("map");
+    return out;
+  }
+  function facingStyle() {
+    if (document.getElementById("lx-facing-css")) return;
+    var st = document.createElement("style");
+    st.id = "lx-facing-css";
+    st.textContent =
+      "html.lx-facing body{padding-right:50%}html.lx-facing.lx-facing-left body{padding-right:0;padding-left:50%}" +
+      "html.lx-facing .lx-tabpanel{right:50%}html.lx-facing.lx-facing-left .lx-tabpanel{right:0;left:50%}" +
+      "html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=map],html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=pictures]{display:none}" +
+      ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
+        "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
+      "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
+      ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}" +
+      ".lx-fp-body>*{flex:none}" +
+      ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
+      ".lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}" +
+      ".lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}" +
+      ".lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}" +
+      ".lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
+      ".lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
+      ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
+      ".lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}" +
+      ".lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:.4rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}" +
+      ".lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}" +
+      ".lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}.lx-fp-strip button:hover{opacity:1}" +
+      ".lx-fp-strip img{display:block;height:64px;width:auto;max-width:120px;object-fit:cover;border-radius:.2rem}" +
+      ".lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:.8rem 0 0}" +
+      ".lx-fp-empty{color:var(--muted,#777);text-align:center;margin:auto;max-width:22rem;font-size:.95rem}" +
+      ".lx-fp-map{flex:1;min-height:0}" +
+      ".lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}.lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}" +
+      ".lx-fp-tabs .lx-fp-swap{flex:0 0 auto;min-width:3.2rem}" +
+      "@media print{.lx-fp{display:none}html.lx-facing body{padding:0}}";
+    document.head.appendChild(st);
+  }
+  function facingCheck() {
+    if (!isChapter || !manifest) return;
+    var want = facingWanted() && facingTabs().length > 0;
+    if (want && !facing) facingStart();
+    else if (!want && facing) facingStop();
+  }
+  function facingStart() {
+    facingStyle();
+    var tabs = facingTabs(), keep = currentBlock();
+    /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
+       find it; after that the facing page opens on pictures. */
+    var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
+    if (tabs.indexOf(saved) >= 0) first = saved;
+    else if (tabs.indexOf("map") >= 0 && !load(bookKey + "facing-map-seen", "")) { first = "map"; save(bookKey + "facing-map-seen", "1"); }
+    facing = { tabs: tabs, now: first, map: null, mapKey: null, pinned: null, key: null, timer: null };
+    var pane = el("aside", "lx-ui lx-fp", '<div class="lx-fp-body" id="lx-fp-body" role="tabpanel" tabindex="-1"></div>');
+    pane.setAttribute("aria-label", "Pictures and map for this page");
+    var bar = el("nav", "lx-tabs lx-fp-tabs");
+    bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Pictures and map");
+    tabs.forEach(function (id) {
+      var b = el("button", "", tabIcon(id) + "<span>" + FACING_MEDIA[id] + "</span>");
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.fp = id; b.setAttribute("aria-controls", "lx-fp-body");
+      b.addEventListener("click", function () { save(bookKey + "facing-pick", id); facingShow(id); });
+      bar.appendChild(b);
+    });
+    var sw = el("button", "lx-fp-swap", '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4 M20 16H5l4 4"/></svg><span>Swap</span>');
+    sw.type = "button"; sw.setAttribute("aria-label", "Swap the text and picture pages");
+    sw.addEventListener("click", function () { facingSide = facingSide === "left" ? "right" : "left"; save(bookKey + "facing-side", facingSide); facingSides(); });
+    bar.appendChild(sw);
+    bar.addEventListener("keydown", function (e) {
+      var bs = [].slice.call(bar.querySelectorAll("button:not(.lx-empty)")), i = bs.indexOf(document.activeElement);
+      if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault(); e.stopPropagation();
+      bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
+    });
+    pane.appendChild(bar);
+    if (!document.querySelector(".lx-tabs:not(.lx-fp-tabs)")) { tabsStyle(); }
+    document.body.appendChild(pane);
+    facing.pane = pane; facing.bar = bar; facing.body = pane.querySelector(".lx-fp-body");
+    if (tabNow === "map" || tabNow === "pictures") { closePanel(); tabNow = tabText; markTabs(); }
+    root.classList.add("lx-facing");
+    textTabLook();
+    facingSides();
+    layout(); goTo(keep);
+    facingShow(facing.now);
+  }
+  function facingSides() {
+    root.classList.toggle("lx-facing-left", facingSide === "left");
+    placePanel();
+    if (facing && facing.map) setTimeout(function () { if (facing && facing.map) facing.map.resize(); }, 60);
+  }
+  function facingStop() {
+    var keep = currentBlock();
+    if (facing.map) facing.map.destroy();
+    clearTimeout(facing.timer);
+    facing.pane.remove(); facing = null;
+    root.classList.remove("lx-facing", "lx-facing-left");
+    textTabLook();
+    layout(); goTo(keep); placePanel();
+  }
+  function facingShow(id) {
+    if (!facing) return;
+    facing.now = id;
+    facing.bar.querySelectorAll("[data-fp]").forEach(function (b) {
+      var on = b.dataset.fp === id;
+      b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    facing.body.setAttribute("aria-labelledby", "");
+    if (id !== "map" && facing.map) { facing.map.destroy(); facing.map = null; facing.mapKey = null; }
+    facing.key = null; facing.pinned = null;
+    facingRender();
+    tabDots();
+  }
+  /* After every page turn (and a change of journal keeper): what the facing page shows follows the text. */
+  function facingSync() {
+    if (!facing) return;
+    clearTimeout(facing.timer);
+    facing.timer = setTimeout(function () { if (facing) { facing.pinned = null; facingRender(); } }, 90);
+  }
+  function facingRender() {
+    if (!facing) return;
+    if (facing.now === "map") return facingMap();
+    var job = journey ? Promise.resolve(layerData.plates) : getLayer("plates");
+    job.then(function (d) { if (facing && facing.now === "pictures") facingPictures(d); });
+  }
+  function facingPictures(d) {
+    var box = facing.body, list = d ? chapterItems(d) : [];
+    box.classList.remove("lx-fp-full");
+    if (!list.length) {
+      /* The facing page is never blank: a chapter with no picture keeps the last picture before it,
+         else shows the map, else the first picture still to come. */
+      var all = d ? (d.items || []).map(function (it, i) { return { it: it, i: i, ch: it.ch || parseInt(String(it.at || "").slice(1, 4), 10) || 0 }; }) : [];
+      var before = all.filter(function (x) { return x.ch && x.ch < chapterNo; }), after = all.filter(function (x) { return x.ch > chapterNo; });
+      if (!before.length && facing.tabs.indexOf("map") >= 0) { facingMap(); return; }
+      var other = before.length ? before[before.length - 1] : after[0];
+      if (!other) {
+        if (facing.key === "none") return;
+        facing.key = "none";
+        box.innerHTML = '<p class="lx-fp-empty">No pictures in this book yet.</p>';
+        return;
+      }
+      list = [{ it: other.it, i: other.i, p: null, now: false, away: before.length ? "From an earlier chapter" : "Coming up in a later chapter" }];
+    }
+    /* The picture for this page. Pictures flow like plates in a printed book: each page shows the next picture
+       whose place it has reached, so several pictures placed on one day spread over the pages that follow
+       (none is skipped). A page with none waiting keeps the last one shown; before the first, the next to come. */
+    var pick = null, kicker = "";
+    var seen = list[0].away ? list : list.filter(function (x) { return x.p.getClientRects().length; });   /* not in a journal the reader has hidden */
+    if (seen.length) list = seen;
+    if (list[0].away) { pick = list[0]; kicker = pick.away; }
+    else if (scrollMode) {
+      var here = currentBlock();
+      list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
+      if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
+    } else {
+      var queue = [], shown = null, k = 0;
+      for (var pg = 0; pg <= page; pg++) {
+        while (k < list.length && pageOf(list[k].p) <= pg) queue.push(list[k++]);
+        if (queue.length) { shown = queue.shift(); shown.at = pg; }
+      }
+      if (shown) { pick = shown; kicker = pageOf(shown.p) === page ? "On this page" : shown.at === page ? "From this day" : "Earlier in this chapter"; }
+    }
+    if (!pick) { pick = list[0]; kicker = "Coming up"; }
+    if (facing.pinned !== null) list.forEach(function (x) { if (x.i === facing.pinned) { pick = x; kicker = x.now ? "On this page" : "In this chapter"; } });
+    var key = pick.i + "|" + kicker + "|" + list.length;
+    if (facing.key === key) return;
+    facing.key = key;
+    var it = pick.it, order = list.map(function (x) { return x.i; });
+    box.innerHTML = '<p class="lx-fp-kicker">' + esc(kicker) + "</p>" +
+      '<figure class="lx-fp-fig"><button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>' +
+      "<figcaption>" + esc(capOf(it)) + (it.credit ? "<small>" + esc(it.credit) + "</small>" : "") +
+      (pick.now ? "" : pick.away ? '<a class="lx-fp-go" href="ch-' + ("00" + (it.ch || String(it.at).slice(1, 4))).slice(-3) + ".html#" + esc(it.at) + '">' + (it.date ? "Read " + esc(niceDate(it.date)) : "Read this moment") + " ›</a>" :
+        '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
+      (list.length > 1 ? '<p class="lx-fp-strip-h">' + list.length + " pictures in this chapter</p>" + '<div class="lx-fp-strip">' + list.map(function (x) {
+        return '<button type="button" data-pick="' + x.i + '" aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
+      }).join("") + "</div>" : "");
+    box.querySelector(".lx-fp-big").addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
+    var g = box.querySelector("[data-fp-go]");
+    if (g) g.addEventListener("click", function () { facing.pinned = null; backTo(pick.p); });
+    box.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () { facing.pinned = +b.dataset.pick; facingRender(); });
+    });
+    var cur = box.querySelector('.lx-fp-strip [aria-current="true"]');
+    var strip = box.querySelector(".lx-fp-strip");   /* centre the current thumbnail, without scrolling the page */
+    if (cur && strip) strip.scrollLeft = Math.max(0, cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
+    box.scrollTop = 0;
+  }
+  function facingMap() {
+    var box = facing.body;
+    if (journey) {
+      var date = nowDate(), today = journeyDay(date);
+      var cap = today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "";
+      if (facing.mapKey === date && facing.map) { var c0 = box.querySelector(".lx-fp-cap span"); if (c0) c0.innerHTML = cap; return; }
+      if (facing.map) { facing.map.destroy(); facing.map = null; }
+      facing.mapKey = date;
+      box.classList.add("lx-fp-full");
+      box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span>' + cap + '</span><span class="lx-ai">Camps placed by AI, approximate. <a href="journey/">Fly the whole journey ›</a></span></p>';
+      loadMapScript().then(function (L) {
+        if (!L || !facing || facing.now !== "map" || facing.mapKey !== date) return;
+        var m = L.create(box.querySelector(".lx-fp-map"), { data: journeyMapData(today), compact: false });
+        facing.map = m;
+        m.update(today ? today.h : null, [], false);
+      }).catch(function () {});
+      return;
+    }
+    var here = pagePlaces();
+    if (!facing.map) {
+      facing.mapKey = "places";
+      box.classList.add("lx-fp-full");
+      box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span></span></p>';
+      mapOn(box.querySelector(".lx-fp-map"), false).then(function (m) {
+        if (!m) return;
+        if (!facing || facing.now !== "map") { m.destroy(); return; }
+        facing.map = m; facingMap();
+      });
+      return;
+    }
+    facing.map.update(here.at, here.ids);
+    var now = facing.map.sceneAt(here.at), c = box.querySelector(".lx-fp-cap span");
+    if (c) c.innerHTML = now ? (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" : "";
+  }
+  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); }, 160); });
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
     if (!tabPanel || e.target.closest(".lx-tabs")) return;

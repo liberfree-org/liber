@@ -2195,7 +2195,8 @@
     }).join("");
     return '<div class="lx-kicker">Members</div>' +
       (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
-      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' :
+      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' +
+        (A.signOut ? '<a href="#" data-signout>Sign out</a>' : "") :
         '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
@@ -2384,6 +2385,12 @@
         else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast("Link to your notes copied"); });
         else window.prompt("Link to your notes", u);
       }).catch(function (x) { toast("Couldn’t share: " + x.message); });
+    });
+    var so = s.querySelector("[data-signout]");
+    if (so) so.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.LiberAccount.signOut().then(function () { closeSheet(); settingsPanel(); toast("Signed out"); })
+        .catch(function (x) { toast("Couldn’t sign out: " + x.message); });
     });
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
