@@ -271,8 +271,8 @@ ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse
 ${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
   ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
 </section>` : ""}
-${bySlug.get("the-journals-of-lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
-  ${botdCard(bySlug.get("the-journals-of-lewis-and-clark"), "", "New · The Lewis and Clark journals, day by day")}
+${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
+  ${botdCard(bySlug.get("lewis-and-clark"), "", "New · Lewis and Clark, with every day of their journals")}
 </section>` : ""}
 <section class="botd" id="botd" aria-label="Book of the Day">
   ${botdCard(botdToday, "", "Book of the Day")}
