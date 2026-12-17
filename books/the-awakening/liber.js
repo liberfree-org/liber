@@ -2856,7 +2856,9 @@
       ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
       ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
       ".lx-cal-d em{position:absolute;top:.15rem;right:.3rem;font-style:normal;color:var(--accent,#7a2e2a);font-size:.7rem}" +
-      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}" +
+      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}.lx-cal-away{border-style:dashed}.lx-cal-away b{color:var(--muted,#777)}" +
+      ".lx-cal-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .6rem}.lx-cal-bar strong{font-size:1rem}" +
+      ".lx-cal-step{width:2.4rem;height:2.4rem;border:1px solid var(--rule,#ddd);border-radius:50%;background:none;color:inherit;font:600 1.3rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}.lx-cal-step:disabled{opacity:.3;cursor:default}" +
       ".lx-tp-foot{margin-top:1rem;font-size:.85rem}.lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
     document.head.appendChild(st);
   }
@@ -3353,24 +3355,44 @@
       });
       hookGo(box, list);
     },
-    calendar: function (box, head) {
-      var days = (journey.all || []).filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+    calendar: function (box, head, ds, o, ym) {
+      /* One month at a time; ‹ › step through the months of the journey. Days on other pages open those pages. */
+      var all = journey.all || [], here = all.filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+      if (!all.length) return;
+      var months = [];
+      all.forEach(function (d) { var m = d.date.slice(0, 7); if (months[months.length - 1] !== m) months.push(m); });
+      ym = ym || (today && months.indexOf(today.slice(0, 7)) >= 0 ? today.slice(0, 7) : (here[0] || all[0]).date.slice(0, 7));
+      var mi = months.indexOf(ym), days = all.filter(function (d) { return d.date.slice(0, 7) === ym; });
       var pics = {};
-      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.ch === chapterNo) pics[it.date] = 1; });
-      var lead = days.length ? (new Date(days[0].date + "T12:00:00Z").getUTCDay() + 6) % 7 : 0;
-      var cells = [];
+      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.date) pics[it.date] = 1; });
+      var first = new Date(ym + "-01T12:00:00Z"), lead = (first.getUTCDay() + 6) % 7, cells = [];
+      var have = {}; days.forEach(function (d) { have[d.date] = d; });
+      var last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
       for (var i = 0; i < lead; i++) cells.push("<span></span>");
-      days.forEach(function (d) {
-        var n = +d.date.slice(8), who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
-        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (d.h ? "" : " lx-cal-none") + '" data-h="' + esc(d.h || "") + '"' + (d.h ? "" : " disabled") + ">" +
+      for (var n = 1; n <= last; n++) {
+        var date = ym + "-" + ("0" + n).slice(-2), d = have[date];
+        if (!d) { cells.push('<button class="lx-cal-d lx-cal-none" disabled><b>' + n + "</b><span></span></button>"); continue; }
+        var who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
+        var away = d.ch !== chapterNo;
+        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (away ? " lx-cal-away" : "") + (d.h ? "" : " lx-cal-none") + '"' +
+          (d.h ? ' data-h="' + esc(d.h) + '" data-ch="' + d.ch + '"' : " disabled") + (away && d.h ? ' title="On another page"' : "") + ">" +
           "<b>" + n + "</b>" + (pics[d.date] ? '<em aria-label="pictures">▪</em>' : "") + "<span>" + who + "</span></button>");
-      });
-      var dt = days.length ? new Date(days[0].date + "T12:00:00Z") : null;
-      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') +
+      }
+      var name = first.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+      var nav = '<div class="lx-cal-bar"><button class="lx-cal-step" data-step="-1" aria-label="Previous month"' + (mi > 0 ? "" : " disabled") + ">‹</button>" +
+        "<strong>" + esc(name) + "</strong>" +
+        '<button class="lx-cal-step" data-step="1" aria-label="Next month"' + (mi < months.length - 1 ? "" : " disabled") + ">›</button></div>";
+      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') + nav +
         '<div class="lx-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>' + cells.join("") + "</div>" +
         '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
-      void dt;
-      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () { backTo(document.getElementById(b.dataset.h)); }); });
+      box.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () {
+        var to = months[mi + +b.dataset.step]; if (to) TAB_PANELS.calendar(box, head, ds, o, to);
+        var f = box.querySelector('[data-step="' + b.dataset.step + '"]'); if (f && !f.disabled) f.focus();
+      }); });
+      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () {
+        if (+b.dataset.ch === chapterNo) backTo(document.getElementById(b.dataset.h));
+        else location.href = "ch-" + ("00" + b.dataset.ch).slice(-3) + ".html" + location.search + "#" + b.dataset.h;
+      }); });
     },
     map: function (box, head, ds, o) {
       if (journey) return journeyMap(box, head);
