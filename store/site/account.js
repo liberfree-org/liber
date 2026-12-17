@@ -135,15 +135,30 @@
   }
 
   function signOut() {
-    return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); });
+    return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); save(OWNED, null); });
   }
-  /* Books bought with this account's email: the store's API checks and sets this device's pass. */
+  /* Books bought with this account's email: the store's API checks and sets this device's pass.
+     Runs on sign-in and again on signed-in store pages, so a book bought on another device (or in Safari,
+     when reading in the Home Screen app) opens here without signing out and back in. */
+  var OWNED = "bookstream:owned";
+  function owned() { return (load(OWNED, {}) || {}).slugs || []; }
   function restorePurchases() {
     return token().then(function (t) {
-      if (!t) return [];
+      if (!t) return owned();
       return fetch("/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
-        .then(function (r) { return r.json(); }).then(function (d) { return d.slugs || []; });
-    }).catch(function () { return []; });
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.slugs) return owned();
+          save(OWNED, { slugs: d.slugs, t: Date.now() });
+          try { window.dispatchEvent(new CustomEvent("bookstream-owned", { detail: { slugs: d.slugs } })); } catch (e) {}
+          return d.slugs;
+        });
+    }).catch(function () { return owned(); });
+  }
+  /* Pages that show what you own (a book's store page, the Account page) check every time; others at most every 10 minutes. */
+  function maybeRestore() {
+    if (!signedIn()) return;
+    var c = load(OWNED, {}) || {};
+    if (document.querySelector("[data-owned], #account") || !c.t || Date.now() - c.t > 600000) restorePurchases();
   }
 
   function afterSignIn() {
@@ -264,7 +279,7 @@
       save(SHARES, log.slice(0, 200));
     }, true);
   })();
-  if (signedIn()) setTimeout(function () { seeDevice(); syncList(); }, 1500);
+  if (signedIn()) setTimeout(function () { seeDevice(); syncList(); maybeRestore(); }, 1500);
 
   /* What each tier includes: shown in the reader's ⚙ › Members and on the Account page. Edit freely. */
   var TIERS = [
@@ -277,7 +292,7 @@
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
     membership: membership, premium: premium,
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, shareNotes: shareNotes, sharedNotes: sharedNotes,
-    rest: rest, signOut: signOut, restorePurchases: restorePurchases,
+    rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
