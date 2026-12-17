@@ -114,11 +114,18 @@ function paywall(b, path) {
 (function () {
   var A = window.LiberAccount, a = document.getElementById("restore");
   if (!A || !A.signedIn() || !A.restorePurchases) return;
-  a.textContent = "Open my purchased books on this device";
-  a.addEventListener("click", function (e) {
-    e.preventDefault();
-    A.restorePurchases().then(function (s) { if (${JSON.stringify([b.slug, ...(aliases.get(b.slug) || [])])}.some(function (x) { return s.indexOf(x) >= 0; })) location.reload(); else a.textContent = "No purchase of this book under " + A.email() + "."; });
-  });
+  /* Signed in: check the account's purchases straight away, and open the book if this account bought it. */
+  var mine = ${JSON.stringify([b.slug, ...(aliases.get(b.slug) || [])])};
+  function check() {
+    a.textContent = "Checking your purchases…";
+    A.restorePurchases().then(function (s) {
+      var tried = false; try { tried = sessionStorage.getItem("bs-reopened") === location.pathname; sessionStorage.setItem("bs-reopened", location.pathname); } catch (e) {}
+      if (mine.some(function (x) { return s.indexOf(x) >= 0; }) && !tried) { location.reload(); return; }
+      a.textContent = "No purchase of this book under " + A.email() + ". Check again";
+    });
+  }
+  a.addEventListener("click", function (e) { e.preventDefault(); check(); });
+  check();
 })();
 </script>
 </body>
