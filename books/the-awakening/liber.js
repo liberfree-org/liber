@@ -3010,7 +3010,7 @@
     if (tabPanel) { tabPanel.remove(); tabPanel = null; }
   }
   function openTab(id, tapped) {
-    if (facing && FACING_MEDIA[id]) { facingShow(id); return; }   /* pictures and map live on the facing page */
+    if (facing && FACING_MEDIA[id]) { save(bookKey + "facing-pick", id); facingShow(id); return; }   /* pictures and map live on the facing page */
     var t = tabList.filter(function (x) { return x.id === id; })[0];
     if (!t) return;
     closeSheet();
@@ -3484,8 +3484,12 @@
   function facingStart() {
     facingStyle();
     var tabs = facingTabs(), keep = currentBlock();
-    var saved = load(bookKey + "facing-tab", "");
-    facing = { tabs: tabs, now: tabs.indexOf(saved) >= 0 ? saved : tabs[0], map: null, mapKey: null, pinned: null, key: null, timer: null };
+    /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
+       find it; after that the facing page opens on pictures. */
+    var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
+    if (tabs.indexOf(saved) >= 0) first = saved;
+    else if (tabs.indexOf("map") >= 0 && !load(bookKey + "facing-map-seen", "")) { first = "map"; save(bookKey + "facing-map-seen", "1"); }
+    facing = { tabs: tabs, now: first, map: null, mapKey: null, pinned: null, key: null, timer: null };
     var pane = el("aside", "lx-ui lx-fp", '<div class="lx-fp-body" id="lx-fp-body" role="tabpanel" tabindex="-1"></div>');
     pane.setAttribute("aria-label", "Pictures and map for this page");
     var bar = el("nav", "lx-tabs lx-fp-tabs");
@@ -3493,7 +3497,7 @@
     tabs.forEach(function (id) {
       var b = el("button", "", tabIcon(id) + "<span>" + FACING_MEDIA[id] + "</span>");
       b.type = "button"; b.setAttribute("role", "tab"); b.dataset.fp = id; b.setAttribute("aria-controls", "lx-fp-body");
-      b.addEventListener("click", function () { facingShow(id); });
+      b.addEventListener("click", function () { save(bookKey + "facing-pick", id); facingShow(id); });
       bar.appendChild(b);
     });
     var sw = el("button", "lx-fp-swap", '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4 M20 16H5l4 4"/></svg><span>Swap</span>');
@@ -3533,7 +3537,7 @@
   }
   function facingShow(id) {
     if (!facing) return;
-    facing.now = id; save(bookKey + "facing-tab", id);
+    facing.now = id;
     facing.bar.querySelectorAll("[data-fp]").forEach(function (b) {
       var on = b.dataset.fp === id;
       b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
