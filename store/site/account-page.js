@@ -71,7 +71,7 @@
   function shell() {
     box.innerHTML =
       '<header class="me-head"><div class="me-avatar" id="me-av" aria-hidden="true"></div><div><p class="me-name" id="me-name"></p>' +
-        '<p class="me-sub" id="me-sub"></p></div></header>' +
+        '<p class="me-sub" id="me-sub"></p><p class="me-act" id="me-act"></p></div></header>' +
       '<div class="me-stats" id="me-stats"></div>' +
       '<section class="me-sec" aria-labelledby="h-books"><h2 id="h-books">My books</h2>' +
         '<div class="me-tabs" role="tablist" id="me-tabs"></div><div id="me-books"><p class="note">Loading…</p></div></section>' +
@@ -121,9 +121,12 @@
     document.getElementById("me-av").textContent = (name.charAt(0) || "B").toUpperCase();
     document.getElementById("me-name").textContent = name;
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
-      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) + " · " : "") + '<a href="#" id="me-out">Sign out</a>' : "Reading privately on this device");
+      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "Signed in") : "Not signed in. Reading privately on this device.");
+    /* Always a plain button here, so readers can find how to sign in or out without scrolling. */
+    document.getElementById("me-act").innerHTML = (A.signedIn() ? '<button class="btn small" id="me-out" type="button">Sign out</button>' :
+        '<a class="btn small" href="#h-member" id="me-in">Sign in</a>');
     var out = document.getElementById("me-out");
-    if (out) out.addEventListener("click", function (e) { e.preventDefault(); A.signOut().then(render); });
+    if (out) out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
     var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
       [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
