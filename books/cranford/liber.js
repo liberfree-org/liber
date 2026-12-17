@@ -144,10 +144,10 @@
       return;
     }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
-    spread = wantSpread(w, main.clientHeight);
+    spread = !facing && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
     root.classList.toggle("lx-spread", spread);
     var unit = spread ? w / 2 : w;                 /* one column = one book page */
-    var margin = spread ? Math.max(24, (unit - 560) / 2) : Math.max(20, (w - 600) / 2);
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : facing ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
     root.style.setProperty("--page-height", main.clientHeight + "px");
@@ -166,6 +166,7 @@
     if (listen && !listen.turning && !scrollMode) listen.moved = true;
     remember();
     updateMedia();
+    facingSync();
   }
   function updateCounter() {
     var t;
@@ -2339,6 +2340,8 @@
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
+      (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
+        "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs <em style="font-weight:400">(experiment)</em></strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more.</small></span></label>" : "") +
       layersBlock +
@@ -2419,6 +2422,8 @@
     });
     var two = s.querySelector("[data-two-pages]");
     two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
+    var fBox = s.querySelector("[data-facing]");
+    if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save("liber:tabs", tabsBox.checked);
       location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
@@ -2853,8 +2858,8 @@
   function startTabs() {
     /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
     if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
-    if (!tabsWanted || !isChapter || !manifest || tabsBar) return;
-    loadJourney().then(buildTabs);
+    if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
+    loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
   }
   function buildTabs() {
     if (tabsBar) return;
@@ -2982,6 +2987,7 @@
     if (tabPanel) { tabPanel.remove(); tabPanel = null; }
   }
   function openTab(id, tapped) {
+    if (facing && FACING_MEDIA[id]) { facingShow(id); return; }   /* pictures and map live on the facing page */
     var t = tabList.filter(function (x) { return x.id === id; })[0];
     if (!t) return;
     closeSheet();
@@ -3380,6 +3386,208 @@
     }).catch(function () {});
     box.querySelectorAll("[data-fly]").forEach(function (b) { b.addEventListener("click", function () { if (tabMap) { tabMap.fly(b.dataset.fly); tabPanel.scrollTop = 0; } }); });
   }
+  /* ---------- facing pages (a book opts in with "layout": "facing" in book.json) ----------
+     On a computer or tablet the screen is an open book: the text on one page and, on the facing page,
+     the pictures and the map for the part being read. The text's tabs (Text, Calendar, Notes…) sit under
+     the text; the picture tabs (Pictures, Map) sit under the facing page. Phones keep one page and one bar.
+     On by default for such a book; the reader can turn it off in settings (⚙) or swap the two sides.
+     Pictures stay out of the text flow: the facing page shows them beside it. */
+  var FACING_MEDIA = { pictures: "Pictures", map: "Map" };
+  var facing = null, facingPref = load(bookKey + "facing", true) !== false, facingSide = load(bookKey + "facing-side", "right") === "left" ? "left" : "right";
+  function facingBook() { return isChapter && !!manifest && manifest.layout === "facing"; }
+  function facingFits() { return innerWidth >= 720 && innerHeight >= 460; }
+  function facingWanted() { return facingBook() && facingPref && facingFits(); }
+  function facingTabs() {
+    var out = [];
+    var plates = layerData.plates || null;
+    if ((journey && plates && plates.items.length) || (!journey && layerInfo("plates"))) out.push("pictures");
+    if (journey || layerInfo("places")) out.push("map");
+    return out;
+  }
+  function facingStyle() {
+    if (document.getElementById("lx-facing-css")) return;
+    var st = document.createElement("style");
+    st.id = "lx-facing-css";
+    st.textContent =
+      "html.lx-facing body{padding-right:50%}html.lx-facing.lx-facing-left body{padding-right:0;padding-left:50%}" +
+      "html.lx-facing .lx-tabpanel{right:50%}html.lx-facing.lx-facing-left .lx-tabpanel{right:0;left:50%}" +
+      "html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=map],html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=pictures]{display:none}" +
+      ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
+        "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
+      "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
+      ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem}" +
+      ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
+      ".lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}" +
+      ".lx-fp-fig{margin:0;display:flex;flex-direction:column;align-items:center}" +
+      ".lx-fp-fig button.lx-fp-big{border:0;padding:0;background:none;cursor:zoom-in;max-width:100%;display:block}" +
+      ".lx-fp-fig img{display:block;max-width:100%;max-height:calc(100vh - 21rem);max-height:calc(100dvh - 21rem);object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
+      ".lx-fp-fig figcaption{max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
+      ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
+      ".lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}" +
+      ".lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:1.1rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}" +
+      ".lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}" +
+      ".lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}.lx-fp-strip button:hover{opacity:1}" +
+      ".lx-fp-strip img{display:block;height:64px;width:auto;max-width:120px;object-fit:cover;border-radius:.2rem}" +
+      ".lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:1rem 0 0}" +
+      ".lx-fp-empty{color:var(--muted,#777);text-align:center;margin:30vh auto 0;max-width:22rem;font-size:.95rem}" +
+      ".lx-fp-map{flex:1;min-height:0}" +
+      ".lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}.lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}" +
+      ".lx-fp-tabs .lx-fp-swap{flex:0 0 auto;min-width:3.2rem}" +
+      "@media print{.lx-fp{display:none}html.lx-facing body{padding:0}}";
+    document.head.appendChild(st);
+  }
+  function facingCheck() {
+    if (!isChapter || !manifest) return;
+    var want = facingWanted() && facingTabs().length > 0;
+    if (want && !facing) facingStart();
+    else if (!want && facing) facingStop();
+  }
+  function facingStart() {
+    facingStyle();
+    var tabs = facingTabs(), keep = currentBlock();
+    var saved = load(bookKey + "facing-tab", "");
+    facing = { tabs: tabs, now: tabs.indexOf(saved) >= 0 ? saved : tabs[0], map: null, mapKey: null, pinned: null, key: null, timer: null };
+    var pane = el("aside", "lx-ui lx-fp", '<div class="lx-fp-body" id="lx-fp-body" role="tabpanel" tabindex="-1"></div>');
+    pane.setAttribute("aria-label", "Pictures and map for this page");
+    var bar = el("nav", "lx-tabs lx-fp-tabs");
+    bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Pictures and map");
+    tabs.forEach(function (id) {
+      var b = el("button", "", tabIcon(id) + "<span>" + FACING_MEDIA[id] + "</span>");
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.fp = id; b.setAttribute("aria-controls", "lx-fp-body");
+      b.addEventListener("click", function () { facingShow(id); });
+      bar.appendChild(b);
+    });
+    var sw = el("button", "lx-fp-swap", '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4 M20 16H5l4 4"/></svg><span>Swap</span>');
+    sw.type = "button"; sw.setAttribute("aria-label", "Swap the text and picture pages");
+    sw.addEventListener("click", function () { facingSide = facingSide === "left" ? "right" : "left"; save(bookKey + "facing-side", facingSide); facingSides(); });
+    bar.appendChild(sw);
+    bar.addEventListener("keydown", function (e) {
+      var bs = [].slice.call(bar.querySelectorAll("button")), i = bs.indexOf(document.activeElement);
+      if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault(); e.stopPropagation();
+      bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
+    });
+    pane.appendChild(bar);
+    if (!document.querySelector(".lx-tabs:not(.lx-fp-tabs)")) { tabsStyle(); }
+    document.body.appendChild(pane);
+    facing.pane = pane; facing.bar = bar; facing.body = pane.querySelector(".lx-fp-body");
+    if (tabNow === "map" || tabNow === "pictures") { closePanel(); tabNow = tabText; markTabs(); }
+    root.classList.add("lx-facing");
+    facingSides();
+    layout(); goTo(keep);
+    facingShow(facing.now);
+  }
+  function facingSides() {
+    root.classList.toggle("lx-facing-left", facingSide === "left");
+    placePanel();
+    if (facing && facing.map) setTimeout(function () { if (facing && facing.map) facing.map.resize(); }, 60);
+  }
+  function facingStop() {
+    var keep = currentBlock();
+    if (facing.map) facing.map.destroy();
+    clearTimeout(facing.timer);
+    facing.pane.remove(); facing = null;
+    root.classList.remove("lx-facing", "lx-facing-left");
+    layout(); goTo(keep); placePanel();
+  }
+  function facingShow(id) {
+    if (!facing) return;
+    facing.now = id; save(bookKey + "facing-tab", id);
+    facing.bar.querySelectorAll("[data-fp]").forEach(function (b) {
+      var on = b.dataset.fp === id;
+      b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    facing.body.setAttribute("aria-labelledby", "");
+    if (id !== "map" && facing.map) { facing.map.destroy(); facing.map = null; facing.mapKey = null; }
+    facing.key = null; facing.pinned = null;
+    facingRender();
+  }
+  /* After every page turn (and a change of journal keeper): what the facing page shows follows the text. */
+  function facingSync() {
+    if (!facing) return;
+    clearTimeout(facing.timer);
+    facing.timer = setTimeout(function () { if (facing) { facing.pinned = null; facingRender(); } }, 90);
+  }
+  function facingRender() {
+    if (!facing) return;
+    if (facing.now === "map") return facingMap();
+    var job = journey ? Promise.resolve(layerData.plates) : getLayer("plates");
+    job.then(function (d) { if (facing && facing.now === "pictures") facingPictures(d); });
+  }
+  function facingPictures(d) {
+    var box = facing.body, list = d ? chapterItems(d) : [];
+    box.classList.remove("lx-fp-full");
+    if (!list.length) {
+      if (facing.key === "none") return;
+      facing.key = "none";
+      box.innerHTML = '<p class="lx-fp-empty">No pictures for this chapter.' + (facing.tabs.indexOf("map") >= 0 ? ' <button class="lx-fp-go" data-fp-map>Show the map ›</button>' : "") + "</p>";
+      var mb = box.querySelector("[data-fp-map]");
+      if (mb) mb.addEventListener("click", function () { facingShow("map"); });
+      return;
+    }
+    /* The picture for this page: one placed on it, else the last one before it, else the next one to come. */
+    var here = currentBlock(), pick = null, kicker = "";
+    list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
+    if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
+    if (!pick) { pick = list[0]; kicker = "Coming up"; }
+    if (facing.pinned !== null) list.forEach(function (x) { if (x.i === facing.pinned) { pick = x; kicker = x.now ? "On this page" : "In this chapter"; } });
+    var key = pick.i + "|" + kicker + "|" + list.length;
+    if (facing.key === key) return;
+    facing.key = key;
+    var it = pick.it, order = list.map(function (x) { return x.i; });
+    box.innerHTML = '<p class="lx-fp-kicker">' + esc(kicker) + "</p>" +
+      '<figure class="lx-fp-fig"><button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>' +
+      "<figcaption>" + esc(capOf(it)) + (it.credit ? "<small>" + esc(it.credit) + "</small>" : "") +
+      (pick.now ? "" : '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
+      (list.length > 1 ? '<p class="lx-fp-strip-h">' + list.length + " pictures in this chapter</p>" + '<div class="lx-fp-strip">' + list.map(function (x) {
+        return '<button type="button" data-pick="' + x.i + '" aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
+      }).join("") + "</div>" : "");
+    box.querySelector(".lx-fp-big").addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
+    var g = box.querySelector("[data-fp-go]");
+    if (g) g.addEventListener("click", function () { facing.pinned = null; backTo(pick.p); });
+    box.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () { facing.pinned = +b.dataset.pick; facingRender(); });
+    });
+    var cur = box.querySelector('.lx-fp-strip [aria-current="true"]');
+    var strip = box.querySelector(".lx-fp-strip");   /* centre the current thumbnail, without scrolling the page */
+    if (cur && strip) strip.scrollLeft = Math.max(0, cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
+    box.scrollTop = 0;
+  }
+  function facingMap() {
+    var box = facing.body;
+    if (journey) {
+      var date = nowDate(), today = journeyDay(date);
+      var cap = today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "";
+      if (facing.mapKey === date && facing.map) { var c0 = box.querySelector(".lx-fp-cap span"); if (c0) c0.innerHTML = cap; return; }
+      if (facing.map) { facing.map.destroy(); facing.map = null; }
+      facing.mapKey = date;
+      box.classList.add("lx-fp-full");
+      box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span>' + cap + '</span><span class="lx-ai">Camps placed by AI, approximate. <a href="journey/">Fly the whole journey ›</a></span></p>';
+      loadMapScript().then(function (L) {
+        if (!L || !facing || facing.now !== "map" || facing.mapKey !== date) return;
+        var m = L.create(box.querySelector(".lx-fp-map"), { data: journeyMapData(today), compact: false });
+        facing.map = m;
+        m.update(today ? today.h : null, [], false);
+      }).catch(function () {});
+      return;
+    }
+    var here = pagePlaces();
+    if (!facing.map) {
+      facing.mapKey = "places";
+      box.classList.add("lx-fp-full");
+      box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span></span></p>';
+      mapOn(box.querySelector(".lx-fp-map"), false).then(function (m) {
+        if (!m) return;
+        if (!facing || facing.now !== "map") { m.destroy(); return; }
+        facing.map = m; facingMap();
+      });
+      return;
+    }
+    facing.map.update(here.at, here.ids);
+    var now = facing.map.sceneAt(here.at), c = box.querySelector(".lx-fp-cap span");
+    if (c) c.innerHTML = now ? (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" : "";
+  }
+  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); }, 160); });
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
     if (!tabPanel || e.target.closest(".lx-tabs")) return;
