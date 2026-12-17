@@ -234,6 +234,7 @@
         }
         if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", mode === k ? "visible" : "none");
       });
+      satLabels(mode === "satellite");
       map.setPaintProperty("journey", "line-opacity", mode === "book" ? 0.55 : 0.95);
       map.setPaintProperty("journey", "line-width", mode === "book" ? 2.2 : 3.5);
       map.setPaintProperty("journey", "line-color", mode === "satellite" ? "#ffd54a" : colours.line);
@@ -251,6 +252,43 @@
         box.appendChild(legend);
       }
       if (popup) popup.remove();
+    }
+    /* Over a photo the paper map's soft brown labels vanish: white type, a dark outline, a size up, in Medium weight. */
+    var labelsWas = null;
+    function bigger(e) {
+      if (typeof e === "number") return Math.round(e * 1.25 * 10) / 10;
+      if (Array.isArray(e) && (e[0] === "interpolate" || e[0] === "step")) {
+        var out = e.slice(), first = 4;
+        if (e[0] === "step") out[2] = ["*", 1.25, e[2]];
+        for (var i = first; i < out.length; i += 2) out[i] = ["*", 1.25, out[i]];
+        return out;
+      }
+      return e;
+    }
+    function satLabels(on) {
+      var layers = map.getStyle().layers.filter(function (l) { return l.type === "symbol" && l.source && l.source.indexOf("protomaps") === 0 || l.type === "symbol" && /^detail/.test(l.source || ""); });
+      if (on && !labelsWas) {
+        labelsWas = layers.map(function (l) {
+          return { id: l.id, color: map.getPaintProperty(l.id, "text-color"), halo: map.getPaintProperty(l.id, "text-halo-color"),
+            width: map.getPaintProperty(l.id, "text-halo-width"), size: map.getLayoutProperty(l.id, "text-size"), font: map.getLayoutProperty(l.id, "text-font") };
+        });
+        labelsWas.forEach(function (w) {
+          map.setPaintProperty(w.id, "text-color", "#ffffff");
+          map.setPaintProperty(w.id, "text-halo-color", "rgba(10,10,10,0.9)");
+          map.setPaintProperty(w.id, "text-halo-width", 1.8);
+          if (w.size != null) map.setLayoutProperty(w.id, "text-size", bigger(w.size));
+          if (JSON.stringify(w.font || "").indexOf("Italic") < 0) map.setLayoutProperty(w.id, "text-font", ["Noto Sans Medium"]);
+        });
+      } else if (!on && labelsWas) {
+        labelsWas.forEach(function (w) {
+          map.setPaintProperty(w.id, "text-color", w.color);
+          map.setPaintProperty(w.id, "text-halo-color", w.halo);
+          map.setPaintProperty(w.id, "text-halo-width", w.width);
+          map.setLayoutProperty(w.id, "text-size", w.size);
+          map.setLayoutProperty(w.id, "text-font", w.font);
+        });
+        labelsWas = null;
+      }
     }
     var SITE_KINDS = { fort: "Fort", center: "Visitor center", site: "Historic site", camp: "Camp site" };
     function todayControl(t) {
