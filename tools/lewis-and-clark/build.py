@@ -114,32 +114,74 @@ def plain(h):
     return html.unescape(re.sub(r"<[^>]+>", "", h)).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("—", "--")
 
 
-GASS_DAY = re.compile(r"\W*(?:([A-Z][a-z]+day),?\s+)?(\d{1,2})(?:st|nd|rd|th|d)?\b")
 WEEKDAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+MONTHS = "january february march april may june july august september october november december".split()
+GASS_HEAD = re.compile(r"\W*([A-Za-z]+day)[\s,.]+(\S{1,6}?)(?:st|nd|rd|th|tb|d|/)?[\s,.;]+(?:of\s+)?([A-Za-z]+)?", re.I)
+GASS_PINS = {"Four men set out early with tne horses": "1805-02-14"}  # Clark: robbed by Sioux that day
+RAW_GASS = ROOT / "tools/the-journals-of-lewis-and-clark/voices/gass.json"
+# The Gass text is OCR: day numbers come out as "iSth" (18th), "iyd" (13d), "iind" (22nd), "2$th".
+OCR = {"i": "12", "l": "1", "I": "1", "|": "1", "]": "1", "J": "1", "!": "1", "n": "1", "S": "8", "s": "8",
+       "g": "9", "y": "37", "o": "0", "O": "0", "z": "2", "Z": "2", "$": "58"}
 
 
-def gass_true_date(iso, first_para):
-    """The Journals edition files some of Gass's entries a week or two off (his diary was cut by
-    weekday names). His entries start with the day, e.g. "Tuesday 9th.": find the date within three
-    weeks of where it is filed that has that day number and weekday. None when it can't be read."""
-    text = re.sub(r"<[^>]+>", "", first_para)
-    m = GASS_DAY.match(text)
-    if not m:
-        return None
-    wd, n = m.group(1), int(m.group(2))
-    d0 = datetime.date.fromisoformat(iso)
-    hits = []
-    for k in range(-21, 22):
-        d = d0 + datetime.timedelta(days=k)
-        if d.day == n and (wd is None or WEEKDAYS[d.weekday()] == wd):
-            hits.append((abs(k), d))
-    return min(hits)[1].isoformat() if hits else None
+def gass_head(first_para):
+    """(weekday index, possible day numbers, month or None) from the head of a Gass entry."""
+    m = GASS_HEAD.match(re.sub(r"<[^>]+>", "", first_para))
+    if not m or m.group(1).capitalize() not in WEEKDAYS:
+        return None, set(), None
+    opts = [""]
+    for ch in m.group(2):
+        alts = ch if ch.isdigit() else OCR.get(ch)
+        if not alts:
+            opts = []
+            break
+        opts = [o + x for o in opts for x in alts] if ch not in "n" else [o + "11" for o in opts] + [o + "12" for o in opts]
+    nums = {int(o) for o in opts if o and 1 <= int(o) <= 31}
+    mon = (m.group(3) or "").lower()
+    mon = next((i + 1 for i, x in enumerate(MONTHS) if len(mon) >= 3 and x.startswith(mon)), None)
+    if mon:  # he names the month only on the 1st ("SUNDAY 15/ Sept." is the OCR of "1st")
+        nums = {1}
+    return WEEKDAYS.index(m.group(1).capitalize()), nums, mon
+
+
+def gass_dates(heads, start="1804-05-14", end="1806-09-26"):
+    """Date Gass's entries from their order (his diary runs day by day), the weekday each one
+    names (reliable) and its day number and month (OCR, often garbled). The Journals edition
+    stepped from weekday to weekday, so one missed entry slipped every later one by a week
+    (the last entry, Friday 12 September 1806, was filed on the 26th). Here a best path is
+    chosen: dates always go forward, each on its own weekday, a readable day number or month
+    that fits scores, and skipped days cost a little."""
+    D0, D1 = datetime.date.fromisoformat(start), datetime.date.fromisoformat(end)
+    days = [D0 + datetime.timedelta(days=k) for k in range((D1 - D0).days + 1)]
+    NEG = -1e9
+    prev = [{} for _ in heads]  # entry i: {day index: (score, previous day index)}
+    for i, (wd, nums, mon) in enumerate(heads):
+        for k, d in enumerate(days):
+            if wd is not None and d.weekday() != wd:
+                continue
+            gain = (4 if d.day in nums else 0) + (4 if mon and d.month == mon else 0)
+            if i == 0:
+                prev[i][k] = (gain - 0.2 * k, None)
+                continue
+            best = (NEG, None)
+            for j in range(max(0, k - 45), k):  # he skipped March 1805 entirely
+                if j in prev[i - 1]:
+                    sc = prev[i - 1][j][0] - 0.6 * (k - j - 1) + gain
+                    if sc > best[0]:
+                        best = (sc, j)
+            if best[1] is not None:
+                prev[i][k] = best
+    k = max(prev[-1], key=lambda x: prev[-1][x][0])
+    out = []
+    for i in range(len(heads) - 1, -1, -1):
+        out.append(days[k].isoformat())
+        k = prev[i][k][1]
+    return out[::-1]
 
 
 def journal_days():
-    """date -> list of entries (who, h3 text, paragraph HTML list), from the live Journals edition.
-    Gass's entries go on the day his own heading names; one whose day can't be read is kept only
-    where the Gass entries just before and after it are filed on their right day."""
+    """date -> list of entries (who, name, paragraph HTML list), every day of the Journals edition,
+    with Sergeant Gass's entries re-dated by gass_dates()."""
     out, gass = {}, []
     for f in sorted(JOURNALS.glob("ch-*.html")):
         soup = BeautifulSoup(f.read_text(encoding="utf-8"), "html.parser")
@@ -153,18 +195,24 @@ def journal_days():
                 else:
                     ents.append(e)
             out[day["id"][1:]] = ents
-    true = [gass_true_date(iso, e["paras"][0] if e["paras"] else "") for iso, e in gass]
-    for i, (iso, e) in enumerate(gass):
-        t = true[i]
-        if t is None:
-            before = i > 0 and true[i - 1] == gass[i - 1][0]
-            after = i + 1 < len(gass) and true[i + 1] == gass[i + 1][0]
-            if not (before and after):
-                continue
-            t = iso
-        out.setdefault(t, [])
-        if not any(x["who"] == "gass" for x in out[t]):
-            out[t].append(e)
+    gass.sort(key=lambda x: x[0])
+    # date from the raw OCR heads: the Journals edition rewrote garbled day numbers to fit
+    # the (slipped) dates it filed them on (fix_ordinals.py), so its own text can't be trusted
+    raw = json.loads(RAW_GASS.read_text(encoding="utf-8"))
+    assert len(raw) == len(gass) and all(r["date"] == iso for r, (iso, _) in zip(raw, gass))
+    dates = gass_dates([gass_head(r["paras"][0]) for r in raw])
+    for i, r in enumerate(raw):  # unreadable day numbers the order alone can't settle
+        for key, iso in GASS_PINS.items():
+            if key in r["paras"][0]:
+                dates[i] = iso
+    for (iso, e), t in zip(gass, dates):
+        n = datetime.date.fromisoformat(t).day
+        fixed = f"{n}{'th' if 10 <= n <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+        if e["paras"]:
+            e["paras"][0] = re.sub(r"^(\W*[A-Za-z]+day[\s,.]+)\S+?(?=[.,]?\s)", lambda m: m.group(1) + fixed, e["paras"][0], count=1, flags=re.I)
+        out.setdefault(t, []).append(e)
+    moved = sum(1 for (iso, _), t in zip(gass, dates) if iso != t)
+    print("Gass:", len(gass), "entries,", moved, "re-dated; last", dates[-1])
     return out
 
 
@@ -204,122 +252,164 @@ def page(title, n, total, body):
 """
 
 
+def half(iso):
+    d = datetime.date.fromisoformat(iso)
+    return (d.year, d.month, d.day > 15)
+
+
+def range_title(first, last):
+    a, b = datetime.date.fromisoformat(first), datetime.date.fromisoformat(last)
+    if (a.year, a.month) == (b.year, b.month):
+        return f"{a.day}–{b.day} {MONTHS[a.month-1]} {a.year}" if a != b else f"{a.day} {MONTHS[a.month-1]} {a.year}"
+    return f"{a.day} {MONTHS[a.month-1]}{' ' + str(a.year) if a.year != b.year else ''} – {b.day} {MONTHS[b.month-1]} {b.year}"
+
+
+class Writer:
+    """One chapter file: IDs, word count, HTML lines."""
+
+    def __init__(self, n):
+        self.n, self.c, self.pn, self.words, self.out = n, f"c{n:03d}", 0, 0, []
+
+    def nid(self):
+        self.pn += 1
+        return f"{self.c}-p{self.pn:04d}"
+
+    def count(self, h):
+        self.words += len(plain(h).split())
+
+    def block(self, b, ind):
+        if b["kind"] in ("p", "ctr"):
+            self.count(b["html"])
+            cls = ' class="center"' if b["kind"] == "ctr" else ""
+            return f'{ind}<p{cls} id="{self.nid()}">{b["html"]}</p>'
+        if b["kind"] == "quote":
+            inner = []
+            for p in b["paras"]:
+                self.count(p)
+                inner.append(f'{ind}  <p id="{self.nid()}">{p}</p>')
+            return f"{ind}<blockquote>\n" + "\n".join(inner) + f"\n{ind}</blockquote>"
+        if b["kind"] == "table":
+            rows = []
+            for r in b["rows"]:
+                for x in r:
+                    self.count(x)
+                cells = "".join(f'<td{" class=\"num\"" if i else ""}>{x}</td>' for i, x in enumerate(r))
+                rows.append(f'{ind}  <tr id="{self.nid()}">{cells}</tr>')
+            return f'{ind}<table class="estimate">\n' + "\n".join(rows) + f"\n{ind}</table>"
+        raise ValueError(b)
+
+
+def lighton_segments(ch, dates):
+    """{date: [blocks]} for a journey chapter, cut where Lighton names a day."""
+    n = ch["n"]
+    starts = {}
+    for _, phrase, iso in [d for d in dates["days"] if d[0] == n]:
+        if phrase is None:
+            starts[0] = iso
+            continue
+        hit = [i for i, b in enumerate(ch["blocks"]) if phrase in plain(b.get("html", "") + " ".join(b.get("paras", [])))]
+        if len(hit) != 1:
+            raise SystemExit(f"chapter {n}: phrase {phrase!r} found {len(hit)} times")
+        starts[hit[0]] = iso
+    order = sorted(starts)
+    assert [starts[i] for i in order] == sorted(starts[i] for i in order), f"chapter {n}: days out of order"
+    return {starts[i0]: ch["blocks"][i0:(order[k + 1] if k + 1 < len(order) else len(ch["blocks"]))] for k, i0 in enumerate(order)}
+
+
 def main(src):
     chapters = parse_lighton(src)
     assert len(chapters) == 13, len(chapters)
     dates = json.loads((TOOLS / "dates.json").read_text(encoding="utf-8"))
     jdays = journal_days()
+    all_dates = sorted(jdays)
     BOOK.mkdir(parents=True, exist_ok=True)
-    total = len(chapters)
-    toc, book_days = [], []          # book_days: {date, ch, h, who:[...]}
+    for f in BOOK.glob("ch-*.html"):
+        f.unlink()
+    starts = sorted((v, int(k)) for k, v in dates["ranges"].items())
+    # Files: (part, title, kind, payload). Journey parts are cut at half months.
+    files = []
     for ch in chapters:
         n = ch["n"]
-        c = f"c{n:03d}"
-        title = ch["title"]
-        pn = 0
-        words = 0
-
-        def nid():
-            nonlocal pn
-            pn += 1
-            return f"{c}-p{pn:04d}"
-
-        def block_html(b, ind):
-            nonlocal words
-            if b["kind"] == "p":
-                words += len(plain(b["html"]).split())
-                return f'{ind}<p id="{nid()}">{b["html"]}</p>'
-            if b["kind"] == "ctr":
-                words += len(plain(b["html"]).split())
-                return f'{ind}<p class="center" id="{nid()}">{b["html"]}</p>'
-            if b["kind"] == "quote":
-                inner = []
-                for p in b["paras"]:
-                    words += len(plain(p).split())
-                    inner.append(f'{ind}  <p id="{nid()}">{p}</p>')
-                return f"{ind}<blockquote>\n" + "\n".join(inner) + f"\n{ind}</blockquote>"
-            if b["kind"] == "table":
-                rows = []
-                for r in b["rows"]:
-                    words += sum(len(plain(x).split()) for x in r)
-                    cells = "".join(f'<td{" class=\"num\"" if i else ""}>{x}</td>' for i, x in enumerate(r))
-                    rows.append(f'{ind}  <tr id="{nid()}">{cells}</tr>')
-                return f'{ind}<table class="estimate">\n' + "\n".join(rows) + f"\n{ind}</table>"
-            raise ValueError(b)
-
-        out = [f'<section class="chapter" id="{c}">', f'  <h1 id="{c}-h"><span class="ch-no">Chapter {ROMAN[n-1]}</span> {html.escape(title)}</h1>']
-        cuts = [d for d in dates["days"] if d[0] == n]
-        if not cuts:
+        if str(n) not in dates["ranges"]:
+            files.append({"part": n, "lighton": ch, "days": []})
+            continue
+        lo = dates["ranges"][str(n)]
+        nxt = [v for v, k in starts if k == n + 1]
+        hi = nxt[0] if nxt else "9999"
+        seg = lighton_segments(ch, dates)
+        days = [d for d in all_dates if lo <= d < hi]
+        assert set(seg) <= set(days), set(seg) - set(days)
+        group = []
+        for d in days:
+            if group and half(d) != half(group[-1]):
+                files.append({"part": n, "lighton": ch if not any(f["part"] == n for f in files) else None, "days": group, "seg": seg})
+                group = []
+            group.append(d)
+        files.append({"part": n, "lighton": ch if not any(f["part"] == n for f in files) else None, "days": group, "seg": seg})
+    total = len(files)
+    toc, parts, book_days = [], [], []
+    for i, f in enumerate(files, 1):
+        w = Writer(i)
+        ch = chapters[f["part"] - 1]
+        head = f'<span class="ch-no">Chapter {ROMAN[ch["n"]-1]}{" · " + html.escape(ch["title"]) if f["days"] else ""}</span>'
+        if not f["days"]:
+            title = ch["title"]
+            w.out += [f'<section class="chapter" id="{w.c}">', f'  <h1 id="{w.c}-h">{head} {html.escape(title)}</h1>']
             for b in ch["blocks"]:
-                out.append(block_html(b, "  "))
+                w.out.append(w.block(b, "  "))
         else:
-            # Which block starts each day.
-            starts = {}
-            for _, phrase, iso in cuts:
-                if phrase is None:
-                    starts[0] = iso
-                    continue
-                hit = [i for i, b in enumerate(ch["blocks"]) if phrase in plain(b.get("html", "") + " ".join(b.get("paras", [])))]
-                if len(hit) != 1:
-                    raise SystemExit(f"chapter {n}: phrase {phrase!r} found {len(hit)} times")
-                starts[hit[0]] = iso
-            order = sorted(starts)
-            assert [starts[i] for i in order] == sorted(starts[i] for i in order), f"chapter {n}: days out of order"
-            for k, i0 in enumerate(order):
-                i1 = order[k + 1] if k + 1 < len(order) else len(ch["blocks"])
-                iso = starts[i0]
-                out.append(f'  <section class="day" id="d{iso}">')
-                h = nid()
-                out.append(f'    <h2 id="{h}">{day_label(iso)}</h2>')
-                out.append('    <article class="entry narrative" data-who="lighton">')
-                for b in ch["blocks"][i0:i1]:
-                    out.append(block_html(b, "      "))
-                out.append("    </article>")
-                who = ["Lighton"]
-                ents = jdays.get(iso, [])
-                if ents:
-                    out.append(f'    <p class="from-journals" id="{nid()}">From the journals, {day_label(iso)}</p>')
-                for e in ents:
-                    out.append(f'    <article class="entry" data-who="{html.escape(e["who"])}">')
-                    out.append(f'      <h3 id="{nid()}">{html.escape(e["name"])}</h3>')
+            title = range_title(f["days"][0], f["days"][-1])
+            w.out += [f'<section class="chapter month" id="{w.c}">', f'  <h1 id="{w.c}-h">{head if f["lighton"] else ""}{" " if f["lighton"] else ""}{title}</h1>']
+            for iso in f["days"]:
+                w.out.append(f'  <section class="day" id="d{iso}">')
+                h = w.nid()
+                w.out.append(f'    <h2 id="{h}">{day_label(iso)}</h2>')
+                who = []
+                if iso in f["seg"]:
+                    who.append("Lighton")
+                    w.out.append('    <article class="entry narrative" data-who="lighton">')
+                    for b in f["seg"][iso]:
+                        w.out.append(w.block(b, "      "))
+                    w.out.append("    </article>")
+                    if jdays.get(iso):
+                        w.out.append(f'    <p class="from-journals" id="{w.nid()}">From the journals</p>')
+                for e in jdays.get(iso, []):
+                    w.out.append(f'    <article class="entry" data-who="{html.escape(e["who"])}">')
+                    w.out.append(f'      <h3 id="{w.nid()}">{html.escape(e["name"])}</h3>')
                     for p in e["paras"]:
-                        words += len(plain(p).split())
-                        out.append(f'      <p id="{nid()}">{p}</p>')
-                    out.append("    </article>")
-                    w = WHO.get(e["who"], e["who"].title())
-                    if w not in who:
-                        who.append(w)
-                out.append("  </section>")
-                book_days.append({"date": iso, "ch": n, "h": h, "who": who})
-        out.append("</section>")
-        (BOOK / f"ch-{n:03d}.html").write_text(page(title, n, total, "\n".join(out)), encoding="utf-8")
-        toc.append({"file": f"ch-{n:03d}.html", "title": title, "words": words})
+                        w.count(p)
+                        w.out.append(f'      <p id="{w.nid()}">{p}</p>')
+                    w.out.append("    </article>")
+                    k = WHO.get(e["who"], e["who"].title())
+                    if k not in who:
+                        who.append(k)
+                w.out.append("  </section>")
+                book_days.append({"date": iso, "ch": i, "h": h, "who": who})
+        w.out.append("</section>")
+        (BOOK / f"ch-{i:03d}.html").write_text(page(title, i, total, "\n".join(w.out)), encoding="utf-8")
+        toc.append({"file": f"ch-{i:03d}.html", "title": title, "words": w.words})
+        if not parts or parts[-1]["n"] != f["part"]:
+            parts.append({"n": f["part"], "title": f"{ROMAN[f['part']-1]}. {ch['title']}", "from": i})
     (TOOLS / "chapters.json").write_text(json.dumps(toc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    route(book_days, dates)
-    package(toc)
-    print(sum(c["words"] for c in toc), "words,", len(book_days), "days with journals")
+    route(book_days)
+    package(toc, [{"title": p["title"], "from": p["from"]} for p in parts])
+    print(sum(c["words"] for c in toc), "words,", total, "pages,", len(book_days), "days")
 
 
-def route(book_days, dates):
-    """journey/route.json: the Journals' camps and pictures, each day pointed at this book's part for it."""
+def route(book_days):
+    """journey/route.json: the Journals' camps and pictures, each day pointed at its page here."""
     src = json.loads((JOURNALS / "journey" / "route.json").read_text(encoding="utf-8"))
     r = copy.deepcopy(src)
-    ranges = sorted((v, int(k)) for k, v in dates["ranges"].items())
     by_date = {d["date"]: d for d in book_days}
-    days = []
+    days, last = [], None
     for d in src["days"]:
-        ch = [n for start, n in ranges if start <= d["date"]][-1]
-        here = [b for b in book_days if b["ch"] == ch and b["date"] <= d["date"]]
-        cur = here[-1]
-        nd = {k: v for k, v in d.items() if k not in ("entries",)}
-        nd["ch"], nd["h"] = ch, cur["h"]
+        b = by_date.get(d["date"]) or last
+        last = b
+        nd = {k: v for k, v in d.items() if k != "entries"}
+        nd["ch"], nd["h"] = b["ch"], b["h"]
         days.append(nd)
     r["days"] = days
-    r["all"] = [{"date": d["date"], "ch": d["ch"], "h": d["h"], "who": by_date[d["date"]]["who"] if d["date"] in by_date else []}
-                for d in days]
-    missing = [b["date"] for b in book_days if b["date"] not in {d["date"] for d in days}]
-    assert not missing, missing
-    r["title"] = "The route, day by day"
+    r["all"] = [{"date": d["date"], "ch": d["ch"], "h": d["h"], "who": by_date[d["date"]]["who"] if d["date"] in by_date else []} for d in days]
     (BOOK / "journey").mkdir(exist_ok=True)
     (BOOK / "journey" / "route.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -343,14 +433,19 @@ ABOUT_TEXT = (
     "(Boston: Houghton, Mifflin, 1901, Riverside Biographical Series), from the Houghton Mifflin printing of 1905 as transcribed for "
     "<a href=\"https://www.gutenberg.org/ebooks/26775\">Project Gutenberg</a>. Lighton (1866–1923) quotes the journals in Nicholas "
     "Biddle’s 1814 retelling and Elliott Coues’s 1893 edition; his spelling and punctuation are kept.</p>\n"
-    "  <p><strong>The journals.</strong> Wherever Lighton names a day of the journey, that day’s entries follow his text: "
-    "Lewis and Clark as edited by Reuben Gold Thwaites (1904–1905), Sergeant John Ordway (Quaife, 1916) and Sergeant Patrick Gass (1811), "
-    "in the writers’ own spelling, from the Liber edition of <a href=\"https://bookstream.global/the-journals-of-lewis-and-clark/\">The Journals of Lewis and Clark</a>. "
-    "The days were matched to Lighton’s text by Claude, an AI; dates he gives out of order are left as he wrote them, without entries. "
-    "Sergeant Gass’s entries are placed by the day he names at the head of each one; a few whose day could not be read are left out. "
+    "  <p><strong>The journals.</strong> Every day of the journey is here, from 14 May 1804 to 26 September 1806, with all the "
+    "entries kept that day: Meriwether Lewis and William Clark as edited by Reuben Gold Thwaites in <cite>Original Journals of the "
+    "Lewis and Clark Expedition</cite> (1904–1905), from the transcription by Bob Webster and David Widger; Sergeant John Ordway’s "
+    "diary from Milo M. Quaife’s edition (1916); and Sergeant Patrick Gass’s journal from the 1811 text as reprinted in 1904. "
+    "Ordway and Gass were read from scans at the Internet Archive, so a few scanning slips may remain; the editors’ footnotes are "
+    "left out, and so are most courses, distances and celestial observations. The spelling, punctuation and capitals are the writers’ own. "
+    "Gass’s entries are dated from their order in his book and the weekday at the head of each; where the scan garbled his day "
+    "number, it is mended to match.</p>\n"
+    "  <p><strong>Lighton and the days.</strong> Lighton’s chapters about the journey are cut at the days he names, and each part "
+    "goes on the day it tells. The days were matched to his text by Claude, an AI; dates he gives out of order are left as he wrote them. "
     "Use the Text tab to read Lighton alone or one journal at a time.</p>\n"
-    "  <p><strong>The journey.</strong> The map follows the camps of the day you are reading; between the days Lighton names, "
-    "it stays on the last one. The camps were placed by Claude (AI) from general historical reference and are approximate. "
+    "  <p><strong>The journey.</strong> The map follows the camps of the day you are reading. "
+    "The camps were placed by Claude (AI) from general historical reference and are approximate; the notes are by Claude and labeled. "
     "The river line is from Natural Earth (public domain). The map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) "
     "via Protomaps, and land relief from the open Terrain Tiles dataset.</p>\n"
     "  <p><strong>Pictures.</strong> Karl Bodmer’s plates from Maximilian of Wied’s <cite>Reise in das innere Nord-America</cite> "
@@ -367,23 +462,23 @@ PLATES = [  # the chapters off the trail (I-III, XIII) show these; journey chapt
      "Charles Willson Peale, 1807. Independence National Historical Park. Public domain"),
     ("c001-p0012", 1, "images/plates/peale-clark.jpg", 1265, 1600, "William Clark, painted from life by Charles Willson Peale about 1807–08.",
      "Charles Willson Peale, about 1807–08. Independence National Historical Park. Public domain"),
-    ("c013-p0004", 13, "images/plates/st-louis.jpg", 1600, 1136, "St. Louis from the River Below. Lewis was appointed governor of the Louisiana Territory, with its seat at St. Louis, in 1807. George Catlin painted the town in 1832–33.",
+    ("LAST-p0004", 13, "images/plates/st-louis.jpg", 1600, 1136, "St. Louis from the River Below. Lewis was appointed governor of the Louisiana Territory, with its seat at St. Louis, in 1807. George Catlin painted the town in 1832–33.",
      "George Catlin, 1832–33. Smithsonian American Art Museum, gift of Mrs. Joseph Harrison, Jr. Public domain"),
 ]
 
 
-def plates_layer():
+def plates_layer(last):
     (BOOK / "layers").mkdir(exist_ok=True)
     lay = {"liber-layer": "0.1", "kind": "plates", "id": "plates", "title": "Pictures",
            "description": "Portraits of the two captains, and St. Louis, for the chapters before and after the journey. The journey chapters show the pictures for the day being read.",
            "by": "Charles Willson Peale (1807–08) and George Catlin (1832–33). Public domain; credits under each picture.",
            "ai": False, "licence": "public-domain",
-           "items": [{"at": at, "ch": ch, "full": f, "thumb": f, "w": w, "h": h, "caption": cap, "credit": cr} for at, ch, f, w, h, cap, cr in PLATES]}
+           "items": [{"at": at.replace("LAST", f"c{last:03d}"), "ch": last if at.startswith("LAST") else ch, "full": f, "thumb": f, "w": w, "h": h, "caption": cap, "credit": cr} for at, ch, f, w, h, cap, cr in PLATES]}
     (BOOK / "layers" / "plates.json").write_text(json.dumps(lay, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return [{"id": "plates", "file": "layers/plates.json", "title": "Pictures", "about": "Portraits of the two captains, and St. Louis, for the chapters before and after the journey.", "on": True}]
 
 
-def package(toc):
+def package(toc, parts):
     """Reader, styles, map and journey files from the Journals; book.json, contents page, media manifest."""
     for f in ("liber.js", "mimetype"):
         shutil.copy(JOURNALS / f, BOOK / f)
@@ -423,9 +518,10 @@ def package(toc):
         "source": "https://www.gutenberg.org/ebooks/26775",
         "cover": "images/cover.jpg",
         "coverArt": keep.get("coverArt"),
-        "layers": plates_layer() + [l for l in keep.get("layers", []) if l["id"] != "plates"],
+        "layers": plates_layer(len(toc)) + [l for l in keep.get("layers", []) if l["id"] != "plates"],
         "extras": [],
         "chapters": [{"file": c["file"], "title": c["title"], "words": c["words"]} for c in toc],
+        "parts": parts,
         "tabs": True,
         "layout": "facing",
     }
@@ -433,8 +529,16 @@ def package(toc):
         if k in keep:
             m[k] = keep[k]
     bj.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    items = "\n".join(f'    <li><a href="{c["file"]}"><span class="toc-title">{ROMAN[i]}. {html.escape(c["title"])}</span></a></li>'
-                      for i, c in enumerate(toc))
+    items = []
+    for k, pt in enumerate(parts):
+        end = parts[k + 1]["from"] - 1 if k + 1 < len(parts) else len(toc)
+        cs = toc[pt["from"] - 1:end]
+        if len(cs) == 1 and cs[0]["title"] in pt["title"]:
+            items.append(f'    <li><a href="{cs[0]["file"]}"><span class="toc-title">{html.escape(pt["title"])}</span></a></li>')
+        else:
+            sub = "\n".join(f'      <li><a href="{c["file"]}"><span class="toc-title">{html.escape(c["title"])}</span></a></li>' for c in cs)
+            items.append(f'    <li><a href="{cs[0]["file"]}"><span class="toc-title">{html.escape(pt["title"])}</span></a>\n     <ol>\n{sub}\n     </ol></li>')
+    items = "\n".join(items)
     (BOOK / "index.html").write_text(f"""<!doctype html>
 <html lang="en-US">
 <head>
@@ -452,9 +556,9 @@ def package(toc):
   <img class="cover" src="images/cover.jpg" width="1200" height="1800" alt="Lewis and Clark, by William R. Lighton">
   <h1 class="book-title">{TITLE}</h1>
   <p class="book-author">William R. Lighton</p>
-  <p class="book-meta">With the journals of Lewis, Clark, Sergeant Ordway and Sergeant Gass for the days he names · first published 1901</p>
+  <p class="book-meta">With the complete journals of Lewis, Clark, Sergeant Ordway and Sergeant Gass · first published 1901</p>
   <p><a class="start" href="ch-001.html">Start reading</a></p>
-  <p>Lighton tells the whole story in thirteen short chapters. Wherever he reaches a day of the journey, the men’s own journal entries for that day follow. The tabs at the bottom of each page let you read Lighton alone or one journal at a time, follow the camps on the map, see the pictures for the day, or jump to a date on the calendar.</p>
+  <p>Lighton tells the whole story in thirteen short chapters. From the start of the journey, every day has its own place: the men’s own journal entries for the day, and Lighton’s story wherever he reaches it. The tabs at the bottom of each page let you read Lighton alone or one journal at a time, follow the camps on the map, see the pictures for the day, or jump to a date on the calendar.</p>
   <p><a href="journey/">Flyover map (experiment)</a></p>
 </header>
 <nav class="toc" aria-label="Contents">

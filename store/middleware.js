@@ -7,6 +7,7 @@ import catalog from "./catalog.json";
 import upcoming from "./upcoming.json";
 import pathsData from "./paths.json";
 import previewBooks from "./preview-books.json";
+import renamed from "./renamed.json";
 
 const live = new Set(catalog.books.map((b) => b.slug));
 // Books in review are known on preview deployments only (see preview-books.json).
@@ -34,6 +35,24 @@ function known(pathname) {
   return live.has(top);
 }
 
+// ---------- retired editions ----------
+// A book replaced by another edition (renamed.json): its old addresses go to the new book, page by page.
+function movedTo(pathname) {
+  const p = decodeURIComponent(pathname);
+  let m = p.match(/^\/books\/([^/]+)\/?$/);
+  if (m && renamed.books[m[1]]) return `/books/${renamed.books[m[1]].to}/`;
+  m = p.match(/^\/([^/]+?)(\.liber|\.epub)$/);
+  if (m && renamed.books[m[1]]) return `/${renamed.books[m[1]].to}${m[2]}`;
+  m = p.match(/^\/([^/]+)(?:\/(.*))?$/);
+  if (!m || !renamed.books[m[1]]) return null;
+  const r = renamed.books[m[1]];
+  const page = (m[2] || "").split("#")[0];
+  return `/${r.to}/${r.pages[page] || (page.startsWith("journey/") ? page : "")}`;
+}
+// A pass bought under an old slug opens the new edition.
+const aliases = new Map();
+for (const [old, r] of Object.entries(renamed.books)) aliases.set(r.to, [...(aliases.get(r.to) || []), old]);
+
 // ---------- paid books ----------
 // A priced book's store page, contents page and free preview chapters stay open to everyone; its other
 // chapters and its .liber file need a pass: a cookie the purchase endpoints sign (api/_pass.js).
@@ -59,7 +78,7 @@ async function owns(request, slug) {
   if (!(await crypto.subtle.verify("HMAC", key, sig, enc.encode(m[1])))) return false;
   try {
     const body = JSON.parse(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")));
-    return Array.isArray(body.s) && body.s.includes(slug);
+    return Array.isArray(body.s) && [slug, ...(aliases.get(slug) || [])].some((x) => body.s.includes(x));
   } catch (e) { return false; }
 }
 
@@ -109,6 +128,8 @@ function paywall(b, path) {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+  const moved = movedTo(url.pathname);
+  if (moved) return Response.redirect(new URL(moved + url.search, url), 308);
   const lock = lockedSlug(url.pathname);
   if (lock && !(await owns(request, lock))) {
     const b = paid.get(lock);
