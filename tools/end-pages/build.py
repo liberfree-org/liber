@@ -33,7 +33,7 @@ def page(title, book, prev, nxt, body, scroll=False):
 <body>
 <nav class="chapter-nav top" aria-label="Pages">{nav}</nav>
 <main>
-<div class="flow extra {"media-page" if scroll else "book-page"} end-page" id="{title.lower()}">
+<div class="flow extra {"media-page" if scroll else "book-page"} end-page" id="{title.lower().replace(" ", "-")}">
 <h1 class="extra-title">{title}</h1>
 {body}
 </div>
@@ -130,8 +130,9 @@ def build(slug):
     media = []
     if cfg.get("media"):
         sys.path.insert(0, str(Path(__file__).parent))
-        from media import media_pages
+        from media import media_pages, BOOKMARKS_JS
         media = media_pages(root)
+        (root / "reader-lists.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
     seq = [(PAGES[0][0], PAGES[0][1], colophon, False)] + [(f, t_, b, True) for f, t_, b in media] + \
           [(f, t_, b, False) for (f, t_), b in zip(PAGES[1:], [liber, sideways, bookstream])]
     last = book["chapters"][-1]["file"]
