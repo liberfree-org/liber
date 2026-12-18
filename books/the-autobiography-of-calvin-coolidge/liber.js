@@ -20,7 +20,10 @@
   /* Extras (timeline, characters, places, notes, pictures) are reference pages, not the book:
      they always scroll, even when the book is paged. */
   var pageName = location.pathname.split("/").pop() || "index.html";
-  var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName);
+  /* Book pages (title, Rights Page, Contents, Colophon and the other ending pages) are part of
+     the book: they turn page by page like chapters, unless the reader picked Scroll. */
+  var bookPage = !!document.querySelector("main .flow.book-page");
+  var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName) && !bookPage;
   scrollMode = scrollPref || alwaysScroll;
   root.classList.toggle("lx-scroll", scrollMode);
   (function () {
@@ -34,6 +37,11 @@
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
       ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
+      ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;" +
+        "border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);" +
+        "font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
+      ".lx-music::before{content:\"\\266A\"}.lx-music::after{content:\"\";position:absolute;inset:-.5em}" +
+      ".lx-music.lx-lit{background:var(--accent,#7a2e2a);color:#fff}" +
       ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
       "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
@@ -65,6 +73,18 @@
       ".lx-bookplate span{font:600 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#777)}" +
       ".lx-bookplate strong{font:italic 400 1.15rem/1.3 var(--serif,Georgia,serif);overflow-wrap:anywhere}" +
       ".lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}.lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}" +
+      /* Search: a bar under the toolbar (term, ‹ › through the matches, ×); matches marked in the text, the current one strong. */
+      ".lx-find{flex:none;display:flex;align-items:center;gap:.25rem;width:100%;max-width:40rem;margin:0 auto;padding:.15rem .5rem .35rem;box-sizing:border-box;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-find form{flex:1;min-width:0;display:flex;align-items:center;position:relative;margin:0}" +
+      ".lx-find input{flex:1;min-width:0;font:16px/1.2 var(--sans,system-ui,sans-serif);padding:.55rem 4.2em .55rem .85rem;border:1px solid var(--rule,#ccc);border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,var(--ink,#000));color:var(--ink,inherit);-webkit-appearance:none;appearance:none}" +
+      ".lx-find input::-webkit-search-cancel-button{display:none}.lx-find input::placeholder{color:var(--muted,#888);opacity:1}" +
+      ".lx-find-n{position:absolute;right:.85rem;font:.78rem var(--sans,system-ui,sans-serif);color:var(--muted,#888);white-space:nowrap;pointer-events:none}" +
+      ".lx-find button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:.5rem;background:none;color:var(--accent,inherit);font:1.6rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}" +
+      ".lx-find button:disabled{color:var(--rule,#ccc);cursor:default}.lx-find .lx-find-x{color:var(--muted,#888);font-size:1.35rem;min-width:36px}" +
+      ".lx-bar .lx-find-btn.lx-lit{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}" +
+      "mark.lx-hit{background:color-mix(in srgb,#e8b84a 38%,transparent);color:inherit;border-radius:2px}" +
+      "mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}" +
+      "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
       ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
         "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
@@ -128,6 +148,7 @@
   /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
      columns, like an open book. Portrait screens and phones stay one page. */
   var page = 0, pages = 1, width = 1, spread = false, columns = 1;
+  var findPin = false;   /* the page shows the current search match (until the reader turns the page) */
   var twoPages = load("liber:two-pages", false);
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
@@ -195,6 +216,7 @@
     return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
   }
   function go(dir) {
+    findPin = false;
     if (scrollMode) {
       /* One screen at a time (keys, toolbar arrows); past either end, the next or previous chapter. */
       var room = main.scrollHeight - main.clientHeight;
@@ -230,9 +252,11 @@
   function relayout() {
     var anchor = currentBlock();
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
+    /* A search match on screen stays on screen (its paragraph may start a page earlier). */
+    var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
     layout();
     if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
-    else show(anchor ? pageOf(anchor) : 0);
+    else show(hit ? pageOf(hit) : anchor ? pageOf(anchor) : 0);
   }
   /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
   function goTo(el) {
@@ -421,6 +445,7 @@
     money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
+    music: { apply: applyMusic, remove: removeMusic },
     mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -588,6 +613,57 @@
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
      so the page never fills up with underlines. Summaries are Liber's own writing; the link goes to Wikipedia. */
+  /* Music (a "music" layer): period tunes the text mentions, e.g. the fiddle on the expedition.
+     A small ♪ after the paragraph; nothing ever plays by itself. Tapping it pauses the narration,
+     and the narration always wins: when it starts, the music fades out. Items: { at, quote, track };
+     tracks: { id: { title, src, about } }. The button is empty text (CSS draws the ♪), so it is never read aloud. */
+  var music = null;
+  function applyMusic(d, id) {
+    (d.items || []).forEach(function (it) {
+      var p = document.getElementById(it.at), tr = d.tracks && d.tracks[it.track];
+      if (!p || !tr || !tr.src || !section.contains(p) || p.querySelector(".lx-music")) return;
+      var b = el("button", "lx-music");
+      b.type = "button"; b.dataset.layer = id || "music"; b.dataset.track = it.track;
+      b.setAttribute("aria-label", "Play " + (tr.title || "music"));
+      b.title = (tr.title || "Music") + (tr.about ? " · " + tr.about : "");
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleMusic(it.track, tr, b); });
+      p.appendChild(b);
+    });
+  }
+  function removeMusic() {
+    stopMusic(0);
+    document.querySelectorAll(".lx-music").forEach(function (b) { b.remove(); });
+  }
+  function musicLit(track) {
+    document.querySelectorAll(".lx-music").forEach(function (b) { b.classList.toggle("lx-lit", !!track && b.dataset.track === track); });
+  }
+  function toggleMusic(track, tr, btn) {
+    if (music && music.track === track && !music.a.paused) return stopMusic(600);
+    stopMusic(0);
+    if (listen && listen.playing) { pause(); toast("Reading paused for the music"); }
+    var a = new Audio(tr.src);
+    music = { a: a, track: track, fade: 0 };
+    a.volume = 0.85;
+    a.addEventListener("ended", function () { if (music && music.a === a) { music = null; musicLit(null); } });
+    a.addEventListener("error", function () { if (music && music.a === a) { music = null; musicLit(null); toast("The music couldn’t load just now."); } });
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { if (music && music.a === a) { music = null; musicLit(null); } });
+    musicLit(track);
+    toast("♪ " + (tr.title || "Music") + (tr.about ? " · " + tr.about : "") + ". Tap ♪ again to stop.");
+  }
+  /* Fade out over ms (0 = at once). iOS ignores volume, so the stop at the end is what counts there. */
+  function stopMusic(ms) {
+    if (!music) return;
+    var m = music; music = null; musicLit(null);
+    clearInterval(m.fade);
+    if (!ms) { m.a.pause(); m.a.removeAttribute("src"); return; }
+    var v0 = m.a.volume, t0 = Date.now();
+    m.fade = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { m.a.volume = Math.max(0, v0 * (1 - k)); } catch (e) {}
+      if (k >= 1) { clearInterval(m.fade); m.a.pause(); m.a.removeAttribute("src"); }
+    }, 50);
+  }
   function applyWiki(d, id) {
     if (!d.re) {
       var alts = [];
@@ -880,6 +956,8 @@
     if (!isChapter) return Promise.resolve();
     return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
       manifest = withExtensions(m); setAuthor(m);
+      /* Facing-pages books keep their own Two pages setting, on by default: facing pages sit under it. */
+      if (m.layout === "facing" && isChapter) { var tp = load(bookKey + "two-pages", true) !== false; if (tp !== twoPages) { twoPages = tp; relayout(); } }
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
@@ -1168,14 +1246,16 @@
     var box = el("div", "lx-ui lx-light",
       '<button class="lx-close" aria-label="Close">×</button>' +
       '<button class="lx-light-nav prev" aria-label="Previous picture">‹</button>' +
-      '<figure class="lx-light-fig"><img alt=""><figcaption class="lx-light-cap"></figcaption></figure>' +
+      '<figure class="lx-light-fig"><img alt=""><video class="lx-light-vid" controls playsinline preload="metadata" hidden style="max-width:100%;max-height:calc(100vh - 9.5rem);background:#000;box-shadow:0 18px 50px rgba(0,0,0,.55)"></video><figcaption class="lx-light-cap"></figcaption></figure>' +
       '<button class="lx-light-nav next" aria-label="Next picture">›</button>');
-    var img = box.querySelector("img"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
+    var img = box.querySelector("img"), vid = box.querySelector("video"), cap = box.querySelector(".lx-light-cap"), pos = Math.max(0, list.indexOf(i));
     function render() {
       var k = list[pos], it = d.items[k];
       box.classList.remove("lx-in");
       img.onload = function () { box.classList.add("lx-in"); };
-      img.src = it.full; img.alt = capOf(it);
+      vid.pause();
+      if (it.video) { img.hidden = true; img.removeAttribute("src"); vid.hidden = false; vid.poster = it.full; vid.src = it.video; vid.setAttribute("aria-label", capOf(it)); box.classList.add("lx-in"); }
+      else { vid.hidden = true; vid.removeAttribute("src"); img.hidden = false; img.src = it.full; img.alt = capOf(it); }
       var here = isChapter && it.ch === chapterNo;
       cap.innerHTML = '<span class="lx-light-title">' + esc(capOf(it)) + "</span>" +
         '<small>' + esc(it.credit || d.by || "") + "</small>" +
@@ -1183,13 +1263,13 @@
         (here ? "" : ' <a href="ch-' + ("00" + it.ch).slice(-3) + ".html#" + esc(it.at) + '">Read this moment ›</a>') + "</span>";
       box.querySelector(".prev").disabled = pos === 0;
       box.querySelector(".next").disabled = pos === list.length - 1;
-      if (img.complete) box.classList.add("lx-in");
+      if (img.complete || it.video) box.classList.add("lx-in");
     }
     function step(n) { var p = pos + n; if (p < 0 || p >= list.length) return; pos = p; render(); }
     box.querySelector(".prev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
     box.querySelector(".next").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
     box.querySelector(".lx-close").addEventListener("click", function () { closeSheet(); });
-    box.addEventListener("click", function (e) { if (!e.target.closest("a, button")) closeSheet(); });
+    box.addEventListener("click", function (e) { if (!e.target.closest("a, button, video")) closeSheet(); });
     var x0 = null;
     box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", function (e) {
@@ -1201,7 +1281,7 @@
       e.preventDefault(); e.stopPropagation();
     };
     document.addEventListener("keydown", box._key, true);
-    box._cleanup = function () { document.removeEventListener("keydown", box._key, true); };
+    box._cleanup = function () { vid.pause(); document.removeEventListener("keydown", box._key, true); };
     document.body.appendChild(box);
     openSheet = box;
     modal(box);
@@ -1398,6 +1478,9 @@
     var p = e.parsed, bar = narrowBar() && p && !e.isPart && !e.label && p.type.toLowerCase() === "chapter" ? "Ch. " + p.n : barLabel(e.short);
     w.firstChild.textContent = bar;
     w.style.fontSize = bar.length > 13 ? "0.75rem" : bar.length > 10 ? "0.8rem" : "";
+    /* Tight phone: "Ch. 4" becomes "Ch.4" only if the bar would otherwise overflow. */
+    var navBar = w.parentNode;
+    if (/^Ch\. /.test(bar) && navBar.scrollWidth > navBar.clientWidth + 1) w.firstChild.textContent = bar.replace("Ch. ", "Ch.");
     w.setAttribute("aria-label", e.full + ". Go to another chapter");
   }
   function shareUrl(id, quote) {
@@ -1908,6 +1991,7 @@
   function setPlaying(on) {
     if (!listen) return;
     listen.playing = on;
+    if (on) stopMusic(1200);   /* the narration always wins */
     var b = document.querySelector(".lx-player .lx-pp");
     if (b) { b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Play"); }
     if (listenBtn) listenBtn.classList.toggle("lx-lit", on);
@@ -2177,6 +2261,7 @@
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
+        if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
       });
@@ -2322,7 +2407,9 @@
       '<p class="lx-hint">Saves the whole book in the Liber reader, so it opens with no signal.</p>';
   }
   function settingsPanel() {
-    var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
+    /* A book with a Contents page lists its extras there, so Settings leaves them out. */
+    var hasContents = manifest && manifest.extras && manifest.extras.some(function (x) { return x.file === "contents.html"; });
+    var extras = manifest && manifest.extras && !hasContents ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
     }).join("") : "";
     var rows = layerRows();
@@ -2341,7 +2428,7 @@
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
-      (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
+      (facingBook() ? '<label class="lx-toggle lx-sub"' + (twoPages ? "" : ' style="opacity:.5"') + '><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + (twoPages ? "" : " disabled") + '><span><strong>Facing pages</strong>' +
         "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
@@ -2428,8 +2515,12 @@
       });
     });
     var two = s.querySelector("[data-two-pages]");
-    two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
     var fBox = s.querySelector("[data-facing]");
+    two.addEventListener("change", function () {
+      twoPages = two.checked; save(facingBook() ? bookKey + "two-pages" : "liber:two-pages", twoPages);
+      if (fBox) { fBox.disabled = !twoPages; fBox.parentNode.style.opacity = twoPages ? "" : ".5"; }
+      relayout(); facingCheck();
+    });
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
@@ -2466,6 +2557,224 @@
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
   }
 
+  /* ---------- search the book ----------
+     The magnifier (right of the chapter control) opens a bar under the toolbar. Type a word or phrase and
+     press Enter: every chapter this reader can open is searched. A paid book's locked chapters answer 402
+     (store/middleware.js) and are skipped, so results never reach past what the reader has bought.
+     ‹ and › step through the matches, on into other chapters; the search follows the reader from chapter
+     to chapter (sessionStorage, this tab only) until × closes it. The text itself never changes: matches
+     are marks wrapped around it, like a shared quote. */
+  var ICON_FIND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.2 15.2l5.3 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var FIND_KEY = bookKey + "find", FIND_MAX = 5000;
+  var findBar = null, findBtn = null, find = null, findTexts = {}, findBusy = false, findLeaving = false;
+  function findGet() { try { return JSON.parse(sessionStorage.getItem(FIND_KEY) || "null"); } catch (e) { return null; } }
+  function findPut(v) { try { if (v) sessionStorage.setItem(FIND_KEY, JSON.stringify(v)); else sessionStorage.removeItem(FIND_KEY); } catch (e) {} }
+  /* Matching ignores case, accents, curly versus straight quotes, dash kinds, word-joiners and runs of
+     spaces; map[] points each folded character back into the real text, so marks land exactly. */
+  function foldChar(c) {
+    if (c.normalize) c = c.normalize("NFD")[0];
+    c = c.toLowerCase()[0];
+    return /[\u2018\u2019\u201b\u02bc]/.test(c) ? "'" : /[\u201c\u201d\u201f]/.test(c) ? '"' : /[\u2010-\u2015]/.test(c) ? "-" : c;
+  }
+  function folded(raw) {
+    var s = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060" || c === "\u00ad" || c === "\u200b") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else { sp = false; c = foldChar(c); }
+      s += c; map.push(i);
+    }
+    return { s: s, map: map };
+  }
+  /* A chapter's searchable text: its blocks (paragraphs, headings, pictures' captions) by ID. */
+  function textsOf(sec) {
+    var out = [];
+    [].forEach.call(sec.querySelectorAll("p[id], h1[id], figure[id]"), function (b) {
+      if (b.querySelector("p[id], h1[id], figure[id]")) return;   /* a container: its own blocks are searched */
+      out.push({ id: b.id, t: b.textContent });
+    });
+    return out;
+  }
+  /* A term typed with a trailing space ("art ") is a whole word: "art" but not "heart" or "artist". */
+  var WORD_CHAR = /[\p{L}\p{N}_]/u;
+  function hitsIn(f, texts, q) {
+    var out = [], whole = / $/.test(q);
+    if (whole) q = q.slice(0, -1);
+    texts.forEach(function (b) {
+      var fb = folded(b.t), at = fb.s.indexOf(q);
+      while (at >= 0) {
+        var end = at + q.length;
+        if (!whole || (!(at > 0 && WORD_CHAR.test(fb.s[at - 1])) && !(end < fb.s.length && WORD_CHAR.test(fb.s[end]))))
+          out.push({ f: f, id: b.id, s: fb.map[at], e: fb.map[end - 1] + 1 });
+        at = fb.s.indexOf(q, whole ? at + 1 : end);
+      }
+    });
+    return out;
+  }
+  function chapterTexts(f) {
+    if (f === file) return Promise.resolve(textsOf(section));   /* this page: what the reader sees */
+    if (findTexts[f]) return Promise.resolve(findTexts[f]);
+    return fetch(f, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return null;   /* 402: a chapter of a paid book this reader hasn't bought */
+      return r.text().then(function (html) {
+        var sec = new DOMParser().parseFromString(html, "text/html").querySelector("main .chapter, main .flow");
+        return (findTexts[f] = sec ? textsOf(sec) : []);
+      });
+    }).catch(function () { return null; });
+  }
+  function searchBook(q) {
+    return getStructure().then(function (st) {
+      var files = st && st.entries.length ? st.entries.map(function (e) { return e.file; }) : [file];
+      if (files.indexOf(file) < 0 && isChapter) files.push(file);
+      var per = new Array(files.length), skipped = 0, nextI = 0;
+      function worker() {
+        if (nextI >= files.length) return Promise.resolve();
+        var i = nextI++;
+        return chapterTexts(files[i]).then(function (texts) {
+          if (!texts) { skipped++; per[i] = []; } else per[i] = hitsIn(files[i], texts, q);
+          return worker();
+        });
+      }
+      var pool = [];
+      for (var k = 0; k < 6; k++) pool.push(worker());
+      return Promise.all(pool).then(function () {
+        var hits = [].concat.apply([], per);
+        return { q: q, hits: hits.slice(0, FIND_MAX), more: hits.length > FIND_MAX, skipped: skipped, i: -1 };
+      });
+    });
+  }
+  /* The first match at or after the reader's place. */
+  function firstFromHere(hits) {
+    var order = structure && structure.entries.length ? structure.entries.map(function (e) { return e.file; }) : [file];
+    var here = order.indexOf(file), cur = currentBlock();
+    for (var i = 0; i < hits.length; i++) {
+      var at = order.indexOf(hits[i].f);
+      if (at > here) return i;
+      if (at === here) {
+        var b = document.getElementById(hits[i].id);
+        if (!cur || !b || b === cur || (cur.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)) return i;
+      }
+    }
+    return 0;
+  }
+  function markHits() {
+    unwrap("mark.lx-hit");
+    if (!find) return;
+    find.hits.forEach(function (h, i) {
+      if (h.f !== file) return;
+      var b = document.getElementById(h.id);
+      if (!b) return;
+      wrap(b, h.s, h.e, function () { var m = document.createElement("mark"); m.className = "lx-hit"; m.dataset.hit = i; return m; });
+    });
+  }
+  function findCount(msg) {
+    if (!findBar) return;
+    var n = findBar.querySelector(".lx-find-n"), many = find && find.hits.length;
+    n.textContent = msg != null ? msg : !find ? "" : !many ? "None" : (find.i + 1) + "/" + many + (find.more ? "+" : "");
+    findBar.querySelectorAll(".lx-find-prev, .lx-find-next").forEach(function (b) { b.disabled = !msg && !!find && !many; });
+  }
+  function showHit(i) {
+    if (!find || !find.hits.length) return;
+    var n = find.hits.length;
+    find.i = (i % n + n) % n;
+    findPut(find); findCount();
+    var h = find.hits[find.i];
+    if (h.f !== file) { findLeaving = true; location.href = h.f + "#" + h.id; return; }
+    var sel = 'mark.lx-hit[data-hit="' + find.i + '"]';
+    /* A layer may have redrawn the text since the marks went in (a journal or language switch): mark again. */
+    if (!section.querySelector(sel)) markHits();
+    section.querySelectorAll("mark.lx-hit-now").forEach(function (m) { m.classList.remove("lx-hit-now", "lx-hit-pulse"); });
+    var ms = section.querySelectorAll(sel);
+    ms.forEach(function (m) { m.classList.add("lx-hit-now"); });
+    var m = ms[0];
+    if (!m) { var b = document.getElementById(h.id); if (b) goTo(b); return; }   /* the words aren't there as stored: at least the paragraph */
+    var before = page;
+    findPin = true;
+    toHit(m);
+    if (page === before && !scrollMode) { void m.offsetWidth; m.classList.add("lx-hit-pulse"); }   /* same page: show that it moved */
+    /* Pages can still settle (fonts, the keyboard closing, a layer arriving): check again and follow the match. */
+    function again() { if (findPin && m.isConnected && m.classList.contains("lx-hit-now")) toHit(m); }   /* only the current match */
+    setTimeout(again, 350);
+    setTimeout(again, 1200);
+  }
+  /* Bring a match onto the screen, by where its first piece of text actually is on screen. */
+  function toHit(m) {
+    var r = m.getClientRects()[0] || m.getBoundingClientRect(), box = main.getBoundingClientRect();
+    if (scrollMode) {
+      if (r.top < box.top + 8 || r.bottom > box.bottom - 8) { main.scrollTop += r.top - box.top - main.clientHeight / 3; show(0); }
+      return;
+    }
+    var x = r.left - section.getBoundingClientRect().left;
+    var want = Math.max(0, Math.min(pages - 1, Math.floor((x + 2) / width)));
+    if (want !== page) show(want);
+  }
+  function runFind(step) {
+    var input = findBar && findBar.querySelector("input");
+    if (!input || findBusy || findLeaving) return;   /* on the way to another chapter: one step at a time */
+    var typed = input.value.replace(/^\s+/, ""), q = folded(typed).s;   /* a trailing space stays: whole word */
+    if (!q.trim()) { input.focus(); return; }
+    if (find && find.q === q) { showHit(find.i + step); return; }
+    findBusy = true; findCount("…");
+    searchBook(q).then(function (res) {
+      findBusy = false;
+      find = res; find.text = typed;
+      markHits();
+      if (!find.hits.length) {
+        findPut(find); findCount();
+        toast(find.skipped ? "No matches in the chapters you can open." : "No matches in this book.");
+        return;
+      }
+      if (find.skipped) toast("Searched the chapters you can open.");
+      showHit(firstFromHere(find.hits));
+    }, function () { findBusy = false; findCount(""); toast("Search didn’t work. Try again."); });
+  }
+  function openFind(restore) {
+    var nav = document.querySelector(".chapter-nav.top.lx-bar");
+    if (!nav) return;
+    if (!findBar) {
+      findBar = el("div", "lx-ui lx-find",
+        '<button type="button" class="lx-find-prev" aria-label="Previous match">‹</button>' +
+        '<form role="search"><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search this book" aria-label="Search this book">' +
+        '<span class="lx-find-n" aria-live="polite"></span></form>' +
+        '<button type="button" class="lx-find-next" aria-label="Next match">›</button>' +
+        '<button type="button" class="lx-find-x" aria-label="Close search">×</button>');
+      nav.parentNode.insertBefore(findBar, nav.nextSibling);
+      var input = findBar.querySelector("input");
+      findBar.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); runFind(1); input.blur(); });
+      findBar.querySelector(".lx-find-prev").addEventListener("click", function () { runFind(-1); });
+      findBar.querySelector(".lx-find-next").addEventListener("click", function () { runFind(1); });
+      findBar.querySelector(".lx-find-x").addEventListener("click", closeFind);
+      input.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeFind(); } });
+      if (findBtn) { findBtn.classList.add("lx-lit"); findBtn.setAttribute("aria-expanded", "true"); }
+      relayout();
+    }
+    var box = findBar.querySelector("input");
+    if (find && find.text) box.value = find.text;
+    findCount();
+    if (!restore) box.focus();
+  }
+  function closeFind() {
+    if (findBar) { findBar.remove(); findBar = null; }
+    if (findBtn) { findBtn.classList.remove("lx-lit"); findBtn.setAttribute("aria-expanded", "false"); try { findBtn.focus({ preventScroll: true }); } catch (e) {} }
+    find = null; findPut(null);
+    unwrap("mark.lx-hit");
+    relayout();
+  }
+  /* Arriving on a chapter with a search running (a step from another chapter, or reading on). */
+  function resumeFind() {
+    var f = findGet();
+    if (!f || !isChapter || !f.hits) return;
+    find = f;
+    openFind(true);
+    markHits();
+    var h = find.hits[find.i];
+    if (!h) return;
+    if (h.f === file) showHit(find.i);
+    else { findLeaving = true; location.replace(h.f + "#" + h.id); }   /* the search moved on while this chapter loaded */
+  }
+  /* Back to a page kept in memory (Back button): the search can step again. */
+  window.addEventListener("pageshow", function () { findLeaving = false; });
+
   /* Back to the shelf: the reader app's shelf for a kept copy, the store's shelf for a book read online there. */
   function storeHref() {
     return /(^|\.)bookstream\.global$|^bookstream-[\w-]+\.vercel\.app$/.test(location.hostname) ? "/" : null;
@@ -2499,6 +2808,8 @@
     nav.appendChild(btn(headingShort() + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       headingShort() + ". Go to another chapter", chapterPicker, "lx-where"));
     nav.lastChild.style.whiteSpace = "nowrap";
+    findBtn = btn(ICON_FIND, "Search this book", function () { if (findBar) closeFind(); else openFind(); }, "lx-find-btn");
+    nav.appendChild(findBtn);
     listenBtn = btn(ICON_EARS, "Read to me", function () { startListening(null); }, "lx-listen");
     nav.appendChild(listenBtn);
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
@@ -2524,7 +2835,7 @@
     var back = el("a", "lx-back", place && place.file ? "‹ Back to " + (place.short || "Chapter " + place.ch) : "‹ Contents");
     back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
     nav.appendChild(back);
-    var pick = el("button", "lx-where", "Chapters" + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+    var pick = el("button", "lx-where", (bookPage ? "Contents" : "Chapters") + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
     pick.type = "button"; pick.setAttribute("aria-label", "Go to a chapter or another extra");
     pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
     nav.appendChild(pick);
@@ -2572,12 +2883,39 @@
       var now = s.querySelector('[aria-current="page"]');
       if (now) now.focus();
     }
-    getStructure().then(function (st) {
-      if (st && st.entries.length) return render(st);
-      var total = chapterNo || 1, entries = [];
-      for (var n = 1; n <= total; n++) entries.push({ n: n, file: "ch-" + ("00" + n).slice(-3) + ".html", title: "Chapter " + n, full: "Chapter " + n, part: -1 });
-      render({ entries: entries, parts: [] });
-    });
+    function grid() {
+      getStructure().then(function (st) {
+        if (st && st.entries.length) return render(st);
+        var total = chapterNo || 1, entries = [];
+        for (var n = 1; n <= total; n++) entries.push({ n: n, file: "ch-" + ("00" + n).slice(-3) + ".html", title: "Chapter " + n, full: "Chapter " + n, part: -1 });
+        render({ entries: entries, parts: [] });
+      });
+    }
+    /* A book with a Contents page: the picker shows that same list, so the two always match. */
+    var hasContents = manifest && (manifest.extras || []).some(function (x) { return x.file === "contents.html"; });
+    if (!hasContents) return grid();
+    fetch("contents.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var toc = new DOMParser().parseFromString(html, "text/html").querySelector("nav.toc");
+      if (!toc) throw 0;
+      toc.removeAttribute("id");
+      var s = sheet('<div class="lx-kicker">Contents</div>' + toc.outerHTML, "lx-chapters"), done = false;
+      Array.prototype.forEach.call(s.querySelectorAll("nav.toc a[href]"), function (a) {
+        var h = a.getAttribute("href"), m = /^ch-(\d+)\.html$/.exec(h);
+        if (h === file && !done) { done = true; a.setAttribute("aria-current", "page"); a.style.fontWeight = "600"; }
+        else if (m && parseInt(m[1], 10) <= furthest) a.style.color = "var(--muted)";
+      });
+      var now = s.querySelector('[aria-current="page"]');
+      if (now) {
+        now.focus({ preventScroll: true });
+        /* Scroll the sheet only (not the page), so the current entry sits mid-sheet. */
+        for (var box = now.parentElement; box && box !== document.body; box = box.parentElement) {
+          if (box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY)) {
+            box.scrollTop += now.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
+            break;
+          }
+        }
+      }
+    }).catch(grid);
   }
 
   /* ---------- bookplate: "From the Library of …" on the title page ----------
@@ -2859,14 +3197,17 @@
       ".lx-tp-grid figure{margin:0;cursor:pointer}.lx-tp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.35rem;background:var(--rule,#eee);display:block}" +
       ".lx-tp-grid figcaption{font-size:.78rem;line-height:1.3;margin-top:.3rem}" +
       ".lx-tp-grid figure.lx-tp-now{padding:.35rem}" +
+      ".lx-tp-film{position:relative;display:block}.lx-tp-film::after{content:'\\25B6  Film';position:absolute;left:.4rem;bottom:.4rem;padding:.15rem .45rem;border-radius:.3rem;background:rgba(0,0,0,.65);color:#fff;font:600 .7rem/1.2 var(--sans,system-ui,sans-serif);pointer-events:none}" +
       ".lx-tp-map{height:52vh;height:52dvh;min-height:220px;border-radius:.5rem;overflow:hidden;margin-bottom:.6rem}" +
       ".lx-tp-empty{color:var(--muted,#777);font-size:.92rem;padding:1rem 0}" +
       "p.lx-flashp{animation:lx-flashp 1.8s ease-out}@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
       ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
       ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
       ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
-      ".lx-cal-d em{position:absolute;top:.15rem;right:.3rem;font-style:normal;color:var(--accent,#7a2e2a);font-size:.7rem}" +
-      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}" +
+      ".lx-cal-d em{position:absolute;top:.35rem;right:.35rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
+      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}.lx-cal-away{border-style:dashed}.lx-cal-away b{color:var(--muted,#777)}" +
+      ".lx-cal-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .6rem}.lx-cal-bar strong{font-size:1rem}" +
+      ".lx-cal-step{width:2.4rem;height:2.4rem;border:1px solid var(--rule,#ddd);border-radius:50%;background:none;color:inherit;font:600 1.3rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}.lx-cal-step:disabled{opacity:.3;cursor:default}" +
       ".lx-tp-foot{margin-top:1rem;font-size:.85rem}.lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
     document.head.appendChild(st);
   }
@@ -3286,6 +3627,11 @@
     (P.pictures || []).forEach(function (x) { ranged(x, x.title, (P.artist || "") + ", " + x.year + ", some thirty years after the Corps passed."); });
     ((P.maps || {}).maps || []).forEach(function (x) { ranged(x, "Clark’s map " + x.number + ": " + x.title, x.credit || "William Clark, " + (x.year || 1805) + ", from Thwaites’s Atlas (1905). Public domain."); });
     ((P.plates || {}).items || []).forEach(function (a) { put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date)); });
+    /* Films: short silent clips, shown like a picture (the poster) and played where the picture would open. */
+    ((P.films || {}).items || []).forEach(function (a) {
+      var n = items.length; put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date));
+      if (items.length > n) items[n].video = a.video;
+    });
     items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     layerData.plates = { items: items, by: "", ai: false };
   }
@@ -3321,7 +3667,8 @@
     pictures: function (box, head, ds) {
       var list = nowFirst(chapterItems(ds[0]));
       box.innerHTML = head + (list.length ? '<div class="lx-tp-grid">' + list.map(function (x) {
-        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">' +
+        var pic = '<img loading="lazy" src="' + esc(x.it.thumb) + '" alt="' + esc(capOf(x.it)) + '">';
+        return '<figure data-plate="' + x.i + '"' + (x.now ? ' class="lx-tp-now"' : "") + ">" + hereTag(x.now) + (x.it.video ? '<span class="lx-tp-film">' + pic + "</span>" : pic) +
           "<figcaption>" + esc(capOf(x.it)) + "</figcaption></figure>";
       }).join("") + "</div>" : '<p class="lx-tp-empty">No pictures in this chapter.</p>') +
         (layerInfo("plates") ? '<p class="lx-tp-foot"><a href="illustrations.html">All pictures in the book ›</a></p>' : "");
@@ -3382,24 +3729,55 @@
       });
       hookGo(box, list);
     },
-    calendar: function (box, head) {
-      var days = (journey.all || []).filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+    calendar: function (box, head, ds, o, ym) {
+      /* A day's writers as letters. A book may name them in journey.writers ([{name, initial, full}]): that fixes the order and the letter. */
+      var ws = journey.writers || [], rank = {}, ini = {};
+      ws.forEach(function (w, i) { rank[w.name] = i; ini[w.name] = w.initial || w.name.charAt(0); });
+      function whoLetters(list) {
+        var seen = {}, names = [];
+        (list || []).forEach(function (w) { w.split(" and ").forEach(function (n) { n = n.trim(); if (n && !seen[n]) { seen[n] = 1; names.push(n); } }); });
+        names.sort(function (a, b) { return (a in rank ? rank[a] : 99) - (b in rank ? rank[b] : 99); });
+        return names.map(function (n) { return '<i title="' + esc(n) + '">' + esc(ini[n] || n.charAt(0)) + "</i>"; }).join("");
+      }
+      var key = ws.length ? ws.filter(function (w) { return (journey.all || []).some(function (d) { return (d.who || []).some(function (x) { return x === w.name; }); }); })
+        .map(function (w) { return "<b>" + esc(w.initial) + "</b> " + esc(w.full || w.name); }).join(" · ") : "";
+      /* One month at a time; ‹ › step through the months of the journey. Days on other pages open those pages. */
+      var all = journey.all || [], here = all.filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+      if (!all.length) return;
+      var months = [];
+      all.forEach(function (d) { var m = d.date.slice(0, 7); if (months[months.length - 1] !== m) months.push(m); });
+      ym = ym || (today && months.indexOf(today.slice(0, 7)) >= 0 ? today.slice(0, 7) : (here[0] || all[0]).date.slice(0, 7));
+      var mi = months.indexOf(ym), days = all.filter(function (d) { return d.date.slice(0, 7) === ym; });
       var pics = {};
-      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.ch === chapterNo) pics[it.date] = 1; });
-      var lead = days.length ? (new Date(days[0].date + "T12:00:00Z").getUTCDay() + 6) % 7 : 0;
-      var cells = [];
+      (layerData.plates ? layerData.plates.items : []).forEach(function (it) { if (it.date) pics[it.date] = 1; });
+      var first = new Date(ym + "-01T12:00:00Z"), lead = (first.getUTCDay() + 6) % 7, cells = [];
+      var have = {}; days.forEach(function (d) { have[d.date] = d; });
+      var last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
       for (var i = 0; i < lead; i++) cells.push("<span></span>");
-      days.forEach(function (d) {
-        var n = +d.date.slice(8), who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
-        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (d.h ? "" : " lx-cal-none") + '" data-h="' + esc(d.h || "") + '"' + (d.h ? "" : " disabled") + ">" +
-          "<b>" + n + "</b>" + (pics[d.date] ? '<em aria-label="pictures">▪</em>' : "") + "<span>" + who + "</span></button>");
-      });
-      var dt = days.length ? new Date(days[0].date + "T12:00:00Z") : null;
-      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') +
+      for (var n = 1; n <= last; n++) {
+        var date = ym + "-" + ("0" + n).slice(-2), d = have[date];
+        if (!d) { cells.push('<button class="lx-cal-d lx-cal-none" disabled><b>' + n + "</b><span></span></button>"); continue; }
+        var who = whoLetters(d.who);
+        var away = d.ch !== chapterNo;
+        cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (away ? " lx-cal-away" : "") + (d.h ? "" : " lx-cal-none") + '"' +
+          (d.h ? ' data-h="' + esc(d.h) + '" data-ch="' + d.ch + '"' : " disabled") + (away && d.h ? ' title="On another page"' : "") + ">" +
+          "<b>" + n + "</b>" + (pics[d.date] ? '<em role="img" aria-label="has pictures"></em>' : "") + "<span>" + who + "</span></button>");
+      }
+      var name = first.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+      var nav = '<div class="lx-cal-bar"><button class="lx-cal-step" data-step="-1" aria-label="Previous month"' + (mi > 0 ? "" : " disabled") + ">‹</button>" +
+        "<strong>" + esc(name) + "</strong>" +
+        '<button class="lx-cal-step" data-step="1" aria-label="Next month"' + (mi < months.length - 1 ? "" : " disabled") + ">›</button></div>";
+      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>' + (key ? '<p class="lx-tp-sub lx-cal-key">' + key + "</p>" : "")) + nav +
         '<div class="lx-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>' + cells.join("") + "</div>" +
         '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
-      void dt;
-      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () { backTo(document.getElementById(b.dataset.h)); }); });
+      box.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () {
+        var to = months[mi + +b.dataset.step]; if (to) TAB_PANELS.calendar(box, head, ds, o, to);
+        var f = box.querySelector('[data-step="' + b.dataset.step + '"]'); if (f && !f.disabled) f.focus();
+      }); });
+      box.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () {
+        if (+b.dataset.ch === chapterNo) backTo(document.getElementById(b.dataset.h));
+        else location.href = "ch-" + ("00" + b.dataset.ch).slice(-3) + ".html" + location.search + "#" + b.dataset.h;
+      }); });
     },
     map: function (box, head, ds, o) {
       if (journey) return journeyMap(box, head);
@@ -3463,7 +3841,7 @@
   var facing = null, facingPref = load(bookKey + "facing", true) !== false, facingSide = load(bookKey + "facing-side", "right") === "left" ? "left" : "right";
   function facingBook() { return isChapter && !!manifest && manifest.layout === "facing"; }
   function facingFits() { return innerWidth >= 720 && innerHeight >= 460; }
-  function facingWanted() { return facingBook() && facingPref && facingFits(); }
+  function facingWanted() { return facingBook() && twoPages && facingPref && facingFits(); }
   function facingTabs() {
     var out = [];
     var plates = layerData.plates || null;
@@ -3488,6 +3866,8 @@
       ".lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}" +
       ".lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}" +
       ".lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}" +
+      ".lx-fp-vid{display:block;flex:1 1 auto;min-height:0;width:100%;max-height:100%;object-fit:contain;background:#000;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12)}" +
+      ".lx-film{position:relative}.lx-film::after{content:'\\25B6';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}" +
       ".lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
       ".lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
       ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
@@ -3633,14 +4013,16 @@
     facing.key = key;
     var it = pick.it, order = list.map(function (x) { return x.i; });
     box.innerHTML = '<p class="lx-fp-kicker">' + esc(kicker) + "</p>" +
-      '<figure class="lx-fp-fig"><button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>' +
+      '<figure class="lx-fp-fig">' + (it.video ? '<video class="lx-fp-vid" controls playsinline preload="metadata" poster="' + esc(it.full || it.thumb) + '" src="' + esc(it.video) + '" aria-label="' + esc(capOf(it)) + '"></video>' :
+        '<button class="lx-fp-big" type="button" data-plate="' + pick.i + '" aria-label="Open the picture larger"><img src="' + esc(it.full || it.thumb) + '" alt="' + esc(capOf(it)) + '"></button>') +
       "<figcaption>" + esc(capOf(it)) + (it.credit ? "<small>" + esc(it.credit) + "</small>" : "") +
       (pick.now ? "" : pick.away ? '<a class="lx-fp-go" href="ch-' + ("00" + (it.ch || String(it.at).slice(1, 4))).slice(-3) + ".html#" + esc(it.at) + '">' + (it.date ? "Read " + esc(niceDate(it.date)) : "Read this moment") + " ›</a>" :
         '<button class="lx-fp-go" type="button" data-fp-go>' + (it.date ? "Read " + esc(niceDate(it.date)) : "Go to this passage") + " ›</button>") + "</figcaption></figure>" +
       (list.length > 1 ? '<p class="lx-fp-strip-h">' + list.length + " pictures in this chapter</p>" + '<div class="lx-fp-strip">' + list.map(function (x) {
-        return '<button type="button" data-pick="' + x.i + '" aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
+        return '<button type="button" data-pick="' + x.i + '"' + (x.it.video ? ' class="lx-film"' : "") + ' aria-current="' + (x === pick) + '" aria-label="' + esc(capOf(x.it)) + '"><img loading="lazy" src="' + esc(x.it.thumb || x.it.full) + '" alt=""></button>';
       }).join("") + "</div>" : "");
-    box.querySelector(".lx-fp-big").addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
+    var big = box.querySelector(".lx-fp-big");
+    if (big) big.addEventListener("click", function (e) { showPlate(e.currentTarget, order); });
     var g = box.querySelector("[data-fp-go]");
     if (g) g.addEventListener("click", function () { facing.pinned = null; backTo(pick.p); });
     box.querySelectorAll("[data-pick]").forEach(function (b) {
@@ -3713,6 +4095,7 @@
     relabel();
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
+    resumeFind();
     prefetchAudio();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
     startTabs();
