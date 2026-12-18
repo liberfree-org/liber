@@ -565,7 +565,19 @@ html[data-theme="dark"] main img { filter: brightness(0.85); }
 .lx-theme button[data-theme="sepia"] { background: #f3e9d2; color: #3a2e20; }
 .lx-theme button[data-theme="dark"] { background: #141210; color: #e8e1d6; }
 .lx-theme button[data-theme="light"] { background: #fbf8f2; color: #1f1b16; }
+.lx-theme button[data-theme="eink"] { background: #fff; color: #000; border-color: #000; }
 .lx-theme button.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* E-ink (Boox, Kindle-style screens): pure black on white, no grey text, no motion. Motion and soft greys
+   leave ghosts on e-paper; black rules and borders read crisply. */
+html[data-theme="eink"] {
+  --paper: #fff; --ink: #000; --muted: #222; --accent: #000; --rule: #000; --sheet: #fff;
+  color-scheme: light;
+}
+html[data-theme="eink"] *, html[data-theme="eink"] ::before, html[data-theme="eink"] ::after {
+  transition: none !important; animation-duration: 0s !important; box-shadow: none !important; text-shadow: none !important;
+}
+html[data-theme="eink"] .lx-ai { color: #000; background: #fff; outline: 1px solid #000; }
+html[data-theme="eink"] main img { filter: grayscale(1) contrast(1.1); }
 .lx-lines { font-style: normal; line-height: 1.5; }
 span.line.lx-shared-p { border-radius: 2px; }
 
