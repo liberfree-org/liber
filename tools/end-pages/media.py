@@ -12,7 +12,8 @@ from pathlib import Path
 
 KINDS = [("media-text.html", "Text"), ("media-pictures.html", "Pictures"), ("media-audio.html", "Audio"),
          ("media-sound.html", "Sound"), ("media-video.html", "Video"), ("media-notes.html", "Notes"),
-         ("media-maps.html", "Maps"), ("media-bookmarks.html", "Bookmarks")]
+         ("media-maps.html", "Maps"), ("media-bookmarks.html", "Bookmarks"),
+         ("media-mynotes.html", "My Notes")]
 
 
 def esc(s):
@@ -270,53 +271,74 @@ def bookmarks_page(b):
         "<p>You have no bookmarks yet. To add one while reading, tap Share and choose Bookmark. "
         "Bookmarks stay on this device, and follow you to your other devices when you are signed in.</p>",
         "</div>",
-        '<script src="bookmarks.js" defer></script>'])
+        '<script src="reader-lists.js" defer></script>'])
+
+
+def mynotes_page(b):
+    """Filled in on the reader's device by reader-lists.js from the reader's own notes (My notes)."""
+    return "\n".join([
+        lede("Every note you have written in this book, in reading order."),
+        '<div class="mynotes-list" data-mynotes>',
+        "<p>You have no notes yet. To write one while reading, tap Share and choose Note. "
+        "Notes stay on this device, and follow you to your other devices when you are signed in. "
+        "Settings, under My notes, lets you export them or share them as a link.</p>",
+        "</div>",
+        '<script src="reader-lists.js" defer></script>'])
 
 
 BOOKMARKS_JS = r"""(function () {
-  /* The Bookmarks page: lists the reader's bookmarks for this book (the same list the reader keeps
-     under "liber:<book folder>bookmarks"). Plain text only, built with textContent. */
-  var box = document.querySelector("[data-bookmarks]");
-  if (!box) return;
-  var key = "liber:" + location.pathname.replace(/[^\/]*$/, "") + "bookmarks";
-  var empty = box.innerHTML;
-  function list() { try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function safe(s) { return typeof s === "string" && /^[\w.-]+\.html$/.test(s); }
-  function render() {
-    var all = list().filter(function (b) { return b && safe(b.file) && typeof b.at === "string"; });
-    if (!all.length) { box.innerHTML = empty; return; }
-    all.sort(function (a, b) { return a.file < b.file ? -1 : a.file > b.file ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
-    var ul = document.createElement("ul");
-    all.forEach(function (b) {
-      var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("strong");
-      a.href = b.file + "#" + encodeURIComponent(b.at);
-      s.textContent = String(b.label || b.file);
-      a.appendChild(s);
-      if (b.text) a.appendChild(document.createTextNode(": " + String(b.text)));
-      li.appendChild(a);
-      if (b.t) {
-        var d = document.createElement("small");
-        d.textContent = " (" + new Date(b.t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) + ")";
-        li.appendChild(d);
-      }
-      ul.appendChild(li);
-    });
-    box.textContent = "";
-    box.appendChild(ul);
-    window.dispatchEvent(new Event("resize"));
+  /* The Bookmarks and My Notes pages: list the reader's own bookmarks and notes for this book (the lists
+     the reader keeps under "liber:<book folder>bookmarks" and "...mynotes"). Plain text only (textContent),
+     links only to this book's own pages. */
+  var dir = "liber:" + location.pathname.replace(/[^\/]*$/, "");
+  function load(k) { try { var v = JSON.parse(localStorage.getItem(dir + k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function pageOf(x) {
+    if (typeof x.file === "string" && /^[\w.-]+\.html$/.test(x.file)) return x.file;
+    var m = /^c(\d+)-/.exec(x.at || "");   /* notes carry only the paragraph ID: c012-p0003 is in ch-012.html */
+    return m ? "ch-" + ("00" + (+m[1])).slice(-3) + ".html" : null;
   }
-  render();
-  /* Bookmarks can arrive from the account a moment later, or change in another tab. */
-  window.addEventListener("storage", function (e) { if (e.key === key) render(); });
-  window.addEventListener("focus", render);
-  setTimeout(render, 2500);
+  function when(t) { return t ? " (" + new Date(t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) + ")" : ""; }
+  function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+  function draw(box, key, item) {
+    var empty = box.innerHTML;
+    function render() {
+      var all = load(key).filter(function (x) { return x && typeof x.at === "string" && pageOf(x); });
+      if (!all.length) { box.innerHTML = empty; return; }
+      all.sort(function (a, b) { var fa = pageOf(a), fb = pageOf(b); return fa < fb ? -1 : fa > fb ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+      var ul = el("ul");
+      all.forEach(function (x) { ul.appendChild(item(x, pageOf(x) + "#" + encodeURIComponent(x.at))); });
+      box.textContent = ""; box.appendChild(ul);
+      window.dispatchEvent(new Event("resize"));
+    }
+    render();
+    /* The account can bring them in a moment later, or another tab can change them. */
+    window.addEventListener("storage", function (e) { if (e.key === dir + key) render(); });
+    window.addEventListener("focus", render);
+    setTimeout(render, 2500);
+  }
+  var bm = document.querySelector("[data-bookmarks]");
+  if (bm) draw(bm, "bookmarks", function (b, href) {
+    var li = el("li"), a = el("a");
+    a.href = href; a.appendChild(el("strong", String(b.label || b.file || "")));
+    if (b.text) a.appendChild(document.createTextNode(": " + String(b.text)));
+    li.appendChild(a); li.appendChild(el("small", when(b.t)));
+    return li;
+  });
+  var mn = document.querySelector("[data-mynotes]");
+  if (mn) draw(mn, "mynotes", function (n, href) {
+    var li = el("li"), a = el("a", "“" + String(n.quote || "…") + "”");
+    a.href = href; li.appendChild(a);
+    if (n.text) { var p = el("p", String(n.text)); p.style.margin = "0.2rem 0 0.8rem"; li.appendChild(p); }
+    li.appendChild(el("small", when(n.t)));
+    return li;
+  });
 })();
 """
 
 
 BUILDERS = {"Text": text_page, "Pictures": pictures_page, "Audio": audio_page, "Sound": sound_page,
             "Video": video_page, "Notes": notes_page, "Maps": maps_page,
-            "Bookmarks": bookmarks_page}
+            "Bookmarks": bookmarks_page, "My Notes": mynotes_page}
 
 
 def media_pages(root):
