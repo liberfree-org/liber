@@ -2855,7 +2855,7 @@
       ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
       ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
       ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
-      ".lx-cal-d em{position:absolute;top:.15rem;right:.3rem;font-style:normal;color:var(--accent,#7a2e2a);font-size:.7rem}" +
+      ".lx-cal-d em{position:absolute;top:.35rem;right:.35rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
       ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}.lx-cal-away{border-style:dashed}.lx-cal-away b{color:var(--muted,#777)}" +
       ".lx-cal-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .6rem}.lx-cal-bar strong{font-size:1rem}" +
       ".lx-cal-step{width:2.4rem;height:2.4rem;border:1px solid var(--rule,#ddd);border-radius:50%;background:none;color:inherit;font:600 1.3rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}.lx-cal-step:disabled{opacity:.3;cursor:default}" +
@@ -3376,7 +3376,7 @@
         var away = d.ch !== chapterNo;
         cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (away ? " lx-cal-away" : "") + (d.h ? "" : " lx-cal-none") + '"' +
           (d.h ? ' data-h="' + esc(d.h) + '" data-ch="' + d.ch + '"' : " disabled") + (away && d.h ? ' title="On another page"' : "") + ">" +
-          "<b>" + n + "</b>" + (pics[d.date] ? '<em aria-label="pictures">▪</em>' : "") + "<span>" + who + "</span></button>");
+          "<b>" + n + "</b>" + (pics[d.date] ? '<em role="img" aria-label="has pictures"></em>' : "") + "<span>" + who + "</span></button>");
       }
       var name = first.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
       var nav = '<div class="lx-cal-bar"><button class="lx-cal-step" data-step="-1" aria-label="Previous month"' + (mi > 0 ? "" : " disabled") + ">‹</button>" +
