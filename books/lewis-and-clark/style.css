@@ -253,7 +253,7 @@ mark.lx-shared { color: inherit; }
 .lx-toggle input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); margin-top: 0.15rem; flex: none; }
 .lx-toggle strong { display: block; font-weight: 600; }
 .lx-toggle small { color: var(--muted); }
-.lx-extras { display: flex; gap: 1.25rem; font-family: var(--sans); padding: 0.3rem 0; }
+.lx-extras { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-family: var(--sans); padding: 0.3rem 0; }
 .lx-card {
   margin: 0.5rem 0; padding: 1.25rem 1.25rem 1rem; background: var(--paper);
   border: 1px solid var(--rule); border-radius: 0.6rem;
@@ -322,8 +322,9 @@ mark.lx-shared { color: inherit; }
 /* Title page */
 .start.continue { margin: 0 0.4rem 0.5rem; background: var(--accent); color: var(--paper); }
 .start.secondary { margin: 0 0.4rem 0.5rem; }
-.extras-links { text-align: center; font-family: var(--sans); margin: 1rem 0 0; }
-.extras-links a { margin: 0 0.75rem; }
+/* Title page links (Characters, Timeline, Places...): they wrap as whole words, never "Illu-strations". */
+.extras-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; font-family: var(--sans); margin: 1rem 0 0; }
+.extras-links a { padding: 0.3rem 0; }
 
 /* Characters (family tree) and timeline pages */
 .extra-title { font-weight: normal; font-size: 1.6rem; letter-spacing: 0.06em; text-align: center; margin: 1.5rem 0 0.5rem; }
@@ -367,7 +368,6 @@ mark.lx-shared { color: inherit; }
   padding: 0.6rem; text-align: center; font-family: var(--sans);
 }
 .lx-mini img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto; cursor: zoom-in; background: #fff; }
-.lx-mini-cap { font-size: 0.85rem; color: var(--muted); margin: 0.45rem 0.4rem 0.2rem; }
 .lx-mini-full { font: 0.85rem var(--sans); color: var(--accent); background: none; border: 0; padding: 0.35rem 0.5rem; cursor: pointer; }
 .lx-mini .lx-close { top: 0; right: 0; font-size: 1.3rem; background: var(--sheet); border-radius: 0 0.8rem 0 0.6rem; }
 /* Top-bar media button: lit when this page has pictures */
@@ -469,7 +469,6 @@ mark.lx-shared { color: inherit; }
 
 /* Send a note (no-GitHub feedback) */
 .lx-fb { display: flex; flex-direction: column; gap: 0.6rem; font-family: var(--sans); }
-.lx-fb-kind { display: flex; gap: 1.25rem; }
 .lx-fb textarea, .lx-fb input[type=email] { font: 1rem var(--sans); padding: 0.55rem 0.65rem; border: 1px solid #cfc6b8; border-radius: 0.5rem; background: #fffdf8; color: inherit; width: 100%; box-sizing: border-box; }
 .lx-fb button { align-self: flex-start; font: 600 0.95rem var(--sans); padding: 0.5rem 1.4rem; border-radius: 999px; border: 0; background: var(--accent, #7a2e2a); color: #fff; cursor: pointer; }
 .lx-fb button:disabled { opacity: 0.6; }
@@ -580,7 +579,7 @@ span.line.lx-shared-p { border-radius: 2px; }
 .chapter td, .chapter th, .chapter td:last-child { display: block; flex: 1 1 0; min-width: 0; padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
 .chapter tr > :first-child:nth-last-child(2) { flex: 0 0 38%; }
 .chapter tr:has(> :nth-child(3)) { gap: 0 0.4em; font-size: 0.9em; }
-.chapter tr:has(> :nth-child(3)) > * { flex: 1 0 auto; min-width: min-content; overflow-wrap: normal; }
+.chapter tr:has(> :nth-child(3)) > * { flex: 1 0 auto; min-width: min-content; overflow-wrap: normal; max-width: 100%; }
 .chapter tr:has(> :nth-child(3)) { flex-wrap: wrap; }
 .chapter th { font-weight: normal; }
 .chapter thead th { font-weight: 600; }
@@ -592,6 +591,7 @@ span.line.lx-shared-p { border-radius: 2px; }
 @media (scripting: enabled) { html:not(.lx-up) main { visibility: hidden; animation: lx-up 0s 2s forwards; } }
 @keyframes lx-up { to { visibility: visible; } }
 
+/* ---- This book only ---- */
 /* Lewis and Clark (Lighton, with the journals): the narrative and the journals on one page. */
 .chapter h1 .ch-no { display: block; font-size: 0.55em; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4em; }
 .chapter section.day > h2 { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 2.2em 0 1em; }
