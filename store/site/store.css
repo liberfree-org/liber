@@ -190,3 +190,15 @@ main, .foot { overflow-wrap: break-word; }
 .nav a.me-link { min-width: 44px; justify-content: center; }
 select { font-size: 16px; }
 @media (max-width: 40rem) { input, select, textarea { font-size: 16px; } }
+/* Home shelves at 500+ books: one row per shelf that scrolls sideways, instead of every cover on one page. */
+.shelf.row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 9.5rem; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0.25rem 0.25rem 1.25rem; margin: 0 -0.25rem; }
+.shelf.row > .card { scroll-snap-align: start; }
+@media (max-width: 40rem) { .shelf.row { grid-auto-columns: 7.5rem; gap: 1rem; } }
+.all-books { margin: 2rem 0 1rem; text-align: center; }
+/* Phones: brand and menu share one row, so the header is two rows, not three (About stays in the footer). */
+@media (max-width: 40rem) {
+  .top { padding: 0.4rem 1rem 0.6rem; gap: 0 0.75rem; }
+  .brand { font-size: 1.15rem; }
+  .nav { gap: 0.8rem; margin-left: auto; }
+  .nav a[href$="about/"] { display: none; }
+}

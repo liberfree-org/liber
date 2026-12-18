@@ -43,8 +43,11 @@
     var results = document.getElementById("results"), count = document.getElementById("count");
     var cards = [].slice.call(results.children);
     var params = new URLSearchParams(location.search);
-    /* On a phone, fold the filters into one button so the books come first (open when a filter is set). */
-    if (window.matchMedia("(max-width: 48rem)").matches) document.getElementById("fwrap").open = !!location.search;
+    /* On a phone, fold the filters into one button so the books come first, even with a filter set (a genre
+       link from the home page used to open the list and push every book below the screen). The button says
+       how many filters are on. */
+    var fwrap = document.getElementById("fwrap"), fsum = fwrap.querySelector(".fsum");
+    if (window.matchMedia("(max-width: 48rem)").matches) fwrap.open = false;
     [].forEach.call(form.elements, function (el) {
       if (!el.name) return;
       var vals = params.getAll(el.name);
@@ -63,18 +66,20 @@
           if (want.genre.length && !want.genre.some(function (g) { return b.g.indexOf(g) >= 0; })) return false;
           if (want.feature.length && !want.feature.every(function (f) { return b.f.indexOf(f) >= 0; })) return false;
           if (want.era.length && want.era.indexOf(b.e) < 0) return false;
-          if (author && b.a !== author) return false;
+          if (author && b.a.split("; ").indexOf(author) < 0) return false;
           if (status === "live" && !b.live) return false;
           if (status === "soon" && b.live) return false;
           return true;
         });
-        var key = { title: function (b) { return b.t.replace(/^(The|A|An) /, ""); }, author: function (b) { return b.a.split(" ").pop(); }, year: function (b) { return b.y; } }[sort];
+        var key = { title: function (b) { return b.t.replace(/^(The|A|An) /, ""); }, author: function (b) { return b.a.split("; ")[0].replace(/\(.*?\)/g, "").replace(/,? (Jr|Sr)\.?$/, "").trim().split(" ").pop(); }, year: function (b) { return b.y; } }[sort];
         if (key) list.sort(function (x, y) { var a = key(by[x.getAttribute("data-s")]), b = key(by[y.getAttribute("data-s")]); return a < b ? -1 : a > b ? 1 : 0; });
         results.innerHTML = ""; list.forEach(function (el) { results.appendChild(el); });
         count.textContent = list.length + (list.length === 1 ? " book" : " books");
         var q = new URLSearchParams();
         fd.forEach(function (v, k) { if (v) q.append(k, v); });
         history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+        var on = 0; q.forEach(function (v, k) { if (k !== "sort") on++; });
+        fsum.textContent = "Filters and sort" + (on ? " (" + on + " on)" : "");
       }
       form.addEventListener("change", apply);
       form.addEventListener("reset", function () { setTimeout(apply, 0); });
