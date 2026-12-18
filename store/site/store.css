@@ -190,3 +190,26 @@ main, .foot { overflow-wrap: break-word; }
 .nav a.me-link { min-width: 44px; justify-content: center; }
 select { font-size: 16px; }
 @media (max-width: 40rem) { input, select, textarea { font-size: 16px; } }
+/* Home shelves at 500+ books: one row per shelf that scrolls sideways, instead of every cover on one page. */
+.shelf.row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 9.5rem; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0.25rem 0.25rem 1.25rem; margin: 0 -0.25rem; }
+.shelf.row > .card { scroll-snap-align: start; }
+@media (max-width: 40rem) { .shelf.row { grid-auto-columns: 7.5rem; gap: 1rem; } }
+.all-books { margin: 2rem 0 1rem; text-align: center; }
+/* Phones: brand and menu share one row, so the header is two rows, not three (About stays in the footer). */
+@media (max-width: 40rem) {
+  .top { padding: 0.4rem 1rem 0.6rem; gap: 0 0.75rem; }
+  .brand { font-size: 1.15rem; }
+  .nav { gap: 0.8rem; margin-left: auto; }
+  .nav a[href$="about/"] { display: none; }
+}
+/* Authors A–Z */
+.az { display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; } .az a { min-width: 2rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none; }
+.authors { list-style: none; padding: 0; margin: 0 0 1rem; columns: 16rem; column-gap: 2rem; }
+.authors li { padding: 0.3rem 0; break-inside: avoid; } .authors small { color: var(--muted); }
+/* Series: "Book 2 of 6 in …" under the byline, and the series row with the open book marked */
+.series-line { margin: 0.2rem 0 0.6rem; font-weight: 600; }
+.next-in { margin: 0 0 0.75rem; }
+.in-series { position: relative; }
+.in-series .sn { position: absolute; top: -0.5rem; left: -0.5rem; z-index: 1; min-width: 1.6rem; height: 1.6rem; padding: 0 0.35rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font: 600 0.8rem/1.5rem system-ui, sans-serif; text-align: center; color: var(--muted); }
+.in-series.here .sn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.in-series.here .card .t { color: var(--accent); }

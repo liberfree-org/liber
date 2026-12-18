@@ -37,6 +37,10 @@ const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
+// `year` is the edition's year (for a translation, the translation's); `written`, when set, is when the work itself
+// first appeared. Era, sorting and the year shown go by the work, so Meditations is ancient, not 1862.
+const workYear = (b) => b.written ?? b.year;
+const yearLine = (b) => yearLabel(workYear(b)) + (b.written != null && b.written !== b.year ? ` · this translation ${b.year}` : "");
 const yearLabel = (y) => (y < 0 ? `c. ${-y} BC` : y < 1000 ? `c. ${y}` : String(y));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const money = (cents) => (cents ? new Intl.NumberFormat("en-US", { style: "currency", currency: cat.currency }).format(cents / 100) : "Free");
@@ -50,11 +54,17 @@ for (const b of cat.books) all.set(b.slug, { ...(all.get(b.slug) || {}), ...b, s
 const short = (t, n = 280) => { t = String(t || ""); if (t.length <= n) return t; const cut = t.slice(0, n); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! ")); return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(" ")) + "…"; };
 for (const b of all.values()) { const d = descs[b.slug]; if (d && !b.blurb) { b.description = d.text; b.descSource = d.source; b.summary ||= d.text; } }
 for (const b of all.values()) if (b.summary) b.summary = short(b.summary, 420);
-const books = [...all.values()].map((b) => ({ ...b, era: era(b.year), genres: b.genres || [], features: b.features || [] }));
+const books = [...all.values()].map((b) => ({ ...b, era: era(workYear(b)), genres: b.genres || [], features: b.features || [] }));
 const live = books.filter((b) => b.status === "live");
 const shown = books.filter((b) => b.status === "live" || SHOW_SOON);
 const bySlug = new Map(books.map((b) => [b.slug, b]));
 const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.book === slug));
+// Series in reading order (series.json): only live books show, and a series shows once two of its books are live.
+const series = read("series.json").series.map((x) => ({ ...x, items: x.books.filter(([slug]) => bySlug.get(slug)?.status === "live").map(([slug, n]) => ({ b: bySlug.get(slug), n })) }))
+  .filter((x) => x.items.length >= 2);
+const seriesOf = new Map(series.flatMap((x) => x.items.map((it, i) => [it.b.slug, { x, it, i }])));
+// "Book 2 of 6 in The Chronicles of Barsetshire" (or "Book 8 in Tarzan" for open series, "In …" when unnumbered).
+const seriesLabel = ({ x, it }) => (it.n ? `Book ${it.n}${x.total ? ` of ${x.total}` : ""} in ` : "In ") + x.title;
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
@@ -190,13 +200,14 @@ console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsSta
 // Search and browse data: small enough to ship whole (about 25 KB at 130 titles).
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
-  books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: b.year, e: b.era, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
+  books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: workYear(b), e: b.era, r: seriesOf.get(b.slug)?.x.title, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
   // Retired editions (renamed.json): the Account page shows them as the book that replaced them.
   renamed: Object.fromEntries(Object.entries(read("renamed.json").books).map(([old, r]) => [old, { to: r.to, pages: r.pages || {} }])),
 }));
 
 // ---------- page parts ----------
-const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
+// Link previews and search engines: canonical address, Open Graph (LinkedIn, iMessage, Slack, X) and schema.org data.
+const page = ({ title, desc, body, depth, noindex, path, image, type = "website", ld }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -205,7 +216,9 @@ const page = ({ title, desc, body, depth, noindex }) => `<!doctype html>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
+<meta property="og:site_name" content="Bookstream">
+<meta property="og:type" content="${type}">
+${path != null ? `<link rel="canonical" href="${SITE}/${path}">\n<meta property="og:url" content="${SITE}/${path}">\n` : ""}${image ? `<meta property="og:image" content="${image.url}">\n<meta property="og:image:width" content="${image.w}">\n<meta property="og:image:height" content="${image.h}">\n<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ""}<meta name="twitter:card" content="summary">\n${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${depth}apple-touch-icon.png">
 <link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">
@@ -236,11 +249,13 @@ const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 // get a sharp picture without downloading more than they show. <slug>.jpg (600) is also the OPDS image.
 const coverSizes = (cls) => cls === "cover" ? "15rem" : "(max-width: 40rem) 45vw, 11rem";
 const coverSet = (depth, slug, ext) => [400, 600, 900].map((w) => `${depth}covers/${slug}${w === 600 ? "" : "-" + w}.${ext} ${w}w`).join(", ");
-const coverImg = (b, depth, cls) => existsSync(join(here, "site", "covers", `${b.slug}-900.webp`))
-  ? `<picture><source type="image/webp" srcset="${coverSet(depth, b.slug, "webp")}" sizes="${coverSizes(cls)}"><img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" srcset="${coverSet(depth, b.slug, "jpg")}" sizes="${coverSizes(cls)}" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy"></picture>`
-  : `<img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" alt="${esc(b.title)} cover" width="600" height="900" loading="lazy">`;
-const cover = (b, depth, cls = "") => b.status === "live"
-  ? coverImg(b, depth, cls)
+// Covers below the first screen load lazily; the first ones (eager) load at once, so they never show blank.
+const lazy = (eager) => (eager ? 'fetchpriority="high"' : 'loading="lazy"');
+const coverImg = (b, depth, cls, eager) => existsSync(join(here, "site", "covers", `${b.slug}-900.webp`))
+  ? `<picture><source type="image/webp" srcset="${coverSet(depth, b.slug, "webp")}" sizes="${coverSizes(cls)}"><img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" srcset="${coverSet(depth, b.slug, "jpg")}" sizes="${coverSizes(cls)}" alt="${esc(b.title)} cover" width="600" height="900" ${lazy(eager)}></picture>`
+  : `<img class="cv ${cls}" src="${depth}covers/${b.slug}.jpg" alt="${esc(b.title)} cover" width="600" height="900" ${lazy(eager)}>`;
+const cover = (b, depth, cls = "", eager = false) => b.status === "live"
+  ? coverImg(b, depth, cls, eager)
   : `<span class="cv ph ${cls}" style="--h:${hue(b.slug)}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
 
 const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}" href="${depth}books/${b.slug}/" data-s="${b.slug}">
@@ -250,6 +265,36 @@ const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}"
     <span class="p">${b.status === "live" ? money(b.price) : "Coming soon"}</span>
   </a>`;
 
+// The 600 x 900 store cover as a link-preview picture (live books only; planned ones have no cover yet).
+const coverMeta = (b) => b && b.status === "live" ? { url: `${SITE}/covers/${b.slug}.jpg`, w: 600, h: 900, alt: `${b.title} cover` } : null;
+// schema.org Book: lets search engines show the author, year and "free" with the result.
+const bookLd = (b) => ({
+  "@context": "https://schema.org", "@type": "Book",
+  name: b.title, url: `${SITE}/books/${b.slug}/`, image: `${SITE}/covers/${b.slug}.jpg`,
+  // A plain name (or names joined with "; ") becomes a Person; a credit line ("Dickens, Gaskell … and others") stays text.
+  ...(isCredit(b.author) ? { creditText: b.author } : { author: b.author.split("; ").map((name) => ({ "@type": "Person", name })) }),
+  datePublished: workYear(b) > 0 ? String(workYear(b)).padStart(4, "0") : undefined,
+  // Every edition here is in English; the catalog's `lang` is the original language.
+  inLanguage: "en", description: b.blurb || b.summary || undefined, genre: b.genres,
+  bookFormat: "https://schema.org/EBook", isAccessibleForFree: !b.price,
+  offers: { "@type": "Offer", price: (b.price / 100).toFixed(2), priceCurrency: cat.currency, availability: "https://schema.org/InStock", url: `${SITE}/books/${b.slug}/` },
+  publisher: { "@type": "Organization", name: "Bookstream" },
+});
+const isCredit = (a) => /\band others\b|\bwritten by\b/.test(a);
+const surname = (a) => a.replace(/\(.*?\)/g, "").replace(/,? (Jr|Sr)\.?$/, "").trim().split(" ").pop();
+// A filter with one or two books is clutter at this size: genres and features show from three books up.
+const MIN_FACET = 3;
+const genreSize = shown.flatMap((b) => b.genres).reduce((m, g) => m.set(g, (m.get(g) || 0) + 1), new Map());
+// Author and genre pages: plain addresses that search engines index (/authors/jane-austen/, /genres/adventure/).
+const slugify = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const personName = (a) => a.replace(/\s*\(.*?\)/g, "").trim(); // "Andrew Lang (editor)" -> "Andrew Lang"
+const people = (b) => isCredit(b.author) ? [] : b.author.split("; ").map(personName);
+const authorHref = (name, depth) => `${depth}authors/${slugify(name)}/`;
+const genreHref = (g, depth) => `${depth}genres/${slugify(g)}/`;
+const genreChips = (gs, depth) => gs.filter((g) => genreSize.get(g) >= MIN_FACET).map((g) => `<a class="chip" href="${genreHref(g, depth)}">${esc(g)}</a>`).join("");
+// The byline with each person linked to their page; a credit line stays plain text.
+const byline = (b, depth) => isCredit(b.author) ? esc(b.author)
+  : b.author.split("; ").map((a) => `<a href="${authorHref(personName(a), depth)}">${esc(a)}</a>`).join(", ");
 const chips = (items, depth) => items.map(([label, q]) => `<a class="chip" href="${depth}browse/${qs(q)}">${esc(label)}</a>`).join("");
 const genreCounts = () => { const m = new Map(); for (const b of shown) for (const g of b.genres) m.set(g, (m.get(g) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
 
@@ -263,12 +308,12 @@ const coverCredit = (slug) => {
 
 // ---------- home ----------
 const dayIndex = (d, n) => Math.floor(d / 86400000) % n;
-const botdCard = (b, depth, label) => `<div class="botd-card">
-    <a href="${depth}books/${b.slug}/">${cover(b, depth)}</a>
+const botdCard = (b, depth, label, eager = false) => `<div class="botd-card">
+    <a href="${depth}books/${b.slug}/">${cover(b, depth, "", eager)}</a>
     <div>
       <p class="kicker">${esc(label)}</p>
       <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
-      <p class="by">${esc(b.author)}, ${yearLabel(b.year)}</p>
+      <p class="by">${esc(b.author)}, ${yearLine(b)}</p>
       <p>${esc(b.blurb || b.summary || "")}</p>
       <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
@@ -288,24 +333,41 @@ const pathCard = (p, depth) => {
   </a>`;
 };
 
+// The home page shows shelves, not the whole catalog (534 covers made it 18,000 px tall): the newest books
+// (catalog.json is in the order books arrived), then a row per big genre in featured order, each book once.
+const SHELF = 12;
+const homeShelves = (() => {
+  const used = new Set(), rows = [];
+  const take = (list) => { const out = []; for (const b of list) { if (out.length === SHELF) break; if (!used.has(b.slug)) { out.push(b); used.add(b.slug); } } return out; };
+  rows.push(["Recently added", null, take([...live].reverse())]);
+  for (const [g, n] of genreCounts().filter(([, n]) => n >= SHELF * 2).slice(0, 8)) rows.push([g, [`browse/${qs({ genre: g })}`, `All ${n}`], take(live.filter((b) => b.genres.includes(g)))]);
+  return rows;
+})();
+
 writeFileSync(join(dist, "index.html"), page({
   title: "Bookstream · Books that are yours to keep",
   desc: "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.",
   depth: "",
+  path: "",
+  ld: [
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Bookstream", url: SITE + "/",
+      potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE + "/search/?q={search_term_string}" }, "query-input": "required name=search_term_string" } },
+    { "@context": "https://schema.org", "@type": "Organization", name: "Bookstream", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" },
+  ],
   body: `
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. Free to read, and yours to keep.</p>
 </section>
 ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
-  ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside")}
+  ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
   <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
 </section>` : ""}
 ${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
-  ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do")}
+  ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do", true)}
 </section>` : ""}
 ${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
-  ${botdCard(bySlug.get("lewis-and-clark"), "", "New · Lewis and Clark, with every day of their journals")}
+  ${botdCard(bySlug.get("lewis-and-clark"), "", "New · Lewis and Clark, with every day of their journals", true)}
 </section>` : ""}
 <section class="botd" id="botd" aria-label="Book of the Day">
   ${botdCard(botdToday, "", "Book of the Day")}
@@ -317,12 +379,15 @@ ${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start
 </section>
 <section>
   <div class="sec-h"><h2>Browse</h2><a href="browse/">Everything ›</a></div>
-  <div class="chips">${chips(genreCounts().map(([g]) => [g, { genre: g }]), "")}</div>
-  <div class="chips">${chips(Object.entries(FEATURES).map(([k, v]) => [v, { feature: k }]), "")}</div>
+  <div class="chips">${genreChips(genreCounts().map(([g]) => g), "")}<a class="chip" href="authors/">Authors A–Z</a><a class="chip" href="series/">Series</a></div>
+  <div class="chips">${chips(Object.entries(FEATURES).filter(([k]) => live.filter((b) => b.features.includes(k)).length >= MIN_FACET).map(([k, v]) => [v, { feature: k }]), "")}</div>
 </section>
-<section>
-  <div class="sec-h"><h2>Available now</h2></div>
-  <div class="shelf">${live.map((b) => card(b, "")).join("")}</div>
+${homeShelves.map(([h, more, bs]) => `<section>
+  <div class="sec-h"><h2>${esc(h)}</h2>${more ? `<a href="${more[0]}">${esc(more[1])} ›</a>` : ""}</div>
+  <div class="shelf row">${bs.map((b) => card(b, "")).join("")}</div>
+</section>`).join("\n")}
+<section class="all-books">
+  <a class="btn primary" href="browse/">Browse all ${live.length} books ›</a>
 </section>
 ${SHOW_SOON ? `<section>
   <div class="sec-h"><h2>Coming soon</h2><a href="browse/?status=soon">All ${shown.length - live.length} ›</a></div>
@@ -332,22 +397,25 @@ ${SHOW_SOON ? `<section>
 }));
 
 // ---------- browse ----------
-const authors = [...new Set(shown.map((b) => b.author))].sort((a, b) => a.split(" ").pop().localeCompare(b.split(" ").pop()));
+// One entry per person: "Pohl; Kornbluth" lists under both, sorted by surname ("Andrew Lang (editor)" under L,
+// "William Strunk Jr." under S). Credit lines for anthologies and Re-bound stay off the list; search finds them.
+const authors = [...new Set(shown.flatMap((b) => b.author.split("; ")))].filter((a) => !isCredit(a))
+  .sort((a, b) => surname(a).localeCompare(surname(b)) || a.localeCompare(b));
 const opt = (name, items) => items.map(([v, l, n]) => `<label class="opt"><input type="checkbox" name="${name}" value="${esc(v)}"> ${esc(l)}${n != null ? ` <small>${n}</small>` : ""}</label>`).join("");
 const count = (fn) => shown.filter(fn).length;
 mkdirSync(join(dist, "browse"), { recursive: true });
 writeFileSync(join(dist, "browse", "index.html"), page({
   title: "Browse · Bookstream",
   desc: "Browse Bookstream by genre, author, era and features: story maps, pictures, read-to-me audio, original languages.",
-  depth: "../",
+  depth: "../", path: "browse/",
   body: `
 <h1>Browse</h1>
 <div class="browse">
   <form class="filters" id="filters" aria-label="Filters"><details class="fwrap" id="fwrap" open><summary class="fsum">Filters and sort</summary>
-    <details open><summary>Genre</summary>${opt("genre", genreCounts().map(([g, n]) => [g, g, n]))}</details>
-    <details open><summary>Features</summary>${opt("feature", Object.entries(FEATURES).map(([k, v]) => [k, v, count((b) => b.features.includes(k))]))}</details>
+    <details open><summary>Genre</summary>${opt("genre", genreCounts().filter(([, n]) => n >= MIN_FACET).map(([g, n]) => [g, g, n]))}</details>
+    <details open><summary>Features</summary>${opt("feature", Object.entries(FEATURES).map(([k, v]) => [k, v, count((b) => b.features.includes(k))]).filter(([, , n]) => n >= MIN_FACET))}</details>
     <details><summary>Era</summary>${opt("era", ERAS.map(([, l]) => [l, l, count((b) => b.era === l)]).filter(([, , n]) => n))}</details>
-    <details><summary>Author</summary><select name="author" aria-label="Author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join("")}</select></details>
+    <details><summary>Author</summary><select name="author" aria-label="Author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join("")}</select><p class="small"><a href="../authors/">Authors A–Z ›</a></p></details>
     ${SHOW_SOON ? `<details open><summary>Availability</summary><label class="opt"><input type="radio" name="status" value="" checked> All</label><label class="opt"><input type="radio" name="status" value="live"> Available now</label><label class="opt"><input type="radio" name="status" value="soon"> Coming soon</label></details>` : ""}
     <label class="sort">Sort <select name="sort"><option value="">Featured</option><option value="title">Title</option><option value="author">Author</option><option value="year">Oldest first</option></select></label>
     <button type="reset" class="btn small">Clear</button>
@@ -359,6 +427,108 @@ writeFileSync(join(dist, "browse", "index.html"), page({
 </div>
 <script src="../store.js" defer></script>`,
 }));
+
+// ---------- authors and genres ----------
+let authorPages = [], genrePages = [];
+{
+  const byPerson = new Map();
+  for (const b of live) for (const n of people(b)) { if (!byPerson.has(n)) byPerson.set(n, []); byPerson.get(n).push(b); }
+  const names = [...byPerson.keys()].sort((a, b) => surname(a).localeCompare(surname(b)) || a.localeCompare(b));
+  const slugs = new Map();
+  for (const n of names) { const s = slugify(n); if (slugs.has(s)) throw new Error(`authors: "${n}" and "${slugs.get(s)}" share the address /authors/${s}/`); slugs.set(s, n); }
+  const byYear = (list) => [...list].sort((x, y) => workYear(x) - workYear(y) || x.title.localeCompare(y.title));
+  const letters = [...new Set(names.map((n) => surname(n)[0].toUpperCase()))];
+  mkdirSync(join(dist, "authors"), { recursive: true });
+  writeFileSync(join(dist, "authors", "index.html"), page({
+    title: "Authors A–Z · Bookstream",
+    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: their books free to read in the browser and DRM-free to keep.`,
+    depth: "../", path: "authors/",
+    body: `
+<h1>Authors A–Z</h1>
+<p class="lede">${names.length} authors, ${live.length} books. Every one is free to read here and yours to keep.</p>
+<p class="az">${letters.map((l) => `<a href="#${l}">${l}</a>`).join(" ")}</p>
+${letters.map((l) => `<h2 id="${l}">${l}</h2>
+<ul class="authors">${names.filter((n) => surname(n)[0].toUpperCase() === l).map((n) => `<li><a href="${slugify(n)}/">${esc(n)}</a> <small>${byPerson.get(n).length}</small></li>`).join("")}</ul>`).join("\n")}`,
+  }));
+  for (const n of names) {
+    const bs = byYear(byPerson.get(n)), dir = join(dist, "authors", slugify(n));
+    mkdirSync(dir, { recursive: true });
+    const titles = bs.slice(0, 3).map((b) => b.title).join(", ") + (bs.length > 3 ? " and more" : "");
+    writeFileSync(join(dir, "index.html"), page({
+      title: `${n}: free ebooks · Bookstream`,
+      desc: `${bs.length === 1 ? "One book" : bs.length + " books"} by ${n} (${titles}), free to read in the browser and DRM-free to keep, with maps, pictures, audio and notes built in.`,
+      depth: "../../", path: `authors/${slugify(n)}/`, image: coverMeta(bs[0]),
+      ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: `Books by ${n}`, url: `${SITE}/authors/${slugify(n)}/`,
+        about: { "@type": "Person", name: n }, hasPart: bs.map((b) => ({ "@type": "Book", name: b.title, url: `${SITE}/books/${b.slug}/` })) },
+      body: `
+<p class="crumbs"><a href="../">Authors A–Z</a></p>
+<h1>${esc(n)}</h1>
+<p class="lede">${bs.length === 1 ? "One book" : bs.length + " books"}, oldest first. Free to read here, and yours to keep.</p>
+${series.some((x) => personName(x.author) === n) ? `<p class="series-line">Series in reading order: ${series.filter((x) => personName(x.author) === n).map((x) => `<a href="../../series/${x.slug}/">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}
+<div class="shelf">${bs.map((b) => card(b, "../../")).join("")}</div>`,
+    }));
+  }
+  const genres = genreCounts().filter(([, n]) => n >= MIN_FACET).map(([g]) => g);
+  for (const g of genres) {
+    const bs = live.filter((b) => b.genres.includes(g)), dir = join(dist, "genres", slugify(g));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "index.html"), page({
+      title: `${g}: free classic ebooks · Bookstream`,
+      desc: `${bs.length} ${g.toLowerCase()} classics, from ${bs.slice(0, 3).map((b) => b.title).join(", ")} on: free to read in the browser and DRM-free to keep.`,
+      depth: "../../", path: `genres/${slugify(g)}/`, image: coverMeta(bs[0]),
+      ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: g, url: `${SITE}/genres/${slugify(g)}/`, numberOfItems: bs.length },
+      body: `
+<p class="crumbs"><a href="../../browse/">Browse</a></p>
+<h1>${esc(g)}</h1>
+<p class="lede">${bs.length} books, featured first. <a href="../../browse/${qs({ genre: g })}">Filter and sort these</a> by era, author or features.</p>
+<div class="chips">${genres.filter((x) => x !== g).map((x) => `<a class="chip" href="../${slugify(x)}/">${esc(x)}</a>`).join("")}</div>
+<div class="shelf">${bs.map((b) => card(b, "../../")).join("")}</div>`,
+    }));
+  }
+  authorPages = names.map((n) => `authors/${slugify(n)}/`);
+  genrePages = genres.map((g) => `genres/${slugify(g)}/`);
+}
+
+// ---------- series ----------
+const seriesRow = ({ x, i }) => {
+  const next = x.items[i + 1];
+  return `<div class="sec-h"><h2>${esc(x.title)}, in order</h2><a href="../../series/${x.slug}/">The series ›</a></div>
+    ${next ? `<p class="next-in">Next: <a href="../../books/${next.b.slug}/">${esc(next.b.title)}</a>${next.n ? ` (book ${next.n})` : ""}</p>` : ""}
+    <div class="shelf mini">${x.items.map((it, j) => `<div class="in-series${j === i ? " here" : ""}">${it.n ? `<span class="sn">${it.n}</span>` : ""}${card(it.b, "../../")}</div>`).join("")}</div>`;
+};
+const seriesPages = series.map((x) => `series/${x.slug}/`);
+mkdirSync(join(dist, "series"), { recursive: true });
+writeFileSync(join(dist, "series", "index.html"), page({
+  title: "Series in reading order · Bookstream",
+  desc: `${series.length} series in the order to read them: ${series.slice(0, 4).map((x) => x.title).join(", ")} and more.`,
+  depth: "../", path: "series/",
+  body: `
+<h1>Series</h1>
+<p class="lede">Books that belong together, in the order to read them.</p>
+<ul class="authors">${[...series].sort((a, b) => a.title.replace(/^The /, "").localeCompare(b.title.replace(/^The /, ""))).map((x) => `<li><a href="${x.slug}/">${esc(x.title)}</a> <small>${esc(x.author)} · ${x.items.length}</small></li>`).join("")}</ul>`,
+}));
+for (const x of series) {
+  const dir = join(dist, "series", x.slug);
+  mkdirSync(dir, { recursive: true });
+  const gaps = x.total ? x.total - x.items.length : 0;
+  writeFileSync(join(dir, "index.html"), page({
+    title: `${x.title} in order · ${x.author} · Bookstream`,
+    desc: `${x.title} by ${x.author}, in reading order: ${x.items.map((it) => it.b.title).join(", ")}. Free to read in the browser and DRM-free to keep.`,
+    depth: "../../", path: `series/${x.slug}/`, image: coverMeta(x.items[0].b),
+    ld: { "@context": "https://schema.org", "@type": "BookSeries", name: x.title, url: `${SITE}/series/${x.slug}/`, author: { "@type": "Person", name: x.author },
+      hasPart: x.items.map((it) => ({ "@type": "Book", name: it.b.title, url: `${SITE}/books/${it.b.slug}/`, ...(it.n ? { position: it.n } : {}) })) },
+    body: `
+<p class="crumbs"><a href="../">Series</a></p>
+<h1>${esc(x.title)}</h1>
+<p class="lede">By <a href="${authorHref(personName(x.author), "../../")}">${esc(x.author)}</a>, in the order to read them.${gaps > 0 ? ` ${x.items.length} of the ${x.total} books are here so far.` : ""}</p>
+<ol class="steps">${x.items.map((it) => `<li class="step">
+      <a href="../../books/${it.b.slug}/">${cover(it.b, "../../", "sm")}</a>
+      <div>${it.n ? `<span class="n">${it.n}</span> ` : ""}<a class="st" href="../../books/${it.b.slug}/">${esc(it.b.title)}</a> <span class="a">${yearLabel(workYear(it.b))}</span>
+      <p>${esc(short(it.b.blurb || it.b.summary || "", 220))}</p>
+      <a class="btn small primary" href="../../${it.b.slug}/" target="_blank" rel="noopener">Read now</a></div>
+    </li>`).join("")}</ol>`,
+  }));
+}
 
 // ---------- search ----------
 mkdirSync(join(dist, "search"), { recursive: true });
@@ -381,7 +551,7 @@ mkdirSync(join(dist, "paths"), { recursive: true });
 writeFileSync(join(dist, "paths", "index.html"), page({
   title: "Reading paths · Bookstream",
   desc: "Seven books, in the order to read them, with a line on why each one is there.",
-  depth: "../",
+  depth: "../", path: "paths/",
   body: `
 <h1>Reading paths</h1>
 <p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
@@ -402,7 +572,7 @@ for (const p of pathsData.paths) {
   writeFileSync(join(dir, "index.html"), page({
     title: `${p.title} · Reading paths · Bookstream`,
     desc: `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
-    depth: "../../",
+    depth: "../../", path: `paths/${p.slug}/`, image: coverMeta(bySlug.get(p.steps[0].book)),
     body: `
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
@@ -418,7 +588,7 @@ mkdirSync(join(dist, "about"), { recursive: true });
 writeFileSync(join(dist, "about", "index.html"), page({
   title: "About · Bookstream",
   desc: "Bookstream publishes books you own outright: DRM-free Liber files that open in any browser. Free classics now, more coming.",
-  depth: "../",
+  depth: "../", path: "about/",
   body: `
 <article class="about">
 <h1>About Bookstream</h1>
@@ -452,7 +622,7 @@ mkdirSync(join(dist, "help"), { recursive: true });
 writeFileSync(join(dist, "help", "index.html"), page({
   title: "Help · Bookstream",
   desc: "How to read, keep and download Bookstream books, what an account does, and how to reach us.",
-  depth: "../",
+  depth: "../", path: "help/",
   body: `
 <article class="about">
 <h1>Help</h1>
@@ -493,7 +663,7 @@ mkdirSync(join(dist, "opds"), { recursive: true });
 writeFileSync(join(dist, "opds", "index.html"), page({
   title: "Catalog feed (OPDS) · Bookstream",
   desc: "Browse and download Bookstream books from your reading app with our public OPDS catalog feed.",
-  depth: "../",
+  depth: "../", path: "opds/",
   body: `
 <article class="about">
 <h1>Catalog feed</h1>
@@ -527,19 +697,22 @@ for (const b of books) {
   const dir = join(dist, "books", b.slug);
   mkdirSync(dir, { recursive: true });
   const inPaths = pathsFor(b.slug);
-  const more = shown.filter((x) => x.author === b.author && x.slug !== b.slug);
+  // Books from the same series are in the series row, so "More by" shows the author's other books.
+  const byAuthor = live.filter((x) => x.author === b.author).length;
+  const more = shown.filter((x) => x.author === b.author && x.slug !== b.slug && (!seriesOf.has(b.slug) || seriesOf.get(x.slug)?.x !== seriesOf.get(b.slug).x));
   const isLive = b.status === "live";
   writeFileSync(join(dir, "index.html"), page({
     title: `${b.title} · ${b.author} · Bookstream`,
     desc: b.blurb || b.summary || `${b.title} by ${b.author}.`,
-    depth: "../../",
+    depth: "../../", path: `books/${b.slug}/`, image: coverMeta(b), type: isLive ? "book" : "website", ld: isLive ? bookLd(b) : null,
     noindex: !isLive,
     body: `
 <div class="book">
-  ${cover(b, "../../", "cover")}
+  ${cover(b, "../../", "cover", true)}
   <div class="info">
     <h1>${esc(b.title)}</h1>
-    <p class="by"><a href="../../browse/${qs({ author: b.author })}">${esc(b.author)}</a>, ${yearLabel(b.year)}${b.edition ? " · " + esc(b.edition) : ""}</p>
+    <p class="by">${byline(b, "../../")}, ${yearLine(b)}${b.edition ? " · " + esc(b.edition) : ""}</p>
+    ${seriesOf.has(b.slug) ? `<p class="series-line"><a href="../../series/${seriesOf.get(b.slug).x.slug}/">${esc(seriesLabel(seriesOf.get(b.slug)))}</a></p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
     ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
@@ -561,11 +734,12 @@ for (const b of books) {
     ${b.blurb ? `<p class="blurb">${esc(b.blurb)}</p>` : b.description ? `<div class="blurb">${b.description.split(/(?<=[.!?”"])\s+(?=[A-Z“"])/).reduce((ps, x) => { const l = ps[ps.length - 1]; if (l && l.length < 420) ps[ps.length - 1] = l + " " + x; else ps.push(x); return ps; }, []).map((x) => `<p>${esc(x)}</p>`).join("")}</div>
     <p class="small credit">${b.descSource === "Standard Ebooks" ? 'Description from the <a href="https://standardebooks.org">Standard Ebooks</a> edition (public domain, CC0).' : "Description first written for 7reads."}</p>` : b.summary ? `<p class="blurb">${esc(b.summary)}</p>` : ""}
     ${notes[b.slug] ? whyItMatters(notes[b.slug]) : ""}
-    <div class="chips">${chips(b.genres.map((g) => [g, { genre: g }]), "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
+    <div class="chips">${genreChips(b.genres, "../../")}${chips([[b.era, { era: b.era }]], "../../")}</div>
     ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
       : b.features.length ? `<h2>Planned for this edition</h2><ul class="features">${b.features.map((f) => `<li>${FEATURES[f]}</li>`).join("")}</ul>` : ""}
+    ${seriesOf.has(b.slug) ? seriesRow(seriesOf.get(b.slug)) : ""}
     ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}</li>`).join("")}</ul>` : ""}
-    ${more.length ? `<h2>More by ${esc(b.author)}</h2><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
+    ${more.length ? `<div class="sec-h"><h2>More by ${esc(b.author)}</h2>${byAuthor > 7 && people(b).length === 1 ? `<a href="${authorHref(people(b)[0], "../../")}">All ${byAuthor} ›</a>` : ""}</div><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
     ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
     ${isLive ? coverCredit(b.slug) : ""}
   </div>
@@ -577,7 +751,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "paths/", "about/", "help/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`),
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
