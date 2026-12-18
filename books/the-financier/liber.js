@@ -70,6 +70,17 @@
       ".lx-bookplate span{font:600 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#777)}" +
       ".lx-bookplate strong{font:italic 400 1.15rem/1.3 var(--serif,Georgia,serif);overflow-wrap:anywhere}" +
       ".lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}.lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}" +
+      /* Search: a bar under the toolbar (term, ‹ › through the matches, ×); matches marked in the text, the current one strong. */
+      ".lx-find{flex:none;display:flex;align-items:center;gap:.25rem;width:100%;max-width:40rem;margin:0 auto;padding:.15rem .5rem .35rem;box-sizing:border-box;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-find form{flex:1;min-width:0;display:flex;align-items:center;position:relative;margin:0}" +
+      ".lx-find input{flex:1;min-width:0;font:16px/1.2 var(--sans,system-ui,sans-serif);padding:.55rem 4.2em .55rem .85rem;border:1px solid var(--rule,#ccc);border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,var(--ink,#000));color:var(--ink,inherit);-webkit-appearance:none;appearance:none}" +
+      ".lx-find input::-webkit-search-cancel-button{display:none}.lx-find input::placeholder{color:var(--muted,#888);opacity:1}" +
+      ".lx-find-n{position:absolute;right:.85rem;font:.78rem var(--sans,system-ui,sans-serif);color:var(--muted,#888);white-space:nowrap;pointer-events:none}" +
+      ".lx-find button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:.5rem;background:none;color:var(--accent,inherit);font:1.6rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}" +
+      ".lx-find button:disabled{color:var(--rule,#ccc);cursor:default}.lx-find .lx-find-x{color:var(--muted,#888);font-size:1.35rem;min-width:36px}" +
+      ".lx-bar .lx-find-btn.lx-lit{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}" +
+      "mark.lx-hit{background:color-mix(in srgb,#e8b84a 38%,transparent);color:inherit;border-radius:2px}" +
+      "mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}" +
       ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
         "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
@@ -133,6 +144,7 @@
   /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
      columns, like an open book. Portrait screens and phones stay one page. */
   var page = 0, pages = 1, width = 1, spread = false, columns = 1;
+  var findPin = false;   /* the page shows the current search match (until the reader turns the page) */
   var twoPages = load("liber:two-pages", false);
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
@@ -200,6 +212,7 @@
     return Math.max(0, Math.floor((x + 2) / width));   /* blocks start at a column's left edge; in a spread, either column */
   }
   function go(dir) {
+    findPin = false;
     if (scrollMode) {
       /* One screen at a time (keys, toolbar arrows); past either end, the next or previous chapter. */
       var room = main.scrollHeight - main.clientHeight;
@@ -235,9 +248,11 @@
   function relayout() {
     var anchor = currentBlock();
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
+    /* A search match on screen stays on screen (its paragraph may start a page earlier). */
+    var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
     layout();
     if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
-    else show(anchor ? pageOf(anchor) : 0);
+    else show(hit ? pageOf(hit) : anchor ? pageOf(anchor) : 0);
   }
   /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
   function goTo(el) {
@@ -1455,6 +1470,9 @@
     var p = e.parsed, bar = narrowBar() && p && !e.isPart && !e.label && p.type.toLowerCase() === "chapter" ? "Ch. " + p.n : barLabel(e.short);
     w.firstChild.textContent = bar;
     w.style.fontSize = bar.length > 13 ? "0.75rem" : bar.length > 10 ? "0.8rem" : "";
+    /* Tight phone: "Ch. 4" becomes "Ch.4" only if the bar would otherwise overflow. */
+    var navBar = w.parentNode;
+    if (/^Ch\. /.test(bar) && navBar.scrollWidth > navBar.clientWidth + 1) w.firstChild.textContent = bar.replace("Ch. ", "Ch.");
     w.setAttribute("aria-label", e.full + ". Go to another chapter");
   }
   function shareUrl(id, quote) {
@@ -2525,6 +2543,196 @@
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
   }
 
+  /* ---------- search the book ----------
+     The magnifier (right of the chapter control) opens a bar under the toolbar. Type a word or phrase and
+     press Enter: every chapter this reader can open is searched. A paid book's locked chapters answer 402
+     (store/middleware.js) and are skipped, so results never reach past what the reader has bought.
+     ‹ and › step through the matches, on into other chapters; the search follows the reader from chapter
+     to chapter (sessionStorage, this tab only) until × closes it. The text itself never changes: matches
+     are marks wrapped around it, like a shared quote. */
+  var ICON_FIND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.2 15.2l5.3 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var FIND_KEY = bookKey + "find", FIND_MAX = 5000;
+  var findBar = null, findBtn = null, find = null, findTexts = {}, findBusy = false;
+  function findGet() { try { return JSON.parse(sessionStorage.getItem(FIND_KEY) || "null"); } catch (e) { return null; } }
+  function findPut(v) { try { if (v) sessionStorage.setItem(FIND_KEY, JSON.stringify(v)); else sessionStorage.removeItem(FIND_KEY); } catch (e) {} }
+  /* Matching ignores case, accents, curly versus straight quotes, dash kinds, word-joiners and runs of
+     spaces; map[] points each folded character back into the real text, so marks land exactly. */
+  function foldChar(c) {
+    if (c.normalize) c = c.normalize("NFD")[0];
+    c = c.toLowerCase()[0];
+    return /[\u2018\u2019\u201b\u02bc]/.test(c) ? "'" : /[\u201c\u201d\u201f]/.test(c) ? '"' : /[\u2010-\u2015]/.test(c) ? "-" : c;
+  }
+  function folded(raw) {
+    var s = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060" || c === "\u00ad" || c === "\u200b") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else { sp = false; c = foldChar(c); }
+      s += c; map.push(i);
+    }
+    return { s: s, map: map };
+  }
+  /* A chapter's searchable text: its blocks (paragraphs, headings, pictures' captions) by ID. */
+  function textsOf(sec) {
+    var out = [];
+    [].forEach.call(sec.querySelectorAll("p[id], h1[id], figure[id]"), function (b) {
+      if (b.querySelector("p[id], h1[id], figure[id]")) return;   /* a container: its own blocks are searched */
+      out.push({ id: b.id, t: b.textContent });
+    });
+    return out;
+  }
+  function hitsIn(f, texts, q) {
+    var out = [];
+    texts.forEach(function (b) {
+      var fb = folded(b.t), at = fb.s.indexOf(q);
+      while (at >= 0) {
+        out.push({ f: f, id: b.id, s: fb.map[at], e: fb.map[at + q.length - 1] + 1 });
+        at = fb.s.indexOf(q, at + q.length);
+      }
+    });
+    return out;
+  }
+  function chapterTexts(f) {
+    if (f === file) return Promise.resolve(textsOf(section));   /* this page: what the reader sees */
+    if (findTexts[f]) return Promise.resolve(findTexts[f]);
+    return fetch(f, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return null;   /* 402: a chapter of a paid book this reader hasn't bought */
+      return r.text().then(function (html) {
+        var sec = new DOMParser().parseFromString(html, "text/html").querySelector("main .chapter, main .flow");
+        return (findTexts[f] = sec ? textsOf(sec) : []);
+      });
+    }).catch(function () { return null; });
+  }
+  function searchBook(q) {
+    return getStructure().then(function (st) {
+      var files = st && st.entries.length ? st.entries.map(function (e) { return e.file; }) : [file];
+      if (files.indexOf(file) < 0 && isChapter) files.push(file);
+      var per = new Array(files.length), skipped = 0, nextI = 0;
+      function worker() {
+        if (nextI >= files.length) return Promise.resolve();
+        var i = nextI++;
+        return chapterTexts(files[i]).then(function (texts) {
+          if (!texts) { skipped++; per[i] = []; } else per[i] = hitsIn(files[i], texts, q);
+          return worker();
+        });
+      }
+      var pool = [];
+      for (var k = 0; k < 6; k++) pool.push(worker());
+      return Promise.all(pool).then(function () {
+        var hits = [].concat.apply([], per);
+        return { q: q, hits: hits.slice(0, FIND_MAX), more: hits.length > FIND_MAX, skipped: skipped, i: -1 };
+      });
+    });
+  }
+  /* The first match at or after the reader's place. */
+  function firstFromHere(hits) {
+    var order = structure && structure.entries.length ? structure.entries.map(function (e) { return e.file; }) : [file];
+    var here = order.indexOf(file), cur = currentBlock();
+    for (var i = 0; i < hits.length; i++) {
+      var at = order.indexOf(hits[i].f);
+      if (at > here) return i;
+      if (at === here) {
+        var b = document.getElementById(hits[i].id);
+        if (!cur || !b || b === cur || (cur.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)) return i;
+      }
+    }
+    return 0;
+  }
+  function markHits() {
+    unwrap("mark.lx-hit");
+    if (!find) return;
+    find.hits.forEach(function (h, i) {
+      if (h.f !== file) return;
+      var b = document.getElementById(h.id);
+      if (!b) return;
+      wrap(b, h.s, h.e, function () { var m = document.createElement("mark"); m.className = "lx-hit"; m.dataset.hit = i; return m; });
+    });
+  }
+  function findCount(msg) {
+    if (!findBar) return;
+    var n = findBar.querySelector(".lx-find-n"), many = find && find.hits.length;
+    n.textContent = msg != null ? msg : !find ? "" : !many ? "None" : (find.i + 1) + "/" + many + (find.more ? "+" : "");
+    findBar.querySelectorAll(".lx-find-prev, .lx-find-next").forEach(function (b) { b.disabled = !msg && !!find && !many; });
+  }
+  function showHit(i) {
+    if (!find || !find.hits.length) return;
+    var n = find.hits.length;
+    find.i = (i % n + n) % n;
+    findPut(find); findCount();
+    var h = find.hits[find.i];
+    if (h.f !== file) { location.href = h.f + "#" + h.id; return; }
+    if (!section.querySelector("mark.lx-hit")) markHits();
+    section.querySelectorAll("mark.lx-hit-now").forEach(function (m) { m.classList.remove("lx-hit-now"); });
+    var ms = section.querySelectorAll('mark.lx-hit[data-hit="' + find.i + '"]');
+    ms.forEach(function (m) { m.classList.add("lx-hit-now"); });
+    var m = ms[0];
+    if (!m) return;
+    if (scrollMode) { main.scrollTop += m.getBoundingClientRect().top - mainTop() - main.clientHeight / 3; show(0); }
+    else { show(pageOf(m)); findPin = true; }
+  }
+  function runFind(step) {
+    var input = findBar && findBar.querySelector("input");
+    if (!input || findBusy) return;
+    var q = folded(input.value.trim()).s;
+    if (!q) { input.focus(); return; }
+    if (find && find.q === q) { showHit(find.i + step); return; }
+    findBusy = true; findCount("…");
+    searchBook(q).then(function (res) {
+      findBusy = false;
+      find = res; find.text = input.value.trim();
+      markHits();
+      if (!find.hits.length) {
+        findPut(find); findCount();
+        toast(find.skipped ? "No matches in the chapters you can open." : "No matches in this book.");
+        return;
+      }
+      if (find.skipped) toast("Searched the chapters you can open.");
+      showHit(firstFromHere(find.hits));
+    }, function () { findBusy = false; findCount(""); toast("Search didn’t work. Try again."); });
+  }
+  function openFind(restore) {
+    var nav = document.querySelector(".chapter-nav.top.lx-bar");
+    if (!nav) return;
+    if (!findBar) {
+      findBar = el("div", "lx-ui lx-find",
+        '<button type="button" class="lx-find-prev" aria-label="Previous match">‹</button>' +
+        '<form role="search"><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search this book" aria-label="Search this book">' +
+        '<span class="lx-find-n" aria-live="polite"></span></form>' +
+        '<button type="button" class="lx-find-next" aria-label="Next match">›</button>' +
+        '<button type="button" class="lx-find-x" aria-label="Close search">×</button>');
+      nav.parentNode.insertBefore(findBar, nav.nextSibling);
+      var input = findBar.querySelector("input");
+      findBar.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); runFind(1); input.blur(); });
+      findBar.querySelector(".lx-find-prev").addEventListener("click", function () { runFind(-1); });
+      findBar.querySelector(".lx-find-next").addEventListener("click", function () { runFind(1); });
+      findBar.querySelector(".lx-find-x").addEventListener("click", closeFind);
+      input.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeFind(); } });
+      if (findBtn) { findBtn.classList.add("lx-lit"); findBtn.setAttribute("aria-expanded", "true"); }
+      relayout();
+    }
+    var box = findBar.querySelector("input");
+    if (find && find.text) box.value = find.text;
+    findCount();
+    if (!restore) box.focus();
+  }
+  function closeFind() {
+    if (findBar) { findBar.remove(); findBar = null; }
+    if (findBtn) { findBtn.classList.remove("lx-lit"); findBtn.setAttribute("aria-expanded", "false"); try { findBtn.focus({ preventScroll: true }); } catch (e) {} }
+    find = null; findPut(null);
+    unwrap("mark.lx-hit");
+    relayout();
+  }
+  /* Arriving on a chapter with a search running (a step from another chapter, or reading on). */
+  function resumeFind() {
+    var f = findGet();
+    if (!f || !isChapter || !f.hits) return;
+    find = f;
+    openFind(true);
+    markHits();
+    var h = find.hits[find.i];
+    if (h && h.f === file && location.hash.slice(1) === h.id) showHit(find.i);
+  }
+
   /* Back to the shelf: the reader app's shelf for a kept copy, the store's shelf for a book read online there. */
   function storeHref() {
     return /(^|\.)bookstream\.global$|^bookstream-[\w-]+\.vercel\.app$/.test(location.hostname) ? "/" : null;
@@ -2558,6 +2766,8 @@
     nav.appendChild(btn(headingShort() + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       headingShort() + ". Go to another chapter", chapterPicker, "lx-where"));
     nav.lastChild.style.whiteSpace = "nowrap";
+    findBtn = btn(ICON_FIND, "Search this book", function () { if (findBar) closeFind(); else openFind(); }, "lx-find-btn");
+    nav.appendChild(findBtn);
     listenBtn = btn(ICON_EARS, "Read to me", function () { startListening(null); }, "lx-listen");
     nav.appendChild(listenBtn);
     mediaBtn = btn('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
@@ -3805,6 +4015,7 @@
     relabel();
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
+    resumeFind();
     prefetchAudio();
     if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
     startTabs();
