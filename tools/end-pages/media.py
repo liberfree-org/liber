@@ -117,15 +117,15 @@ def text_page(b):
 
 
 def pictures_page(b):
-    out = [lede("Every picture in the book, in the order you meet it, with who made it and where it comes from. "
-                "Tap a date to see the picture on its day.")]
+    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it on its day.")]
     plates = b.layer("plates")
     if plates and plates.get("items"):
-        out.append("<h2>Before and after the journey</h2>")
+        out.append("<h2>Before and after the journey</h2><ul>")
         for it in plates["items"]:
             f = f'ch-{it["ch"]:03d}.html#{it["at"]}'
-            out.append(pic(it.get("thumb") or it["full"], it.get("caption", ""),
-                           f'{esc(it.get("caption", ""))} <br><small>{esc(it.get("credit", ""))} · <a href="{f}">{esc(b.titles.get(f.split("#")[0], "See it in the book"))}</a></small>'))
+            cap = re.split(r", |(?<=[a-z0-9)])[.:] ", it.get("caption", ""))[0].rstrip(".")
+            out.append(f'<li><a href="{f}">{esc(cap)}</a> <small>({esc(it.get("credit", "").split(". ")[0])})</small></li>')
+        out.append("</ul>")
     P = b.route.get("pictures") or {}
     seen = {it.get("full") for it in (plates or {}).get("items", [])}
 
@@ -135,23 +135,23 @@ def pictures_page(b):
         if not items:
             return
         out.append(f"<h2>{esc(title)}</h2>")
-        if about:
-            out.append(f'<p style="font-size:0.9em">{esc(about)}</p>')
+        out.append("<ul>")
         for it in sorted(items, key=lambda x: x.get("date") or x.get("from") or ""):
             d = it.get("date") or it.get("from")
-            out.append(pic(it["file"], it.get("title", ""), cap(it) + (f' <br><small>{b.day(d)}</small>' if d else "")))
+            out.append(f'<li>{b.day(d) + ": " if d else ""}{cap(it)}</li>')
+        out.append("</ul>")
 
     group("Portraits and paintings", (P.get("plates") or {}).get("about"), (P.get("plates") or {}).get("items"),
-          lambda it: f'<strong>{esc(it["title"])}</strong>. {esc(it.get("note", ""))} <br><small>{esc(it.get("credit", ""))}</small>')
+          lambda it: f'{esc(it["title"])} <small>({esc(it.get("credit", "").split(". ")[0])})</small>')
     group("Karl Bodmer’s Missouri", P.get("about"), P.get("pictures"),
-          lambda it: f'<strong>{esc(it["title"])}</strong>, {esc(it.get("year", ""))}. <small>{esc(P.get("artist", ""))}</small>')
+          lambda it: f'{esc(it["title"])} <small>({esc(P.get("artist", ""))}, {esc(it.get("year", ""))})</small>')
     a = P.get("animals") or {}
     group("Animals", a.get("about"), a.get("animals"),
-          lambda it: f'<strong>{esc(it["title"])}</strong>{(", plate " + esc(it["plate"])) if it.get("plate") else ""}. {esc(it.get("note", ""))} <br><small>{esc(a.get("credit", ""))}</small>')
+          lambda it: f'{esc(it["title"])}{(" <small>(Audubon, plate " + esc(it["plate"]) + ")</small>") if it.get("plate") else ""}')
     w = P.get("woodcuts") or {}
     group("Patrick Gass’s woodcuts", w.get("about"), w.get("woodcuts"),
-          lambda it: f'<strong>{esc(it["title"])}</strong>. {esc(it.get("note", ""))} <br><small>{esc(w.get("credit", ""))}</small>')
-    out.append('<p>Clark’s own route maps are on the <a href="media-maps.html">Maps</a> page, and the films on the <a href="media-video.html">Video</a> page.</p>')
+          lambda it: f'{esc(it["title"])}')
+    out.append('<p>Clark’s route maps are on the <a href="media-maps.html">Maps</a> page, and the films on the <a href="media-video.html">Video</a> page.</p>')
     return "\n".join(out)
 
 
@@ -199,9 +199,7 @@ def video_page(b):
         return lede("This book has no films.")
     out = [lede(esc(f.get("about", "Short films of the route.")) + " Each plays on the picture page of its day.")]
     for it in items:
-        out.append(f'<h2>{esc(it["title"])}</h2>')
-        out.append(pic(it["file"], it["title"], f'{esc(it.get("note", ""))}. <br><small>{esc(it.get("credit", ""))}</small>'))
-        out.append(f'<p>Play it on {b.day(it["date"])}.</p>')
+        out.append(f'<p>{b.day(it["date"])}: {esc(it["title"])} <small>({esc(it.get("credit", "").split(". ")[0])})</small></p>')
     return "\n".join(out)
 
 
@@ -217,9 +215,10 @@ def notes_page(b):
         if it.get("note"):
             notes.append((it["date"], it["title"], it["note"]))
     if notes:
-        out.append("<h2>Notes with the pictures</h2>")
+        out.append("<h2>Notes with the pictures</h2><ul>")
         for d, t, n in sorted(notes):
-            out.append(f'<p><strong>{b.day(d)}.</strong> <em>{esc(t)}.</em> {esc(n.rstrip("."))}.</p>')
+            out.append(f'<li>{b.day(d)}: {esc(t)}</li>')
+        out.append("</ul>")
     out.append("<h2>Your own notes</h2>")
     out.append("<p>Select any words and choose Note to write your own. They stay on your device; "
                "Settings, under My notes, lets you export them or share them as a link.</p>")
@@ -227,7 +226,7 @@ def notes_page(b):
 
 
 def maps_page(b):
-    out = [lede("The maps in this book: the one that follows you day by day, the ones the captains drew, and the places you can visit today.")]
+    out = [lede("The maps in this book. Tap one to see it on its day.")]
     r = b.route
     if r.get("days"):
         exact = sum(1 for d in r["days"] if not d.get("approx"))
@@ -240,10 +239,8 @@ def maps_page(b):
     mp = (P.get("maps") or {}).get("maps") or []
     if mp:
         out.append("<h2>Clark’s maps</h2>")
-        out.append(f'<p style="font-size:0.9em">{esc(P["maps"].get("about", ""))}</p>')
-        for m in sorted(mp, key=lambda m: m.get("from", "")):
-            out.append(pic(m["file"], f'Clark’s map {m["number"]}: {m["title"]}',
-                           f'<strong>Map {esc(m["number"])}</strong>. {esc(m["title"])}. <br><small>{b.day(m["from"])}</small>'))
+        out.append("<ul>" + "".join(f'<li>{b.day(m["from"])}: Map {esc(m["number"])}, {esc(m["title"])}</li>'
+                                    for m in sorted(mp, key=lambda m: m.get("from", ""))) + "</ul>")
     plates = b.layer("plates") or {}
     pm = [it for it in plates.get("items", []) if "map" in it["full"]]
     if pm:
@@ -252,9 +249,9 @@ def maps_page(b):
     s = b.sites.get("sites") or []
     if s:
         out.append("<h2>Places to visit today</h2>")
-        out.append(f'<p style="font-size:0.9em">{esc(b.sites.get("by", ""))} On the map, switch to Today to see them.</p>')
+        out.append("<p>On the map, switch to Today to see them. List by Claude (AI).</p>")
         out.append("<ul>" + "".join(
-            f'<li>{b.day(x["date"])}: <strong>{esc(x["name"])}</strong>, {esc(x.get("near", ""))}. {esc(x.get("about", ""))}</li>'
+            f'<li>{b.day(x["date"])}: {esc(x["name"])}, {esc(x.get("near", ""))}</li>'
             for x in sorted(s, key=lambda x: x["date"])) + "</ul>")
     return "\n".join(out)
 
