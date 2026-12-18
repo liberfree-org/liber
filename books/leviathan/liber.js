@@ -34,6 +34,11 @@
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
       ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
+      ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;" +
+        "border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);" +
+        "font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
+      ".lx-music::before{content:\"\\266A\"}.lx-music::after{content:\"\";position:absolute;inset:-.5em}" +
+      ".lx-music.lx-lit{background:var(--accent,#7a2e2a);color:#fff}" +
       ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
       "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
@@ -421,6 +426,7 @@
     money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
+    music: { apply: applyMusic, remove: removeMusic },
     mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -588,6 +594,57 @@
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
      so the page never fills up with underlines. Summaries are Liber's own writing; the link goes to Wikipedia. */
+  /* Music (a "music" layer): period tunes the text mentions, e.g. the fiddle on the expedition.
+     A small ♪ after the paragraph; nothing ever plays by itself. Tapping it pauses the narration,
+     and the narration always wins: when it starts, the music fades out. Items: { at, quote, track };
+     tracks: { id: { title, src, about } }. The button is empty text (CSS draws the ♪), so it is never read aloud. */
+  var music = null;
+  function applyMusic(d, id) {
+    (d.items || []).forEach(function (it) {
+      var p = document.getElementById(it.at), tr = d.tracks && d.tracks[it.track];
+      if (!p || !tr || !tr.src || !section.contains(p) || p.querySelector(".lx-music")) return;
+      var b = el("button", "lx-music");
+      b.type = "button"; b.dataset.layer = id || "music"; b.dataset.track = it.track;
+      b.setAttribute("aria-label", "Play " + (tr.title || "music"));
+      b.title = (tr.title || "Music") + (tr.about ? " · " + tr.about : "");
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleMusic(it.track, tr, b); });
+      p.appendChild(b);
+    });
+  }
+  function removeMusic() {
+    stopMusic(0);
+    document.querySelectorAll(".lx-music").forEach(function (b) { b.remove(); });
+  }
+  function musicLit(track) {
+    document.querySelectorAll(".lx-music").forEach(function (b) { b.classList.toggle("lx-lit", !!track && b.dataset.track === track); });
+  }
+  function toggleMusic(track, tr, btn) {
+    if (music && music.track === track && !music.a.paused) return stopMusic(600);
+    stopMusic(0);
+    if (listen && listen.playing) { pause(); toast("Reading paused for the music"); }
+    var a = new Audio(tr.src);
+    music = { a: a, track: track, fade: 0 };
+    a.volume = 0.85;
+    a.addEventListener("ended", function () { if (music && music.a === a) { music = null; musicLit(null); } });
+    a.addEventListener("error", function () { if (music && music.a === a) { music = null; musicLit(null); toast("The music couldn’t load just now."); } });
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { if (music && music.a === a) { music = null; musicLit(null); } });
+    musicLit(track);
+    toast("♪ " + (tr.title || "Music") + (tr.about ? " · " + tr.about : "") + ". Tap ♪ again to stop.");
+  }
+  /* Fade out over ms (0 = at once). iOS ignores volume, so the stop at the end is what counts there. */
+  function stopMusic(ms) {
+    if (!music) return;
+    var m = music; music = null; musicLit(null);
+    clearInterval(m.fade);
+    if (!ms) { m.a.pause(); m.a.removeAttribute("src"); return; }
+    var v0 = m.a.volume, t0 = Date.now();
+    m.fade = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { m.a.volume = Math.max(0, v0 * (1 - k)); } catch (e) {}
+      if (k >= 1) { clearInterval(m.fade); m.a.pause(); m.a.removeAttribute("src"); }
+    }, 50);
+  }
   function applyWiki(d, id) {
     if (!d.re) {
       var alts = [];
@@ -1908,6 +1965,7 @@
   function setPlaying(on) {
     if (!listen) return;
     listen.playing = on;
+    if (on) stopMusic(1200);   /* the narration always wins */
     var b = document.querySelector(".lx-player .lx-pp");
     if (b) { b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute("aria-label", on ? "Pause" : "Play"); }
     if (listenBtn) listenBtn.classList.toggle("lx-lit", on);
@@ -2177,6 +2235,7 @@
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
+        if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
       });
@@ -2195,7 +2254,8 @@
     }).join("");
     return '<div class="lx-kicker">Members</div>' +
       (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
-      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' :
+      '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' +
+        (A.signOut ? '<a href="#" data-signout>Sign out</a>' : "") :
         '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
@@ -2342,8 +2402,8 @@
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
         "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
-      (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs <em style="font-weight:400">(experiment)</em></strong>' +
-        "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more.</small></span></label>" : "") +
+      (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
+        "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
       layersBlock +
       (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
@@ -2385,6 +2445,12 @@
         else window.prompt("Link to your notes", u);
       }).catch(function (x) { toast("Couldn’t share: " + x.message); });
     });
+    var so = s.querySelector("[data-signout]");
+    if (so) so.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.LiberAccount.signOut().then(function () { closeSheet(); settingsPanel(); toast("Signed out"); })
+        .catch(function (x) { toast("Couldn’t sign out: " + x.message); });
+    });
     var noteLink = s.querySelector("[data-note]");
     if (noteLink) noteLink.addEventListener("click", function (e) { e.preventDefault(); noteSheet(); });
     var find = s.querySelector("[data-ext-find]");
@@ -2425,7 +2491,7 @@
     var fBox = s.querySelector("[data-facing]");
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
-    if (tabsBox) tabsBox.addEventListener("change", function () { save("liber:tabs", tabsBox.checked);
+    if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
       location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
     var scr = s.querySelector("[data-scroll]");
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
@@ -2745,15 +2811,16 @@
   });
   window.addEventListener("hashchange", function () { fromHash(); });
 
-  /* ---------- tabs (experiment): one tab per layer ----------
-     Opt-in: ?tabs=1 (or ⚙ › Tabs) turns it on for this device, ?tabs=0 turns it off. Text is the clean page;
+  /* ---------- tabs: one tab per layer ----------
+     On by default in every book. ⚙ › Tabs (or ?tabs=0 / ?tabs=1) turns them off or on for this book only, and the
+     choice is remembered per book. Text is the clean page;
      a second edition (a translation layer) swaps in at the same place, still in pages; every other tab is a
      panel over the page that shows only what belongs to this chapter, with what is on this page first. */
   var tabsWanted = false;
   (function () {
     var q = /[?&]tabs=([01])/.exec(location.search);
-    if (q) save("liber:tabs", q[1] === "1");
-    tabsWanted = load("liber:tabs", false) === true;
+    if (q) save(bookKey + "tabs", q[1] === "1");
+    tabsWanted = load(bookKey + "tabs", true) !== false;
   })();
   var tabsBar = null, tabPanel = null, tabNow = "text", tabText = "text", tabMap = null, tabList = [];
   var TAB_ICON = {
@@ -2819,7 +2886,9 @@
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
-      ".lx-tabs button.lx-empty{opacity:.45}.lx-tabs button.lx-empty[aria-selected=true]{opacity:.8}" +
+      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (slot kept, nothing drawn). */
+      ".lx-tabs button.lx-empty{visibility:hidden;pointer-events:none}" +
+      ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
       ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
@@ -2863,8 +2932,6 @@
     document.head.appendChild(st);
   }
   function startTabs() {
-    /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
-    if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
   }
@@ -2891,7 +2958,7 @@
     /* The tabs pattern: one tab in the Tab order (the selected one); Left/Right, Home/End move between tabs,
        Enter or Space opens the one with focus. */
     tabsBar.addEventListener("keydown", function (e) {
-      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]")), i = bs.indexOf(document.activeElement), to = -1;
+      var bs = [].slice.call(tabsBar.querySelectorAll("[role=tab]:not(.lx-empty)")), i = bs.indexOf(document.activeElement), to = -1;
       if (i < 0) return;
       if (e.key === "ArrowRight") to = (i + 1) % bs.length;
       else if (e.key === "ArrowLeft") to = (i - 1 + bs.length) % bs.length;
@@ -2959,8 +3026,12 @@
     tabsBar.classList.toggle("lx-more-l", more > 2 && x > 2);
     tabsBar.classList.toggle("lx-more-r", more > 2 && x < more - 2);
   }
-  /* A tab with nothing in this chapter is dimmed (still there, so the bar keeps its shape from chapter to chapter)
-     and says so to screen readers. */
+  /* Every layer tab is in one of three states, the same in every book:
+       regular – the layer has something here (what the tab shows when opened);
+       bright  – that something changed from the previous page (a new picture, a new stop on the map, new notes or names);
+       empty   – nothing here: the icon is not drawn, but its slot stays, so the tabs never move from page to page.
+     Text, a second edition and the Calendar are always regular. */
+  var tabHas = {}, tabSigNow = { key: null, sigs: {} }, tabSigPrev = {};
   function tabEmpty(t, ds) {
     var d = ds[0];
     if (t.id === "text" || t.who) return false;
@@ -2975,31 +3046,48 @@
     tabList.forEach(function (t) {
       if (t.textLike && t.id !== "text2") return;
       var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
-      Promise.all(ids.map(getLayer)).then(function (ds) {
-        var b = tabsBar && tabsBar.querySelector('[data-tab="' + t.id + '"]'), empty = tabEmpty(t, ds);
-        if (!b) return;
-        b.classList.toggle("lx-empty", empty);
-        if (empty) b.setAttribute("aria-description", "Nothing in this chapter"); else b.removeAttribute("aria-description");
-      });
+      Promise.all(ids.map(getLayer)).then(function (ds) { tabHas[t.id] = !tabEmpty(t, ds); tabDots(); });
     });
   }
-  /* A dot on a tab when this page has something for it (a picture, a note, a move on the map). */
+  /* What a tab has on this page, as a short key: the items anchored here, the camp on the map, the names
+     mentioned. "" when the page has nothing of its own for it. */
+  function tabSigs() {
+    var sigs = {}, onPg = function (d) { return chapterItems(d).filter(function (x) { return x.now; }).map(function (x) { return x.i; }).join(","); };
+    if (layerData.plates) sigs.pictures = onPg(layerData.plates);
+    if (journey) { var day = journeyDay(nowDate()); sigs.map = day && day.place || ""; }
+    else if (layerData.places) sigs.map = (layerData.places.items || []).map(function (it, i) { var p = inChapter(it.at); return p && it.kind !== "scene" && onThisPage(p) ? i : -1; })
+      .filter(function (i) { return i >= 0; }).join(",");
+    var pageText = null;
+    function named(d) {
+      if (pageText === null) pageText = norm([].slice.call(blocks()).filter(onThisPage).map(function (b) { return b.textContent; }).join(" "));
+      return mentioned(d).filter(function (x) {
+        return (x.it.names || [x.it.name]).some(function (n) { return n && new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "\\b").test(pageText); });
+      }).map(function (x) { return x.i; }).join(",");
+    }
+    tabList.forEach(function (t) {
+      if (t.id === "notes") sigs.notes = t.layers.map(function (id) { return layerData[id] ? onPg(layerData[id]) : ""; }).filter(Boolean).join("|");
+      else if ((t.id === "people" || t.id === "wiki") && layerData[t.layer || t.id]) sigs[t.id] = named(layerData[t.layer || t.id]);
+      else if ((t.id === "money" || t.id === "timeline") && layerData[t.id]) sigs[t.id] = onPg(layerData[t.id]);
+    });
+    return sigs;
+  }
   function tabDots() {
-    if (!tabsBar || !ready) return;
-    var has = { pictures: 0, notes: 0, map: 0 };
-    ["plates", "places"].forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) {
-        var p = inChapter(it.at);
-        if (p && onThisPage(p)) has[id === "plates" ? "pictures" : "map"] += (id === "places" && it.kind === "scene" ? 0 : 1);
-      });
-    });
-    var nt = tabList.filter(function (t) { return t.id === "notes"; })[0];
-    (nt ? nt.layers : []).forEach(function (id) {
-      var d = layerData[id];
-      (d && d.items || []).forEach(function (it) { var p = inChapter(it.at); if (p && onThisPage(p)) has.notes++; });
-    });
-    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("lx-dot", !!has[b.dataset.tab] && b.dataset.tab !== tabNow); });
+    if ((!tabsBar && !facing) || !ready) return;
+    var key = scrollMode ? ((currentBlock() || {}).id || "") : String(page), sigs = tabSigs();
+    if (tabSigNow.key !== key) { if (tabSigNow.key !== null) tabSigPrev = tabSigNow.sigs; tabSigNow = { key: key, sigs: sigs }; }
+    else tabSigNow.sigs = sigs;
+    function paint(b, id, selected) {
+      /* On the facing page, Pictures and Map are never blank (it falls back to an earlier picture or the map). */
+      var has = id === "text" || id === "text2" || id === "calendar" || !!journey || (facing && FACING_MEDIA[id]) || tabHas[id] === true;   /* hidden until its layer has loaded */
+      var bright = has && !selected && !!sigs[id] && sigs[id] !== tabSigPrev[id];
+      b.classList.toggle("lx-empty", !has && !selected);
+      b.classList.toggle("lx-dot", bright);
+      if (!has && !selected) { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+      else b.removeAttribute("aria-hidden");
+      if (bright) b.setAttribute("aria-description", "New on this page"); else b.removeAttribute("aria-description");
+    }
+    if (tabsBar) tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { paint(b, b.dataset.tab, b.dataset.tab === tabNow); });
+    if (facing) facing.bar.querySelectorAll("[data-fp]").forEach(function (b) { paint(b, b.dataset.fp, b.dataset.fp === facing.now); });
   }
   function placePanel() {
     if (!tabPanel) return;
@@ -3527,7 +3615,7 @@
     sw.addEventListener("click", function () { facingSide = facingSide === "left" ? "right" : "left"; save(bookKey + "facing-side", facingSide); facingSides(); });
     bar.appendChild(sw);
     bar.addEventListener("keydown", function (e) {
-      var bs = [].slice.call(bar.querySelectorAll("button")), i = bs.indexOf(document.activeElement);
+      var bs = [].slice.call(bar.querySelectorAll("button:not(.lx-empty)")), i = bs.indexOf(document.activeElement);
       if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
       e.preventDefault(); e.stopPropagation();
       bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
@@ -3568,6 +3656,7 @@
     if (id !== "map" && facing.map) { facing.map.destroy(); facing.map = null; facing.mapKey = null; }
     facing.key = null; facing.pinned = null;
     facingRender();
+    tabDots();
   }
   /* After every page turn (and a change of journal keeper): what the facing page shows follows the text. */
   function facingSync() {
