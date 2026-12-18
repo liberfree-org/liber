@@ -102,11 +102,11 @@ function paywall(b, path) {
 <p><a href="/${b.slug}/">${t}</a></p>
 <h1>You've finished the free preview</h1>
 <p class="lede">${escHtml(b.previewNote || "The rest of the book comes with the full edition.")} Buy the full edition once and it's yours: read it here on any device, or download the .liber file to keep. No subscription, no DRM.</p>
+<p class="restore"><strong>Already bought it?</strong> <a class="btn" id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in to open it</a></p>
 <div class="actions">
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
-<p class="small">Already bought it? <a id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in with the email you used</a> and it opens on this device too.</p>
 </article>
 </main>
 <script src="/account.js"></script>
