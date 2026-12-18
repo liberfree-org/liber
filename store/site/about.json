@@ -1,17 +1,104 @@
 {
   "page": "Bookstream",
   "updated": "2026-12-18",
+  "_note": "lines: plain label/text/link lines for older readers (end-live.js before 18 Dec). blocks: the full page (headings, lists, links in text); newer readers use blocks.",
   "lines": [
-    {"label": "Where to read", "text": "Bookstream is a bookstore that distributes Liber books.", "link": {"href": "https://bookstream.global/", "text": "bookstream.global"}},
-    {"heading": "Our promise"},
-    {"items": [
-      {"label": "You own it", "text": "Get a book, and you get the file. Not a license, not a rental, not a stream that stops."},
-      {"label": "No DRM, ever", "text": "No locks, no account needed to read, no device limits."},
-      {"label": "Any reader opens it", "parts": ["Our books are ", {"href": "https://liberfree.org/", "text": "Liber"}, " books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years."]},
-      {"label": "The page stays clean", "text": "Maps, pictures, audio and notes sit one tap away, never in the way of the text."},
-      {"label": "Every link is permanent", "text": "Share a single sentence, and it opens at that sentence for whoever you send it to."}
-    ]},
-    {"text": "You can choose from three account levels: Anonymous, Free, and Premium. Free only needs an email and provides a personal library, customization, and syncing. Premium adds additional features, which we are still developing."},
-    {"parts": ["Our whole public domain catalog is also available as standard EPUBs through a public ", {"href": "https://bookstream.global/opds/", "text": "OPDS feed"}, ". The open standard that many reading apps use to browse a bookstore. Add https://bookstream.global/opds/catalog.json to any app that supports OPDS."]}
+    {
+      "label": "Where to read",
+      "text": "Bookstream is a bookstore that distributes Liber books.",
+      "link": {
+        "href": "https://bookstream.global/",
+        "text": "bookstream.global"
+      }
+    },
+    {
+      "label": "You own it",
+      "text": "Get a book, and you get the file. Not a license, not a rental, not a stream that stops."
+    },
+    {
+      "label": "No DRM, ever",
+      "text": "No locks, no account needed to read, no device limits."
+    },
+    {
+      "label": "Any reader opens it",
+      "text": "Our books are Liber books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years."
+    },
+    {
+      "label": "The page stays clean",
+      "text": "Maps, pictures, audio and notes sit one tap away, never in the way of the text."
+    },
+    {
+      "label": "Every link is permanent",
+      "text": "Share a single sentence, and it opens at that sentence for whoever you send it to."
+    },
+    {
+      "label": "Accounts",
+      "text": "You can choose from three account levels: Anonymous, Free, and Premium. Free only needs an email and provides a personal library, customization, and syncing. Premium adds additional features, which we are still developing."
+    },
+    {
+      "label": "EPUB",
+      "text": "Our whole public domain catalog is also available as standard EPUBs through a public OPDS feed. The open standard that many reading apps use to browse a bookstore. Add https://bookstream.global/opds/catalog.json to any app that supports OPDS.",
+      "link": {
+        "href": "https://bookstream.global/opds/",
+        "text": "bookstream.global/opds/"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "label": "Where to read",
+      "text": "Bookstream is a bookstore that distributes Liber books.",
+      "link": {
+        "href": "https://bookstream.global/",
+        "text": "bookstream.global"
+      }
+    },
+    {
+      "heading": "Our promise"
+    },
+    {
+      "items": [
+        {
+          "label": "You own it",
+          "text": "Get a book, and you get the file. Not a license, not a rental, not a stream that stops."
+        },
+        {
+          "label": "No DRM, ever",
+          "text": "No locks, no account needed to read, no device limits."
+        },
+        {
+          "label": "Any reader opens it",
+          "parts": [
+            "Our books are ",
+            {
+              "href": "https://liberfree.org/",
+              "text": "Liber"
+            },
+            " books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years."
+          ]
+        },
+        {
+          "label": "The page stays clean",
+          "text": "Maps, pictures, audio and notes sit one tap away, never in the way of the text."
+        },
+        {
+          "label": "Every link is permanent",
+          "text": "Share a single sentence, and it opens at that sentence for whoever you send it to."
+        }
+      ]
+    },
+    {
+      "text": "You can choose from three account levels: Anonymous, Free, and Premium. Free only needs an email and provides a personal library, customization, and syncing. Premium adds additional features, which we are still developing."
+    },
+    {
+      "parts": [
+        "Our whole public domain catalog is also available as standard EPUBs through a public ",
+        {
+          "href": "https://bookstream.global/opds/",
+          "text": "OPDS feed"
+        },
+        ". The open standard that many reading apps use to browse a bookstore. Add https://bookstream.global/opds/catalog.json to any app that supports OPDS."
+      ]
+    }
   ]
 }
