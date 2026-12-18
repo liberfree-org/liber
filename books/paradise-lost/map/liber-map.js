@@ -216,7 +216,7 @@
 
     /* "Book | Today | Satellite" (a book opts in with d.today): a modern map to travel the route now, with the
        sites you can visit today marked. Raster tiles load only when asked for; links open maps elsewhere only on a tap. */
-    var TKEY = "liber:map-today", tbtns = null, todayMode = "book", sitePins = [];
+    var TKEY = "liber:map-today", tbtns = null, todayMode = "book", sitePins = [], campPins = [];
     function todayPick() { try { var v = localStorage.getItem(TKEY); return v === "map" || v === "satellite" ? v : "book"; } catch (e) { return "book"; } }
     function setToday(mode) {
       var t = d.today;
@@ -240,6 +240,9 @@
       map.setPaintProperty("journey", "line-color", mode === "satellite" ? "#ffd54a" : colours.line);
       if (mode !== "book" && !sitePins.length) (t.sites || []).forEach(function (x) { sitePins.push(siteMarker(x)); });
       sitePins.forEach(function (m) { if (mode === "book") m.remove(); else m.addTo(map); });
+      if (mode !== "book" && t.campgrounds && !campPins.length) t.campgrounds.list.forEach(function (x) { campPins.push(campMarker(x)); });
+      campPins.forEach(function (m) { if (mode === "book") m.remove(); else m.addTo(map); });
+      campLink(mode !== "book" && t.campgrounds);
       box.classList.toggle("lx-today", mode !== "book");
       box.classList.toggle("lx-today-sat", mode === "satellite");
       if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
@@ -248,6 +251,7 @@
       else if (!legend) {
         legend = document.createElement("div"); legend.className = "lx-site-legend";
         legend.innerHTML = Object.keys(SITE_KINDS).map(function (k) { return '<span><i class="lx-site-' + k + '"></i>' + SITE_KINDS[k] + "</span>"; }).join("") +
+          (t.campgrounds ? '<span><i class="lx-site-campground"></i>Nearest campground</span>' : "") +
           (d.ai || t.ai ? '<small class="lx-ai">Sites chosen by AI</small>' : "");
         box.appendChild(legend);
       }
@@ -333,6 +337,44 @@
       });
       return new ml.Marker({ element: e, anchor: "left", offset: [-6, 0] }).setLngLat([x.lon, x.lat]);
     }
+    /* Campgrounds today: the nearest one to each camp (a book's journey/campgrounds.json). The one for the page's own day
+       is marked, with a dashed line from the camp. */
+    function campRange(x) {
+      var c = x.camps, kms = c.map(function (k) { return k.km; }), lo = Math.min.apply(null, kms), hi = Math.max.apply(null, kms);
+      var dist = function (a, b) { return a === b ? a + " km" : a + "–" + b + " km"; };
+      if (x.now) return "Nearest campground to the camp of " + esc(x.nowCamp.when) + ", " + x.nowCamp.km + " km away" +
+        (c.length > 1 ? " (and to " + (c.length - 1) + " other camp" + (c.length > 2 ? "s" : "") + ")" : "") + ".";
+      if (c.length === 1) return "Nearest campground to the camp of " + esc(c[0].when) + ", " + c[0].km + " km away.";
+      return "Nearest campground to " + c.length + " camps, " + esc(c[0].when) + " to " + esc(c[c.length - 1].when) + " (" + dist(lo, hi) + ").";
+    }
+    function campMarker(x) {
+      var e = document.createElement("button");
+      e.type = "button"; e.className = "lx-site lx-site-campground" + (x.now ? " lx-site-now" : ""); e.style.zIndex = x.now ? "3" : "1";
+      e.innerHTML = "<i></i><span>" + esc(x.name) + "</span>";
+      e.setAttribute("aria-label", x.name + ", campground");
+      e.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        if (popup) popup.remove();
+        var read = x.now ? null : x.camps[0];
+        popup = new ml.Popup({ closeButton: true, maxWidth: "270px", offset: 12, className: "lx-map-pop" })
+          .setLngLat([x.lon, x.lat])
+          .setHTML("<strong>" + esc(x.name) + '</strong><span class="lx-tag">Campground' + (x.by ? " · " + esc(x.by) : "") + "</span><p>" + campRange(x) + "</p>" +
+            (read && read.href ? '<a href="' + esc(read.href) + '">Read ' + esc(read.when) + " in the book ›</a>" : "") +
+            (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + (x.src === "ridb" ? "Recreation.gov" : "Website") + " ›</a>" : "") +
+            directions(x.lat, x.lon, x.name) +
+            '<small class="lx-ai">' + (x.src === "ridb" ? "Recreation.gov" : "Overture Maps") + " data, matched to the camp by distance" + ". Check it is open before you go.</small>")
+          .addTo(map);
+      });
+      return new ml.Marker({ element: e, anchor: "left", offset: [-6, 0] }).setLngLat([x.lon, x.lat]);
+    }
+    function campLink(cg) {
+      var now = cg && cg.list.filter(function (x) { return x.now && x.nowFrom; })[0];
+      var data = { type: "FeatureCollection", features: now ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [now.nowFrom, [now.lon, now.lat]] } }] : [] };
+      if (map.getSource("camp-link")) { map.getSource("camp-link").setData(data); return; }
+      if (!now) return;
+      map.addSource("camp-link", { type: "geojson", data: data });
+      map.addLayer({ id: "camp-link", type: "line", source: "camp-link", paint: { "line-color": "#2e6b3a", "line-width": 2, "line-dasharray": [2, 2] } });
+    }
     function todayCss() {
       if (document.getElementById("lx-today-css")) return;
       var s = document.createElement("style"); s.id = "lx-today-css";
@@ -341,6 +383,9 @@
         ".lx-site i{width:12px;height:12px;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:none}" +
         ".lx-site span{background:rgba(255,255,255,.88);padding:1px 4px;border-radius:3px;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}" +
         ".lx-z-low .lx-site span{display:none}.lx-site:hover span,.lx-site:focus span{display:block}" +
+        ".lx-site-campground i{width:0;height:0;border:6px solid transparent;border-bottom:11px solid #2e6b3a;border-top:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}" +
+        ".lx-site-now i{border-width:0 8px 14px}.lx-z-low .lx-site-now span{display:block}.lx-site-now span{background:#fff;box-shadow:0 0 0 1.5px #2e6b3a;transform:translateY(20px)}" +
+        ".lx-site-legend i.lx-site-campground{width:0;height:0;border:5px solid transparent;border-bottom:9px solid #2e6b3a;border-top:0;border-radius:0;background:none}" +
         ".lx-site-fort i{background:#8d3b1e}.lx-site-center i{background:#1f6f8b;border-radius:50%}.lx-site-site i{background:#5b7f2a;transform:rotate(45deg)}.lx-site-camp i{background:#c08a12;border-radius:50% 50% 50% 0}" +
         ".lx-map .maplibregl-popup{z-index:3}.lx-site-legend{position:absolute;left:10px;top:46px;z-index:1;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 70px);background:rgba(255,255,255,.9);border-radius:6px;padding:4px 8px;font:11px/1.3 var(--sans,system-ui);color:#333;box-shadow:0 1px 3px rgba(0,0,0,.25)}" +
         ".lx-site-legend span{display:flex;align-items:center;gap:4px}.lx-site-legend i{width:9px;height:9px;display:inline-block;border-radius:2px}" +
