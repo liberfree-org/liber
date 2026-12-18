@@ -77,9 +77,16 @@ LIVE_JS = """(function () {
         var h = document.createElement("h2"); h.textContent = "More from Sideways"; out.appendChild(h);
         var ul = document.createElement("ul"); ul.className = "more";
         more.forEach(function (m) {
-          var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("cite");
-          c.textContent = String(m.title || ""); a.href = m.href; a.appendChild(c); li.appendChild(a);
-          if (m.author) li.appendChild(document.createTextNode(", " + m.author));
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = m.href;
+          if (m.text) {   /* a plain line with a link at the end, e.g. "And lots more at Bookstream.Global" */
+            li.appendChild(document.createTextNode(String(m.text) + " "));
+            a.textContent = String(m.linkText || m.href); li.appendChild(a);
+          } else {
+            var c = document.createElement("cite");
+            c.textContent = String(m.title || ""); a.appendChild(c); li.appendChild(a);
+            if (m.author) li.appendChild(document.createTextNode(", " + m.author));
+          }
           ul.appendChild(li);
         });
         out.appendChild(ul);
@@ -99,10 +106,13 @@ def live(url, local, slug):
     for l in d["lines"]:
         a = f' <a href="{esc(l["link"]["href"])}">{esc(l["link"]["text"])}</a>' if l.get("link") else ""
         out.append(f'<p><strong>{esc(l["label"])}.</strong>{(" " + esc(l["text"])) if l.get("text") else ""}{a}</p>')
-    more = [m for m in d.get("more", []) if m["slug"] != slug]
+    more = [m for m in d.get("more", []) if m.get("slug") != slug]
     if more:
         out.append("<h2>More from Sideways</h2>")
-        out.append('<ul class="more">' + "".join(f'<li><a href="{esc(m["href"])}"><cite>{esc(m["title"])}</cite></a>, {esc(m["author"])}</li>' for m in more) + "</ul>")
+        out.append('<ul class="more">' + "".join(
+            f'<li>{esc(m["text"])} <a href="{esc(m["href"])}">{esc(m.get("linkText", m["href"]))}</a></li>' if m.get("text") else
+            f'<li><a href="{esc(m["href"])}"><cite>{esc(m["title"])}</cite></a>{(", " + esc(m["author"])) if m.get("author") else ""}</li>'
+            for m in more) + "</ul>")
     return f'<div class="end-live" data-live="{url}" data-slug="{slug}">\n' + "\n".join(out) + "\n</div>\n<script src=\"end-live.js\" defer></script>"
 
 
