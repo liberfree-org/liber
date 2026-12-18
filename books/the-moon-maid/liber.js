@@ -2581,13 +2581,18 @@
     });
     return out;
   }
+  /* A term typed with a trailing space ("art ") is a whole word: "art" but not "heart" or "artist". */
+  var WORD_CHAR = /[\p{L}\p{N}_]/u;
   function hitsIn(f, texts, q) {
-    var out = [];
+    var out = [], whole = / $/.test(q);
+    if (whole) q = q.slice(0, -1);
     texts.forEach(function (b) {
       var fb = folded(b.t), at = fb.s.indexOf(q);
       while (at >= 0) {
-        out.push({ f: f, id: b.id, s: fb.map[at], e: fb.map[at + q.length - 1] + 1 });
-        at = fb.s.indexOf(q, at + q.length);
+        var end = at + q.length;
+        if (!whole || (!(at > 0 && WORD_CHAR.test(fb.s[at - 1])) && !(end < fb.s.length && WORD_CHAR.test(fb.s[end]))))
+          out.push({ f: f, id: b.id, s: fb.map[at], e: fb.map[end - 1] + 1 });
+        at = fb.s.indexOf(q, whole ? at + 1 : end);
       }
     });
     return out;
@@ -2673,13 +2678,13 @@
   function runFind(step) {
     var input = findBar && findBar.querySelector("input");
     if (!input || findBusy) return;
-    var q = folded(input.value.trim()).s;
-    if (!q) { input.focus(); return; }
+    var typed = input.value.replace(/^\s+/, ""), q = folded(typed).s;   /* a trailing space stays: whole word */
+    if (!q.trim()) { input.focus(); return; }
     if (find && find.q === q) { showHit(find.i + step); return; }
     findBusy = true; findCount("…");
     searchBook(q).then(function (res) {
       findBusy = false;
-      find = res; find.text = input.value.trim();
+      find = res; find.text = typed;
       markHits();
       if (!find.hits.length) {
         findPut(find); findCount();
