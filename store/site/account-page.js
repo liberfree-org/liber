@@ -56,10 +56,10 @@
 
   /* Everything this device knows about your books. */
   function localData() {
-    var places = {}, notes = {}, keys = [];
+    var places = {}, notes = {}, bookmarks = {}, keys = [];
     try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) {}
     keys.forEach(function (k) {
-      var m = /^liber:\/(?:shelf\/books\/)?([a-z0-9-]+)\/(place|mynotes)$/.exec(k || "");
+      var m = /^liber:\/(?:shelf\/books\/)?([a-z0-9-]+)\/(place|mynotes|bookmarks)$/.exec(k || "");
       if (!m) return;
       var v = load(k, null);
       if (m[2] === "place" && v && v.file) {
@@ -67,10 +67,11 @@
         if (!old || (v.ch || 0) > (old.ch || 0)) places[m[1]] = v;
       }
       if (m[2] === "mynotes" && v && v.length) notes[m[1]] = (notes[m[1]] || []).concat(v);
+      if (m[2] === "bookmarks" && v && v.length) bookmarks[m[1]] = (bookmarks[m[1]] || []).concat(v);
     });
     var kept = {};
     load("liber:shelf", []).forEach(function (b) { kept[b.slug] = b; });
-    return { places: places, notes: notes, kept: kept };
+    return { places: places, notes: notes, bookmarks: bookmarks, kept: kept };
   }
   function pct(p, total) {
     if (!p || !p.ch || !total) return 0;
@@ -426,13 +427,13 @@
       download("my-bookstream-data.json", "application/json", JSON.stringify({
         exported: new Date().toISOString(), account: A.signedIn() ? { email: A.email(), membership: state.member } : null,
         books: { reading: d.reading, want_to_read: d.want, read: d.read }, notes: notesList().map(function (b) { return { book: b.slug, items: b.items, shared: !!b.share }; }),
-        quotes: state.quotes || [], shares: A.shares(), reading_days: A.days(), bookplate: load("liber:bookplate", null), places: L.places
+        bookmarks: L.bookmarks, quotes: state.quotes || [], shares: A.shares(), reading_days: A.days(), bookplate: load("liber:bookplate", null), places: L.places
       }, null, 2) + "\n");
     });
     var out = document.getElementById("out"), del = document.getElementById("del");
     if (out) out.addEventListener("click", function () { A.signOut().then(render); });
     if (del) del.addEventListener("click", function () {
-      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes? Notes on this device stay.")) return;
+      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? Notes on this device stay.")) return;
       A.deleteAccount().then(render).catch(function (x) { err(x.message); });
     });
   }
