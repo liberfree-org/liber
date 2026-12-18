@@ -167,10 +167,25 @@ function follow() {
     curDay = i;
     ribbon.querySelector(".day.cur")?.classList.remove("cur");
     ribbon.querySelector(`.day[data-i="${i}"]`)?.classList.add("cur");
+    tabLinks(i);
     if (landed) { clearTimeout(follow.t); follow.t = setTimeout(() => land(curDay), 250); }
   }
 }
 ribbon.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(follow); }, { passive: true });
+
+/* ---------- layer buttons: open the book on the calendar's day ---------- */
+const dayPlace = (i) => {             // the book page for day i: its entries, its camp, else the nearest day before that has one
+  for (let k = clamp(i, 0, NDAYS - 1); k >= 0; k--) { const d = byDate[iso(k)] || mapped[iso(k)]; if (d && d.ch) return d; }
+  return null;
+};
+function tabLinks(i) {
+  const d = dayPlace(i);
+  document.querySelectorAll(".tabs .tab:not([data-tab=map])").forEach((a) => {
+    const t = a.dataset.tab;
+    a.href = d ? `../ch-${String(d.ch).padStart(3, "0")}.html${t === "text" ? "" : "?tab=" + t}#d${d.date}` : "../contents.html";
+  });
+}
+document.querySelector('.tabs [data-tab="map"]').addEventListener("click", (e) => { e.preventDefault(); if (landed) takeOff(false); });
 
 /* ---------- altitude ---------- */
 let flying = false;

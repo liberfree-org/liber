@@ -1,5 +1,5 @@
 /* First-cut journey UI: plain and generic on purpose. MIT, The Liber contributors. */
-:root { --ink: #2b2420; --paper: #f6f0e3; --accent: #7a2e2a; --muted: #8a7f73; --cal-h: 76px; }
+:root { --ink: #2b2420; --paper: #f6f0e3; --accent: #7a2e2a; --muted: #8a7f73; --cal-h: 76px; --tabs-h: 50px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #cfd8d6; color: var(--ink);
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -18,11 +18,11 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); borde
   gap: 6px; background: rgba(246,240,227,.92); border-radius: 10px; padding: 8px 6px; font-size: 12px; color: var(--muted); }
 .alt input { writing-mode: vertical-lr; direction: ltr; width: 28px; height: 180px; margin: 0; }
 
-.land { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--cal-h) + env(safe-area-inset-bottom, 0px) + 12px);
+.land { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--cal-h) + var(--tabs-h) + env(safe-area-inset-bottom, 0px) + 12px);
   background: var(--accent); color: #fff; border-color: var(--accent); border-radius: 20px; padding: 8px 16px; }
 
-.cal { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--cal-h) + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px); display: flex; align-items: stretch; background: rgba(246,240,227,.96);
+.cal { position: fixed; left: 0; right: 0; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px)); height: var(--cal-h);
+  display: flex; align-items: stretch; background: rgba(246,240,227,.96);
   border-top: 1px solid #c9bfae; z-index: 5; }
 #play { width: 52px; border: 0; border-right: 1px solid #c9bfae; border-radius: 0; font-size: 20px; }
 .ribbon-wrap { position: relative; flex: 1; min-width: 0; }
@@ -41,7 +41,7 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); borde
 .day .mon { position: absolute; top: 2px; left: 3px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 .day.cur { font-weight: 700; }
 
-.scene { position: fixed; left: 0; right: 0; bottom: calc(var(--cal-h) + env(safe-area-inset-bottom, 0px)); max-height: 56vh; display: flex; flex-direction: column;
+.scene { position: fixed; left: 0; right: 0; bottom: calc(var(--cal-h) + var(--tabs-h) + env(safe-area-inset-bottom, 0px)); max-height: 56vh; display: flex; flex-direction: column;
   background: var(--paper); border-top: 1px solid #c9bfae; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18); z-index: 4; }
 .scene-top { display: flex; align-items: center; gap: 8px; padding: 10px 10px 4px; }
 .scene-top button { width: 40px; height: 40px; font-size: 20px; padding: 0; }
@@ -92,3 +92,13 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--paper); borde
 .mapview-credit { font-size: 11px; opacity: .75; margin: 6px 10px calc(env(safe-area-inset-bottom, 0px) + 8px); }
 .mapview-bar button { color: var(--ink); }
 .camp-marker.lewis { background: #2f5d7a; }
+
+/* Layer buttons, as on the book's pages (Text, Map, Pictures, Calendar). Map is this page. */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--tabs-h) + env(safe-area-inset-bottom, 0px)); z-index: 5;
+  display: flex; justify-content: center; background: var(--paper); border-top: 1px solid #c9bfae;
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.tabs .tab { flex: 1 1 0; max-width: 7.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--muted); text-decoration: none; font-size: 11px; font-weight: 500; line-height: 1.1; border-top: 2px solid transparent; margin-top: -1px; }
+.tabs .tab:hover { color: var(--ink); }
+.tabs .tab[aria-current="page"] { color: var(--accent); border-top-color: var(--accent); font-weight: 700; cursor: default; }
+.tabs .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
