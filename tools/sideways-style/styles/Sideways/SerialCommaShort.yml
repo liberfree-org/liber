@@ -1,0 +1,8 @@
+# Charlie, 18 Dec 2026: always use the serial comma. Three-item lists ("red, white and blue")
+# can't be told from clauses ("In 1901, he wrote and...") by pattern, so this one only warns.
+extends: existence
+message: "House style: serial comma? If '%s' ends a list, add a comma before 'and'/'or'."
+level: warning
+nonword: true
+tokens:
+  - '(?<!, )\b[\w’''-]+(?: [\w’''-]+)?, [\w’''-]+(?: [\w’''-]+)? (?:and|or) '
