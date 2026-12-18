@@ -220,7 +220,7 @@
       el.innerHTML = '<p><span class="me-badge private">Private</span> No account. Everything on this page lives only on this device, and nothing about your reading leaves it.</p>' +
         '<p>A free account keeps your books, notes and quotes on every device, and includes <strong>a free year of Premium</strong>. No password: we email you a sign-in link.</p>' +
         (params.get("why") === "quote" ? '<p class="note">Your quote is saved as soon as you sign in.</p>' : params.get("why") === "share" ? '<p class="note">Sign in to share your notes by link.</p>' : "") +
-        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" maxlength="254"></label>' +
+        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"></label>' +
         '<button class="btn primary" type="submit">Email me a sign-in link</button></form>' +
         '<form class="acct-form" id="code" hidden><p class="note" id="sent"></p>' +
         '<label>Or type the code from the email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>' +
@@ -232,7 +232,12 @@
         email = e.target.email.value.trim();
         var b = e.target.querySelector("button"); b.disabled = true;
         A.sendLink(email).then(function () {
-          document.getElementById("sent").textContent = "Check " + email + " for your sign-in link. It works on this device.";
+          /* Show the address plainly: a typo here is the usual reason no email arrives. */
+          document.getElementById("sent").innerHTML = "We sent a sign-in link and code to <strong>" + esc(email) + "</strong>. Open it on this device. " +
+            '<a href="#" id="redo">Wrong address? Change it</a>';
+          document.getElementById("redo").addEventListener("click", function (ev) {
+            ev.preventDefault(); document.getElementById("code").hidden = true; var i = el.querySelector("#send input"); i.focus(); i.select();
+          });
           document.getElementById("code").hidden = false; err("");
         }).catch(function (x) { err(x.message); }).then(function () { b.disabled = false; });
       });

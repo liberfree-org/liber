@@ -151,6 +151,7 @@
     seeDevice(true); syncList();
     var then = new URLSearchParams(location.search).get("then");
     restorePurchases().then(function () {
+      save(RESTORED, Date.now()); tagBuyForms();
       if (then && then.charAt(0) === "/" && then.charAt(1) !== "/") location.href = then;
       else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
     });
@@ -265,6 +266,36 @@
     }, true);
   })();
   if (signedIn()) setTimeout(function () { seeDevice(); syncList(); }, 1500);
+
+  /* Purchases follow the account: books bought with this account's email open on any device it signs in on.
+     The device's pass is refreshed from the account (at most every 6 hours, or at once when this device has none);
+     books already on the pass stay on it. */
+  var RESTORED = "bookstream:restored";
+  function ownedHere() { var m = document.cookie.match(/(?:^|;\s*)bs_owned=([^;]*)/); return m ? decodeURIComponent(m[1]).split(",").filter(Boolean) : []; }
+  function refreshPass() {
+    if (!signedIn()) return;
+    var before = ownedHere(), last = load(RESTORED, 0);
+    if (before.length && Date.now() - last < 6 * 3600000) return;
+    restorePurchases().then(function (slugs) {
+      save(RESTORED, Date.now());
+      var fresh = slugs.filter(function (x) { return before.indexOf(x) < 0; });
+      if (!fresh.length) return;
+      /* A store page still offering Buy for a book this account owns: show it as bought. */
+      var buy = Array.prototype.some.call(document.querySelectorAll("form.buy input[name=book]"), function (i) { return fresh.indexOf(i.value) >= 0; });
+      if (buy) location.reload();
+    });
+  }
+  /* A signed-in reader's Buy button carries their email to checkout, so the purchase lands on their account. */
+  function tagBuyForms() {
+    var e = signedIn() && (load(SESSION, {}) || {}).email;
+    if (!e) return;
+    document.querySelectorAll("form.buy").forEach(function (f) {
+      if (f.querySelector("input[name=email]")) return;
+      var i = document.createElement("input"); i.type = "hidden"; i.name = "email"; i.value = e; f.appendChild(i);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tagBuyForms(); refreshPass(); });
+  else { tagBuyForms(); refreshPass(); }
 
   /* What each tier includes: shown in the reader's ⚙ › Members and on the Account page. Edit freely. */
   var TIERS = [

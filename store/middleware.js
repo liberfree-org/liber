@@ -102,11 +102,11 @@ function paywall(b, path) {
 <p><a href="/${b.slug}/">${t}</a></p>
 <h1>You've finished the free preview</h1>
 <p class="lede">${escHtml(b.previewNote || "The rest of the book comes with the full edition.")} Buy the full edition once and it's yours: read it here on any device, or download the .liber file to keep. No subscription, no DRM.</p>
+<p class="restore"><strong>Already bought it?</strong> <a class="btn" id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in to open it</a></p>
 <div class="actions">
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
-<p class="small">Already bought it? <a id="restore" href="/account/?then=${encodeURIComponent(path)}">Sign in with the email you used</a> and it opens on this device too.</p>
 </article>
 </main>
 <script src="/account.js"></script>
@@ -114,11 +114,18 @@ function paywall(b, path) {
 (function () {
   var A = window.LiberAccount, a = document.getElementById("restore");
   if (!A || !A.signedIn() || !A.restorePurchases) return;
-  a.textContent = "Open my purchased books on this device";
-  a.addEventListener("click", function (e) {
-    e.preventDefault();
-    A.restorePurchases().then(function (s) { if (${JSON.stringify([b.slug, ...(aliases.get(b.slug) || [])])}.some(function (x) { return s.indexOf(x) >= 0; })) location.reload(); else a.textContent = "No purchase of this book under " + A.email() + "."; });
-  });
+  /* Signed in: check the account's purchases straight away, and open the book if this account bought it. */
+  var mine = ${JSON.stringify([b.slug, ...(aliases.get(b.slug) || [])])};
+  function check() {
+    a.textContent = "Checking your purchases…";
+    A.restorePurchases().then(function (s) {
+      var tried = false; try { tried = sessionStorage.getItem("bs-reopened") === location.pathname; sessionStorage.setItem("bs-reopened", location.pathname); } catch (e) {}
+      if (mine.some(function (x) { return s.indexOf(x) >= 0; }) && !tried) { location.reload(); return; }
+      a.textContent = "No purchase of this book under " + A.email() + ". Check again";
+    });
+  }
+  a.addEventListener("click", function (e) { e.preventDefault(); check(); });
+  check();
 })();
 </script>
 </body>
