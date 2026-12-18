@@ -124,7 +124,7 @@ def pictures_page(b):
         for it in plates["items"]:
             f = f'ch-{it["ch"]:03d}.html#{it["at"]}'
             cap = re.split(r", |(?<=[a-z0-9)])[.:] ", it.get("caption", ""))[0].rstrip(".")
-            out.append(f'<li><a href="{f}">{esc(cap)}</a> <small>({esc(it.get("credit", "").split(". ")[0])})</small></li>')
+            out.append(f'<li><a href="{f}">{esc(cap)}</a> <small>({esc(first_sentence(it.get("credit", "")))})</small></li>')
         out.append("</ul>")
     P = b.route.get("pictures") or {}
     seen = {it.get("full") for it in (plates or {}).get("items", [])}
@@ -142,7 +142,7 @@ def pictures_page(b):
         out.append("</ul>")
 
     group("Portraits and paintings", (P.get("plates") or {}).get("about"), (P.get("plates") or {}).get("items"),
-          lambda it: f'{esc(it["title"])} <small>({esc(it.get("credit", "").split(". ")[0])})</small>')
+          lambda it: f'{esc(it["title"])} <small>({esc(first_sentence(it.get("credit", "")))})</small>')
     group("Karl Bodmer’s Missouri", P.get("about"), P.get("pictures"),
           lambda it: f'{esc(it["title"])} <small>({esc(P.get("artist", ""))}, {esc(it.get("year", ""))})</small>')
     a = P.get("animals") or {}
@@ -192,6 +192,11 @@ def sound_page(b):
     return "\n".join(out)
 
 
+def first_sentence(s):
+    """The credit up to its first full stop; an initial ("George R. Goergens") is not one."""
+    return re.split(r"(?<!\b[A-Z])\. ", s)[0]
+
+
 def video_page(b):
     f = ((b.route.get("pictures") or {}).get("films") or {})
     items = f.get("items") or []
@@ -199,7 +204,7 @@ def video_page(b):
         return lede("This book has no films.")
     out = [lede(esc(f.get("about", "Short films of the route.")) + " Each plays on the picture page of its day.")]
     for it in items:
-        out.append(f'<p>{b.day(it["date"])}: {esc(it["title"])} <small>({esc(it.get("credit", "").split(". ")[0])})</small></p>')
+        out.append(f'<p>{b.day(it["date"])}: {esc(it["title"])} <small>({esc(first_sentence(it.get("credit", "")))})</small></p>')
     return "\n".join(out)
 
 

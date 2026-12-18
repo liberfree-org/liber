@@ -261,8 +261,14 @@
     }
     return before || list[0] || null;
   }
+  /* A link's target (#d1805-07-28) that starts on this page stays the place when the layout changes, e.g. when
+     the facing page takes the second column of a spread: the first block on the page may be the day before. */
+  function keepBlock() {
+    var id = hashIds()[0], t = id && id !== "end" && document.getElementById(id);
+    return t && !scrollMode && t.getClientRects().length && pageOf(t) === page ? t : currentBlock();
+  }
   function relayout() {
-    var anchor = currentBlock();
+    var anchor = keepBlock();
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     /* A search match on screen stays on screen (its paragraph may start a page earlier). */
     var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
@@ -3729,7 +3735,8 @@
       var n = items.length; put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date));
       if (items.length > n) items[n].video = a.video;
     });
-    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    /* On a shared day a film goes first, so it plays on its day's page (the Video page promises that). */
+    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : (b.video ? 1 : 0) - (a.video ? 1 : 0); });
     layerData.plates = { items: items, by: "", ai: false };
   }
   /* A places layer made from the camps, for the shared map code: named places are pins, the line follows the camps,
@@ -3989,7 +3996,7 @@
   }
   function facingStart() {
     facingStyle();
-    var tabs = facingTabs(), keep = currentBlock();
+    var tabs = facingTabs(), keep = keepBlock();
     /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
     var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
