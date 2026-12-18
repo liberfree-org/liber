@@ -160,6 +160,8 @@ console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsSta
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
   books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: b.year, e: b.era, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
+  // Retired editions (renamed.json): the Account page shows them as the book that replaced them.
+  renamed: Object.fromEntries(Object.entries(read("renamed.json").books).map(([old, r]) => [old, { to: r.to, pages: r.pages || {} }])),
 }));
 
 // ---------- page parts ----------
