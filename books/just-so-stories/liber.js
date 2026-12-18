@@ -81,6 +81,7 @@
       ".lx-bar .lx-find-btn.lx-lit{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}" +
       "mark.lx-hit{background:color-mix(in srgb,#e8b84a 38%,transparent);color:inherit;border-radius:2px}" +
       "mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}" +
+      "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
       ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
         "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
@@ -2552,7 +2553,7 @@
      are marks wrapped around it, like a shared quote. */
   var ICON_FIND = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.2 15.2l5.3 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var FIND_KEY = bookKey + "find", FIND_MAX = 5000;
-  var findBar = null, findBtn = null, find = null, findTexts = {}, findBusy = false;
+  var findBar = null, findBtn = null, find = null, findTexts = {}, findBusy = false, findLeaving = false;
   function findGet() { try { return JSON.parse(sessionStorage.getItem(FIND_KEY) || "null"); } catch (e) { return null; } }
   function findPut(v) { try { if (v) sessionStorage.setItem(FIND_KEY, JSON.stringify(v)); else sessionStorage.removeItem(FIND_KEY); } catch (e) {} }
   /* Matching ignores case, accents, curly versus straight quotes, dash kinds, word-joiners and runs of
@@ -2665,19 +2666,38 @@
     find.i = (i % n + n) % n;
     findPut(find); findCount();
     var h = find.hits[find.i];
-    if (h.f !== file) { location.href = h.f + "#" + h.id; return; }
-    if (!section.querySelector("mark.lx-hit")) markHits();
-    section.querySelectorAll("mark.lx-hit-now").forEach(function (m) { m.classList.remove("lx-hit-now"); });
-    var ms = section.querySelectorAll('mark.lx-hit[data-hit="' + find.i + '"]');
+    if (h.f !== file) { findLeaving = true; location.href = h.f + "#" + h.id; return; }
+    var sel = 'mark.lx-hit[data-hit="' + find.i + '"]';
+    /* A layer may have redrawn the text since the marks went in (a journal or language switch): mark again. */
+    if (!section.querySelector(sel)) markHits();
+    section.querySelectorAll("mark.lx-hit-now").forEach(function (m) { m.classList.remove("lx-hit-now", "lx-hit-pulse"); });
+    var ms = section.querySelectorAll(sel);
     ms.forEach(function (m) { m.classList.add("lx-hit-now"); });
     var m = ms[0];
-    if (!m) return;
-    if (scrollMode) { main.scrollTop += m.getBoundingClientRect().top - mainTop() - main.clientHeight / 3; show(0); }
-    else { show(pageOf(m)); findPin = true; }
+    if (!m) { var b = document.getElementById(h.id); if (b) goTo(b); return; }   /* the words aren't there as stored: at least the paragraph */
+    var before = page;
+    findPin = true;
+    toHit(m);
+    if (page === before && !scrollMode) { void m.offsetWidth; m.classList.add("lx-hit-pulse"); }   /* same page: show that it moved */
+    /* Pages can still settle (fonts, the keyboard closing, a layer arriving): check again and follow the match. */
+    function again() { if (findPin && m.isConnected && m.classList.contains("lx-hit-now")) toHit(m); }   /* only the current match */
+    setTimeout(again, 350);
+    setTimeout(again, 1200);
+  }
+  /* Bring a match onto the screen, by where its first piece of text actually is on screen. */
+  function toHit(m) {
+    var r = m.getClientRects()[0] || m.getBoundingClientRect(), box = main.getBoundingClientRect();
+    if (scrollMode) {
+      if (r.top < box.top + 8 || r.bottom > box.bottom - 8) { main.scrollTop += r.top - box.top - main.clientHeight / 3; show(0); }
+      return;
+    }
+    var x = r.left - section.getBoundingClientRect().left;
+    var want = Math.max(0, Math.min(pages - 1, Math.floor((x + 2) / width)));
+    if (want !== page) show(want);
   }
   function runFind(step) {
     var input = findBar && findBar.querySelector("input");
-    if (!input || findBusy) return;
+    if (!input || findBusy || findLeaving) return;   /* on the way to another chapter: one step at a time */
     var typed = input.value.replace(/^\s+/, ""), q = folded(typed).s;   /* a trailing space stays: whole word */
     if (!q.trim()) { input.focus(); return; }
     if (find && find.q === q) { showHit(find.i + step); return; }
@@ -2735,8 +2755,12 @@
     openFind(true);
     markHits();
     var h = find.hits[find.i];
-    if (h && h.f === file && location.hash.slice(1) === h.id) showHit(find.i);
+    if (!h) return;
+    if (h.f === file) showHit(find.i);
+    else { findLeaving = true; location.replace(h.f + "#" + h.id); }   /* the search moved on while this chapter loaded */
   }
+  /* Back to a page kept in memory (Back button): the search can step again. */
+  window.addEventListener("pageshow", function () { findLeaving = false; });
 
   /* Back to the shelf: the reader app's shelf for a kept copy, the store's shelf for a book read online there. */
   function storeHref() {
