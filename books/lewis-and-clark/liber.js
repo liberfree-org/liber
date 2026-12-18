@@ -20,7 +20,10 @@
   /* Extras (timeline, characters, places, notes, pictures) are reference pages, not the book:
      they always scroll, even when the book is paged. */
   var pageName = location.pathname.split("/").pop() || "index.html";
-  var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName);
+  /* Book pages (title, Rights Page, Contents, Colophon and the other ending pages) are part of
+     the book: they turn page by page like chapters, unless the reader picked Scroll. */
+  var bookPage = !!document.querySelector("main .flow.book-page");
+  var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName) && !bookPage;
   scrollMode = scrollPref || alwaysScroll;
   root.classList.toggle("lx-scroll", scrollMode);
   (function () {
@@ -2798,7 +2801,7 @@
     var back = el("a", "lx-back", place && place.file ? "‹ Back to " + (place.short || "Chapter " + place.ch) : "‹ Contents");
     back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
     nav.appendChild(back);
-    var pick = el("button", "lx-where", "Chapters" + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+    var pick = el("button", "lx-where", (bookPage ? "Contents" : "Chapters") + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
     pick.type = "button"; pick.setAttribute("aria-label", "Go to a chapter or another extra");
     pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
     nav.appendChild(pick);
@@ -2846,12 +2849,39 @@
       var now = s.querySelector('[aria-current="page"]');
       if (now) now.focus();
     }
-    getStructure().then(function (st) {
-      if (st && st.entries.length) return render(st);
-      var total = chapterNo || 1, entries = [];
-      for (var n = 1; n <= total; n++) entries.push({ n: n, file: "ch-" + ("00" + n).slice(-3) + ".html", title: "Chapter " + n, full: "Chapter " + n, part: -1 });
-      render({ entries: entries, parts: [] });
-    });
+    function grid() {
+      getStructure().then(function (st) {
+        if (st && st.entries.length) return render(st);
+        var total = chapterNo || 1, entries = [];
+        for (var n = 1; n <= total; n++) entries.push({ n: n, file: "ch-" + ("00" + n).slice(-3) + ".html", title: "Chapter " + n, full: "Chapter " + n, part: -1 });
+        render({ entries: entries, parts: [] });
+      });
+    }
+    /* A book with a Contents page: the picker shows that same list, so the two always match. */
+    var hasContents = manifest && (manifest.extras || []).some(function (x) { return x.file === "contents.html"; });
+    if (!hasContents) return grid();
+    fetch("contents.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var toc = new DOMParser().parseFromString(html, "text/html").querySelector("nav.toc");
+      if (!toc) throw 0;
+      toc.removeAttribute("id");
+      var s = sheet('<div class="lx-kicker">Contents</div>' + toc.outerHTML, "lx-chapters"), done = false;
+      Array.prototype.forEach.call(s.querySelectorAll("nav.toc a[href]"), function (a) {
+        var h = a.getAttribute("href"), m = /^ch-(\d+)\.html$/.exec(h);
+        if (h === file && !done) { done = true; a.setAttribute("aria-current", "page"); a.style.fontWeight = "600"; }
+        else if (m && parseInt(m[1], 10) <= furthest) a.style.color = "var(--muted)";
+      });
+      var now = s.querySelector('[aria-current="page"]');
+      if (now) {
+        now.focus({ preventScroll: true });
+        /* Scroll the sheet only (not the page), so the current entry sits mid-sheet. */
+        for (var box = now.parentElement; box && box !== document.body; box = box.parentElement) {
+          if (box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY)) {
+            box.scrollTop += now.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
+            break;
+          }
+        }
+      }
+    }).catch(grid);
   }
 
   /* ---------- bookplate: "From the Library of …" on the title page ----------
