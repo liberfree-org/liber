@@ -2343,8 +2343,8 @@
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
       (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
         "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
-      (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs <em style="font-weight:400">(experiment)</em></strong>' +
-        "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more.</small></span></label>" : "") +
+      (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
+        "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
       layersBlock +
       (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
@@ -2432,7 +2432,7 @@
     var fBox = s.querySelector("[data-facing]");
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
-    if (tabsBox) tabsBox.addEventListener("change", function () { save("liber:tabs", tabsBox.checked);
+    if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
       location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
     var scr = s.querySelector("[data-scroll]");
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
@@ -2752,15 +2752,16 @@
   });
   window.addEventListener("hashchange", function () { fromHash(); });
 
-  /* ---------- tabs (experiment): one tab per layer ----------
-     Opt-in: ?tabs=1 (or ⚙ › Tabs) turns it on for this device, ?tabs=0 turns it off. Text is the clean page;
+  /* ---------- tabs: one tab per layer ----------
+     On by default in every book. ⚙ › Tabs (or ?tabs=0 / ?tabs=1) turns them off or on for this book only, and the
+     choice is remembered per book. Text is the clean page;
      a second edition (a translation layer) swaps in at the same place, still in pages; every other tab is a
      panel over the page that shows only what belongs to this chapter, with what is on this page first. */
   var tabsWanted = false;
   (function () {
     var q = /[?&]tabs=([01])/.exec(location.search);
-    if (q) save("liber:tabs", q[1] === "1");
-    tabsWanted = load("liber:tabs", false) === true;
+    if (q) save(bookKey + "tabs", q[1] === "1");
+    tabsWanted = load(bookKey + "tabs", true) !== false;
   })();
   var tabsBar = null, tabPanel = null, tabNow = "text", tabText = "text", tabMap = null, tabList = [];
   var TAB_ICON = {
@@ -2870,8 +2871,6 @@
     document.head.appendChild(st);
   }
   function startTabs() {
-    /* A book can make tabs its default ("tabs": true in book.json); a reader's own choice (⚙ or ?tabs=) still wins. */
-    if (!tabsWanted && manifest && manifest.tabs === true && load("liber:tabs", null) === null) tabsWanted = true;
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
   }
