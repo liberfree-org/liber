@@ -413,6 +413,10 @@ def route(book_days):
     if films.exists():
         r["pictures"]["films"] = json.loads(films.read_text(encoding="utf-8"))
     r["sites"] = "sites.json"   # "Today" map: sites to visit now (journey/sites.json, kept by hand)
+    # Calendar letters: one per writer, in this order (Lighton is W, for William, since L is Lewis).
+    r["writers"] = [{"name": "Clark", "initial": "C"}, {"name": "Lewis", "initial": "L"}, {"name": "Ordway", "initial": "O"},
+                    {"name": "Gass", "initial": "G"}, {"name": "Lighton", "initial": "W", "full": "William Lighton"},
+                    {"name": "Whitehouse", "initial": "Wh"}]
     r["all"] = [{"date": d["date"], "ch": d["ch"], "h": d["h"], "who": by_date[d["date"]]["who"] if d["date"] in by_date else []} for d in days]
     (BOOK / "journey").mkdir(exist_ok=True)
     (BOOK / "journey" / "route.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

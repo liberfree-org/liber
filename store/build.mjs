@@ -86,17 +86,48 @@ if (!BOOKS_ON_R2) {
 // The map code every book's map/ folder should carry (the queue copies the same template into new books).
 const MAP_TEMPLATE = join(booksDir, "around-the-world-in-eighty-days", "map");
 const MAP_CODE = ["liber-map.js", "basemap.json"];
+// ---------- Home Screen ----------
+// "Add to Home Screen" saves the page that is open, and every chapter is its own page. Without a manifest, iOS
+// keeps the app to that one address: turning to the next chapter drops into a browser sheet with Safari's
+// toolbar along the bottom. Each book's manifest opens the book's contents page and claims the whole site
+// (scope "/"), so chapters, other books and the store all stay full screen; the contents page then goes
+// straight on to where the reader stopped (the place liber.js keeps under "liber:/<slug>/place").
+const appManifest = (b) => ({
+  name: `${b.title} · Bookstream`,
+  short_name: b.title,
+  id: `/${b.slug}/`,
+  start_url: `/${b.slug}/?app=1`,
+  scope: "/",
+  display: "standalone",
+  background_color: "#fbf8f2",
+  theme_color: "#fbf8f2",
+  icons: [{ src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+});
+const RESUME = `<script>(function(){try{if(!/[?&]app=1/.test(location.search))return;` +
+  `var p=JSON.parse(localStorage.getItem("liber:"+location.pathname.replace(/[^/]*$/,"")+"place")||"null");` +
+  `if(p&&/^ch-[0-9]+\\.html$/.test(p.file))location.replace(p.file);}catch(e){}})();</script>`;
+const homeScreen = (b, f) => [
+  '<link rel="manifest" href="manifest.json">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">',
+  '<meta name="mobile-web-app-capable" content="yes">',
+  `<meta name="apple-mobile-web-app-title" content="${esc(appManifest(b).short_name)}">`,
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  ...(f === "index.html" ? [RESUME] : []),
+].join("\n");
+
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
 for (const b of BOOKS_ON_R2 ? [] : cat.books) {
   cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
   // Every story map runs the newest map code and style, even in a book copied before a map fix landed.
   for (const f of MAP_CODE) if (existsSync(join(dist, b.slug, "map", f))) cpSync(join(MAP_TEMPLATE, f), join(dist, b.slug, "map", f));
+  // A book saved to the Home Screen opens as an app (see homeScreen above).
+  writeFileSync(join(dist, b.slug, "manifest.json"), JSON.stringify(appManifest(b), null, 2) + "\n");
   // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
     // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n</head>"));
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
   }
 }
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
@@ -160,6 +191,8 @@ console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsSta
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
   books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: b.year, e: b.era, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
+  // Retired editions (renamed.json): the Account page shows them as the book that replaced them.
+  renamed: Object.fromEntries(Object.entries(read("renamed.json").books).map(([old, r]) => [old, { to: r.to, pages: r.pages || {} }])),
 }));
 
 // ---------- page parts ----------

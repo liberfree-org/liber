@@ -21,6 +21,7 @@ h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
 .by { color: var(--muted); margin: 0; }
 .price { font-size: 1.35rem; font-weight: 700; margin: 1rem 0 0.75rem; }
 .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.restore { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 1.2rem 0; }
 .btn { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; text-decoration: none; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .buy { margin: 0; }
@@ -136,6 +137,7 @@ main, .foot { overflow-wrap: break-word; }
 .me-avatar { flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 1.4rem Georgia, serif; }
 .me-name { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .me-sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.me-act { margin: 0.5rem 0 0; }
 .me-badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
 .me-badge.premium { background: #b8860b; border-color: #b8860b; color: #fff; }
 .me-badge.free { border-color: var(--accent); color: var(--accent); }

@@ -22,12 +22,31 @@
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
 
-  var cat = null, catP = null;
+  var cat = null, catP = null, ren = {};
   function catalog() {
     if (!catP) catP = fetch("/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
-      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); return cat;
+      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); ren = c.renamed || {}; return cat;
     }).catch(function () { cat = {}; return cat; });
     return catP;
+  }
+  /* A retired edition counts as the book that replaced it (store/renamed.json). */
+  function to(slug) { return (ren[slug] && ren[slug].to) || slug; }
+  function movePlace(slug, p) {
+    var r = ren[slug];
+    if (!r || !p || !p.file) return p;
+    var f = (r.pages || {})[p.file], n = f && /ch-(\d+)/.exec(f);
+    return f ? { file: f, ch: n ? +n[1] : p.ch, t: p.t } : null;
+  }
+  /* Fold old slugs into new ones; a value already under the new slug wins unless better(old, cur) says otherwise. */
+  function fold(o, fix, better) {
+    var out = {};
+    Object.keys(o).forEach(function (k) { if (!ren[k]) out[k] = o[k]; });
+    Object.keys(o).forEach(function (k) {
+      if (!ren[k]) return;
+      var v = fix ? fix(k, o[k]) : o[k], n = to(k);
+      if (v && (!out[n] || (better && better(v, out[n])))) out[n] = v;
+    });
+    return out;
   }
   var manifests = {};
   function manifest(slug) {
@@ -71,7 +90,7 @@
   function shell() {
     box.innerHTML =
       '<header class="me-head"><div class="me-avatar" id="me-av" aria-hidden="true"></div><div><p class="me-name" id="me-name"></p>' +
-        '<p class="me-sub" id="me-sub"></p></div></header>' +
+        '<p class="me-sub" id="me-sub"></p><p class="me-act" id="me-act"></p></div></header>' +
       '<div class="me-stats" id="me-stats"></div>' +
       '<section class="me-sec" aria-labelledby="h-books"><h2 id="h-books">My books</h2>' +
         '<div class="me-tabs" role="tablist" id="me-tabs"></div><div id="me-books"><p class="note">Loading…</p></div></section>' +
@@ -121,7 +140,12 @@
     document.getElementById("me-av").textContent = (name.charAt(0) || "B").toUpperCase();
     document.getElementById("me-name").textContent = name;
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
-      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "") : "Reading privately on this device");
+      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "Signed in") : "Not signed in. Reading privately on this device.");
+    /* Always a plain button here, so readers can find how to sign in or out without scrolling. */
+    document.getElementById("me-act").innerHTML = (A.signedIn() ? '<button class="btn small" id="me-out" type="button">Sign out</button>' :
+        '<a class="btn small" href="#h-member" id="me-in">Sign in</a>');
+    var out = document.getElementById("me-out");
+    if (out) out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
     var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
       [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
@@ -132,8 +156,10 @@
 
   /* ---------- books ---------- */
   function books() {
-    var L = localData(), list = A.list(), out = { reading: [], want: [], read: [] }, seen = {};
+    var L = localData(), list = fold(A.list()), out = { reading: [], want: [], read: [] }, seen = {};
     var other = {};
+    L.places = fold(L.places, movePlace, function (a, b) { return (a.ch || 0) > (b.ch || 0); });
+    L.kept = fold(L.kept, function () { return null; }); /* an offline copy of the old edition is not the new book */
     var doc = state.syncDoc || (window.LiberSync && window.LiberSync.doc && window.LiberSync.doc());
     if (doc && doc.books) Object.keys(doc.books).forEach(function (id) {
       var b = doc.books[id], m = /\/([a-z0-9-]+)\.liber(\?|$)/.exec(b.source || "") || /:([a-z0-9-]+)$/.exec(id);
@@ -149,6 +175,7 @@
       out[s].push({ slug: slug, s: s, t: (list[slug] && list[slug].t) || 0, title: c.t || k.title || (o && o.title) || slug, author: c.a || k.author || (o && o.author) || "",
         place: p || (o && o.place) || null, elsewhere: !p && o ? o.dev : null, kept: !!L.kept[slug], chapters: k.chapters || 0 });
     }
+    other = fold(other, function (k, o) { var p = movePlace(k, o.place); return p ? { place: p, dev: o.dev } : null; });
     Object.keys(list).forEach(add); Object.keys(L.places).forEach(add); Object.keys(L.kept).forEach(add); Object.keys(other).forEach(add);
     out.reading.sort(function (a, b) { return b.t - a.t; }); out.want.sort(function (a, b) { return b.t - a.t; }); out.read.sort(function (a, b) { return b.t - a.t; });
     return out;
@@ -215,7 +242,7 @@
       el.innerHTML = '<p><span class="me-badge private">Private</span> No account. Everything on this page lives only on this device, and nothing about your reading leaves it.</p>' +
         '<p>A free account keeps your books, notes and quotes on every device, and includes <strong>a free year of Premium</strong>. No password: we email you a sign-in link.</p>' +
         (params.get("why") === "quote" ? '<p class="note">Your quote is saved as soon as you sign in.</p>' : params.get("why") === "share" ? '<p class="note">Sign in to share your notes by link.</p>' : "") +
-        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" maxlength="254"></label>' +
+        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"></label>' +
         '<button class="btn primary" type="submit">Email me a sign-in link</button></form>' +
         '<form class="acct-form" id="code" hidden><p class="note" id="sent"></p>' +
         '<label>Or type the code from the email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>' +
@@ -227,7 +254,12 @@
         email = e.target.email.value.trim();
         var b = e.target.querySelector("button"); b.disabled = true;
         A.sendLink(email).then(function () {
-          document.getElementById("sent").textContent = "Check " + email + " for your sign-in link. It works on this device.";
+          /* Show the address plainly: a typo here is the usual reason no email arrives. */
+          document.getElementById("sent").innerHTML = "We sent a sign-in link and code to <strong>" + esc(email) + "</strong>. Open it on this device. " +
+            '<a href="#" id="redo">Wrong address? Change it</a>';
+          document.getElementById("redo").addEventListener("click", function (ev) {
+            ev.preventDefault(); document.getElementById("code").hidden = true; var i = el.querySelector("#send input"); i.focus(); i.select();
+          });
           document.getElementById("code").hidden = false; err("");
         }).catch(function (x) { err(x.message); }).then(function () { b.disabled = false; });
       });
@@ -277,7 +309,7 @@
     if (!el) return;
     if (!all.length) { el.innerHTML = '<p class="note">While you read, tap a paragraph, then <strong>Share › Note</strong>. Your notes gather here, book by book.</p>'; return; }
     el.innerHTML = all.map(function (b) {
-      var c = (cat && cat[b.slug]) || {};
+      var c = (cat && cat[to(b.slug)]) || {};
       return '<details class="me-nb" data-slug="' + esc(b.slug) + '"><summary><strong>' + esc(c.t || b.slug) + "</strong> · " + plural(b.items.length, "note") +
         (b.share ? ' · <span class="me-badge free">Shared</span>' : "") + "</summary><ul>" +
         b.items.slice().sort(function (x, y) { return (y.t || 0) - (x.t || 0); }).map(function (n) {
@@ -327,7 +359,7 @@
       return "<li>" + (x.quote ? '<span class="me-q">“' + esc(x.quote.length > 140 ? x.quote.slice(0, 137) + "…" : x.quote.replace(/^“|”$/g, "")) + '”</span>' : "") +
         '<span class="note">' + esc(x.title || x.slug) + " · " + esc(x.how) + " · " + esc(ago(x.t)) + '</span> <a href="' + esc(x.url) + '">Open ›</a></li>';
     }).join("") + "</ul>" + (log.length > 10 ? '<p class="note">Showing the latest 10 of ' + log.length + ".</p>" : "") : "") +
-      (shared.length ? "<p>Notes you share by link: " + shared.map(function (b) { var c = (cat && cat[b.slug]) || {}; return '<a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(c.t || b.slug) + "</a>"; }).join(", ") + ".</p>" : "") +
+      (shared.length ? "<p>Notes you share by link: " + shared.map(function (b) { var c = (cat && cat[to(b.slug)]) || {}; return '<a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(c.t || b.slug) + "</a>"; }).join(", ") + ".</p>" : "") +
       (log.length ? '<p><button class="link" id="clear-shares">Clear this list</button> <span class="note">(on this device only)</span></p>' : "");
     var c = document.getElementById("clear-shares");
     if (c) c.addEventListener("click", function () { A.clearShares(); drawShares(); drawHead(); });
