@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) { res.statusCode = 400; return res.end(page("Something went wrong", "That link is missing its order number. If you paid, sign in on <a href=\"/account/\">your account page</a> with the email you used, and your books will open.")); }
   const { status, data } = await lookup({ session_id: id }).catch(() => ({ status: 0, data: {} }));
   if (status === 200 && data.slugs && data.slugs.length) {
-    res.setHeader("Set-Cookie", passCookies(data.slugs));
+    res.setHeader("Set-Cookie", passCookies(data.slugs, req));
     const slug = data.slugs.includes(url.searchParams.get("book")) ? url.searchParams.get("book") : data.slugs[data.slugs.length - 1];
     res.statusCode = 303;
     res.setHeader("Location", `/books/${slug}/?bought=1`);
