@@ -187,6 +187,7 @@
     width = w;
     section.style.transform = "none";
     var last = section.lastElementChild;
+    while (last && !last.getClientRects().length) last = last.previousElementSibling;   /* a day set aside (another journal’s) has no place */
     var right = last ? last.getBoundingClientRect().right - section.getBoundingClientRect().left : w;
     columns = Math.max(1, Math.floor((right - 1) / unit) + 1);
     pages = spread ? Math.ceil(columns / 2) : columns;
@@ -2692,13 +2693,29 @@
     return { s: s, map: map };
   }
   /* A chapter's searchable text: its blocks (paragraphs, headings, pictures' captions) by ID. */
-  function textsOf(sec) {
-    var out = [];
+  function textsOf(sec, live) {
+    var out = [], days = [].slice.call(sec.querySelectorAll("section.day"));
     [].forEach.call(sec.querySelectorAll("p[id], h1[id], figure[id]"), function (b) {
       if (b.querySelector("p[id], h1[id], figure[id]")) return;   /* a container: its own blocks are searched */
-      out.push({ id: b.id, t: b.textContent });
+      if (live && steppedAside(b, sec)) return;   /* another journal's entry, set aside: not on the page */
+      var a = b.closest("article.entry"), d = b.closest("section.day");
+      out.push({ id: b.id, t: b.textContent, w: a ? a.dataset.who || "" : null, d: d ? days.indexOf(d) : -1 });
     });
     return out;
+  }
+  function steppedAside(b, sec) {
+    for (var x = b; x && x !== sec; x = x.parentElement) if (x.style.display === "none") return true;
+    return false;
+  }
+  /* Journey books show one journal keeper at a time (setWho): another chapter is searched as the reader will see it. */
+  function whoNow() { return journey ? load(bookKey + "who", "") || "" : ""; }
+  function whoTexts(texts) {
+    var k = whoNow();
+    function his(x) { return x.w != null && x.w.split("-and-").indexOf(k) >= 0; }
+    if (!k || !texts.some(his)) return texts;   /* a keeper with nothing in a chapter: it shows all journals */
+    var on = {};
+    texts.forEach(function (x) { if (his(x)) on[x.d] = 1; });
+    return texts.filter(function (x) { return x.w != null ? his(x) : x.d < 0 || on[x.d]; });
   }
   /* A term typed with a trailing space ("art ") is a whole word: "art" but not "heart" or "artist". */
   var WORD_CHAR = /[\p{L}\p{N}_]/u;
@@ -2717,13 +2734,13 @@
     return out;
   }
   function chapterTexts(f) {
-    if (f === file) return Promise.resolve(textsOf(section));   /* this page: what the reader sees */
-    if (findTexts[f]) return Promise.resolve(findTexts[f]);
+    if (f === file) return Promise.resolve(textsOf(section, true));   /* this page: what the reader sees */
+    if (findTexts[f]) return Promise.resolve(whoTexts(findTexts[f]));
     return fetch(f, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) return null;   /* 402: a chapter of a paid book this reader hasn't bought */
       return r.text().then(function (html) {
         var sec = new DOMParser().parseFromString(html, "text/html").querySelector("main .chapter, main .flow");
-        return (findTexts[f] = sec ? textsOf(sec) : []);
+        return whoTexts(findTexts[f] = sec ? textsOf(sec) : []);
       });
     }).catch(function () { return null; });
   }
@@ -2818,11 +2835,11 @@
     if (!input || findBusy || findLeaving) return;   /* on the way to another chapter: one step at a time */
     var typed = input.value.replace(/^\s+/, ""), q = folded(typed).s;   /* a trailing space stays: whole word */
     if (!q.trim()) { input.focus(); return; }
-    if (find && find.q === q) { showHit(find.i + step); return; }
+    if (find && find.q === q && (find.who || "") === whoNow()) { showHit(find.i + step); return; }   /* another journal picked: search again */
     findBusy = true; findCount("…");
     searchBook(q).then(function (res) {
       findBusy = false;
-      find = res; find.text = typed;
+      find = res; find.text = typed; find.who = whoNow();
       markHits();
       if (!find.hits.length) {
         findPut(find); findCount();
@@ -3319,7 +3336,13 @@
   }
   function startTabs() {
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
-    loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
+    loadJourney().then(function () {
+      if (tabsWanted) buildTabs();
+      facingCheck();
+      /* A link can open a layer: ch-012.html?tab=pictures#d1804-08-30 (the journey map's tab bar uses this). */
+      var want = params.get("tab");
+      if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
+    });
   }
   function buildTabs() {
     if (tabsBar) return;
