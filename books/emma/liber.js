@@ -2265,7 +2265,16 @@
       setReading(0, 0);
       play();
     } else if (listen.mode === "voice") speakFrom(0);
-    else { stopListening(); startListening(blocks()[0]); return; }   /* no recording for this chapter: the device reads it */
+    else {
+      /* No recording for this chapter: the device reads it. Leave a breath after the recording and say so,
+         so the change of voice isn't a jolt. */
+      var at = blocks()[0], mine = listen;
+      if (listen.audio) listen.audio.pause();
+      setPlaying(false);
+      toast("No recording for this part, so your device will read it.");
+      setTimeout(function () { if (listen === mine) { stopListening(); startListening(at); } }, 1800);
+      return;
+    }
     var cr = document.querySelector(".lx-player .lx-credit");
     if (cr) cr.innerHTML = creditHtml();   /* an anthology's next story can have another reader */
     mediaSession();
