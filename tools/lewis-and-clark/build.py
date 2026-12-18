@@ -413,6 +413,7 @@ def route(book_days):
     if films.exists():
         r["pictures"]["films"] = json.loads(films.read_text(encoding="utf-8"))
     r["sites"] = "sites.json"   # "Today" map: sites to visit now (journey/sites.json, kept by hand)
+    r["campgrounds"] = "campgrounds.json"   # nearest campground today to each camp (tools/lewis-and-clark/campgrounds.py)
     # Calendar letters: one per writer, in this order (Lighton is W, for William, since L is Lewis).
     r["writers"] = [{"name": "Clark", "initial": "C"}, {"name": "Lewis", "initial": "L"}, {"name": "Ordway", "initial": "O"},
                     {"name": "Gass", "initial": "G"}, {"name": "Lighton", "initial": "W", "full": "William Lighton"},
