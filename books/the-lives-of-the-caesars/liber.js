@@ -1472,6 +1472,12 @@
     return t.length > 16 ? t.slice(0, 14).trim() + "…" : t;
   }
   function narrowBar() { return !!(window.matchMedia && matchMedia("(max-width: 430px)").matches); }
+  /* The chapter button's spoken name starts with the words it shows ("Ch. 4"), so voice control
+     ("click Ch. 4") works, then gives the full title. */
+  function whereLabel(w, full) {
+    var shown = w.firstChild.textContent;
+    w.setAttribute("aria-label", (full && full !== shown ? shown + ", " + full : shown) + ". Go to another chapter");
+  }
   function relabel() {
     var w = document.querySelector(".lx-bar .lx-where"), e = isChapter && entryOf(chapterNo);
     if (!w || !e) return;
@@ -1481,7 +1487,7 @@
     /* Tight phone: "Ch. 4" becomes "Ch.4" only if the bar would otherwise overflow. */
     var navBar = w.parentNode;
     if (/^Ch\. /.test(bar) && navBar.scrollWidth > navBar.clientWidth + 1) w.firstChild.textContent = bar.replace("Ch. ", "Ch.");
-    w.setAttribute("aria-label", e.full + ". Go to another chapter");
+    whereLabel(w, e.full);
   }
   function shareUrl(id, quote) {
     var top = null;
@@ -2127,7 +2133,7 @@
     });
     relabel();
     var w = document.querySelector(".lx-bar .lx-where");
-    if (w && !(structure && entryOf(chapterNo))) { w.firstChild.textContent = headingShort(); w.setAttribute("aria-label", headingShort() + ". Go to another chapter"); }
+    if (w && !(structure && entryOf(chapterNo))) { w.firstChild.textContent = headingShort(); whereLabel(w, ""); }
     audioTimes = null;
     if (a.times) {
       audioTimes = a.times.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
@@ -2417,10 +2423,10 @@
     var s = sheet(
       (storeHref() ? '<a class="lx-store" href="' + storeHref() + '"><span>‹ Bookstream</span><span>More books ›</span></a>' : "") +
       '<div class="lx-extras lx-help"><a href="https://liberfree.org/help/" target="_blank" rel="noopener">Help: how to read here ›</a></div>' +
-      '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="Smaller text">A−</button>' +
-      "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="Larger text">A+</button></div>' +
+      '<div class="lx-kicker">Text size</div><div class="lx-size"><button data-size="-1" aria-label="A− smaller text">A−</button>' +
+      "<span>" + Math.round(SIZES[size] * 100) + '%</span><button data-size="1" aria-label="A+ larger text">A+</button></div>' +
       '<div class="lx-kicker">Theme</div><div class="lx-theme" role="radiogroup" aria-label="Theme">' +
-      [["", "Auto"], ["light", "Light"], ["sepia", "Sepia"], ["dark", "Dark"]].map(function (t) {
+      [["", "Auto"], ["light", "Light"], ["sepia", "Sepia"], ["dark", "Dark"], ["eink", "E-ink"]].map(function (t) {
         var on = (load("liber:theme", "") || "") === t[0];
         return '<button type="button" role="radio" data-theme="' + t[0] + '" aria-checked="' + on + '"' + (on ? ' class="on"' : "") + ">" + t[1] + "</button>";
       }).join("") + "</div>" +
@@ -2836,7 +2842,7 @@
     back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
     nav.appendChild(back);
     var pick = el("button", "lx-where", (bookPage ? "Contents" : "Chapters") + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
-    pick.type = "button"; pick.setAttribute("aria-label", "Go to a chapter or another extra");
+    pick.type = "button"; pick.setAttribute("aria-label", (bookPage ? "Contents" : "Chapters") + ": go to a chapter or another page");
     pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
     nav.appendChild(pick);
   }
@@ -3159,9 +3165,6 @@
       ".lx-tabs{flex:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule,#ccc);" +
         "background:var(--paper,#fff);padding:0 max(.25rem,env(safe-area-inset-left)) max(.3rem,env(safe-area-inset-bottom));font-family:var(--sans,system-ui,sans-serif);z-index:6;position:relative}" +
       ".lx-tabs::-webkit-scrollbar{display:none}" +
-      ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.2rem),transparent)}" +
-      ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 2.2rem),transparent)}" +
-      ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}" +
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
@@ -3176,6 +3179,8 @@
       ".lx-tabs button[aria-selected=true]{color:var(--accent,#7a2e2a);border-top-color:var(--accent,#7a2e2a);font-weight:700}" +
       ".lx-tabs button.lx-dot::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:.42rem;height:.42rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
       "@media (max-width:430px){.lx-tabs button{flex:1 1 auto;min-width:0;padding-left:.15rem;padding-right:.15rem;letter-spacing:-.01em}}" +
+      /* Wide screens: the tabs gather in the middle under the text instead of spreading to the far edges. */
+      "@media (min-width:1000px){.lx-tabs:not(.lx-fp-tabs){justify-content:center}.lx-tabs:not(.lx-fp-tabs) button{flex:0 1 7.5rem}}" +
       ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
       ".lx-tabs-on .lx-bar .lx-media{display:none}" +
       ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);" +
@@ -4082,8 +4087,8 @@
   /* The chapter heading on the page is a way in to the chapter list too. */
   function chapterHeading() {
     var heading = isChapter && section.querySelector(":scope > h1");
-    if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; heading.tabIndex = 0; heading.setAttribute("role", "button");
-      heading.addEventListener("keydown", function (e) { if (e.key === "Enter") chapterPicker(); }); }
+    /* It stays a heading for screen readers (no button role); keyboard users have the chapter button in the bar. */
+    if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; }
   }
   chapterHeading();
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
