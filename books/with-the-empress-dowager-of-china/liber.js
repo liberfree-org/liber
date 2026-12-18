@@ -402,6 +402,7 @@
     return s;
   }
   function toast(msg) {
+    msg = String(msg); msg = msg.charAt(0).toUpperCase() + msg.slice(1);
     var t = el("div", "lx-ui lx-toast", esc(msg));
     document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 2200);
@@ -2365,7 +2366,7 @@
         if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
-        if (kindOf(id) === "wiki" && id !== "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "the glossary";
+        if (kindOf(id) === "wiki" && id !== "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "no glossary words";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
         if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
