@@ -14,7 +14,7 @@ KINDS = [("media-text.html", "Text"), ("media-pictures.html", "Pictures"), ("med
          ("media-sound.html", "Sound"), ("media-video.html", "Video"), ("media-notes.html", "Notes"),
          ("media-maps.html", "Maps"), ("media-bookmarks.html", "Bookmarks"),
          ("media-mynotes.html", "My Notes"), ("media-glossary.html", "Glossary"),
-         ("media-index.html", "Index")]
+         ("media-index.html", "Index"), ("media-learn-more.html", "Learn More")]
 
 
 def esc(s):
@@ -415,12 +415,26 @@ def index_page(b):
     return "\n".join(out)
 
 
+def learn_file(b):
+    return Path("sideways/learn") / f"{b.root.name}.json"
+
+
+def learn_page(b):
+    """Learn More: curated links for readers who want to go further. The list lives on sideways.com
+    (sideways/learn/<slug>.json); the page carries a built-in copy and swaps in the live one when online,
+    so a dead link can be fixed in every copy without a rebuild."""
+    from build import live
+    return live(f"https://sideways.com/learn/{b.root.name}.json", str(learn_file(b)), b.root.name)
+
+
 BUILDERS = {"Text": text_page, "Pictures": pictures_page, "Audio": audio_page, "Sound": sound_page,
             "Video": video_page, "Notes": notes_page, "Maps": maps_page,
-            "Bookmarks": bookmarks_page, "My Notes": mynotes_page, "Glossary": glossary_page, "Index": index_page}
+            "Bookmarks": bookmarks_page, "My Notes": mynotes_page, "Glossary": glossary_page, "Index": index_page,
+            "Learn More": learn_page}
 
 
 def media_pages(root):
     """[(file, title, body_html)] for the seven media chapters."""
     b = Book(root)
-    return [(f, t, BUILDERS[t](b)) for f, t in KINDS if (t != "Glossary" or "glossary" in b.layers) and (t != "Index" or index_data(b))]
+    return [(f, t, BUILDERS[t](b)) for f, t in KINDS if (t != "Glossary" or "glossary" in b.layers) and (t != "Index" or index_data(b))
+            and (t != "Learn More" or learn_file(b).exists())]
