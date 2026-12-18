@@ -23,6 +23,11 @@ python3 tools/bulk/check_book.py /tmp/liber-proof/<slug> <se-repo>
 python3 -m http.server -d /tmp/liber-proof 8765 &  node tools/bulk/smoke.mjs http://localhost:8765 <slug> --sample 25
 ```
 
+Every book carries its own copy of the reader (`liber.js`) and stylesheet. After changing `books/read/liber.js`,
+`books/pride-and-prejudice/style.css` (the base), this folder's `shapes.css` or `tools/imagebook/figures.css`, run
+`node tools/reader-sync.mjs` to bring every book in step (CI warns about books that drift). Rules for one book only go
+below the line `/* ---- This book only ---- */` in its `style.css`.
+
 Regression: `se_convert.py` on Standard Ebooks' Pride and Prejudice gives the same
 2,043 paragraph IDs and text as the live edition built by `tools/se2liber.py`.
 
