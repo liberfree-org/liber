@@ -13,7 +13,7 @@ from pathlib import Path
 KINDS = [("media-text.html", "Text"), ("media-pictures.html", "Pictures"), ("media-audio.html", "Audio"),
          ("media-sound.html", "Sound"), ("media-video.html", "Video"), ("media-notes.html", "Notes"),
          ("media-maps.html", "Maps"), ("media-bookmarks.html", "Bookmarks"),
-         ("media-mynotes.html", "My Notes")]
+         ("media-mynotes.html", "My Notes"), ("media-glossary.html", "Glossary")]
 
 
 def esc(s):
@@ -336,12 +336,43 @@ BOOKMARKS_JS = r"""(function () {
 """
 
 
+def glossary_page(b):
+    """Every word of the Glossary layer (kind "wiki"), A to Z, with its meaning and a link to each page
+    that uses it: the first paragraph on that page with any of its spellings, as the reader underlines it."""
+    g = b.layer("glossary") or {}
+    items = g.get("items") or []
+    out = [lede("Unusual words in this book, A to Z, with the pages where they appear. "
+                "Turn on the Glossary in Settings to see them underlined as you read."),
+           f'<p><span class="lx-ai">AI-written</span> {esc(g.get("by", ""))}</p>']
+    paras = []   # (file, title, para id, text), in reading order
+    for c in b.book.get("chapters", []):
+        f = c["file"]
+        src = (b.root / f).read_text(encoding="utf-8")
+        for pid, body in re.findall(r'<p id="([^"]+)"[^>]*>(.*?)</p>', src, re.S):
+            paras.append((f, c.get("title", f), pid, re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", "", body)))))
+    for it in sorted(items, key=lambda x: x["name"].lower()):
+        rx = re.compile(r"\b(?:" + "|".join(re.escape(n).replace(r"\ ", r"\s+") for n in it.get("names") or [it["name"]]) + r")\b")
+        seen, links = set(), []
+        for f, t, pid, text in paras:
+            if f not in seen and rx.search(text):
+                seen.add(f)
+                links.append(f'<a href="{esc(f)}#{esc(pid)}">{esc(t)}</a>')
+        spell = list({n.lower(): n for n in reversed(it.get("names", [])) if n.lower() != it["name"].lower()}.values())[::-1]
+        out.append(f'<h3 id="g-{esc(it["id"])}">{esc(it["name"])}</h3>')
+        out.append(f'<p>{esc(it["about"])}</p>')
+        if spell:
+            out.append(f'<p><small>Also spelled or called: {esc(", ".join(spell))}</small></p>')
+        if links:
+            out.append(f'<p><small>{len(links)} {"page" if len(links) == 1 else "pages"}: ' + ", ".join(links) + "</small></p>")
+    return "\n".join(out)
+
+
 BUILDERS = {"Text": text_page, "Pictures": pictures_page, "Audio": audio_page, "Sound": sound_page,
             "Video": video_page, "Notes": notes_page, "Maps": maps_page,
-            "Bookmarks": bookmarks_page, "My Notes": mynotes_page}
+            "Bookmarks": bookmarks_page, "My Notes": mynotes_page, "Glossary": glossary_page}
 
 
 def media_pages(root):
     """[(file, title, body_html)] for the seven media chapters."""
     b = Book(root)
-    return [(f, t, BUILDERS[t](b)) for f, t in KINDS]
+    return [(f, t, BUILDERS[t](b)) for f, t in KINDS if t != "Glossary" or "glossary" in b.layers]

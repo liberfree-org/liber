@@ -1142,10 +1142,12 @@
     var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
     if (!it) return;
     span.classList.add("lx-active");
-    sheet('<div class="lx-kicker">Wikipedia' + (d.ai ? ' · <span class="lx-ai">AI-written summary</span>' : "") + "</div>" +
+    /* A wiki-kind layer with its own id (a Glossary) is labeled by its title, not as Wikipedia. */
+    var wp = (span.dataset.layer || "wiki") === "wiki", kick = wp ? "Wikipedia" : esc(d.title || "Glossary");
+    sheet('<div class="lx-kicker">' + kick + (d.ai ? ' · <span class="lx-ai">' + (wp ? "AI-written summary" : "AI-written") + "</span>" : "") + "</div>" +
       '<p class="lx-name-title">' + esc(it.name) + "</p><p>" + esc(it.about) + "</p>" +
       (it.wikipedia ? '<p><a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a></p>' : "") +
-      '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>', "lx-pop");
+      (wp ? '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>' : ""), "lx-pop");
   }
   /* "Media on this page": one toolbar button that lights up when the page has pictures
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
@@ -2363,6 +2365,7 @@
         if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
+        if (kindOf(id) === "wiki" && id !== "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "the glossary";
         if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
         if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
