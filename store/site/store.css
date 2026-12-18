@@ -202,3 +202,7 @@ select { font-size: 16px; }
   .nav { gap: 0.8rem; margin-left: auto; }
   .nav a[href$="about/"] { display: none; }
 }
+/* Authors A–Z */
+.az { display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; } .az a { min-width: 2rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none; }
+.authors { list-style: none; padding: 0; margin: 0 0 1rem; columns: 16rem; column-gap: 2rem; }
+.authors li { padding: 0.3rem 0; break-inside: avoid; } .authors small { color: var(--muted); }
