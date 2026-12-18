@@ -14,7 +14,7 @@ export const LIBER_MIMETYPE = "application/vnd.liber+zip";
 
 function files(dir, root = dir, out = []) {
   for (const n of readdirSync(dir)) {
-    if (n.startsWith(".") || /\.(mp3|m4a)$/i.test(n)) continue;   /* narration streams from the media host; never packed */
+    if (n.startsWith(".") || /\.(mp3|m4a|mp4)$/i.test(n)) continue;   /* narration and film clips stream from the media host; never packed */
     const p = join(dir, n);
     if (statSync(p).isDirectory()) files(p, root, out);
     else if (!(dir === root && n === "mimetype")) out.push(relative(root, p).split(sep).join("/"));
