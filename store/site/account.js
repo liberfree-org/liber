@@ -107,31 +107,36 @@
     return saveQuote(q);
   }
 
-  /* ---------- notes: back up and sync each book's notes (latest change wins) ---------- */
-  function noteKeys(dir) { return { list: "liber:" + dir + "mynotes", t: "liber:" + dir + "mynotes:t" }; }
-  function syncNotes(dir, slug, bookId) {
+  /* ---------- notes and bookmarks: back up and sync each book's list (latest change wins) ---------- */
+  function listKeys(dir, name) { return { list: "liber:" + dir + name, t: "liber:" + dir + name + ":t" }; }
+  function syncItems(table, k, idOf, slug, bookId) {
     if (!signedIn() || !slug) return Promise.resolve(false);
-    var k = noteKeys(dir), local = load(k.list, []), lt = load(k.t, 0);
-    return rest("book_notes?select=items,updated_at&book_slug=eq." + encodeURIComponent(slug)).then(function (rows) {
+    var local = load(k.list, []), lt = load(k.t, 0);
+    return rest(table + "?select=items,updated_at&book_slug=eq." + encodeURIComponent(slug)).then(function (rows) {
       var row = rows && rows[0], st = row ? Date.parse(row.updated_at) : 0;
       if (row && st > lt) {
         var seen = {}, merged = [];
-        /* First sync on this device: keep notes made here before signing in, as well as the account's. */
-        row.items.concat(lt ? [] : local).forEach(function (n) { var key = n.at + "|" + n.text; if (!seen[key]) { seen[key] = 1; merged.push(n); } });
+        /* First sync on this device: keep what was made here before signing in, as well as the account's. */
+        row.items.concat(lt ? [] : local).forEach(function (n) { var key = idOf(n); if (!seen[key]) { seen[key] = 1; merged.push(n); } });
         save(k.list, merged); save(k.t, Math.max(st, Date.now()));
-        if (merged.length > row.items.length) return pushNotes(dir, slug, bookId).then(function () { return true; });
+        if (merged.length > row.items.length) return pushItems(table, k, slug, bookId).then(function () { return true; });
         return true;
       }
-      if (local.length && (!row || lt > st)) return pushNotes(dir, slug, bookId).then(function () { return false; });
+      if (local.length && (!row || lt > st)) return pushItems(table, k, slug, bookId).then(function () { return false; });
       return false;
     });
   }
-  function pushNotes(dir, slug, bookId) {
+  function pushItems(table, k, slug, bookId) {
     if (!signedIn() || !slug) return Promise.resolve();
-    var k = noteKeys(dir);
-    return rest("book_notes?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
+    return rest(table + "?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
       body: { book_slug: slug, book_id: bookId || null, items: load(k.list, []), updated_at: new Date(load(k.t, Date.now())).toISOString() } });
   }
+  function noteId(n) { return n.at + "|" + n.text; }
+  function bookmarkId(b) { return b.file + "|" + b.at; }
+  function syncNotes(dir, slug, bookId) { return syncItems("book_notes", listKeys(dir, "mynotes"), noteId, slug, bookId); }
+  function pushNotes(dir, slug, bookId) { return pushItems("book_notes", listKeys(dir, "mynotes"), slug, bookId); }
+  function syncBookmarks(dir, slug, bookId) { return syncItems("book_bookmarks", listKeys(dir, "bookmarks"), bookmarkId, slug, bookId); }
+  function pushBookmarks(dir, slug, bookId) { return pushItems("book_bookmarks", listKeys(dir, "bookmarks"), slug, bookId); }
   function shareNotes(dir, slug, bookId) {
     if (!signedIn()) { location.href = ACCOUNT_URL + "?then=" + encodeURIComponent(location.pathname) + "&why=share"; return Promise.resolve(null); }
     return pushNotes(dir, slug, bookId).then(function () { return rest("rpc/share_notes", { method: "POST", body: { p_book_slug: slug } }); })
@@ -316,7 +321,7 @@
     name: "Bookstream", accountUrl: ACCOUNT_URL, quotesUrl: "/quotes/", tiers: TIERS,
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
     membership: membership, premium: premium,
-    saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, shareNotes: shareNotes, sharedNotes: sharedNotes,
+    saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
     rest: rest, signOut: signOut, restorePurchases: restorePurchases,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
