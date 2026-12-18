@@ -61,16 +61,34 @@ LIVE_JS = """(function () {
       if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
       var safe = function (u) { return typeof u === "string" && /^https:\\/\\//.test(u); };
       var out = document.createDocumentFragment();
-      d.lines.forEach(function (l) {
-        var p = document.createElement("p"), b = document.createElement("strong");
-        b.textContent = String(l.label || "") + ".";
-        p.appendChild(b);
-        if (l.text) p.appendChild(document.createTextNode(" " + l.text));
-        if (l.link && safe(l.link.href)) {
-          var a = document.createElement("a"); a.href = l.link.href; a.textContent = String(l.link.text || l.link.href);
-          p.appendChild(document.createTextNode(" ")); p.appendChild(a);
+      /* A line is a heading ({heading}), a list ({items}) or a paragraph: optional bold label, then
+         text or parts (strings and {href, text} links), then an optional link at the end. */
+      var para = function (l, tag) {
+        var p = document.createElement(tag);
+        if (l.label) {
+          var b = document.createElement("strong"), lb = String(l.label);
+          b.textContent = /[.?!:]$/.test(lb) ? lb : lb + ".";
+          p.appendChild(b);
         }
-        out.appendChild(p);
+        var parts = Array.isArray(l.parts) ? l.parts : (l.text ? [String(l.text)] : []);
+        if (l.link) parts = parts.concat(parts.length ? [" ", l.link] : [l.link]);
+        if (l.label && parts.length) p.appendChild(document.createTextNode(" "));
+        parts.forEach(function (x) {
+          if (typeof x === "string") p.appendChild(document.createTextNode(x));
+          else if (x && safe(x.href)) { var a = document.createElement("a"); a.href = x.href; a.textContent = String(x.text || x.href); p.appendChild(a); }
+          else if (x && x.text) p.appendChild(document.createTextNode(String(x.text)));
+        });
+        return p;
+      };
+      d.lines.forEach(function (l) {
+        if (!l) return;
+        if (l.heading) { var h2 = document.createElement("h2"); h2.textContent = String(l.heading); out.appendChild(h2); return; }
+        if (Array.isArray(l.items)) {
+          var list = document.createElement("ul"); list.className = "more";
+          l.items.forEach(function (it) { if (it) list.appendChild(para(it, "li")); });
+          out.appendChild(list); return;
+        }
+        out.appendChild(para(l, "p"));
       });
       var more = (d.more || []).filter(function (m) { return m && m.slug !== slug && safe(m.href); });
       if (more.length) {
@@ -102,10 +120,23 @@ LIVE_JS = """(function () {
 def live(url, local, slug):
     """The built-in copy of a site's about.json, marked to be refreshed from url."""
     d = json.loads(Path(local).read_text(encoding="utf-8"))
+    def para(l, tag):
+        lb = l.get("label", "")
+        head = f'<strong>{esc(lb if lb[-1:] in ".?!:" else lb + ".")}</strong> ' if lb else ""
+        parts = l.get("parts") or ([l["text"]] if l.get("text") else [])
+        if l.get("link"):
+            parts = parts + ([" "] if parts else []) + [l["link"]]
+        body = "".join(esc(x) if isinstance(x, str) else f'<a href="{esc(x["href"])}">{esc(x.get("text", x["href"]))}</a>'
+                       for x in parts)
+        return f"<{tag}>{(head + body).rstrip()}</{tag}>"
     out = []
     for l in d["lines"]:
-        a = f' <a href="{esc(l["link"]["href"])}">{esc(l["link"]["text"])}</a>' if l.get("link") else ""
-        out.append(f'<p><strong>{esc(l["label"])}.</strong>{(" " + esc(l["text"])) if l.get("text") else ""}{a}</p>')
+        if l.get("heading"):
+            out.append(f'<h2>{esc(l["heading"])}</h2>')
+        elif "items" in l:
+            out.append('<ul class="more">' + "".join(para(i, "li") for i in l["items"]) + "</ul>")
+        else:
+            out.append(para(l, "p"))
     more = [m for m in d.get("more", []) if m.get("slug") != slug]
     if more:
         out.append("<h2>More from Sideways</h2>")

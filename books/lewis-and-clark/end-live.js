@@ -8,16 +8,34 @@
       if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
       var safe = function (u) { return typeof u === "string" && /^https:\/\//.test(u); };
       var out = document.createDocumentFragment();
-      d.lines.forEach(function (l) {
-        var p = document.createElement("p"), b = document.createElement("strong");
-        b.textContent = String(l.label || "") + ".";
-        p.appendChild(b);
-        if (l.text) p.appendChild(document.createTextNode(" " + l.text));
-        if (l.link && safe(l.link.href)) {
-          var a = document.createElement("a"); a.href = l.link.href; a.textContent = String(l.link.text || l.link.href);
-          p.appendChild(document.createTextNode(" ")); p.appendChild(a);
+      /* A line is a heading ({heading}), a list ({items}) or a paragraph: optional bold label, then
+         text or parts (strings and {href, text} links), then an optional link at the end. */
+      var para = function (l, tag) {
+        var p = document.createElement(tag);
+        if (l.label) {
+          var b = document.createElement("strong"), lb = String(l.label);
+          b.textContent = /[.?!:]$/.test(lb) ? lb : lb + ".";
+          p.appendChild(b);
         }
-        out.appendChild(p);
+        var parts = Array.isArray(l.parts) ? l.parts : (l.text ? [String(l.text)] : []);
+        if (l.link) parts = parts.concat(parts.length ? [" ", l.link] : [l.link]);
+        if (l.label && parts.length) p.appendChild(document.createTextNode(" "));
+        parts.forEach(function (x) {
+          if (typeof x === "string") p.appendChild(document.createTextNode(x));
+          else if (x && safe(x.href)) { var a = document.createElement("a"); a.href = x.href; a.textContent = String(x.text || x.href); p.appendChild(a); }
+          else if (x && x.text) p.appendChild(document.createTextNode(String(x.text)));
+        });
+        return p;
+      };
+      d.lines.forEach(function (l) {
+        if (!l) return;
+        if (l.heading) { var h2 = document.createElement("h2"); h2.textContent = String(l.heading); out.appendChild(h2); return; }
+        if (Array.isArray(l.items)) {
+          var list = document.createElement("ul"); list.className = "more";
+          l.items.forEach(function (it) { if (it) list.appendChild(para(it, "li")); });
+          out.appendChild(list); return;
+        }
+        out.appendChild(para(l, "p"));
       });
       var more = (d.more || []).filter(function (m) { return m && m.slug !== slug && safe(m.href); });
       if (more.length) {
