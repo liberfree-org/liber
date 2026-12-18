@@ -58,7 +58,8 @@ LIVE_JS = """(function () {
   fetch(box.getAttribute("data-live"), { credentials: "omit", cache: "no-cache", referrerPolicy: "no-referrer" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+      var rows = Array.isArray(d && d.blocks) && d.blocks.length ? d.blocks : (d && d.lines);
+      if (!Array.isArray(rows) || !rows.length) return;
       var safe = function (u) { return typeof u === "string" && /^https:\\/\\//.test(u); };
       var out = document.createDocumentFragment();
       /* A line is a heading ({heading}), a list ({items}) or a paragraph: optional bold label, then
@@ -80,7 +81,7 @@ LIVE_JS = """(function () {
         });
         return p;
       };
-      d.lines.forEach(function (l) {
+      rows.forEach(function (l) {
         if (!l) return;
         if (l.heading) { var h2 = document.createElement("h2"); h2.textContent = String(l.heading); out.appendChild(h2); return; }
         if (Array.isArray(l.items)) {
@@ -130,7 +131,7 @@ def live(url, local, slug):
                        for x in parts)
         return f"<{tag}>{(head + body).rstrip()}</{tag}>"
     out = []
-    for l in d["lines"]:
+    for l in d.get("blocks") or d["lines"]:
         if l.get("heading"):
             out.append(f'<h2>{esc(l["heading"])}</h2>')
         elif "items" in l:
