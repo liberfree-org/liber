@@ -49,8 +49,7 @@ def lines(pairs):
 # Liber, Sideways and Bookstream pages: a built-in copy from the site's about.json (so the page works
 # offline and in the .liber and EPUB files), swapped for the live copy when the reader is online.
 # No cookies, no referrer, plain text only (built with textContent), https links only.
-LIVE_JS = """<script>
-(function () {
+LIVE_JS = """(function () {
   var box = document.querySelector("[data-live]");
   if (!box || !window.fetch || !navigator.onLine) return;
   var slug = box.getAttribute("data-slug");
@@ -88,7 +87,7 @@ LIVE_JS = """<script>
     })
     .catch(function () {});
 })();
-</script>"""
+"""
 
 
 def live(url, local, slug):
@@ -102,7 +101,7 @@ def live(url, local, slug):
     if more:
         out.append("<h2>More from Sideways</h2>")
         out.append('<ul class="more">' + "".join(f'<li><a href="{esc(m["href"])}"><cite>{esc(m["title"])}</cite></a>, {esc(m["author"])}</li>' for m in more) + "</ul>")
-    return f'<div class="end-live" data-live="{url}" data-slug="{slug}">\n' + "\n".join(out) + "\n</div>\n" + LIVE_JS
+    return f'<div class="end-live" data-live="{url}" data-slug="{slug}">\n' + "\n".join(out) + "\n</div>\n<script src=\"end-live.js\" defer></script>"
 
 
 def build(slug):
@@ -130,6 +129,7 @@ def build(slug):
         nxt = PAGES[i + 1] if i + 1 < len(PAGES) else None
         (root / f).write_text(page(title, book, prev, nxt, body), encoding="utf-8")
 
+    (root / "end-live.js").write_text(LIVE_JS.lstrip(), encoding="utf-8")
     names = {f for f, _ in PAGES}
     book["extras"] = [x for x in book.get("extras", []) if x["file"] not in names] + [{"file": f, "title": t_} for f, t_ in PAGES]
     (root / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
