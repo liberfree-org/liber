@@ -22,12 +22,31 @@
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
 
-  var cat = null, catP = null;
+  var cat = null, catP = null, ren = {};
   function catalog() {
     if (!catP) catP = fetch("/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
-      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); return cat;
+      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); ren = c.renamed || {}; return cat;
     }).catch(function () { cat = {}; return cat; });
     return catP;
+  }
+  /* A retired edition counts as the book that replaced it (store/renamed.json). */
+  function to(slug) { return (ren[slug] && ren[slug].to) || slug; }
+  function movePlace(slug, p) {
+    var r = ren[slug];
+    if (!r || !p || !p.file) return p;
+    var f = (r.pages || {})[p.file], n = f && /ch-(\d+)/.exec(f);
+    return f ? { file: f, ch: n ? +n[1] : p.ch, t: p.t } : null;
+  }
+  /* Fold old slugs into new ones; a value already under the new slug wins unless better(old, cur) says otherwise. */
+  function fold(o, fix, better) {
+    var out = {};
+    Object.keys(o).forEach(function (k) { if (!ren[k]) out[k] = o[k]; });
+    Object.keys(o).forEach(function (k) {
+      if (!ren[k]) return;
+      var v = fix ? fix(k, o[k]) : o[k], n = to(k);
+      if (v && (!out[n] || (better && better(v, out[n])))) out[n] = v;
+    });
+    return out;
   }
   var manifests = {};
   function manifest(slug) {
@@ -137,8 +156,10 @@
 
   /* ---------- books ---------- */
   function books() {
-    var L = localData(), list = A.list(), out = { reading: [], want: [], read: [] }, seen = {};
+    var L = localData(), list = fold(A.list()), out = { reading: [], want: [], read: [] }, seen = {};
     var other = {};
+    L.places = fold(L.places, movePlace, function (a, b) { return (a.ch || 0) > (b.ch || 0); });
+    L.kept = fold(L.kept, function () { return null; }); /* an offline copy of the old edition is not the new book */
     var doc = state.syncDoc || (window.LiberSync && window.LiberSync.doc && window.LiberSync.doc());
     if (doc && doc.books) Object.keys(doc.books).forEach(function (id) {
       var b = doc.books[id], m = /\/([a-z0-9-]+)\.liber(\?|$)/.exec(b.source || "") || /:([a-z0-9-]+)$/.exec(id);
@@ -154,6 +175,7 @@
       out[s].push({ slug: slug, s: s, t: (list[slug] && list[slug].t) || 0, title: c.t || k.title || (o && o.title) || slug, author: c.a || k.author || (o && o.author) || "",
         place: p || (o && o.place) || null, elsewhere: !p && o ? o.dev : null, kept: !!L.kept[slug], chapters: k.chapters || 0 });
     }
+    other = fold(other, function (k, o) { var p = movePlace(k, o.place); return p ? { place: p, dev: o.dev } : null; });
     Object.keys(list).forEach(add); Object.keys(L.places).forEach(add); Object.keys(L.kept).forEach(add); Object.keys(other).forEach(add);
     out.reading.sort(function (a, b) { return b.t - a.t; }); out.want.sort(function (a, b) { return b.t - a.t; }); out.read.sort(function (a, b) { return b.t - a.t; });
     return out;
@@ -287,7 +309,7 @@
     if (!el) return;
     if (!all.length) { el.innerHTML = '<p class="note">While you read, tap a paragraph, then <strong>Share › Note</strong>. Your notes gather here, book by book.</p>'; return; }
     el.innerHTML = all.map(function (b) {
-      var c = (cat && cat[b.slug]) || {};
+      var c = (cat && cat[to(b.slug)]) || {};
       return '<details class="me-nb" data-slug="' + esc(b.slug) + '"><summary><strong>' + esc(c.t || b.slug) + "</strong> · " + plural(b.items.length, "note") +
         (b.share ? ' · <span class="me-badge free">Shared</span>' : "") + "</summary><ul>" +
         b.items.slice().sort(function (x, y) { return (y.t || 0) - (x.t || 0); }).map(function (n) {
@@ -337,7 +359,7 @@
       return "<li>" + (x.quote ? '<span class="me-q">“' + esc(x.quote.length > 140 ? x.quote.slice(0, 137) + "…" : x.quote.replace(/^“|”$/g, "")) + '”</span>' : "") +
         '<span class="note">' + esc(x.title || x.slug) + " · " + esc(x.how) + " · " + esc(ago(x.t)) + '</span> <a href="' + esc(x.url) + '">Open ›</a></li>';
     }).join("") + "</ul>" + (log.length > 10 ? '<p class="note">Showing the latest 10 of ' + log.length + ".</p>" : "") : "") +
-      (shared.length ? "<p>Notes you share by link: " + shared.map(function (b) { var c = (cat && cat[b.slug]) || {}; return '<a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(c.t || b.slug) + "</a>"; }).join(", ") + ".</p>" : "") +
+      (shared.length ? "<p>Notes you share by link: " + shared.map(function (b) { var c = (cat && cat[to(b.slug)]) || {}; return '<a href="/' + esc(b.slug) + "/?notes=" + esc(b.share) + '">' + esc(c.t || b.slug) + "</a>"; }).join(", ") + ".</p>" : "") +
       (log.length ? '<p><button class="link" id="clear-shares">Clear this list</button> <span class="note">(on this device only)</span></p>' : "");
     var c = document.getElementById("clear-shares");
     if (c) c.addEventListener("click", function () { A.clearShares(); drawShares(); drawHead(); });

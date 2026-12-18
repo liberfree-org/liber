@@ -27,7 +27,7 @@
     return fetch(API + "/auth/v1/" + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
       return r.text().then(function (t) {
         var j = t ? JSON.parse(t) : {};
-        if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ("Error " + r.status));
+        if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.status = r.status; throw er; }
         return j;
       });
     });
@@ -39,7 +39,16 @@
     if (s.expires_at - Date.now() > 60000) return Promise.resolve(s.access_token);
     if (!refreshing) refreshing = auth("token?grant_type=refresh_token", { refresh_token: s.refresh_token })
       .then(function (d) { refreshing = null; return setSession(d).access_token; })
-      .catch(function (e) { refreshing = null; if (navigator.onLine !== false) save(SESSION, null); return null; });
+      .catch(function (e) {
+        refreshing = null;
+        /* Another page (a second tab, the shelf, a book) may have refreshed first: its new session is in storage. */
+        var now = load(SESSION, null);
+        if (now && now.refresh_token !== s.refresh_token) return now.access_token;
+        /* Sign out only when the server turns the session down. A device waking from sleep, or a weak signal,
+           fails the request without saying anything about the session: keep it and try again next time. */
+        if (e && (e.status === 400 || e.status === 401 || e.status === 403)) save(SESSION, null);
+        return null;
+      });
     return refreshing;
   }
   function rest(path, opts) {
