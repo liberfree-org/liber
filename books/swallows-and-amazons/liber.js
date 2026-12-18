@@ -3654,6 +3654,17 @@
       hookGo(box, list);
     },
     calendar: function (box, head, ds, o, ym) {
+      /* A day's writers as letters. A book may name them in journey.writers ([{name, initial, full}]): that fixes the order and the letter. */
+      var ws = journey.writers || [], rank = {}, ini = {};
+      ws.forEach(function (w, i) { rank[w.name] = i; ini[w.name] = w.initial || w.name.charAt(0); });
+      function whoLetters(list) {
+        var seen = {}, names = [];
+        (list || []).forEach(function (w) { w.split(" and ").forEach(function (n) { n = n.trim(); if (n && !seen[n]) { seen[n] = 1; names.push(n); } }); });
+        names.sort(function (a, b) { return (a in rank ? rank[a] : 99) - (b in rank ? rank[b] : 99); });
+        return names.map(function (n) { return '<i title="' + esc(n) + '">' + esc(ini[n] || n.charAt(0)) + "</i>"; }).join("");
+      }
+      var key = ws.length ? ws.filter(function (w) { return (journey.all || []).some(function (d) { return (d.who || []).some(function (x) { return x === w.name; }); }); })
+        .map(function (w) { return "<b>" + esc(w.initial) + "</b> " + esc(w.full || w.name); }).join(" · ") : "";
       /* One month at a time; ‹ › step through the months of the journey. Days on other pages open those pages. */
       var all = journey.all || [], here = all.filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
       if (!all.length) return;
@@ -3670,7 +3681,7 @@
       for (var n = 1; n <= last; n++) {
         var date = ym + "-" + ("0" + n).slice(-2), d = have[date];
         if (!d) { cells.push('<button class="lx-cal-d lx-cal-none" disabled><b>' + n + "</b><span></span></button>"); continue; }
-        var who = (d.who || []).map(function (w) { return '<i title="' + esc(w) + '">' + esc(w.charAt(0)) + "</i>"; }).join("");
+        var who = whoLetters(d.who);
         var away = d.ch !== chapterNo;
         cells.push('<button class="lx-cal-d' + (d.date === today ? " lx-cal-now" : "") + (away ? " lx-cal-away" : "") + (d.h ? "" : " lx-cal-none") + '"' +
           (d.h ? ' data-h="' + esc(d.h) + '" data-ch="' + d.ch + '"' : " disabled") + (away && d.h ? ' title="On another page"' : "") + ">" +
@@ -3680,7 +3691,7 @@
       var nav = '<div class="lx-cal-bar"><button class="lx-cal-step" data-step="-1" aria-label="Previous month"' + (mi > 0 ? "" : " disabled") + ">‹</button>" +
         "<strong>" + esc(name) + "</strong>" +
         '<button class="lx-cal-step" data-step="1" aria-label="Next month"' + (mi < months.length - 1 ? "" : " disabled") + ">›</button></div>";
-      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>') + nav +
+      box.innerHTML = head.replace(/<p class="lx-tp-sub">.*?<\/p>/, '<p class="lx-tp-sub">Tap a day to read it. Letters show who wrote that day.</p>' + (key ? '<p class="lx-tp-sub lx-cal-key">' + key + "</p>" : "")) + nav +
         '<div class="lx-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>' + cells.join("") + "</div>" +
         '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
       box.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () {
