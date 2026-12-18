@@ -187,6 +187,7 @@
     width = w;
     section.style.transform = "none";
     var last = section.lastElementChild;
+    while (last && !last.getClientRects().length) last = last.previousElementSibling;   /* a day set aside (another journal’s) has no place */
     var right = last ? last.getBoundingClientRect().right - section.getBoundingClientRect().left : w;
     columns = Math.max(1, Math.floor((right - 1) / unit) + 1);
     pages = spread ? Math.ceil(columns / 2) : columns;
@@ -261,8 +262,14 @@
     }
     return before || list[0] || null;
   }
+  /* A link's target (#d1805-07-28) that starts on this page stays the place when the layout changes, e.g. when
+     the facing page takes the second column of a spread: the first block on the page may be the day before. */
+  function keepBlock() {
+    var id = hashIds()[0], t = id && id !== "end" && document.getElementById(id);
+    return t && !scrollMode && t.getClientRects().length && pageOf(t) === page ? t : currentBlock();
+  }
   function relayout() {
-    var anchor = currentBlock();
+    var anchor = keepBlock();
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     /* A search match on screen stays on screen (its paragraph may start a page earlier). */
     var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
@@ -2683,13 +2690,29 @@
     return { s: s, map: map };
   }
   /* A chapter's searchable text: its blocks (paragraphs, headings, pictures' captions) by ID. */
-  function textsOf(sec) {
-    var out = [];
+  function textsOf(sec, live) {
+    var out = [], days = [].slice.call(sec.querySelectorAll("section.day"));
     [].forEach.call(sec.querySelectorAll("p[id], h1[id], figure[id]"), function (b) {
       if (b.querySelector("p[id], h1[id], figure[id]")) return;   /* a container: its own blocks are searched */
-      out.push({ id: b.id, t: b.textContent });
+      if (live && steppedAside(b, sec)) return;   /* another journal's entry, set aside: not on the page */
+      var a = b.closest("article.entry"), d = b.closest("section.day");
+      out.push({ id: b.id, t: b.textContent, w: a ? a.dataset.who || "" : null, d: d ? days.indexOf(d) : -1 });
     });
     return out;
+  }
+  function steppedAside(b, sec) {
+    for (var x = b; x && x !== sec; x = x.parentElement) if (x.style.display === "none") return true;
+    return false;
+  }
+  /* Journey books show one journal keeper at a time (setWho): another chapter is searched as the reader will see it. */
+  function whoNow() { return journey ? load(bookKey + "who", "") || "" : ""; }
+  function whoTexts(texts) {
+    var k = whoNow();
+    function his(x) { return x.w != null && x.w.split("-and-").indexOf(k) >= 0; }
+    if (!k || !texts.some(his)) return texts;   /* a keeper with nothing in a chapter: it shows all journals */
+    var on = {};
+    texts.forEach(function (x) { if (his(x)) on[x.d] = 1; });
+    return texts.filter(function (x) { return x.w != null ? his(x) : x.d < 0 || on[x.d]; });
   }
   /* A term typed with a trailing space ("art ") is a whole word: "art" but not "heart" or "artist". */
   var WORD_CHAR = /[\p{L}\p{N}_]/u;
@@ -2708,13 +2731,13 @@
     return out;
   }
   function chapterTexts(f) {
-    if (f === file) return Promise.resolve(textsOf(section));   /* this page: what the reader sees */
-    if (findTexts[f]) return Promise.resolve(findTexts[f]);
+    if (f === file) return Promise.resolve(textsOf(section, true));   /* this page: what the reader sees */
+    if (findTexts[f]) return Promise.resolve(whoTexts(findTexts[f]));
     return fetch(f, { credentials: "same-origin" }).then(function (r) {
       if (!r.ok) return null;   /* 402: a chapter of a paid book this reader hasn't bought */
       return r.text().then(function (html) {
         var sec = new DOMParser().parseFromString(html, "text/html").querySelector("main .chapter, main .flow");
-        return (findTexts[f] = sec ? textsOf(sec) : []);
+        return whoTexts(findTexts[f] = sec ? textsOf(sec) : []);
       });
     }).catch(function () { return null; });
   }
@@ -2809,11 +2832,11 @@
     if (!input || findBusy || findLeaving) return;   /* on the way to another chapter: one step at a time */
     var typed = input.value.replace(/^\s+/, ""), q = folded(typed).s;   /* a trailing space stays: whole word */
     if (!q.trim()) { input.focus(); return; }
-    if (find && find.q === q) { showHit(find.i + step); return; }
+    if (find && find.q === q && (find.who || "") === whoNow()) { showHit(find.i + step); return; }   /* another journal picked: search again */
     findBusy = true; findCount("…");
     searchBook(q).then(function (res) {
       findBusy = false;
-      find = res; find.text = typed;
+      find = res; find.text = typed; find.who = whoNow();
       markHits();
       if (!find.hits.length) {
         findPut(find); findCount();
@@ -3658,19 +3681,34 @@
       if (!j.sites) return j;
       return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
         if (t && t.sites) journey.today = t;
-        return j;
+        /* …and the nearest campground today to each camp (journey/campgrounds.json), shown on the same view. */
+        if (!t || !j.campgrounds) return j;
+        return fetch("journey/" + j.campgrounds).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+          if (c && c.campgrounds) journey.campgrounds = c;
+          return j;
+        });
       }).catch(function () { return j; });
     }).catch(function () { return null; });
   }
-  function journeyToday() {
-    var t = journey.today;
+  function journeyToday(now) {
+    var t = journey.today, c = journey.campgrounds;
     if (!t) return null;
+    var dayHref = function (date) { var day = journeyDay(date); return day && day.h ? "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h : null; };
     return { ai: t.ai, bookLabel: t.bookLabel, basemaps: t.basemaps, sites: t.sites.map(function (x) {
-      var day = journeyDay(x.date), o = {};
+      var o = {}, href = dayHref(x.date);
       Object.keys(x).forEach(function (k) { o[k] = x[k]; });
-      if (day && day.h) { o.href = "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h; o.when = niceDate(x.date); }
+      if (href) { o.href = href; o.when = niceDate(x.date); }
       return o;
-    }) };
+    }), campgrounds: c ? { by: c.by, credit: c.credit, list: c.campgrounds.map(function (x) {
+      /* Each campground lists the camps it is nearest to; the one for the page's own day is marked. */
+      var o = {}, first = x.camps[0];
+      Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+      o.camps = x.camps.map(function (k) { return { date: k.date, km: k.km, when: niceDate(k.date), href: dayHref(k.date) }; });
+      o.now = !!(now && x.camps.some(function (k) { return k.date === now.date; }));
+      if (o.now) { o.nowCamp = o.camps.filter(function (k) { return k.date === now.date; })[0]; o.nowFrom = now.camp; }
+      o.first = first;
+      return o;
+    }) } : null };
   }
   /* Keepers with at least one entry in this chapter: a journal with nothing here is never offered (it would be a blank page).
      A reader's pick of such a keeper is kept for later chapters; here the text shows all journals. */
@@ -3735,7 +3773,8 @@
       var n = items.length; put(a.file, a.title + (a.note ? ". " + a.note : ""), a.credit, journeyDay(a.date));
       if (items.length > n) items[n].video = a.video;
     });
-    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    /* On a shared day a film goes first, so it plays on its day's page (the Video page promises that). */
+    items.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : (b.video ? 1 : 0) - (a.video ? 1 : 0); });
     layerData.plates = { items: items, by: "", ai: false };
   }
   /* A places layer made from the camps, for the shared map code: named places are pins, the line follows the camps,
@@ -3759,7 +3798,7 @@
         items.push({ at: d.h, kind: "scene", place: now.id });
       }
     });
-    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(),
+    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(today),
       view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
   }
   function nowDate() {
@@ -3995,7 +4034,7 @@
   }
   function facingStart() {
     facingStyle();
-    var tabs = facingTabs(), keep = currentBlock();
+    var tabs = facingTabs(), keep = keepBlock();
     /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
     var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
