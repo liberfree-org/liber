@@ -12,10 +12,52 @@
 <main>
 <div class="flow extra end-page" id="bookstream">
 <h1 class="extra-title">Bookstream</h1>
-<p><strong>Where to read.</strong> Bookstream is where Sideways books are read, bought and kept. This book’s page: <a href="https://bookstream.global/books/lewis-and-clark/">bookstream.global/books/lewis-and-clark/</a>.</p>
-<p><strong>Your library.</strong> Free books open straight away. A book you buy opens on every device you sign in on, and you can always download its <code>.liber</code> file or an EPUB for other readers, such as Kindle or Kobo.</p>
-<p><strong>Found a mistake?.</strong> Tell us at <a href="https://github.com/liberfree-org/liber/issues">github.com/liberfree-org/liber/issues</a> and the next edition will fix it.</p>
-<p><strong>Browse.</strong> <a href="https://bookstream.global">bookstream.global</a></p>
+<div class="end-live" data-live="https://bookstream.global/about.json" data-slug="lewis-and-clark">
+<p><strong>Where to read.</strong> Bookstream is where Sideways books are read, bought and kept. <a href="https://bookstream.global">bookstream.global</a></p>
+<p><strong>Your library.</strong> Free books open straight away. A book you buy opens on every device you sign in on, and you can always download its .liber file or an EPUB for other readers, such as Kindle or Kobo.</p>
+<p><strong>Found a mistake?.</strong> Tell us and the next edition will fix it: <a href="https://github.com/liberfree-org/liber/issues">github.com/liberfree-org/liber/issues</a></p>
+</div>
+<script>
+(function () {
+  var box = document.querySelector("[data-live]");
+  if (!box || !window.fetch || !navigator.onLine) return;
+  var slug = box.getAttribute("data-slug");
+  fetch(box.getAttribute("data-live"), { credentials: "omit", cache: "no-cache", referrerPolicy: "no-referrer" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+      var safe = function (u) { return typeof u === "string" && /^https:\/\//.test(u); };
+      var out = document.createDocumentFragment();
+      d.lines.forEach(function (l) {
+        var p = document.createElement("p"), b = document.createElement("strong");
+        b.textContent = String(l.label || "") + ".";
+        p.appendChild(b);
+        if (l.text) p.appendChild(document.createTextNode(" " + l.text));
+        if (l.link && safe(l.link.href)) {
+          var a = document.createElement("a"); a.href = l.link.href; a.textContent = String(l.link.text || l.link.href);
+          p.appendChild(document.createTextNode(" ")); p.appendChild(a);
+        }
+        out.appendChild(p);
+      });
+      var more = (d.more || []).filter(function (m) { return m && m.slug !== slug && safe(m.href); });
+      if (more.length) {
+        var h = document.createElement("h2"); h.textContent = "More from Sideways"; out.appendChild(h);
+        var ul = document.createElement("ul"); ul.className = "more";
+        more.forEach(function (m) {
+          var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("cite");
+          c.textContent = String(m.title || ""); a.href = m.href; a.appendChild(c); li.appendChild(a);
+          if (m.author) li.appendChild(document.createTextNode(", " + m.author));
+          ul.appendChild(li);
+        });
+        out.appendChild(ul);
+      }
+      box.textContent = ""; box.appendChild(out);
+      window.dispatchEvent(new Event("resize"));
+    })
+    .catch(function () {});
+})();
+</script>
+<p class="end-this-book"><strong>This book.</strong> <a href="https://bookstream.global/books/lewis-and-clark/">bookstream.global/books/lewis-and-clark/</a></p>
 </div>
 </main>
 <nav class="chapter-nav bottom" aria-label="Pages"><a href="end-sideways.html">‹ Back</a><a href="index.html">Contents</a><span></span></nav>

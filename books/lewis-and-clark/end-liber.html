@@ -12,12 +12,54 @@
 <main>
 <div class="flow extra end-page" id="liber">
 <h1 class="extra-title">Liber</h1>
-<p><strong>What you are reading.</strong> <cite>Lewis and Clark</cite> is a Liber book: a folder of plain web pages. It opens in any browser, on any device, with no app and no account.</p>
-<p><strong>Yours to keep.</strong> No DRM. Download the <code>.liber</code> file and it is yours: it opens offline, at your page, and nobody can take it back.</p>
+<div class="end-live" data-live="https://liberfree.org/about.json" data-slug="lewis-and-clark">
+<p><strong>What you are reading.</strong> This is a Liber book: a folder of plain web pages. It opens in any browser, on any device, with no app and no account.</p>
+<p><strong>Yours to keep.</strong> No DRM. Download the .liber file and it is yours: it opens offline, at your page, and nobody can take it back.</p>
 <p><strong>Layers.</strong> Pictures, maps, narration, music and notes sit on top of the text in separate files and never change it. Turn each one on or off in Settings. Anything an AI made says so.</p>
-<p><strong>Share any line.</strong> Every paragraph has a permanent address. Select a few words and tap <strong>Share</strong> to send a link that opens at that exact line, or a picture of the quote.</p>
+<p><strong>Share any line.</strong> Every paragraph has a permanent address. Select a few words and tap Share to send a link that opens at that exact line, or a picture of the quote.</p>
 <p><strong>Open.</strong> The format is open: the spec is CC BY 4.0 and the reader and tools are MIT-licensed, so anyone can make, sell or read Liber books. The name “Liber” and its logo are not covered by those licenses.</p>
 <p><strong>Learn more.</strong> <a href="https://liberfree.org">liberfree.org</a></p>
+</div>
+<script>
+(function () {
+  var box = document.querySelector("[data-live]");
+  if (!box || !window.fetch || !navigator.onLine) return;
+  var slug = box.getAttribute("data-slug");
+  fetch(box.getAttribute("data-live"), { credentials: "omit", cache: "no-cache", referrerPolicy: "no-referrer" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+      var safe = function (u) { return typeof u === "string" && /^https:\/\//.test(u); };
+      var out = document.createDocumentFragment();
+      d.lines.forEach(function (l) {
+        var p = document.createElement("p"), b = document.createElement("strong");
+        b.textContent = String(l.label || "") + ".";
+        p.appendChild(b);
+        if (l.text) p.appendChild(document.createTextNode(" " + l.text));
+        if (l.link && safe(l.link.href)) {
+          var a = document.createElement("a"); a.href = l.link.href; a.textContent = String(l.link.text || l.link.href);
+          p.appendChild(document.createTextNode(" ")); p.appendChild(a);
+        }
+        out.appendChild(p);
+      });
+      var more = (d.more || []).filter(function (m) { return m && m.slug !== slug && safe(m.href); });
+      if (more.length) {
+        var h = document.createElement("h2"); h.textContent = "More from Sideways"; out.appendChild(h);
+        var ul = document.createElement("ul"); ul.className = "more";
+        more.forEach(function (m) {
+          var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("cite");
+          c.textContent = String(m.title || ""); a.href = m.href; a.appendChild(c); li.appendChild(a);
+          if (m.author) li.appendChild(document.createTextNode(", " + m.author));
+          ul.appendChild(li);
+        });
+        out.appendChild(ul);
+      }
+      box.textContent = ""; box.appendChild(out);
+      window.dispatchEvent(new Event("resize"));
+    })
+    .catch(function () {});
+})();
+</script>
 </div>
 </main>
 <nav class="chapter-nav bottom" aria-label="Pages"><a href="end-colophon.html">‹ Back</a><a href="index.html">Contents</a><a href="end-sideways.html">Sideways ›</a></nav>

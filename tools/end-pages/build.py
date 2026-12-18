@@ -10,7 +10,6 @@ from pathlib import Path
 
 PAGES = [("end-colophon.html", "Colophon"), ("end-liber.html", "Liber"),
          ("end-sideways.html", "Sideways"), ("end-bookstream.html", "Bookstream")]
-MORE = ["ghosts-by-the-fire", "the-book-re-bound", "lewis-and-clark"]   # More from Sideways, newest last
 
 
 def esc(s):
@@ -47,12 +46,70 @@ def lines(pairs):
     return "\n".join(f"<p><strong>{esc(a)}.</strong> {b}</p>" for a, b in pairs)
 
 
+# Liber, Sideways and Bookstream pages: a built-in copy from the site's about.json (so the page works
+# offline and in the .liber and EPUB files), swapped for the live copy when the reader is online.
+# No cookies, no referrer, plain text only (built with textContent), https links only.
+LIVE_JS = """<script>
+(function () {
+  var box = document.querySelector("[data-live]");
+  if (!box || !window.fetch || !navigator.onLine) return;
+  var slug = box.getAttribute("data-slug");
+  fetch(box.getAttribute("data-live"), { credentials: "omit", cache: "no-cache", referrerPolicy: "no-referrer" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !Array.isArray(d.lines) || !d.lines.length) return;
+      var safe = function (u) { return typeof u === "string" && /^https:\\/\\//.test(u); };
+      var out = document.createDocumentFragment();
+      d.lines.forEach(function (l) {
+        var p = document.createElement("p"), b = document.createElement("strong");
+        b.textContent = String(l.label || "") + ".";
+        p.appendChild(b);
+        if (l.text) p.appendChild(document.createTextNode(" " + l.text));
+        if (l.link && safe(l.link.href)) {
+          var a = document.createElement("a"); a.href = l.link.href; a.textContent = String(l.link.text || l.link.href);
+          p.appendChild(document.createTextNode(" ")); p.appendChild(a);
+        }
+        out.appendChild(p);
+      });
+      var more = (d.more || []).filter(function (m) { return m && m.slug !== slug && safe(m.href); });
+      if (more.length) {
+        var h = document.createElement("h2"); h.textContent = "More from Sideways"; out.appendChild(h);
+        var ul = document.createElement("ul"); ul.className = "more";
+        more.forEach(function (m) {
+          var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("cite");
+          c.textContent = String(m.title || ""); a.href = m.href; a.appendChild(c); li.appendChild(a);
+          if (m.author) li.appendChild(document.createTextNode(", " + m.author));
+          ul.appendChild(li);
+        });
+        out.appendChild(ul);
+      }
+      box.textContent = ""; box.appendChild(out);
+      window.dispatchEvent(new Event("resize"));
+    })
+    .catch(function () {});
+})();
+</script>"""
+
+
+def live(url, local, slug):
+    """The built-in copy of a site's about.json, marked to be refreshed from url."""
+    d = json.loads(Path(local).read_text(encoding="utf-8"))
+    out = []
+    for l in d["lines"]:
+        a = f' <a href="{esc(l["link"]["href"])}">{esc(l["link"]["text"])}</a>' if l.get("link") else ""
+        out.append(f'<p><strong>{esc(l["label"])}.</strong>{(" " + esc(l["text"])) if l.get("text") else ""}{a}</p>')
+    more = [m for m in d.get("more", []) if m["slug"] != slug]
+    if more:
+        out.append("<h2>More from Sideways</h2>")
+        out.append('<ul class="more">' + "".join(f'<li><a href="{esc(m["href"])}"><cite>{esc(m["title"])}</cite></a>, {esc(m["author"])}</li>' for m in more) + "</ul>")
+    return f'<div class="end-live" data-live="{url}" data-slug="{slug}">\n' + "\n".join(out) + "\n</div>\n" + LIVE_JS
+
+
 def build(slug):
     root = Path("books") / slug
     book = json.loads((root / "book.json").read_text(encoding="utf-8"))
     cfg_p = Path(__file__).parent / "books" / f"{slug}.json"
     cfg = json.loads(cfg_p.read_text(encoding="utf-8")) if cfg_p.exists() else {}
-    cat = {b["slug"]: b for b in json.loads(Path("store/catalog.json").read_text(encoding="utf-8"))["books"]}
     t = esc(book["title"])
 
     colophon = '<p class="lede">How this book was made.</p>\n' + lines(
@@ -60,30 +117,11 @@ def build(slug):
             ["Made by", "Sideways, with Claude, an AI made by Anthropic."],
             ["Checked", "libercheck and a person’s review before release."]])])
 
-    liber = lines([
-        ("What you are reading", f"<cite>{t}</cite> is a Liber book: a folder of plain web pages. It opens in any browser, on any device, with no app and no account."),
-        ("Yours to keep", "No DRM. Download the <code>.liber</code> file and it is yours: it opens offline, at your page, and nobody can take it back."),
-        ("Layers", "Pictures, maps, narration, music and notes sit on top of the text in separate files and never change it. Turn each one on or off in Settings. Anything an AI made says so."),
-        ("Share any line", "Every paragraph has a permanent address. Select a few words and tap <strong>Share</strong> to send a link that opens at that exact line, or a picture of the quote."),
-        ("Open", "The format is open: the spec is CC BY 4.0 and the reader and tools are MIT-licensed, so anyone can make, sell or read Liber books. The name “Liber” and its logo are not covered by those licenses."),
-        ("Learn more", '<a href="https://liberfree.org">liberfree.org</a>'),
-    ])
-
-    more = "".join(f'<li><a href="https://bookstream.global/books/{s}/"><cite>{esc(cat[s]["title"])}</cite></a>, {esc(cat[s]["author"])}</li>'
-                   for s in MORE if s in cat and s != slug)
-    sideways = lines([
-        ("The publisher", f"<cite>{t}</cite> is published by Sideways. We publish books worth keeping: old books made new, with their pictures, maps and voices beside the text, and new books written for the way people read now."),
-        ("Rights first", "Every book is checked before we publish it. Public-domain texts are used only where they are free everywhere, or are marked where they are free in the United States alone. Anything an AI made is labeled."),
-        ("Authors", 'Sideways also publishes for outside authors. Tell us about your book at <a href="https://sideways.com">sideways.com</a>.'),
-    ]) + (f'\n<h2>More from Sideways</h2>\n<ul class="more">{more}</ul>' if more else "")
-
+    liber = live("https://liberfree.org/about.json", "books/about.json", slug)
+    sideways = live("https://sideways.com/about.json", "sideways/about.json", slug)
     bs = f"https://bookstream.global/books/{slug}/"
-    bookstream = lines([
-        ("Where to read", f'Bookstream is where Sideways books are read, bought and kept. This book’s page: <a href="{bs}">{bs.replace("https://", "")}</a>.'),
-        ("Your library", "Free books open straight away. A book you buy opens on every device you sign in on, and you can always download its <code>.liber</code> file or an EPUB for other readers, such as Kindle or Kobo."),
-        ("Found a mistake?", 'Tell us at <a href="https://github.com/liberfree-org/liber/issues">github.com/liberfree-org/liber/issues</a> and the next edition will fix it.'),
-        ("Browse", '<a href="https://bookstream.global">bookstream.global</a>'),
-    ])
+    bookstream = live("https://bookstream.global/about.json", "store/site/about.json", slug) + \
+        f'\n<p class="end-this-book"><strong>This book.</strong> <a href="{bs}">{bs.replace("https://", "")}</a></p>'
 
     bodies = [colophon, liber, sideways, bookstream]
     last = book["chapters"][-1]["file"]
