@@ -2402,7 +2402,9 @@
       '<p class="lx-hint">Saves the whole book in the Liber reader, so it opens with no signal.</p>';
   }
   function settingsPanel() {
-    var extras = manifest && manifest.extras ? manifest.extras.map(function (x) {
+    /* A book with a Contents page lists its extras there, so Settings leaves them out. */
+    var hasContents = manifest && manifest.extras && manifest.extras.some(function (x) { return x.file === "contents.html"; });
+    var extras = manifest && manifest.extras && !hasContents ? manifest.extras.map(function (x) {
       return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>";
     }).join("") : "";
     var rows = layerRows();
