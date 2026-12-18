@@ -3650,19 +3650,34 @@
       if (!j.sites) return j;
       return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
         if (t && t.sites) journey.today = t;
-        return j;
+        /* …and the nearest campground today to each camp (journey/campgrounds.json), shown on the same view. */
+        if (!t || !j.campgrounds) return j;
+        return fetch("journey/" + j.campgrounds).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+          if (c && c.campgrounds) journey.campgrounds = c;
+          return j;
+        });
       }).catch(function () { return j; });
     }).catch(function () { return null; });
   }
-  function journeyToday() {
-    var t = journey.today;
+  function journeyToday(now) {
+    var t = journey.today, c = journey.campgrounds;
     if (!t) return null;
+    var dayHref = function (date) { var day = journeyDay(date); return day && day.h ? "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h : null; };
     return { ai: t.ai, bookLabel: t.bookLabel, basemaps: t.basemaps, sites: t.sites.map(function (x) {
-      var day = journeyDay(x.date), o = {};
+      var o = {}, href = dayHref(x.date);
       Object.keys(x).forEach(function (k) { o[k] = x[k]; });
-      if (day && day.h) { o.href = "ch-" + ("00" + day.ch).slice(-3) + ".html#" + day.h; o.when = niceDate(x.date); }
+      if (href) { o.href = href; o.when = niceDate(x.date); }
       return o;
-    }) };
+    }), campgrounds: c ? { by: c.by, credit: c.credit, list: c.campgrounds.map(function (x) {
+      /* Each campground lists the camps it is nearest to; the one for the page's own day is marked. */
+      var o = {}, first = x.camps[0];
+      Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+      o.camps = x.camps.map(function (k) { return { date: k.date, km: k.km, when: niceDate(k.date), href: dayHref(k.date) }; });
+      o.now = !!(now && x.camps.some(function (k) { return k.date === now.date; }));
+      if (o.now) { o.nowCamp = o.camps.filter(function (k) { return k.date === now.date; })[0]; o.nowFrom = now.camp; }
+      o.first = first;
+      return o;
+    }) } : null };
   }
   /* Keepers with at least one entry in this chapter: a journal with nothing here is never offered (it would be a blank page).
      A reader's pick of such a keeper is kept for later chapters; here the text shows all journals. */
@@ -3751,7 +3766,7 @@
         items.push({ at: d.h, kind: "scene", place: now.id });
       }
     });
-    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(),
+    return { places: places, items: items, start: null, ai: true, author: "", today: journeyToday(today),
       view: { center: [-104, 44], zoom: 3.5, minZoom: 2, maxBounds: null, placeZoom: 7 }, basemap: { pmtiles: "/tiles/world.pmtiles" } };
   }
   function nowDate() {
