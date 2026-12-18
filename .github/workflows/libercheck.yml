@@ -10,6 +10,8 @@ on:
       - "catalog/ids/**"
       - "tools/libercheck/**"
       - "tools/liber-pack.mjs"
+      - "tools/reader-sync.mjs"
+      - "tools/bulk/shapes.css"
       - ".github/workflows/libercheck.yml"
   push:
     branches: [main]
@@ -37,6 +39,8 @@ jobs:
           for f in libercheck.mjs zip.mjs; do
             cmp tools/libercheck/$f books/check/$f || { echo "::error file=books/check/$f::Out of date. Run: cp tools/libercheck/$f books/check/"; exit 1; }
           done
+      - name: Every book's reader and stylesheet match their sources (warns only; fix with node tools/reader-sync.mjs)
+        run: node tools/reader-sync.mjs --check
       - name: libercheck's own tests
         run: node --test tools/libercheck/test/*.test.mjs
       - name: Pack every .liber (build outputs, not committed)
