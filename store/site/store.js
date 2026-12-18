@@ -94,7 +94,7 @@
     var norm = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
     function search(c, terms) {
       return c.books.map(function (b) {
-        var score = 0, t = norm(b.t), a = norm(b.a), g = norm(b.g.join(" ")), d = norm(b.d);
+        var score = 0, t = norm(b.t), a = norm(b.a), g = norm(b.g.join(" ") + " " + (b.r || "")), d = norm(b.d);
         for (var i = 0; i < terms.length; i++) {
           var w = terms[i], s = 0;
           if (t.indexOf(w) >= 0) s = t.indexOf(w) === 0 ? 10 : 8;
