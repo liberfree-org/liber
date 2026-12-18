@@ -47,6 +47,16 @@
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
       ".lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}" +
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
+      /* Bookmarks: a small ribbon in the margin by the paragraph's first line (drawn outside the text, so nothing moves). */
+      ".lx-bm{position:relative}.lx-bm::before{content:\"\";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);" +
+        "clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}" +
+      ".lx-actions [data-act=bookmark]{display:inline-flex;align-items:center;gap:.3rem}.lx-actions [data-act=bookmark][aria-pressed=true]{color:var(--accent,#7a2e2a);border-color:var(--accent,#7a2e2a)}" +
+      ".lx-actions [data-act=bookmark][aria-pressed=true] svg path{fill:currentColor}" +
+      ".lx-bmlist{clear:both;list-style:none;margin:.2rem 0 1rem;padding:0;border-bottom:1px solid var(--rule,#ccc)}" +
+      ".lx-bmlist li{display:flex;align-items:flex-start;gap:.4rem;padding:.35rem 0}" +
+      ".lx-bmlist a{flex:1;min-width:0;color:inherit;text-decoration:none;font:.95rem/1.35 var(--serif,Georgia,serif);min-height:44px;display:block}" +
+      ".lx-bmlist a strong{display:block;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a)}" +
+      ".lx-bmlist button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted,#777);font-size:1.2rem;cursor:pointer;border-radius:.4rem}" +
       /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
       ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
       /* Tap targets: every toolbar control at least 44 x 44 px (most readers are on phones). */
@@ -770,6 +780,74 @@
     if (del) del.addEventListener("click", function () {
       var all = myNotes(); all.splice(index, 1); saveMyNotes(all);
       closeSheet(); reapplyKind("mynotes").then(relayout); toast("Note deleted");
+    });
+  }
+  /* ---------- bookmarks: places the reader keeps, on this device ----------
+     Set from the Share window, listed at the top of the chapter list, marked by a ribbon in the margin.
+     Keyed to paragraph, line or picture IDs, so a bookmark survives text size, theme and layout changes. */
+  var ICON_BM = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  function bookmarks() { return load(bookKey + "bookmarks", []); }
+  function bookmarkAt(id) { var all = bookmarks(); for (var i = 0; i < all.length; i++) if (all[i].file === file && all[i].at === id) return i; return -1; }
+  function bmBtn(id) {
+    var on = bookmarkAt(id) >= 0;
+    return '<button data-act="bookmark" aria-pressed="' + on + '">' + ICON_BM + (on ? "Bookmarked" : "Bookmark") + "</button>";
+  }
+  /* The ribbon goes on the paragraph or picture (a poem line marks its stanza). */
+  function bmTarget(b) { return (b && b.closest && b.closest("p[id], figure[id]")) || b; }
+  function markBookmarks() {
+    section.querySelectorAll(".lx-bm").forEach(function (b) { b.classList.remove("lx-bm"); });
+    bookmarks().forEach(function (b) {
+      var e = b.file === file && document.getElementById(b.at);
+      if (e && section.contains(e)) bmTarget(e).classList.add("lx-bm");
+    });
+  }
+  function toggleBookmark(block, what) {
+    var all = bookmarks(), i = bookmarkAt(block.id);
+    if (i >= 0) all.splice(i, 1);
+    else {
+      var t = isFigure(block) ? figCaption(block) || "Picture" : norm(block.textContent).trim();
+      if (t.length > 90) t = t.slice(0, 88).replace(/\s+\S*$/, "") + " …";
+      all.push({ at: block.id, file: file, label: chapterLabel() || pageTitle(), text: t, t: Date.now() });
+    }
+    save(bookKey + "bookmarks", all);
+    markBookmarks();
+    toast(i >= 0 ? "Bookmark removed" : "Bookmarked. Find it in the chapter list.");
+    return i < 0;
+  }
+  function onBookmark(s, block) {
+    var b = s.querySelector('[data-act="bookmark"]');
+    if (b) b.addEventListener("click", function () {
+      var on = toggleBookmark(block);
+      b.setAttribute("aria-pressed", on);
+      b.innerHTML = ICON_BM + (on ? "Bookmarked" : "Bookmark");
+    });
+  }
+  function pageTitle() { var h = section.querySelector("h1, h2"); return h ? norm(h.textContent).trim() : document.title; }
+  /* At the top of the chapter list: every bookmark in this book, in reading order. */
+  function bookmarksBlock() {
+    var all = bookmarks();
+    if (!all.length) return "";
+    all = all.map(function (b, i) { b.i = i; return b; }).sort(function (a, b) { return a.file < b.file ? -1 : a.file > b.file ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    return '<div class="lx-kicker">Bookmarks</div><ul class="lx-bmlist">' + all.map(function (b) {
+      return '<li><a href="' + esc(b.file + "#" + b.at) + '" data-bm="' + b.i + '"><strong>' + esc(b.label || "") + "</strong>" + esc(b.text || "") + "</a>" +
+        '<button type="button" data-bm-del="' + b.i + '" aria-label="Remove bookmark: ' + esc(b.label || "") + '">×</button></li>';
+    }).join("") + "</ul>";
+  }
+  function bookmarkHooks(s, again) {
+    s.querySelectorAll("[data-bm]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var b = bookmarks()[+a.dataset.bm];
+        if (!b || b.file !== file) return;   /* another chapter: an ordinary link */
+        e.preventDefault(); closeSheet();
+        var t = document.getElementById(b.at);
+        if (t) { try { history.replaceState(null, "", "#" + b.at); } catch (x) {} goTo(t); }
+      });
+    });
+    s.querySelectorAll("[data-bm-del]").forEach(function (d) {
+      d.addEventListener("click", function () {
+        var all = bookmarks(); all.splice(+d.dataset.bmDel, 1); save(bookKey + "bookmarks", all);
+        markBookmarks(); toast("Bookmark removed"); again();
+      });
     });
   }
   function bookSlug() { return (manifest && manifest.id || "").split(":")[2] || location.pathname.split("/").filter(Boolean).slice(-1)[0] || "book"; }
@@ -1543,7 +1621,7 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN + (quote ? "" : bmBtn(p.id)) +
         (window.LiberAccount ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
@@ -1559,6 +1637,7 @@
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
+      onBookmark(s, p);
       s.querySelector('[data-act="mynote"]').addEventListener("click", function () { myNoteSheet(p, quote); });
       var keep = s.querySelector('[data-act="keep"]');
       if (keep) keep.addEventListener("click", function () {
@@ -1586,13 +1665,14 @@
         '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
         '</span><button data-step="1" aria-label="Next">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + FEEDBACK_BTN + "</div>" +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + bmBtn(f.id) + FEEDBACK_BTN + "</div>" +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
       });
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       onFeedback(s, f, cap || "Picture");
+      onBookmark(s, f);
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
         navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
@@ -1677,7 +1757,7 @@
         "<span>Line " + (idx + 1) + (n > 1 ? "–" + (idx + n) : "") + " of " + lines.length + '</span><button data-step="1" aria-label="Next line">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (idx + n < lines.length && n < 12 ? '<button data-more="1">+ Next line</button>' : "") +
-        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + FEEDBACK_BTN + "</div>" +
+        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + bmBtn(run[0].id) + FEEDBACK_BTN + "</div>" +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to ' + (n > 1 ? "these lines" : "this line") + '">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(lines.length - n, idx + +b.dataset.step)); render(); });
@@ -1686,6 +1766,7 @@
         b.addEventListener("click", function () { n = Math.max(1, Math.min(lines.length - idx, n + +b.dataset.more)); render(); });
       });
       onFeedback(s, run[0], shown);
+      onBookmark(s, run[0]);
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
@@ -2874,7 +2955,7 @@
         if (!last || last.kind !== kind) g.runs.push(last = { kind: kind, items: [] });
         last.items.push(e);
       });
-      var s = sheet('<div class="lx-kicker">Go to a chapter</div>' + groups.map(function (g) {
+      var s = sheet(bookmarksBlock() + '<div class="lx-kicker">Go to a chapter</div>' + groups.map(function (g) {
         var big = g.key >= 0 && st.parts[g.key].isOuter ? ' style="font-size:0.9rem;color:var(--ink);margin-top:1rem"' : "";
         var head = g.page ? '<p class="lx-part"' + big + '><a href="' + st.entries[g.page - 1].file + '"' + cur(g.page) +
             ' style="color:inherit' + (g.page === chapterNo ? ";text-decoration:underline" : "") + '">' + esc(g.title) + "</a></p>"
@@ -2886,6 +2967,7 @@
       }).join("") + '<div class="lx-extras"><a href="index.html">Title page ›</a>' +
         (manifest && manifest.extras ? manifest.extras.map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + " ›</a>"; }).join("") : "") +
         "</div>", "lx-chapters");
+      bookmarkHooks(s, chapterPicker);
       var now = s.querySelector('[aria-current="page"]');
       if (now) now.focus();
     }
@@ -2904,7 +2986,8 @@
       var toc = new DOMParser().parseFromString(html, "text/html").querySelector("nav.toc");
       if (!toc) throw 0;
       toc.removeAttribute("id");
-      var s = sheet('<div class="lx-kicker">Contents</div>' + toc.outerHTML, "lx-chapters"), done = false;
+      var s = sheet(bookmarksBlock() + '<div class="lx-kicker">Contents</div>' + toc.outerHTML, "lx-chapters"), done = false;
+      bookmarkHooks(s, chapterPicker);
       Array.prototype.forEach.call(s.querySelectorAll("nav.toc a[href]"), function (a) {
         var h = a.getAttribute("href"), m = /^ch-(\d+)\.html$/.exec(h);
         if (h === file && !done) { done = true; a.setAttribute("aria-current", "page"); a.style.fontWeight = "600"; }
@@ -4091,6 +4174,7 @@
     if (heading) { heading.classList.add("lx-ch-head"); heading.title = "Go to another chapter"; }
   }
   chapterHeading();
+  markBookmarks();
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
   layout();
