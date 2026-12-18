@@ -1,7 +1,7 @@
 # Reading-path build queues
 
-Every book on a Bookstream reading path (`store/paths.json`) that is not live yet, split into four
-worker queues so parallel sessions never edit the same state file:
+Every book on a Bookstream reading path (`store/paths.json`) that is not live yet, split into worker
+queues so parallel sessions never edit the same state file:
 
 - `a/` Stoicism, Learn to write clearly, Founder's mindset, Birth of the detective
 - `b/` The novel grows up, Modernism, Bennett's 18th-century novel, Found America, Bennett's 19th-century shelf
@@ -11,6 +11,11 @@ worker queues so parallel sessions never edit the same state file:
   ("We" for the Lindbergh centennial on 20 May 2027, Earhart for 2 July 2027); ranks 9–12 are the rest of
   the travel shortlist, queued but not on the path. Keep these books UI-neutral (standard layers only):
   Charlie is trying different reader UIs for travel titles.
+- `f/` By Water (Sideways, 18 Dec 2026): The Cruise of the Snark, A Thousand Miles in the Rob Roy Canoe,
+  Voyage of the Paper Canoe, The Venturesome Voyages of Captain Voss. The path's other books are live
+  (Sailing Alone Around the World) or queued in `e/` (The Mutiny of the Bounty, Canyons of the Colorado).
+  Voss is not on Gutenberg: build from archive.org OCR, clean against the scan, and leave out Weston
+  Martyr's 1926 introduction (Martyr d. 1966). Same UI-neutral rule as `e/`.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 
