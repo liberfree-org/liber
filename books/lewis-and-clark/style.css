@@ -253,7 +253,7 @@ mark.lx-shared { color: inherit; }
 .lx-toggle input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); margin-top: 0.15rem; flex: none; }
 .lx-toggle strong { display: block; font-weight: 600; }
 .lx-toggle small { color: var(--muted); }
-.lx-extras { display: flex; gap: 1.25rem; font-family: var(--sans); padding: 0.3rem 0; }
+.lx-extras { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-family: var(--sans); padding: 0.3rem 0; }
 .lx-card {
   margin: 0.5rem 0; padding: 1.25rem 1.25rem 1rem; background: var(--paper);
   border: 1px solid var(--rule); border-radius: 0.6rem;
@@ -322,8 +322,9 @@ mark.lx-shared { color: inherit; }
 /* Title page */
 .start.continue { margin: 0 0.4rem 0.5rem; background: var(--accent); color: var(--paper); }
 .start.secondary { margin: 0 0.4rem 0.5rem; }
-.extras-links { text-align: center; font-family: var(--sans); margin: 1rem 0 0; }
-.extras-links a { margin: 0 0.75rem; }
+/* Title page links (Characters, Timeline, Places...): they wrap as whole words, never "Illu-strations". */
+.extras-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; font-family: var(--sans); margin: 1rem 0 0; }
+.extras-links a { padding: 0.3rem 0; }
 
 /* Characters (family tree) and timeline pages */
 .extra-title { font-weight: normal; font-size: 1.6rem; letter-spacing: 0.06em; text-align: center; margin: 1.5rem 0 0.5rem; }
