@@ -728,6 +728,7 @@
       if (!changed) return;
       saveMyNotesQuiet(); reapplyKind("mynotes").then(relayout);
     }).catch(function () {});
+    if (A.syncBookmarks && A.signedIn()) A.syncBookmarks(bookDir(), bookSlug(), manifest.id).then(function (changed) { if (changed) markBookmarks(); }).catch(function () {});
     var sid = new URLSearchParams(location.search).get("notes");
     if (sid && !installed().some(function (x) { return x.id === "shared-" + sid; })) A.sharedNotes(sid).then(function (d) {
       if (!d || !Array.isArray(d.items) || (d.book_id && d.book_id !== manifest.id)) return;
@@ -784,11 +785,18 @@
       closeSheet(); reapplyKind("mynotes").then(relayout); toast("Note deleted");
     });
   }
-  /* ---------- bookmarks: places the reader keeps, on this device ----------
+  /* ---------- bookmarks: places the reader keeps (on this device; synced when signed in to a store) ----------
      Set from the Share window, listed at the top of the chapter list, marked by a ribbon in the margin.
      Keyed to paragraph, line or picture IDs, so a bookmark survives text size, theme and layout changes. */
   var ICON_BM = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   function bookmarks() { return load(bookKey + "bookmarks", []); }
+  /* A store's optional account backs bookmarks up and syncs them across devices, like My notes. */
+  function saveBookmarks(all) {
+    save(bookKey + "bookmarks", all); save(bookKey + "bookmarks:t", Date.now());
+    markBookmarks();
+    var A = window.LiberAccount;
+    if (A && A.pushBookmarks && A.signedIn()) A.pushBookmarks(bookDir(), bookSlug(), manifest && manifest.id).catch(function () {});
+  }
   function bookmarkAt(id) { var all = bookmarks(); for (var i = 0; i < all.length; i++) if (all[i].file === file && all[i].at === id) return i; return -1; }
   function bmBtn(id) {
     var on = bookmarkAt(id) >= 0;
@@ -811,8 +819,7 @@
       if (t.length > 90) t = t.slice(0, 88).replace(/\s+\S*$/, "") + " …";
       all.push({ at: block.id, file: file, label: chapterLabel() || pageTitle(), text: t, t: Date.now() });
     }
-    save(bookKey + "bookmarks", all);
-    markBookmarks();
+    saveBookmarks(all);
     toast(i >= 0 ? "Bookmark removed" : "Bookmarked. Find it in the chapter list.");
     return i < 0;
   }
@@ -847,8 +854,8 @@
     });
     s.querySelectorAll("[data-bm-del]").forEach(function (d) {
       d.addEventListener("click", function () {
-        var all = bookmarks(); all.splice(+d.dataset.bmDel, 1); save(bookKey + "bookmarks", all);
-        markBookmarks(); toast("Bookmark removed"); again();
+        var all = bookmarks(); all.splice(+d.dataset.bmDel, 1); saveBookmarks(all);
+        toast("Bookmark removed"); again();
       });
     });
   }
