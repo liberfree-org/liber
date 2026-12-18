@@ -953,6 +953,8 @@
     if (!isChapter) return Promise.resolve();
     return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
       manifest = withExtensions(m); setAuthor(m);
+      /* Facing-pages books keep their own Two pages setting, on by default: facing pages sit under it. */
+      if (m.layout === "facing" && isChapter) { var tp = load(bookKey + "two-pages", true) !== false; if (tp !== twoPages) { twoPages = tp; relayout(); } }
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
@@ -2419,7 +2421,7 @@
       "<small>Scroll down through each chapter instead of turning pages.</small></span></label>" +
       '<label class="lx-toggle"><input type="checkbox" data-two-pages' + (twoPages ? " checked" : "") + (scrollPref ? " disabled" : "") + '><span><strong>Two pages</strong>' +
       "<small>Side by side, like an open book, when the screen is landscape.</small></span></label>" +
-      (facingBook() ? '<label class="lx-toggle"><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + '><span><strong>Facing pages</strong>' +
+      (facingBook() ? '<label class="lx-toggle lx-sub"' + (twoPages ? "" : ' style="opacity:.5"') + '><input type="checkbox" data-facing' + (facingPref ? " checked" : "") + (twoPages ? "" : " disabled") + '><span><strong>Facing pages</strong>' +
         "<small>On a tablet or computer: the text on one page, its pictures and map on the other.</small></span></label>" : "") +
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
@@ -2506,8 +2508,12 @@
       });
     });
     var two = s.querySelector("[data-two-pages]");
-    two.addEventListener("change", function () { twoPages = two.checked; save("liber:two-pages", twoPages); relayout(); });
     var fBox = s.querySelector("[data-facing]");
+    two.addEventListener("change", function () {
+      twoPages = two.checked; save(facingBook() ? bookKey + "two-pages" : "liber:two-pages", twoPages);
+      if (fBox) { fBox.disabled = !twoPages; fBox.parentNode.style.opacity = twoPages ? "" : ".5"; }
+      relayout(); facingCheck();
+    });
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
@@ -3794,7 +3800,7 @@
   var facing = null, facingPref = load(bookKey + "facing", true) !== false, facingSide = load(bookKey + "facing-side", "right") === "left" ? "left" : "right";
   function facingBook() { return isChapter && !!manifest && manifest.layout === "facing"; }
   function facingFits() { return innerWidth >= 720 && innerHeight >= 460; }
-  function facingWanted() { return facingBook() && facingPref && facingFits(); }
+  function facingWanted() { return facingBook() && twoPages && facingPref && facingFits(); }
   function facingTabs() {
     var out = [];
     var plates = layerData.plates || null;
