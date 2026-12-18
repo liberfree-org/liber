@@ -130,8 +130,9 @@ def build(slug):
     media = []
     if cfg.get("media"):
         sys.path.insert(0, str(Path(__file__).parent))
-        from media import media_pages
+        from media import media_pages, BOOKMARKS_JS
         media = media_pages(root)
+        (root / "bookmarks.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
     seq = [(PAGES[0][0], PAGES[0][1], colophon, False)] + [(f, t_, b, True) for f, t_, b in media] + \
           [(f, t_, b, False) for (f, t_), b in zip(PAGES[1:], [liber, sideways, bookstream])]
     last = book["chapters"][-1]["file"]

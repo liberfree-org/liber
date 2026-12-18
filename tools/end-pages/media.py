@@ -12,7 +12,7 @@ from pathlib import Path
 
 KINDS = [("media-text.html", "Text"), ("media-pictures.html", "Pictures"), ("media-audio.html", "Audio"),
          ("media-sound.html", "Sound"), ("media-video.html", "Video"), ("media-notes.html", "Notes"),
-         ("media-maps.html", "Maps")]
+         ("media-maps.html", "Maps"), ("media-bookmarks.html", "Bookmarks")]
 
 
 def esc(s):
@@ -261,8 +261,62 @@ def maps_page(b):
     return "\n".join(out)
 
 
+def bookmarks_page(b):
+    """Filled in on the reader's device by bookmarks.js from the reader's own bookmarks (localStorage,
+    synced by the store account when signed in). Without the script, the fallback text stays."""
+    return "\n".join([
+        lede("Every place you have bookmarked in this book, in reading order."),
+        '<div class="bookmarks-list" data-bookmarks>',
+        "<p>You have no bookmarks yet. To add one while reading, tap Share and choose Bookmark. "
+        "Bookmarks stay on this device, and follow you to your other devices when you are signed in.</p>",
+        "</div>",
+        '<script src="bookmarks.js" defer></script>'])
+
+
+BOOKMARKS_JS = r"""(function () {
+  /* The Bookmarks page: lists the reader's bookmarks for this book (the same list the reader keeps
+     under "liber:<book folder>bookmarks"). Plain text only, built with textContent. */
+  var box = document.querySelector("[data-bookmarks]");
+  if (!box) return;
+  var key = "liber:" + location.pathname.replace(/[^\/]*$/, "") + "bookmarks";
+  var empty = box.innerHTML;
+  function list() { try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function safe(s) { return typeof s === "string" && /^[\w.-]+\.html$/.test(s); }
+  function render() {
+    var all = list().filter(function (b) { return b && safe(b.file) && typeof b.at === "string"; });
+    if (!all.length) { box.innerHTML = empty; return; }
+    all.sort(function (a, b) { return a.file < b.file ? -1 : a.file > b.file ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    var ul = document.createElement("ul");
+    all.forEach(function (b) {
+      var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("strong");
+      a.href = b.file + "#" + encodeURIComponent(b.at);
+      s.textContent = String(b.label || b.file);
+      a.appendChild(s);
+      if (b.text) a.appendChild(document.createTextNode(": " + String(b.text)));
+      li.appendChild(a);
+      if (b.t) {
+        var d = document.createElement("small");
+        d.textContent = " (" + new Date(b.t).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) + ")";
+        li.appendChild(d);
+      }
+      ul.appendChild(li);
+    });
+    box.textContent = "";
+    box.appendChild(ul);
+    window.dispatchEvent(new Event("resize"));
+  }
+  render();
+  /* Bookmarks can arrive from the account a moment later, or change in another tab. */
+  window.addEventListener("storage", function (e) { if (e.key === key) render(); });
+  window.addEventListener("focus", render);
+  setTimeout(render, 2500);
+})();
+"""
+
+
 BUILDERS = {"Text": text_page, "Pictures": pictures_page, "Audio": audio_page, "Sound": sound_page,
-            "Video": video_page, "Notes": notes_page, "Maps": maps_page}
+            "Video": video_page, "Notes": notes_page, "Maps": maps_page,
+            "Bookmarks": bookmarks_page}
 
 
 def media_pages(root):
