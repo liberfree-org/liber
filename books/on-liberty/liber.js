@@ -3310,7 +3310,13 @@
   }
   function startTabs() {
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
-    loadJourney().then(function () { if (tabsWanted) buildTabs(); facingCheck(); });
+    loadJourney().then(function () {
+      if (tabsWanted) buildTabs();
+      facingCheck();
+      /* A link can open a layer: ch-012.html?tab=pictures#d1804-08-30 (the journey map's tab bar uses this). */
+      var want = params.get("tab");
+      if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
+    });
   }
   function buildTabs() {
     if (tabsBar) return;
