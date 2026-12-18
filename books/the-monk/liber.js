@@ -23,6 +23,8 @@
   /* Book pages (title, Rights Page, Contents, Colophon and the other ending pages) are part of
      the book: they turn page by page like chapters, unless the reader picked Scroll. */
   var bookPage = !!document.querySelector("main .flow.book-page");
+  /* Media pages at the end (Text, Pictures, Audio ...) scroll, but belong to the same Contents. */
+  var mediaPage = !!document.querySelector("main .flow.media-page");
   var alwaysScroll = pageName !== "index.html" && !/^ch-\d+\.html$/.test(pageName) && !bookPage;
   scrollMode = scrollPref || alwaysScroll;
   root.classList.toggle("lx-scroll", scrollMode);
@@ -2922,8 +2924,8 @@
     var back = el("a", "lx-back", place && place.file ? "‹ Back to " + (place.short || "Chapter " + place.ch) : "‹ Contents");
     back.href = place && place.file ? place.file + (place.id ? "#" + place.id : "") : "index.html";
     nav.appendChild(back);
-    var pick = el("button", "lx-where", (bookPage ? "Contents" : "Chapters") + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
-    pick.type = "button"; pick.setAttribute("aria-label", (bookPage ? "Contents" : "Chapters") + ": go to a chapter or another page");
+    var pick = el("button", "lx-where", (bookPage || mediaPage ? "Contents" : "Chapters") + '<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+    pick.type = "button"; pick.setAttribute("aria-label", (bookPage || mediaPage ? "Contents" : "Chapters") + ": go to a chapter or another page");
     pick.addEventListener("click", function (e) { e.preventDefault(); chapterPicker(); });
     nav.appendChild(pick);
   }
