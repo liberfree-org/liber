@@ -1,0 +1,10 @@
+# Charlie, 18 Dec 2026: always use the serial (Oxford) comma: "red, white, and blue".
+# This rule flags lists of four or more (two commas, then "and"/"or" with no comma).
+# SerialCommaShort warns on three-item lists, where a regex can't tell a list from a clause.
+# Level is warning until The Book, Re-bound (21 lists without it) is fixed; then set it to error.
+extends: existence
+message: "House style: serial comma. Put a comma before the last 'and'/'or' in '%s'."
+level: warning
+nonword: true
+tokens:
+  - '(?:\b[\w’''-]+(?: [\w’''-]+){0,2}, ){2,}(?!between )[\w’''-]+(?: [\w’''-]+){0,2} (?:and|or)\b'
