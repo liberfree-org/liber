@@ -175,7 +175,13 @@ def build(slug):
         from media import media_pages, BOOKMARKS_JS
         media = media_pages(root)
         (root / "reader-lists.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
-    seq = [(PAGES[0][0], PAGES[0][1], colophon, False)] + [(f, t_, b, True) for f, t_, b in media] + \
+    # About the Authors, before the Colophon, when the book's config lists them ("authors": [[name, life], ...]).
+    authors = []
+    if cfg.get("authors"):
+        body = (f'<p class="lede">{esc(cfg["authors_about"])}</p>\n' if cfg.get("authors_about") else "") + \
+            "\n".join(f"<h2>{esc(n)}</h2>\n<p>{esc(t)}</p>" for n, t in cfg["authors"])
+        authors = [("end-authors.html", "About the Authors", body, False)]
+    seq = authors + [(PAGES[0][0], PAGES[0][1], colophon, False)] + [(f, t_, b, True) for f, t_, b in media] + \
           [(f, t_, b, False) for (f, t_), b in zip(PAGES[1:], [liber, sideways, bookstream])]
     last = book["chapters"][-1]["file"]
     for i, (f, title, body, scroll) in enumerate(seq):
@@ -198,15 +204,17 @@ def build(slug):
     if cp.exists():
         c = cp.read_text(encoding="utf-8")
         items = "\n".join(f'    <li><a href="{x[0]}"><span class="toc-title">{esc(x[1])}</span></a></li>' for x in seq)
-        c = re.sub(r'(    <li><a href="end-colophon\.html">.*?</li>\n)(?:    <li><a href="(?:end|media)-[^"]+">.*?</li>\n)*',
+        c = re.sub(r'(    <li><a href="end-(?:authors|colophon)\.html">.*?</li>\n)(?:    <li><a href="(?:end|media)-[^"]+">.*?</li>\n)*',
                    lambda m: items + "\n", c, count=1, flags=re.S)
         cp.write_text(c, encoding="utf-8")
 
     ch = root / last
     s = ch.read_text(encoding="utf-8")
-    s = re.sub(r'<span class="the-end">The end</span>', f'<a class="the-end" href="{PAGES[0][0]}">The end · {PAGES[0][1]} ›</a>', s)
+    s = re.sub(r'<span class="the-end">The end</span>', f'<a class="the-end" href="{seq[0][0]}">The end · {seq[0][1]} ›</a>', s)
+    s = re.sub(r'<a class="the-end" href="(?:end|media)-[^"]+">[^<]*</a>', f'<a class="the-end" href="{seq[0][0]}">The end · {seq[0][1]} ›</a>', s)
+    s = re.sub(r'<link rel="next" href="(?:end|media)-[^"]+">', f'<link rel="next" href="{seq[0][0]}">', s)
     if 'rel="next"' not in s.split("</head>")[0]:
-        s = s.replace("</head>", f'<link rel="next" href="{PAGES[0][0]}">\n</head>', 1)
+        s = s.replace("</head>", f'<link rel="next" href="{seq[0][0]}">\n</head>', 1)
     ch.write_text(s, encoding="utf-8")
 
 
