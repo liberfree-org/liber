@@ -4082,6 +4082,9 @@
       ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
         "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
       "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
+      /* Leave the outer edge strip (the page-turn arrow) its own gutter, so the map or picture stops short of it
+         instead of running flush to the screen edge under an invisible click zone. */
+      ".lx-fp{padding-right:44px}html.lx-facing-left .lx-fp{padding-right:0;padding-left:44px}html.lx-scroll .lx-fp{padding-left:0;padding-right:0}" +
       ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}" +
       ".lx-fp-body>*{flex:none}" +
       ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
