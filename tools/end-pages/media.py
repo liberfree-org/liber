@@ -119,13 +119,13 @@ def text_page(b):
 
 
 def pictures_page(b):
-    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it on its day.")]
+    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it on its day. Note: there are sometimes multiple pictures per page.")]
     plates = b.layer("plates")
     if plates and plates.get("items"):
         out.append("<h2>Before and after the journey</h2><ul>")
         for it in plates["items"]:
             f = f'ch-{it["ch"]:03d}.html#{it["at"]}'
-            cap = re.split(r", |(?<=[a-z0-9)])[.:] ", it.get("caption", ""))[0].rstrip(".")
+            cap = re.split(r", |(?<=[a-z0-9)])" + NOT_ABBR + r"[.:] ", it.get("caption", ""))[0].rstrip(".")
             out.append(f'<li><a href="{f}">{esc(cap)}</a> <small>({esc(first_sentence(it.get("credit", "")))})</small></li>')
         out.append("</ul>")
     P = b.route.get("pictures") or {}
@@ -167,7 +167,7 @@ def audio_page(b):
            dl([("Reader", esc(a.get("reader", ""))),
                ("Recording", f'<a href="{esc(a["page"])}">LibriVox</a>, read by volunteers and given to the public domain' if a.get("page") else ""),
                ("Length", f"{mmss(total)} over {len(ch)} pages"),
-               ("In step with the page", "Each word lights up as it is read. Where the recording and this edition’s text don’t match, such as the journal entries Lighton never wrote, your device’s own voice reads instead.")]),
+               ("In step with the page", "The paragraph being read is highlighted, and the page turns with the reader. The recording is Lighton’s own text only, so on these pages it skips the journal entries.")]),
            "<h2>Pages with the recording</h2>",
            "<ul>" + "".join(f'<li>{b.chap(f)} · {mmss(c.get("duration", 0))}</li>' for f, c in sorted(ch.items())) + "</ul>",
            "<p>Every other page is read by your device’s voice. Choose between the two in Settings, under Read to me.</p>"]
@@ -194,9 +194,14 @@ def sound_page(b):
     return "\n".join(out)
 
 
+# A full stop after an initial ("George R. Goergens") or a short title ("St. Louis", "Mt. Hood") does not
+# end a sentence, so the splitters below never cut a name in half.
+NOT_ABBR = r"(?<!\b[A-Z])(?<!\bSt)(?<!\bMt)(?<!\bFt)(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\bJr)(?<!\bSr)"
+
+
 def first_sentence(s):
-    """The credit up to its first full stop; an initial ("George R. Goergens") is not one."""
-    return re.split(r"(?<!\b[A-Z])\. ", s)[0]
+    """The credit up to its first full stop; an initial or abbreviation ("St. Louis") is not one."""
+    return re.split(NOT_ABBR + r"\. ", s)[0]
 
 
 def video_page(b):
@@ -252,7 +257,7 @@ def maps_page(b):
     pm = [it for it in plates.get("items", []) if "map" in it["full"]]
     if pm:
         out.append("<h2>Maps among the pictures</h2><ul>" + "".join(
-            f'<li><a href="ch-{it["ch"]:03d}.html#{it["at"]}">{esc(it["caption"].split(":")[0].split(".")[0])}</a> <small>({esc(it.get("credit", "").split(".")[0])})</small></li>' for it in pm) + "</ul>")
+            f'<li><a href="ch-{it["ch"]:03d}.html#{it["at"]}">{esc(first_sentence(it["caption"].split(":")[0]).rstrip("."))}</a> <small>({esc(first_sentence(it.get("credit", "")).rstrip("."))})</small></li>' for it in pm) + "</ul>")
     s = b.sites.get("sites") or []
     if s:
         out.append("<h2>Places to visit today</h2>")
