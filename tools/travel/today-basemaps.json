@@ -1,0 +1,35 @@
+{
+  "about": "Modern map and satellite tiles for the Then | Today | Satellite map switch in travel books. A book's tools/<slug>/places.json sets \"today\": \"world\" or \"us\" (or a full object); tools/liber-layers.py copies the preset into layers/places.json. Use \"us\" only when the whole route is inside the United States.",
+  "world": {
+    "bookLabel": "Then",
+    "basemaps": {
+      "map": {
+        "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "maxzoom": 18,
+        "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+      },
+      "satellite": {
+        "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+        "maxzoom": 15,
+        "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+      }
+    },
+    "sites": []
+  },
+  "us": {
+    "bookLabel": "Then",
+    "basemaps": {
+      "map": {
+        "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+        "maxzoom": 16,
+        "attribution": "<a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">USGS The National Map</a>"
+      },
+      "satellite": {
+        "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+        "maxzoom": 16,
+        "attribution": "Imagery: <a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">USGS The National Map</a> (public domain)"
+      }
+    },
+    "sites": []
+  }
+}
