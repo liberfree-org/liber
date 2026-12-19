@@ -1,7 +1,7 @@
 // Stripe Checkout sends the buyer here: /api/unlock?session_id=cs_...
 // Once the webhook has recorded the purchase, the reader gets their pass and lands on the book's page.
 // If the webhook is a moment behind, a small page waits and tries again.
-const { passCookies, lookup } = require("./_pass.js");
+const { passCookies, lookup, deliverable, book } = require("./_pass.js");
 
 const page = (title, msg, refresh) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">${refresh ? `<meta http-equiv="refresh" content="2">` : ""}
@@ -17,8 +17,15 @@ module.exports = async (req, res) => {
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) { res.statusCode = 400; return res.end(page("Something went wrong", "That link is missing its order number. If you paid, sign in on <a href=\"/account/\">your account page</a> with the email you used, and your books will open.")); }
   const { status, data } = await lookup({ session_id: id }).catch(() => ({ status: 0, data: {} }));
   if (status === 200 && data.slugs && data.slugs.length) {
-    res.setHeader("Set-Cookie", passCookies(data.slugs, req));
-    const slug = data.slugs.includes(url.searchParams.get("book")) ? url.searchParams.get("book") : data.slugs[data.slugs.length - 1];
+    // US-ONLY books are delivered only in the US, to a US billing address (rights.json).
+    const { ok, held } = deliverable(req, data);
+    if (!ok.length) {
+      const b = book(held[held.length - 1]);
+      res.statusCode = 451;
+      return res.end(page("Available in the United States only", `${b ? b.title.replace(/[&<>"]/g, "") : "This book"} is in the public domain in the United States, but still under copyright in many other countries, so Bookstream can deliver it only to readers in the US who pay with a US billing address. Reply to your Stripe receipt and we'll sort it out.`));
+    }
+    res.setHeader("Set-Cookie", passCookies(ok, req));
+    const slug = ok.includes(url.searchParams.get("book")) ? url.searchParams.get("book") : ok[ok.length - 1];
     res.statusCode = 303;
     res.setHeader("Location", `/books/${slug}/?bought=1`);
     return res.end();

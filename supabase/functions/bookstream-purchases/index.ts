@@ -1,7 +1,8 @@
 // Bookstream purchases (Supabase edge function, deployed with verify_jwt off).
 //   POST /bookstream-purchases/stripe  Stripe webhook: records paid checkouts and refunds.
 //   POST /bookstream-purchases/pass    Called by the store's own API only (x-pass-key header):
-//        { session_id } or { access_token } -> { email, slugs } the reader owns.
+//        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
+//        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
 // and pass_key (shared with the store's Vercel project as PASS_KEY).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -53,8 +54,9 @@ async function onStripe(req: Request) {
     if (!book) return json({ ok: true, skipped: "not a book link" });
     const email = (o.customer_details?.email || o.customer_email || "").trim().toLowerCase();
     if (!email) return json({ error: "no email" }, 400);
+    const country = String(o.customer_details?.address?.country || "").toUpperCase();
     const { error } = await db.from("purchases").upsert({
-      slug: book.slug, email, stripe_session: o.id, stripe_payment_intent: o.payment_intent,
+      slug: book.slug, email, billing_country: /^[A-Z]{2}$/.test(country) ? country : null, stripe_session: o.id, stripe_payment_intent: o.payment_intent,
       amount_total: o.amount_total, amount_tax: o.total_details?.amount_tax ?? null, currency: o.currency, livemode: !!ev.livemode,
     }, { onConflict: "stripe_session" });
     if (error) return json({ error: error.message }, 500);
@@ -68,8 +70,9 @@ async function onStripe(req: Request) {
 }
 
 async function owned(email: string) {
-  const { data } = await db.from("purchases").select("slug").ilike("email", email.replace(/[\\%_]/g, "\\$&")).is("refunded_at", null);
-  return [...new Set((data ?? []).map((r) => r.slug))];
+  const { data } = await db.from("purchases").select("slug,billing_country").ilike("email", email.replace(/[\\%_]/g, "\\$&")).is("refunded_at", null);
+  const rows = data ?? [];
+  return { slugs: [...new Set(rows.map((r) => r.slug))], purchases: rows.map((r) => ({ slug: r.slug, country: r.billing_country })) };
 }
 
 async function onPass(req: Request) {
@@ -86,7 +89,7 @@ async function onPass(req: Request) {
     if (error || !data.user?.email) return json({ error: "not signed in" }, 401);
     email = data.user.email.toLowerCase();
   } else return json({ error: "bad request" }, 400);
-  return json({ email, slugs: await owned(email) });
+  return json({ email, ...(await owned(email)) });
 }
 
 Deno.serve(async (req) => {
