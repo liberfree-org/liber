@@ -1,0 +1,1002 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The courses of the Xora, the Tilikum and the Sea Queen.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Voss",
+ "start": "victoria",
+ "view": {
+  "world": true,
+  "center": [
+   -170,
+   0
+  ],
+  "zoom": 0.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north-america",
+   "North America",
+   [
+    "North America"
+   ]
+  ],
+  [
+   "south-and-central-america",
+   "South and Central America",
+   [
+    "South and Central America"
+   ]
+  ],
+  [
+   "pacific-islands",
+   "Pacific Islands",
+   [
+    "Pacific Islands"
+   ]
+  ],
+  [
+   "australia",
+   "Australia",
+   [
+    "Australia"
+   ]
+  ],
+  [
+   "new-zealand",
+   "New Zealand",
+   [
+    "New Zealand"
+   ]
+  ],
+  [
+   "indian-ocean",
+   "Indian Ocean",
+   [
+    "Indian Ocean"
+   ]
+  ],
+  [
+   "africa",
+   "Africa",
+   [
+    "Africa"
+   ]
+  ],
+  [
+   "atlantic",
+   "Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "japan",
+   "Japan",
+   [
+    "Japan"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "victoria",
+   "name": "Victoria, B.C.",
+   "lat": 48.42,
+   "lon": -123.37,
+   "region": "North America",
+   "names": [
+    "Victoria, B.C."
+   ],
+   "about": "Voss’s home port; start of the Xora and Tilikum voyages.",
+   "major": true
+  },
+  {
+   "id": "san-blas",
+   "name": "San Blas",
+   "lat": 21.54,
+   "lon": -105.29,
+   "region": "North America",
+   "names": [
+    "San Blas"
+   ],
+   "about": "Mexican port visited by the Xora."
+  },
+  {
+   "id": "acapulco",
+   "name": "Acapulco",
+   "lat": 16.85,
+   "lon": -99.88,
+   "region": "North America",
+   "names": [
+    "Acapulco"
+   ],
+   "about": "Mexican Pacific port."
+  },
+  {
+   "id": "cocos",
+   "name": "Cocos Island",
+   "lat": 5.53,
+   "lon": -87.06,
+   "region": "South and Central America",
+   "names": [
+    "Cocos Island"
+   ],
+   "about": "The treasure island.",
+   "major": true
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.06,
+   "lon": -77.15,
+   "region": "South and Central America",
+   "names": [
+    "Callao"
+   ],
+   "about": "The port of Lima, Peru."
+  },
+  {
+   "id": "dodges-cove",
+   "name": "Dodger Cove, Barkley Sound",
+   "lat": 48.84,
+   "lon": -125.2,
+   "region": "North America",
+   "names": [
+    "Dodger Cove, Barkley Sound"
+   ],
+   "about": "West coast of Vancouver Island, last stop before the open Pacific."
+  },
+  {
+   "id": "penrhyn",
+   "name": "Penrhyn",
+   "lat": -9.0,
+   "lon": -158.05,
+   "region": "Pacific Islands",
+   "names": [
+    "Penrhyn"
+   ],
+   "about": "First landfall, after 2,000-odd miles: Tongareva atoll.",
+   "major": true
+  },
+  {
+   "id": "manihiki",
+   "name": "Manihiki",
+   "lat": -10.4,
+   "lon": -161.0,
+   "region": "Pacific Islands",
+   "names": [
+    "Manihiki"
+   ],
+   "about": "Cook Islands pearl atoll."
+  },
+  {
+   "id": "danger",
+   "name": "Danger Island",
+   "lat": -10.9,
+   "lon": -165.85,
+   "region": "Pacific Islands",
+   "names": [
+    "Danger Island"
+   ],
+   "about": "Pukapuka atoll."
+  },
+  {
+   "id": "apia",
+   "name": "Apia, Samoa",
+   "lat": -13.83,
+   "lon": -171.76,
+   "region": "Pacific Islands",
+   "names": [
+    "Apia, Samoa"
+   ],
+   "about": "Port of Samoa.",
+   "major": true
+  },
+  {
+   "id": "niuafoou",
+   "name": "Niuafoʻou",
+   "lat": -15.6,
+   "lon": -175.63,
+   "region": "Pacific Islands",
+   "names": [
+    "Niuafoʻou"
+   ],
+   "about": "Volcanic island of Tonga."
+  },
+  {
+   "id": "suva",
+   "name": "Suva, Fiji",
+   "lat": -18.14,
+   "lon": 178.44,
+   "region": "Pacific Islands",
+   "names": [
+    "Suva, Fiji"
+   ],
+   "about": "Luxton leaves; Begent joins.",
+   "major": true
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Australia",
+   "names": [
+    "Sydney"
+   ],
+   "about": "After Begent’s loss, Voss reaches Australia alone.",
+   "major": true
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Australia",
+   "names": [
+    "Melbourne"
+   ],
+   "about": "The Tilikum is wrecked and rebuilt."
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide",
+   "lat": -34.93,
+   "lon": 138.6,
+   "region": "Australia",
+   "names": [
+    "Adelaide"
+   ],
+   "about": "Capital of South Australia."
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Australia",
+   "names": [
+    "Hobart"
+   ],
+   "about": "Capital of Tasmania."
+  },
+  {
+   "id": "invercargill",
+   "name": "Invercargill",
+   "lat": -46.41,
+   "lon": 168.35,
+   "region": "New Zealand",
+   "names": [
+    "Invercargill"
+   ],
+   "about": "First New Zealand port."
+  },
+  {
+   "id": "dunedin",
+   "name": "Dunedin",
+   "lat": -45.87,
+   "lon": 170.5,
+   "region": "New Zealand",
+   "names": [
+    "Dunedin"
+   ],
+   "about": "The City of the Macs."
+  },
+  {
+   "id": "christchurch",
+   "name": "Christchurch",
+   "lat": -43.53,
+   "lon": 172.64,
+   "region": "New Zealand",
+   "names": [
+    "Christchurch"
+   ],
+   "about": "A practical demonstration."
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington",
+   "lat": -41.29,
+   "lon": 174.78,
+   "region": "New Zealand",
+   "names": [
+    "Wellington"
+   ],
+   "about": "New Zealand’s capital."
+  },
+  {
+   "id": "wanganui",
+   "name": "Wanganui",
+   "lat": -39.93,
+   "lon": 175.05,
+   "region": "New Zealand",
+   "names": [
+    "Wanganui"
+   ],
+   "about": "Ladies on board."
+  },
+  {
+   "id": "new-plymouth",
+   "name": "New Plymouth",
+   "lat": -39.06,
+   "lon": 174.08,
+   "region": "New Zealand",
+   "names": [
+    "New Plymouth"
+   ],
+   "about": "Taranaki port; the frontispiece photograph."
+  },
+  {
+   "id": "nelson",
+   "name": "Nelson",
+   "lat": -41.27,
+   "lon": 173.28,
+   "region": "New Zealand",
+   "names": [
+    "Nelson"
+   ],
+   "about": "Pelorus Jack’s waters nearby."
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.85,
+   "lon": 174.76,
+   "region": "New Zealand",
+   "names": [
+    "Auckland"
+   ],
+   "about": "Leaves 17 August 1903.",
+   "major": true
+  },
+  {
+   "id": "niue",
+   "name": "Savage Island (Niue)",
+   "lat": -19.05,
+   "lon": -169.87,
+   "region": "Pacific Islands",
+   "names": [
+    "Savage Island (Niue)"
+   ],
+   "about": "Missionary and trader."
+  },
+  {
+   "id": "new-hebrides",
+   "name": "New Hebrides",
+   "lat": -15.5,
+   "lon": 167.5,
+   "region": "Pacific Islands",
+   "names": [
+    "New Hebrides"
+   ],
+   "about": "Now Vanuatu."
+  },
+  {
+   "id": "thursday",
+   "name": "Thursday Island",
+   "lat": -10.58,
+   "lon": 142.22,
+   "region": "Australia",
+   "names": [
+    "Thursday Island"
+   ],
+   "about": "Pearl-shell port in Torres Strait.",
+   "major": true
+  },
+  {
+   "id": "keeling",
+   "name": "Cocos (Keeling) Islands",
+   "lat": -12.17,
+   "lon": 96.84,
+   "region": "Indian Ocean",
+   "names": [
+    "Cocos (Keeling) Islands"
+   ],
+   "about": "Indian Ocean atoll."
+  },
+  {
+   "id": "rodrigues",
+   "name": "Rodrigues",
+   "lat": -19.7,
+   "lon": 63.42,
+   "region": "Indian Ocean",
+   "names": [
+    "Rodrigues"
+   ],
+   "about": "Island east of Mauritius."
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.86,
+   "lon": 31.03,
+   "region": "Africa",
+   "names": [
+    "Durban"
+   ],
+   "about": "Natal, South Africa.",
+   "major": true
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.2,
+   "lon": 28.05,
+   "region": "Africa",
+   "names": [
+    "Johannesburg"
+   ],
+   "about": "The Tilikum by rail."
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.75,
+   "lon": 28.19,
+   "region": "Africa",
+   "names": [
+    "Pretoria"
+   ],
+   "about": "Landlocked Pretoria."
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Africa",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "Leaves 14 April 1904.",
+   "major": true
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.7,
+   "region": "Atlantic",
+   "names": [
+    "St. Helena"
+   ],
+   "about": "Napoleon’s island."
+  },
+  {
+   "id": "pernambuco",
+   "name": "Pernambuco (Recife)",
+   "lat": -8.05,
+   "lon": -34.88,
+   "region": "Atlantic",
+   "names": [
+    "Pernambuco (Recife)"
+   ],
+   "about": "Brazil."
+  },
+  {
+   "id": "azores",
+   "name": "Azores",
+   "lat": 37.74,
+   "lon": -25.67,
+   "region": "Atlantic",
+   "names": [
+    "Azores"
+   ],
+   "about": "A royal reception."
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.39,
+   "lon": 1.38,
+   "region": "Atlantic",
+   "names": [
+    "Margate"
+   ],
+   "about": "End of the Tilikum voyage, 2 September 1904.",
+   "major": true
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.44,
+   "lon": 139.64,
+   "region": "Japan",
+   "names": [
+    "Yokohama"
+   ],
+   "about": "Start and end of the Sea Queen cruise, 1912.",
+   "major": true
+  },
+  {
+   "id": "aikawa",
+   "name": "Aikawa (Ayukawa)",
+   "lat": 38.3,
+   "lon": 141.5,
+   "region": "Japan",
+   "names": [
+    "Aikawa"
+   ],
+   "about": "Whaling station near Kinkasan, south of Sendai, where the Sea Queen was repaired."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "victoria"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "to sea again and made for Acapulco, where I was put on shore",
+   [
+    "victoria",
+    "acapulco"
+   ],
+   "The Xora sails south, 1897"
+  ],
+  [
+   4,
+   "enough of it, and steered for San Blas, which we reached two days",
+   [
+    "acapulco",
+    "san-blas",
+    "cocos"
+   ],
+   "To Cocos Island"
+  ],
+  [
+   7,
+   "captain advised us to sail to Callao, the port he was bound for",
+   [
+    "cocos",
+    "callao"
+   ],
+   "Down the South American coast"
+  ],
+  [
+   9,
+   "was lying in the harbour at Victoria, ready for sea. The little",
+   [
+    "victoria",
+    "dodges-cove"
+   ],
+   "The Tilikum leaves Victoria, 21 May 1901"
+  ],
+  [
+   13,
+   "said that the natives on Penrhyn were not to be trusted, and",
+   [
+    "dodges-cove",
+    "penrhyn"
+   ],
+   "Across the Pacific to Penrhyn"
+  ],
+  [
+   15,
+   "sad news that very morning. Apia was the first port which",
+   [
+    "penrhyn",
+    "manihiki",
+    "danger",
+    "apia"
+   ],
+   "Manihiki, Danger Island and Samoa"
+  ],
+  [
+   16,
+   "daybreak, we set sail for Suva. The weather was fine and",
+   [
+    "apia",
+    "niuafoou",
+    "suva"
+   ],
+   "To Fiji"
+  ],
+  [
+   18,
+   "sailed through the entrance of Sydney Harbour, one of the most",
+   [
+    "suva",
+    "sydney"
+   ],
+   "To Sydney; Begent lost on the way"
+  ],
+  [
+   21,
+   "time took my departure for Adelaide.",
+   [
+    "sydney",
+    "melbourne",
+    "adelaide",
+    "hobart"
+   ],
+   "Melbourne, Adelaide and Hobart"
+  ],
+  [
+   23,
+   "followed the coast towards Dunedin, a distance of about a hundred",
+   [
+    "hobart",
+    "invercargill",
+    "dunedin",
+    "christchurch"
+   ],
+   "The South Island of New Zealand"
+  ],
+  [
+   26,
+   "towns, proceeded down to Wanganui, which is a port of considerable",
+   [
+    "christchurch",
+    "wellington",
+    "wanganui",
+    "new-plymouth",
+    "nelson",
+    "auckland"
+   ],
+   "Round the North Island to Auckland"
+  ],
+  [
+   30,
+   "Course: Flag Half-masted—Savage Islands: Missionary and Trader",
+   [
+    "auckland",
+    "niue",
+    "new-hebrides"
+   ],
+   "Savage Island and the New Hebrides"
+  ],
+  [
+   31,
+   "Mer Fishing Industries of Thursday Island—A \"Cure or Kill\" Remedy—Marine",
+   [
+    "new-hebrides",
+    "thursday"
+   ],
+   "Through the Great Barrier Reef to Thursday Island"
+  ],
+  [
+   32,
+   "XXV. In Sight of the Cocos Keeling Islands—A Miscalculation",
+   [
+    "thursday",
+    "keeling",
+    "rodrigues",
+    "durban"
+   ],
+   "Across the Indian Ocean"
+  ],
+  [
+   36,
+   "Again—Genuine \"Cape Hopers\"—Leaving Cape Town",
+   [
+    "durban",
+    "cape-town"
+   ],
+   "Durban to Cape Town"
+  ],
+  [
+   37,
+   "Mate Did Not Care for Them—St. Helena—Pernambuco—My Contract Fulfilled—Changing",
+   [
+    "cape-town",
+    "st-helena",
+    "pernambuco"
+   ],
+   "St. Helena and Brazil"
+  ],
+  [
+   39,
+   "XXXII. The Azores—A Royal Reception—Two Excursions—A",
+   [
+    "pernambuco",
+    "azores",
+    "margate"
+   ],
+   "The Azores and England"
+  ],
+  [
+   41,
+   "we altered our course for Aikawa, a whaling station near Sendai",
+   [
+    "yokohama",
+    "aikawa"
+   ],
+   "The Sea Queen, 1912"
+  ],
+  [
+   42,
+   "ready for sea again, left Aikawa on August 22nd at half-past",
+   [
+    "aikawa",
+    "yokohama"
+   ],
+   "The typhoon, and home to Yokohama"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "chair in the Queen’s Hotel, Victoria, British Columbia, a gentleman",
+   "victoria"
+  ],
+  [
+   8,
+   "during the Spring of 1901, in Victoria, B.C., that Mr. Luxton, a",
+   "victoria"
+  ],
+  [
+   9,
+   "was lying in the harbour at Victoria, ready for sea. The little",
+   "victoria"
+  ],
+  [
+   4,
+   "enough of it, and steered for San Blas, which we reached two days",
+   "san-blas"
+  ],
+  [
+   2,
+   "to sea again and made for Acapulco, where I was put on shore",
+   "acapulco"
+  ],
+  [
+   4,
+   "weighed anchor and made for Acapulco, a distance of about twelve",
+   "acapulco"
+  ],
+  [
+   5,
+   "Now, hurrah for Cocos Island, only sixteen hundred",
+   "cocos"
+  ],
+  [
+   6,
+   "Cocos Island is about three miles",
+   "cocos"
+  ],
+  [
+   6,
+   "anchored in the harbour of Callao. The crew of the Mary Dyer",
+   "callao"
+  ],
+  [
+   7,
+   "captain advised us to sail to Callao, the port he was bound for",
+   "callao"
+  ],
+  [
+   9,
+   "sailed into the harbour at Dodges Cove, where there was quite a",
+   "dodges-cove"
+  ],
+  [
+   11,
+   "for us that we stopped at Dodges Cove till July 6th.",
+   "dodges-cove"
+  ],
+  [
+   13,
+   "said that the natives on Penrhyn were not to be trusted, and",
+   "penrhyn"
+  ],
+  [
+   14,
+   "course for the island of Manahiki, or, as it is called in English",
+   "manihiki"
+  ],
+  [
+   15,
+   "and shaped our course for Danger Island, distant about three",
+   "danger"
+  ],
+  [
+   15,
+   "sad news that very morning. Apia was the first port which",
+   "apia"
+  ],
+  [
+   16,
+   "at daybreak the island of Niua-fu, and as it was right in",
+   "niuafoou"
+  ],
+  [
+   16,
+   "daybreak, we set sail for Suva. The weather was fine and",
+   "suva"
+  ],
+  [
+   17,
+   "with him when he left me in Suva. Consequently, I was alone",
+   "suva"
+  ],
+  [
+   18,
+   "sailed through the entrance of Sydney Harbour, one of the most",
+   "sydney"
+  ],
+  [
+   19,
+   "read about the cruise in the Melbourne papers but never expected",
+   "melbourne"
+  ],
+  [
+   20,
+   "followed, which kept me in Melbourne for several months longer",
+   "melbourne"
+  ],
+  [
+   21,
+   "time took my departure for Adelaide.",
+   "adelaide"
+  ],
+  [
+   21,
+   "on January 4th, 1903, for Hobart, Tasmania, a distance of",
+   "hobart"
+  ],
+  [
+   22,
+   "Hobart is the capital of Tasmania",
+   "hobart"
+  ],
+  [
+   22,
+   "27th and shaped a course for Invercargill, the southernmost city of",
+   "invercargill"
+  ],
+  [
+   23,
+   "too late that night to make Invercargill, on account of the dangerous",
+   "invercargill"
+  ],
+  [
+   23,
+   "followed the coast towards Dunedin, a distance of about a hundred",
+   "dunedin"
+  ],
+  [
+   24,
+   "At Christchurch many people came to inspect",
+   "christchurch"
+  ],
+  [
+   25,
+   "and took our departure for Wellington, the capital of New Zealand",
+   "wellington"
+  ],
+  [
+   26,
+   "towns, proceeded down to Wanganui, which is a port of considerable",
+   "wanganui"
+  ],
+  [
+   27,
+   "later we left Wanganui for New Plymouth, on the east coast, distant",
+   "new-plymouth"
+  ],
+  [
+   28,
+   "and crossed Cook Strait to Nelson, a distance of about a hundred",
+   "nelson"
+  ],
+  [
+   29,
+   "Historical Reminiscences—Auckland—The Ambitions of Mr. Buckridge—Engaging",
+   "auckland"
+  ],
+  [
+   30,
+   "fine and hospitable city of Auckland soon dropped out of sight.",
+   "auckland"
+  ],
+  [
+   30,
+   "Course: Flag Half-masted—Savage Islands: Missionary and Trader",
+   "niue"
+  ],
+  [
+   30,
+   "and shaped a course for the New Hebrides, a distance of about twelve",
+   "new-hebrides"
+  ],
+  [
+   31,
+   "we had lost sight of the New Hebrides and were sailing over the",
+   "new-hebrides"
+  ],
+  [
+   31,
+   "Mer Fishing Industries of Thursday Island—A \"Cure or Kill\" Remedy—Marine",
+   "thursday"
+  ],
+  [
+   32,
+   "XXV. In Sight of the Cocos Keeling Islands—A Miscalculation",
+   "keeling"
+  ],
+  [
+   33,
+   "Cockpit!—A Luxurious Breakfast—Rodriguez Island—The Effects of a Cyclone",
+   "rodrigues"
+  ],
+  [
+   34,
+   "Dinner—Sad News Received at Durban—Unexpected Vindication and",
+   "durban"
+  ],
+  [
+   35,
+   "XXVIII. Johannesburg—\"Mac, the Boar-hunter,\" Another",
+   "johannesburg"
+  ],
+  [
+   36,
+   "the Tilikum in Landlocked Pretoria—Engaging a Mate Again—Genuine",
+   "pretoria"
+  ],
+  [
+   36,
+   "Again—Genuine \"Cape Hopers\"—Leaving Cape Town",
+   "cape-town"
+  ],
+  [
+   37,
+   "miles to the north-west of Cape Town. The wind fell very light.",
+   "cape-town"
+  ],
+  [
+   37,
+   "Mate Did Not Care for Them—St. Helena—Pernambuco—My Contract Fulfilled—Changing",
+   "st-helena"
+  ],
+  [
+   37,
+   "Care for Them—St. Helena—Pernambuco—My Contract Fulfilled—Changing",
+   "pernambuco"
+  ],
+  [
+   38,
+   "The Consul at Pernambuco had assured me that I did",
+   "pernambuco"
+  ],
+  [
+   39,
+   "XXXII. The Azores—A Royal Reception—Two Excursions—A",
+   "azores"
+  ],
+  [
+   40,
+   "breeze we rounded the jetty at Margate, where thousands of people",
+   "margate"
+  ],
+  [
+   41,
+   "which was at anchor in Yokohama Harbour after her voyage",
+   "yokohama"
+  ],
+  [
+   41,
+   "we altered our course for Aikawa, a whaling station near Sendai",
+   "aikawa"
+  ],
+  [
+   42,
+   "ready for sea again, left Aikawa on August 22nd at half-past",
+   "aikawa"
+  ]
+ ]
+}
