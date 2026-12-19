@@ -522,6 +522,11 @@ mark.lx-shared { color: inherit; }
 .chapter td:last-child { text-align: right; white-space: nowrap; }
 .chapter table + p { text-indent: 0; }
 .toc li a:has(.toc-sub) { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+/* Each page's number in the contents, the same number the toolbar shows ("Ch. 5"); tools/toc-numbers.mjs puts them in. */
+.toc li a:has(.toc-num) { display: grid; grid-template-columns: 2.4ch 1fr; column-gap: 0.8rem; row-gap: 0; align-items: baseline; justify-content: start; }
+.toc li a:has(.toc-num) > :not(.toc-num) { grid-column: 2; }
+.toc .toc-num { grid-row: 1 / span 2; text-align: right; font-family: var(--sans); font-size: 0.85em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.toc li a:has(.toc-num) .toc-sub { margin-top: 0.1rem; }
 
 /* Extensions library (settings → Find extensions) */
 .lx-ext-search { width: 100%; box-sizing: border-box; font: 1rem var(--sans); padding: 0.55rem 0.8rem; margin: 0.3rem 0 0.6rem;
