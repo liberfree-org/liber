@@ -1,0 +1,994 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The paper canoe’s route, from Quebec to the Gulf of Mexico.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow every creek and canal.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Bishop",
+ "start": "quebec",
+ "view": {
+  "center": [
+   -76.5,
+   37.5
+  ],
+  "zoom": 4.4,
+  "minZoom": 3,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "canada",
+   "Canada",
+   [
+    "Canada"
+   ]
+  ],
+  [
+   "new-york-vermont",
+   "New York and Vermont",
+   [
+    "New York and Vermont"
+   ]
+  ],
+  [
+   "hudson-new-jersey",
+   "Hudson and New Jersey",
+   [
+    "Hudson and New Jersey"
+   ]
+  ],
+  [
+   "delaware-the-eastern-shore",
+   "Delaware and the Eastern Shore",
+   [
+    "Delaware and the Eastern Shore"
+   ]
+  ],
+  [
+   "virginia-north-carolina",
+   "Virginia and North Carolina",
+   [
+    "Virginia and North Carolina"
+   ]
+  ],
+  [
+   "the-carolinas",
+   "The Carolinas",
+   [
+    "The Carolinas"
+   ]
+  ],
+  [
+   "georgia-florida",
+   "Georgia and Florida",
+   [
+    "Georgia and Florida"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "quebec",
+   "name": "Quebec",
+   "lat": 46.813,
+   "lon": -71.208,
+   "region": "Canada",
+   "names": [
+    "Quebec"
+   ],
+   "about": "Start of the voyage, 4 July 1874, in the wooden canoe Mayeta.",
+   "major": true
+  },
+  {
+   "id": "sorel",
+   "name": "Sorel",
+   "lat": 46.042,
+   "lon": -73.113,
+   "region": "Canada",
+   "names": [
+    "Sorel"
+   ],
+   "about": "Acadian town at the mouth of the Richelieu, where the canoe turns south."
+  },
+  {
+   "id": "richelieu",
+   "name": "Richelieu River",
+   "lat": 45.4,
+   "lon": -73.25,
+   "region": "Canada",
+   "names": [
+    "Richelieu River"
+   ],
+   "about": "The river from the St. Lawrence up to Lake Champlain, with its locks and rapids."
+  },
+  {
+   "id": "champlain",
+   "name": "Lake Champlain",
+   "lat": 44.53,
+   "lon": -73.33,
+   "region": "New York and Vermont",
+   "names": [
+    "Lake Champlain"
+   ],
+   "about": "Rowed from end to end in July 1874, along the Adirondack shore.",
+   "major": true
+  },
+  {
+   "id": "plattsburgh",
+   "name": "Plattsburgh",
+   "lat": 44.699,
+   "lon": -73.453,
+   "region": "New York and Vermont",
+   "names": [
+    "Plattsburgh"
+   ],
+   "about": "Lake town where the second map begins."
+  },
+  {
+   "id": "ticonderoga",
+   "name": "Ticonderoga",
+   "lat": 43.842,
+   "lon": -73.388,
+   "region": "New York and Vermont",
+   "names": [
+    "Ticonderoga"
+   ],
+   "about": "The old fort at the foot of Lake Champlain."
+  },
+  {
+   "id": "lake-george",
+   "name": "Lake George",
+   "lat": 43.43,
+   "lon": -73.71,
+   "region": "New York and Vermont",
+   "names": [
+    "Lake George"
+   ],
+   "about": "Where the Mayeta retired, and where Bishop wrote his introduction in 1878."
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 42.728,
+   "lon": -73.692,
+   "region": "Hudson and New Jersey",
+   "names": [
+    "Troy"
+   ],
+   "about": "Home of the Waters paper-boat works; the paper canoe starts here, 21 October 1874.",
+   "major": true
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.652,
+   "lon": -73.757,
+   "region": "Hudson and New Jersey",
+   "names": [
+    "Albany"
+   ],
+   "about": "State capital on the Hudson, just below Troy."
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7,
+   "lon": -74.01,
+   "region": "Hudson and New Jersey",
+   "names": [
+    "New York"
+   ],
+   "about": "Crossing the Upper Bay to the Kills behind Staten Island.",
+   "major": true
+  },
+  {
+   "id": "new-brunswick",
+   "name": "New Brunswick",
+   "lat": 40.486,
+   "lon": -74.452,
+   "region": "Hudson and New Jersey",
+   "names": [
+    "New Brunswick"
+   ],
+   "about": "Head of the Raritan, start of the Delaware and Raritan Canal."
+  },
+  {
+   "id": "bordentown",
+   "name": "Bordentown",
+   "lat": 40.146,
+   "lon": -74.712,
+   "region": "Hudson and New Jersey",
+   "names": [
+    "Bordentown"
+   ],
+   "about": "Where the canal reaches the Delaware."
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.952,
+   "lon": -75.165,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Philadelphia"
+   ],
+   "about": "A week’s rest with friends before the run down the Delaware.",
+   "major": true
+  },
+  {
+   "id": "delaware-bay",
+   "name": "Delaware Bay",
+   "lat": 39.1,
+   "lon": -75.15,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Delaware Bay"
+   ],
+   "about": "Where the canoe capsized in the surf on a shoal."
+  },
+  {
+   "id": "lewes",
+   "name": "Cape Henlopen",
+   "lat": 38.8,
+   "lon": -75.09,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Cape Henlopen"
+   ],
+   "about": "Mouth of Delaware Bay; from here the route runs inside the beaches."
+  },
+  {
+   "id": "rehoboth",
+   "name": "Rehoboth Bay",
+   "lat": 38.66,
+   "lon": -75.12,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Rehoboth Bay"
+   ],
+   "about": "First of the shallow bays behind the barrier beaches."
+  },
+  {
+   "id": "chincoteague",
+   "name": "Chincoteague",
+   "lat": 37.93,
+   "lon": -75.38,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Chincoteague"
+   ],
+   "about": "Island of oystermen and wild ponies."
+  },
+  {
+   "id": "cobbs",
+   "name": "Cobb’s Island",
+   "lat": 37.3,
+   "lon": -75.77,
+   "region": "Delaware and the Eastern Shore",
+   "names": [
+    "Cobb’s Island"
+   ],
+   "about": "Barrier island resort near the tip of the Eastern Shore."
+  },
+  {
+   "id": "norfolk",
+   "name": "Norfolk",
+   "lat": 36.85,
+   "lon": -76.29,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Norfolk"
+   ],
+   "about": "Leaves 5 December by the Elizabeth River and the canal south.",
+   "major": true
+  },
+  {
+   "id": "currituck",
+   "name": "Currituck Sound",
+   "lat": 36.35,
+   "lon": -75.9,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Currituck Sound"
+   ],
+   "about": "Sound of wildfowl and gunners."
+  },
+  {
+   "id": "roanoke",
+   "name": "Roanoke Island",
+   "lat": 35.9,
+   "lon": -75.66,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Roanoke Island"
+   ],
+   "about": "Site of the lost colony of 1587."
+  },
+  {
+   "id": "body-island",
+   "name": "Body Island Light",
+   "lat": 35.818,
+   "lon": -75.564,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Body Island Light"
+   ],
+   "about": "Lighthouse on the Outer Banks; Captain Hatzel’s welcome."
+  },
+  {
+   "id": "hatteras",
+   "name": "Hatteras Inlet",
+   "lat": 35.2,
+   "lon": -75.77,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Hatteras Inlet"
+   ],
+   "about": "Crossed in a heavy tide-rip.",
+   "major": true
+  },
+  {
+   "id": "core-sound",
+   "name": "Core Sound",
+   "lat": 34.85,
+   "lon": -76.35,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Core Sound"
+   ],
+   "about": "Long shallow sound behind the Banks."
+  },
+  {
+   "id": "beaufort-nc",
+   "name": "Beaufort",
+   "lat": 34.718,
+   "lon": -76.664,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Beaufort"
+   ],
+   "about": "Old port behind Cape Lookout."
+  },
+  {
+   "id": "bogue",
+   "name": "Bogue Inlet",
+   "lat": 34.65,
+   "lon": -77.11,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Bogue Inlet"
+   ],
+   "about": "End of the seventh map."
+  },
+  {
+   "id": "wilmington",
+   "name": "Wilmington",
+   "lat": 34.226,
+   "lon": -77.945,
+   "region": "Virginia and North Carolina",
+   "names": [
+    "Wilmington"
+   ],
+   "about": "Up the Cape Fear River before the portage to Lake Waccamaw."
+  },
+  {
+   "id": "waccamaw-lake",
+   "name": "Lake Waccamaw",
+   "lat": 34.29,
+   "lon": -78.5,
+   "region": "The Carolinas",
+   "names": [
+    "Lake Waccamaw"
+   ],
+   "about": "Source of the Waccamaw River, reached by cart."
+  },
+  {
+   "id": "waccamaw",
+   "name": "Waccamaw River",
+   "lat": 33.85,
+   "lon": -78.9,
+   "region": "The Carolinas",
+   "names": [
+    "Waccamaw River"
+   ],
+   "about": "Swamp river of cypress and turpentine camps.",
+   "major": true
+  },
+  {
+   "id": "georgetown",
+   "name": "Georgetown",
+   "lat": 33.376,
+   "lon": -79.294,
+   "region": "The Carolinas",
+   "names": [
+    "Georgetown"
+   ],
+   "about": "Rice port at the mouth of the Peedee and Waccamaw."
+  },
+  {
+   "id": "santee",
+   "name": "Santee River",
+   "lat": 33.23,
+   "lon": -79.38,
+   "region": "The Carolinas",
+   "names": [
+    "Santee River"
+   ],
+   "about": "Rice river where Seba Gillings takes Bishop in."
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "lat": 32.776,
+   "lon": -79.931,
+   "region": "The Carolinas",
+   "names": [
+    "Charleston"
+   ],
+   "about": "A welcome at the post-office.",
+   "major": true
+  },
+  {
+   "id": "jehossee",
+   "name": "Jehossee Island",
+   "lat": 32.6,
+   "lon": -80.4,
+   "region": "The Carolinas",
+   "names": [
+    "Jehossee Island"
+   ],
+   "about": "Governor Aiken’s rice plantation."
+  },
+  {
+   "id": "beaufort-sc",
+   "name": "Beaufort",
+   "lat": 32.431,
+   "lon": -80.67,
+   "region": "The Carolinas",
+   "names": [
+    "Beaufort"
+   ],
+   "about": "Sea Island town."
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "lat": 32.08,
+   "lon": -81.09,
+   "region": "Georgia and Florida",
+   "names": [
+    "Savannah"
+   ],
+   "about": "Leaves 24 February down the Georgia coast.",
+   "major": true
+  },
+  {
+   "id": "sapelo",
+   "name": "Sapelo",
+   "lat": 31.45,
+   "lon": -81.26,
+   "region": "Georgia and Florida",
+   "names": [
+    "Sapelo"
+   ],
+   "about": "Sea island and lighthouse."
+  },
+  {
+   "id": "broughton",
+   "name": "Broughton Island",
+   "lat": 31.33,
+   "lon": -81.42,
+   "region": "Georgia and Florida",
+   "names": [
+    "Broughton Island"
+   ],
+   "about": "Captain Akin’s rice plantation."
+  },
+  {
+   "id": "st-simons",
+   "name": "St. Simon’s",
+   "lat": 31.15,
+   "lon": -81.39,
+   "region": "Georgia and Florida",
+   "names": [
+    "St. Simon’s"
+   ],
+   "about": "Island of old plantations and live oaks."
+  },
+  {
+   "id": "cumberland",
+   "name": "Cumberland Island",
+   "lat": 30.85,
+   "lon": -81.45,
+   "region": "Georgia and Florida",
+   "names": [
+    "Cumberland Island"
+   ],
+   "about": "Last sea island before the St. Marys."
+  },
+  {
+   "id": "st-marys",
+   "name": "St. Mary’s",
+   "lat": 30.73,
+   "lon": -81.55,
+   "region": "Georgia and Florida",
+   "names": [
+    "St. Mary’s"
+   ],
+   "about": "Town on the St. Marys River; the public welcome.",
+   "major": true
+  },
+  {
+   "id": "suwanee",
+   "name": "Suwanee River",
+   "lat": 29.95,
+   "lon": -82.95,
+   "region": "Georgia and Florida",
+   "names": [
+    "Suwanee River"
+   ],
+   "about": "Run from Ellaville toward the Gulf with friends.",
+   "major": true
+  },
+  {
+   "id": "old-town",
+   "name": "Old Town Hammock",
+   "lat": 29.6,
+   "lon": -82.98,
+   "region": "Georgia and Florida",
+   "names": [
+    "Old Town Hammock"
+   ],
+   "about": "Colonel Cottrell’s plantation; the panther tale."
+  },
+  {
+   "id": "gulf",
+   "name": "Gulf of Mexico",
+   "lat": 29.3,
+   "lon": -83.17,
+   "region": "Georgia and Florida",
+   "names": [
+    "Gulf of Mexico"
+   ],
+   "about": "End of the voyage at the mouth of the Suwanee.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "quebec"
+  ],
+  [
+   1,
+   null,
+   "lake-george"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "From Quebec to Sorel",
+   [
+    "quebec",
+    "sorel",
+    "richelieu"
+   ],
+   "Up the St. Lawrence and the Richelieu, July 1874"
+  ],
+  [
+   4,
+   "River to Ticonderoga, Lake Champlain",
+   [
+    "richelieu",
+    "plattsburgh",
+    "champlain",
+    "ticonderoga"
+   ],
+   "Down Lake Champlain"
+  ],
+  [
+   5,
+   "near what is now the city of Troy. In the panic caused by the",
+   [
+    "ticonderoga",
+    "lake-george",
+    "troy"
+   ],
+   "To Lake George and Troy"
+  ],
+  [
+   7,
+   "current of the Hudson to Albany. The city was reached in",
+   [
+    "troy",
+    "albany",
+    "new-york",
+    "new-brunswick",
+    "bordentown",
+    "philadelphia"
+   ],
+   "In the paper canoe: the Hudson, the Kills, the canal and the Delaware"
+  ],
+  [
+   8,
+   "I was now in Delaware Bay, which was assuming noble",
+   [
+    "philadelphia",
+    "delaware-bay",
+    "lewes"
+   ],
+   "Down the Delaware and its bay"
+  ],
+  [
+   9,
+   "Creek three miles, cross Rehoboth and Indian River sounds",
+   [
+    "lewes",
+    "rehoboth",
+    "chincoteague",
+    "cobbs",
+    "norfolk"
+   ],
+   "Inside the beaches of Delaware, Maryland and Virginia"
+  ],
+  [
+   10,
+   "thence by a six-mile cut into Currituck Sound, up North Landing River",
+   [
+    "norfolk",
+    "currituck",
+    "roanoke",
+    "body-island"
+   ],
+   "Through the canal to the sounds"
+  ],
+  [
+   11,
+   "From Cape Hatteras to Cape Fear, North Carolina",
+   [
+    "body-island",
+    "hatteras",
+    "core-sound",
+    "beaufort-nc",
+    "bogue",
+    "wilmington"
+   ],
+   "Past Hatteras to Cape Fear"
+  ],
+  [
+   12,
+   "train to Flemington, on Lake Waccamaw. The polite general freight-agent",
+   [
+    "wilmington",
+    "waccamaw-lake",
+    "waccamaw",
+    "georgetown",
+    "santee",
+    "charleston"
+   ],
+   "The Waccamaw swamps to Charleston"
+  ],
+  [
+   13,
+   "whose rice plantation on Jehossee Island was considered, before",
+   [
+    "charleston",
+    "jehossee",
+    "beaufort-sc",
+    "savannah"
+   ],
+   "Through the Sea Islands"
+  ],
+  [
+   14,
+   "sunset, and High Point of Sapelo Island was reached.",
+   [
+    "savannah",
+    "sapelo",
+    "broughton",
+    "st-simons",
+    "cumberland"
+   ],
+   "Down the Georgia coast"
+  ],
+  [
+   15,
+   "St. Mary’s River and the Suwanee Wilderness",
+   [
+    "cumberland",
+    "st-marys",
+    "suwanee"
+   ],
+   "Up the St. Marys and across to the Suwanee"
+  ],
+  [
+   16,
+   "is on the left bank, and Old Town Hammock on the right bank",
+   [
+    "suwanee",
+    "old-town",
+    "gulf"
+   ],
+   "Down the Suwanee to the Gulf"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "The distance from Quebec to Cape Gaspé, measured upon",
+   "quebec"
+  ],
+  [
+   3,
+   "From Quebec to Sorel",
+   "quebec"
+  ],
+  [
+   3,
+   "From Quebec to Sorel",
+   "sorel"
+  ],
+  [
+   3,
+   "of Sorel, where the quiet Richelieu flows into the St. Lawrence",
+   "richelieu"
+  ],
+  [
+   4,
+   "River to Ticonderoga, Lake Champlain",
+   "champlain"
+  ],
+  [
+   4,
+   "miles across a large bay, is Plattsburgh, at the mouth of the Saranac",
+   "plattsburgh"
+  ],
+  [
+   4,
+   "the St. Lawrence River to Ticonderoga, Lake Champlain",
+   "ticonderoga"
+  ],
+  [
+   5,
+   "authority, in describing Lake George, says: “The Indians named",
+   "lake-george"
+  ],
+  [
+   1,
+   "Lake George, Warren County, N. Y.",
+   "lake-george"
+  ],
+  [
+   5,
+   "near what is now the city of Troy. In the panic caused by the",
+   "troy"
+  ],
+  [
+   7,
+   "Troy to Philadelphia",
+   "troy"
+  ],
+  [
+   7,
+   "current of the Hudson to Albany. The city was reached in",
+   "albany"
+  ],
+  [
+   7,
+   "fifty miles distant from New York city, there is a tidal rise",
+   "new-york"
+  ],
+  [
+   7,
+   "of New Jersey, as far as New Brunswick. The average width of Kill",
+   "new-brunswick"
+  ],
+  [
+   7,
+   "row of forty-two miles to Bordentown, on the Delaware, where this",
+   "bordentown"
+  ],
+  [
+   7,
+   "Troy to Philadelphia",
+   "philadelphia"
+  ],
+  [
+   8,
+   "Philadelphia to Cape Henlopen",
+   "philadelphia"
+  ],
+  [
+   8,
+   "I was now in Delaware Bay, which was assuming noble",
+   "delaware-bay"
+  ],
+  [
+   8,
+   "Philadelphia to Cape Henlopen",
+   "lewes"
+  ],
+  [
+   9,
+   "From Cape Henlopen to Norfolk, Virginia",
+   "lewes"
+  ],
+  [
+   9,
+   "Creek three miles, cross Rehoboth and Indian River sounds",
+   "rehoboth"
+  ],
+  [
+   9,
+   "miles, and were all north of Chincoteague village. Green Run Inlet",
+   "chincoteague"
+  ],
+  [
+   9,
+   "crossed without danger, and Cobb’s Island was skirted several",
+   "cobbs"
+  ],
+  [
+   9,
+   "From Cape Henlopen to Norfolk, Virginia",
+   "norfolk"
+  ],
+  [
+   10,
+   "From Norfolk to Cape Hatteras",
+   "norfolk"
+  ],
+  [
+   10,
+   "thence by a six-mile cut into Currituck Sound, up North Landing River",
+   "currituck"
+  ],
+  [
+   10,
+   "carried one small vine to Roanoke Island, which still lives",
+   "roanoke"
+  ],
+  [
+   10,
+   "The bright flashes of Body Island Light, ten miles distant",
+   "body-island"
+  ],
+  [
+   11,
+   "beach, from the cape down to Hatteras Inlet, fourteen miles, is strewn",
+   "hatteras"
+  ],
+  [
+   11,
+   "From Cape Hatteras to Cape Fear, North Carolina",
+   "hatteras"
+  ],
+  [
+   11,
+   "Portsmouth, the canoe entered Core Sound, which grew narrower as the",
+   "core-sound"
+  ],
+  [
+   11,
+   "here. Up at Newbern and at Beaufort, and other",
+   "beaufort-nc"
+  ],
+  [
+   11,
+   "pier of Morehead City, in Bogue Sound, was reached, and a",
+   "bogue"
+  ],
+  [
+   11,
+   "of this fish is shipped to Wilmington and to Cincinnati. Wild-fowls",
+   "wilmington"
+  ],
+  [
+   12,
+   "a portage was necessary. Wilmington was twelve miles distant",
+   "wilmington"
+  ],
+  [
+   12,
+   "evening train to Flemington, on Lake Waccamaw. The polite general freight-agent",
+   "waccamaw-lake"
+  ],
+  [
+   12,
+   "train to Flemington, on Lake Waccamaw. The polite general freight-agent",
+   "waccamaw"
+  ],
+  [
+   12,
+   "raft, last time I went to Georgetown. Beware of them; I warn ye",
+   "georgetown"
+  ],
+  [
+   12,
+   "once connected the North Santee River with Winyah Bay, and",
+   "santee"
+  ],
+  [
+   12,
+   "From Cape Fear to Charleston, South Carolina",
+   "charleston"
+  ],
+  [
+   13,
+   "whose rice plantation on Jehossee Island was considered, before",
+   "jehossee"
+  ],
+  [
+   13,
+   "heirlooms and its furniture, Beaufort, of South Carolina, was still",
+   "beaufort-sc"
+  ],
+  [
+   13,
+   "From Charleston to Savannah, Georgia",
+   "savannah"
+  ],
+  [
+   14,
+   "From the Savannah River to Florida",
+   "savannah"
+  ],
+  [
+   14,
+   "sunset, and High Point of Sapelo Island was reached.",
+   "sapelo"
+  ],
+  [
+   14,
+   "afternoon, when close to Broughton Island, where the South Altamaha",
+   "broughton"
+  ],
+  [
+   14,
+   "rice-plantations towards St. Simon’s Island, which is by the",
+   "st-simons"
+  ],
+  [
+   14,
+   "south as the state boundary, Cumberland Sound, and the St. Mary’s",
+   "cumberland"
+  ],
+  [
+   15,
+   "characteristics. When four miles from Cumberland Sound, the little city of",
+   "cumberland"
+  ],
+  [
+   15,
+   "St. Mary’s River and the Suwanee Wilderness",
+   "st-marys"
+  ],
+  [
+   15,
+   "St. Mary’s River and the Suwanee Wilderness",
+   "suwanee"
+  ],
+  [
+   16,
+   "Down Upon the Suwanee River",
+   "suwanee"
+  ],
+  [
+   16,
+   "is on the left bank, and Old Town Hammock on the right bank",
+   "old-town"
+  ],
+  [
+   16,
+   "“the river of song” to the Gulf of Mexico, a distance, according",
+   "gulf"
+  ]
+ ]
+}
