@@ -8,6 +8,7 @@ import upcoming from "./upcoming.json";
 import pathsData from "./paths.json";
 import previewBooks from "./preview-books.json";
 import renamed from "./renamed.json";
+import rightsData from "./rights.json";
 
 const live = new Set(catalog.books.map((b) => b.slug));
 // Books in review are known on preview deployments only (see preview-books.json).
@@ -19,9 +20,12 @@ const STORE = new Set(["browse", "authors", "genres", "series", "search", "about
   "store.css", "store.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
 
 export const config = {
-  // Pages and downloads only: pictures, styles, scripts, tiles and audio go straight through.
-  matcher: ["/((?!_vercel/|api/)(?!.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif|ico|css|js|mjs|json|xml|txt|pmtiles|mp3|m4a|mp4|ogg|woff2?)$).*)"],
+  // Pages and downloads, plus each book's data, pictures and audio, so territorial rights hold for every file of a book.
+  // Store folders and top-level pictures, and every style, script, font and map tile, go straight through.
+  matcher: ["/((?!_vercel/|api/|covers/|tiles/|shelf/)(?![^/]*\\.(?:jpg|jpeg|png|webp|gif|svg|avif|ico)$)(?!.*\\.(?:css|js|mjs|xml|txt|pmtiles|woff2?)$).*)"],
 };
+// Requests the matcher lets in only for the rights check: after it, they go straight on.
+const ASSET = /\.(?:json|geojson|mp3|m4a|mp4|ogg|jpg|jpeg|png|webp|gif|svg|avif)$/i;
 
 function known(pathname) {
   const parts = decodeURIComponent(pathname).split("/").filter(Boolean);
@@ -52,6 +56,55 @@ function movedTo(pathname) {
 // A pass bought under an old slug opens the new edition.
 const aliases = new Map();
 for (const [old, r] of Object.entries(renamed.books)) aliases.set(r.to, [...(aliases.get(r.to) || []), old]);
+
+// ---------- territorial rights ----------
+// A book with `rights` in catalog.json (e.g. "US-ONLY": public domain in the US but not elsewhere) is sold and
+// delivered only in the countries rights.json lists: its pages, chapters, .liber, .epub, data and audio answer
+// 451 to anyone else. The country is Vercel's IP lookup (x-vercel-ip-country). On Vercel, an unknown country is
+// refused (fail closed); local runs, which have no lookup, are let through. The store page (/books/<slug>/)
+// stays open everywhere, with a note, so readers abroad learn why.
+const territory = new Map(catalog.books.filter((b) => b.rights).map((b) => [b.slug, b]));
+for (const [old, r] of Object.entries(renamed.books)) if (territory.has(r.to)) territory.set(old, territory.get(r.to));
+
+function rightsSlug(pathname) {
+  const p = decodeURIComponent(pathname);
+  const file = p.match(/^\/([^/]+)\.(?:liber|epub)$/);
+  if (file) return territory.has(file[1]) ? file[1] : null;
+  const top = p.split("/").filter(Boolean)[0];
+  return top && territory.has(top) ? top : null;
+}
+
+function allowedHere(request, b) {
+  const country = (request.headers.get("x-vercel-ip-country") || "").toUpperCase();
+  if (!country) return !process.env.VERCEL_ENV;
+  return (rightsData.rights[b.rights] || []).includes(country);
+}
+
+function unavailable(b) {
+  const t = escHtml(b.title);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t} isn't available in your country · Bookstream</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/store.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main id="main">
+<article class="about">
+<p><a href="/books/${b.slug}/">${t}</a></p>
+<h1>Available in the United States only</h1>
+<p class="lede">${t} is in the public domain in the United States, but it is still under copyright in many other countries. So Bookstream can only offer it to readers in the US.</p>
+<div class="actions"><a class="btn primary" href="/browse/">Browse other books</a><a class="btn" href="/books/${b.slug}/">About this edition</a></div>
+</article>
+</main>
+</body>
+</html>
+`;
+}
 
 // ---------- paid books ----------
 // A priced book's store page, contents page and free preview chapters stay open to everyone; its other
@@ -137,6 +190,15 @@ export default async function middleware(request) {
   const url = new URL(request.url);
   const moved = movedTo(url.pathname);
   if (moved) return Response.redirect(new URL(moved + url.search, url), 308);
+  const r = rightsSlug(url.pathname);
+  if (r && !allowedHere(request, territory.get(r))) {
+    const html = !/\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.endsWith(".html");
+    return new Response(html ? unavailable(territory.get(r)) : "Not available in your country.\n", {
+      status: 451,
+      headers: { "content-type": html ? "text/html; charset=utf-8" : "text/plain; charset=utf-8", "cache-control": "private, no-store", vary: "x-vercel-ip-country" },
+    });
+  }
+  if (ASSET.test(url.pathname)) return; // data and audio: the rights check was all they needed
   const lock = lockedSlug(url.pathname);
   if (lock && !(await owns(request, lock))) {
     const b = paid.get(lock);

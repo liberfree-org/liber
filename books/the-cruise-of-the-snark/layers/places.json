@@ -1,0 +1,724 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Snark’s course from California across the Pacific.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the Snark’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "oakland",
+ "author": "London",
+ "view": {
+  "world": true,
+  "center": [
+   -170,
+   0
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glen-ellen",
+   "name": "Glen Ellen",
+   "lat": 38.356,
+   "lon": -122.542,
+   "region": "California",
+   "about": "London’s ranch, where the voyage was dreamed up in the swimming pool.",
+   "named": [
+    "c001-p0001",
+    "c018-p0011"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.795,
+   "lon": -122.279,
+   "region": "California",
+   "about": "The Snark fitted out at the Oakland City Wharf and sailed 23 April 1907.",
+   "major": true,
+   "named": [
+    "c002-p0025",
+    "c003-p0023"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "golden-gate",
+   "name": "Golden Gate",
+   "lat": 37.81,
+   "lon": -122.48,
+   "region": "California",
+   "about": "The way out to the Pacific.",
+   "named": [
+    "c002-p0018",
+    "c004-p0003",
+    "c005-p0001"
+   ],
+   "first": "c002-p0018"
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "Hawaii",
+   "about": "First landfall after 27 days; the Snark was refitted here.",
+   "major": true,
+   "named": [
+    "c001-p0021",
+    "c002-p0020",
+    "c004-p0019",
+    "c005-p0006",
+    "c006-p0023",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0004",
+    "c017-p0005"
+   ],
+   "first": "c001-p0021"
+  },
+  {
+   "id": "waikiki",
+   "name": "Waikīkī",
+   "lat": 21.276,
+   "lon": -157.827,
+   "region": "Hawaii",
+   "about": "Where London learned to surf.",
+   "named": [],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl Harbor",
+   "lat": 21.36,
+   "lon": -157.95,
+   "region": "Hawaii",
+   "about": "The lagoon where the Snark lay at a yacht-club house.",
+   "named": [],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "molokai",
+   "name": "Kalaupapa, Molokai",
+   "lat": 21.19,
+   "lon": -156.98,
+   "region": "Hawaii",
+   "about": "The leprosy settlement, visited at the Fourth of July.",
+   "major": true,
+   "named": [],
+   "first": "c007-p0006"
+  },
+  {
+   "id": "haleakala",
+   "name": "Haleakalā",
+   "lat": 20.71,
+   "lon": -156.25,
+   "region": "Hawaii",
+   "about": "The House of the Sun; the party rode across its crater.",
+   "major": true,
+   "named": [],
+   "first": "c004-p0019"
+  },
+  {
+   "id": "kahului",
+   "name": "Kahului",
+   "lat": 20.89,
+   "lon": -156.47,
+   "region": "Hawaii",
+   "about": "Port of Maui.",
+   "named": [
+    "c008-p0012"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "nahiku",
+   "name": "Nāhiku",
+   "lat": 20.8,
+   "lon": -156.07,
+   "region": "Hawaii",
+   "about": "Ditch country of east Maui.",
+   "named": [],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "hilo",
+   "name": "Hilo",
+   "lat": 19.72,
+   "lon": -155.08,
+   "region": "Hawaii",
+   "about": "The Snark left here for the Marquesas on 7 October 1907.",
+   "major": true,
+   "named": [
+    "c009-p0002"
+   ],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "taiohae",
+   "name": "Taiohae, Nuku Hiva",
+   "lat": -8.91,
+   "lon": -140.1,
+   "region": "French Polynesia",
+   "about": "Landfall after sixty days, 6 December 1907.",
+   "major": true,
+   "named": [],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "typee",
+   "name": "Typee valley",
+   "lat": -8.86,
+   "lon": -140.06,
+   "region": "French Polynesia",
+   "about": "Melville’s valley, now Taipivai.",
+   "named": [
+    "c010-p0029"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "papeete",
+   "name": "Papeete, Tahiti",
+   "lat": -17.535,
+   "lon": -149.57,
+   "region": "French Polynesia",
+   "about": "Tahiti’s port; home of the Nature Man.",
+   "major": true,
+   "named": [],
+   "first": "c011-p0005"
+  },
+  {
+   "id": "raiatea",
+   "name": "Raiatea",
+   "lat": -16.83,
+   "lon": -151.43,
+   "region": "French Polynesia",
+   "about": "Leeward Society Islands.",
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "tahaa",
+   "name": "Tahaa",
+   "lat": -16.63,
+   "lon": -151.5,
+   "region": "French Polynesia",
+   "about": "Home of Tehei and Bihaura.",
+   "named": [
+    "c012-p0008",
+    "c014-p0068"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "bora-bora",
+   "name": "Bora Bora",
+   "lat": -16.5,
+   "lon": -151.74,
+   "region": "French Polynesia",
+   "about": "Stone-fishing.",
+   "major": true,
+   "named": [
+    "c012-p0029",
+    "c013-h",
+    "c017-p0035"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "pago-pago",
+   "name": "Pago Pago",
+   "lat": -14.28,
+   "lon": -170.7,
+   "region": "Samoa",
+   "about": "American Samoa.",
+   "named": [
+    "c014-p0004"
+   ],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "apia",
+   "name": "Apia",
+   "lat": -13.83,
+   "lon": -171.76,
+   "region": "Samoa",
+   "about": "Port of German Samoa.",
+   "named": [
+    "c017-p0019"
+   ],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "savaii",
+   "name": "Savaiʻi",
+   "lat": -13.62,
+   "lon": -172.45,
+   "region": "Samoa",
+   "about": "Largest of the Samoan islands.",
+   "named": [],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "suva",
+   "name": "Suva, Fiji",
+   "lat": -18.14,
+   "lon": 178.44,
+   "region": "Fiji and Vanuatu",
+   "about": "Left 6 June 1908 for the New Hebrides.",
+   "major": true,
+   "named": [],
+   "first": "c014-p0003"
+  },
+  {
+   "id": "tanna",
+   "name": "Port Resolution, Tanna",
+   "lat": -19.53,
+   "lon": 169.5,
+   "region": "Fiji and Vanuatu",
+   "about": "Captain Cook’s harbour under Yasur volcano.",
+   "named": [],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "futuna",
+   "name": "Futuna",
+   "lat": -19.53,
+   "lon": 170.22,
+   "region": "Fiji and Vanuatu",
+   "about": "Small island of the New Hebrides.",
+   "named": [
+    "c014-p0057"
+   ],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "guadalcanal",
+   "name": "Penduffryn, Guadalcanal",
+   "lat": -9.43,
+   "lon": 160.1,
+   "region": "Solomon Islands",
+   "about": "Coconut plantation where the Londons stayed.",
+   "major": true,
+   "named": [],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "malaita",
+   "name": "Malaita",
+   "lat": -9.0,
+   "lon": 161.0,
+   "region": "Solomon Islands",
+   "about": "Recruiting coast of Malaita.",
+   "major": true,
+   "named": [
+    "c015-p0006",
+    "c016-p0015",
+    "c017-p0044"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "langa",
+   "name": "Langa Langa",
+   "lat": -8.85,
+   "lon": 160.75,
+   "region": "Solomon Islands",
+   "about": "Lagoon of built islands.",
+   "named": [
+    "c015-p0019"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "ysabel",
+   "name": "Meringe Lagoon, Ysabel",
+   "lat": -8.0,
+   "lon": 159.5,
+   "region": "Solomon Islands",
+   "about": "Santa Isabel, where the Snark was careened.",
+   "named": [],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "ugi",
+   "name": "Ugi",
+   "lat": -10.25,
+   "lon": 161.73,
+   "region": "Solomon Islands",
+   "about": "Small island off Makira.",
+   "named": [
+    "c015-p0048",
+    "c017-p0036"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "lord-howe",
+   "name": "Lord Howe Atoll",
+   "lat": -5.4,
+   "lon": 159.4,
+   "region": "Solomon Islands",
+   "about": "Ontong Java, a Polynesian atoll north of the Solomons.",
+   "named": [],
+   "first": "c017-p0061"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Australia",
+   "about": "London’s hospital stay; the voyage ended here.",
+   "major": true,
+   "named": [],
+   "first": "c018-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c002-p0018",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "golden-gate",
+    "honolulu"
+   ],
+   "label": "San Francisco to Honolulu, 27 days"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "waikiki"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "mention",
+   "place": "honolulu"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "mention",
+   "place": "haleakala"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "honolulu"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "mention",
+   "place": "pearl"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "waikiki"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "route",
+   "route": [
+    "honolulu",
+    "molokai"
+   ],
+   "label": "To the Molokai settlement"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "mention",
+   "place": "molokai"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "molokai",
+    "kahului",
+    "haleakala",
+    "nahiku"
+   ],
+   "label": "Maui: Haleakalā and the ditch country"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "haleakala"
+  },
+  {
+   "at": "c008-p0012",
+   "kind": "mention",
+   "place": "kahului"
+  },
+  {
+   "at": "c008-p0015",
+   "kind": "mention",
+   "place": "nahiku"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "route",
+   "route": [
+    "nahiku",
+    "hilo",
+    "taiohae"
+   ],
+   "label": "Hilo to the Marquesas, sixty days"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "mention",
+   "place": "hilo"
+  },
+  {
+   "at": "c009-p0036",
+   "kind": "mention",
+   "place": "taiohae"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "mention",
+   "place": "typee"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "mention",
+   "place": "taiohae"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "route",
+   "route": [
+    "taiohae",
+    "papeete"
+   ],
+   "label": "To Tahiti"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "mention",
+   "place": "papeete"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "papeete",
+    "raiatea",
+    "tahaa",
+    "bora-bora"
+   ],
+   "label": "The Leeward Society Islands"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "mention",
+   "place": "raiatea"
+  },
+  {
+   "at": "c012-p0008",
+   "kind": "mention",
+   "place": "tahaa"
+  },
+  {
+   "at": "c012-p0027",
+   "kind": "mention",
+   "place": "papeete"
+  },
+  {
+   "at": "c012-p0029",
+   "kind": "mention",
+   "place": "bora-bora"
+  },
+  {
+   "at": "c013-h",
+   "kind": "mention",
+   "place": "bora-bora"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "mention",
+   "place": "suva"
+  },
+  {
+   "at": "c014-p0004",
+   "kind": "route",
+   "route": [
+    "bora-bora",
+    "pago-pago",
+    "apia",
+    "savaii",
+    "suva",
+    "tanna",
+    "futuna"
+   ],
+   "label": "Samoa, Fiji and the New Hebrides"
+  },
+  {
+   "at": "c014-p0004",
+   "kind": "mention",
+   "place": "pago-pago"
+  },
+  {
+   "at": "c014-p0057",
+   "kind": "mention",
+   "place": "futuna"
+  },
+  {
+   "at": "c014-p0065",
+   "kind": "mention",
+   "place": "tanna"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "route",
+   "route": [
+    "futuna",
+    "malaita",
+    "langa",
+    "guadalcanal",
+    "ysabel",
+    "ugi"
+   ],
+   "label": "Cruising the Solomons"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "guadalcanal"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "guadalcanal"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "mention",
+   "place": "malaita"
+  },
+  {
+   "at": "c015-p0019",
+   "kind": "mention",
+   "place": "suva"
+  },
+  {
+   "at": "c015-p0019",
+   "kind": "mention",
+   "place": "langa"
+  },
+  {
+   "at": "c015-p0021",
+   "kind": "mention",
+   "place": "ysabel"
+  },
+  {
+   "at": "c015-p0048",
+   "kind": "mention",
+   "place": "ugi"
+  },
+  {
+   "at": "c016-p0004",
+   "kind": "mention",
+   "place": "ysabel"
+  },
+  {
+   "at": "c016-p0015",
+   "kind": "mention",
+   "place": "malaita"
+  },
+  {
+   "at": "c017-p0019",
+   "kind": "mention",
+   "place": "apia"
+  },
+  {
+   "at": "c017-p0019",
+   "kind": "mention",
+   "place": "savaii"
+  },
+  {
+   "at": "c017-p0061",
+   "kind": "route",
+   "route": [
+    "ysabel",
+    "lord-howe"
+   ],
+   "label": "Out to Lord Howe Atoll"
+  },
+  {
+   "at": "c017-p0061",
+   "kind": "mention",
+   "place": "lord-howe"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "route",
+   "route": [
+    "ugi",
+    "sydney"
+   ],
+   "label": "To Australia and hospital"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "mention",
+   "place": "sydney"
+  }
+ ]
+}

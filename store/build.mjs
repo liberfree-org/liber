@@ -16,6 +16,16 @@ const booksDir = join(here, "..", "books");
 const dist = join(here, "dist");
 const read = (f) => JSON.parse(readFileSync(join(here, f), "utf8"));
 const cat = read("catalog.json");
+// Territorial rights (rights.json): the middleware and the purchase endpoints enforce them; the build checks every
+// `rights` value is one they know, so a typo can't quietly sell a book worldwide, and tells readers on the book page.
+const RIGHTS = read("rights.json").rights;
+{
+  const bad = cat.books.filter((b) => b.rights !== undefined && !RIGHTS[b.rights]);
+  if (bad.length) throw new Error(`catalog.json: unknown rights value on ${bad.map((b) => `${b.slug} (${JSON.stringify(b.rights)})`).join(", ")}. Known: ${Object.keys(RIGHTS).join(", ")} (store/rights.json).`);
+  const n = cat.books.filter((b) => b.rights).length;
+  if (n) console.log(`Rights: ${n} books limited by territory (${Object.keys(RIGHTS).map((k) => `${k}: ${cat.books.filter((b) => b.rights === k).length}`).join(", ")})`);
+}
+const usOnly = (b) => b.rights === "US-ONLY";
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
 const descs = read("descriptions.json").books; // long descriptions: Standard Ebooks (CC0) or written for 7reads
@@ -277,7 +287,8 @@ const bookLd = (b) => ({
   // Every edition here is in English; the catalog's `lang` is the original language.
   inLanguage: "en", description: b.blurb || b.summary || undefined, genre: b.genres,
   bookFormat: "https://schema.org/EBook", isAccessibleForFree: !b.price,
-  offers: { "@type": "Offer", price: (b.price / 100).toFixed(2), priceCurrency: cat.currency, availability: "https://schema.org/InStock", url: `${SITE}/books/${b.slug}/` },
+  offers: { "@type": "Offer", price: (b.price / 100).toFixed(2), priceCurrency: cat.currency, availability: "https://schema.org/InStock", url: `${SITE}/books/${b.slug}/`,
+    ...(b.rights ? { eligibleRegion: RIGHTS[b.rights].map((name) => ({ "@type": "Country", name })) } : {}) },
   publisher: { "@type": "Organization", name: "Bookstream" },
 });
 const isCredit = (a) => /\band others\b|\bwritten by\b/.test(a);
@@ -713,6 +724,7 @@ for (const b of books) {
     <h1>${esc(b.title)}</h1>
     <p class="by">${byline(b, "../../")}, ${yearLine(b)}${b.edition ? " · " + esc(b.edition) : ""}</p>
     ${seriesOf.has(b.slug) ? `<p class="series-line"><a href="../../series/${seriesOf.get(b.slug).x.slug}/">${esc(seriesLabel(seriesOf.get(b.slug)))}</a></p>` : ""}
+    ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
     ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
