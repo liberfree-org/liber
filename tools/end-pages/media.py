@@ -401,7 +401,7 @@ def index_page(b):
     then the main events by date. Entries live in tools/end-pages/books/<slug>-index.json."""
     d = index_data(b) or {}
     paras = paragraphs(b)
-    out = [lede("People, places and nations, A to Z, with the pages where they appear; then the main events."),
+    out = [lede("People, places and nations, A to Z, with the pages where they appear; then the main events. It’s a web page, so you can always use CTRL F to find a word."),
            f'<p><span class="lx-ai">AI-made</span> {esc(d.get("about", ""))}</p>']
     entries = [(it["name"], kind, it) for kind, items in d.get("groups", []) for it in items]
     letter = None
