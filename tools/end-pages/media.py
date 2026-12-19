@@ -182,7 +182,7 @@ def sound_page(b):
     used = {}
     for it in m.get("items", []):
         used.setdefault(it["track"], []).append(it)
-    out = [lede("Music the men knew, on the days the journals mention it. It never plays by itself: tap the ♪ beside the words."),
+    out = [lede("Music the men knew, on the days the journals mention it. It never plays by itself: tap the ♪ beside the words. The music is at the end of specific paragraphs, so make sure you view all the journals."),
            f'<p style="font-size:0.9em">{esc(m.get("by", ""))} Labeled as AI-made.</p>']
     for k, t in tracks.items():
         days = used.get(k, [])
