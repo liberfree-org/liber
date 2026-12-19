@@ -182,7 +182,7 @@ def sound_page(b):
     used = {}
     for it in m.get("items", []):
         used.setdefault(it["track"], []).append(it)
-    out = [lede("Music the men knew, on the days the journals mention it. It never plays by itself: tap the ♪ beside the words."),
+    out = [lede("Music the men knew, on the days the journals mention it. It never plays by itself: tap the ♪ beside the words. The music is at the end of specific paragraphs, so make sure you view all the journals."),
            f'<p style="font-size:0.9em">{esc(m.get("by", ""))} Labeled as AI-made.</p>']
     for k, t in tracks.items():
         days = used.get(k, [])
@@ -401,7 +401,7 @@ def index_page(b):
     then the main events by date. Entries live in tools/end-pages/books/<slug>-index.json."""
     d = index_data(b) or {}
     paras = paragraphs(b)
-    out = [lede("People, places and nations, A to Z, with the pages where they appear; then the main events."),
+    out = [lede("People, places and nations, A to Z, with the pages where they appear; then the main events. It’s a web page, so you can always use CTRL F to find a word."),
            f'<p><span class="lx-ai">AI-made</span> {esc(d.get("about", ""))}</p>']
     entries = [(it["name"], kind, it) for kind, items in d.get("groups", []) for it in items]
     letter = None

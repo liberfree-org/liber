@@ -3025,7 +3025,13 @@
         render({ entries: entries, parts: [] });
       });
     }
-    /* A book with a Contents page: the picker shows that same list, so the two always match. */
+    /* A book with a Contents page: the picker shows that same list, so the two always match.
+       Pages that are not chapters (the media and ending pages) don't load book.json at start, so fetch it here
+       first; without it they fell back to the bare number grid. */
+    if (!manifest) {
+      fetch("book.json").then(function (r) { return r.json(); }).then(function (m) { manifest = manifest || m; chapterPicker(); }).catch(grid);
+      return;
+    }
     var hasContents = manifest && (manifest.extras || []).some(function (x) { return x.file === "contents.html"; });
     if (!hasContents) return grid();
     fetch("contents.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
