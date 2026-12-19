@@ -240,6 +240,7 @@
     }
     if (dir > 0 && page >= pages - 1) { if (next) location.href = next.getAttribute("href"); return; }
     if (dir < 0 && page <= 0) { if (prev) location.href = prev.getAttribute("href") + "#end"; return; }
+    edgeTurned();
     show(page + dir);
   }
   /* A picture that is content (figure with an ID) is a block like a paragraph (Spec: Pictures as content). */
@@ -3140,12 +3141,13 @@
     if (hit) { if (hit.classList.contains("lx-note")) showNote(hit); else if (hit.classList.contains("lx-money")) showMoney(hit); else if (hit.classList.contains("lx-wiki")) showWiki(hit); else if (hit.classList.contains("lx-mynote")) showMyNote(hit); else showPerson(hit); return; }
     if (openSheet) { closeSheet(); return; }
     if (t.closest("a, button, input, label, .lx-map") || String(window.getSelection())) return;
-    /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages. */
-    var third = main.clientWidth / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
-    if (fig && fig.querySelector("img") && e.clientX >= third && e.clientX <= 2 * third) { showFigure(fig); return; }
-    if (listen && para && e.clientX >= third && e.clientX <= 2 * third) { listenFrom(para); return; }
+    /* Listening: tap the middle of a paragraph to read from there; the side thirds still turn pages.
+       Thirds of the text page itself, not of the screen: with facing pages the text is only half the screen. */
+    var box = main.getBoundingClientRect(), x = e.clientX - box.left, third = box.width / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
+    if (fig && fig.querySelector("img") && x >= third && x <= 2 * third) { showFigure(fig); return; }
+    if (listen && para && x >= third && x <= 2 * third) { listenFrom(para); return; }
     if (scrollMode) { if (listen && para) listenFrom(para); return; }   /* Scroll: taps never turn pages */
-    go(e.clientX < third ? -1 : 1);
+    go(x < third ? -1 : 1);
   });
   main.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.matches(".lx-note, .lx-name, .lx-money, .lx-wiki, .lx-mynote")) e.target.click();
@@ -3162,6 +3164,70 @@
     if (String(window.getSelection())) return;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
   });
+  /* Edge arrows: a strip down each side of the screen that always turns the page, even over the
+     picture page, so a thumb holding a tablet (Fire, iPad) can turn pages without reaching for the text.
+     The arrows show faintly for a reader's first few turns, then fade out; the strips keep working. */
+  var edges = null, EDGE_HINTS = 6;
+  function edgeStart() {
+    if (edges || alwaysScroll || !(isChapter || bookPage)) return;
+    var st = document.createElement("style");
+    st.textContent =
+      ".lx-edge{position:fixed;top:22%;bottom:22%;width:44px;z-index:6;border:0;margin:0;padding:0;background:none;cursor:pointer;" +
+        "display:flex;align-items:center;justify-content:center;color:var(--muted,#777);-webkit-tap-highlight-color:transparent}" +
+      ".lx-edge-prev{left:0}.lx-edge-next{right:0}" +
+      "@media (max-width:599px){.lx-edge{width:22px}}" +   /* phones: narrow strips, so words near the margin stay tappable */
+      ".lx-edge span{font:300 2.4rem/1 var(--sans,system-ui,sans-serif);opacity:.5;transition:opacity 1.2s ease}" +
+      ".lx-edge:focus-visible span,.lx-edge:hover span{opacity:.8}" +
+      "html.lx-edge-quiet .lx-edge span{opacity:0}" +
+      "html.lx-scroll .lx-edge{display:none}" +
+      "@media print{.lx-edge{display:none}}";
+    document.head.appendChild(st);
+    edges = [-1, 1].map(function (dir) {
+      var b = el("button", "lx-ui lx-edge " + (dir < 0 ? "lx-edge-prev" : "lx-edge-next"), "<span aria-hidden=\"true\">" + (dir < 0 ? "\u2039" : "\u203A") + "</span>");
+      b.type = "button"; b.tabIndex = -1;   /* keys already turn pages; the toolbar arrows are the keyboard's buttons */
+      b.setAttribute("aria-label", dir < 0 ? "Previous page" : "Next page");
+      b.addEventListener("click", function (e) { e.stopPropagation(); closeSheet(); go(dir); });
+      document.body.appendChild(b);
+      return b;
+    });
+    if (load("liber:edge-turns", 0) >= EDGE_HINTS) root.classList.add("lx-edge-quiet");
+  }
+  function edgeTurned() {
+    if (root.classList.contains("lx-edge-quiet")) return;
+    var n = load("liber:edge-turns", 0) + 1;
+    save("liber:edge-turns", n);
+    if (n >= EDGE_HINTS) root.classList.add("lx-edge-quiet");
+  }
+  /* Swipes and taps on the facing (picture) page turn pages too, except on the map, the picture strip,
+     buttons and links. A tap on the big picture still opens it. */
+  function facingInput(pane) {
+    var fx = null, fy = 0;
+    function skip(t) { return t.closest(".lx-fp-map, .lx-map, .lx-fp-strip, .lx-fp-tabs, a, button, input, video, label"); }
+    pane.addEventListener("touchstart", function (e) {
+      fx = scrollMode || skip(e.target) && !e.target.closest(".lx-fp-big") ? null : e.touches[0].clientX; fy = e.touches[0].clientY;
+    }, { passive: true });
+    pane.addEventListener("touchend", function (e) {
+      if (fx === null) return;
+      var dx = e.changedTouches[0].clientX - fx, dy = e.changedTouches[0].clientY - fy;
+      fx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
+    });
+    /* The big-picture button fills the page; only a tap on the picture itself opens it. */
+    pane.addEventListener("click", function (e) {
+      var big = e.target.closest(".lx-fp-big"), pic = big && big.querySelector("img, video");
+      if (!big || !pic || scrollMode) return;
+      var r = pic.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+      e.stopPropagation(); e.preventDefault();
+      if (openSheet) { closeSheet(); return; }
+      go(1);
+    }, true);
+    pane.addEventListener("click", function (e) {
+      if (scrollMode || skip(e.target) || String(window.getSelection())) return;
+      if (openSheet) { closeSheet(); return; }
+      go(1);
+    });
+  }
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".lx-map")) return;
     if (e.key === "Escape") return closeSheet();
@@ -3995,7 +4061,8 @@
   var FACING_MEDIA = { pictures: "Pictures", map: "Map" };
   var facing = null, facingPref = load(bookKey + "facing", true) !== false, facingSide = load(bookKey + "facing-side", "right") === "left" ? "left" : "right";
   function facingBook() { return isChapter && !!manifest && manifest.layout === "facing"; }
-  function facingFits() { return innerWidth >= 720 && innerHeight >= 460; }
+  /* Landscape only: a portrait tablet (Fire HD 10 at 800 wide, iPad at 820) would leave the text a phone-wide strip. */
+  function facingFits() { return innerWidth >= 720 && innerHeight >= 460 && innerWidth > innerHeight; }
   function facingWanted() { return facingBook() && twoPages && facingPref && facingFits(); }
   function facingTabs() {
     var out = [];
@@ -4015,6 +4082,9 @@
       ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
         "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
       "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
+      /* Leave the outer edge strip (the page-turn arrow) its own gutter, so the map or picture stops short of it
+         instead of running flush to the screen edge under an invisible click zone. */
+      ".lx-fp{padding-right:44px}html.lx-facing-left .lx-fp{padding-right:0;padding-left:44px}html.lx-scroll .lx-fp{padding-left:0;padding-right:0}" +
       ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}" +
       ".lx-fp-body>*{flex:none}" +
       ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
@@ -4077,6 +4147,7 @@
     pane.appendChild(bar);
     if (!document.querySelector(".lx-tabs:not(.lx-fp-tabs)")) { tabsStyle(); }
     document.body.appendChild(pane);
+    facingInput(pane);
     facing.pane = pane; facing.bar = bar; facing.body = pane.querySelector(".lx-fp-body");
     if (tabNow === "map" || tabNow === "pictures") { closePanel(); tabNow = tabText; markTabs(); }
     root.classList.add("lx-facing");
@@ -4245,6 +4316,7 @@
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
   layout();
+  edgeStart();
   fromHash();
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
