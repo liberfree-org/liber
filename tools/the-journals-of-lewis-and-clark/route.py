@@ -133,7 +133,7 @@ def main(rivers):
     res = {
         "liber-journey": "0.2",
         "title": "The route, day by day",
-        "by": "Camp positions chosen by Claude (AI) for the Liber edition from general historical reference, not yet reviewed by a person. Days between known camps are spaced evenly along the river or a straight line, so they are approximate. River lines: Natural Earth (public domain). Not OpenStreetMap data.",
+        "by": "Camp positions chosen by Claude (AI) for the Liber edition from general historical reference. Days between known camps are spaced evenly along the river or a straight line, so they are approximate. River lines: Natural Earth (public domain). Not OpenStreetMap data.",
         "ai": True,
         "licence": "CC-BY-4.0",
         "range": [out[0]["date"], out[-1]["date"]],

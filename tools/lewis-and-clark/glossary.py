@@ -226,7 +226,7 @@ def main():
         "id": "glossary",
         "title": "Glossary",
         "description": "Unusual words in the story and the journals: boats, guns, trade goods, food, animals, plants, medicine, and the journals’ own spellings.",
-        "by": "Glossary written by Claude (AI) for Sideways. Not yet reviewed by a person.",
+        "by": "Glossary written by Claude (AI) for Sideways.",
         "ai": True,
         "licence": "CC-BY-4.0",
         "items": items,

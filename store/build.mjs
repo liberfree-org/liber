@@ -610,7 +610,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
   <li><strong>No DRM, ever.</strong> No locks, no account needed to read, no device limits.</li>
   <li><strong>Any reader opens it.</strong> Our books are <a href="https://liberfree.org">Liber</a> books: plain web pages in a folder. Any web browser reads them, on any device, today and in fifty years.</li>
   <li><strong>The page stays clean.</strong> Maps, pictures, audio and notes sit one tap away, never in the way of the text.</li>
-  <li><strong>Every link is permanent.</strong> Share a single sentence, and it opens at that sentence for whoever you send it to.</li>
+  <li><strong>Every link is permanent.</strong> Share a single paragraph, and it opens at that paragraph for whoever you send it to.</li>
 </ul>
 <h2>What we do</h2>
 <p><strong>A store.</strong> Books in the open Liber format. For now that means classics in the public domain, free to read and free to keep. More are coming.</p>
