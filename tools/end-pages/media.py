@@ -119,7 +119,7 @@ def text_page(b):
 
 
 def pictures_page(b):
-    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it on its day.")]
+    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it on its day. Note: there are sometimes multiple pictures per page.")]
     plates = b.layer("plates")
     if plates and plates.get("items"):
         out.append("<h2>Before and after the journey</h2><ul>")
