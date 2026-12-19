@@ -247,7 +247,8 @@
       box.classList.toggle("lx-today-sat", mode === "satellite");
       if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
       var legend = box.querySelector(".lx-site-legend");
-      if (mode === "book") { if (legend) legend.remove(); }
+      /* No sites to visit (a plain modern map of the route): no legend. */
+      if (mode === "book" || !(t.sites || []).length && !t.campgrounds) { if (legend) legend.remove(); }
       else if (!legend) {
         legend = document.createElement("div"); legend.className = "lx-site-legend";
         legend.innerHTML = Object.keys(SITE_KINDS).map(function (k) { return '<span><i class="lx-site-' + k + '"></i>' + SITE_KINDS[k] + "</span>"; }).join("") +
