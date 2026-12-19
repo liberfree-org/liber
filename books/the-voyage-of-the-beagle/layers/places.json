@@ -1,0 +1,1195 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Beagle’s voyage round the world, 1831–36.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the places Darwin visited in order and do not follow the Beagle’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "devonport",
+ "author": "Darwin",
+ "view": {
+  "world": true,
+  "center": [
+   -40,
+   -10
+  ],
+  "zoom": 1.1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "devonport",
+   "name": "Devonport",
+   "lat": 50.37,
+   "lon": -4.17,
+   "region": "Atlantic",
+   "about": "The Beagle sailed from here on 27 December 1831.",
+   "major": true,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "porto-praya",
+   "name": "Porto Praya",
+   "lat": 14.92,
+   "lon": -23.51,
+   "region": "Atlantic",
+   "about": "Praia, Cape Verde Islands: Darwin’s first landfall in the tropics and his first look at volcanic geology.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c024-p0037"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "st-pauls-rocks",
+   "name": "St. Paul’s Rocks",
+   "lat": 0.92,
+   "lon": -29.35,
+   "region": "Atlantic",
+   "about": "Bare rocks in mid-Atlantic, white with seabirds.",
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "bahia",
+   "name": "Bahia",
+   "lat": -12.97,
+   "lon": -38.51,
+   "region": "Brazil",
+   "about": "Salvador, Brazil: Darwin’s first tropical forest.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0021",
+    "c006-p0017",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-p0018",
+    "c011-p0027",
+    "c012-p0049",
+    "c014-p0024",
+    "c018-p0031",
+    "c019-p0060",
+    "c024-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.9,
+   "lon": -43.17,
+   "region": "Brazil",
+   "about": "Months ashore at Botafogo; an excursion north past Cape Frio; Darwin’s anger at slavery.",
+   "major": true,
+   "named": [
+    "c005-h",
+    "c006-p0002",
+    "c008-p0028",
+    "c013-p0008",
+    "c016-p0021",
+    "c024-p0035"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "montevideo",
+   "name": "Monte Video",
+   "lat": -34.9,
+   "lon": -56.2,
+   "region": "River Plate",
+   "about": "Montevideo, Uruguay, the Beagle’s base for surveying the River Plate.",
+   "major": true,
+   "named": [
+    "c006-p0001",
+    "c007-p0030",
+    "c008-p0028",
+    "c009-p0027",
+    "c010-p0028",
+    "c011-p0002",
+    "c012-p0028",
+    "c013-p0008"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "maldonado",
+   "name": "Maldonado",
+   "lat": -34.9,
+   "lon": -54.95,
+   "region": "River Plate",
+   "about": "Ten weeks collecting birds, snakes and rodents.",
+   "named": [
+    "c006-h",
+    "c007-p0002",
+    "c008-p0027",
+    "c010-p0026",
+    "c011-p0003",
+    "c013-p0033"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "colonia",
+   "name": "Colonia del Sacramento",
+   "lat": -34.47,
+   "lon": -57.84,
+   "region": "River Plate",
+   "about": "Old Portuguese town across the river from Buenos Aires.",
+   "named": [],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.6,
+   "lon": -58.37,
+   "region": "River Plate",
+   "about": "End of Darwin’s long ride north from Bahía Blanca.",
+   "major": true,
+   "named": [
+    "c006-p0015",
+    "c007-p0006",
+    "c008-p0002",
+    "c009-h",
+    "c010-h",
+    "c011-p0004",
+    "c012-p0024",
+    "c014-p0004",
+    "c015-p0024",
+    "c018-p0031"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "santa-fe",
+   "name": "Santa Fe",
+   "lat": -31.63,
+   "lon": -60.7,
+   "region": "River Plate",
+   "about": "Up the Paraná; fossil bones and a revolution that held Darwin up.",
+   "named": [],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "rio-negro",
+   "name": "Rio Negro",
+   "lat": -40.8,
+   "lon": -63.0,
+   "region": "Patagonia",
+   "about": "Patagones (Carmen de Patagones), where Darwin set out overland.",
+   "named": [
+    "c007-h",
+    "c008-p0008",
+    "c010-p0005",
+    "c011-p0004",
+    "c012-p0014",
+    "c013-p0008",
+    "c014-p0004",
+    "c015-p0028",
+    "c016-p0016"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "bahia-blanca",
+   "name": "Bahia Blanca",
+   "lat": -38.72,
+   "lon": -62.27,
+   "region": "Patagonia",
+   "about": "Punta Alta, where Darwin dug out giant extinct mammals.",
+   "major": true,
+   "named": [
+    "c006-p0017",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-p0018",
+    "c011-p0027",
+    "c012-p0049",
+    "c014-p0024",
+    "c018-p0031",
+    "c019-p0060"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "sierra-ventana",
+   "name": "Sierra Ventana",
+   "lat": -38.13,
+   "lon": -61.8,
+   "region": "Patagonia",
+   "about": "Hills on the ride to Buenos Aires.",
+   "named": [
+    "c008-p0033",
+    "c009-p0001"
+   ],
+   "first": "c008-p0033"
+  },
+  {
+   "id": "port-desire",
+   "name": "Port Desire",
+   "lat": -47.75,
+   "lon": -65.9,
+   "region": "Patagonia",
+   "about": "Puerto Deseado, Patagonia.",
+   "named": [
+    "c007-p0012",
+    "c008-p0019",
+    "c009-p0003",
+    "c011-p0001",
+    "c012-p0014",
+    "c021-p0053"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "st-julian",
+   "name": "Port St. Julian",
+   "lat": -49.3,
+   "lon": -67.72,
+   "region": "Patagonia",
+   "about": "Where Darwin found the bones of Macrauchenia.",
+   "named": [
+    "c007-p0012",
+    "c011-p0001",
+    "c012-p0002",
+    "c016-p0036"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "santa-cruz",
+   "name": "Santa Cruz River",
+   "lat": -50.0,
+   "lon": -68.5,
+   "region": "Patagonia",
+   "about": "Boats hauled 140 miles upriver toward the Andes.",
+   "major": true,
+   "named": [],
+   "first": "c012-h"
+  },
+  {
+   "id": "falklands",
+   "name": "Falkland Islands",
+   "lat": -51.7,
+   "lon": -59.0,
+   "region": "Patagonia",
+   "about": "Berkeley Sound, East Falkland, visited twice.",
+   "major": true,
+   "named": [
+    "c006-p0016",
+    "c009-p0011",
+    "c012-h",
+    "c013-p0002",
+    "c014-p0013",
+    "c016-p0031",
+    "c020-p0050"
+   ],
+   "first": "c006-p0016"
+  },
+  {
+   "id": "good-success",
+   "name": "Good Success Bay",
+   "lat": -54.8,
+   "lon": -65.25,
+   "region": "Tierra del Fuego",
+   "about": "First anchorage in Tierra del Fuego and first meeting with the Fuegians.",
+   "major": true,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "beagle-channel",
+   "name": "Beagle Channel",
+   "lat": -54.88,
+   "lon": -68.5,
+   "region": "Tierra del Fuego",
+   "about": "Boat journey to return Jemmy Button and his companions to Woollya.",
+   "major": true,
+   "named": [
+    "c013-p0001",
+    "c014-p0005"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "wollaston",
+   "name": "Wollaston Island",
+   "lat": -55.6,
+   "lon": -67.4,
+   "region": "Tierra del Fuego",
+   "about": "Where Darwin saw Fuegians he thought the most abject he had met.",
+   "named": [
+    "c013-p0018"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "port-famine",
+   "name": "Port Famine",
+   "lat": -53.63,
+   "lon": -70.93,
+   "region": "Tierra del Fuego",
+   "about": "Strait of Magellan; Darwin climbed Mount Tarn from here.",
+   "major": true,
+   "named": [
+    "c011-p0043",
+    "c013-p0011",
+    "c014-p0001"
+   ],
+   "first": "c011-p0043"
+  },
+  {
+   "id": "chiloe",
+   "name": "Chiloé",
+   "lat": -42.6,
+   "lon": -73.9,
+   "region": "Chile",
+   "about": "Wet, wooded island surveyed for months.",
+   "major": true,
+   "named": [],
+   "first": "c016-h"
+  },
+  {
+   "id": "castro",
+   "name": "Castro",
+   "lat": -42.48,
+   "lon": -73.76,
+   "region": "Chile",
+   "about": "Old capital of Chiloé.",
+   "named": [
+    "c016-p0001",
+    "c017-p0004"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "chonos",
+   "name": "Chonos Archipelago",
+   "lat": -45.0,
+   "lon": -74.3,
+   "region": "Chile",
+   "about": "Maze of islands south of Chiloé.",
+   "named": [
+    "c010-p0007",
+    "c016-p0001",
+    "c017-p0034"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "valdivia",
+   "name": "Valdivia",
+   "lat": -39.81,
+   "lon": -73.25,
+   "region": "Chile",
+   "about": "Darwin felt the great earthquake of 20 February 1835 here.",
+   "named": [
+    "c014-p0025",
+    "c017-p0001",
+    "c022-p0006"
+   ],
+   "first": "c014-p0025"
+  },
+  {
+   "id": "concepcion",
+   "name": "Concepción",
+   "lat": -36.83,
+   "lon": -73.05,
+   "region": "Chile",
+   "about": "City ruined by the 1835 earthquake; the land rose several feet.",
+   "major": true,
+   "named": [],
+   "first": "c017-h"
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaiso",
+   "lat": -33.05,
+   "lon": -71.62,
+   "region": "Chile",
+   "about": "Base for Darwin’s excursions into the Andes.",
+   "major": true,
+   "named": [
+    "c004-p0029",
+    "c012-p0016",
+    "c015-p0001",
+    "c016-p0002",
+    "c017-p0028",
+    "c018-p0001",
+    "c019-p0002"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "lat": -33.45,
+   "lon": -70.67,
+   "region": "Chile",
+   "about": "Capital of Chile.",
+   "named": [
+    "c015-p0001",
+    "c017-p0018",
+    "c018-p0003"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "portillo",
+   "name": "Portillo Pass",
+   "lat": -32.83,
+   "lon": -70.13,
+   "region": "Chile",
+   "about": "Darwin crossed the Andes to Mendoza and back by the Uspallata Pass.",
+   "major": true,
+   "named": [
+    "c018-p0001",
+    "c019-p0035"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "mendoza",
+   "name": "Mendoza",
+   "lat": -32.89,
+   "lon": -68.84,
+   "region": "Chile",
+   "about": "Argentine town on the far side of the Andes.",
+   "named": [
+    "c005-p0033",
+    "c010-p0002",
+    "c018-p0001"
+   ],
+   "first": "c005-p0033"
+  },
+  {
+   "id": "coquimbo",
+   "name": "Coquimbo",
+   "lat": -29.95,
+   "lon": -71.34,
+   "region": "Chile",
+   "about": "Ride north along the coast; mines and raised terraces.",
+   "named": [
+    "c005-p0006",
+    "c018-p0010",
+    "c019-p0001"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "copiapo",
+   "name": "Copiapó",
+   "lat": -27.37,
+   "lon": -70.33,
+   "region": "Chile",
+   "about": "End of the ride north through the desert.",
+   "named": [
+    "c018-p0010",
+    "c019-p0001"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "iquique",
+   "name": "Iquique",
+   "lat": -20.21,
+   "lon": -70.15,
+   "region": "Peru",
+   "about": "Desert port; saltpeter works.",
+   "named": [
+    "c018-p0033",
+    "c019-p0001"
+   ],
+   "first": "c018-p0033"
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.05,
+   "lon": -77.15,
+   "region": "Peru",
+   "about": "Port of Lima; the Beagle waited here during unrest.",
+   "major": true,
+   "named": [
+    "c017-p0028",
+    "c019-p0001"
+   ],
+   "first": "c017-p0028"
+  },
+  {
+   "id": "galapagos",
+   "name": "Galápagos Islands",
+   "lat": -0.6,
+   "lon": -90.5,
+   "region": "Galápagos",
+   "about": "Charles, Chatham, Albemarle and James islands: giant tortoises, finches and the puzzle of island species.",
+   "major": true,
+   "named": [],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "lat": -17.53,
+   "lon": -149.57,
+   "region": "Pacific",
+   "about": "Matavai Bay; an excursion into the mountains.",
+   "major": true,
+   "named": [
+    "c020-p0037",
+    "c021-h",
+    "c022-p0010",
+    "c024-p0005"
+   ],
+   "first": "c020-p0037"
+  },
+  {
+   "id": "bay-of-islands",
+   "name": "Bay of Islands",
+   "lat": -35.25,
+   "lon": 174.1,
+   "region": "Pacific",
+   "about": "New Zealand: missionaries at Waimate.",
+   "major": true,
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "region": "Australia",
+   "about": "Darwin rode inland over the Blue Mountains to Bathurst.",
+   "major": true,
+   "named": [
+    "c021-p0035",
+    "c022-p0001"
+   ],
+   "first": "c021-p0035"
+  },
+  {
+   "id": "bathurst",
+   "name": "Bathurst",
+   "lat": -33.42,
+   "lon": 149.58,
+   "region": "Australia",
+   "about": "Farthest point of the ride inland.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart Town",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Australia",
+   "about": "Tasmania.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "king-george",
+   "name": "King George’s Sound",
+   "lat": -35.03,
+   "lon": 117.88,
+   "region": "Australia",
+   "about": "Albany, Western Australia.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "keeling",
+   "name": "Keeling Islands",
+   "lat": -12.12,
+   "lon": 96.87,
+   "region": "Indian Ocean",
+   "about": "Coral atoll that shaped Darwin’s theory of coral reefs.",
+   "major": true,
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "mauritius",
+   "name": "Mauritius",
+   "lat": -20.16,
+   "lon": 57.5,
+   "region": "Indian Ocean",
+   "about": "Port Louis.",
+   "major": true,
+   "named": [
+    "c019-p0030",
+    "c020-p0018",
+    "c023-p0003",
+    "c024-h"
+   ],
+   "first": "c019-p0030"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Indian Ocean",
+   "about": "The Cape of Good Hope; Darwin met the astronomer John Herschel.",
+   "named": [
+    "c008-p0009"
+   ],
+   "first": "c008-p0009"
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.93,
+   "lon": -5.72,
+   "region": "Homeward",
+   "about": "Darwin lodged near Napoleon’s tomb.",
+   "major": true,
+   "named": [
+    "c004-p0003",
+    "c019-p0030",
+    "c020-p0039",
+    "c021-p0018",
+    "c024-p0001"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "ascension",
+   "name": "Ascension",
+   "lat": -7.93,
+   "lon": -14.37,
+   "region": "Homeward",
+   "about": "Island garrison in mid-Atlantic.",
+   "named": [
+    "c004-p0018",
+    "c023-p0010",
+    "c024-p0001"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "pernambuco",
+   "name": "Pernambuco",
+   "lat": -8.05,
+   "lon": -34.88,
+   "region": "Homeward",
+   "about": "Recife, Brazil: the Beagle crossed back to finish her chain of longitudes.",
+   "named": [
+    "c024-p0001"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.15,
+   "lon": -5.07,
+   "region": "Homeward",
+   "about": "Landed 2 October 1836, nearly five years out.",
+   "major": true,
+   "named": [
+    "c024-p0037"
+   ],
+   "first": "c024-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "devonport",
+    "porto-praya"
+   ],
+   "label": "Plymouth to the Cape Verde Islands"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "porto-praya"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "st-pauls-rocks"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "devonport"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "rio"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "route",
+   "route": [
+    "porto-praya",
+    "st-pauls-rocks",
+    "bahia",
+    "rio"
+   ],
+   "label": "Across the equator to Brazil"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "mention",
+   "place": "bahia"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "rio",
+    "montevideo",
+    "maldonado"
+   ],
+   "label": "South to the River Plate"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "montevideo"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "mention",
+   "place": "maldonado"
+  },
+  {
+   "at": "c007-h",
+   "kind": "route",
+   "route": [
+    "maldonado",
+    "rio-negro"
+   ],
+   "label": "To Patagones"
+  },
+  {
+   "at": "c007-h",
+   "kind": "mention",
+   "place": "rio-negro"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "rio-negro",
+    "bahia-blanca"
+   ],
+   "label": "Overland to Bahia Blanca"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "bahia-blanca"
+  },
+  {
+   "at": "c009-h",
+   "kind": "mention",
+   "place": "buenos-aires"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "bahia-blanca",
+    "sierra-ventana",
+    "buenos-aires"
+   ],
+   "label": "The ride to Buenos Aires"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "sierra-ventana"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "buenos-aires",
+    "santa-fe"
+   ],
+   "label": "Up the Paraná to Santa Fe"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "mention",
+   "place": "santa-fe"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "montevideo",
+    "port-desire",
+    "st-julian"
+   ],
+   "label": "South along the Patagonian coast"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "colonia"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "port-desire"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "st-julian"
+  },
+  {
+   "at": "c012-h",
+   "kind": "route",
+   "route": [
+    "st-julian",
+    "falklands",
+    "santa-cruz"
+   ],
+   "label": "The Falklands and the Santa Cruz River"
+  },
+  {
+   "at": "c012-h",
+   "kind": "mention",
+   "place": "santa-cruz"
+  },
+  {
+   "at": "c012-p0024",
+   "kind": "mention",
+   "place": "falklands"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "route",
+   "route": [
+    "good-success",
+    "beagle-channel",
+    "wollaston"
+   ],
+   "label": "Tierra del Fuego"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "good-success"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "beagle-channel"
+  },
+  {
+   "at": "c013-p0018",
+   "kind": "mention",
+   "place": "wollaston"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "route",
+   "route": [
+    "falklands",
+    "port-famine"
+   ],
+   "label": "Into the Strait of Magellan"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "mention",
+   "place": "port-famine"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "route",
+   "route": [
+    "port-famine",
+    "valparaiso",
+    "santiago"
+   ],
+   "label": "Up the Pacific coast to Valparaiso"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "valparaiso"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "santiago"
+  },
+  {
+   "at": "c016-h",
+   "kind": "route",
+   "route": [
+    "valparaiso",
+    "chiloe",
+    "chonos"
+   ],
+   "label": "Chiloé and the Chonos"
+  },
+  {
+   "at": "c016-h",
+   "kind": "mention",
+   "place": "chiloe"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "castro"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "chonos"
+  },
+  {
+   "at": "c017-h",
+   "kind": "route",
+   "route": [
+    "chiloe",
+    "valdivia",
+    "concepcion"
+   ],
+   "label": "North again through the earthquake"
+  },
+  {
+   "at": "c017-h",
+   "kind": "mention",
+   "place": "concepcion"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "valdivia"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "valparaiso",
+    "portillo",
+    "mendoza"
+   ],
+   "label": "Across the Andes"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "mention",
+   "place": "portillo"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "mention",
+   "place": "mendoza"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "route",
+   "route": [
+    "valparaiso",
+    "coquimbo",
+    "copiapo",
+    "iquique",
+    "callao"
+   ],
+   "label": "North to Peru"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "mention",
+   "place": "coquimbo"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "mention",
+   "place": "copiapo"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "mention",
+   "place": "iquique"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "mention",
+   "place": "callao"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "callao",
+    "galapagos"
+   ],
+   "label": "Out to the Galápagos"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "mention",
+   "place": "galapagos"
+  },
+  {
+   "at": "c021-h",
+   "kind": "route",
+   "route": [
+    "galapagos",
+    "tahiti",
+    "bay-of-islands"
+   ],
+   "label": "Across the Pacific"
+  },
+  {
+   "at": "c021-h",
+   "kind": "mention",
+   "place": "tahiti"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "mention",
+   "place": "bay-of-islands"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "route",
+   "route": [
+    "bay-of-islands",
+    "sydney",
+    "hobart",
+    "king-george"
+   ],
+   "label": "Australia"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "bathurst"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "hobart"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "king-george"
+  },
+  {
+   "at": "c023-h",
+   "kind": "route",
+   "route": [
+    "king-george",
+    "keeling"
+   ],
+   "label": "Into the Indian Ocean"
+  },
+  {
+   "at": "c023-h",
+   "kind": "mention",
+   "place": "keeling"
+  },
+  {
+   "at": "c024-h",
+   "kind": "route",
+   "route": [
+    "keeling",
+    "mauritius",
+    "cape-town",
+    "st-helena",
+    "ascension",
+    "pernambuco",
+    "falmouth"
+   ],
+   "label": "Home by Brazil"
+  },
+  {
+   "at": "c024-h",
+   "kind": "mention",
+   "place": "mauritius"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "mention",
+   "place": "st-helena"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "mention",
+   "place": "ascension"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "mention",
+   "place": "pernambuco"
+  },
+  {
+   "at": "c024-p0009",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c024-p0037",
+   "kind": "mention",
+   "place": "falmouth"
+  }
+ ]
+}

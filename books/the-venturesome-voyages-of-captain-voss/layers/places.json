@@ -1,0 +1,1033 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The courses of the Xora, the Tilikum and the Sea Queen.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "victoria",
+ "author": "Voss",
+ "view": {
+  "world": true,
+  "center": [
+   -170,
+   0
+  ],
+  "zoom": 0.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "victoria",
+   "name": "Victoria, B.C.",
+   "lat": 48.42,
+   "lon": -123.37,
+   "region": "North America",
+   "about": "Voss’s home port; start of the Xora and Tilikum voyages.",
+   "major": true,
+   "named": [],
+   "first": "c001-h"
+  },
+  {
+   "id": "san-blas",
+   "name": "San Blas",
+   "lat": 21.54,
+   "lon": -105.29,
+   "region": "North America",
+   "about": "Mexican port visited by the Xora.",
+   "named": [
+    "c004-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "acapulco",
+   "name": "Acapulco",
+   "lat": 16.85,
+   "lon": -99.88,
+   "region": "North America",
+   "about": "Mexican Pacific port.",
+   "named": [
+    "c002-p0011",
+    "c004-p0019"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "cocos",
+   "name": "Cocos Island",
+   "lat": 5.53,
+   "lon": -87.06,
+   "region": "South and Central America",
+   "about": "The treasure island.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0002",
+    "c003-p0002",
+    "c004-p0036",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0004",
+    "c025-p0005",
+    "c035-p0001"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.06,
+   "lon": -77.15,
+   "region": "South and Central America",
+   "about": "The port of Lima, Peru.",
+   "named": [
+    "c006-p0004",
+    "c007-p0013",
+    "c035-p0005"
+   ],
+   "first": "c006-p0004"
+  },
+  {
+   "id": "dodges-cove",
+   "name": "Dodger Cove, Barkley Sound",
+   "lat": 48.84,
+   "lon": -125.2,
+   "region": "North America",
+   "about": "West coast of Vancouver Island, last stop before the open Pacific.",
+   "named": [],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "penrhyn",
+   "name": "Penrhyn",
+   "lat": -9.0,
+   "lon": -158.05,
+   "region": "Pacific Islands",
+   "about": "First landfall, after 2,000-odd miles: Tongareva atoll.",
+   "major": true,
+   "named": [
+    "c012-p0018",
+    "c013-h",
+    "c014-p0007",
+    "c015-p0006",
+    "c021-p0003"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "manihiki",
+   "name": "Manihiki",
+   "lat": -10.4,
+   "lon": -161.0,
+   "region": "Pacific Islands",
+   "about": "Cook Islands pearl atoll.",
+   "named": [],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "danger",
+   "name": "Danger Island",
+   "lat": -10.9,
+   "lon": -165.85,
+   "region": "Pacific Islands",
+   "about": "Pukapuka atoll.",
+   "named": [
+    "c015-h"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "apia",
+   "name": "Apia, Samoa",
+   "lat": -13.83,
+   "lon": -171.76,
+   "region": "Pacific Islands",
+   "about": "Port of Samoa.",
+   "major": true,
+   "named": [],
+   "first": "c015-p0006"
+  },
+  {
+   "id": "niuafoou",
+   "name": "Niuafoʻou",
+   "lat": -15.6,
+   "lon": -175.63,
+   "region": "Pacific Islands",
+   "about": "Volcanic island of Tonga.",
+   "named": [],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "suva",
+   "name": "Suva, Fiji",
+   "lat": -18.14,
+   "lon": 178.44,
+   "region": "Pacific Islands",
+   "about": "Luxton leaves; Begent joins.",
+   "major": true,
+   "named": [],
+   "first": "c016-p0011"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Australia",
+   "about": "After Begent’s loss, Voss reaches Australia alone.",
+   "major": true,
+   "named": [
+    "c013-p0023",
+    "c017-p0001",
+    "c018-h",
+    "c019-p0009"
+   ],
+   "first": "c013-p0023"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Australia",
+   "about": "The Tilikum is wrecked and rebuilt.",
+   "named": [
+    "c017-p0006",
+    "c018-p0034",
+    "c019-p0015",
+    "c020-p0007",
+    "c021-p0002",
+    "c024-p0002",
+    "c036-p0007",
+    "c037-p0018",
+    "c038-p0002",
+    "c044-p0029"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide",
+   "lat": -34.93,
+   "lon": 138.6,
+   "region": "Australia",
+   "about": "Capital of South Australia.",
+   "named": [
+    "c021-h"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Australia",
+   "about": "Capital of Tasmania.",
+   "named": [
+    "c021-p0012",
+    "c022-h"
+   ],
+   "first": "c021-p0006"
+  },
+  {
+   "id": "invercargill",
+   "name": "Invercargill",
+   "lat": -46.41,
+   "lon": 168.35,
+   "region": "New Zealand",
+   "about": "First New Zealand port.",
+   "named": [
+    "c022-p0007",
+    "c023-p0001"
+   ],
+   "first": "c022-p0007"
+  },
+  {
+   "id": "dunedin",
+   "name": "Dunedin",
+   "lat": -45.87,
+   "lon": 170.5,
+   "region": "New Zealand",
+   "about": "The City of the Macs.",
+   "named": [
+    "c023-p0005",
+    "c024-p0008"
+   ],
+   "first": "c023-p0005"
+  },
+  {
+   "id": "christchurch",
+   "name": "Christchurch",
+   "lat": -43.53,
+   "lon": 172.64,
+   "region": "New Zealand",
+   "about": "A practical demonstration.",
+   "named": [
+    "c023-p0013",
+    "c024-h"
+   ],
+   "first": "c023-p0005"
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington",
+   "lat": -41.29,
+   "lon": 174.78,
+   "region": "New Zealand",
+   "about": "New Zealand’s capital.",
+   "named": [
+    "c022-p0001",
+    "c025-p0001",
+    "c028-p0017"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "wanganui",
+   "name": "Wanganui",
+   "lat": -39.93,
+   "lon": 175.05,
+   "region": "New Zealand",
+   "about": "Ladies on board.",
+   "named": [
+    "c026-h",
+    "c027-p0001",
+    "c044-p0051"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "new-plymouth",
+   "name": "New Plymouth",
+   "lat": -39.06,
+   "lon": 174.08,
+   "region": "New Zealand",
+   "about": "Taranaki port; the frontispiece photograph.",
+   "named": [
+    "c016-p0016",
+    "c027-h",
+    "c028-p0001"
+   ],
+   "first": "c016-p0016"
+  },
+  {
+   "id": "nelson",
+   "name": "Nelson",
+   "lat": -41.27,
+   "lon": 173.28,
+   "region": "New Zealand",
+   "about": "Pelorus Jack’s waters nearby.",
+   "named": [
+    "c028-h",
+    "c032-p0004"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.85,
+   "lon": 174.76,
+   "region": "New Zealand",
+   "about": "Leaves 17 August 1903.",
+   "major": true,
+   "named": [
+    "c029-h",
+    "c030-p0001",
+    "c031-p0009",
+    "c034-p0019"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "niue",
+   "name": "Savage Island (Niue)",
+   "lat": -19.05,
+   "lon": -169.87,
+   "region": "Pacific Islands",
+   "about": "Missionary and trader.",
+   "named": [],
+   "first": "c030-h"
+  },
+  {
+   "id": "new-hebrides",
+   "name": "New Hebrides",
+   "lat": -15.5,
+   "lon": 167.5,
+   "region": "Pacific Islands",
+   "about": "Now Vanuatu.",
+   "named": [
+    "c030-p0002",
+    "c031-p0001"
+   ],
+   "first": "c030-h"
+  },
+  {
+   "id": "thursday",
+   "name": "Thursday Island",
+   "lat": -10.58,
+   "lon": 142.22,
+   "region": "Australia",
+   "about": "Pearl-shell port in Torres Strait.",
+   "major": true,
+   "named": [
+    "c030-p0034",
+    "c031-h",
+    "c032-p0005"
+   ],
+   "first": "c030-p0034"
+  },
+  {
+   "id": "keeling",
+   "name": "Cocos (Keeling) Islands",
+   "lat": -12.17,
+   "lon": 96.84,
+   "region": "Indian Ocean",
+   "about": "Indian Ocean atoll.",
+   "named": [
+    "c028-p0002",
+    "c031-p0010",
+    "c032-h",
+    "c033-p0009"
+   ],
+   "first": "c028-p0002"
+  },
+  {
+   "id": "rodrigues",
+   "name": "Rodrigues",
+   "lat": -19.7,
+   "lon": 63.42,
+   "region": "Indian Ocean",
+   "about": "Island east of Mauritius.",
+   "named": [],
+   "first": "c032-h"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.86,
+   "lon": 31.03,
+   "region": "Africa",
+   "about": "Natal, South Africa.",
+   "major": true,
+   "named": [
+    "c029-p0015",
+    "c032-p0013",
+    "c033-p0012",
+    "c034-h"
+   ],
+   "first": "c029-p0015"
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.2,
+   "lon": 28.05,
+   "region": "Africa",
+   "about": "The Tilikum by rail.",
+   "named": [
+    "c034-p0028",
+    "c035-h"
+   ],
+   "first": "c034-p0028"
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.75,
+   "lon": 28.19,
+   "region": "Africa",
+   "about": "Landlocked Pretoria.",
+   "named": [
+    "c034-p0028",
+    "c036-h",
+    "c038-p0010"
+   ],
+   "first": "c034-p0028"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Africa",
+   "about": "Leaves 14 April 1904.",
+   "major": true,
+   "named": [
+    "c036-h",
+    "c037-p0017",
+    "c038-p0005"
+   ],
+   "first": "c036-h"
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.7,
+   "region": "Atlantic",
+   "about": "Napoleon’s island.",
+   "named": [
+    "c037-h"
+   ],
+   "first": "c037-h"
+  },
+  {
+   "id": "pernambuco",
+   "name": "Pernambuco (Recife)",
+   "lat": -8.05,
+   "lon": -34.88,
+   "region": "Atlantic",
+   "about": "Brazil.",
+   "named": [],
+   "first": "c037-h"
+  },
+  {
+   "id": "azores",
+   "name": "Azores",
+   "lat": 37.74,
+   "lon": -25.67,
+   "region": "Atlantic",
+   "about": "A royal reception.",
+   "named": [
+    "c038-p0008",
+    "c039-h"
+   ],
+   "first": "c038-p0008"
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.39,
+   "lon": 1.38,
+   "region": "Atlantic",
+   "about": "End of the Tilikum voyage, 2 September 1904.",
+   "major": true,
+   "named": [
+    "c016-p0018",
+    "c040-p0006"
+   ],
+   "first": "c016-p0018"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.44,
+   "lon": 139.64,
+   "region": "Japan",
+   "about": "Start and end of the Sea Queen cruise, 1912.",
+   "major": true,
+   "named": [
+    "c028-p0017",
+    "c041-p0001",
+    "c042-p0022",
+    "c044-p0008"
+   ],
+   "first": "c028-p0017"
+  },
+  {
+   "id": "aikawa",
+   "name": "Aikawa (Ayukawa)",
+   "lat": 38.3,
+   "lon": 141.5,
+   "region": "Japan",
+   "about": "Whaling station near Kinkasan, south of Sendai, where the Sea Queen was repaired.",
+   "named": [
+    "c041-p0030",
+    "c042-p0001"
+   ],
+   "first": "c041-p0030"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "acapulco"
+   ],
+   "label": "The Xora sails south, 1897"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "mention",
+   "place": "acapulco"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "mention",
+   "place": "acapulco"
+  },
+  {
+   "at": "c004-p0030",
+   "kind": "route",
+   "route": [
+    "acapulco",
+    "san-blas",
+    "cocos"
+   ],
+   "label": "To Cocos Island"
+  },
+  {
+   "at": "c004-p0030",
+   "kind": "mention",
+   "place": "san-blas"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "mention",
+   "place": "cocos"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "cocos"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "mention",
+   "place": "callao"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "route",
+   "route": [
+    "cocos",
+    "callao"
+   ],
+   "label": "Down the South American coast"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "mention",
+   "place": "callao"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "dodges-cove"
+   ],
+   "label": "The Tilikum leaves Victoria, 21 May 1901"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "mention",
+   "place": "dodges-cove"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "dodges-cove"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "dodges-cove",
+    "penrhyn"
+   ],
+   "label": "Across the Pacific to Penrhyn"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "mention",
+   "place": "penrhyn"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "mention",
+   "place": "manihiki"
+  },
+  {
+   "at": "c015-p0002",
+   "kind": "mention",
+   "place": "danger"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "route",
+   "route": [
+    "penrhyn",
+    "manihiki",
+    "danger",
+    "apia"
+   ],
+   "label": "Manihiki, Danger Island and Samoa"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "mention",
+   "place": "apia"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "niuafoou"
+  },
+  {
+   "at": "c016-p0011",
+   "kind": "route",
+   "route": [
+    "apia",
+    "niuafoou",
+    "suva"
+   ],
+   "label": "To Fiji"
+  },
+  {
+   "at": "c016-p0011",
+   "kind": "mention",
+   "place": "suva"
+  },
+  {
+   "at": "c017-p0015",
+   "kind": "mention",
+   "place": "suva"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "route",
+   "route": [
+    "suva",
+    "sydney"
+   ],
+   "label": "To Sydney; Begent lost on the way"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "melbourne",
+    "adelaide",
+    "hobart"
+   ],
+   "label": "Melbourne, Adelaide and Hobart"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "mention",
+   "place": "adelaide"
+  },
+  {
+   "at": "c021-p0012",
+   "kind": "mention",
+   "place": "hobart"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "hobart"
+  },
+  {
+   "at": "c022-p0007",
+   "kind": "mention",
+   "place": "invercargill"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "mention",
+   "place": "invercargill"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "route",
+   "route": [
+    "hobart",
+    "invercargill",
+    "dunedin",
+    "christchurch"
+   ],
+   "label": "The South Island of New Zealand"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "mention",
+   "place": "dunedin"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "mention",
+   "place": "christchurch"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "mention",
+   "place": "wellington"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "route",
+   "route": [
+    "christchurch",
+    "wellington",
+    "wanganui",
+    "new-plymouth",
+    "nelson",
+    "auckland"
+   ],
+   "label": "Round the North Island to Auckland"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "mention",
+   "place": "wanganui"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "mention",
+   "place": "new-plymouth"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "mention",
+   "place": "nelson"
+  },
+  {
+   "at": "c029-h",
+   "kind": "mention",
+   "place": "auckland"
+  },
+  {
+   "at": "c030-h",
+   "kind": "route",
+   "route": [
+    "auckland",
+    "niue",
+    "new-hebrides"
+   ],
+   "label": "Savage Island and the New Hebrides"
+  },
+  {
+   "at": "c030-h",
+   "kind": "mention",
+   "place": "niue"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "auckland"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "mention",
+   "place": "new-hebrides"
+  },
+  {
+   "at": "c031-h",
+   "kind": "route",
+   "route": [
+    "new-hebrides",
+    "thursday"
+   ],
+   "label": "Through the Great Barrier Reef to Thursday Island"
+  },
+  {
+   "at": "c031-h",
+   "kind": "mention",
+   "place": "thursday"
+  },
+  {
+   "at": "c031-p0001",
+   "kind": "mention",
+   "place": "new-hebrides"
+  },
+  {
+   "at": "c032-h",
+   "kind": "route",
+   "route": [
+    "thursday",
+    "keeling",
+    "rodrigues",
+    "durban"
+   ],
+   "label": "Across the Indian Ocean"
+  },
+  {
+   "at": "c032-h",
+   "kind": "mention",
+   "place": "keeling"
+  },
+  {
+   "at": "c033-h",
+   "kind": "mention",
+   "place": "rodrigues"
+  },
+  {
+   "at": "c034-h",
+   "kind": "mention",
+   "place": "durban"
+  },
+  {
+   "at": "c035-h",
+   "kind": "mention",
+   "place": "johannesburg"
+  },
+  {
+   "at": "c036-h",
+   "kind": "route",
+   "route": [
+    "durban",
+    "cape-town"
+   ],
+   "label": "Durban to Cape Town"
+  },
+  {
+   "at": "c036-h",
+   "kind": "mention",
+   "place": "pretoria"
+  },
+  {
+   "at": "c036-h",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c037-h",
+   "kind": "route",
+   "route": [
+    "cape-town",
+    "st-helena",
+    "pernambuco"
+   ],
+   "label": "St. Helena and Brazil"
+  },
+  {
+   "at": "c037-h",
+   "kind": "mention",
+   "place": "st-helena"
+  },
+  {
+   "at": "c037-h",
+   "kind": "mention",
+   "place": "pernambuco"
+  },
+  {
+   "at": "c037-p0017",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c038-p0014",
+   "kind": "mention",
+   "place": "pernambuco"
+  },
+  {
+   "at": "c039-h",
+   "kind": "route",
+   "route": [
+    "pernambuco",
+    "azores",
+    "margate"
+   ],
+   "label": "The Azores and England"
+  },
+  {
+   "at": "c039-h",
+   "kind": "mention",
+   "place": "azores"
+  },
+  {
+   "at": "c040-p0006",
+   "kind": "mention",
+   "place": "margate"
+  },
+  {
+   "at": "c041-p0001",
+   "kind": "mention",
+   "place": "yokohama"
+  },
+  {
+   "at": "c041-p0030",
+   "kind": "route",
+   "route": [
+    "yokohama",
+    "aikawa"
+   ],
+   "label": "The Sea Queen, 1912"
+  },
+  {
+   "at": "c041-p0030",
+   "kind": "mention",
+   "place": "aikawa"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "route",
+   "route": [
+    "aikawa",
+    "yokohama"
+   ],
+   "label": "The typhoon, and home to Yokohama"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "mention",
+   "place": "aikawa"
+  }
+ ]
+}

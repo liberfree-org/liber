@@ -262,10 +262,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Period photographs of the Italian front, the American Red Cross ambulances and hospital in Milan, the Caporetto retreat, Lake Maggiore and Lake Geneva, placed where the book reaches them.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "The Italian front, Milan, army ranks and drink, Caporetto and the Swiss lakes, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "Literary critique at key moments: themes, symbols, the rain, Frederic Henry’s narration, the plain style, and the war behind it. Tap the underlined opening words.",
       "ai": true,
       "on": false
     },
@@ -284,6 +301,23 @@
       "about": "From Gorizia and the Isonzo to the retreat across the Tagliamento, and the row up Lake Maggiore to Switzerland. The map button lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "translation",
+      "file": "layers/translation.json",
+      "title": "En español",
+      "badge": "Español",
+      "about": "The whole novel in Spanish, paragraph by paragraph, at the same place. AI-translated from the 1929 text, under review by a Spanish-language editor; corrections welcome.",
+      "lang": "es",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "KevinS’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
     }
   ],
   "extras": [
@@ -298,6 +332,12 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     }
-  ]
+  ],
+  "rightsRegion": "US",
+  "rightsNote": "US public domain: first published by Scribner in 1929, public domain in the US since 1 January 2025. Hemingway died in 1961, so the text stays in copyright in life-plus-70 countries (UK, EU) until 1 January 2032."
 }

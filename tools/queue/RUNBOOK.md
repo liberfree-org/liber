@@ -146,6 +146,19 @@ countryside; write `"map": "skipped: why"`. A "places discussed" map is fine for
 of Nations, Paradise Lost "places named"). Invented-but-real-based places (Hardy's Wessex) get the real
 towns.
 
+**Travel books (Charlie, 19 Dec 2026: the standard for every travel book):** any journey book (travel,
+exploration, voyage, expedition; everything on the "Travel the world" and "By Water" paths) always gets:
+1. a places map with the route drawn leg by leg (`routes` in tools/<slug>/places.json; a `"world": true`
+   view when the route crosses oceans);
+2. the Then | Today | Satellite switch: add `"today": "world"` to tools/<slug>/places.json (OpenStreetMap
+   map, EOX Sentinel-2 cloudless satellite, both worldwide). Use `"today": "us"` (USGS National Map)
+   only when the whole route is inside the United States. Presets live in tools/travel/today-basemaps.json;
+   liber-layers copies them into layers/places.json and credits them on places.html;
+3. facing pages: `"layout": "facing"` in books/<slug>/book.json (text on one page, Pictures and Map on the
+   other, on screens 720px and wider).
+Day-by-day journals (Lewis and Clark) keep their journey/route.json format instead; "sites to visit today"
+and campgrounds are extras, only on request.
+
 **Sensitive text:** notes give brief factual context on racist or period passages (Doctor Dolittle,
 Tarzan); they don't rewrite or censor the text.
 
