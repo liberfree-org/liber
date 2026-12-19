@@ -2656,7 +2656,7 @@
     s.querySelectorAll("[data-layer]").forEach(function (box) {
       box.addEventListener("change", function () {
         applyLayers(box.checked ? toggleable().filter(function (id) { return isOn(id) || id === box.dataset.layer; })
-                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
+                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(function () { syncAll(); syncLayerTabs(); });
       });
     });
     var edSel = s.querySelector("[data-edition]");
@@ -3248,6 +3248,7 @@
     notes: '<path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 11h8 M8 15h8"/>',
     people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/>',
     wiki: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
+    glossary: '<path d="M6 3h12v18H6a2 2 0 01-2-2V5a2 2 0 012-2z M4 17a2 2 0 012-2h12 M9 12l2.5-6 2.5 6 M9.8 10h3.4"/>',
     timeline: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     money: '<path d="M15 6.5c-.8-1-2-1.5-3.3-1.5C9.6 5 8.5 6.3 8.5 8c0 4 0 6-2 9.5h9.5 M6.5 12h7"/>',
     mynotes: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>',
@@ -3281,7 +3282,8 @@
     if (notes.length) out.push({ id: "notes", key: "notes", label: "Notes", layers: notes.map(function (l) { return l.id; }) });
     if (layerInfo("people")) out.push({ id: "people", key: "people", label: "People" });
     var wk = first(function (l) { return kindOf(l.id) === "wiki"; });
-    if (wk) out.push({ id: "wiki", key: "wiki", layer: wk.id, label: "Wikipedia" });
+    /* A wiki-kind layer with its own id (a Glossary) is labeled by its title. Its tab shows only while the layer is on. */
+    if (wk) out.push({ id: "wiki", key: wk.id === "wiki" ? "wiki" : "glossary", layer: wk.id, label: wk.id === "wiki" ? "Wikipedia" : wk.title || "Glossary", onlyWhenOn: true });
     if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
     if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
     if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
@@ -3354,6 +3356,16 @@
       if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
     });
   }
+  /* A tab tied to a layer the reader can switch off (the Glossary) hides while that layer is off. */
+  function syncLayerTabs() {
+    if (!tabsBar) return;
+    tabList.forEach(function (t) {
+      if (!t.onlyWhenOn) return;
+      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = isOn(t.layer);
+      if (b) b.style.display = on ? "" : "none";
+      if (!on && tabNow === t.id) openTab(tabText);
+    });
+  }
   function buildTabs() {
     if (tabsBar) return;
     tabList = tabsFor();
@@ -3405,6 +3417,7 @@
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
     if (who && hereKeepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
+    syncLayerTabs();
     markTabs();
     textTabLook();
     relayout();
