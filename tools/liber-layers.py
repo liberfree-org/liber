@@ -89,6 +89,19 @@ def find(book, ch, phrase, single_node=True):
     raise SystemExit(f"chapter {ch}: phrase not found{' in one piece' if single_node else ''}: {phrase!r}")
 
 
+def today_basemaps(src):
+    """The Then | Today | Satellite switch: "today" is a preset name from tools/travel/today-basemaps.json, or a full object."""
+    t = src.get("today")
+    if not t:
+        return None
+    if isinstance(t, str):
+        presets = json.loads((Path(__file__).resolve().parent / "travel" / "today-basemaps.json").read_text(encoding="utf-8"))
+        if t not in presets or t == "about":
+            sys.exit(f"places.json: unknown today preset {t!r}")
+        t = presets[t]
+    return t
+
+
 def header(src, kind):
     keep = ("id", "title", "description", "by", "ai", "licence")
     h = {"liber-layer": LAYER_VERSION, "kind": kind}
@@ -382,6 +395,9 @@ def build_places(book, src, chapters, book_title):
         data["basemap"] = src["basemap"]
     if src.get("period"):
         data["period"] = src["period"]
+    today = today_basemaps(src)
+    if today:
+        data["today"] = today
     data["places"] = out_places
     data["items"] = items
     write_json(book / "layers" / "places.json", data)
@@ -432,6 +448,9 @@ def build_places(book, src, chapters, book_title):
                       f'{html.escape(sh["title"])} (public domain; <a href="{html.escape(sh["source"])}">scan</a>)'
                       for sh in src["period"]["sheets"]) if src["period"].get("sheets") else '')
                   + '. All are fitted to modern positions by hand, so places can sit a mile or two off.' if src.get("period") else "")
+               + (' Today view: ' + '; satellite view: '.join(
+                   today_basemaps(src)["basemaps"][k]["attribution"] for k in ("map", "satellite")
+                   if k in today_basemaps(src)["basemaps"]) + '.' if today_basemaps(src) else "")
                + '</p>')
     (book / "places.html").write_text(
         page(f"Places · {book_title}", extra_nav("Places", BEFORE_PLACES[0], AFTER_PLACES[0]),
