@@ -1,0 +1,726 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Flight map",
+ "description": "From the Minnesota farm and the barnstorming fields to New York, Paris, Brussels and London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "st-louis",
+ "author": "Lindbergh",
+ "view": {
+  "center": [
+   -40,
+   42
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "little-falls",
+   "name": "Little Falls",
+   "lat": 45.976,
+   "lon": -94.362,
+   "region": "Minnesota",
+   "about": "The Lindberghs’ farm on the Mississippi, where Charles grew up, swam, hunted and took his father’s Ford apart. The house is now a state historic site.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c006-p0044"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Michigan",
+   "about": "Where he was born in 1902, and where his mother’s family lived. His grandfather Land’s dental laboratory was here.",
+   "named": [
+    "c004-p0001",
+    "c017-p0026",
+    "c020-p0028",
+    "c021-p0045"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.036,
+   "region": "District of Columbia",
+   "about": "Home in the winters while his father was in Congress, 1907–1917, and the city’s great welcome on 11 June 1927.",
+   "major": true,
+   "named": [
+    "c004-p0007",
+    "c006-p0050",
+    "c009-p0060",
+    "c011-p0040",
+    "c012-p0054",
+    "c013-p0054",
+    "c014-p0001",
+    "c017-p0006",
+    "c020-h",
+    "c021-p0002"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "madison",
+   "name": "Madison",
+   "lat": 43.073,
+   "lon": -89.401,
+   "region": "Wisconsin",
+   "about": "The University of Wisconsin, where he studied engineering for three semesters before leaving to fly.",
+   "named": [
+    "c004-p0009",
+    "c021-p0036"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "lat": 40.814,
+   "lon": -96.702,
+   "region": "Nebraska",
+   "about": "The Nebraska Aircraft Corporation’s flying school, where he first flew in April 1922 and made his first parachute jump.",
+   "major": true,
+   "named": [
+    "c004-p0022",
+    "c005-p0001",
+    "c006-p0010",
+    "c007-p0001",
+    "c010-p0007",
+    "c019-p0009",
+    "c020-p0056"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "billings",
+   "name": "Billings",
+   "lat": 45.783,
+   "lon": -108.5,
+   "region": "Montana",
+   "about": "Barnstorming with Lynch in the fall of 1922, at the county fairs of Montana and Wyoming.",
+   "named": [
+    "c004-p0045"
+   ],
+   "first": "c004-p0045"
+  },
+  {
+   "id": "americus",
+   "name": "Americus",
+   "lat": 32.072,
+   "lon": -84.233,
+   "region": "Georgia",
+   "about": "Souther Field, where the Army auctioned its surplus Jennies. He bought one in 1923 and made his first solo here.",
+   "named": [
+    "c005-p0002",
+    "c006-p0044"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "maben",
+   "name": "Maben",
+   "lat": 33.556,
+   "lon": -89.083,
+   "region": "Mississippi",
+   "about": "Where he came down lost, broke his propeller, and stayed two weeks carrying passengers at five dollars a ride.",
+   "named": [
+    "c005-p0036",
+    "c006-p0002",
+    "c007-p0002"
+   ],
+   "first": "c005-p0036"
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Missouri",
+   "about": "His home base from 1923: Lambert Field, the Robertson air mail company, the National Guard squadron, and the men who paid for the flight.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0009",
+    "c004-p0043",
+    "c005-p0028",
+    "c006-p0048",
+    "c007-p0002",
+    "c010-p0001",
+    "c011-p0002",
+    "c012-h",
+    "c013-p0063",
+    "c014-p0001",
+    "c018-p0009",
+    "c020-p0033",
+    "c021-p0029",
+    "c022-h"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "pensacola",
+   "name": "Pensacola",
+   "lat": 30.35,
+   "lon": -87.32,
+   "region": "Florida",
+   "about": "The Naval Air Station, where he and Klink rebuilt their crashed Canuck in an airship hangar.",
+   "named": [
+    "c007-p0015"
+   ],
+   "first": "c007-p0008"
+  },
+  {
+   "id": "brooks",
+   "name": "Brooks Field",
+   "lat": 29.34,
+   "lon": -98.44,
+   "region": "Texas",
+   "about": "The Army’s primary flying school, south of San Antonio. He arrived in March 1924.",
+   "named": [
+    "c006-p0050",
+    "c007-p0007",
+    "c008-h",
+    "c009-p0004"
+   ],
+   "first": "c006-p0050"
+  },
+  {
+   "id": "kelly",
+   "name": "Kelly Field",
+   "lat": 29.38,
+   "lon": -98.58,
+   "region": "Texas",
+   "about": "The Army’s advanced flying school, west of San Antonio, where he graduated first in his class in March 1925.",
+   "named": [
+    "c008-p0001",
+    "c009-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.739,
+   "lon": -104.99,
+   "region": "Colorado",
+   "about": "Base of the Mil-Hi flying circus he joined in the summer of 1925: wing-walking, plane changes and night fireworks.",
+   "named": [
+    "c010-p0007"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "about": "The northern end of his air mail route. The mail field was at Maywood, west of the city.",
+   "named": [
+    "c006-p0048",
+    "c010-p0001",
+    "c011-p0018"
+   ],
+   "first": "c006-p0048"
+  },
+  {
+   "id": "peoria",
+   "name": "Peoria",
+   "lat": 40.694,
+   "lon": -89.589,
+   "region": "Illinois",
+   "about": "The stop between St. Louis and Chicago on his mail route. He bailed out in fog near here.",
+   "named": [
+    "c011-p0002"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego",
+   "lat": 32.715,
+   "lon": -117.161,
+   "region": "California",
+   "about": "Ryan Airlines built the Spirit of St. Louis here in about two months in the spring of 1927. He took off from North Island on 10 May.",
+   "major": true,
+   "named": [
+    "c012-h",
+    "c020-p0080"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "roosevelt-field",
+   "name": "Roosevelt Field",
+   "lat": 40.738,
+   "lon": -73.612,
+   "region": "Long Island, New York",
+   "about": "The airfields on the Hempstead Plains. He waited at Curtiss Field and took off from Roosevelt Field at 7:52 a.m. on 20 May 1927.",
+   "major": true,
+   "named": [
+    "c006-p0062",
+    "c007-p0036",
+    "c008-p0021",
+    "c012-p0060",
+    "c013-p0004"
+   ],
+   "first": "c006-p0062"
+  },
+  {
+   "id": "cape-cod",
+   "name": "Cape Cod",
+   "lat": 41.75,
+   "lon": -70.0,
+   "region": "Massachusetts",
+   "about": "Where he left the American coast, heading across the open water to Nova Scotia.",
+   "named": [
+    "c013-p0013"
+   ],
+   "first": "c013-p0010"
+  },
+  {
+   "id": "nova-scotia",
+   "name": "Nova Scotia",
+   "lat": 45.0,
+   "lon": -63.0,
+   "region": "Canada",
+   "about": "He crossed it in clear weather, with storms and snow toward the north.",
+   "named": [
+    "c012-p0011",
+    "c013-p0002"
+   ],
+   "first": "c012-p0011"
+  },
+  {
+   "id": "st-johns",
+   "name": "St. John’s",
+   "lat": 47.561,
+   "lon": -52.712,
+   "region": "Newfoundland",
+   "about": "The last land before the ocean. He passed over the town at dusk so that he would be seen and reported.",
+   "named": [
+    "c013-p0018"
+   ],
+   "first": "c013-p0010"
+  },
+  {
+   "id": "valentia",
+   "name": "Valentia and Dingle Bay",
+   "lat": 52.03,
+   "lon": -10.3,
+   "region": "County Kerry, Ireland",
+   "about": "His first landfall in Europe, after about 16 hours over the ocean, only a few miles off course.",
+   "major": true,
+   "named": [
+    "c012-p0010",
+    "c013-p0034",
+    "c020-p0086"
+   ],
+   "first": "c012-p0010"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.64,
+   "lon": -1.62,
+   "region": "Normandy, France",
+   "about": "Where he crossed into France at sunset. He sailed home from here on the cruiser Memphis.",
+   "named": [
+    "c013-p0039",
+    "c019-p0028",
+    "c020-p0089"
+   ],
+   "first": "c013-p0010"
+  },
+  {
+   "id": "le-bourget",
+   "name": "Le Bourget",
+   "lat": 48.969,
+   "lon": 2.441,
+   "region": "Paris, France",
+   "about": "Paris’s airfield, where he landed at 10:22 p.m. on 21 May 1927, after 33½ hours, into a vast crowd.",
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c013-p0045",
+    "c017-p0013",
+    "c019-p0003",
+    "c020-p0040",
+    "c021-p0028"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "A week as Ambassador Herrick’s guest: the President, the City Hall, Blériot, and the mother of the lost flier Nungesser.",
+   "major": true,
+   "named": [
+    "c002-p0010",
+    "c005-p0028",
+    "c008-p0032",
+    "c009-p0002",
+    "c011-p0033",
+    "c012-p0001",
+    "c013-h",
+    "c014-p0001",
+    "c017-h",
+    "c018-p0008",
+    "c019-p0004",
+    "c020-p0019",
+    "c021-p0018",
+    "c022-p0007"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.352,
+   "region": "Belgium",
+   "about": "Two days in Belgium, 28–29 May: King Albert, the Unknown Soldier and the City Hall.",
+   "major": true,
+   "named": [
+    "c010-p0027",
+    "c014-p0001",
+    "c017-p0050",
+    "c018-h",
+    "c019-p0001",
+    "c021-p0028"
+   ],
+   "first": "c010-p0027"
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "lat": 51.356,
+   "lon": -0.117,
+   "region": "London, England",
+   "about": "London’s airport. The crowd overran the field when he landed on 29 May.",
+   "named": [
+    "c009-p0050",
+    "c011-p0013",
+    "c019-p0003"
+   ],
+   "first": "c009-p0050"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "The King, the Prime Minister, the Commons and the Derby, 29 May to 2 June.",
+   "major": true,
+   "named": [
+    "c009-p0050",
+    "c010-p0028",
+    "c011-p0012",
+    "c013-p0043",
+    "c014-p0001",
+    "c018-p0019",
+    "c019-h",
+    "c020-p0051",
+    "c021-p0028"
+   ],
+   "first": "c009-p0050"
+  },
+  {
+   "id": "gosport",
+   "name": "Gosport",
+   "lat": 50.795,
+   "lon": -1.124,
+   "region": "Hampshire, England",
+   "about": "The RAF station where the Spirit of St. Louis was crated for the voyage home.",
+   "named": [
+    "c013-p0063"
+   ],
+   "first": "c013-p0063"
+  },
+  {
+   "id": "new-york",
+   "name": "New York City",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "about": "The goal of the flight’s prize, and on 13 June the biggest welcome the city had ever given.",
+   "major": true,
+   "named": [
+    "c004-p0010",
+    "c005-p0028",
+    "c010-p0036",
+    "c011-p0033",
+    "c012-h",
+    "c013-h",
+    "c014-p0001",
+    "c017-p0001",
+    "c018-p0008",
+    "c019-p0015",
+    "c020-p0031",
+    "c021-h",
+    "c022-p0002"
+   ],
+   "first": "c004-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "detroit"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "little-falls"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "mention",
+   "place": "madison"
+  },
+  {
+   "at": "c004-p0024",
+   "kind": "scene",
+   "place": "lincoln"
+  },
+  {
+   "at": "c004-p0045",
+   "kind": "scene",
+   "place": "billings"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "americus"
+  },
+  {
+   "at": "c005-p0048",
+   "kind": "scene",
+   "place": "maben"
+  },
+  {
+   "at": "c006-p0055",
+   "kind": "scene",
+   "place": "st-louis"
+  },
+  {
+   "at": "c007-p0008",
+   "kind": "route",
+   "route": [
+    "st-louis",
+    "pensacola",
+    "brooks"
+   ],
+   "label": "South with Klink in the Canuck, January–March 1924"
+  },
+  {
+   "at": "c007-p0015",
+   "kind": "scene",
+   "place": "pensacola"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "brooks"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "kelly"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c011-p0016",
+   "kind": "mention",
+   "place": "peoria"
+  },
+  {
+   "at": "c012-p0007",
+   "kind": "scene",
+   "place": "san-diego"
+  },
+  {
+   "at": "c012-p0052",
+   "kind": "route",
+   "route": [
+    "san-diego",
+    "st-louis",
+    "roosevelt-field"
+   ],
+   "label": "San Diego to St. Louis to New York, 10–12 May 1927"
+  },
+  {
+   "at": "c012-p0060",
+   "kind": "scene",
+   "place": "roosevelt-field"
+  },
+  {
+   "at": "c013-p0010",
+   "kind": "route",
+   "route": [
+    "roosevelt-field",
+    "cape-cod",
+    "nova-scotia",
+    "st-johns",
+    "valentia",
+    "cherbourg",
+    "le-bourget"
+   ],
+   "label": "New York to Paris, 20–21 May 1927: 33½ hours alone"
+  },
+  {
+   "at": "c013-p0013",
+   "kind": "mention",
+   "place": "cape-cod"
+  },
+  {
+   "at": "c013-p0017",
+   "kind": "mention",
+   "place": "nova-scotia"
+  },
+  {
+   "at": "c013-p0018",
+   "kind": "mention",
+   "place": "st-johns"
+  },
+  {
+   "at": "c013-p0037",
+   "kind": "scene",
+   "place": "valentia"
+  },
+  {
+   "at": "c013-p0041",
+   "kind": "mention",
+   "place": "cherbourg"
+  },
+  {
+   "at": "c013-p0046",
+   "kind": "scene",
+   "place": "le-bourget"
+  },
+  {
+   "at": "c013-p0063",
+   "kind": "mention",
+   "place": "gosport"
+  },
+  {
+   "at": "c013-p0065",
+   "kind": "route",
+   "route": [
+    "london",
+    "gosport",
+    "cherbourg"
+   ],
+   "label": "To the cruiser Memphis, 3–4 June"
+  },
+  {
+   "at": "c017-p0021",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "route",
+   "route": [
+    "le-bourget",
+    "brussels",
+    "croydon"
+   ],
+   "label": "Paris to Brussels to London, 28–29 May"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "scene",
+   "place": "croydon"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c021-p0004",
+   "kind": "route",
+   "route": [
+    "washington",
+    "new-york"
+   ],
+   "label": "Washington to New York, 13 June"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "st-louis"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "st-louis"
+   ],
+   "label": "Home to St. Louis, 17 June"
+  }
+ ]
+}
