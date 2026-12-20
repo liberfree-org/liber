@@ -20,6 +20,8 @@ async function checkout(request, env, url) {
   }
   // A signed-in reader's email goes on the Stripe page, so the purchase is tied to their account.
   const to = new URL(b.checkoutUrl);
+  // Every $0.99 book shares one Payment Link: the book rides along as client_reference_id, and the webhook reads it.
+  to.searchParams.set("client_reference_id", b.slug);
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254) to.searchParams.set("prefilled_email", email);
   return new Response(null, { status: 303, headers: { location: to.toString(), "cache-control": "no-store" } });
 }
