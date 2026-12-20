@@ -527,6 +527,12 @@ mark.lx-shared { color: inherit; }
 .toc li a:has(.toc-num) > :not(.toc-num) { grid-column: 2; }
 .toc .toc-num { grid-row: 1 / span 2; text-align: right; font-family: var(--sans); font-size: 0.85em; font-variant-numeric: tabular-nums; color: var(--muted); }
 .toc li a:has(.toc-num) .toc-sub { margin-top: 0.1rem; }
+/* Contents page (contents.html): a part's own pages sit under it, indented when they carry no number. */
+.toc ol ol li a:not(:has(.toc-num)) { padding-left: 1.2rem; }
+/* Rights Page and ending pages */
+.rights .rights-id { font-size: .8em; opacity: .7; }
+.end-page ul.more { padding-left: 1.2rem; }
+.end-page ul.more li { margin: 0 0 0.5rem; }
 
 /* Extensions library (settings → Find extensions) */
 .lx-ext-search { width: 100%; box-sizing: border-box; font: 1rem var(--sans); padding: 0.55rem 0.8rem; margin: 0.3rem 0 0.6rem;
