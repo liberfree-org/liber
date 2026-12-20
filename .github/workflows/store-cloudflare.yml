@@ -115,6 +115,10 @@ jobs:
         run: |
           body="Cloudflare preview: $URL (updated for ${GITHUB_SHA::7}). Checkout is off on previews."
           gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --body "$body" --edit-last --create-if-none
+      - name: Smoke test the Preview (real R2)
+        env:
+          URL: ${{ steps.preview.outputs.url }}
+        run: node store/worker/smoke.mjs "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
 
   preview-cleanup:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
