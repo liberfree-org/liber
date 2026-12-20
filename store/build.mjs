@@ -246,7 +246,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
-  <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: free classics now, more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
+  <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: classics in enhanced editions at $0.99 each, with the first chapters free to read, and more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
   <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
@@ -368,7 +368,7 @@ writeFileSync(join(dist, "index.html"), page({
   body: `
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
-  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. Free to read, and yours to keep.</p>
+  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
 </section>
 ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
   ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
@@ -452,11 +452,11 @@ let authorPages = [], genrePages = [];
   mkdirSync(join(dist, "authors"), { recursive: true });
   writeFileSync(join(dist, "authors", "index.html"), page({
     title: "Authors A–Z · Bookstream",
-    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: their books free to read in the browser and DRM-free to keep.`,
+    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: their books $0.99 each, first chapters free in the browser, DRM-free to keep.`,
     depth: "../", path: "authors/",
     body: `
 <h1>Authors A–Z</h1>
-<p class="lede">${names.length} authors, ${live.length} books. Every one is free to read here and yours to keep.</p>
+<p class="lede">${names.length} authors, ${live.length} books. Start any of them free, then $0.99 makes it yours to keep.</p>
 <p class="az">${letters.map((l) => `<a href="#${l}">${l}</a>`).join(" ")}</p>
 ${letters.map((l) => `<h2 id="${l}">${l}</h2>
 <ul class="authors">${names.filter((n) => surname(n)[0].toUpperCase() === l).map((n) => `<li><a href="${slugify(n)}/">${esc(n)}</a> <small>${byPerson.get(n).length}</small></li>`).join("")}</ul>`).join("\n")}`,
@@ -466,15 +466,15 @@ ${letters.map((l) => `<h2 id="${l}">${l}</h2>
     mkdirSync(dir, { recursive: true });
     const titles = bs.slice(0, 3).map((b) => b.title).join(", ") + (bs.length > 3 ? " and more" : "");
     writeFileSync(join(dir, "index.html"), page({
-      title: `${n}: free ebooks · Bookstream`,
-      desc: `${bs.length === 1 ? "One book" : bs.length + " books"} by ${n} (${titles}), free to read in the browser and DRM-free to keep, with maps, pictures, audio and notes built in.`,
+      title: `${n}: ebooks · Bookstream`,
+      desc: `${bs.length === 1 ? "One book" : bs.length + " books"} by ${n} (${titles}), with free first chapters in the browser and DRM-free to keep, with maps, pictures, audio and notes built in.`,
       depth: "../../", path: `authors/${slugify(n)}/`, image: coverMeta(bs[0]),
       ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: `Books by ${n}`, url: `${SITE}/authors/${slugify(n)}/`,
         about: { "@type": "Person", name: n }, hasPart: bs.map((b) => ({ "@type": "Book", name: b.title, url: `${SITE}/books/${b.slug}/` })) },
       body: `
 <p class="crumbs"><a href="../">Authors A–Z</a></p>
 <h1>${esc(n)}</h1>
-<p class="lede">${bs.length === 1 ? "One book" : bs.length + " books"}, oldest first. Free to read here, and yours to keep.</p>
+<p class="lede">${bs.length === 1 ? "One book" : bs.length + " books"}, oldest first. First chapters free, $0.99 a book, yours to keep.</p>
 ${series.some((x) => personName(x.author) === n) ? `<p class="series-line">Series in reading order: ${series.filter((x) => personName(x.author) === n).map((x) => `<a href="../../series/${x.slug}/">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}
 <div class="shelf">${bs.map((b) => card(b, "../../")).join("")}</div>`,
     }));
@@ -484,8 +484,8 @@ ${series.some((x) => personName(x.author) === n) ? `<p class="series-line">Serie
     const bs = live.filter((b) => b.genres.includes(g)), dir = join(dist, "genres", slugify(g));
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), page({
-      title: `${g}: free classic ebooks · Bookstream`,
-      desc: `${bs.length} ${g.toLowerCase()} classics, from ${bs.slice(0, 3).map((b) => b.title).join(", ")} on: free to read in the browser and DRM-free to keep.`,
+      title: `${g}: classic ebooks · Bookstream`,
+      desc: `${bs.length} ${g.toLowerCase()} classics, from ${bs.slice(0, 3).map((b) => b.title).join(", ")} on: first chapters free in the browser, $0.99 a book, DRM-free to keep.`,
       depth: "../../", path: `genres/${slugify(g)}/`, image: coverMeta(bs[0]),
       ld: { "@context": "https://schema.org", "@type": "CollectionPage", name: g, url: `${SITE}/genres/${slugify(g)}/`, numberOfItems: bs.length },
       body: `
@@ -524,7 +524,7 @@ for (const x of series) {
   const gaps = x.total ? x.total - x.items.length : 0;
   writeFileSync(join(dir, "index.html"), page({
     title: `${x.title} in order · ${x.author} · Bookstream`,
-    desc: `${x.title} by ${x.author}, in reading order: ${x.items.map((it) => it.b.title).join(", ")}. Free to read in the browser and DRM-free to keep.`,
+    desc: `${x.title} by ${x.author}, in reading order: ${x.items.map((it) => it.b.title).join(", ")}. First chapters free in the browser, $0.99 a book, DRM-free to keep.`,
     depth: "../../", path: `series/${x.slug}/`, image: coverMeta(x.items[0].b),
     ld: { "@context": "https://schema.org", "@type": "BookSeries", name: x.title, url: `${SITE}/series/${x.slug}/`, author: { "@type": "Person", name: x.author },
       hasPart: x.items.map((it) => ({ "@type": "Book", name: it.b.title, url: `${SITE}/books/${it.b.slug}/`, ...(it.n ? { position: it.n } : {}) })) },
@@ -598,12 +598,12 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 mkdirSync(join(dist, "about"), { recursive: true });
 writeFileSync(join(dist, "about", "index.html"), page({
   title: "About · Bookstream",
-  desc: "Bookstream publishes books you own outright: DRM-free Liber files that open in any browser. Free classics now, more coming.",
+  desc: "Bookstream publishes books you own outright: DRM-free Liber files that open in any browser. Classics at $0.99, first chapters free, more coming.",
   depth: "../", path: "about/",
   body: `
 <article class="about">
 <h1>About Bookstream</h1>
-<p class="lede">Bookstream publishes books that are yours to keep. Free classics now, more coming.</p>
+<p class="lede">Bookstream publishes books that are yours to keep. Classics at $0.99 each, first chapters free, more coming.</p>
 <h2>Our promise</h2>
 <ul class="promise">
   <li><strong>You own it.</strong> Take a book and you get the file. Not a licence, not a rental, not a stream that stops.</li>
@@ -613,7 +613,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
   <li><strong>Every link is permanent.</strong> Share a single paragraph, and it opens at that paragraph for whoever you send it to.</li>
 </ul>
 <h2>What we do</h2>
-<p><strong>A store.</strong> Books in the open Liber format. For now that means classics in the public domain, free to read and free to keep. More are coming.</p>
+<p><strong>A store.</strong> Books in the open Liber format. For now that means public-domain classics in enhanced editions: the first chapters are free to read, and $0.99 makes a book yours to keep. More are coming.</p>
 <p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
 <h2>Bookstream and Liber</h2>
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike. Learn more about the format, read its spec, or help build it at <a href="https://liberfree.org">liberfree.org</a>.</p>
@@ -727,7 +727,7 @@ for (const b of books) {
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
-    ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
+    ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "The first chapters are free to read.")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p></div>

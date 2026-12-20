@@ -3,7 +3,13 @@
 The first store for Liber books, run by Bookstream (the for-profit store and publisher). It lives in this repo
 for now so the store build can read the open book sources in `../books`; it can move to its own repo later.
 
-- `catalog.json`: the books on sale, with price in cents (0 = free) and a `stripePriceId` slot for checkout.
+- `catalog.json`: the books on sale, with price in cents (0 = free), `checkoutUrl` (Stripe Payment Link) and `preview`
+  (the chapters anyone can read). Since 20 Dec 2026 every book is 99 ($0.99) except The Book, Re-bound (free).
+  All $0.99 books share one Payment Link (`https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05`, "Bookstream ebook"):
+  `/api/checkout` adds `client_reference_id=<slug>`, and the `bookstream-purchases` webhook reads it (Supabase
+  `bookstream_config.shared_payment_link`). Each priced book also needs a `paid_books` row (price_cents 99).
+  A new book: `"price": 99`, that `checkoutUrl`, a `preview` list (first chapters, about 10% of the words, at most 5),
+  plus a `paid_books` row.
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
