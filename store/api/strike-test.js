@@ -71,6 +71,15 @@ async function status(res, id) {
   return json(res, 200, { ok: true, state: r.data.state, amount: r.data.amount || null });
 }
 
+// Read-only: the last few invoices this test made (state, amount, times), to confirm a payment
+// from Strike's side without the payer's browser. Never returns the invoice text.
+async function recent(res) {
+  const r = await strike("GET", "/invoices?%24top=10&%24orderby=created%20desc");
+  if (r.status !== 200) return json(res, 502, refusal("list invoices", r));
+  const items = (r.data.items || []).filter((i) => String(i.correlationId || "").startsWith("bs-test-") || /Bookstream test/.test(i.description || ""));
+  return json(res, 200, { ok: true, invoices: items.map((i) => ({ invoiceId: i.invoiceId, state: i.state, amount: i.amount, created: i.created, updated: i.updated || i.paidAt || null })) });
+}
+
 const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer"><title>Strike test · Bookstream</title>
@@ -110,6 +119,7 @@ module.exports = async (req, res) => {
   try {
     if (act === "new" && req.method === "POST") return await create(res);
     if (act === "status") return await status(res, url.searchParams.get("id"));
+    if (act === "recent") return await recent(res);
   } catch (e) {
     return json(res, 502, { ok: false, step: act, error: "could not reach Strike" });
   }
