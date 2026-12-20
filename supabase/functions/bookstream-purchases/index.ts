@@ -4,7 +4,7 @@
 //        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
 //        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
-// and pass_key (shared with the store's Vercel project as PASS_KEY).
+// pass_key (shared with the store's Worker as PASS_KEY) and shared_payment_link (plink_... that sells every $0.99 book).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -50,7 +50,11 @@ async function onStripe(req: Request) {
   const o = ev.data?.object ?? {};
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     if (o.payment_status !== "paid") return json({ ok: true, skipped: "not paid yet" });
-    const { data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("payment_link", o.payment_link).maybeSingle();
+    let { data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("payment_link", o.payment_link).maybeSingle();
+    // The shared $0.99 Payment Link sells every book: the store puts the book's slug in client_reference_id.
+    if (!book && o.payment_link && o.payment_link === (await secret("shared_payment_link")) && typeof o.client_reference_id === "string") {
+      ({ data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("slug", o.client_reference_id).maybeSingle());
+    }
     if (!book) return json({ ok: true, skipped: "not a book link" });
     const email = (o.customer_details?.email || o.customer_email || "").trim().toLowerCase();
     if (!email) return json({ error: "no email" }, 400);
