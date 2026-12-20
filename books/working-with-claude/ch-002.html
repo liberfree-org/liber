@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: Give Claude the whole picture · Working with Claude</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<link rel="prev" href="ch-001.html">
+<script src="liber.js" defer></script>
+<script src="try.js" defer></script>
+</head>
+<body>
+<nav class="chapter-nav top" aria-label="Chapters"><a href="ch-001.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><span></span></nav>
+<main>
+<section class="chapter" id="c002">
+  <h1 id="c002-h"><span class="label">Lesson 1</span> <span class="sub">Give Claude the whole picture</span></h1>
+  <p id="c002-p0001">Every conversation with Claude starts from zero. Claude knows a great deal about the world, but nothing about you: not your job, not your deadline, not the person you’re writing to, and not what you tried last week. Whatever you leave out, Claude has to guess.</p>
+  <p id="c002-p0002">So the most useful habit you can learn is also the simplest. Before you ask, give Claude the whole picture.</p>
+  <p id="c002-p0003">Picture a smart new colleague on their first day. You wouldn’t say “write the email” and walk off. You’d say who it’s for, what it needs to do, and what happened before. Claude needs the same briefing, and it reads every word of it.</p>
+  <div class="ba">
+  <p id="c002-p0004" class="ba-title"><span class="ba-kicker">Before and after</span> A wedding toast</p>
+  <div class="ba-side ba-before">
+  <p id="c002-p0005" class="ba-label">Thin request</p>
+  <p id="c002-p0006" class="ba-prompt">Write a toast for my sister’s wedding.</p>
+  <p id="c002-p0007" class="ba-reply"><span class="ba-what">What you get</span> A warm, general toast: love, laughter, “a lifetime of happiness.” It could be about anyone’s sister, because it is.</p>
+  </div>
+  <div class="ba-side ba-after">
+  <p id="c002-p0008" class="ba-label">Whole picture</p>
+  <p id="c002-p0009" class="ba-prompt">Write a two-minute toast for my sister Maya’s wedding. I’m her older brother. She’s marrying Sam, whom she met in a pottery class that she quit after one week. The crowd is about 80 people, mostly family. Keep it funny but end on something sincere. Don’t mention her ex.</p>
+  <p id="c002-p0010" class="ba-reply"><span class="ba-what">What you get</span> A toast with Maya and Sam in it: the pottery class, a sincere last line, the right length to read aloud, and nothing about the ex.</p>
+  </div>
+  <div class="try-actions"><a class="try-open" href="https://claude.ai/new?q=Write%20a%20two-minute%20toast%20for%20my%20sister%20Maya%E2%80%99s%20wedding.%20I%E2%80%99m%20her%20older%20brother.%20She%E2%80%99s%20marrying%20Sam%2C%20whom%20she%20met%20in%20a%20pottery%20class%20that%20she%20quit%20after%20one%20week.%20The%20crowd%20is%20about%2080%20people%2C%20mostly%20family.%20Keep%20it%20funny%20but%20end%20on%20something%20sincere.%20Don%E2%80%99t%20mention%20her%20ex." target="_blank" rel="noopener">Try the after version in Claude</a></div>
+  </div>
+  <p id="c002-p0011">The second request is longer, but it took less than a minute to write. Nothing in it is clever. It just answers the questions any helper would ask.</p>
+  <h2 id="c002-h2">Four questions</h2>
+  <p id="c002-p0012">Before you send a request, check that it answers four questions.</p>
+  <p id="c002-p0013"><strong>What is it for?</strong> The goal behind the task. “A toast” is a task; “a toast that makes the family laugh and makes my sister cry a little” is a goal.</p>
+  <p id="c002-p0014"><strong>Who is it for?</strong> The reader or listener. A summary for your boss and a summary for a new hire are different summaries.</p>
+  <p id="c002-p0015"><strong>What does Claude need to know?</strong> The facts, names, history, and files that only you have. Paste them in or attach them.</p>
+  <p id="c002-p0016"><strong>What should it look like?</strong> Length, format, and tone. Two minutes aloud, five bullet points, one paragraph, plain words.</p>
+  <p id="c002-p0017">You won’t need all four every time. “What’s the capital of Peru?” needs none of them. But when an answer disappoints you, one of the four is almost always missing.</p>
+  <div class="try-card">
+  <p id="c002-p0018" class="try-intro"><span class="try-label">Try it</span> Think of something you need to write this week: an email, a post, a note to a teacher. Fill in the brackets and send it.</p>
+  <p id="c002-p0019" class="try-prompt">Help me write [what it is]. It’s for [who will read it]. The goal is [what it should achieve]. Here’s what you need to know: [the facts, names, and history]. Keep it [length and tone].</p>
+  <div class="try-actions"><a class="try-open" href="https://claude.ai/new?q=Help%20me%20write%20%5Bwhat%20it%20is%5D.%20It%E2%80%99s%20for%20%5Bwho%20will%20read%20it%5D.%20The%20goal%20is%20%5Bwhat%20it%20should%20achieve%5D.%20Here%E2%80%99s%20what%20you%20need%20to%20know%3A%20%5Bthe%20facts%2C%20names%2C%20and%20history%5D.%20Keep%20it%20%5Blength%20and%20tone%5D." target="_blank" rel="noopener">Open in Claude</a></div>
+  </div>
+  <h2 id="c002-h3">Let Claude ask</h2>
+  <p id="c002-p0020">You don’t have to think of everything. Add one line to the end of any request: “Before you start, ask me any questions you need.” Claude will ask for what’s missing, and you answer in plain words. It’s the fastest way to learn which details matter.</p>
+  <div class="try-card">
+  <p id="c002-p0021" class="try-intro"><span class="try-label">Try it</span> Use this when you know what you want but not what to tell Claude.</p>
+  <p id="c002-p0022" class="try-prompt">I need [what you need]. Before you start, ask me up to five questions about anything you’d need to know to do this well. Ask them all at once, numbered.</p>
+  <div class="try-actions"><a class="try-open" href="https://claude.ai/new?q=I%20need%20%5Bwhat%20you%20need%5D.%20Before%20you%20start%2C%20ask%20me%20up%20to%20five%20questions%20about%20anything%20you%E2%80%99d%20need%20to%20know%20to%20do%20this%20well.%20Ask%20them%20all%20at%20once%2C%20numbered." target="_blank" rel="noopener">Open in Claude</a></div>
+  </div>
+  <h2 id="c002-h4">Hand it the material</h2>
+  <p id="c002-p0023">The best context is often already written. Instead of describing a document, attach it. Instead of summarizing an email thread, paste it in. Instead of explaining the style you like, show Claude an example of it.</p>
+  <p id="c002-p0024">Examples are especially powerful. One good sample of what you want, such as last year’s report or a post you’re proud of, tells Claude more about tone and shape than a paragraph of instructions.</p>
+  <div class="ba">
+  <p id="c002-p0025" class="ba-title"><span class="ba-kicker">Before and after</span> A summary for work</p>
+  <div class="ba-side ba-before">
+  <p id="c002-p0026" class="ba-label">Thin request</p>
+  <p id="c002-p0027" class="ba-prompt">Summarize this report.</p>
+  <p id="c002-p0028" class="ba-reply"><span class="ba-what">What you get</span> An even-handed summary of every section, in the order the report uses, at whatever length Claude guesses.</p>
+  </div>
+  <div class="ba-side ba-after">
+  <p id="c002-p0029" class="ba-label">Whole picture</p>
+  <p id="c002-p0030" class="ba-prompt">I’m presenting this report to our board on Thursday. They care most about cost and risk, and they have ten minutes. Summarize it as five bullet points they can read on one slide, then list the two questions they’re most likely to ask. The report is attached.</p>
+  <p id="c002-p0031" class="ba-reply"><span class="ba-what">What you get</span> Five slide-ready bullets about cost and risk, plus the two hard questions, so you can prepare the answers before Thursday.</p>
+  </div>
+  <div class="try-actions"><a class="try-open" href="https://claude.ai/new?q=I%E2%80%99m%20presenting%20this%20report%20to%20our%20board%20on%20Thursday.%20They%20care%20most%20about%20cost%20and%20risk%2C%20and%20they%20have%20ten%20minutes.%20Summarize%20it%20as%20five%20bullet%20points%20they%20can%20read%20on%20one%20slide%2C%20then%20list%20the%20two%20questions%20they%E2%80%99re%20most%20likely%20to%20ask.%20The%20report%20is%20attached." target="_blank" rel="noopener">Try the after version in Claude</a></div>
+  </div>
+  <h2 id="c002-h5">The same habit, every way you use Claude</h2>
+  <div class="ways">
+  <p id="c002-p0032" class="way"><strong class="way-name">Chat</strong> Type it all in one message, or paste your notes and say what they’re for. On a phone, a rough list is fine: Claude doesn’t need polished sentences.</p>
+  <p id="c002-p0033" class="way"><strong class="way-name">Voice</strong> Talk the way you’d brief a person. It’s fine to ramble and correct yourself (“no, wait, make it shorter”). Claude listens for the whole picture, not perfect phrasing.</p>
+  <p id="c002-p0034" class="way"><strong class="way-name">Projects</strong> If you give Claude the same background again and again, put it in a Project’s instructions and files once. Every chat in that Project starts with the whole picture already in place.</p>
+  <p id="c002-p0035" class="way"><strong class="way-name">Cowork</strong> When you hand off a task in the Claude desktop app, say what “done” looks like and where the files are, the way you’d leave a note for an assistant.</p>
+  <p id="c002-p0036" class="way"><strong class="way-name">Claude in Chrome</strong> Say which site, what to do there, and what not to touch. “Fill in this form from my notes, but don’t press Submit” is a whole picture.</p>
+  <p id="c002-p0037" class="way"><strong class="way-name">Claude Code</strong> Say what the program is for, who uses it, and how you’ll know the change works. A failing test or an error message is excellent context: paste it in.</p>
+  </div>
+  <h2 id="c002-h6">Check yourself</h2>
+  <div class="check">
+  <p id="c002-p0038" class="check-q">Your request got a long, generic answer. Which of the four questions is most likely missing?</p>
+  <details><summary>Show our answer</summary>
+  <p id="c002-p0039" class="check-a">Usually “What should it look like?” or “Who is it for?”. Without a reader or a length, Claude writes for everyone, which means for no one.</p>
+  </details>
+  </div>
+  <div class="check">
+  <p id="c002-p0040" class="check-q">You write the same kind of report every month. How do you stop retyping the background?</p>
+  <details><summary>Show our answer</summary>
+  <p id="c002-p0041" class="check-a">Put the background, and a good past report as an example, in a Project. Every chat in it starts with the whole picture.</p>
+  </details>
+  </div>
+  <div class="check">
+  <p id="c002-p0042" class="check-q">You’re not sure what Claude needs to know. What one line can you add?</p>
+  <details><summary>Show our answer</summary>
+  <p id="c002-p0043" class="check-a">“Before you start, ask me any questions you need.” Claude asks; you answer.</p>
+  </details>
+  </div>
+  <p id="c002-p0044" class="box practice"><span class="try-label">Practice</span> The practice file <a href="practice/lesson-1-vague-requests.txt">Lesson 1: five vague requests</a> holds five real-looking requests that are missing most of the picture. Rewrite each one using the four questions, send the before and the after to Claude, and compare. Then try <a href="practice/lesson-1-board-report.txt">the board report</a> from the second panel above.</p>
+  <p id="c002-p0045" class="box plugin"><span class="try-label">With the plugin</span> In Claude, type <code>/lesson-1</code>. Claude asks what you’re working on this week, helps you write one real request with the whole picture, and shows you what changed. With the coach on, Claude will point you back to this lesson when a request of yours is missing the picture.</p>
+  <p id="c002-p0046">One habit, used every time, changes most of what you get from Claude. The next lesson builds on it: what to do when the first answer isn’t right.</p>
+</section>
+</main>
+<nav class="chapter-nav bottom" aria-label="Chapters"><a href="ch-001.html" rel="prev">‹ Previous</a><a href="index.html">Contents</a><span></span></nav>
+</body>
+</html>
