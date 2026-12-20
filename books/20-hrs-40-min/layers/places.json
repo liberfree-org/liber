@@ -1,0 +1,519 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Flight map",
+ "description": "From Kansas, Toronto and Los Angeles to Boston, and the Friendship’s route by Halifax and Trepassey to Wales, Southampton and London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "boston",
+ "author": "Earhart",
+ "view": {
+  "center": [
+   -35,
+   45
+  ],
+  "zoom": 2.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "atchison",
+   "name": "Atchison",
+   "lat": 39.563,
+   "lon": -95.121,
+   "region": "Kansas",
+   "about": "Where Earhart was born and spent her school years with her grandparents.",
+   "named": [
+    "c002-p0002",
+    "c014-p0018"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.952,
+   "lon": -75.165,
+   "region": "Pennsylvania",
+   "about": "Ogontz School, where she was a student when the US entered the war.",
+   "named": [
+    "c002-p0004",
+    "c014-p0105"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "toronto",
+   "name": "Toronto",
+   "lat": 43.653,
+   "lon": -79.383,
+   "region": "Ontario",
+   "about": "Where she nursed in 1918 and first watched planes, at Armour Heights.",
+   "major": true,
+   "named": [
+    "c002-h",
+    "c003-p0002",
+    "c005-p0009"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "about": "Columbia University; the backers’ offices; the welcome home in July 1928.",
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c005-p0011",
+    "c006-p0012",
+    "c007-p0020",
+    "c008-p0068",
+    "c010-p0007",
+    "c011-p0039",
+    "c014-p0001"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "los-angeles",
+   "name": "Los Angeles",
+   "lat": 34.052,
+   "lon": -118.244,
+   "region": "California",
+   "about": "Her parents’ home from 1919, and the airfields where she learned to fly.",
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c005-p0004"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "long-beach",
+   "name": "Long Beach",
+   "lat": 33.77,
+   "lon": -118.194,
+   "region": "California",
+   "about": "Daugherty Field, scene of her first air meet in 1920.",
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "pasadena",
+   "name": "Pasadena",
+   "lat": 34.148,
+   "lon": -118.144,
+   "region": "California",
+   "about": "Where she stunted at an Aero Club meet.",
+   "named": [
+    "c004-p0023"
+   ],
+   "first": "c004-p0023"
+  },
+  {
+   "id": "northampton",
+   "name": "Northampton",
+   "lat": 42.325,
+   "lon": -72.641,
+   "region": "Massachusetts",
+   "about": "She took a car-repair course here with Smith College students.",
+   "named": [
+    "c003-p0022"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "Massachusetts",
+   "about": "Her home from 1924: Denison House, and the harbor the Friendship left on 3 June 1928.",
+   "major": true,
+   "named": [
+    "c005-h",
+    "c006-p0020",
+    "c007-p0005",
+    "c008-p0026",
+    "c009-p0014",
+    "c010-p0007",
+    "c011-p0039",
+    "c014-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "quincy",
+   "name": "Quincy",
+   "lat": 42.253,
+   "lon": -71.002,
+   "region": "Massachusetts",
+   "about": "Dennison Airport, by the naval air base at Squantum.",
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "pubnico",
+   "name": "Pubnico Harbor",
+   "lat": 43.69,
+   "lon": -65.79,
+   "region": "Nova Scotia",
+   "about": "Their landfall in Nova Scotia.",
+   "named": [
+    "c007-p0054"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 44.649,
+   "lon": -63.575,
+   "region": "Nova Scotia",
+   "about": "Fog forced the Friendship down here on 3 June; they slept across the harbor in Dartmouth.",
+   "major": true,
+   "named": [
+    "c007-p0072",
+    "c008-p0017"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "canso",
+   "name": "Cape Canso",
+   "lat": 45.31,
+   "lon": -60.98,
+   "region": "Nova Scotia",
+   "about": "The eastern tip of Nova Scotia, passed on 4 June.",
+   "named": [
+    "c007-p0113"
+   ],
+   "first": "c007-p0099"
+  },
+  {
+   "id": "st-marys-bay",
+   "name": "St. Mary’s Bay",
+   "lat": 46.85,
+   "lon": -53.75,
+   "region": "Newfoundland",
+   "about": "The bay just west of Trepassey.",
+   "named": [
+    "c007-p0130"
+   ],
+   "first": "c007-p0099"
+  },
+  {
+   "id": "trepassey",
+   "name": "Trepassey",
+   "lat": 46.737,
+   "lon": -53.363,
+   "region": "Newfoundland",
+   "about": "The fishing harbor where the crew waited a fortnight for the wind. The NC-4 had left for the Azores from here in 1919.",
+   "major": true,
+   "named": [
+    "c007-p0035",
+    "c008-h",
+    "c009-p0002",
+    "c014-p0034"
+   ],
+   "first": "c007-p0035"
+  },
+  {
+   "id": "cape-race",
+   "name": "Cape Race",
+   "lat": 46.658,
+   "lon": -53.073,
+   "region": "Newfoundland",
+   "about": "The wireless station on the southeast tip of Newfoundland.",
+   "named": [
+    "c008-p0021",
+    "c009-p0023"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "burry-port",
+   "name": "Burry Port",
+   "lat": 51.681,
+   "lon": -4.247,
+   "region": "Wales",
+   "about": "Where the Friendship came down on 18 June 1928, 20 hours 40 minutes out of Trepassey.",
+   "major": true,
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c009-p0005"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.909,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The seaplane base where Mrs. Guest and the Mayor met them on 19 June.",
+   "major": true,
+   "named": [
+    "c010-p0006"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.063,
+   "lon": -1.308,
+   "region": "England",
+   "about": "A stop at the cathedral on the drive to London.",
+   "named": [
+    "c010-p0017"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "A week of lunches and receptions; Earhart stayed with Mrs. Guest on Park Lane.",
+   "major": true,
+   "named": [
+    "c006-p0017",
+    "c007-p0118",
+    "c009-p0067",
+    "c010-p0017",
+    "c014-p0018"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "toynbee",
+   "name": "Toynbee Hall",
+   "lat": 51.517,
+   "lon": -0.072,
+   "region": "London",
+   "about": "The first settlement house, model for Denison House.",
+   "named": [
+    "c010-p0019"
+   ],
+   "first": "c010-p0019"
+  },
+  {
+   "id": "cliveden",
+   "name": "Cliveden",
+   "lat": 51.558,
+   "lon": -0.688,
+   "region": "Buckinghamshire",
+   "about": "Lady Astor’s house on the Thames.",
+   "named": [
+    "c010-p0018"
+   ],
+   "first": "c010-p0018"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "atchison"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "scene",
+   "place": "toronto"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "los-angeles"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "long-beach"
+  },
+  {
+   "at": "c003-p0022",
+   "kind": "mention",
+   "place": "northampton"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "scene",
+   "place": "pasadena"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "route",
+   "route": [
+    "los-angeles",
+    "boston"
+   ],
+   "label": "By car with her mother, Los Angeles to Boston, 1924 (route approximate)"
+  },
+  {
+   "at": "c005-p0011",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "mention",
+   "place": "quincy"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c007-p0012",
+   "kind": "route",
+   "route": [
+    "boston",
+    "pubnico",
+    "halifax"
+   ],
+   "label": "Boston to Halifax, 3 June 1928"
+  },
+  {
+   "at": "c007-p0054",
+   "kind": "scene",
+   "place": "pubnico"
+  },
+  {
+   "at": "c007-p0072",
+   "kind": "scene",
+   "place": "halifax"
+  },
+  {
+   "at": "c007-p0099",
+   "kind": "route",
+   "route": [
+    "halifax",
+    "canso",
+    "st-marys-bay",
+    "trepassey"
+   ],
+   "label": "Halifax to Trepassey, 4 June 1928"
+  },
+  {
+   "at": "c007-p0113",
+   "kind": "scene",
+   "place": "canso"
+  },
+  {
+   "at": "c007-p0130",
+   "kind": "scene",
+   "place": "st-marys-bay"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "trepassey"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "mention",
+   "place": "cape-race"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "route",
+   "route": [
+    "trepassey",
+    "burry-port"
+   ],
+   "label": "Trepassey to Burry Port: 20 hours 40 minutes, 17–18 June 1928"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "burry-port"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "route",
+   "route": [
+    "burry-port",
+    "southampton"
+   ],
+   "label": "Burry Port to Southampton, 19 June 1928"
+  },
+  {
+   "at": "c010-p0016",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c010-p0017",
+   "kind": "scene",
+   "place": "winchester"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "mention",
+   "place": "cliveden"
+  },
+  {
+   "at": "c010-p0019",
+   "kind": "mention",
+   "place": "toynbee"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "new-york"
+   ],
+   "label": "Home on the President Roosevelt, 28 June–6 July 1928"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "scene",
+   "place": "new-york"
+  }
+ ]
+}
