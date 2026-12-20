@@ -52,11 +52,21 @@ async function handle(request, env) {
   if (stop) return stop;
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "GET, HEAD" } });
   // Vercel Web Analytics isn't on Cloudflare: answer its script cheaply instead of with the 404 page.
-  if (pathname.startsWith("/_vercel/")) return new Response("", { status: 404, headers: { "content-type": "text/javascript", "cache-control": "public, max-age=3600" } });
+  if (pathname.startsWith("/_vercel/")) return new Response("", { status: 200, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=86400" } });
   const file = (await fromAssets(request, env, url)) || (await fromR2(request, env, url));
   return file ? withHeaders(file, pathname) : notFound();
 }
 
+// On every response, as Vercel sent them: HSTS (two years), and UTF-8 named for HTML, CSS and JS.
+const TEXT = /^(text\/html|text\/css|text\/javascript|application\/javascript)\s*$/i;
+function finish(response) {
+  const r = new Response(response.body, response);
+  r.headers.set("strict-transport-security", "max-age=63072000");
+  const type = r.headers.get("content-type") || "";
+  if (TEXT.test(type)) r.headers.set("content-type", type.trim() + "; charset=utf-8");
+  return r;
+}
+
 export default {
-  fetch: (request, env) => handle(request, env),
+  fetch: async (request, env) => finish(await handle(request, env)),
 };
