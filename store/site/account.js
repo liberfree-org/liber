@@ -149,14 +149,24 @@
   }
 
   function signOut() {
-    return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); });
+    return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); save(OWNED, null); });
   }
-  /* Books bought with this account's email: the store's API checks and sets this device's pass. */
+  /* Books bought with this account's email: the store's API checks and sets this device's pass.
+     The answer is kept on this device (bookstream:owned, cleared on sign-out) for the Account page's
+     My purchases list, and announced as a "bookstream-owned" event. "held" are books this account bought
+     that can't open here (US-ONLY books outside the US). */
+  var OWNED = "bookstream:owned";
+  function owned() { var o = load(OWNED, null); return o ? { slugs: o.slugs || [], held: o.held || [], t: o.t } : null; }
   function restorePurchases() {
     return token().then(function (t) {
       if (!t) return [];
       return fetch("/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
-        .then(function (r) { return r.json(); }).then(function (d) { return d.slugs || []; });
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.slugs) { var o = owned(); return o ? o.slugs : []; }
+          save(OWNED, { slugs: d.slugs, held: d.unavailable || [], t: Date.now() });
+          try { window.dispatchEvent(new CustomEvent("bookstream-owned", { detail: { slugs: d.slugs, held: d.unavailable || [] } })); } catch (e) {}
+          return d.slugs;
+        });
     }).catch(function () { return []; });
   }
 
@@ -289,7 +299,8 @@
   function refreshPass() {
     if (!signedIn()) return;
     var before = ownedHere(), last = load(RESTORED, 0);
-    if (before.length && Date.now() - last < 6 * 3600000) return;
+    /* The Account page lists purchases, so it asks every visit. */
+    if (before.length && Date.now() - last < 6 * 3600000 && !document.getElementById("account")) return;
     restorePurchases().then(function (slugs) {
       save(RESTORED, Date.now());
       var fresh = slugs.filter(function (x) { return before.indexOf(x) < 0; });
@@ -322,7 +333,7 @@
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
     membership: membership, premium: premium,
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
-    rest: rest, signOut: signOut, restorePurchases: restorePurchases,
+    rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
