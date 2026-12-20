@@ -3146,6 +3146,7 @@
     var box = main.getBoundingClientRect(), x = e.clientX - box.left, third = box.width / 3, para = t.closest("main p[id]"), fig = isChapter && t.closest("main figure[id]");
     if (fig && fig.querySelector("img") && x >= third && x <= 2 * third) { showFigure(fig); return; }
     if (listen && para && x >= third && x <= 2 * third) { listenFrom(para); return; }
+    if (sectionTurns()) { turnSection(x < third ? -1 : 1); return; }   /* end pages that scroll: a tap goes to the next section */
     if (scrollMode) { if (listen && para) listenFrom(para); return; }   /* Scroll: taps never turn pages */
     go(x < third ? -1 : 1);
   });
@@ -3154,7 +3155,7 @@
   });
   var startX = null, startY = 0;
   main.addEventListener("touchstart", function (e) {
-    if (scrollMode || e.target.closest(".lx-map")) { startX = null; return; }
+    if ((scrollMode && !sectionTurns()) || e.target.closest(".lx-map")) { startX = null; return; }
     startX = e.touches[0].clientX; startY = e.touches[0].clientY;
   }, { passive: true });
   main.addEventListener("touchend", function (e) {
@@ -3162,14 +3163,25 @@
     var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
     startX = null;
     if (String(window.getSelection())) return;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); go(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); if (sectionTurns()) turnSection(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1); }
   });
+  /* End pages that always scroll but sit in the book's page order (Lewis and Clark's Text, Pictures, Maps ...
+     pages after the Colophon): taps, swipes and the edge strips go straight to the next or previous section.
+     Going back into a paged page lands on its last page; into another scrolling end page, on its top. */
+  function sectionTurns() { return alwaysScroll && !!(next || prev); }
+  function turnSection(dir) {
+    var l = dir > 0 ? next : prev;
+    if (!l) return;
+    var href = l.getAttribute("href");
+    location.href = href + (dir < 0 && !(mediaPage && /^media-/.test(href)) ? "#end" : "");
+  }
   /* Edge arrows: a strip down each side of the screen that always turns the page, even over the
      picture page, so a thumb holding a tablet (Fire, iPad) can turn pages without reaching for the text.
      The arrows show faintly for a reader's first few turns, then fade out; the strips keep working. */
   var edges = null, EDGE_HINTS = 6;
   function edgeStart() {
-    if (edges || alwaysScroll || !(isChapter || bookPage)) return;
+    if (edges || !(isChapter || bookPage || sectionTurns())) return;
+    root.classList.toggle("lx-sections", sectionTurns());
     var st = document.createElement("style");
     st.textContent =
       ".lx-edge{position:fixed;top:22%;bottom:22%;width:44px;z-index:6;border:0;margin:0;padding:0;background:none;cursor:pointer;" +
@@ -3179,14 +3191,14 @@
       ".lx-edge span{font:300 2.4rem/1 var(--sans,system-ui,sans-serif);opacity:.5;transition:opacity 1.2s ease}" +
       ".lx-edge:focus-visible span,.lx-edge:hover span{opacity:.8}" +
       "html.lx-edge-quiet .lx-edge span{opacity:0}" +
-      "html.lx-scroll .lx-edge{display:none}" +
+      "html.lx-scroll:not(.lx-sections) .lx-edge{display:none}" +
       "@media print{.lx-edge{display:none}}";
     document.head.appendChild(st);
     edges = [-1, 1].map(function (dir) {
       var b = el("button", "lx-ui lx-edge " + (dir < 0 ? "lx-edge-prev" : "lx-edge-next"), "<span aria-hidden=\"true\">" + (dir < 0 ? "\u2039" : "\u203A") + "</span>");
       b.type = "button"; b.tabIndex = -1;   /* keys already turn pages; the toolbar arrows are the keyboard's buttons */
       b.setAttribute("aria-label", dir < 0 ? "Previous page" : "Next page");
-      b.addEventListener("click", function (e) { e.stopPropagation(); closeSheet(); go(dir); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); closeSheet(); if (sectionTurns()) turnSection(dir); else go(dir); });
       document.body.appendChild(b);
       return b;
     });
