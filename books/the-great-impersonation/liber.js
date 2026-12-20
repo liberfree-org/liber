@@ -39,6 +39,7 @@
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
       ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
+      ".lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}.lx-src a{color:var(--accent,#7a2e2a);font-weight:600}" +
       ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;" +
         "border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);" +
         "font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
@@ -1144,12 +1145,17 @@
     var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
     if (!it) return;
     span.classList.add("lx-active");
-    /* A wiki-kind layer with its own id (a Glossary) is labeled by its title, not as Wikipedia. */
-    var wp = (span.dataset.layer || "wiki") === "wiki", kick = wp ? "Wikipedia" : esc(d.title || "Glossary");
+    /* Every wiki-kind layer is the Glossary to the reader; each entry names its source. */
+    var wp = (span.dataset.layer || "wiki") === "wiki", kick = "Glossary";
     sheet('<div class="lx-kicker">' + kick + (d.ai ? ' · <span class="lx-ai">' + (wp ? "AI-written summary" : "AI-written") + "</span>" : "") + "</div>" +
       '<p class="lx-name-title">' + esc(it.name) + "</p><p>" + esc(it.about) + "</p>" +
-      (it.wikipedia ? '<p><a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a></p>' : "") +
-      (wp ? '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>' : ""), "lx-pop");
+      '<p class="lx-src">' + glossSource(it) + "</p>" +
+      (it.wikipedia ? '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>' : ""), "lx-pop");
+  }
+  /* A Glossary entry's source line: Wikipedia with its link (its licence asks for credit), the entry's own source, or Bookstream. */
+  function glossSource(it) {
+    if (it.wikipedia) return 'Source: <a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Wikipedia ›</a>';
+    return "Source: " + esc(it.source || "Bookstream");
   }
   /* "Media on this page": one toolbar button that lights up when the page has pictures
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
@@ -2335,7 +2341,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Wikipedia links", mynotes: "My notes" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Glossary", mynotes: "My notes" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -2376,8 +2382,7 @@
         if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
-        if (kindOf(id) === "wiki" && id !== "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "no glossary words";
-        if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
+        if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "no glossary words";
         if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
@@ -3361,9 +3366,9 @@
     var notes = ls.filter(function (l) { return kindOf(l.id) === "notes"; });
     if (notes.length) out.push({ id: "notes", key: "notes", label: "Notes", layers: notes.map(function (l) { return l.id; }) });
     if (layerInfo("people")) out.push({ id: "people", key: "people", label: "People" });
-    var wk = first(function (l) { return kindOf(l.id) === "wiki"; });
-    /* A wiki-kind layer with its own id (a Glossary) is labeled by its title. Its tab shows only while the layer is on. */
-    if (wk) out.push({ id: "wiki", key: wk.id === "wiki" ? "wiki" : "glossary", layer: wk.id, label: wk.id === "wiki" ? "Wikipedia" : wk.title || "Glossary", onlyWhenOn: true });
+    /* Every wiki-kind layer (Wikipedia links, a glossary) feeds one Glossary tab, shown only while one of them is on. */
+    var wks = ls.filter(function (l) { return kindOf(l.id) === "wiki"; }).map(function (l) { return l.id; });
+    if (wks.length) out.push({ id: "wiki", key: "glossary", layer: wks[0], layers: wks, label: "Glossary", onlyWhenOn: true });
     if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
     if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
     if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
@@ -3441,7 +3446,7 @@
     if (!tabsBar) return;
     tabList.forEach(function (t) {
       if (!t.onlyWhenOn) return;
-      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = isOn(t.layer);
+      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = (t.layers || [t.layer]).some(isOn);
       if (b) b.style.display = on ? "" : "none";
       if (!on && tabNow === t.id) openTab(tabText);
     });
@@ -3548,7 +3553,8 @@
     var d = ds[0];
     if (t.id === "text" || t.who) return false;
     if (!d) return false;
-    if (t.id === "people" || t.id === "wiki") return !mentioned(d).length;
+    if (t.id === "people") return !mentioned(d).length;
+    if (t.id === "wiki") return !ds.some(function (x) { return x && mentioned(x).length; });
     if (t.id === "timeline") return !(d.items || []).some(function (it) { return it.ch === chapterNo; });
     if (t.id === "notes") return !ds.some(function (x) { return x && chapterItems(x).length; });
     return !chapterItems(d).length;
@@ -3578,7 +3584,8 @@
     }
     tabList.forEach(function (t) {
       if (t.id === "notes") sigs.notes = t.layers.map(function (id) { return layerData[id] ? onPg(layerData[id]) : ""; }).filter(Boolean).join("|");
-      else if ((t.id === "people" || t.id === "wiki") && layerData[t.layer || t.id]) sigs[t.id] = named(layerData[t.layer || t.id]);
+      else if (t.id === "people" && layerData.people) sigs.people = named(layerData.people);
+      else if (t.id === "wiki") sigs.wiki = t.layers.map(function (id) { return layerData[id] && isOn(id) ? named(layerData[id]) : ""; }).filter(Boolean).join("|");
       else if ((t.id === "money" || t.id === "timeline") && layerData[t.id]) sigs[t.id] = onPg(layerData[t.id]);
     });
     return sigs;
@@ -3956,11 +3963,14 @@
         return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p></div>";
       }) + '<p class="lx-tp-foot"><a href="people.html">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>';
     },
-    wiki: function (box, head, ds) {
-      var list = nowFirst(mentioned(ds[0]).map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
+    wiki: function (box, head, ds, o) {
+      /* The entries of every Glossary layer that is switched on, those on this page first. */
+      var ids = (o.t && o.t.layers) || [], all = [];
+      ds.forEach(function (d, k) { if (d && (!ids[k] || isOn(ids[k]))) all = all.concat(mentioned(d)); });
+      var list = nowFirst(all.map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
       box.innerHTML = head + itemsHtml(list, function (x) {
         return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p>" +
-          (x.it.wikipedia ? '<a class="lx-tp-go" href="' + esc(x.it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a>' : "") + "</div>";
+          '<p class="lx-src">' + glossSource(x.it) + "</p></div>";
       });
     },
     timeline: function (box, head, ds) {
