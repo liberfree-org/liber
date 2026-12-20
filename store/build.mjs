@@ -326,7 +326,7 @@ const botdCard = (b, depth, label, eager = false) => `<div class="botd-card">
       <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
       <p class="by">${esc(b.author)}, ${yearLine(b)}</p>
       <p>${esc(b.blurb || b.summary || "")}</p>
-      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">Read now</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
+      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
@@ -536,7 +536,7 @@ for (const x of series) {
       <a href="../../books/${it.b.slug}/">${cover(it.b, "../../", "sm")}</a>
       <div>${it.n ? `<span class="n">${it.n}</span> ` : ""}<a class="st" href="../../books/${it.b.slug}/">${esc(it.b.title)}</a> <span class="a">${yearLabel(workYear(it.b))}</span>
       <p>${esc(short(it.b.blurb || it.b.summary || "", 220))}</p>
-      <a class="btn small primary" href="../../${it.b.slug}/" target="_blank" rel="noopener">Read now</a></div>
+      <a class="btn small primary" href="../../${it.b.slug}/" target="_blank" rel="noopener">${it.b.price ? "Free preview" : "Read now"}</a></div>
     </li>`).join("")}</ol>`,
   }));
 }
@@ -577,7 +577,7 @@ for (const p of pathsData.paths) {
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
       <p>${esc(s.why)}</p>
-      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read now</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
+      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
     </li>`;
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
