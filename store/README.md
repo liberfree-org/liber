@@ -8,7 +8,7 @@ for now so the store build can read the open book sources in `../books`; it can 
   All $0.99 books share one Payment Link (`https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05`, "Bookstream ebook"):
   `/api/checkout` adds `client_reference_id=<slug>`, and the `bookstream-purchases` webhook reads it (Supabase
   `bookstream_config.shared_payment_link`). Each priced book also needs a `paid_books` row (price_cents 99).
-  A new book: `"price": 99`, that `checkoutUrl`, a `preview` list (first chapters, about 10% of the words, at most 5),
+  A new book: `"price": 99`, that `checkoutUrl`, a `preview` list (first chapters until about 2,000 words, at most 3, never the whole book),
   plus a `paid_books` row.
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
