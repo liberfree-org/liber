@@ -119,7 +119,7 @@ CHAPTERS = [
 ]
 
 # Off until the reader labels a glossary tab "Glossary" and hides it while the layer is off
-# (PR 335, open). Today every wiki-kind layer shows as a "Wikipedia" tab.
+# (PR 358, open; supersedes PR 335). Today every wiki-kind layer shows as a "Wikipedia" tab.
 GLOSSARY_ON = False
 
 GLOSSARY = [
