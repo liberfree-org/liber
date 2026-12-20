@@ -1,0 +1,49 @@
+// Smoke test a deployed Bookstream Worker against the real R2 bucket: node store/worker/smoke.mjs <base URL>
+// Runs in CI after each Preview (GitHub's runners are in the US, so US-ONLY books must open).
+import { readFileSync } from "node:fs";
+const base = (process.argv[2] || "").replace(/\/$/, "");
+if (!base) { console.error("usage: node smoke.mjs <base URL>"); process.exit(2); }
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const books = read("../catalog.json").books;
+const renamed = Object.entries(read("../renamed.json").books)[0];
+const usOnly = books.find((b) => b.rights);
+const free = books.find((b) => !b.rights && !(b.price > 0)) || books[0];
+const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) => f.endsWith(".pmtiles"));
+
+const checks = [
+  ["/", 200, { type: /text\/html/ }],
+  ["/about", 308, { location: /\/about\/$/ }],
+  ["/browse/", 200, { type: /text\/html/ }],
+  ["/store.css", 200, { type: /text\/css/ }],
+  ["/extensions/", 307, { location: /liberfree\.org\/extensions\/$/ }],
+  [`/${free.slug}/`, 200, { type: /text\/html/ }],
+  [`/books/${free.slug}/`, 200, { type: /text\/html/ }],
+  [`/${free.slug}/book.json`, 200, { cors: true }],
+  [`/${free.slug}.liber`, 200, { type: /application\/vnd\.liber\+zip/, cors: true }],
+  [`/${free.slug}.epub`, 200, { type: /application\/epub\+zip/, cors: true }],
+  [`/tiles/${tile}`, 206, { range: "bytes=0-99", contentRange: /^bytes 0-99\// }],
+  ["/opds/catalog.json", 200, { type: /application\/opds\+json/, cors: true }],
+  ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
+  ["/no-such-page-here/", 404, { body: /Page not found/ }],
+  [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
+  renamed && [`/${renamed[0]}/`, 308, { location: new RegExp(`/${renamed[1].to}/`) }],
+  usOnly && [`/${usOnly.slug}/`, 200, { type: /text\/html/ }], // US runner: open
+].filter(Boolean);
+
+let fail = 0;
+for (const [path, status, want] of checks) {
+  const r = await fetch(base + path, { redirect: "manual", headers: want.range ? { range: want.range } : {} });
+  const h = (k) => r.headers.get(k) || "";
+  const body = want.body ? await r.text() : (await r.arrayBuffer(), "");
+  const bad = [];
+  if (r.status !== status) bad.push(`status ${r.status}`);
+  if (want.type && !want.type.test(h("content-type"))) bad.push(`type "${h("content-type")}"`);
+  if (want.location && !want.location.test(h("location"))) bad.push(`location "${h("location")}"`);
+  if (want.cors && h("access-control-allow-origin") !== "*") bad.push("no CORS");
+  if (want.contentRange && !want.contentRange.test(h("content-range"))) bad.push(`content-range "${h("content-range")}"`);
+  if (want.body && !want.body.test(body)) bad.push("body");
+  console.log(`${bad.length ? "FAIL" : "ok  "} ${status} ${path}${bad.length ? "  (" + bad.join(", ") + ")" : ""}`);
+  if (bad.length) fail++;
+}
+console.log(fail ? `${fail} of ${checks.length} checks failed.` : `All ${checks.length} checks passed.`);
+process.exit(fail ? 1 : 0);

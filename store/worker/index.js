@@ -1,0 +1,62 @@
+// Bookstream (bookstream.global) as one Cloudflare Worker. It replaces the Vercel project: vercel.json's redirects,
+// headers and rewrites, the routing middleware (store/middleware.js) and the functions in store/api/.
+//
+// Order, as on Vercel: redirects, trailing slash, the gate (retired editions, rights 451, paywall, branded 404),
+// /api/ endpoints, then files: the store's static assets (store/dist), then the book files on R2, then the 404.
+//
+// Bindings (store/wrangler.jsonc): ASSETS (store/dist, run_worker_first, html_handling and not_found_handling "none"),
+// BOOKS (R2 bucket bookstream-books). Vars: STORE_ENV ("production" or "preview"; unset on a local run), PURCHASES_URL.
+// Secrets: PASS_SECRET, PASS_KEY.
+import { gate } from "./gate.js";
+import { api } from "./api.js";
+import { fromAssets, fromR2 } from "./files.js";
+import { notFound } from "./pages.js";
+
+// vercel.json "redirects".
+const REDIRECTS = { "/extensions/": "https://liberfree.org/extensions/", "/extensions/index.html": "https://liberfree.org/extensions/" };
+
+// vercel.json "headers", in order (a later rule wins for the same header).
+const OPDS_JSON = { "content-type": "application/opds+json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=0, must-revalidate" };
+const HEADERS = [
+  [/\.(js|mjs|css)$/, { "cache-control": "public, max-age=300" }],
+  [/\.liber$/, { "access-control-allow-origin": "*" }],
+  [/\.epub$/, { "content-type": "application/epub+zip", "access-control-allow-origin": "*" }],
+  [/^\/[^/]+\/book\.json$/, { "access-control-allow-origin": "*" }],
+  [/^\/shelf\/sw\.js$/, { "cache-control": "no-cache" }],
+  [/^\/opds\/.*\.json$/, OPDS_JSON],
+  [/^\/opds\/v1\/.*\.xml$/, { "content-type": "application/atom+xml;profile=opds-catalog; charset=utf-8", "access-control-allow-origin": "*" }],
+  [/^\/opds\/v1\/opensearch\.xml$/, { "content-type": "application/opensearchdescription+xml; charset=utf-8" }],
+  [/^\/covers\//, { "access-control-allow-origin": "*", "cache-control": "public, max-age=86400, stale-while-revalidate=604800" }],
+  [/^\/about\.json$/, { "access-control-allow-origin": "*", "cache-control": "public, max-age=300" }],
+];
+
+function withHeaders(response, pathname) {
+  const rules = HEADERS.filter(([re]) => re.test(pathname));
+  if (!rules.length) return response;
+  const r = new Response(response.body, response);
+  for (const [, h] of rules) for (const [k, v] of Object.entries(h)) r.headers.set(k, v);
+  return r;
+}
+
+async function handle(request, env) {
+  const url = new URL(request.url);
+  const { pathname } = url;
+  if (REDIRECTS[pathname]) return Response.redirect(REDIRECTS[pathname], 307);
+  if (pathname.startsWith("/api/")) return api(request, env, url);
+  // trailingSlash: true. An address without a file extension gets its slash (308), as Vercel did.
+  if (!pathname.endsWith("/") && !/\.[^/]*$/.test(pathname)) {
+    url.pathname += "/";
+    return Response.redirect(url.toString(), 308);
+  }
+  const stop = await gate(request, env, url);
+  if (stop) return stop;
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "GET, HEAD" } });
+  // Vercel Web Analytics isn't on Cloudflare: answer its script cheaply instead of with the 404 page.
+  if (pathname.startsWith("/_vercel/")) return new Response("", { status: 404, headers: { "content-type": "text/javascript", "cache-control": "public, max-age=3600" } });
+  const file = (await fromAssets(request, env, url)) || (await fromR2(request, env, url));
+  return file ? withHeaders(file, pathname) : notFound();
+}
+
+export default {
+  fetch: (request, env) => handle(request, env),
+};
