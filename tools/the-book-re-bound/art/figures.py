@@ -130,7 +130,7 @@ FIG["layers"] = page(s)
 # 4. Twenty-three centuries (Chapter 4)
 s = title("Twenty-three centuries of the book", "from the scroll to the link")
 events = [("300 BC", "Alexandria", "every scroll"), ("190 BC", "Pergamon", "parchment"), ("1455", "Mainz", "the press"), ("1476", "Westminster", "English print"),
-          ("1501", "Venice", "the pocket book"), ("1710", "Westminster", "public domain"), ("1971", "Urbana", "free e-books"), ("1991", "Geneva", "the web"),
+          ("1501", "Venice", "the pocket book"), ("1710", "Westminster", "public domain"), ("1971", "Urbana", "free ebooks"), ("1991", "Geneva", "the web"),
           ("1996", "San Francisco", "the archive"), ("2007", "Seattle", "the closed loop"), ("2026", "everywhere", "Liber")]
 s += f"<line x1='100' y1='560' x2='1500' y2='560' stroke='{INK}' stroke-width='5'/>"
 for i, (yr, place, what) in enumerate(events):
