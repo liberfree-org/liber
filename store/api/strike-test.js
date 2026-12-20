@@ -52,7 +52,7 @@ function svg(text) {
 async function create(res) {
   if (!process.env.STRIKE_API_KEY) return json(res, 500, { ok: false, step: "config", error: "STRIKE_API_KEY is not set for this deployment" });
   const inv = await strike("POST", "/invoices", {
-    correlationId: "bookstream-test-" + crypto.randomUUID(),
+    correlationId: "bs-test-" + crypto.randomBytes(12).toString("hex"), // Strike allows 40 characters at most
     description: "Bookstream test: 2,000 sats",
     amount: { currency: "BTC", amount: BTC },
   });
