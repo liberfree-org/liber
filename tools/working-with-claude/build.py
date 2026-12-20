@@ -287,7 +287,7 @@ def main():
   <p><strong>Text.</strong> An original work, written for Sideways.</p>
   <p><strong>Rights.</strong> Copyright 2026 Sideways. All rights reserved for the pilot; terms for the finished book are not yet set.</p>
   <p><strong>This edition.</strong> Layout and styling are by the Liber contributors. Claude is a product of Anthropic. This book is written for people who use Claude and is not made or endorsed by Anthropic.</p>
-  <p><strong>Made with AI.</strong> Claude, an AI made by Anthropic, wrote the text, the sample requests and answers, the glossary, the practice files, and the plugin’s lessons. A person at Sideways edited them. The “What you get” lines describe the kind of answer each request gets; they are not quoted from a real chat, and your answers will differ.</p>
+  <p><strong>Made with AI.</strong> Claude, an AI made by Anthropic, wrote the text, the sample requests with their answers, the practice files, and the plugin’s lessons. A person at Sideways edited them. The “What you get” lines describe the kind of answer each request gets; they are not quoted from a real chat, and your answers will differ.</p>
   <p><strong>Sources.</strong> Written from Claude’s own documentation and our use of Claude, December 2026. Claude changes often; we update the book and the plugin when it does.</p>
   <p><strong>Language.</strong> American English.</p>
   <p><strong>Corrections.</strong> Found a mistake, or a step that no longer matches Claude? Tell us at <a href="https://github.com/liberfree-org/liber/issues">github.com/liberfree-org/liber/issues</a>.</p>
