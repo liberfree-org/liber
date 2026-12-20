@@ -36,3 +36,23 @@ Only finished books are in the feed. Each publication's acquisition link is its 
 Covers: each book has `images/cover.jpg` (1200 x 1800, named in book.json, credited in `coverArt`), and `store/site/covers/<slug>.jpg` is a 600 x 900 copy for store tiles and OPDS thumbnails. Both are made by `node tools/covers/make-covers.mjs <slug>` (needs Playwright; dev only); see tools/covers/README.md. The build warns when a cover is missing.
 
 The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).
+
+## Hosting on Cloudflare
+
+The store runs as the Cloudflare Worker `bookstream` (account "Bookstream"), configured in `wrangler.jsonc`.
+`.github/workflows/store-cloudflare.yml` builds with `BOOKS_ON_R2=1 node build.mjs` and deploys: `main` goes to
+production, each pull request gets a Preview at `https://pr-<number>-bookstream.bookstream.workers.dev` (link posted
+on the PR, deleted when it closes). The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`
+("Edit Cloudflare Workers" template, Bookstream account only).
+
+Until DNS cutover the production Worker answers only at `https://bookstream.bookstream.workers.dev`; Vercel keeps
+serving bookstream.global and stays a 7-day fallback after cutover.
+
+Payment keys (Worker secrets; Previews get none, so checkout is off there):
+
+- `PASS_SECRET` signs the pass cookie. Vercel's value can't be read back, so the Worker gets a new one
+  (`openssl rand -hex 32`, then `npx wrangler secret put PASS_SECRET` from `store/`). Pass holders tap Restore once.
+- `PASS_KEY` is the shared key for the `bookstream-purchases` edge function. It is stored in Supabase
+  (project `hxoagtvagflcnkedhasl`, table `public.bookstream_config`, row `pass_key`), so the Worker gets the same
+  value (`npx wrangler secret put PASS_KEY`) and Vercel keeps working as the fallback. Rotate it only after Vercel
+  is shut down: update that row and the Worker secret together.

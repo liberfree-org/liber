@@ -1,0 +1,128 @@
+# Bookstream store on Cloudflare Workers (account "Bookstream"; config in store/wrangler.jsonc).
+# main          -> production Worker "bookstream" (https://bookstream.bookstream.workers.dev until DNS cutover).
+# pull request  -> its own Preview at https://pr-<number>-bookstream.bookstream.workers.dev, with the books in
+#                  store/preview-books.json; the URL is posted on the pull request. Closing the PR deletes it.
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (CF_API_TOKEN, CLOUDFLARE_TOKEN or CF_TOKEN also work) (Cloudflare "Edit Cloudflare Workers" token, Bookstream
+# account only). Pull requests from forks get no Preview: GitHub gives them no secrets.
+# Replaces the Vercel Git deploys once bookstream.global points here; Vercel stays as a 7-day fallback.
+name: Store on Cloudflare
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  WRANGLER_VERSION: "4.176.0"
+  CLOUDFLARE_ACCOUNT_ID: fb4c97deeeb4e2a03559b7bb1655f3fc
+  WRANGLER_SEND_METRICS: "false"
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  production:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: store-cloudflare-production
+      cancel-in-progress: false
+    environment:
+      name: cloudflare-production
+      url: https://bookstream.bookstream.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Covers from R2 (cached by fingerprint)
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/liber-media
+          key: media-${{ hashFiles('store/site/covers/.media.json') }}
+          restore-keys: media-
+      - name: Build the store (production)
+        working-directory: store
+        env:
+          BOOKS_ON_R2: "1"
+          VERCEL_ENV: production # build.mjs still reads VERCEL_ENV: production hides planned titles
+          MEDIA_CACHE: /home/runner/.cache/liber-media
+        run: node build.mjs
+      - name: Count static files (Workers Free allows 20,000)
+        working-directory: store
+        run: |
+          n=$(find dist -type f | wc -l); big=$(find dist -type f -size +25M | wc -l)
+          echo "dist: $n files, $(du -sh dist | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$big" -eq 0 ] || { find dist -type f -size +25M; echo "::error::Files over 25 MiB can't be Worker assets"; exit 1; }
+          [ "$n" -le 20000 ] || echo "::warning::$n files: over the Workers Free limit of 20,000 (Paid allows 100,000)"
+      - name: Deploy to Cloudflare
+        working-directory: store
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN || secrets.CLOUDFLARE_TOKEN || secrets.CF_TOKEN || secrets.CLOUDFLARE_WORKERS_TOKEN }}
+        run: npx --yes wrangler@${WRANGLER_VERSION} deploy --message "${GITHUB_SHA::7} (${{ github.event_name }})"
+
+  preview:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: store-cloudflare-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pictures from R2 (cached by fingerprint)
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/liber-media
+          key: media-${{ hashFiles('store/site/covers/.media.json') }}
+          restore-keys: media-
+      - name: Build the store (preview)
+        working-directory: store
+        env:
+          BOOKS_ON_R2: "1"
+          VERCEL_ENV: preview # shows planned titles and copies the books in preview-books.json
+          VERCEL_URL: pr-${{ github.event.pull_request.number }}-bookstream.bookstream.workers.dev
+          MEDIA_CACHE: /home/runner/.cache/liber-media
+        run: node build.mjs
+      - name: Count static files
+        working-directory: store
+        run: |
+          echo "dist: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - id: preview
+        name: Create or update the Preview
+        working-directory: store
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN || secrets.CLOUDFLARE_TOKEN || secrets.CF_TOKEN || secrets.CLOUDFLARE_WORKERS_TOKEN }}
+        run: |
+          set -o pipefail
+          out="$(npx --yes wrangler@${WRANGLER_VERSION} preview --name "$PREVIEW_NAME" --message "${GITHUB_SHA::7}" --json)"
+          printf '%s\n' "$out"
+          url="$(printf '%s' "$out" | jq -er '.preview.urls[0]')"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Post the Preview link on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.preview.outputs.url }}
+        run: |
+          body="Cloudflare preview: $URL (updated for ${GITHUB_SHA::7}). Checkout is off on previews."
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --body "$body" --edit-last --create-if-none
+
+  preview-cleanup:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete the Preview
+        working-directory: store
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN || secrets.CLOUDFLARE_TOKEN || secrets.CF_TOKEN || secrets.CLOUDFLARE_WORKERS_TOKEN }}
+        run: npx --yes wrangler@${WRANGLER_VERSION} preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation || true

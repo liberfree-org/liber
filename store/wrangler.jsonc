@@ -1,0 +1,51 @@
+// Bookstream store on Cloudflare Workers (account "Bookstream").
+// The Worker (worker/index.js) answers every request first: store pages and files from the static assets
+// in dist/ (made by `BOOKS_ON_R2=1 node build.mjs`), book files from R2, territorial rights, redirects,
+// headers and the branded 404. Deploys run from GitHub Actions (.github/workflows/store-cloudflare.yml):
+// main -> production (`wrangler deploy`), each pull request -> its own Preview (`wrangler preview`).
+// Secrets (not in this file): PASS_SECRET, PASS_KEY. Set with `wrangler secret put`; Previews have none,
+// so checkout and unlock stay off on previews.
+{
+  "$schema": "https://unpkg.com/wrangler@4.176.0/config-schema.json",
+  "name": "bookstream",
+  "account_id": "fb4c97deeeb4e2a03559b7bb1655f3fc",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Test address only: https://bookstream.bookstream.workers.dev. bookstream.global is added at DNS cutover,
+  // as a custom domain, by the cutover work, not here.
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+
+  "r2_buckets": [
+    { "binding": "BOOKS", "bucket_name": "bookstream-books" }
+  ],
+
+  "vars": {
+    "STORE_ENV": "production",
+    "PURCHASES_URL": "https://hxoagtvagflcnkedhasl.supabase.co/functions/v1/bookstream-purchases"
+  },
+
+  "observability": { "enabled": true },
+
+  // Pull request Previews (https://pr-<number>-bookstream.bookstream.workers.dev). Previews don't inherit the
+  // settings above, so they are repeated. The Worker only reads book files, so Previews read the same bucket.
+  // STORE_ENV "preview" makes the Worker know the books in preview-books.json.
+  "previews": {
+    "r2_buckets": [
+      { "binding": "BOOKS", "bucket_name": "bookstream-books" }
+    ],
+    "vars": {
+      "STORE_ENV": "preview",
+      "PURCHASES_URL": "https://hxoagtvagflcnkedhasl.supabase.co/functions/v1/bookstream-purchases"
+    }
+  }
+}
