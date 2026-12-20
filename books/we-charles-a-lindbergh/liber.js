@@ -39,6 +39,7 @@
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
       ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
+      ".lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}.lx-src a{color:var(--accent,#7a2e2a);font-weight:600}" +
       ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;" +
         "border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);" +
         "font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
@@ -1144,12 +1145,17 @@
     var d = layerData[span.dataset.layer || "wiki"], it = d && d.items[+span.dataset.wiki];
     if (!it) return;
     span.classList.add("lx-active");
-    /* A wiki-kind layer with its own id (a Glossary) is labeled by its title, not as Wikipedia. */
-    var wp = (span.dataset.layer || "wiki") === "wiki", kick = wp ? "Wikipedia" : esc(d.title || "Glossary");
+    /* Every wiki-kind layer is the Glossary to the reader; each entry names its source. */
+    var wp = (span.dataset.layer || "wiki") === "wiki", kick = "Glossary";
     sheet('<div class="lx-kicker">' + kick + (d.ai ? ' · <span class="lx-ai">' + (wp ? "AI-written summary" : "AI-written") + "</span>" : "") + "</div>" +
       '<p class="lx-name-title">' + esc(it.name) + "</p><p>" + esc(it.about) + "</p>" +
-      (it.wikipedia ? '<p><a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a></p>' : "") +
-      (wp ? '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>' : ""), "lx-pop");
+      '<p class="lx-src">' + glossSource(it) + "</p>" +
+      (it.wikipedia ? '<p class="lx-hint">Summary written for this edition, not copied from Wikipedia.</p>' : ""), "lx-pop");
+  }
+  /* A Glossary entry's source line: Wikipedia with its link (its licence asks for credit), the entry's own source, or Bookstream. */
+  function glossSource(it) {
+    if (it.wikipedia) return 'Source: <a href="' + esc(it.wikipedia) + '" target="_blank" rel="noopener">Wikipedia ›</a>';
+    return "Source: " + esc(it.source || "Bookstream");
   }
   /* "Media on this page": one toolbar button that lights up when the page has pictures
      (later: audio, maps). Layers register items here with the paragraph they belong to. */
@@ -2335,7 +2341,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Wikipedia links", mynotes: "My notes" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Glossary", mynotes: "My notes" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -2376,8 +2382,7 @@
         if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
-        if (kindOf(id) === "wiki" && id !== "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "no glossary words";
-        if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " Wikipedia links" : " Wikipedia link") : "Wikipedia links";
+        if (kindOf(id) === "wiki") return n ? n + (n > 1 ? " glossary words" : " glossary word") : "no glossary words";
         if (kindOf(id) === "music") return n ? n + (n > 1 ? " tunes" : " tune") : "music";
         if (id === "money") return n ? n + (n > 1 ? " sums of money" : " sum of money") : "no sums of money";
         return n ? n + " " + (n > 1 ? name.toLowerCase() : name.toLowerCase().replace(/s$/, "")) : name.toLowerCase();
@@ -2657,7 +2662,7 @@
     s.querySelectorAll("[data-layer]").forEach(function (box) {
       box.addEventListener("change", function () {
         applyLayers(box.checked ? toggleable().filter(function (id) { return isOn(id) || id === box.dataset.layer; })
-                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(syncAll);
+                                : toggleable().filter(function (id) { return isOn(id) && id !== box.dataset.layer; })).then(function () { syncAll(); syncLayerTabs(); });
       });
     });
     var edSel = s.querySelector("[data-edition]");
@@ -3166,7 +3171,7 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); if (sectionTurns()) turnSection(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1); }
   });
   /* End pages that always scroll but sit in the book's page order (Lewis and Clark's Text, Pictures, Maps ...
-     pages after the Colophon, then the Liber, Sideways and Bookstream pages): taps, swipes and the edge strips go straight to the next or previous section.
+     pages, and every other ending page from About the Authors on): taps, swipes and the edge strips go straight to the next or previous section.
      Going back into a paged page lands on its last page; into another scrolling end page, on its top. */
   function sectionTurns() { return alwaysScroll && !!(next || prev); }
   function turnSection(dir) {
@@ -3175,8 +3180,8 @@
     var href = l.getAttribute("href");
     location.href = href + (dir < 0 && !(mediaPage && SCROLL_ENDS.test(href)) ? "#end" : "");
   }
-  /* Ending pages that scroll: the media pages and the Liber, Sideways and Bookstream pages. */
-  var SCROLL_ENDS = /^(media-[^\/]*|end-(liber|sideways|bookstream))\.html$/;
+  /* Ending pages that scroll: all of them (About the Authors, Colophon, media pages, Liber, Sideways, Bookstream). */
+  var SCROLL_ENDS = /^(media-[^\/]*|end-[a-z-]+)\.html$/;
   /* Edge arrows: a strip down each side of the screen that always turns the page, even over the
      picture page, so a thumb holding a tablet (Fire, iPad) can turn pages without reaching for the text.
      The arrows show faintly for a reader's first few turns, then fade out; the strips keep working. */
@@ -3328,6 +3333,7 @@
     notes: '<path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 11h8 M8 15h8"/>',
     people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/>',
     wiki: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/>',
+    glossary: '<path d="M6 3h12v18H6a2 2 0 01-2-2V5a2 2 0 012-2z M4 17a2 2 0 012-2h12 M9 12l2.5-6 2.5 6 M9.8 10h3.4"/>',
     timeline: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     money: '<path d="M15 6.5c-.8-1-2-1.5-3.3-1.5C9.6 5 8.5 6.3 8.5 8c0 4 0 6-2 9.5h9.5 M6.5 12h7"/>',
     mynotes: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>',
@@ -3357,11 +3363,14 @@
     } else if (tr) out.push({ id: "text2", key: "text2", layer: tr.id, label: tr.badge || tr.title || "Text 2", textLike: true });
     if (layerInfo("places")) out.push({ id: "map", key: "map", label: "Map" });
     if (layerInfo("plates")) out.push({ id: "pictures", key: "pictures", label: "Pictures" });
+    /* A journey book's chapters before the first day (Lewis and Clark's opening essays) keep the Calendar, in the same place. */
+    if (journeyCal) out.push({ id: "calendar", key: "calendar", label: "Calendar" });
     var notes = ls.filter(function (l) { return kindOf(l.id) === "notes"; });
     if (notes.length) out.push({ id: "notes", key: "notes", label: "Notes", layers: notes.map(function (l) { return l.id; }) });
     if (layerInfo("people")) out.push({ id: "people", key: "people", label: "People" });
-    var wk = first(function (l) { return kindOf(l.id) === "wiki"; });
-    if (wk) out.push({ id: "wiki", key: "wiki", layer: wk.id, label: "Wikipedia" });
+    /* Every wiki-kind layer (Wikipedia links, a glossary) feeds one Glossary tab, shown only while one of them is on. */
+    var wks = ls.filter(function (l) { return kindOf(l.id) === "wiki"; }).map(function (l) { return l.id; });
+    if (wks.length) out.push({ id: "wiki", key: "glossary", layer: wks[0], layers: wks, label: "Glossary", onlyWhenOn: true });
     if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
     if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
     if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
@@ -3434,6 +3443,16 @@
       if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
     });
   }
+  /* A tab tied to a layer the reader can switch off (the Glossary) hides while that layer is off. */
+  function syncLayerTabs() {
+    if (!tabsBar) return;
+    tabList.forEach(function (t) {
+      if (!t.onlyWhenOn) return;
+      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = (t.layers || [t.layer]).some(isOn);
+      if (b) b.style.display = on ? "" : "none";
+      if (!on && tabNow === t.id) openTab(tabText);
+    });
+  }
   function buildTabs() {
     if (tabsBar) return;
     tabList = tabsFor();
@@ -3485,6 +3504,7 @@
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
     if (who && hereKeepers().indexOf(who) >= 0) { setWho(who); relabelWho(who); }
+    syncLayerTabs();
     markTabs();
     textTabLook();
     relayout();
@@ -3535,7 +3555,8 @@
     var d = ds[0];
     if (t.id === "text" || t.who) return false;
     if (!d) return false;
-    if (t.id === "people" || t.id === "wiki") return !mentioned(d).length;
+    if (t.id === "people") return !mentioned(d).length;
+    if (t.id === "wiki") return !ds.some(function (x) { return x && mentioned(x).length; });
     if (t.id === "timeline") return !(d.items || []).some(function (it) { return it.ch === chapterNo; });
     if (t.id === "notes") return !ds.some(function (x) { return x && chapterItems(x).length; });
     return !chapterItems(d).length;
@@ -3543,7 +3564,7 @@
   function tabEmpties() {
     if (!tabsBar || journey) return;
     tabList.forEach(function (t) {
-      if (t.textLike && t.id !== "text2") return;
+      if ((t.textLike && t.id !== "text2") || t.id === "calendar") return;
       var ids = t.layers || [t.layer || (t.id === "map" ? "places" : t.id === "pictures" ? "plates" : t.id)];
       Promise.all(ids.map(getLayer)).then(function (ds) { tabHas[t.id] = !tabEmpty(t, ds); tabDots(); });
     });
@@ -3565,7 +3586,8 @@
     }
     tabList.forEach(function (t) {
       if (t.id === "notes") sigs.notes = t.layers.map(function (id) { return layerData[id] ? onPg(layerData[id]) : ""; }).filter(Boolean).join("|");
-      else if ((t.id === "people" || t.id === "wiki") && layerData[t.layer || t.id]) sigs[t.id] = named(layerData[t.layer || t.id]);
+      else if (t.id === "people" && layerData.people) sigs.people = named(layerData.people);
+      else if (t.id === "wiki") sigs.wiki = t.layers.map(function (id) { return layerData[id] && isOn(id) ? named(layerData[id]) : ""; }).filter(Boolean).join("|");
       else if ((t.id === "money" || t.id === "timeline") && layerData[t.id]) sigs[t.id] = onPg(layerData[t.id]);
     });
     return sigs;
@@ -3635,7 +3657,7 @@
     var box = tabPanel.querySelector(".lx-tp");
     var head = '<h2>' + esc(chapterLabel() || "This chapter") + "</h2>";
     var ids = t.layers || [t.layer || (id === "map" ? "places" : id === "pictures" ? "plates" : id)];
-    (journey ? Promise.resolve([id === "pictures" ? layerData.plates : journey]) : Promise.all(ids.map(getLayer))).then(function (ds) {
+    (journey ? Promise.resolve([id === "pictures" ? layerData.plates : journey]) : id === "calendar" ? Promise.resolve([journeyCal]) : Promise.all(ids.map(getLayer))).then(function (ds) {
       if (!tabPanel || tabNow !== id) return;
       var d = ds[0];
       if (!d) { box.innerHTML = head + '<p class="lx-tp-empty">This layer could not load.</p>'; return; }
@@ -3763,9 +3785,13 @@
   }
   /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
      A Text tab that picks the journal keeper (all, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
-  var journey = null;
+  var journey = null, journeyCal = null;   /* journeyCal: the route, kept only for the Calendar, on a chapter with no days */
   function loadJourney() {
-    if (!section.querySelector("section.day[id^='d']")) return Promise.resolve(null);
+    if (!section.querySelector("section.day[id^='d']")) {
+      if (!facingBook()) return Promise.resolve(null);
+      return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.all && j.all.length) journeyCal = j; return null; }).catch(function () { return null; });
+    }
     return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.days) return null;
       journey = j;
@@ -3939,11 +3965,14 @@
         return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p></div>";
       }) + '<p class="lx-tp-foot"><a href="people.html">' + (nonFiction() ? "All people" : "All characters") + ' ›</a></p>';
     },
-    wiki: function (box, head, ds) {
-      var list = nowFirst(mentioned(ds[0]).map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
+    wiki: function (box, head, ds, o) {
+      /* The entries of every Glossary layer that is switched on, those on this page first. */
+      var ids = (o.t && o.t.layers) || [], all = [];
+      ds.forEach(function (d, k) { if (d && (!ids[k] || isOn(ids[k]))) all = all.concat(mentioned(d)); });
+      var list = nowFirst(all.map(function (x) { x.now = onPage(x.it.names || [x.it.name]); return x; }));
       box.innerHTML = head + itemsHtml(list, function (x) {
         return '<div class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '">' + hereTag(x.now) + "<strong>" + esc(x.it.name) + "</strong><p>" + esc(x.it.about) + "</p>" +
-          (x.it.wikipedia ? '<a class="lx-tp-go" href="' + esc(x.it.wikipedia) + '" target="_blank" rel="noopener">Read on Wikipedia ›</a>' : "") + "</div>";
+          '<p class="lx-src">' + glossSource(x.it) + "</p></div>";
       });
     },
     timeline: function (box, head, ds) {
@@ -3966,7 +3995,7 @@
     },
     calendar: function (box, head, ds, o, ym) {
       /* A day's writers as letters. A book may name them in journey.writers ([{name, initial, full}]): that fixes the order and the letter. */
-      var ws = journey.writers || [], rank = {}, ini = {};
+      var J = journey || journeyCal, ws = J.writers || [], rank = {}, ini = {};
       ws.forEach(function (w, i) { rank[w.name] = i; ini[w.name] = w.initial || w.name.charAt(0); });
       function whoLetters(list) {
         var seen = {}, names = [];
@@ -3974,10 +4003,10 @@
         names.sort(function (a, b) { return (a in rank ? rank[a] : 99) - (b in rank ? rank[b] : 99); });
         return names.map(function (n) { return '<i title="' + esc(n) + '">' + esc(ini[n] || n.charAt(0)) + "</i>"; }).join("");
       }
-      var key = ws.length ? ws.filter(function (w) { return (journey.all || []).some(function (d) { return (d.who || []).some(function (x) { return x === w.name; }); }); })
+      var key = ws.length ? ws.filter(function (w) { return (J.all || []).some(function (d) { return (d.who || []).some(function (x) { return x === w.name; }); }); })
         .map(function (w) { return "<b>" + esc(w.initial) + "</b> " + esc(w.full || w.name); }).join(" · ") : "";
       /* One month at a time; ‹ › step through the months of the journey. Days on other pages open those pages. */
-      var all = journey.all || [], here = all.filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
+      var all = J.all || [], here = all.filter(function (d) { return d.ch === chapterNo; }), today = nowDate();
       if (!all.length) return;
       var months = [];
       all.forEach(function (d) { var m = d.date.slice(0, 7); if (months[months.length - 1] !== m) months.push(m); });
