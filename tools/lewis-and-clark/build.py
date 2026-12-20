@@ -188,8 +188,15 @@ def journal_days():
         for day in soup.select("section.day"):
             ents = []
             for a in day.select("article.entry"):
+                paras = [p.decode_contents().strip() for p in a.find_all("p")]
+                # Ordway's last entry (23 Sep 1806) in the Journals edition runs on into the printed
+                # index of its source book ("INDEX", then ~1,350 lines like "Arlington (Ore.), site, 346.").
+                # Stop at that heading: everything after it is the old book's index, not journal text.
+                cut = next((i for i, h in enumerate(paras) if plain(h).strip().upper() == "INDEX"), None)
+                if cut is not None:
+                    paras = paras[:cut]
                 e = {"who": a.get("data-who"), "name": norm(a.h3.get_text()) if a.h3 else "",
-                     "paras": [p.decode_contents().strip() for p in a.find_all("p")]}
+                     "paras": paras}
                 if e["who"] == "gass":
                     gass.append((day["id"][1:], e))
                 else:
