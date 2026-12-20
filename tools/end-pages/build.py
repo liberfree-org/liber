@@ -45,6 +45,32 @@ def page(title, book, prev, nxt, body, scroll=False):
 """
 
 
+# Front pages (Rights Page, Contents, introductions) are not part of the ending chain.
+FRONT = re.compile(r"(rights|contents|intro|introduction|preface|foreword)\.html$")
+
+
+def nav_html(book, prev, nxt):
+    contents = "contents.html" if (Path("books") / book["_slug"] / "contents.html").exists() else "index.html"
+    return (f'<a href="{prev}" rel="prev">‹ {"The end" if prev.startswith("ch-") else "Back"}</a>' if prev else '<span></span>') + \
+        f'<a href="{contents}">Contents</a>' + (f'<a href="{nxt[0]}" rel="next">{esc(nxt[1])} ›</a>' if nxt else '<span></span>')
+
+
+def relink(path, title, book, prev, nxt):
+    """Put an existing reference page (Characters, Timeline ...) into the ending chain: its top and bottom
+    page links and its rel=prev/next links change; nothing else on the page does."""
+    s = path.read_text(encoding="utf-8")
+    nav = nav_html(book, prev, nxt)
+    s = re.sub(r'(<nav class="chapter-nav (top|bottom)"[^>]*>).*?(</nav>)', lambda m: m.group(1) + nav + m.group(3), s, flags=re.S)
+    if '<nav class="chapter-nav bottom"' not in s:
+        s = s.replace("</main>", f'</main>\n<nav class="chapter-nav bottom" aria-label="Pages">{nav}</nav>', 1)
+    head, rest = s.split("</head>", 1)
+    head = re.sub(r'\n<link rel="(?:prev|next)" href="[^"]*">', "", head)
+    links = f'\n<link rel="prev" href="{prev}">' + (f'\n<link rel="next" href="{nxt[0]}">' if nxt else "")
+    head = head.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">' + links, 1) \
+        if '<link rel="stylesheet" href="style.css">' in head else head + links + "\n"
+    path.write_text(head + "</head>" + rest, encoding="utf-8")
+
+
 def lines(pairs):
     return "\n".join(f"<p><strong>{esc(a)}.</strong> {b}</p>" for a, b in pairs)
 
@@ -149,6 +175,22 @@ def live(url, local, slug):
     return f'<div class="end-live" data-live="{url}" data-slug="{slug}">\n' + "\n".join(out) + "\n</div>\n<script src=\"end-live.js\" defer></script>"
 
 
+def default_colophon(book):
+    """The Colophon of a book with no lines of its own in tools/end-pages/books/<slug>.json."""
+    rows = [["Made by", "Sideways, with Claude, an AI made by Anthropic."],
+            ["Type", "Set in Iowan Old Style, or Palatino or Georgia where your device lacks it; controls in your "
+                     "device’s own system font. No fonts are downloaded."],
+            ["Checked", "libercheck and a person’s review before release."]]
+    try:
+        from datetime import date
+        y, m, d = (int(x) for x in book.get("edition", "").split("-"))
+        rows.append(["Edition", f"This Sideways edition, {date(y, m, d).strftime('%B')} {d}, {y}. Corrections go into "
+                                "later editions; the date on the Rights Page tells you which one you have."])
+    except ValueError:
+        pass
+    return rows
+
+
 def build(slug):
     root = Path("books") / slug
     book = json.loads((root / "book.json").read_text(encoding="utf-8"))
@@ -158,9 +200,7 @@ def build(slug):
     t = esc(book["title"])
 
     colophon = '<p class="lede">How this book was made.</p>\n' + lines(
-        [(a, esc(b)) for a, b in cfg.get("colophon", [
-            ["Made by", "Sideways, with Claude, an AI made by Anthropic."],
-            ["Checked", "libercheck and a person’s review before release."]])])
+        [(a, esc(b)) for a, b in cfg.get("colophon") or default_colophon(book)])
 
     liber = live("https://liberfree.org/about.json", "books/about.json", slug)
     sideways = live("https://sideways.com/about.json", "sideways/about.json", slug)
@@ -171,32 +211,43 @@ def build(slug):
     # Media chapters (Text, Pictures, Audio, Sound, Video, Notes, Maps) after the Colophon, when the
     # book's config asks for them ("media": true). Every ending page scrolls (Charlie, 20 Dec: first the
     # Liber, Sideways and Bookstream pages, then About the Authors and the Colophon).
-    media = []
+    sys.path.insert(0, str(Path(__file__).parent))
+    from media import media_pages, bookmarks_page, mynotes_page, Book, BOOKMARKS_JS
     if cfg.get("media"):
-        sys.path.insert(0, str(Path(__file__).parent))
-        from media import media_pages, BOOKMARKS_JS
         media = media_pages(root)
-        (root / "reader-lists.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
+    else:
+        # Every book gets the reader's own Bookmarks and My Notes pages; the other media pages
+        # (Text, Pictures, Audio ...) are built only for books whose config asks for them.
+        b = Book(root)
+        media = [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
+    (root / "reader-lists.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
     # About the Authors, before the Colophon, when the book's config lists them ("authors": [[name, life], ...]).
     authors = []
     if cfg.get("authors"):
         body = (f'<p class="lede">{esc(cfg["authors_about"])}</p>\n' if cfg.get("authors_about") else "") + \
             "\n".join(f"<h2>{esc(n)}</h2>\n<p>{esc(t)}</p>" for n, t in cfg["authors"])
         authors = [("end-authors.html", "About the Authors", body, True)]
-    seq = authors + [(PAGES[0][0], PAGES[0][1], colophon, True)] + [(f, t_, b, True) for f, t_, b in media] + \
+    # The book's own reference pages (Characters, Timeline, Places, Illustrations ...) sit in the same
+    # chain, after My Notes and before the Liber page. They keep their content; only their page links change.
+    ref = [(x["file"], x["title"], None, True) for x in book.get("extras", [])
+           if not FRONT.match(x["file"]) and not re.match(r"(end|media)-", x["file"]) and (root / x["file"]).exists()]
+    seq = authors + [(PAGES[0][0], PAGES[0][1], colophon, True)] + [(f, t_, b, True) for f, t_, b in media] + ref + \
           [(f, t_, b, True) for (f, t_), b in zip(PAGES[1:], [liber, sideways, bookstream])]
     last = book["chapters"][-1]["file"]
     for i, (f, title, body, scroll) in enumerate(seq):
         prev = last if i == 0 else seq[i - 1][0]
         nxt = seq[i + 1][:2] if i + 1 < len(seq) else None
-        (root / f).write_text(page(title, book, prev, nxt, body, scroll), encoding="utf-8")
+        if body is None:
+            relink(root / f, title, book, prev, nxt)
+        else:
+            (root / f).write_text(page(title, book, prev, nxt, body, scroll), encoding="utf-8")
     for old in root.glob("media-*.html"):
         if old.name not in {x[0] for x in seq}:
             old.unlink()
 
     (root / "end-live.js").write_text(LIVE_JS.lstrip(), encoding="utf-8")
     names = {x[0] for x in seq}
-    book["extras"] = [x for x in book.get("extras", []) if x["file"] not in names and not x["file"].startswith("media-")] + \
+    book["extras"] = [x for x in book.get("extras", []) if x["file"] not in names and not re.match(r"(end|media)-", x["file"])] + \
         [{"file": x[0], "title": x[1]} for x in seq]
     book.pop("_slug", None)
     (root / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -206,8 +257,11 @@ def build(slug):
     if cp.exists():
         c = cp.read_text(encoding="utf-8")
         items = "\n".join(f'    <li><a href="{x[0]}"><span class="toc-title">{esc(x[1])}</span></a></li>' for x in seq)
-        c = re.sub(r'(    <li><a href="end-(?:authors|colophon)\.html">.*?</li>\n)(?:    <li><a href="(?:end|media)-[^"]+">.*?</li>\n)*',
-                   lambda m: items + "\n", c, count=1, flags=re.S)
+        if '<ol class="toc-list toc-end">' in c:
+            c = re.sub(r'(<ol class="toc-list toc-end">\n).*?(\n  </ol>)', lambda m: m.group(1) + items + m.group(2), c, count=1, flags=re.S)
+        else:
+            c = re.sub(r'(    <li><a href="end-(?:authors|colophon)\.html">.*?</li>\n)(?:    <li><a href="(?:end|media)-[^"]+">.*?</li>\n)*',
+                       lambda m: items + "\n", c, count=1, flags=re.S)
         cp.write_text(c, encoding="utf-8")
 
     ch = root / last
