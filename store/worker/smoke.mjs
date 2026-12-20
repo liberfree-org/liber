@@ -25,6 +25,8 @@ const checks = [
   [`/${free.slug}.epub`, 200, { type: /application\/epub\+zip/, cors: true }],
   [`/tiles/${tile}`, 206, { range: "bytes=0-99", contentRange: /^bytes 0-99\// }],
   ["/opds/catalog.json", 200, { type: /application\/opds\+json/, cors: true }],
+  ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
+  ["/lightning.js", 200, { type: /javascript/ }],
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
   ["/no-such-page-here/", 404, { body: /Page not found/ }],
   [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
