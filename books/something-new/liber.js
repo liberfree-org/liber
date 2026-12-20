@@ -3166,15 +3166,17 @@
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); closeSheet(); if (sectionTurns()) turnSection(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1); }
   });
   /* End pages that always scroll but sit in the book's page order (Lewis and Clark's Text, Pictures, Maps ...
-     pages after the Colophon): taps, swipes and the edge strips go straight to the next or previous section.
+     pages after the Colophon, then the Liber, Sideways and Bookstream pages): taps, swipes and the edge strips go straight to the next or previous section.
      Going back into a paged page lands on its last page; into another scrolling end page, on its top. */
   function sectionTurns() { return alwaysScroll && !!(next || prev); }
   function turnSection(dir) {
     var l = dir > 0 ? next : prev;
     if (!l) return;
     var href = l.getAttribute("href");
-    location.href = href + (dir < 0 && !(mediaPage && /^media-/.test(href)) ? "#end" : "");
+    location.href = href + (dir < 0 && !(mediaPage && SCROLL_ENDS.test(href)) ? "#end" : "");
   }
+  /* Ending pages that scroll: the media pages and the Liber, Sideways and Bookstream pages. */
+  var SCROLL_ENDS = /^(media-[^\/]*|end-(liber|sideways|bookstream))\.html$/;
   /* Edge arrows: a strip down each side of the screen that always turns the page, even over the
      picture page, so a thumb holding a tablet (Fire, iPad) can turn pages without reaching for the text.
      The arrows show faintly for a reader's first few turns, then fade out; the strips keep working. */
