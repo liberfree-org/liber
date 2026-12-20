@@ -1,7 +1,7 @@
 """Write the four standard ending pages of a Liber book: Colophon, Liber, Sideways, Bookstream.
 
 Usage: python3 tools/end-pages/build.py <slug>
-The Liber, Sideways and Bookstream pages scroll (class media-page); the Colophon turns like a chapter.
+Every ending page scrolls (class media-page): About the Authors, Colophon, media pages, Liber, Sideways, Bookstream.
 Book-specific colophon lines come from tools/end-pages/books/<slug>.json ("colophon": [[label, text], ...]).
 The pages are listed in book.json "extras" and chained from the last chapter's "The end".
 Draft for PR 300; Liber owns the reader side (see the PR).
@@ -169,9 +169,8 @@ def build(slug):
         f'\n<p class="end-this-book"><strong>This book.</strong> <a href="{bs}">{bs.replace("https://", "")}</a></p>'
 
     # Media chapters (Text, Pictures, Audio, Sound, Video, Notes, Maps) after the Colophon, when the
-    # book's config asks for them ("media": true). They scroll, and so do the Liber, Sideways and Bookstream
-    # pages (Charlie, 20 Dec: their text comes from the sites and runs long). About the Authors and the
-    # Colophon turn like chapters.
+    # book's config asks for them ("media": true). Every ending page scrolls (Charlie, 20 Dec: first the
+    # Liber, Sideways and Bookstream pages, then About the Authors and the Colophon).
     media = []
     if cfg.get("media"):
         sys.path.insert(0, str(Path(__file__).parent))
@@ -183,8 +182,8 @@ def build(slug):
     if cfg.get("authors"):
         body = (f'<p class="lede">{esc(cfg["authors_about"])}</p>\n' if cfg.get("authors_about") else "") + \
             "\n".join(f"<h2>{esc(n)}</h2>\n<p>{esc(t)}</p>" for n, t in cfg["authors"])
-        authors = [("end-authors.html", "About the Authors", body, False)]
-    seq = authors + [(PAGES[0][0], PAGES[0][1], colophon, False)] + [(f, t_, b, True) for f, t_, b in media] + \
+        authors = [("end-authors.html", "About the Authors", body, True)]
+    seq = authors + [(PAGES[0][0], PAGES[0][1], colophon, True)] + [(f, t_, b, True) for f, t_, b in media] + \
           [(f, t_, b, True) for (f, t_), b in zip(PAGES[1:], [liber, sideways, bookstream])]
     last = book["chapters"][-1]["file"]
     for i, (f, title, body, scroll) in enumerate(seq):
