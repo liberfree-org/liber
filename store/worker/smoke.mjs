@@ -8,6 +8,8 @@ const books = read("../catalog.json").books;
 const renamed = Object.entries(read("../renamed.json").books)[0];
 const usOnly = books.find((b) => b.rights);
 const free = books.find((b) => !b.rights && !(b.price > 0)) || books[0];
+const priced = books.find((b) => !b.rights && b.price > 0 && b.checkoutUrl && (b.preview || []).length);
+const lockedCh = priced && (() => { const m = read(`../../books/${priced.slug}/book.json`); return (m.chapters.map((c) => c.file).find((f) => /^ch-\d+\.html$/.test(f) && !priced.preview.includes(f))); })();
 const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) => f.endsWith(".pmtiles"));
 
 const checks = [
@@ -28,6 +30,11 @@ const checks = [
   [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
   renamed && [`/${renamed[0]}/`, 308, { location: new RegExp(`/${renamed[1].to}/`) }],
   usOnly && [`/${usOnly.slug}/`, 200, { type: /text\/html/ }], // US runner: open
+  priced && [`/${priced.slug}/${priced.preview[0]}`, 200, { type: /text\/html/ }], // free preview chapter
+  priced && lockedCh && [`/${priced.slug}/${lockedCh}`, 402, { type: /text\/html/ }], // paywall
+  priced && [`/${priced.slug}.liber`, 303, { location: new RegExp(`/books/${priced.slug}/$`) }],
+  priced && [`/${priced.slug}.epub`, 303, { location: new RegExp(`/books/${priced.slug}/$`) }],
+  priced && [`/api/checkout?book=${priced.slug}`, 303, { location: new RegExp(`^https://buy\\.stripe\\.com/.*client_reference_id=${priced.slug}`) }],
 ].filter(Boolean);
 
 let fail = 0;

@@ -83,12 +83,12 @@ function allowedHere(request, env, b) {
 
 // ---------- paid books ----------
 // A priced book's store page, contents page and free preview chapters stay open to everyone; its other
-// chapters and its .liber file need a pass (pass.js). No DRM: once bought, the .liber file is the reader's to keep.
+// chapters, its .liber file and its .epub need a pass (pass.js). No DRM: once bought, the .liber file is the reader's to keep.
 const paid = new Map(catalog.books.filter((b) => b.price > 0).map((b) => [b.slug, b]));
 
 function lockedSlug(pathname) {
   const p = decode(pathname);
-  const file = p.match(/^\/([^/]+)\.liber$/);
+  const file = p.match(/^\/([^/]+)\.(?:liber|epub)$/);
   if (file) return paid.has(file[1]) ? file[1] : null;
   const ch = p.match(/^\/([^/]+)\/(ch-\d+\.html)$/);
   if (!ch || !paid.has(ch[1])) return null;
@@ -116,7 +116,7 @@ export async function gate(request, env, url) {
   if (ASSET.test(url.pathname)) return null; // data and audio: the rights check was all they needed
   const lock = lockedSlug(url.pathname);
   if (lock && !(await owns(request, env, lock))) {
-    if (url.pathname.endsWith(".liber")) return Response.redirect(new URL(`/books/${lock}/`, url).toString(), 303);
+    if (/\.(liber|epub)$/.test(url.pathname)) return Response.redirect(new URL(`/books/${lock}/`, url).toString(), 303);
     return new Response(paywall(paid.get(lock), url.pathname, mine(lock)), {
       status: 402,
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
