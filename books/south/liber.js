@@ -138,6 +138,11 @@
   var cameFromOutside = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
   try { if (sessionStorage.getItem("liber:arrived")) { cameFromOutside = true; sessionStorage.removeItem("liber:arrived"); } } catch (e) {}
   var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-[pl]\d+/.test(location.hash) && cameFromOutside);
+  /* Tell the page hosting the book that someone opened a shared line. A DOM event only: the book sends nothing
+     itself, and a host may count it (Bookstream does, anonymously, for the adoption KPI "paragraph-link opens"). */
+  if (arrivedShared && isChapter) setTimeout(function () {
+    try { document.dispatchEvent(new CustomEvent("liber:shared-open", { detail: { kind: sharedQuote ? "quote" : "paragraph" } })); } catch (e) {}
+  }, 0);
 
   /* ---------- text size ---------- */
   var SIZES = [0.7, 0.77, 0.85, 0.93, 1, 1.1, 1.22, 1.36];
@@ -3385,8 +3390,8 @@
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
-      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (slot kept, nothing drawn). */
-      ".lx-tabs button.lx-empty{visibility:hidden;pointer-events:none}" +
+      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (taken out of the bar, so no gap is left). */
+      ".lx-tabs button.lx-empty{display:none}" +
       ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
@@ -3609,6 +3614,7 @@
     }
     if (tabsBar) tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { paint(b, b.dataset.tab, b.dataset.tab === tabNow); });
     if (facing) facing.bar.querySelectorAll("[data-fp]").forEach(function (b) { paint(b, b.dataset.fp, b.dataset.fp === facing.now); });
+    tabFade();   /* empty tabs leave the bar, so its width changes: refresh the edge fades */
   }
   function placePanel() {
     if (!tabPanel) return;
