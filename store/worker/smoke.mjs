@@ -29,6 +29,7 @@ const checks = [
   ["/lightning.js", 200, { type: /javascript/ }],
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
   ["/mcp", 405, {}], // Claude connector: POST only
+  ["/claude/", 200, { type: /text\/html/, body: /mastering-claude/ }], // Books view start page (resume)
   ["/no-such-page-here/", 404, { body: /Page not found/ }],
   [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
   renamed && [`/${renamed[0]}/`, 308, { location: new RegExp(`/${renamed[1].to}/`) }],
@@ -62,7 +63,7 @@ for (const [path, status, want] of checks) {
   try {
     const tool = (await rpc("tools/list")).tools.find((t) => t.title === "Books");
     const view = (await rpc("resources/read", { uri: tool._meta.ui.resourceUri })).contents[0];
-    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("/paths/mastering-claude/");
+    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("bookstream.global/claude/");
   } catch {}
   console.log(`${ok ? "ok  " : "FAIL"} POST /mcp (Books entry point and view)`);
   checks.push(["/mcp POST"]);

@@ -2,7 +2,7 @@
 //
 // One tool, "Books", marked as a global entry point, so Claude shows a "Books" tile in its Library
 // ("Make something new") once a person adds https://bookstream.global/mcp as a custom connector.
-// The tool opens one MCP App view (ui://bookstream/books), which frames bookstream.global/paths/mastering-claude/.
+// The tool opens one MCP App view (ui://bookstream/books), which frames bookstream.global/claude/ (resumes the last page read there, else the Mastering Claude path).
 // Docs: https://claude.com/docs/connectors/building/mcp-apps/entry-points
 //
 // No reader data, no Supabase, no secrets. Sign-in, owned books and the Liber reader come later.
@@ -28,7 +28,7 @@ const TOOL = {
 
 // The view: the "Mastering Claude" reading path from bookstream.global in a full-size frame (Charlie 12-21: "open with
 // this page"), plus the MCP Apps handshake (ui/initialize, then ui/notifications/initialized). Plain JS, no SDK.
-const START = "https://bookstream.global/paths/mastering-claude/";
+const START = "https://bookstream.global/claude/"; // resume() below: last page read, else the Mastering Claude path
 const HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Books</title>
@@ -134,4 +134,26 @@ export async function mcp(request) {
   }
   const out = answer(body);
   return out ? json(out) : new Response(null, { status: 202, headers: CORS });
+}
+
+// ---------- resume where the reader left off (Charlie 12-21) ----------
+// Every HTML page loaded in a frame (Sec-Fetch-Dest: iframe) saves its address in bookstream.global's storage, which
+// the browser keeps per top-level site, so only pages read inside Claude count. /claude/ (the view's start page)
+// sends the reader back there. The Liber reader keeps its own place inside a book.
+const LAST = "bookstream:claude:last";
+const HOME = "/paths/mastering-claude/";
+
+export function resume() {
+  const html = `<!doctype html><meta charset="utf-8"><title>Bookstream</title><meta name="robots" content="noindex">
+<script>var p=null;try{p=localStorage.getItem(${JSON.stringify(LAST)})}catch(e){}
+location.replace(p&&p.charAt(0)==="/"&&p.charAt(1)!=="/"&&p.indexOf("/claude/")!==0?p:${JSON.stringify(HOME)});</script>`;
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
+const NOTE = `<script>try{localStorage.setItem(${JSON.stringify(LAST)},location.pathname+location.search+location.hash)}catch(e){}</script>`;
+
+export function remember(request, response) {
+  if (request.headers.get("sec-fetch-dest") !== "iframe" || request.method !== "GET" || response.status !== 200) return response;
+  if (!/^text\/html/i.test(response.headers.get("content-type") || "") || new URL(request.url).pathname === "/claude/") return response;
+  return new HTMLRewriter().on("head", { element(e) { e.append(NOTE, { html: true }); } }).transform(response);
 }
