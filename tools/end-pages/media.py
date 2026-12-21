@@ -443,3 +443,175 @@ def media_pages(root):
     b = Book(root)
     return [(f, t, BUILDERS[t](b)) for f, t in KINDS if (t != "Glossary" or "glossary" in b.layers) and (t != "Index" or index_data(b))
             and (t != "Learn More" or learn_file(b).exists())]
+
+
+# ---------- media pages for every other book ----------
+# Lewis and Clark's pages above read its journey files. These read only what every Liber book has
+# (book.json and its layers), so any book gets a Text page, and a Pictures, Audio or Maps page when
+# it has that media.
+
+ROLE_LABEL = {"translator": "Translated by", "editor": "Edited by", "illustrator": "Illustrated by",
+              "introduction": "Introduction by", "contributor": "With"}
+
+
+def _ids(b):
+    """Element id -> chapter file, read once from the chapter pages."""
+    if not hasattr(b, "_idmap"):
+        b._idmap = {}
+        for c in b.book.get("chapters", []):
+            p = b.root / c["file"]
+            if p.exists():
+                for i in re.findall(r'\bid="([^"]+)"', p.read_text(encoding="utf-8")):
+                    b._idmap.setdefault(i, c["file"])
+    return b._idmap
+
+
+def _at(b, at, ch=None, tab=None):
+    """Link target for a paragraph id, opening a reader tab when asked."""
+    f = _ids(b).get(at) or (f"ch-{int(ch):03d}.html" if ch else None)
+    if not f:
+        return None
+    return f + (f"?tab={tab}" if tab else "") + f"#{at}"
+
+
+def _host(u):
+    return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+
+
+def _count(data):
+    for k in ("items", "places", "people", "entries", "notes", "terms"):
+        if isinstance((data or {}).get(k), list):
+            return len(data[k])
+    return 0
+
+
+def generic_text_page(b):
+    bk = b.book
+    authors = [a for a in bk.get("authors", []) if a.get("role", "author") == "author"]
+    rows = []
+    if authors:
+        who = esc(", ".join(a["name"] for a in authors))
+        if (b.root / "end-authors.html").exists():
+            who += ' <small>(<a href="end-authors.html">' + ("About the Author" if len(authors) == 1 else "About the Authors") + "</a>)</small>"
+        rows.append(("Written by", who))
+    for a in bk.get("authors", []):
+        if a.get("role", "author") != "author":
+            rows.append((ROLE_LABEL.get(a["role"], a["role"].title()), esc(a["name"])))
+    if bk.get("published"):
+        rows.append(("First published", esc(bk["published"])))
+    if bk.get("source"):
+        rows.append(("This text from", f'<a href="{esc(bk["source"])}">{esc(_host(bk["source"]))}</a>'))
+    n = len(bk.get("chapters", []))
+    rows.append(("Chapters", f'{n}, listed on the <a href="contents.html">Contents</a> page' if (b.root / "contents.html").exists() else str(n)))
+    if (b.root / "rights.html").exists():
+        rows.append(("Rights", 'See the <a href="rights.html">Rights Page</a>'))
+    out = [lede("The words in this book, who wrote them, and where they come from."), "<h2>The book</h2>", dl(rows)]
+    extra = []
+    for L in bk.get("layers", []):
+        kind = L.get("kind") or L["id"]
+        if L["id"] in ("audio", "plates", "places") or kind in ("recording", "music", "plates", "places"):
+            continue
+        n = _count(b.layer(L["id"])) if kind not in ("translation",) and not L["id"].startswith("translation") else 0
+        bits = [esc(L.get("about", ""))]
+        if n:
+            bits.append(f"{n} entries.")
+        if L.get("ai"):
+            bits.append("Made by Claude (AI) and labeled.")
+        extra.append(f'<p><strong>{esc(L.get("title", L["id"]))}.</strong> {" ".join(x for x in bits if x)}</p>')
+    if extra:
+        out.append("<h2>Words added for this edition</h2>")
+        out.append("<p>These sit beside the text and never change it. Switch them on or off in Settings.</p>")
+        out += extra
+    return "\n".join(out)
+
+
+def generic_pictures_page(b):
+    plates = b.layer("plates") or {}
+    items = plates.get("items") or []
+    out = [lede("Every picture in the book, in the order you meet it. Tap one to see it beside its page.")]
+    if plates.get("by"):
+        out.append(f'<p style="font-size:0.9em">{esc(plates["by"])}</p>')
+    cur = None
+    for it in items:
+        href = _at(b, it.get("at", ""), it.get("ch"), "pictures")
+        f = (href or "").split("?")[0].split("#")[0]
+        if f != cur:
+            if cur is not None:
+                out.append("</ul>")
+            out.append(f"<h2>{esc(b.titles.get(f, f) or 'Pictures')}</h2><ul>")
+            cur = f
+        cap = first_sentence(it.get("caption", "") or "Picture").rstrip(".")
+        credit = first_sentence(it.get("credit", "")).rstrip(".")
+        link = f'<a href="{esc(href)}">{esc(cap)}</a>' if href else esc(cap)
+        out.append(f'<li>{link}{(" <small>(" + esc(credit) + ")</small>") if credit else ""}</li>')
+    if cur is not None:
+        out.append("</ul>")
+    ca = b.book.get("coverArt") or {}
+    if ca.get("title") or ca.get("artist"):
+        out.append("<h2>The cover</h2>")
+        out.append(dl([("Picture", esc(", ".join(x for x in (ca.get("title"), ca.get("artist"), ca.get("year")) if x))),
+                       ("Rights", esc(ca.get("note") or ca.get("licence", "")))]))
+    return "\n".join(out)
+
+
+def generic_audio_page(b):
+    a = b.layer("audio") or {}
+    ch = a.get("chapters", {})
+    total = sum(c.get("duration", 0) for c in ch.values())
+    rec = []
+    if a.get("page"):
+        rec.append(f'<a href="{esc(a["page"])}">LibriVox</a>, read by volunteers and given to the public domain')
+    if a.get("archive"):
+        rec.append(f'files at <a href="{esc(a["archive"])}">the Internet Archive</a>')
+    out = [lede("The voice that reads this book to you."),
+           dl([("Reader", esc(a.get("reader", "") or "LibriVox volunteers")),
+               ("Recording", "; ".join(rec)),
+               ("Length", f"{mmss(total)} over {len(ch)} pages"),
+               ("In step with the page", "The paragraph being read is highlighted, and the page turns with the reader.")]),
+           "<h2>Pages with the recording</h2>",
+           "<ul>" + "".join(f'<li>{b.chap(f)} · {mmss(c.get("duration", 0))}</li>'
+                            for f, c in sorted(ch.items(), key=lambda x: [c["file"] for c in b.book["chapters"]].index(x[0])
+                                               if x[0] in b.titles else 9999)) + "</ul>",
+           "<p>Any other page is read by your device’s own voice. Choose between the two in Settings, under Read to me.</p>"]
+    return "\n".join(out)
+
+
+def generic_maps_page(b):
+    p = b.layer("places") or {}
+    places = p.get("places") or []
+    out = [lede("The places in this book, in the order the story reaches them. Tap one to open the story map there.")]
+    rows = [("What it shows", esc(p.get("description", "")))]
+    if p.get("by"):
+        rows.append(("How it was made", esc(p["by"])))
+    if (p.get("basemap") or {}).get("note"):
+        rows.append(("Map data", esc(re.sub(r"^.*?(?=Data ©)", "", p["basemap"]["note"]))))
+    out.append(dl(rows))
+    order = {c["file"]: i for i, c in enumerate(b.book.get("chapters", []))}
+
+    def key(x):
+        at = x.get("first") or (x.get("named") or [""])[0]
+        f = _ids(b).get(at, "")
+        return (order.get(f, 9999), at)
+    out.append("<h2>Places</h2><ul>")
+    for x in sorted(places, key=key):
+        at = x.get("first") or (x.get("named") or [None])[0]
+        href = _at(b, at, tab="map") if at else None
+        name = esc(x.get("name", ""))
+        where = f' <small>({esc(x["region"])})</small>' if x.get("region") and x.get("region") != x.get("name") else ""
+        out.append(f'<li>{"<a href=" + chr(34) + esc(href) + chr(34) + ">" + name + "</a>" if href else name}{where}</li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+
+def generic_media_pages(root):
+    """[(file, title, body_html)]: Text always; Pictures, Audio and Maps when the book has them;
+    then the reader's own Bookmarks and My Notes."""
+    b = Book(root)
+    out = [("media-text.html", "Text", generic_text_page(b))]
+    if (b.layer("plates") or {}).get("items"):
+        out.append(("media-pictures.html", "Pictures", generic_pictures_page(b)))
+    if (b.layer("audio") or {}).get("chapters"):
+        out.append(("media-audio.html", "Audio", generic_audio_page(b)))
+    if (b.layer("places") or {}).get("places"):
+        out.append(("media-maps.html", "Maps", generic_maps_page(b)))
+    return out + [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
