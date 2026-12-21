@@ -44,6 +44,9 @@ const SYNC = '<script defer src="/shelf/sync.js"></script>';
 // Bookstream's free account (quotes, notes backup and sharing): Bookstream pages only, never in book sources or .liber files.
 const ACCOUNT = '<script defer src="/account.js"></script>';
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
+// Counts a shared-line open (the reader fires liber:shared-open) as an anonymous Vercel event: book and link kind only.
+const SHARE_COUNT = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};' +
+  'document.addEventListener("liber:shared-open",function(e){try{window.va("event",{name:"share_open",data:{book:location.pathname.split("/")[1]||"",kind:(e.detail&&e.detail.kind)||"paragraph"}})}catch(x){}});</script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
@@ -147,7 +150,7 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
     // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SHARE_COUNT + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
   }
 }
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
