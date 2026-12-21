@@ -11,7 +11,7 @@ import { gate } from "./gate.js";
 import { api } from "./api.js";
 import { fromAssets, fromR2 } from "./files.js";
 import { notFound } from "./pages.js";
-import { mcp } from "./mcp.js";
+import { mcp, resume, remember } from "./mcp.js";
 
 // vercel.json "redirects".
 const REDIRECTS = { "/extensions/": "https://liberfree.org/extensions/", "/extensions/index.html": "https://liberfree.org/extensions/" };
@@ -46,6 +46,8 @@ async function handle(request, env) {
   if (pathname.startsWith("/api/")) return api(request, env, url);
   // Claude connector (worker/mcp.js). Before the trailing-slash redirect: MCP clients POST to /mcp exactly.
   if (pathname === "/mcp" || pathname === "/mcp/") return mcp(request);
+  // The Books view's start page: reopen the last page read inside Claude, else the Mastering Claude path.
+  if (pathname === "/claude/") return resume();
   // trailingSlash: true. An address without a file extension gets its slash (308), as Vercel did.
   if (!pathname.endsWith("/") && !/\.[^/]*$/.test(pathname)) {
     url.pathname += "/";
@@ -71,5 +73,6 @@ function finish(response) {
 }
 
 export default {
-  fetch: async (request, env) => finish(await handle(request, env)),
+  // Pages opened inside the Books view (a frame) note where the reader is, so the next open resumes there.
+  fetch: async (request, env) => remember(request, finish(await handle(request, env))),
 };
