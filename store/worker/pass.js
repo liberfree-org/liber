@@ -29,13 +29,19 @@ export async function heldSlugs(request, env) {
 }
 
 // A new pass adds to the books already on this device's pass, never replaces them.
+// Framed store pages (the Bookstream connector in Claude) say so with x-bs-framed: 1, or framed=1 on a link. A Lax cookie
+// can't be set or sent in a cross-site frame, so there the pass is a partitioned cookie (CHIPS): SameSite=None and
+// Partitioned, kept only for bookstream.global inside that top-level site. Unframed, nothing changes.
+export const framed = (request) => request.headers.get("x-bs-framed") === "1" || new URL(request.url).searchParams.get("framed") === "1";
+
 export async function passCookies(slugs, request, env) {
   slugs = [...new Set([...(await heldSlugs(request, env)), ...slugs])];
   const body = b64url(JSON.stringify({ s: slugs, t: Math.floor(Date.now() / 1000) }));
+  const site = framed(request) ? "SameSite=None; Partitioned" : "SameSite=Lax";
   return [
-    `bs_pass=${body}.${await sign(body, env.PASS_SECRET)}; Path=/; Max-Age=${YEAR}; HttpOnly; Secure; SameSite=Lax`,
+    `bs_pass=${body}.${await sign(body, env.PASS_SECRET)}; Path=/; Max-Age=${YEAR}; HttpOnly; Secure; ${site}`,
     // Readable by the store pages, only to show "Purchased" instead of "Buy". It unlocks nothing.
-    `bs_owned=${encodeURIComponent(slugs.join(","))}; Path=/; Max-Age=${YEAR}; Secure; SameSite=Lax`,
+    `bs_owned=${encodeURIComponent(slugs.join(","))}; Path=/; Max-Age=${YEAR}; Secure; ${site}`,
   ];
 }
 
