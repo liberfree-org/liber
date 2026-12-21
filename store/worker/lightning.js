@@ -1,5 +1,5 @@
-// Pay with Lightning (Stage 1 of the Lightning plan): money comes in through the Strike API and settles in dollars.
-//   POST /api/lightning            book=<slug>[&email=][&ref=]  -> { token, invoice, qr, sats, usd, expires }
+// Pay with Lightning (Stage 1 of the Lightning plan): money comes in through the Strike API, priced in sats (lightningSats).
+//   POST /api/lightning            book=<slug>[&email=][&ref=]  -> { token, invoice, qr, sats, usd (current value, or null), expires }
 //   GET  /api/lightning?t=<token>                               -> { state: "waiting" | "paid" | "error", slug }
 //        Once paid, the purchase is recorded in Supabase (same purchases table as Stripe) and this device gets its pass.
 //   GET  /api/lightning?t=<token>&go=1                           -> the claim link: same check, then 303 to the book page.
@@ -28,6 +28,24 @@ async function strike(env, method, path, body) {
     body: body ? JSON.stringify(body) : undefined,
   });
   return { status: r.status, data: await r.json().catch(() => ({})) };
+}
+
+// Lightning is priced in sats (Charlie, 12-20): 2,000 sats for a $0.99 book, a discount while that's under $0.99,
+// capped at the dollar price (create() charges the lower of the two).
+export const lightningSats = (b) => Math.max(100, Math.round(b.price / 99 * 20) * 100);
+
+// Dollars per bitcoin right now: Strike's ticker, else Coinbase's public spot price; 0 if neither answers.
+async function btcUsd(env) {
+  let rate = 0;
+  try {
+    const t = await strike(env, "GET", "/rates/ticker");
+    const row = Array.isArray(t.data) && t.data.find((x) => x.sourceCurrency === "BTC" && x.targetCurrency === "USD");
+    rate = row ? Number(row.amount) : 0;
+  } catch (e) {}
+  if (!rate) {
+    try { const c = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot").then((r) => r.json()); rate = Number(c.data && c.data.amount) || 0; } catch (e) {}
+  }
+  return rate;
 }
 
 export const lightningOn = (env) => !!(env.STRIKE_API_KEY && env.PASS_SECRET && env.PASS_KEY && env.PURCHASES_URL);
@@ -69,9 +87,12 @@ async function create(request, env) {
   if (!b) return json({ error: "This book can't be bought with Lightning." }, 404);
   const email = (f.get("email") || "").trim().toLowerCase();
   const ref = (f.get("ref") || "").trim();
-  const usd = (b.price / 100).toFixed(2);
+  // Charlie, 12-20: never more than the dollar price. If 2,000 sats is worth more than $0.99, charge $0.99 in sats.
+  const rate = await btcUsd(env);
+  const sats = rate ? Math.min(lightningSats(b), Math.floor(b.price / 100 / rate * 1e8)) : lightningSats(b);
+  const usd = rate ? (sats / 1e8 * rate).toFixed(2) : null;
   const r = await strike(env, "POST", "/receive-requests", {
-    bolt11: { amount: { amount: usd, currency: "USD" }, description: `Bookstream: ${b.title}`.slice(0, 250), expiryInSeconds: EXPIRY },
+    bolt11: { amount: { amount: (sats / 1e8).toFixed(8), currency: "BTC" }, description: `Bookstream: ${b.title}`.slice(0, 250), expiryInSeconds: EXPIRY },
   });
   const inv = r.data && r.data.bolt11;
   if (r.status < 200 || r.status >= 300 || !r.data.receiveRequestId || !inv || !inv.invoice) {
@@ -84,8 +105,7 @@ async function create(request, env) {
     f: /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : "",
   }, env);
   return json({
-    token, invoice: inv.invoice, qr: svg(inv.invoice), usd,
-    sats: Math.round(Number(inv.btcAmount) * 1e8) || null,
+    token, invoice: inv.invoice, qr: svg(inv.invoice), sats, usd,
     expires: inv.expires || new Date(Date.now() + EXPIRY * 1000).toISOString(),
   });
 }
