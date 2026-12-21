@@ -36,16 +36,24 @@ const HTML = `<!doctype html>
   html,body{margin:0;height:100%;background:#fff}
   iframe{display:block;width:100%;height:100vh;min-height:760px;border:0}
 </style></head>
-<body><iframe src="${START}" title="Books: Mastering Claude" allow="fullscreen; autoplay; clipboard-write"></iframe>
+<body><iframe title="Books"  allow="fullscreen; autoplay; clipboard-write"></iframe>
 <script>
 (function () {
-  var host = window.parent, id = 1;
+  var host = window.parent, id = 1, KEY = "bookstream:last";
+  // Resume: the page itself remembers where the reader was (resume() below). In case the browser won't give the
+  // framed page storage, this view keeps a copy too and passes it along as ?to=.
+  var last = null; try { last = localStorage.getItem(KEY); } catch (e) {}
+  document.querySelector("iframe").src = "${START}" + (last ? "?to=" + encodeURIComponent(last) : "");
   function send(m) { host.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); }
   window.addEventListener("message", function (e) {
     var m = e.data;
     // From the framed store page (store/build.mjs FRAMED): open checkout or another site in the browser.
     if (m && m.bookstream === "open-link" && e.origin === "https://bookstream.global" && /^https:\/\//.test(m.url)) {
       send({ id: ++id, method: "ui/open-link", params: { url: m.url } });
+      return;
+    }
+    if (m && m.bookstream === "at" && e.origin === "https://bookstream.global" && typeof m.path === "string") {
+      try { localStorage.setItem(KEY, m.path); } catch (err) {}
       return;
     }
     if (!m || m.jsonrpc !== "2.0") return;
@@ -55,7 +63,7 @@ const HTML = `<!doctype html>
     }
   });
   send({ id: 1, method: "ui/initialize", params: {
-    appInfo: { name: "Bookstream Books", version: "0.2.0" },
+    appInfo: { name: "Bookstream Books", version: "0.3.0" },
     appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
     protocolVersion: "2026-01-26"
   } });
@@ -146,11 +154,13 @@ const HOME = "/paths/mastering-claude/";
 export function resume() {
   const html = `<!doctype html><meta charset="utf-8"><title>Bookstream</title><meta name="robots" content="noindex">
 <script>var p=null;try{p=localStorage.getItem(${JSON.stringify(LAST)})}catch(e){}
+if(!p)p=new URLSearchParams(location.search).get("to");
 location.replace(p&&p.charAt(0)==="/"&&p.charAt(1)!=="/"&&p.indexOf("/claude/")!==0?p:${JSON.stringify(HOME)});</script>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 
-const NOTE = `<script>try{localStorage.setItem(${JSON.stringify(LAST)},location.pathname+location.search+location.hash)}catch(e){}</script>`;
+const NOTE = `<script>(function(){var p=location.pathname+location.search+location.hash;try{localStorage.setItem(${JSON.stringify(LAST)},p)}catch(e){}` +
+  `try{if(parent!==self)parent.postMessage({bookstream:"at",path:p},"*")}catch(e){}})()</script>`;
 
 export function remember(request, response) {
   if (request.headers.get("sec-fetch-dest") !== "iframe" || request.method !== "GET" || response.status !== 200) return response;
