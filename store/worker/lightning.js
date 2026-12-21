@@ -4,9 +4,15 @@
 //        Once paid, the purchase is recorded in Supabase (same purchases table as Stripe) and this device gets its pass.
 //   GET  /api/lightning?t=<token>&go=1                           -> the claim link: same check, then 303 to the book page.
 //   GET  /api/lightning?on=1                                     -> { on } so the store shows the button only when it works.
-// The token holds the receive request id, the book, the email and the share code, sealed with PASS_SECRET, so nothing
-// is stored until payment and nobody can swap the book. It is also the buyer's receipt: whoever holds it can open that one book.
-// Env: STRIKE_API_KEY (secret; scopes partner.receive-request.create and partner.receive-request.read),
+//   POST /api/lightning?hook=1                                   -> Strike webhook (receive-request.receive-completed): records
+//        the sale even if the buyer closed the page before it confirmed. Signed with a secret derived from PASS_SECRET.
+//   POST /api/lightning?hook=setup  (x-pass-key: PASS_KEY)       -> registers that webhook with Strike (production only;
+//        the key needs scope partner.webhooks.manage). Answers Strike's reply.
+// The token holds the receive request id, the book, the email and the share code, sealed with PASS_SECRET, so
+// nobody can swap the book. It is also the buyer's receipt: whoever holds it can open that one book. The order is
+// also saved in Supabase (lightning_orders), so the Strike webhook can record the sale if the buyer leaves early.
+// Env: STRIKE_API_KEY (secret; scopes partner.receive-request.create, partner.receive-request.read, and
+//      partner.webhooks.manage for ?hook=setup), STORE_ENV,
 //      PASS_SECRET, PASS_KEY, PURCHASES_URL. Without STRIKE_API_KEY the button stays hidden.
 import qrcode from "./qrcode.js";
 import { passCookies, paid } from "./pass.js";
@@ -81,6 +87,22 @@ function svg(text) {
   return q.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
 }
 
+// The webhook signing secret (10-50 chars for Strike), derived from PASS_SECRET so there is no extra secret to keep.
+async function hookSecret(env) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("bookstream-strike-webhook:" + env.PASS_SECRET)));
+  return [...h.slice(0, 20)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function hmacHex(secret, msg) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(msg)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
 async function create(request, env) {
   const f = new URLSearchParams(await request.text());
   const b = lightningBook(f.get("book"));
@@ -99,11 +121,15 @@ async function create(request, env) {
     console.log("strike receive-request refused", r.status, JSON.stringify(r.data).slice(0, 300));
     return json({ error: "Lightning payments are not available right now. Please try again, or pay by card." }, 502);
   }
-  const token = await makeToken({
+  const order = {
     r: r.data.receiveRequestId, s: b.slug,
     e: EMAIL.test(email) && email.length <= 254 ? email : "",
     f: /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : "",
-  }, env);
+  };
+  // Saved for the webhook; if this fails the page's own check still records the sale while it stays open.
+  const saved = await record(env, { order: true, receive_request_id: order.r, slug: order.s, email: order.e || null, referrer: order.f || null }).catch((e) => ({ status: 0, data: String(e) }));
+  if (saved.status !== 200) console.log("save lightning order failed", saved.status, JSON.stringify(saved.data).slice(0, 200));
+  const token = await makeToken(order, env);
   return json({
     token, invoice: inv.invoice, qr: svg(inv.invoice), sats, usd,
     expires: inv.expires || new Date(Date.now() + EXPIRY * 1000).toISOString(),
@@ -138,6 +164,35 @@ async function check(env, o) {
   return { state: "paid", slug: saved.data.slug };
 }
 
+// Strike calls this when a receive completes. The event only names the receive request; check() asks Strike itself,
+// so a forged event can't record anything. 5xx makes Strike retry (up to 12 times over ~9 days).
+async function hook(request, env) {
+  const raw = await request.text();
+  const sig = (request.headers.get("x-webhook-signature") || "").toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(sig) || !same(sig, await hmacHex(await hookSecret(env), raw))) return json({ error: "bad signature" }, 401);
+  let ev; try { ev = JSON.parse(raw); } catch (e) { return json({ error: "bad body" }, 400); }
+  const id = ev && ev.data && ev.data.entityId;
+  if (ev.eventType !== "receive-request.receive-completed" || typeof id !== "string") return json({ ok: true, ignored: ev.eventType });
+  const known = await record(env, { receive_request_id: id });
+  if (known.status === 200 && known.data.slug) return json({ ok: true, recorded: known.data.slug });
+  const o = known.data && known.data.order;
+  if (known.status !== 404) return json({ error: "lookup failed" }, 502);
+  if (!o) return json({ ok: true, skipped: "not a Bookstream order" });
+  const res = await check(env, { r: id, s: o.slug, e: o.email || "", f: o.referrer || "" });
+  if (res.state === "paid") return json({ ok: true, recorded: res.slug });
+  return json({ error: "not recorded yet", state: res.state }, 503);
+}
+
+async function setupHook(request, env, url) {
+  if (!same(request.headers.get("x-pass-key") || "", env.PASS_KEY)) return json({ error: "forbidden" }, 403);
+  if (env.STORE_ENV !== "production") return json({ error: "production only" }, 400);
+  const r = await strike(env, "POST", "/subscriptions", {
+    webhookUrl: new URL("/api/lightning?hook=1", url).toString(), webhookVersion: "v1",
+    secret: await hookSecret(env), enabled: true, eventTypes: ["receive-request.receive-completed"],
+  });
+  return json({ strike_status: r.status, strike: r.data }, r.status >= 200 && r.status < 300 ? 200 : 502);
+}
+
 async function status(request, env, url) {
   const o = await readToken(url.searchParams.get("t"), env);
   const go = url.searchParams.get("go") === "1";
@@ -156,6 +211,9 @@ async function status(request, env, url) {
 export async function lightning(request, env, url) {
   if (url.searchParams.get("on")) return json({ on: lightningOn(env) });
   if (!lightningOn(env)) return json({ error: "Lightning payments are not switched on." }, 503);
+  const h = url.searchParams.get("hook");
+  if (request.method === "POST" && h === "1") return hook(request, env);
+  if (request.method === "POST" && h === "setup") return setupHook(request, env, url);
   if (request.method === "POST") return create(request, env);
   if (url.searchParams.get("t")) return status(request, env, url);
   return json({ error: "bad request" }, 400);
