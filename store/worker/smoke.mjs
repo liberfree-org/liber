@@ -62,7 +62,7 @@ for (const [path, status, want] of checks) {
   try {
     const tool = (await rpc("tools/list")).tools.find((t) => t.title === "Books");
     const view = (await rpc("resources/read", { uri: tool._meta.ui.resourceUri })).contents[0];
-    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("<h1>Books</h1>");
+    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("/paths/mastering-claude/");
   } catch {}
   console.log(`${ok ? "ok  " : "FAIL"} POST /mcp (Books entry point and view)`);
   checks.push(["/mcp POST"]);

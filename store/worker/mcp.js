@@ -2,7 +2,7 @@
 //
 // One tool, "Books", marked as a global entry point, so Claude shows a "Books" tile in its Library
 // ("Make something new") once a person adds https://bookstream.global/mcp as a custom connector.
-// The tool opens one MCP App view (ui://bookstream/books), which for now only shows the heading "Books".
+// The tool opens one MCP App view (ui://bookstream/books), which frames bookstream.global/paths/mastering-claude/.
 // Docs: https://claude.com/docs/connectors/building/mcp-apps/entry-points
 //
 // No reader data, no Supabase, no secrets. Sign-in, owned books and the Liber reader come later.
@@ -26,34 +26,31 @@ const TOOL = {
   },
 };
 
-// The view: a heading, plus the MCP Apps handshake (ui/initialize, then ui/notifications/initialized) so the host
-// knows the view is ready. Plain JS, no SDK, no outside requests.
+// The view: the "Mastering Claude" reading path from bookstream.global in a full-size frame (Charlie 12-21: "open with
+// this page"), plus the MCP Apps handshake (ui/initialize, then ui/notifications/initialized). Plain JS, no SDK.
+const START = "https://bookstream.global/paths/mastering-claude/";
 const HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Books</title>
 <style>
-  html,body{margin:0;background:transparent;color:var(--color-text-primary,#1f1f1f);font-family:var(--font-sans,system-ui,sans-serif)}
-  main{padding:32px 24px}
-  h1{margin:0;font-family:var(--font-serif,Georgia,serif);font-weight:500;font-size:40px;letter-spacing:-.01em}
+  html,body{margin:0;height:100%;background:#fff}
+  iframe{display:block;width:100%;height:100vh;min-height:760px;border:0}
 </style></head>
-<body><main><h1>Books</h1></main>
+<body><iframe src="${START}" title="Books: Mastering Claude" allow="fullscreen; autoplay; clipboard-write"></iframe>
 <script>
 (function () {
-  var host = window.parent, id = 1;
+  var host = window.parent;
   function send(m) { host.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); }
   window.addEventListener("message", function (e) {
     var m = e.data;
     if (!m || m.jsonrpc !== "2.0") return;
     if (m.id === 1 && (m.result || m.error)) {
       send({ method: "ui/notifications/initialized", params: {} });
-      size();
+      send({ method: "ui/notifications/size-changed", params: { height: 800 } });
     }
   });
-  function size() {
-    send({ method: "ui/notifications/size-changed", params: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight } });
-  }
-  send({ id: id, method: "ui/initialize", params: {
-    appInfo: { name: "Bookstream Books", version: "0.1.0" },
+  send({ id: 1, method: "ui/initialize", params: {
+    appInfo: { name: "Bookstream Books", version: "0.2.0" },
     appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
     protocolVersion: "2026-01-26"
   } });
@@ -65,7 +62,10 @@ const RESOURCE = {
   name: "books",
   title: "Books",
   mimeType: MIME,
-  _meta: { ui: { domain: UI_DOMAIN, prefersBorder: false, availableDisplayModes: ["inline", "fullscreen"] } },
+  _meta: { ui: {
+    domain: UI_DOMAIN, prefersBorder: false, availableDisplayModes: ["inline", "fullscreen"],
+    csp: { frameDomains: ["https://bookstream.global"] },
+  } },
 };
 
 function result(id, value) { return { jsonrpc: "2.0", id, result: value }; }
@@ -85,7 +85,7 @@ function answer(msg) {
           resources: { listChanged: false },
           extensions: { "io.modelcontextprotocol/ui": {} },
         },
-        serverInfo: { name: "bookstream", title: "Bookstream", version: "0.1.0", websiteUrl: "https://bookstream.global/" },
+        serverInfo: { name: "bookstream", title: "Bookstream", version: "0.2.0", websiteUrl: "https://bookstream.global/" },
         instructions: "Bookstream is a bookstore at bookstream.global. The Books tool opens the Books view.",
       });
     }
