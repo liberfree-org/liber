@@ -30,11 +30,12 @@ async function strike(env, method, path, body) {
   return { status: r.status, data: await r.json().catch(() => ({})) };
 }
 
-// Lightning is priced in sats, fixed (Charlie, 12-20): 2,000 sats for a $0.99 book; the dollar value floats.
+// Lightning is priced in sats (Charlie, 12-20): 2,000 sats for a $0.99 book, a discount while that's under $0.99,
+// capped at the dollar price (create() charges the lower of the two).
 export const lightningSats = (b) => Math.max(100, Math.round(b.price / 99 * 20) * 100);
 
-// What the sats are worth in dollars right now, for display only: Strike's ticker, else Coinbase's public spot price.
-async function usdFor(env, sats) {
+// Dollars per bitcoin right now: Strike's ticker, else Coinbase's public spot price; 0 if neither answers.
+async function btcUsd(env) {
   let rate = 0;
   try {
     const t = await strike(env, "GET", "/rates/ticker");
@@ -44,7 +45,7 @@ async function usdFor(env, sats) {
   if (!rate) {
     try { const c = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot").then((r) => r.json()); rate = Number(c.data && c.data.amount) || 0; } catch (e) {}
   }
-  return rate ? (sats / 1e8 * rate).toFixed(2) : null;
+  return rate;
 }
 
 export const lightningOn = (env) => !!(env.STRIKE_API_KEY && env.PASS_SECRET && env.PASS_KEY && env.PURCHASES_URL);
@@ -86,7 +87,10 @@ async function create(request, env) {
   if (!b) return json({ error: "This book can't be bought with Lightning." }, 404);
   const email = (f.get("email") || "").trim().toLowerCase();
   const ref = (f.get("ref") || "").trim();
-  const sats = lightningSats(b);
+  // Charlie, 12-20: never more than the dollar price. If 2,000 sats is worth more than $0.99, charge $0.99 in sats.
+  const rate = await btcUsd(env);
+  const sats = rate ? Math.min(lightningSats(b), Math.floor(b.price / 100 / rate * 1e8)) : lightningSats(b);
+  const usd = rate ? (sats / 1e8 * rate).toFixed(2) : null;
   const r = await strike(env, "POST", "/receive-requests", {
     bolt11: { amount: { amount: (sats / 1e8).toFixed(8), currency: "BTC" }, description: `Bookstream: ${b.title}`.slice(0, 250), expiryInSeconds: EXPIRY },
   });
@@ -101,7 +105,7 @@ async function create(request, env) {
     f: /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : "",
   }, env);
   return json({
-    token, invoice: inv.invoice, qr: svg(inv.invoice), sats, usd: await usdFor(env, sats),
+    token, invoice: inv.invoice, qr: svg(inv.invoice), sats, usd,
     expires: inv.expires || new Date(Date.now() + EXPIRY * 1000).toISOString(),
   });
 }
