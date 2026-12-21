@@ -191,6 +191,34 @@ def default_colophon(book):
     return rows
 
 
+AUTHORS = Path(__file__).parent / "authors.json"
+
+
+def shared_authors(book):
+    """About the Author(s) from the shared tools/end-pages/authors.json: short lives written by
+    Claude (AI) from Wikipedia and other published sources, one source link each. Books whose
+    authors have no entry there (anonymous works, our own books) get no page."""
+    if not AUTHORS.exists():
+        return []
+    lives = json.loads(AUTHORS.read_text(encoding="utf-8"))
+    names = []
+    for a in book.get("authors", []):
+        if a.get("role", "author") != "author":
+            continue
+        for n in re.split(r";\s*|\s+and\s+|\s*&\s*", a.get("name", "")):
+            if n in lives and n not in names:
+                names.append(n)
+    if not names:
+        return []
+    title = "About the Author" if len(names) == 1 else "About the Authors"
+    lede = ("A short life of the writer of this book" if len(names) == 1 else "Short lives of the writers in this book") + \
+        ", written by Claude (AI) from Wikipedia and other published sources."
+    body = f'<p class="lede">{esc(lede)}</p>\n' + "\n".join(
+        f'<h2>{esc(n)} ({esc(lives[n]["dates"])})</h2>\n<p>{esc(lives[n]["life"])}</p>\n'
+        f'<p class="source">Source: <a href="{esc(lives[n]["source"])}">Wikipedia</a></p>' for n in names)
+    return [("end-authors.html", title, body, True)]
+
+
 def build(slug):
     root = Path("books") / slug
     book = json.loads((root / "book.json").read_text(encoding="utf-8"))
@@ -212,14 +240,13 @@ def build(slug):
     # book's config asks for them ("media": true). Every ending page scrolls (Charlie, 20 Dec: first the
     # Liber, Sideways and Bookstream pages, then About the Authors and the Colophon).
     sys.path.insert(0, str(Path(__file__).parent))
-    from media import media_pages, bookmarks_page, mynotes_page, Book, BOOKMARKS_JS
+    from media import media_pages, generic_media_pages, BOOKMARKS_JS
     if cfg.get("media"):
         media = media_pages(root)
     else:
-        # Every book gets the reader's own Bookmarks and My Notes pages; the other media pages
-        # (Text, Pictures, Audio ...) are built only for books whose config asks for them.
-        b = Book(root)
-        media = [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
+        # Every other book: a Text page, then Pictures, Audio and Maps when it has them, then the
+        # reader's own Bookmarks and My Notes pages.
+        media = generic_media_pages(root)
     (root / "reader-lists.js").write_text(BOOKMARKS_JS.lstrip(), encoding="utf-8")
     # About the Authors, before the Colophon, when the book's config lists them ("authors": [[name, life], ...]).
     authors = []
@@ -227,6 +254,8 @@ def build(slug):
         body = (f'<p class="lede">{esc(cfg["authors_about"])}</p>\n' if cfg.get("authors_about") else "") + \
             "\n".join(f"<h2>{esc(n)}</h2>\n<p>{esc(t)}</p>" for n, t in cfg["authors"])
         authors = [("end-authors.html", "About the Authors", body, True)]
+    else:
+        authors = shared_authors(book)
     # The book's own reference pages (Characters, Timeline, Places, Illustrations ...) sit in the same
     # chain, after My Notes and before the Liber page. They keep their content; only their page links change.
     ref = [(x["file"], x["title"], None, True) for x in book.get("extras", [])
