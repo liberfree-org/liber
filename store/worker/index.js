@@ -6,7 +6,7 @@
 //
 // Bindings (store/wrangler.jsonc): ASSETS (store/dist, run_worker_first, html_handling and not_found_handling "none"),
 // BOOKS (R2 bucket bookstream-books). Vars: STORE_ENV ("production" or "preview"; unset on a local run), PURCHASES_URL.
-// Secrets: PASS_SECRET, PASS_KEY.
+// Secrets: PASS_SECRET, PASS_KEY, STRIKE_API_KEY (Lightning, worker/lightning.js).
 import { gate } from "./gate.js";
 import { api } from "./api.js";
 import { fromAssets, fromR2 } from "./files.js";

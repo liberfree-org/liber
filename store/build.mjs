@@ -702,6 +702,8 @@ const whyItMatters = (n) => `<section class="why">
 </section>`;
 const buy = (b) => b.price > 0
   ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
+    // Lightning (site/lightning.js) has no billing address, so books with a rights limit sell by card only.
+    + (b.rights ? "" : `<button class="btn ln" type="button" data-ln="${esc(b.slug)}" hidden>⚡ Pay with Lightning</button>`)
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
 
 for (const b of books) {
@@ -757,7 +759,7 @@ for (const b of books) {
   </div>
 </div>
 <script defer src="../../account.js"></script>
-<script defer src="../../want.js"></script>`,
+<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}`,
   }));
 }
 

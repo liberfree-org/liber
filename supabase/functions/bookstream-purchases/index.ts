@@ -3,6 +3,10 @@
 //   POST /bookstream-purchases/pass    Called by the store's own API only (x-pass-key header):
 //        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
 //        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
+//   POST /bookstream-purchases/lightning  Called by the store's Worker only (x-pass-key header), for Lightning (Strike):
+//        { receive_request_id } -> { slug } if that receive request is recorded, else 404.
+//        { receive_request_id, receive_id, slug, email?, referrer?, amount_sats, amount_usd_cents } -> records it
+//        (once; the Worker has already seen Strike report the receive COMPLETED) and answers { slug }.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
 // pass_key (shared with the store's Worker as PASS_KEY) and shared_payment_link (plink_... that sells every $0.99 book).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -96,10 +100,36 @@ async function onPass(req: Request) {
   return json({ email, ...(await owned(email)) });
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function onLightning(req: Request) {
+  const key = await secret("pass_key");
+  if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
+  const b = await req.json().catch(() => ({}));
+  if (typeof b.receive_request_id !== "string" || !UUID.test(b.receive_request_id)) return json({ error: "bad request" }, 400);
+  const find = () => db.from("purchases").select("slug").eq("strike_receive_request_id", b.receive_request_id).maybeSingle();
+  const { data: seen } = await find();
+  if (seen) return json({ slug: seen.slug });
+  if (typeof b.slug !== "string") return json({ pending: true }, 404);
+  const { data: book } = await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle();
+  if (!book) return json({ error: "not a paid book" }, 400);
+  const email = typeof b.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) && b.email.length <= 320 ? b.email.trim().toLowerCase() : null;
+  const int = (x: unknown) => (Number.isInteger(x) && (x as number) > 0 ? x : null);
+  const { error } = await db.from("purchases").upsert({
+    provider: "strike", slug: book.slug, email, strike_receive_request_id: b.receive_request_id,
+    strike_receive_id: typeof b.receive_id === "string" && UUID.test(b.receive_id) ? b.receive_id : null,
+    amount_sats: int(b.amount_sats), amount_total: int(b.amount_usd_cents), currency: "usd", livemode: true,
+    referrer: typeof b.referrer === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(b.referrer) ? b.referrer : null,
+  }, { onConflict: "strike_receive_request_id", ignoreDuplicates: true });
+  if (error) return json({ error: error.message }, 500);
+  const { data: row } = await find();
+  return row ? json({ slug: row.slug }) : json({ error: "not recorded" }, 500);
+}
+
 Deno.serve(async (req) => {
   const path = new URL(req.url).pathname;
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   if (path.endsWith("/stripe")) return onStripe(req);
   if (path.endsWith("/pass")) return onPass(req);
+  if (path.endsWith("/lightning")) return onLightning(req);
   return json({ error: "not found" }, 404);
 });

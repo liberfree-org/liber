@@ -3,7 +3,7 @@
 // in dist/ (made by `BOOKS_ON_R2=1 node build.mjs`), book files from R2, territorial rights, redirects,
 // headers and the branded 404. Deploys run from GitHub Actions (.github/workflows/store-cloudflare.yml):
 // main -> production (`wrangler deploy`), each pull request -> its own Preview (`wrangler preview`).
-// Secrets (not in this file): PASS_SECRET, PASS_KEY. Set with `wrangler secret put`; Previews have none,
+// Secrets (not in this file): PASS_SECRET, PASS_KEY, STRIKE_API_KEY (Lightning; button hidden without it). Set with `wrangler secret put`; Previews have none,
 // so checkout and unlock stay off on previews.
 {
   "$schema": "https://unpkg.com/wrangler@4.176.0/config-schema.json",

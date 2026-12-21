@@ -214,3 +214,10 @@ select { font-size: 16px; }
 .in-series.here .sn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .in-series.here .card .t { color: var(--accent); }
 .rights { margin: 1rem 0 0; padding: 0.6rem 0.8rem; border-left: 3px solid currentColor; }
+/* Pay with Lightning (site/lightning.js) */
+.ln-pay { border: 1px solid var(--line); border-radius: 1rem; background: var(--bg); color: var(--ink); max-width: 24rem; width: calc(100% - 2rem); padding: 1.25rem; }
+.ln-pay::backdrop { background: rgb(0 0 0 / 0.55); }
+.ln-pay h2 { margin-top: 0; }
+.ln-qr svg { display: block; width: 100%; max-width: 18rem; height: auto; margin: 0 auto; background: #fff; border-radius: 0.5rem; }
+.ln-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ln-claim a { word-break: break-all; }
