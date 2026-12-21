@@ -1,0 +1,132 @@
+// Bookstream connector for Claude: a bare-bones MCP server at /mcp (Streamable HTTP, stateless, no sign-in).
+//
+// One tool, "Books", marked as a global entry point, so Claude shows a "Books" tile in its Library
+// ("Make something new") once a person adds https://bookstream.global/mcp as a custom connector.
+// The tool opens one MCP App view (ui://bookstream/books), which for now only shows the heading "Books".
+// Docs: https://claude.com/docs/connectors/building/mcp-apps/entry-points
+//
+// No reader data, no Supabase, no secrets. Sign-in, owned books and the Liber reader come later.
+
+const PROTOCOL = "2025-06-18";
+const SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26"];
+const VIEW = "ui://bookstream/books";
+const MIME = "text/html;profile=mcp-app"; // RESOURCE_MIME_TYPE in @modelcontextprotocol/ext-apps
+// Claude's sandbox origin: first 32 hex of SHA-256("https://bookstream.global/mcp") + ".claudemcpcontent.com".
+const UI_DOMAIN = "6a70437c1a4574aebbbe2b59e4907e43.claudemcpcontent.com";
+
+const TOOL = {
+  name: "open_books",
+  title: "Books",
+  description: "Open Bookstream's Books view.",
+  inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  annotations: { readOnlyHint: true, openWorldHint: false },
+  _meta: {
+    ui: { resourceUri: VIEW },
+    "openai/ui": { entrypoints: [{ type: "global" }] },
+  },
+};
+
+// The view: a heading, plus the MCP Apps handshake (ui/initialize, then ui/notifications/initialized) so the host
+// knows the view is ready. Plain JS, no SDK, no outside requests.
+const HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books</title>
+<style>
+  html,body{margin:0;background:transparent;color:var(--color-text-primary,#1f1f1f);font-family:var(--font-sans,system-ui,sans-serif)}
+  main{padding:32px 24px}
+  h1{margin:0;font-family:var(--font-serif,Georgia,serif);font-weight:500;font-size:40px;letter-spacing:-.01em}
+</style></head>
+<body><main><h1>Books</h1></main>
+<script>
+(function () {
+  var host = window.parent, id = 1;
+  function send(m) { host.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); }
+  window.addEventListener("message", function (e) {
+    var m = e.data;
+    if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id === 1 && (m.result || m.error)) {
+      send({ method: "ui/notifications/initialized", params: {} });
+      size();
+    }
+  });
+  function size() {
+    send({ method: "ui/notifications/size-changed", params: { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight } });
+  }
+  send({ id: id, method: "ui/initialize", params: {
+    appInfo: { name: "Bookstream Books", version: "0.1.0" },
+    appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+    protocolVersion: "2026-01-26"
+  } });
+})();
+</script></body></html>`;
+
+const RESOURCE = {
+  uri: VIEW,
+  name: "books",
+  title: "Books",
+  mimeType: MIME,
+  _meta: { ui: { domain: UI_DOMAIN, prefersBorder: false, availableDisplayModes: ["inline", "fullscreen"] } },
+};
+
+function result(id, value) { return { jsonrpc: "2.0", id, result: value }; }
+function failure(id, code, message) { return { jsonrpc: "2.0", id: id ?? null, error: { code, message } }; }
+
+function answer(msg) {
+  const { id, method, params } = msg || {};
+  if (typeof method !== "string") return failure(id, -32600, "Invalid request");
+  if (id === undefined || id === null) return null; // a notification: no reply
+  switch (method) {
+    case "initialize": {
+      const asked = params && params.protocolVersion;
+      return result(id, {
+        protocolVersion: SUPPORTED.includes(asked) ? asked : PROTOCOL,
+        capabilities: {
+          tools: { listChanged: false },
+          resources: { listChanged: false },
+          extensions: { "io.modelcontextprotocol/ui": {} },
+        },
+        serverInfo: { name: "bookstream", title: "Bookstream", version: "0.1.0", websiteUrl: "https://bookstream.global/" },
+        instructions: "Bookstream is a bookstore at bookstream.global. The Books tool opens the Books view.",
+      });
+    }
+    case "ping": return result(id, {});
+    case "tools/list": return result(id, { tools: [TOOL] });
+    case "tools/call": {
+      if (!params || params.name !== TOOL.name) return failure(id, -32602, "Unknown tool");
+      return result(id, { content: [{ type: "text", text: "Opened Books." }], structuredContent: {}, _meta: TOOL._meta });
+    }
+    case "resources/list": return result(id, { resources: [RESOURCE] });
+    case "resources/templates/list": return result(id, { resourceTemplates: [] });
+    case "resources/read": {
+      if (!params || params.uri !== VIEW) return failure(id, -32602, "Unknown resource");
+      return result(id, { contents: [{ uri: VIEW, mimeType: MIME, text: HTML, _meta: RESOURCE._meta }] });
+    }
+    case "prompts/list": return result(id, { prompts: [] });
+    default: return failure(id, -32601, "Method not found");
+  }
+}
+
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, GET, OPTIONS",
+  "access-control-allow-headers": "content-type, accept, authorization, mcp-protocol-version, mcp-session-id, last-event-id",
+  "access-control-expose-headers": "mcp-session-id",
+};
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
+}
+
+export async function mcp(request) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  // Stateless server: no server-to-client stream, no sessions to end.
+  if (request.method !== "POST") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "POST, OPTIONS", ...CORS } });
+  let body;
+  try { body = await request.json(); } catch { return json(failure(null, -32700, "Parse error"), 400); }
+  if (Array.isArray(body)) {
+    const out = body.map(answer).filter(Boolean);
+    return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
+  }
+  const out = answer(body);
+  return out ? json(out) : new Response(null, { status: 202, headers: CORS });
+}

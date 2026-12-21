@@ -28,6 +28,7 @@ const checks = [
   ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
   ["/lightning.js", 200, { type: /javascript/ }],
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
+  ["/mcp", 405, {}], // Claude connector: POST only
   ["/no-such-page-here/", 404, { body: /Page not found/ }],
   [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
   renamed && [`/${renamed[0]}/`, 308, { location: new RegExp(`/${renamed[1].to}/`) }],
@@ -53,6 +54,19 @@ for (const [path, status, want] of checks) {
   if (want.body && !want.body.test(body)) bad.push("body");
   console.log(`${bad.length ? "FAIL" : "ok  "} ${status} ${path}${bad.length ? "  (" + bad.join(", ") + ")" : ""}`);
   if (bad.length) fail++;
+}
+// Claude connector: tools/list names the Books entry point, and its view reads back as an MCP App.
+{
+  const rpc = async (method, params = {}) => (await (await fetch(base + "/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json()).result;
+  let ok = false;
+  try {
+    const tool = (await rpc("tools/list")).tools.find((t) => t.title === "Books");
+    const view = (await rpc("resources/read", { uri: tool._meta.ui.resourceUri })).contents[0];
+    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("<h1>Books</h1>");
+  } catch {}
+  console.log(`${ok ? "ok  " : "FAIL"} POST /mcp (Books entry point and view)`);
+  checks.push(["/mcp POST"]);
+  if (!ok) fail++;
 }
 console.log(fail ? `${fail} of ${checks.length} checks failed.` : `All ${checks.length} checks passed.`);
 process.exit(fail ? 1 : 0);
