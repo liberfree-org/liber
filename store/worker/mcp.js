@@ -39,10 +39,15 @@ const HTML = `<!doctype html>
 <body><iframe src="${START}" title="Books: Mastering Claude" allow="fullscreen; autoplay; clipboard-write"></iframe>
 <script>
 (function () {
-  var host = window.parent;
+  var host = window.parent, id = 1;
   function send(m) { host.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); }
   window.addEventListener("message", function (e) {
     var m = e.data;
+    // From the framed store page (store/build.mjs FRAMED): open checkout or another site in the browser.
+    if (m && m.bookstream === "open-link" && e.origin === "https://bookstream.global" && /^https:\/\//.test(m.url)) {
+      send({ id: ++id, method: "ui/open-link", params: { url: m.url } });
+      return;
+    }
     if (!m || m.jsonrpc !== "2.0") return;
     if (m.id === 1 && (m.result || m.error)) {
       send({ method: "ui/notifications/initialized", params: {} });
