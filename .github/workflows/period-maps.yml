@@ -16,8 +16,14 @@ jobs:
       - run: python3 tools/period-maps/commons.py
       - name: Per-book requests (tools/<book>/commons.json, fetched into tools/<book>/src/)
         run: for f in tools/*/commons.json; do python3 tools/period-maps/commons.py "$f"; done
+      - name: Raw images to R2 (git keeps tools/<name>/.media.json, not the pictures)
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/media.mjs push --all --sources
       - name: Commit results
         run: |
           git config user.name "liber-bot"; git config user.email "actions@users.noreply.github.com"
-          git add tools/period-maps tools/*/src
+          git add tools/period-maps tools/*/src tools/*/.media.json
           git diff --cached --quiet || (git commit -m "Period maps: Commons search/fetch results" && git push)

@@ -38,6 +38,12 @@ jobs:
           python3 tools/pg-illustrations.py "$HTML" "$IMGDIR" $OUT/index.json
           grep -iE -m 20 "illustrat|thomson|george allen|ruskin house|1894" "$HTML" | sed 's/<[^>]*>//g' | head -20 > $OUT/provenance.txt
           du -sh $OUT/raw; ls $OUT/raw | wc -l
+      - name: Raw images to R2 (git keeps tools/<name>/.media.json, not the pictures)
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/media.mjs push tools/pride-and-prejudice
       - name: Commit
         run: |
           git config user.name "liber-plates-bot"

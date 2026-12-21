@@ -1,4 +1,4 @@
-# Media: pictures, covers, map tiles and narration audio (mp3, m4a) live in Cloudflare R2 (bucket liber-media, public at
+# Media: pictures, covers, map tiles, raw plates and scans in tools/<name>/, and narration audio (mp3, m4a) live in Cloudflare R2 (bucket liber-media, public at
 # https://media.bookstream.cloud), stored by sha256. Git keeps a .media.json per folder; tools/media.mjs.
 # Files in liber-media never change and are never deleted.
 #
@@ -12,7 +12,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["books/**", "store/site/covers/**", "tools/media.mjs", ".github/workflows/media.yml"]
+    paths: ["books/**", "store/site/covers/**", "tools/**", "tools/media.mjs", ".github/workflows/media.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,12 +34,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Upload new media (only files R2 doesn't have yet)
-        run: node tools/media.mjs push --all
+        run: node tools/media.mjs push --all --sources
       - name: Every manifest entry is public
-        run: node tools/media.mjs verify --all --remote
+        run: node tools/media.mjs verify --all --sources --remote
       - name: No media files left in git
         run: |
-          if ! node tools/media.mjs tracked --all > /tmp/tracked.txt; then
+          if ! node tools/media.mjs tracked --all --sources > /tmp/tracked.txt; then
             n=$(wc -l < /tmp/tracked.txt)
             echo "::error::$n media files are uploaded to R2 but still in git. Run: node tools/media.mjs drop --all, then commit and push."
             head -20 /tmp/tracked.txt

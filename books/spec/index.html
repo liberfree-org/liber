@@ -34,6 +34,7 @@
   <li><a href="#opening">How a book opens</a></li>
   <li><a href="#catalogs">Catalogs (OPDS)</a></li>
   <li><a href="#epub">EPUB export</a></li>
+  <li><a href="#architecture">Reference architecture</a></li>
   <li><a href="#validation">Validation</a></li>
   <li><a href="#versions">Versions and names</a></li>
   <li><a href="#open">Open questions</a></li>
@@ -287,6 +288,17 @@
   </tbody>
 </table>
 <p>The export ends with one line in its colophon pointing to the book’s enhanced web edition, wherever the publisher hosts it. Liber Studio and the command-line tools make the EPUB alongside the <code>.liber</code> file.</p>
+
+<h2 id="architecture">Reference architecture</h2>
+<p>This section is informative, not part of the format. It describes how the reference implementation, liberfree.org and the Bookstream store, keeps and serves books, as one way to run Liber at scale. Any host that serves the folder works.</p>
+<ul>
+  <li><strong>Git holds words and code.</strong> The <a href="https://github.com/liberfree-org/liber">repository</a> keeps each book’s HTML, <code>book.json</code>, layers, the reader and the tools. Pictures, covers, map tiles, audio and the raw plates and scans books are made from are not committed, so a clone stays text-sized.</li>
+  <li><strong>Media by fingerprint.</strong> Those files live in object storage (Cloudflare R2, bucket <code>liber-media</code>, public at <code>media.bookstream.cloud</code>) under their SHA-256: <code>sha256/ab/abcd….jpg</code>. A stored file never changes and is never deleted, so every version stays available and duplicates collapse. Each folder keeps a small <code>.media.json</code> mapping its paths to fingerprints, and <code>node tools/media.mjs pull</code> fetches and checks them.</li>
+  <li><strong>Built outputs are not committed.</strong> <code>.liber</code> files, EPUBs and store covers are made from the folder on every publish, as a build step.</li>
+  <li><strong>Publish on merge.</strong> When a change reaches the main branch, CI runs libercheck, builds the books (folder, <code>.liber</code>, EPUB) and copies them to a second bucket laid out exactly as the site serves them: <code>&lt;slug&gt;/…</code>, <code>&lt;slug&gt;.liber</code>, <code>&lt;slug&gt;.epub</code>.</li>
+  <li><strong>One address per paragraph, for good.</strong> The store (a Cloudflare Worker at bookstream.global) serves its own pages and sends every book path to that bucket under the same URL, so <code>bookstream.global/&lt;slug&gt;/ch-003.html#c003-p0042</code> never changes when hosting does. Files in the media bucket are cached for a year, since their names never change; book pages for minutes, so fixes show quickly.</li>
+  <li><strong>Anyone can rebuild it.</strong> The media bucket is publicly readable, so a fresh clone plus <code>node tools/media.mjs pull --all</code> rebuilds every book byte for byte, with no account.</li>
+</ul>
 
 <h2 id="validation">Validation</h2>
 <p>A book is valid Liber when it passes <strong>libercheck</strong>, the reference checker (MIT licence). It checks a book folder or a <code>.liber</code> file and reports each problem with its fix.</p>

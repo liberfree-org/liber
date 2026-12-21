@@ -4,7 +4,8 @@
 // .media.json, that maps each file to its fingerprint. Files there never change and are
 // never deleted, so every version stays available and duplicates collapse.
 //
-//   node tools/media.mjs pull   [--all | <folder>…]   fetch missing files (public, no keys)
+//   node tools/media.mjs pull   [--all | <folder>…]   fetch missing files (public, no keys); --all skips the raw
+//                                                     sources in tools/ unless you add --sources
 //   node tools/media.mjs push   [--all | <folder>…]   fingerprint local files, upload new ones,
 //                                                     update .media.json (needs R2 keys)
 //   node tools/media.mjs index  [--all | <folder>…]   update .media.json only (no upload)
@@ -20,7 +21,8 @@
 //
 // MEDIA_CACHE=<dir> keeps a copy of every pulled file by fingerprint (CI caches it between runs).
 //
-// Folders: every book folder (books/<slug>/ with book.json), books/tiles, store/site/covers.
+// Folders: every book folder (books/<slug>/ with book.json), books/tiles, store/site/covers, and every
+// tools/<name>/ folder that holds raw sources (plates, scans): one with a .media.json or any media file.
 // Keys for push: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (GitHub secrets).
 // MEDIA_BASE overrides the public address (default https://media.bookstream.cloud).
 
@@ -38,8 +40,9 @@ export const MEDIA_EXT = /\.(jpe?g|png|webp|gif|avif|pmtiles|mp3|m4a|mp4)$/i;
 export const AUDIO_EXT = /\.(mp3|m4a|mp4)$/i;   /* streamed (narration, film clips): checked for type and byte ranges */
 export const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif", pmtiles: "application/vnd.pmtiles", mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "video/mp4" };
 
-/** Every folder that keeps a media manifest, relative to the repo root. */
-export function mediaFolders(root = ROOT) {
+/** Every folder that keeps a media manifest, relative to the repo root. Served folders (books, tiles, covers)
+ *  always; raw sources in tools/<name>/ (plates, scans) only with { sources: true }, so builds never pull them. */
+export function mediaFolders(root = ROOT, { sources = false } = {}) {
   const out = [];
   const books = join(root, "books");
   for (const d of readdirSync(books).sort()) {
@@ -47,6 +50,14 @@ export function mediaFolders(root = ROOT) {
   }
   if (existsSync(join(books, "tiles"))) out.push(join("books", "tiles"));
   if (existsSync(join(root, "store", "site", "covers"))) out.push(join("store", "site", "covers"));
+  const tools = join(root, "tools");
+  if (sources && existsSync(tools)) {
+    for (const e of readdirSync(tools, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      if (!e.isDirectory() || e.name.startsWith(".") || e.name === "node_modules") continue;
+      const d = join(tools, e.name);
+      if (existsSync(join(d, MANIFEST)) || walk(d).length) out.push(join("tools", e.name));
+    }
+  }
   return out;
 }
 
@@ -141,13 +152,17 @@ async function fetchRetry(url, tries = 4) {
   }
 }
 
-function folderArgs(args) {
+// --all means every folder, raw sources in tools/ included, except for pull: `pull --all` fetches what books
+// and the store serve (about 1 GB); add --sources to also fetch the raw plates and scans in tools/.
+function folderArgs(args, cmd) {
   const list = args.filter((a) => !a.startsWith("--"));
-  if (args.includes("--all") || !list.length) return mediaFolders().map((f) => join(ROOT, f));
+  const sources = cmd !== "pull" || args.includes("--sources");
+  if (args.includes("--all") || args.includes("--sources") || !list.length) return mediaFolders(ROOT, { sources }).map((f) => join(ROOT, f));
   return list.map((f) => {
     const p = resolve(f);
     if (existsSync(p)) return p;
     if (existsSync(join(ROOT, "books", f))) return join(ROOT, "books", f); // a bare slug
+    if (existsSync(join(ROOT, "tools", f))) return join(ROOT, "tools", f); // a bare tools folder name
     throw new Error(`no such folder: ${f}`);
   });
 }
@@ -299,7 +314,7 @@ export function files(folders) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, ...args] = process.argv.slice(2);
   try {
-    const folders = cmd ? folderArgs(args) : [];
+    const folders = cmd ? folderArgs(args, cmd) : [];
     if (cmd === "pull") await pull(folders);
     else if (cmd === "push") await push(folders);
     else if (cmd === "index") index(folders);
@@ -308,6 +323,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else if (cmd === "stage") stage(folders);
     else if (cmd === "drop") drop(folders);
     else if (cmd === "tracked") { const t = tracked(folders); if (t.length) console.log(t.join("\n")); process.exit(t.length ? 1 : 0); }
-    else { console.error("usage: node tools/media.mjs pull|push|index|verify|files|stage|drop|tracked [--all | <folder>…]"); process.exit(2); }
+    else { console.error("usage: node tools/media.mjs pull|push|index|verify|files|stage|drop|tracked [--all [--sources] | <folder>…]"); process.exit(2); }
   } catch (e) { console.error(`media: ${e.message}`); process.exit(1); }
 }
