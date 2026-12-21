@@ -3385,8 +3385,8 @@
       ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
         "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
-      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (slot kept, nothing drawn). */
-      ".lx-tabs button.lx-empty{visibility:hidden;pointer-events:none}" +
+      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (taken out of the bar, so no gap is left). */
+      ".lx-tabs button.lx-empty{display:none}" +
       ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
       /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
@@ -3609,6 +3609,7 @@
     }
     if (tabsBar) tabsBar.querySelectorAll("[data-tab]").forEach(function (b) { paint(b, b.dataset.tab, b.dataset.tab === tabNow); });
     if (facing) facing.bar.querySelectorAll("[data-fp]").forEach(function (b) { paint(b, b.dataset.fp, b.dataset.fp === facing.now); });
+    tabFade();   /* empty tabs leave the bar, so its width changes: refresh the edge fades */
   }
   function placePanel() {
     if (!tabPanel) return;
