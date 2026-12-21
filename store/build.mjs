@@ -704,7 +704,7 @@ const buy = (b) => b.price > 0
   ? `<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${esc(b.slug)}"><button class="btn primary">Buy · ${money(b.price)}</button></form>`
     // Lightning (site/lightning.js) has no billing address, so books with a rights limit sell by card only.
     // Labelled like Buy, in rounded sats (about 2,160 sats a dollar in Dec 2026; the invoice has the exact amount).
-    + (b.rights ? "" : `<button class="btn primary ln" type="button" data-ln="${esc(b.slug)}" hidden>Buy · ⚡${Math.max(1, Math.round(b.price * 21.6 / 1000))}K sats</button>`)
+    + (b.rights ? "" : `<button class="btn primary ln" type="button" data-ln="${esc(b.slug)}" hidden>Buy · ⚡${Math.max(1, Math.round(b.price * 21.6 / 1000))}k sats</button>`)
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
 
 for (const b of books) {

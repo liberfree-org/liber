@@ -52,7 +52,7 @@
       if (!d.token) { st.textContent = d.error || "Lightning is not available right now. Please pay by card."; return; }
       put({ t: d.token, paid: false, email: !!body.get("email"), at: Date.now() });
       /* Rounded sats first, as on the button: "2K sats = $0.99", with the exact invoice amount below. */
-      dlg.querySelector(".ln-amt").innerHTML = d.sats ? "<strong>" + Math.max(1, Math.round(d.sats / 1000)) + "K sats = $" + d.usd + "</strong><br><span class=\"small\">Invoice: " + d.sats.toLocaleString() + " sats ⚡</span>" : "<strong>$" + d.usd + "</strong>";
+      dlg.querySelector(".ln-amt").innerHTML = d.sats ? "<strong>" + Math.max(1, Math.round(d.sats / 1000)) + "k sats = $" + d.usd + "</strong><br><span class=\"small\">Invoice: " + d.sats.toLocaleString() + " sats ⚡</span>" : "<strong>$" + d.usd + "</strong>";
       dlg.querySelector(".ln-qr").innerHTML = d.qr;
       dlg.querySelector(".ln-open").href = "lightning:" + d.invoice;
       dlg.querySelector(".ln-copy").onclick = function () { navigator.clipboard && navigator.clipboard.writeText(d.invoice); this.textContent = "Copied"; };
