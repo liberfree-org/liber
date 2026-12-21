@@ -11,6 +11,7 @@ import { gate } from "./gate.js";
 import { api } from "./api.js";
 import { fromAssets, fromR2 } from "./files.js";
 import { notFound } from "./pages.js";
+import { giftPage } from "./gift.js";
 
 // vercel.json "redirects".
 const REDIRECTS = { "/extensions/": "https://liberfree.org/extensions/", "/extensions/index.html": "https://liberfree.org/extensions/" };
@@ -48,6 +49,8 @@ async function handle(request, env) {
     url.pathname += "/";
     return Response.redirect(url.toString(), 308);
   }
+  // The gift page (worker/gift.js) is made per gift, not a file.
+  if (pathname === "/gift/" && (request.method === "GET" || request.method === "HEAD")) return giftPage(request, env, url);
   const stop = await gate(request, env, url);
   if (stop) return stop;
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "GET, HEAD" } });

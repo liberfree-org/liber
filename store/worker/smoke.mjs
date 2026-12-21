@@ -27,6 +27,8 @@ const checks = [
   ["/opds/catalog.json", 200, { type: /application\/opds\+json/, cors: true }],
   ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
   ["/lightning.js", 200, { type: /javascript/ }],
+  ["/gift.js", 200, { type: /javascript/ }],
+  ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
   ["/no-such-page-here/", 404, { body: /Page not found/ }],
   [`/${free.slug}/no-such-chapter.html`, 404, { body: /Page not found/ }],
