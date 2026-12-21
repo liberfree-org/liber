@@ -229,6 +229,7 @@ const page = ({ title, desc, body, depth, noindex, path, image, type = "website"
 <meta property="og:site_name" content="Bookstream">
 <meta property="og:type" content="${type}">
 ${path != null ? `<link rel="canonical" href="${SITE}/${path}">\n<meta property="og:url" content="${SITE}/${path}">\n` : ""}${image ? `<meta property="og:image" content="${image.url}">\n<meta property="og:image:width" content="${image.w}">\n<meta property="og:image:height" content="${image.h}">\n<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ""}<meta name="twitter:card" content="summary">\n${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
+<script>/* Framed (e.g. the Bookstream connector in Claude, whose sandbox blocks new tabs): open "new tab" links in place. */if(top!==self)addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(a)a.target="_self"},true)</script>
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${depth}apple-touch-icon.png">
 <link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">
