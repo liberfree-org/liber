@@ -160,7 +160,7 @@
   function restorePurchases() {
     return token().then(function (t) {
       if (!t) return [];
-      return fetch("/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
+      return fetch("/api/restore", { method: "POST", headers: top !== self ? { "content-type": "application/json", "x-bs-framed": "1" } : { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
         .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
           if (!d || !d.slugs) { var o = owned(); return o ? o.slugs : []; }
           save(OWNED, { slugs: d.slugs, held: d.unavailable || [], t: Date.now() });
