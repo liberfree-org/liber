@@ -7,6 +7,9 @@
 //        { receive_request_id } -> { slug } if that receive request is recorded, else 404.
 //        { receive_request_id, receive_id, slug, email?, referrer?, amount_sats, amount_usd_cents } -> records it
 //        (once; the Worker has already seen Strike report the receive COMPLETED) and answers { slug }.
+//        { order: true, receive_request_id, slug, email?, referrer? } -> saves the unpaid order (lightning_orders) so the
+//        Strike webhook can finish the sale if the buyer leaves early; a lookup of an unrecorded receive request then
+//        answers 404 { pending, order: { slug, email, referrer } }.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
 // pass_key (shared with the store's Worker as PASS_KEY) and shared_payment_link (plink_... that sells every $0.99 book).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -109,18 +112,28 @@ async function onLightning(req: Request) {
   const find = () => db.from("purchases").select("slug").eq("strike_receive_request_id", b.receive_request_id).maybeSingle();
   const { data: seen } = await find();
   if (seen) return json({ slug: seen.slug });
-  if (typeof b.slug !== "string") return json({ pending: true }, 404);
+  if (typeof b.slug !== "string") {
+    const { data: order } = await db.from("lightning_orders").select("slug,email,referrer").eq("receive_request_id", b.receive_request_id).maybeSingle();
+    return json({ pending: true, order }, 404);
+  }
   const { data: book } = await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle();
   if (!book) return json({ error: "not a paid book" }, 400);
   const email = typeof b.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) && b.email.length <= 320 ? b.email.trim().toLowerCase() : null;
+  const referrer = typeof b.referrer === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(b.referrer) ? b.referrer : null;
+  if (b.order === true) {
+    await db.from("lightning_orders").delete().lt("created_at", new Date(Date.now() - 2 * 86400e3).toISOString());
+    const { error } = await db.from("lightning_orders").upsert({ receive_request_id: b.receive_request_id, slug: book.slug, email, referrer });
+    return error ? json({ error: error.message }, 500) : json({ ok: true, order: book.slug });
+  }
   const int = (x: unknown) => (Number.isInteger(x) && (x as number) > 0 ? x : null);
   const { error } = await db.from("purchases").upsert({
     provider: "strike", slug: book.slug, email, strike_receive_request_id: b.receive_request_id,
     strike_receive_id: typeof b.receive_id === "string" && UUID.test(b.receive_id) ? b.receive_id : null,
     amount_sats: int(b.amount_sats), amount_total: int(b.amount_usd_cents), currency: "usd", livemode: true,
-    referrer: typeof b.referrer === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(b.referrer) ? b.referrer : null,
+    referrer,
   }, { onConflict: "strike_receive_request_id", ignoreDuplicates: true });
   if (error) return json({ error: error.message }, 500);
+  await db.from("lightning_orders").delete().eq("receive_request_id", b.receive_request_id);
   const { data: row } = await find();
   return row ? json({ slug: row.slug }) : json({ error: "not recorded" }, 500);
 }
