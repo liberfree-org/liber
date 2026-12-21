@@ -63,7 +63,9 @@ for (const [path, status, want] of checks) {
   try {
     const tool = (await rpc("tools/list")).tools.find((t) => t.title === "Books");
     const view = (await rpc("resources/read", { uri: tool._meta.ui.resourceUri })).contents[0];
-    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("bookstream.global/claude/");
+    ok = tool._meta["openai/ui"].entrypoints[0].type === "global" && view.mimeType === "text/html;profile=mcp-app" && view.text.includes("bookstream.global/claude/")
+      && /<iframe[^>]*src="https:\/\/bookstream\.global\/claude\/"/.test(view.text)
+      && (() => { new Function(view.text.split("<script>")[1].split("</script>")[0]); return true; })(); // view script must parse (12-21 hang)
   } catch {}
   console.log(`${ok ? "ok  " : "FAIL"} POST /mcp (Books entry point and view)`);
   checks.push(["/mcp POST"]);

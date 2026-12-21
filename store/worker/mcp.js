@@ -36,19 +36,21 @@ const HTML = `<!doctype html>
   html,body{margin:0;height:100%;background:#fff}
   iframe{display:block;width:100%;height:100vh;min-height:760px;border:0}
 </style></head>
-<body><iframe title="Books"  allow="fullscreen; autoplay; clipboard-write"></iframe>
+<body><iframe title="Books" src="${START}" allow="fullscreen; autoplay; clipboard-write"></iframe>
 <script>
 (function () {
   var host = window.parent, id = 1, KEY = "bookstream:last";
   // Resume: the page itself remembers where the reader was (resume() below). In case the browser won't give the
   // framed page storage, this view keeps a copy too and passes it along as ?to=.
+  // The iframe already has its src in the HTML, so the store shows even if this script can't run (PR 400 left it
+  // empty and the view hung on "Opening Bookstream", 12-21). Only swap it when there is a saved page.
   var last = null; try { last = localStorage.getItem(KEY); } catch (e) {}
-  document.querySelector("iframe").src = "${START}" + (last ? "?to=" + encodeURIComponent(last) : "");
+  if (last) { try { document.querySelector("iframe").src = "${START}?to=" + encodeURIComponent(last); } catch (e) {} }
   function send(m) { host.postMessage(Object.assign({ jsonrpc: "2.0" }, m), "*"); }
   window.addEventListener("message", function (e) {
     var m = e.data;
     // From the framed store page (store/build.mjs FRAMED): open checkout or another site in the browser.
-    if (m && m.bookstream === "open-link" && e.origin === "https://bookstream.global" && /^https:\/\//.test(m.url)) {
+    if (m && m.bookstream === "open-link" && e.origin === "https://bookstream.global" && typeof m.url === "string" && m.url.indexOf("https://") === 0) {
       send({ id: ++id, method: "ui/open-link", params: { url: m.url } });
       return;
     }
@@ -63,7 +65,7 @@ const HTML = `<!doctype html>
     }
   });
   send({ id: 1, method: "ui/initialize", params: {
-    appInfo: { name: "Bookstream Books", version: "0.3.0" },
+    appInfo: { name: "Bookstream Books", version: "0.3.1" },
     appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
     protocolVersion: "2026-01-26"
   } });
