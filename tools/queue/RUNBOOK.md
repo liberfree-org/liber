@@ -156,6 +156,13 @@ page facing the passage they belong to.
    `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page. A picture one page late
    is normal where two share a page; look at each one it lists as later than that.
 
+**Translations:** a book with a `translation` layer also gets it as a tab on the facing page, passage beside passage,
+with any picture for that page above it. Add `"first": true` to the layer in book.json to open the facing page on it,
+for a book whose own words need it (Chaucer). Without it, the book opens on its pictures or map.
+
+**A map drawn for the book:** with both `period` and `today` in layers/places.json, one row of buttons holds them all.
+`"first": true` in `period` opens the map on the old map. Give `period` an `id` of its own: the reader's pick is kept under it.
+
 Facing pages need a landscape screen 720px or wider. Phones and upright tablets keep one page: the Pictures
 tab gets a dot when the page has a picture. Books made before this rule: `node tools/facing-check.mjs --list`.
 

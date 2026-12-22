@@ -26,6 +26,8 @@ export const HEARD = { name: "read to me", slug: "a-christmas-carol", chapter: 2
 export const FACING = { name: "facing pages", slug: "lewis-and-clark", chapter: 5, word: "river" };
 /* This chapter has a ♪, for the check that lays a sound beside it. */
 export const TUNED = { ...FACING, name: "sounds", chapter: 4 };
+/* Its French folds two of this chapter's paragraphs into one. */
+export const EDITIONS = { name: "beside", slug: "around-the-world-in-eighty-days", chapter: 1, word: "Fogg" };
 /* This chapter begins in one region and ends in another. */
 export const COLORED = { name: "page color", slug: "the-wonderful-wizard-of-oz", chapter: 11, word: "spectacles" };
 export const ALL = [PLAIN, POEMS, MAPPED, HEARD, FACING];
