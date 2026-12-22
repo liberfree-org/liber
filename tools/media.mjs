@@ -225,6 +225,14 @@ export function index(folders) {
   return changed;
 }
 
+/** Thousands of requests: retry a dropped connection ("fetch failed") a few times before calling it a problem. */
+async function patientFetch(url, options) {
+  for (let i = 0; ; i++) {
+    try { return await fetch(url, options); }
+    catch (e) { if (i >= 3) throw e; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
+  }
+}
+
 export async function verify(folders, { remote = false } = {}) {
   const problems = [];
   const all = [];
@@ -244,12 +252,9 @@ export async function verify(folders, { remote = false } = {}) {
       const url = urlFor(hash, p);
       if (seen.has(url)) return;
       seen.add(url);
-      // Thousands of HEADs: retry a dropped connection ("fetch failed") a few times before calling it a problem.
       let r;
-      for (let i = 0; ; i++) {
-        try { r = await fetch(url, { method: "HEAD" }); break; }
-        catch (e) { if (i >= 3) { problems.push(`${rel}/${p}: ${e.message} at ${url}`); return; } await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
-      }
+      try { r = await patientFetch(url, { method: "HEAD" }); }
+      catch (e) { problems.push(`${rel}/${p}: ${e.message} at ${url}`); return; }
       if (r.status !== 200) { problems.push(`${rel}/${p}: ${r.status} at ${url}`); return; }
       // Narration is streamed: players seek with byte ranges, and Safari won't play audio without them.
       if (AUDIO_EXT.test(p)) {
@@ -257,7 +262,7 @@ export async function verify(folders, { remote = false } = {}) {
         const want = TYPES[extname(p).slice(1).toLowerCase()];
         const type = r.headers.get("content-type") || "";
         if (!type.startsWith(want)) problems.push(`${rel}/${p}: served as "${type}", not ${want}, at ${url}`);
-        const g = await fetch(url, { headers: { range: "bytes=0-1" } }).catch((e) => ({ status: e.message }));
+        const g = await patientFetch(url, { headers: { range: "bytes=0-1" } }).catch((e) => ({ status: e.message }));
         if (g.status !== 206) problems.push(`${rel}/${p}: a byte-range request got ${g.status}, not 206, at ${url}`);
         else await g.arrayBuffer();
       }
