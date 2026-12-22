@@ -3,6 +3,7 @@
 Usage: python3 tools/liber-book-config.py <book-folder> <sources-folder>
 Reads <sources>/book.json ({"layers": [...], "extras": [...], "_about": [...]}) and:
 - sets "layers" in <book>/book.json, keeping only layers whose file exists;
+- turns facing pages on ("layout": "facing") when the book has pictures and no layout of its own;
 - sets "extras", keeping only pages that exist;
 - writes the extras links and the About section on <book>/index.html.
 Run it after tools/liber-layers.py (and the audio aligner), then repack.
@@ -16,6 +17,8 @@ cfg = json.loads((src / "book.json").read_text(encoding="utf-8"))
 man_p = book / "book.json"
 man = json.loads(man_p.read_text(encoding="utf-8"))
 man["layers"] = [l for l in cfg.get("layers", []) if (book / l["file"]).exists()]
+if any(l["id"] == "plates" for l in man["layers"]):
+    man.setdefault("layout", "facing")   # the standard for illustrated books: tools/queue/RUNBOOK.md, section 5
 man["extras"] = [e for e in cfg.get("extras", []) if (book / e["file"]).exists()]
 man_p.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

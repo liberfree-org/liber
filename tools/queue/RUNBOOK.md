@@ -146,6 +146,19 @@ countryside; write `"map": "skipped: why"`. A "places discussed" map is fine for
 of Nations, Paradise Lost "places named"). Invented-but-real-based places (Hardy's Wessex) get the real
 towns.
 
+**Facing pictures (Charlie, 22 Dec 2026: the standard for every illustrated book):** pictures show on the
+page facing the passage they belong to.
+1. `"layout": "facing"` in books/<slug>/book.json. `tools/liber-book-config.py` sets it for any book with a
+   pictures layer; set it by hand in a book that skips that script.
+2. Place each picture at the paragraph it shows, not at the start of its chapter. Chapter-heading art goes
+   at the heading.
+3. Check it: `python3 -m http.server -d books 8765 &`, then
+   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page. A picture one page late
+   is normal where two share a page; look at each one it lists as later than that.
+
+Facing pages need a landscape screen 720px or wider. Phones and upright tablets keep one page: the Pictures
+tab gets a dot when the page has a picture. Books made before this rule: `node tools/facing-check.mjs --list`.
+
 **Travel books (Charlie, 19 Dec 2026: the standard for every travel book):** any journey book (travel,
 exploration, voyage, expedition; everything on the "Travel the world" and "By Water" paths) always gets:
 1. a places map with the route drawn leg by leg (`routes` in tools/<slug>/places.json; a `"world": true`
