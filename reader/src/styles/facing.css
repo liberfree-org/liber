@@ -23,6 +23,16 @@ html.lx-scroll .lx-fp{padding-left:0;padding-right:0}
 .lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}
 .lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}
 .lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}
+/* Pictures above a translation: one gets 42% of the screen's height; several share a row, so the words keep their room. */
+.lx-fp-pics{display:flex;gap:.8rem;margin:0 0 .9rem}
+.lx-fp-fig.lx-fp-here{flex:1 1 0;min-width:0;min-height:0;margin:0;display:flex;flex-direction:column;align-items:center}
+.lx-fp-here button.lx-fp-big.lx-fp-big,.lx-fp-here img,.lx-fp-here video{max-height:42vh;flex:none}
+.lx-fp-here:not(:only-child) button.lx-fp-big.lx-fp-big,.lx-fp-here:not(:only-child) img,.lx-fp-here:not(:only-child) video{max-height:28vh}
+.lx-fp-here figcaption{margin-top:.4rem;font-size:.86rem}
+.lx-fp-beside{max-width:36rem;width:100%;margin:0 auto;font:1.05rem/1.6 var(--serif,Georgia,serif)}
+.lx-fp-body .lx-fp-beside .lx-fp-pass{margin:0 0 1em;text-indent:0}
+.lx-fp-body>.lx-fp-under{flex:1 1 auto;min-height:9rem;overflow-y:auto;overscroll-behavior:contain}
+.lx-fp-beside .line{display:inline-block}
 .lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:.4rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}
 .lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}
 .lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}
