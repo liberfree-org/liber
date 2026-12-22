@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Keeps every book's copy of the reader in step with one source, so a fix reaches all books at once.
-//   node tools/reader-sync.mjs           write: every book's copy of the files below, from their sources
+//   node tools/reader-sync.mjs           write: every book's copy of the files below, from their sources; a script a
+//                                        book uses but does not have yet is added
 //   node tools/reader-sync.mjs --check   list the books whose copies differ and exit 1 (CI: a stale copy can't merge)
 //
 // Sources:
@@ -43,6 +44,12 @@ export function wantedStyle(current) {
     (own ? "\n" + own : "");
 }
 
+/** The scripts a book's pages ask for: the map code goes with a map/ folder, the others are named in the HTML. */
+function usedBy(dir) {
+  const html = readdirSync(dir).filter((f) => f.endsWith(".html")).map((f) => readFileSync(join(dir, f), "utf8"));
+  return (name) => (name === "map/liber-map.js" ? existsSync(join(dir, "map")) : html.some((h) => h.includes(`src="${name}"`)));
+}
+
 const drift = [], pinned = [];
 let wrote = 0;
 for (const slug of readdirSync(BOOKS).sort()) {
@@ -50,10 +57,16 @@ for (const slug of readdirSync(BOOKS).sort()) {
   if (!existsSync(bj)) continue;
   let pin = false;
   try { pin = JSON.parse(readFileSync(bj, "utf8")).readerPinned === true; } catch { /* libercheck reports bad JSON */ }
+  let uses = null;   /* read the pages only for a book that lacks something */
   for (const [name, want] of [["liber.js", () => READER], ["map/liber-map.js", () => MAP], ["reader-lists.js", () => LISTS],
     ["end-live.js", () => LIVE], ["style.css", (cur) => wantedStyle(cur)]]) {
     const f = join(dir, name);
-    if (!existsSync(f)) continue;
+    if (!existsSync(f)) {
+      if (check || name === "style.css") continue;   /* a stylesheet holds a book's own rules: it can't be made from nothing */
+      uses = uses || usedBy(dir);
+      if (uses(name)) { writeFileSync(f, want()); wrote++; }
+      continue;
+    }
     if (name === "style.css" && slug === "pride-and-prejudice") continue; // the base itself
     const cur = readFileSync(f, "utf8"), w = want(cur);
     if (cur === w) continue;
