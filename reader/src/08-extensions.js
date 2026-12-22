@@ -105,6 +105,8 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
+      /* Colors kept from last time, for a layer this book no longer has. */
+      if (regions && !m.layers.some(function (l) { return kindOf(l.id) === "regions" && isOn(l.id); })) removeRegions();
       return Promise.all(jobs).then(notesHint).then(function () {
         if (window.LiberAccount) accountHooks(); else window.addEventListener("liber-account", accountHooks, { once: true });
       });
