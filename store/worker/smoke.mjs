@@ -30,6 +30,8 @@ const checks = [
   ["/opds/catalog.json", 200, { type: /application\/opds\+json/, cors: true }],
   ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
   ["/lightning.js", 200, { type: /javascript/, cache: /^public, max-age=300$/ }],
+  ["/gift.js", 200, { type: /javascript/ }],
+  ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
   ["/mcp", 405, {}], // Claude connector: POST only
   ["/claude/", 200, { type: /text\/html/, body: /mastering-claude/ }], // Books view start page (resume)

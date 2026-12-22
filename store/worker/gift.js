@@ -1,0 +1,164 @@
+// Gifts: a reader buys a book for someone else, by card (Stripe) or Lightning (Strike), and gets a gift link to send.
+//   POST /api/checkout  book=<slug>&gift=1[&to_name=&from_name=&note=]   (api.js) -> Stripe, then /gift/?c=<code>&sent=1
+//   POST /api/lightning book=<slug>&gift=1[&to_name=...]                  (lightning.js) -> invoice; paid -> the same page
+//   GET  /gift/?c=<code>         the gift page. The giftee sees the book, who it's from and the note, and an
+//                                "Open my gift" button. With &sent=1 (or on the buyer's device) it shows the buyer the
+//                                link to copy, email or share instead.
+//   POST /api/gift  c=<code>[&access_token=]   claims the gift (once): the book goes on this device's pass, and on the
+//                                reader's account if they are signed in; then the book page opens.
+// The gift and its sale live in Supabase (edge function bookstream-purchases, /gift route; table gifts). A gift purchase
+// never counts as the buyer's own book. US-ONLY books (rights.json) are sold by card to US billing addresses only, and
+// a gift of one opens only for a giftee in the US.
+import { passCookies, heldSlugs, book, paid, canSellHere, deployed, allowedIn } from "./pass.js";
+
+export const GIFT_CODE = /^[A-Za-z0-9]{16}$/;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const clean = (v, n) => String(v || "").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
+
+export async function edgeGift(env, body) {
+  const r = await fetch(env.PURCHASES_URL + "/gift", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-pass-key": env.PASS_KEY || "" },
+    body: JSON.stringify(body),
+  });
+  return { status: r.status, data: await r.json().catch(() => ({})) };
+}
+
+// Makes an unpaid gift for the book from the buyer's form fields; answers its code, or "" if Supabase refused.
+export async function makeGift(env, slug, form) {
+  const { status, data } = await edgeGift(env, {
+    create: true, slug,
+    to_name: clean(form.get("to_name"), 80).replace(/\n/g, " ") || null,
+    from_name: clean(form.get("from_name"), 80).replace(/\n/g, " ") || null,
+    note: clean(form.get("note"), 500) || null,
+  }).catch((e) => ({ status: 0, data: String(e) }));
+  if (status !== 200 || !GIFT_CODE.test(data.code || "")) { console.log("make gift failed", status, JSON.stringify(data).slice(0, 200)); return ""; }
+  return data.code;
+}
+
+const shell = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Bookstream</title>
+<meta name="robots" content="noindex"><link rel="stylesheet" href="/store.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<body><header class="top"><a class="brand" href="/">Bookstream</a></header><main id="main" class="narrow gift-page">${body}</main>
+<script defer src="/account.js"></script></body></html>`;
+
+const html = (status, body, headers = new Headers()) => {
+  headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("cache-control", "no-store");
+  return new Response(body, { status, headers });
+};
+
+// Can this gift open for the reader making this request? Same rule as a purchase: US-ONLY books need a US reader
+// (by IP) and a US billing address on the gift's sale.
+const opensHere = (request, env, view) => canSellHere(request, env, view.slug) && allowedIn(view.slug, view.country || "", !deployed(env));
+
+function bookLine(b) {
+  return `<p class="gift-book"><a href="/books/${esc(b.slug)}/"><img class="cv" src="/covers/${esc(b.slug)}.jpg" alt="${esc(b.title)} cover" width="120" height="180"></a>
+  <span><strong>${esc(b.title)}</strong><br>${esc(b.author)}</span></p>`;
+}
+
+function buyerView(url, b, view, code) {
+  const link = new URL(`/gift/?c=${code}`, url).toString();
+  const to = view.to ? esc(view.to) : "them";
+  const subject = `A book for you: ${b.title}`;
+  const body = `${view.from ? view.from + " sent" : "I'm sending"} you a book: ${b.title} by ${b.author}.\n\n${view.note ? view.note + "\n\n" : ""}Open your gift here: ${link}\n`;
+  return `<h1>Your gift is ready</h1>
+${bookLine(b)}
+<p>Send this link to ${to}. When they open it, the book is theirs to read on Bookstream and download.</p>
+<p class="gift-link"><input readonly value="${esc(link)}" aria-label="Gift link" onclick="this.select()"></p>
+<p class="actions"><button class="btn primary" type="button" data-copy="${esc(link)}">Copy link</button>
+<a class="btn" href="mailto:?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">Email it</a>
+<button class="btn" type="button" data-share hidden>Share…</button></p>
+${view.claimed ? `<p><strong>Opened.</strong> ${to === "them" ? "The gift" : "Your gift to " + to} has been opened.</p>` : ""}
+<p class="small">The link opens the book once, for the first person who presses "Open my gift", so send it only to ${to}. Bought with an email? Your gifts are listed on <a href="/account/">your account page</a>, with their links.</p>
+<p class="small"><a href="/gift/?c=${code}&amp;open=1">This gift is for me: open it here</a></p>
+<script>
+(function () {
+  try { var k = "bookstream:gifts", g = JSON.parse(localStorage.getItem(k) || "[]"); if (g.indexOf(${JSON.stringify(code)}) < 0) { g.push(${JSON.stringify(code)}); localStorage.setItem(k, JSON.stringify(g.slice(-50))); } } catch (e) {}
+  var c = document.querySelector("[data-copy]");
+  c.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(c.getAttribute("data-copy")); c.textContent = "Copied"; };
+  var s = document.querySelector("[data-share]");
+  if (navigator.share) { s.hidden = false; s.onclick = function () { navigator.share({ title: ${JSON.stringify(subject)}, text: ${JSON.stringify(body.replace(/Open your gift here: .*\n$/, ""))}, url: ${JSON.stringify(link)} }).catch(function () {}); }; }
+})();
+</script>`;
+}
+
+function gifteeView(b, view, code, error) {
+  const from = view.from ? esc(view.from) : "Someone";
+  return `<h1>${view.to ? "A gift for " + esc(view.to) : "A gift for you"}</h1>
+<p>${from} sent you a book from Bookstream.</p>
+${bookLine(b)}
+${view.note ? `<blockquote class="gift-note">${esc(view.note).replace(/\n/g, "<br>")}</blockquote>` : ""}
+${error ? `<p class="gift-error" role="alert">${error}</p>` : ""}
+<form method="post" action="/api/gift" class="gift-claim"><input type="hidden" name="c" value="${code}"><input type="hidden" name="access_token" value="">
+<button class="btn primary">Open my gift</button></form>
+<p class="small gift-acct">Have a Bookstream account? <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">Sign in first</a> and the book opens on every device where you sign in. Without one, it opens on this device.</p>
+<script>
+(function () {
+  var f = document.querySelector(".gift-claim");
+  try { if (!/[?&]open=1/.test(location.search) && JSON.parse(localStorage.getItem("bookstream:gifts") || "[]").indexOf(${JSON.stringify(code)}) >= 0) location.replace("/gift/?c=${code}&sent=1"); } catch (e) {}
+  function signedIn() { var A = window.LiberAccount; if (A && A.signedIn()) { var p = document.querySelector(".gift-acct"); if (p) p.textContent = "Signed in as " + (A.email() || "you") + ": the book will open on every device where you sign in."; } }
+  window.addEventListener("liber-account", signedIn); signedIn();
+  f.addEventListener("submit", function (e) {
+    var A = window.LiberAccount;
+    if (!A || !A.signedIn() || !A.token || f.dataset.go) return;
+    e.preventDefault();
+    A.token().then(function (t) { if (t) f.access_token.value = t; }).catch(function () {}).then(function () { f.dataset.go = 1; f.submit(); });
+  });
+})();
+</script>`;
+}
+
+const GONE = "This gift link isn't right. Check that you copied all of it, or ask the person who sent it.";
+
+// GET /gift/?c=<code>
+export async function giftPage(request, env, url) {
+  const code = url.searchParams.get("c") || "";
+  if (!GIFT_CODE.test(code)) return html(404, shell("Gift not found", `<h1>Gift not found</h1><p>${GONE}</p>`));
+  const { status, data: view } = await edgeGift(env, { code }).catch(() => ({ status: 0, data: {} }));
+  if (status === 404) return html(404, shell("Gift not found", `<h1>Gift not found</h1><p>${GONE}</p>`));
+  const b = status === 200 && book(view.slug);
+  if (!b) return html(502, shell("Something went wrong", `<h1>Something went wrong</h1><p>We couldn't look up this gift just now. Please try again in a minute.</p>`));
+  if (view.refunded) return html(410, shell("Gift refunded", `<h1>This gift was refunded</h1>${bookLine(b)}<p>The purchase was refunded, so the gift can't be opened.</p>`));
+  const sent = url.searchParams.get("sent") === "1";
+  if (!view.paid) {
+    // Stripe's webhook or the Lightning check can be a moment behind the buyer's redirect.
+    const tries = +url.searchParams.get("try") || 0;
+    const headers = new Headers();
+    if (sent && tries < 10) headers.set("refresh", `2; url=/gift/?c=${code}&sent=1&try=${tries + 1}`);
+    return html(sent ? 202 : 409, shell("Gift not ready", sent
+      ? `<h1>Thank you!</h1>${bookLine(b)}<p>Your payment went through. Making your gift link…</p>`
+      : `<h1>This gift isn't ready</h1>${bookLine(b)}<p>It hasn't been paid for yet. If you bought it, open the link from the end of checkout again in a minute.</p>`), headers);
+  }
+  if (sent) return html(200, shell("Your gift is ready", buyerView(url, b, view, code)));
+  if (view.claimed) {
+    const mine = (await heldSlugs(request, env)).includes(b.slug);
+    return html(200, shell("Gift opened", `<h1>This gift has been opened</h1>${bookLine(b)}
+${mine ? `<p>It's on this device: <a class="btn primary" href="/${esc(b.slug)}/">Read it</a></p>`
+  : `<p>Someone has already opened it. If that was you, open it on the device you used, or <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">sign in</a> with the account you used and press Open my gift again.</p>
+<form method="post" action="/api/gift" class="gift-claim"><input type="hidden" name="c" value="${code}"><input type="hidden" name="access_token" value=""><button class="btn">Open my gift</button></form>
+<script>(function(){var f=document.querySelector(".gift-claim");f.addEventListener("submit",function(e){var A=window.LiberAccount;if(!A||!A.signedIn()||!A.token||f.dataset.go)return;e.preventDefault();A.token().then(function(t){if(t)f.access_token.value=t;}).catch(function(){}).then(function(){f.dataset.go=1;f.submit();});});})();</script>`}`));
+  }
+  if (!opensHere(request, env, view)) {
+    return html(451, shell("Available in the United States only", `<h1>Available in the United States only</h1>${bookLine(b)}<p>${esc(b.title)} is in the public domain in the United States, but still under copyright in many other countries, so Bookstream can open it only for readers in the US. The gift stays unopened.</p>`));
+  }
+  return html(200, shell(view.to ? `A gift for ${view.to}` : "A gift for you", gifteeView(b, view, code, url.searchParams.get("e") === "1" ? "That didn't work. Please try again." : "")));
+}
+
+// POST /api/gift  c=<code>[&access_token=]
+export async function giftClaim(request, env, url) {
+  if (request.method !== "POST") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "POST" } });
+  const f = new URLSearchParams(await request.text());
+  const code = f.get("c") || "";
+  if (!GIFT_CODE.test(code)) return html(404, shell("Gift not found", `<h1>Gift not found</h1><p>${GONE}</p>`));
+  const back = (q = "") => new Response(null, { status: 303, headers: { location: `/gift/?c=${code}${q}`, "cache-control": "no-store" } });
+  const { status, data: view } = await edgeGift(env, { code }).catch(() => ({ status: 0, data: {} }));
+  if (status !== 200 || !paid(view.slug)) return back(status === 404 ? "" : "&e=1");
+  if (!opensHere(request, env, view)) return back();
+  const token = (f.get("access_token") || "").slice(0, 4096);
+  const r = await edgeGift(env, { code, claim: true, ...(token ? { access_token: token } : {}) }).catch(() => ({ status: 0, data: {} }));
+  if (r.status !== 200 || !r.data.ok) return back(r.status === 409 ? "" : "&e=1");
+  const headers = new Headers({ location: `/books/${view.slug}/?gift=1`, "cache-control": "no-store" });
+  for (const c of await passCookies([view.slug], request, env)) headers.append("set-cookie", c);
+  return new Response(null, { status: 303, headers });
+}

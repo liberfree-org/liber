@@ -1,7 +1,8 @@
 /* Pay with Lightning: the book page's "⚡ Pay with Lightning" button (shown only when the store has Lightning on).
    It asks /api/lightning for a Strike invoice good for 10 minutes, shows its QR code, an "Open in wallet" link and a
    Copy button, and checks every few seconds until the payment lands; then the book opens on this device.
-   The signed token is the buyer's receipt: kept here (bookstream:ln:<slug>) and shown as a link to open the book elsewhere. */
+   The signed token is the buyer's receipt: kept here (bookstream:ln:<slug>) and shown as a link to open the book elsewhere.
+   The gift form (site/gift.js) pays through the same dialog: window.BookstreamLightning.pay(body, onPaid). */
 (function () {
   var btn = document.querySelector("button[data-ln]");
   if (!btn) return;
@@ -31,16 +32,30 @@
   var back = q.get("ln") || (saved && saved.t && (saved.paid ? !q.get("bought") : Date.now() - (saved.at || 0) < 3600000) && saved.t);
   if (back && !(owned && !owned.hidden)) check(back).then(function (d) { if (d.state === "paid") { put({ t: back, paid: true, email: saved && saved.email }); opened(); } }).catch(function () {});
 
-  fetch("/api/lightning?on=1").then(function (r) { return r.json(); }).then(function (d) { if (d.on) btn.hidden = false; }).catch(function () {});
+  var on = fetch("/api/lightning?on=1").then(function (r) { return r.json(); }).then(function (d) { if (d.on) btn.hidden = false; return !!d.on; }).catch(function () { return false; });
 
   var dlg, timer = 0, ends = 0;
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstChild; }
   function close() { clearInterval(timer); timer = 0; if (dlg && dlg.open) dlg.close(); }
-  btn.addEventListener("click", function () {
+  /* The signed-in reader's email (account.js puts it on the Buy form) and the share code ride along. */
+  function baseBody() {
     var form = btn.closest(".actions").querySelector("form.buy"), emailIn = form && form.querySelector("input[name=email]");
     var body = new URLSearchParams({ book: slug });
     if (emailIn && emailIn.value) body.set("email", emailIn.value);
     var ref = new URLSearchParams(location.search).get("ref"); if (ref) body.set("ref", ref);
+    return body;
+  }
+  btn.addEventListener("click", function () {
+    var body = baseBody();
+    pay(body, function (d) { put({ t: d.token, paid: true, email: !!body.get("email") }); opened(); },
+      function (d) { put({ t: d.token, paid: false, email: !!body.get("email"), at: Date.now() }); });
+  });
+  window.BookstreamLightning = {
+    on: on,
+    /* extra: more form fields (the gift's); onPaid(invoice, status) runs once paid; onInvoice(invoice) once it's made. */
+    pay: function (extra, onPaid, onInvoice) { var body = baseBody(); extra.forEach(function (v, k) { body.set(k, v); }); pay(body, onPaid, onInvoice); }
+  };
+  function pay(body, onPaid, onInvoice) {
     if (!dlg) {
       dlg = el('<dialog class="ln-pay" aria-labelledby="ln-h"><h2 id="ln-h">Pay with Lightning</h2><p class="ln-amt"></p><div class="ln-qr"></div>' +
         '<p class="ln-btns"><a class="btn primary ln-open" href="#">Open in wallet</a> <button type="button" class="btn ln-copy">Copy invoice</button></p>' +
@@ -55,7 +70,7 @@
     dlg.showModal();
     fetch("/api/lightning", { method: "POST", body: body, credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d.token) { st.textContent = d.error || "Lightning is not available right now. Please pay by card."; return; }
-      put({ t: d.token, paid: false, email: !!body.get("email"), at: Date.now() });
+      if (onInvoice) onInvoice(d);
       /* Sats are the price: "2k sats = $0.87" (dollars at the current rate), then the invoice amount. */
       var k = (Math.round(d.sats / 100) / 10) + "k sats";
       dlg.querySelector(".ln-amt").innerHTML = "<strong>" + k + (d.usd ? " = $" + d.usd : "") + "</strong><br><span class=\"small\">Invoice: " + d.sats.toLocaleString() + " sats ⚡</span>";
@@ -69,7 +84,7 @@
         var left = Math.max(0, Math.round((ends - Date.now()) / 1000));
         if (!busy) { busy = true; check(d.token).then(function (s) {
           busy = false;
-          if (s.state === "paid") { close(); put({ t: d.token, paid: true, email: !!body.get("email") }); st.textContent = "Paid. Opening your book…"; opened(); }
+          if (s.state === "paid") { close(); st.textContent = "Paid."; onPaid(d, s); }
         }).catch(function () { busy = false; }); }
         if (!timer) return;
         st.textContent = left ? "Scan with any Lightning wallet. Waiting for payment… This price holds for " + Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2) + "."
@@ -78,5 +93,5 @@
       };
       clearInterval(timer); timer = setInterval(tick, 3000); tick();
     }).catch(function () { st.textContent = "Couldn't reach the store. Please try again."; });
-  });
+  }
 })();

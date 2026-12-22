@@ -8,6 +8,9 @@
 //        the sale even if the buyer closed the page before it confirmed. Signed with a secret derived from PASS_SECRET.
 //   POST /api/lightning?hook=setup  (x-pass-key: PASS_KEY)       -> registers that webhook with Strike (production only;
 //        the key needs scope partner.webhooks.manage). Answers Strike's reply.
+// Gifts (worker/gift.js): POST with gift=1 (and to_name, from_name, note) makes the sale a gift. Once paid, the check
+// answers { state: "paid", slug, gift: <code> } and sets no pass (the book is the giftee's), and the claim link opens
+// the buyer's gift page (/gift/?c=<code>&sent=1) instead of the book.
 // The token holds the receive request id, the book, the email and the share code, sealed with PASS_SECRET, so
 // nobody can swap the book. It is also the buyer's receipt: whoever holds it can open that one book. The order is
 // also saved in Supabase (lightning_orders), so the Strike webhook can record the sale if the buyer leaves early.
@@ -16,6 +19,7 @@
 //      PASS_SECRET, PASS_KEY, PURCHASES_URL. Without STRIKE_API_KEY the button stays hidden.
 import qrcode from "./qrcode.js";
 import { passCookies, paid } from "./pass.js";
+import { makeGift } from "./gift.js";
 
 const STRIKE = "https://api.strike.me/v1";
 const EXPIRY = 600; // seconds the sats price holds (the plan's 10-minute lock)
@@ -109,6 +113,9 @@ async function create(request, env) {
   if (!b) return json({ error: "This book can't be bought with Lightning." }, 404);
   const email = (f.get("email") || "").trim().toLowerCase();
   const ref = (f.get("ref") || "").trim();
+  // A gift is made before the invoice, so a failure costs the buyer nothing.
+  const gift = f.get("gift") === "1" ? await makeGift(env, b.slug, f) : "";
+  if (f.get("gift") === "1" && !gift) return json({ error: "Gifts are not available right now. Please try again in a minute." }, 502);
   // Charlie, 12-20: never more than the dollar price. If 2,000 sats is worth more than $0.99, charge $0.99 in sats.
   const rate = await btcUsd(env);
   const sats = rate ? Math.min(lightningSats(b), Math.floor(b.price / 100 / rate * 1e8)) : lightningSats(b);
@@ -126,8 +133,9 @@ async function create(request, env) {
     e: EMAIL.test(email) && email.length <= 254 ? email : "",
     f: /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : "",
   };
+  if (gift) order.g = gift;
   // Saved for the webhook; if this fails the page's own check still records the sale while it stays open.
-  const saved = await record(env, { order: true, receive_request_id: order.r, slug: order.s, email: order.e || null, referrer: order.f || null }).catch((e) => ({ status: 0, data: String(e) }));
+  const saved = await record(env, { order: true, receive_request_id: order.r, slug: order.s, email: order.e || null, referrer: order.f || null, gift_code: order.g || null }).catch((e) => ({ status: 0, data: String(e) }));
   if (saved.status !== 200) console.log("save lightning order failed", saved.status, JSON.stringify(saved.data).slice(0, 200));
   const token = await makeToken(order, env);
   return json({
@@ -149,7 +157,7 @@ async function record(env, body) {
 // Paid? Ask Supabase first (already recorded), else Strike; a completed Lightning receive is recorded now.
 async function check(env, o) {
   const known = await record(env, { receive_request_id: o.r });
-  if (known.status === 200 && known.data.slug) return { state: "paid", slug: known.data.slug };
+  if (known.status === 200 && known.data.slug) return { state: "paid", slug: known.data.slug, gift: known.data.gift || "" };
   const r = await strike(env, "GET", `/receive-requests/${encodeURIComponent(o.r)}/receives`);
   if (r.status !== 200) return { state: "error" };
   const done = (r.data.items || []).find((x) => x.state === "COMPLETED" && x.receiveRequestId === o.r);
@@ -158,10 +166,10 @@ async function check(env, o) {
   const credited = done.amountCredited && done.amountCredited.currency === "USD" ? Math.round(Number(done.amountCredited.amount) * 100) : null;
   const saved = await record(env, {
     receive_request_id: o.r, receive_id: done.receiveId, slug: o.s, email: o.e || null, referrer: o.f || null,
-    amount_sats: sats, amount_usd_cents: credited,
+    amount_sats: sats, amount_usd_cents: credited, gift_code: o.g || null,
   });
   if (saved.status !== 200 || !saved.data.slug) { console.log("record lightning purchase failed", saved.status, JSON.stringify(saved.data)); return { state: "error" }; }
-  return { state: "paid", slug: saved.data.slug };
+  return { state: "paid", slug: saved.data.slug, gift: saved.data.gift || "" };
 }
 
 // Strike calls this when a receive completes. The event only names the receive request; check() asks Strike itself,
@@ -178,7 +186,7 @@ async function hook(request, env) {
   const o = known.data && known.data.order;
   if (known.status !== 404) return json({ error: "lookup failed" }, 502);
   if (!o) return json({ ok: true, skipped: "not a Bookstream order" });
-  const res = await check(env, { r: id, s: o.slug, e: o.email || "", f: o.referrer || "" });
+  const res = await check(env, { r: id, s: o.slug, e: o.email || "", f: o.referrer || "", g: o.gift_code || "" });
   if (res.state === "paid") return json({ ok: true, recorded: res.slug });
   return json({ error: "not recorded yet", state: res.state }, 503);
 }
@@ -199,13 +207,15 @@ async function status(request, env, url) {
   if (!o) return go ? Response.redirect(new URL("/account/", url).toString(), 303) : json({ error: "bad token" }, 400);
   const res = await check(env, o).catch((e) => { console.log("lightning check", String(e)); return { state: "error" }; });
   const headers = new Headers();
-  if (res.state === "paid") for (const c of await passCookies([res.slug], request, env)) headers.append("set-cookie", c);
+  // A gift's book goes to whoever claims the gift, not to this device.
+  if (res.state === "paid" && !res.gift) for (const c of await passCookies([res.slug], request, env)) headers.append("set-cookie", c);
   if (go) {
-    headers.set("location", res.state === "paid" ? `/books/${res.slug}/?bought=1` : `/books/${o.s}/?ln=${encodeURIComponent(url.searchParams.get("t"))}`);
+    headers.set("location", res.state === "paid" ? (res.gift ? `/gift/?c=${res.gift}&sent=1` : `/books/${res.slug}/?bought=1`)
+      : o.g ? `/books/${o.s}/?lngift=${encodeURIComponent(url.searchParams.get("t"))}` : `/books/${o.s}/?ln=${encodeURIComponent(url.searchParams.get("t"))}`);
     headers.set("cache-control", "no-store");
     return new Response(null, { status: 303, headers });
   }
-  return json({ state: res.state, slug: res.slug || o.s }, 200, headers);
+  return json({ state: res.state, slug: res.slug || o.s, ...(res.gift ? { gift: res.gift } : {}) }, 200, headers);
 }
 
 export async function lightning(request, env, url) {

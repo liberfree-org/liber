@@ -64,7 +64,7 @@ export const ipCountry = (request) => {
 export const deployed = (env) => !!env.STORE_ENV;
 
 export const book = (slug) => catalog.books.find((b) => b.slug === slug) || (renamed.books[slug] && catalog.books.find((b) => b.slug === renamed.books[slug].to)) || null;
-function allowedIn(slug, country, missingOk) {
+export function allowedIn(slug, country, missingOk) {
   const b = book(slug);
   if (!b || !b.rights) return true;
   if (!country) return !!missingOk;

@@ -718,6 +718,19 @@ const buy = (b) => b.price > 0
     // Labelled like Buy. Lightning is priced in sats, fixed: 2,000 sats for a $0.99 book (same rule as worker/lightning.js).
     + (b.rights ? "" : `<button class="btn primary ln" type="button" data-ln="${esc(b.slug)}" hidden>Buy · ⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats</button>`)
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
+// Give as a gift (site/gift.js, worker/gift.js): the buyer pays and gets a link to send; it opens the book once.
+const lnLabel = (b) => `⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats`;
+const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="button" data-gift="${esc(b.slug)}" aria-haspopup="dialog">🎁 Give as a gift</button></p>
+    <dialog class="gift-dlg" aria-labelledby="gift-h"><form class="buy gift-form" method="post" action="/api/checkout">
+      <h2 id="gift-h">Give ${esc(b.title)}</h2>
+      <input type="hidden" name="book" value="${esc(b.slug)}"><input type="hidden" name="gift" value="1">
+      <label>To <input name="to_name" maxlength="80" autocomplete="off" placeholder="Their name (optional)"></label>
+      <label>From <input name="from_name" maxlength="80" autocomplete="name" placeholder="Your name (optional)"></label>
+      <label>A note <textarea name="note" maxlength="500" rows="3" placeholder="A few words for them (optional)"></textarea></label>
+      <p class="small">After you pay, you get a gift link to send them by email or message. It opens the book once, theirs to keep.${b.rights ? " This edition opens only for readers in the United States." : ""}</p>
+      <p class="gift-pay"><button class="btn primary">Pay by card · ${money(b.price)}</button>${b.rights ? "" : `<button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button>`}</p>
+      <p><button class="btn small gift-x" type="button">Cancel</button></p>
+    </form></dialog>`;
 
 for (const b of books) {
   const dir = join(dist, "books", b.slug);
@@ -742,6 +755,7 @@ for (const b of books) {
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
+    ${b.price > 0 ? giftBox(b) : ""}
     ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "The first chapters are free to read.")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
@@ -754,6 +768,7 @@ for (const b of books) {
       box.hidden = false;
       [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
       if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
+      if (/[?&]gift=1/.test(location.search)) { var t = box.querySelector(".thanks"); t.innerHTML = "<strong>Enjoy your gift!</strong> The full edition is yours to read and download."; t.hidden = false; }
     })();</script>` : ""}
     ${b.price ? "" : `<p class="keep"><a class="btn" href="../../shelf/#add=${encodeURIComponent("/" + b.slug + ".liber")}">Keep on this device</a>
       <span class="small">Saves the whole book on your Bookstream shelf, so it opens with no signal. Using the free <a href="https://liberfree.org/read/#add=${encodeURIComponent(SITE + "/" + b.slug + ".liber")}">Liber reader</a> for books from other stores too? Keep it there instead.</span></p>`}
@@ -772,7 +787,7 @@ for (const b of books) {
   </div>
 </div>
 <script defer src="../../account.js"></script>
-<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}`,
+<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && b.price > 0 ? '\n<script defer src="../../gift.js"></script>' : ""}`,
   }));
 }
 

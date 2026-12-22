@@ -9,7 +9,15 @@
 //        (once; the Worker has already seen Strike report the receive COMPLETED) and answers { slug }.
 //        { order: true, receive_request_id, slug, email?, referrer? } -> saves the unpaid order (lightning_orders) so the
 //        Strike webhook can finish the sale if the buyer leaves early; a lookup of an unrecorded receive request then
-//        answers 404 { pending, order: { slug, email, referrer } }.
+//        answers 404 { pending, order: { slug, email, referrer, gift_code } }. An order or a recorded sale may carry
+//        gift_code (a gift made with /gift): the sale is then that gift's, and a lookup answers { slug, gift }.
+//   POST /bookstream-purchases/gift    Called by the store's Worker only (x-pass-key header), for gifts:
+//        { create: true, slug, to_name?, from_name?, note? } -> { code } (unpaid until its sale is recorded).
+//        { code } -> { slug, to, from, note, paid, refunded, claimed, country } (country: the buyer's billing country).
+//        { code, claim: true, access_token? } -> claims a paid gift once (to the signed-in reader's email, if any):
+//        200 { ...view, ok: true }, or 409 { ...view } if unpaid or already claimed by someone else.
+//   Gift sales: the Stripe client_reference_id is g_<code>_<slug>. A gift is never the buyer's own book: /pass leaves
+//   gift purchases out of the buyer's books, adds claimed gifts to the claimer's, and lists the buyer's gifts as given.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
 // pass_key (shared with the store's Worker as PASS_KEY) and shared_payment_link (plink_... that sells every $0.99 book).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -58,20 +66,27 @@ async function onStripe(req: Request) {
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     if (o.payment_status !== "paid") return json({ ok: true, skipped: "not paid yet" });
     let { data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("payment_link", o.payment_link).maybeSingle();
-    // The shared $0.99 Payment Link sells every book: the store puts the book's slug in client_reference_id.
-    if (!book && o.payment_link && o.payment_link === (await secret("shared_payment_link")) && typeof o.client_reference_id === "string") {
-      ({ data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("slug", o.client_reference_id).maybeSingle());
+    // The shared $0.99 Payment Link sells every book: the store puts the book's slug in client_reference_id,
+    // or g_<code>_<slug> for a gift.
+    const ref = typeof o.client_reference_id === "string" ? o.client_reference_id : "";
+    const g = ref.match(/^g_([A-Za-z0-9]{16})_(.+)$/);
+    if (!book && o.payment_link && o.payment_link === (await secret("shared_payment_link")) && ref) {
+      ({ data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("slug", g ? g[2] : ref).maybeSingle());
     }
     if (!book) return json({ ok: true, skipped: "not a book link" });
+    // A gift that doesn't match (gone, or another book) is recorded as the buyer's own purchase: they paid for it.
+    const gift = g ? await giftFor(g[1], book.slug, { stripe_session: o.id }) : null;
     const email = (o.customer_details?.email || o.customer_email || "").trim().toLowerCase();
     if (!email) return json({ error: "no email" }, 400);
     const country = String(o.customer_details?.address?.country || "").toUpperCase();
     const { error } = await db.from("purchases").upsert({
       slug: book.slug, email, billing_country: /^[A-Z]{2}$/.test(country) ? country : null, stripe_session: o.id, stripe_payment_intent: o.payment_intent,
       amount_total: o.amount_total, amount_tax: o.total_details?.amount_tax ?? null, currency: o.currency, livemode: !!ev.livemode,
+      gift_code: gift,
     }, { onConflict: "stripe_session" });
     if (error) return json({ error: error.message }, 500);
-    return json({ ok: true, recorded: book.slug });
+    if (gift) await db.from("gifts").update({ paid_at: new Date().toISOString() }).eq("code", gift).is("paid_at", null);
+    return json({ ok: true, recorded: book.slug, gift });
   }
   if (ev.type === "charge.refunded" && o.refunded && o.payment_intent) {
     await db.from("purchases").update({ refunded_at: new Date().toISOString() }).eq("stripe_payment_intent", o.payment_intent).is("refunded_at", null);
@@ -80,27 +95,104 @@ async function onStripe(req: Request) {
   return json({ ok: true, ignored: ev.type });
 }
 
+// The reader's books: bought for themselves (not gifts they gave) plus gifts they claimed while signed in.
+// given: gifts they bought for others, so the account page can show each gift link again.
 async function owned(email: string) {
-  const { data } = await db.from("purchases").select("slug,billing_country").ilike("email", email.replace(/[\\%_]/g, "\\$&")).is("refunded_at", null);
+  const like = email.replace(/[\\%_]/g, "\\$&");
+  const { data } = await db.from("purchases").select("slug,billing_country,gift_code").ilike("email", like).is("refunded_at", null);
   const rows = data ?? [];
-  return { slugs: [...new Set(rows.map((r) => r.slug))], purchases: rows.map((r) => ({ slug: r.slug, country: r.billing_country })) };
+  const mine = rows.filter((r) => !r.gift_code);
+  const { data: got } = await db.from("gifts").select("code").ilike("claimed_email", like);
+  const codes = (got ?? []).map((g) => g.code);
+  const { data: gifted } = codes.length
+    ? await db.from("purchases").select("slug,billing_country").in("gift_code", codes).is("refunded_at", null)
+    : { data: [] };
+  const all = [...mine, ...(gifted ?? [])];
+  const givenCodes = rows.filter((r) => r.gift_code).map((r) => r.gift_code);
+  const { data: given } = givenCodes.length
+    ? await db.from("gifts").select("code,slug,to_name,claimed_at,created_at").in("code", givenCodes).order("created_at")
+    : { data: [] };
+  return {
+    slugs: [...new Set(all.map((r) => r.slug))], purchases: all.map((r) => ({ slug: r.slug, country: r.billing_country })),
+    given: (given ?? []).map((g) => ({ code: g.code, slug: g.slug, to: g.to_name, claimed: !!g.claimed_at })),
+  };
 }
 
 async function onPass(req: Request) {
   const key = await secret("pass_key");
   if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
   const body = await req.json().catch(() => ({}));
-  let email = "";
+  let email = "", gift: string | null = null;
   if (typeof body.session_id === "string" && body.session_id.startsWith("cs_")) {
-    const { data } = await db.from("purchases").select("email,refunded_at").eq("stripe_session", body.session_id).maybeSingle();
+    const { data } = await db.from("purchases").select("email,refunded_at,gift_code").eq("stripe_session", body.session_id).maybeSingle();
     if (!data) return json({ pending: true }, 404); // webhook not in yet: the store page retries
     email = data.email;
+    gift = data.gift_code; // a gift: the store shows the buyer the gift link instead of opening the book
   } else if (typeof body.access_token === "string") {
     const { data, error } = await db.auth.getUser(body.access_token);
     if (error || !data.user?.email) return json({ error: "not signed in" }, 401);
     email = data.user.email.toLowerCase();
   } else return json({ error: "bad request" }, 400);
-  return json({ email, ...(await owned(email)) });
+  return json({ email, ...(await owned(email)), ...(gift ? { gift } : {}) });
+}
+
+// ---------- gifts ----------
+const CODE = /^[A-Za-z0-9]{16}$/;
+const B62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+function newCode() {
+  let c = "";
+  while (c.length < 16) for (const x of crypto.getRandomValues(new Uint8Array(24))) if (x < 248 && c.length < 16) c += B62[x % 62];
+  return c;
+}
+// The gift's code, if it exists, is for this book, and no other sale has paid for it (else null).
+// sale names this sale ({ stripe_session } or { strike_receive_request_id }), so a webhook retry keeps its gift.
+async function giftFor(code: unknown, slug: string, sale?: Record<string, string>) {
+  if (typeof code !== "string" || !CODE.test(code)) return null;
+  const { data } = await db.from("gifts").select("code,slug").eq("code", code).maybeSingle();
+  if (!data || data.slug !== slug) return null;
+  const { data: p } = await db.from("purchases").select("stripe_session,strike_receive_request_id").eq("gift_code", code).maybeSingle();
+  if (!p) return data.code;
+  return sale && Object.entries(sale).some(([k, v]) => (p as Record<string, string | null>)[k] === v) ? data.code : null;
+}
+const clip = (v: unknown, n: number) => typeof v === "string" ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim().slice(0, n) || null : null;
+
+async function onGift(req: Request) {
+  const key = await secret("pass_key");
+  if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
+  const b = await req.json().catch(() => ({}));
+  if (b.create === true) {
+    const { data: book } = typeof b.slug === "string" ? await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle() : { data: null };
+    if (!book) return json({ error: "not a paid book" }, 400);
+    await db.from("gifts").delete().is("paid_at", null).lt("created_at", new Date(Date.now() - 7 * 86400e3).toISOString());
+    const row = { slug: book.slug, to_name: clip(b.to_name, 80), from_name: clip(b.from_name, 80), note: clip(b.note, 500) };
+    for (let i = 0; i < 3; i++) {
+      const code = newCode();
+      const { error } = await db.from("gifts").insert({ code, ...row });
+      if (!error) return json({ code });
+      if (error.code !== "23505") return json({ error: error.message }, 500);
+    }
+    return json({ error: "could not make a gift code" }, 500);
+  }
+  if (typeof b.code !== "string" || !CODE.test(b.code)) return json({ error: "bad request" }, 400);
+  const { data: g } = await db.from("gifts").select("*").eq("code", b.code).maybeSingle();
+  if (!g) return json({ error: "no such gift" }, 404);
+  const { data: p } = await db.from("purchases").select("billing_country,refunded_at").eq("gift_code", g.code).maybeSingle();
+  const view = {
+    slug: g.slug, to: g.to_name, from: g.from_name, note: g.note,
+    paid: !!p && !p.refunded_at, refunded: !!p?.refunded_at, claimed: !!g.claimed_at, country: p?.billing_country ?? null,
+  };
+  if (b.claim !== true) return json(view);
+  if (!view.paid) return json(view, 409);
+  let email: string | null = null;
+  if (typeof b.access_token === "string" && b.access_token) {
+    const { data } = await db.auth.getUser(b.access_token);
+    email = data?.user?.email?.toLowerCase() ?? null;
+  }
+  // Already claimed: fine again for the same signed-in reader (a new device), else it's someone else's now.
+  if (g.claimed_at) return email && g.claimed_email && g.claimed_email.toLowerCase() === email ? json({ ...view, ok: true }) : json(view, 409);
+  const { data: won } = await db.from("gifts").update({ claimed_at: new Date().toISOString(), claimed_email: email })
+    .eq("code", g.code).is("claimed_at", null).select("code").maybeSingle();
+  return won ? json({ ...view, claimed: true, ok: true }) : json({ ...view, claimed: true }, 409);
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -109,20 +201,22 @@ async function onLightning(req: Request) {
   if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
   const b = await req.json().catch(() => ({}));
   if (typeof b.receive_request_id !== "string" || !UUID.test(b.receive_request_id)) return json({ error: "bad request" }, 400);
-  const find = () => db.from("purchases").select("slug").eq("strike_receive_request_id", b.receive_request_id).maybeSingle();
+  const find = () => db.from("purchases").select("slug,gift_code").eq("strike_receive_request_id", b.receive_request_id).maybeSingle();
+  const answer = (row: { slug: string; gift_code: string | null }) => json(row.gift_code ? { slug: row.slug, gift: row.gift_code } : { slug: row.slug });
   const { data: seen } = await find();
-  if (seen) return json({ slug: seen.slug });
+  if (seen) return answer(seen);
   if (typeof b.slug !== "string") {
-    const { data: order } = await db.from("lightning_orders").select("slug,email,referrer").eq("receive_request_id", b.receive_request_id).maybeSingle();
+    const { data: order } = await db.from("lightning_orders").select("slug,email,referrer,gift_code").eq("receive_request_id", b.receive_request_id).maybeSingle();
     return json({ pending: true, order }, 404);
   }
   const { data: book } = await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle();
   if (!book) return json({ error: "not a paid book" }, 400);
   const email = typeof b.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) && b.email.length <= 320 ? b.email.trim().toLowerCase() : null;
   const referrer = typeof b.referrer === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(b.referrer) ? b.referrer : null;
+  const gift = await giftFor(b.gift_code, book.slug, { strike_receive_request_id: b.receive_request_id });
   if (b.order === true) {
     await db.from("lightning_orders").delete().lt("created_at", new Date(Date.now() - 2 * 86400e3).toISOString());
-    const { error } = await db.from("lightning_orders").upsert({ receive_request_id: b.receive_request_id, slug: book.slug, email, referrer });
+    const { error } = await db.from("lightning_orders").upsert({ receive_request_id: b.receive_request_id, slug: book.slug, email, referrer, gift_code: gift });
     return error ? json({ error: error.message }, 500) : json({ ok: true, order: book.slug });
   }
   const int = (x: unknown) => (Number.isInteger(x) && (x as number) > 0 ? x : null);
@@ -130,12 +224,13 @@ async function onLightning(req: Request) {
     provider: "strike", slug: book.slug, email, strike_receive_request_id: b.receive_request_id,
     strike_receive_id: typeof b.receive_id === "string" && UUID.test(b.receive_id) ? b.receive_id : null,
     amount_sats: int(b.amount_sats), amount_total: int(b.amount_usd_cents), currency: "usd", livemode: true,
-    referrer,
+    referrer, gift_code: gift,
   }, { onConflict: "strike_receive_request_id", ignoreDuplicates: true });
   if (error) return json({ error: error.message }, 500);
   await db.from("lightning_orders").delete().eq("receive_request_id", b.receive_request_id);
   const { data: row } = await find();
-  return row ? json({ slug: row.slug }) : json({ error: "not recorded" }, 500);
+  if (row?.gift_code) await db.from("gifts").update({ paid_at: new Date().toISOString() }).eq("code", row.gift_code).is("paid_at", null);
+  return row ? answer(row) : json({ error: "not recorded" }, 500);
 }
 
 Deno.serve(async (req) => {
@@ -144,5 +239,6 @@ Deno.serve(async (req) => {
   if (path.endsWith("/stripe")) return onStripe(req);
   if (path.endsWith("/pass")) return onPass(req);
   if (path.endsWith("/lightning")) return onLightning(req);
+  if (path.endsWith("/gift")) return onGift(req);
   return json({ error: "not found" }, 404);
 });

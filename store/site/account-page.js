@@ -247,7 +247,7 @@
     if (!o) { el.innerHTML = '<p class="note">Checking your purchases…</p>'; return; }
     var slugs = uniq(o.slugs), held = uniq(o.held).filter(function (x) { return slugs.indexOf(x) < 0; });
     if (!slugs.length && !held.length) {
-      el.innerHTML = '<p class="note">Books you buy show up here, ready to read on any device where you sign in. <a href="/browse/">Browse ›</a></p>';
+      el.innerHTML = '<p class="note">Books you buy show up here, ready to read on any device where you sign in. <a href="/browse/">Browse ›</a></p>' + givenList(o.given || []);
       return;
     }
     function row(slug, ok) {
@@ -260,7 +260,18 @@
         "</div></li>";
     }
     el.innerHTML = '<ul class="me-books">' + slugs.map(function (x) { return row(x, true); }).concat(held.map(function (x) { return row(x, false); })).join("") + "</ul>" +
-      '<p class="note">Bought with ' + esc(A.email() || "this account’s email") + ". Missing a book? It may be under another email: sign in with that one.</p>";
+      '<p class="note">Bought with ' + esc(A.email() || "this account’s email") + ". Missing a book? It may be under another email: sign in with that one.</p>" + givenList(o.given || []);
+  }
+  /* Gifts bought with this email for someone else, each with its gift link, so a lost link can be sent again. */
+  function givenList(given) {
+    if (!given.length) return "";
+    return '<h3>Gifts you gave</h3><ul class="me-books">' + given.map(function (g) {
+      var c = (cat && cat[g.slug]) || {}, link = location.origin + "/gift/?c=" + encodeURIComponent(g.code);
+      return '<li><a class="me-cover" href="/books/' + esc(g.slug) + '/"><img src="/covers/' + esc(g.slug) + '.jpg" alt="" loading="lazy"></a>' +
+        '<div class="me-bk"><a class="me-t" href="/books/' + esc(g.slug) + '/">' + esc(c.t || g.slug) + "</a>" +
+        '<div class="me-where">' + (g.to ? "For " + esc(g.to) + " · " : "") + (g.claimed ? "Opened" : "Not opened yet") + "</div>" +
+        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1">Gift link</a></div>') + "</div></li>";
+    }).join("") + "</ul>";
   }
 
   /* ---------- membership ---------- */

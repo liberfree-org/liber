@@ -156,14 +156,15 @@
      My purchases list, and announced as a "bookstream-owned" event. "held" are books this account bought
      that can't open here (US-ONLY books outside the US). */
   var OWNED = "bookstream:owned";
-  function owned() { var o = load(OWNED, null); return o ? { slugs: o.slugs || [], held: o.held || [], t: o.t } : null; }
+  function owned() { var o = load(OWNED, null); return o ? { slugs: o.slugs || [], held: o.held || [], given: o.given || [], t: o.t } : null; }
   function restorePurchases() {
     return token().then(function (t) {
       if (!t) return [];
       return fetch("/api/restore", { method: "POST", headers: top !== self ? { "content-type": "application/json", "x-bs-framed": "1" } : { "content-type": "application/json" }, body: JSON.stringify({ access_token: t }) })
         .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
           if (!d || !d.slugs) { var o = owned(); return o ? o.slugs : []; }
-          save(OWNED, { slugs: d.slugs, held: d.unavailable || [], t: Date.now() });
+          /* given: gifts bought with this email for someone else ({ code, slug, to, claimed }). */
+          save(OWNED, { slugs: d.slugs, held: d.unavailable || [], given: d.given || [], t: Date.now() });
           try { window.dispatchEvent(new CustomEvent("bookstream-owned", { detail: { slugs: d.slugs, held: d.unavailable || [] } })); } catch (e) {}
           return d.slugs;
         });
@@ -333,7 +334,7 @@
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
     membership: membership, premium: premium,
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
-    rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned,
+    rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned, token: token,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
