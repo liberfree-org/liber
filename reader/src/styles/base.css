@@ -8,10 +8,12 @@ html:not(.lx-scroll) .lx-end-nav{display:none}
 .lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}
 .lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}
 .lx-src a{color:var(--accent,#7a2e2a);font-weight:600}
-.lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}
+.lx-cue{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}
 .lx-music::before{content:"\266A"}
-.lx-music::after{content:"";position:absolute;inset:-.5em}
-.lx-music.lx-lit{background:var(--accent,#7a2e2a);color:#fff}
+.lx-sound::before{content:"\200B"}  /* an empty line of text, so the speaker sits level with a ♪ */
+.lx-cue::after{content:"";position:absolute;inset:-.5em}
+.lx-cue.lx-lit{background:var(--accent,#7a2e2a);color:#fff}
+.lx-cue+.lx-cue{margin-left:1em}
 .lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}
 [data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}
 .lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}

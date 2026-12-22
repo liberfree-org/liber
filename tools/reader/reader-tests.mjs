@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me, facing pages, page color).
+// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
 //   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { ALL, BOOKS, COLORED, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+import { ALL, BOOKS, COLORED, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const prove = args.includes("--prove");
@@ -278,11 +278,52 @@ async function pageColor(t) {
   await is("#fbf8f2", "with page color off");
 }
 
+/** A paragraph with a tune and a sound: each has its own button, one plays at a time, and the narration wins. The sound
+    and the other-language layers are made up here and laid over the book, so the check needs no book that has them. */
+async function sounds(t) {
+  const read = (f) => JSON.parse(readFileSync(join(BOOKS, t.book.slug, f), "utf8"));
+  const pre = file(t.book).replace(/^ch-(\d+).*/, "c$1-"), music = read("layers/music.json"), book = read("book.json");
+  const at = music.items.find((it) => it.at.startsWith(pre)).at, other = at.slice(0, -4) + "0001";
+  for (const tr of Object.values(music.tracks)) tr.src = "/recording.mp3";
+  const wolves = { title: "Wolves", about: "a test", src: "/recording.mp3" };
+  const made = { music, sound: { items: [{ at, track: "wolves" }, { at: other, track: "wolves" }], tracks: { wolves } }, translation: { lang: "fr", items: [{ at, text: "Bonjour." }] } };
+  book.layers.push(...["sound", "translation"].map((id) => ({ id, kind: id, file: `layers/${id}.json`, title: id, ai: false, on: id === "sound" })));
+  await t.page.route("**/book.json", (r) => r.fulfill({ json: book }));
+  for (const id of Object.keys(made)) await t.page.route(`**/layers/${id}.json`, (r) => r.fulfill({ json: made[id] }));
+  const tune = t.page.locator(`[id="${at}"] .lx-music`), sound = t.page.locator(`[id="${at}"] .lx-sound`);
+  const lit = async (n, want, why) => { await t.page.waitForTimeout(300); must(await n.evaluate((b) => b.classList.contains("lx-lit")) === want, why); };
+  const tap = (n) => n.dispatchEvent("click");
+  const toggle = async (id) => { await settings(t); await press(t, t.page.locator(`.lx-settings [data-layer="${id}"]`)); await shut(t); };
+  await open(t, file(t.book));
+  await sound.waitFor({ state: "attached" }); await tune.waitFor({ state: "attached" });
+  must(await t.page.locator(`[id="${at}"] .lx-music + .lx-sound svg`).count() === 1, "the speaker does not follow the ♪");
+  must(!(await sound.textContent()) && await sound.getAttribute("aria-label") === "Play Wolves", "the speaker is read as part of the text, or has no name");
+  await tap(sound); await lit(sound, true, "the sound does not play");
+  must(!/♪/.test(await t.page.locator(".lx-toast").last().textContent()), "a sound is announced as a tune");
+  await tap(tune); await lit(tune, true, "the tune does not play"); await lit(sound, false, "the sound plays on under the tune");
+  await tap(sound); await tap(sound); await lit(sound, false, "a second tap does not stop the sound");
+  await tap(sound); await lit(sound, true, "the sound does not play again");
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]');
+  await lit(sound, false, "the sound plays on under the narration");
+  await press(t, t.page.locator(".lx-pclose"));
+  await toggle("sound");
+  must(!await t.page.locator(".lx-sound").count() && await tune.count(), "turning sounds off takes the tunes too, or leaves the sounds");
+  await toggle("sound");
+  await t.page.waitForFunction(() => /2 sounds/.test([...document.querySelectorAll(".lx-toast")].map((n) => n.textContent).join()), null, { timeout: 5000 }).catch(() => { throw new Error("two sounds are not counted as sounds"); });
+  await toggle("translation");
+  await t.page.waitForFunction((id) => document.getElementById(id).textContent.trim() === "Bonjour.", at);
+  await toggle("translation");
+  await sound.waitFor({ state: "attached" });
+  await tap(sound); await lit(sound, true, "the speaker is dead after a visit to another language");
+}
+
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
   ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
+  ["sounds", [TUNED], sounds],
 ];
 
 /* ---------- running them ---------- */
@@ -321,6 +362,7 @@ const BREAKS = [
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
   ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],
+  ["sounds", "if (on) stopMusic(1200);", ""],
 ];
 
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
