@@ -122,6 +122,15 @@
   var chMatch = /^ch-(\d+)\.html$/.exec(file);
   var chapterNo = chMatch ? parseInt(chMatch[1], 10) : 0;
   var isChapter = chapterNo > 0;
+  /* Files every chapter needs are asked for at once, before the first layout, instead of one after another.
+     Each is used once; a later call (or a retry after a failure) fetches again. */
+  var early = {};
+  function askAhead(url) { early[url] = fetch(url); early[url].catch(function () {}); }
+  function ask(url) { var job = early[url]; delete early[url]; return job || fetch(url); }
+  if (isChapter) {
+    askAhead("book.json");
+    if (section.querySelector("section.day[id^='d']")) askAhead("journey/route.json");
+  }
   var params = new URLSearchParams(location.search);
   /* A shared link is just chapter.html#paragraph-id, so it works in any browser, even
      without this script. A quote adds a text fragment (#id:~:text=...), which browsers
@@ -161,6 +170,7 @@
   var counter = document.createElement("div");
   counter.className = "page-count";
   counter.setAttribute("aria-live", "polite");
+  counter.textContent = "\u00a0";   /* as tall as it will be: an empty counter grew after the first layout and re-flowed the chapter */
   document.body.appendChild(counter);
 
   /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
@@ -170,6 +180,29 @@
   var twoPages = load("liber:two-pages", false);
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
+  /* The tab bar and the facing page arrive after book.json, and each used to re-flow the whole chapter.
+     Keep the room they took on the last page of this book, so the first layout is the final one.
+     Only for the same screen size and settings; if they do not come after all, the room is given back. */
+  var held = null, holdFacing = false;
+  function holdShape() {
+    var k = load(bookKey + "shape", null);
+    if (!isChapter || scrollMode || !k || k.w !== innerWidth || k.h !== innerHeight) return;
+    if (k.tabs && (params.get("tabs") === "0" || load(bookKey + "tabs", true) === false)) return;
+    if (k.facing && (load(bookKey + "two-pages", true) === false || load(bookKey + "facing", true) === false)) return;
+    held = { facing: k.facing, two: twoPages, room: document.createElement("div") };
+    if (k.facing) { twoPages = true; document.body.style[k.left ? "paddingLeft" : "paddingRight"] = "50%"; }
+    held.room.style.cssText = "flex:none;height:" + k.tabs + "px";
+    document.body.appendChild(held.room);
+    if (k.tabs) counter.style.paddingBottom = ".25rem";   /* as style .lx-tabs-on .page-count */
+  }
+  function dropShape() {
+    if (!held) return;
+    held.room.remove(); counter.style.paddingBottom = ""; document.body.style.paddingLeft = document.body.style.paddingRight = ""; held = null;
+  }
+  function saveShape() {
+    if (!isChapter || scrollMode) return;
+    save(bookKey + "shape", { w: innerWidth, h: innerHeight, facing: !!facing, left: facingSide === "left", tabs: tabsBar ? tabsBar.offsetHeight : 0 });
+  }
   function layout() {
     if (scrollMode) {
       var sw = main.clientWidth;
@@ -183,10 +216,11 @@
       return;
     }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
-    spread = !facing && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
+    var beside = facing || holdFacing || (held && held.facing);
+    spread = !beside && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
     root.classList.toggle("lx-spread", spread);
     var unit = spread ? w / 2 : w;                 /* one column = one book page */
-    var margin = spread ? Math.max(24, (unit - 560) / 2) : facing ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : beside ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
     root.style.setProperty("--page-height", main.clientHeight + "px");
@@ -1056,7 +1090,7 @@
   }
   /* The layers, the tabs and half of Settings need book.json, so a dropped connection gets two more tries. */
   function fetchManifest(retries) {
-    return fetch("book.json").then(function (r) {
+    return ask("book.json").then(function (r) {
       if (!r.ok) throw new Error("book.json " + r.status);
       return r.json();
     }).catch(function (e) {
@@ -3459,8 +3493,19 @@
   function startTabs() {
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(function () {
-      if (tabsWanted) buildTabs();
-      facingCheck();
+      if (held) {   /* swap the held room for the real thing in one step, so nothing re-flows in between */
+        var was = keepBlock(), two = held.facing;
+        dropShape();
+        if (two && facingWanted() && facingTabs().length) root.classList.add("lx-facing"), root.classList.toggle("lx-facing-left", facingSide === "left"), facingStyle(), holdFacing = true;
+        if (tabsWanted) buildTabs(was);
+        holdFacing = false;
+        facingCheck(was);
+        if (!facing) { root.classList.remove("lx-facing", "lx-facing-left"); layout(); goTo(was); }
+      } else {
+        if (tabsWanted) buildTabs();
+        facingCheck();
+      }
+      saveShape();
       /* A link can open a layer: ch-012.html?tab=pictures#d1804-08-30 (the journey map's tab bar uses this). */
       var want = params.get("tab");
       if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
@@ -3476,13 +3521,13 @@
       if (!on && tabNow === t.id) openTab(tabText);
     });
   }
-  function buildTabs() {
+  function buildTabs(at) {
     if (tabsBar) return;
     tabList = tabsFor();
     if (tabList.length < 2) return;
     /* The bar takes room from the page, so the text reflows: keep the reader's place (a shared link's paragraph first). */
     var hashEl = hashIds()[0] && document.getElementById(hashIds()[0]);
-    var keep = hashEl && onThisPage(hashEl) ? hashEl : currentBlock();
+    var keep = at || (hashEl && onThisPage(hashEl) ? hashEl : currentBlock());
     tabsStyle();
     root.classList.add("lx-tabs-on");
     tabsBar = el("nav", "lx-ui lx-tabs");
@@ -3513,15 +3558,6 @@
     });
     tabsBar.addEventListener("scroll", tabFade, { passive: true });
     document.body.appendChild(tabsBar);
-    /* More tabs than fit: fade the edge they hide behind, so the bar reads as one that scrolls. */
-    var tabsFade = function () {
-      var x = tabsBar.scrollLeft, more = tabsBar.scrollWidth - tabsBar.clientWidth > 2;
-      tabsBar.classList.toggle("lx-more-r", more && x < tabsBar.scrollWidth - tabsBar.clientWidth - 2);
-      tabsBar.classList.toggle("lx-more-l", more && x > 2);
-    };
-    tabsBar.addEventListener("scroll", tabsFade, { passive: true });
-    window.addEventListener("resize", tabsFade);
-    setTimeout(tabsFade, 0);
     layout(); goTo(keep);
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
@@ -3810,19 +3846,21 @@
   /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
      A Text tab that picks the journal keeper (all, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
   var journey = null, journeyCal = null;   /* journeyCal: the route, kept only for the Calendar, on a chapter with no days */
+  var journeySites = null;   /* settles once the sites and campgrounds are in, or have failed */
   function loadJourney() {
     if (!section.querySelector("section.day[id^='d']")) {
       if (!facingBook()) return Promise.resolve(null);
       return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j && j.all && j.all.length) journeyCal = j; return null; }).catch(function () { return null; });
     }
-    return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    return ask("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.days) return null;
       journey = j;
       journeyPlates();
       /* A book may add sites to visit today (journey/sites.json): the map then offers a "Today" view. */
       if (!j.sites) return j;
-      return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+      /* Only the map needs these, so the tabs and the facing page do not wait for them. */
+      journeySites = fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
         if (t && t.sites) journey.today = t;
         /* …and the nearest campground today to each camp (journey/campgrounds.json), shown on the same view. */
         if (!t || !j.campgrounds) return j;
@@ -3831,6 +3869,7 @@
           return j;
         });
       }).catch(function () { return j; });
+      return j;
     }).catch(function () { return null; });
   }
   function journeyToday(now) {
@@ -3895,7 +3934,10 @@
     if (h) goTo(h); else show(0);
   }
   function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
-  function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
+  function journeyDay(date) {
+    if (!journey.byDate) { journey.byDate = {}; journey.days.forEach(function (d) { journey.byDate[d.date] = d; }); }
+    return journey.byDate[date] || null;
+  }
   /* The book's pictures, placed on the day they belong to: animals, woodcuts and other plates on their day,
      Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
   function journeyPlates() {
@@ -4098,7 +4140,7 @@
     }
   };
   function journeyMap(box, head) {
-    var date = nowDate(), today = journeyDay(date), data = journeyMapData(today);
+    var date = nowDate(), today = journeyDay(date);
     var list = [], seen = {};
     journey.days.forEach(function (d) {
       if (d.ch !== chapterNo || !d.place || seen[d.place]) return;
@@ -4111,9 +4153,10 @@
         return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-fly="' + esc(x.p.id) + '">' + hereTag(x.now) + "<strong>" + esc(x.p.name) +
           ' <small style="font-weight:400;color:var(--muted)">' + esc(niceDate(x.d.date)) + "</small></strong>" + (x.p.about ? "<p>" + esc(x.p.about) + "</p>" : "") + "</button>";
       }) + '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
-    loadMapScript().then(function (L) {
-      if (!L || !tabPanel) return;
-      var m = L.create(box.querySelector(".lx-tp-map"), { data: data, compact: false });
+    Promise.all([loadMapScript(), journeySites]).then(function (r) {
+      var L = r[0], spot = box.querySelector(".lx-tp-map");
+      if (!L || !tabPanel || !spot) return;
+      var m = L.create(spot, { data: journeyMapData(today), compact: false });
       tabMap = m;
       m.update(today ? today.h : null, [], false);
     }).catch(function () {});
@@ -4176,15 +4219,15 @@
       "@media print{.lx-fp{display:none}html.lx-facing body{padding:0}}";
     document.head.appendChild(st);
   }
-  function facingCheck() {
+  function facingCheck(at) {
     if (!isChapter || !manifest) return;
     var want = facingWanted() && facingTabs().length > 0;
-    if (want && !facing) facingStart();
+    if (want && !facing) facingStart(at);
     else if (!want && facing) facingStop();
   }
-  function facingStart() {
+  function facingStart(at) {
     facingStyle();
-    var tabs = facingTabs(), keep = keepBlock();
+    var tabs = facingTabs(), keep = at || keepBlock();
     /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
     var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
@@ -4333,11 +4376,18 @@
       var date = nowDate(), today = journeyDay(date);
       var cap = today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "";
       if (facing.mapKey === date && facing.map) { var c0 = box.querySelector(".lx-fp-cap span"); if (c0) c0.innerHTML = cap; return; }
-      if (facing.map) { facing.map.destroy(); facing.map = null; }
       facing.mapKey = date;
+      if (facing.map && facing.map.setData) {   /* a new day moves the same map: building one is the slowest thing a page does */
+        facing.map.setData(journeyMapData(today));
+        facing.map.update(today ? today.h : null, [], false);
+        var c1 = box.querySelector(".lx-fp-cap span"); if (c1) c1.innerHTML = cap;
+        return;
+      }
+      if (facing.map) { facing.map.destroy(); facing.map = null; }
       box.classList.add("lx-fp-full");
       box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span>' + cap + '</span><span class="lx-ai">Camps placed by AI, approximate. <a href="journey/">Fly the whole journey ›</a></span></p>';
-      loadMapScript().then(function (L) {
+      Promise.all([loadMapScript(), journeySites]).then(function (r) {
+        var L = r[0];
         if (!L || !facing || facing.now !== "map" || facing.mapKey !== date) return;
         var m = L.create(box.querySelector(".lx-fp-map"), { data: journeyMapData(today), compact: false });
         facing.map = m;
@@ -4361,7 +4411,7 @@
     var now = facing.map.sceneAt(here.at), c = box.querySelector(".lx-fp-cap span");
     if (c) c.innerHTML = now ? (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" : "";
   }
-  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); }, 160); });
+  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); if (tabsBar || facing) saveShape(); }, 160); });
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
     if (!tabPanel || e.target.closest(".lx-tabs")) return;
@@ -4383,11 +4433,13 @@
   markBookmarks();
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
+  holdShape();
   layout();
   edgeStart();
   fromHash();
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
+    if (held && !manifest) { twoPages = held.two; dropShape(); }   /* book.json never came: plain text gets its room back */
     relabel();
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
