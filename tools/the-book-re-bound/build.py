@@ -221,7 +221,7 @@ def main():
 """
     (BOOK / "index.html").write_text(index, encoding="utf-8")
     (BOOK / "mimetype").write_text("application/vnd.liber+zip", encoding="utf-8")
-    shutil.copy(REPO / "books/pride-and-prejudice/liber.js", BOOK / "liber.js")
+    shutil.copy(REPO / "books/read/liber.js", BOOK / "liber.js")
     shutil.copy(REPO / "books/night-and-day/style.css", BOOK / "style.css")
     shutil.copy(HERE / "book.css", BOOK / "book.css")
     if not (BOOK / "map").exists():

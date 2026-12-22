@@ -504,8 +504,8 @@ def plates_layer(last):
 
 def package(toc, parts):
     """Reader, styles, map and journey files from the Journals; book.json, contents page, media manifest."""
-    for f in ("liber.js", "mimetype"):
-        shutil.copy(JOURNALS / f, BOOK / f)
+    shutil.copy(JOURNALS / "mimetype", BOOK / "mimetype")
+    shutil.copy(JOURNALS.parent / "read" / "liber.js", BOOK / "liber.js")   # the one source
     (BOOK / "style.css").write_text((JOURNALS / "style.css").read_text(encoding="utf-8") + CSS, encoding="utf-8")
     shutil.copytree(JOURNALS / "map", BOOK / "map", dirs_exist_ok=True)
     for f in ("index.html", "journey.css", "journey.js"):

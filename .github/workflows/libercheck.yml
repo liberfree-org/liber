@@ -42,8 +42,10 @@ jobs:
           for f in libercheck.mjs zip.mjs; do
             cmp tools/libercheck/$f books/check/$f || { echo "::error file=books/check/$f::Out of date. Run: cp tools/libercheck/$f books/check/"; exit 1; }
           done
-      - name: Every book's reader and stylesheet match their sources (fix with node tools/reader-sync.mjs)
+      - name: Stylesheets match their source and no reader copies are committed (fix with node tools/reader-sync.mjs)
         run: node tools/reader-sync.mjs --check
+      - name: Add the reader to every book
+        run: node tools/reader-sync.mjs
       - name: Contents numbers match the toolbar's Ch. N (warns only; fix with node tools/toc-numbers.mjs)
         run: node tools/toc-numbers.mjs --check
       - name: libercheck's own tests
