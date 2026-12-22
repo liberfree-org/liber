@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds, pictures beside
+// for (lines of poetry, the story map, read to me and a choice of narrator, facing pages, page color, tap-to-play sounds, pictures beside
 // their passage, a translation beside the text).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
@@ -239,6 +239,55 @@ async function readToMe(t) {
   must(!await t.page.locator(".lx-player, .lx-reading").count(), "it does not stop");
 }
 
+/** A book with two human readers: the pick in Settings plays from the same paragraph and is kept for the book. */
+async function narrators(t) {
+  const read = (f) => JSON.parse(readFileSync(join(BOOKS, t.book.slug, f), "utf8")), quiet = (o) => JSON.stringify(o).replace(/https:[^"]+\.mp3/g, "/recording.mp3");
+  const first = read("layers/audio.json"), here = first.chapters[file(t.book)], times = read(here.file);
+  /* The second reader takes twice as long, gives no time for every third paragraph, and stops after this chapter. */
+  const second = { ...first, reader: "Jane Doe", page: "https://example.org/jane", archive: "", licence: "CC BY 4.0", source: "",
+    chapters: { [file(t.book)]: { ...here, file: "layers/second/times.json" } } };
+  const slow = { items: times.items.filter((x, i) => i % 3 !== 2).map((x) => ({ ...x, t: x.t * 2 })), end: times.end * 2 };
+  await t.page.route("**/layers/audio.json", (r) => r.fulfill({ contentType: "application/json", body: quiet({ ...first, voices: [{ id: "jane", label: "Jane Doe, slowly", lang: "en", file: "layers/second.json" }] }) }));
+  await t.page.route("**/layers/second.json", (r) => r.fulfill({ contentType: "application/json", body: quiet(second) }));
+  await t.page.route("**/layers/second/times.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(slow) }));
+  const reading = () => t.page.evaluate(() => document.querySelector("main .lx-reading")?.id || "");
+  const credit = () => t.page.locator(".lx-player .lx-credit").textContent();
+  const pick = async (label) => {
+    await settings(t);
+    await t.page.waitForFunction(() => /CC BY 4\.0/.test(document.querySelector(".lx-voice").textContent), null, { timeout: 5000 }).catch(() => { throw new Error("the second reader's licence does not show"); });
+    await press(t, t.page.locator(".lx-voice label", { hasText: label }));
+  };
+  await open(t, file(t.book));
+  await t.page.waitForTimeout(500);
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]', { timeout: 10000 }).catch(() => { throw new Error("the first reader does not play"); });
+  for (let i = 0; i < 5; i++) await press(t, t.page.locator('.lx-player [data-p="1"]'));
+  await t.page.waitForTimeout(400);
+  const at = await reading();
+  await pick("Jane Doe, slowly");
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]', { timeout: 10000 }).catch(() => { throw new Error("the second reader does not play"); });
+  await t.page.waitForTimeout(400);
+  must(/Read by Jane Doe/.test(await credit()), `the player credits ${await credit()}`);
+  /* It starts a breath early, so the paragraph before may show for a moment. */
+  const near = async () => { const gap = +at.slice(-4) - +(await reading()).slice(-4); return gap >= 0 && gap <= 1; };
+  for (let i = 0; i < 20 && !await near(); i++) await t.page.waitForTimeout(100);
+  must(at && await near(), `picked at ${at}, the second reader starts at ${await reading()}`);
+  await open(t, file(t.book));
+  await t.page.waitForTimeout(500);
+  await settings(t);
+  must(await t.page.locator('.lx-voice input[value="voice:jane"]').isChecked(), "the pick is not kept");
+  await shut(t);
+  /* The next chapter has only the first reader. */
+  await open(t, file(t.book, 1));
+  await t.page.waitForTimeout(500);
+  await settings(t);
+  await t.page.locator(".lx-voice", { hasText: `Not in this chapter, so ${first.reader} reads it.` }).waitFor({ timeout: 5000 }).catch(() => { throw new Error("it does not say who reads this chapter"); });
+  await shut(t);
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector(".lx-player");
+  must((await credit()).includes(first.reader), `chapter without the second reader credits ${await credit()}`);
+}
+
 async function facing(t) {
   await open(t, file(t.book));
   const wide = t.size !== "phone";
@@ -395,7 +444,7 @@ async function sounds(t) {
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
-  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
+  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["narrators", [HEARD], narrators], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
   ["beside", [EDITIONS], beside],
@@ -436,6 +485,7 @@ const BREAKS = [
   ["lines", 'id = run[0].id + (n > 1 ? "~" + run[n - 1].id : "")', "id = run[0].id"],
   ["story map", "dockMap.sceneAt(here.at)", "null"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
+  ["narrators", "useVoice(voiceFor(file));\n      if (goOn)", "if (goOn)"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
   ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
   ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],

@@ -237,3 +237,22 @@ test("audio: a recording not from LibriVox has a licence", async () => {
   assert.deepEqual(await credit({ reader: "Charles Stack", licence: "© 2026 Charles Stack" }), []);
   assert.deepEqual(await credit({ reader: "Charles Stack", source: 3, licence: "x" }), ["layers/audio-credit"]);
 });
+
+test("other readers of a book (voices) are checked like the first", async () => {
+  const main = { "liber-layer": "0.1", id: "audio", kind: "recording", rights: "public-domain", reader: "Karen Savage", page: "https://librivox.org/x/",
+    chapters: { "ch-001.html": { src: "https://example.org/1.mp3" } } };
+  const other = { ...main, id: "audio-x", reader: "Jane Doe", page: "https://example.org", licence: "CC BY 4.0" };
+  const audio = async (voices, file) => (await rules(await run((m) => {
+    const b = JSON.parse(m["book.json"]);
+    b.layers = [...(b.layers || []), { id: "audio", kind: "audio", file: "layers/audio.json", title: "Read to me" }];
+    m["book.json"] = JSON.stringify(b);
+    m["layers/audio.json"] = JSON.stringify({ ...main, voices });
+    if (file) m["layers/audio-x.json"] = JSON.stringify(file);
+  }))).filter((r) => /chapters|audio-credit|media/.test(r));
+  const x = { id: "x", label: "Jane Doe", file: "layers/audio-x.json" };
+  assert.deepEqual(await audio([x], other), []);
+  assert.deepEqual(await audio([x], { ...other, licence: undefined }), ["layers/audio-credit"]);
+  assert.deepEqual(await audio([x], { ...other, chapters: { "ch-999.html": {} } }), ["layers/chapters"]);
+  assert.deepEqual(await audio([{ id: "x", file: x.file }], other), ["layers/chapters"]);
+  assert.ok((await audio([x])).includes("layers/media"));
+});
