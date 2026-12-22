@@ -85,7 +85,7 @@ def inline(el):
 def prose(s):
     s = re.sub(r"§ ?\d+\.\s*", "", s)
     s = re.sub(r"\s*/(?=\s|$)", "", s)     # Skeat's line-end marks
-    s = re.sub(r"(?<=\S)/(?=\S)", " ", s)
+    s = re.sub(r"(?<=[^\s<])/(?=\S)", " ", s)   # not the slash of a closing tag
     return norm(s)
 
 
