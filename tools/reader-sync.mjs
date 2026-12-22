@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Keeps every book's copy of the reader in step with one source, so a fix reaches all books at once.
-//   node tools/reader-sync.mjs           write: every books/<slug>/liber.js, map/liber-map.js and style.css from the
-//                                        sources below
-//   node tools/reader-sync.mjs --check   report books whose copies differ (CI prints these as warnings)
+//   node tools/reader-sync.mjs           write: every book's copy of the files below, from their sources
+//   node tools/reader-sync.mjs --check   list the books whose copies differ and exit 1 (CI: a stale copy can't merge)
 //
 // Sources:
 //   liber.js   books/read/liber.js (the reader; the Claude plugin copies it too, see tools/plugin/sync.mjs)
 //   map/liber-map.js  books/read/map/liber-map.js (only in books that have a map)
+//   reader-lists.js, end-live.js  tools/end-pages/ (the scripts of a book's bookmark, note and ending pages)
 //   style.css  books/pride-and-prejudice/style.css (the base), then tools/bulk/shapes.css for books made by the
 //              queue (poems, plays, notes), then tools/imagebook/figures.css for image-first books, then the
 //              book's own rules, kept below the line
@@ -25,6 +25,8 @@ const BOOKS = join(REPO, "books");
 const check = process.argv.includes("--check");
 const READER = readFileSync(join(BOOKS, "read/liber.js"), "utf8");
 const MAP = readFileSync(join(BOOKS, "read/map/liber-map.js"), "utf8");
+const LISTS = readFileSync(join(REPO, "tools/end-pages/reader-lists.js"), "utf8");
+const LIVE = readFileSync(join(REPO, "tools/end-pages/end-live.js"), "utf8");
 const BASE = readFileSync(join(BOOKS, "pride-and-prejudice/style.css"), "utf8");
 const SHAPES = readFileSync(join(REPO, "tools/bulk/shapes.css"), "utf8");
 const FIGURES = readFileSync(join(REPO, "tools/imagebook/figures.css"), "utf8");
@@ -48,7 +50,8 @@ for (const slug of readdirSync(BOOKS).sort()) {
   if (!existsSync(bj)) continue;
   let pin = false;
   try { pin = JSON.parse(readFileSync(bj, "utf8")).readerPinned === true; } catch { /* libercheck reports bad JSON */ }
-  for (const [name, want] of [["liber.js", () => READER], ["map/liber-map.js", () => MAP], ["style.css", (cur) => wantedStyle(cur)]]) {
+  for (const [name, want] of [["liber.js", () => READER], ["map/liber-map.js", () => MAP], ["reader-lists.js", () => LISTS],
+    ["end-live.js", () => LIVE], ["style.css", (cur) => wantedStyle(cur)]]) {
     const f = join(dir, name);
     if (!existsSync(f)) continue;
     if (name === "style.css" && slug === "pride-and-prejudice") continue; // the base itself
@@ -67,6 +70,7 @@ if (readFileSync(TEMPLATE, "utf8") !== BASE + SHAPES) {
 }
 if (pinned.length) console.log(`Pinned (readerPinned in book.json), left alone: ${pinned.join(", ")}`);
 if (check) {
-  for (const d of drift) console.log(`::warning file=${d}::${d} differs from its source. Run: node tools/reader-sync.mjs`);
+  for (const d of drift) console.log(`::error file=${d}::${d} differs from its source. Run: node tools/reader-sync.mjs`);
   console.log(drift.length ? `${drift.length} book files out of step with the reader sources.` : "Every book's reader and stylesheet are in step.");
+  process.exitCode = drift.length ? 1 : 0;
 } else console.log(`Wrote ${wrote} files.`);
