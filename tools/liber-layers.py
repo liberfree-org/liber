@@ -12,7 +12,7 @@ writes the IDs out. It fails loudly if a phrase is missing.
 Sources (all optional):
   notes.json     popup notes:   [chapter, phrase, note]
   money.json     sums of money: [chapter, phrase, pounds, pounds_high|null, yearly, label] + "rates"
-  plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit]
+  plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit, video or omitted]
                  (builds illustrations.html, a spoiler-safe gallery)
   people.json    who's who, families and marriages (also builds people.html)
   timeline.json  events:        [when, chapter, phrase or null, text]  (builds timeline.html)
@@ -178,6 +178,8 @@ def build_plates(book, src, src_dir, book_title=""):
         items.append({"at": at, "ch": ch, "full": f"images/plates/{slug}.jpg",
                       "thumb": f"images/plates/{slug}-thumb.jpg",
                       "w": full.width, "h": full.height, "caption": caption, "credit": credit})
+        if len(row) > 6 and row[6]:
+            items[-1]["video"] = row[6]
     data = header(src, "plates")
     data["items"] = items
     write_json(book / "layers" / "plates.json", data)
