@@ -4436,6 +4436,25 @@
     return it.video ? '<video class="lx-fp-vid" controls playsinline preload="metadata" poster="' + src + '" src="' + esc(it.video) + '" aria-label="' + cap + '"></video>' :
       '<button class="lx-fp-big" type="button" data-plate="' + x.i + '" aria-label="Open the picture larger"><img src="' + src + '" alt="' + cap + '"></button>';
   }
+  /* The picture for this page: one that belongs to it always comes first. A picture belongs to every page its passage
+     runs over (in a journal, every page of its day). Several on one page take turns, and the ones left over wait for
+     pages with no picture of their own, the nearest passage first. With none waiting, the last one shown stays. */
+  function facingPick(list) {
+    var base = section.getBoundingClientRect().left, waiting = list.slice(), shown = null;
+    function pageAt(r) { return Math.max(0, Math.floor((r.left - base + 2) / width)); }
+    list.forEach(function (x) {
+      var r = (journey && dayOf(x.p) || x.p).getClientRects();
+      x.from = pageOf(x.p); x.to = Math.max(x.from, r.length ? pageAt(r[r.length - 1]) : 0);
+    });
+    for (var pg = 0; pg <= page; pg++) {
+      var here = function (x) { return x.from <= pg && pg <= x.to; };
+      var next = waiting.filter(function (x) { return x.from === pg; })[0] || waiting.filter(here)[0];
+      if (!next && !list.some(here)) waiting.forEach(function (x) { if (x.from < pg && (!next || x.from > next.from)) next = x; });
+      if (next) { shown = next; waiting.splice(waiting.indexOf(next), 1); }
+      else if (!shown || !here(shown)) shown = list.filter(here).pop() || shown;
+    }
+    return shown;
+  }
   function facingPictures(d) {
     var box = facing.body, list = d ? chapterItems(d) : [];
     box.classList.remove("lx-fp-full");
@@ -4454,9 +4473,6 @@
       }
       list = [{ it: other.it, i: other.i, p: null, now: false, away: before.length ? "From an earlier chapter" : "Coming up in a later chapter" }];
     }
-    /* The picture for this page. Pictures flow like plates in a printed book: each page shows the next picture
-       whose place it has reached, so several pictures placed on one day spread over the pages that follow
-       (none is skipped). A page with none waiting keeps the last one shown; before the first, the next to come. */
     var pick = null, kicker = "";
     var seen = list[0].away ? list : list.filter(function (x) { return x.p.getClientRects().length; });   /* not in a journal the reader has hidden */
     if (seen.length) list = seen;
@@ -4466,12 +4482,8 @@
       list.forEach(function (x) { if (!pick && x.now) { pick = x; kicker = "On this page"; } });
       if (!pick && here) list.forEach(function (x) { if (here.compareDocumentPosition(x.p) & 2) { pick = x; kicker = "Earlier in this chapter"; } });
     } else {
-      var queue = [], shown = null, k = 0;
-      for (var pg = 0; pg <= page; pg++) {
-        while (k < list.length && pageOf(list[k].p) <= pg) queue.push(list[k++]);
-        if (queue.length) { shown = queue.shift(); shown.at = pg; }
-      }
-      if (shown) { pick = shown; kicker = pageOf(shown.p) === page ? "On this page" : shown.at === page ? "From this day" : "Earlier in this chapter"; }
+      pick = facingPick(list);
+      if (pick) kicker = pick.now ? "On this page" : pick.from <= page && page <= pick.to ? "From this day" : "Earlier in this chapter";
     }
     if (!pick) { pick = list[0]; kicker = "Coming up"; }
     if (facing.pinned !== null) list.forEach(function (x) { if (x.i === facing.pinned) { pick = x; kicker = x.now ? "On this page" : "In this chapter"; } });

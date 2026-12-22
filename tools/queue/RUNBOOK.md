@@ -153,8 +153,9 @@ page facing the passage they belong to.
 2. Place each picture at the paragraph it shows, not at the start of its chapter. Chapter-heading art goes
    at the heading.
 3. Check it: `python3 -m http.server -d books 8765 &`, then
-   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page. A picture one page late
-   is normal where two share a page; look at each one it lists as later than that.
+   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page and fails if a
+   page with a picture of its own faces another one. Where several share a page, one shows there and the others wait
+   for the next pages without a picture; look at each one it lists as late.
 
 **Translations:** a book with a `translation` layer also gets it as a tab on the facing page, passage beside passage,
 with any picture for that page above it. Add `"first": true` to the layer in book.json to open the facing page on it,
