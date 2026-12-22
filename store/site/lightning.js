@@ -9,8 +9,10 @@
   var slug = btn.getAttribute("data-ln"), KEY = "bookstream:ln:" + slug;
   var get = function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   var put = function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
-  var claim = function (t) { return location.origin + "/api/lightning?t=" + encodeURIComponent(t) + "&go=1"; };
-  var check = function (t) { return fetch("/api/lightning?t=" + encodeURIComponent(t), { credentials: "same-origin" }).then(function (r) { return r.json(); }); };
+  // Framed (the Bookstream connector in Claude): the Worker then sets a partitioned pass that works inside the frame.
+  var FRAMED = top !== self;
+  var claim = function (t) { return location.origin + "/api/lightning?t=" + encodeURIComponent(t) + "&go=1" + (FRAMED ? "&framed=1" : ""); };
+  var check = function (t) { return fetch("/api/lightning?t=" + encodeURIComponent(t), { credentials: "same-origin", headers: FRAMED ? { "x-bs-framed": "1" } : {} }).then(function (r) { return r.json(); }); };
   var opened = function () { location.replace("/books/" + slug + "/?bought=1"); };
 
   /* After a Lightning purchase with no email: show the receipt link, so the book opens on other devices too. */
@@ -24,7 +26,10 @@
     var thanks = owned.querySelector(".thanks"); if (thanks) thanks.innerHTML = "<strong>Thank you!</strong> The full edition is yours.";
   }
   /* Came back from the wallet app, or opened a claim link before the payment had landed: check once. */
-  var back = new URLSearchParams(location.search).get("ln") || (saved && !saved.paid && Date.now() - (saved.at || 0) < 3600000 && saved.t);
+  /* Or paid here before but this device's pass is missing (e.g. bought in a frame before framed passes existed): re-issue
+     it once (no retry after the reload, so no loop). */
+  var q = new URLSearchParams(location.search);
+  var back = q.get("ln") || (saved && saved.t && (saved.paid ? !q.get("bought") : Date.now() - (saved.at || 0) < 3600000) && saved.t);
   if (back && !(owned && !owned.hidden)) check(back).then(function (d) { if (d.state === "paid") { put({ t: back, paid: true, email: saved && saved.email }); opened(); } }).catch(function () {});
 
   var on = fetch("/api/lightning?on=1").then(function (r) { return r.json(); }).then(function (d) { if (d.on) btn.hidden = false; return !!d.on; }).catch(function () { return false; });

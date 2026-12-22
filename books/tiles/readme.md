@@ -1,6 +1,7 @@
 # Map tiles
 england.pmtiles: OpenStreetMap basemap for England, Wales and the Scottish border, zoom 0-10,
-cut from the Protomaps daily build 20261210.pmtiles by .github/workflows/map-tiles.yml.
+cut from the Protomaps daily build 20261210.pmtiles with the pmtiles CLI. To cut it again:
+`pmtiles extract https://build.protomaps.com/<day>.pmtiles england.pmtiles --bbox=-6.0,49.8,2.0,55.3 --maxzoom=10`
 Data © OpenStreetMap contributors, licensed ODbL (https://www.openstreetmap.org/copyright).
 
 london.pmtiles: OpenStreetMap basemap for Greater London, zoom 0-13 (bbox -0.5,51.33,0.3,51.65),

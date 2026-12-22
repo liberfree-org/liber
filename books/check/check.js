@@ -78,7 +78,17 @@ async function runFolder(list) {
   show(await check(src));
 }
 
+/* Anonymous count for the adoption KPI "books that pass libercheck first time": pass or fail, whether this is the
+   first check in this tab, and file or folder. No title, file name or content is sent; the files never leave the device. */
+let runs = 0;
+function countRun(rep) {
+  runs++;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  try { window.va("event", { name: "libercheck_run", data: { source: "check", status: rep.status, first: runs === 1, input: /\.liber$/i.test(String(rep.target)) ? "liber" : "folder" } }); } catch (e) { /* counting never blocks the report */ }
+}
+
 function show(rep) {
+  countRun(rep);
   const pass = rep.status === "pass";
   const title = rep.book && rep.book.title ? rep.book.title : rep.target;
   const s = rep.stats;

@@ -5,20 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liber Studio · Make your own Liber book</title>
 <meta name="description" content="Turn your Word, Markdown or EPUB manuscript into a Liber book: a .liber file, a folder to host anywhere and an EPUB. Free, open source, and it runs on your device: nothing is uploaded.">
-<meta property="og:title" content="Liber Studio: make your own Liber book">
-<meta property="og:description" content="Word, Markdown or EPUB in; a book anyone can read, keep and quote line by line out. Free, no account, nothing uploaded.">
-<link rel="stylesheet" href="studio.css">
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/write/">
+<meta property="og:url" content="https://liberfree.org/write/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liber Studio · Make your own Liber book">
+<meta property="og:description" content="Turn your Word, Markdown or EPUB manuscript into a Liber book: a .liber file, a folder to host anywhere and an EPUB. Free, open source, and it runs on your device: nothing is uploaded.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
-<header class="top">
-  <a class="home" href="../">Liber</a>
-  <span class="name">Studio <span class="beta">new</span></span>
-  <a class="help" href="guide/">Guide</a>
-  <button type="button" class="fb-open fb-top" data-fb>Send feedback</button>
-</header>
-
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/" aria-current="true">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
+  <p class="crumbs">Liber Studio <span class="beta">new</span> · <a href="guide/">Guide</a></p>
   <section class="intro">
     <h1>Make your own Liber book</h1>
     <p>Bring your manuscript as a Word file, Markdown or a DRM-free EPUB. You get back a Liber book: a <code>.liber</code> file anyone can open, a folder you can put on any website, and an EPUB for other stores. Every paragraph gets its own permanent link, so readers can share the exact line they love.</p>
@@ -149,8 +159,14 @@
     </div>
   </section>
 
-  <footer><small>Liber Studio <span id="ver"></span> · MIT licence · <a href="https://github.com/liberfree-org/liber/tree/main/books/write">source on GitHub</a> · <a href="guide/">Guide</a> · <a href="../spec/">The Liber spec</a> · <a href="../check/">Check a book</a> · <a href="../">liberfree.org</a></small></footer>
+  <p class="small colophon">Liber Studio <span id="ver"></span> · <a href="https://github.com/liberfree-org/liber/tree/main/books/write">source on GitHub</a></p>
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 
 <button type="button" class="fb-float" data-fb aria-label="Send feedback about Liber Studio">Feedback</button>
 

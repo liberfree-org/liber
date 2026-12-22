@@ -29,6 +29,7 @@ import html
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -101,7 +102,7 @@ def main(books="books"):
     (root / "index.json").write_text(json.dumps({"liber-extensions": "0.1", "extensions": entries},
                                                 ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rows = "\n".join(
-        f'<li><strong>{html.escape(e["title"])}</strong> <span class="kind">{html.escape(e["kind"])}</span>'
+        f'<li><strong>{html.escape(e["title"])}</strong> <small>{html.escape(e["kind"])}</small>'
         f'<br><small>{html.escape(e["description"])}</small>'
         f'<br><small>For <a href="../{html.escape(e["bookFolder"])}/index.html"><cite>{html.escape(e["bookTitle"])}</cite></a>'
         f' · by {html.escape(e["by"])}{" · AI-written" if e["ai"] else ""} · {e["items"]} items'
@@ -111,20 +112,15 @@ def main(books="books"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liber extensions</title>
-<style>
-  :root {{ color-scheme: light dark; }}
-  body {{ margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: #fbf8f2; color: #1f1b16; line-height: 1.55; }}
-  @media (prefers-color-scheme: dark) {{ body {{ background: #141210; color: #e8e1d6; }} a {{ color: #d99a84; }} }}
-  main {{ max-width: 36rem; margin: 0 auto; padding: 2.5rem 1.25rem; }}
-  a {{ color: #7a2e2a; }} ul {{ list-style: none; padding: 0; }} li {{ padding: 0.8rem 0; border-bottom: 1px solid #e2d9cb; }}
-  small {{ font-family: system-ui, sans-serif; color: #6b6257; }} .kind {{ font: 0.75rem system-ui, sans-serif; color: #6b6257; }}
-</style>
-<script defer src="/_vercel/insights/script.js"></script>
+<title>Extensions · Liber</title>
+<meta name="description" content="Extra notes, reading guides and translations made by readers, for books in the Liber format. Add one from any book's settings.">
+<!-- site:head -->
+<!-- /site:head -->
 </head>
 <body>
+<!-- site:header -->
+<!-- /site:header -->
 <main>
-  <p><a href="../index.html">‹ Liber books</a></p>
   <h1>Extensions</h1>
   <p>Layers made by readers and contributors: extra notes, reading guides, other languages. They sit on top of a book and never change it.
   In any book, open settings and tap <strong>Find extensions</strong> to add one.</p>
@@ -133,9 +129,12 @@ def main(books="books"):
 {rows}
   </ul>
 </main>
+<!-- site:footer -->
+<!-- /site:footer -->
 </body>
 </html>
 """, encoding="utf-8")
+    subprocess.run(["node", str(HERE / "site" / "build.mjs")], check=True)  # the shared header, footer and icons
     print(f"{len(entries)} extensions -> {root / 'index.json'}")
 
 

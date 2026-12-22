@@ -12,14 +12,20 @@ import { api } from "./api.js";
 import { fromAssets, fromR2 } from "./files.js";
 import { notFound } from "./pages.js";
 import { giftPage } from "./gift.js";
+import { mcp, resume, remember } from "./mcp.js";
 
 // vercel.json "redirects".
 const REDIRECTS = { "/extensions/": "https://liberfree.org/extensions/", "/extensions/index.html": "https://liberfree.org/extensions/" };
 
 // vercel.json "headers", in order (a later rule wins for the same header).
 const OPDS_JSON = { "content-type": "application/opds+json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=0, must-revalidate" };
+// Reader files and book data (/<slug>/liber.js, book.json, journey/route.json): after 5 minutes the browser still uses
+// its copy at once and checks for a newer one in the background, so the next chapter doesn't wait on the network.
+// Never .html, .liber or .epub (the purchase gate answers those), nor the store's own scripts (/store.js, /shelf/).
+const BOOK_FILE = /^\/(?!shelf\/|opds\/|covers\/)[^/]+\/.+\.(?:js|mjs|css|json|geojson)$/;
 const HEADERS = [
   [/\.(js|mjs|css)$/, { "cache-control": "public, max-age=300" }],
+  [BOOK_FILE, { "cache-control": "public, max-age=300, stale-while-revalidate=86400" }],
   [/\.liber$/, { "access-control-allow-origin": "*" }],
   [/\.epub$/, { "content-type": "application/epub+zip", "access-control-allow-origin": "*" }],
   [/^\/[^/]+\/book\.json$/, { "access-control-allow-origin": "*" }],
@@ -44,6 +50,10 @@ async function handle(request, env) {
   const { pathname } = url;
   if (REDIRECTS[pathname]) return Response.redirect(REDIRECTS[pathname], 307);
   if (pathname.startsWith("/api/")) return api(request, env, url);
+  // Claude connector (worker/mcp.js). Before the trailing-slash redirect: MCP clients POST to /mcp exactly.
+  if (pathname === "/mcp" || pathname === "/mcp/") return mcp(request);
+  // The Books view's start page: reopen the last page read inside Claude, else the Mastering Claude path.
+  if (pathname === "/claude/") return resume();
   // trailingSlash: true. An address without a file extension gets its slash (308), as Vercel did.
   if (!pathname.endsWith("/") && !/\.[^/]*$/.test(pathname)) {
     url.pathname += "/";
@@ -71,5 +81,6 @@ function finish(response) {
 }
 
 export default {
-  fetch: async (request, env) => finish(await handle(request, env)),
+  // Pages opened inside the Books view (a frame) note where the reader is, so the next open resumes there.
+  fetch: async (request, env) => remember(request, finish(await handle(request, env))),
 };

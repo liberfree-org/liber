@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liber components · Book features for any web page</title>
+<meta name="description" content="Add a story map, read to me, notes and quote sharing to any web page with one script tag. Free and open source.">
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/components/">
+<meta property="og:url" content="https://liberfree.org/components/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liber components · Book features for any web page">
+<meta property="og:description" content="Add a story map, read to me, notes and quote sharing to any web page with one script tag. Free and open source.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
+<link rel="stylesheet" href="components.css">
+<script defer src="1/liber-components.js"></script>
+</head>
+<body>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
+<main>
+<p class="crumbs">Components</p>
+<h1>Book features for any web page</h1>
+<p class="lede">A story map, read to me, notes and quote sharing: the parts that run Liber books, ready for your own page. One script tag, no account, no tracking, free to use under the MIT licence.</p>
+
+<h2 id="try">Try them</h2>
+<p>This page is not a Liber book. It is plain HTML with the four components added.</p>
+<div class="demo">
+<div class="tools">
+<liber-listen for="#story"></liber-listen>
+<liber-layer src="demo/notes.json" for="#story" on></liber-layer>
+<liber-layer src="demo/people.json" for="#story"></liber-layer>
+<liber-share for="#story" title="How the book got out" author="Liber"></liber-share>
+</div>
+<liber-map src="demo/places.json" follow></liber-map>
+<article id="story">
+<h3 id="p0">How the book got out</h3>
+<p id="p1">In Mainz, about 1455, Johannes Gutenberg finished printing a Bible with movable type. A scribe needed a year or more to copy one Bible. His workshop made about 180 together.</p>
+<p id="p2">The press travelled quickly. In 1476 William Caxton set one up at Westminster, close to the people who could afford books, and began to print in English.</p>
+<p id="p3">In Venice, Aldus Manutius made books smaller. From 1501 his octavos put the classics into a coat pocket, without the heavy commentary that used to surround them.</p>
+<p id="p4">In Philadelphia, Benjamin Franklin sold something humbler. Poor Richard’s Almanack, first printed in 1732, reached homes that owned few other books.</p>
+<p id="p5">In Urbana, Illinois, on 4 July 1971, Michael Hart typed the Declaration of Independence into a university computer and offered it to anyone on the network. It cost nothing to copy.</p>
+<p id="p6">Near Geneva, in 1989, Tim Berners-Lee proposed a web of linked pages that any computer could open. A book can live there too.</p>
+</article>
+</div>
+<p class="fine">Story, notes and map places written by Claude (AI) for this page. Select a few words in the story to share them as a quote.</p>
+
+<h2 id="add">Add them to your page</h2>
+<p>Put this line in your page once:</p>
+<pre><code>&lt;script src="https://liberfree.org/components/1/liber-components.js"&gt;&lt;/script&gt;</code></pre>
+<p>Then add the elements you want. Give your paragraphs an <code>id</code>, so notes, map places and links know where to point.</p>
+
+<h3>Read to me</h3>
+<pre><code>&lt;liber-listen for="#story"&gt;&lt;/liber-listen&gt;
+&lt;liber-listen for="#story" audio="story.mp3" timings="story.json" credit="A. Reader"&gt;&lt;/liber-listen&gt;</code></pre>
+<p>The first uses the reader’s own device voice. The second plays your recording and marks each paragraph as it is read. The timings say when each paragraph starts, in seconds: <code>{"items": [{"at": "p1", "t": 0}, {"at": "p2", "t": 14.5}], "end": 31}</code></p>
+
+<h3>Layers</h3>
+<pre><code>&lt;liber-layer src="notes.json" for="#story" on&gt;&lt;/liber-layer&gt;</code></pre>
+<p>Notes, a who’s who (<code>people</code>) or a glossary (<code>wiki</code>), switched on and off by one button. The text itself never changes. See the <a href="demo/notes.json">notes</a> and <a href="demo/people.json">people</a> files used above. Add <code>on</code> to start with the layer showing.</p>
+
+<h3>Story map</h3>
+<pre><code>&lt;liber-map src="places.json" follow&gt;&lt;/liber-map&gt;</code></pre>
+<p>With <code>follow</code>, the map moves to each place as the reader scrolls, and shows only what the story has reached. Without it, every place shows. See the <a href="demo/places.json">places file</a>. IDs used by a map must sort in reading order, such as <code>p01</code> to <code>p25</code>. The map draws plain coastlines. For streets and towns, add your own <a href="https://docs.protomaps.com/pmtiles/">PMTiles</a> file, the way <a href="https://github.com/liberfree-org/liber/blob/main/books/around-the-world-in-eighty-days/layers/places.json">this book does</a>.</p>
+
+<h3>Share</h3>
+<pre><code>&lt;liber-share for="#story" title="How the book got out" author="Liber"&gt;&lt;/liber-share&gt;</code></pre>
+<p>Readers select a few words and send them as a link or a picture. The link opens your page at those words.</p>
+
+<h2 id="more">Good to know</h2>
+<ul>
+<li><strong>Colours:</strong> set <code>--lc-accent</code>, <code>--lc-paper</code> and <code>--lc-ink</code> in your stylesheet.</li>
+<li><strong>Labels:</strong> change a button’s words with <code>label="…"</code>. A layer file with <code>"ai": true</code> is always labelled as AI-written.</li>
+<li><strong>Versions:</strong> the address ends in the version number. Changes that could break your page get a new number, and your address keeps working.</li>
+<li><strong>Your own copy:</strong> to host it yourself, take <a href="https://github.com/liberfree-org/liber/tree/main/books/components/1">the whole folder</a> from GitHub.</li>
+<li><strong>Privacy:</strong> the components send nothing about your readers anywhere. The map loads its files from wherever the script is.</li>
+</ul>
+<footer><p>MIT licence, The Liber contributors. Map library: MapLibre (BSD). Coastlines: Natural Earth (public domain).</p>
+<p><a href="https://liberfree.org/">liberfree.org</a> · <a href="../spec/">The Liber spec</a> · <a href="../extensions/index.html">Extensions</a> · <a href="https://github.com/liberfree-org/liber/discussions">Ask a question</a></p></footer>
+</main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/" aria-current="true">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
+</body>
+</html>

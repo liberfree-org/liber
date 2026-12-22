@@ -1,0 +1,75 @@
+.paged.lx-scroll main{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:auto}
+.paged.lx-scroll .chapter,.paged.lx-scroll .flow{height:auto;column-width:auto;columns:auto;column-gap:normal;transform:none!important;will-change:auto;padding-bottom:1rem}
+.paged.lx-scroll .lx-map-slot{height:min(55vh,460px)}
+.lx-end-nav{display:flex;justify-content:space-between;gap:1rem;margin:0 var(--page-margin,20px);padding:1.25rem 0 2.5rem;border-top:1px solid var(--rule,#ccc);font-family:var(--sans,system-ui,sans-serif)}
+.lx-end-nav a{color:var(--accent,inherit);text-decoration:none;font-weight:600;padding:.4rem 0}
+html:not(.lx-scroll) .lx-end-nav{display:none}
+.lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}
+.lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}
+.lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}
+.lx-src a{color:var(--accent,#7a2e2a);font-weight:600}
+.lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}
+.lx-music::before{content:"\266A"}
+.lx-music::after{content:"";position:absolute;inset:-.5em}
+.lx-music.lx-lit{background:var(--accent,#7a2e2a);color:#fff}
+.lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}
+[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}
+.lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}
+.lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}
+.lx-mynote-form .lx-actions{margin-top:.6rem}
+/* Bookmarks: a small ribbon in the margin by the paragraph's first line (drawn outside the text, so nothing moves). */
+.lx-bm{position:relative}
+.lx-bm::before{content:"";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}
+.lx-actions [data-act=bookmark]{display:inline-flex;align-items:center;gap:.3rem}
+.lx-actions [data-act=bookmark][aria-pressed=true]{color:var(--accent,#7a2e2a);border-color:var(--accent,#7a2e2a)}
+.lx-actions [data-act=bookmark][aria-pressed=true] svg path{fill:currentColor}
+.lx-bmlist{clear:both;list-style:none;margin:.2rem 0 1rem;padding:0;border-bottom:1px solid var(--rule,#ccc)}
+.lx-bmlist li{display:flex;align-items:flex-start;gap:.4rem;padding:.35rem 0}
+.lx-bmlist a{flex:1;min-width:0;color:inherit;text-decoration:none;font:.95rem/1.35 var(--serif,Georgia,serif);min-height:44px;display:block}
+.lx-bmlist a strong{display:block;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a)}
+.lx-bmlist button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted,#777);font-size:1.2rem;cursor:pointer;border-radius:.4rem}
+/* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
+.lx-bar{flex-wrap:nowrap}
+.lx-bar .lx-where{white-space:nowrap}
+/* Tap targets: every toolbar control at least 44 x 44 px (most readers are on phones). */
+.lx-bar button,.lx-bar a{min-height:44px;min-width:44px!important;justify-content:center;box-sizing:border-box}
+.lx-plate-form button{min-height:44px}
+@media (max-width:430px){.lx-bar{justify-content:space-evenly;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:.25rem;padding-right:.25rem;box-sizing:border-box}.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:0}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}
+@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}
+/* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
+.lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}
+.lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}
+/* Keyboard open (html.lx-kb): a shorter feedback box so the email field and Send fit above the keys. */
+html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}
+html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}
+/* Feedback in Share: its own row, set off from the sharing buttons. */
+.lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}
+.lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink,inherit);cursor:pointer}
+.lx-fbrow small{display:block;margin-top:.35rem;color:var(--muted,#888);font:.8rem var(--sans,system-ui,sans-serif)}
+/* Tables (lists, accounts) wrap inside the page, also in books kept with an older style.css. */
+.chapter table,.chapter thead,.chapter tbody,.chapter tfoot,.chapter caption{display:block;max-width:100%}
+.chapter tr{display:flex;gap:0 .75em;max-width:100%;padding:.3em 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.chapter tr:last-child{border-bottom:0}
+.chapter td,.chapter th,.chapter td:last-child{display:block;flex:1 1 0;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:break-word;hyphens:auto}
+.chapter tr>:first-child:nth-last-child(2){flex:0 0 38%}
+.lx-bookplate{display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;margin:.2rem auto 1.4rem;padding:.7rem 1.4rem;border:1px solid var(--rule,#ccc);outline:1px solid var(--rule,#ccc);outline-offset:3px;border-radius:2px;text-align:center;max-width:100%;cursor:pointer}
+.lx-bookplate span{font:600 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#777)}
+.lx-bookplate strong{font:italic 400 1.15rem/1.3 var(--serif,Georgia,serif);overflow-wrap:anywhere}
+.lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}
+.lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}
+/* Search: a bar under the toolbar (term, ‹ › through the matches, ×); matches marked in the text, the current one strong. */
+.lx-find{flex:none;display:flex;align-items:center;gap:.25rem;width:100%;max-width:40rem;margin:0 auto;padding:.15rem .5rem .35rem;box-sizing:border-box;font-family:var(--sans,system-ui,sans-serif)}
+.lx-find form{flex:1;min-width:0;display:flex;align-items:center;position:relative;margin:0}
+.lx-find input{flex:1;min-width:0;font:16px/1.2 var(--sans,system-ui,sans-serif);padding:.55rem 4.2em .55rem .85rem;border:1px solid var(--rule,#ccc);border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,var(--ink,#000));color:var(--ink,inherit);-webkit-appearance:none;appearance:none}
+.lx-find input::-webkit-search-cancel-button{display:none}
+.lx-find input::placeholder{color:var(--muted,#888);opacity:1}
+.lx-find-n{position:absolute;right:.85rem;font:.78rem var(--sans,system-ui,sans-serif);color:var(--muted,#888);white-space:nowrap;pointer-events:none}
+.lx-find button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:.5rem;background:none;color:var(--accent,inherit);font:1.6rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}
+.lx-find button:disabled{color:var(--rule,#ccc);cursor:default}
+.lx-find .lx-find-x{color:var(--muted,#888);font-size:1.35rem;min-width:36px}
+.lx-bar .lx-find-btn.lx-lit{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+mark.lx-hit{background:color-mix(in srgb,#e8b84a 38%,transparent);color:inherit;border-radius:2px}
+mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}
+mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}
+@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}
+.lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}
