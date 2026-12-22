@@ -5,36 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add your Liber store · Liber</title>
 <meta name="description" content="Sell or give away Liber books? Ask to be listed on liberfree.org. Every listed store keeps books free of locks: download, no DRM, opens anywhere.">
-<style>
-  :root { color-scheme: light dark; --bg: #fbf8f2; --fg: #1f1b16; --muted: #6b6257; --line: #e2d9cb; --accent: #7a2e2a; --card: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #e8e1d6; --muted: #a59a8c; --line: #3a332b; --accent: #d99a84; --card: #1d1a17; } }
-  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
-  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  a { color: var(--accent); }
-  .brand { letter-spacing: 0.08em; text-decoration: none; color: var(--fg); }
-  h1 { font-weight: normal; margin: 1.5rem 0 0.5rem; }
-  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1.1rem; }
-  .rules li { margin: 0.25rem 0; }
-  form { display: grid; gap: 1rem; margin-top: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  label { display: grid; gap: 0.3rem; }
-  label small, .hint { color: var(--muted); font-size: 0.85rem; }
-  input, textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
-  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .check { display: flex; gap: 0.6rem; align-items: flex-start; }
-  .check input { margin-top: 0.25rem; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  button { justify-self: start; font: inherit; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-  button:disabled { opacity: 0.6; cursor: default; }
-  #status { min-height: 1.5em; font-family: system-ui, sans-serif; }
-  #status.ok { color: #2f6b3a; } #status.err { color: #a3262a; }
-  @media (prefers-color-scheme: dark) { #status.ok { color: #7fc28c; } #status.err { color: #ef8a86; } button { color: #141210; } }
-  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
-</style>
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/stores/">
+<meta property="og:url" content="https://liberfree.org/stores/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Add your Liber store · Liber">
+<meta property="og:description" content="Sell or give away Liber books? Ask to be listed on liberfree.org. Every listed store keeps books free of locks: download, no DRM, opens anywhere.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
 </head>
 <body>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
-  <a class="brand" href="/">LIBER</a>
+  <p class="crumbs">Bookstores</p>
   <h1>Add your Liber store</h1>
   <p>Liber is an open standard, and any store can sell or give away Liber books. We list every store that keeps the Liber promise, on equal terms. No store pays to be listed, and no store gets a better place.</p>
   <p>To be listed, a store must meet the Liber-certified rule:</p>
@@ -45,7 +38,7 @@
   </ul>
   <p>Tell us about your store. We check each store by hand and reply by email. If your store takes books from authors, tell us how to submit one: the <a href="../plugin/">Liber plugin for Claude</a> offers listed stores to authors when their book is ready (<a href="stores.json">stores.json</a>).</p>
 
-  <form id="f" novalidate>
+  <form id="f" class="ask" novalidate>
     <label>Store name
       <input name="store_name" required minlength="2" maxlength="120" autocomplete="organization">
     </label>
@@ -67,13 +60,17 @@
     <label class="check"><input type="checkbox" name="certified" required>
       <span>My store meets the Liber-certified rule: every book can be downloaded, has no DRM, and opens anywhere.</span>
     </label>
-    <button type="submit">Send</button>
+    <button type="submit" class="primary">Send</button>
     <p id="status" role="status" aria-live="polite"></p>
-    <p class="hint">We store these details only to review your store and reply, and delete them on request.</p>
+    <p class="small">We store these details only to review your store and reply, and delete them on request.</p>
   </form>
-
-  <footer><p><a href="/">‹ Back to Liber</a></p></footer>
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/" aria-current="true">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 <script>
 (function () {
   var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/store_submissions",
