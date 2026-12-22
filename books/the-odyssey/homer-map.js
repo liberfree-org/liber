@@ -117,7 +117,7 @@
     function go(i, jump) {
       var s = d.stops[i], was = at; at = i; box.classList.add("hm-story");
       pins.forEach(function (b, k) { b.classList.toggle("hm-now", k === i); });
-      var link = s.at && inBook === "the-odyssey" ? '<a class="hm-read" href="ch-' + s.at.slice(1, 4) + ".html#" + s.at + '">Read it in ' + esc(s.book) + " ›</a>" : '<span class="hm-read">' + esc(s.book) + "</span>";
+      var link = s.at && inBook === "the-odyssey" ? '<a class="hm-read" href="ch-' + s.at.slice(1, 4) + ".html#" + s.at + '">Read it in ' + esc(s.book) + " ›</a>" : '<span class="hm-read"><cite>Odyssey</cite>, ' + esc(s.book) + "</span>";
       card.innerHTML = '<button class="hm-x" aria-label="Close">×</button><p class="hm-n">' + (s.when ? esc(s.when) : "Stop " + s.n + " of " + d.stops.length) + "</p><h2>" + esc(s.name) + (s.sub ? " <small>" + esc(s.sub) + "</small>" : "") + "</h2>" +
         '<p class="hm-sure">' + (s.sure ? "A real place" : "A rough guess: nobody knows") + "</p><p>" + esc(s.say) + "</p>" + link +
         '<div class="hm-steps"><button class="hm-prev"' + (i ? "" : " disabled") + '>‹ Back</button><button class="hm-next">' + (i < d.stops.length - 1 ? "Sail on ›" : "The whole voyage ›") + "</button></div>";

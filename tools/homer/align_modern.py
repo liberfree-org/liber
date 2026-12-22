@@ -126,6 +126,9 @@ def main(slug, voice, folder):
             i = min(i, len(ends) - 1)
             out.append([label, i, round(max(0, t - (ends[i - 1] if i else 0) - .1), 2)])
             k += len(s) + 1
+        if out[0][1] == out[1][1]:                    # the first letters can catch on the end of the introduction
+            line = float(np.median(np.diff([o[2] for o in out if o[1] == out[0][1]])))
+            out[0][2] = round(max(out[0][2], out[1][2] - 1.25 * line), 2)
         x["t"], x["len"] = out, [round(float(e), 1) for e in np.diff([0, *ends])]
         s = np.array([o[2] + (ends[o[1] - 1] if o[1] else 0) for o in out])
         d = np.diff(s)
