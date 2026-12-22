@@ -37,7 +37,7 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 
 | Folder | What it holds |
 | --- | --- |
-| [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`. Their `.liber` files are packed at build time (`node tools/liber-pack.mjs`), and their pictures live in Cloudflare R2 (`node tools/media.mjs pull --all`); neither is committed. See [books/README.md](books/README.md). |
+| [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`. Their `.liber` files are packed at build time (`node tools/liber-pack.mjs`), and their pictures live in Cloudflare R2 (`node tools/media.mjs pull --all`), and the reader scripts are added at build time (`node tools/reader-sync.mjs`); none of these is committed. See [books/README.md](books/README.md). |
 | [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
 | [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). |
 | [plugins/liber/](plugins/liber) | **Liber plugin for Claude**: Claude turns a DRM-free EPUB (or Word/Markdown) into a checked Liber book. Download and install steps: [liberfree.org/plugin](https://liberfree.org/plugin/). |

@@ -200,7 +200,7 @@ def prep(slugs):
             if book.exists():
                 shutil.rmtree(book)
             run(["python3", "tools/bulk/se_convert.py", str(d), str(book), str(Q / "configs" / f"{slug}.json")])
-            shutil.copy("books/pride-and-prejudice/liber.js", book / "liber.js")
+            shutil.copy("books/read/liber.js", book / "liber.js")
             (book / "style.css").write_text(Path("books/pride-and-prejudice/style.css").read_text(encoding="utf-8")
                                             + Path("tools/bulk/shapes.css").read_text(encoding="utf-8"), encoding="utf-8")
             gain = "0.06" if any(g in r["genres"] for g in ("Poetry", "Drama", "Plays")) or int(r["words"] or 0) < 40000 else "0.03"
@@ -338,7 +338,7 @@ def finish(slugs):
                 counts["places"] = len(json.loads((book / "layers/places.json").read_text(encoding="utf-8")).get("places", [])) or 1
                 (book / "map").mkdir(exist_ok=True)
                 for f in MAP_FILES:
-                    s_ = Path("books/around-the-world-in-eighty-days/map") / f
+                    s_ = Path("books/read/map" if f == "liber-map.js" else "books/around-the-world-in-eighty-days/map") / f
                     (shutil.copytree(s_, book / "map" / f, dirs_exist_ok=True) if s_.is_dir() else shutil.copy(s_, book / "map" / f))
             man = json.loads((book / "book.json").read_text(encoding="utf-8"))
             cfg = json.loads((src / "book.json").read_text(encoding="utf-8"))

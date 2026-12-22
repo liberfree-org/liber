@@ -7,7 +7,7 @@ name: Publish books
 on:
   push:
     branches: [main]
-    paths: ["books/**", "store/**", "catalog/**", "tools/epub/**", "tools/liber-pack.mjs", "tools/media.mjs", "tools/libercheck/**", ".github/workflows/publish-books.yml"]
+    paths: ["books/**", "store/**", "catalog/**", "tools/epub/**", "tools/liber-pack.mjs", "tools/media.mjs", "tools/reader-sync.mjs", "tools/end-pages/*.js", "tools/libercheck/**", ".github/workflows/publish-books.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,8 @@ jobs:
         env: { MEDIA_CACHE: /home/runner/.cache/liber-media }
       - name: Install rclone
         run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone && rclone version | head -1
+      - name: Add the reader to every book (one source, tools/reader-sync.mjs)
+        run: node tools/reader-sync.mjs
       - name: Build every book (libercheck gate, .liber, EPUB, tiles)
         working-directory: store
         run: node build.mjs
@@ -103,8 +105,8 @@ jobs:
           # so readers must go through the store paywall. book.json stays public. Free books serve everything.
           for entry in $(node -e 'const b=require("./catalog.json").books; const s=new Set([b[0],b[b.length-1],...b.filter(x=>!x.price)]); while (s.size<12) s.add(b[Math.floor(Math.random()*b.length)]); console.log([...s].map(x=>x.slug+":"+(x.price?"paid":"free")).join(" "))'); do
             slug=${entry%%:*}; kind=${entry##*:}
-            for path in "$slug/index.html" "$slug/book.json" "$slug.liber" "$slug.epub"; do
-              want=200; [ "$kind" = paid ] && [ "${path##*/}" != book.json ] && want=403
+            for path in "$slug/index.html" "$slug/book.json" "$slug/liber.js" "$slug.liber" "$slug.epub"; do
+              want=200; [ "$kind" = paid ] && [ "${path##*/}" != book.json ] && [ "${path##*/}" != liber.js ] && want=403
               code=$(curl -s -o /dev/null -w "%{http_code}" "$PUBLIC/$path?v=$GITHUB_RUN_ID")
               [ "$code" = "$want" ] || { echo "::error::$PUBLIC/$path returned $code (want $want)"; fail=1; }
             done

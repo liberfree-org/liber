@@ -1,3 +1,4 @@
+/* Built from reader/src by tools/reader/build.mjs: edit the files there, not this one. */
 /* Liber reader. Optional: without this script every page is plain, scrolling HTML.
    With it: screen-sized pages (tap, swipe, arrow keys) or, if the reader picks Scroll,
    one long scrolling page; text size, remembered place,
@@ -39,69 +40,324 @@
       "html:not(.lx-scroll) .lx-end-nav{display:none}" +
       ".lx-wiki{text-decoration:underline dotted;text-decoration-color:var(--muted,#888);text-underline-offset:.18em;cursor:pointer}" +
       ".lx-wiki.lx-active{background:var(--highlight,rgba(255,220,120,.35))}" +
-      ".lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}.lx-src a{color:var(--accent,#7a2e2a);font-weight:600}" +
-      ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;" +
-        "border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);" +
-        "font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
-      ".lx-music::before{content:\"\\266A\"}.lx-music::after{content:\"\";position:absolute;inset:-.5em}" +
+      ".lx-src{font-size:.78rem;color:var(--muted,#777);margin:.35rem 0 0}" +
+      ".lx-src a{color:var(--accent,#7a2e2a);font-weight:600}" +
+      ".lx-music{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;width:1.9em;height:1.9em;margin:0 0 0 .35em;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent,#7a2e2a) 55%,transparent);background:color-mix(in srgb,var(--accent,#7a2e2a) 10%,transparent);color:var(--accent,#7a2e2a);font:600 1em/1 var(--sans,system-ui,sans-serif);cursor:pointer;text-indent:0;position:relative}" +
+      ".lx-music::before{content:\"\\266A\"}" +
+      ".lx-music::after{content:\"\";position:absolute;inset:-.5em}" +
       ".lx-music.lx-lit{background:var(--accent,#7a2e2a);color:#fff}" +
       ".lx-mynote{background:rgba(255,213,79,.32);box-shadow:inset 0 -2px 0 rgba(214,160,0,.55);cursor:pointer;border-radius:2px}" +
       "[data-theme=dark] .lx-mynote{background:rgba(255,213,79,.18)}" +
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
       ".lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}" +
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
-      /* Bookmarks: a small ribbon in the margin by the paragraph's first line (drawn outside the text, so nothing moves). */
-      ".lx-bm{position:relative}.lx-bm::before{content:\"\";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);" +
-        "clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}" +
-      ".lx-actions [data-act=bookmark]{display:inline-flex;align-items:center;gap:.3rem}.lx-actions [data-act=bookmark][aria-pressed=true]{color:var(--accent,#7a2e2a);border-color:var(--accent,#7a2e2a)}" +
+      ".lx-bm{position:relative}" +
+      ".lx-bm::before{content:\"\";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}" +
+      ".lx-actions [data-act=bookmark]{display:inline-flex;align-items:center;gap:.3rem}" +
+      ".lx-actions [data-act=bookmark][aria-pressed=true]{color:var(--accent,#7a2e2a);border-color:var(--accent,#7a2e2a)}" +
       ".lx-actions [data-act=bookmark][aria-pressed=true] svg path{fill:currentColor}" +
       ".lx-bmlist{clear:both;list-style:none;margin:.2rem 0 1rem;padding:0;border-bottom:1px solid var(--rule,#ccc)}" +
       ".lx-bmlist li{display:flex;align-items:flex-start;gap:.4rem;padding:.35rem 0}" +
       ".lx-bmlist a{flex:1;min-width:0;color:inherit;text-decoration:none;font:.95rem/1.35 var(--serif,Georgia,serif);min-height:44px;display:block}" +
       ".lx-bmlist a strong{display:block;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a)}" +
       ".lx-bmlist button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted,#777);font-size:1.2rem;cursor:pointer;border-radius:.4rem}" +
-      /* Toolbar: one line always; on a narrow phone drop the page arrows (tap or swipe turns pages) so Share fits. */
-      ".lx-bar{flex-wrap:nowrap}.lx-bar .lx-where{white-space:nowrap}" +
-      /* Tap targets: every toolbar control at least 44 x 44 px (most readers are on phones). */
-      ".lx-bar button,.lx-bar a{min-height:44px;min-width:44px!important;justify-content:center;box-sizing:border-box}.lx-plate-form button{min-height:44px}" +
+      ".lx-bar{flex-wrap:nowrap}" +
+      ".lx-bar .lx-where{white-space:nowrap}" +
+      ".lx-bar button,.lx-bar a{min-height:44px;min-width:44px!important;justify-content:center;box-sizing:border-box}" +
+      ".lx-plate-form button{min-height:44px}" +
       "@media (max-width:430px){.lx-bar{justify-content:space-evenly;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:.25rem;padding-right:.25rem;box-sizing:border-box}.lx-bar .lx-turn{display:none}.lx-bar .lx-contents{display:none}.lx-bar .lx-where{margin-right:0}.lx-bar button{padding-left:.5rem;padding-right:.5rem}}" +
       "@media (max-width:340px){.lx-bar{gap:0}.lx-bar button{padding-left:.4rem;padding-right:.4rem}}" +
-      /* Feedback form: readable in every theme (it was light text on a cream box in Dark). */
       ".lx-fb textarea,.lx-fb input[type=email]{background:color-mix(in srgb,var(--paper,#fff) 90%,var(--ink,#000));color:var(--ink,inherit);border-color:var(--rule,#ccc)}" +
       ".lx-fb textarea::placeholder,.lx-fb input::placeholder{color:var(--muted,#888);opacity:1}" +
-      /* Keyboard open (html.lx-kb): a shorter feedback box so the email field and Send fit above the keys. */
-      "html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}" +
-      /* Feedback in Share: its own row, set off from the sharing buttons. */
+      "html.lx-kb .lx-fb textarea{height:4.8em;min-height:3.2em}" +
+      "html.lx-kb .lx-sheet{border-radius:.6rem .6rem 0 0;padding-bottom:.6rem}" +
       ".lx-fbrow{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule,#ccc)}" +
-      ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;" +
-        "border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink,inherit);cursor:pointer}" +
+      ".lx-fbrow button{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--sans,system-ui,sans-serif);padding:.6rem 1.15rem;border-radius:999px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink,inherit);cursor:pointer}" +
       ".lx-fbrow small{display:block;margin-top:.35rem;color:var(--muted,#888);font:.8rem var(--sans,system-ui,sans-serif)}" +
-      /* Tables (lists, accounts) wrap inside the page, also in books kept with an older style.css. */
       ".chapter table,.chapter thead,.chapter tbody,.chapter tfoot,.chapter caption{display:block;max-width:100%}" +
-      ".chapter tr{display:flex;gap:0 .75em;max-width:100%;padding:.3em 0;border-bottom:1px solid var(--rule);break-inside:avoid}.chapter tr:last-child{border-bottom:0}" +
+      ".chapter tr{display:flex;gap:0 .75em;max-width:100%;padding:.3em 0;border-bottom:1px solid var(--rule);break-inside:avoid}" +
+      ".chapter tr:last-child{border-bottom:0}" +
       ".chapter td,.chapter th,.chapter td:last-child{display:block;flex:1 1 0;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:break-word;hyphens:auto}" +
       ".chapter tr>:first-child:nth-last-child(2){flex:0 0 38%}" +
-      ".lx-bookplate{display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;margin:.2rem auto 1.4rem;padding:.7rem 1.4rem;" +
-        "border:1px solid var(--rule,#ccc);outline:1px solid var(--rule,#ccc);outline-offset:3px;border-radius:2px;text-align:center;max-width:100%;cursor:pointer}" +
+      ".lx-bookplate{display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;margin:.2rem auto 1.4rem;padding:.7rem 1.4rem;border:1px solid var(--rule,#ccc);outline:1px solid var(--rule,#ccc);outline-offset:3px;border-radius:2px;text-align:center;max-width:100%;cursor:pointer}" +
       ".lx-bookplate span{font:600 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#777)}" +
       ".lx-bookplate strong{font:italic 400 1.15rem/1.3 var(--serif,Georgia,serif);overflow-wrap:anywhere}" +
-      ".lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}.lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}" +
-      /* Search: a bar under the toolbar (term, ‹ › through the matches, ×); matches marked in the text, the current one strong. */
+      ".lx-plate-form{display:flex;gap:.5rem;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-plate-form input{flex:1;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid var(--rule,#ccc);border-radius:.4rem;background:transparent;color:inherit}" +
       ".lx-find{flex:none;display:flex;align-items:center;gap:.25rem;width:100%;max-width:40rem;margin:0 auto;padding:.15rem .5rem .35rem;box-sizing:border-box;font-family:var(--sans,system-ui,sans-serif)}" +
       ".lx-find form{flex:1;min-width:0;display:flex;align-items:center;position:relative;margin:0}" +
       ".lx-find input{flex:1;min-width:0;font:16px/1.2 var(--sans,system-ui,sans-serif);padding:.55rem 4.2em .55rem .85rem;border:1px solid var(--rule,#ccc);border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,var(--ink,#000));color:var(--ink,inherit);-webkit-appearance:none;appearance:none}" +
-      ".lx-find input::-webkit-search-cancel-button{display:none}.lx-find input::placeholder{color:var(--muted,#888);opacity:1}" +
+      ".lx-find input::-webkit-search-cancel-button{display:none}" +
+      ".lx-find input::placeholder{color:var(--muted,#888);opacity:1}" +
       ".lx-find-n{position:absolute;right:.85rem;font:.78rem var(--sans,system-ui,sans-serif);color:var(--muted,#888);white-space:nowrap;pointer-events:none}" +
       ".lx-find button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:.5rem;background:none;color:var(--accent,inherit);font:1.6rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}" +
-      ".lx-find button:disabled{color:var(--rule,#ccc);cursor:default}.lx-find .lx-find-x{color:var(--muted,#888);font-size:1.35rem;min-width:36px}" +
+      ".lx-find button:disabled{color:var(--rule,#ccc);cursor:default}" +
+      ".lx-find .lx-find-x{color:var(--muted,#888);font-size:1.35rem;min-width:36px}" +
       ".lx-bar .lx-find-btn.lx-lit{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}" +
       "mark.lx-hit{background:color-mix(in srgb,#e8b84a 38%,transparent);color:inherit;border-radius:2px}" +
       "mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}" +
-      "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
-      ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;" +
-        "background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
+      "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}" +
+      "@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
+      ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
     document.head.appendChild(st);
   })();
+
+  /* Shared by the reader (liber.js) and the component package (liber-components.js). Nothing here may use
+     either one's own variables: everything comes in as an argument. */
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- wrapping text without changing it ---------- */
+  function textNodes(p) {
+    var out = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, pos = 0;
+    while ((n = w.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
+    return out;
+  }
+  /* Wrap text offsets [start, end) of block p, one wrapper per text node piece. */
+  function wrap(p, start, end, make) {
+    var nodes = textNodes(p), made = [];
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var t = nodes[i], s = Math.max(start, t.start), e = Math.min(end, t.end);
+      if (s >= e) continue;
+      var n = t.node;
+      if (e < t.end) n.splitText(e - t.start);
+      if (s > t.start) n = n.splitText(s - t.start);
+      var w = make();
+      n.parentNode.insertBefore(w, n);
+      w.appendChild(n);
+      made.unshift(w);
+    }
+    return made;
+  }
+  function unwrapOne(w) {
+    var parent = w.parentNode;
+    if (!parent) return;
+    while (w.firstChild) parent.insertBefore(w.firstChild, w);
+    parent.removeChild(w);
+    parent.normalize();
+  }
+  function unwrapIn(scope, selector) { scope.querySelectorAll(selector).forEach(unwrapOne); }
+  function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
+     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
+     highlight lands early by one character per word-joiner before it. [start, end) or null. */
+  function findQuote(p, q) {
+    var raw = p.textContent, ns = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
+      map.push(i); ns += c;
+    }
+    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
+    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
+    at = q ? raw.indexOf(q) : -1;
+    return at >= 0 ? [at, at + q.length] : null;
+  }
+  function trimQuote(text) {
+    text = norm(text).trim();
+    if (text.length <= 320) return text;
+    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+  }
+
+  /* ---------- marking the words a layer is about ---------- */
+  /* A tappable stretch of text; data says which entry it opens. */
+  function tapSpan(cls, data) {
+    var s = el("span", cls);
+    for (var k in data) s.dataset[k] = data[k];
+    s.tabIndex = 0; s.setAttribute("role", "button");
+    return s;
+  }
+  /* Notes and money: each item names a paragraph ("at") and the words in it ("quote"). With opening set,
+     an item without a quote marks the paragraph's first six words. make(item, index) returns the wrapper. */
+  function markQuotes(scope, items, opening, make) {
+    items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (!p || !scope.contains(p)) return;
+      var r = findQuote(p, it.quote || (opening ? norm(p.textContent).trim().split(" ").slice(0, 6).join(" ") : ""));
+      if (r) wrap(p, r[0], r[1], function () { return make(it, i); });
+    });
+  }
+  /* People and the glossary: every name an item goes by, longest first, so "Phileas Fogg" wins over "Fogg".
+     patterns (people): a name may be a pattern, such as "Mary(?! King)", with every "." taken as a plain dot. */
+  function nameFinder(items, idOf, patterns) {
+    var alts = [];
+    items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, id: idOf(it, i) }); }); });
+    if (!alts.length) return null;
+    alts.sort(function (a, b) { return b.n.length - a.n.length; });
+    return { ids: alts.map(function (a) { return a.id; }), re: new RegExp("\\b(?:" + alts.map(function (a) {
+      return "(" + (patterns ? a.n.replace(/\\?\./g, "\\.") : a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).replace(/ /g, "\\s+") + ")";
+    }).join("|") + ")\\b", "g") };
+  }
+  /* Marks the names in every paragraph; once: only the first mention of each. make(id) returns the wrapper. */
+  function markNames(scope, finder, once, make) {
+    if (!finder) return;
+    var seen = {};
+    scope.querySelectorAll("p[id]").forEach(function (p) {
+      var text = p.textContent, m, found = [];
+      finder.re.lastIndex = 0;
+      while ((m = finder.re.exec(text))) {
+        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
+          var id = finder.ids[g - 1];
+          if (!once || !seen[id]) { seen[id] = 1; found.push([m.index, m.index + m[0].length, id]); }
+          break;
+        }
+      }
+      found.reverse().forEach(function (f) { wrap(p, f[0], f[1], function () { return make(f[2]); }); });
+    });
+  }
+
+  /* ---------- sharing a passage ---------- */
+  /* Browsers scroll to the quoted words and highlight them. */
+  function textFragment(quote) { return quote ? ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D") : ""; }
+  /* Direct buttons, for browsers without a system share sheet. */
+  function shareLinks(subject, text, url, withX) {
+    return '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
+      (withX ? '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
+        "&url=" + encodeURIComponent(url) + '">X</a>' : "");
+  }
+  /* The system share sheet; fallback runs if it fails, not if the reader closes it. */
+  function systemShare(what, fallback) {
+    navigator.share(what).catch(function (e) { if (!e || e.name !== "AbortError") fallback(); });
+  }
+  /* input: a text box holding the same link, for browsers that won't touch the clipboard. say(message) tells the reader. */
+  function copyText(text, input, say) {
+    var done = function () { say("Link copied. Paste it anywhere."); };
+    var fallback = function () { input.focus(); input.select(); try { document.execCommand("copy"); done(); } catch (e) { say("Select the link and copy it"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  /* A quote as a picture, 1080 by 1350. */
+  function quoteCard(quote, credit, place, foot) {
+    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = W; c.height = H;
+    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
+    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
+    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
+    function wrapLines(size) {
+      x.font = size + "px " + serif;
+      var words = quote.split(" "), out = [], line = "";
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
+      });
+      if (line) out.push(line);
+      return out;
+    }
+    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
+    fs += 4;
+    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
+    var y = 360;
+    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
+    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
+    x.fillText(credit, 120, H - 230);
+    x.font = "34px " + serif; x.fillText(place, 120, H - 180);
+    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
+    x.fillText(foot, 120, H - 110);
+    return c;
+  }
+  function sendPicture(canvas, name, title, text, say) {
+    canvas.toBlob(function (blob) {
+      var f = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        systemShare({ files: [f], title: title, text: text }, function () { say("Sharing pictures isn’t allowed here"); });
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        say("Picture saved");
+      }
+    }, "image/png");
+  }
+
+  /* ---------- reading aloud ---------- */
+  /* A recording whose parts can sit in several files, or share one: "segments" [{src, from, to}] says which part
+     of which file to play. Time runs across the parts, end to end, as in the timings ("t" per paragraph). */
+  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
+  function makeTape(rec, rate) {
+    var a = new Audio(), tape = { audio: a, seekTo: 0 }, segs, starts, seg;
+    function load(r) {
+      segs = segmentsOf(r); starts = []; seg = -1;
+      segs.reduce(function (sum, s) { starts.push(sum); return sum + (s.to - s.from); }, 0);
+    }
+    load(rec);
+    a.preload = "auto";
+    a.playbackRate = rate;
+    a.addEventListener("loadedmetadata", function () {
+      if (tape.seekTo && Math.abs(a.currentTime - tape.seekTo) > 1) a.currentTime = tape.seekTo;
+      tape.seekTo = 0;
+      a.playbackRate = rate;
+    });
+    tape.setRate = function (r) { rate = r; a.playbackRate = r; };
+    tape.now = function () { return starts[seg] + Math.max(0, a.currentTime - segs[seg].from); };
+    tape.seek = function (v) {
+      var k = 0;
+      while (k + 1 < segs.length && v >= starts[k + 1]) k++;
+      var s = segs[k], at = s.from + Math.max(0, v - starts[k]);
+      if (k !== seg || !a.getAttribute("src")) {
+        seg = k; tape.seekTo = at;
+        a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
+      } else a.currentTime = at;
+    };
+    tape.partOver = function () { return !!segs[seg] && a.currentTime >= segs[seg].to - 0.05 && !a.seeking; };
+    /* Go to the next part; false when that was the last. */
+    tape.nextPart = function () { if (seg + 1 >= segs.length) return false; tape.seek(starts[seg + 1]); return true; };
+    /* The next chapter, on the same audio element. If it runs on in the same file, the sound never stops. */
+    tape.carryOn = function (r) {
+      load(r);
+      var s0 = segs[0];
+      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
+        seg = 0;
+        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
+      } else tape.seek(0);
+    };
+    return tape;
+  }
+  /* Which paragraph is being read at time t, and how far through it (0 to 1). times: [{el, t}], plus times.end. */
+  function timeIndex(times, t) {
+    var i = 0;
+    while (i + 1 < times.length && times[i + 1].t <= t) i++;
+    return i;
+  }
+  function timeWithin(times, i, t) {
+    var end = i + 1 < times.length ? times[i + 1].t : times.end;
+    return Math.max(0, Math.min(1, (t - times[i].t) / Math.max(1, end - times[i].t)));
+  }
+
+  /* The device's own voice: one sentence at a time (long utterances stall in some browsers). */
+  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
+  function pickVoice(lang) {
+    var vs = speechSynthesis.getVoices();
+    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
+      vs.filter(function (v) { return v.lang === lang; })[0] ||
+      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+  }
+  /* o: lang, rate(), alive() (false once something else is being read), progress(0 to 1), done(), fail(). */
+  function speakText(text, o) {
+    text = norm(text).trim();
+    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice(o.lang);
+    (function say() {
+      if (!o.alive()) return;
+      if (k >= parts.length) return o.done();
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : o.lang;
+      u.rate = o.rate();
+      u.onend = function () { k++; if (o.alive()) { o.progress(k / parts.length); say(); } };
+      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && o.alive()) o.fail(); };
+      speechSynthesis.speak(u);
+    })();
+  }
 
   /* ---------- storage (never fatal: private modes and sandboxes may refuse) ---------- */
   var bookKey = "liber:" + location.pathname.replace(/[^\/]*$/, "");
@@ -122,6 +378,15 @@
   var chMatch = /^ch-(\d+)\.html$/.exec(file);
   var chapterNo = chMatch ? parseInt(chMatch[1], 10) : 0;
   var isChapter = chapterNo > 0;
+  /* Files every chapter needs are asked for at once, before the first layout, instead of one after another.
+     Each is used once; a later call (or a retry after a failure) fetches again. */
+  var early = {};
+  function askAhead(url) { early[url] = fetch(url); early[url].catch(function () {}); }
+  function ask(url) { var job = early[url]; delete early[url]; return job || fetch(url); }
+  if (isChapter) {
+    askAhead("book.json");
+    if (section.querySelector("section.day[id^='d']")) askAhead("journey/route.json");
+  }
   var params = new URLSearchParams(location.search);
   /* A shared link is just chapter.html#paragraph-id, so it works in any browser, even
      without this script. A quote adds a text fragment (#id:~:text=...), which browsers
@@ -138,6 +403,11 @@
   var cameFromOutside = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
   try { if (sessionStorage.getItem("liber:arrived")) { cameFromOutside = true; sessionStorage.removeItem("liber:arrived"); } } catch (e) {}
   var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-[pl]\d+/.test(location.hash) && cameFromOutside);
+  /* Tell the page hosting the book that someone opened a shared line. A DOM event only: the book sends nothing
+     itself, and a host may count it (Bookstream does, anonymously, for the adoption KPI "paragraph-link opens"). */
+  if (arrivedShared && isChapter) setTimeout(function () {
+    try { document.dispatchEvent(new CustomEvent("liber:shared-open", { detail: { kind: sharedQuote ? "quote" : "paragraph" } })); } catch (e) {}
+  }, 0);
 
   /* ---------- text size ---------- */
   var SIZES = [0.7, 0.77, 0.85, 0.93, 1, 1.1, 1.22, 1.36];
@@ -156,6 +426,7 @@
   var counter = document.createElement("div");
   counter.className = "page-count";
   counter.setAttribute("aria-live", "polite");
+  counter.textContent = "\u00a0";   /* as tall as it will be: an empty counter grew after the first layout and re-flowed the chapter */
   document.body.appendChild(counter);
 
   /* page = one screen. With "Two pages" on, a landscape screen shows a spread of two
@@ -165,6 +436,29 @@
   var twoPages = load("liber:two-pages", false);
   function wantSpread(w, h) { return twoPages && w >= 640 && w > h; }
 
+  /* The tab bar and the facing page arrive after book.json, and each used to re-flow the whole chapter.
+     Keep the room they took on the last page of this book, so the first layout is the final one.
+     Only for the same screen size and settings; if they do not come after all, the room is given back. */
+  var held = null, holdFacing = false;
+  function holdShape() {
+    var k = load(bookKey + "shape", null);
+    if (!isChapter || scrollMode || !k || k.w !== innerWidth || k.h !== innerHeight) return;
+    if (k.tabs && (params.get("tabs") === "0" || load(bookKey + "tabs", true) === false)) return;
+    if (k.facing && (load(bookKey + "two-pages", true) === false || load(bookKey + "facing", true) === false)) return;
+    held = { facing: k.facing, two: twoPages, room: document.createElement("div") };
+    if (k.facing) { twoPages = true; document.body.style[k.left ? "paddingLeft" : "paddingRight"] = "50%"; }
+    held.room.style.cssText = "flex:none;height:" + k.tabs + "px";
+    document.body.appendChild(held.room);
+    if (k.tabs) counter.style.paddingBottom = ".25rem";   /* as style .lx-tabs-on .page-count */
+  }
+  function dropShape() {
+    if (!held) return;
+    held.room.remove(); counter.style.paddingBottom = ""; document.body.style.paddingLeft = document.body.style.paddingRight = ""; held = null;
+  }
+  function saveShape() {
+    if (!isChapter || scrollMode) return;
+    save(bookKey + "shape", { w: innerWidth, h: innerHeight, facing: !!facing, left: facingSide === "left", tabs: tabsBar ? tabsBar.offsetHeight : 0 });
+  }
   function layout() {
     if (scrollMode) {
       var sw = main.clientWidth;
@@ -178,10 +472,11 @@
       return;
     }
     var w = main.getBoundingClientRect().width;   /* fractional: rounding drifts a page over long chapters */
-    spread = !facing && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
+    var beside = facing || holdFacing || (held && held.facing);
+    spread = !beside && wantSpread(w, main.clientHeight);   /* facing pages: the other page is pictures, not more text */
     root.classList.toggle("lx-spread", spread);
     var unit = spread ? w / 2 : w;                 /* one column = one book page */
-    var margin = spread ? Math.max(24, (unit - 560) / 2) : facing ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
+    var margin = spread ? Math.max(24, (unit - 560) / 2) : beside ? Math.max(36, (w - 560) / 2) : Math.max(20, (w - 600) / 2);
     root.style.setProperty("--page-margin", margin + "px");
     root.style.setProperty("--page-column", (unit - 2 * margin) + "px");
     root.style.setProperty("--page-height", main.clientHeight + "px");
@@ -275,9 +570,20 @@
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     /* A search match on screen stays on screen (its paragraph may start a page earlier). */
     var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
+    if (!scrollMode && !hit) return layoutAt(anchor);
     layout();
     if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
-    else show(hit ? pageOf(hit) : anchor ? pageOf(anchor) : 0);
+    else show(pageOf(hit));
+  }
+  /* Lay the chapter out again and stay with a block. A long paragraph runs over several pages: if nothing moved,
+     the page stays the one being read, not the one its paragraph starts on. The end of a chapter stays the end. */
+  function layoutAt(block) {
+    var was = page, count = pages, from = block && !scrollMode && onThisPage(block) ? pageOf(block) : -1;
+    var atEnd = hashIds()[0] === "end" && !scrollMode && page === pages - 1;
+    layout();
+    if (atEnd) return show(pages - 1);
+    if (from >= 0 && !scrollMode && pages === count && pageOf(block) === from) return show(was);
+    goTo(block);
   }
   /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
   function goTo(el) {
@@ -291,12 +597,18 @@
   function fromHash() {
     var id = hashIds()[0];
     if (id === "end") { if (scrollMode) { main.scrollTop = main.scrollHeight; return show(0); } return show(pages - 1); }
-    var el = id && document.getElementById(id);
+    var el = id && document.getElementById(id), place = null;
     if (!el && isChapter && !id) {
-      var place = load(bookKey + "place", null);
+      place = load(bookKey + "place", null);
       if (place && place.file === file && place.id) el = document.getElementById(place.id);
     }
     goTo(el);
+    /* The place is a paragraph; on the same layout, also the page of it that was open. */
+    if (el && place && !scrollMode && place.pages === pages && place.page - 1 > page) {
+      var start = page;
+      show(place.page - 1);
+      if (!onThisPage(el)) show(start);
+    }
   }
 
   /* ---------- remember place ---------- */
@@ -316,13 +628,6 @@
   if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
 
   /* ---------- small UI helpers ---------- */
-  function el(tag, cls, html) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var openSheet = null, sheetOpener = null;
   function closeSheet() {
     var back = sheetOpener;
@@ -410,53 +715,7 @@
     setTimeout(function () { t.remove(); }, 2200);
   }
 
-  /* ---------- wrapping text without changing it ---------- */
-  function textNodes(p) {
-    var out = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, pos = 0;
-    while ((n = w.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
-    return out;
-  }
-  /* Wrap text offsets [start, end) of block p, one wrapper per text node piece. */
-  function wrap(p, start, end, make) {
-    var nodes = textNodes(p), made = [];
-    for (var i = nodes.length - 1; i >= 0; i--) {
-      var t = nodes[i], s = Math.max(start, t.start), e = Math.min(end, t.end);
-      if (s >= e) continue;
-      var n = t.node;
-      if (e < t.end) n.splitText(e - t.start);
-      if (s > t.start) n = n.splitText(s - t.start);
-      var w = make();
-      n.parentNode.insertBefore(w, n);
-      w.appendChild(n);
-      made.unshift(w);
-    }
-    return made;
-  }
-  function unwrap(selector) {
-    section.querySelectorAll(selector).forEach(function (w) {
-      var parent = w.parentNode;
-      while (w.firstChild) parent.insertBefore(w.firstChild, w);
-      parent.removeChild(w);
-      parent.normalize();
-    });
-  }
-  function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
-  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
-     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
-     highlight lands early by one character per word-joiner before it. [start, end) or null. */
-  function findQuote(p, q) {
-    var raw = p.textContent, ns = "", map = [], sp = false;
-    for (var i = 0; i < raw.length; i++) {
-      var c = raw[i];
-      if (c === "\u2060") continue;
-      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
-      map.push(i); ns += c;
-    }
-    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
-    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
-    at = q ? raw.indexOf(q) : -1;
-    return at >= 0 ? [at, at + q.length] : null;
-  }
+  function unwrap(selector) { unwrapIn(section, selector); }
 
   /* ---------- layers ---------- */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
@@ -566,31 +825,10 @@
     });
   }
   function applyNotes(d, layerId) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var r = findQuote(p, q);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-note");
-        s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, true, function (it, i) { return tapSpan("lx-note", { note: i, layer: layerId || "notes" }); });
   }
   function applyMoney(d) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var r = findQuote(p, it.quote);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-money");
-        s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, false, function (it, i) { return tapSpan("lx-money", { money: i }); });
   }
   /* An anthology's people belong to their own story: a person (or their family) can say which
      chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
@@ -600,37 +838,11 @@
     var only = it.in || (fam && fam.in);
     return !Array.isArray(only) || only.indexOf(file) >= 0;
   }
-  var nameRe = null, nameIds = [], nameFile = null;
+  var names = null, nameFile = null;
   function applyPeople(d) {
-    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
-    if (!nameRe) {
-      var alts = [];
-      d.items.forEach(function (person) {
-        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
-      });
-      if (!alts.length) return;
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      nameIds = alts.map(function (a) { return a.id; });
-      nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/\./g, "\\.").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      nameRe.lastIndex = 0;
-      while ((m = nameRe.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) { found.push([m.index, m.index + m[0].length, nameIds[g - 1]]); break; }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-name");
-            s.dataset.person = f[2]; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (nameFile !== file) { names = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
+    if (!names) names = nameFinder(d.items.filter(function (person) { return inScope(person, d); }), function (person) { return person.id; }, true);
+    markNames(section, names, false, function (id) { return tapSpan("lx-name", { person: id }); });
   }
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
@@ -687,36 +899,8 @@
     }, 50);
   }
   function applyWiki(d, id) {
-    if (!d.re) {
-      var alts = [];
-      d.items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, i: i }); }); });
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      d.reIdx = alts.map(function (a) { return a.i; });
-      d.re = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    var seen = {};
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      d.re.lastIndex = 0;
-      while ((m = d.re.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
-          var i = d.reIdx[g - 1];
-          if (!seen[i]) { seen[i] = 1; found.push([m.index, m.index + m[0].length, i]); }
-          break;
-        }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-wiki");
-            s.dataset.wiki = f[2]; s.dataset.layer = id || "wiki"; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (!d.finder) d.finder = nameFinder(d.items, function (it, i) { return i; });
+    markNames(section, d.finder, true, function (i) { return tapSpan("lx-wiki", { wiki: i, layer: id || "wiki" }); });
   }
 
   /* ---------- my notes: the reader's own notes, a layer like any other ----------
@@ -1049,12 +1233,27 @@
       draw();
     }).catch(function () { listBox.innerHTML = '<p class="lx-hint">The library needs an internet connection.</p>'; });
   }
+  /* The layers, the tabs and half of Settings need book.json, so a dropped connection gets two more tries. */
+  function fetchManifest(retries) {
+    return ask("book.json").then(function (r) {
+      if (!r.ok) throw new Error("book.json " + r.status);
+      return r.json();
+    }).catch(function (e) {
+      if (!retries) throw e;
+      return new Promise(function (done) { setTimeout(done, 1500); }).then(function () { return fetchManifest(retries - 1); });
+    });
+  }
   function startLayers() {
     if (!isChapter) return Promise.resolve();
-    return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
+    return fetchManifest(2).then(function (m) {
       manifest = withExtensions(m); setAuthor(m);
       /* Facing-pages books keep their own Two pages setting, on by default: facing pages sit under it. */
       if (m.layout === "facing" && isChapter) { var tp = load(bookKey + "two-pages", true) !== false; if (tp !== twoPages) { twoPages = tp; relayout(); } }
+      /* Settings opened before book.json arrived has no Facing pages or Layers rows: draw it again, at the same place. */
+      if (openSheet && openSheet.classList.contains("lx-settings")) {
+        var top = openSheet.scrollTop;
+        closeSheet(); settingsPanel(); openSheet.scrollTop = top;
+      }
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
@@ -1291,7 +1490,7 @@
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
-    layout(); goTo(anchor);
+    layoutAt(anchor);
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
@@ -1304,11 +1503,12 @@
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");
-    layout(); goTo(anchor);
+    layoutAt(anchor);
   }
   function placeDock() {
     var nav = document.querySelector(".chapter-nav.top");
     if (dock && nav) root.style.setProperty("--dock-top", nav.getBoundingClientRect().bottom + "px");
+    root.style.setProperty("--dock-bottom", (tabsBar ? tabsBar.offsetHeight : 0) + "px");
   }
   var followTimer = null;
   function followDock(animate) {
@@ -1600,14 +1800,7 @@
     /* A copy kept in the reader app shares links to the book's public home, which anyone can open. */
     var home = load(bookKey + "source", null);
     var u = (home ? home + file : location.origin + location.pathname) + "#" + id;
-    if (quote) u += ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D");
-    return u;
-  }
-  function trimQuote(text) {
-    text = norm(text).trim();
-    if (text.length <= 320) return text;
-    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+    return u + textFragment(quote);
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
@@ -1635,11 +1828,7 @@
       /* With a system share sheet (phones, Macs): one Share button. Without one (many
          desktop browsers): direct buttons, so no two buttons ever do the same thing. */
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
-        '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
-          "&url=" + encodeURIComponent(url) + '">X</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, true);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(byline()) + " · <cite>" +
@@ -1657,9 +1846,7 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
@@ -1681,9 +1868,7 @@
       var text = (cap ? cap + " — " : "") + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("A picture from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share this picture</div>' +
         '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
@@ -1701,9 +1886,7 @@
       onBookmark(s, f);
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "A picture from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
@@ -1772,9 +1955,7 @@
       var text = "“" + shown + "” — " + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (n > 1 ? n + " lines" : "this line") + "</div>" +
         '<figure class="lx-card"><blockquote class="lx-lines">' + run.map(function (l) { return esc(norm(l.textContent).trim()); }).join("<br>") +
@@ -1796,62 +1977,15 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     render();
   }
-  function copy(text, s) {
-    var done = function () { toast("Link copied. Paste it anywhere."); };
-    var fallback = function () { var i = s.querySelector(".lx-url"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
-  }
-  function cardCanvas(quote) {
-    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = W; c.height = H;
-    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
-    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
-    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
-    function wrapLines(size) {
-      x.font = size + "px " + serif;
-      var words = quote.split(" "), out = [], line = "";
-      words.forEach(function (w) {
-        var t = line ? line + " " + w : w;
-        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
-      });
-      if (line) out.push(line);
-      return out;
-    }
-    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
-    fs += 4;
-    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
-    var y = 360;
-    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
-    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
-    x.fillText(byline() + ", " + bookTitle, 120, H - 230);
-    x.font = "34px " + serif; x.fillText(chapterLabel(), 120, H - 180);
-    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
-    x.fillText("LIBER · Free the book · liberfree.org", 120, H - 110);
-    return c;
-  }
+  function copy(text, s) { copyText(text, s.querySelector(".lx-url"), toast); }
   function shareImage(quote, url) {
-    var c = cardCanvas(quote);
-    c.toBlob(function (blob) {
-      var f = new File([blob], "liber-quote.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], title: "Excerpt from " + bookTitle, text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
-      } else {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
-        document.body.appendChild(a); a.click(); a.remove();
-        toast("Picture saved");
-      }
-    }, "image/png");
+    sendPicture(quoteCard(quote, byline() + ", " + bookTitle, chapterLabel(), "LIBER · Free the book · liberfree.org"), "liber-quote.png", "Excerpt from " + bookTitle, url, toast);
   }
   /* Select some words, get a Share quote button. */
   var pill = null;
@@ -1925,7 +2059,6 @@
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
   /* An anthology can be read by several people from several recordings: the layer lists them in
      "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
      "rec" (its index). Without them, the layer's own fields cover every chapter.
@@ -1980,25 +2113,10 @@
       if (cont) startListening(blocks()[0], true);
     });
   }
-  /* Chapter time ("t" in the timings) runs across the chapter's segments, end to end. */
-  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
-  function audioNow() {
-    var s = listen.segs[listen.seg];
-    return listen.segAt[listen.seg] + Math.max(0, listen.audio.currentTime - s.from);
-  }
-  function seekAudio(v) {
-    var k = 0, a = listen.audio;
-    while (k + 1 < listen.segs.length && v >= listen.segAt[k + 1]) k++;
-    var s = listen.segs[k], at = s.from + Math.max(0, v - listen.segAt[k]);
-    if (k !== listen.seg || !a.getAttribute("src")) {
-      listen.seg = k; listen.seekTo = at;
-      a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
-    } else a.currentTime = at;
-  }
   /* The end of this segment: go on to the next one, or to the next chapter. */
   function segmentEnd() {
     if (!listen || listen.ending) return;
-    if (listen.seg + 1 < listen.segs.length) { seekAudio(listen.segAt[listen.seg + 1]); play(); return; }
+    if (listen.tape.nextPart()) { play(); return; }
     listen.ending = true;
     nextChapter();
   }
@@ -2014,23 +2132,14 @@
     playerBar();
     var i = readingIndex(from || currentBlock());
     if (listen.mode === "audio") {
-      var a = listen.audio = new Audio();
-      a.preload = "auto";
-      a.playbackRate = listen.rate;
+      listen.tape = makeTape(rec, listen.rate);
+      var a = listen.audio = listen.tape.audio;
       var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
-      listen.segs = segmentsOf(rec); listen.segAt = []; listen.seg = -1;
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      a.addEventListener("loadedmetadata", function () {
-        if (!listen) return;
-        if (listen.seekTo && Math.abs(a.currentTime - listen.seekTo) > 1) a.currentTime = listen.seekTo;
-        listen.seekTo = 0;
-        a.playbackRate = listen.rate;
-      });
       a.addEventListener("timeupdate", audioTick);
       a.addEventListener("play", function () { setPlaying(true); });
       a.addEventListener("pause", function () { if (!a.ended) setPlaying(false); });
       a.addEventListener("ended", segmentEnd);
-      seekAudio(t0);
+      listen.tape.seek(t0);
       a.addEventListener("error", function () {
         if (!listen || listen.audio !== a) return;
         var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
@@ -2076,7 +2185,7 @@
     var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
     i = Math.max(0, Math.min(max, i));
     if (listen.mode === "audio") {
-      seekAudio(audioTimes[i].t);
+      listen.tape.seek(audioTimes[i].t);
       setReading(i, 0);
       if (andPlay) play();
     } else if (listen.playing || andPlay) speakFrom(i);
@@ -2146,27 +2255,17 @@
   }
   function audioTick() {
     if (!listen || listen.mode !== "audio") return;
-    if (listen.seekTo) return;
-    var s = listen.segs[listen.seg];
-    if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
-    var t = audioNow() + 0.15, i = 0;
-    while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    if (listen.tape.seekTo) return;
+    if (listen.tape.partOver()) return segmentEnd();
+    var t = listen.tape.now() + 0.15, i = timeIndex(audioTimes, t);
     /* A journal keeper the reader has set aside: skip his entries in the recording too. */
     if (!audioTimes[i].el.getClientRects().length) {
       var j = i + 1;
       while (j < audioTimes.length && !audioTimes[j].el.getClientRects().length) j++;
-      if (j < audioTimes.length) seekAudio(audioTimes[j].t); else segmentEnd();
+      if (j < audioTimes.length) listen.tape.seek(audioTimes[j].t); else segmentEnd();
       return;
     }
-    var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
-    setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
-  }
-  /* Device voice: one sentence at a time (long utterances stall in some browsers). */
-  function pickVoice() {
-    var vs = speechSynthesis.getVoices(), lang = (manifest && manifest.language) || "en-GB";
-    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
-      vs.filter(function (v) { return v.lang === lang; })[0] ||
-      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+    setReading(i, timeWithin(audioTimes, i, t));
   }
   function speakFrom(i) {
     var list = blocks(), p = list[i];
@@ -2175,20 +2274,15 @@
     var gen = listen.gen;
     speechSynthesis.cancel();
     if (!p) return nextChapter();
-    var text = norm(p.textContent).trim();
-    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice();
     setReading(i, 0); setPlaying(true);
-    (function say() {
-      if (!listen || gen !== listen.gen) return;
-      if (k >= parts.length) return speakFrom(i + 1);
-      var u = new SpeechSynthesisUtterance(parts[k]);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-GB";
-      u.rate = listen.rate;
-      u.onend = function () { k++; if (listen && gen === listen.gen) { setReading(i, k / parts.length); say(); } };
-      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && listen && gen === listen.gen) { setPlaying(false); } };
-      speechSynthesis.speak(u);
-    })();
+    speakText(p.textContent, {
+      lang: (manifest && manifest.language) || "en-GB",
+      rate: function () { return listen.rate; },
+      alive: function () { return !!listen && gen === listen.gen; },
+      progress: function (f) { setReading(i, f); },
+      done: function () { speakFrom(i + 1); },
+      fail: function () { setPlaying(false); }
+    });
   }
   /* Listening carries on into the next chapter without leaving the page: the next chapter is
      fetched ahead, swapped in when this one ends, and the same audio element plays on. A new page
@@ -2260,15 +2354,7 @@
     var rec = recording();
     listen.idx = -1; listen.moved = false; listen.ending = false;
     if (listen.mode === "audio" && rec) {
-      var a = listen.audio;
-      listen.segs = segmentsOf(rec); listen.segAt = [];
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      var s0 = listen.segs[0];
-      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
-        /* The next chapter runs on in the same file: keep playing. */
-        listen.seg = 0;
-        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
-      } else { listen.seg = -1; seekAudio(0); }
+      listen.tape.carryOn(rec);
       setReading(0, 0);
       play();
     } else if (listen.mode === "voice") speakFrom(0);
@@ -2303,7 +2389,7 @@
     listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
     save("liber:rate", listen.rate);
     b.textContent = listen.rate + "×";
-    if (listen.audio) listen.audio.playbackRate = listen.rate;
+    if (listen.audio) listen.tape.setRate(listen.rate);
     else if (listen.playing) speakFrom(listen.idx);
   }
   function playerBar() {
@@ -2426,16 +2512,15 @@
     if (langStyled) return; langStyled = true;
     var st = document.createElement("style");
     st.textContent =
-      ".lx-lang{align-items:center;cursor:default}.lx-lang>span{flex:1}" +
-      ".lx-lang select{flex:none;max-width:12rem;font:600 .95rem var(--sans,system-ui,sans-serif);color:var(--ink,inherit);background:var(--paper,#fff);" +
-        "border:1px solid var(--rule,#ccc);border-radius:.5rem;padding:.45rem .5rem;min-height:2.6rem}" +
-      ".lx-langmenu{position:fixed;z-index:8;min-width:11rem;background:var(--paper,#fff);color:var(--ink,inherit);border:1px solid var(--rule,#ccc);border-radius:.7rem;" +
-        "box-shadow:0 8px 28px rgba(0,0,0,.18);padding:.3rem;font-family:var(--sans,system-ui,sans-serif)}" +
+      ".lx-lang{align-items:center;cursor:default}" +
+      ".lx-lang>span{flex:1}" +
+      ".lx-lang select{flex:none;max-width:12rem;font:600 .95rem var(--sans,system-ui,sans-serif);color:var(--ink,inherit);background:var(--paper,#fff);border:1px solid var(--rule,#ccc);border-radius:.5rem;padding:.45rem .5rem;min-height:2.6rem}" +
+      ".lx-langmenu{position:fixed;z-index:8;min-width:11rem;background:var(--paper,#fff);color:var(--ink,inherit);border:1px solid var(--rule,#ccc);border-radius:.7rem;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:.3rem;font-family:var(--sans,system-ui,sans-serif)}" +
       ".lx-langmenu .lx-lm-h{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777);padding:.55rem .7rem .35rem}" +
-      ".lx-langmenu button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;border:0;background:none;color:inherit;font:500 1rem var(--sans,system-ui,sans-serif);" +
-        "text-align:left;padding:.5rem .7rem;border-radius:.45rem;cursor:pointer}" +
+      ".lx-langmenu button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;border:0;background:none;color:inherit;font:500 1rem var(--sans,system-ui,sans-serif);text-align:left;padding:.5rem .7rem;border-radius:.45rem;cursor:pointer}" +
       ".lx-langmenu button::before{content:'';width:1rem;flex:none;text-align:center}" +
-      ".lx-langmenu button[aria-checked=true]{color:var(--accent,#7a2e2a);font-weight:700}.lx-langmenu button[aria-checked=true]::before{content:'✓'}" +
+      ".lx-langmenu button[aria-checked=true]{color:var(--accent,#7a2e2a);font-weight:700}" +
+      ".lx-langmenu button[aria-checked=true]::before{content:'✓'}" +
       ".lx-langmenu button:hover,.lx-langmenu button:focus-visible{background:color-mix(in srgb,var(--accent,#7a2e2a) 9%,transparent);outline:none}" +
       ".lx-langmenu .lx-lm-ai{font-size:.72rem;color:var(--muted,#777);padding:.35rem .7rem .45rem;border-top:1px solid var(--rule,#ddd);margin-top:.25rem}" +
       ".lx-tabs button .lx-caret{font-size:.6rem;margin-left:.15rem}";
@@ -2646,7 +2731,10 @@
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
-      location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
+      /* reload(), not replace(): replacing an address that has a #place with itself only scrolls, so nothing changed.
+         ?tabs= goes first, or it would win over the switch. */
+      try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+      location.reload(); });
     var scr = s.querySelector("[data-scroll]");
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
     function syncFollow() {
@@ -3191,10 +3279,10 @@
     root.classList.toggle("lx-sections", sectionTurns());
     var st = document.createElement("style");
     st.textContent =
-      ".lx-edge{position:fixed;top:22%;bottom:22%;width:44px;z-index:6;border:0;margin:0;padding:0;background:none;cursor:pointer;" +
-        "display:flex;align-items:center;justify-content:center;color:var(--muted,#777);-webkit-tap-highlight-color:transparent}" +
-      ".lx-edge-prev{left:0}.lx-edge-next{right:0}" +
-      "@media (max-width:599px){.lx-edge{width:22px}}" +   /* phones: narrow strips, so words near the margin stay tappable */
+      ".lx-edge{position:fixed;top:22%;bottom:22%;width:44px;z-index:6;border:0;margin:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted,#777);-webkit-tap-highlight-color:transparent}" +
+      ".lx-edge-prev{left:0}" +
+      ".lx-edge-next{right:0}" +
+      "@media (max-width:599px){.lx-edge{width:22px}}" +
       ".lx-edge span{font:300 2.4rem/1 var(--sans,system-ui,sans-serif);opacity:.5;transition:opacity 1.2s ease}" +
       ".lx-edge:focus-visible span,.lx-edge:hover span{opacity:.8}" +
       "html.lx-edge-quiet .lx-edge span{opacity:0}" +
@@ -3379,29 +3467,24 @@
   function tabsStyle() {
     var st = document.createElement("style");
     st.textContent =
-      ".lx-tabs{flex:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule,#ccc);" +
-        "background:var(--paper,#fff);padding:0 max(.25rem,env(safe-area-inset-left)) max(.3rem,env(safe-area-inset-bottom));font-family:var(--sans,system-ui,sans-serif);z-index:6;position:relative}" +
+      ".lx-tabs{flex:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule,#ccc);background:var(--paper,#fff);padding:0 max(.25rem,env(safe-area-inset-left)) max(.3rem,env(safe-area-inset-bottom));font-family:var(--sans,system-ui,sans-serif);z-index:6;position:relative}" +
       ".lx-tabs::-webkit-scrollbar{display:none}" +
-      ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;" +
-        "color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
+      ".lx-tabs button{flex:1 0 auto;min-width:3.9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .35rem .2rem;border:0;background:none;color:var(--muted,#777);font:500 .68rem/1.1 var(--sans,system-ui,sans-serif);cursor:pointer;position:relative;border-top:2px solid transparent;margin-top:-1px}" +
       ".lx-tabs button.lx-tab-fixed{cursor:default;color:var(--muted,#777);border-top-color:transparent!important;font-weight:500}" +
-      /* Three states: regular (muted), bright (ink with an accent dot: new on this page), empty (taken out of the bar, so no gap is left). */
       ".lx-tabs button.lx-empty{display:none}" +
       ".lx-tabs button.lx-dot{color:var(--ink,#222)}" +
       ".lx-tabs button:focus-visible{outline:2px solid var(--accent,#7a2e2a);outline-offset:-3px}" +
-      /* More tabs than fit (phones): the bar scrolls sideways and fades at the edge that has more, so the hidden tabs show they are there. */
       ".lx-tabs.lx-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}" +
       ".lx-tabs.lx-more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem);mask-image:linear-gradient(90deg,transparent,#000 2.6rem)}" +
       ".lx-tabs.lx-more-l.lx-more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.6rem,#000 calc(100% - 2.6rem),transparent)}" +
       ".lx-tabs button[aria-selected=true]{color:var(--accent,#7a2e2a);border-top-color:var(--accent,#7a2e2a);font-weight:700}" +
       ".lx-tabs button.lx-dot::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:.42rem;height:.42rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
       "@media (max-width:430px){.lx-tabs button{flex:1 1 auto;min-width:0;padding-left:.15rem;padding-right:.15rem;letter-spacing:-.01em}}" +
-      /* Wide screens: the tabs gather in the middle under the text instead of spreading to the far edges. */
       "@media (min-width:1000px){.lx-tabs:not(.lx-fp-tabs){justify-content:center}.lx-tabs:not(.lx-fp-tabs) button{flex:0 1 7.5rem}}" +
       ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
+      "@media (min-width:900px){.lx-tabs-on .lx-dock{bottom:var(--dock-bottom,0)}}" +
       ".lx-tabs-on .lx-bar .lx-media{display:none}" +
-      ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);" +
-        "font-family:var(--sans,system-ui,sans-serif);color:var(--ink,inherit)}" +
+      ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);font-family:var(--sans,system-ui,sans-serif);color:var(--ink,inherit)}" +
       ".lx-tabpanel .lx-tp{max-width:680px;margin:0 auto;padding:.9rem 1.1rem 2rem}" +
       ".lx-tp h2{font:700 1.05rem/1.3 var(--sans,system-ui,sans-serif);margin:.2rem 0 .1rem}" +
       ".lx-tp .lx-tp-sub{color:var(--muted,#777);font-size:.8rem;margin:0 0 .9rem}" +
@@ -3416,28 +3499,51 @@
       ".lx-tp-now{background:color-mix(in srgb,var(--accent,#7a2e2a) 7%,transparent);border-radius:.5rem;padding-left:.6rem;padding-right:.6rem;border-bottom-color:transparent;margin-bottom:.15rem}" +
       ".lx-tp-later{opacity:.55}" +
       ".lx-tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem}" +
-      ".lx-tp-grid figure{margin:0;cursor:pointer}.lx-tp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.35rem;background:var(--rule,#eee);display:block}" +
+      ".lx-tp-grid figure{margin:0;cursor:pointer}" +
+      ".lx-tp-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.35rem;background:var(--rule,#eee);display:block}" +
       ".lx-tp-grid figcaption{font-size:.78rem;line-height:1.3;margin-top:.3rem}" +
       ".lx-tp-grid figure.lx-tp-now{padding:.35rem}" +
-      ".lx-tp-film{position:relative;display:block}.lx-tp-film::after{content:'\\25B6  Film';position:absolute;left:.4rem;bottom:.4rem;padding:.15rem .45rem;border-radius:.3rem;background:rgba(0,0,0,.65);color:#fff;font:600 .7rem/1.2 var(--sans,system-ui,sans-serif);pointer-events:none}" +
+      ".lx-tp-film{position:relative;display:block}" +
+      ".lx-tp-film::after{content:'\\25B6  Film';position:absolute;left:.4rem;bottom:.4rem;padding:.15rem .45rem;border-radius:.3rem;background:rgba(0,0,0,.65);color:#fff;font:600 .7rem/1.2 var(--sans,system-ui,sans-serif);pointer-events:none}" +
       ".lx-tp-map{height:52vh;height:52dvh;min-height:220px;border-radius:.5rem;overflow:hidden;margin-bottom:.6rem}" +
       ".lx-tp-empty{color:var(--muted,#777);font-size:.92rem;padding:1rem 0}" +
-      "p.lx-flashp{animation:lx-flashp 1.8s ease-out}@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
-      ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}.lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
+      "p.lx-flashp{animation:lx-flashp 1.8s ease-out}" +
+      "@keyframes lx-flashp{0%,40%{background:color-mix(in srgb,var(--accent,#7a2e2a) 16%,transparent)}100%{background:transparent}}" +
+      ".lx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}" +
+      ".lx-cal>span{font-size:.68rem;color:var(--muted,#777);text-align:center;padding-bottom:.2rem}" +
       ".lx-cal-d{position:relative;min-width:0;min-height:3.4rem;border:1px solid var(--rule,#ddd);border-radius:.45rem;background:none;color:inherit;font:inherit;padding:.25rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer}" +
-      ".lx-cal-d b{font-size:.95rem}.lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}.lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
+      ".lx-cal-d b{font-size:.95rem}" +
+      ".lx-cal-d span{display:flex;gap:1px;flex-wrap:wrap}" +
+      ".lx-cal-d i{font:700 .52rem/1 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--accent,#7a2e2a)}" +
       ".lx-cal-d em{position:absolute;top:.35rem;right:.35rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent,#7a2e2a)}" +
-      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}.lx-cal-none{opacity:.35}.lx-cal-away{border-style:dashed}.lx-cal-away b{color:var(--muted,#777)}" +
-      ".lx-cal-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .6rem}.lx-cal-bar strong{font-size:1rem}" +
-      ".lx-cal-step{width:2.4rem;height:2.4rem;border:1px solid var(--rule,#ddd);border-radius:50%;background:none;color:inherit;font:600 1.3rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}.lx-cal-step:disabled{opacity:.3;cursor:default}" +
-      ".lx-tp-foot{margin-top:1rem;font-size:.85rem}.lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
+      ".lx-cal-now{border:2px solid var(--accent,#7a2e2a);background:color-mix(in srgb,var(--accent,#7a2e2a) 8%,transparent)}" +
+      ".lx-cal-none{opacity:.35}" +
+      ".lx-cal-away{border-style:dashed}" +
+      ".lx-cal-away b{color:var(--muted,#777)}" +
+      ".lx-cal-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .6rem}" +
+      ".lx-cal-bar strong{font-size:1rem}" +
+      ".lx-cal-step{width:2.4rem;height:2.4rem;border:1px solid var(--rule,#ddd);border-radius:50%;background:none;color:inherit;font:600 1.3rem/1 var(--sans,system-ui,sans-serif);cursor:pointer}" +
+      ".lx-cal-step:disabled{opacity:.3;cursor:default}" +
+      ".lx-tp-foot{margin-top:1rem;font-size:.85rem}" +
+      ".lx-tp-foot a{color:var(--accent,#7a2e2a);font-weight:600;text-decoration:none}";
     document.head.appendChild(st);
   }
   function startTabs() {
     if ((!tabsWanted && !facingBook()) || !isChapter || !manifest || tabsBar) return;
     loadJourney().then(function () {
-      if (tabsWanted) buildTabs();
-      facingCheck();
+      if (held) {   /* swap the held room for the real thing in one step, so nothing re-flows in between */
+        var was = keepBlock(), two = held.facing;
+        dropShape();
+        if (two && facingWanted() && facingTabs().length) root.classList.add("lx-facing"), root.classList.toggle("lx-facing-left", facingSide === "left"), facingStyle(), holdFacing = true;
+        if (tabsWanted) buildTabs(was);
+        holdFacing = false;
+        facingCheck(was);
+        if (!facing) { root.classList.remove("lx-facing", "lx-facing-left"); layoutAt(was); }
+      } else {
+        if (tabsWanted) buildTabs();
+        facingCheck();
+      }
+      saveShape();
       /* A link can open a layer: ch-012.html?tab=pictures#d1804-08-30 (the journey map's tab bar uses this). */
       var want = params.get("tab");
       if (want && want !== tabNow && tabList.some(function (t) { return t.id === want; })) openTab(want);
@@ -3453,13 +3559,13 @@
       if (!on && tabNow === t.id) openTab(tabText);
     });
   }
-  function buildTabs() {
+  function buildTabs(at) {
     if (tabsBar) return;
     tabList = tabsFor();
     if (tabList.length < 2) return;
     /* The bar takes room from the page, so the text reflows: keep the reader's place (a shared link's paragraph first). */
     var hashEl = hashIds()[0] && document.getElementById(hashIds()[0]);
-    var keep = hashEl && onThisPage(hashEl) ? hashEl : currentBlock();
+    var keep = at || (hashEl && onThisPage(hashEl) ? hashEl : currentBlock());
     tabsStyle();
     root.classList.add("lx-tabs-on");
     tabsBar = el("nav", "lx-ui lx-tabs");
@@ -3490,16 +3596,8 @@
     });
     tabsBar.addEventListener("scroll", tabFade, { passive: true });
     document.body.appendChild(tabsBar);
-    /* More tabs than fit: fade the edge they hide behind, so the bar reads as one that scrolls. */
-    var tabsFade = function () {
-      var x = tabsBar.scrollLeft, more = tabsBar.scrollWidth - tabsBar.clientWidth > 2;
-      tabsBar.classList.toggle("lx-more-r", more && x < tabsBar.scrollWidth - tabsBar.clientWidth - 2);
-      tabsBar.classList.toggle("lx-more-l", more && x > 2);
-    };
-    tabsBar.addEventListener("scroll", tabsFade, { passive: true });
-    window.addEventListener("resize", tabsFade);
-    setTimeout(tabsFade, 0);
-    layout(); goTo(keep);
+    layoutAt(keep);
+    placeDock();
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
@@ -3787,19 +3885,21 @@
   /* ---------- journey books (a journal kept day by day, with journey/route.json) ----------
      A Text tab that picks the journal keeper (all, Lewis, Clark…), a map that follows the camps, the day's pictures, and a calendar. */
   var journey = null, journeyCal = null;   /* journeyCal: the route, kept only for the Calendar, on a chapter with no days */
+  var journeySites = null;   /* settles once the sites and campgrounds are in, or have failed */
   function loadJourney() {
     if (!section.querySelector("section.day[id^='d']")) {
       if (!facingBook()) return Promise.resolve(null);
       return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j && j.all && j.all.length) journeyCal = j; return null; }).catch(function () { return null; });
     }
-    return fetch("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    return ask("journey/route.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.days) return null;
       journey = j;
       journeyPlates();
       /* A book may add sites to visit today (journey/sites.json): the map then offers a "Today" view. */
       if (!j.sites) return j;
-      return fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+      /* Only the map needs these, so the tabs and the facing page do not wait for them. */
+      journeySites = fetch("journey/" + j.sites).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
         if (t && t.sites) journey.today = t;
         /* …and the nearest campground today to each camp (journey/campgrounds.json), shown on the same view. */
         if (!t || !j.campgrounds) return j;
@@ -3808,6 +3908,7 @@
           return j;
         });
       }).catch(function () { return j; });
+      return j;
     }).catch(function () { return null; });
   }
   function journeyToday(now) {
@@ -3872,7 +3973,10 @@
     if (h) goTo(h); else show(0);
   }
   function niceDate(d) { var M = "January February March April May June July August September October November December".split(" "); return +d.slice(8) + " " + M[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
-  function journeyDay(date) { var out = null; journey.days.forEach(function (d) { if (d.date === date) out = d; }); return out; }
+  function journeyDay(date) {
+    if (!journey.byDate) { journey.byDate = {}; journey.days.forEach(function (d) { journey.byDate[d.date] = d; }); }
+    return journey.byDate[date] || null;
+  }
   /* The book's pictures, placed on the day they belong to: animals, woodcuts and other plates on their day,
      Bodmer plates and Clark's maps on the first day of their stretch in each chapter. */
   function journeyPlates() {
@@ -4075,7 +4179,7 @@
     }
   };
   function journeyMap(box, head) {
-    var date = nowDate(), today = journeyDay(date), data = journeyMapData(today);
+    var date = nowDate(), today = journeyDay(date);
     var list = [], seen = {};
     journey.days.forEach(function (d) {
       if (d.ch !== chapterNo || !d.place || seen[d.place]) return;
@@ -4088,9 +4192,10 @@
         return '<button class="lx-tp-item' + (x.now ? " lx-tp-now" : "") + '" data-fly="' + esc(x.p.id) + '">' + hereTag(x.now) + "<strong>" + esc(x.p.name) +
           ' <small style="font-weight:400;color:var(--muted)">' + esc(niceDate(x.d.date)) + "</small></strong>" + (x.p.about ? "<p>" + esc(x.p.about) + "</p>" : "") + "</button>";
       }) + '<p class="lx-tp-foot"><a href="journey/">Fly the whole journey ›</a></p>';
-    loadMapScript().then(function (L) {
-      if (!L || !tabPanel) return;
-      var m = L.create(box.querySelector(".lx-tp-map"), { data: data, compact: false });
+    Promise.all([loadMapScript(), journeySites]).then(function (r) {
+      var L = r[0], spot = box.querySelector(".lx-tp-map");
+      if (!L || !tabPanel || !spot) return;
+      var m = L.create(spot, { data: journeyMapData(today), compact: false });
       tabMap = m;
       m.update(today ? today.h : null, [], false);
     }).catch(function () {});
@@ -4120,15 +4225,16 @@
     var st = document.createElement("style");
     st.id = "lx-facing-css";
     st.textContent =
-      "html.lx-facing body{padding-right:50%}html.lx-facing.lx-facing-left body{padding-right:0;padding-left:50%}" +
-      "html.lx-facing .lx-tabpanel{right:50%}html.lx-facing.lx-facing-left .lx-tabpanel{right:0;left:50%}" +
+      "html.lx-facing body{padding-right:50%}" +
+      "html.lx-facing.lx-facing-left body{padding-right:0;padding-left:50%}" +
+      "html.lx-facing .lx-tabpanel{right:50%}" +
+      "html.lx-facing.lx-facing-left .lx-tabpanel{right:0;left:50%}" +
       "html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=map],html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=pictures]{display:none}" +
-      ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);" +
-        "font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
+      ".lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}" +
       "html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}" +
-      /* Leave the outer edge strip (the page-turn arrow) its own gutter, so the map or picture stops short of it
-         instead of running flush to the screen edge under an invisible click zone. */
-      ".lx-fp{padding-right:44px}html.lx-facing-left .lx-fp{padding-right:0;padding-left:44px}html.lx-scroll .lx-fp{padding-left:0;padding-right:0}" +
+      ".lx-fp{padding-right:44px}" +
+      "html.lx-facing-left .lx-fp{padding-right:0;padding-left:44px}" +
+      "html.lx-scroll .lx-fp{padding-left:0;padding-right:0}" +
       ".lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}" +
       ".lx-fp-body>*{flex:none}" +
       ".lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}" +
@@ -4136,32 +4242,35 @@
       ".lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}" +
       ".lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}" +
       ".lx-fp-vid{display:block;flex:1 1 auto;min-height:0;width:100%;max-height:100%;object-fit:contain;background:#000;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12)}" +
-      ".lx-film{position:relative}.lx-film::after{content:'\\25B6';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}" +
+      ".lx-film{position:relative}" +
+      ".lx-film::after{content:'\\25B6';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}" +
       ".lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}" +
       ".lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}" +
       ".lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}" +
       ".lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}" +
       ".lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:.4rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}" +
       ".lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}" +
-      ".lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}.lx-fp-strip button:hover{opacity:1}" +
+      ".lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}" +
+      ".lx-fp-strip button:hover{opacity:1}" +
       ".lx-fp-strip img{display:block;height:64px;width:auto;max-width:120px;object-fit:cover;border-radius:.2rem}" +
       ".lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:.8rem 0 0}" +
       ".lx-fp-empty{color:var(--muted,#777);text-align:center;margin:auto;max-width:22rem;font-size:.95rem}" +
       ".lx-fp-map{flex:1;min-height:0}" +
-      ".lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}.lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}" +
+      ".lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}" +
+      ".lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}" +
       ".lx-fp-tabs .lx-fp-swap{flex:0 0 auto;min-width:3.2rem}" +
       "@media print{.lx-fp{display:none}html.lx-facing body{padding:0}}";
     document.head.appendChild(st);
   }
-  function facingCheck() {
+  function facingCheck(at) {
     if (!isChapter || !manifest) return;
     var want = facingWanted() && facingTabs().length > 0;
-    if (want && !facing) facingStart();
+    if (want && !facing) facingStart(at);
     else if (!want && facing) facingStop();
   }
-  function facingStart() {
+  function facingStart(at) {
     facingStyle();
-    var tabs = facingTabs(), keep = keepBlock();
+    var tabs = facingTabs(), keep = at || keepBlock();
     /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
     var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
@@ -4188,6 +4297,7 @@
       e.preventDefault(); e.stopPropagation();
       bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
     });
+    if (!tabsWanted) bar.style.display = "none";   /* Tabs off means no bar on the facing page either */
     pane.appendChild(bar);
     if (!document.querySelector(".lx-tabs:not(.lx-fp-tabs)")) { tabsStyle(); }
     document.body.appendChild(pane);
@@ -4197,7 +4307,7 @@
     root.classList.add("lx-facing");
     textTabLook();
     facingSides();
-    layout(); goTo(keep);
+    layoutAt(keep);
     facingShow(facing.now);
   }
   function facingSides() {
@@ -4212,7 +4322,7 @@
     facing.pane.remove(); facing = null;
     root.classList.remove("lx-facing", "lx-facing-left");
     textTabLook();
-    layout(); goTo(keep); placePanel();
+    layoutAt(keep); placePanel();
   }
   function facingShow(id) {
     if (!facing) return;
@@ -4309,11 +4419,18 @@
       var date = nowDate(), today = journeyDay(date);
       var cap = today ? "Camp, " + esc(niceDate(date)) + ": <strong>" + esc(today.label || "on the river") + "</strong>" + (today.approx ? " (approximate)" : "") : "";
       if (facing.mapKey === date && facing.map) { var c0 = box.querySelector(".lx-fp-cap span"); if (c0) c0.innerHTML = cap; return; }
-      if (facing.map) { facing.map.destroy(); facing.map = null; }
       facing.mapKey = date;
+      if (facing.map && facing.map.setData) {   /* a new day moves the same map: building one is the slowest thing a page does */
+        facing.map.setData(journeyMapData(today));
+        facing.map.update(today ? today.h : null, [], false);
+        var c1 = box.querySelector(".lx-fp-cap span"); if (c1) c1.innerHTML = cap;
+        return;
+      }
+      if (facing.map) { facing.map.destroy(); facing.map = null; }
       box.classList.add("lx-fp-full");
       box.innerHTML = '<div class="lx-fp-map"></div><p class="lx-fp-cap"><span>' + cap + '</span><span class="lx-ai">Camps placed by AI, approximate. <a href="journey/">Fly the whole journey ›</a></span></p>';
-      loadMapScript().then(function (L) {
+      Promise.all([loadMapScript(), journeySites]).then(function (r) {
+        var L = r[0];
         if (!L || !facing || facing.now !== "map" || facing.mapKey !== date) return;
         var m = L.create(box.querySelector(".lx-fp-map"), { data: journeyMapData(today), compact: false });
         facing.map = m;
@@ -4337,7 +4454,7 @@
     var now = facing.map.sceneAt(here.at), c = box.querySelector(".lx-fp-cap span");
     if (c) c.innerHTML = now ? (nonFiction() ? "On the map: <strong>" : "The story is at <strong>") + esc(now.name) + "</strong>" : "";
   }
-  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); }, 160); });
+  window.addEventListener("resize", function () { setTimeout(function () { facingCheck(); if (facing && facing.map) facing.map.resize(); if (tabsBar || facing) saveShape(); }, 160); });
   /* While a panel is open, keys belong to it: no page turning underneath. */
   document.addEventListener("keydown", function (e) {
     if (!tabPanel || e.target.closest(".lx-tabs")) return;
@@ -4359,11 +4476,13 @@
   markBookmarks();
   if (!isChapter && file !== "index.html" && file !== "") { spoilers(); placesPage(); galleryPage(); }
   if (file === "index.html" || file === "") titlePage();
+  holdShape();
   layout();
   edgeStart();
   fromHash();
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
+    if (held && !manifest) { twoPages = held.two; dropShape(); }   /* book.json never came: plain text gets its room back */
     relabel();
     if (isChapter && arrivedShared) welcome();
     layout(); fromHash(); ready = true; remember();
