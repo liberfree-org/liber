@@ -61,7 +61,7 @@ NOTES = [
     (2, "Whylom, as olde stories tellen us", "The Knight’s Tale shortens Boccaccio’s long poem Teseida (about 1340)."),
     (2, "The grete theatre for a mile aboute", ""),
     (2, "What is this world? what asketh men to have", "Arcite’s dying question, among the most quoted lines in Chaucer."),
-    (3, "Whylom ther was dwellinge at Oxenford", "The Miller answers the Knight’s courtly romance with a fabliau: a short, bawdy comic tale of townspeople. The 1912 translators cut its most famous scene, so the modern version here borrows it from J. U. Nicolson’s 1934 translation."),
+    (3, "Whylom ther was dwellinge at Oxenford", "The Miller answers the Knight’s courtly romance with a fabliau: a short, bawdy comic tale of townspeople. The 1912 translators cut its most famous scene."),
     (3, "His Almageste and bokes grete and smale", "Ptolemy’s great book of astronomy. Nicholas also owns an astrolabe, an instrument Chaucer wrote a manual for."),
     (3, "He pleyeth Herodes on a scaffold hye", "In the town mystery plays Herod was the loudest part. The dainty Absolon is miscast."),
     (4, "At Trumpington, nat fer fro Cantebrigge", "Two miles south of Cambridge. The students, John and Aleyn, speak in a northern accent, one of the first dialect jokes in English literature."),
