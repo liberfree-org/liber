@@ -1,0 +1,610 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Trail map",
+ "description": "Up the Missouri to Westport, out along the Oregon Trail to Fort Laramie, among the Oglala in the Laramie Range, south to Bent’s Fort and home down the Santa Fe Trail.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "st-louis",
+ "author": "Parkman",
+ "view": {
+  "center": [
+   -99.5,
+   40.2
+  ],
+  "zoom": 4.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Missouri",
+   "about": "Starting point: the fur-trade capital on the Mississippi.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0007",
+    "c003-p0001",
+    "c005-p0046",
+    "c010-p0012",
+    "c014-p0064",
+    "c020-p0010",
+    "c022-p0002",
+    "c026-p0009",
+    "c027-p0025"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "westport",
+   "name": "Westport",
+   "lat": 39.05,
+   "lon": -94.59,
+   "region": "Missouri",
+   "about": "Frontier outfitting town, now part of Kansas City.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0009",
+    "c003-p0007",
+    "c006-p0027",
+    "c027-p0021"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "leavenworth",
+   "name": "Fort Leavenworth",
+   "lat": 39.35,
+   "lon": -94.92,
+   "region": "Kansas",
+   "about": "Army post on the Missouri, Kearny’s headquarters.",
+   "major": true,
+   "named": [
+    "c001-p0014",
+    "c002-p0015",
+    "c003-h",
+    "c004-p0016",
+    "c016-p0002",
+    "c027-p0018"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "kickapoo",
+   "name": "Kickapoo village",
+   "lat": 39.42,
+   "lon": -94.95,
+   "region": "Kansas",
+   "about": "The Kickapoo reserve north of the fort.",
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "big-blue",
+   "name": "Big Blue River",
+   "lat": 39.78,
+   "lon": -96.65,
+   "region": "Kansas",
+   "about": "A hard crossing on the trail.",
+   "named": [
+    "c005-h",
+    "c006-p0002"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "platte",
+   "name": "Platte River (Grand Island)",
+   "lat": 40.75,
+   "lon": -98.6,
+   "region": "Nebraska",
+   "about": "Where the trail met the Platte valley.",
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c005-p0001",
+    "c006-h",
+    "c007-p0001",
+    "c008-p0001",
+    "c010-p0001",
+    "c013-p0010",
+    "c020-p0022"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "south-fork",
+   "name": "South Fork crossing",
+   "lat": 41.08,
+   "lon": -101.93,
+   "region": "Nebraska",
+   "about": "The ford of the South Platte.",
+   "named": [
+    "c008-p0001",
+    "c020-p0022"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "ash-hollow",
+   "name": "Ash Hollow",
+   "lat": 41.28,
+   "lon": -102.11,
+   "region": "Nebraska",
+   "about": "Wooded ravine down to the North Platte.",
+   "named": [
+    "c008-p0019"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "scotts-bluff",
+   "name": "Scott’s Bluff",
+   "lat": 41.83,
+   "lon": -103.71,
+   "region": "Nebraska",
+   "about": "Landmark bluff on the North Platte.",
+   "named": [
+    "c008-p0021"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "horse-creek",
+   "name": "Horse Creek",
+   "lat": 41.93,
+   "lon": -104.03,
+   "region": "Nebraska",
+   "about": "Where the party met Smoke’s village moving.",
+   "named": [
+    "c008-p0024",
+    "c020-p0010"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "fort-laramie",
+   "name": "Fort Laramie",
+   "lat": 42.2,
+   "lon": -104.56,
+   "region": "Wyoming",
+   "about": "The fur post at the meeting of Laramie Creek and the North Platte.",
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0033",
+    "c007-p0022",
+    "c008-p0004",
+    "c009-h",
+    "c010-p0004",
+    "c012-p0001",
+    "c013-p0004",
+    "c014-p0046",
+    "c016-p0002",
+    "c019-p0001",
+    "c020-p0001",
+    "c021-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "la-bonte",
+   "name": "La Bonte’s Camp",
+   "lat": 42.6,
+   "lon": -105.35,
+   "region": "Wyoming",
+   "about": "Meeting place for the war party that never formed.",
+   "named": [
+    "c010-p0001",
+    "c011-p0008",
+    "c012-p0002",
+    "c013-p0001",
+    "c019-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "chugwater",
+   "name": "Chugwater",
+   "lat": 41.76,
+   "lon": -104.82,
+   "region": "Wyoming",
+   "about": "A creek south of Fort Laramie.",
+   "named": [
+    "c010-p0007",
+    "c019-p0029"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "black-hills",
+   "name": "Black Hills (Laramie Range)",
+   "lat": 41.9,
+   "lon": -105.4,
+   "region": "Wyoming",
+   "about": "Where Parkman lived with the Oglala village. Position approximate.",
+   "major": true,
+   "named": [
+    "c008-p0028",
+    "c011-p0015",
+    "c012-p0002",
+    "c013-p0030",
+    "c014-p0024",
+    "c015-p0019",
+    "c016-p0005",
+    "c017-h",
+    "c018-p0007",
+    "c020-p0003"
+   ],
+   "first": "c008-p0028"
+  },
+  {
+   "id": "medicine-bow",
+   "name": "Medicine Bow Mountains",
+   "lat": 41.35,
+   "lon": -106.3,
+   "region": "Wyoming",
+   "about": "The mountains the Oglala hunted toward in July.",
+   "named": [
+    "c013-p0066",
+    "c014-p0051",
+    "c015-p0019",
+    "c016-p0003",
+    "c018-p0014"
+   ],
+   "first": "c013-p0066"
+  },
+  {
+   "id": "st-vrain",
+   "name": "Fort St. Vrain",
+   "lat": 40.28,
+   "lon": -104.85,
+   "region": "Colorado",
+   "about": "An abandoned adobe fort on the South Platte.",
+   "named": [
+    "c020-p0025"
+   ],
+   "first": "c020-p0025"
+  },
+  {
+   "id": "cherry-creek",
+   "name": "Cherry Creek",
+   "lat": 39.75,
+   "lon": -105.0,
+   "region": "Colorado",
+   "about": "Where Denver now stands.",
+   "named": [
+    "c020-p0029"
+   ],
+   "first": "c020-p0029"
+  },
+  {
+   "id": "pikes-peak",
+   "name": "Pike’s Peak",
+   "lat": 38.84,
+   "lon": -105.04,
+   "region": "Colorado",
+   "about": "The great peak of the Front Range.",
+   "named": [
+    "c012-p0002",
+    "c020-p0029"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "fountain",
+   "name": "Fontaine qui Bouille",
+   "lat": 38.86,
+   "lon": -104.92,
+   "region": "Colorado",
+   "about": "Fountain Creek, followed south to the Arkansas.",
+   "named": [
+    "c020-p0037"
+   ],
+   "first": "c020-p0029"
+  },
+  {
+   "id": "pueblo",
+   "name": "The Pueblo",
+   "lat": 38.26,
+   "lon": -104.61,
+   "region": "Colorado",
+   "about": "Adobe post on the Arkansas.",
+   "major": true,
+   "named": [
+    "c020-p0014",
+    "c021-h"
+   ],
+   "first": "c020-p0014"
+  },
+  {
+   "id": "bents-fort",
+   "name": "Bent’s Fort",
+   "lat": 38.04,
+   "lon": -103.43,
+   "region": "Colorado",
+   "about": "The great trading post on the Arkansas.",
+   "major": true,
+   "named": [
+    "c016-p0002",
+    "c020-p0006",
+    "c021-h",
+    "c022-p0004",
+    "c023-p0003"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "pawnee-fork",
+   "name": "Pawnee Fork",
+   "lat": 38.18,
+   "lon": -99.1,
+   "region": "Kansas",
+   "about": "Crossing on the Santa Fe Trail.",
+   "named": [
+    "c023-p0005"
+   ],
+   "first": "c023-p0001"
+  },
+  {
+   "id": "cow-creek",
+   "name": "Cow Creek",
+   "lat": 38.33,
+   "lon": -98.33,
+   "region": "Kansas",
+   "about": "Last buffalo hunting on the way home.",
+   "named": [
+    "c027-p0014"
+   ],
+   "first": "c023-p0001"
+  },
+  {
+   "id": "council-grove",
+   "name": "Council Grove",
+   "lat": 38.66,
+   "lon": -96.49,
+   "region": "Kansas",
+   "about": "Gathering place of the Santa Fe caravans.",
+   "major": true,
+   "named": [
+    "c027-p0016"
+   ],
+   "first": "c023-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0002",
+   "kind": "scene",
+   "place": "st-louis"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "route",
+   "route": [
+    "st-louis",
+    "westport"
+   ],
+   "label": "By steamboat up the Missouri, April–May 1846"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "scene",
+   "place": "westport"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "leavenworth"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "kickapoo"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "westport",
+    "leavenworth",
+    "big-blue",
+    "platte",
+    "south-fork",
+    "ash-hollow",
+    "scotts-bluff",
+    "horse-creek",
+    "fort-laramie"
+   ],
+   "label": "Out along the Oregon Trail, May–June"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "big-blue"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "platte"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "south-fork"
+  },
+  {
+   "at": "c008-p0019",
+   "kind": "mention",
+   "place": "ash-hollow"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "mention",
+   "place": "scotts-bluff"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "mention",
+   "place": "horse-creek"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "fort-laramie"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "la-bonte"
+  },
+  {
+   "at": "c010-p0004",
+   "kind": "route",
+   "route": [
+    "fort-laramie",
+    "la-bonte"
+   ],
+   "label": "To La Bonte’s Camp, late June"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "mention",
+   "place": "chugwater"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "route",
+   "route": [
+    "la-bonte",
+    "black-hills"
+   ],
+   "label": "With Raymond to the Oglala village, July"
+  },
+  {
+   "at": "c014-p0027",
+   "kind": "scene",
+   "place": "black-hills"
+  },
+  {
+   "at": "c015-p0019",
+   "kind": "mention",
+   "place": "medicine-bow"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "fort-laramie"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "route",
+   "route": [
+    "black-hills",
+    "fort-laramie"
+   ],
+   "label": "Back to Fort Laramie, 1 August"
+  },
+  {
+   "at": "c020-p0014",
+   "kind": "mention",
+   "place": "pueblo"
+  },
+  {
+   "at": "c020-p0025",
+   "kind": "mention",
+   "place": "st-vrain"
+  },
+  {
+   "at": "c020-p0029",
+   "kind": "scene",
+   "place": "cherry-creek"
+  },
+  {
+   "at": "c020-p0029",
+   "kind": "route",
+   "route": [
+    "fort-laramie",
+    "chugwater",
+    "st-vrain",
+    "cherry-creek",
+    "fountain",
+    "pueblo",
+    "bents-fort"
+   ],
+   "label": "South along the mountains, August"
+  },
+  {
+   "at": "c020-p0029",
+   "kind": "mention",
+   "place": "pikes-peak"
+  },
+  {
+   "at": "c020-p0037",
+   "kind": "mention",
+   "place": "fountain"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bents-fort"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "route",
+   "route": [
+    "bents-fort",
+    "pawnee-fork",
+    "cow-creek",
+    "council-grove",
+    "westport"
+   ],
+   "label": "Home down the Arkansas and the Santa Fe Trail, September"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "scene",
+   "place": "pawnee-fork"
+  },
+  {
+   "at": "c027-p0014",
+   "kind": "mention",
+   "place": "cow-creek"
+  },
+  {
+   "at": "c027-p0016",
+   "kind": "scene",
+   "place": "council-grove"
+  }
+ ]
+}
