@@ -106,31 +106,10 @@
     });
   }
   function applyNotes(d, layerId) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var r = findQuote(p, q);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-note");
-        s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, true, function (it, i) { return tapSpan("lx-note", { note: i, layer: layerId || "notes" }); });
   }
   function applyMoney(d) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var r = findQuote(p, it.quote);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-money");
-        s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, false, function (it, i) { return tapSpan("lx-money", { money: i }); });
   }
   /* An anthology's people belong to their own story: a person (or their family) can say which
      chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
@@ -140,37 +119,11 @@
     var only = it.in || (fam && fam.in);
     return !Array.isArray(only) || only.indexOf(file) >= 0;
   }
-  var nameRe = null, nameIds = [], nameFile = null;
+  var names = null, nameFile = null;
   function applyPeople(d) {
-    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
-    if (!nameRe) {
-      var alts = [];
-      d.items.forEach(function (person) {
-        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
-      });
-      if (!alts.length) return;
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      nameIds = alts.map(function (a) { return a.id; });
-      nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/\./g, "\\.").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      nameRe.lastIndex = 0;
-      while ((m = nameRe.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) { found.push([m.index, m.index + m[0].length, nameIds[g - 1]]); break; }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-name");
-            s.dataset.person = f[2]; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (nameFile !== file) { names = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
+    if (!names) names = nameFinder(d.items.filter(function (person) { return inScope(person, d); }), function (person) { return person.id; }, true);
+    markNames(section, names, false, function (id) { return tapSpan("lx-name", { person: id }); });
   }
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
@@ -227,35 +180,7 @@
     }, 50);
   }
   function applyWiki(d, id) {
-    if (!d.re) {
-      var alts = [];
-      d.items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, i: i }); }); });
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      d.reIdx = alts.map(function (a) { return a.i; });
-      d.re = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    var seen = {};
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      d.re.lastIndex = 0;
-      while ((m = d.re.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
-          var i = d.reIdx[g - 1];
-          if (!seen[i]) { seen[i] = 1; found.push([m.index, m.index + m[0].length, i]); }
-          break;
-        }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-wiki");
-            s.dataset.wiki = f[2]; s.dataset.layer = id || "wiki"; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (!d.finder) d.finder = nameFinder(d.items, function (it, i) { return i; });
+    markNames(section, d.finder, true, function (i) { return tapSpan("lx-wiki", { wiki: i, layer: id || "wiki" }); });
   }
 

@@ -9,7 +9,6 @@
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
   /* An anthology can be read by several people from several recordings: the layer lists them in
      "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
      "rec" (its index). Without them, the layer's own fields cover every chapter.
@@ -64,25 +63,10 @@
       if (cont) startListening(blocks()[0], true);
     });
   }
-  /* Chapter time ("t" in the timings) runs across the chapter's segments, end to end. */
-  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
-  function audioNow() {
-    var s = listen.segs[listen.seg];
-    return listen.segAt[listen.seg] + Math.max(0, listen.audio.currentTime - s.from);
-  }
-  function seekAudio(v) {
-    var k = 0, a = listen.audio;
-    while (k + 1 < listen.segs.length && v >= listen.segAt[k + 1]) k++;
-    var s = listen.segs[k], at = s.from + Math.max(0, v - listen.segAt[k]);
-    if (k !== listen.seg || !a.getAttribute("src")) {
-      listen.seg = k; listen.seekTo = at;
-      a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
-    } else a.currentTime = at;
-  }
   /* The end of this segment: go on to the next one, or to the next chapter. */
   function segmentEnd() {
     if (!listen || listen.ending) return;
-    if (listen.seg + 1 < listen.segs.length) { seekAudio(listen.segAt[listen.seg + 1]); play(); return; }
+    if (listen.tape.nextPart()) { play(); return; }
     listen.ending = true;
     nextChapter();
   }
@@ -98,23 +82,14 @@
     playerBar();
     var i = readingIndex(from || currentBlock());
     if (listen.mode === "audio") {
-      var a = listen.audio = new Audio();
-      a.preload = "auto";
-      a.playbackRate = listen.rate;
+      listen.tape = makeTape(rec, listen.rate);
+      var a = listen.audio = listen.tape.audio;
       var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
-      listen.segs = segmentsOf(rec); listen.segAt = []; listen.seg = -1;
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      a.addEventListener("loadedmetadata", function () {
-        if (!listen) return;
-        if (listen.seekTo && Math.abs(a.currentTime - listen.seekTo) > 1) a.currentTime = listen.seekTo;
-        listen.seekTo = 0;
-        a.playbackRate = listen.rate;
-      });
       a.addEventListener("timeupdate", audioTick);
       a.addEventListener("play", function () { setPlaying(true); });
       a.addEventListener("pause", function () { if (!a.ended) setPlaying(false); });
       a.addEventListener("ended", segmentEnd);
-      seekAudio(t0);
+      listen.tape.seek(t0);
       a.addEventListener("error", function () {
         if (!listen || listen.audio !== a) return;
         var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
@@ -160,7 +135,7 @@
     var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
     i = Math.max(0, Math.min(max, i));
     if (listen.mode === "audio") {
-      seekAudio(audioTimes[i].t);
+      listen.tape.seek(audioTimes[i].t);
       setReading(i, 0);
       if (andPlay) play();
     } else if (listen.playing || andPlay) speakFrom(i);
@@ -230,27 +205,17 @@
   }
   function audioTick() {
     if (!listen || listen.mode !== "audio") return;
-    if (listen.seekTo) return;
-    var s = listen.segs[listen.seg];
-    if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
-    var t = audioNow() + 0.15, i = 0;
-    while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    if (listen.tape.seekTo) return;
+    if (listen.tape.partOver()) return segmentEnd();
+    var t = listen.tape.now() + 0.15, i = timeIndex(audioTimes, t);
     /* A journal keeper the reader has set aside: skip his entries in the recording too. */
     if (!audioTimes[i].el.getClientRects().length) {
       var j = i + 1;
       while (j < audioTimes.length && !audioTimes[j].el.getClientRects().length) j++;
-      if (j < audioTimes.length) seekAudio(audioTimes[j].t); else segmentEnd();
+      if (j < audioTimes.length) listen.tape.seek(audioTimes[j].t); else segmentEnd();
       return;
     }
-    var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
-    setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
-  }
-  /* Device voice: one sentence at a time (long utterances stall in some browsers). */
-  function pickVoice() {
-    var vs = speechSynthesis.getVoices(), lang = (manifest && manifest.language) || "en-GB";
-    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
-      vs.filter(function (v) { return v.lang === lang; })[0] ||
-      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+    setReading(i, timeWithin(audioTimes, i, t));
   }
   function speakFrom(i) {
     var list = blocks(), p = list[i];
@@ -259,20 +224,15 @@
     var gen = listen.gen;
     speechSynthesis.cancel();
     if (!p) return nextChapter();
-    var text = norm(p.textContent).trim();
-    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice();
     setReading(i, 0); setPlaying(true);
-    (function say() {
-      if (!listen || gen !== listen.gen) return;
-      if (k >= parts.length) return speakFrom(i + 1);
-      var u = new SpeechSynthesisUtterance(parts[k]);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-GB";
-      u.rate = listen.rate;
-      u.onend = function () { k++; if (listen && gen === listen.gen) { setReading(i, k / parts.length); say(); } };
-      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && listen && gen === listen.gen) { setPlaying(false); } };
-      speechSynthesis.speak(u);
-    })();
+    speakText(p.textContent, {
+      lang: (manifest && manifest.language) || "en-GB",
+      rate: function () { return listen.rate; },
+      alive: function () { return !!listen && gen === listen.gen; },
+      progress: function (f) { setReading(i, f); },
+      done: function () { speakFrom(i + 1); },
+      fail: function () { setPlaying(false); }
+    });
   }
   /* Listening carries on into the next chapter without leaving the page: the next chapter is
      fetched ahead, swapped in when this one ends, and the same audio element plays on. A new page
@@ -344,15 +304,7 @@
     var rec = recording();
     listen.idx = -1; listen.moved = false; listen.ending = false;
     if (listen.mode === "audio" && rec) {
-      var a = listen.audio;
-      listen.segs = segmentsOf(rec); listen.segAt = [];
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      var s0 = listen.segs[0];
-      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
-        /* The next chapter runs on in the same file: keep playing. */
-        listen.seg = 0;
-        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
-      } else { listen.seg = -1; seekAudio(0); }
+      listen.tape.carryOn(rec);
       setReading(0, 0);
       play();
     } else if (listen.mode === "voice") speakFrom(0);
@@ -387,7 +339,7 @@
     listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
     save("liber:rate", listen.rate);
     b.textContent = listen.rate + "×";
-    if (listen.audio) listen.audio.playbackRate = listen.rate;
+    if (listen.audio) listen.tape.setRate(listen.rate);
     else if (listen.playing) speakFrom(listen.idx);
   }
   function playerBar() {
