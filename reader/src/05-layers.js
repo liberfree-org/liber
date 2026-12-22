@@ -8,6 +8,7 @@
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
     music: { apply: applyMusic, remove: removeMusic },
+    regions: { apply: applyRegions, remove: removeRegions },
     mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -124,6 +125,41 @@
     if (nameFile !== file) { names = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
     if (!names) names = nameFinder(d.items.filter(function (person) { return inScope(person, d); }), function (person) { return person.id; }, true);
     markNames(section, names, false, function (id) { return tapSpan("lx-name", { person: id }); });
+  }
+
+  /* Page color (a "regions" layer): the paper takes a faint color from where the story is.
+     regions: { id: { title, paper: { light, sepia, dark } } }; items, in book order: { at, region }, each from its
+     paragraph on. Only the paper changes, never the ink. A theme the layer has no color for (E-ink) keeps its own.
+     The colors are kept on this device while the layer is on, so the next chapter opens in its color at once. */
+  var regions = load(bookKey + "regions", null);
+  function applyRegions(d) {
+    regions = { regions: d.regions || {}, items: d.items || [] };
+    save(bookKey + "regions", regions);
+    colorPage();
+  }
+  function removeRegions() {
+    regions = null;
+    try { localStorage.removeItem(bookKey + "regions"); } catch (e) {}
+    colorPage();
+  }
+  function themeNow() {
+    return root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+  function regionHere() {
+    if (!regions || !isChapter) return "";
+    /* Headings have no place in the order (c011-h), so a chapter's first page goes with its first paragraph. */
+    var list = [].slice.call(blocks()), b = list.slice(Math.max(0, list.indexOf(currentBlock()))).filter(function (n) { return /^c\d+-p/.test(n.id); })[0], at = "";
+    if (b) regions.items.forEach(function (it) { if (it.at <= b.id) at = it.region; });
+    return at;
+  }
+  function colorPage() {
+    var id = regionHere(), r = id && regions.regions[id], color = r && r.paper && r.paper[themeNow()];
+    if (/^#[0-9a-f]{6}$/i.test(color || "")) { root.style.setProperty("--paper", color); root.setAttribute("data-region", id); }
+    else { root.style.removeProperty("--paper"); root.removeAttribute("data-region"); }
+  }
+  if (window.matchMedia) {
+    var night = matchMedia("(prefers-color-scheme: dark)");
+    if (night.addEventListener) night.addEventListener("change", colorPage);
   }
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,

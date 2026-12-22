@@ -24,6 +24,8 @@ export const POEMS = { name: "poetry", slug: "the-rime-of-the-ancient-mariner", 
 export const MAPPED = { name: "map", slug: "around-the-world-in-eighty-days", chapter: 6, word: "Suez" };
 export const HEARD = { name: "read to me", slug: "a-christmas-carol", chapter: 2, word: "Marley" };
 export const FACING = { name: "facing pages", slug: "lewis-and-clark", chapter: 5, word: "river" };
+/* This chapter begins in one region and ends in another. */
+export const COLORED = { name: "page color", slug: "the-wonderful-wizard-of-oz", chapter: 11, word: "spectacles" };
 export const ALL = [PLAIN, POEMS, MAPPED, HEARD, FACING];
 
 export const file = (book, more = 0) => `ch-${String(book.chapter + more).padStart(3, "0")}.html`;

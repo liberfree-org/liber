@@ -15,6 +15,7 @@
   layout();
   edgeStart();
   fromHash();
+  if (regions) void getComputedStyle(document.body).backgroundColor;   /* the page opens in its color: only later changes fade */
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
     if (held && !manifest) { twoPages = held.two; dropShape(); }   /* book.json never came: plain text gets its room back */
