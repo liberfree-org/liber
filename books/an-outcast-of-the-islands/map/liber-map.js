@@ -30,11 +30,14 @@
     });
     return libPromise;
   }
-  function extras() {
+  /* The plain coastline (1 MB) is the whole basemap for a map without tiles, and the fallback when the tiles
+     do not load (offline). Under working tiles it is never seen, so it is not fetched. */
+  function coastline() { return fetch(here + "coast.geojson").then(function (r) { return r.json(); }).catch(function () { return null; }); }
+  function extras(withCoast) {
     if (extrasPromise) return extrasPromise;
     extrasPromise = Promise.all([
       fetch(here + "basemap.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch(here + "coast.geojson").then(function (r) { return r.json(); }).catch(function () { return null; })
+      withCoast ? coastline() : null
     ]);
     return extrasPromise;
   }
@@ -73,10 +76,10 @@
 
   /* create(container, {data, at, all, onReady, compact}) -> {update(at, pageIds), destroy()} */
   function create(box, opts) {
-    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, colours = null;
+    var d = opts.data, view = d.view || {}, inventor = d.author || "Austen", map = null, markers = {}, popup = null, ml = null, last = null, destroyed = false, coastAsked = false, colours = null;
     box.classList.add("lx-map");
     box.innerHTML = '<div class="lx-map-wait">Loading the map…</div>';
-    var ready = Promise.all([lib(), extras()]).then(function (r) {
+    var ready = Promise.all([lib(), extras(!(d.basemap && d.basemap.pmtiles))]).then(function (r) {
       if (destroyed) return;
       ml = r[0];
       var basemap = r[1][0], coast = r[1][1];
@@ -129,6 +132,11 @@
         box.innerHTML = '<div class="lx-map-wait">This browser cannot draw the map (it needs WebGL).</div>';
         return;
       }
+      if (tiles) map.on("error", function (e) {
+        if (coastAsked || !e || e.sourceId !== "protomaps") return;
+        coastAsked = true;
+        coastline().then(function (c) { if (c && map) map.getSource("coast").setData(c); });
+      });
       map.touchZoomRotate.disableRotation();
       /* Zoomed out, only the big places and the highlighted ones keep their names. */
       var zoomClass = function () { box.classList.toggle("lx-z-low", map.getZoom() < 9.6); };
@@ -476,6 +484,17 @@
         }
       });
     }
+    /* The same map for another day: new places and "now" marks, without building the map again. */
+    function setData(data) {
+      d = data;
+      ready.then(function () {
+        if (!map || destroyed) return;
+        if (popup) popup.remove();
+        Object.keys(markers).forEach(function (id) { markers[id].remove(); }); markers = {};
+        sitePins.concat(campPins).forEach(function (m) { m.remove(); }); sitePins = []; campPins = [];
+        if (d.today && todayMode !== "book") setToday(todayMode);
+      });
+    }
     function resize() { if (map) map.resize(); }
     function destroy() { destroyed = true; if (full) setFull(false, true); if (map) map.remove(); map = null; }
 
@@ -532,7 +551,7 @@
         if (markers[id]) showPlace(p);
       });
     }
-    return { update: update, resize: resize, destroy: destroy, sceneAt: sceneAt, fly: fly, ready: ready };
+    return { update: update, setData: setData, resize: resize, destroy: destroy, sceneAt: sceneAt, fly: fly, ready: ready };
   }
 
   window.LiberMap = { create: create, state: state };

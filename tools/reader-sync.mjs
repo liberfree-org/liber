@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Keeps every book's copy of the reader in step with one source, so a fix reaches all books at once.
-//   node tools/reader-sync.mjs           write: every books/<slug>/liber.js and style.css from the sources below
+//   node tools/reader-sync.mjs           write: every books/<slug>/liber.js, map/liber-map.js and style.css from the
+//                                        sources below
 //   node tools/reader-sync.mjs --check   report books whose copies differ (CI prints these as warnings)
 //
 // Sources:
 //   liber.js   books/read/liber.js (the reader; the Claude plugin copies it too, see tools/plugin/sync.mjs)
+//   map/liber-map.js  books/read/map/liber-map.js (only in books that have a map)
 //   style.css  books/pride-and-prejudice/style.css (the base), then tools/bulk/shapes.css for books made by the
 //              queue (poems, plays, notes), then tools/imagebook/figures.css for image-first books, then the
 //              book's own rules, kept below the line
@@ -22,6 +24,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BOOKS = join(REPO, "books");
 const check = process.argv.includes("--check");
 const READER = readFileSync(join(BOOKS, "read/liber.js"), "utf8");
+const MAP = readFileSync(join(BOOKS, "read/map/liber-map.js"), "utf8");
 const BASE = readFileSync(join(BOOKS, "pride-and-prejudice/style.css"), "utf8");
 const SHAPES = readFileSync(join(REPO, "tools/bulk/shapes.css"), "utf8");
 const FIGURES = readFileSync(join(REPO, "tools/imagebook/figures.css"), "utf8");
@@ -45,7 +48,7 @@ for (const slug of readdirSync(BOOKS).sort()) {
   if (!existsSync(bj)) continue;
   let pin = false;
   try { pin = JSON.parse(readFileSync(bj, "utf8")).readerPinned === true; } catch { /* libercheck reports bad JSON */ }
-  for (const [name, want] of [["liber.js", () => READER], ["style.css", (cur) => wantedStyle(cur)]]) {
+  for (const [name, want] of [["liber.js", () => READER], ["map/liber-map.js", () => MAP], ["style.css", (cur) => wantedStyle(cur)]]) {
     const f = join(dir, name);
     if (!existsSync(f)) continue;
     if (name === "style.css" && slug === "pride-and-prejudice") continue; // the base itself
