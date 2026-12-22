@@ -6,7 +6,7 @@
 //   node tools/reader-sync.mjs --check   list the books whose files differ, or whose scripts are committed, and exit 1 (CI)
 //
 // Sources:
-//   liber.js   books/read/liber.js (the reader; the Claude plugin copies it too, see tools/plugin/sync.mjs)
+//   liber.js   books/read/liber.js (built from reader/src by tools/reader/build.mjs)
 //   map/liber-map.js  books/read/map/liber-map.js (only in books that have a map)
 //   reader-lists.js, end-live.js  tools/end-pages/ (the scripts of a book's bookmark, note and ending pages)
 //   style.css  books/pride-and-prejudice/style.css (the base), then tools/bulk/shapes.css for books made by the

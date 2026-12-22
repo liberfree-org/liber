@@ -1,0 +1,10 @@
+.lx-edge{position:fixed;top:22%;bottom:22%;width:44px;z-index:6;border:0;margin:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted,#777);-webkit-tap-highlight-color:transparent}
+.lx-edge-prev{left:0}
+.lx-edge-next{right:0}
+@media (max-width:599px){.lx-edge{width:22px}}
+/* phones: narrow strips, so words near the margin stay tappable */
+.lx-edge span{font:300 2.4rem/1 var(--sans,system-ui,sans-serif);opacity:.5;transition:opacity 1.2s ease}
+.lx-edge:focus-visible span,.lx-edge:hover span{opacity:.8}
+html.lx-edge-quiet .lx-edge span{opacity:0}
+html.lx-scroll:not(.lx-sections) .lx-edge{display:none}
+@media print{.lx-edge{display:none}}
