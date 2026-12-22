@@ -13,6 +13,8 @@ import { passCookies, heldSlugs, book, paid, canSellHere, deployed, allowedIn } 
 
 export const GIFT_CODE = /^[A-Za-z0-9]{16}$/;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// A value inside an inline <script>: JSON, with "<" escaped so a name or note can never close the script.
+const js = (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 const clean = (v, n) => String(v || "").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 
 export async function edgeGift(env, body) {
@@ -71,16 +73,14 @@ ${bookLine(b)}
 <button class="btn" type="button" data-share hidden>Share…</button></p>
 ${view.claimed ? `<p><strong>Opened.</strong> ${to === "them" ? "The gift" : "Your gift to " + to} has been opened.</p>` : ""}
 <p class="small">The link opens the book once, for the first person who presses "Open my gift", so send it only to ${to}. Bought with an email? Your gifts are listed on <a href="/account/">your account page</a>, with their links.</p>
+${view.claimed ? "" : `<section class="gift-remind" aria-labelledby="remind-h"><h2 id="remind-h">Send it later?</h2>
+<p class="small">Put a reminder in your calendar for the day you want to send it, a birthday or a holiday. The gift link is in the reminder. Bookstream keeps no date and sends nothing.</p>
+<p><label>Remind me on <input type="date" name="when" required></label></p>
+<p class="actions"><button class="btn" type="button" data-ics>Add to calendar</button>
+<a class="btn" data-gcal href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener">Google Calendar</a></p></section>`}
 <p class="small"><a href="/gift/?c=${code}&amp;open=1">This gift is for me: open it here</a></p>
-<script>
-(function () {
-  try { var k = "bookstream:gifts", g = JSON.parse(localStorage.getItem(k) || "[]"); if (g.indexOf(${JSON.stringify(code)}) < 0) { g.push(${JSON.stringify(code)}); localStorage.setItem(k, JSON.stringify(g.slice(-50))); } } catch (e) {}
-  var c = document.querySelector("[data-copy]");
-  c.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(c.getAttribute("data-copy")); c.textContent = "Copied"; };
-  var s = document.querySelector("[data-share]");
-  if (navigator.share) { s.hidden = false; s.onclick = function () { navigator.share({ title: ${JSON.stringify(subject)}, text: ${JSON.stringify(body.replace(/Open your gift here: .*\n$/, ""))}, url: ${JSON.stringify(link)} }).catch(function () {}); }; }
-})();
-</script>`;
+<script type="application/json" id="gift-data">${js({ code, link, subject, body, to: view.to || "", title: b.title })}</script>
+<script defer src="/gift-page.js"></script>`;
 }
 
 function gifteeView(b, view, code, error) {
@@ -96,7 +96,7 @@ ${error ? `<p class="gift-error" role="alert">${error}</p>` : ""}
 <script>
 (function () {
   var f = document.querySelector(".gift-claim");
-  try { if (!/[?&]open=1/.test(location.search) && JSON.parse(localStorage.getItem("bookstream:gifts") || "[]").indexOf(${JSON.stringify(code)}) >= 0) location.replace("/gift/?c=${code}&sent=1"); } catch (e) {}
+  try { if (!/[?&]open=1/.test(location.search) && JSON.parse(localStorage.getItem("bookstream:gifts") || "[]").indexOf(${js(code)}) >= 0) location.replace("/gift/?c=${code}&sent=1"); } catch (e) {}
   function signedIn() { var A = window.LiberAccount; if (A && A.signedIn()) { var p = document.querySelector(".gift-acct"); if (p) p.textContent = "Signed in as " + (A.email() || "you") + ": the book will open on every device where you sign in."; } }
   window.addEventListener("liber-account", signedIn); signedIn();
   f.addEventListener("submit", function (e) {
