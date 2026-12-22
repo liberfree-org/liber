@@ -1,0 +1,322 @@
+#!/usr/bin/env node
+// Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
+// page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
+// for (lines of poetry, the story map, read to me, facing pages).
+//   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
+//   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
+//   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
+//   node tools/reader/reader-tests.mjs --prove             breaks the reader on purpose, one way at a time, and
+//                                                          fails unless the checks notice every break
+// Nothing is fetched from the internet: pictures and map tiles answer 404, and the recording is a silent stand-in.
+// Needs Playwright (npm install --no-save playwright && npx playwright install chromium). Exits 1 on a failure.
+// Licence: MIT, The Liber contributors.
+import { readFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { join } from "node:path";
+import { ALL, BOOKS, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+
+const args = process.argv.slice(2);
+const prove = args.includes("--prove");
+const readerAt = args.indexOf("--reader");
+const words = args.filter((a, i) => !a.startsWith("--") && !(readerAt >= 0 && i === readerAt + 1));
+const READER = readFileSync(readerAt >= 0 ? args[readerAt + 1] : join(BOOKS, "read/liber.js"), "utf8");
+
+/* ---------- what a reader sees ---------- */
+
+async function open(t, path) {
+  await t.page.goto(`${t.site.base}/${t.book.slug}/${path}`);
+  await settled(t.page);
+  return t.page.evaluate(look);
+}
+/** The next page, the way this device does it: a tap at the page's right edge, or the arrow key. */
+async function turn(t, dir = 1) {
+  if (t.size === "laptop") return t.page.keyboard.press(dir > 0 ? "ArrowRight" : "ArrowLeft");
+  const b = await t.page.locator("main").boundingBox();
+  await t.page.touchscreen.tap(b.x + b.width * (dir > 0 ? 0.96 : 0.04), b.y + b.height / 2);
+}
+const press = (t, target) => (t.size === "laptop" ? target.click() : target.tap());
+async function settings(t) {
+  await press(t, t.page.locator(".lx-aa:visible").first());
+  await t.page.waitForSelector(".lx-settings");
+}
+const shut = async (t) => { await t.page.keyboard.press("Escape"); await t.page.waitForSelector(".lx-sheet", { state: "detached" }); };
+
+/* ---------- the checks ---------- */
+
+async function pageTurns(t) {
+  let now = await open(t, file(t.book));
+  must(now.page === 1 && now.pages > 1, `opened on page ${now.page} of ${now.pages}`);
+  const read = new Set(now.seen), pages = now.pages;
+  for (let n = 1; n <= pages; n++) {
+    must(now.page === n && now.pages === pages, `page ${n} of ${pages} says ${now.page} of ${now.pages}`);
+    must(!now.cut.length, `text cut off on page ${n}: ${now.cut[0]}`);
+    now.seen.forEach((id) => read.add(id));
+    if (n === pages) break;
+    await turn(t);
+    now = await t.page.evaluate(look);
+  }
+  const missed = now.all.filter((id) => !read.has(id));
+  must(!missed.length, `never on screen: ${missed.slice(0, 3)}`);
+  await turn(t);
+  await t.page.waitForURL(`**/${file(t.book, 1)}*`, { timeout: 10000 }).catch(() => { throw new Error("the last page does not lead to the next chapter"); });
+  await settled(t.page);
+  await turn(t, -1);
+  await t.page.waitForURL(`**/${file(t.book)}*`, { timeout: 10000 }).catch(() => { throw new Error("the first page does not lead back a chapter"); });
+  await settled(t.page);
+  now = await t.page.evaluate(look);
+  must(now.page === now.pages, `going back a chapter landed on page ${now.page} of ${now.pages}`);
+}
+
+async function savedPlace(t) {
+  await open(t, file(t.book));
+  await turn(t);
+  const left = await t.page.evaluate(look);
+  must(left.page === 2, `turned to page ${left.page}, not 2`);
+  const back = await open(t, file(t.book));
+  must(back.page === 2 && back.seen.join() === left.seen.join(), `came back to page ${back.page}, not 2`);
+}
+
+async function shareLink(t) {
+  await open(t, file(t.book));
+  await turn(t);
+  const here = await t.page.evaluate(look);
+  await press(t, t.page.locator(".lx-share-btn"));
+  const url = await t.page.locator(".lx-share .lx-url").inputValue();
+  const id = decodeURIComponent(new URL(url).hash.slice(1));
+  must(here.seen.some((x) => id === x || id.startsWith(x + "-")), `shares ${id}, which is not on this page`);
+  /* A friend opens it, on a device that has never seen the book. */
+  const c = await t.browser.newContext({ ...SIZES[t.size], serviceWorkers: "block" });
+  try {
+    const p = await c.newPage();
+    await stayHome(c, t.site);
+    await p.goto(url);
+    await settled(p);
+    const shown = await p.evaluate(look);
+    must(shown.seen.some((x) => id === x || id.startsWith(x + "-")), `the link opens on page ${shown.page}, without ${id}`);
+    must(await p.locator(".lx-shared-p").count(), "the shared passage is not marked");
+  } finally { await c.close(); }
+}
+
+async function layers(t) {
+  await open(t, file(t.book));
+  const text = () => t.page.evaluate(() => [...document.querySelectorAll("main p[id]")].map((n) => n.textContent).join("\n"));
+  const before = await text();
+  for (const on of [true, false]) {
+    await settings(t);
+    await press(t, t.page.locator('.lx-settings [data-layer="notes"]'));
+    await t.page.waitForFunction((want) => !!document.querySelector("main .lx-note") === want, on, { timeout: 8000 })
+      .catch(() => { throw new Error(`notes ${on ? "never showed" : "stayed"} after turning them ${on ? "on" : "off"}`); });
+    await shut(t);
+    must(await text() === before, `turning notes ${on ? "on" : "off"} changed the author's words`);
+    if (!on) continue;
+    await open(t, file(t.book));
+    must(await t.page.locator("main .lx-note").count(), "notes were off again after a reload");
+    /* A note opens from the page it is on. */
+    const at = await t.page.evaluate(() => document.querySelector("main .lx-note").closest("[id]").id);
+    await open(t, `${file(t.book)}?at#${at}`);
+    await t.page.locator("main .lx-note").first().dispatchEvent("click");
+    must((await t.page.locator(".lx-sheet").innerText()).trim().length > 20, "the note is empty");
+    await shut(t);
+  }
+}
+
+async function settingsKept(t) {
+  const plain = await open(t, file(t.book));
+  await settings(t);
+  const size = () => t.page.evaluate(() => parseFloat(getComputedStyle(document.querySelector("main p[id]")).fontSize));
+  const small = await size();
+  await press(t, t.page.locator('[data-size="1"]'));
+  await press(t, t.page.locator('.lx-theme [data-theme="dark"]'));
+  await shut(t);
+  const check = async (when) => {
+    must(await size() > small, `text is not larger ${when}`);
+    must(await t.page.evaluate(() => document.documentElement.dataset.theme) === "dark", `the page is not dark ${when}`);
+  };
+  await check("after changing it");
+  const bigger = await open(t, file(t.book));
+  await check("after a reload");
+  must(bigger.pages >= plain.pages, "larger text takes fewer pages");
+  await settings(t);
+  await press(t, t.page.locator("[data-scroll]"));
+  await shut(t);
+  await open(t, file(t.book));
+  const room = await t.page.evaluate(() => { const m = document.querySelector("main"); m.scrollTop = 1e6; return m.scrollTop; });
+  must(room > 100, "Scroll does not scroll");
+}
+
+async function search(t) {
+  await open(t, file(t.book));
+  await press(t, t.page.locator(".lx-find-btn"));
+  await t.page.locator(".lx-find input").fill(t.book.word);
+  await t.page.keyboard.press("Enter");
+  const hit = async () => {
+    await t.page.waitForSelector("mark.lx-hit-now", { timeout: 15000 }).catch(() => { throw new Error(`"${t.book.word}" was not found`); });
+    await t.page.waitForTimeout(1400);   /* the reader checks the match's place again for this long */
+    const m = await t.page.evaluate(() => {
+      const r = document.querySelector("mark.lx-hit-now").getClientRects()[0], b = document.querySelector("main").getBoundingClientRect();
+      return { text: document.querySelector("mark.lx-hit-now").textContent, shown: r.left >= b.left - 1 && r.right <= b.right + 1 && r.top >= b.top - 1 && r.bottom <= b.bottom + 1,
+        count: document.querySelector(".lx-find-n").textContent, file: location.pathname };
+    });
+    must(m.text.toLowerCase() === t.book.word.toLowerCase(), `marked "${m.text}"`);
+    must(m.shown, `the match ${m.count} is off the page`);
+    return m;
+  };
+  const first = await hit();
+  must(/^\d+\/\d+/.test(first.count), `the count says "${first.count}"`);
+  /* On to a later chapter: the search goes with the reader. */
+  const here = await t.page.locator("mark.lx-hit").count();
+  must(here < 60, "pick a rarer word for this book");
+  for (let i = 0; i <= here && new URL(t.page.url()).pathname === first.file; i++) {
+    await press(t, t.page.locator(".lx-find-next"));
+    await t.page.waitForTimeout(150);
+  }
+  await t.page.waitForURL((u) => u.pathname !== first.file, { timeout: 5000 }).catch(() => { throw new Error("search never leaves this chapter"); });
+  await settled(t.page);
+  await hit();
+}
+
+/** Saved on the shelf, then opened with no signal, with the newest reader rather than the one it was saved with. */
+async function readOffline(t) {
+  const p = t.page, base = `${t.site.base}/read/`;
+  await p.goto(base);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.waitForFunction(async () => (await (await caches.open((await caches.keys()).find((k) => /^liber-shell-/.test(k)))).match("/read/liber.js")), null, { timeout: 15000 });
+  await p.goto("about:blank");
+  await p.goto(`${base}#add=${encodeURIComponent(`${t.site.base}/${t.book.slug}.liber`)}`);
+  await p.waitForSelector("a.open", { timeout: 30000 }).catch(() => { throw new Error("the book never reached the shelf"); });
+  await t.context.setOffline(true);
+  const url = `${base}books/${t.book.slug}/${file(t.book)}`;
+  await p.goto(url).catch(() => { throw new Error("the saved book does not open offline"); });
+  await settled(p);
+  await turn(t);
+  const now = await p.evaluate(look);
+  must(now.page === 2, "pages do not turn offline");
+  await p.goto(url);
+  await settled(p);
+  must((await p.evaluate(look)).page === 2, "the place is lost offline");
+}
+
+async function lines(t) {
+  await open(t, file(t.book));
+  await press(t, t.page.locator(".lx-share-btn"));
+  await press(t, t.page.locator('.lx-share [data-more="1"]'));
+  const url = await t.page.locator(".lx-share .lx-url").inputValue();
+  must(/#c003-p0001-l01~c003-p0001-l02$/.test(decodeURIComponent(url)), `two lines share as ${url.split("#")[1]}`);
+  await t.page.goto("about:blank");
+  await t.page.goto(url);
+  await settled(t.page);
+  must(await t.page.locator(".lx-shared-p").count() === 2, "the two lines are not marked");
+}
+
+async function storyMap(t) {
+  await open(t, file(t.book));
+  await settings(t);
+  await press(t, t.page.locator("[data-follow]"));
+  await t.page.waitForSelector(".lx-dock .lx-pin", { timeout: 20000 }).catch(() => { throw new Error("no pins on the map"); });
+  await t.page.waitForFunction(() => document.querySelector(".lx-dock-now")?.textContent.trim(), null, { timeout: 5000 }).catch(() => { throw new Error("the map does not say where the story is"); });
+  const box = await t.page.locator(".lx-dock-map").boundingBox(), text = await t.page.locator("main").boundingBox();
+  must(box.width > 150 && box.height > 100, "the map has no room");
+  must(box.x >= text.x + text.width - 1 || box.y >= text.y + text.height - 1 || box.y + box.height <= text.y + 1, "the map covers the text");
+  await press(t, t.page.locator(".lx-dock-close"));
+  must(!await t.page.locator(".lx-dock").count(), "the map does not close");
+}
+
+async function readToMe(t) {
+  await open(t, file(t.book));
+  await t.page.waitForTimeout(500);   /* the timings load after the page */
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]', { timeout: 10000 }).catch(() => { throw new Error("the recording does not play"); });
+  const reading = () => t.page.evaluate(() => document.querySelector("main .lx-reading")?.id || "");
+  const from = +(await reading()).slice(-4) || 0;
+  for (let i = 0; i < 12; i++) await press(t, t.page.locator('.lx-player [data-p="1"]'));
+  await t.page.waitForTimeout(1200);
+  const at = await reading(), now = await t.page.evaluate(look);
+  must(+at.slice(-4) >= from + 10, `twelve paragraphs on from ${from}, it reads ${at || "nothing"}`);
+  must(now.seen.includes(at), `it reads ${at}, which is not on screen`);
+  must(now.page > 1, "the page does not follow the voice");
+  await press(t, t.page.locator(".lx-pclose"));
+  must(!await t.page.locator(".lx-player, .lx-reading").count(), "it does not stop");
+}
+
+async function facing(t) {
+  await open(t, file(t.book));
+  const wide = t.size !== "phone";
+  if (wide) await t.page.waitForSelector(".lx-fp", { timeout: 8000 }).catch(() => { throw new Error("no facing page"); });
+  const at = await t.page.evaluate(() => { const r = (s) => { const n = document.querySelector(s); return n && n.getClientRects().length ? n.getBoundingClientRect().toJSON() : null; }; return { text: r("main"), pane: r(".lx-fp") }; });
+  must(!!at.pane === wide, wide ? "no facing page" : "a facing page on a phone");
+  if (!wide) return;
+  must(Math.abs(at.pane.width - innerHalf(t)) < 40 && Math.abs(at.text.width - innerHalf(t)) < 40, `text ${Math.round(at.text.width)} wide, facing page ${Math.round(at.pane.width)}`);
+  must(at.pane.left >= at.text.right - 1 || at.pane.right <= at.text.left + 1, "the facing page covers the text");
+}
+const innerHalf = (t) => SIZES[t.size].viewport.width / 2;
+
+const CHECKS = [
+  ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
+  ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
+  ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
+];
+
+/* ---------- running them ---------- */
+
+async function runOne(browser, site, { check, book, size, run }) {
+  const context = await browser.newContext({ ...SIZES[size], serviceWorkers: run === readOffline ? "allow" : "block" });
+  const page = await context.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.setDefaultTimeout(10000);
+  try {
+    await stayHome(context, site);
+    await run({ browser, context, page, site, book, size });
+    return errors.length ? `script error: ${errors[0]}` : "";
+  } catch (e) { return (errors.length ? `script error: ${errors[0]}; ` : "") + e.message.split("\n")[0]; }
+  finally { await context.close(); }
+}
+/** Runs jobs a few at a time and hands each result over as it comes. */
+async function pool(jobs, work) {
+  const queue = jobs.slice();
+  await Promise.all(Array.from({ length: Math.max(2, availableParallelism()) }, async () => { while (queue.length) await work(queue.shift()); }));
+}
+const jobs = CHECKS.flatMap(([check, books, run]) => books.flatMap((book) => Object.keys(SIZES).map((size) => ({ check, book, size, run, name: `${check}, ${book.name === check ? "" : book.name + ", "}${size}` }))));
+
+/* Ways to break the reader, each with the check that must notice. The text on the left has to be in liber.js:
+   when a refactor moves it, update the line here. */
+const BREAKS = [
+  ["page turns", "show(page + dir);", "show(page + dir * 2);"],
+  ["saved place", 'el = document.getElementById(place.id);', "el = null;"],
+  ["share link", 'location.origin + location.pathname) + "#" + id;', 'location.origin + location.pathname) + "#" + id.slice(0, -1);'],
+  ["layers", 'save(bookKey + "layers", layerOn);\n    return', "return"],
+  ["settings", 'save("liber:text-scale", SIZES[size]);', ""],
+  ["search", "if (want !== page) show(want);", ""],
+  ["offline", '  "use strict";', '  "use strict"; if (!navigator.onLine) return;'],
+  ["lines", 'id = run[0].id + (n > 1 ? "~" + run[n - 1].id : "")', "id = run[0].id"],
+  ["story map", "dockMap.sceneAt(here.at)", "null"],
+  ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
+  ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
+];
+
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+const started = Date.now();
+let bad = 0, ran = 0;
+if (prove) {
+  await pool(BREAKS, async ([check, from, to]) => {
+    ran++;
+    if (READER.split(from).length !== 2) { bad++; console.log(`FAIL ${check}: "${from}" is not in the reader exactly once; update BREAKS`); return; }
+    const site = await serve(READER.replace(from, () => to));
+    let why = "";
+    for (const job of jobs.filter((j) => j.check === check && (check === "facing pages" ? j.size === "tablet" : true)).slice(0, 3)) if (!why) why = await runOne(browser, site, job);
+    site.close();
+    if (!why) bad++;
+    console.log(`${why ? "ok  " : "FAIL"} broken ${check}: ${why ? "noticed (" + why + ")" : "nobody noticed"}`);
+  });
+} else {
+  const site = await serve(READER), chosen = jobs.filter((j) => words.every((w) => j.name.includes(w)));
+  if (!chosen.length) { console.log(`No check has all of these words: ${words.join(" ")}`); process.exit(1); }
+  await pool(chosen, async (job) => {
+    const t0 = Date.now(), why = await runOne(browser, site, job);
+    ran++; if (why) bad++;
+    console.log(`${why ? "FAIL" : "ok  "} ${job.name} (${((Date.now() - t0) / 1000).toFixed(1)} s)${why ? ": " + why : ""}`);
+  });
+  site.close();
+}
+await browser.close();
+console.log(`${ran - bad} of ${ran} passed in ${Math.round((Date.now() - started) / 1000)} s.`);
+process.exit(bad ? 1 : 0);

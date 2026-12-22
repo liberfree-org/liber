@@ -25,7 +25,7 @@ python3 -m http.server -d /tmp/liber-proof 8765 &  node tools/bulk/smoke.mjs htt
 
 Every book carries its own copy of the reader (`liber.js`) and stylesheet. After changing `books/read/liber.js`,
 `books/pride-and-prejudice/style.css` (the base), this folder's `shapes.css` or `tools/imagebook/figures.css`, run
-`node tools/reader-sync.mjs` to bring every book in step (CI warns about books that drift). Rules for one book only go
+`node tools/reader-sync.mjs` to bring every book in step (CI stops a pull request with a book that drifted). Rules for one book only go
 below the line `/* ---- This book only ---- */` in its `style.css`.
 
 Regression: `se_convert.py` on Standard Ebooks' Pride and Prejudice gives the same
