@@ -41,7 +41,8 @@
   var inBook = box.dataset.book || "";
 
   Promise.all([import(DIR + "lib/maplibre-gl.mjs"), window.pmtiles || script(DIR + "lib/pmtiles.js"),
-    fetch(DIR + "homer-map.json").then(function (r) { return r.json(); })]).then(function (r) { start(r[0].default || r[0], r[2]); })
+    fetch(DIR + "homer-map.json").then(function (r) { return r.json(); }),
+    fetch(TILES + "homer-vector.pmtiles", { headers: { Range: "bytes=0-99" } }).then(function (r) { if (!r.ok) throw new Error("no tiles: " + r.status); if (r.status === 200 && r.body) r.body.cancel(); })]).then(function (r) { start(r[0].default || r[0], r[2]); })
     .catch(function (e) { if (window.console) console.warn("map", e); });
 
   function start(ml, d) {
