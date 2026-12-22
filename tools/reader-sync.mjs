@@ -86,9 +86,9 @@ if (readFileSync(TEMPLATE, "utf8") !== BASE + SHAPES) {
 }
 if (pinned.length) console.log(`Pinned (readerPinned in book.json), left alone: ${pinned.join(", ")}`);
 if (check) {
-  /* Git keeps one source of each script: a copy committed inside a book would go stale. */
+  /* Git keeps one source of each script: a copy committed inside a book would go stale. (books/components/ is checked by build.mjs.) */
   const inGit = execFileSync("git", ["ls-files", "books/*/liber.js", "books/*/reader-lists.js", "books/*/end-live.js", "books/*/map/liber-map.js"], { cwd: REPO, encoding: "utf8" })
-    .split("\n").filter((f) => f && !f.startsWith("books/read/") && !pins.has(f.split("/")[1]));
+    .split("\n").filter((f) => f && !/^books\/(read|components)\//.test(f) && !pins.has(f.split("/")[1]));
   for (const f of inGit) console.log(`::error file=${f}::${f} is a copy of the reader; git keeps only the source. Run: git rm --cached ${f}`);
   if (inGit.length) process.exitCode = 1;
   for (const d of drift) console.log(`::error file=${d}::${d} differs from its source. Run: node tools/reader-sync.mjs`);
