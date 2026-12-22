@@ -186,6 +186,13 @@ def build_plates(book, src, src_dir, book_title=""):
         if len(row) > 6 and row[6]:
             item["video"] = row[6]   # a film clip in the book folder; the picture is its poster
         items.append(item)
+    # Reading order: the facing page shows a chapter's pictures in turn, so one listed out of order holds back the rest.
+    text = {}
+    def place(it):
+        if it["ch"] not in text:
+            text[it["ch"]] = (book / f"ch-{it['ch']:03d}.html").read_text(encoding="utf-8")
+        return it["ch"], text[it["ch"]].index(f'id="{it["at"]}"')
+    items.sort(key=place)
     data = header(src, "plates")
     data["items"] = items
     write_json(book / "layers" / "plates.json", data)

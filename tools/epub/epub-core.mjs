@@ -359,7 +359,7 @@ ${navPoints}
     `<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>`,
     `<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>`,
     `<item id="css" href="epub.css" media-type="text/css"/>`,
-    ...order.filter((n) => n !== "nav.xhtml").map((n) => `<item id="${itemId(n)}" href="${esc(n)}" media-type="application/xhtml+xml"/>`),
+    ...order.filter((n) => n !== "nav.xhtml").map((n) => `<item id="${itemId(n)}" href="${esc(n)}" media-type="application/xhtml+xml"${/<svg[\s>]/.test(String(out.get(n) || "")) ? ' properties="svg"' : ""}/>`),
     ...[...resources].sort().map((f) => `<item id="${itemId(f)}" href="${esc(f)}" media-type="${MEDIA[f.split(".").pop().toLowerCase()]}"${f === cover ? ' properties="cover-image"' : ""}/>`),
   ];
   const opf = `<?xml version="1.0" encoding="UTF-8"?>

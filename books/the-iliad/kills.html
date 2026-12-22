@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who kills whom · The Iliad</title>
+<link rel="stylesheet" href="style.css">
+<link rel="prev" href="family-trees.html">
+<link rel="next" href="hear.html">
+<style>
+.paged .flow.extra { margin: 0 max(14px, calc(50vw - 40rem)) !important; }
+main { max-width: 82rem; }
+.flow.extra > p, .flow.extra .fam-note, .gl { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.flow.extra .extras-links { font-size: 0.85em; gap: 0 1.1rem; }
+.dg { overflow-x: auto; margin: 0.4rem 0 0.6rem; -webkit-overflow-scrolling: touch; }
+.dg svg { display: block; margin: 0 auto; font-family: var(--sans); fill: var(--ink); }
+.dg rect.b { fill: var(--sheet); stroke: var(--muted); stroke-width: 1; }
+.dg .n { font-size: 13px; font-weight: 600; }
+.dg a .n { fill: var(--accent); }
+.dg .s { font-size: 10.5px; fill: var(--muted); }
+.dg .p { font-size: 12px; fill: var(--accent); }
+.dg a:hover .n, .dg a:focus .n, .dg a:hover .p { text-decoration: underline; }
+.dg .ln { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+
+.k { --greek: #2f6f9f; --trojan: #b4552d; max-width: 44rem; margin: 0 auto; }
+html[data-theme="dark"] .k { --greek: #7db8e0; --trojan: #f0a078; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .k { --greek: #7db8e0; --trojan: #f0a078; } }
+.k h2 { font-weight: normal; font-size: 1.15rem; border-bottom: 1px solid var(--rule); margin-top: 2rem; }
+.k .tot { font: 0.95rem/1.5 var(--sans); }
+.k .bars { list-style: none; padding: 0; font: 0.85rem var(--sans); }
+.k .bars li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.6rem; align-items: center; margin: 0.22rem 0; }
+.k .bars span:first-child { text-align: right; }
+.k .bars b { font-weight: 600; margin-left: 0.4rem; }
+.k .bar { display: inline-block; height: 0.95rem; border-radius: 0 4px 4px 0; vertical-align: -0.15rem; background: var(--greek); }
+.k .bar.T { background: var(--trojan); }
+.k .key { font: 0.82rem var(--sans); color: var(--muted); }
+.k .key i { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; margin: 0 0.35rem 0 0.8rem; vertical-align: -0.1rem; background: var(--greek); }
+.k .key i.T { background: var(--trojan); }
+.k ul.list { list-style: none; padding: 0; font-size: 0.95em; }
+.k ul.list li { padding: 0.35rem 0 0.35rem 0.8rem; border-left: 3px solid var(--greek); margin: 0.3rem 0; }
+.k ul.list li.T { border-left-color: var(--trojan); }
+.k ul.list small { color: var(--muted); }
+</style>
+<script src="liber.js" defer></script>
+</head>
+<body>
+<nav class="chapter-nav top" aria-label="Pages"><a href="family-trees.html" rel="prev">‹ Back</a><a href="contents.html">Contents</a><a href="hear.html" rel="next">Hear the Greek ›</a></nav>
+<main>
+<div class="flow extra">
+<h1 class="extra-title">Who kills whom</h1>
+<p class="lede">Every named death in the war, Book by Book, with a link to the place where it happens. Books you have not reached stay hidden.</p>
+<div class="k">
+<p class="tot">Homer gives a name, or a count, to 267 killings: 213 Trojans and their allies, and 54 Greeks.</p>
+<h2>Who kills the most</h2>
+<p class="key">Killers: <i></i>Greek <i class="T"></i>Trojan or on Troy’s side</p>
+<ul class="bars">
+<li><span>Achilles</span><span><span class="bar A" style="width:82.0%"></span><b>36</b></span></li>
+<li><span>Diomed</span><span><span class="bar A" style="width:72.9%"></span><b>32</b></span></li>
+<li><span>Patroclus</span><span><span class="bar A" style="width:61.5%"></span><b>27</b></span></li>
+<li><span>Hector</span><span><span class="bar T" style="width:50.1%"></span><b>22</b></span></li>
+<li><span>Ulysses</span><span><span class="bar A" style="width:41.0%"></span><b>18</b></span></li>
+<li><span>Ajax son of Telamon</span><span><span class="bar A" style="width:34.2%"></span><b>15</b></span></li>
+<li><span>Teucer</span><span><span class="bar A" style="width:34.2%"></span><b>15</b></span></li>
+<li><span>Agamemnon</span><span><span class="bar A" style="width:27.3%"></span><b>12</b></span></li>
+<li><span>Antilochus</span><span><span class="bar A" style="width:20.5%"></span><b>9</b></span></li>
+<li><span>Menelaus</span><span><span class="bar A" style="width:18.2%"></span><b>8</b></span></li>
+<li><span>Meriones</span><span><span class="bar A" style="width:15.9%"></span><b>7</b></span></li>
+<li><span>Idomeneus</span><span><span class="bar A" style="width:13.7%"></span><b>6</b></span></li>
+<li><span>Aeneas</span><span><span class="bar T" style="width:13.7%"></span><b>6</b></span></li>
+<li><span>Mars and Hector</span><span><span class="bar T" style="width:13.7%"></span><b>6</b></span></li>
+<li><span>Leonteus</span><span><span class="bar A" style="width:11.4%"></span><b>5</b></span></li>
+<li><span>Euryalus</span><span><span class="bar A" style="width:9.1%"></span><b>4</b></span></li>
+<li><span>Polypoetes</span><span><span class="bar A" style="width:9.1%"></span><b>4</b></span></li>
+<li><span>Meges</span><span><span class="bar A" style="width:6.8%"></span><b>3</b></span></li>
+<li><span>Eurypylus</span><span><span class="bar A" style="width:6.8%"></span><b>3</b></span></li>
+<li><span>Paris</span><span><span class="bar T" style="width:6.8%"></span><b>3</b></span></li>
+<li><span>Polydamas</span><span><span class="bar T" style="width:6.8%"></span><b>3</b></span></li>
+<li><span>Agenor</span><span><span class="bar T" style="width:4.6%"></span><b>2</b></span></li>
+<li><span>Sarpedon</span><span><span class="bar T" style="width:4.6%"></span><b>2</b></span></li>
+<li><span>Glaucus</span><span><span class="bar T" style="width:4.6%"></span><b>2</b></span></li>
+<li><span>Deiphobus</span><span><span class="bar T" style="width:4.6%"></span><b>2</b></span></li>
+<li><span>Ajax son of Oileus</span><span><span class="bar A" style="width:4.6%"></span><b>2</b></span></li>
+<li><span>Peneleus</span><span><span class="bar A" style="width:4.6%"></span><b>2</b></span></li>
+</ul>
+<p class="key">One each: Acamas, Antiphus, Automedon, Helenus, Leitus, Lycomedes, Mars, Peirous, Polites, Thoas, Thrasymedes.</p>
+<p class="key">Achilles’s count takes in the twelve young Trojans he kills at the pyre, and Diomed’s the Thracians he kills asleep. Patroclus also kills twenty-seven men in three rushes in Book XVI whom Homer does not name; they are not counted. Six more fall to Mars and Hector together.</p>
+<section data-ch="4"><h2>Book IV</h2>
+<ul class="list">
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-004.html#c004-p0036">Echepolus</a> <small>(spear in the head)</small></li>
+<li class="T"><strong>Agenor</strong> kills <a href="ch-004.html#c004-p0036">Elephenor</a> <small>(spear in the side)</small></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-004.html#c004-p0037">Simoeisius</a> <small>(spear in the chest)</small></li>
+<li class="T"><strong>Antiphus</strong> kills <a href="ch-004.html#c004-p0037">Leucus</a> <small>(spear in the groin)</small></li>
+<li class="A"><strong>Ulysses</strong> kills <a href="ch-004.html#c004-p0037">Democoon</a> <small>(spear through the head)</small></li>
+<li class="T"><strong>Peirous</strong> kills <a href="ch-004.html#c004-p0039">Diores</a> <small>(hit with a rock, then spear in the gut)</small></li>
+<li class="A"><strong>Thoas</strong> kills <a href="ch-004.html#c004-p0039">Peirous</a> <small>(spear in the chest, sword in the gut)</small></li>
+</ul></section>
+<section data-ch="5"><h2>Book V</h2>
+<ul class="list">
+<li class="A"><strong>Diomed</strong> kills <a href="ch-005.html#c005-p0003">Phegeus</a> <small>(spear in the chest)</small>, <a href="ch-005.html#c005-p0016">Astynous</a> <small>(spear in the chest)</small>, <a href="ch-005.html#c005-p0016">Hypeiron</a> <small>(sword in the collarbone)</small>, <a href="ch-005.html#c005-p0016">Abas</a>, <a href="ch-005.html#c005-p0016">Polyidus</a>, <a href="ch-005.html#c005-p0016">Xanthus</a>, <a href="ch-005.html#c005-p0016">Thoon</a>, <a href="ch-005.html#c005-p0017">Echemmon</a>, <a href="ch-005.html#c005-p0017">Chromius</a>, <a href="ch-005.html#c005-p0027">Pandarus</a> <small>(spear in the nose)</small></li>
+<li class="A"><strong>Agamemnon</strong> kills <a href="ch-005.html#c005-p0004">Odius</a> <small>(spear in the back)</small>, <a href="ch-005.html#c005-p0043">Deicoon</a> <small>(spear in the stomach)</small></li>
+<li class="A"><strong>Idomeneus</strong> kills <a href="ch-005.html#c005-p0005">Phaesus</a> <small>(spear in the shoulder)</small></li>
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-005.html#c005-p0006">Scamandrius</a> <small>(spear in the back)</small>, <a href="ch-005.html#c005-p0046">Pylaemenes</a> <small>(spear in the collarbone)</small></li>
+<li class="A"><strong>Meriones</strong> kills <a href="ch-005.html#c005-p0007">Phereclus</a> <small>(spear in the buttock)</small></li>
+<li class="A"><strong>Meges</strong> kills <a href="ch-005.html#c005-p0008">Pedaeus</a> <small>(spear in the neck)</small></li>
+<li class="A"><strong>Eurypylus</strong> kills <a href="ch-005.html#c005-p0009">Hypsenor</a> <small>(sword takes off his arm)</small></li>
+<li class="T"><strong>Aeneas</strong> kills <a href="ch-005.html#c005-p0044">Crethon</a>, <a href="ch-005.html#c005-p0044">Orsilochus</a></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-005.html#c005-p0046">Mydon</a> <small>(sword in the head, trampled by his horses)</small></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-005.html#c005-p0049">Menesthes</a>, <a href="ch-005.html#c005-p0049">Anchialus</a></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-005.html#c005-p0049">Amphius</a> <small>(spear in the gut)</small></li>
+<li class="T"><strong>Sarpedon</strong> kills <a href="ch-005.html#c005-p0052">Tlepolemus</a> <small>(spear in the neck)</small></li>
+<li class="A"><strong>Ulysses</strong> kills <a href="ch-005.html#c005-p0053">Coeranus</a>, <a href="ch-005.html#c005-p0053">Alastor</a>, <a href="ch-005.html#c005-p0053">Chromius</a>, <a href="ch-005.html#c005-p0053">Alcandrus</a>, <a href="ch-005.html#c005-p0053">Halius</a>, <a href="ch-005.html#c005-p0053">Noemon</a>, <a href="ch-005.html#c005-p0053">Prytanis</a></li>
+<li class="T"><strong>Mars and Hector</strong> kills <a href="ch-005.html#c005-p0055">Teuthras</a>, <a href="ch-005.html#c005-p0055">Orestes</a>, <a href="ch-005.html#c005-p0055">Trechus</a>, <a href="ch-005.html#c005-p0055">Oenomaus</a>, <a href="ch-005.html#c005-p0055">Helenus</a>, <a href="ch-005.html#c005-p0055">Oresbius</a></li>
+<li class="T"><strong>Mars</strong> kills <a href="ch-005.html#c005-p0064">Periphas</a></li>
+</ul></section>
+<section data-ch="6"><h2>Book VI</h2>
+<ul class="list">
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-006.html#c006-p0003">Acamas</a> <small>(spear in the head)</small></li>
+<li class="A"><strong>Diomed</strong> kills <a href="ch-006.html#c006-p0004">Axylus</a>, <a href="ch-006.html#c006-p0004">Calesius</a></li>
+<li class="A"><strong>Euryalus</strong> kills <a href="ch-006.html#c006-p0005">Dresus</a>, <a href="ch-006.html#c006-p0005">Opheltius</a>, <a href="ch-006.html#c006-p0005">Aesepus</a>, <a href="ch-006.html#c006-p0005">Pedasus</a></li>
+<li class="A"><strong>Polypoetes</strong> kills <a href="ch-006.html#c006-p0005">Astyalus</a></li>
+<li class="A"><strong>Ulysses</strong> kills <a href="ch-006.html#c006-p0005">Pidytes</a> <small>(spear)</small></li>
+<li class="A"><strong>Teucer</strong> kills <a href="ch-006.html#c006-p0005">Aretaon</a></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-006.html#c006-p0005">Ablerus</a> <small>(spear)</small></li>
+<li class="A"><strong>Agamemnon</strong> kills <a href="ch-006.html#c006-p0005">Elatus</a>, <a href="ch-006.html#c006-p0006">Adrestus</a> <small>(spear in the side)</small></li>
+<li class="A"><strong>Leitus</strong> kills <a href="ch-006.html#c006-p0005">Phylacus</a></li>
+<li class="A"><strong>Eurypylus</strong> kills <a href="ch-006.html#c006-p0005">Melanthus</a></li>
+</ul></section>
+<section data-ch="7"><h2>Book VII</h2>
+<ul class="list">
+<li class="T"><strong>Paris</strong> kills <a href="ch-007.html#c007-p0003">Menesthius</a></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-007.html#c007-p0003">Eioneus</a> <small>(spear in the neck)</small></li>
+<li class="T"><strong>Glaucus</strong> kills <a href="ch-007.html#c007-p0003">Iphinous</a> <small>(spear in the shoulder)</small></li>
+</ul></section>
+<section data-ch="8"><h2>Book VIII</h2>
+<ul class="list">
+<li class="A"><strong>Diomed</strong> kills <a href="ch-008.html#c008-p0012">Eniopeus</a> <small>(spear in the chest)</small>, <a href="ch-008.html#c008-p0023">Agelaus</a> <small>(spear in the back)</small></li>
+<li class="A"><strong>Teucer</strong> kills <a href="ch-008.html#c008-p0025">Orsilochus</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Ormenus</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Ophelestes</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Daetor</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Chromius</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Lycophontes</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Amopaon</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0025">Melanippus</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0027">Gorgythion</a> <small>(arrow)</small>, <a href="ch-008.html#c008-p0028">Archeptolemus</a> <small>(arrow)</small></li>
+</ul></section>
+<section data-ch="10"><h2>Book X</h2>
+<ul class="list">
+<li class="A"><strong>Diomed</strong> kills <a href="ch-010.html#c010-p0040">Dolon</a> <small>(sword across the neck)</small>, <a href="ch-010.html#c010-p0041">Rhesus and twelve Thracians</a> <small>(killed in their sleep)</small></li>
+</ul></section>
+<section data-ch="11"><h2>Book XI</h2>
+<ul class="list">
+<li class="A"><strong>Agamemnon</strong> kills <a href="ch-011.html#c011-p0007">Bienor</a>, <a href="ch-011.html#c011-p0007">Oileus</a> <small>(spear in the head)</small>, <a href="ch-011.html#c011-p0008">Isus</a> <small>(spear in the chest)</small>, <a href="ch-011.html#c011-p0008">Antiphus</a> <small>(sword in the head)</small>, <a href="ch-011.html#c011-p0011">Pisander</a> <small>(spear in the chest)</small>, <a href="ch-011.html#c011-p0011">Hippolochus</a> <small>(sword cuts off his head)</small>, <a href="ch-011.html#c011-p0016">Iphidamas</a> <small>(sword in the neck)</small>, <a href="ch-011.html#c011-p0017">Coon</a> <small>(spear in the side)</small></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-011.html#c011-p0022">Asaeus</a>, <a href="ch-011.html#c011-p0022">Autonous</a>, <a href="ch-011.html#c011-p0022">Opites</a>, <a href="ch-011.html#c011-p0022">Dolops</a>, <a href="ch-011.html#c011-p0022">Opheltius</a>, <a href="ch-011.html#c011-p0022">Agelaus</a>, <a href="ch-011.html#c011-p0022">Aesymnus</a>, <a href="ch-011.html#c011-p0022">Orus</a>, <a href="ch-011.html#c011-p0022">Hipponous</a></li>
+<li class="A"><strong>Diomed</strong> kills <a href="ch-011.html#c011-p0025">Thymbraeus</a> <small>(spear in the chest)</small>, <a href="ch-011.html#c011-p0026">the two sons of Merops</a>, <a href="ch-011.html#c011-p0027">Agastrophus</a> <small>(spear in the hip)</small></li>
+<li class="A"><strong>Ulysses</strong> kills <a href="ch-011.html#c011-p0025">Molion</a>, <a href="ch-011.html#c011-p0026">Hippodamus</a>, <a href="ch-011.html#c011-p0026">Hypeirochus</a>, <a href="ch-011.html#c011-p0033">Deiopites</a> <small>(spear in the shoulder)</small>, <a href="ch-011.html#c011-p0033">Thoon</a>, <a href="ch-011.html#c011-p0033">Ennomus</a>, <a href="ch-011.html#c011-p0033">Chersidamas</a> <small>(spear in the groin)</small>, <a href="ch-011.html#c011-p0033">Charops</a>, <a href="ch-011.html#c011-p0033">Socus</a> <small>(spear in the back)</small></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-011.html#c011-p0037">Doryclus</a>, <a href="ch-011.html#c011-p0037">Pandocus</a>, <a href="ch-011.html#c011-p0037">Lysandrus</a>, <a href="ch-011.html#c011-p0037">Pyrasus</a>, <a href="ch-011.html#c011-p0037">Pylartes</a></li>
+<li class="A"><strong>Eurypylus</strong> kills <a href="ch-011.html#c011-p0043">Apisaon</a> <small>(spear in the liver)</small></li>
+</ul></section>
+<section data-ch="12"><h2>Book XII</h2>
+<ul class="list">
+<li class="A"><strong>Polypoetes</strong> kills <a href="ch-012.html#c012-p0008">Damasus</a> <small>(spear through the cheek)</small>, <a href="ch-012.html#c012-p0008">Pylon</a>, <a href="ch-012.html#c012-p0008">Ormenus</a></li>
+<li class="A"><strong>Leonteus</strong> kills <a href="ch-012.html#c012-p0008">Hippomachus</a> <small>(spear in the stomach)</small>, <a href="ch-012.html#c012-p0008">Antiphates</a> <small>(sword)</small>, <a href="ch-012.html#c012-p0008">Menon</a>, <a href="ch-012.html#c012-p0008">Iamenus</a>, <a href="ch-012.html#c012-p0008">Orestes</a></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-012.html#c012-p0019">Epicles</a> <small>(rock in the skull)</small></li>
+<li class="T"><strong>Sarpedon</strong> kills <a href="ch-012.html#c012-p0019">Alcmaon</a> <small>(spear in the body)</small></li>
+</ul></section>
+<section data-ch="13"><h2>Book XIII</h2>
+<ul class="list">
+<li class="A"><strong>Teucer</strong> kills <a href="ch-013.html#c013-p0015">Imbrius</a> <small>(spear in the ear)</small></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-013.html#c013-p0015">Amphimachus</a> <small>(spear in the chest)</small></li>
+<li class="A"><strong>Idomeneus</strong> kills <a href="ch-013.html#c013-p0030">Othryoneus</a> <small>(spear in the gut)</small>, <a href="ch-013.html#c013-p0031">Asius</a> <small>(spear in the neck)</small>, <a href="ch-013.html#c013-p0033">Alcathous</a> <small>(spear in the chest)</small>, <a href="ch-013.html#c013-p0037">Oenomaus</a> <small>(spear in the stomach)</small></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-013.html#c013-p0031">Asius’s charioteer</a> <small>(spear in the belly)</small>, <a href="ch-013.html#c013-p0039">Thoon</a> <small>(spear in the back)</small></li>
+<li class="T"><strong>Deiphobus</strong> kills <a href="ch-013.html#c013-p0032">Hypsenor</a> <small>(spear in the liver)</small>, <a href="ch-013.html#c013-p0037">Ascalaphus</a> <small>(spear in the shoulder)</small></li>
+<li class="T"><strong>Aeneas</strong> kills <a href="ch-013.html#c013-p0039">Aphareus</a> <small>(spear in the throat)</small></li>
+<li class="A"><strong>Meriones</strong> kills <a href="ch-013.html#c013-p0040">Adamas</a> <small>(spear in the groin)</small>, <a href="ch-013.html#c013-p0045">Harpalion</a> <small>(arrow in the buttock)</small></li>
+<li class="T"><strong>Helenus</strong> kills <a href="ch-013.html#c013-p0041">Deipyrus</a> <small>(sword on the head)</small></li>
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-013.html#c013-p0043">Pisander</a> <small>(sword in the head)</small></li>
+<li class="T"><strong>Paris</strong> kills <a href="ch-013.html#c013-p0046">Euchenor</a> <small>(arrow in the jaw)</small></li>
+</ul></section>
+<section data-ch="14"><h2>Book XIV</h2>
+<ul class="list">
+<li class="A"><strong>Ajax son of Oileus</strong> kills <a href="ch-014.html#c014-p0036">Satnius</a> <small>(spear in the side)</small></li>
+<li class="T"><strong>Polydamas</strong> kills <a href="ch-014.html#c014-p0036">Prothoenor</a> <small>(spear in the shoulder)</small></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-014.html#c014-p0037">Archelochus</a> <small>(spear in the neck)</small>, <a href="ch-014.html#c014-p0041">Hyrtius</a></li>
+<li class="T"><strong>Acamas</strong> kills <a href="ch-014.html#c014-p0038">Promachus</a> <small>(spear)</small></li>
+<li class="A"><strong>Peneleus</strong> kills <a href="ch-014.html#c014-p0039">Ilioneus</a> <small>(spear in the eye)</small></li>
+<li class="A"><strong>Meriones</strong> kills <a href="ch-014.html#c014-p0041">Morys</a>, <a href="ch-014.html#c014-p0041">Hippotion</a></li>
+<li class="A"><strong>Teucer</strong> kills <a href="ch-014.html#c014-p0041">Prothoon</a>, <a href="ch-014.html#c014-p0041">Periphetes</a></li>
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-014.html#c014-p0041">Hyperenor</a> <small>(spear in the side)</small></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-014.html#c014-p0041">Phalces</a>, <a href="ch-014.html#c014-p0041">Mermerus</a></li>
+</ul></section>
+<section data-ch="15"><h2>Book XV</h2>
+<ul class="list">
+<li class="T"><strong>Hector</strong> kills <a href="ch-015.html#c015-p0027">Stichius</a>, <a href="ch-015.html#c015-p0027">Arcesilaus</a>, <a href="ch-015.html#c015-p0036">Lycophron</a> <small>(spear in the head, below the ear)</small>, <a href="ch-015.html#c015-p0043">Schedius</a>, <a href="ch-015.html#c015-p0047">Periphetes</a> <small>(spear in the chest)</small></li>
+<li class="T"><strong>Aeneas</strong> kills <a href="ch-015.html#c015-p0027">Medon</a>, <a href="ch-015.html#c015-p0027">Iasus</a></li>
+<li class="T"><strong>Polydamas</strong> kills <a href="ch-015.html#c015-p0027">Mecisteus</a>, <a href="ch-015.html#c015-p0043">Otus</a></li>
+<li class="T"><strong>Polites</strong> kills <a href="ch-015.html#c015-p0027">Echius</a></li>
+<li class="T"><strong>Agenor</strong> kills <a href="ch-015.html#c015-p0027">Clonius</a></li>
+<li class="T"><strong>Paris</strong> kills <a href="ch-015.html#c015-p0027">Deiochus</a> <small>(spear through the back)</small></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-015.html#c015-p0035">Caletor</a> <small>(spear in the chest)</small>, <a href="ch-015.html#c015-p0043">Laodamas</a></li>
+<li class="A"><strong>Teucer</strong> kills <a href="ch-015.html#c015-p0037">Cleitus</a> <small>(arrow in the back of the neck)</small></li>
+<li class="A"><strong>Meges</strong> kills <a href="ch-015.html#c015-p0043">Croesmus</a> <small>(spear in the chest)</small></li>
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-015.html#c015-p0043">Dolops</a> <small>(spear in the back)</small></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-015.html#c015-p0043">Melanippus</a> <small>(spear in the chest)</small></li>
+</ul></section>
+<section data-ch="16"><h2>Book XVI</h2>
+<ul class="list">
+<li class="A"><strong>Patroclus</strong> kills <a href="ch-016.html#c016-p0019">Pyraechmes</a> <small>(spear in the shoulder)</small>, <a href="ch-016.html#c016-p0020">Areilycus</a> <small>(spear in the thigh)</small>, <a href="ch-016.html#c016-p0026">Pronous</a> <small>(spear in the chest)</small>, <a href="ch-016.html#c016-p0026">Thestor</a> <small>(spear in the head)</small>, <a href="ch-016.html#c016-p0026">Erylaus</a> <small>(rock on the head)</small>, <a href="ch-016.html#c016-p0026">Erymas</a>, <a href="ch-016.html#c016-p0026">Amphoterus</a>, <a href="ch-016.html#c016-p0026">Epaltes</a>, <a href="ch-016.html#c016-p0026">Tlepolemus</a>, <a href="ch-016.html#c016-p0026">Echius</a>, <a href="ch-016.html#c016-p0026">Pyris</a>, <a href="ch-016.html#c016-p0026">Ipheus</a>, <a href="ch-016.html#c016-p0026">Euippus</a>, <a href="ch-016.html#c016-p0026">Polymelus</a>, <a href="ch-016.html#c016-p0032">Thrasydemus</a> <small>(spear in the belly)</small>, <a href="ch-016.html#c016-p0033">Sarpedon</a> <small>(spear in the chest)</small>, <a href="ch-016.html#c016-p0039">Sthenelaus</a> <small>(rock on the head)</small>, <a href="ch-016.html#c016-p0046">Adrestus</a>, <a href="ch-016.html#c016-p0046">Autonous</a>, <a href="ch-016.html#c016-p0046">Echeclus</a>, <a href="ch-016.html#c016-p0046">Perimus</a>, <a href="ch-016.html#c016-p0046">Epistor</a>, <a href="ch-016.html#c016-p0046">Melanippus</a>, <a href="ch-016.html#c016-p0046">Elasus</a>, <a href="ch-016.html#c016-p0046">Mulius</a>, <a href="ch-016.html#c016-p0046">Pylartes</a>, <a href="ch-016.html#c016-p0049">Cebriones</a> <small>(rock in the head)</small></li>
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-016.html#c016-p0020">Thoas</a> <small>(spear in the chest)</small></li>
+<li class="A"><strong>Meges</strong> kills <a href="ch-016.html#c016-p0020">Amphiclus</a> <small>(spear in the leg)</small></li>
+<li class="A"><strong>Antilochus</strong> kills <a href="ch-016.html#c016-p0020">Atymnius</a> <small>(spear through the throat)</small></li>
+<li class="A"><strong>Thrasymedes</strong> kills <a href="ch-016.html#c016-p0020">Maris</a> <small>(spear in the shoulder)</small></li>
+<li class="A"><strong>Ajax son of Oileus</strong> kills <a href="ch-016.html#c016-p0020">Cleobulus</a> <small>(sword in the neck)</small></li>
+<li class="A"><strong>Peneleus</strong> kills <a href="ch-016.html#c016-p0021">Lycon</a> <small>(sword in the neck)</small></li>
+<li class="A"><strong>Meriones</strong> kills <a href="ch-016.html#c016-p0021">Acamas</a> <small>(spear in the shoulder)</small>, <a href="ch-016.html#c016-p0040">Laogonus</a> <small>(spear in the jaw)</small></li>
+<li class="A"><strong>Idomeneus</strong> kills <a href="ch-016.html#c016-p0021">Erymas</a> <small>(spear in the mouth)</small></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-016.html#c016-p0039">Epeigeus</a> <small>(rock on the head)</small>, <a href="ch-016.html#c016-p0053">Patroclus</a> <small>(struck by Apollo, speared by Euphorbus, finished by Hector)</small></li>
+<li class="T"><strong>Glaucus</strong> kills <a href="ch-016.html#c016-p0039">Bathycles</a> <small>(spear in the chest)</small></li>
+</ul></section>
+<section data-ch="17"><h2>Book XVII</h2>
+<ul class="list">
+<li class="A"><strong>Menelaus</strong> kills <a href="ch-017.html#c017-p0005">Euphorbus</a> <small>(spear in the throat)</small>, <a href="ch-017.html#c017-p0038">Podes</a> <small>(spear in the stomach)</small></li>
+<li class="A"><strong>Ajax son of Telamon</strong> kills <a href="ch-017.html#c017-p0019">Hippothous</a> <small>(spear in the head)</small>, <a href="ch-017.html#c017-p0019">Phorcys</a> <small>(spear in the gut)</small></li>
+<li class="T"><strong>Hector</strong> kills <a href="ch-017.html#c017-p0019">Schedius</a> <small>(spear in the collar)</small>, <a href="ch-017.html#c017-p0041">Coiranus</a> <small>(spear in the head)</small></li>
+<li class="T"><strong>Aeneas</strong> kills <a href="ch-017.html#c017-p0022">Leiocritus</a></li>
+<li class="A"><strong>Lycomedes</strong> kills <a href="ch-017.html#c017-p0022">Apisaon</a></li>
+<li class="A"><strong>Automedon</strong> kills <a href="ch-017.html#c017-p0034">Aretus</a> <small>(spear in the gut)</small></li>
+</ul></section>
+<section data-ch="20"><h2>Book XX</h2>
+<ul class="list">
+<li class="A"><strong>Achilles</strong> kills <a href="ch-020.html#c020-p0030">Iphition</a> <small>(spear in the head)</small>, <a href="ch-020.html#c020-p0031">Demoleon</a> <small>(spear in the head)</small>, <a href="ch-020.html#c020-p0031">Hippodamas</a> <small>(spear in the back)</small>, <a href="ch-020.html#c020-p0031">Polydorus</a> <small>(spear in the back)</small>, <a href="ch-020.html#c020-p0035">Dryops</a> <small>(spear in the neck)</small>, <a href="ch-020.html#c020-p0035">Demouchus</a> <small>(spear in the knee, then the sword)</small>, <a href="ch-020.html#c020-p0035">Laogonus</a> <small>(spear)</small>, <a href="ch-020.html#c020-p0035">Dardanus</a> <small>(sword)</small>, <a href="ch-020.html#c020-p0035">Tros</a> <small>(sword in the liver)</small>, <a href="ch-020.html#c020-p0036">Mulius</a> <small>(spear in the head)</small>, <a href="ch-020.html#c020-p0036">Echeclus</a> <small>(sword on the head)</small>, <a href="ch-020.html#c020-p0036">Deucalion</a> <small>(sword in the neck)</small>, <a href="ch-020.html#c020-p0036">Rhigmus</a> <small>(spear in the gut)</small>, <a href="ch-020.html#c020-p0036">Areithous</a> <small>(spear in the back)</small></li>
+</ul></section>
+<section data-ch="21"><h2>Book XXI</h2>
+<ul class="list">
+<li class="A"><strong>Achilles</strong> kills <a href="ch-021.html#c021-p0008">Lycaon</a> <small>(sword in the neck)</small>, <a href="ch-021.html#c021-p0010">Asteropaeus</a> <small>(sword in the stomach)</small>, <a href="ch-021.html#c021-p0011">Thersilochus</a>, <a href="ch-021.html#c021-p0011">Mydon</a>, <a href="ch-021.html#c021-p0011">Astypylus</a>, <a href="ch-021.html#c021-p0011">Mnesus</a>, <a href="ch-021.html#c021-p0011">Thrasius</a>, <a href="ch-021.html#c021-p0011">Ophelestes</a>, <a href="ch-021.html#c021-p0011">Oeneus</a></li>
+</ul></section>
+<section data-ch="22"><h2>Book XXII</h2>
+<ul class="list">
+<li class="A"><strong>Achilles</strong> kills <a href="ch-022.html#c022-p0022">Hector</a> <small>(spear through the throat)</small></li>
+</ul></section>
+<section data-ch="23"><h2>Book XXIII</h2>
+<ul class="list">
+<li class="A"><strong>Achilles</strong> kills <a href="ch-023.html#c023-p0015">twelve young Trojans</a> <small>(put to the sword at the pyre of Patroclus)</small></li>
+</ul></section>
+<h2>Wounded, but not killed</h2>
+<ul class="list">
+<li class="T" data-ch="4"><strong>Pandarus</strong> wounds <a href="ch-004.html#c004-p0010">Menelaus</a> <small>(arrow at the belt, breaking the truce)</small></li>
+<li class="T" data-ch="5"><strong>Pandarus</strong> wounds <a href="ch-005.html#c005-p0011">Diomed</a> <small>(arrow in the shoulder)</small></li>
+<li class="A" data-ch="5"><strong>Diomed</strong> wounds <a href="ch-005.html#c005-p0028">Aeneas</a> <small>(rock on the hip)</small></li>
+<li class="A" data-ch="5"><strong>Diomed</strong> wounds <a href="ch-005.html#c005-p0030">Venus</a> <small>(spear in the hand)</small></li>
+<li class="A" data-ch="5"><strong>Tlepolemus</strong> wounds <a href="ch-005.html#c005-p0052">Sarpedon</a> <small>(spear in the thigh)</small></li>
+<li class="A" data-ch="5"><strong>Diomed</strong> wounds <a href="ch-005.html#c005-p0064">Mars</a> <small>(spear in the belly, guided by Minerva)</small></li>
+<li class="T" data-ch="8"><strong>Hector</strong> wounds <a href="ch-008.html#c008-p0028">Teucer</a> <small>(rock on the collarbone; his bowstring breaks)</small></li>
+<li class="T" data-ch="11"><strong>Coon</strong> wounds <a href="ch-011.html#c011-p0017">Agamemnon</a> <small>(spear in the arm)</small></li>
+<li class="T" data-ch="11"><strong>Paris</strong> wounds <a href="ch-011.html#c011-p0029">Diomed</a> <small>(arrow through the foot)</small></li>
+<li class="T" data-ch="11"><strong>Socus</strong> wounds <a href="ch-011.html#c011-p0034">Ulysses</a> <small>(spear along the ribs)</small></li>
+<li class="T" data-ch="11"><strong>Paris</strong> wounds <a href="ch-011.html#c011-p0038">Machaon</a> <small>(arrow in the shoulder)</small></li>
+<li class="T" data-ch="11"><strong>Paris</strong> wounds <a href="ch-011.html#c011-p0043">Eurypylus</a> <small>(arrow in the thigh)</small></li>
+<li class="A" data-ch="12"><strong>Teucer</strong> wounds <a href="ch-012.html#c012-p0019">Glaucus</a> <small>(arrow in the arm)</small></li>
+<li class="A" data-ch="13"><strong>Meriones</strong> wounds <a href="ch-013.html#c013-p0038">Deiphobus</a> <small>(spear in the arm)</small></li>
+<li class="A" data-ch="13"><strong>Menelaus</strong> wounds <a href="ch-013.html#c013-p0042">Helenus</a> <small>(spear through the hand)</small></li>
+<li class="A" data-ch="14"><strong>Ajax son of Telamon</strong> wounds <a href="ch-014.html#c014-p0034">Hector</a> <small>(rock in the chest)</small></li>
+<li class="T" data-ch="21"><strong>Asteropaeus</strong> wounds <a href="ch-021.html#c021-p0010">Achilles</a> <small>(spear grazes the arm)</small></li>
+</ul>
+</div>
+<p class="credit">List checked against Samuel Butler’s text by Claude (AI) for the Liber edition, starting from Ian Johnston’s public domain list, Deaths in the Iliad. Not yet reviewed by a person.</p>
+</div>
+</main>
+<nav class="chapter-nav bottom" aria-label="Pages"><a href="family-trees.html" rel="prev">‹ Back</a><a href="contents.html">Contents</a><a href="hear.html" rel="next">Hear the Greek ›</a></nav>
+</body>
+</html>

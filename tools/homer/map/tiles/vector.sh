@@ -1,0 +1,1 @@
+python3 "$(dirname "$0")/vec.py" && tippecanoe -q -f -o out/homer-vector.pmtiles -Z0 -z12 --no-tile-size-limit --no-feature-limit --simplification=4 --no-tiny-polygon-reduction-at-maximum-zoom -L land:out/land.ndjson -L coast:out/coast.ndjson -L lakes:out/lakes.ndjson -L shore:out/shore_now.ndjson -L rivers:out/rivers.ndjson -n "Homer's world" -A "© OpenStreetMap contributors"

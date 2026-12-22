@@ -451,7 +451,8 @@ def generic_text_page(b):
         if a.get("role", "author") != "author":
             rows.append((ROLE_LABEL.get(a["role"], a["role"].title()), esc(a["name"])))
     if bk.get("published"):
-        rows.append(("First published", esc(bk["published"])))
+        y = str(bk["published"])
+        rows.append(("Composed", f"about {y[1:]} BCE") if y.startswith("-") else ("First published", esc(y)))
     if bk.get("source"):
         rows.append(("This text from", f'<a href="{esc(bk["source"])}">{esc(_host(bk["source"]))}</a>'))
     n = len(bk.get("chapters", []))
@@ -562,6 +563,8 @@ def generic_maps_page(b):
         rows.append(("How it was made", esc(p["by"])))
     if (p.get("basemap") or {}).get("note"):
         rows.append(("Map data", esc(re.sub(r"^.*?(?=Data ©)", "", p["basemap"]["note"]))))
+    if (b.root / "homer-map.html").exists():
+        rows.insert(0, ("The big map", '<a href="homer-map.html">The World of Homer</a>, the whole Mediterranean as it was about 1200 BCE'))
     out.append(dl(rows))
     order = {c["file"]: i for i, c in enumerate(b.book.get("chapters", []))}
 
@@ -582,7 +585,7 @@ def generic_maps_page(b):
 
 def generic_media_pages(root):
     """[(file, title, body_html)]: Text always; Pictures, Audio, Sound, Video and Maps when the book has them;
-    then the reader's own Bookmarks and My Notes."""
+    then the reader's own Bookmarks and My Notes, and Learn More for a book with a list in sideways/learn/."""
     b = Book(root)
     out = [("media-text.html", "Text", generic_text_page(b))]
     if (b.layer("plates") or {}).get("items"):
@@ -595,4 +598,7 @@ def generic_media_pages(root):
         out.append(("media-video.html", "Video", generic_video_page(b)))
     if (b.layer("places") or {}).get("places"):
         out.append(("media-maps.html", "Maps", generic_maps_page(b)))
-    return out + [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
+    out += [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
+    if learn_file(b).exists():
+        out.append(("media-learn-more.html", "Learn More", learn_page(b)))
+    return out
