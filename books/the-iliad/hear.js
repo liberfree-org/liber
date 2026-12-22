@@ -145,6 +145,7 @@
   list.onclick = function (e) {
     if (String(window.getSelection && getSelection()).length) return;
     var l = e.target.closest(".ln"), p = e.target.closest(".en");
+    if (l || p) e.stopPropagation();   // a tap on a line plays it: the reader must not turn the page too
     if (l) seek(find({ line: l.dataset.line, para: l.dataset.para }), true);
     else if (p) seek(find({ para: p.dataset.para }), true);
   };
@@ -154,7 +155,9 @@
     return get("hear/" + (b < 10 ? "0" : "") + b + ".json", "json").then(function (d) {
       return get(d.file, "text").then(function (h) {
         var doc = new DOMParser().parseFromString(h, "text/html"), t = {};
-        d.paras.forEach(function (p) { var e = doc.getElementById(p[0]); if (e) t[p[0]] = e.textContent.trim(); });
+        d.paras.forEach(function (p) { var e = doc.getElementById(p[0]); if (!e) return;
+          var v = [].map.call(e.querySelectorAll(".line"), function (l) { return l.textContent.trim(); });   // verse keeps its lines
+          t[p[0]] = v.length ? v.join("\n") : e.textContent.replace(/\s+/g, " ").trim(); });
         return t;
       }).catch(function () { return {}; }).then(function (t) {
         data = d; book = b; cur = -1; pick.value = b; keep("book", b);

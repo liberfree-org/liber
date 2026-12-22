@@ -1,0 +1,1377 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The wanderings of Ulysses and the journey of Telemachus, with every disputed stop marked as a guess.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The stops between Cape Malea and Ithaca have been argued over for 2,500 years; each is put where the oldest or strongest tradition puts it, and marked uncertain. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ithaca",
+ "author": "Homer",
+ "view": {
+  "center": [
+   18.5,
+   37.8
+  ],
+  "zoom": 4.4,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "lat": 38.367,
+   "lon": 20.72,
+   "region": "Ithaca and its neighbors",
+   "about": "The home of Ulysses, a small, steep island off western Greece. Most readers since antiquity have taken it to be the island called Ithaki today. Because Homer also says it lies low and farthest west, some modern scholars argue for Lefkada or for a western part of Kefalonia.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-h",
+    "c004-p0013",
+    "c005-p0018",
+    "c009-p0001",
+    "c010-p0003",
+    "c011-p0042",
+    "c012-p0004",
+    "c013-p0012",
+    "c014-h",
+    "c015-p0009",
+    "c016-p0001",
+    "c017-p0011",
+    "c018-p0028",
+    "c019-p0002",
+    "c020-p0001",
+    "c021-p0045",
+    "c022-p0002",
+    "c023-p0005",
+    "c024-p0009",
+    "c025-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "samos-w",
+   "name": "Samos (Same)",
+   "lat": 38.25,
+   "lon": 20.59,
+   "region": "Ithaca and its neighbors",
+   "about": "Not the famous Samos near Turkey. This is Homer’s name for the large neighbor of Ithaca, today Kefalonia.",
+   "named": [
+    "c002-p0016",
+    "c005-p0058",
+    "c010-p0003",
+    "c016-p0003",
+    "c017-p0015",
+    "c020-p0022",
+    "c021-p0039"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "zacynthus",
+   "name": "Zacynthus",
+   "lat": 37.79,
+   "lon": 20.79,
+   "region": "Ithaca and its neighbors",
+   "about": "The island now called Zakynthos, south of Kefalonia. Twenty of the suitors came from here.",
+   "named": [
+    "c002-p0016",
+    "c010-p0003",
+    "c017-p0015",
+    "c020-p0022"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "dulichium",
+   "name": "Dulichium",
+   "lat": 38.47,
+   "lon": 21.02,
+   "region": "Ithaca and its neighbors",
+   "about": "A rich, grassy island that sent more suitors than any other. Nobody can match it to a modern one for certain. The marker stands on the Echinades, the usual ancient guess.",
+   "approx": true,
+   "named": [
+    "c002-p0016",
+    "c010-p0003",
+    "c015-p0017",
+    "c017-p0015",
+    "c019-p0058",
+    "c020-p0022"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "asteris",
+   "name": "Asteris",
+   "lat": 38.405,
+   "lon": 20.617,
+   "region": "Ithaca and its neighbors",
+   "about": "The islet where the suitors lay in wait for Telemachus. The only small island in the strait is a bare rock, Daskalio, so the match is doubtful.",
+   "approx": true,
+   "named": [
+    "c005-p0084"
+   ],
+   "first": "c005-p0084"
+  },
+  {
+   "id": "nericus",
+   "name": "Nericus",
+   "lat": 38.84,
+   "lon": 20.71,
+   "region": "Ithaca and its neighbors",
+   "about": "A fort that Laertes took when he was young, usually placed on Lefkada or the coast facing it.",
+   "approx": true,
+   "named": [
+    "c025-p0027"
+   ],
+   "first": "c025-p0027"
+  },
+  {
+   "id": "leucadia",
+   "name": "Leucadia’s rock",
+   "lat": 38.57,
+   "lon": 20.55,
+   "region": "Ithaca and its neighbors",
+   "about": "A white cliff the dead pass on their way down. The same name belongs to the white cape at the south of Lefkada.",
+   "approx": true,
+   "named": [
+    "c025-p0002"
+   ],
+   "first": "c025-p0002"
+  },
+  {
+   "id": "troy",
+   "name": "Troy (Ilium)",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "Troy and the Aegean",
+   "about": "The city the Greeks besieged for ten years, in the northwest corner of Turkey. The mound at Hisarlik has been dug since the 1870s. Ulysses’s ten-year road home begins here.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0002",
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0029",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0002",
+    "c012-p0009",
+    "c013-p0016",
+    "c014-p0014",
+    "c015-p0007",
+    "c016-p0016",
+    "c017-p0032",
+    "c018-p0012",
+    "c019-p0037",
+    "c020-p0003",
+    "c021-p0009",
+    "c023-p0007",
+    "c025-p0004"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "ismarus",
+   "name": "Ismarus, city of the Ciconians",
+   "lat": 40.87,
+   "lon": 25.51,
+   "region": "The voyage",
+   "about": "The first stop after Troy, on the coast of Thrace. Ulysses sacks the town, his men stay too long over the wine, and they lose six men from every ship. This is the last stop that is surely on the real map until he wakes on Ithaca.",
+   "major": true,
+   "named": [
+    "c010-h",
+    "c024-p0034"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "malea",
+   "name": "Cape Malea",
+   "lat": 36.44,
+   "lon": 23.2,
+   "region": "The voyage",
+   "about": "The stormy southeast corner of the Greek mainland. Here the north wind throws Ulysses past Cythera and off the known map. Menelaus and Agamemnon were caught by storms here too.",
+   "named": [
+    "c010-p0006",
+    "c020-p0024"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "cythera",
+   "name": "Cythera",
+   "lat": 36.25,
+   "lon": 23.0,
+   "region": "The voyage",
+   "about": "The island south of Cape Malea, sacred to Venus, who is called Cytherea after it.",
+   "named": [
+    "c009-p0026",
+    "c010-p0006",
+    "c019-p0030"
+   ],
+   "first": "c009-p0026"
+  },
+  {
+   "id": "lotus",
+   "name": "Land of the Lotus-eaters",
+   "lat": 33.81,
+   "lon": 10.86,
+   "region": "The voyage",
+   "about": "Nine days’ drift from Cape Malea. Ancient writers put it on the coast of North Africa, and most often on the island of Djerba, in Tunisia. DISPUTED: the poem gives only the nine days and the wind.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0007"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "cyclops",
+   "name": "Land of the Cyclops",
+   "lat": 37.56,
+   "lon": 15.16,
+   "region": "The voyage",
+   "about": "Where Polyphemus kept his sheep and ate six men. By 400 BCE the Greeks had settled on the coast below Mount Etna, in Sicily, where sharp rocks in the sea are still shown as the ones he threw. DISPUTED: Homer names no landmark.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c003-p0002",
+    "c007-p0002",
+    "c008-p0015",
+    "c010-h",
+    "c011-p0019",
+    "c013-p0019",
+    "c021-p0003",
+    "c024-p0034"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "aeolia",
+   "name": "Aeolian isle",
+   "lat": 38.49,
+   "lon": 14.95,
+   "region": "The voyage",
+   "about": "The floating island of Aeolus, keeper of the winds. The Aeolian Islands north of Sicily took their name from the story. The marker is on Lipari. DISPUTED: an island that floats can be anywhere.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0002"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "laestrygonia",
+   "name": "Laestrigoni",
+   "lat": 41.39,
+   "lon": 9.16,
+   "region": "The voyage",
+   "about": "The port of the giants who sank eleven of the twelve ships. The Greeks said Sicily and the Romans said Formia. Others have picked the cliff-walled harbor of Bonifacio, in Corsica, which fits the description best and is marked here. Its nights are so short that some look far to the north. DISPUTED.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0012",
+    "c024-p0034"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "aeaea",
+   "name": "Aeaea, Circè’s island",
+   "lat": 41.23,
+   "lon": 13.05,
+   "region": "The voyage",
+   "about": "Ulysses spent a year here. The Romans were sure it was Monte Circeo, south of Rome, a headland that looks like an island from the sea. DISPUTED: Homer says that the sun rises here, which would put it in the far east.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0014",
+    "c012-p0007",
+    "c013-p0002"
+   ],
+   "first": "c011-p0014"
+  },
+  {
+   "id": "underworld",
+   "name": "The land of the dead",
+   "lat": 40.84,
+   "lon": 14.08,
+   "region": "The voyage",
+   "about": "At the edge of the river Océanus, beyond the sunless Cimmerians. The Romans showed visitors Lake Avernus, near Naples. DISPUTED: other old answers are the river Acheron in northwest Greece and the straits of Gibraltar.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0002",
+    "c010-p0041",
+    "c011-p0058",
+    "c012-p0003",
+    "c013-p0004",
+    "c021-p0047",
+    "c025-p0001"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "sirens",
+   "name": "The Sirens’ island",
+   "lat": 40.58,
+   "lon": 14.43,
+   "region": "The voyage",
+   "about": "Their flowery meadow is heaped with the bones of men who stopped to listen. The islets of Li Galli, off the Amalfi coast, were called the Sirenusas in ancient times. DISPUTED.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c013-h",
+    "c024-p0034"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "scylla",
+   "name": "Scylla and Charybdis",
+   "lat": 38.25,
+   "lon": 15.7,
+   "region": "The voyage",
+   "about": "The monster in the cliff and the whirlpool facing her. Since ancient times this has been the Strait of Messina, where there are real, though small, whirlpools, and a town called Scilla. DISPUTED, but the oldest and firmest of the guesses.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c013-h",
+    "c024-p0034"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "trinacria",
+   "name": "Trinacria, island of the Sun",
+   "lat": 37.85,
+   "lon": 15.29,
+   "region": "The voyage",
+   "about": "Where the crew ate the cattle of the Sun, and died for it. Trinacria became a name for Sicily, “the three-cornered.” DISPUTED.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-p0012",
+    "c013-p0001",
+    "c020-p0030"
+   ],
+   "first": "c012-p0012"
+  },
+  {
+   "id": "ogygia",
+   "name": "Ogygia, Calypso’s island",
+   "lat": 36.06,
+   "lon": 14.26,
+   "region": "The voyage",
+   "about": "Calypso kept Ulysses here for seven years, at “the navel of the sea.” Gozo, beside Malta, shows a Calypso’s Cave. DISPUTED: Plutarch put it five days west of Britain.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c007-p0012",
+    "c008-p0019",
+    "c013-p0041",
+    "c024-p0034"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "scheria",
+   "name": "Scheria, land of the Phaeacians",
+   "lat": 39.62,
+   "lon": 19.92,
+   "region": "The voyage",
+   "about": "The last stop, half in fairyland: ships that steer themselves, and fruit all year. The people of Corfu claimed it by the 400s BCE. DISPUTED, though Corfu does lie one night’s sail from Ithaca.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0001",
+    "c007-p0002",
+    "c008-p0002",
+    "c009-p0011",
+    "c014-p0013"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "hypereia",
+   "name": "Hypereia",
+   "lat": 37.3,
+   "lon": 14.0,
+   "region": "The voyage",
+   "about": "The old home of the Phaeacians, before their neighbors the Cyclops drove them out. It is known only from this line, and the marker is only a stand-in.",
+   "approx": true,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "pylos",
+   "name": "Pylos",
+   "lat": 37.028,
+   "lon": 21.695,
+   "region": "Greece",
+   "about": "Nestor’s “sandy Pylos.” A great palace was dug up here in 1939, with a painted throne room, a bathtub, and hundreds of clay tablets.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0048",
+    "c006-p0002",
+    "c012-p0024",
+    "c014-p0030",
+    "c015-p0014",
+    "c016-p0001",
+    "c017-p0005",
+    "c018-p0006",
+    "c022-p0008",
+    "c025-p0010"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "pherae",
+   "name": "Pherae",
+   "lat": 37.037,
+   "lon": 22.112,
+   "region": "Greece",
+   "about": "The halfway stop between Pylos and Sparta, where Telemachus sleeps both ways. It is modern Kalamata.",
+   "named": [
+    "c004-p0037",
+    "c005-p0076",
+    "c016-p0023"
+   ],
+   "first": "c004-p0037"
+  },
+  {
+   "id": "sparta",
+   "name": "Lacedaemon (Sparta)",
+   "lat": 37.082,
+   "lon": 22.43,
+   "region": "Greece",
+   "about": "The city of Menelaus and Helen, in a valley between two mountain walls.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0002",
+    "c012-p0045",
+    "c014-p0041",
+    "c016-p0001",
+    "c018-p0013",
+    "c022-p0002"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "messene",
+   "name": "Messenè",
+   "lat": 37.18,
+   "lon": 21.92,
+   "region": "Greece",
+   "about": "The country west of Sparta, where the young Ulysses was given his bow.",
+   "approx": true,
+   "named": [
+    "c022-p0002"
+   ],
+   "first": "c022-p0002"
+  },
+  {
+   "id": "mycenae",
+   "name": "Mycenae",
+   "lat": 37.731,
+   "lon": 22.756,
+   "region": "Greece",
+   "about": "Agamemnon’s city, where he was killed on the day he came home. Its lion gate still stands.",
+   "named": [
+    "c003-p0007",
+    "c004-p0023",
+    "c022-p0008"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.633,
+   "lon": 22.729,
+   "region": "Greece",
+   "about": "Both a city and, more often in Homer, the whole country around it, or even all of Greece.",
+   "named": [
+    "c002-p0021",
+    "c004-p0014",
+    "c005-p0012",
+    "c016-p0009",
+    "c019-p0036",
+    "c022-p0008",
+    "c025-p0005"
+   ],
+   "first": "c002-p0021"
+  },
+  {
+   "id": "elis",
+   "name": "Elis",
+   "lat": 37.89,
+   "lon": 21.37,
+   "region": "Greece",
+   "about": "Horse country on the mainland opposite Ithaca.",
+   "named": [
+    "c005-p0053",
+    "c014-p0030",
+    "c016-p0035",
+    "c022-p0037",
+    "c025-p0035"
+   ],
+   "first": "c005-p0053"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.971,
+   "lon": 23.726,
+   "region": "Greece",
+   "about": "Pallas’s own city, hardly mentioned in the poem. She goes home to it from Scheria.",
+   "named": [
+    "c004-p0022",
+    "c008-p0008",
+    "c012-p0031"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "sunium",
+   "name": "Sunium",
+   "lat": 37.65,
+   "lon": 24.024,
+   "region": "Greece",
+   "about": "The cape at the tip of Attica, where Menelaus lost his pilot.",
+   "named": [
+    "c004-p0022"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "geraestus",
+   "name": "Geraestus",
+   "lat": 37.972,
+   "lon": 24.53,
+   "region": "Greece",
+   "about": "The southern cape of Euboea, where Nestor’s ships came ashore and offered bulls to Neptune.",
+   "named": [
+    "c004-p0014"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "euboea",
+   "name": "Euboea",
+   "lat": 38.6,
+   "lon": 23.8,
+   "region": "Greece",
+   "about": "The long island beside the mainland. To the Phaeacians it is the farthest place there is.",
+   "named": [
+    "c004-p0014",
+    "c008-p0021"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "parnassus",
+   "name": "Parnassus",
+   "lat": 38.536,
+   "lon": 22.622,
+   "region": "Greece",
+   "about": "The mountain above Delphi. Here a boar gave the young Ulysses the scar that gives him away.",
+   "named": [
+    "c020-p0037",
+    "c022-p0023",
+    "c025-p0021"
+   ],
+   "first": "c020-p0037"
+  },
+  {
+   "id": "dodona",
+   "name": "Dodona",
+   "lat": 39.546,
+   "lon": 20.788,
+   "region": "Greece",
+   "about": "An oracle of Jupiter, where priests listened to the leaves of an oak tree.",
+   "named": [
+    "c015-p0017",
+    "c020-p0030"
+   ],
+   "first": "c015-p0017"
+  },
+  {
+   "id": "thesprotia",
+   "name": "Thesprotia",
+   "lat": 39.5,
+   "lon": 20.4,
+   "region": "Greece",
+   "about": "The coast north of Ithaca. The beggar claims to have had news of Ulysses there.",
+   "approx": true,
+   "named": [
+    "c015-p0016",
+    "c017-p0012",
+    "c018-p0064",
+    "c020-p0030"
+   ],
+   "first": "c015-p0016"
+  },
+  {
+   "id": "iolchos",
+   "name": "Iäolchos",
+   "lat": 39.37,
+   "lon": 22.94,
+   "region": "Greece",
+   "about": "The home of Jason, near modern Volos.",
+   "named": [
+    "c012-p0024"
+   ],
+   "first": "c012-p0024"
+  },
+  {
+   "id": "phthia",
+   "name": "Phthia",
+   "lat": 38.95,
+   "lon": 22.4,
+   "region": "Greece",
+   "about": "The country of Achilles, who worries even among the dead about his old father there.",
+   "approx": true,
+   "named": [
+    "c012-p0050"
+   ],
+   "first": "c012-p0050"
+  },
+  {
+   "id": "thebes-g",
+   "name": "Thebes",
+   "lat": 38.32,
+   "lon": 23.32,
+   "region": "Greece",
+   "about": "The seven-gated city of Oedipus and of the seer Tiresias.",
+   "named": [
+    "c011-p0062",
+    "c012-p0005"
+   ],
+   "first": "c011-p0062"
+  },
+  {
+   "id": "olympus",
+   "name": "Olympus",
+   "lat": 40.085,
+   "lon": 22.358,
+   "region": "Greece",
+   "about": "The highest mountain in Greece, home of the gods. In Homer no wind shakes it and no snow falls there.",
+   "named": [
+    "c002-p0004",
+    "c003-p0005",
+    "c005-p0010",
+    "c007-p0004",
+    "c009-p0031",
+    "c011-p0034",
+    "c012-p0030",
+    "c015-p0019",
+    "c016-p0004",
+    "c019-p0029",
+    "c020-p0010",
+    "c021-p0008",
+    "c024-p0018",
+    "c025-p0023"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "tenedos",
+   "name": "Tenedos",
+   "lat": 39.82,
+   "lon": 26.04,
+   "region": "Troy and the Aegean",
+   "about": "The island off Troy, the first stop for Nestor’s half of the fleet.",
+   "named": [
+    "c004-p0014"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "lesbos",
+   "name": "Lesbos",
+   "lat": 39.2,
+   "lon": 26.3,
+   "region": "Troy and the Aegean",
+   "about": "Where Menelaus caught up with Nestor to plan the crossing.",
+   "named": [
+    "c004-p0014",
+    "c005-p0029",
+    "c018-p0014"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "chios",
+   "name": "Chios",
+   "lat": 38.4,
+   "lon": 26.05,
+   "region": "Troy and the Aegean",
+   "about": "An island that later claimed Homer as its own.",
+   "named": [
+    "c004-p0014"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.92,
+   "lon": 25.25,
+   "region": "Troy and the Aegean",
+   "about": "The island of Vulcan, who pretends to leave for it in the song of Demodocus.",
+   "named": [
+    "c009-p0026"
+   ],
+   "first": "c009-p0026"
+  },
+  {
+   "id": "delos",
+   "name": "Delos",
+   "lat": 37.396,
+   "lon": 25.269,
+   "region": "Troy and the Aegean",
+   "about": "Apollo’s island. Ulysses once saw a young palm tree there as graceful as Nausicaä.",
+   "named": [
+    "c007-p0012"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "scyros",
+   "name": "Scyros",
+   "lat": 38.87,
+   "lon": 24.55,
+   "region": "Troy and the Aegean",
+   "about": "Ulysses fetched Achilles’s son from here to the war.",
+   "named": [
+    "c012-p0051"
+   ],
+   "first": "c012-p0051"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.24,
+   "lon": 24.81,
+   "region": "Troy and the Aegean",
+   "about": "Whenever Ulysses needs a false life story, he is from Crete. Half of Menelaus’s ships were wrecked on it.",
+   "major": true,
+   "named": [
+    "c004-p0016",
+    "c012-p0031",
+    "c014-p0030",
+    "c015-p0016",
+    "c017-p0012",
+    "c018-p0064",
+    "c020-p0001"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "knossos",
+   "name": "Knossos",
+   "lat": 35.298,
+   "lon": 25.163,
+   "region": "Troy and the Aegean",
+   "about": "The city of King Minos. Its palace was dug up from 1900 on.",
+   "named": [
+    "c020-p0024"
+   ],
+   "first": "c020-p0024"
+  },
+  {
+   "id": "syria",
+   "name": "Syria, isle of Eumaeus",
+   "lat": 37.42,
+   "lon": 24.92,
+   "region": "Troy and the Aegean",
+   "about": "The happy island where the swineherd was born a prince. It is often matched with Syros, near Delos. The poem says only that it is beyond Ortygia.",
+   "approx": true,
+   "named": [
+    "c016-p0043"
+   ],
+   "first": "c016-p0043"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.9,
+   "lon": 30.5,
+   "region": "Egypt and the east",
+   "about": "Menelaus grew rich here, and the beggar claims to have raided it. The Nile is itself called “Egypt” in Homer.",
+   "major": true,
+   "named": [
+    "c004-p0022",
+    "c005-p0001",
+    "c015-p0016",
+    "c018-p0048"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "pharos",
+   "name": "Pharos",
+   "lat": 31.214,
+   "lon": 29.885,
+   "region": "Egypt and the east",
+   "about": "The island where Menelaus wrestled Proteus. The famous lighthouse of Alexandria was built on it a thousand years after the time of the story.",
+   "named": [
+    "c005-p0030"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "sidon",
+   "name": "Sidon",
+   "lat": 33.56,
+   "lon": 35.37,
+   "region": "Egypt and the east",
+   "about": "A Phoenician port in Lebanon, known for silver, purple cloth, and sharp traders.",
+   "named": [
+    "c005-p0012",
+    "c014-p0030",
+    "c016-p0012"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "lat": 35.1,
+   "lon": 33.2,
+   "region": "Egypt and the east",
+   "about": "Visited by Menelaus. Venus’s temple at Paphos was here.",
+   "named": [
+    "c005-p0012",
+    "c009-p0040",
+    "c018-p0048"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "libya",
+   "name": "Lybia",
+   "lat": 32.8,
+   "lon": 21.8,
+   "region": "Egypt and the east",
+   "about": "The coast west of Egypt, where, Menelaus says, the lambs are born with horns.",
+   "approx": true,
+   "named": [
+    "c005-p0012",
+    "c015-p0016"
+   ],
+   "first": "c005-p0012"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0008",
+   "kind": "mention",
+   "place": "ogygia"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "scene",
+   "place": "ithaca"
+  },
+  {
+   "at": "c003-p0038",
+   "kind": "route",
+   "route": [
+    "ithaca",
+    "pylos"
+   ],
+   "label": "Telemachus sails to Pylos"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "pylos"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "mention",
+   "place": "tenedos"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "mention",
+   "place": "lesbos"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "mention",
+   "place": "chios"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "mention",
+   "place": "geraestus"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "mention",
+   "place": "sunium"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "mention",
+   "place": "crete"
+  },
+  {
+   "at": "c004-p0037",
+   "kind": "scene",
+   "place": "pherae"
+  },
+  {
+   "at": "c004-p0037",
+   "kind": "route",
+   "route": [
+    "pylos",
+    "pherae"
+   ],
+   "label": "By chariot to Pherae"
+  },
+  {
+   "at": "c004-p0037",
+   "kind": "route",
+   "route": [
+    "pherae",
+    "sparta"
+   ],
+   "label": "On to Sparta"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "sparta"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "cyprus"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "sidon"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "libya"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "mention",
+   "place": "pharos"
+  },
+  {
+   "at": "c005-p0084",
+   "kind": "mention",
+   "place": "asteris"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "scene",
+   "place": "ogygia"
+  },
+  {
+   "at": "c006-p0025",
+   "kind": "scene",
+   "place": "scheria"
+  },
+  {
+   "at": "c006-p0025",
+   "kind": "route",
+   "route": [
+    "ogygia",
+    "scheria"
+   ],
+   "label": "Seventeen days by raft, then shipwreck"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "scheria"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "hypereia"
+  },
+  {
+   "at": "c007-p0012",
+   "kind": "mention",
+   "place": "delos"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "scheria"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "mention",
+   "place": "euboea"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "scheria"
+  },
+  {
+   "at": "c009-p0026",
+   "kind": "mention",
+   "place": "lemnos"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "zacynthus"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "dulichium"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "samos-w"
+  },
+  {
+   "at": "c010-p0004",
+   "kind": "scene",
+   "place": "ismarus"
+  },
+  {
+   "at": "c010-p0004",
+   "kind": "route",
+   "route": [
+    "troy",
+    "ismarus"
+   ],
+   "label": "From Troy to the Ciconians"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "malea"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "route",
+   "route": [
+    "ismarus",
+    "malea",
+    "cythera",
+    "lotus"
+   ],
+   "label": "Nine days’ storm, off the known map"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "scene",
+   "place": "lotus"
+  },
+  {
+   "at": "c010-p0008",
+   "kind": "scene",
+   "place": "cyclops"
+  },
+  {
+   "at": "c010-p0008",
+   "kind": "route",
+   "route": [
+    "lotus",
+    "cyclops"
+   ],
+   "label": "To the Cyclops (a guess)"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "aeolia"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "route",
+   "route": [
+    "cyclops",
+    "aeolia"
+   ],
+   "label": "To the king of the winds (a guess)"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "route",
+   "route": [
+    "aeolia",
+    "ithaca",
+    "aeolia"
+   ],
+   "label": "Within sight of home, and blown back"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "laestrygonia"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "route",
+   "route": [
+    "aeolia",
+    "laestrygonia"
+   ],
+   "label": "Seven days to the giants (a guess)"
+  },
+  {
+   "at": "c011-p0014",
+   "kind": "scene",
+   "place": "aeaea"
+  },
+  {
+   "at": "c011-p0014",
+   "kind": "route",
+   "route": [
+    "laestrygonia",
+    "aeaea"
+   ],
+   "label": "One ship left (a guess)"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "aeaea",
+    "underworld"
+   ],
+   "label": "One day’s sail to the edge of the world (a guess)"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "underworld"
+  },
+  {
+   "at": "c012-p0050",
+   "kind": "mention",
+   "place": "phthia"
+  },
+  {
+   "at": "c012-p0051",
+   "kind": "mention",
+   "place": "scyros"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "scene",
+   "place": "aeaea"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "underworld",
+    "aeaea"
+   ],
+   "label": "Back to Circè"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "scene",
+   "place": "sirens"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "route",
+   "route": [
+    "aeaea",
+    "sirens"
+   ],
+   "label": "To the Sirens (a guess)"
+  },
+  {
+   "at": "c013-p0018",
+   "kind": "route",
+   "route": [
+    "sirens",
+    "scylla",
+    "trinacria"
+   ],
+   "label": "Between Scylla and Charybdis (a guess)"
+  },
+  {
+   "at": "c013-p0021",
+   "kind": "scene",
+   "place": "scylla"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "scene",
+   "place": "trinacria"
+  },
+  {
+   "at": "c013-p0041",
+   "kind": "scene",
+   "place": "ogygia"
+  },
+  {
+   "at": "c013-p0041",
+   "kind": "route",
+   "route": [
+    "trinacria",
+    "scylla",
+    "ogygia"
+   ],
+   "label": "Nine days on a broken mast (a guess)"
+  },
+  {
+   "at": "c014-p0010",
+   "kind": "route",
+   "route": [
+    "scheria",
+    "ithaca"
+   ],
+   "label": "One night, asleep, home"
+  },
+  {
+   "at": "c014-p0012",
+   "kind": "scene",
+   "place": "ithaca"
+  },
+  {
+   "at": "c015-p0016",
+   "kind": "mention",
+   "place": "egypt"
+  },
+  {
+   "at": "c015-p0017",
+   "kind": "mention",
+   "place": "dodona"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "sparta"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "pherae"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "route",
+   "route": [
+    "sparta",
+    "pherae",
+    "pylos"
+   ],
+   "label": "Telemachus drives back"
+  },
+  {
+   "at": "c016-p0035",
+   "kind": "route",
+   "route": [
+    "pylos",
+    "elis",
+    "ithaca"
+   ],
+   "label": "Home by night, around the ambush"
+  },
+  {
+   "at": "c016-p0043",
+   "kind": "mention",
+   "place": "syria"
+  },
+  {
+   "at": "c016-p0052",
+   "kind": "scene",
+   "place": "ithaca"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "mention",
+   "place": "crete"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "mention",
+   "place": "knossos"
+  },
+  {
+   "at": "c020-p0037",
+   "kind": "mention",
+   "place": "parnassus"
+  },
+  {
+   "at": "c022-p0002",
+   "kind": "mention",
+   "place": "messene"
+  },
+  {
+   "at": "c025-p0002",
+   "kind": "mention",
+   "place": "leucadia"
+  },
+  {
+   "at": "c025-p0027",
+   "kind": "mention",
+   "place": "nericus"
+  }
+ ]
+}
