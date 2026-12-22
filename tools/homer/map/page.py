@@ -20,7 +20,7 @@ own = slug == "the-odyssey"
 items = []
 for s in d["stops"]:
     where = f'<a href="ch-{s["at"][1:4]}.html#{s["at"]}">{esc(s["book"])}</a>' if own else f'<cite>Odyssey</cite>, {esc(s["book"])}'
-    items.append(f'<li><strong><a href="#stop-{s["id"]}" data-stop="{s["id"]}">{esc(s["name"])}</a></strong>. {esc(s["say"])} <small>{where}. {"A real place." if s.get("sure") else "A rough guess."}</small></li>')
+    items.append(f'<li><strong><a href="#homer-map" data-stop="{s["id"]}">{esc(s["name"])}</a></strong>. {esc(s["say"])} <small>{where}. {"A real place." if s.get("sure") else "A rough guess."}</small></li>')
 body = f"""<h1 class="extra-title">The World of Homer</h1>
 <div class="hm" id="homer-map" data-book="{slug}" role="region" aria-label="Map of Homer’s world">
 {'<img src="images/homer-map.webp" alt="A painted map of the Mediterranean, with the voyage of Ulysses drawn from Troy to Ithaca" width="2000" height="1125">' if has else ''}

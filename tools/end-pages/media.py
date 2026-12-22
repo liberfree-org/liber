@@ -563,6 +563,8 @@ def generic_maps_page(b):
         rows.append(("How it was made", esc(p["by"])))
     if (p.get("basemap") or {}).get("note"):
         rows.append(("Map data", esc(re.sub(r"^.*?(?=Data ©)", "", p["basemap"]["note"]))))
+    if (b.root / "homer-map.html").exists():
+        rows.insert(0, ("The big map", '<a href="homer-map.html">The World of Homer</a>, the whole Mediterranean as it was about 1200 BCE'))
     out.append(dl(rows))
     order = {c["file"]: i for i, c in enumerate(b.book.get("chapters", []))}
 
