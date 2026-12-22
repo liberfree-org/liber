@@ -99,6 +99,7 @@
     var c = clockText();
     if (swapped) t = (swappedBadge || (layerInfo("translation") || {}).badge || "Original") + " · " + t;
     counter.textContent = c ? c + " · " + t : t;
+    if (regions) colorPage();
   }
   /* Day count (a timeline layer with a "clock"): the last dated event the reader has reached. */
   var clock = null;
