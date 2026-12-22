@@ -4,7 +4,7 @@ Each Liber book lives here twice:
 
 - `pride-and-prejudice/` is the **source package** and the streamed edition. Serve the folder and it reads. This folder is the source of truth: edit it directly, and keep paragraph IDs stable.
 - `pride-and-prejudice.liber` is the same folder zipped. .liber files are build outputs and aren't committed: the Bookstream build and CI pack them with `node tools/liber-pack.mjs <folder>` (or `--all books`). `tools/liber-pack.py` does the same with Python and also checks the folder.
-- Pictures, covers and map tiles aren't in git either. They live in Cloudflare R2, stored by fingerprint, and each folder keeps a small `.media.json` listing them. After cloning, run `node tools/media.mjs pull --all` (no account needed, about 1 GB). To add pictures in a pull request: `node tools/media.mjs stage --all`, push, let the "Media to R2" check upload them, then `node tools/media.mjs drop --all` and push again.
+- Pictures, covers and map tiles aren't in git either. They live in Cloudflare R2, stored by fingerprint, and each folder keeps a small `.media.json` listing them. After cloning, run `node tools/media.mjs pull --all` (no account needed, about 1 GB). To add pictures in a pull request: `node tools/media.mjs stage --all`, push, let the "Media to R2" check upload them, then `node tools/media.mjs drop --all` and push again. Raw plates and scans in `tools/<name>/` work the same way; fetch them with `node tools/media.mjs pull tools/<name>`.
 
 ## Rebuild
 

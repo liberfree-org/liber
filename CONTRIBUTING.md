@@ -16,8 +16,19 @@ Welcome. Liber is meant to belong to many people, and contributions are welcome 
 1. Open an issue first for anything larger than a small fix, so we can agree on the approach.
 2. Fork the repo, make your change on a branch, and open a pull request.
 3. Keep pull requests small and focused. Explain what changed and why.
-4. If you changed a book or an extension, run **libercheck** before you push: `node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids`. GitHub runs the same check on every pull request; a book that fails can't merge. See [tools/libercheck](tools/libercheck/README.md).
-5. New or heavily changed books also get a human-judgment review (sample reading, notes, rights, phone test). The checklist is the [liber-book-review skill](skills/liber-book-review/SKILL.md); you can run it with your own Claude or follow it by hand.
+4. If your change needs the pictures, fetch them first (see [Getting the pictures](#getting-the-pictures)).
+5. If you changed a book or an extension, run **libercheck** before you push: `node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids`. GitHub runs the same check on every pull request; a book that fails can't merge. See [tools/libercheck](tools/libercheck/README.md).
+6. New or heavily changed books also get a human-judgment review (sample reading, notes, rights, phone test). The checklist is the [liber-book-review skill](skills/liber-book-review/SKILL.md); you can run it with your own Claude or follow it by hand.
+
+## Getting the pictures
+
+Git holds the text and code only, so a clone stays small. Pictures, covers, map tiles, narration audio and the raw plates and scans in `tools/` live in Cloudflare R2 (bucket `liber-media`, public at `media.bookstream.cloud`), stored by fingerprint. Each folder keeps a small `.media.json` that lists its files.
+
+- **Everything a book shows:** `node tools/media.mjs pull --all` (no account needed, about 1 GB). One book: `node tools/media.mjs pull books/<slug>`.
+- **Raw plates and scans** (only if you rebuild a picture layer): `node tools/media.mjs pull tools/<slug>`, or all of them with `node tools/media.mjs pull --sources`.
+- **Check what you have:** `node tools/media.mjs verify books/<slug>`.
+- **Adding pictures in a pull request:** put the files in place, run `node tools/media.mjs stage <folder>` and push. The "Media to R2" check uploads them, then fails on purpose until they're out of git: run `node tools/media.mjs drop <folder>`, commit the updated `.media.json` and push again. Forks don't get the upload key, so a maintainer brings in pictures from forks.
+- `.gitignore` keeps media files out of ordinary commits. Never use Git LFS here.
 
 ## Make a change
 

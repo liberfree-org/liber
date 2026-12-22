@@ -41,7 +41,7 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 | [reader/](reader) | The reader's source, and the [component package](https://liberfree.org/components/) that puts its features on any web page. Everything in `books/read/liber.js` and `books/components/1/` is built from here. See [reader/README.md](reader/README.md). |
 | [books/site/](books/site) | The stylesheet and share picture every liberfree.org page uses. The header, footer and icons come from [tools/site/build.mjs](tools/site/build.mjs): change them there, then run it. |
 | [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
-| [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). |
+| [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). Raw plates and map scans for each book live in Cloudflare R2 too (`node tools/media.mjs pull tools/<name>`). |
 | [plugins/liber/](plugins/liber) | **Liber plugin for Claude**: Claude turns a DRM-free EPUB (or Word/Markdown) into a checked Liber book. Download and install steps: [liberfree.org/plugin](https://liberfree.org/plugin/). |
 | [tools/libercheck/](tools/libercheck) | **libercheck**: checks any book or `.liber` file against the spec, with a fix for every problem. Runs on every pull request and before Bookstream publishes. |
 | [skills/liber-book-review/](skills/liber-book-review/SKILL.md) | A Claude skill for the human-judgment review: sample reading, notes accuracy and tone, rights claims, phone test. Use it with your own Claude. |

@@ -158,7 +158,10 @@ def build_plates(book, src, src_dir, book_title=""):
         at = find(book, ch, phrase, single_node=False)
         at = at if isinstance(at, str) else at[0]
         full_p, thumb_p = out_dir / f"{slug}.jpg", out_dir / f"{slug}-thumb.jpg"
-        im = Image.open(src_dir / "plates" / image)
+        plate = src_dir / "plates" / image
+        if not plate.exists():  # raw plates live in Cloudflare R2, not git
+            sys.exit(f"{plate}: missing. Fetch the raw plates first: node tools/media.mjs pull {src_dir.as_posix()}")
+        im = Image.open(plate)
         if im.mode in ("RGBA", "LA", "P"):
             bg = Image.new("RGB", im.size, (255, 255, 255))
             bg.paste(im.convert("RGBA"), mask=im.convert("RGBA").split()[3])
