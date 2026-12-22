@@ -39,6 +39,7 @@
 
   var css = el("link"); css.rel = "stylesheet"; css.href = DIR + "lib/maplibre-gl.css"; document.head.appendChild(css);
   var inBook = box.dataset.book || "";
+  ["click", "touchstart", "touchend"].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });   // taps and swipes here never turn the page
 
   Promise.all([import(DIR + "lib/maplibre-gl.mjs"), window.pmtiles || script(DIR + "lib/pmtiles.js"),
     fetch(DIR + "homer-map.json").then(function (r) { return r.json(); }),

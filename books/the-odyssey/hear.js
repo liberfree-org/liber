@@ -145,6 +145,7 @@
   list.onclick = function (e) {
     if (String(window.getSelection && getSelection()).length) return;
     var l = e.target.closest(".ln"), p = e.target.closest(".en");
+    if (l || p) e.stopPropagation();   // a tap on a line plays it: the reader must not turn the page too
     if (l) seek(find({ line: l.dataset.line, para: l.dataset.para }), true);
     else if (p) seek(find({ para: p.dataset.para }), true);
   };

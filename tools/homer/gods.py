@@ -116,7 +116,7 @@ def main(slug):
     w, h = d["size"]
     fr = "".join(f'<rect class="frame" x="{x}" y="{y}" width="{fw}" height="{fh}" rx="10"/><text class="ft" x="{x + 10}" y="{y + 17}">{esc(t)}</text>'
                  for x, y, fw, fh, t in d.get("frames", []))
-    svg = (f'<p class="slide">Slide the drawing sideways to see all of it.</p>\n<div class="dg" tabindex="0"><span class="open-at"></span><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="group" aria-label="How the gods are related">'
+    svg = (f'<p class="slide">Slide the drawing sideways to see all of it.</p>\n<div class="dg lx-map" tabindex="0"><span class="open-at"></span><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="group" aria-label="How the gods are related">'
            f'{fr}<g class="fam"><path class="ln" d="{" ".join(d["lines"] + d["wed"])}"/></g>{"".join(ties)}{"".join(boxes)}{"".join(nums)}</svg></div>')
     body = ('<div class="gd">\n'
             + "".join(f'<input type="radio" name="gv" id="gv-{v}"{" checked" if v == "family" else ""}>' for v, _ in VIEWS)
