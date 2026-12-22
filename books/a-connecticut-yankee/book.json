@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1889",
-  "edition": "2026-12-12",
+  "edition": "2026-12-22",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/mark-twain/a-connecticut-yankee-in-king-arthurs-court",
   "cover": "images/cover.jpg",
@@ -312,12 +312,72 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Dan Beard’s drawings from the 1889 first edition, with photographs and prints of the real places and machines, and three silent films from Twain’s own time, placed where the story reaches them.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words and Arthurian names, the real history behind the jokes, and the 19th-century inventions and American slang the Yankee brings with him, explained in a line or two, with a few pointers to what Twain is satirizing.",
+      "about": "Old words and Arthurian names, the real history behind the jokes, and the 19th-century inventions and American slang the Yankee brings with him, explained in a line or two.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "malory",
+      "file": "layers/malory.json",
+      "title": "Twain and Malory",
+      "kind": "notes",
+      "about": "Where Twain copies Malory’s Le Morte d’Arthur, where he changes it, and what he leaves out.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "Short critical comments at key moments: themes, symbols, irony, structure, and point of view. Tap the underlined opening words.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From Warwick and Hartford to Camelot, the Valley of Holiness, London, and Merlin’s Cave. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old words, American slang, and the inventions of Twain’s day, explained in plain English. The first use on a page is underlined.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "music",
+      "file": "layers/music.json",
+      "title": "Music",
+      "kind": "music",
+      "about": "A ♪ where Morgan le Fay’s band strikes up “In the Sweet Bye and Bye”: tap it to hear the tune (played by Claude (AI) from an 1885 printing, labeled). Never plays by itself; the narration always comes first.",
+      "ai": true,
+      "on": true
     },
     {
       "id": "audio",
@@ -349,8 +409,24 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-sound.html",
+      "title": "Sound"
+    },
+    {
+      "file": "media-video.html",
+      "title": "Video"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -359,6 +435,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -372,5 +468,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

@@ -60,12 +60,17 @@ def set_labels(manifest):
     so those get the part in front. Files that are not ch-NNN.html (notes) are skipped."""
     part = None
     has_parts = any(c.get("title", "").startswith(("Part ", "Book ")) for c in manifest["chapters"])
+    numbered = any(c.get("title", "").startswith("Chapter ") for c in manifest["chapters"])
     for c in manifest["chapters"]:
         m = re.match(r"ch-(\d{3})\.html$", c["file"])
         if not m:
             continue
         n, t = int(m.group(1)), c.get("title", "")
-        if not has_parts or not t:
+        if not t:
+            continue
+        if not has_parts:
+            if numbered:   # front matter shifts the files, so ch-008.html can be "Chapter VI"
+                LABELS[n] = t
             continue
         if t.startswith(("Part ", "Book ")):
             part, LABELS[n] = t, t
@@ -438,8 +443,13 @@ def build_places(book, src, chapters, book_title):
             name = (f'<a href="ch-{ch_of(first):03d}.html#{first}">{html.escape(p["name"])}</a>' if first
                     else html.escape(p["name"]))
             chs = sorted({ch_of(x) for x in p["named"]})
-            where = (f'<span class="named">Named in chapter{"s" if len(chs) > 1 else ""} ' +
-                     ", ".join(f'<a href="ch-{c:03d}.html">{c}</a>' for c in chs) + "</span>") if chs else ""
+            front = [c for c in chs if not ch_label(c).startswith("Chapter ")]
+            nums = [c for c in chs if c not in front]
+            link = lambda cs: ", ".join(f'<a href="ch-{c:03d}.html">{ch_label(c).removeprefix("Chapter ")}</a>' for c in cs)
+            named = [link(front)] if front else []
+            if nums:
+                named.append(f'chapter{"s" if len(nums) > 1 else ""} {link(nums)}')
+            where = f'<span class="named">Named in {", ".join(named)}</span>' if chs else ""
             dch = f' data-ch="{ch_of(first)}"' if first and FICTION[0] else ""
             out.append(f'<li id="place-{p["id"]}" data-place="{p["id"]}"{dch}><strong>{name}</strong>{tag}'
                        f'<small>{html.escape(p["about"])}</small>{where}</li>')
