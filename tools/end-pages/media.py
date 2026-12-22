@@ -529,6 +529,30 @@ def generic_audio_page(b):
     return "\n".join(out)
 
 
+def generic_sound_page(b):
+    m = b.layer("music") or {}
+    tracks, items = m.get("tracks", {}), m.get("items", [])
+    out = [lede("Music for this book. It never plays by itself: tap the ♪ beside a line, and tap again to stop.")]
+    if m.get("by"):
+        out.append(dl([("Played by", esc(m["by"]))]))
+    out.append("<ul>")
+    for it in items:
+        t = tracks.get(it["track"], {})
+        href = _at(b, it["at"], it.get("ch"))
+        title = f'<a href="{esc(href)}">{esc(t.get("title", ""))}</a>' if href else esc(t.get("title", ""))
+        out.append(f'<li>{title}, {esc(t.get("about", ""))} · {mmss(t.get("duration", 0))}</li>')
+    return "\n".join(out + ["</ul>"])
+
+
+def generic_video_page(b):
+    films = [it for it in (b.layer("plates") or {}).get("items", []) if it.get("video")]
+    out = [lede("The films in this book, in the order you meet them. Tap one to see it beside its page."), "<ul>"]
+    for it in films:
+        href = _at(b, it.get("at", ""), it.get("ch"), "pictures")
+        out.append(f'<li><a href="{esc(href)}">{esc(it["caption"].rstrip("."))}</a> <small>({esc(it.get("credit", "").rstrip("."))})</small></li>')
+    return "\n".join(out + ["</ul>"])
+
+
 def generic_maps_page(b):
     p = b.layer("places") or {}
     places = p.get("places") or []
@@ -557,7 +581,7 @@ def generic_maps_page(b):
 
 
 def generic_media_pages(root):
-    """[(file, title, body_html)]: Text always; Pictures, Audio and Maps when the book has them;
+    """[(file, title, body_html)]: Text always; Pictures, Audio, Sound, Video and Maps when the book has them;
     then the reader's own Bookmarks and My Notes."""
     b = Book(root)
     out = [("media-text.html", "Text", generic_text_page(b))]
@@ -565,6 +589,10 @@ def generic_media_pages(root):
         out.append(("media-pictures.html", "Pictures", generic_pictures_page(b)))
     if (b.layer("audio") or {}).get("chapters"):
         out.append(("media-audio.html", "Audio", generic_audio_page(b)))
+    if (b.layer("music") or {}).get("items"):
+        out.append(("media-sound.html", "Sound", generic_sound_page(b)))
+    if any(it.get("video") for it in (b.layer("plates") or {}).get("items", [])):
+        out.append(("media-video.html", "Video", generic_video_page(b)))
     if (b.layer("places") or {}).get("places"):
         out.append(("media-maps.html", "Maps", generic_maps_page(b)))
     return out + [("media-bookmarks.html", "Bookmarks", bookmarks_page(b)), ("media-mynotes.html", "My Notes", mynotes_page(b))]
