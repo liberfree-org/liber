@@ -1,0 +1,386 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "From Boston round Cape Horn to the hide ports of Mexican California, and home again.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dana",
+ "start": "boston",
+ "view": {
+  "center": [
+   -90,
+   0
+  ],
+  "zoom": 1.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "voyage",
+   "The voyages",
+   [
+    "Massachusetts",
+    "Atlantic Ocean",
+    "Argentina",
+    "Chile",
+    "Hawaii"
+   ]
+  ],
+  [
+   "coast",
+   "The California coast",
+   [
+    "California"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "Massachusetts",
+   "names": [
+    "Boston"
+   ],
+   "about": "Home port of the Pilgrim and the Alert, and of their owners, Bryant and Sturgis.",
+   "major": true
+  },
+  {
+   "id": "gulf-stream",
+   "name": "Gulf Stream",
+   "lat": 36.0,
+   "lon": -68.0,
+   "region": "Atlantic Ocean",
+   "names": [
+    "Gulf Stream"
+   ],
+   "about": "The warm current crossed on the way out and home. Position approximate."
+  },
+  {
+   "id": "staten",
+   "name": "Staten Land",
+   "lat": -54.78,
+   "lon": -64.25,
+   "region": "Argentina",
+   "names": [
+    "Staten Land"
+   ],
+   "about": "Isla de los Estados, sighted before the Horn."
+  },
+  {
+   "id": "cape-horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Chile",
+   "names": [
+    "Cape Horn"
+   ],
+   "about": "Rounded westward in November 1834 and eastward in July 1836.",
+   "major": true
+  },
+  {
+   "id": "juan-fernandez",
+   "name": "Juan Fernández",
+   "lat": -33.64,
+   "lon": -78.83,
+   "region": "Chile",
+   "names": [
+    "Juan Fernandez"
+   ],
+   "about": "Robinson Crusoe’s island, visited in November 1834.",
+   "major": true
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego",
+   "lat": 32.715,
+   "lon": -117.17,
+   "region": "California",
+   "names": [
+    "San Diego"
+   ],
+   "about": "The hide houses on the beach, where Dana spent months curing hides.",
+   "major": true
+  },
+  {
+   "id": "san-juan",
+   "name": "San Juan Capistrano",
+   "lat": 33.46,
+   "lon": -117.7,
+   "region": "California",
+   "names": [
+    "San Juan"
+   ],
+   "about": "The cliff now called Dana Point."
+  },
+  {
+   "id": "catalina",
+   "name": "Santa Catalina Island",
+   "lat": 33.39,
+   "lon": -118.42,
+   "region": "California",
+   "names": [
+    "Catalina"
+   ],
+   "about": "The island off San Pedro."
+  },
+  {
+   "id": "san-pedro",
+   "name": "San Pedro",
+   "lat": 33.74,
+   "lon": -118.29,
+   "region": "California",
+   "names": [
+    "San Pedro"
+   ],
+   "about": "Port for Los Angeles, the most hated landing on the coast.",
+   "major": true
+  },
+  {
+   "id": "santa-barbara",
+   "name": "Santa Barbara",
+   "lat": 34.42,
+   "lon": -119.7,
+   "region": "California",
+   "names": [
+    "Santa Barbara"
+   ],
+   "about": "The Pilgrim’s first California port, January 1835.",
+   "major": true
+  },
+  {
+   "id": "point-conception",
+   "name": "Point Conception",
+   "lat": 34.45,
+   "lon": -120.47,
+   "region": "California",
+   "names": [
+    "Point Conception"
+   ],
+   "about": "Where the coast turns, and the weather with it."
+  },
+  {
+   "id": "monterey",
+   "name": "Monterey",
+   "lat": 36.6,
+   "lon": -121.89,
+   "region": "California",
+   "names": [
+    "Monterey"
+   ],
+   "about": "The capital of Mexican California.",
+   "major": true
+  },
+  {
+   "id": "santa-clara",
+   "name": "Santa Clara",
+   "lat": 37.35,
+   "lon": -121.94,
+   "region": "California",
+   "names": [
+    "Santa Clara"
+   ],
+   "about": "Mission at the south end of San Francisco Bay."
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco Bay",
+   "lat": 37.8,
+   "lon": -122.42,
+   "region": "California",
+   "names": [
+    "San Francisco",
+    "Yerba Buena"
+   ],
+   "about": "Yerba Buena, later San Francisco, visited in December 1835 and again in 1859.",
+   "major": true
+  },
+  {
+   "id": "oahu",
+   "name": "Oahu",
+   "lat": 21.31,
+   "lon": -157.86,
+   "region": "Hawaii",
+   "names": [
+    "Oahu",
+    "Sandwich Islands"
+   ],
+   "about": "Home of the Hawaiian sailors on the coast."
+  },
+  {
+   "id": "bermuda",
+   "name": "Bermuda",
+   "lat": 32.3,
+   "lon": -64.78,
+   "region": "Atlantic Ocean",
+   "names": [
+    "Bermudas"
+   ],
+   "about": "Passed on the way home."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "Boston round",
+   "boston"
+  ],
+  [
+   7,
+   "Cape Horn!”",
+   "cape-horn"
+  ],
+  [
+   9,
+   "Robinson Crusoe.",
+   "juan-fernandez"
+  ],
+  [
+   10,
+   "Santa Barbara, to",
+   "santa-barbara"
+  ],
+  [
+   14,
+   "Monterey",
+   "monterey"
+  ],
+  [
+   16,
+   "Santa Barbara.",
+   "san-pedro"
+  ],
+  [
+   17,
+   "San Diego. In",
+   "san-diego"
+  ],
+  [
+   20,
+   "San Juan,",
+   "san-juan"
+  ],
+  [
+   26,
+   "San Diego,",
+   "san-diego"
+  ],
+  [
+   28,
+   "San Francisco.",
+   "san-francisco"
+  ],
+  [
+   34,
+   "Cape Horn life.",
+   "cape-horn"
+  ],
+  [
+   38,
+   "Boston light,",
+   "boston"
+  ],
+  [
+   40,
+   "Golden Gate",
+   "san-francisco"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "August was",
+   [
+    "boston",
+    "gulf-stream",
+    "staten",
+    "cape-horn"
+   ],
+   "The Pilgrim, Boston to Cape Horn, August–November 1834"
+  ],
+  [
+   9,
+   "Robinson Crusoe.",
+   [
+    "cape-horn",
+    "juan-fernandez",
+    "santa-barbara"
+   ],
+   "Cape Horn to California, November 1834–January 1835"
+  ],
+  [
+   13,
+   "Monterey, a distance",
+   [
+    "santa-barbara",
+    "point-conception",
+    "monterey"
+   ],
+   "Up the coast to Monterey, 1835"
+  ],
+  [
+   28,
+   "San Francisco.",
+   [
+    "san-diego",
+    "monterey",
+    "san-francisco"
+   ],
+   "The Alert to San Francisco, December 1835"
+  ],
+  [
+   31,
+   "hides that",
+   [
+    "san-diego",
+    "cape-horn",
+    "bermuda",
+    "boston"
+   ],
+   "The Alert home round the Horn, May–September 1836"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "Staten Land",
+   "staten"
+  ],
+  [
+   20,
+   "Catalina",
+   "catalina"
+  ],
+  [
+   10,
+   "Point Conception, where",
+   "point-conception"
+  ],
+  [
+   28,
+   "Santa Clara, and",
+   "santa-clara"
+  ],
+  [
+   20,
+   "Oahu, and",
+   "oahu"
+  ],
+  [
+   37,
+   "Bermudas, and",
+   "bermuda"
+  ]
+ ],
+ "today": "world"
+}
