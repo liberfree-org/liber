@@ -102,6 +102,263 @@
     document.head.appendChild(st);
   })();
 
+  /* Shared by the reader (liber.js) and the component package (liber-components.js). Nothing here may use
+     either one's own variables: everything comes in as an argument. */
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- wrapping text without changing it ---------- */
+  function textNodes(p) {
+    var out = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, pos = 0;
+    while ((n = w.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
+    return out;
+  }
+  /* Wrap text offsets [start, end) of block p, one wrapper per text node piece. */
+  function wrap(p, start, end, make) {
+    var nodes = textNodes(p), made = [];
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var t = nodes[i], s = Math.max(start, t.start), e = Math.min(end, t.end);
+      if (s >= e) continue;
+      var n = t.node;
+      if (e < t.end) n.splitText(e - t.start);
+      if (s > t.start) n = n.splitText(s - t.start);
+      var w = make();
+      n.parentNode.insertBefore(w, n);
+      w.appendChild(n);
+      made.unshift(w);
+    }
+    return made;
+  }
+  function unwrapOne(w) {
+    var parent = w.parentNode;
+    if (!parent) return;
+    while (w.firstChild) parent.insertBefore(w.firstChild, w);
+    parent.removeChild(w);
+    parent.normalize();
+  }
+  function unwrapIn(scope, selector) { scope.querySelectorAll(selector).forEach(unwrapOne); }
+  function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
+  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
+     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
+     highlight lands early by one character per word-joiner before it. [start, end) or null. */
+  function findQuote(p, q) {
+    var raw = p.textContent, ns = "", map = [], sp = false;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (c === "\u2060") continue;
+      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
+      map.push(i); ns += c;
+    }
+    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
+    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
+    at = q ? raw.indexOf(q) : -1;
+    return at >= 0 ? [at, at + q.length] : null;
+  }
+  function trimQuote(text) {
+    text = norm(text).trim();
+    if (text.length <= 320) return text;
+    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+  }
+
+  /* ---------- marking the words a layer is about ---------- */
+  /* A tappable stretch of text; data says which entry it opens. */
+  function tapSpan(cls, data) {
+    var s = el("span", cls);
+    for (var k in data) s.dataset[k] = data[k];
+    s.tabIndex = 0; s.setAttribute("role", "button");
+    return s;
+  }
+  /* Notes and money: each item names a paragraph ("at") and the words in it ("quote"). With opening set,
+     an item without a quote marks the paragraph's first six words. make(item, index) returns the wrapper. */
+  function markQuotes(scope, items, opening, make) {
+    items.forEach(function (it, i) {
+      var p = document.getElementById(it.at);
+      if (!p || !scope.contains(p)) return;
+      var r = findQuote(p, it.quote || (opening ? norm(p.textContent).trim().split(" ").slice(0, 6).join(" ") : ""));
+      if (r) wrap(p, r[0], r[1], function () { return make(it, i); });
+    });
+  }
+  /* People and the glossary: every name an item goes by, longest first, so "Phileas Fogg" wins over "Fogg".
+     patterns (people): a name may be a pattern, such as "Mary(?! King)", with every "." taken as a plain dot. */
+  function nameFinder(items, idOf, patterns) {
+    var alts = [];
+    items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, id: idOf(it, i) }); }); });
+    if (!alts.length) return null;
+    alts.sort(function (a, b) { return b.n.length - a.n.length; });
+    return { ids: alts.map(function (a) { return a.id; }), re: new RegExp("\\b(?:" + alts.map(function (a) {
+      return "(" + (patterns ? a.n.replace(/\\?\./g, "\\.") : a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).replace(/ /g, "\\s+") + ")";
+    }).join("|") + ")\\b", "g") };
+  }
+  /* Marks the names in every paragraph; once: only the first mention of each. make(id) returns the wrapper. */
+  function markNames(scope, finder, once, make) {
+    if (!finder) return;
+    var seen = {};
+    scope.querySelectorAll("p[id]").forEach(function (p) {
+      var text = p.textContent, m, found = [];
+      finder.re.lastIndex = 0;
+      while ((m = finder.re.exec(text))) {
+        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
+          var id = finder.ids[g - 1];
+          if (!once || !seen[id]) { seen[id] = 1; found.push([m.index, m.index + m[0].length, id]); }
+          break;
+        }
+      }
+      found.reverse().forEach(function (f) { wrap(p, f[0], f[1], function () { return make(f[2]); }); });
+    });
+  }
+
+  /* ---------- sharing a passage ---------- */
+  /* Browsers scroll to the quoted words and highlight them. */
+  function textFragment(quote) { return quote ? ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D") : ""; }
+  /* Direct buttons, for browsers without a system share sheet. */
+  function shareLinks(subject, text, url, withX) {
+    return '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
+      (withX ? '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
+        "&url=" + encodeURIComponent(url) + '">X</a>' : "");
+  }
+  /* The system share sheet; fallback runs if it fails, not if the reader closes it. */
+  function systemShare(what, fallback) {
+    navigator.share(what).catch(function (e) { if (!e || e.name !== "AbortError") fallback(); });
+  }
+  /* input: a text box holding the same link, for browsers that won't touch the clipboard. say(message) tells the reader. */
+  function copyText(text, input, say) {
+    var done = function () { say("Link copied. Paste it anywhere."); };
+    var fallback = function () { input.focus(); input.select(); try { document.execCommand("copy"); done(); } catch (e) { say("Select the link and copy it"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  /* A quote as a picture, 1080 by 1350. */
+  function quoteCard(quote, credit, place, foot) {
+    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = W; c.height = H;
+    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
+    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
+    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
+    function wrapLines(size) {
+      x.font = size + "px " + serif;
+      var words = quote.split(" "), out = [], line = "";
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
+      });
+      if (line) out.push(line);
+      return out;
+    }
+    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
+    fs += 4;
+    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
+    var y = 360;
+    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
+    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
+    x.fillText(credit, 120, H - 230);
+    x.font = "34px " + serif; x.fillText(place, 120, H - 180);
+    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
+    x.fillText(foot, 120, H - 110);
+    return c;
+  }
+  function sendPicture(canvas, name, title, text, say) {
+    canvas.toBlob(function (blob) {
+      var f = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        systemShare({ files: [f], title: title, text: text }, function () { say("Sharing pictures isn’t allowed here"); });
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        say("Picture saved");
+      }
+    }, "image/png");
+  }
+
+  /* ---------- reading aloud ---------- */
+  /* A recording whose parts can sit in several files, or share one: "segments" [{src, from, to}] says which part
+     of which file to play. Time runs across the parts, end to end, as in the timings ("t" per paragraph). */
+  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
+  function makeTape(rec, rate) {
+    var a = new Audio(), tape = { audio: a, seekTo: 0 }, segs, starts, seg;
+    function load(r) {
+      segs = segmentsOf(r); starts = []; seg = -1;
+      segs.reduce(function (sum, s) { starts.push(sum); return sum + (s.to - s.from); }, 0);
+    }
+    load(rec);
+    a.preload = "auto";
+    a.playbackRate = rate;
+    a.addEventListener("loadedmetadata", function () {
+      if (tape.seekTo && Math.abs(a.currentTime - tape.seekTo) > 1) a.currentTime = tape.seekTo;
+      tape.seekTo = 0;
+      a.playbackRate = rate;
+    });
+    tape.setRate = function (r) { rate = r; a.playbackRate = r; };
+    tape.now = function () { return starts[seg] + Math.max(0, a.currentTime - segs[seg].from); };
+    tape.seek = function (v) {
+      var k = 0;
+      while (k + 1 < segs.length && v >= starts[k + 1]) k++;
+      var s = segs[k], at = s.from + Math.max(0, v - starts[k]);
+      if (k !== seg || !a.getAttribute("src")) {
+        seg = k; tape.seekTo = at;
+        a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
+      } else a.currentTime = at;
+    };
+    tape.partOver = function () { return !!segs[seg] && a.currentTime >= segs[seg].to - 0.05 && !a.seeking; };
+    /* Go to the next part; false when that was the last. */
+    tape.nextPart = function () { if (seg + 1 >= segs.length) return false; tape.seek(starts[seg + 1]); return true; };
+    /* The next chapter, on the same audio element. If it runs on in the same file, the sound never stops. */
+    tape.carryOn = function (r) {
+      load(r);
+      var s0 = segs[0];
+      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
+        seg = 0;
+        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
+      } else tape.seek(0);
+    };
+    return tape;
+  }
+  /* Which paragraph is being read at time t, and how far through it (0 to 1). times: [{el, t}], plus times.end. */
+  function timeIndex(times, t) {
+    var i = 0;
+    while (i + 1 < times.length && times[i + 1].t <= t) i++;
+    return i;
+  }
+  function timeWithin(times, i, t) {
+    var end = i + 1 < times.length ? times[i + 1].t : times.end;
+    return Math.max(0, Math.min(1, (t - times[i].t) / Math.max(1, end - times[i].t)));
+  }
+
+  /* The device's own voice: one sentence at a time (long utterances stall in some browsers). */
+  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
+  function pickVoice(lang) {
+    var vs = speechSynthesis.getVoices();
+    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
+      vs.filter(function (v) { return v.lang === lang; })[0] ||
+      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+  }
+  /* o: lang, rate(), alive() (false once something else is being read), progress(0 to 1), done(), fail(). */
+  function speakText(text, o) {
+    text = norm(text).trim();
+    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice(o.lang);
+    (function say() {
+      if (!o.alive()) return;
+      if (k >= parts.length) return o.done();
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : o.lang;
+      u.rate = o.rate();
+      u.onend = function () { k++; if (o.alive()) { o.progress(k / parts.length); say(); } };
+      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && o.alive()) o.fail(); };
+      speechSynthesis.speak(u);
+    })();
+  }
+
   /* ---------- storage (never fatal: private modes and sandboxes may refuse) ---------- */
   var bookKey = "liber:" + location.pathname.replace(/[^\/]*$/, "");
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -371,13 +628,6 @@
   if (isChapter && chapterNo > load(bookKey + "furthest", 0)) save(bookKey + "furthest", chapterNo);
 
   /* ---------- small UI helpers ---------- */
-  function el(tag, cls, html) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var openSheet = null, sheetOpener = null;
   function closeSheet() {
     var back = sheetOpener;
@@ -465,53 +715,7 @@
     setTimeout(function () { t.remove(); }, 2200);
   }
 
-  /* ---------- wrapping text without changing it ---------- */
-  function textNodes(p) {
-    var out = [], w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, pos = 0;
-    while ((n = w.nextNode())) { out.push({ node: n, start: pos, end: pos + n.data.length }); pos += n.data.length; }
-    return out;
-  }
-  /* Wrap text offsets [start, end) of block p, one wrapper per text node piece. */
-  function wrap(p, start, end, make) {
-    var nodes = textNodes(p), made = [];
-    for (var i = nodes.length - 1; i >= 0; i--) {
-      var t = nodes[i], s = Math.max(start, t.start), e = Math.min(end, t.end);
-      if (s >= e) continue;
-      var n = t.node;
-      if (e < t.end) n.splitText(e - t.start);
-      if (s > t.start) n = n.splitText(s - t.start);
-      var w = make();
-      n.parentNode.insertBefore(w, n);
-      w.appendChild(n);
-      made.unshift(w);
-    }
-    return made;
-  }
-  function unwrap(selector) {
-    section.querySelectorAll(selector).forEach(function (w) {
-      var parent = w.parentNode;
-      while (w.firstChild) parent.insertBefore(w.firstChild, w);
-      parent.removeChild(w);
-      parent.normalize();
-    });
-  }
-  function norm(s) { return s.replace(/\u2060/g, "").replace(/\s+/g, " "); }
-  /* Where a quote sits in a block, as offsets into its real text. Quotes are matched without
-     word-joiners and with runs of spaces as one, so the offsets are mapped back: otherwise a
-     highlight lands early by one character per word-joiner before it. [start, end) or null. */
-  function findQuote(p, q) {
-    var raw = p.textContent, ns = "", map = [], sp = false;
-    for (var i = 0; i < raw.length; i++) {
-      var c = raw[i];
-      if (c === "\u2060") continue;
-      if (/\s/.test(c)) { if (sp) continue; sp = true; c = " "; } else sp = false;
-      map.push(i); ns += c;
-    }
-    var qn = norm(q || ""), at = qn ? ns.indexOf(qn) : -1;
-    if (at >= 0) return [map[at], map[at + qn.length - 1] + 1];
-    at = q ? raw.indexOf(q) : -1;
-    return at >= 0 ? [at, at + q.length] : null;
-  }
+  function unwrap(selector) { unwrapIn(section, selector); }
 
   /* ---------- layers ---------- */
   var manifest = null, layerData = {}, layerOn = load(bookKey + "layers", null);
@@ -621,31 +825,10 @@
     });
   }
   function applyNotes(d, layerId) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var q = it.quote || norm(p.textContent).trim().split(" ").slice(0, 6).join(" ");
-      var r = findQuote(p, q);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-note");
-        s.dataset.note = i; s.dataset.layer = layerId || "notes"; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, true, function (it, i) { return tapSpan("lx-note", { note: i, layer: layerId || "notes" }); });
   }
   function applyMoney(d) {
-    d.items.forEach(function (it, i) {
-      var p = document.getElementById(it.at);
-      if (!p || !section.contains(p)) return;
-      var r = findQuote(p, it.quote);
-      if (!r) return;
-      wrap(p, r[0], r[1], function () {
-        var s = el("span", "lx-money");
-        s.dataset.money = i; s.tabIndex = 0; s.setAttribute("role", "button");
-        return s;
-      });
-    });
+    markQuotes(section, d.items, false, function (it, i) { return tapSpan("lx-money", { money: i }); });
   }
   /* An anthology's people belong to their own story: a person (or their family) can say which
      chapters they are in ("in": ["ch-003.html", "ch-004.html"]), so "Gabriel" in one story is never
@@ -655,37 +838,11 @@
     var only = it.in || (fam && fam.in);
     return !Array.isArray(only) || only.indexOf(file) >= 0;
   }
-  var nameRe = null, nameIds = [], nameFile = null;
+  var names = null, nameFile = null;
   function applyPeople(d) {
-    if (nameFile !== file) { nameRe = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
-    if (!nameRe) {
-      var alts = [];
-      d.items.forEach(function (person) {
-        if (inScope(person, d)) person.names.forEach(function (n) { alts.push({ n: n, id: person.id }); });
-      });
-      if (!alts.length) return;
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      nameIds = alts.map(function (a) { return a.id; });
-      nameRe = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/\./g, "\\.").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      nameRe.lastIndex = 0;
-      while ((m = nameRe.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) { found.push([m.index, m.index + m[0].length, nameIds[g - 1]]); break; }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-name");
-            s.dataset.person = f[2]; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (nameFile !== file) { names = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
+    if (!names) names = nameFinder(d.items.filter(function (person) { return inScope(person, d); }), function (person) { return person.id; }, true);
+    markNames(section, names, false, function (id) { return tapSpan("lx-name", { person: id }); });
   }
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
@@ -742,36 +899,8 @@
     }, 50);
   }
   function applyWiki(d, id) {
-    if (!d.re) {
-      var alts = [];
-      d.items.forEach(function (it, i) { (it.names || [it.name]).forEach(function (n) { alts.push({ n: n, i: i }); }); });
-      alts.sort(function (a, b) { return b.n.length - a.n.length; });
-      d.reIdx = alts.map(function (a) { return a.i; });
-      d.re = new RegExp("\\b(?:" + alts.map(function (a) {
-        return "(" + a.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + ")";
-      }).join("|") + ")\\b", "g");
-    }
-    var seen = {};
-    section.querySelectorAll("p[id]").forEach(function (p) {
-      var text = p.textContent, m, found = [];
-      d.re.lastIndex = 0;
-      while ((m = d.re.exec(text))) {
-        for (var g = 1; g < m.length; g++) if (m[g] !== undefined) {
-          var i = d.reIdx[g - 1];
-          if (!seen[i]) { seen[i] = 1; found.push([m.index, m.index + m[0].length, i]); }
-          break;
-        }
-      }
-      for (var k = found.length - 1; k >= 0; k--) {
-        (function (f) {
-          wrap(p, f[0], f[1], function () {
-            var s = el("span", "lx-wiki");
-            s.dataset.wiki = f[2]; s.dataset.layer = id || "wiki"; s.tabIndex = 0; s.setAttribute("role", "button");
-            return s;
-          });
-        })(found[k]);
-      }
-    });
+    if (!d.finder) d.finder = nameFinder(d.items, function (it, i) { return i; });
+    markNames(section, d.finder, true, function (i) { return tapSpan("lx-wiki", { wiki: i, layer: id || "wiki" }); });
   }
 
   /* ---------- my notes: the reader's own notes, a layer like any other ----------
@@ -1671,14 +1800,7 @@
     /* A copy kept in the reader app shares links to the book's public home, which anyone can open. */
     var home = load(bookKey + "source", null);
     var u = (home ? home + file : location.origin + location.pathname) + "#" + id;
-    if (quote) u += ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D");
-    return u;
-  }
-  function trimQuote(text) {
-    text = norm(text).trim();
-    if (text.length <= 320) return text;
-    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+    return u + textFragment(quote);
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
@@ -1706,11 +1828,7 @@
       /* With a system share sheet (phones, Macs): one Share button. Without one (many
          desktop browsers): direct buttons, so no two buttons ever do the same thing. */
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
-        '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
-          "&url=" + encodeURIComponent(url) + '">X</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, true);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(byline()) + " · <cite>" +
@@ -1728,9 +1846,7 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
@@ -1752,9 +1868,7 @@
       var text = (cap ? cap + " — " : "") + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("A picture from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share this picture</div>' +
         '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
@@ -1772,9 +1886,7 @@
       onBookmark(s, f);
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "A picture from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
@@ -1843,9 +1955,7 @@
       var text = "“" + shown + "” — " + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (n > 1 ? n + " lines" : "this line") + "</div>" +
         '<figure class="lx-card"><blockquote class="lx-lines">' + run.map(function (l) { return esc(norm(l.textContent).trim()); }).join("<br>") +
@@ -1867,62 +1977,15 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     render();
   }
-  function copy(text, s) {
-    var done = function () { toast("Link copied. Paste it anywhere."); };
-    var fallback = function () { var i = s.querySelector(".lx-url"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
-  }
-  function cardCanvas(quote) {
-    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = W; c.height = H;
-    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
-    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
-    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
-    function wrapLines(size) {
-      x.font = size + "px " + serif;
-      var words = quote.split(" "), out = [], line = "";
-      words.forEach(function (w) {
-        var t = line ? line + " " + w : w;
-        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
-      });
-      if (line) out.push(line);
-      return out;
-    }
-    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
-    fs += 4;
-    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
-    var y = 360;
-    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
-    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
-    x.fillText(byline() + ", " + bookTitle, 120, H - 230);
-    x.font = "34px " + serif; x.fillText(chapterLabel(), 120, H - 180);
-    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
-    x.fillText("LIBER · Free the book · liberfree.org", 120, H - 110);
-    return c;
-  }
+  function copy(text, s) { copyText(text, s.querySelector(".lx-url"), toast); }
   function shareImage(quote, url) {
-    var c = cardCanvas(quote);
-    c.toBlob(function (blob) {
-      var f = new File([blob], "liber-quote.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], title: "Excerpt from " + bookTitle, text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
-      } else {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
-        document.body.appendChild(a); a.click(); a.remove();
-        toast("Picture saved");
-      }
-    }, "image/png");
+    sendPicture(quoteCard(quote, byline() + ", " + bookTitle, chapterLabel(), "LIBER · Free the book · liberfree.org"), "liber-quote.png", "Excerpt from " + bookTitle, url, toast);
   }
   /* Select some words, get a Share quote button. */
   var pill = null;
@@ -1996,7 +2059,6 @@
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
   var ICON_EARS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  function canSpeak() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; }
   /* An anthology can be read by several people from several recordings: the layer lists them in
      "recordings" [{reader, title, page, archive, source, licence}] and a chapter says which with
      "rec" (its index). Without them, the layer's own fields cover every chapter.
@@ -2051,25 +2113,10 @@
       if (cont) startListening(blocks()[0], true);
     });
   }
-  /* Chapter time ("t" in the timings) runs across the chapter's segments, end to end. */
-  function segmentsOf(rec) { return rec.segments || [{ src: rec.src, from: 0, to: rec.duration || 1e9 }]; }
-  function audioNow() {
-    var s = listen.segs[listen.seg];
-    return listen.segAt[listen.seg] + Math.max(0, listen.audio.currentTime - s.from);
-  }
-  function seekAudio(v) {
-    var k = 0, a = listen.audio;
-    while (k + 1 < listen.segs.length && v >= listen.segAt[k + 1]) k++;
-    var s = listen.segs[k], at = s.from + Math.max(0, v - listen.segAt[k]);
-    if (k !== listen.seg || !a.getAttribute("src")) {
-      listen.seg = k; listen.seekTo = at;
-      a.src = s.src + (at ? "#t=" + at.toFixed(1) : "");
-    } else a.currentTime = at;
-  }
   /* The end of this segment: go on to the next one, or to the next chapter. */
   function segmentEnd() {
     if (!listen || listen.ending) return;
-    if (listen.seg + 1 < listen.segs.length) { seekAudio(listen.segAt[listen.seg + 1]); play(); return; }
+    if (listen.tape.nextPart()) { play(); return; }
     listen.ending = true;
     nextChapter();
   }
@@ -2085,23 +2132,14 @@
     playerBar();
     var i = readingIndex(from || currentBlock());
     if (listen.mode === "audio") {
-      var a = listen.audio = new Audio();
-      a.preload = "auto";
-      a.playbackRate = listen.rate;
+      listen.tape = makeTape(rec, listen.rate);
+      var a = listen.audio = listen.tape.audio;
       var t0 = i === 0 && page === 0 ? 0 : Math.max(0, audioTimes[i].t - 0.3);
-      listen.segs = segmentsOf(rec); listen.segAt = []; listen.seg = -1;
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      a.addEventListener("loadedmetadata", function () {
-        if (!listen) return;
-        if (listen.seekTo && Math.abs(a.currentTime - listen.seekTo) > 1) a.currentTime = listen.seekTo;
-        listen.seekTo = 0;
-        a.playbackRate = listen.rate;
-      });
       a.addEventListener("timeupdate", audioTick);
       a.addEventListener("play", function () { setPlaying(true); });
       a.addEventListener("pause", function () { if (!a.ended) setPlaying(false); });
       a.addEventListener("ended", segmentEnd);
-      seekAudio(t0);
+      listen.tape.seek(t0);
       a.addEventListener("error", function () {
         if (!listen || listen.audio !== a) return;
         var at = listen.idx >= 0 ? audioTimes[listen.idx].el : from;
@@ -2147,7 +2185,7 @@
     var max = (listen.mode === "audio" ? audioTimes.length : blocks().length) - 1;
     i = Math.max(0, Math.min(max, i));
     if (listen.mode === "audio") {
-      seekAudio(audioTimes[i].t);
+      listen.tape.seek(audioTimes[i].t);
       setReading(i, 0);
       if (andPlay) play();
     } else if (listen.playing || andPlay) speakFrom(i);
@@ -2217,27 +2255,17 @@
   }
   function audioTick() {
     if (!listen || listen.mode !== "audio") return;
-    if (listen.seekTo) return;
-    var s = listen.segs[listen.seg];
-    if (s && listen.audio.currentTime >= s.to - 0.05 && !listen.audio.seeking) return segmentEnd();
-    var t = audioNow() + 0.15, i = 0;
-    while (i + 1 < audioTimes.length && audioTimes[i + 1].t <= t) i++;
+    if (listen.tape.seekTo) return;
+    if (listen.tape.partOver()) return segmentEnd();
+    var t = listen.tape.now() + 0.15, i = timeIndex(audioTimes, t);
     /* A journal keeper the reader has set aside: skip his entries in the recording too. */
     if (!audioTimes[i].el.getClientRects().length) {
       var j = i + 1;
       while (j < audioTimes.length && !audioTimes[j].el.getClientRects().length) j++;
-      if (j < audioTimes.length) seekAudio(audioTimes[j].t); else segmentEnd();
+      if (j < audioTimes.length) listen.tape.seek(audioTimes[j].t); else segmentEnd();
       return;
     }
-    var end = i + 1 < audioTimes.length ? audioTimes[i + 1].t : audioTimes.end;
-    setReading(i, Math.max(0, Math.min(1, (t - audioTimes[i].t) / Math.max(1, end - audioTimes[i].t))));
-  }
-  /* Device voice: one sentence at a time (long utterances stall in some browsers). */
-  function pickVoice() {
-    var vs = speechSynthesis.getVoices(), lang = (manifest && manifest.language) || "en-GB";
-    return vs.filter(function (v) { return v.lang === lang && v.localService; })[0] ||
-      vs.filter(function (v) { return v.lang === lang; })[0] ||
-      vs.filter(function (v) { return v.lang.indexOf(lang.slice(0, 2)) === 0; })[0] || null;
+    setReading(i, timeWithin(audioTimes, i, t));
   }
   function speakFrom(i) {
     var list = blocks(), p = list[i];
@@ -2246,20 +2274,15 @@
     var gen = listen.gen;
     speechSynthesis.cancel();
     if (!p) return nextChapter();
-    var text = norm(p.textContent).trim();
-    var parts = text.match(/[^.!?;:]+[.!?;:]*[”’"]*\s*/g) || [text], k = 0, voice = pickVoice();
     setReading(i, 0); setPlaying(true);
-    (function say() {
-      if (!listen || gen !== listen.gen) return;
-      if (k >= parts.length) return speakFrom(i + 1);
-      var u = new SpeechSynthesisUtterance(parts[k]);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-GB";
-      u.rate = listen.rate;
-      u.onend = function () { k++; if (listen && gen === listen.gen) { setReading(i, k / parts.length); say(); } };
-      u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled" && listen && gen === listen.gen) { setPlaying(false); } };
-      speechSynthesis.speak(u);
-    })();
+    speakText(p.textContent, {
+      lang: (manifest && manifest.language) || "en-GB",
+      rate: function () { return listen.rate; },
+      alive: function () { return !!listen && gen === listen.gen; },
+      progress: function (f) { setReading(i, f); },
+      done: function () { speakFrom(i + 1); },
+      fail: function () { setPlaying(false); }
+    });
   }
   /* Listening carries on into the next chapter without leaving the page: the next chapter is
      fetched ahead, swapped in when this one ends, and the same audio element plays on. A new page
@@ -2331,15 +2354,7 @@
     var rec = recording();
     listen.idx = -1; listen.moved = false; listen.ending = false;
     if (listen.mode === "audio" && rec) {
-      var a = listen.audio;
-      listen.segs = segmentsOf(rec); listen.segAt = [];
-      listen.segs.reduce(function (sum, s) { listen.segAt.push(sum); return sum + (s.to - s.from); }, 0);
-      var s0 = listen.segs[0];
-      if ((a.getAttribute("src") || "").split("#")[0] === s0.src && !a.ended) {
-        /* The next chapter runs on in the same file: keep playing. */
-        listen.seg = 0;
-        if (Math.abs(a.currentTime - s0.from) > 1) a.currentTime = s0.from;
-      } else { listen.seg = -1; seekAudio(0); }
+      listen.tape.carryOn(rec);
       setReading(0, 0);
       play();
     } else if (listen.mode === "voice") speakFrom(0);
@@ -2374,7 +2389,7 @@
     listen.rate = RATES[(RATES.indexOf(listen.rate) + 1) % RATES.length] || 1;
     save("liber:rate", listen.rate);
     b.textContent = listen.rate + "×";
-    if (listen.audio) listen.audio.playbackRate = listen.rate;
+    if (listen.audio) listen.tape.setRate(listen.rate);
     else if (listen.playing) speakFrom(listen.idx);
   }
   function playerBar() {

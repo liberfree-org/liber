@@ -173,14 +173,7 @@
     /* A copy kept in the reader app shares links to the book's public home, which anyone can open. */
     var home = load(bookKey + "source", null);
     var u = (home ? home + file : location.origin + location.pathname) + "#" + id;
-    if (quote) u += ":~:text=" + encodeURIComponent(quote).replace(/-/g, "%2D");
-    return u;
-  }
-  function trimQuote(text) {
-    text = norm(text).trim();
-    if (text.length <= 320) return text;
-    var cut = text.slice(0, 320), stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-    return stop > 120 ? cut.slice(0, stop + 1) + " …" : cut.replace(/\s+\S*$/, "") + " …";
+    return u + textFragment(quote);
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
@@ -208,11 +201,7 @@
       /* With a system share sheet (phones, Macs): one Share button. Without one (many
          desktop browsers): direct buttons, so no two buttons ever do the same thing. */
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>' +
-        '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(text.length > 200 ? text.slice(0, 197) + "…”" : text) +
-          "&url=" + encodeURIComponent(url) + '">X</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, true);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (quote ? "this quote" : "this paragraph") + "</div>" +
         '<figure class="lx-card"><blockquote>' + esc(shown) + "</blockquote><figcaption>" + esc(byline()) + " · <cite>" +
@@ -230,9 +219,7 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
@@ -254,9 +241,7 @@
       var text = (cap ? cap + " — " : "") + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("A picture from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("A picture from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share this picture</div>' +
         '<figure class="lx-card lx-card-pic"><img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '">' +
@@ -274,9 +259,7 @@
       onBookmark(s, f);
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "A picture from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "A picture from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
@@ -345,9 +328,7 @@
       var text = "“" + shown + "” — " + byline() + ", " + bookTitle;
       var native = !!navigator.share && !inFrame;
       var targets = native ? '<button data-act="link" class="lx-primary">Share…</button>' :
-        '<a class="lx-primary" target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent("Excerpt from " + bookTitle) +
-          "&body=" + encodeURIComponent(text + "\n\n" + url) + '">Email</a>' +
-        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + " " + url) + '">WhatsApp</a>';
+        shareLinks("Excerpt from " + bookTitle, text, url, false);
       var s = sheet(
         '<div class="lx-kicker">Share ' + (n > 1 ? n + " lines" : "this line") + "</div>" +
         '<figure class="lx-card"><blockquote class="lx-lines">' + run.map(function (l) { return esc(norm(l.textContent).trim()); }).join("<br>") +
@@ -369,62 +350,15 @@
       s.querySelector('[data-act="copy"]').addEventListener("click", function () { copy(url, s); });
       var shareBtn = s.querySelector('[data-act="link"]');
       if (shareBtn) shareBtn.addEventListener("click", function () {
-        navigator.share({ title: "Excerpt from " + bookTitle, text: text, url: url }).catch(function (e) {
-          if (!e || e.name !== "AbortError") copy(url, s);
-        });
+        systemShare({ title: "Excerpt from " + bookTitle, text: text, url: url }, function () { copy(url, s); });
       });
       s.querySelector(".lx-url").addEventListener("focus", function () { this.select(); });
     }
     render();
   }
-  function copy(text, s) {
-    var done = function () { toast("Link copied. Paste it anywhere."); };
-    var fallback = function () { var i = s.querySelector(".lx-url"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Select the link and copy it"); } };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
-  }
-  function cardCanvas(quote) {
-    var W = 1080, H = 1350, c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = W; c.height = H;
-    x.fillStyle = "#fbf8f2"; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "#e2d9cb"; x.lineWidth = 4; x.strokeRect(48, 48, W - 96, H - 96);
-    x.fillStyle = "#7a2e2a"; x.font = "200px Georgia, serif"; x.fillText("“", 96, 300);
-    var serif = '"Iowan Old Style", Palatino, Georgia, serif', fs = 64, lines;
-    function wrapLines(size) {
-      x.font = size + "px " + serif;
-      var words = quote.split(" "), out = [], line = "";
-      words.forEach(function (w) {
-        var t = line ? line + " " + w : w;
-        if (x.measureText(t).width > W - 240 && line) { out.push(line); line = w; } else line = t;
-      });
-      if (line) out.push(line);
-      return out;
-    }
-    do { lines = wrapLines(fs); fs -= 4; } while (lines.length * fs * 1.45 > H - 640 && fs > 28);
-    fs += 4;
-    x.fillStyle = "#1f1b16"; x.font = fs + "px " + serif;
-    var y = 360;
-    lines.forEach(function (l) { x.fillText(l, 120, y); y += fs * 1.45; });
-    x.fillStyle = "#6b6257"; x.font = "italic 40px " + serif;
-    x.fillText(byline() + ", " + bookTitle, 120, H - 230);
-    x.font = "34px " + serif; x.fillText(chapterLabel(), 120, H - 180);
-    x.fillStyle = "#7a2e2a"; x.font = "30px system-ui, sans-serif";
-    x.fillText("LIBER · Free the book · liberfree.org", 120, H - 110);
-    return c;
-  }
+  function copy(text, s) { copyText(text, s.querySelector(".lx-url"), toast); }
   function shareImage(quote, url) {
-    var c = cardCanvas(quote);
-    c.toBlob(function (blob) {
-      var f = new File([blob], "liber-quote.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f], title: "Excerpt from " + bookTitle, text: url }).catch(function (e) { if (!e || e.name !== "AbortError") toast("Sharing pictures isn’t allowed here"); });
-      } else {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "liber-quote.png";
-        document.body.appendChild(a); a.click(); a.remove();
-        toast("Picture saved");
-      }
-    }, "image/png");
+    sendPicture(quoteCard(quote, byline() + ", " + bookTitle, chapterLabel(), "LIBER · Free the book · liberfree.org"), "liber-quote.png", "Excerpt from " + bookTitle, url, toast);
   }
   /* Select some words, get a Share quote button. */
   var pill = null;
