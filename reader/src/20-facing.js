@@ -45,9 +45,10 @@
   function facingStart(at) {
     facingStyle();
     var tabs = facingTabs(), keep = at || keepBlock();
-    /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
+    closeDock();
+    /* The reader's own pick wins (a map kept open counts as one). Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
-    var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
+    var saved = load(bookKey + "facing-pick", "") || (load(bookKey + "follow", false) ? "map" : ""), first = tabs[0];
     if (tabs.indexOf(saved) >= 0) first = saved;
     else if (first !== "beside" && tabs.indexOf("map") >= 0 && !load(bookKey + "facing-map-seen", "")) { first = "map"; save(bookKey + "facing-map-seen", "1"); }
     facing = { tabs: tabs, now: first, map: null, mapKey: null, pinned: null, key: null, timer: null };
@@ -98,6 +99,7 @@
     root.classList.remove("lx-facing", "lx-facing-left");
     textTabLook();
     layoutAt(keep); placePanel();
+    dockIfKept(keep);
   }
   function facingShow(id) {
     if (!facing) return;

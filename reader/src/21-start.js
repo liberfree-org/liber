@@ -24,7 +24,7 @@
     layout(); fromHash(); ready = true; remember();
     resumeFind();
     prefetchAudio();
-    if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
+    dockIfKept();
     startTabs();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });

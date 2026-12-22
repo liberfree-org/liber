@@ -212,7 +212,27 @@ async function lines(t) {
 async function storyMap(t) {
   await open(t, file(t.book));
   await settings(t);
-  await press(t, t.page.locator("[data-follow]"));
+  /* On a wide screen the facing page holds the map, and the text keeps its own half. */
+  if (t.size !== "phone") {
+    const keep = t.page.locator("[data-follow]");
+    await t.page.waitForSelector(".lx-fp");
+    const half = async (when) => { const w = (await t.page.locator("main").boundingBox()).width; must(Math.abs(w - innerHalf(t)) < 40, `the text is ${Math.round(w)} wide ${when}`); };
+    const tab = (id) => t.page.locator(`.lx-fp [data-fp="${id}"]`).getAttribute("aria-selected");
+    if (await keep.isChecked()) await press(t, keep);
+    must(await tab("map") === "false", "the map stays on the facing page after it is switched off");
+    await press(t, keep);
+    must(await tab("map") === "true" && !await t.page.locator(".lx-dock").count(), "the map kept open is not on the facing page");
+    await half("beside the map");
+    await open(t, file(t.book, 1));
+    await t.page.waitForSelector(".lx-fp .lx-pin", { timeout: 20000 }).catch(() => { throw new Error("the map does not stay for the next chapter"); });
+    must(!await t.page.locator(".lx-dock").count(), "a second map opens beside the facing page");
+    await half("in the next chapter");
+    /* Without facing pages, the same choice puts the map beside the text. */
+    await settings(t);
+    await press(t, t.page.locator("[data-facing]"));
+    must(await keep.isChecked(), "the map kept open is lost with the facing page");
+    await shut(t);
+  } else await press(t, t.page.locator("[data-follow]"));
   await t.page.waitForSelector(".lx-dock .lx-pin", { timeout: 20000 }).catch(() => { throw new Error("no pins on the map"); });
   await t.page.waitForFunction(() => document.querySelector(".lx-dock-now")?.textContent.trim(), null, { timeout: 5000 }).catch(() => { throw new Error("the map does not say where the story is"); });
   const box = await t.page.locator(".lx-dock-map").boundingBox(), text = await t.page.locator("main").boundingBox();
@@ -435,6 +455,7 @@ const BREAKS = [
   ["offline", '  "use strict";', '  "use strict"; if (!navigator.onLine) return;'],
   ["lines", 'id = run[0].id + (n > 1 ? "~" + run[n - 1].id : "")', "id = run[0].id"],
   ["story map", "dockMap.sceneAt(here.at)", "null"],
+  ["story map", 'if (facing) facingShow("map"); else openDock();', "openDock();"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
   ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
