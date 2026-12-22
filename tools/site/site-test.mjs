@@ -54,6 +54,7 @@ for (const { from, href } of links) {
   if (!fileAt(u.pathname)) bad.push(`/${from}: dead link to ${u.pathname}`);
   else if (u.hash && ids.has(u.pathname) && !ids.get(u.pathname).includes(decodeURIComponent(u.hash.slice(1))) && u.hash !== "#feedback") bad.push(`/${from}: no ${u.hash} on ${u.pathname}`);
 }
+if (!fileAt("site/share.png")) bad.push("the share picture, site/share.png, is missing");
 await browser.close(); server.close();
 for (const b of new Set(bad)) console.error("FAIL " + b);
 console.log(bad.length ? `${new Set(bad).size} problems` : `ok: ${PAGES.length} pages, phone and laptop, light and dark; ${links.length} links`);
