@@ -138,6 +138,11 @@
   var cameFromOutside = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
   try { if (sessionStorage.getItem("liber:arrived")) { cameFromOutside = true; sessionStorage.removeItem("liber:arrived"); } } catch (e) {}
   var arrivedShared = params.has("s") || !!sharedQuote || (/^#c\d{3}-[pl]\d+/.test(location.hash) && cameFromOutside);
+  /* Tell the page hosting the book that someone opened a shared line. A DOM event only: the book sends nothing
+     itself, and a host may count it (Bookstream does, anonymously, for the adoption KPI "paragraph-link opens"). */
+  if (arrivedShared && isChapter) setTimeout(function () {
+    try { document.dispatchEvent(new CustomEvent("liber:shared-open", { detail: { kind: sharedQuote ? "quote" : "paragraph" } })); } catch (e) {}
+  }, 0);
 
   /* ---------- text size ---------- */
   var SIZES = [0.7, 0.77, 0.85, 0.93, 1, 1.1, 1.22, 1.36];
