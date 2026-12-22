@@ -100,7 +100,8 @@
       "mark.lx-hit.lx-hit-now{background:#f0a020;color:#111;box-shadow:0 0 0 2px #f0a020}" +
       "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}" +
       "@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
-      ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}";
+      ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}" +
+      "@media (prefers-reduced-motion:no-preference){html.lx-up[data-region] :is(body,.lx-fp,.lx-tabs,.lx-tabpanel,.lx-dock){transition:background-color .6s}}";
     document.head.appendChild(st);
   })();
 
@@ -512,6 +513,7 @@
     var c = clockText();
     if (swapped) t = (swappedBadge || (layerInfo("translation") || {}).badge || "Original") + " · " + t;
     counter.textContent = c ? c + " · " + t : t;
+    if (regions) colorPage();
   }
   /* Day count (a timeline layer with a "clock"): the last dated event the reader has reached. */
   var clock = null;
@@ -730,6 +732,7 @@
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
     music: { apply: function (d, id) { applyCues("music", d, id); }, remove: function () { removeCues("music"); } },
     sound: { apply: function (d, id) { applyCues("sound", d, id); }, remove: function () { removeCues("sound"); } },
+    regions: { apply: applyRegions, remove: removeRegions },
     mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -846,6 +849,41 @@
     if (nameFile !== file) { names = null; nameFile = file; }   /* read-to-me can swap in the next chapter */
     if (!names) names = nameFinder(d.items.filter(function (person) { return inScope(person, d); }), function (person) { return person.id; }, true);
     markNames(section, names, false, function (id) { return tapSpan("lx-name", { person: id }); });
+  }
+
+  /* Page color (a "regions" layer): the paper takes a faint color from where the story is.
+     regions: { id: { title, paper: { light, sepia, dark } } }; items, in book order: { at, region }, each from its
+     paragraph on. Only the paper changes, never the ink. A theme the layer has no color for (E-ink) keeps its own.
+     The colors are kept on this device while the layer is on, so the next chapter opens in its color at once. */
+  var regions = load(bookKey + "regions", null);
+  function applyRegions(d) {
+    regions = { regions: d.regions || {}, items: d.items || [] };
+    save(bookKey + "regions", regions);
+    colorPage();
+  }
+  function removeRegions() {
+    regions = null;
+    try { localStorage.removeItem(bookKey + "regions"); } catch (e) {}
+    colorPage();
+  }
+  function themeNow() {
+    return root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+  function regionHere() {
+    if (!regions || !isChapter) return "";
+    /* Headings have no place in the order (c011-h), so a chapter's first page goes with its first paragraph. */
+    var list = [].slice.call(blocks()), b = list.slice(Math.max(0, list.indexOf(currentBlock()))).filter(function (n) { return /^c\d+-p/.test(n.id); })[0], at = "";
+    if (b) regions.items.forEach(function (it) { if (it.at <= b.id) at = it.region; });
+    return at;
+  }
+  function colorPage() {
+    var id = regionHere(), r = id && regions.regions[id], color = r && r.paper && r.paper[themeNow()];
+    if (/^#[0-9a-f]{6}$/i.test(color || "")) { root.style.setProperty("--paper", color); root.setAttribute("data-region", id); }
+    else { root.style.removeProperty("--paper"); root.removeAttribute("data-region"); }
+  }
+  if (window.matchMedia) {
+    var night = matchMedia("(prefers-color-scheme: dark)");
+    if (night.addEventListener) night.addEventListener("change", colorPage);
   }
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
@@ -1270,6 +1308,8 @@
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
+      /* Colors kept from last time, for a layer this book no longer has. */
+      if (regions && !m.layers.some(function (l) { return kindOf(l.id) === "regions" && isOn(l.id); })) removeRegions();
       return Promise.all(jobs).then(notesHint).then(function () {
         if (window.LiberAccount) accountHooks(); else window.addEventListener("liber-account", accountHooks, { once: true });
       });
@@ -2440,7 +2480,7 @@
 
   /* ---------- toolbar and settings panel ---------- */
   /* ---------- layer controls: the list in Settings ---------- */
-  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Glossary", mynotes: "My notes" };
+  var LAYER_NAMES = { plates: "Pictures", notes: "Notes", money: "Money", people: "Who’s who", places: "Map", wiki: "Glossary", mynotes: "My notes", regions: "Page color" };
   function usable(l) {
     var k = l.kind && LAYERS[l.kind] ? l.kind : l.id;
     return !!LAYERS[k] && (!LAYERS[k].only || LAYERS[k].only(l));
@@ -2478,6 +2518,7 @@
         var n = chapterCount(id), name = LAYER_NAMES[id] || id;
         if (id === "plates") return n ? n + (n > 1 ? " pictures" : " picture") : "pictures";
         if (id === "places") return "the story map";
+        if (kindOf(id) === "regions") return "page color";
         if (kindOf(id) === "translation") return (layerInfo(id) || {}).title || "the original";
         if (id === "people") return n ? n + (n > 1 ? " people" : " person") : "who’s who";
         if (id === "mynotes") return n ? n + (n > 1 ? " of your notes" : " of your notes") : "your notes";
@@ -2732,6 +2773,7 @@
         var t = b.dataset.theme;
         save("liber:theme", t || null);
         if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+        colorPage();
         s.querySelectorAll("[data-theme]").forEach(function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-checked", String(o === b)); });
       });
     });
@@ -4494,6 +4536,7 @@
   layout();
   edgeStart();
   fromHash();
+  if (regions) void getComputedStyle(document.body).backgroundColor;   /* the page opens in its color: only later changes fade */
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
     if (held && !manifest) { twoPages = held.two; dropShape(); }   /* book.json never came: plain text gets its room back */

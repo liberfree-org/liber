@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me, facing pages, tap-to-play sounds).
+// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
 //   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { ALL, BOOKS, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+import { ALL, BOOKS, COLORED, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const prove = args.includes("--prove");
@@ -250,6 +250,34 @@ async function facing(t) {
 }
 const innerHalf = (t) => SIZES[t.size].viewport.width / 2;
 
+/** The paper follows the story from region to region, in each theme, until the reader turns it off. */
+async function pageColor(t) {
+  const { regions, items } = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/regions.json"), "utf8"));
+  const start = items.find((it) => it.at.startsWith(file(t.book).replace(/^ch-(\d+).*/, "c$1-"))), before = items[items.indexOf(start) - 1];
+  const paper = () => t.page.evaluate(() => { const n = document.createElement("i"); n.style.color = "var(--paper)"; document.body.append(n); const c = getComputedStyle(n).color; n.remove(); return "#" + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, "0")).join(""); });
+  const is = async (want, when) => { const now = await paper(); must(now === want, `the paper is ${now}, not ${want}, ${when}`); };
+  const theme = async (name) => { await settings(t); await press(t, t.page.locator(`.lx-theme [data-theme="${name}"]`)); await shut(t); };
+  await open(t, file(t.book));
+  for (const name of ["light", "sepia", "dark"]) { await theme(name); await is(regions[before.region].paper[name], `at the start in ${name}`); }
+  for (let i = 0; i < 30 && !(await t.page.evaluate(look)).seen.includes(start.at); i++) await turn(t);
+  await turn(t);   /* a page can begin with the paragraph before */
+  await is(regions[start.region].paper.dark, "after the story moves on");
+  await theme("eink");
+  await is("#ffffff", "in E-ink");
+  await theme("light");
+  /* The next page opens in its color, before the layer has come. */
+  await t.page.route("**/regions.json", (r) => r.abort());
+  await open(t, file(t.book, 1));
+  await is(regions[start.region].paper.light, "in the next chapter");
+  await t.page.unroute("**/regions.json");
+  await settings(t);
+  await press(t, t.page.locator('.lx-settings [data-layer="regions"]'));
+  await t.page.waitForFunction(() => !document.documentElement.dataset.region, null, { timeout: 5000 }).catch(() => { throw new Error("turning it off leaves the color"); });
+  await shut(t);
+  await open(t, file(t.book));
+  await is("#fbf8f2", "with page color off");
+}
+
 /** A paragraph with a tune and a sound: each has its own button, one plays at a time, and the narration wins. The sound
     and the other-language layers are made up here and laid over the book, so the check needs no book that has them. */
 async function sounds(t) {
@@ -294,6 +322,7 @@ const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
   ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
+  ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
 ];
 
@@ -332,6 +361,7 @@ const BREAKS = [
   ["story map", "dockMap.sceneAt(here.at)", "null"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
+  ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],
   ["sounds", "if (on) stopMusic(1200);", ""],
 ];
 

@@ -36,7 +36,7 @@ const PAGE = `<!doctype html><html lang="en"><meta name="viewport" content="widt
 
 const CHECKS = {
   async layers(p) {
-    await p.locator("#people button").waitFor();   /* the element is ready once its layer file has loaded */
+    await p.locator("#people button").waitFor();   /* the layer works once its file has loaded */
     const before = await p.locator("article").evaluate((a) => (document.querySelector("#people").toggle(false), a.innerHTML));
     await p.locator("#people button").click();
     must(await p.locator(".lx-name").count() === 3, "every name should be marked");

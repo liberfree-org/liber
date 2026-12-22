@@ -26,6 +26,8 @@ export const HEARD = { name: "read to me", slug: "a-christmas-carol", chapter: 2
 export const FACING = { name: "facing pages", slug: "lewis-and-clark", chapter: 5, word: "river" };
 /* This chapter has a ♪, for the check that lays a sound beside it. */
 export const TUNED = { ...FACING, name: "sounds", chapter: 4 };
+/* This chapter begins in one region and ends in another. */
+export const COLORED = { name: "page color", slug: "the-wonderful-wizard-of-oz", chapter: 11, word: "spectacles" };
 export const ALL = [PLAIN, POEMS, MAPPED, HEARD, FACING];
 
 export const file = (book, more = 0) => `ch-${String(book.chapter + more).padStart(3, "0")}.html`;
