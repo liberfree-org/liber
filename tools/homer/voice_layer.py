@@ -50,12 +50,15 @@ def main(slug, vid):
            "title": voice["label"], "page": voice["page"], "source": "", "licence": voice["licence"].replace("CC-BY-4.0", "CC BY 4.0"),
            "aligned": voice.get("timed", ""), "chapters": chapters}
     (layers / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{slug}: {len(chapters)} chapters for {voice['label']}")
     main_p = layers / "audio.json"
+    if not main_p.exists():
+        print("No layers/audio.json, so the voice is listed nowhere: copy the first voice's file there to make it the main recording.")
+        return
     d = json.loads(main_p.read_text(encoding="utf-8"))
     rest = [x for x in d.get("voices", []) if x["id"] != vid]
     d["voices"] = rest + [{"id": vid, "label": voice["label"], "lang": voice["lang"], "file": f"layers/{name}.json"}]
     main_p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{slug}: {len(chapters)} chapters for {voice['label']}")
 
 
 if __name__ == "__main__":

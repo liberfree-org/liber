@@ -4,7 +4,7 @@
     python3 tools/homer/hear.py <slug>
 
 Reads layers/greek-beat.json (the Greek, long syllables in **bold**), tools/<slug>/greek-lines.json (which lines
-belong to which paragraph), layers/audio.json (the English narration), and every tools/<slug>/voices/*.json:
+belong to which paragraph), layers/audio.json (the English narration, if the book has one), and every tools/<slug>/voices/*.json:
 {"id", "reader", "lang", "label", "page", "licence", "about", "timed", "books": {"1": {"files": [...],
 "t": [[line, file, second], ...]}}}. A voice may cover only some Books. Voice files are listed in "order", then by name.
 
@@ -46,7 +46,8 @@ CSS = """
 def main(slug):
     book, src = Book(slug), ROOT / "tools" / slug
     beat = json.loads((book.dir / "layers" / "greek-beat.json").read_text(encoding="utf-8"))
-    audio = json.loads((book.dir / "layers" / "audio.json").read_text(encoding="utf-8"))
+    audio_p = book.dir / "layers" / "audio.json"   # no English reading of this translation: no English voice
+    audio = json.loads(audio_p.read_text(encoding="utf-8")) if audio_p.exists() else None
     voices = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((src / "voices").glob("*.json"))]
     voices.sort(key=lambda v: v.get("order", 9))
     out = book.dir / "hear"
@@ -77,7 +78,7 @@ def main(slug):
             if len(missing) > 12:
                 print(f"Book {b}, {v['id']}: {len(missing)} lines have no time")
             links.append(f'{esc(v["reader"])}: ' + " ".join(f'<a href="{esc(u)}">{i + 1}</a>' for i, u in enumerate(t["files"])))
-        en = audio["chapters"].get(f"ch-{ch}.html")
+        en = audio and audio["chapters"].get(f"ch-{ch}.html")
         if en:
             t = json.loads((book.dir / en["file"]).read_text(encoding="utf-8"))
             data["voices"]["en"] = {"files": [en["src"]], "t": [[x["at"], 0, round(x["t"], 1)] for x in t["items"]]}
@@ -85,13 +86,15 @@ def main(slug):
         (out / f"{b:02d}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         recs.append(f"<li><strong>Book {ROMAN[b - 1]}</strong> · " + " · ".join(links) + "</li>")
     who = [{"id": v["id"], "label": v["label"], "lang": v["lang"], "books": sorted(map(int, v["books"]))} for v in voices]
-    who.append({"id": "en", "label": f'{audio["reader"]}, in English', "lang": "en", "books": sorted(rows)})
+    if audio:
+        who.append({"id": "en", "label": f'{audio["reader"]}, in English', "lang": "en", "books": sorted(rows)})
     (out / "voices.json").write_text(json.dumps({"slug": slug, "voices": who}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     shutil.copy(HERE / "hear.js", book.dir / "hear.js")
     about = "".join(f'<li><a href="{esc(v["page"])}">{esc(v["reader"])}</a> reads in Greek. {esc(v["about"])} '
                     f'{"Licence " + v["licence"].replace("CC-BY-4.0", "CC BY 4.0") if v["licence"].startswith("CC") else "Public domain"}. '
                     f'{esc(v.get("timed", ""))}</li>' for v in voices).replace("Licence", "License")
-    about += (f'<li><a href="{esc(audio["page"])}">{esc(audio["reader"])}</a> reads this English translation for LibriVox. Public domain.</li>')
+    if audio:
+        about += (f'<li><a href="{esc(audio["page"])}">{esc(audio["reader"])}</a> reads this English translation for LibriVox. Public domain.</li>')
     body = f"""<div class="hr" id="hear">
 <div class="stage"></div>
 <h2>How the beat works</h2>

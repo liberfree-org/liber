@@ -94,7 +94,7 @@ def draw(tree, book):
     for r in tree["roots"]:
         y = place(r, 2, y) + 22
     w, h = size[0] + 3, size[1] + 5
-    return (f'<div class="dg" tabindex="0"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="group" aria-label="{esc(tree["title"])}">'
+    return (f'<div class="dg" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="group" aria-label="{esc(tree["title"])}">'
             f'<path class="ln" d="{" ".join(lines)}"/>{"".join(boxes)}</svg></div>')
 
 
