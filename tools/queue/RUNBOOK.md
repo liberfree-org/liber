@@ -153,8 +153,9 @@ page facing the passage they belong to.
 2. Place each picture at the paragraph it shows, not at the start of its chapter. Chapter-heading art goes
    at the heading.
 3. Check it: `python3 -m http.server -d books 8765 &`, then
-   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page. A picture one page late
-   is normal where two share a page; look at each one it lists as later than that.
+   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page and fails if a
+   page with a picture of its own faces another one. Where several share a page, one shows there and the others wait
+   for the next pages without a picture; look at each one it lists as late.
 
 Facing pages need a landscape screen 720px or wider. Phones and upright tablets keep one page: the Pictures
 tab gets a dot when the page has a picture. Books made before this rule: `node tools/facing-check.mjs --list`.

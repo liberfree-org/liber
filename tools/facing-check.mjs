@@ -6,8 +6,9 @@
 //   python3 -m http.server -d books 8765 &
 //   node tools/facing-check.mjs http://localhost:8765 <slug>…        turn every page and see which picture faces it
 //
-// Pictures show one per page. When several share a page, the next ones come up on the pages after it; more than
-// one page late (in a chapter long enough to show them all) usually means a picture is placed too early.
+// A page always faces a picture of its own when it has one: anything else is a FAIL. When several share a page, the
+// others wait for the next pages with no picture of their own, so in a crowded chapter some come up late. If the
+// passage a late picture shows is further on, place it there.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -49,17 +50,18 @@ async function chapter(slug, no, items) {
     return ids.map((id) => Math.max(0, Math.floor((document.getElementById(id).getBoundingClientRect().left - m.left + 2) / m.width)));
   }, items.map((i) => i.at));
   const pages = Number((await page.textContent(".page-count")).split("/").pop());
-  const shown = new Map();
+  const shown = new Map(), others = [];   // others: pages with a picture of their own that face another one
   for (let p = 0; p < pages; p++) {
     await page.waitForTimeout(160);   // the facing page follows the text 90 ms later
     const src = await page.evaluate(() => document.querySelector(".lx-fp-fig img, .lx-fp-fig video")?.getAttribute("src"));
     const k = items.findIndex((i) => src === (i.video || i.full || i.thumb));
     if (k >= 0 && p >= at[k] && !shown.has(k)) shown.set(k, p);
+    if (at.includes(p) && !items.some((i, n) => at[n] === p && src === (i.video || i.full || i.thumb))) others.push(p + 1);
     if (p < pages - 1) await page.keyboard.press("ArrowRight");
   }
   await page.close();
   const late = items.map((i, k) => (shown.has(k) ? shown.get(k) - at[k] : null));
-  return { name, late, items };
+  return { name, late, items, others, own: new Set(at).size };
 }
 
 for (const slug of slugs) {
@@ -70,9 +72,14 @@ for (const slug of slugs) {
   const missing = out.filter((c) => c.missing).map((c) => c.name).sort();
   const late = out.filter((c) => !c.missing).flatMap((c) => c.late);
   const count = (f) => late.filter(f).length;
-  console.log(`${missing.length ? "FAIL" : "ok  "} ${slug}: ${late.length} pictures, ${count((d) => d === 0)} facing their passage, ` +
+  const others = out.filter((c) => c.others?.length).sort((a, b) => a.name.localeCompare(b.name));
+  const own = out.reduce((n, c) => n + (c.own || 0), 0), wrong = others.reduce((n, c) => n + c.others.length, 0);
+  console.log(`${missing.length || wrong ? "FAIL" : "ok  "} ${slug}: ${late.length} pictures, ${count((d) => d === 0)} facing their passage, ` +
     `${count((d) => d === 1)} one page later, ${count((d) => d > 1)} more, ${count((d) => d === null)} only in the strip`);
-  if (missing.length) { bad++; console.log(`     no facing picture in ${missing.join(", ")}`); }
+  console.log(`     ${own - wrong} of ${own} pages with a picture of their own show it`);
+  if (missing.length || wrong) bad++;
+  for (const c of others) console.log(`     another picture in ${c.name}, page ${c.others.join(", ")}`);
+  if (missing.length) { console.log(`     no facing picture in ${missing.join(", ")}`); }
   for (const c of out) if (c.late) c.late.forEach((d, k) => { if (d > 1) console.log(`     ${d} pages late: ${c.items[k].at} ${c.items[k].caption || ""}`); });
 }
 await browser.close();
