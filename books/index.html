@@ -3,47 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liber books</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: #fbf8f2; color: #1f1b16; line-height: 1.55; }
-  @media (prefers-color-scheme: dark) { body { background: #141210; color: #e8e1d6; } a { color: #d99a84; } }
-  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
-  h1 { font-weight: normal; letter-spacing: 0.08em; margin: 0; }
-  .tag { color: #6b6257; margin-top: 0.25rem; }
-  .book { display: flex; gap: 1.25rem; align-items: center; margin: 2.5rem 0; }
-  .book img { width: 7rem; height: auto; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
-  .book h2 { font-weight: normal; margin: 0 0 0.25rem; }
-  a { color: #7a2e2a; }
-  .links a { display: inline-block; margin: 0.4rem 1rem 0 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  footer { font-size: 0.9rem; color: #6b6257; }
-  .sec { font-weight: normal; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 2.5rem 0 0; }
-  .note { font-size: 0.9rem; color: #6b6257; }
-</style>
+<title>Liber · Free the book</title>
+<meta name="description" content="Liber is an open book format made of web pages: share any line, turn on maps, audio and notes, and keep every book you buy. No DRM.">
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/">
+<meta property="og:url" content="https://liberfree.org/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liber · Free the book">
+<meta property="og:description" content="Liber is an open book format made of web pages: share any line, turn on maps, audio and notes, and keep every book you buy. No DRM.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
-  <h1>LIBER</h1>
-  <p class="tag">Free the book.</p>
-  <h2 class="sec">Start here</h2>
+  <h1>Free the book.</h1>
+  <p class="lede">Liber is an open book format made of plain web pages. It opens in any browser, and no one can lock it.</p>
+  <h2>Start here</h2>
   <div class="book">
     <a href="https://bookstream.global/the-book-re-bound/"><img src="https://bookstream.global/the-book-re-bound/images/cover.jpg" alt="The Book, Re-bound cover"></a>
     <div>
-      <h2>The Book, Re-bound</h2>
+      <h3>The Book, Re-bound</h3>
       <div>A Liber book about Liber, for readers, authors, publishers, and developers. Every chapter shows what it describes. Designed by Charles Stack, written by Claude (AI) for the Liber project.</div>
       <div class="links"><a href="https://bookstream.global/the-book-re-bound/">Read online</a><a href="https://bookstream.global/books/the-book-re-bound/">About this book</a></div>
     </div>
   </div>
-  <h2 class="sec" id="write">Write your own</h2>
+  <h2 id="write">Write your own</h2>
   <p>Turn your manuscript into a Liber book: Word, Markdown or EPUB in; a <code>.liber</code> file, a web folder and an EPUB out. Free, no account, and nothing is uploaded.</p>
   <p class="links"><a href="write/">Open Liber Studio</a> · <a href="write/guide/">How it works</a> · <a href="authors/">For authors</a> · <a href="spec/">The Liber spec</a></p>
-  <h2 class="sec">Sample books</h2>
+  <h2>Sample books</h2>
   <p>Two enhanced editions show what a Liber book can do: share any line as a link, maps that follow the story, pictures, audio and notes one tap away.</p>
   <div class="book">
     <a href="https://bookstream.global/pride-and-prejudice/"><img src="https://bookstream.global/pride-and-prejudice/images/cover.jpg" alt="Pride and Prejudice cover"></a>
     <div>
-      <h2>Pride and Prejudice</h2>
+      <h3>Pride and Prejudice</h3>
       <div>Jane Austen, 1813</div>
       <div class="links"><a href="https://bookstream.global/pride-and-prejudice/">Read online</a></div>
     </div>
@@ -51,29 +55,32 @@
   <div class="book">
     <a href="https://bookstream.global/around-the-world-in-eighty-days/"><img src="https://bookstream.global/around-the-world-in-eighty-days/images/cover.jpg" alt="Around the World in Eighty Days cover"></a>
     <div>
-      <h2>Around the World in Eighty Days</h2>
+      <h3>Around the World in Eighty Days</h3>
       <div>Jules Verne, 1873</div>
       <div class="links"><a href="https://bookstream.global/around-the-world-in-eighty-days/">Read online</a></div>
     </div>
   </div>
-  <p class="note">These editions are published by Bookstream, the first store for Liber books. Liber is an open standard: any store can sell Liber books, and the source of both editions is open on GitHub.</p>
-  <h2 class="sec" id="stores">Bookstores</h2>
+  <p class="small">These editions are published by Bookstream, the first store for Liber books. Liber is an open standard: any store can sell Liber books, and the source of both editions is open on GitHub.</p>
+  <h2 id="stores">Bookstores</h2>
   <p>Stores that sell or give away Liber books. Every listed store keeps the Liber promise: download, no DRM, opens anywhere.</p>
   <p class="links"><a href="https://bookstream.global/">Bookstream</a> · free classics in enhanced editions.</p>
   <p class="links"><a href="stores/">Add your Liber store</a> · run a store that keeps books free? Ask to be listed.</p>
-  <h2 class="sec">Help and more</h2>
+  <h2>Help and more</h2>
   <p class="links"><a href="help/">Help</a> · how to read, share, listen, keep books offline and sync, on any device.</p>
-  <p class="links"><a href="extensions/index.html">Extensions</a> · layers made by readers and contributors, for any book.</p>
+  <p class="links"><a href="extensions/">Extensions</a> · layers made by readers and contributors, for any book.</p>
   <p class="links"><a href="components/">Components</a> · the story map, read to me, notes and quote sharing, for any web page.</p>
   <p class="links"><a href="spec/">The Liber spec</a> · the format, for authors and developers: a folder of HTML chapters, book.json and paragraph IDs.</p>
   <p class="links"><a href="check/">Check a book</a> · drop a .liber file or a book folder and see if it meets the Liber spec.</p>
   <p class="links"><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a> · say hello, share an idea, ask a question.</p>
-  <footer>
-    <p>A <code>.liber</code> file is a zip. To open it without an app, rename it to <code>.zip</code>, unzip it, and open <code>index.html</code> in any browser.</p>
-    <p>Open source at <a href="https://github.com/liberfree-org/liber">github.com/liberfree-org/liber</a>.</p>
-    <p>We count visits without cookies or personal data.</p>
-    <p>Independence: Liber's founder, Charles Stack, also founded Bookstream. The standard never favours it: every store is listed on equal terms. <a href="authors/#independence">More</a>.</p>
-  </footer>
+  <h2>Good to know</h2>
+  <p>A <code>.liber</code> file is a zip. To open it without an app, rename it to <code>.zip</code>, unzip it, and open <code>index.html</code> in any browser.</p>
+  <p><strong>Independence:</strong> Liber's founder, Charles Stack, also founded Bookstream. The standard never favours it: every store is listed on equal terms. <a href="authors/#independence">More</a>.</p>
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 </body>
 </html>

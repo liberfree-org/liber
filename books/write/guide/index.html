@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide · Make your own Liber book · Liber Studio</title>
 <meta name="description" content="How to get your manuscript ready for Liber Studio, what you get back, and where to put your Liber book.">
-<link rel="stylesheet" href="../studio.css">
-<style>
-  main h2 { display: block; margin-top: 2.25rem; }
-  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font: 600 .85rem system-ui, sans-serif; color: var(--muted); }
-  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .88rem; }
-  .toc a { margin-right: .8rem; }
-</style>
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/write/guide/">
+<meta property="og:url" content="https://liberfree.org/write/guide/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide · Make your own Liber book · Liber Studio">
+<meta property="og:description" content="How to get your manuscript ready for Liber Studio, what you get back, and where to put your Liber book.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
 </head>
 <body>
-<header class="top">
-  <a class="home" href="../../">Liber</a>
-  <span class="name">Studio guide</span>
-  <a class="help" href="../">Open Liber Studio</a>
-  <button type="button" class="fb-open fb-top" onclick="location.href='../#feedback'">Send feedback</button>
-</header>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/" aria-current="true">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
+  <p class="crumbs"><a href="../">Liber Studio</a> · Guide</p>
   <h1>Make your own Liber book</h1>
   <p>Liber Studio turns a manuscript into a Liber book in a few minutes. This page explains how to get the manuscript ready, what you get back, and where it can go. <a href="../">Open Liber Studio</a> in another tab and follow along.</p>
-  <p class="toc small"><a href="#prepare">Prepare</a><a href="#word">Word</a><a href="#markdown">Markdown</a><a href="#epub">EPUB</a><a href="#steps">The five steps</a><a href="#revise">Revising</a><a href="#publish">Publishing</a><a href="#faq">Questions</a><a href="../../spec/">The spec ›</a></p>
+  <p class="jump small"><a href="#prepare">Prepare</a><a href="#word">Word</a><a href="#markdown">Markdown</a><a href="#epub">EPUB</a><a href="#steps">The five steps</a><a href="#revise">Revising</a><a href="#publish">Publishing</a><a href="#faq">Questions</a><a href="../../spec/">The spec ›</a></p>
 
   <h2 id="prepare">Prepare your manuscript</h2>
   <p>Liber Studio reads your book’s structure, not its looks. Fonts, sizes, margins and page breaks are left behind: a Liber book is clean text that every reader sets up their own way. What matters is:</p>
@@ -110,8 +114,12 @@ A footnote goes here.[^1]
   <p><strong>What does it cost?</strong> Nothing. Liber Studio is open source (MIT licence) and part of the Liber standard.</p>
   <p><strong>Something went wrong:</strong> please tell us with the Feedback button in Liber Studio, or <a href="https://github.com/liberfree-org/liber/issues/new?template=bug.yml&amp;where=Liber%20Studio%20(liberfree.org%2Fwrite)">report a bug on GitHub</a>. A note on what you tried and what happened is all we need.</p>
   <p><strong>For developers:</strong> the same code runs on the command line: <code>node tools/studio/cli.mjs manuscript.docx --epub</code> in <a href="https://github.com/liberfree-org/liber/tree/main/tools/studio">the repository</a>. The format itself is described in <a href="../../spec/">the Liber spec</a>.</p>
-
-  <footer><small><a href="../">Liber Studio</a> · <a href="../../check/">Check a book</a> · <a href="../../">liberfree.org</a> · Text CC BY 4.0, The Liber contributors</small></footer>
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 </body>
 </html>

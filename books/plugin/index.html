@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liber plugin for Claude and other AI assistants · Make a Liber book from an EPUB</title>
 <meta name="description" content="A free Claude plugin that turns a DRM-free EPUB, Word or Markdown file into a Liber book, checked with libercheck.">
-<link rel="stylesheet" href="../write/studio.css">
-<style>
-  main h2 { display: block; margin-top: 2.25rem; }
-  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font: 600 .85rem system-ui, sans-serif; color: var(--muted); }
-  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .88rem; }
-  .get { display: inline-block; margin: .5rem 0 1rem; padding: .7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; font: 600 1rem system-ui, sans-serif; }
-</style>
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/plugin/">
+<meta property="og:url" content="https://liberfree.org/plugin/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liber plugin for Claude and other AI assistants · Make a Liber book from an EPUB">
+<meta property="og:description" content="A free Claude plugin that turns a DRM-free EPUB, Word or Markdown file into a Liber book, checked with libercheck.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
 </head>
 <body>
-<header class="top">
-  <a class="home" href="../">Liber</a>
-  <span class="name">Plugin for Claude</span>
-  <a class="help" href="../write/">Liber Studio</a>
-</header>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/" aria-current="true">Write</a><a href="/authors/">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
   <h1>Make a Liber book in Claude</h1>
   <p>The Liber plugin teaches Claude to turn an EPUB into a Liber book: chapters as plain HTML, a stable ID on every paragraph so readers can link to any line, and one <code>.liber</code> file that opens anywhere. It also reads Word (.docx) and Markdown manuscripts.</p>
   <p>It runs the same code as <a href="../write/">Liber Studio</a>, on your computer. Nothing is uploaded. Claude adds what a converter can’t: it suggests which store pages to leave out, fills in missing details, describes pictures that have no description, and fixes what the checker finds.</p>
-  <a class="get" href="liber.plugin" download>Download liber.plugin</a>
+  <a class="btn primary" href="liber.plugin" download>Download liber.plugin</a>
   <p class="small">Free and open source (MIT). Version 0.2.0. <a href="https://github.com/liberfree-org/liber/tree/main/plugins/liber">See the code on GitHub</a>.</p>
 
   <h2 id="what">What it does</h2>
@@ -93,5 +97,11 @@
   <p>EPUBs locked with DRM can’t be converted, and the plugin will not try to unlock them. Use the DRM-free file from your publisher or the tool you wrote the book in (Vellum, Atticus, Reedsy, Draft2Digital and most others export one).</p>
 
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/" aria-current="true">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 </body>
 </html>
