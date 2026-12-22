@@ -1,12 +1,16 @@
-# Opens the reader's Settings in a browser: Tabs stays off when turned off, and the Facing pages option always shows.
-# Same check on your computer: node tools/reader/settings-check.mjs
+# Reads books in a real browser before a reader change can merge.
+#   settings-check.mjs  Tabs stays off when turned off, and the Facing pages option always shows
+#   reader-tests.mjs    five books on a phone, a tablet and a laptop: page turns, saved place, share links, layers, settings,
+#                       search, offline, the story map, read to me and facing pages; then the same checks must notice a
+#                       reader broken on purpose (--prove)
+# Same checks on your computer: node tools/reader/reader-tests.mjs
 name: reader-settings
 on:
   pull_request:
-    paths: ["books/read/liber.js", "tools/reader/**", ".github/workflows/reader-settings.yml"]
+    paths: ["books/read/**", "books/pride-and-prejudice/style.css", "tools/reader/**", ".github/workflows/reader-settings.yml"]
   push:
     branches: [main]
-    paths: ["books/read/liber.js", "tools/reader/**"]
+    paths: ["books/read/**", "books/pride-and-prejudice/style.css", "tools/reader/**"]
 permissions:
   contents: read
 jobs:
@@ -21,3 +25,7 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Tabs and Facing pages in Settings
         run: node tools/reader/settings-check.mjs
+      - name: Five books, three screens
+        run: node tools/reader/reader-tests.mjs
+      - name: The checks notice a broken reader
+        run: node tools/reader/reader-tests.mjs --prove

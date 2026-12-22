@@ -314,9 +314,20 @@
     var off = scrollMode && anchor ? anchor.getBoundingClientRect().top - mainTop() : 0;
     /* A search match on screen stays on screen (its paragraph may start a page earlier). */
     var hit = findPin && !scrollMode && section.querySelector("mark.lx-hit-now");
+    if (!scrollMode && !hit) return layoutAt(anchor);
     layout();
     if (scrollMode) { if (anchor) main.scrollTop += anchor.getBoundingClientRect().top - mainTop() - off; show(0); }
-    else show(hit ? pageOf(hit) : anchor ? pageOf(anchor) : 0);
+    else show(pageOf(hit));
+  }
+  /* Lay the chapter out again and stay with a block. A long paragraph runs over several pages: if nothing moved,
+     the page stays the one being read, not the one its paragraph starts on. The end of a chapter stays the end. */
+  function layoutAt(block) {
+    var was = page, count = pages, from = block && !scrollMode && onThisPage(block) ? pageOf(block) : -1;
+    var atEnd = hashIds()[0] === "end" && !scrollMode && page === pages - 1;
+    layout();
+    if (atEnd) return show(pages - 1);
+    if (from >= 0 && !scrollMode && pages === count && pageOf(block) === from) return show(was);
+    goTo(block);
   }
   /* Bring a block to the top of the screen: its page, or (Scroll) scroll to it. */
   function goTo(el) {
@@ -330,12 +341,18 @@
   function fromHash() {
     var id = hashIds()[0];
     if (id === "end") { if (scrollMode) { main.scrollTop = main.scrollHeight; return show(0); } return show(pages - 1); }
-    var el = id && document.getElementById(id);
+    var el = id && document.getElementById(id), place = null;
     if (!el && isChapter && !id) {
-      var place = load(bookKey + "place", null);
+      place = load(bookKey + "place", null);
       if (place && place.file === file && place.id) el = document.getElementById(place.id);
     }
     goTo(el);
+    /* The place is a paragraph; on the same layout, also the page of it that was open. */
+    if (el && place && !scrollMode && place.pages === pages && place.page - 1 > page) {
+      var start = page;
+      show(place.page - 1);
+      if (!onThisPage(el)) show(start);
+    }
   }
 
   /* ---------- remember place ---------- */
@@ -1345,7 +1362,7 @@
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
-    layout(); goTo(anchor);
+    layoutAt(anchor);
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
@@ -1358,11 +1375,12 @@
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");
-    layout(); goTo(anchor);
+    layoutAt(anchor);
   }
   function placeDock() {
     var nav = document.querySelector(".chapter-nav.top");
     if (dock && nav) root.style.setProperty("--dock-top", nav.getBoundingClientRect().bottom + "px");
+    root.style.setProperty("--dock-bottom", (tabsBar ? tabsBar.offsetHeight : 0) + "px");
   }
   var followTimer = null;
   function followDock(animate) {
@@ -3456,6 +3474,7 @@
       /* Wide screens: the tabs gather in the middle under the text instead of spreading to the far edges. */
       "@media (min-width:1000px){.lx-tabs:not(.lx-fp-tabs){justify-content:center}.lx-tabs:not(.lx-fp-tabs) button{flex:0 1 7.5rem}}" +
       ".lx-tabs-on .page-count{padding-bottom:.25rem}" +
+      "@media (min-width:900px){.lx-tabs-on .lx-dock{bottom:var(--dock-bottom,0)}}" +   /* beside the page, above the tabs */
       ".lx-tabs-on .lx-bar .lx-media{display:none}" +
       ".lx-tabpanel{position:fixed;left:0;right:0;z-index:5;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper,#fff);" +
         "font-family:var(--sans,system-ui,sans-serif);color:var(--ink,inherit)}" +
@@ -3500,7 +3519,7 @@
         if (tabsWanted) buildTabs(was);
         holdFacing = false;
         facingCheck(was);
-        if (!facing) { root.classList.remove("lx-facing", "lx-facing-left"); layout(); goTo(was); }
+        if (!facing) { root.classList.remove("lx-facing", "lx-facing-left"); layoutAt(was); }
       } else {
         if (tabsWanted) buildTabs();
         facingCheck();
@@ -3558,7 +3577,8 @@
     });
     tabsBar.addEventListener("scroll", tabFade, { passive: true });
     document.body.appendChild(tabsBar);
-    layout(); goTo(keep);
+    layoutAt(keep);
+    placeDock();
     var tr = tabList.filter(function (t) { return t.id === "text2"; })[0];
     tabNow = tabText = tr && (tr.menu ? editionOn() : isOn(tr.layer)) ? "text2" : "text";
     var who = journey && load(bookKey + "who", "");
@@ -4264,7 +4284,7 @@
     root.classList.add("lx-facing");
     textTabLook();
     facingSides();
-    layout(); goTo(keep);
+    layoutAt(keep);
     facingShow(facing.now);
   }
   function facingSides() {
@@ -4279,7 +4299,7 @@
     facing.pane.remove(); facing = null;
     root.classList.remove("lx-facing", "lx-facing-left");
     textTabLook();
-    layout(); goTo(keep); placePanel();
+    layoutAt(keep); placePanel();
   }
   function facingShow(id) {
     if (!facing) return;
