@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds).
+// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds, pictures beside
+// their passage).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
 //   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
@@ -13,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { ALL, BOOKS, COLORED, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+import { ALL, BOOKS, COLORED, FACING, HEARD, MAPPED, PLAIN, PLATES, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const prove = args.includes("--prove");
@@ -248,6 +249,25 @@ async function facing(t) {
   must(Math.abs(at.pane.width - innerHalf(t)) < 40 && Math.abs(at.text.width - innerHalf(t)) < 40, `text ${Math.round(at.text.width)} wide, facing page ${Math.round(at.pane.width)}`);
   must(at.pane.left >= at.text.right - 1 || at.pane.right <= at.text.left + 1, "the facing page covers the text");
 }
+/** Turns a whole chapter: a page with a picture's passage on it never faces a picture from somewhere else. */
+async function ownPicture(t) {
+  if (t.size === "phone") return;
+  const { items } = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/plates.json"), "utf8"));
+  const mine = items.filter((it) => it.at.startsWith(file(t.book).replace(/^ch-(\d+).*/, "c$1-")));
+  await t.page.addInitScript((k) => localStorage.setItem(`liber:/${k}/facing-pick`, '"pictures"'), t.book.slug);
+  let now = await open(t, file(t.book)), checked = 0;
+  await t.page.waitForSelector(".lx-fp-fig", { timeout: 8000 }).catch(() => { throw new Error("no picture on the facing page"); });
+  for (let n = 1; n <= now.pages; n++) {
+    await t.page.waitForTimeout(200);   /* the facing page follows the text 90 ms later */
+    now = await t.page.evaluate(look);
+    const here = mine.filter((it) => now.seen.includes(it.at)).map((it) => it.video || it.full || it.thumb);
+    const at = await t.page.evaluate(() => ({ src: document.querySelector(".lx-fp-fig img, .lx-fp-fig video").getAttribute("src"), says: document.querySelector(".lx-fp-kicker").textContent }));
+    if (here.length) { checked++; must(here.includes(at.src), `page ${n} faces ${at.src}, not its own ${here[0]}`); }
+    must(at.says !== "From this day", `page ${n} of a novel says "From this day"`);
+    if (n < now.pages) await turn(t);
+  }
+  must(checked > 2, "too few pages with pictures to check anything");
+}
 const innerHalf = (t) => SIZES[t.size].viewport.width / 2;
 
 /** The paper follows the story from region to region, in each theme, until the reader turns it off. */
@@ -324,6 +344,7 @@ const CHECKS = [
   ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
   ["page color", [COLORED], pageColor],
   ["sounds", [TUNED], sounds],
+  ["own picture", [PLATES], ownPicture],
 ];
 
 /* ---------- running them ---------- */
@@ -361,6 +382,7 @@ const BREAKS = [
   ["story map", "dockMap.sceneAt(here.at)", "null"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
+  ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
   ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],
   ["sounds", "if (on) stopMusic(1200);", ""],
 ];
@@ -374,7 +396,7 @@ if (prove) {
     if (READER.split(from).length !== 2) { bad++; console.log(`FAIL ${check}: "${from}" is not in the reader exactly once; update BREAKS`); return; }
     const site = await serve(READER.replace(from, () => to));
     let why = "";
-    for (const job of jobs.filter((j) => j.check === check && (check === "facing pages" ? j.size === "tablet" : true)).slice(0, 3)) if (!why) why = await runOne(browser, site, job);
+    for (const job of jobs.filter((j) => j.check === check && (["facing pages", "own picture"].includes(check) ? j.size === "tablet" : true)).slice(0, 3)) if (!why) why = await runOne(browser, site, job);
     site.close();
     if (!why) bad++;
     console.log(`${why ? "ok  " : "FAIL"} broken ${check}: ${why ? "noticed (" + why + ")" : "nobody noticed"}`);

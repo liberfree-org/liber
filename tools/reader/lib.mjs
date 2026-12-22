@@ -28,6 +28,8 @@ export const FACING = { name: "facing pages", slug: "lewis-and-clark", chapter: 
 export const TUNED = { ...FACING, name: "sounds", chapter: 4 };
 /* This chapter begins in one region and ends in another. */
 export const COLORED = { name: "page color", slug: "the-wonderful-wizard-of-oz", chapter: 11, word: "spectacles" };
+/* Several pictures share a page here, so some wait for a later one. */
+export const PLATES = { name: "own picture", slug: "the-wonderful-wizard-of-oz", chapter: 4, word: "Dorothy" };
 export const ALL = [PLAIN, POEMS, MAPPED, HEARD, FACING];
 
 export const file = (book, more = 0) => `ch-${String(book.chapter + more).padStart(3, "0")}.html`;
