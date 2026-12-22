@@ -60,7 +60,7 @@
     d.items.forEach(function (it) { byAt[it.at] = it; });
     section.querySelectorAll("p[id], table[id], h1[id], h2[id], h3[id]").forEach(function (el) {
       var it = byAt[el.id], target = el.tagName === "H1" ? el.querySelector(".sub") || (it && el.querySelector(".label")) : el;
-      if (!target) return;
+      if (!target || swapped.some(function (x) { return x.el === target; })) return;   /* already hidden, as part of the passage before */
       swapped.push({ el: target, html: target.innerHTML, lang: target.getAttribute("lang"), hidden: target.style.display });
       if (it) {
         var tl = target.querySelector(".try-label"), text = it.text;
