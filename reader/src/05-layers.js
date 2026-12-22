@@ -7,7 +7,8 @@
     money: { apply: applyMoney, remove: function () { unwrap(".lx-money"); } },
     people: { apply: applyPeople, remove: function () { unwrap(".lx-name"); } },
     wiki: { apply: applyWiki, remove: function () { unwrap(".lx-wiki"); } },
-    music: { apply: applyMusic, remove: removeMusic },
+    music: { apply: function (d, id) { applyCues("music", d, id); }, remove: function () { removeCues("music"); } },
+    sound: { apply: function (d, id) { applyCues("sound", d, id); }, remove: function () { removeCues("sound"); } },
     mynotes: { apply: applyMyNotes, remove: function () { unwrap(".lx-mynote"); } },
     timeline: { only: function (l) { return !!l.clock; },
       apply: function (d) {
@@ -52,7 +53,7 @@
     if (swapped) return;
     /* A partial translation (say, chapter 1 only) leaves chapters it doesn't cover as they are. */
     if (!d.items.some(function (it) { var e = document.getElementById(it.at); return e && section.contains(e); })) return;
-    ["notes", "people", "wiki", "mynotes"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
+    ["notes", "people", "wiki", "mynotes", "music", "sound"].forEach(function (id) { if (LAYERS[id]) LAYERS[id].remove(); });
     swapped = []; swappedBadge = d.badge || ""; swappedData = d;
     var byAt = {};
     d.items.forEach(function (it) { byAt[it.at] = it; });
@@ -84,7 +85,7 @@
     });
     swapped = null; swappedData = null;
     root.classList.remove("lx-translated");
-    reapply(["notes", "people", "wiki", "mynotes"]);
+    reapply(["notes", "people", "wiki", "mynotes", "music", "sound"]);
   }
 
   /* Pictures never sit in the text: the top-bar button lights up when the page has one ("preserve the book"). */
@@ -128,43 +129,53 @@
 
   /* Wikipedia links: real people, places and things, linked on their first mention in the chapter only,
      so the page never fills up with underlines. Summaries are Liber's own writing; the link goes to Wikipedia. */
-  /* Music (a "music" layer): period tunes the text mentions, e.g. the fiddle on the expedition.
-     A small ♪ after the paragraph; nothing ever plays by itself. Tapping it pauses the narration,
-     and the narration always wins: when it starts, the music fades out. Items: { at, quote, track };
-     tracks: { id: { title, src, about } }. The button is empty text (CSS draws the ♪), so it is never read aloud. */
-  var music = null;
-  function applyMusic(d, id) {
+  /* Tap-to-play cues: a "music" layer (♪, period tunes the text mentions, e.g. the fiddle on the expedition) and a
+     "sound" layer (a speaker, natural sounds such as wolves or thunder). A small button after the paragraph, one of
+     each kind at most; nothing ever plays by itself, and only one plays at a time. Tapping it pauses the narration,
+     and the narration always wins: when it starts, the cue fades out. Items: { at, quote, track };
+     tracks: { id: { title, src, about } }. The button holds no text (♪ is CSS, the speaker a hidden picture), so it is never read aloud. */
+  var CUES = {
+    music: { name: "Music", mark: "♪ ", again: "♪", icon: "" },
+    sound: { name: "Sound", mark: "", again: "the speaker", icon: '<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>' +
+      '<path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' }
+  };
+  var music = null;   /* the cue now playing, of either kind */
+  function applyCues(kind, d, id) {
+    var cue = CUES[kind];
     (d.items || []).forEach(function (it) {
       var p = document.getElementById(it.at), tr = d.tracks && d.tracks[it.track];
-      if (!p || !tr || !tr.src || !section.contains(p) || p.querySelector(".lx-music")) return;
-      var b = el("button", "lx-music");
-      b.type = "button"; b.dataset.layer = id || "music"; b.dataset.track = it.track;
-      b.setAttribute("aria-label", "Play " + (tr.title || "music"));
-      b.title = (tr.title || "Music") + (tr.about ? " · " + tr.about : "");
-      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleMusic(it.track, tr, b); });
-      p.appendChild(b);
+      if (!p || !tr || !tr.src || !section.contains(p) || p.querySelector(".lx-" + kind)) return;
+      var b = el("button", "lx-cue lx-" + kind, cue.icon);
+      b.type = "button"; b.dataset.layer = id || kind; b.dataset.track = it.track;
+      b.setAttribute("aria-label", "Play " + (tr.title || cue.name.toLowerCase()));
+      b.title = (tr.title || cue.name) + (tr.about ? " · " + tr.about : "");
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); toggleMusic(kind, tr, b); });
+      p.insertBefore(b, kind === "music" ? p.querySelector(".lx-sound") : null);   /* ♪ first, whichever layer loads first */
     });
   }
-  function removeMusic() {
-    stopMusic(0);
-    document.querySelectorAll(".lx-music").forEach(function (b) { b.remove(); });
+  function removeCues(kind) {
+    if (music && music.kind === kind) stopMusic(0);
+    document.querySelectorAll(".lx-" + kind).forEach(function (b) { b.remove(); });
   }
-  function musicLit(track) {
-    document.querySelectorAll(".lx-music").forEach(function (b) { b.classList.toggle("lx-lit", !!track && b.dataset.track === track); });
+  function musicLit(btn) {
+    document.querySelectorAll(".lx-cue").forEach(function (b) {
+      b.classList.toggle("lx-lit", !!btn && b.dataset.layer === btn.dataset.layer && b.dataset.track === btn.dataset.track);
+    });
   }
-  function toggleMusic(track, tr, btn) {
-    if (music && music.track === track && !music.a.paused) return stopMusic(600);
+  function toggleMusic(kind, tr, btn) {
+    var cue = CUES[kind], word = cue.name.toLowerCase();
+    if (music && music.tr === tr && !music.a.paused) return stopMusic(600);
     stopMusic(0);
-    if (listen && listen.playing) { pause(); toast("Reading paused for the music"); }
+    if (listen && listen.playing) { pause(); toast("Reading paused for the " + word); }
     var a = new Audio(tr.src);
-    music = { a: a, track: track, fade: 0 };
+    music = { a: a, kind: kind, tr: tr, fade: 0 };
     a.volume = 0.85;
     a.addEventListener("ended", function () { if (music && music.a === a) { music = null; musicLit(null); } });
-    a.addEventListener("error", function () { if (music && music.a === a) { music = null; musicLit(null); toast("The music couldn’t load just now."); } });
+    a.addEventListener("error", function () { if (music && music.a === a) { music = null; musicLit(null); toast("The " + word + " couldn’t load just now."); } });
     var p = a.play();
     if (p && p.catch) p.catch(function () { if (music && music.a === a) { music = null; musicLit(null); } });
-    musicLit(track);
-    toast("♪ " + (tr.title || "Music") + (tr.about ? " · " + tr.about : "") + ". Tap ♪ again to stop.");
+    musicLit(btn);
+    toast(cue.mark + (tr.title || cue.name) + (tr.about ? " · " + tr.about : "") + ". Tap " + cue.again + " again to stop.");
   }
   /* Fade out over ms (0 = at once). iOS ignores volume, so the stop at the end is what counts there. */
   function stopMusic(ms) {
