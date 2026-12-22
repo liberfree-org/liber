@@ -1,0 +1,12 @@
+.lx-lang{align-items:center;cursor:default}
+.lx-lang>span{flex:1}
+.lx-lang select{flex:none;max-width:12rem;font:600 .95rem var(--sans,system-ui,sans-serif);color:var(--ink,inherit);background:var(--paper,#fff);border:1px solid var(--rule,#ccc);border-radius:.5rem;padding:.45rem .5rem;min-height:2.6rem}
+.lx-langmenu{position:fixed;z-index:8;min-width:11rem;background:var(--paper,#fff);color:var(--ink,inherit);border:1px solid var(--rule,#ccc);border-radius:.7rem;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:.3rem;font-family:var(--sans,system-ui,sans-serif)}
+.lx-langmenu .lx-lm-h{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#777);padding:.55rem .7rem .35rem}
+.lx-langmenu button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;border:0;background:none;color:inherit;font:500 1rem var(--sans,system-ui,sans-serif);text-align:left;padding:.5rem .7rem;border-radius:.45rem;cursor:pointer}
+.lx-langmenu button::before{content:'';width:1rem;flex:none;text-align:center}
+.lx-langmenu button[aria-checked=true]{color:var(--accent,#7a2e2a);font-weight:700}
+.lx-langmenu button[aria-checked=true]::before{content:'✓'}
+.lx-langmenu button:hover,.lx-langmenu button:focus-visible{background:color-mix(in srgb,var(--accent,#7a2e2a) 9%,transparent);outline:none}
+.lx-langmenu .lx-lm-ai{font-size:.72rem;color:var(--muted,#777);padding:.35rem .7rem .45rem;border-top:1px solid var(--rule,#ddd);margin-top:.25rem}
+.lx-tabs button .lx-caret{font-size:.6rem;margin-left:.15rem}
