@@ -1054,12 +1054,27 @@
       draw();
     }).catch(function () { listBox.innerHTML = '<p class="lx-hint">The library needs an internet connection.</p>'; });
   }
+  /* The layers, the tabs and half of Settings need book.json, so a dropped connection gets two more tries. */
+  function fetchManifest(retries) {
+    return fetch("book.json").then(function (r) {
+      if (!r.ok) throw new Error("book.json " + r.status);
+      return r.json();
+    }).catch(function (e) {
+      if (!retries) throw e;
+      return new Promise(function (done) { setTimeout(done, 1500); }).then(function () { return fetchManifest(retries - 1); });
+    });
+  }
   function startLayers() {
     if (!isChapter) return Promise.resolve();
-    return fetch("book.json").then(function (r) { return r.json(); }).then(function (m) {
+    return fetchManifest(2).then(function (m) {
       manifest = withExtensions(m); setAuthor(m);
       /* Facing-pages books keep their own Two pages setting, on by default: facing pages sit under it. */
       if (m.layout === "facing" && isChapter) { var tp = load(bookKey + "two-pages", true) !== false; if (tp !== twoPages) { twoPages = tp; relayout(); } }
+      /* Settings opened before book.json arrived has no Facing pages or Layers rows: draw it again, at the same place. */
+      if (openSheet && openSheet.classList.contains("lx-settings")) {
+        var top = openSheet.scrollTop;
+        closeSheet(); settingsPanel(); openSheet.scrollTop = top;
+      }
       var jobs = (m.layers || []).filter(function (l) { return usable(l) && isOn(l.id); }).map(function (l) {
         return getLayer(l.id).then(function (d) { if (d) LAYERS[kindOf(l.id)].apply(d, l.id); });
       });
@@ -2651,7 +2666,10 @@
     if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
-      location.replace(location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); });
+      /* reload(), not replace(): replacing an address that has a #place with itself only scrolls, so nothing changed.
+         ?tabs= goes first, or it would win over the switch. */
+      try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])tabs=[01]&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+      location.reload(); });
     var scr = s.querySelector("[data-scroll]");
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
     function syncFollow() {
@@ -4193,6 +4211,7 @@
       e.preventDefault(); e.stopPropagation();
       bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length].focus();
     });
+    if (!tabsWanted) bar.style.display = "none";   /* Tabs off means no bar on the facing page either */
     pane.appendChild(bar);
     if (!document.querySelector(".lx-tabs:not(.lx-fp-tabs)")) { tabsStyle(); }
     document.body.appendChild(pane);

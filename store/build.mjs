@@ -43,6 +43,14 @@ await pull(BOOKS_ON_R2 ? [join(here, "site", "covers")] : mediaFolders().map((f)
 const SYNC = '<script defer src="/shelf/sync.js"></script>';
 // Bookstream's free account (quotes, notes backup and sharing): Bookstream pages only, never in book sources or .liber files.
 const ACCOUNT = '<script defer src="/account.js"></script>';
+// Framed (the Bookstream connector in Claude, whose sandbox blocks new tabs and Stripe refuses frames): same-site
+// "new tab" links open in place; other sites and checkout go to the parent (store/worker/mcp.js), which asks
+// Claude to open them in the browser (ui/open-link). Unframed pages are unchanged.
+const FRAMED = `<script>(function(){if(top===self)return;function out(u){parent.postMessage({bookstream:"open-link",url:u},"*")}` +
+  `addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a)return;` +
+  `if(a.origin===location.origin){a.target="_self";return}e.preventDefault();out(a.href)},true);` +
+  `addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form.buy"))return;e.preventDefault();` +
+  `out(location.origin+"/api/checkout?book="+encodeURIComponent(f.elements.book.value))},true)})()</script>`;
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 // Counts a shared-line open (the reader fires liber:shared-open) as an anonymous Vercel event: book and link kind only.
 const SHARE_COUNT = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};' +
@@ -232,6 +240,7 @@ const page = ({ title, desc, body, depth, noindex, path, image, type = "website"
 <meta property="og:site_name" content="Bookstream">
 <meta property="og:type" content="${type}">
 ${path != null ? `<link rel="canonical" href="${SITE}/${path}">\n<meta property="og:url" content="${SITE}/${path}">\n` : ""}${image ? `<meta property="og:image" content="${image.url}">\n<meta property="og:image:width" content="${image.w}">\n<meta property="og:image:height" content="${image.h}">\n<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ""}<meta name="twitter:card" content="summary">\n${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="stylesheet" href="${depth}store.css">
+${FRAMED}
 <link rel="icon" href="${depth}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${depth}apple-touch-icon.png">
 <link rel="alternate" type="application/opds+json" href="${SITE}/opds/catalog.json" title="Bookstream catalog (OPDS)">

@@ -43,6 +43,15 @@ Covers: each book has `images/cover.jpg` (1200 x 1800, named in book.json, credi
 
 The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).
 
+## Claude connector
+
+`https://bookstream.global/mcp` is a bare-bones MCP server (`worker/mcp.js`, stateless, no sign-in). Its one tool,
+**Books**, is marked as a global entry point, so after a person adds the address as a custom connector in Claude
+(Settings › Connectors › Add custom connector) a "Books" tile shows in the Library under "Make something new".
+The tile opens an MCP App view that frames the "Mastering Claude" path (`/paths/mastering-claude/`); the
+resource lists `https://bookstream.global` in `_meta.ui.csp.frameDomains`. Docs:
+https://claude.com/docs/connectors/building/mcp-apps/entry-points
+
 ## Hosting on Cloudflare
 
 The store runs as the Cloudflare Worker `bookstream` (account "Bookstream"), configured in `wrangler.jsonc`.

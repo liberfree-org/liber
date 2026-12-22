@@ -1,0 +1,23 @@
+# Opens the reader's Settings in a browser: Tabs stays off when turned off, and the Facing pages option always shows.
+# Same check on your computer: node tools/reader/settings-check.mjs
+name: reader-settings
+on:
+  pull_request:
+    paths: ["books/read/liber.js", "tools/reader/**", ".github/workflows/reader-settings.yml"]
+  push:
+    branches: [main]
+    paths: ["books/read/liber.js", "tools/reader/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install the browser
+        run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Tabs and Facing pages in Settings
+        run: node tools/reader/settings-check.mjs
