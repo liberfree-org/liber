@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Keeps every book's copy of the reader in step with one source, so a fix reaches all books at once.
+// Adds the reader to every book from one source, so a fix reaches all books at once. Git keeps no copies of the
+// scripts (.gitignore): publishing, previews and tests run this first, and so do you before opening a book folder.
 //   node tools/reader-sync.mjs           write: every book's copy of the files below, from their sources; a script a
 //                                        book uses but does not have yet is added
-//   node tools/reader-sync.mjs --check   list the books whose copies differ and exit 1 (CI: a stale copy can't merge)
+//   node tools/reader-sync.mjs --check   list the books whose files differ, or whose scripts are committed, and exit 1 (CI)
 //
 // Sources:
 //   liber.js   books/read/liber.js (the reader; the Claude plugin copies it too, see tools/plugin/sync.mjs)
@@ -16,8 +17,9 @@
 // Also books/write/book/style.css, the template for new books made from an EPUB (base + shapes); after a write,
 // run node tools/plugin/sync.mjs so the Claude plugin carries the same files.
 // A book can opt out for an experiment with "readerPinned": true in its book.json (its copies are left alone
-// and reported). Node 18+, no packages. Licence: MIT, The Liber contributors.
+// and reported; commit them with git add -f). Node 18+, no packages. Licence: MIT, The Liber contributors.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,13 +52,14 @@ function usedBy(dir) {
   return (name) => (name === "map/liber-map.js" ? existsSync(join(dir, "map")) : html.some((h) => h.includes(`src="${name}"`)));
 }
 
-const drift = [], pinned = [];
+const drift = [], pinned = [], pins = new Set();
 let wrote = 0;
 for (const slug of readdirSync(BOOKS).sort()) {
   const dir = join(BOOKS, slug), bj = join(dir, "book.json");
   if (!existsSync(bj)) continue;
   let pin = false;
   try { pin = JSON.parse(readFileSync(bj, "utf8")).readerPinned === true; } catch { /* libercheck reports bad JSON */ }
+  if (pin) pins.add(slug);
   let uses = null;   /* read the pages only for a book that lacks something */
   for (const [name, want] of [["liber.js", () => READER], ["map/liber-map.js", () => MAP], ["reader-lists.js", () => LISTS],
     ["end-live.js", () => LIVE], ["style.css", (cur) => wantedStyle(cur)]]) {
@@ -83,7 +86,12 @@ if (readFileSync(TEMPLATE, "utf8") !== BASE + SHAPES) {
 }
 if (pinned.length) console.log(`Pinned (readerPinned in book.json), left alone: ${pinned.join(", ")}`);
 if (check) {
+  /* Git keeps one source of each script: a copy committed inside a book would go stale. */
+  const inGit = execFileSync("git", ["ls-files", "books/*/liber.js", "books/*/reader-lists.js", "books/*/end-live.js", "books/*/map/liber-map.js"], { cwd: REPO, encoding: "utf8" })
+    .split("\n").filter((f) => f && !f.startsWith("books/read/") && !pins.has(f.split("/")[1]));
+  for (const f of inGit) console.log(`::error file=${f}::${f} is a copy of the reader; git keeps only the source. Run: git rm --cached ${f}`);
+  if (inGit.length) process.exitCode = 1;
   for (const d of drift) console.log(`::error file=${d}::${d} differs from its source. Run: node tools/reader-sync.mjs`);
-  console.log(drift.length ? `${drift.length} book files out of step with the reader sources.` : "Every book's reader and stylesheet are in step.");
-  process.exitCode = drift.length ? 1 : 0;
+  console.log(drift.length ? `${drift.length} book files out of step with the reader sources.` : "Every book's files are in step with their sources.");
+  if (drift.length) process.exitCode = 1;
 } else console.log(`Wrote ${wrote} files.`);

@@ -17,15 +17,16 @@ in the pull request.
 ```
 python3 tools/bulk/rights_gate.py catalog/candidates.csv > catalog/rights.csv
 python3 tools/bulk/se_convert.py <se-repo> /tmp/liber-proof/<slug> catalog/proof/<slug>.json
-cp books/pride-and-prejudice/liber.js /tmp/liber-proof/<slug>/
+cp books/read/liber.js /tmp/liber-proof/<slug>/
 cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > /tmp/liber-proof/<slug>/style.css
 python3 tools/bulk/check_book.py /tmp/liber-proof/<slug> <se-repo>
 python3 -m http.server -d /tmp/liber-proof 8765 &  node tools/bulk/smoke.mjs http://localhost:8765 <slug> --sample 25
 ```
 
-Every book carries its own copy of the reader (`liber.js`) and stylesheet. After changing `books/read/liber.js`,
-`books/pride-and-prejudice/style.css` (the base), this folder's `shapes.css` or `tools/imagebook/figures.css`, run
-`node tools/reader-sync.mjs` to bring every book in step (CI stops a pull request with a book that drifted). Rules for one book only go
+Published books carry their own copy of the reader (`liber.js`) and stylesheet; git keeps one source of each script and
+ignores the copies. `node tools/reader-sync.mjs` adds the scripts to every book folder and, after a change to
+`books/pride-and-prejudice/style.css` (the base), this folder's `shapes.css` or `tools/imagebook/figures.css`, updates the
+stylesheets, which are committed (CI stops a pull request with one that drifted, or with a committed script copy). Rules for one book only go
 below the line `/* ---- This book only ---- */` in its `style.css`.
 
 Regression: `se_convert.py` on Standard Ebooks' Pride and Prejudice gives the same
@@ -45,7 +46,7 @@ Configs in `catalog/batch1/<slug>.json`; ID locks in `catalog/ids/`. Per book:
 
 ```
 python3 tools/bulk/se_convert.py <se-epub-unzipped-as-src/> books/<slug> catalog/batch1/<slug>.json
-cp books/pride-and-prejudice/liber.js books/<slug>/
+cp books/read/liber.js books/<slug>/
 cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
 # AI notes layer (Claude Sonnet 5.5, labelled): writer drafts books/<slug>/layers/notes.json, then
 python3 tools/bulk/notes_tool.py install books/<slug> "<one-line description>"
@@ -161,7 +162,7 @@ stops, which headings are chapters, glosses, line numbers; see the tool's docstr
 ```
 curl -sL https://www.gutenberg.org/cache/epub/<n>/pg<n>-images.html -o /tmp/pg<n>.html
 python3 tools/bulk/pg_convert.py /tmp/pg<n>.html books/<slug> catalog/gutenberg/<slug>.json
-cp books/pride-and-prejudice/liber.js books/<slug>/
+cp books/read/liber.js books/<slug>/
 cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
 python3 tools/bulk/ia_plates.py find <ia-item>                       # candidate picture pages
 python3 tools/bulk/ia_plates.py build books/<slug> catalog/gutenberg/<slug>.json /tmp/<slug>-src

@@ -26,6 +26,11 @@ function files(dir, root = dir, out = []) {
 export function packBook(folder) {
   if (!existsSync(join(folder, "book.json"))) throw new Error(`${folder}: no book.json, not a Liber book`);
   const names = files(folder).sort();
+  /* The reader is added to each book at build time (git keeps no copies): never pack or publish a book without it. */
+  const need = new Set(names.includes("map/basemap.json") ? ["map/liber-map.js"] : []);
+  for (const n of names) if (/^[^/]+\.html$/.test(n)) for (const m of readFileSync(join(folder, n), "utf8").matchAll(/<script src="((?:liber|reader-lists|end-live)\.js)"/g)) need.add(m[1]);
+  const lacks = [...need].filter((n) => !names.includes(n));
+  if (lacks.length) throw new Error(`${folder}: ${lacks.join(", ")} missing. Run: node tools/reader-sync.mjs`);
   return writeZip([{ name: "mimetype", data: LIBER_MIMETYPE, store: true }, ...names.map((name) => ({ name, data: readFileSync(join(folder, name)) }))], new Date(Date.UTC(2026, 0, 1)));
 }
 

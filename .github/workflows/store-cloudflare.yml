@@ -45,6 +45,8 @@ jobs:
           path: /home/runner/.cache/liber-media
           key: media-${{ hashFiles('store/site/covers/.media.json') }}
           restore-keys: media-
+      - name: Add the reader to every book
+        run: node tools/reader-sync.mjs
       - name: Build the store (production)
         working-directory: store
         env:
@@ -84,6 +86,8 @@ jobs:
           path: /home/runner/.cache/liber-media
           key: media-${{ hashFiles('store/site/covers/.media.json') }}
           restore-keys: media-
+      - name: Add the reader to every book
+        run: node tools/reader-sync.mjs
       - name: Build the store (preview)
         working-directory: store
         env:
