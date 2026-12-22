@@ -143,7 +143,7 @@
       map.on("zoom", zoomClass); zoomClass();
       map.addControl(fullControl(), "top-right");
       if (!opts.compact) map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
-      if (d.period) map.addControl(periodControl(d.period), "top-left");
+      if (d.period && !d.today) map.addControl(periodControl(d.period), "top-left");   /* with both, one row of buttons holds them all */
       if (d.today) map.addControl(todayControl(d.today), "top-left");
       return new Promise(function (ok) { map.on("load", ok); }).then(function () { if (periodOn()) setPeriod(true); if (d.today && todayPick() !== "book") setToday(todayPick()); });
     }).catch(function () {
@@ -154,7 +154,13 @@
 
     /* "Today | 1796": lay a period map over the modern one. The image loads only when asked for. */
     var PKEY = "liber:map-period", pbtns = null;
-    function periodOn() { try { return localStorage.getItem(PKEY) === "1"; } catch (e) { return false; } }
+    function periodOn() { if (d.period && d.today) return pick() === "period"; try { return localStorage.getItem(PKEY) === "1"; } catch (e) { return false; } }
+    /* A book with an old map and today's has one row of buttons and one choice, kept for that map alone: it opens on
+       the old map if that was made for the book ("first": true), whatever the reader last chose in another book. */
+    function pick() {
+      var v = null; try { v = localStorage.getItem("liber:map-pick:" + d.period.id); } catch (e) {}
+      return ["period", "book", "map", "satellite"].indexOf(v) >= 0 ? v : d.period.first ? "period" : "book";
+    }
     function setPeriod(on) {
       var p = d.period;
       if (!map || !p) return;
@@ -172,6 +178,7 @@
       /* The sheets hold no more detail past this zoom; closer in it is only blur. */
       map.setMaxZoom(on ? p.maxZoom || 11 : 15);
       box.classList.toggle("lx-period", !!on);
+      if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === (on ? "period" : todayMode))); });
       if (pbtns) { pbtns[0].setAttribute("aria-pressed", String(!on)); pbtns[1].setAttribute("aria-pressed", String(!!on)); }
       periodCredit();
     }
@@ -225,7 +232,7 @@
     /* "Book | Today | Satellite" (a book opts in with d.today): a modern map to travel the route now, with the
        sites you can visit today marked. Raster tiles load only when asked for; links open maps elsewhere only on a tap. */
     var TKEY = "liber:map-today", tbtns = null, todayMode = "book", sitePins = [], campPins = [];
-    function todayPick() { try { var v = localStorage.getItem(TKEY); return v === "map" || v === "satellite" ? v : "book"; } catch (e) { return "book"; } }
+    function todayPick() { if (d.period && d.today) { var w = pick(); return w === "period" ? "book" : w; } try { var v = localStorage.getItem(TKEY); return v === "map" || v === "satellite" ? v : "book"; } catch (e) { return "book"; } }
     function setToday(mode) {
       var t = d.today;
       if (!map || !t) return;
@@ -253,7 +260,7 @@
       campLink(mode !== "book" && t.campgrounds);
       box.classList.toggle("lx-today", mode !== "book");
       box.classList.toggle("lx-today-sat", mode === "satellite");
-      if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+      if (tbtns) tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === (mode === "book" && periodVisible ? "period" : mode))); });
       var legend = box.querySelector(".lx-site-legend");
       /* No sites to visit (a plain modern map of the route): no legend. */
       if (mode === "book" || !(t.sites || []).length && !t.campgrounds) { if (legend) legend.remove(); }
@@ -310,12 +317,18 @@
       return { onAdd: function () {
         var c = document.createElement("div");
         c.className = "maplibregl-ctrl lx-period-ctrl lx-today-ctrl"; c.setAttribute("role", "group"); c.setAttribute("aria-label", "Map style");
-        c.innerHTML = '<button type="button" data-mode="book" aria-pressed="true">' + esc(t.bookLabel || "Book") + '</button>' +
+        c.innerHTML = (d.period ? '<button type="button" data-mode="period" aria-pressed="false" title="' + esc(d.period.title) + '">' + esc(d.period.label) + "</button>" : "") +
+          '<button type="button" data-mode="book" aria-pressed="true">' + esc(t.bookLabel || "Book") + '</button>' +
           '<button type="button" data-mode="map" aria-pressed="false" title="Today’s roads and towns, with places you can visit">Today</button>' +
           (t.basemaps && t.basemaps.satellite ? '<button type="button" data-mode="satellite" aria-pressed="false" title="Today, from the air">Satellite</button>' : "");
         tbtns = Array.prototype.slice.call(c.querySelectorAll("button"));
+        var at = periodOn() ? "period" : todayPick();   /* the map itself takes a moment to change over */
+        tbtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === at)); });
         tbtns.forEach(function (b) { b.addEventListener("click", function (e) {
-          e.stopPropagation(); try { localStorage.setItem(TKEY, b.dataset.mode); } catch (x) {} setToday(b.dataset.mode);
+          e.stopPropagation(); var mode = b.dataset.mode;
+          try { localStorage.setItem(d.period ? "liber:map-pick:" + d.period.id : TKEY, mode); } catch (x) {}
+          if (d.period) setPeriod(mode === "period");
+          setToday(mode === "period" ? "book" : mode);
         }); });
         return c;
       }, onRemove: function () {} };
