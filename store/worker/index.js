@@ -18,8 +18,13 @@ const REDIRECTS = { "/extensions/": "https://liberfree.org/extensions/", "/exten
 
 // vercel.json "headers", in order (a later rule wins for the same header).
 const OPDS_JSON = { "content-type": "application/opds+json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=0, must-revalidate" };
+// Reader files and book data (/<slug>/liber.js, book.json, journey/route.json): after 5 minutes the browser still uses
+// its copy at once and checks for a newer one in the background, so the next chapter doesn't wait on the network.
+// Never .html, .liber or .epub (the purchase gate answers those), nor the store's own scripts (/store.js, /shelf/).
+const BOOK_FILE = /^\/(?!shelf\/|opds\/|covers\/)[^/]+\/.+\.(?:js|mjs|css|json|geojson)$/;
 const HEADERS = [
   [/\.(js|mjs|css)$/, { "cache-control": "public, max-age=300" }],
+  [BOOK_FILE, { "cache-control": "public, max-age=300, stale-while-revalidate=86400" }],
   [/\.liber$/, { "access-control-allow-origin": "*" }],
   [/\.epub$/, { "content-type": "application/epub+zip", "access-control-allow-origin": "*" }],
   [/^\/[^/]+\/book\.json$/, { "access-control-allow-origin": "*" }],
