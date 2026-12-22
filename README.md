@@ -16,8 +16,8 @@ A Liber book is a folder of plain HTML chapters, an `index.html`, and a `book.js
 
 ## Try it now
 
-- [*Pride and Prejudice*](https://liberfree.org/pride-and-prejudice/): Hugh Thomson's drawings, a story map of 1796 England, notes, read-to-me with a LibriVox voice.
-- [*Around the World in Eighty Days*](https://liberfree.org/around-the-world-in-eighty-days/): a world map that follows Fogg, a "Day N of 80" counter, the 1873 engravings, and Verne's own French.
+- [*Pride and Prejudice*](https://bookstream.global/pride-and-prejudice/): Hugh Thomson's drawings, a story map of 1796 England, notes, read-to-me with a LibriVox voice.
+- [*Around the World in Eighty Days*](https://bookstream.global/around-the-world-in-eighty-days/): a world map that follows Fogg, a "Day N of 80" counter, the 1873 engravings, and Verne's own French.
 
 Tap any paragraph to share a link straight to it. Tap ⚙ to add layers and extensions.
 
@@ -37,7 +37,9 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 
 | Folder | What it holds |
 | --- | --- |
-| [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`. Their `.liber` files are packed at build time (`node tools/liber-pack.mjs`), and their pictures live in Cloudflare R2 (`node tools/media.mjs pull --all`); neither is committed. See [books/README.md](books/README.md). |
+| [books/](books) | The freed books, each a folder of HTML chapters plus `book.json`. Three things are added later and never committed: the reader (`node tools/reader-sync.mjs`), pictures (`node tools/media.mjs pull --all`) and `.liber` files (`node tools/liber-pack.mjs`). See [books/README.md](books/README.md). |
+| [reader/](reader) | The reader's source, and the [component package](https://liberfree.org/components/) that puts its features on any web page. Everything in `books/read/liber.js` and `books/components/1/` is built from here. See [reader/README.md](reader/README.md). |
+| [books/site/](books/site) | The stylesheet and share picture every liberfree.org page uses. The header, footer and icons come from [tools/site/build.mjs](tools/site/build.mjs): change them there, then run it. |
 | [books/extensions/](books/extensions) | Extensions anyone can add from the reader. Standard: [EXTENSIONS.md](EXTENSIONS.md). |
 | [tools/](tools) | Converters and build scripts (Standard Ebooks to Liber, layers, maps, audio alignment, packing). Raw plates and map scans for each book live in Cloudflare R2 too (`node tools/media.mjs pull tools/<name>`). |
 | [plugins/liber/](plugins/liber) | **Liber plugin for Claude**: Claude turns a DRM-free EPUB (or Word/Markdown) into a checked Liber book. Download and install steps: [liberfree.org/plugin](https://liberfree.org/plugin/). |
@@ -46,7 +48,7 @@ Browse [good first issues](https://github.com/liberfree-org/liber/labels/good%20
 
 Check any book: `node tools/libercheck/cli.mjs <book-folder or .liber>` (Node 18+, nothing to install).
 
-The reader is a small script inside each book, so a book works on its own. The spec (v0.1) is public at [liberfree.org/spec](https://liberfree.org/spec/) and written in the open: its source is [books/spec/index.html](books/spec/index.html), and changes come by issue or pull request.
+The reader is a small script that publishing puts inside each book, so a book works on its own. To change the reader, a site page or a book, follow [CONTRIBUTING.md](CONTRIBUTING.md#make-a-change). The spec (v0.1) is public at [liberfree.org/spec](https://liberfree.org/spec/) and written in the open: its source is [books/spec/index.html](books/spec/index.html), and changes come by issue or pull request.
 
 ## Licences
 

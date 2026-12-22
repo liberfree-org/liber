@@ -1,0 +1,38 @@
+# Reads books in a real browser before a reader change can merge.
+#   settings-check.mjs  Tabs stays off when turned off, and the Facing pages option always shows
+#   reader-tests.mjs    five books on a phone, a tablet and a laptop: page turns, saved place, share links, layers, settings,
+#                       search, offline, the story map, read to me and facing pages; then the same checks must notice a
+#                       reader broken on purpose (--prove)
+#   components-test.mjs the component package on a plain page that is not a book, loaded from another site
+# Same checks on your computer: node tools/reader/reader-tests.mjs
+name: reader-settings
+on:
+  pull_request:
+    paths: ["reader/**", "books/read/**", "books/components/**", "books/pride-and-prejudice/style.css", "tools/reader/**", ".github/workflows/reader-settings.yml"]
+  push:
+    branches: [main]
+    paths: ["reader/**", "books/read/**", "books/components/**", "books/pride-and-prejudice/style.css", "tools/reader/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: The reader and the components are built from reader/
+        run: node tools/reader/build.mjs --check
+      - name: Add the reader to every book
+        run: node tools/reader-sync.mjs
+      - name: Install the browser
+        run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install chromium   # the runner already has the libraries; --with-deps once hung on a slow font mirror
+      - name: Tabs and Facing pages in Settings
+        run: node tools/reader/settings-check.mjs
+      - name: The components on a plain page
+        run: node tools/reader/components-test.mjs
+      - name: Five books, three screens
+        run: node tools/reader/reader-tests.mjs
+      - name: The checks notice a broken reader
+        run: node tools/reader/reader-tests.mjs --prove

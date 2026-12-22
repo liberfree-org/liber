@@ -5,45 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For authors · Liber</title>
 <meta name="description" content="Publish your book in Liber: every sentence a shareable link, maps, audio and notes one tap away, no DRM, and sell it anywhere. Free and open source.">
-<style>
-  :root { color-scheme: light dark; --bg: #fbf8f2; --fg: #1f1b16; --muted: #6b6257; --line: #e2d9cb; --accent: #7a2e2a; --card: #fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #e8e1d6; --muted: #a59a8c; --line: #3a332b; --accent: #d99a84; --card: #1d1a17; } }
-  body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: var(--bg); color: var(--fg); line-height: 1.55; }
-  main { max-width: 34rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  a { color: var(--accent); }
-  .brand { letter-spacing: 0.08em; text-decoration: none; color: var(--fg); }
-  h1 { font-weight: normal; margin: 1.5rem 0 0.5rem; }
-  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 1.1rem; }
-  .rules li { margin: 0.25rem 0; }
-  form { display: grid; gap: 1rem; margin-top: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  label { display: grid; gap: 0.3rem; }
-  label small, .hint { color: var(--muted); font-size: 0.85rem; }
-  input, textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
-  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .check { display: flex; gap: 0.6rem; align-items: flex-start; }
-  .check input { margin-top: 0.25rem; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  button { justify-self: start; font: inherit; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-  button:disabled { opacity: 0.6; cursor: default; }
-  #status { min-height: 1.5em; font-family: system-ui, sans-serif; }
-  #status.ok { color: #2f6b3a; } #status.err { color: #a3262a; }
-  @media (prefers-color-scheme: dark) { #status.ok { color: #7fc28c; } #status.err { color: #ef8a86; } button { color: #141210; } }
-  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
-  h2 { font-weight: normal; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 2.5rem 0 0.5rem; }
-  .lead { font-size: 1.15rem; }
-  ol.steps li, ul.plain li { margin: 0.35rem 0; }
-  .demo { margin: 0.6rem 0; }
-</style>
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/authors/">
+<meta property="og:url" content="https://liberfree.org/authors/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For authors · Liber">
+<meta property="og:description" content="Publish your book in Liber: every sentence a shareable link, maps, audio and notes one tap away, no DRM, and sell it anywhere. Free and open source.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
 </head>
 <body>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/">Write</a><a href="/authors/" aria-current="true">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
 <main>
-  <a class="brand" href="/">LIBER</a>
   <h1>For authors</h1>
-  <p class="lead">Your book, as web pages you own: every sentence shareable, every extra one tap away, sold anywhere you like.</p>
+  <p class="lede">Your book, as web pages you own: every sentence shareable, every extra one tap away, sold anywhere you like.</p>
 
   <h2>What you get</h2>
-  <ul class="plain">
+  <ul>
     <li><strong>Every sentence is a link:</strong> a reader shares a line and their friend lands on that exact paragraph, in any browser, with no app or account.</li>
     <li><strong>Extras only the web can do:</strong> maps that follow the story, read-to-me audio, your own notes and commentary, timelines and character lists. The page stays clean; extras sit one tap away.</li>
     <li><strong>You own it:</strong> plain HTML chapters and a short book.json you can open in any text editor. No DRM, ever. The format is an <a href="/spec/">open standard</a>.</li>
@@ -51,10 +39,10 @@
   </ul>
 
   <h2>See it working</h2>
-  <p class="demo"><a href="https://bookstream.global/the-book-re-bound/">The Book, Re-bound</a>: a book about the format, written in it, with every kind of layer turned on.</p>
-  <p class="demo"><a href="https://bookstream.global/the-journals-of-lewis-and-clark/">The Journals of Lewis and Clark</a>: a journey book with a map and a calendar, the kind of book an EPUB can’t be.</p>
-  <p class="demo"><a href="https://bookstream.global/pride-and-prejudice/">Pride and Prejudice</a>: a classic with gentle extras.</p>
-  <p class="hint">These examples happen to be published by Bookstream. Your book can live anywhere.</p>
+  <p><a href="https://bookstream.global/the-book-re-bound/">The Book, Re-bound</a>: a book about the format, written in it, with every kind of layer turned on.</p>
+  <p><a href="https://bookstream.global/the-journals-of-lewis-and-clark/">The Journals of Lewis and Clark</a>: a journey book with a map and a calendar, the kind of book an EPUB can’t be.</p>
+  <p><a href="https://bookstream.global/pride-and-prejudice/">Pride and Prejudice</a>: a classic with gentle extras.</p>
+  <p class="small">These examples happen to be published by Bookstream. Your book can live anywhere.</p>
 
   <h2>Make your book in three steps</h2>
   <ol class="steps">
@@ -64,7 +52,7 @@
   </ol>
 
   <h2>Where to sell or share it</h2>
-  <ul class="plain">
+  <ul>
     <li>Your own website (GitHub Pages, Netlify, Cloudflare Pages or any web host): unzip the folder and every paragraph gets its own link.</li>
     <li>A shop for digital files (Gumroad, Ko-fi, Payhip, Shopify and others): sell the .liber and the EPUB together.</li>
     <li>Any ebook store, with the EPUB.</li>
@@ -76,7 +64,7 @@
   <p>The first 25 authors who publish a Liber book get a place in the founding-authors gallery on this site, wherever the book is sold, and a free review of their edition with ideas for layers that suit it.</p>
   <p>Show us your book:</p>
 
-  <form id="f" novalidate>
+  <form id="f" class="ask" novalidate>
     <label>Your name, as on the book
       <input name="author_name" required minlength="2" maxlength="120" autocomplete="name">
     </label>
@@ -101,16 +89,20 @@
     <label class="check"><input type="checkbox" name="rights_ok" required>
       <span>I wrote this book or hold the rights to publish it.</span>
     </label>
-    <button type="submit">Send</button>
+    <button type="submit" class="primary">Send</button>
     <p id="status" role="status" aria-live="polite"></p>
-    <p class="hint">We store these details only to review your book and reply, and delete them on request.</p>
+    <p class="small">We store these details only to review your book and reply, and delete them on request.</p>
   </form>
 
   <h2 id="independence">A note on independence</h2>
   <p>Liber is run in the open by The Liber contributors. Today the same person, Charles Stack, also founded Bookstream, a store and publisher for Liber books. The standard never favours Bookstream: stores are listed on equal terms, Liber Studio has no links or tracking for any store, and the plan is to move the standard to an independent nonprofit. Questions are welcome in <a href="https://github.com/liberfree-org/liber/discussions">Discussions</a>.</p>
-
-  <footer><p><a href="/">‹ Back to Liber</a> · Text CC BY 4.0, The Liber contributors</p></footer>
 </main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
 <script>
 (function () {
   var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/author_books",

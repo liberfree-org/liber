@@ -1,0 +1,604 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Expedition map",
+ "description": "The Endurance’s voyage, drift and boat journeys in the Weddell Sea and South Georgia, and the Aurora’s Ross Sea party on the other side of Antarctica.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "grytviken",
+ "author": "Shackleton",
+ "view": {
+  "center": [
+   -45,
+   -62
+  ],
+  "zoom": 2.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.37,
+   "lon": -4.14,
+   "region": "England",
+   "about": "The Endurance sailed from here on 8 August 1914, days after Britain declared war.",
+   "named": [
+    "c002-p0043"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.6,
+   "lon": -58.38,
+   "region": "Argentina",
+   "about": "Last big port before the Antarctic, left on 26 October 1914.",
+   "major": true,
+   "named": [
+    "c002-p0020",
+    "c013-p0029"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "montevideo",
+   "name": "Montevideo",
+   "lat": -34.9,
+   "lon": -56.16,
+   "region": "Uruguay",
+   "about": "Uruguay lent its trawler Instituto de Pesca for the second rescue attempt.",
+   "named": [
+    "c013-p0014"
+   ],
+   "first": "c013-p0014"
+  },
+  {
+   "id": "stanley",
+   "name": "Port Stanley",
+   "lat": -51.69,
+   "lon": -57.86,
+   "region": "Falkland Islands",
+   "about": "Capital of the Falklands, base for the first rescue attempts.",
+   "named": [
+    "c002-p0018",
+    "c004-p0020",
+    "c005-p0016",
+    "c011-p0002",
+    "c013-p0003",
+    "c021-p0064"
+   ],
+   "first": "c002-p0018"
+  },
+  {
+   "id": "punta-arenas",
+   "name": "Punta Arenas",
+   "lat": -53.16,
+   "lon": -70.91,
+   "region": "Chile",
+   "about": "The Chilean port from which the Yelcho sailed on the last, successful attempt.",
+   "major": true,
+   "named": [
+    "c013-p0016",
+    "c014-p0047"
+   ],
+   "first": "c013-p0016"
+  },
+  {
+   "id": "grytviken",
+   "name": "Grytviken",
+   "lat": -54.28,
+   "lon": -36.51,
+   "region": "South Georgia",
+   "about": "Whaling station where the Endurance spent a month before sailing south; Shackleton is buried here.",
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c012-p0030",
+    "c021-p0002"
+   ],
+   "first": "c002-p0044"
+  },
+  {
+   "id": "king-haakon",
+   "name": "King Haakon Bay",
+   "lat": -54.13,
+   "lon": -37.27,
+   "region": "South Georgia",
+   "about": "Where the James Caird landed on 10 May 1916, on the empty side of the island.",
+   "major": true,
+   "named": [
+    "c011-p0086",
+    "c012-p0029"
+   ],
+   "first": "c011-p0086"
+  },
+  {
+   "id": "stromness",
+   "name": "Stromness",
+   "lat": -54.16,
+   "lon": -36.71,
+   "region": "South Georgia",
+   "about": "The whaling station Shackleton, Worsley and Crean reached on foot, 36 hours after setting out.",
+   "major": true,
+   "named": [
+    "c011-p0093",
+    "c012-p0005",
+    "c013-p0002",
+    "c021-p0074"
+   ],
+   "first": "c011-p0093"
+  },
+  {
+   "id": "husvik",
+   "name": "Husvik",
+   "lat": -54.18,
+   "lon": -36.69,
+   "region": "South Georgia",
+   "about": "Whaling station where the Southern Sky lay.",
+   "named": [
+    "c011-p0100",
+    "c012-p0006",
+    "c013-p0002"
+   ],
+   "first": "c011-p0100"
+  },
+  {
+   "id": "beset",
+   "name": "Where the Endurance was beset",
+   "lat": -76.6,
+   "lon": -31.5,
+   "region": "Weddell Sea",
+   "about": "Approximate position where the ice closed around the ship in January 1915. Position approximate.",
+   "named": [
+    "c004-p0018",
+    "c006-p0009",
+    "c014-p0034"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "vahsel",
+   "name": "Vahsel Bay",
+   "lat": -77.8,
+   "lon": -35.0,
+   "region": "Weddell Sea",
+   "about": "The planned landing place, never reached. Position approximate.",
+   "named": [
+    "c003-p0003",
+    "c004-p0011",
+    "c005-p0025"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "sinking",
+   "name": "Where the Endurance sank",
+   "lat": -68.73,
+   "lon": -52.33,
+   "region": "Weddell Sea",
+   "about": "The ship went down here on 21 November 1915. Her wreck was found in 2022, 3,000 m down, remarkably whole.",
+   "major": true,
+   "named": [
+    "c005-p0002",
+    "c007-p0002",
+    "c012-p0011",
+    "c013-p0002",
+    "c017-p0041"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "ocean-camp",
+   "name": "Ocean Camp",
+   "lat": -69.0,
+   "lon": -51.5,
+   "region": "Weddell Sea",
+   "about": "Camp on the drifting floe near the wreck. Position approximate: the floe drifted all the time.",
+   "named": [
+    "c007-h",
+    "c008-p0003",
+    "c009-p0001"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "patience-camp",
+   "name": "Patience Camp",
+   "lat": -66.5,
+   "lon": -52.5,
+   "region": "Weddell Sea",
+   "about": "The last floe camp, which drifted north for over three months. Position approximate.",
+   "named": [
+    "c008-p0024",
+    "c009-h"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "paulet",
+   "name": "Paulet Island",
+   "lat": -63.58,
+   "lon": -55.78,
+   "region": "Antarctic Peninsula",
+   "about": "Where stores had been left in 1903; the party never got there.",
+   "named": [
+    "c006-p0026",
+    "c007-p0050",
+    "c009-p0055"
+   ],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant Island",
+   "lat": -61.1,
+   "lon": -54.87,
+   "region": "South Shetland Islands",
+   "about": "Where 22 men lived under two upturned boats for four and a half months.",
+   "major": true,
+   "named": [
+    "c002-p0035",
+    "c009-p0048",
+    "c010-p0002",
+    "c011-p0002",
+    "c012-p0008",
+    "c013-p0004",
+    "c014-h",
+    "c021-p0042"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "Tasmania",
+   "about": "The Aurora sailed from here for the Ross Sea on 24 December 1914.",
+   "major": true,
+   "named": [
+    "c002-p0029",
+    "c015-p0004",
+    "c018-p0060"
+   ],
+   "first": "c002-p0029"
+  },
+  {
+   "id": "cape-evans",
+   "name": "Cape Evans",
+   "lat": -77.64,
+   "lon": 166.42,
+   "region": "Ross Island",
+   "about": "Scott’s 1911 hut, the Ross Sea party’s base.",
+   "major": true,
+   "named": [
+    "c015-p0011",
+    "c016-p0001",
+    "c017-p0002",
+    "c018-p0001",
+    "c019-p0003",
+    "c022-p0008"
+   ],
+   "first": "c015-p0004"
+  },
+  {
+   "id": "hut-point",
+   "name": "Hut Point",
+   "lat": -77.85,
+   "lon": 166.64,
+   "region": "Ross Island",
+   "about": "Scott’s 1902 hut, the jumping-off point for the Barrier.",
+   "named": [
+    "c015-p0011",
+    "c016-p0001",
+    "c017-p0002",
+    "c018-p0001",
+    "c022-p0005"
+   ],
+   "first": "c015-p0011"
+  },
+  {
+   "id": "cape-royds",
+   "name": "Cape Royds",
+   "lat": -77.55,
+   "lon": 166.17,
+   "region": "Ross Island",
+   "about": "Shackleton’s own 1908 hut.",
+   "named": [
+    "c016-p0024",
+    "c017-p0095",
+    "c018-p0003",
+    "c019-p0003",
+    "c022-p0007"
+   ],
+   "first": "c016-p0024"
+  },
+  {
+   "id": "minna-bluff",
+   "name": "Minna Bluff",
+   "lat": -78.55,
+   "lon": 166.6,
+   "region": "Ross Ice Shelf",
+   "about": "Site of an early depot on the Barrier.",
+   "named": [
+    "c016-p0035",
+    "c017-p0002"
+   ],
+   "first": "c016-p0035"
+  },
+  {
+   "id": "mount-hope",
+   "name": "Mount Hope",
+   "lat": -83.52,
+   "lon": 171.27,
+   "region": "Ross Ice Shelf",
+   "about": "The farthest depot, at the foot of the Beardmore Glacier.",
+   "named": [
+    "c017-p0002"
+   ],
+   "first": "c017-p0002"
+  },
+  {
+   "id": "port-chalmers",
+   "name": "Port Chalmers",
+   "lat": -45.82,
+   "lon": 170.62,
+   "region": "New Zealand",
+   "about": "Where the Aurora was towed in after her drift, April 1916.",
+   "major": true,
+   "named": [
+    "c018-p0105",
+    "c019-p0001"
+   ],
+   "first": "c018-p0105"
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington",
+   "lat": -41.29,
+   "lon": 174.78,
+   "region": "New Zealand",
+   "about": "The New Zealand capital; its government helped pay for the Aurora’s relief voyage.",
+   "named": [
+    "c018-p0035",
+    "c019-p0001"
+   ],
+   "first": "c018-p0035"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0020",
+   "kind": "mention",
+   "place": "buenos-aires"
+  },
+  {
+   "at": "c002-p0043",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c002-p0044",
+   "kind": "route",
+   "route": [
+    "plymouth",
+    "buenos-aires",
+    "grytviken"
+   ],
+   "label": "Plymouth to South Georgia, August–November 1914"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "grytviken",
+    "beset"
+   ],
+   "label": "Into the Weddell Sea, December 1914–January 1915"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "vahsel"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "scene",
+   "place": "grytviken"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "scene",
+   "place": "beset"
+  },
+  {
+   "at": "c006-p0024",
+   "kind": "scene",
+   "place": "sinking"
+  },
+  {
+   "at": "c006-p0024",
+   "kind": "route",
+   "route": [
+    "beset",
+    "sinking"
+   ],
+   "label": "The drift in the ice, January–October 1915 (approximate)"
+  },
+  {
+   "at": "c006-p0026",
+   "kind": "mention",
+   "place": "paulet"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "ocean-camp"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "patience-camp"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "route",
+   "route": [
+    "patience-camp",
+    "elephant"
+   ],
+   "label": "The three boats to Elephant Island, 9–15 April 1916"
+  },
+  {
+   "at": "c010-p0056",
+   "kind": "scene",
+   "place": "elephant"
+  },
+  {
+   "at": "c011-p0086",
+   "kind": "scene",
+   "place": "king-haakon"
+  },
+  {
+   "at": "c011-p0086",
+   "kind": "route",
+   "route": [
+    "elephant",
+    "king-haakon"
+   ],
+   "label": "The James Caird: 800 miles in 16 days, April–May 1916"
+  },
+  {
+   "at": "c012-p0005",
+   "kind": "scene",
+   "place": "stromness"
+  },
+  {
+   "at": "c012-p0005",
+   "kind": "route",
+   "route": [
+    "king-haakon",
+    "stromness"
+   ],
+   "label": "Across South Georgia on foot, 19–20 May 1916"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "mention",
+   "place": "husvik"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "mention",
+   "place": "stanley"
+  },
+  {
+   "at": "c013-p0014",
+   "kind": "mention",
+   "place": "montevideo"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "scene",
+   "place": "punta-arenas"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "scene",
+   "place": "elephant"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "route",
+   "route": [
+    "punta-arenas",
+    "elephant"
+   ],
+   "label": "The Yelcho’s rescue, August 1916"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "scene",
+   "place": "elephant"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "scene",
+   "place": "hobart"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "route",
+   "route": [
+    "hobart",
+    "cape-evans"
+   ],
+   "label": "The Aurora to the Ross Sea, December 1914–January 1915"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "cape-evans"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "hut-point"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "scene",
+   "place": "mount-hope"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "minna-bluff"
+  },
+  {
+   "at": "c018-p0105",
+   "kind": "scene",
+   "place": "port-chalmers"
+  },
+  {
+   "at": "c018-p0105",
+   "kind": "route",
+   "route": [
+    "cape-evans",
+    "port-chalmers"
+   ],
+   "label": "The Aurora’s drift and return, May 1915–April 1916 (approximate)"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "scene",
+   "place": "cape-royds"
+  }
+ ]
+}

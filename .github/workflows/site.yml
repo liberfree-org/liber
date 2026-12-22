@@ -1,0 +1,18 @@
+# The liberfree.org pages: shared header, footer and icons in step, and every page opens cleanly on phone and laptop.
+name: Site pages
+on:
+  pull_request:
+    paths: ["books/*.html", "books/*.css", "books/vercel.json", "books/site/**", "books/authors/**", "books/check/**", "books/components/**", "books/extensions/**", "books/help/**", "books/plugin/**", "books/read/**", "books/spec/**", "books/stores/**", "books/write/**", "tools/site/**", "tools/reader/lib.mjs", ".github/workflows/site.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/site/build.mjs --check
+      - name: Install the browser
+        run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install chromium
+      - run: node tools/site/site-test.mjs

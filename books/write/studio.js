@@ -6,7 +6,13 @@ import { writeZip } from "./lib/zipwrite.mjs";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const state = { model: null, kind: null, fileName: "", extra: new Map(), prev: null, cover: null, swatch: 0, book: null, saved: false, step: 1 };
+const state = { model: null, kind: null, fileName: "", extra: new Map(), prev: null, cover: null, swatch: 0, book: null, saved: false, step: 1, builds: 0 };
+/* Anonymous count for the adoption KPI "conversions that pass libercheck first time": pass or fail, which try
+   this is for the manuscript, and the kind of file. No title, text, file name or address is sent. */
+function countRun(rep) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  try { window.va("event", { name: "libercheck_run", data: { source: "studio", status: rep.status, first: state.builds === 1, input: state.kind || "unknown" } }); } catch (e) { /* counting never blocks the book */ }
+}
 $("ver").textContent = STUDIO_VERSION;
 
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3200); }
@@ -47,6 +53,7 @@ async function load(name, bytes, extraMsg = "") {
   status(`Reading ${name}…`);
   try {
     const model = await importManuscript(name, bytes, state.extra);
+    state.builds = 0;
     if (state.prev && model.meta.title && state.prev.manifest.title && model.meta.title.trim().toLowerCase() !== state.prev.manifest.title.trim().toLowerCase()) {
       toast(`This looks like a different book from “${state.prev.manifest.title}”, so it starts fresh with new paragraph links.`);
       state.prev = null; $("prevName").textContent = "";
@@ -228,6 +235,8 @@ form.addEventListener("submit", async (e) => {
     const a = await getAssets();
     const c = await coverForBook();
     state.book = await makeBook(state.model, { ...a, cover: c.cover, coverIsTypeOnly: c.typeOnly, prev: state.prev, slug: undefined });
+    state.builds++;
+    countRun(state.book.check);
     await preview(state.book);
     renderCheck(state.book);
     show(5);

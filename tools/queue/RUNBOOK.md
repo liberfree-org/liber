@@ -54,7 +54,7 @@ docstring of `tools/bulk/pg_convert.py`: `start`, `start_tag`, `stop`, `chapters
 ```
 curl -sL https://www.gutenberg.org/cache/epub/<n>/pg<n>-images.html -o /tmp/pg<n>.html
 python3 tools/bulk/pg_convert.py /tmp/pg<n>.html books/<slug> catalog/gutenberg/<slug>.json
-cp books/pride-and-prejudice/liber.js books/<slug>/
+cp books/read/liber.js books/<slug>/
 cat books/pride-and-prejudice/style.css tools/bulk/shapes.css > books/<slug>/style.css
 python3 tools/queue/liberq.py set <slug> building
 ```

@@ -1,41 +1,16 @@
-/* Liber help pages. Plain HTML, no script needed. */
-:root { color-scheme: light dark; --bg: #fbf8f2; --ink: #1f1b16; --soft: #6b6257; --line: #e4dccf; --card: #fffdf9; --accent: #7a2e2a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #141210; --ink: #e8e1d6; --soft: #a99f92; --line: #3a342d; --card: #1d1a17; --accent: #d99a84; } }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 1.08rem; }
-a { color: var(--accent); }
-main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-.top .brand { letter-spacing: 0.08em; text-decoration: none; color: var(--ink); font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.3rem; }
-.crumbs { color: var(--soft); font-family: system-ui, sans-serif; font-size: 0.9rem; margin: 1.25rem 0 0; }
-h1 { font-weight: normal; font-size: 2rem; line-height: 1.2; margin: 0.4rem 0 0.5rem; }
-h2 { font-weight: normal; font-size: 1.45rem; margin: 2.75rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-h3 { font-family: system-ui, sans-serif; font-size: 1rem; margin: 1.5rem 0 0.25rem; }
-.lede { color: var(--soft); font-size: 1.15rem; margin-top: 0; }
+/* Only what the help pages add to /site/site.css. */
 ol.steps { padding-left: 1.4rem; } ol.steps li { margin: 0.35rem 0; }
-.ui { font-family: system-ui, sans-serif; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.05rem 0.4rem; white-space: nowrap; }
-kbd { font-family: system-ui, sans-serif; font-size: 0.85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.3rem; padding: 0.05rem 0.4rem; background: var(--card); }
+.ui { font-family: var(--sans); font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.05rem 0.4rem; white-space: nowrap; }
+kbd { font-family: var(--sans); font-size: 0.85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.3rem; padding: 0.05rem 0.4rem; background: var(--card); }
 .ic { display: inline-flex; vertical-align: -0.25em; color: var(--accent); }
 figure { margin: 1.25rem 0; }
 figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
 figure.phone img { width: 18rem; }
-figcaption { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--soft); margin-top: 0.45rem; }
-.tip { background: var(--card); border-left: 3px solid var(--accent); padding: 0.7rem 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.25rem 0; }
-.tip strong:first-child { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); display: block; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.85rem; margin: 1.25rem 0; padding: 0; list-style: none; }
-.cards a { display: block; height: 100%; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; text-decoration: none; color: var(--ink); }
-.cards a:hover, .cards a:focus-visible { border-color: var(--accent); }
-.cards .t { display: block; font-size: 1.15rem; color: var(--accent); }
-.cards .d { display: block; font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--soft); margin-top: 0.2rem; }
+figcaption { font-family: var(--sans); font-size: 0.85rem; color: var(--soft); margin-top: 0.45rem; }
 .cards a.you { border-color: var(--accent); border-width: 2px; }
-.cards a.you .t::after { content: " · your device"; font-family: system-ui, sans-serif; font-size: 0.75rem; color: var(--soft); }
-.toc { columns: 2 12rem; padding-left: 1.2rem; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-.toc li { margin: 0.2rem 0; break-inside: avoid; }
-table.keys, table.icons { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
-table.keys td, table.icons td { border-top: 1px solid var(--line); padding: 0.5rem 0.4rem; vertical-align: top; }
+.cards a.you .t::after { content: " · your device"; font-family: var(--sans); font-size: 0.75rem; color: var(--soft); }
 table.icons td:first-child { width: 3rem; text-align: center; color: var(--accent); }
 table.keys td:first-child { width: 9.5rem; white-space: nowrap; }
 .toolbar img { width: 100%; max-width: 26rem; }
-footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--soft); font-family: system-ui, sans-serif; font-size: 0.88rem; }
-footer p { margin: 0.4rem 0; }
-@media (max-width: 30rem) { h1 { font-size: 1.7rem; } figure.phone img { width: 100%; max-width: 18rem; } }
+@media (max-width: 30rem) { figure.phone img { width: 100%; max-width: 18rem; } }
+.more { margin-top: 3rem; font: 0.95rem/1.6 var(--sans); }

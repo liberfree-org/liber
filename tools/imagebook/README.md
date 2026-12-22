@@ -41,7 +41,7 @@ python3 tools/imagebook/scan.py fetch <archive.org-id> <work>              # pag
 python3 tools/imagebook/scan.py crop  <work> catalog/imagebook/<slug>.json  # every figure -> <work>/figures/
 python3 tools/imagebook/scan.py ocr   <work> catalog/imagebook/<slug>.json  # re-OCR the text, for proofreading
 python3 tools/imagebook/build.py catalog/imagebook/<slug>.json <work> books/<slug>
-cp books/pride-and-prejudice/liber.js books/<slug>/
+cp books/read/liber.js books/<slug>/
 cat books/pride-and-prejudice/style.css tools/bulk/shapes.css tools/imagebook/figures.css > books/<slug>/style.css
 node tools/covers/make-covers.mjs <slug>          # a plate in the framed cover (catalog/covers.json)
 python3 tools/liber-pack.py books/<slug>

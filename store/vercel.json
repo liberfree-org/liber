@@ -1,5 +1,5 @@
 {
-  "buildCommand": "BOOKS_ON_R2=1 node build.mjs",
+  "buildCommand": "node ../tools/reader-sync.mjs && BOOKS_ON_R2=1 node build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
