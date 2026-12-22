@@ -1,0 +1,37 @@
+html.lx-facing body{padding-right:50%}
+html.lx-facing.lx-facing-left body{padding-right:0;padding-left:50%}
+html.lx-facing .lx-tabpanel{right:50%}
+html.lx-facing.lx-facing-left .lx-tabpanel{right:0;left:50%}
+html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=map],html.lx-facing .lx-tabs:not(.lx-fp-tabs) [data-tab=pictures]{display:none}
+.lx-fp{position:fixed;top:0;bottom:0;right:0;width:50%;display:flex;flex-direction:column;z-index:4;background:var(--paper,#fff);color:var(--ink,inherit);font-family:var(--sans,system-ui,sans-serif);border-left:1px solid var(--rule,#ccc);box-shadow:inset 14px 0 18px -16px rgba(0,0,0,.28)}
+html.lx-facing-left .lx-fp{right:auto;left:0;border-left:0;border-right:1px solid var(--rule,#ccc);box-shadow:inset -14px 0 18px -16px rgba(0,0,0,.28)}
+/* Leave the outer edge strip (the page-turn arrow) its own gutter, so the map or picture stops short of it
+         instead of running flush to the screen edge under an invisible click zone. */
+.lx-fp{padding-right:44px}
+html.lx-facing-left .lx-fp{padding-right:0;padding-left:44px}
+html.lx-scroll .lx-fp{padding-left:0;padding-right:0}
+.lx-fp-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:1.1rem 1.6rem 1rem;display:flex;flex-direction:column}
+.lx-fp-body>*{flex:none}
+.lx-fp-body.lx-fp-full{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.lx-fp-kicker{font:700 .62rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--accent,#7a2e2a);margin:0 0 .6rem;text-align:center}
+.lx-fp-body>.lx-fp-fig{flex:1 1 auto;min-height:180px;margin:0;display:flex;flex-direction:column;align-items:center}
+.lx-fp-fig button.lx-fp-big{flex:1 1 auto;min-height:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center}
+.lx-fp-vid{display:block;flex:1 1 auto;min-height:0;width:100%;max-height:100%;object-fit:contain;background:#000;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12)}
+.lx-film{position:relative}
+.lx-film::after{content:'\25B6';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}
+.lx-fp-fig img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);background:var(--rule,#eee)}
+.lx-fp-fig figcaption{flex:none;max-width:34rem;margin:.8rem auto 0;text-align:center;font:italic .98rem/1.45 var(--serif,Georgia,serif)}
+.lx-fp-fig figcaption small{display:block;margin-top:.3rem;font:.74rem/1.35 var(--sans,system-ui,sans-serif);font-style:normal;color:var(--muted,#777)}
+.lx-fp-go{display:inline-block;margin-top:.45rem;border:0;background:none;padding:.2rem 0;font:600 .8rem var(--sans,system-ui,sans-serif);color:var(--accent,#7a2e2a);cursor:pointer}
+.lx-fp-strip{display:flex;gap:.5rem;overflow-x:auto;margin:.4rem 0 0;padding:.2rem .1rem .4rem;scrollbar-width:thin}
+.lx-fp-strip button{flex:none;border:2px solid transparent;border-radius:.35rem;padding:0;background:none;cursor:pointer;opacity:.75}
+.lx-fp-strip button[aria-current=true]{border-color:var(--accent,#7a2e2a);opacity:1}
+.lx-fp-strip button:hover{opacity:1}
+.lx-fp-strip img{display:block;height:64px;width:auto;max-width:120px;object-fit:cover;border-radius:.2rem}
+.lx-fp-strip-h{font-size:.72rem;color:var(--muted,#777);margin:.8rem 0 0}
+.lx-fp-empty{color:var(--muted,#777);text-align:center;margin:auto;max-width:22rem;font-size:.95rem}
+.lx-fp-map{flex:1;min-height:0}
+.lx-fp-cap{flex:none;padding:.55rem 1rem;font-size:.85rem;border-top:1px solid var(--rule,#ccc)}
+.lx-fp-cap .lx-ai{color:var(--muted,#777);font-size:.75rem;display:block}
+.lx-fp-tabs .lx-fp-swap{flex:0 0 auto;min-width:3.2rem}
+@media print{.lx-fp{display:none}html.lx-facing body{padding:0}}
