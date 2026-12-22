@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1900",
-  "edition": "2026-12-12",
+  "edition": "2026-12-22",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz",
   "cover": "images/cover.jpg",
@@ -176,6 +176,31 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "W. W. Denslow’s pictures from the 1900 first edition, a map of the journey so far (redrawn by AI, labeled), and clips from the silent films of 1910 and 1914. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
+      "id": "music",
+      "file": "layers/music.json",
+      "title": "Music",
+      "about": "A ♪ where the story reaches a song from Baum’s 1902 stage show: tap it to hear the tune (played by Claude (AI) from the original sheet music, labeled). Never plays by itself; the narration always comes first.",
+      "ai": true,
+      "kind": "music",
+      "on": true
+    },
+    {
+      "id": "regions",
+      "kind": "regions",
+      "file": "layers/regions.json",
+      "title": "Page color",
+      "about": "The page takes a faint color from the country Dorothy is in: gray Kansas, the blue East, the green Emerald City, the yellow West, the red South.",
+      "ai": true,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
@@ -213,8 +238,20 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-sound.html",
+      "title": "Sound"
+    },
+    {
+      "file": "media-video.html",
+      "title": "Video"
     },
     {
       "file": "media-bookmarks.html",
@@ -223,6 +260,14 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "map.html",
+      "title": "Map of Oz"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     },
     {
       "file": "end-liber.html",
