@@ -3,7 +3,9 @@ Walter Appleton Clark's six paintings of 1904, each set beside the Ellesmere pic
 
 Run from the repo root: python3 tools/the-canterbury-tales/plates.py, then tools/liber-layers.py.
 """
+import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -58,12 +60,21 @@ EXTRA = [(9, "what man artow", "chaucer", "Chaucer himself, as the Ellesmere art
          (23, "His yeman eek was ful of curteisye", "canonsyeoman", "The Canon’s Yeoman, who joins the ride at Boughton under Blean")]
 
 
+def words(page):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", page)))
+
+
 def main():
     rows = [[c, p, f"pair-{s}.jpg", f"pair-{s}", cap, CL.format(FOLIO[f])] for c, p, s, f, cap in PAIRS + LATER]
     rows += [[c, p, f"portrait-{s}.jpg", f"portrait-{s}", cap, EL.format(FOLIO[s])] for c, p, s, cap in PORTRAITS + EXTRA]
     rows += [[c, None, f"page-{s}.jpg", f"page-{s}", f"The page that opens {t[0].lower() + t[1:] if t.startswith('The') else t}", EL.format(FOLIO[s])] for c, s, t in TALES]
     rows.insert(0, [1, "Bifel that, in that seson on a day", "weye-to-caunterbury.jpg", "weye-to-caunterbury", "The Weye to Caunterbury: the pilgrims’ road from the Tabard to Canterbury, a new map in the old style",
                     "Drawn by Claude (AI) for this edition. Real coast, rivers, and road; the riders are from the Ellesmere manuscript. CC BY 4.0."])
+    # In reading order: the facing page shows the pictures one after another, so one out of turn holds up the rest.
+    pages = {c: words((HERE.parents[1] / "books" / HERE.name / f"ch-{c:03d}.html").read_text(encoding="utf-8")) for c in {r[0] for r in rows}}
+    for r in rows:
+        assert r[1] is None or r[1] in pages[r[0]], r[1]
+    rows.sort(key=lambda r: (r[0], -1 if r[1] is None else pages[r[0]].index(r[1])))
     data = {"by": "The Ellesmere artists, about 1400–1410 (The Huntington Library, mssEL 26 C 9), and Walter Appleton Clark (1876–1906), from The Canterbury Tales retold by Percy MacKaye (Fox, Duffield, 1904). Pictures cropped and paired for this edition.",
             "ai": False, "licence": "public-domain", "plates": rows}
     (HERE / "plates.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
