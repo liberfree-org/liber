@@ -164,12 +164,8 @@ main, .foot { overflow-wrap: break-word; }
 .acct .pick strong { display: flex; justify-content: space-between; gap: 0.5rem; }
 .acct .pick em { font-style: normal; white-space: nowrap; }
 .acct .pick span span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
-.acct .picks.pay { gap: 0.4rem; }
-.acct .acct-form .picks.pay .pick { padding: 0.55rem 0.9rem; }
-.acct .acct-form #pay { margin: 0 0 0.4rem; }
-.acct .acct-form #pay[hidden], .acct .acct-form #pay [hidden] { display: none; }
-.levels .level-go { margin: 0.8rem 0 0; }
-.levels .level-go .btn { white-space: nowrap; }
+.acct .acct-form #with-coupon [hidden] { display: none; }
+.acct #with-coupon .note { margin: 0.2rem 0 0.5rem; }
 .me-gift { background: #123c31; color: #f6ecd2; border-radius: 0.6rem; padding: 0.8rem 1rem; margin: 0; font-weight: 600; }
 .me-gift.over { background: none; color: var(--ink); border: 1px solid var(--line); }
 .me-sec h2 { font-size: 1.15rem; margin: 1rem 0 0.6rem; }

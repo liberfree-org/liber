@@ -302,6 +302,8 @@
   var chosen = /^(month|year|bitcoin)$/.test(params.get("plan") || "") ? params.get("plan") : "", thanks = params.get("sponsor") === "thanks";
   /* The level chosen on Join (?level=sponsor from /membership/). Someone who chose Sponsor pays, or uses a coupon, as soon as they're in. */
   var level = chosen || typed || params.get("level") === "sponsor" ? "sponsor" : "member", upgrade = level === "sponsor" && !typed;
+  /* Which level? Only asked of someone who came to Join by itself: the Membership page, a coupon or a page they came from has settled it. */
+  var asks = !["level", "plan", "coupon", "then", "why", "card"].some(function (k) { return params.has(k); });
   /* From "Forgot password?": the emailed link comes back with reset=1. */
   var reset = params.get("reset") === "1";
   var mode = params.get("mode") === "signin" ? "signin" : "join";
@@ -311,43 +313,37 @@
       typed ? '<p class="me-gift">Your coupon is used as soon as you’re in.</p>' : "";
   }
   /* Keep the choice in the address: the emailed link brings it back, and so does a reload. Sponsor finishes here, so "then" goes. */
-  function choose(to, pay, code) {
-    level = to; chosen = PLANS[pay] && to === "sponsor" ? pay : ""; typed = to === "sponsor" && pay === "coupon" ? code.trim() : "";
+  function choose(to, code) {
+    level = to; typed = to === "sponsor" ? code.trim() : "";
+    if (to !== "sponsor" || typed) chosen = "";
     auto = !!typed; gifted = auto; upgrade = to === "sponsor" && !typed;
     ["level", "plan", "coupon"].concat(to === "sponsor" ? ["then", "why"] : []).forEach(function (k) { params.delete(k); });
-    if (typed) params.set("coupon", typed); else if (chosen) params.set("plan", chosen); else if (upgrade) params.set("level", "sponsor");
+    if (typed) params.set("coupon", typed); else if (chosen) params.set("plan", chosen); else if (upgrade || !asks) params.set("level", to);
     address();
   }
-  function pick(name, value, on, title, text) {
-    return '<label class="pick"><input type="radio" name="' + name + '" value="' + value + '"' + (on ? " checked" : "") + "><span><strong>" + title + "</strong>" + (text ? "<span>" + text + "</span>" : "") + "</span></label>";
+  function pick(value, title, text) {
+    return '<label class="pick"><input type="radio" name="level" value="' + value + '"' + (value === level ? " checked" : "") + "><span><strong>" + title + "</strong><span>" + text + "</span></span></label>";
   }
-  /* Join starts with the level. Sponsor then shows how to pay, or only the coupon while the paid plans are closed. */
   function levelPicks() {
     return '<fieldset class="picks"><legend class="sr">Choose a level</legend>' +
-      pick("level", "member", level === "member", "Member <em>Free</em>", "Your library, notes and quotes, and your place on every device.") +
-      pick("level", "sponsor", level === "sponsor", "Sponsor <em>$50 a year</em>", "Everything in Member, plus every $0.99 book free and unlimited gifts.") +
-      '</fieldset><div id="pay" hidden></div>';
+      pick("member", "Member <em>Free</em>", "Your library, notes and quotes, and your place on every device.") +
+      pick("sponsor", "Sponsor <em>$50 a year</em>", "Everything in Member, plus every $0.99 book free and unlimited gifts. Or $5 a month, or $40 a year in bitcoin.") + "</fieldset>";
   }
-  function wirePicks(form) {
-    var box = form.querySelector("#pay"), go = form.querySelector("[data-start]"), L = window.BookstreamLightning;
-    function code() { return '<label>Coupon <input name="coupon" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" value="' + esc(typed) + '"></label>'; }
+  /* A Sponsor's coupon, behind a small link. It's the only way in while card and bitcoin payments are switched off. */
+  var COUPON = '<div id="with-coupon" hidden><p class="note"><button class="link" type="button" id="has-coupon">Have a coupon?</button></p>' +
+    '<label hidden>Coupon <input name="coupon" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><p class="note" id="pay-next"></p></div>';
+  function wireLevel(form) {
+    var box = form.querySelector("#with-coupon"), link = form.querySelector("#has-coupon"), c = form.elements.coupon, next = form.querySelector("#pay-next"), open = !!typed, paid = true;
+    c.value = typed;
     function show() {
-      var sponsor = form.elements.level.value === "sponsor", pay = form.elements.pay && form.elements.pay.value, c = form.elements.coupon;
-      box.hidden = !sponsor;
-      if (c) { c.required = sponsor && pay === "coupon"; c.disabled = !c.required; c.parentNode.hidden = !c.required; }
-      go.textContent = !sponsor ? "Join free" : pay === "coupon" ? "Join with my coupon" : "Continue to payment";
+      var sponsor = (form.elements.level ? form.elements.level.value : level) === "sponsor", must = sponsor && (open || !paid);
+      box.hidden = !sponsor; link.parentNode.hidden = must; c.parentNode.hidden = !must; c.disabled = !must; c.required = must && !paid;
+      next.textContent = !paid ? "Card and bitcoin payments are paused just now. A coupon still works." : must && c.value.trim() ? "" : "Next, you choose how to pay.";
+      form.querySelector("[data-start]").textContent = sponsor ? "Continue" : "Join free";
     }
-    A.offer().then(function (o) {
-      if (!form.isConnected) return;
-      var now = typed || !o.paid ? "coupon" : chosen || "year";
-      box.innerHTML = o.paid
-        ? '<fieldset class="picks pay"><legend>How would you like to pay?</legend>' + Object.keys(PLANS).map(function (k) { return pick("pay", k, k === now, PLANS[k] + (k === "bitcoin" ? "" : " by card")); }).join("") + pick("pay", "coupon", now === "coupon", "I have a coupon") + "</fieldset>" + code()
-        : '<input type="hidden" name="pay" value="coupon">' + code() + '<p class="note">Card and bitcoin payments are paused just now. A coupon still works.</p>';
-      var btc = box.querySelector("[value=bitcoin]");
-      if (btc) { btc.closest("label").hidden = true; if (L) L.on.then(function (y) { btc.closest("label").hidden = !y; }); }
-      show();
-    });
-    form.addEventListener("change", show);
+    link.addEventListener("click", function () { open = true; show(); c.focus(); });
+    form.addEventListener("input", show);
+    A.offer().then(function (o) { if (!o.unknown) paid = !!o.paid; if (form.isConnected) show(); });
     show();
   }
   /* All the free years gone: say so before they join, not after. */
@@ -369,18 +365,21 @@
     el.dataset.seen = "1";
     var why = thanks ? "Thank you! Sign in to open your Sponsor membership." : upgrade && mode === "signin" ? "Sign in first. Then you become a Sponsor." : WHY[params.get("why")], join = mode === "join", was = A.lastEmail();
     var levels = join && !card;
-    el.innerHTML = (levels ? "" : giftNote()) + "<h2>" + (join ? (card ? "Start your free year" : "Join Bookstream") : mode === "forgot" ? "Forgot your password?" : "Sign in") + "</h2>" +
+    el.innerHTML = (levels ? "" : giftNote()) + "<h2>" + (join ? (card ? "Start your free year" : level === "sponsor" && !asks ? "Become a Sponsor" : "Join Bookstream") : mode === "forgot" ? "Forgot your password?" : "Sign in") + "</h2>" +
       (why ? '<p class="note">' + esc(why) + "</p>" : "") +
-      (mode === "forgot" ? "<p>We’ll email you a button to choose a new one.</p>" : "") +
-      '<form class="acct-form">' + (levels ? levelPicks() : "") + EMAIL.replace("AC", join ? "email" : "username") +
+      (mode === "forgot" ? "<p>We’ll email you a button to choose a new one.</p>" : !levels || asks || why ? "" : level === "sponsor"
+        ? "<p>Every $0.99 book free, and unlimited gifts. $50 a year, $5 a month, or $40 a year in bitcoin.</p>"
+        : "<p>Free. Keep your library, notes and quotes, and your place on every device.</p>") +
+      '<form class="acct-form">' + (levels && asks ? levelPicks() : "") + EMAIL.replace("AC", join ? "email" : "username") +
       (mode === "forgot" ? "" : '<label>Password <input type="password" name="password" required maxlength="72" ' + (join ? 'minlength="8" autocomplete="new-password" placeholder="At least 8 characters"' : 'autocomplete="current-password"') + "></label>") +
+      (levels ? COUPON : "") +
       '<button class="btn primary" type="submit" data-start>' + (join ? (card ? "Start my free year" : "Join free") : mode === "forgot" ? "Email me" : "Sign in") + "</button></form>" +
       (mode === "signin" ? '<p class="note"><button class="link" type="button" data-mode="forgot">Forgot password?</button></p>' : "") +
       '<p class="note">' + (join ? 'Already a Member? <button class="link" type="button" data-mode="signin">Sign in</button>' : 'New here? <button class="link" type="button" data-mode="join">' + (card ? "Start your free year" : "Join free") + "</button>") + "</p>";
     checkGift(el);
     var form = el.querySelector("form");
-    if (levels) wirePicks(form);
-    function chose() { var f = form.elements; if (levels) choose(f.level.value, f.pay ? f.pay.value : "", f.coupon ? f.coupon.value : ""); }
+    if (levels) wireLevel(form);
+    function chose() { if (levels) choose(form.elements.level ? form.elements.level.value : level, form.elements.coupon.disabled ? "" : form.elements.coupon.value); }
     if (was) form.email.value = was;
     if (A.linkError) {
       err("That button was already used, or is too old. " + (card ? "Sign in and your free year starts." : "Sign in to carry on."));
@@ -402,7 +401,7 @@
     var v = A.sent();
     el.innerHTML = '<div id="me-sent">' + giftNote() + "<h2>Check your email</h2>" +
       "<p>" + (v.how === "forgot" ? "If <strong>" + esc(v.email) + "</strong> has an account, we’ve sent it an email. Press the button in it to choose a new password." :
-        "We sent an email to <strong>" + esc(v.email) + "</strong>. Press the button in it" + (upgrade ? ", then" : "") + " " + (card ? "and your free year starts." : typed ? "and your coupon is used." : upgrade ? "pay, and you’re a Sponsor." : "and you’re in.")) + "</p>" +
+        "We sent an email to <strong>" + esc(v.email) + "</strong>. Press the button in it" + (upgrade ? ", then" : "") + " " + (card ? "and your free year starts." : typed ? "and your coupon is used." : upgrade ? "choose how to pay, and you’re a Sponsor." : "and you’re in.")) + "</p>" +
       '<p class="note">Nothing after a minute? Look in your spam folder, or <button class="link" type="button" id="again">send it again</button>.</p>' +
       '<p class="note">Wrong address? <button class="link" type="button" id="redo">Change it</button></p><p class="note" id="again-ok" role="status"></p></div>';
     checkGift(el);
