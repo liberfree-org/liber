@@ -127,8 +127,8 @@
     modal(box);
     if (hasMap) {
       var f = box.querySelector("[data-follow]");
-      f.addEventListener("click", function () { closeSheet(); openDock(); });
-      if (dock) f.remove();
+      f.addEventListener("click", function () { closeSheet(); keepMap(); });
+      if (mapStays()) f.remove();
       var here = pagePlaces();
       mapOn(box.querySelector(".lx-mini-map"), true).then(function (m) {
         if (!m) return;

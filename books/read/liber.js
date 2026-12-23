@@ -1469,8 +1469,8 @@
     modal(box);
     if (hasMap) {
       var f = box.querySelector("[data-follow]");
-      f.addEventListener("click", function () { closeSheet(); openDock(); });
-      if (dock) f.remove();
+      f.addEventListener("click", function () { closeSheet(); keepMap(); });
+      if (mapStays()) f.remove();
       var here = pagePlaces();
       mapOn(box.querySelector(".lx-mini-map"), true).then(function (m) {
         if (!m) return;
@@ -1532,27 +1532,45 @@
     return { at: at, ids: ids, prevAt: prevAt || at };
   }
   /* "Keep the map open": a map docked beside the page (wide screens) or under it (phones)
-     that flies to wherever the story goes as you turn pages. The page itself never changes. */
-  function openDock() {
+     that flies to wherever the story goes as you turn pages. The page itself never changes.
+     With facing pages there is no dock: the map already has the facing page, and a second one beside it would leave
+     the text a strip. There, keeping the map open is picking the facing page's Map tab. */
+  function mapStays() { return facing ? facing.now === "map" : !!dock; }
+  function keepMap() {
+    save(bookKey + "follow", true); save(bookKey + "facing-pick", "map");
+    if (facing) facingShow("map"); else openDock();
+  }
+  function letMapGo() {
+    save(bookKey + "follow", false);
+    if (!facing) return closeDock();
+    var other = facing.tabs.filter(function (id) { return id !== "map"; })[0];
+    if (other) { save(bookKey + "facing-pick", other); facingShow(other); }
+  }
+  /* The dock, for a reader who asked for it, unless this screen has facing pages or is about to. */
+  function dockIfKept(at) {
+    if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false) && !facing && !(facingWanted() && facingTabs().length)) openDock(at);
+  }
+  function openDock(at) {
     if (dock || !isChapter) return;
-    save(bookKey + "follow", true);
     dock = el("aside", "lx-ui lx-dock", '<div class="lx-dock-map"></div><div class="lx-dock-bar"><span class="lx-dock-now"></span>' +
       '<a href="places.html">Places</a><button class="lx-dock-close" aria-label="Close the map">×</button></div>');
-    dock.querySelector(".lx-dock-close").addEventListener("click", function () { closeDock(true); });
-    var anchor = currentBlock();
+    dock.querySelector(".lx-dock-close").addEventListener("click", letMapGo);
+    var anchor = at || currentBlock();
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
     layoutAt(anchor);
+    var mine = dock;
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
+      if (dock !== mine) { if (m) m.destroy(); return; }   /* closed while it loaded */
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
     });
   }
-  function closeDock(byUser) {
+  function closeDock() {
     if (!dock) return;
-    if (byUser) save(bookKey + "follow", false);
     var anchor = currentBlock();
+    clearTimeout(followTimer);
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");
@@ -2705,7 +2723,7 @@
             (myNotes().length ? '<div class="lx-extras"><a href="#" data-mynotes-share>Share my notes as a link ›</a></div>' : "") :
           '<div class="lx-extras"><a href="' + esc(window.LiberAccount.accountUrl) + '?then=' + encodeURIComponent(location.pathname) + '">Back up and share notes with a free ' +
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
-      (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (dock ? " checked" : "") +
+      (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (mapStays() ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and " + (nonFiction() ? "shows the places each page names." : "follows the story.") + "</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
@@ -2782,9 +2800,9 @@
     two.addEventListener("change", function () {
       twoPages = two.checked; save(facingBook() ? bookKey + "two-pages" : "liber:two-pages", twoPages);
       if (fBox) { fBox.disabled = !twoPages; fBox.parentNode.style.opacity = twoPages ? "" : ".5"; }
-      relayout(); facingCheck();
+      relayout(); facingCheck(); syncFollow();
     });
-    if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); });
+    if (fBox) fBox.addEventListener("change", function () { facingPref = fBox.checked; save(bookKey + "facing", facingPref); facingCheck(); syncFollow(); });
     var tabsBox = s.querySelector("[data-tabs]");
     if (tabsBox) tabsBox.addEventListener("change", function () { save(bookKey + "tabs", tabsBox.checked);
       /* reload(), not replace(): replacing an address that has a #place with itself only scrolls, so nothing changed.
@@ -2795,7 +2813,9 @@
     scr.addEventListener("change", function () { setScroll(scr.checked); two.disabled = scrollPref; });
     function syncFollow() {
       var f = s.querySelector("[data-follow]");
-      if (f) { f.disabled = !isOn("places"); if (!isOn("places")) f.checked = false; }
+      if (!f) return;
+      f.disabled = !isOn("places"); f.checked = isOn("places") && mapStays();
+      f.parentNode.style.display = facing && facing.tabs.length < 2 ? "none" : "";   /* the map is all this facing page has: nothing to choose */
     }
     function syncAll() {
       s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
@@ -2820,7 +2840,8 @@
       });
     });
     var follow = s.querySelector("[data-follow]");
-    if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); openDock(); } else closeDock(true); });
+    if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); keepMap(); } else letMapGo(); });
+    syncFollow();
   }
 
   /* ---------- search the book ----------
@@ -4348,9 +4369,10 @@
   function facingStart(at) {
     facingStyle();
     var tabs = facingTabs(), keep = at || keepBlock();
-    /* The reader's own pick wins. Otherwise the map shows once, the first time a book offers one, so readers
+    closeDock();
+    /* The reader's own pick wins (a map kept open counts as one). Otherwise the map shows once, the first time a book offers one, so readers
        find it; after that the facing page opens on pictures. */
-    var saved = load(bookKey + "facing-pick", ""), first = tabs[0];
+    var saved = load(bookKey + "facing-pick", "") || (load(bookKey + "follow", false) ? "map" : ""), first = tabs[0];
     if (tabs.indexOf(saved) >= 0) first = saved;
     else if (first !== "beside" && tabs.indexOf("map") >= 0 && !load(bookKey + "facing-map-seen", "")) { first = "map"; save(bookKey + "facing-map-seen", "1"); }
     facing = { tabs: tabs, now: first, map: null, mapKey: null, pinned: null, key: null, timer: null };
@@ -4401,6 +4423,7 @@
     root.classList.remove("lx-facing", "lx-facing-left");
     textTabLook();
     layoutAt(keep); placePanel();
+    dockIfKept(keep);
   }
   function facingShow(id) {
     if (!facing) return;
@@ -4640,7 +4663,7 @@
     layout(); fromHash(); ready = true; remember();
     resumeFind();
     prefetchAudio();
-    if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false)) openDock();
+    dockIfKept();
     startTabs();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) relayout(); });
