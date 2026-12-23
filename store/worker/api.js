@@ -2,7 +2,7 @@
 import { passCookies, sponsorCookies, giftable, lookup, deliverable, book, paid, canSellHere } from "./pass.js";
 // The store build writes this index (gitignored), so the build must run before the Worker is bundled.
 import { lightning } from "./lightning.js";
-import { makeGift, giftClaim, give } from "./gift.js";
+import { makeGift, giftClaim, give, gaveCookie } from "./gift.js";
 import { sponsor } from "./sponsor.js";
 import opdsIndex from "../api/_opds-index.json";
 
@@ -55,6 +55,7 @@ async function unlock(request, env, url) {
   // A gift: the buyer gets the gift link to send, not the book.
   if (status === 200 && typeof data.gift === "string" && /^[A-Za-z0-9]{16}$/.test(data.gift)) {
     headers.set("location", `/gift/?c=${data.gift}&sent=1`);
+    headers.append("set-cookie", gaveCookie(data.gift, request));
     return html(303, null);
   }
   if (status === 200 && data.slugs && data.slugs.length) {

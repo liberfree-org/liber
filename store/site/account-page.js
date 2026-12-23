@@ -279,6 +279,12 @@
     el.innerHTML = '<ul class="me-books">' + slugs.map(function (x) { return row(x, true); }).concat(held.map(function (x) { return row(x, false); })).join("") + "</ul>" +
       '<p class="note">Bought with ' + esc(A.email() || "this account’s email") + ". Missing a book? It may be under another email: sign in with that one.</p>" + givenList(o.given || []);
   }
+  /* "Gift link" opens the giver's page, which needs this device marked as the giver's (cookie bs_gave, worker/gift.js). */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-gave]"); if (!a) return;
+    var had = ((document.cookie.match(/(?:^|; )bs_gave=([A-Za-z0-9.]+)/) || [])[1] || "").split(".").filter(function (c) { return c && c !== a.dataset.gave; });
+    document.cookie = "bs_gave=" + [a.dataset.gave].concat(had).slice(0, 30).join(".") + "; path=/; max-age=31536000; secure; " + (top !== self ? "samesite=none; partitioned" : "samesite=lax");
+  });
   /* Gifts this reader gave, bought or free as a Sponsor, each with its gift link, so a lost link can be sent again. */
   function givenList(given) {
     if (!given.length) return "";
@@ -287,7 +293,7 @@
       return '<li><a class="me-cover" href="/books/' + esc(g.slug) + '/"><img src="/covers/' + esc(g.slug) + '.jpg" alt="" loading="lazy"></a>' +
         '<div class="me-bk"><a class="me-t" href="/books/' + esc(g.slug) + '/">' + esc(c.t || g.slug) + "</a>" +
         '<div class="me-where">' + (g.to ? "For " + esc(g.to) + " · " : "") + (g.claimed ? "Opened" : "Not opened yet") + "</div>" +
-        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1">Gift link</a></div>') + "</div></li>";
+        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1" data-gave="' + esc(g.code) + '">Gift link</a></div>') + "</div></li>";
     }).join("") + "</ul>";
   }
 
