@@ -729,6 +729,60 @@ ${levelTable}
 <script defer src="../account.js"></script>`,
 }));
 
+// ---------- Christmas card: send someone the free first Sponsor year (site/christmas.js) ----------
+// The picture is a Christmas tree made of books. Each book: width, color, and the color of its bands.
+const xmasTree = (() => {
+  const rows = [[26, "#c8452f"], [48, "#2f7d5b"], [70, "#d9a441"], [92, "#8f2d24"], [114, "#3f8f6c"], [136, "#b98a2f"], [158, "#c8452f"]];
+  const books = rows.map(([w, c], i) => {
+    const y = 40 + i * 21, x = 100 - w / 2 + (i % 2 ? 3 : -3);
+    return `<rect x="${x}" y="${y}" width="${w}" height="19" rx="2.5" fill="${c}"/>` +
+      (w > 40 ? `<path d="M${x + 8} ${y}v19M${x + w - 8} ${y}v19" stroke="#f6ecd2" stroke-opacity=".75" stroke-width="2"/>` : "");
+  }).join("");
+  return `<svg class="xmas-tree" viewBox="0 0 200 214" aria-hidden="true" focusable="false"><path d="M100 6l5.3 10.8 11.900 1.700-8.600 8.400 2 11.900L100 33.200l-10.600 5.600 2-11.900-8.600-8.400 11.900-1.700z" fill="#f2c14e"/>${books}<rect x="88" y="187" width="24" height="21" rx="2" fill="#6d4a2c"/></svg>`;
+})();
+// Only the books every reader can open: not the ones limited to one country.
+const sponsorBooks = Math.floor(live.filter((b) => b.price > 0 && b.sponsor !== false && !b.rights).length / 50) * 50;
+mkdirSync(join(dist, "christmas"), { recursive: true });
+writeFileSync(join(dist, "christmas", "index.html"), page({
+  title: "A Christmas gift of books · Bookstream",
+  desc: `A year of books: more than ${sponsorBooks} classics, free to read, keep and give away.`,
+  depth: "../", path: "christmas/",
+  image: { url: `${SITE}/christmas-card.png`, w: 1200, h: 630, alt: "Merry Christmas from Bookstream: a Christmas tree made of books" },
+  body: `
+<div class="xmas">
+<div data-make>
+<h1>Give a year of books for Christmas</h1>
+<p class="lede">Make a card and send it. Whoever opens it gets a free year as a Bookstream Sponsor. It costs you nothing.</p>
+<p data-offer-over hidden><strong>All the free years have been taken,</strong> so new cards can't be opened. You can still <a href="../browse/">give a single book</a>.</p>
+</div>
+<div class="xmas-cols">
+<form id="xmas-form" class="acct-form" data-make autocomplete="off">
+  <label>To <input name="to" maxlength="40" placeholder="Their name"></label>
+  <label>From <input name="from" maxlength="40" placeholder="Your name"></label>
+  <label>Note <textarea name="note" maxlength="240" rows="4" placeholder="Optional"></textarea></label>
+  <p class="actions"><button class="btn primary" type="button" data-copy>Copy link</button>
+  <a class="btn" data-mail href="mailto:">Email it</a>
+  <button class="btn" type="button" data-share hidden>Share…</button></p>
+  <input data-link readonly hidden aria-label="Card link">
+  <p class="note">Send it to one person, or leave "To" empty and send it to everyone you know. The names and note are kept in the link, not by Bookstream.</p>
+</form>
+<section id="xmas-card" class="xmas-card" aria-label="Christmas card">
+  ${xmasTree}
+  <h2 data-hello>Merry Christmas</h2>
+  <p class="xmas-lead" data-lead>A friend is giving you a year of books.</p>
+  <blockquote data-note hidden></blockquote>
+  <p>More than ${sponsorBooks} classics to read and keep, and to give to anyone you like. Free for a year, no card needed.</p>
+  <p data-get hidden><a class="xmas-open" data-offer data-offer-all href="../account/?via=gift&amp;card=1">Open my gift</a></p>
+  <p data-get hidden><span data-offer-over hidden>All the free years have been taken, so this card can't be opened any more. We're sorry. <a href="../browse/">Read the first chapters of any book free</a>.</span></p>
+</section>
+</div>
+<p class="small" data-get hidden>You join with your email and choose a password. When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a> · <a href="../christmas/">Make a card of your own</a></p>
+<p class="small" data-make>Cards work until Bookstream has 500 accounts, so tell people to open theirs soon. <a href="../membership/">What a Sponsor gets</a></p>
+</div>
+<script defer src="../account.js"></script>
+<script defer src="../christmas.js"></script>`,
+}));
+
 // ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
@@ -865,7 +919,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "christmas/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

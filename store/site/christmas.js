@@ -1,0 +1,75 @@
+/* The Christmas card (/christmas/): a gift of a free first year as a Sponsor, sent as a link.
+   Making a card needs no account and stores nothing: who it's to, who it's from and the note travel in the link
+   itself, after the "#", which browsers never send to Bookstream.
+     /christmas/                         make a card
+     /christmas/#card&to=&from=&note=    the card, as the person who gets it sees it
+     /christmas/?card&from=              the same, for a newsletter or a post, where some apps drop what follows a "#"
+   "Open my gift" goes to the Account page with card=1: once they've joined, the launch coupon is used for them
+   (account-page.js). When the coupon has closed, the card says so instead (data-offer, data-offer-over). */
+(function () {
+  "use strict";
+  var MAX = { to: 40, from: 40, note: 240 };
+  var root = document.querySelector(".xmas"), form = document.getElementById("xmas-form"), card = document.getElementById("xmas-card");
+  if (!root || !form || !card) return;
+  var part = function (n) { return card.querySelector("[data-" + n + "]"); };
+  var clean = function (v, n) { return String(v || "").replace(/\s+/g, " ").trim().slice(0, n); };
+
+  function read() {
+    var q = new URLSearchParams(location.hash.slice(1)), d = {};
+    if (!q.has("card")) q = new URLSearchParams(location.search);
+    if (!q.has("card")) return null;
+    Object.keys(MAX).forEach(function (k) { d[k] = clean(q.get(k), MAX[k]); });
+    return d;
+  }
+  function typed() {
+    var d = {};
+    Object.keys(MAX).forEach(function (k) { d[k] = clean(form[k].value, MAX[k]); });
+    return d;
+  }
+  function link(d) {
+    var q = new URLSearchParams();
+    Object.keys(MAX).forEach(function (k) { if (d[k]) q.set(k, d[k]); });
+    var s = q.toString();
+    return location.origin + "/christmas/#card" + (s ? "&" + s : "");
+  }
+  /* Names and note are always set as text, never as HTML: anyone can write a link. */
+  function draw(d) {
+    part("hello").textContent = d.to ? "Merry Christmas, " + d.to : "Merry Christmas";
+    part("lead").textContent = (d.from || "A friend") + " is giving you a year of books.";
+    part("note").textContent = d.note; part("note").hidden = !d.note;
+  }
+
+  function message(d) {
+    return (d.to ? "Merry Christmas, " + d.to + "!" : "Merry Christmas!") + "\n\n" + (d.note ? d.note + "\n\n" : "") +
+      "I'm giving you a year of books on Bookstream. Open your card here:\n" + link(d) + "\n" + (d.from ? "\n" + d.from + "\n" : "");
+  }
+  var copy = root.querySelector("[data-copy]"), mail = root.querySelector("[data-mail]"), share = root.querySelector("[data-share]");
+  function making() {
+    var d = typed();
+    draw(d);
+    mail.href = "mailto:?subject=" + encodeURIComponent("A Christmas gift for you") + "&body=" + encodeURIComponent(message(d));
+    copy.textContent = "Copy link";
+  }
+  form.addEventListener("input", making);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  copy.addEventListener("click", function () {
+    var url = link(typed());
+    var done = function () { copy.textContent = "Copied"; };
+    var ask = function () { var box = root.querySelector("[data-link]"); box.hidden = false; box.value = url; box.focus(); box.select(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, ask); else ask();
+  });
+  if (navigator.share) {
+    share.hidden = false;
+    share.addEventListener("click", function () { var d = typed(); navigator.share({ title: "A Christmas gift for you", text: "Merry Christmas" + (d.to ? ", " + d.to : "") + "!", url: link(d) }).catch(function () {}); });
+  }
+
+  function show() {
+    var d = read();
+    root.classList.toggle("is-card", !!d);
+    root.querySelectorAll("[data-make]").forEach(function (el) { el.hidden = !!d; });
+    root.querySelectorAll("[data-get]").forEach(function (el) { el.hidden = !d; });
+    if (d) draw(d); else making();
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();

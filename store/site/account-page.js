@@ -279,10 +279,12 @@
   /* ---------- membership ---------- */
   /* Signed out: join (an emailed link or code proves the address, then a password), or sign in with it. */
   var mode = params.get("mode") === "signin" ? "signin" : "join", sentTo = "";
+  /* Came from a Christmas card (christmas.js): the coupon is used for them, once, as soon as they're a Member. */
+  var card = params.get("card") === "1", opening = false;
   var WHY = { quote: "Your quote is saved as soon as you’re in.", share: "Join or sign in to share your notes by link.", want: "The book goes on your Want to read list as soon as you’re in.", shelf: "Your shelf keeps books on this device, to read with no signal. It’s for Members, and joining is free." };
   function drawJoin(el) {
     if (el.querySelector("form")) return;   /* keep a half-typed email */
-    var why = WHY[params.get("why")], join = mode === "join";
+    var why = card ? "Join with your email to open your gift: a free year as a Sponsor. Already a Member? Sign in and it starts right away." : WHY[params.get("why")], join = mode === "join";
     el.innerHTML = '<div class="me-tabs" role="tablist"><button type="button" role="tab" data-mode="join" aria-selected="' + join + '">Join free</button>' +
         '<button type="button" role="tab" data-mode="signin" aria-selected="' + !join + '">Sign in</button></div>' +
       (why ? '<p class="note">' + esc(why) + "</p>" : "") +
@@ -376,13 +378,17 @@
         if (!c || !o.open) return;
         c.innerHTML = '<div class="join-sponsor"><p><strong>Your first year as a Sponsor is free.</strong> Every $0.99 book, and as many gifts as you like. No card. After a year you’re a Member again.</p>' +
           '<p><button class="btn primary" type="button">Use my $50 coupon</button> <span class="note">Code ' + esc(o.code) + "</span></p></div>";
-        c.querySelector("button").addEventListener("click", function (e) {
-          var b = e.target; b.disabled = true; err("");
-          A.redeem(o.code).then(function (r) {
+        var b = c.querySelector("button");
+        function use() {
+          b.disabled = true; err("");
+          return A.redeem(o.code).then(function (r) {
             if (r.ok) return A.membership().then(function (x) { state.member = x; drawAll(); });
             c.innerHTML = '<p class="note">' + (r.reason === "closed" ? "The launch coupon has just closed: all the free Sponsor years are taken." : r.reason === "used" ? "This account has already used the coupon." : "The coupon didn’t work. Please try again in a minute.") + "</p>";
           }).catch(function (x) { b.disabled = false; err(x.message); });
-        });
+        }
+        b.addEventListener("click", use);
+        if (opening) b.disabled = true;   /* redrawn while the card's coupon is being used */
+        else if (card) { card = false; opening = true; use().then(function () { opening = false; if (!state.member.sponsor) drawMember(); }); }
       });
     }
     document.getElementById("chpass").addEventListener("click", function () { passwordForm(document.getElementById("chbox"), false); });
