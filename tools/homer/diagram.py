@@ -24,6 +24,7 @@ CSS = """
 main { max-width: 82rem; }
 .flow.extra > p, .flow.extra .fam-note, .gl { max-width: 36rem; margin-left: auto; margin-right: auto; }
 .flow.extra .extras-links { font-size: 0.85em; gap: 0 1.1rem; }
+.dg.lx-map { background: none; border-radius: 0; overflow: auto hidden; }   /* lx-map: sliding or tapping the drawing never turns the page */
 .dg { overflow-x: auto; margin: 0.4rem 0 0.6rem; -webkit-overflow-scrolling: touch; }
 .dg svg { display: block; margin: 0 auto; font-family: var(--sans); fill: var(--ink); }
 .dg rect.b { fill: var(--sheet); stroke: var(--muted); stroke-width: 1; }

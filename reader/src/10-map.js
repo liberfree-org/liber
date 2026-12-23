@@ -45,27 +45,45 @@
     return { at: at, ids: ids, prevAt: prevAt || at };
   }
   /* "Keep the map open": a map docked beside the page (wide screens) or under it (phones)
-     that flies to wherever the story goes as you turn pages. The page itself never changes. */
-  function openDock() {
+     that flies to wherever the story goes as you turn pages. The page itself never changes.
+     With facing pages there is no dock: the map already has the facing page, and a second one beside it would leave
+     the text a strip. There, keeping the map open is picking the facing page's Map tab. */
+  function mapStays() { return facing ? facing.now === "map" : !!dock; }
+  function keepMap() {
+    save(bookKey + "follow", true); save(bookKey + "facing-pick", "map");
+    if (facing) facingShow("map"); else openDock();
+  }
+  function letMapGo() {
+    save(bookKey + "follow", false);
+    if (!facing) return closeDock();
+    var other = facing.tabs.filter(function (id) { return id !== "map"; })[0];
+    if (other) { save(bookKey + "facing-pick", other); facingShow(other); }
+  }
+  /* The dock, for a reader who asked for it, unless this screen has facing pages or is about to. */
+  function dockIfKept(at) {
+    if (isChapter && isOn("places") && layerData.places && load(bookKey + "follow", false) && !facing && !(facingWanted() && facingTabs().length)) openDock(at);
+  }
+  function openDock(at) {
     if (dock || !isChapter) return;
-    save(bookKey + "follow", true);
     dock = el("aside", "lx-ui lx-dock", '<div class="lx-dock-map"></div><div class="lx-dock-bar"><span class="lx-dock-now"></span>' +
       '<a href="places.html">Places</a><button class="lx-dock-close" aria-label="Close the map">×</button></div>');
-    dock.querySelector(".lx-dock-close").addEventListener("click", function () { closeDock(true); });
-    var anchor = currentBlock();
+    dock.querySelector(".lx-dock-close").addEventListener("click", letMapGo);
+    var anchor = at || currentBlock();
     document.body.insertBefore(dock, counter);
     root.classList.add("lx-following");
     placeDock();
     layoutAt(anchor);
+    var mine = dock;
     mapOn(dock.querySelector(".lx-dock-map"), true).then(function (m) {
+      if (dock !== mine) { if (m) m.destroy(); return; }   /* closed while it loaded */
       dockMap = m;
       if (m) { m.resize(); followDock(false); }
     });
   }
-  function closeDock(byUser) {
+  function closeDock() {
     if (!dock) return;
-    if (byUser) save(bookKey + "follow", false);
     var anchor = currentBlock();
+    clearTimeout(followTimer);
     if (dockMap) dockMap.destroy();
     dock.remove(); dock = null; dockMap = null;
     root.classList.remove("lx-following");

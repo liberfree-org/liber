@@ -1,0 +1,73 @@
+/* The map of Homer's world: a painted sheet with a Greek key border. */
+@font-face { font-family: "Homer Caps"; src: url("map/cinzel.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Homer Text"; src: url("map/garamond.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Homer Text"; src: url("map/garamond-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+.hm { --w: min(calc(100vw - 72px), 1320px); position: relative; width: var(--w); height: calc(100vh - 150px); height: calc(100svh - 150px); min-height: 400px; max-height: 900px; margin: 0 0 1.75rem calc(50% - var(--w) / 2); background: #241a2c; border-radius: 3px; overflow: hidden; color: #2a1a1f; break-inside: avoid; box-shadow: 0 2px 18px rgba(40, 20, 30, .28); }
+.hm > picture img, .hm > img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; }
+.hm.hm-on > picture, .hm.hm-on > img { display: none; }
+.hm.hm-max { position: fixed; inset: 0; width: auto; height: 100%; max-height: none; margin: 0; border-radius: 0; z-index: 1200; }
+.hm .hm-stage { position: absolute; inset: 15px; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; --pin: 26px; }
+.hm-stage.maplibregl-map { position: absolute; }
+.hm-stage .maplibregl-canvas { outline: none; }
+.hm-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1.5px #e9b872, inset 0 0 70px rgba(30, 14, 34, .42); z-index: 1; }
+.hm-key { position: absolute; background-color: #2a171b; pointer-events: none; z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15'%3E%3Cpath d='M0 12.500H12.500V3H4.500V9H8.500V6.5' fill='none' stroke='%23d98a5b' stroke-width='1.5'/%3E%3Cpath d='M12.5 12.500H15' stroke='%23d98a5b' stroke-width='1.5'/%3E%3C/svg%3E"); background-size: 15px 15px; }
+.hm-key-t, .hm-key-b { left: 0; right: 0; height: 15px; background-position: center; } .hm-key-t { top: 0; } .hm-key-b { bottom: 0; }
+.hm-key-l, .hm-key-r { top: 15px; bottom: 15px; width: 15px; background-position: center; } .hm-key-l { left: 0; } .hm-key-r { right: 0; }
+.hm-pin { all: unset; box-sizing: border-box; cursor: pointer; width: var(--pin); height: var(--pin); border-radius: 50%; color: #1d1114; background: radial-gradient(circle at 38% 30%, #e08a5a, #c25a34 62%, #a5452a); box-shadow: 0 0 0 1.5px #1d1114, 0 0 0 3px #e9b872, 0 3px 9px rgba(20, 8, 20, .55); display: grid; place-items: center; z-index: 2; }
+.hm-pin svg { width: 78%; height: 78%; display: block; }
+.hm-pin.hm-guess { box-shadow: 0 0 0 1.5px #1d1114, 0 3px 9px rgba(20, 8, 20, .5); opacity: .94; }
+.hm-pin:hover, .hm-pin:focus-visible, .hm-pin.hm-now { filter: brightness(1.14); z-index: 5; }
+.hm-pin.hm-now { box-shadow: 0 0 0 2px #1d1114, 0 0 0 4.500px #ffe39a, 0 0 22px 6px rgba(255, 217, 119, .6); }
+.hm-pin:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.hm-nopins .hm-pin { display: none; }
+.hm-ship { width: 38px; height: 38px; color: #fff3cf; filter: drop-shadow(0 0 1.500px #2a0f14) drop-shadow(0 2px 4px rgba(20, 8, 20, .7)); z-index: 6; }
+.hm-ship svg { width: 100%; height: 100%; }
+.hm-title { position: absolute; left: 32px; top: 30px; z-index: 2; pointer-events: none; color: #fdf0cf; font-family: "Homer Caps", "Trajan Pro", "Palatino Linotype", Palatino, Georgia, serif; text-shadow: 0 1px 2px rgba(30, 14, 30, .8), 0 0 16px rgba(30, 14, 34, .75); line-height: 1.12; }
+.hm-title strong { display: block; font-size: clamp(1.15rem, 2.500vw, 2.100rem); font-weight: 600; letter-spacing: .09em; }
+.hm-title span { font: italic clamp(.8rem, 1.200vw, 1.05rem) "Homer Text", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: .03em; }
+.hm-title, .hm-rose { transition: opacity .4s; }
+.hm-near .hm-title, .hm-near .hm-rose { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hm-title, .hm-rose { transition: none; } }
+.hm-story .hm-title { display: none; }
+.hm-rose { position: absolute; right: 34px; bottom: 52px; width: clamp(56px, 8vw, 104px); color: #f3dfae; opacity: .82; pointer-events: none; z-index: 2; }
+.hm-story .hm-rose { opacity: .4; }
+.hm-bar { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; z-index: 4; width: max-content; max-width: calc(100% - 250px); }
+.hm-bar button { all: unset; box-sizing: border-box; cursor: pointer; font: 500 13px/1 "Homer Text", "Palatino Linotype", Palatino, Georgia, serif; font-size: 14px; padding: 8px 12px; border-radius: 2px; background: rgba(42, 23, 27, .84); color: #e8d3ad; border: 1px solid rgba(217, 138, 91, .55); }
+.hm-bar button[aria-pressed="true"] { background: #f0ddb0; color: #3a1c1a; border-color: #f0ddb0; }
+.hm-bar .hm-go { background: #b84c2a; color: #fff4db; border-color: #e9b872; }
+.hm-bar button:focus-visible, .hm-card button:focus-visible, .hm-full:focus-visible { outline: 2px solid #ffe39a; outline-offset: 2px; }
+.hm-story .hm-go { display: none; }
+.hm-card { display: none; position: absolute; left: 32px; top: 32px; width: 292px; max-height: calc(100% - 110px); overflow: auto; box-sizing: border-box; padding: 18px 20px 16px; z-index: 5; background: #f7ecd0; color: #2f1b1c; border: 1px solid #2a171b; outline: 1px solid #c98a55; outline-offset: -5px; box-shadow: 0 10px 30px rgba(20, 8, 20, .45); font: 16px/1.42 "Homer Text", "Palatino Linotype", Palatino, Georgia, serif; }
+.hm-story .hm-card { display: block; }
+.hm-card h2 { margin: 2px 0 2px; font: 600 1.35rem/1.15 "Homer Caps", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: .02em; color: #7c2314; text-align: left; }
+.hm-card h2 small { display: block; font: italic 1rem/1.2 "Homer Text", Palatino, Georgia, serif; color: #6d4a3c; letter-spacing: 0; }
+.hm-card p { margin: 0 0 .7em; text-indent: 0; text-align: left; hyphens: none; }
+.hm-card .hm-n { margin: 0; font-size: 13px; letter-spacing: .06em; color: #7d5a45; }
+.hm-card .hm-sure { font-style: italic; color: #7d5a45; margin-bottom: .6em; }
+.hm-card .hm-read { display: inline-block; margin-bottom: 12px; color: #8a2f17; }
+.hm-steps { position: sticky; bottom: -16px; margin: 0 -4px -12px; padding: 12px 4px; background: #f7ecd0; display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d9bf8f; }
+.hm-steps button, .hm-x { all: unset; cursor: pointer; padding: 7px 11px; color: #5b2a1f; }
+.hm-steps .hm-next { background: #b84c2a; color: #fff4db; border-radius: 2px; }
+.hm-steps button:disabled { opacity: .3; cursor: default; }
+.hm-x { position: absolute; right: 9px; top: 8px; font-size: 21px; line-height: 1; padding: 5px 8px; }
+.hm-full { all: unset; cursor: pointer; position: absolute; right: 25px; top: 96px; width: 29px; height: 29px; display: grid; place-items: center; background: #f7ecd0; color: #3a1c1a; border-radius: 4px; z-index: 4; font-size: 17px; }
+.hm .maplibregl-ctrl-group { background: #f7ecd0; box-shadow: none; }
+.hm .maplibregl-ctrl-scale { background: transparent; color: #fdf0cf; border-color: #fdf0cf; font: 12px "Homer Text", Georgia, serif; text-shadow: 0 0 4px #241a2c; }
+.hm .maplibregl-ctrl-attrib { font-size: 10.500px; background: rgba(247, 236, 208, .85); }
+.hm .maplibregl-ctrl-bottom-left { left: 8px; bottom: 6px; }
+.hm-pop .maplibregl-popup-content { background: #f7ecd0; color: #2f1b1c; border: 1px solid #2a171b; border-radius: 2px; padding: 12px 26px 12px 14px; font: 15px/1.35 "Homer Text", Palatino, Georgia, serif; }
+.hm-pop .maplibregl-popup-tip { border-top-color: #f7ecd0; border-bottom-color: #f7ecd0; }
+.hm-pop strong { font: 600 1.05rem "Homer Caps", Georgia, serif; color: #7c2314; } .hm-pop em { display: block; color: #7d5a45; } .hm-pop p { margin: .3em 0 0; text-indent: 0; }
+@media (max-width: 700px) {
+  .hm { --w: calc(100vw - 24px); height: calc(100vh - 160px); height: calc(100svh - 160px); } .hm .hm-stage { inset: 11px; }
+  .hm-title span { display: none; }
+  .hm-key { background-size: 11px 11px; } .hm-key-t, .hm-key-b { height: 11px; } .hm-key-l, .hm-key-r { width: 11px; top: 11px; bottom: 11px; }
+  .hm-title { left: 22px; top: 22px; } .hm-rose { display: none; }
+  .hm-bar { left: 17px; right: 17px; bottom: 34px; transform: none; width: auto; max-width: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 5px; scrollbar-width: none; } .hm-bar button { flex: none; padding: 11px 12px; } .hm .maplibregl-ctrl-scale { display: none; }
+  .hm-story .hm-bar { display: none; }
+  .hm-card { left: 11px; right: 11px; top: auto; bottom: 11px; width: auto; max-height: 50%; padding: 14px 16px 12px; }
+  .hm-credit { right: 18px; bottom: 18px; font-size: 11px; } .hm-story .hm-credit { display: none; }
+  .hm-full { right: 21px; top: 92px; }
+}
+@media print { .hm { height: auto; box-shadow: none; } .hm.hm-on > img { display: block; } .hm.hm-on > *:not(img) { display: none; } }

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear the Greek · The Odyssey</title>
+<link rel="stylesheet" href="style.css">
+<link rel="prev" href="family-trees.html">
+<link rel="next" href="timeline.html">
+<style>
+.paged .flow.extra { margin: 0 max(14px, calc(50vw - 40rem)) !important; }
+main { max-width: 82rem; }
+.flow.extra > p, .flow.extra .fam-note, .gl { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.flow.extra .extras-links { font-size: 0.85em; gap: 0 1.1rem; }
+.dg.lx-map { background: none; border-radius: 0; overflow: auto hidden; }   /* lx-map: sliding or tapping the drawing never turns the page */
+.dg { overflow-x: auto; margin: 0.4rem 0 0.6rem; -webkit-overflow-scrolling: touch; }
+.dg svg { display: block; margin: 0 auto; font-family: var(--sans); fill: var(--ink); }
+.dg rect.b { fill: var(--sheet); stroke: var(--muted); stroke-width: 1; }
+.dg .n { font-size: 13px; font-weight: 600; }
+.dg a .n { fill: var(--accent); }
+.dg .s { font-size: 10.5px; fill: var(--muted); }
+.dg .p { font-size: 12px; fill: var(--accent); }
+.dg a:hover .n, .dg a:focus .n, .dg a:hover .p { text-decoration: underline; }
+.dg .ln { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+
+.hr { max-width: 62rem; margin: 0 auto; }
+.hr .bar { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; font: 0.9rem var(--sans); }
+.hr .bar > div { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; justify-content: center; margin: 0.25rem 0; }
+.hr button, .hr select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 2.5rem; cursor: pointer; }
+.hr button[aria-pressed="true"], .hr button.play { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.hr button:focus-visible, .hr select:focus-visible, .hr .ln:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hr .now { color: var(--muted); font-size: 0.82rem; text-align: center; min-height: 1.3em; margin: 0.2rem 0 0; }
+.hr .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+.hr .gr { font-size: 1.06rem; line-height: 1.75; }
+.hr .ln { display: grid; grid-template-columns: 2.4rem 1fr; border-radius: 4px; cursor: pointer; }
+.hr .ln i { font: 0.68rem/2.4 var(--sans); color: var(--muted); font-style: normal; }
+.hr .ln b { font-weight: 700; }
+.hr.plain .ln b { font-weight: inherit; }
+.hr .ln.on, .hr .en.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.hr .en { margin: 0; white-space: pre-line; line-height: 1.6; border-radius: 4px; }
+.hr .recs { font-size: 0.95em; }
+@media (max-width: 719px) { .hr .row { grid-template-columns: 1fr; gap: 0.6rem; } .hr .gr { font-size: 1rem; } .hr .en { font-size: 0.95rem; color: var(--muted); } }
+</style>
+<script src="liber.js" defer></script>
+</head>
+<body>
+<nav class="chapter-nav top" aria-label="Pages"><a href="family-trees.html" rel="prev">‹ Back</a><a href="contents.html">Contents</a><a href="timeline.html" rel="next">Timeline ›</a></nav>
+<main>
+<div class="flow extra">
+<h1 class="extra-title">Hear the Greek</h1>
+<p class="lede">Homer was sung before he was written down. Pick a voice, press play, and follow the lines as they are read, with the English beside them.</p>
+<div class="hr" id="hear">
+<div class="stage"></div>
+<h2>How the beat works</h2>
+<p>Every line has six beats. Each beat opens with a long syllable, and then comes either one more long syllable or two short ones: <strong>dum</strong>-da-da or <strong>dum</strong>-<strong>dum</strong>. The fifth beat is nearly always <strong>dum</strong>-da-da, and the last is two syllables. The long syllables are in bold. It is length that counts in Greek, not loudness.</p>
+<h2>The voices</h2>
+<ul class="recs"><li><a href="https://archive.org/details/odyssey1">David Chamberlain</a> reads in Greek. Books I to VII. He reads in the restored ancient pronunciation and keeps the meter, so you can hear the six beats in every line. License CC BY 4.0. Line times found by a program written by Claude (AI).</li><li><a href="https://archive.org/details/odyssey01_1711_librivox">Eleni Kemiktsi (Ἑλένη Κεμικτσή)</a> reads in Greek. All 24 Books, for LibriVox. She reads Homer’s Greek the way Greeks say it today, as a story rather than in meter. Public domain. Line times found by a program written by Claude (AI).</li></ul>
+<h2>The recordings, Book by Book</h2>
+<ul class="recs">
+<li><strong>Book I</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey1/1-79.mp3">1</a> <a href="https://archive.org/download/odyssey1/80-177.mp3">2</a> <a href="https://archive.org/download/odyssey1/178-251.mp3">3</a> <a href="https://archive.org/download/odyssey1/252-336.mp3">4</a> <a href="https://archive.org/download/odyssey1/337-444.mp3">5</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey01_1711_librivox/odyssey01_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book II</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey2/1-83.mp3">1</a> <a href="https://archive.org/download/odyssey2/84-176.mp3">2</a> <a href="https://archive.org/download/odyssey2/177-241.mp3">3</a> <a href="https://archive.org/download/odyssey2/242-302.mp3">4</a> <a href="https://archive.org/download/odyssey2/303-376.mp3">5</a> <a href="https://archive.org/download/odyssey2/377-433.mp3">6</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey02_1801_librivox/odyssey02_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book III</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey3/1-101.mp3">1</a> <a href="https://archive.org/download/odyssey3/102-200.mp3">2</a> <a href="https://archive.org/download/odyssey3/201-328.mp3">3</a> <a href="https://archive.org/download/odyssey3/329-416.mp3">4</a> <a href="https://archive.org/download/odyssey3/417-497.mp3">5</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey03_1802_librivox/odyssey03_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book IV</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey4/1-112.mp3">1</a> <a href="https://archive.org/download/odyssey4/113-202.mp3">2</a> <a href="https://archive.org/download/odyssey4/203-311.mp3">3</a> <a href="https://archive.org/download/odyssey4/312-393.mp3">4</a> <a href="https://archive.org/download/odyssey4/394-490.mp3">5</a> <a href="https://archive.org/download/odyssey4/491-608.mp3">6</a> <a href="https://archive.org/download/odyssey4/609-702.mp3">7</a> <a href="https://archive.org/download/odyssey4/703-777.mp3">8</a> <a href="https://archive.org/download/odyssey4/778-847.mp3">9</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey04_1804_librivox/odyssey04_01_homer_64kb.mp3">1</a> <a href="https://archive.org/download/odyssey04_1804_librivox/odyssey04_02_homer_64kb.mp3">2</a></li>
+<li><strong>Book V</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey5/1-91.mp3">1</a> <a href="https://archive.org/download/odyssey5/92-191.mp3">2</a> <a href="https://archive.org/download/odyssey5/192-290.mp3">3</a> <a href="https://archive.org/download/odyssey5/291-379.mp3">4</a> <a href="https://archive.org/download/odyssey5/380-493.mp3">5</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey05_1805_librivox/odyssey05_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book VI</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey6/1-70.mp3">1</a> <a href="https://archive.org/download/odyssey6/71-185.mp3">2</a> <a href="https://archive.org/download/odyssey6/186-246.mp3">3</a> <a href="https://archive.org/download/odyssey6/247-331.mp3">4</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey06_1806_librivox/odyssey06_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book VII</strong> · David Chamberlain: <a href="https://archive.org/download/odyssey7/1-77.mp3">1</a> <a href="https://archive.org/download/odyssey7/78-152.mp3">2</a> <a href="https://archive.org/download/odyssey7/153-225.mp3">3</a> <a href="https://archive.org/download/odyssey7/226-297.mp3">4</a> <a href="https://archive.org/download/odyssey7/298-347.mp3">5</a> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey07_1807_librivox/odyssey07_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book VIII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey08_1808_librivox/odyssey08_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book IX</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey09_1809_librivox/odyssey09_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book X</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey10_1810_librivox/odyssey10_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XI</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey11_1811_librivox/odyssey11_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey12_1812_librivox/odyssey12_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XIII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey13_1901_librivox/odyssey13_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XIV</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey14_1901_librivox/odyssey14_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XV</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey15_1902_librivox/odyssey15_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XVI</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey16_1903_librivox/odyssey16_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XVII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey17_1904_librivox/odyssey17_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XVIII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey18_1905_librivox/odyssey18_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XIX</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey19_1905_librivox/odyssey19_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XX</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey20_1906_librivox/odyssey20_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XXI</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey21_1908_librivox/odyssey21_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XXII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey22_1908_librivox/odyssey22_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XXIII</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey23_1909_librivox/odyssey23_01_homer_64kb.mp3">1</a></li>
+<li><strong>Book XXIV</strong> · Eleni Kemiktsi (Ἑλένη Κεμικτσή): <a href="https://archive.org/download/odyssey24_1910_librivox/odyssey24_01_homer_64kb.mp3">1</a></li>
+</ul>
+</div>
+<script src="hear.js" defer></script>
+<p class="credit">Greek text: Homeri Opera, edited by D. B. Monro and T. W. Allen (Oxford, 1908–1920), public domain, from the Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu/), CC BY-SA 4.0. Long syllables marked by a scansion program written by Claude (AI) for the Liber edition. Matched to the English by Claude (AI) for the Liber edition; not yet reviewed by a person.</p>
+</div>
+</main>
+<nav class="chapter-nav bottom" aria-label="Pages"><a href="family-trees.html" rel="prev">‹ Back</a><a href="contents.html">Contents</a><a href="timeline.html" rel="next">Timeline ›</a></nav>
+</body>
+</html>

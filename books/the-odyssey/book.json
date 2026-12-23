@@ -14,7 +14,7 @@
   ],
   "language": "en-US",
   "published": "-725",
-  "edition": "2026-12-12",
+  "edition": "2026-12-22",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/homer/the-odyssey/william-cullen-bryant",
   "cover": "images/cover.jpg",
@@ -180,10 +180,70 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "John Flaxman’s drawings, Greek vases, paintings from ancient Rome to 1913, and eight scenes from a silent film of 1911, placed where the story reaches them.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Gods and their Latin names, hospitality, omens, sacrifices, monsters and the geography of the voyage, explained in a line or two, with pointers to what Homer is doing.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "Short critical comments at key moments: themes, symbols, irony, structure, and point of view. Tap the underlined opening words.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "greek",
+      "file": "layers/greek.json",
+      "title": "Homer’s Greek",
+      "kind": "translation",
+      "about": "The Greek lines under the English that translates them, with Homer’s own line numbers.",
+      "ai": false,
+      "on": false
+    },
+    {
+      "id": "greek-beat",
+      "file": "layers/greek-beat.json",
+      "title": "Greek with the beat",
+      "kind": "translation",
+      "about": "The same Greek with every long syllable in bold, so you can hear the meter. Made by our own scansion tool.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, and what the Greeks called them.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Voyage map",
+      "about": "The wanderings of Ulysses and the journey of Telemachus, with the disputed stops marked as guesses. The map button lights up when the story moves.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old and Homeric words, explained in plain English. The first use on a page is underlined.",
       "ai": true,
       "on": false
     }
@@ -210,12 +270,64 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-video.html",
+      "title": "Video"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "media-learn-more.html",
+      "title": "Learn More"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "gods.html",
+      "title": "The gods"
+    },
+    {
+      "file": "family-trees.html",
+      "title": "Family trees"
+    },
+    {
+      "file": "hear.html",
+      "title": "Hear the Greek"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "homer-map.html",
+      "title": "The World of Homer"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -229,5 +341,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
