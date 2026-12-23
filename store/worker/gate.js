@@ -18,7 +18,7 @@ const bookPages = new Set([...live, ...others]);
 const bookPagesOnPreview = new Set([...liveOnPreview, ...others]);
 const paths = new Set(pathsData.paths.map((p) => p.slug));
 // Top-level store folders and files (store/site, store/build.mjs).
-const STORE = new Set(["browse", "authors", "genres", "series", "search", "about", "help", "account", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
+const STORE = new Set(["browse", "authors", "genres", "series", "search", "about", "help", "account", "membership", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
   "store.css", "store.js", "lightning.js", "gift.js", "gift-page.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
 
 // The middleware's matcher: pages and downloads, plus each book's data, pictures and audio, so territorial rights

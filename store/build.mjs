@@ -668,6 +668,40 @@ writeFileSync(join(dist, "help", "index.html"), page({
 </article>`,
 }));
 
+// ---------- membership: the three levels, their benefits and cost ----------
+// Edit the levels here. On a phone each row becomes its own block, with the column names repeated (data-label).
+const LEVELS = [
+  { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
+    cost: "Free", more: ["No account needed"] },
+  { name: "Member", plus: "Everything in Anon, plus:",
+    benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes on every device", "Your own bookplate"],
+    cost: "Free", more: ["A verified email and a password"] },
+  { name: "Sponsor", plus: "Everything in Member, plus:",
+    benefits: ["Every $0.99 book, to read and download", "Unlimited gifts: give those books to anyone, free"],
+    cost: "Free for your first year", more: ["With the $50 coupon", "Then $50 a year or $5 a month by card, or $40 a year in bitcoin"] },
+];
+const levelTable = `<table class="levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Benefits</th><th scope="col">Cost</th></tr></thead>
+<tbody>${LEVELS.map((l) => `<tr>
+<th scope="row">${esc(l.name)}</th>
+<td data-label="Benefits">${l.plus ? `<p>${esc(l.plus)}</p>` : ""}<ul>${l.benefits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td>
+<td data-label="Cost"><strong>${esc(l.cost)}</strong>${l.more.map((x) => `<p>${esc(x)}</p>`).join("")}</td>
+</tr>`).join("\n")}</tbody>
+</table>`;
+mkdirSync(join(dist, "membership"), { recursive: true });
+writeFileSync(join(dist, "membership", "index.html"), page({
+  title: "Membership · Bookstream",
+  desc: "Anon, Member or Sponsor: the benefits and cost of each level of Bookstream.",
+  depth: "../", path: "membership/",
+  body: `
+<article class="membership">
+<h1>Membership</h1>
+<p class="lede">Read without an account, join for free, or sponsor Bookstream and give books away.</p>
+${levelTable}
+<p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>
+</article>`,
+}));
+
 // ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
@@ -793,7 +827,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
