@@ -119,9 +119,9 @@ main, .foot { overflow-wrap: break-word; }
 .search { min-width: 0; } .search input { width: 0; }
 
 /* Account and My quotes */
-.acct .acct-form { display: grid; gap: 0.6rem; max-width: 26rem; margin: 1rem 0; }
-.acct .acct-form input { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; width: 100%; box-sizing: border-box; }
-.acct .acct-form label { display: grid; gap: 0.3rem; }
+.acct .acct-form, .xmas .acct-form { display: grid; gap: 0.6rem; max-width: 26rem; margin: 1rem 0; }
+.acct .acct-form input, .xmas .acct-form input { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; width: 100%; box-sizing: border-box; }
+.acct .acct-form label, .xmas .acct-form label { display: grid; gap: 0.3rem; }
 .acct .note { color: var(--muted, #666); }
 .acct .err { color: #b3261e; }
 .acct .perks li { margin: 0.35rem 0; }
@@ -268,3 +268,19 @@ select { font-size: 16px; }
 .join-sponsor { margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 0.9rem; background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .join-sponsor p { margin: 0 0 0.7rem; }
 .join-sponsor p:last-child { margin: 0; }
+
+/* ---------- Christmas card (/christmas/, site/christmas.js) ---------- */
+.xmas-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2.5rem; align-items: start; }
+.xmas form textarea { display: block; width: 100%; font: inherit; font-weight: normal; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); }
+.xmas.is-card .xmas-cols { grid-template-columns: minmax(0, 28rem); justify-content: center; }
+.xmas.is-card > .small { max-width: 28rem; margin-left: auto; margin-right: auto; }
+.xmas-card { background: #123c31; color: #f6ecd2; border-radius: 0.6rem; padding: 2.25rem 2rem; text-align: center; box-shadow: 0 10px 30px rgb(0 0 0 / 0.22); overflow-wrap: anywhere; }
+.xmas-tree { display: block; width: 10.5rem; height: auto; margin: 0 auto 1.25rem; }
+.xmas-card h2 { font: 400 2rem/1.15 Georgia, "Times New Roman", serif; margin: 0 0 0.6rem; }
+.xmas-card p { margin: 0 0 1rem; }
+.xmas-card p:last-child { margin-bottom: 0; }
+.xmas-lead { font-size: 1.15rem; }
+.xmas-card blockquote { margin: 0 0 1.1rem; font: italic 1.15rem/1.5 Georgia, "Times New Roman", serif; color: #f2c14e; }
+.xmas-card a { color: #f2c14e; }
+.xmas-card a.xmas-open { display: inline-block; background: #f2c14e; color: #123c31; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 999px; text-decoration: none; }
+@media (max-width: 46rem) { .xmas-cols { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
