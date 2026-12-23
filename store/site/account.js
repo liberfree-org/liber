@@ -156,10 +156,11 @@
 
   function signedIn() { return !!load(SESSION, null); }
   function membership() {
-    /* { created_at, verified, has_password, sponsor, sponsor_until, sponsor_source, coupon_used } */
+    /* { created_at, verified, has_password, sponsor, sponsor_until, sponsor_source, coupon_used,
+         plan: null, or the card plan { plan: month|year, status, ends, date, email } } */
     return rest("rpc/my_membership", { method: "POST", body: {} });
   }
-  /* The launch coupon, while it lasts: { open, code, months }. It closes by itself (see redeem_sponsor_coupon in Supabase). */
+  /* paid: whether the paid Sponsor plans are open. The rest is the launch coupon, while it lasts: { open, code, months }. It closes by itself (see redeem_sponsor_coupon in Supabase). */
   var offerP = null;
   function offer(fresh) {
     if (!offerP || fresh) offerP = rest("rpc/sponsor_offer", { method: "POST", body: {} }).then(function (o) { return o || { open: false }; }).catch(function () { return { open: false, unknown: true }; });
@@ -433,19 +434,29 @@
     });
   }
   /* Anything marked data-offer gives the coupon (gifts and Christmas cards): it shows while the coupon is open, to readers
-     who aren't Sponsors. data-offer-over shows once the coupon has closed. data-not-sponsor shows to anyone who isn't a Sponsor. */
+     who aren't Sponsors. data-offer-over shows once the coupon has closed. data-not-sponsor shows to anyone who isn't a Sponsor.
+     data-paid shows while the paid plans are open, data-paid-over while they aren't. */
   function showOffer() {
     if (!sponsorHere()) document.querySelectorAll("[data-not-sponsor]").forEach(function (el) { el.hidden = false; });
-    var on = document.querySelectorAll("[data-offer]"), over = document.querySelectorAll("[data-offer-over]");
-    if (!on.length && !over.length) return;
+    var on = document.querySelectorAll("[data-offer]"), over = document.querySelectorAll("[data-offer-over]"),
+      paid = document.querySelectorAll("[data-paid]"), later = document.querySelectorAll("[data-paid-over]");
+    if (!on.length && !over.length && !paid.length) return;
     offer().then(function (o) {
       if (o.unknown) return;
       on.forEach(function (el) { el.hidden = !o.open || (sponsorHere() && !el.hasAttribute("data-offer-all")); });
       over.forEach(function (el) { el.hidden = !!o.open; });
+      paid.forEach(function (el) { el.hidden = !o.paid; });
+      later.forEach(function (el) { el.hidden = !!o.paid; });
     });
   }
   /* Came from a gift page: remembered until the coupon is used, to learn how far gifts travel. */
   if (/[?&]via=gift(&|$)/.test(location.search)) try { sessionStorage.setItem("bookstream:via", "gift"); } catch (e) {}
+  /* Pay for Sponsor time: "month" or "year" answers { url }, the Stripe page. (Bitcoin goes through site/lightning.js.) */
+  function sponsorBody(plan) { return token().then(function (t) { if (!t) throw new Error("Sign in first."); return new URLSearchParams({ plan: plan, access_token: t }); }); }
+  function sponsorCheckout(plan) {
+    return sponsorBody(plan).then(function (b) { return fetch("/api/sponsor", { method: "POST", body: b }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Please try again in a minute."); return j.url; }); });
+  }
   function start() { tagBuyForms(); refreshPass(); showOffer(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
@@ -462,7 +473,7 @@
        On liberfree.org there is no account and the reader keeps them all. */
     membersOnly: ["notes", "bookmarks", "quotes", "shelf", "bookplate"],
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
-    membership: membership, sponsorHere: sponsorHere, offer: offer, redeem: redeem, give: give,
+    membership: membership, sponsorHere: sponsorHere, offer: offer, redeem: redeem, give: give, sponsorBody: sponsorBody, sponsorCheckout: sponsorCheckout,
     want: function (slug) { save(PENDING_WANT, slug); location.href = ACCOUNT_URL + "?then=" + encodeURIComponent(location.pathname) + "&why=want"; },
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
     rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned, token: token,

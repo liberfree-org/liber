@@ -638,7 +638,9 @@ const levelTable = `<div class="levels-box"><table class="levels">
 <td data-label="Cost">${levelCost(l)}</td>
 </tr>`).join("\n")}</tbody>
 </table></div>
-<p class="small">Paid plans open later. Until then you can become a Sponsor with a coupon or a gift.</p>
+<p class="small" data-paid-over>Paid plans open later. Until then you can become a Sponsor with a coupon or a gift.</p>
+<div data-paid hidden><p class="actions"><a class="btn primary" href="/account/?plan=year">$50 a year</a> <a class="btn" href="/account/?plan=month">$5 a month</a> <a class="btn" href="/account/?plan=bitcoin">$40 a year in bitcoin</a></p>
+<p class="small">Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page. Bitcoin is one payment for one year.</p></div>
 <p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
 
 // ---------- about ----------
@@ -808,14 +810,14 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
     `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div>
-<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable}</section></article>`],
+<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable.replace(/<div data-paid[\s\S]*?<\/div>\n/, "")}</section></article>`], // the page draws its own plan buttons
   ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
     `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
 ]) {
   mkdirSync(join(dist, dir), { recursive: true });
   writeFileSync(join(dist, dir, "index.html"), page({ title, desc, depth: "../", noindex: true,
     body: body + (dir === "account" ? `\n<script src="../shelf/sync.js" data-app></script>` : "") +
-      `\n<script src="../account.js"></script>\n<script src="../account-page.js"></script>` }));
+      `\n<script src="../account.js"></script>${dir === "account" ? `\n<script src="../lightning.js"></script>` : ""}\n<script src="../account-page.js"></script>` }));
 }
 
 // ---------- the feed's own page: what it is and how to add it ----------
