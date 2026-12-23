@@ -103,7 +103,7 @@ begin
 end $$;
 
 -- A refunded Stripe charge names its customer but not its invoice: the payment is that customer's, of that amount,
--- made at that moment (an hour either way).
+-- recorded within 3 days of the charge (Stripe retries webhooks that long).
 create function public.sponsor_refund_charge(p_customer text, p_amount integer, p_at timestamptz) returns text
 language plpgsql security definer set search_path = '' as $$
 declare r text;
