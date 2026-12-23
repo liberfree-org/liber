@@ -406,6 +406,8 @@ def build_places(book, src, chapters, book_title):
 
     data = header(src, "places")
     data["start"] = src.get("start")
+    if src.get("trail") is False:   # no line joining the scenes, for a story that goes back and forth
+        data["trail"] = False
     for k in ("author", "view"):
         if src.get(k):
             data[k] = src[k]
