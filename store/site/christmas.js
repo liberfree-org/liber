@@ -4,8 +4,8 @@
      /christmas/                         make a card
      /christmas/#card&to=&from=&note=    the card, as the person who gets it sees it
      /christmas/?card&from=              the same, for a newsletter or a post, where some apps drop what follows a "#"
-   "Open my gift" goes to the Account page with card=1: once they've joined, the launch coupon is used for them
-   (account-page.js). When the coupon has closed, the card says so instead (data-offer, data-offer-over). */
+   The card has the whole form: an email, a password, "Start my free year". The Account page with card=1 then says to check
+   their email, and uses the launch coupon for them when the email's button brings them back (account-page.js). When the coupon has closed, the card says so instead (data-offer, data-offer-over). */
 (function () {
   "use strict";
   var MAX = { to: 40, from: 40, note: 240 };
@@ -62,6 +62,17 @@
     share.hidden = false;
     share.addEventListener("click", function () { var d = typed(); navigator.share({ title: "A Christmas gift for you", text: "Merry Christmas" + (d.to ? ", " + d.to : "") + "!", url: link(d) }).catch(function () {}); });
   }
+
+  /* Starting the year, right on the card. Someone signed in already only needs the button. */
+  var A = window.LiberAccount, NEXT = "?via=gift&card=1", start = card.querySelector("[data-start]"), member = card.querySelector("[data-member]");
+  if (A && A.signedIn()) { start.hidden = true; member.hidden = false; }
+  start.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = start.querySelector("button"), bad = start.querySelector("[role=alert]");
+    b.disabled = true; bad.textContent = "";
+    A.join(start.email.value.trim(), start.password.value, NEXT).then(function () { location.href = "/account/" + NEXT; })
+      .catch(function (x) { bad.textContent = x.message; b.disabled = false; });
+  });
 
   function show() {
     var d = read();

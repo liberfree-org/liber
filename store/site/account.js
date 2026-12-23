@@ -68,8 +68,24 @@
     });
   }
 
-  /* A sign-in link lands here with the session in the address (#access_token=...). */
-  if (/access_token=/.test(location.hash)) {
+  /* The button in an email lands here: with the session in the address (#access_token=...); or with a one-time token
+     (?token_hash=...) that this page trades for a session, so a mail scanner that only opens links can't use it up; or,
+     too old or already used, with an error. */
+  var here = new URLSearchParams(location.search), hash = here.get("token_hash"), arriving = false;
+  var fromLink = /access_token=/.test(location.hash) || !!hash, linkError = /^#(.*&)?error=/.test(location.hash);
+  if (linkError) history.replaceState(null, "", location.pathname + location.search);
+  if (hash) {
+    var kind = here.get("type") || "email";
+    here.delete("token_hash"); here.delete("type");
+    history.replaceState(null, "", location.pathname + (here.toString() ? "?" + here : ""));
+    arriving = true;
+    auth("verify", { type: kind, token_hash: hash }).then(function (d) { setSession(d); return true; }, function (e) { api.linkError = !signedIn(); return false; })
+      .then(function (ok) {
+        api.arriving = false;
+        if (ok) return afterSignIn();
+        if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      }).catch(function () {});
+  } else if (fromLink) {
     var q = {};
     location.hash.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); });
     setSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_at: +q.expires_at || null, expires_in: +q.expires_in || 3600 });
@@ -79,6 +95,63 @@
         var s = load(SESSION, null); if (s) { s.email = u.email; s.user_id = u.id; save(SESSION, s); }
         afterSignIn();
       }).catch(function () {});
+  }
+
+  /* ---------- joining and signing in ----------
+     Join: an email and a password, then the button in one email. Used by the Account page and the Christmas card. */
+  /* The email just sent, kept on this device for an hour: phones often reload a page after a trip to the mail app.
+     { email, how: join | forgot | link, back, t }. The password is never kept. */
+  var SENT = "bookstream:sent", LAST = "";
+  function sent(v) {
+    if (v !== undefined) { if (v) LAST = v.email; save(SENT, v); return v; }
+    v = load(SENT, null);
+    return v && Date.now() - v.t < 3600000 ? v : null;
+  }
+  function plain(e) {
+    if (e.status === 429) return new Error("We just sent one. Please wait a minute, then try again.");
+    if (e.code === "weak_password") return new Error("Please choose a stronger password: at least 8 characters, and not a common one.");
+    if (e.code === "email_address_invalid" || e.code === "validation_failed") return new Error("Please check that email address.");
+    return e;
+  }
+  /* Where the email's button goes: the page they're on, with its gift, coupon or "then" in the address. */
+  function backTo(search) { return location.origin + ACCOUNT_URL + (search || "?from=email"); }
+  function mail(v) {
+    var to = "?redirect_to=" + encodeURIComponent(v.back);
+    return v.how === "join" ? auth("resend" + to, { type: "signup", email: v.email }) : auth("otp" + to, { email: v.email, create_user: false });
+  }
+  /* data goes to the email's wording too: supabase/templates/confirm.html. */
+  function join(email, password, search) {
+    var v = { email: email, how: "join", back: backTo(search === undefined ? location.search : search), t: Date.now() };
+    return auth("signup?redirect_to=" + encodeURIComponent(v.back), { email: email, password: password, data: { has_password: true, gift: /[?&]card=1(&|$)/.test(v.back) } }).then(function (d) {
+      var u = d.user || d;
+      if (!u.identities || u.identities.length) { sent(v); return; }
+      /* They have an account already, and no email was sent. The right password signs them in; otherwise the email does. */
+      return signIn(email, password).catch(function () {
+        v.how = "link";
+        return mail(v).then(function () { sent(v); });
+      });
+    }).catch(function (e) { throw plain(e); });
+  }
+  function signIn(email, password) {
+    return auth("token?grant_type=password", { email: email, password: password }).then(function (d) { setSession(d); return afterSignIn(); }, function (e) {
+      /* Joined, but never pressed the button: send it again. */
+      if (e.code === "email_not_confirmed") {
+        var v = { email: email, how: "join", back: backTo(location.search), t: Date.now() };
+        return mail(v).then(function () { sent(v); }, function (x) { if (x.status === 429) sent(v); else throw plain(x); });
+      }
+      throw e.status === 400 ? new Error("That email and password don’t match. Try again, or press Forgot password.") : plain(e);
+    });
+  }
+  /* The same answer whether or not the address has an account. */
+  function forgot(email) {
+    var p = new URLSearchParams(location.search); p.delete("mode"); p.set("reset", "1");
+    var v = { email: email, how: "forgot", back: backTo("?" + p), t: Date.now() };
+    return mail(v).catch(function (e) { if (e.status !== 400 && e.status !== 422) throw plain(e); }).then(function () { sent(v); });
+  }
+  function resend() {
+    var v = sent();
+    if (!v) return Promise.reject(new Error("Please enter your email again."));
+    return mail(v).catch(function (e) { if (v.how !== "forgot" || (e.status !== 400 && e.status !== 422)) throw plain(e); });
   }
 
   function signedIn() { return !!load(SESSION, null); }
@@ -206,8 +279,8 @@
     seeDevice(true); syncList();
     return Promise.all([restorePurchases(), membership().catch(function () { return null; })]).then(function (x) {
       save(RESTORED, Date.now()); tagBuyForms();
-      /* A new Member chooses a password first; the Account page goes on from there. */
-      if (x[1] && !x[1].has_password && typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      /* Someone with no password yet, or who forgot it, chooses one first; the Account page goes on from there. */
+      if (((x[1] && !x[1].has_password) || /[?&]reset=1(&|$)/.test(location.search)) && typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
       else goOn();
     });
   }
@@ -383,7 +456,7 @@
     { name: "Sponsor", price: "See bookstream.global/membership", items: ["Every $0.99 book free", "Unlimited free gifts"] }
   ];
 
-  window.LiberAccount = {
+  var api = window.LiberAccount = {
     name: "Bookstream", accountUrl: ACCOUNT_URL, quotesUrl: "/quotes/", tiers: TIERS,
     /* What a reader needs an account for on Bookstream: the Liber reader hides these when nobody is signed in.
        On liberfree.org there is no account and the reader keeps them all. */
@@ -396,18 +469,8 @@
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
-    /* An emailed link and code: how a new Member proves their address (create), and how one who forgot their password gets in. */
-    sendLink: function (email, create) {
-      var back = location.origin + ACCOUNT_URL + (location.search || "");
-      return auth("otp?redirect_to=" + encodeURIComponent(back), { email: email, create_user: !!create });
-    },
-    verifyCode: function (email, code) {
-      return auth("verify", { type: "email", email: email, token: code }).then(function (d) { setSession(d); return afterSignIn(); });
-    },
-    signIn: function (email, password) {
-      return auth("token?grant_type=password", { email: email, password: password }).then(function (d) { setSession(d); return afterSignIn(); });
-    },
-    /* Set only once signed in through the emailed link, so nobody can put a password on an address that isn't theirs. */
+    fromLink: fromLink, linkError: linkError, arriving: arriving,
+    join: join, signIn: signIn, forgot: forgot, resend: resend, sent: sent, lastEmail: function (v) { if (v !== undefined) LAST = v; return LAST; },
     setPassword: function (password) {
       return token().then(function (t) {
         if (!t) throw new Error("Sign in first.");
