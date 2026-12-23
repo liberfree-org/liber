@@ -282,10 +282,12 @@
   /* Came from a Christmas card (christmas.js), a book gift (worker/gift.js) or with a code typed on /membership/ (?coupon=):
      the coupon is used for them, once, as soon as they're a Member. A code is only shown to someone who already has one. */
   var card = params.get("card") === "1", typed = (params.get("coupon") || "").trim().slice(0, 24), auto = card || !!typed;
+  /* Chose a paid plan on another page (?plan=), or back from paying (?sponsor=thanks). */
+  var chosen = /^(month|year|bitcoin)$/.test(params.get("plan") || "") ? params.get("plan") : "", thanks = params.get("sponsor") === "thanks";
   var WHY = { quote: "Your quote is saved as soon as you’re in.", share: "Join or sign in to share your notes by link.", want: "The book goes on your Want to read list as soon as you’re in.", shelf: "Your shelf keeps books on this device, to read with no signal. It’s for Members, and joining is free." };
   function drawJoin(el) {
     if (el.querySelector("form")) return;   /* keep a half-typed email */
-    var why = card ? "Join with your email to open your gift: a free year as a Sponsor. Already a Member? Sign in and it starts right away." : typed ? "Join or sign in, and your coupon is used right away." : WHY[params.get("why")], join = mode === "join";
+    var why = card ? "Join with your email to open your gift: a free year as a Sponsor. Already a Member? Sign in and it starts right away." : typed ? "Join or sign in, and your coupon is used right away." : thanks ? "Thank you! Sign in to open your Sponsor membership." : chosen ? "Join or sign in with your email first. Then you pay, and you’re a Sponsor." : WHY[params.get("why")], join = mode === "join";
     el.innerHTML = '<div class="me-tabs" role="tablist"><button type="button" role="tab" data-mode="join" aria-selected="' + join + '">Join free</button>' +
         '<button type="button" role="tab" data-mode="signin" aria-selected="' + !join + '">Sign in</button></div>' +
       (why ? '<p class="note">' + esc(why) + "</p>" : "") +
@@ -372,6 +374,57 @@
     b.disabled = true;
     A.offer().then(function (o) { b.disabled = false; if (o.open) return use(o.code); err(o.unknown ? "We couldn’t open your gift just now. Please reload this page." : NOT.closed); });
   }
+  /* ---------- paid Sponsor plans ---------- */
+  var PORTAL = "https://billing.stripe.com/p/login/eVq00k8544Aq4jD5Ldebu00";
+  var PLANS = { year: "$50 a year", month: "$5 a month", bitcoin: "$40 a year in bitcoin" };
+  function planBox(c, more) {
+    A.offer().then(function (o) {
+      if (!o.paid || !c.isConnected) return;
+      var L = window.BookstreamLightning;
+      c.innerHTML = '<div class="join-sponsor"><p><strong>' + (more ? "Stay a Sponsor." : "Become a Sponsor.") + "</strong> Every $0.99 book, and as many gifts as you like." + (more ? " New time is added to what you have left." : "") + "</p>" +
+        '<p class="actions">' + Object.keys(PLANS).map(function (k) {
+          return '<button class="btn' + (k === (chosen || "year") ? " primary" : "") + '" type="button" data-plan="' + k + '"' + (k === "bitcoin" ? " hidden" : "") + ">" + PLANS[k] + "</button>";
+        }).join("") + "</p>" +
+        '<p class="note">Card plans renew by themselves, $50 every year or $5 every month plus any sales tax, until you cancel. Cancel any time on this page and you stay a Sponsor to the end of the time you paid for. ' +
+        "Bitcoin is one payment for one year, over Lightning, and doesn’t renew.</p></div>";
+      if (L) L.on.then(function (y) { var b = c.querySelector("[data-plan=bitcoin]"); if (b) b.hidden = !y; });
+      c.querySelectorAll("[data-plan]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.dataset.plan; err(""); b.disabled = true;
+          (k === "bitcoin" ? A.sponsorBody(k).then(function (body) { b.disabled = false; L.open("/api/sponsor", body, paidUp); })
+            : A.sponsorCheckout(k).then(function (url) { location.href = url; })).catch(function (x) { b.disabled = false; err(x.message); });
+        });
+      });
+    });
+  }
+  /* Just paid: the level changes as soon as Stripe or Strike has told us, usually within seconds. */
+  function paidUp() {
+    var tries = 0, was = state.member && state.member.sponsor_until, el = document.getElementById("me-member");
+    thanks = false;
+    try { history.replaceState(null, "", "/account/"); } catch (e) {}
+    el.innerHTML = '<p role="status" data-paying><strong>Thank you!</strong> Opening your Sponsor membership…</p>';
+    (function look() {
+      A.membership().then(function (m) {
+        if (m && m.sponsor && (m.plan || m.sponsor_until !== was || m.sponsor_source === "bitcoin")) {
+          state.member = m; el.innerHTML = ""; drawAll();
+          return A.restorePurchases();
+        }
+        throw 0;
+      }).catch(function () {
+        if (++tries < 20) return setTimeout(look, 2000);
+        el.innerHTML = '<p role="status"><strong>Thank you!</strong> Your payment is taking longer than usual to arrive. Reload this page in a few minutes. Still a Member then? Email <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>';
+      });
+    })();
+  }
+  /* The card plan's lines in the membership list: when it renews or ends, and where to change it. */
+  function planLines(p) {
+    var late = p.status === "past_due" || p.status === "unpaid", price = p.plan === "year" ? "$50 a year" : "$5 a month";
+    return "<dt>Your plan</dt><dd>" + price + " by card, plus any sales tax</dd>" +
+      (late ? '<dt>Payment</dt><dd class="err">Your last card payment didn’t go through. Update your card to stay a Sponsor.</dd>'
+        : "<dt>" + (p.ends ? "Ends" : "Renews") + "</dt><dd>" + esc(fmtDate(p.date)) + (p.ends ? ". You won’t be charged again." : "") + "</dd>") +
+      '<dt>Change it</dt><dd><a href="' + PORTAL + "?prefilled_email=" + encodeURIComponent(p.email) + '" target="_blank" rel="noopener">Cancel, change your card or see receipts ›</a><br>' +
+      '<span class="note">Opens Stripe, under the name of our company, Coworkers.Global. It emails a sign-in link to ' + esc(p.email) + ".</span></dd>";
+  }
   function drawMember() {
     var el = document.getElementById("me-member");
     if (!el) return;
@@ -379,20 +432,23 @@
     var m = state.member;
     if (!m) { el.innerHTML = '<p class="note">Checking your membership…</p>'; return; }
     if (m.error) { el.innerHTML = '<p class="err">Couldn’t load your membership: ' + esc(m.error) + "</p>"; return; }
-    if (el.querySelector("form")) return;   /* keep a half-typed password */
+    if (el.querySelector("form, [data-paying]")) return;   /* keep a half-typed password, or the wait for a payment */
     if (!m.has_password) { passwordForm(el, true); return; }
+    if (thanks) { paidUp(); return; }
     var until = m.sponsor_until ? new Date(m.sponsor_until) : null, now = new Date(), since = m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "";
     var table = '<p><a href="/membership/">What each level includes ›</a></p><p><button class="link" type="button" id="chpass">Change password</button></p><div id="chbox"></div>';
     if (m.sponsor) {
       var left = Math.ceil((until - now) / 86400000);
       el.innerHTML = '<p><span class="me-badge sponsor">Sponsor</span> Every $0.99 book is yours to read and download, and you can give them away free.</p>' +
-        '<dl class="me-dl"><dt>Sponsor until</dt><dd>' + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>" +
-        "<dt>After that</dt><dd>You’re a Member again. There is no card on file, so nothing is charged. Books you downloaded and gifts you gave keep working.</dd>" + since + "</dl>" +
+        '<dl class="me-dl">' + (m.plan ? planLines(m.plan) : "<dt>Sponsor until</dt><dd>" + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>") +
+        (m.plan && !m.plan.ends ? "" : "<dt>After that</dt><dd>You’re a Member again" + (m.plan ? "" : ". There is no card on file, so nothing is charged") + ". Books you downloaded and gifts you gave keep working.</dd>") + since + "</dl>" + '<div id="plans"></div>' +
         '<p class="note">To give a book, open its page and tap <strong>Give as a gift</strong>. <a href="/browse/">Find one ›</a></p>' + table;
+      if (left <= 30 && (!m.plan || m.plan.ends)) planBox(document.getElementById("plans"), true);
     } else {
       el.innerHTML = '<p><span class="me-badge member">Member</span></p>' +
         (until ? '<p class="note">Your Sponsor time ended on ' + esc(fmtDate(until)) + ". Books you bought or downloaded, and gifts you gave, keep working.</p>" : "") +
-        '<div id="coupon"></div><dl class="me-dl">' + since + "</dl>" + table;
+        '<div id="plans"></div><div id="coupon"></div><dl class="me-dl">' + (m.plan ? planLines(m.plan) : "") + since + "</dl>" + table;
+      if (!m.plan || m.plan.ends) planBox(document.getElementById("plans"));
       couponBox(document.getElementById("coupon"));
     }
     document.getElementById("chpass").addEventListener("click", function () { passwordForm(document.getElementById("chbox"), false); });

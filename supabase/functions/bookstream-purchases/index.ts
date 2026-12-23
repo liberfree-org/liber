@@ -1,5 +1,6 @@
 // Bookstream purchases (Supabase edge function, deployed with verify_jwt off).
-//   POST /bookstream-purchases/stripe  Stripe webhook: records paid checkouts and refunds.
+//   POST /bookstream-purchases/stripe  Stripe webhook: records paid checkouts and refunds, and Sponsor plans (first
+//        payment, renewals, cancellations). Stripe sends every event of the account here; what isn't ours is skipped.
 //   POST /bookstream-purchases/pass    Called by the store's own API only (x-pass-key header):
 //        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
 //        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
@@ -19,11 +20,17 @@
 //        { code } -> { slug, to, from, note, paid, refunded, claimed, country } (country: the buyer's billing country).
 //        { code, claim: true, access_token? } -> claims a paid gift once (to the signed-in reader's email, if any):
 //        200 { ...view, ok: true }, or 409 { ...view } if unpaid or already claimed by someone else.
+//   POST /bookstream-purchases/sponsor  Called by the store's Worker only (x-pass-key header):
+//        { access_token, plan: "month" | "year" | "bitcoin" } -> { user, email, url? } if this reader can buy that plan now
+//        (url: the Stripe Payment Link, with the reader on it), 401 not signed in, or 409 { reason: "closed" |
+//        "subscribed" | "time" } (plans off, already paying, or more than 30 days of Sponsor time left).
+//        A bitcoin year goes through /lightning with sponsor_user in place of slug; lookups then answer { sponsor: true }.
 //   No-charge gifts (gifts.comp = true, from Sponsors or made by hand in SQL) have no purchase: they open like paid gifts and are not sales.
 //   Gift sales: the Stripe client_reference_id is g_<code>_<slug>. A gift is never the buyer's own book: /pass leaves
 //   gift purchases out of the buyer's books, adds claimed gifts to the claimer's, and lists the buyer's gifts as given.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
-// pass_key (shared with the store's Worker as PASS_KEY) and shared_payment_link (plink_... that sells every $0.99 book).
+// pass_key (shared with the store's Worker as PASS_KEY), shared_payment_link (plink_... that sells every $0.99 book), and
+// the Sponsor plans' keys (supabase/migrations/20261228_sponsor_plans.sql).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -62,6 +69,63 @@ async function verifyStripe(raw: string, header: string | null) {
   return sigs.some((s) => same(s, want));
 }
 
+// ---------- Sponsor plans by card (Stripe subscriptions) ----------
+// Stripe's newer API versions moved some fields; the older places are read too.
+// deno-lint-ignore no-explicit-any
+type Obj = any;
+const at = (s: unknown) => (typeof s === "number" && s > 0 ? new Date(s * 1000).toISOString() : null);
+const idOf = (x: Obj) => (typeof x === "string" ? x : x?.id ?? null);
+async function sponsorLink(link: unknown): Promise<"month" | "year" | null> {
+  if (typeof link !== "string" || !link) return null;
+  return link === (await secret("sponsor_month_link")) ? "month" : link === (await secret("sponsor_year_link")) ? "year" : null;
+}
+// The first payment: the checkout says who (client_reference_id s_<account id>, else the email they paid with).
+async function sponsorStarted(ev: Obj, o: Obj, plan: "month" | "year") {
+  const sub = idOf(o.subscription), email = (o.customer_details?.email || o.customer_email || "").trim().toLowerCase();
+  if (!sub || !email) return json({ error: "no subscription or email" }, 400);
+  const user = String(o.client_reference_id || "").match(/^s_([0-9a-f-]{36})$/i)?.[1] ?? null;
+  const end = new Date(ev.created * 1000);
+  end.setUTCMonth(end.getUTCMonth() + (plan === "year" ? 12 : 1)); // until Stripe says the exact time
+  const months = plan === "year" ? 12 : 1;
+  // Kept as it is if already there: a cancellation that came in first must not be undone.
+  const { error } = await db.from("sponsor_subscriptions").upsert({
+    stripe_subscription: sub, email, customer: idOf(o.customer), plan, current_period_end: end.toISOString(), livemode: !!ev.livemode, event_at: at(ev.created),
+  }, { onConflict: "stripe_subscription", ignoreDuplicates: true });
+  if (error) return json({ error: error.message }, 500);
+  const { data, error: e2 } = await db.rpc("sponsor_pay", {
+    p_ref: idOf(o.invoice) || o.id, p_provider: "stripe", p_user: user && UUID.test(user) ? user : null, p_email: email, p_months: months,
+    p_subscription: sub, p_first: true, p_customer: idOf(o.customer), p_total: o.amount_total, p_tax: o.total_details?.amount_tax ?? null,
+    p_currency: o.currency, p_livemode: !!ev.livemode,
+  });
+  if (e2) return json({ error: e2.message }, 500);
+  if (data?.user) await db.from("sponsor_subscriptions").update({ user_id: data.user }).eq("stripe_subscription", sub).is("user_id", null);
+  return json({ ok: true, sponsor: plan });
+}
+// A renewal. The first invoice is recorded from its checkout, above, which knows the reader.
+async function sponsorRenewed(ev: Obj, o: Obj) {
+  const id = idOf(o.parent?.subscription_details?.subscription ?? o.subscription);
+  if (!id || o.billing_reason !== "subscription_cycle" || !(o.amount_paid > 0)) return json({ ok: true, skipped: "not a renewal" });
+  const { data: sub } = await db.from("sponsor_subscriptions").select("*").eq("stripe_subscription", id).maybeSingle();
+  if (!sub) return json({ ok: true, skipped: "not a Sponsor plan" });
+  const { error } = await db.rpc("sponsor_pay", {
+    p_ref: o.id, p_provider: "stripe", p_user: sub.user_id, p_email: sub.email, p_months: sub.plan === "year" ? 12 : 1,
+    p_subscription: id, p_customer: idOf(o.customer), p_total: o.amount_paid,
+    p_tax: Array.isArray(o.total_taxes) ? o.total_taxes.reduce((n: number, t: Obj) => n + (t.amount || 0), 0) : o.tax ?? null,
+    p_currency: o.currency, p_livemode: !!ev.livemode,
+  });
+  return error ? json({ error: error.message }, 500) : json({ ok: true, renewed: sub.plan });
+}
+// Cancelled, uncancelled, past due, new period: keep what the account page shows. Events can come out of order.
+async function sponsorChanged(ev: Obj, o: Obj) {
+  const end = at(o.cancel_at ?? o.current_period_end ?? o.items?.data?.[0]?.current_period_end);
+  const { data, error } = await db.from("sponsor_subscriptions").update({
+    status: ev.type === "customer.subscription.deleted" ? "canceled" : o.status, cancel_at_period_end: !!(o.cancel_at_period_end || o.cancel_at),
+    ...(end ? { current_period_end: end } : {}), event_at: at(ev.created),
+  }).eq("stripe_subscription", o.id).lte("event_at", at(ev.created)).select("plan");
+  if (error) return json({ error: error.message }, 500);
+  return json(data?.length ? { ok: true, updated: data[0].plan } : { ok: true, skipped: "not a Sponsor plan, or old news" });
+}
+
 async function onStripe(req: Request) {
   const raw = await req.text();
   if (!(await verifyStripe(raw, req.headers.get("stripe-signature")))) return json({ error: "bad signature" }, 400);
@@ -69,6 +133,8 @@ async function onStripe(req: Request) {
   const o = ev.data?.object ?? {};
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     if (o.payment_status !== "paid") return json({ ok: true, skipped: "not paid yet" });
+    const plan = await sponsorLink(o.payment_link);
+    if (plan) return sponsorStarted(ev, o, plan);
     let { data: book } = await db.from("paid_books").select("slug,price_cents,currency").eq("payment_link", o.payment_link).maybeSingle();
     // The shared $0.99 Payment Link sells every book: the store puts the book's slug in client_reference_id,
     // or g_<code>_<slug> for a gift.
@@ -92,8 +158,16 @@ async function onStripe(req: Request) {
     if (gift) await db.from("gifts").update({ paid_at: new Date().toISOString() }).eq("code", gift).is("paid_at", null);
     return json({ ok: true, recorded: book.slug, gift });
   }
+  if (ev.type === "invoice.paid") return sponsorRenewed(ev, o);
+  if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") return sponsorChanged(ev, o);
   if (ev.type === "charge.refunded" && o.refunded && o.payment_intent) {
     await db.from("purchases").update({ refunded_at: new Date().toISOString() }).eq("stripe_payment_intent", o.payment_intent).is("refunded_at", null);
+    // A Sponsor payment, if it is one. A full refund takes its time back; it doesn't cancel the plan.
+    if (idOf(o.customer)) {
+      const { data: ref, error } = await db.rpc("sponsor_refund_charge", { p_customer: idOf(o.customer), p_amount: o.amount, p_at: at(o.created) });
+      if (error) return json({ error: error.message }, 500);
+      if (ref) return json({ ok: true, refunded: ref });
+    }
     return json({ ok: true, refunded: o.payment_intent });
   }
   return json({ ok: true, ignored: ev.type });
@@ -148,6 +222,7 @@ async function onPass(req: Request) {
     const { data, error } = await db.auth.getUser(body.access_token);
     if (error || !data.user?.email) return json({ error: "not signed in" }, 401);
     email = data.user.email.toLowerCase();
+    await db.rpc("sponsor_claim", { p_user: data.user.id }); // paid with this address before the account existed
     const [books, until, free] = await Promise.all([owned(email), sponsorUntil(data.user.id), sponsorGifts(data.user.id)]);
     return json({ email, ...books, given: [...books.given, ...free], sponsor_until: until });
   } else return json({ error: "bad request" }, 400);
@@ -221,6 +296,33 @@ async function onGift(req: Request) {
   return won ? json({ ...view, claimed: true, ok: true }) : json({ ...view, claimed: true }, 409);
 }
 
+// May this reader buy that plan now? The switch is read fresh, so turning it off works at once.
+async function onSponsor(req: Request) {
+  const key = await secret("pass_key");
+  if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
+  const b = await req.json().catch(() => ({}));
+  if (!["month", "year", "bitcoin"].includes(b.plan)) return json({ error: "bad request" }, 400);
+  const { data } = typeof b.access_token === "string" ? await db.auth.getUser(b.access_token) : { data: null };
+  const user = data?.user;
+  if (!user?.email || !user.email_confirmed_at) return json({ error: "not signed in" }, 401);
+  const { data: rows } = await db.from("bookstream_config").select("key,value").in("key", ["sponsor_open", "sponsor_month_url", "sponsor_year_url"]);
+  const cfg = Object.fromEntries((rows ?? []).map((r) => [r.key, r.value]));
+  if (cfg.sponsor_open !== "true") return json({ reason: "closed" }, 409);
+  const { data: plan, error } = await db.rpc("sponsor_plan", { p_user: user.id });
+  if (error) return json({ error: error.message }, 500);
+  if (plan && !plan.ends) return json({ reason: "subscribed" }, 409);
+  const until = await sponsorUntil(user.id);
+  if (until && new Date(until).getTime() > Date.now() + 30 * 86400e3) return json({ reason: "time", until }, 409);
+  if (b.plan === "bitcoin") return json({ user: user.id, email: user.email });
+  const link = cfg[`sponsor_${b.plan}_url`];
+  if (!link) return json({ reason: "closed" }, 409);
+  const to = new URL(link);
+  // s_ in front: other webhooks on this Stripe account read a bare account id as one of theirs.
+  to.searchParams.set("client_reference_id", "s_" + user.id);
+  to.searchParams.set("prefilled_email", user.email);
+  return json({ user: user.id, email: user.email, url: to.toString() });
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function onLightning(req: Request) {
   const key = await secret("pass_key");
@@ -231,8 +333,11 @@ async function onLightning(req: Request) {
   const answer = (row: { slug: string; gift_code: string | null }) => json(row.gift_code ? { slug: row.slug, gift: row.gift_code } : { slug: row.slug });
   const { data: seen } = await find();
   if (seen) return answer(seen);
+  const { data: year } = await db.from("sponsor_payments").select("ref").eq("ref", b.receive_request_id).maybeSingle();
+  if (year) return json({ sponsor: true });
+  if (typeof b.sponsor_user === "string") return sponsorLightning(b);
   if (typeof b.slug !== "string") {
-    const { data: order } = await db.from("lightning_orders").select("slug,email,referrer,gift_code").eq("receive_request_id", b.receive_request_id).maybeSingle();
+    const { data: order } = await db.from("lightning_orders").select("slug,email,referrer,gift_code,sponsor_user").eq("receive_request_id", b.receive_request_id).maybeSingle();
     return json({ pending: true, order }, 404);
   }
   const { data: book } = await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle();
@@ -259,6 +364,24 @@ async function onLightning(req: Request) {
   return row ? answer(row) : json({ error: "not recorded" }, 500);
 }
 
+// A Sponsor year paid in bitcoin: the order, then (once the Worker has seen Strike report it COMPLETED) the payment.
+async function sponsorLightning(b: Obj) {
+  if (!UUID.test(b.sponsor_user)) return json({ error: "bad request" }, 400);
+  const email = typeof b.email === "string" ? b.email.slice(0, 320) : null;
+  if (b.order === true) {
+    await db.from("lightning_orders").delete().lt("created_at", new Date(Date.now() - 2 * 86400e3).toISOString());
+    const { error } = await db.from("lightning_orders").upsert({ receive_request_id: b.receive_request_id, sponsor_user: b.sponsor_user, email });
+    return error ? json({ error: error.message }, 500) : json({ ok: true, order: "sponsor" });
+  }
+  const { error } = await db.rpc("sponsor_pay", {
+    p_ref: b.receive_request_id, p_provider: "strike", p_user: b.sponsor_user, p_email: email, p_months: 12,
+    p_sats: Number.isInteger(b.amount_sats) && b.amount_sats > 0 ? b.amount_sats : null, p_total: 4000,
+  });
+  if (error) return json({ error: error.message }, 500);
+  await db.from("lightning_orders").delete().eq("receive_request_id", b.receive_request_id);
+  return json({ sponsor: true });
+}
+
 Deno.serve(async (req) => {
   const path = new URL(req.url).pathname;
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
@@ -266,5 +389,6 @@ Deno.serve(async (req) => {
   if (path.endsWith("/pass")) return onPass(req);
   if (path.endsWith("/lightning")) return onLightning(req);
   if (path.endsWith("/gift")) return onGift(req);
+  if (path.endsWith("/sponsor")) return onSponsor(req);
   return json({ error: "not found" }, 404);
 });
