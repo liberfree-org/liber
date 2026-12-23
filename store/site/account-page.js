@@ -97,7 +97,7 @@
     var m = state.member;
     if (state.gift) return "steps in";
     if (!m) return auto || upgrade || A.fromLink ? "steps in" : "in";
-    return !m.error && (auto || !m.has_password || reset || (upgrade && !thanks && !m.sponsor)) ? "steps in" : "in";
+    return !m.error && (auto || reset || (upgrade && !thanks && !m.sponsor)) ? "steps in" : "in";
   }
   function shell() {
     var v = view();
@@ -418,11 +418,11 @@
     err("");
     el.querySelector("#here").addEventListener("click", function () { location.reload(); });
   });
-  /* A password form: "first" for a Member who has none yet, "reset" after Forgot password, or to change one. */
+  /* A password form: "reset" after Forgot password, or to add or change one. */
   function passwordForm(el, how) {
-    el.innerHTML = '<form class="acct-form" id="newpass">' + (how ? "<h2>" + (how === "reset" ? "Choose a new password" : "Choose a password") + "</h2>" : "") +
+    el.innerHTML = '<form class="acct-form" id="newpass">' + (how ? "<h2>Choose a new password</h2>" : "") +
       '<input type="email" name="email" value="' + esc(A.email() || "") + '" autocomplete="username" hidden>' +
-      '<label>' + (how === "first" ? "Password" : "New password") + ' <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>' +
+      '<label>New password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>' +
       '<button class="btn primary" type="submit">Save password</button></form>';
     var f = el.querySelector("form");
     f.addEventListener("submit", function (e) {
@@ -431,8 +431,7 @@
       A.setPassword(f.password.value).then(function () {
         if (state.member) state.member.has_password = true;
         el.innerHTML = '<p class="note" role="status">Password saved.</p>';
-        if (how === "reset") { reset = false; clean(); }
-        if (how) A.goOn();
+        if (how) { reset = false; clean(); A.goOn(); }
       }).catch(function (x) { b.disabled = false; err(x.message); });
     });
   }
@@ -549,13 +548,12 @@
     if (!m) { el.innerHTML = '<p class="note">Checking your membership…</p>'; return; }
     if (m.error) { el.innerHTML = '<p class="err">Couldn’t load your membership: ' + esc(m.error) + "</p>"; return; }
     if (el.querySelector("form:not(.coupon-form), [data-paying]")) return;   /* keep a half-typed password, or the wait for a payment */
-    /* The gift first: it needs nothing more from them. */
+    if (reset) { passwordForm(el, "reset"); return; }
     if (auto) { useGift(); drawGift(el); return; }
-    if (reset || !m.has_password) { passwordForm(el, reset ? "reset" : "first"); return; }
     if (thanks) { paidUp(); return; }
     if (upgrade && !m.sponsor) { drawUpgrade(el); return; }
     var until = m.sponsor_until ? new Date(m.sponsor_until) : null, now = new Date(), since = m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "";
-    var table = '<p><a href="/membership/">What each level includes ›</a></p><p><button class="link" type="button" id="chpass">Change password</button></p><div id="chbox"></div>';
+    var table = '<p><a href="/membership/">What each level includes ›</a></p><p><button class="link" type="button" id="chpass">' + (m.has_password ? "Change password" : "Add a password") + '</button></p><div id="chbox"></div>';
     if (m.sponsor) {
       var left = Math.ceil((until - now) / 86400000);
       el.innerHTML = '<p><span class="me-badge sponsor">Sponsor</span> Every $0.99 book is yours to read and download, and you can give them away free.</p>' +
