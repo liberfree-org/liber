@@ -2,7 +2,7 @@
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
 // for (lines of poetry, the story map, read to me and a choice of narrator, facing pages, page color, tap-to-play sounds, pictures beside
-// their passage, a translation beside the text).
+// their passage, a translation beside the text, what a store keeps for its members).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
 //   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
@@ -461,6 +461,65 @@ async function sounds(t) {
   await tap(sound); await lit(sound, true, "the speaker is dead after a visit to another language");
 }
 
+/** A store that keeps notes, bookmarks, quotes, the shelf and the bookplate for its members (LiberAccount.membersOnly):
+    signed out, the reader shows none of them and touches nothing saved; signed in, and with no store account at all, it
+    shows them. The store's page is this test site under bookstream.global's name, which is where the reader has a shelf. */
+async function membersOnly(t) {
+  const store = "https://bookstream.global", c = file(t.book), key = `liber:/${t.book.slug}/`;
+  await t.page.goto(`${t.site.base}/${t.book.slug}/${c}`);
+  const at = await t.page.evaluate(() => [...document.querySelectorAll("main p[id]")].find((p) => p.textContent.length > 60).id);
+  const saved = { [key + "mynotes"]: JSON.stringify([{ at, text: "Mine" }]), [key + "bookmarks"]: JSON.stringify([{ at, file: c, label: "Here", text: "x" }]), "liber:bookplate": '{"name":"Ada"}' };
+  await t.context.route(store + "/**", async (r) => r.fulfill({ response: await r.fetch({ url: r.request().url().replace(store, t.site.base) }) }));
+  await t.page.addInitScript((s) => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); } }, saved);
+  /* The account script comes after the reader has drawn the page, as it can on the store. */
+  await t.page.addInitScript(() => { if (location.hostname === "bookstream.global") document.addEventListener("DOMContentLoaded", () => {
+    const none = () => Promise.resolve(false);
+    window.LiberAccount = { name: "Bookstream", accountUrl: "/account/", quotesUrl: "/quotes/", tiers: [{ name: "Member", price: "Free", items: ["Notes"] }],
+      membersOnly: ["notes", "bookmarks", "quotes", "shelf", "bookplate"], signedIn: () => !!localStorage.who, email: () => localStorage.who, syncNotes: none, pushNotes: none,
+      signOut: () => { localStorage.removeItem("who"); return Promise.resolve(); } };
+    window.dispatchEvent(new Event("liber-account"));
+  }); });
+  const count = (q) => t.page.locator(q + ":visible").count();
+  /* What is on screen: the five, by name. */
+  async function shown() {
+    const on = {};
+    on.ribbon = await t.page.locator(".lx-bm").count(); on.mark = await t.page.locator(".lx-mynote").count();
+    on["notes tab"] = await count('[data-tab="mynotes"]'); on.shelf = await count("a.lx-shelf");
+    await press(t, t.page.locator(".lx-share-btn"));
+    await t.page.waitForSelector(".lx-share");
+    for (const act of ["mynote", "bookmark", "keep"]) on[act] = await count(`.lx-share [data-act="${act}"]`);
+    on.join = await count(".lx-share .lx-join a");
+    must(await count('.lx-share [data-act="copy"]') && await count('.lx-share [data-act="feedback"]'), "sharing or feedback is gone");
+    await shut(t);
+    await press(t, t.page.locator(".lx-where"));
+    await t.page.waitForSelector(".lx-chapters");
+    on["bookmark list"] = await count(".lx-bmlist"); await shut(t);
+    await settings(t);
+    on["notes settings"] = await count("[data-mynotes-import]"); on["plate settings"] = await count("[data-plate-on]");
+    must(await count(".lx-size") && await count(".lx-theme"), "text size or theme is gone");
+    await shut(t);
+    return on;
+  }
+  const only = async (want, when) => { const on = await shown(); for (const k in on) must(!!on[k] === want.includes(k), `${when}: ${k} is ${on[k] ? "" : "not "}there`); };
+  const five = ["ribbon", "mark", "notes tab", "shelf", "mynote", "bookmark", "keep", "bookmark list", "notes settings", "plate settings"];
+  const go = async (base, path) => { await t.page.goto(`${base}/${t.book.slug}/${path}`); if (path !== "index.html") await settled(t.page); await t.page.waitForTimeout(300); };
+  const title = async (want, when) => { await go(store, "index.html"); must(!!await count(".lx-bookplate") === want && !!await count("a.lx-to-shelf") === want, `${when}: the title page's plate or shelf`); };
+
+  await go(store, c); await only(["join"], "signed out");
+  await press(t, t.page.locator(".lx-share-btn"));
+  must(await t.page.locator(".lx-join a").getAttribute("href") === `/account/?then=${encodeURIComponent(`/${t.book.slug}/${c}`)}`, "the join link does not lead back here");
+  await title(false, "signed out");
+  const kept = await t.page.evaluate((ks) => ks.map((k) => localStorage.getItem(k)), Object.keys(saved));
+  must(kept.join() === Object.values(saved).join(), "something saved on the device was changed");
+  await t.page.evaluate(() => { localStorage.who = "ada@example.com"; });
+  await title(true, "signed in");
+  await go(store, c); await only(five, "signed in");
+  await settings(t); await press(t, t.page.locator("[data-signout]"));
+  await t.page.waitForFunction(() => !document.querySelector("[data-signout]")); await shut(t);
+  await only(["join"], "just signed out");
+  await go(t.site.base, c); await only(["ribbon", "mark", "notes tab", "mynote", "bookmark", "bookmark list", "notes settings"], "no store account");
+}
+
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
@@ -469,6 +528,7 @@ const CHECKS = [
   ["sounds", [TUNED], sounds],
   ["beside", [EDITIONS], beside],
   ["own picture", [PLATES], ownPicture],
+  ["members only", [PLAIN], membersOnly],
 ];
 
 /* ---------- running them ---------- */
@@ -511,6 +571,8 @@ const BREAKS = [
   ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
   ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],
   ["sounds", "if (on) stopMusic(1200);", ""],
+  ["members only", "withExtensions(manifest); reapplyKind(\"mynotes\").then(relayout); }\n  }", "}\n  }"],
+  ["members only", 'if (hides("bookmarks")) return;', ""],
   ["beside", "swapped.some(function (x) { return x.el === target; })", "false"],
 ];
 
