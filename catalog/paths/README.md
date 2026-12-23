@@ -16,6 +16,9 @@ queues so parallel sessions never edit the same state file:
   (Sailing Alone Around the World) or queued in `e/` (The Mutiny of the Bounty, Canyons of the Colorado).
   Voss is not on Gutenberg: build from archive.org OCR, clean against the scan, and leave out Weston
   Martyr's 1926 introduction (Martyr d. 1966). Same UI-neutral rule as `e/`.
+- `g/` Public Domain Day 2027 (Sideways, 22 Dec 2026; Charlie yes): the 1931 class. The Waves and Shadows on the Rock
+  (WORLD), The Good Earth, The Glass Key and Sanctuary (US-ONLY, authors died after 1956). All held until 1 Jan 2027:
+  sources (Standard Ebooks, Gutenberg) appear that day. One release a day from 2 Jan, worldwide titles first.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 
