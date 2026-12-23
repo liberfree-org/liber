@@ -821,7 +821,8 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
     <label>Password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>
     <button class="xmas-open" type="submit">Start my free year</button>
     <p class="xmas-err" role="alert"></p>
-    <p class="xmas-fine">No credit card. Already a Member? <a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in</a></p>
+    <p class="xmas-fine">No credit card needed.</p>
+    <p class="xmas-have">Already have a Bookstream account?<br><a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in to add this gift</a></p>
   </form>
   <p data-member hidden><a class="xmas-open" href="../account/?via=gift&amp;card=1">Start my free year</a></p>
   </div></div>

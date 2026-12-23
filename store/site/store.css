@@ -155,6 +155,17 @@ main, .foot { overflow-wrap: break-word; }
 .me-step { max-width: 28rem; margin: 0 auto; }
 .me-sec.me-step h2 { font-size: 1.6rem; line-height: 1.2; margin: 1.2rem 0 0.8rem; }
 .me-sec.me-step .me-here { font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.acct .picks { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.6rem; }
+.acct .picks legend { padding: 0; margin: 0 0 0.5rem; font-weight: 600; }
+.acct .acct-form .pick { display: flex; gap: 0.7rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.8rem 0.9rem; cursor: pointer; }
+.acct .acct-form .pick:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.acct .acct-form .pick input { width: auto; margin: 0.25rem 0 0; accent-color: var(--accent); }
+.acct .pick > span { flex: 1; }
+.acct .pick strong { display: flex; justify-content: space-between; gap: 0.5rem; }
+.acct .pick em { font-style: normal; white-space: nowrap; }
+.acct .pick span span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+.acct .acct-form #with-coupon [hidden] { display: none; }
+.acct #with-coupon .note { margin: 0.2rem 0 0.5rem; }
 .me-gift { background: #123c31; color: #f6ecd2; border-radius: 0.6rem; padding: 0.8rem 1rem; margin: 0; font-weight: 600; }
 .me-gift.over { background: none; color: var(--ink); border: 1px solid var(--line); }
 .me-sec h2 { font-size: 1.15rem; margin: 1rem 0 0.6rem; }
@@ -309,6 +320,8 @@ select { font-size: 16px; }
 .xmas-start .xmas-open { margin-top: 0.3rem; }
 .xmas-start .xmas-open:disabled { opacity: 0.6; }
 .xmas-card .xmas-start p { margin: 0; text-align: center; }
+.xmas-start .xmas-have { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(246, 236, 210, 0.25); font-size: 0.95rem; text-align: center; }
+.xmas-start .xmas-have a { color: #f3c14b; }
 .xmas-start .xmas-fine a { white-space: nowrap; }
 .xmas-start .xmas-fine { font-size: 0.92rem; }
 .xmas-start .xmas-err { color: #ffc9bd; }
