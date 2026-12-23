@@ -12,7 +12,7 @@ writes the IDs out. It fails loudly if a phrase is missing.
 Sources (all optional):
   notes.json     popup notes:   [chapter, phrase, note]
   money.json     sums of money: [chapter, phrase, pounds, pounds_high|null, yearly, label] + "rates"
-  plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit]
+  plates.json    illustrations: [chapter, phrase or null, image file, slug, caption, credit, film (optional)]
                  (builds illustrations.html, a spoiler-safe gallery)
   people.json    who's who, families and marriages (also builds people.html)
   timeline.json  events:        [when, chapter, phrase or null, text]  (builds timeline.html)
@@ -60,12 +60,17 @@ def set_labels(manifest):
     so those get the part in front. Files that are not ch-NNN.html (notes) are skipped."""
     part = None
     has_parts = any(c.get("title", "").startswith(("Part ", "Book ")) for c in manifest["chapters"])
+    numbered = any(c.get("title", "").startswith("Chapter ") for c in manifest["chapters"])
     for c in manifest["chapters"]:
         m = re.match(r"ch-(\d{3})\.html$", c["file"])
         if not m:
             continue
         n, t = int(m.group(1)), c.get("title", "")
-        if not has_parts or not t:
+        if not t:
+            continue
+        if not has_parts:
+            if numbered:   # front matter shifts the files, so ch-008.html can be "Chapter VI"
+                LABELS[n] = t
             continue
         if t.startswith(("Part ", "Book ")):
             part, LABELS[n] = t, t
@@ -175,9 +180,19 @@ def build_plates(book, src, src_dir, book_title=""):
         thumb = im.copy()
         thumb.thumbnail((560, 560))
         thumb.save(thumb_p, quality=72, optimize=True, progressive=True)
-        items.append({"at": at, "ch": ch, "full": f"images/plates/{slug}.jpg",
-                      "thumb": f"images/plates/{slug}-thumb.jpg",
-                      "w": full.width, "h": full.height, "caption": caption, "credit": credit})
+        item = {"at": at, "ch": ch, "full": f"images/plates/{slug}.jpg",
+                "thumb": f"images/plates/{slug}-thumb.jpg",
+                "w": full.width, "h": full.height, "caption": caption, "credit": credit}
+        if len(row) > 6 and row[6]:
+            item["video"] = row[6]   # a film clip in the book folder; the picture is its poster
+        items.append(item)
+    # Reading order: the facing page shows a chapter's pictures in turn, so one listed out of order holds back the rest.
+    text = {}
+    def place(it):
+        if it["ch"] not in text:
+            text[it["ch"]] = (book / f"ch-{it['ch']:03d}.html").read_text(encoding="utf-8")
+        return it["ch"], text[it["ch"]].index(f'id="{it["at"]}"')
+    items.sort(key=place)
     data = header(src, "plates")
     data["items"] = items
     write_json(book / "layers" / "plates.json", data)
@@ -435,8 +450,13 @@ def build_places(book, src, chapters, book_title):
             name = (f'<a href="ch-{ch_of(first):03d}.html#{first}">{html.escape(p["name"])}</a>' if first
                     else html.escape(p["name"]))
             chs = sorted({ch_of(x) for x in p["named"]})
-            where = (f'<span class="named">Named in chapter{"s" if len(chs) > 1 else ""} ' +
-                     ", ".join(f'<a href="ch-{c:03d}.html">{c}</a>' for c in chs) + "</span>") if chs else ""
+            front = [c for c in chs if not ch_label(c).startswith("Chapter ")]
+            nums = [c for c in chs if c not in front]
+            link = lambda cs: ", ".join(f'<a href="ch-{c:03d}.html">{ch_label(c).removeprefix("Chapter ")}</a>' for c in cs)
+            named = [link(front)] if front else []
+            if nums:
+                named.append(f'chapter{"s" if len(nums) > 1 else ""} {link(nums)}')
+            where = f'<span class="named">Named in {", ".join(named)}</span>' if chs else ""
             dch = f' data-ch="{ch_of(first)}"' if first and FICTION[0] else ""
             out.append(f'<li id="place-{p["id"]}" data-place="{p["id"]}"{dch}><strong>{name}</strong>{tag}'
                        f'<small>{html.escape(p["about"])}</small>{where}</li>')

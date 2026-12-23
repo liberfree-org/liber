@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Reads five books in a real browser, on a phone, a tablet and a laptop, and checks that the reader still works:
 // page turns, saved place, share links, layers, settings, search and reading offline, plus what each book is here
-// for (lines of poetry, the story map, read to me, facing pages).
+// for (lines of poetry, the story map, read to me, facing pages, page color, tap-to-play sounds, pictures beside
+// their passage, a translation beside the text).
 //   node tools/reader/reader-tests.mjs                     every check, with books/read/liber.js
 //   node tools/reader/reader-tests.mjs search phone        only the checks whose name has all of these words
 //   node tools/reader/reader-tests.mjs --reader <liber.js> the same checks with another copy of the reader
@@ -13,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { ALL, BOOKS, FACING, HEARD, MAPPED, PLAIN, POEMS, SIZES, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
+import { ALL, BOOKS, COLORED, EDITIONS, FACING, HEARD, MAPPED, PLAIN, PLATES, POEMS, SIZES, TUNED, chromium, file, look, must, serve, settled, stayHome } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const prove = args.includes("--prove");
@@ -248,12 +249,157 @@ async function facing(t) {
   must(Math.abs(at.pane.width - innerHalf(t)) < 40 && Math.abs(at.text.width - innerHalf(t)) < 40, `text ${Math.round(at.text.width)} wide, facing page ${Math.round(at.pane.width)}`);
   must(at.pane.left >= at.text.right - 1 || at.pane.right <= at.text.left + 1, "the facing page covers the text");
 }
+/** A second edition beside the text: the same passages, its picture above them, the two changing places, and the book's own
+    paragraphs all back afterwards. The map of a book with an old map and today's has one row of buttons. The picture and
+    the old map are made up here and laid over the book. */
+async function beside(t) {
+  const read = (f) => JSON.parse(readFileSync(join(BOOKS, t.book.slug, f), "utf8")), json = (f, body) => t.page.route(`**/${f}`, (r) => r.fulfill({ json: body }));
+  const book = read("book.json"), french = read("layers/translation.json"), plates = read("layers/plates.json"), places = read("layers/places.json");
+  const pre = file(t.book).replace(/^ch-(\d+).*/, "c$1-"), joined = french.items.find((it) => it.span && it.at.startsWith(pre));
+  const first = french.items.find((it) => it.at.startsWith(pre) && /-p/.test(it.at) && it !== joined);
+  await open(t, file(t.book));
+  if (t.size === "phone") return must(!await t.page.locator(".lx-fp").count(), "a facing page on a phone");
+  const tab = (id) => t.page.locator(`.lx-fp [data-fp="${id}"]`), shown = () => t.page.locator(".lx-fp-beside").innerText();
+  must(await tab("map").getAttribute("aria-selected") === "true", "a book that does not ask for it opens on its translation");
+  book.layers.find((l) => l.id === "translation").first = true;
+  await json("book.json", book);
+  await json("layers/plates.json", { ...plates, items: [{ ...plates.items[0], at: first.at }] });
+  await json("layers/places.json", { ...places, period: { id: "test", label: "Old map", title: "An old map", image: "old.webp", bounds: [-1, 51, 1, 52], source: "x.html", credit: "a test", short: "a test", first: true }, today: { bookLabel: "Then", basemaps: {}, sites: [] } });
+  await t.page.evaluate(() => localStorage.clear());
+  /* The passages on every page are the ones across from them. */
+  let now = await open(t, file(t.book));
+  const has = (all, it) => all.replace(/\s+/g, " ").includes(it.text.replace(/\s+/g, " ").slice(0, 40));
+  await t.page.waitForSelector(".lx-fp-pass", { timeout: 8000 }).catch(() => { throw new Error("the translation is not beside the text"); });
+  must(await t.page.locator(".lx-fp-here img").count() === 1, "the picture is not above its passage");
+  for (let n = 1; n <= now.pages; n++) {
+    await t.page.waitForTimeout(200);   /* the facing page follows the text 90 ms later */
+    now = await t.page.evaluate(look);
+    const all = await shown(), want = french.items.filter((it) => (it.span || [it.at]).some((id) => now.seen.includes(id)));
+    const lost = want.find((it) => !has(all, it));
+    must(!lost, `page ${n} is without its passage ${lost?.at}`);
+    must(await t.page.locator(".lx-fp-pass").count() === want.length, `page ${n} has passages from another page`);
+    if (n < now.pages) await turn(t);
+  }
+  /* The French in the text, the book's own words across from it, then back. */
+  await open(t, `${file(t.book)}?at#${joined.at}`);
+  const own = await t.page.evaluate((ids) => ids.map((id) => document.getElementById(id).textContent.trim().slice(0, 40)), joined.span);
+  const edition = (id) => press(t, t.page.locator(`.lx-tabs:not(.lx-fp-tabs) [data-tab="${id}"]`));
+  await edition("text2");
+  await t.page.waitForFunction(() => document.querySelector('.lx-fp [data-fp="beside"]').textContent === "Original", null, { timeout: 5000 }).catch(() => { throw new Error("the book’s own words do not take the French’s place"); });
+  for (let i = 0; i < 9 && !(await t.page.evaluate(look)).seen.includes(joined.at); i++) await turn(t);   /* the French runs shorter */
+  await t.page.waitForTimeout(200);
+  const words = (await shown()).replace(/\s+/g, " ");
+  must(own.every((w) => words.includes(w.replace(/\s+/g, " "))), "a paragraph the French folds into another is missing across from it");
+  await edition("text");
+  await t.page.waitForFunction(() => !document.documentElement.classList.contains("lx-translated"));
+  must(await t.page.evaluate((ids) => ids.every((id) => document.getElementById(id).getClientRects().length), joined.span), "a paragraph is lost from the text after a visit to the French");
+  /* The map. */
+  const row = () => t.page.evaluate(() => [...document.querySelectorAll(".lx-fp .lx-period-ctrl")].map((c) => [...c.children].map((b) => b.textContent + (b.getAttribute("aria-pressed") === "true" ? "*" : "")).join(" ")).join(" + "));
+  const says = async (want, when) => { await t.page.waitForFunction(() => document.querySelector(".lx-fp .lx-period-ctrl"), null, { timeout: 20000 }); await t.page.waitForTimeout(500); const at = await row(); must(at === want, `the map’s buttons are “${at}” ${when}`); };
+  await t.page.evaluate(() => { localStorage.setItem("liber:map-today", "satellite"); localStorage.setItem("liber:map-period", "0"); });   /* picked in other books */
+  await press(t, tab("map"));
+  await says("Old map* Then Today", "at first");
+  await press(t, t.page.locator('.lx-fp [data-mode="book"]'));
+  await says("Old map Then* Today", "after Then");
+  must(await t.page.evaluate(() => localStorage.getItem("liber:map-period") === "0" && localStorage.getItem("liber:map-today") === "satellite"), "the pick changes other books’ maps");
+}
+/** Turns a whole chapter: a page with a picture's passage on it never faces a picture from somewhere else. */
+async function ownPicture(t) {
+  if (t.size === "phone") return;
+  const { items } = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/plates.json"), "utf8"));
+  const mine = items.filter((it) => it.at.startsWith(file(t.book).replace(/^ch-(\d+).*/, "c$1-")));
+  await t.page.addInitScript((k) => localStorage.setItem(`liber:/${k}/facing-pick`, '"pictures"'), t.book.slug);
+  let now = await open(t, file(t.book)), checked = 0;
+  await t.page.waitForSelector(".lx-fp-fig", { timeout: 8000 }).catch(() => { throw new Error("no picture on the facing page"); });
+  for (let n = 1; n <= now.pages; n++) {
+    await t.page.waitForTimeout(200);   /* the facing page follows the text 90 ms later */
+    now = await t.page.evaluate(look);
+    const here = mine.filter((it) => now.seen.includes(it.at)).map((it) => it.video || it.full || it.thumb);
+    const at = await t.page.evaluate(() => ({ src: document.querySelector(".lx-fp-fig img, .lx-fp-fig video").getAttribute("src"), says: document.querySelector(".lx-fp-kicker").textContent }));
+    if (here.length) { checked++; must(here.includes(at.src), `page ${n} faces ${at.src}, not its own ${here[0]}`); }
+    must(at.says !== "From this day", `page ${n} of a novel says "From this day"`);
+    if (n < now.pages) await turn(t);
+  }
+  must(checked > 2, "too few pages with pictures to check anything");
+}
 const innerHalf = (t) => SIZES[t.size].viewport.width / 2;
+
+/** The paper follows the story from region to region, in each theme, until the reader turns it off. */
+async function pageColor(t) {
+  const { regions, items } = JSON.parse(readFileSync(join(BOOKS, t.book.slug, "layers/regions.json"), "utf8"));
+  const start = items.find((it) => it.at.startsWith(file(t.book).replace(/^ch-(\d+).*/, "c$1-"))), before = items[items.indexOf(start) - 1];
+  const paper = () => t.page.evaluate(() => { const n = document.createElement("i"); n.style.color = "var(--paper)"; document.body.append(n); const c = getComputedStyle(n).color; n.remove(); return "#" + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, "0")).join(""); });
+  const is = async (want, when) => { const now = await paper(); must(now === want, `the paper is ${now}, not ${want}, ${when}`); };
+  const theme = async (name) => { await settings(t); await press(t, t.page.locator(`.lx-theme [data-theme="${name}"]`)); await shut(t); };
+  await open(t, file(t.book));
+  for (const name of ["light", "sepia", "dark"]) { await theme(name); await is(regions[before.region].paper[name], `at the start in ${name}`); }
+  for (let i = 0; i < 30 && !(await t.page.evaluate(look)).seen.includes(start.at); i++) await turn(t);
+  await turn(t);   /* a page can begin with the paragraph before */
+  await is(regions[start.region].paper.dark, "after the story moves on");
+  await theme("eink");
+  await is("#ffffff", "in E-ink");
+  await theme("light");
+  /* The next page opens in its color, before the layer has come. */
+  await t.page.route("**/regions.json", (r) => r.abort());
+  await open(t, file(t.book, 1));
+  await is(regions[start.region].paper.light, "in the next chapter");
+  await t.page.unroute("**/regions.json");
+  await settings(t);
+  await press(t, t.page.locator('.lx-settings [data-layer="regions"]'));
+  await t.page.waitForFunction(() => !document.documentElement.dataset.region, null, { timeout: 5000 }).catch(() => { throw new Error("turning it off leaves the color"); });
+  await shut(t);
+  await open(t, file(t.book));
+  await is("#fbf8f2", "with page color off");
+}
+
+/** A paragraph with a tune and a sound: each has its own button, one plays at a time, and the narration wins. The sound
+    and the other-language layers are made up here and laid over the book, so the check needs no book that has them. */
+async function sounds(t) {
+  const read = (f) => JSON.parse(readFileSync(join(BOOKS, t.book.slug, f), "utf8"));
+  const pre = file(t.book).replace(/^ch-(\d+).*/, "c$1-"), music = read("layers/music.json"), book = read("book.json");
+  const at = music.items.find((it) => it.at.startsWith(pre)).at, other = at.slice(0, -4) + "0001";
+  for (const tr of Object.values(music.tracks)) tr.src = "/recording.mp3";
+  const wolves = { title: "Wolves", about: "a test", src: "/recording.mp3" };
+  const made = { music, sound: { items: [{ at, track: "wolves" }, { at: other, track: "wolves" }], tracks: { wolves } }, translation: { lang: "fr", items: [{ at, text: "Bonjour." }] } };
+  book.layers.push(...["sound", "translation"].map((id) => ({ id, kind: id, file: `layers/${id}.json`, title: id, ai: false, on: id === "sound" })));
+  await t.page.route("**/book.json", (r) => r.fulfill({ json: book }));
+  for (const id of Object.keys(made)) await t.page.route(`**/layers/${id}.json`, (r) => r.fulfill({ json: made[id] }));
+  const tune = t.page.locator(`[id="${at}"] .lx-music`), sound = t.page.locator(`[id="${at}"] .lx-sound`);
+  const lit = async (n, want, why) => { await t.page.waitForTimeout(300); must(await n.evaluate((b) => b.classList.contains("lx-lit")) === want, why); };
+  const tap = (n) => n.dispatchEvent("click");
+  const toggle = async (id) => { await settings(t); await press(t, t.page.locator(`.lx-settings [data-layer="${id}"]`)); await shut(t); };
+  await open(t, file(t.book));
+  await sound.waitFor({ state: "attached" }); await tune.waitFor({ state: "attached" });
+  must(await t.page.locator(`[id="${at}"] .lx-music + .lx-sound svg`).count() === 1, "the speaker does not follow the ♪");
+  must(!(await sound.textContent()) && await sound.getAttribute("aria-label") === "Play Wolves", "the speaker is read as part of the text, or has no name");
+  await tap(sound); await lit(sound, true, "the sound does not play");
+  must(!/♪/.test(await t.page.locator(".lx-toast").last().textContent()), "a sound is announced as a tune");
+  await tap(tune); await lit(tune, true, "the tune does not play"); await lit(sound, false, "the sound plays on under the tune");
+  await tap(sound); await tap(sound); await lit(sound, false, "a second tap does not stop the sound");
+  await tap(sound); await lit(sound, true, "the sound does not play again");
+  await press(t, t.page.locator(".lx-listen"));
+  await t.page.waitForSelector('.lx-pp[aria-label="Pause"]');
+  await lit(sound, false, "the sound plays on under the narration");
+  await press(t, t.page.locator(".lx-pclose"));
+  await toggle("sound");
+  must(!await t.page.locator(".lx-sound").count() && await tune.count(), "turning sounds off takes the tunes too, or leaves the sounds");
+  await toggle("sound");
+  await t.page.waitForFunction(() => /2 sounds/.test([...document.querySelectorAll(".lx-toast")].map((n) => n.textContent).join()), null, { timeout: 5000 }).catch(() => { throw new Error("two sounds are not counted as sounds"); });
+  await toggle("translation");
+  await t.page.waitForFunction((id) => document.getElementById(id).textContent.trim() === "Bonjour.", at);
+  await toggle("translation");
+  await sound.waitFor({ state: "attached" });
+  await tap(sound); await lit(sound, true, "the speaker is dead after a visit to another language");
+}
 
 const CHECKS = [
   ["page turns", ALL, pageTurns], ["saved place", ALL, savedPlace], ["share link", ALL, shareLink], ["layers", ALL, layers],
   ["settings", ALL, settingsKept], ["search", ALL, search], ["offline", [PLAIN], readOffline],
   ["lines", [POEMS], lines], ["story map", [MAPPED], storyMap], ["read to me", [HEARD], readToMe], ["facing pages", [FACING], facing],
+  ["page color", [COLORED], pageColor],
+  ["sounds", [TUNED], sounds],
+  ["beside", [EDITIONS], beside],
+  ["own picture", [PLATES], ownPicture],
 ];
 
 /* ---------- running them ---------- */
@@ -291,6 +437,10 @@ const BREAKS = [
   ["story map", "dockMap.sceneAt(here.at)", "null"],
   ["read to me", "if (target !== page) { listen.turning", "if (false) { listen.turning"],
   ["facing pages", '"html.lx-facing body{padding-right:50%}', '"html.lx-facing body{padding-right:0}'],
+  ["own picture", "return x.from === pg; })[0]", "return x.from <= pg; })[0]"],
+  ["page color", "if (it.at <= b.id) at = it.region;", "at = it.region;"],
+  ["sounds", "if (on) stopMusic(1200);", ""],
+  ["beside", "swapped.some(function (x) { return x.el === target; })", "false"],
 ];
 
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
@@ -302,7 +452,7 @@ if (prove) {
     if (READER.split(from).length !== 2) { bad++; console.log(`FAIL ${check}: "${from}" is not in the reader exactly once; update BREAKS`); return; }
     const site = await serve(READER.replace(from, () => to));
     let why = "";
-    for (const job of jobs.filter((j) => j.check === check && (check === "facing pages" ? j.size === "tablet" : true)).slice(0, 3)) if (!why) why = await runOne(browser, site, job);
+    for (const job of jobs.filter((j) => j.check === check && (["facing pages", "own picture", "beside"].includes(check) ? j.size === "tablet" : true)).slice(0, 3)) if (!why) why = await runOne(browser, site, job);
     site.close();
     if (!why) bad++;
     console.log(`${why ? "ok  " : "FAIL"} broken ${check}: ${why ? "noticed (" + why + ")" : "nobody noticed"}`);

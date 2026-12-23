@@ -36,6 +36,7 @@ const PAGE = `<!doctype html><html lang="en"><meta name="viewport" content="widt
 
 const CHECKS = {
   async layers(p) {
+    await p.locator("#people button").waitFor();   /* the layer works once its file has loaded */
     const before = await p.locator("article").evaluate((a) => (document.querySelector("#people").toggle(false), a.innerHTML));
     await p.locator("#people button").click();
     must(await p.locator(".lx-name").count() === 3, "every name should be marked");
@@ -69,7 +70,8 @@ const CHECKS = {
     await p.waitForTimeout(1200);
     must(await p.locator("#p3.lc-reading").count() === 1, "Next did not move the recording to paragraph 3");
     must(await p.locator('#rec [data-do="play"]').getAttribute("aria-label") === "Pause", "it is not playing");
-    must(await p.locator("#p3").evaluate((x) => x.getBoundingClientRect().top < innerHeight), "the paragraph being read is off the screen");
+    /* The page glides there, slower on a busy computer: wait for it to arrive. */
+    await p.waitForFunction(() => { const r = document.querySelector("#p3").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, null, { timeout: 8000 }).catch(() => { throw new Error("the paragraph being read is off the screen"); });
     must(await p.locator("#rec .lc-player").evaluate((x) => { const r = x.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }), "the controls are off the screen");
     if (shots) await p.screenshot({ path: join(shots, "player.png") });
     await p.locator('#rec [data-do="stop"]').click();

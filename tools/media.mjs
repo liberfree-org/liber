@@ -225,6 +225,14 @@ export function index(folders) {
   return changed;
 }
 
+/** Thousands of requests: retry a dropped connection ("fetch failed") a few times before calling it a problem. */
+async function patientFetch(url, options) {
+  for (let i = 0; ; i++) {
+    try { return await fetch(url, options); }
+    catch (e) { if (i >= 3) throw e; await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
+  }
+}
+
 export async function verify(folders, { remote = false } = {}) {
   const problems = [];
   const all = [];
@@ -239,29 +247,25 @@ export async function verify(folders, { remote = false } = {}) {
   }
   let audio = 0;
   if (remote) {
-    const seen = new Set();
-    await pool(all, 24, async ({ p, hash, rel }) => {
-      const url = urlFor(hash, p);
-      if (seen.has(url)) return;
-      seen.add(url);
-      // Thousands of HEADs: retry a dropped connection ("fetch failed") a few times before calling it a problem.
-      let r;
-      for (let i = 0; ; i++) {
-        try { r = await fetch(url, { method: "HEAD" }); break; }
-        catch (e) { if (i >= 3) { problems.push(`${rel}/${p}: ${e.message} at ${url}`); return; } await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i)); }
-      }
+    const files = new Map(all.map((it) => [urlFor(it.hash, it.p), it])), dropped = [];
+    const check = async ([url, { p, rel }]) => {
+      const r = await patientFetch(url, { method: "HEAD" });
       if (r.status !== 200) { problems.push(`${rel}/${p}: ${r.status} at ${url}`); return; }
       // Narration is streamed: players seek with byte ranges, and Safari won't play audio without them.
       if (AUDIO_EXT.test(p)) {
-        audio++;
         const want = TYPES[extname(p).slice(1).toLowerCase()];
         const type = r.headers.get("content-type") || "";
+        const g = await patientFetch(url, { headers: { range: "bytes=0-1" } });
+        audio++;
         if (!type.startsWith(want)) problems.push(`${rel}/${p}: served as "${type}", not ${want}, at ${url}`);
-        const g = await fetch(url, { headers: { range: "bytes=0-1" } }).catch((e) => ({ status: e.message }));
         if (g.status !== 206) problems.push(`${rel}/${p}: a byte-range request got ${g.status}, not 206, at ${url}`);
         else await g.arrayBuffer();
       }
-    });
+    };
+    await pool([...files], 24, (f) => check(f).catch(() => dropped.push(f)));
+    // In a rush of 10,000 requests a few connections stay dropped through every retry. Ask for those again, a few at a time.
+    if (dropped.length) console.log(`verify: ${dropped.length} files asked for again after dropped connections`);
+    await pool(dropped, 3, (f) => check(f).catch((e) => problems.push(`${f[1].rel}/${f[1].p}: ${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ""} at ${f[0]}`)));
   }
   for (const m of problems) console.error(m);
   console.log(`verify: ${all.length} manifest entries in ${folders.length} folders${remote ? `, ${audio} audio files checked for type and byte ranges` : ""}, ${problems.length} problems`);

@@ -14,7 +14,7 @@ const HOME = "https://liberfree.org/", CODE = "https://github.com/liberfree-org/
 /** Every site page, and the header link it belongs under. The reader at /read/ is an app that works
  *  offline with its own look, so it takes only the head. */
 export const PAGES = {
-  "": "", "authors/": "authors/", "check/": "write/", "components/": "", "extensions/": "", "plugin/": "write/", "spec/": "spec/", "stores/": "",
+  "": "", "authors/": "authors/", "badge/": "", "check/": "write/", "components/": "", "extensions/": "", "plugin/": "write/", "spec/": "spec/", "stores/": "",
   "write/": "write/", "write/guide/": "write/", "read/": null,
   "help/": "help/", "help/basics/": "help/", "help/iphone/": "help/", "help/android/": "help/", "help/computer/": "help/", "help/e-readers/": "help/",
 };

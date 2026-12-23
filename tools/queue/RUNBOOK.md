@@ -146,6 +146,27 @@ countryside; write `"map": "skipped: why"`. A "places discussed" map is fine for
 of Nations, Paradise Lost "places named"). Invented-but-real-based places (Hardy's Wessex) get the real
 towns.
 
+**Facing pictures (Charlie, 22 Dec 2026: the standard for every illustrated book):** pictures show on the
+page facing the passage they belong to.
+1. `"layout": "facing"` in books/<slug>/book.json. `tools/liber-book-config.py` sets it for any book with a
+   pictures layer; set it by hand in a book that skips that script.
+2. Place each picture at the paragraph it shows, not at the start of its chapter. Chapter-heading art goes
+   at the heading.
+3. Check it: `python3 -m http.server -d books 8765 &`, then
+   `node tools/facing-check.mjs http://localhost:8765 <slugs>`. It turns every page and fails if a
+   page with a picture of its own faces another one. Where several share a page, one shows there and the others wait
+   for the next pages without a picture; look at each one it lists as late.
+
+**Translations:** a book with a `translation` layer also gets it as a tab on the facing page, passage beside passage,
+with any picture for that page above it. Add `"first": true` to the layer in book.json to open the facing page on it,
+for a book whose own words need it (Chaucer). Without it, the book opens on its pictures or map.
+
+**A map drawn for the book:** with both `period` and `today` in layers/places.json, one row of buttons holds them all.
+`"first": true` in `period` opens the map on the old map. Give `period` an `id` of its own: the reader's pick is kept under it.
+
+Facing pages need a landscape screen 720px or wider. Phones and upright tablets keep one page: the Pictures
+tab gets a dot when the page has a picture. Books made before this rule: `node tools/facing-check.mjs --list`.
+
 **Travel books (Charlie, 19 Dec 2026: the standard for every travel book):** any journey book (travel,
 exploration, voyage, expedition; everything on the "Travel the world" and "By Water" paths) always gets:
 1. a places map with the route drawn leg by leg (`routes` in tools/<slug>/places.json; a `"world": true`
