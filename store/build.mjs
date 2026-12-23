@@ -617,31 +617,32 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 
 // ---------- membership: the three levels, their benefits and cost ----------
 // Edit the levels here: the table is on /membership/, About, Help and the Account page. In a narrow column each row becomes
-// its own block, with the column names repeated (data-label). "more" lines go under the cost. The public pages show the real
-// price: the free first year is only offered with a coupon, a gift or a Christmas card (Charlie, 12-23).
+// its own block, with the column names repeated (data-label). "more" lines go under the cost, and "button" is the level's
+// one button on /membership/. The public pages show the real price: the free first year is only offered with a coupon, a gift
+// or a Christmas card (Charlie, 12-23).
 const LEVELS = [
   { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
-    cost: "Free", more: ["No account needed"] },
+    cost: "Free", more: ["No account needed"], button: ["Start browsing", "../browse/"] },
   { name: "Member", plus: "Everything in Anon, plus:",
     benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
-    cost: "Free", more: ["A verified email and a password"] },
+    cost: "Free", more: ["A verified email and a password"], button: ["Join free", "../account/?level=member"] },
   { name: "Sponsor", plus: "Everything in Member, plus:",
     benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
-    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"] },
+    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"], button: ["Become a Sponsor", "../account/?level=sponsor"] },
 ];
-const levelCost = (c) => `<strong>${esc(c.cost)}</strong>${c.more.map((x) => `<p>${esc(x)}</p>`).join("")}`;
-const levelTable = `<div class="levels-box"><table class="levels">
+const levelRows = (levels, cost) => `<div class="levels-box"><table class="levels">
 <thead><tr><th scope="col">Level</th><th scope="col">Benefits</th><th scope="col">Cost</th></tr></thead>
-<tbody>${LEVELS.map((l) => `<tr>
+<tbody>${levels.map((l) => `<tr>
 <th scope="row">${esc(l.name)}</th>
 <td data-label="Benefits">${l.plus ? `<p>${esc(l.plus)}</p>` : ""}<ul>${l.benefits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td>
-<td data-label="Cost">${levelCost(l)}</td>
+<td data-label="Cost">${cost(l)}</td>
 </tr>`).join("\n")}</tbody>
-</table></div>
-<p class="small" data-paid-over>Paid plans open later. Until then you can become a Sponsor with a coupon or a gift.</p>
-<div data-paid hidden><p class="actions"><a class="btn primary" href="/account/?plan=year">$50 a year</a> <a class="btn" href="/account/?plan=month">$5 a month</a> <a class="btn" href="/account/?plan=bitcoin">$40 a year in bitcoin</a></p>
-<p class="small">Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page. Bitcoin is one payment for one year.</p></div>
-<p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
+</table></div>`;
+const levelCost = (l) => `<strong>${esc(l.cost)}</strong>${l.more.map((x) => `<p>${esc(x)}</p>`).join("")}`;
+const usOnlyNote = `<p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
+const levelTable = `${levelRows(LEVELS, levelCost)}
+<p><a href="/membership/">Choose or change your level ›</a></p>
+${usOnlyNote}`;
 
 // ---------- about ----------
 mkdirSync(join(dist, "about"), { recursive: true });
@@ -672,7 +673,6 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p>Our whole catalog is a public <a href="../opds/">OPDS feed</a>, the open standard reading apps use to browse a bookstore. Add <code>${SITE}/opds/catalog.json</code> to any app that supports OPDS.</p>
 <h2 id="membership">Membership</h2>
 ${levelTable}
-<p><a href="../account/">Join free or sign in ›</a></p>
 <h2>Your privacy</h2>
 <p>We count visits without cookies or personal data. No account is needed to read. A free <a href="../account/">account</a> is optional: it keeps your quotes and backs up your notes, private to you, and you can export or delete them any time.</p>
 <h2>Contact</h2>
@@ -715,20 +715,49 @@ ${levelTable}
 }));
 
 // ---------- membership page ----------
+// Three pages in one: each visitor sees only what fits them (site/membership.js). Signed out: one button per level, and the
+// level is chosen here, so joining doesn't ask again. A Member: the upgrade. A Sponsor: what they have, nothing to buy.
+const sponsorLevel = LEVELS.find((l) => l.name === "Sponsor");
+const PLAN_BUTTONS = [["year", "$50 a year"], ["month", "$5 a month"], ["bitcoin", "$40 a year in bitcoin"]];
+const planButtons = `<div class="plan-buttons" data-paid>${PLAN_BUTTONS.map(([k, label]) => `<button class="btn${k === "year" ? " primary" : ""}" type="button" data-plan="${k}"${k === "bitcoin" ? " hidden" : ""}>${esc(label)}</button>`).join("")}</div>`;
+const planNote = `<p class="small" data-paid>Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page, and you stay a Sponsor to the end of the time you paid for. Bitcoin is one payment for one year.</p>
+<p class="small" data-paid-over hidden>Card and bitcoin payments are closed just now. You can still become a Sponsor with a coupon.</p>`;
 mkdirSync(join(dist, "membership"), { recursive: true });
 writeFileSync(join(dist, "membership", "index.html"), page({
   title: "Membership · Bookstream",
   desc: "Anon, Member or Sponsor: the benefits and cost of each level of Bookstream.",
   depth: "../", path: "membership/",
   body: `
-<article class="membership">
+<article class="membership" id="membership">
+<div data-view="out">
 <h1>Membership</h1>
-<p class="lede">Read without an account, join for free, or sponsor Bookstream and give books away.</p>
-${levelTable}
-<p class="actions"><a class="btn primary" href="../account/">Join or sign in</a></p>
-<form class="coupon-form" action="../account/" method="get"><label>Have a coupon? <input name="coupon" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Code"></label><button class="btn">Use it</button></form>
+<p class="lede">Already have an account? <a href="../account/?mode=signin&amp;then=/membership/">Sign in</a></p>
+${levelRows(LEVELS, (l) => `${levelCost(l)}<p class="level-go"><a class="btn${l === sponsorLevel ? " primary" : ""}" href="${l.button[1]}">${esc(l.button[0])}</a></p>`)}
+${usOnlyNote}
+</div>
+<div data-view="wait" hidden><h1>Membership</h1><p role="status">Checking your membership…</p></div>
+<div data-view="member" hidden>
+<h1>You’re a Member</h1>
+<p class="lede" data-ended hidden></p>
+<h2>Upgrade to Sponsor</h2>
+${levelRows([{ ...sponsorLevel, plus: "Everything you have now, plus:" }], () => planButtons)}
+<p class="err" role="alert" data-err></p>
+${planNote}
+<details class="coupon"><summary>Have a coupon?</summary><form class="coupon-form" action="../account/" method="get"><label>Coupon <input name="coupon" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><button class="btn">Use it</button></form></details>
+${usOnlyNote}
+</div>
+<div data-view="sponsor" hidden>
+<h1 data-title>You’re a Sponsor</h1>
+<p class="lede" data-status></p>
+<p class="actions"><a class="btn primary" href="../browse/">Give a book</a> <a class="btn" href="../account/">Manage my plan</a></p>
+<p class="small" data-give>To give a book, open its page and press <strong>Give as a gift</strong>. It’s free, as often as you like.</p>
+<div data-stay hidden><h2>Stay a Sponsor</h2><p>New time is added to what you have left.</p>${planButtons}<p class="err" role="alert" data-err></p>${planNote}</div>
+</div>
 </article>
-<script defer src="../account.js"></script>`,
+<script>try{if(localStorage.getItem("bookstream:session")){document.querySelector("[data-view=out]").hidden=true;document.querySelector("[data-view=wait]").hidden=false}}catch(e){}</script>
+<script defer src="../account.js"></script>
+<script defer src="../lightning.js"></script>
+<script defer src="../membership.js"></script>`,
 }));
 
 // ---------- Christmas card: send someone the free first Sponsor year (site/christmas.js) ----------
@@ -810,7 +839,7 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
     `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div>
-<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable.replace(/<div data-paid[\s\S]*?<\/div>\n/, "")}</section></article>`], // the page draws its own plan buttons
+<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable}</section></article>`],
   ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
     `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
 ]) {

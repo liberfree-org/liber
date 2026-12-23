@@ -270,6 +270,12 @@ select { font-size: 16px; }
   .levels td { margin-top: 0.7rem; }
   .levels td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
 }
+.levels .level-go { margin-top: 0.8rem; }
+.plan-buttons { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.levels .plan-buttons { flex-direction: column; align-items: stretch; max-width: 17rem; }
+.coupon { margin: 1rem 0; }
+.coupon summary { color: var(--accent); cursor: pointer; padding: 0.5rem 0; }
+.coupon .coupon-form { margin: 0.5rem 0 1rem; }
 /* The free first Sponsor year: gift pages, the account page and the paywall */
 .join-sponsor { margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 0.9rem; background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .join-sponsor p { margin: 0 0 0.7rem; }
