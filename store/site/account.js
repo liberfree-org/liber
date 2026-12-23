@@ -62,7 +62,7 @@
     }).then(function (r) {
       return r.text().then(function (t) {
         var j = t ? JSON.parse(t) : null;
-        if (!r.ok) throw new Error((j && (j.message || j.msg)) || ("Error " + r.status));
+        if (!r.ok) { var er = new Error((j && (j.message || j.msg)) || ("Error " + r.status)); er.status = r.status; throw er; }
         return j;
       });
     });
@@ -74,15 +74,18 @@
   var here = new URLSearchParams(location.search), hash = here.get("token_hash"), arriving = false;
   var fromLink = /access_token=/.test(location.hash) || !!hash, linkError = /^#(.*&)?error=/.test(location.hash);
   if (linkError) history.replaceState(null, "", location.pathname + location.search);
+  var tag = here.get("j");
+  if (tag) { here.delete("j"); history.replaceState(null, "", location.pathname + (here.toString() ? "?" + here : "") + location.hash); }
   if (hash) {
     var kind = here.get("type") || "email";
     here.delete("token_hash"); here.delete("type");
     history.replaceState(null, "", location.pathname + (here.toString() ? "?" + here : ""));
     arriving = true;
-    auth("verify", { type: kind, token_hash: hash }).then(function (d) { setSession(d); return true; }, function (e) { api.linkError = !signedIn(); return false; })
+    auth("verify", { type: kind, token_hash: hash }).then(function (d) { setSession(d); return ownPassword(d.user); }, function (e) { api.linkError = !signedIn(); return false; })
       .then(function (ok) {
         api.arriving = false;
         if (ok) return afterSignIn();
+        if (signedIn()) return;   /* on the way to choosing a password */
         if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
       }).catch(function () {});
   } else if (fromLink) {
@@ -93,15 +96,31 @@
     fetch(API + "/auth/v1/user", { headers: { apikey: KEY, Authorization: "Bearer " + q.access_token } })
       .then(function (r) { return r.json(); }).then(function (u) {
         var s = load(SESSION, null); if (s) { s.email = u.email; s.user_id = u.id; save(SESSION, s); }
-        afterSignIn();
+        return ownPassword(u).then(function (ok) { if (ok) return afterSignIn(); });
       }).catch(function () {});
+  }
+
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(hex); }
+  /* An email's button just confirmed this account. Its password must be the one typed for that very email: anyone can type
+     someone else's address into Join. Each join puts a random tag in its own link (?j=) and only the tag's hash on the
+     account (join_again in Supabase). If they differ, the owner chooses a new password before anything else. */
+  function ownPassword(u) {
+    var kept = u && u.user_metadata && u.user_metadata.join;
+    if (!kept || !u.email_confirmed_at || Math.abs(new Date(u.last_sign_in_at) - new Date(u.email_confirmed_at)) > 10000) return Promise.resolve(true);
+    return (tag ? sha(tag) : Promise.resolve("")).then(function (h) {
+      if (h === kept) return true;
+      here.set("reset", "1");
+      location.replace(ACCOUNT_URL + "?" + here);
+      return false;
+    });
   }
 
   /* ---------- joining and signing in ----------
      Join: an email and a password, then the button in one email. Used by the Account page and the Christmas card. */
   /* The email just sent, kept on this device for an hour: phones often reload a page after a trip to the mail app.
      { email, how: join | forgot | link, back, t }. The password is never kept. */
-  var SENT = "bookstream:sent", LAST = "";
+  var SENT = "bookstream:sent", LAST = "", unsaved = null;
   function sent(v) {
     if (v !== undefined) { if (v) LAST = v.email; save(SENT, v); return v; }
     v = load(SENT, null);
@@ -119,19 +138,37 @@
     var to = "?redirect_to=" + encodeURIComponent(v.back);
     return v.how === "join" ? auth("resend" + to, { type: "signup", email: v.email }) : auth("otp" + to, { email: v.email, create_user: false });
   }
-  /* data goes to the email's wording too: supabase/templates/confirm.html. */
+  /* data goes to the email's wording too: supabase/templates/confirm.html. join_again comes first: Supabase drops the
+     password of someone who joined before and never pressed the button. */
   function join(email, password, search) {
-    var v = { email: email, how: "join", back: backTo(search === undefined ? location.search : search), t: Date.now() };
-    return auth("signup?redirect_to=" + encodeURIComponent(v.back), { email: email, password: password, data: { has_password: true, gift: /[?&]card=1(&|$)/.test(v.back) } }).then(function (d) {
+    var back = backTo(search === undefined ? location.search : search), gift = /[?&]card=1(&|$)/.test(back);
+    var t = hex(crypto.getRandomValues(new Uint8Array(16)));
+    var v = { email: email, how: "join", back: back + "&j=" + t, t: Date.now() };
+    unsaved = null;
+    return rest("rpc/join_again", { method: "POST", body: { p_email: email, p_password: password, p_tag: t, p_gift: gift } }).catch(function (e) {
+      if (e.status !== 404) throw e;   /* the function isn’t there yet: join as before */
+    }).then(function (r) {
+      if (r === "wait") { var e = new Error(); e.status = 429; throw e; }
+      return sha(t);
+    }).then(function (h) {
+      return auth("signup?redirect_to=" + encodeURIComponent(v.back), { email: email, password: password, data: { has_password: true, gift: gift, join: h } });
+    }).then(function (d) {
       var u = d.user || d;
-      if (!u.identities || u.identities.length) { sent(v); return; }
+      if (!u.identities || u.identities.length) { unsaved = { email: email, password: password }; sent(v); return; }
       /* They have an account already, and no email was sent. The right password signs them in; otherwise the email does. */
       return signIn(email, password).catch(function () {
-        v.how = "link";
-        return mail(v).then(function () { sent(v); });
+        v.how = "link"; v.back = back;
+        return mail(v).then(function () { unsaved = { email: email, password: password }; sent(v); });
       });
     }).catch(function (e) { throw plain(e); });
   }
+  /* An account that still has no password: once the email's button signs this browser in, the tab where they typed one saves it. */
+  window.addEventListener("storage", function () {
+    var s = load(SESSION, null), p = unsaved;
+    if (!p || !s || (s.email || "").toLowerCase() !== p.email.toLowerCase()) return;
+    unsaved = null;
+    membership().then(function (m) { if (m && !m.has_password) return api.setPassword(p.password); }).catch(function () {});
+  });
   function signIn(email, password) {
     return auth("token?grant_type=password", { email: email, password: password }).then(function (d) { setSession(d); return afterSignIn(); }, function (e) {
       /* Joined, but never pressed the button: send it again. */
@@ -278,10 +315,10 @@
   function afterSignIn() {
     savePending().catch(function () {});
     seeDevice(true); syncList();
-    return Promise.all([restorePurchases(), membership().catch(function () { return null; })]).then(function (x) {
+    return restorePurchases().then(function () {
       save(RESTORED, Date.now()); tagBuyForms();
-      /* Someone with no password yet, or who forgot it, chooses one first; the Account page goes on from there. */
-      if (((x[1] && !x[1].has_password) || /[?&]reset=1(&|$)/.test(location.search)) && typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      /* Someone who forgot their password chooses one first; the Account page goes on from there. */
+      if (/[?&]reset=1(&|$)/.test(location.search) && typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
       else goOn();
     });
   }
