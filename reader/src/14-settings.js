@@ -89,11 +89,18 @@
     st.textContent = STYLES("language");
     document.head.appendChild(st);
   }
+  /* Each edition in its own words ("about" in book.json): a translation by Claude says so, Homer's own Greek doesn't. */
+  function editionAbout(eds, on) {
+    if (on && on.about) return esc(on.about) + (on.ai && !/\bAI\b/.test(on.about) ? ' · <span class="lx-ai">AI-written</span>' : "");
+    return eds.every(function (l) { return !l.about || /AI-translated/i.test(l.about); }) ? '<span class="lx-ai">AI-translated, corrections welcome</span>' : "";
+  }
+  function languageAbout(eds, on) {
+    return on && on.about ? editionAbout(eds, on) : ("The whole book in another language, paragraph by paragraph, at the same place. " + editionAbout(eds, on)).trim();
+  }
   function languageRow() {
     langStyle();
     var eds = editions(false), on = editionOn(eds);
-    return '<label class="lx-toggle lx-lang"><span><strong>Language</strong><small>The whole book in another language, paragraph by paragraph, at the same place. ' +
-      '<span class="lx-ai">AI-translated, corrections welcome</span></small></span><select data-edition aria-label="Language">' +
+    return '<label class="lx-toggle lx-lang"><span><strong>Language</strong><small data-edition-about>' + languageAbout(eds, on) + '</small></span><select data-edition aria-label="Language">' +
       '<option value="">' + esc(originalName()) + "</option>" +
       eds.map(function (l) { return '<option value="' + esc(l.id) + '"' + (on && on.id === l.id ? " selected" : "") + ' lang="' + esc(l.lang || "") + '">' + esc(l.badge || l.title) + "</option>"; }).join("") +
       "</select></label>";
@@ -217,11 +224,7 @@
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
         "<small>The map sits beside the page and " + (nonFiction() ? "shows the places each page names." : "follows the story.") + "</small></span></label>" : "") +
       (layerInfo("audio") && canSpeak() ? '<div class="lx-kicker">Read to me</div><div class="lx-voice">' +
-        '<label><input type="radio" name="lx-voice" value="recording"' + (load("liber:voice", "recording") !== "device" ? " checked" : "") +
-        "><span><strong>" + esc((layerData.audio && recordingInfo(layerData.audio.chapters && layerData.audio.chapters[file]).reader) || "Human recording") + "</strong><small>" +
-        esc(recordingAbout(layerData.audio && layerData.audio.chapters && layerData.audio.chapters[file])) + "</small></span></label>" +
-        '<label><input type="radio" name="lx-voice" value="device"' + (load("liber:voice", "recording") === "device" ? " checked" : "") +
-        "><span><strong>Your device’s voice</strong><small>Works offline. Sounds like your phone.</small></span></label></div>" : "") +
+        voiceRows() + "</div>" : "") +
       (isChapter && manifest ? '<div class="lx-ext-block"' + (installed().length ? "" : " hidden") + '><div class="lx-kicker">Extensions</div><div class="lx-ext-mine">' + extensionRows() + "</div>" +
         '<div class="lx-extras"><a href="#" data-ext-find>Find extensions ›</a></div></div>' : "") +
       plateBlock() +
@@ -310,7 +313,7 @@
     function syncAll() {
       s.querySelectorAll("[data-layer]").forEach(function (b) { b.checked = isOn(b.dataset.layer); });
       var ed = s.querySelector("[data-edition]"), now = editionOn(editions(false));
-      if (ed) ed.value = now ? now.id : "";
+      if (ed) { ed.value = now ? now.id : ""; s.querySelector("[data-edition-about]").innerHTML = languageAbout(editions(false), now); }
       syncFollow();
     }
     s.querySelectorAll("[data-layer]").forEach(function (box) {
@@ -321,14 +324,7 @@
     });
     var edSel = s.querySelector("[data-edition]");
     if (edSel) edSel.addEventListener("change", function () { chooseEdition(edSel.value).then(function () { syncAll(); if (tabsBar) { tabNow = tabText = edSel.value ? "text2" : "text"; relabelLang(); markTabs(); } }); });
-    s.querySelectorAll('[name="lx-voice"]').forEach(function (r) {
-      r.addEventListener("change", function () {
-        save("liber:voice", r.value);
-        if (!listen) return;
-        var at = listen.idx >= 0 ? (listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx]) : null;
-        stopListening(); closeSheet(); startListening(at);
-      });
-    });
+    voiceHooks(s);
     var follow = s.querySelector("[data-follow]");
     if (follow) follow.addEventListener("change", function () { if (follow.checked) { closeSheet(); keepMap(); } else letMapGo(); });
     syncFollow();

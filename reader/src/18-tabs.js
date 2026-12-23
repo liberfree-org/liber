@@ -329,7 +329,8 @@
     if (langMenuBox) { closeLangMenu(true); return; }
     var eds = editions(true), on = editionOn(eds);
     var opts = [{ id: "", label: originalName() }].concat(eds.map(function (l) { return { id: l.id, label: l.badge || l.title, lang: l.lang }; }));
-    tabMenu("text2", "Language", opts, on ? on.id : "", '<div class="lx-lm-ai"><span class="lx-ai">AI-translated, corrections welcome</span></div>', function (id) {
+    var about = editionAbout(eds, on);
+    tabMenu("text2", "Language", opts, on ? on.id : "", about ? '<div class="lx-lm-ai">' + about + "</div>" : "", function (id) {
       closePanel();
       tabNow = tabText = id ? "text2" : "text"; markTabs();
       chooseEdition(id).then(function () { relabelLang(); relayout(); tabDots(); });

@@ -263,9 +263,17 @@ export async function verify(folders, { remote = false } = {}) {
       }
     };
     await pool([...files], 24, (f) => check(f).catch(() => dropped.push(f)));
-    // In a rush of 10,000 requests a few connections stay dropped through every retry. Ask for those again, a few at a time.
-    if (dropped.length) console.log(`verify: ${dropped.length} files asked for again after dropped connections`);
-    await pool(dropped, 3, (f) => check(f).catch((e) => problems.push(`${f[1].rel}/${f[1].p}: ${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ""} at ${f[0]}`)));
+    // In a rush of 10,000 requests a few connections stay dropped through every retry. Ask for those again, a few at a
+    // time, in up to three rounds with a pause between. A file that is really missing answers 404 and is a problem at once.
+    let left = dropped, last = new Map();
+    for (let round = 1; left.length && round <= 3; round++) {
+      console.log(`verify: ${left.length} files asked for again after dropped connections`);
+      if (round > 1) await new Promise((ok) => setTimeout(ok, 15000));
+      const again = [];
+      await pool(left, 3, (f) => check(f).catch((e) => { again.push(f); last.set(f, e); }));
+      left = again;
+    }
+    for (const f of left) { const e = last.get(f); problems.push(`${f[1].rel}/${f[1].p}: ${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ""} at ${f[0]}`); }
   }
   for (const m of problems) console.error(m);
   console.log(`verify: ${all.length} manifest entries in ${folders.length} folders${remote ? `, ${audio} audio files checked for type and byte ranges` : ""}, ${problems.length} problems`);

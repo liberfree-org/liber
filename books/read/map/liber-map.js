@@ -472,7 +472,7 @@
             el.classList.toggle("lx-pin-page", (pageIds || []).indexOf(id) >= 0 && id !== s.scene);
           }
         });
-        map.getSource("journey").setData({ type: "FeatureCollection", features: s.journey.length > 1 ? [lineOf(s.journey, s.byId)] : [] });
+        map.getSource("journey").setData({ type: "FeatureCollection", features: d.trail !== false && s.journey.length > 1 ? [lineOf(s.journey, s.byId)] : [] });
         map.getSource("routes").setData({ type: "FeatureCollection", features: s.routes.map(function (r) { return lineOf(r.route, s.byId); }) });
         if (key === last) return;
         last = key;

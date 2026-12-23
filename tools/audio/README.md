@@ -62,3 +62,15 @@ leave it out (or `""`) for just "Read by Charles Stack". LibriVox is credited on
 `page` or `archive` is LibriVox's. `licence` is shown as written in ⚙ > Read to me; `page`, if
 given, links the reader's name.
 Sections may cover only some chapters; the rest fall back to the device voice.
+
+## A second reader for the same book
+
+`layers/audio.json` is the first reader. List the others in it, and readers pick one in ⚙ > Read to me (kept for that
+book):
+
+```json
+"voices": [{"id": "chamberlain", "label": "David Chamberlain, in Greek", "lang": "grc", "file": "layers/audio-chamberlain.json"}]
+```
+
+Each `file` has the same shape as `audio.json`, with its own `reader`, `licence` and `chapters`. A voice may cover only
+some chapters: the first reader reads the rest, and Settings says so. libercheck checks every voice.
