@@ -8,7 +8,7 @@ import previewBooks from "../preview-books.json";
 import renamed from "../renamed.json";
 import rightsData from "../rights.json";
 import { unavailable, paywall, notFound } from "./pages.js";
-import { heldSlugs, ipCountry, deployed } from "./pass.js";
+import { heldSlugs, isSponsor, sponsored, ipCountry, deployed } from "./pass.js";
 
 const live = new Set(catalog.books.map((b) => b.slug));
 // Books in review are known on preview deployments only (see preview-books.json).
@@ -18,7 +18,7 @@ const bookPages = new Set([...live, ...others]);
 const bookPagesOnPreview = new Set([...liveOnPreview, ...others]);
 const paths = new Set(pathsData.paths.map((p) => p.slug));
 // Top-level store folders and files (store/site, store/build.mjs).
-const STORE = new Set(["browse", "authors", "genres", "series", "search", "about", "help", "account", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
+const STORE = new Set(["browse", "authors", "genres", "series", "search", "about", "help", "account", "membership", "quotes", "opds", "shelf", "covers", "extensions", "tiles", "api", "_vercel",
   "store.css", "store.js", "lightning.js", "gift.js", "gift-page.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "catalog.json", "sitemap.xml", "robots.txt", "404.html", "index.html"]);
 
 // The middleware's matcher: pages and downloads, plus each book's data, pictures and audio, so territorial rights
@@ -83,7 +83,7 @@ function allowedHere(request, env, b) {
 
 // ---------- paid books ----------
 // A priced book's store page, contents page and free preview chapters stay open to everyone; its other
-// chapters, its .liber file and its .epub need a pass (pass.js). No DRM: once bought, the .liber file is the reader's to keep.
+// chapters, its .liber file and its .epub need a pass or a Sponsor (pass.js). No DRM: once bought, the .liber file is the reader's to keep.
 const paid = new Map(catalog.books.filter((b) => b.price > 0).map((b) => [b.slug, b]));
 
 function lockedSlug(pathname) {
@@ -98,7 +98,7 @@ function lockedSlug(pathname) {
 const mine = (slug) => [slug, ...(aliases.get(slug) || [])];
 async function owns(request, env, slug) {
   const held = await heldSlugs(request, env);
-  return mine(slug).some((x) => held.includes(x));
+  return mine(slug).some((x) => held.includes(x)) || (sponsored(paid.get(slug)) && (await isSponsor(request, env)));
 }
 
 export async function gate(request, env, url) {

@@ -1,15 +1,16 @@
 // Gifts: a reader buys a book for someone else, by card (Stripe) or Lightning (Strike), and gets a gift link to send.
 //   POST /api/checkout  book=<slug>&gift=1[&to_name=&from_name=&note=]   (api.js) -> Stripe, then /gift/?c=<code>&sent=1
 //   POST /api/lightning book=<slug>&gift=1[&to_name=...]                  (lightning.js) -> invoice; paid -> the same page
+//   POST /api/give      book=<slug>&access_token=[&to_name=...]           a Sponsor's gift: free, no limit -> { code }
 //   GET  /gift/?c=<code>         the gift page. The giftee sees the book, who it's from and the note, and an
 //                                "Open my gift" button. With &sent=1 (or on the buyer's device) it shows the buyer the
 //                                link to copy, email or share instead.
 //   POST /api/gift  c=<code>[&access_token=]   claims the gift (once): the book goes on this device's pass, and on the
 //                                reader's account if they are signed in; then the book page opens.
 // The gift and its sale live in Supabase (edge function bookstream-purchases, /gift route; table gifts). A gift purchase
-// never counts as the buyer's own book. US-ONLY books (rights.json) are sold by card to US billing addresses only, and
-// a gift of one opens only for a giftee in the US.
-import { passCookies, heldSlugs, book, paid, canSellHere, deployed, allowedIn } from "./pass.js";
+// never counts as the buyer's own book. US-ONLY books (rights.json) can't be given (Charlie, 12-23); a gift of one made
+// before that opens only for a giftee in the US.
+import { passCookies, heldSlugs, isSponsor, sponsored, giftable, book, paid, canSellHere, deployed, allowedIn } from "./pass.js";
 
 export const GIFT_CODE = /^[A-Za-z0-9]{16}$/;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -26,17 +27,41 @@ export async function edgeGift(env, body) {
   return { status: r.status, data: await r.json().catch(() => ({})) };
 }
 
+const newGift = (env, slug, form, extra = {}) => edgeGift(env, {
+  create: true, slug, ...extra,
+  to_name: clean(form.get("to_name"), 80).replace(/\n/g, " ") || null,
+  from_name: clean(form.get("from_name"), 80).replace(/\n/g, " ") || null,
+  note: clean(form.get("note"), 500) || null,
+}).catch((e) => ({ status: 0, data: String(e) }));
+
 // Makes an unpaid gift for the book from the buyer's form fields; answers its code, or "" if Supabase refused.
 export async function makeGift(env, slug, form) {
-  const { status, data } = await edgeGift(env, {
-    create: true, slug,
-    to_name: clean(form.get("to_name"), 80).replace(/\n/g, " ") || null,
-    from_name: clean(form.get("from_name"), 80).replace(/\n/g, " ") || null,
-    note: clean(form.get("note"), 500) || null,
-  }).catch((e) => ({ status: 0, data: String(e) }));
+  const { status, data } = await newGift(env, slug, form);
   if (status !== 200 || !GIFT_CODE.test(data.code || "")) { console.log("make gift failed", status, JSON.stringify(data).slice(0, 200)); return ""; }
   return data.code;
 }
+
+// POST /api/give: a Sponsor gives a book, free and as often as they like. Supabase checks the account is a Sponsor.
+export async function give(request, env) {
+  const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  if (request.method !== "POST") return new Response("Method not allowed.\n", { status: 405, headers: { allow: "POST" } });
+  const form = new URLSearchParams(await request.text());
+  const b = paid(form.get("book"));
+  if (!giftable(b) || !sponsored(b)) return json(404, { error: "This book can't be given as a gift." });
+  const token = (form.get("access_token") || "").slice(0, 4096);
+  if (!token) return json(401, { error: "Sign in first." });
+  const { status, data } = await newGift(env, b.slug, form, { sponsor: true, access_token: token });
+  if (status === 200 && GIFT_CODE.test(data.code || "")) return json(200, { code: data.code });
+  if (status === 401) return json(401, { error: "Sign in first." });
+  if (status === 403) return json(403, { error: "Free gifts are for Sponsors." });
+  console.log("sponsor gift failed", status, JSON.stringify(data).slice(0, 200));
+  return json(502, { error: "Gifts are not available right now. Please try again in a minute." });
+}
+
+// Under a gift: how the reader can give books too. account.js shows it while the free first year is open, to readers who
+// aren't Sponsors already.
+const JOIN = `<aside class="join-sponsor" data-offer hidden><p><strong>Give books like this yourself.</strong> Become a Sponsor: every $0.99 book free, and as many gifts as you like. Your first year is free, no card.</p>
+<p><a class="btn" href="/membership/?via=gift">Become a Sponsor</a></p></aside>`;
 
 const shell = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Bookstream</title>
@@ -72,7 +97,7 @@ ${bookLine(b)}
 <a class="btn" href="mailto:?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}">Email it</a>
 <button class="btn" type="button" data-share hidden>Share…</button></p>
 ${view.claimed ? `<p><strong>Opened.</strong> ${to === "them" ? "The gift" : "Your gift to " + to} has been opened.</p>` : ""}
-<p class="small">The link opens the book once, for the first person who presses "Open my gift", so send it only to ${to}. Bought with an email? Your gifts are listed on <a href="/account/">your account page</a>, with their links.</p>
+<p class="small">The link opens the book once, for the first person who presses "Open my gift", so send it only to ${to}. Signed in, or bought with your account's email? Your gifts are listed on <a href="/account/">your account page</a>, with their links.</p>
 ${view.claimed ? "" : `<section class="gift-remind" aria-labelledby="remind-h"><h2 id="remind-h">Send it later?</h2>
 <p class="small">Put a reminder in your calendar for the day you want to send it, a birthday or a holiday. The gift link is in the reminder. Bookstream keeps no date and sends nothing.</p>
 <p><label>Remind me on <input type="date" name="when" required></label></p>
@@ -93,6 +118,7 @@ ${error ? `<p class="gift-error" role="alert">${error}</p>` : ""}
 <form method="post" action="/api/gift" class="gift-claim"><input type="hidden" name="c" value="${code}"><input type="hidden" name="access_token" value="">
 <button class="btn primary">Open my gift</button></form>
 <p class="small gift-acct">Have a Bookstream account? <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">Sign in first</a> and the book opens on every device where you sign in. Without one, it opens on this device.</p>
+${JOIN}
 <script>
 (function () {
   var f = document.querySelector(".gift-claim");
@@ -132,7 +158,7 @@ export async function giftPage(request, env, url) {
   }
   if (sent) return html(200, shell("Your gift is ready", buyerView(url, b, view, code)));
   if (view.claimed) {
-    const mine = (await heldSlugs(request, env)).includes(b.slug);
+    const mine = (await heldSlugs(request, env)).includes(b.slug) || (sponsored(b) && (await isSponsor(request, env)));
     return html(200, shell("Gift opened", `<h1>This gift has been opened</h1>${bookLine(b)}
 ${mine ? `<p>It's on this device: <a class="btn primary" href="/${esc(b.slug)}/">Read it</a></p>`
   : `<p>Someone has already opened it. If that was you, open it on the device you used, or <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">sign in</a> with the account you used and press Open my gift again.</p>
