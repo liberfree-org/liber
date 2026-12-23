@@ -1,6 +1,7 @@
 :root { color-scheme: light dark; --ink: #16202a; --muted: #5b6670; --bg: #ffffff; --line: #e3e7ea; --accent: #0f6e6a; --accent-ink: #ffffff; }
 @media (prefers-color-scheme: dark) { :root { --ink: #e9eef1; --muted: #9aa6ae; --bg: #0f1418; --line: #26313a; --accent: #3fb5ad; --accent-ink: #0b1215; } }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 .top { display: flex; align-items: baseline; gap: 0.9rem; flex-wrap: wrap; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
@@ -132,7 +133,6 @@ main, .foot { overflow-wrap: break-word; }
 .acct .q figcaption, .acct .q-act { color: var(--muted, #666); font-size: 0.9rem; }
 .acct .q-note { margin: 0.4rem 0; font-style: italic; }
 .acct button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
-.acct [hidden] { display: none; }
 /* ---------- reader page (/account/) ---------- */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .btn.want[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -143,13 +143,14 @@ main, .foot { overflow-wrap: break-word; }
 .me-sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
 .me-act { margin: 0.5rem 0 0; }
 .me-badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
-.me-badge.premium { background: #b8860b; border-color: #b8860b; color: #fff; }
-.me-badge.free { border-color: var(--accent); color: var(--accent); }
+.me-badge.sponsor { background: #b8860b; border-color: #b8860b; color: #fff; }
+.me-badge.member { border-color: var(--accent); color: var(--accent); }
 .me-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0 0 0.5rem; }
 .me-stat { border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.55rem 0.3rem; text-align: center; }
 .me-stat b { display: block; font-size: 1.3rem; line-height: 1.2; }
 .me-stat span { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.2; }
 .me-sec { border-top: 1px solid var(--line); padding: 0.4rem 0 0.8rem; }
+.me-sec.first { border-top: 0; }
 .me-sec h2 { font-size: 1.15rem; margin: 1rem 0 0.6rem; }
 .me-tabs { display: flex; gap: 0.3rem; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.25rem; border-radius: 999px; margin: 0 0 0.9rem; }
 .me-tabs button { flex: 1; font: 600 0.9rem system-ui, sans-serif; border: 0; border-radius: 999px; padding: 0.5rem 0.3rem; background: transparent; color: var(--ink); cursor: pointer; }
@@ -240,6 +241,7 @@ select { font-size: 16px; }
 .gift-remind input[type=date] { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); margin-left: 0.5rem; }
 
 /* ---------- membership: the three levels ---------- */
+.levels-box { container-type: inline-size; }
 .levels { width: 100%; border-collapse: collapse; }
 .levels th, .levels td { padding: 1.2rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
 .levels thead th { padding-top: 0; padding-bottom: 0.6rem; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
@@ -250,7 +252,11 @@ select { font-size: 16px; }
 .levels p { margin: 0.15rem 0 0; color: var(--muted); }
 .levels ul { margin: 0.15rem 0 0; padding-left: 1.2rem; }
 .levels li { margin: 0.25rem 0; }
-@media (max-width: 40rem) {
+@container (max-width: 48rem) {
+  .levels tbody th { width: 6.5rem; font-size: 1.15rem; }
+  .levels td:last-child { width: 12.5rem; padding-right: 0; }
+}
+@container (max-width: 36rem) {
   .levels thead { position: absolute; left: -9999px; }
   .levels, .levels tbody, .levels tr, .levels th, .levels td, .levels td:last-child { display: block; width: auto; }
   .levels tr { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -258,3 +264,7 @@ select { font-size: 16px; }
   .levels td { margin-top: 0.7rem; }
   .levels td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
 }
+/* The free first Sponsor year: gift pages, the account page and the paywall */
+.join-sponsor { margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 0.9rem; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.join-sponsor p { margin: 0 0 0.7rem; }
+.join-sponsor p:last-child { margin: 0; }

@@ -3,6 +3,7 @@
 //   POST /bookstream-purchases/pass    Called by the store's own API only (x-pass-key header):
 //        { session_id } or { access_token } -> { email, slugs, purchases: [{ slug, country }] } the reader owns.
 //        country is the billing country, so the store can hold back US-ONLY books (store/rights.json).
+//        With { access_token } it also says sponsor_until (an ISO time) while the reader is a Sponsor, else null.
 //   POST /bookstream-purchases/lightning  Called by the store's Worker only (x-pass-key header), for Lightning (Strike):
 //        { receive_request_id } -> { slug } if that receive request is recorded, else 404.
 //        { receive_request_id, receive_id, slug, email?, referrer?, amount_sats, amount_usd_cents } -> records it
@@ -13,10 +14,12 @@
 //        gift_code (a gift made with /gift): the sale is then that gift's, and a lookup answers { slug, gift }.
 //   POST /bookstream-purchases/gift    Called by the store's Worker only (x-pass-key header), for gifts:
 //        { create: true, slug, to_name?, from_name?, note? } -> { code } (unpaid until its sale is recorded).
+//        { create: true, sponsor: true, access_token, slug, ... } -> { code } of a free gift, ready to send, if the
+//        reader is a Sponsor (else 403). No limit on how many.
 //        { code } -> { slug, to, from, note, paid, refunded, claimed, country } (country: the buyer's billing country).
 //        { code, claim: true, access_token? } -> claims a paid gift once (to the signed-in reader's email, if any):
 //        200 { ...view, ok: true }, or 409 { ...view } if unpaid or already claimed by someone else.
-//   No-charge gifts (gifts.comp = true, made by hand in SQL) have no purchase: they open like paid gifts and are not sales.
+//   No-charge gifts (gifts.comp = true, from Sponsors or made by hand in SQL) have no purchase: they open like paid gifts and are not sales.
 //   Gift sales: the Stripe client_reference_id is g_<code>_<slug>. A gift is never the buyer's own book: /pass leaves
 //   gift purchases out of the buyer's books, adds claimed gifts to the claimer's, and lists the buyer's gifts as given.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
@@ -120,6 +123,17 @@ async function owned(email: string) {
   };
 }
 
+// A Sponsor (members.sponsor_until in the future) reads every $0.99 book and gives them away free.
+async function sponsorUntil(userId: string): Promise<string | null> {
+  const { data } = await db.from("members").select("sponsor_until").eq("user_id", userId).maybeSingle();
+  return data?.sponsor_until && new Date(data.sponsor_until) > new Date() ? data.sponsor_until : null;
+}
+// Free gifts a Sponsor gave, newest first. They stay listed (and keep opening) after the Sponsor year ends.
+async function sponsorGifts(userId: string) {
+  const { data } = await db.from("gifts").select("code,slug,to_name,claimed_at").eq("given_by", userId).order("created_at", { ascending: false }).limit(200);
+  return (data ?? []).map((g) => ({ code: g.code, slug: g.slug, to: g.to_name, claimed: !!g.claimed_at }));
+}
+
 async function onPass(req: Request) {
   const key = await secret("pass_key");
   if (!key || !same(req.headers.get("x-pass-key") || "", key)) return json({ error: "forbidden" }, 403);
@@ -134,6 +148,8 @@ async function onPass(req: Request) {
     const { data, error } = await db.auth.getUser(body.access_token);
     if (error || !data.user?.email) return json({ error: "not signed in" }, 401);
     email = data.user.email.toLowerCase();
+    const [books, until, free] = await Promise.all([owned(email), sponsorUntil(data.user.id), sponsorGifts(data.user.id)]);
+    return json({ email, ...books, given: [...books.given, ...free], sponsor_until: until });
   } else return json({ error: "bad request" }, 400);
   return json({ email, ...(await owned(email)), ...(gift ? { gift } : {}) });
 }
@@ -166,7 +182,15 @@ async function onGift(req: Request) {
     const { data: book } = typeof b.slug === "string" ? await db.from("paid_books").select("slug").eq("slug", b.slug).maybeSingle() : { data: null };
     if (!book) return json({ error: "not a paid book" }, 400);
     await db.from("gifts").delete().is("paid_at", null).lt("created_at", new Date(Date.now() - 7 * 86400e3).toISOString());
-    const row = { slug: book.slug, to_name: clip(b.to_name, 80), from_name: clip(b.from_name, 80), note: clip(b.note, 500) };
+    // A Sponsor's gift costs nothing: it is ready at once, with no sale behind it.
+    let free = {};
+    if (b.sponsor === true) {
+      const { data } = typeof b.access_token === "string" ? await db.auth.getUser(b.access_token) : { data: null };
+      if (!data?.user) return json({ error: "not signed in" }, 401);
+      if (!(await sponsorUntil(data.user.id))) return json({ error: "not a sponsor" }, 403);
+      free = { comp: true, given_by: data.user.id, paid_at: new Date().toISOString() };
+    }
+    const row = { ...free, slug: book.slug, to_name: clip(b.to_name, 80), from_name: clip(b.from_name, 80), note: clip(b.note, 500) };
     for (let i = 0; i < 3; i++) {
       const code = newCode();
       const { error } = await db.from("gifts").insert({ code, ...row });
