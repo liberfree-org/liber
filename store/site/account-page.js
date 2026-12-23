@@ -375,7 +375,7 @@
       (levels ? COUPON : "") +
       '<button class="btn primary" type="submit" data-start>' + (join ? (card ? "Start my free year" : "Join free") : mode === "forgot" ? "Email me" : "Sign in") + "</button></form>" +
       (mode === "signin" ? '<p class="note"><button class="link" type="button" data-mode="forgot">Forgot password?</button></p>' : "") +
-      '<p class="note">' + (join ? 'Already a Member? <button class="link" type="button" data-mode="signin">Sign in</button>' : 'New here? <button class="link" type="button" data-mode="join">' + (card ? "Start your free year" : "Join free") + "</button>") + "</p>";
+      '<p class="note">' + (join ? (card ? 'Already have a Bookstream account? <button class="link" type="button" data-mode="signin">Sign in to add this gift</button>' : 'Already have an account? <button class="link" type="button" data-mode="signin">Sign in</button>') : 'New here? <button class="link" type="button" data-mode="join">' + (card ? "Start your free year" : "Join free") + "</button>") + "</p>";
     checkGift(el);
     var form = el.querySelector("form");
     if (levels) wireLevel(form);
