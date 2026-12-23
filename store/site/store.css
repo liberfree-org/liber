@@ -151,6 +151,12 @@ main, .foot { overflow-wrap: break-word; }
 .me-stat span { display: block; color: var(--muted); font-size: 0.75rem; line-height: 1.2; }
 .me-sec { border-top: 1px solid var(--line); padding: 0.4rem 0 0.8rem; }
 .me-sec.first { border-top: 0; }
+.me.is-steps > .me-sec { display: none; }
+.me-step { max-width: 28rem; margin: 0 auto; }
+.me-sec.me-step h2 { font-size: 1.6rem; line-height: 1.2; margin: 1.2rem 0 0.8rem; }
+.me-sec.me-step .me-here { font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.me-gift { background: #123c31; color: #f6ecd2; border-radius: 0.6rem; padding: 0.8rem 1rem; margin: 0; font-weight: 600; }
+.me-gift.over { background: none; color: var(--ink); border: 1px solid var(--line); }
 .me-sec h2 { font-size: 1.15rem; margin: 1rem 0 0.6rem; }
 .me-tabs { display: flex; gap: 0.3rem; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.25rem; border-radius: 999px; margin: 0 0 0.9rem; }
 .me-tabs button { flex: 1; font: 600 0.9rem system-ui, sans-serif; border: 0; border-radius: 999px; padding: 0.5rem 0.3rem; background: transparent; color: var(--ink); cursor: pointer; }
@@ -290,5 +296,15 @@ select { font-size: 16px; }
 .xmas-worth strong { color: #f2c14e; font-size: 1.15rem; }
 .xmas-card blockquote { margin: 0 0 1.1rem; font: italic 1.15rem/1.5 Georgia, "Times New Roman", serif; color: #f2c14e; }
 .xmas-card a { color: #f2c14e; }
-.xmas-card a.xmas-open { display: inline-block; background: #f2c14e; color: #123c31; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 999px; text-decoration: none; }
+.xmas-card .xmas-open { display: inline-block; border: 0; font: inherit; cursor: pointer; background: #f2c14e; color: #123c31; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 999px; text-decoration: none; }
+.xmas-start { display: grid; gap: 0.8rem; text-align: left; }
+.xmas-start label { display: grid; gap: 0.3rem; font-weight: 600; }
+.xmas-start input { font: inherit; font-weight: normal; padding: 0.65rem 0.75rem; border: 0; border-radius: 0.5rem; width: 100%; box-sizing: border-box; background: #fffaf0; color: #1d1d1d; }
+.xmas-start .xmas-open { margin-top: 0.3rem; }
+.xmas-start .xmas-open:disabled { opacity: 0.6; }
+.xmas-card .xmas-start p { margin: 0; text-align: center; }
+.xmas-start .xmas-fine a { white-space: nowrap; }
+.xmas-start .xmas-fine { font-size: 0.92rem; }
+.xmas-start .xmas-err { color: #ffc9bd; }
+.xmas-start .xmas-err:empty { display: none; }
 @media (max-width: 46rem) { .xmas-cols { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }

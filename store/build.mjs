@@ -700,7 +700,7 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it anywhere.</li>
 </ul>
 <h2 id="account">Your account</h2>
-<p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: give your email, open the link we send you, and choose a password. Forgot it? Ask for a sign-in link on the same page. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
+<p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
 ${levelTable}
 <h3>Sponsors</h3>
 <p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged.</p>
@@ -786,11 +786,20 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
   <blockquote data-note hidden></blockquote>
   <p class="xmas-worth">A one-year Bookstream Sponsor membership<br><s>$50</s> <strong>Free with this gift</strong></p>
   <p>More than ${sponsorBooks} classics to read and keep, and to give to anyone you like.</p>
-  <p data-get hidden><a class="xmas-open" data-offer data-offer-all href="../account/?via=gift&amp;card=1">Open my gift</a></p>
+  <div data-get hidden><div data-offer data-offer-all>
+  <form class="xmas-start" data-start>
+    <label>Email <input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"></label>
+    <label>Password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <button class="xmas-open" type="submit">Start my free year</button>
+    <p class="xmas-err" role="alert"></p>
+    <p class="xmas-fine">No credit card. Already a Member? <a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in</a></p>
+  </form>
+  <p data-member hidden><a class="xmas-open" href="../account/?via=gift&amp;card=1">Start my free year</a></p>
+  </div></div>
   <p data-get hidden><span data-offer-over hidden>All the free years have been taken, so this card can't be opened any more. We're sorry. <a href="../browse/">Read the first chapters of any book free</a>.</span></p>
 </section>
 </div>
-<p class="small" data-get hidden>You join with your email and choose a password. No credit card needed. When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a></p>
+<p class="small" data-get hidden>When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a></p>
 <p class="small" data-make>Cards work until Bookstream has 500 accounts, so tell people to open theirs soon. <a href="../membership/">What a Sponsor gets</a></p>
 </div>
 <script defer src="../account.js"></script>
