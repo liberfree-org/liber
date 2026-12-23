@@ -269,6 +269,12 @@ select { font-size: 16px; }
 .join-sponsor p { margin: 0 0 0.7rem; }
 .join-sponsor p:last-child { margin: 0; }
 
+/* "Have a coupon?" on the Membership and Account pages */
+.coupon-form { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: end; margin: 1.25rem 0; }
+.coupon-form label { display: grid; gap: 0.3rem; font-weight: 600; }
+.coupon-form input { font: inherit; font-weight: normal; width: 12rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); text-transform: uppercase; }
+.coupon-form input::placeholder { text-transform: none; }
+
 /* ---------- Christmas card (/christmas/, site/christmas.js) ---------- */
 .xmas-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2.5rem; align-items: start; }
 .xmas form textarea { display: block; width: 100%; font: inherit; font-weight: normal; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); }
@@ -280,6 +286,8 @@ select { font-size: 16px; }
 .xmas-card p { margin: 0 0 1rem; }
 .xmas-card p:last-child { margin-bottom: 0; }
 .xmas-lead { font-size: 1.15rem; }
+.xmas-worth { padding: 0.8rem 0; border: solid rgb(246 236 210 / 0.3); border-width: 1px 0; }
+.xmas-worth strong { color: #f2c14e; font-size: 1.15rem; }
 .xmas-card blockquote { margin: 0 0 1.1rem; font: italic 1.15rem/1.5 Georgia, "Times New Roman", serif; color: #f2c14e; }
 .xmas-card a { color: #f2c14e; }
 .xmas-card a.xmas-open { display: inline-block; background: #f2c14e; color: #123c31; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 999px; text-decoration: none; }

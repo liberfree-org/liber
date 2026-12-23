@@ -1,4 +1,4 @@
-/* The Christmas card (/christmas/): a gift of a free first year as a Sponsor, sent as a link.
+/* The Christmas card (/christmas/): a gift of a free year as a Sponsor ($50), sent as a link. The page isn't linked or indexed.
    Making a card needs no account and stores nothing: who it's to, who it's from and the note travel in the link
    itself, after the "#", which browsers never send to Bookstream.
      /christmas/                         make a card

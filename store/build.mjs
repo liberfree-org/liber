@@ -617,8 +617,8 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 
 // ---------- membership: the three levels, their benefits and cost ----------
 // Edit the levels here: the table is on /membership/, About, Help and the Account page. In a narrow column each row becomes
-// its own block, with the column names repeated (data-label). "more" lines and the cost may differ while the launch coupon is
-// open (offer) and after it closes (over): account.js shows the right one (data-offer, data-offer-over).
+// its own block, with the column names repeated (data-label). "more" lines go under the cost. The public pages show the real
+// price: the free first year is only offered with a coupon, a gift or a Christmas card (Charlie, 12-23).
 const LEVELS = [
   { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
     cost: "Free", more: ["No account needed"] },
@@ -627,8 +627,7 @@ const LEVELS = [
     cost: "Free", more: ["A verified email and a password"] },
   { name: "Sponsor", plus: "Everything in Member, plus:",
     benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
-    offer: { cost: "Free for your first year", more: ["With the $50 coupon", "Then $50 a year or $5 a month by card, or $40 a year in bitcoin"] },
-    over: { cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"] } },
+    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"] },
 ];
 const levelCost = (c) => `<strong>${esc(c.cost)}</strong>${c.more.map((x) => `<p>${esc(x)}</p>`).join("")}`;
 const levelTable = `<div class="levels-box"><table class="levels">
@@ -636,10 +635,10 @@ const levelTable = `<div class="levels-box"><table class="levels">
 <tbody>${LEVELS.map((l) => `<tr>
 <th scope="row">${esc(l.name)}</th>
 <td data-label="Benefits">${l.plus ? `<p>${esc(l.plus)}</p>` : ""}<ul>${l.benefits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td>
-<td data-label="Cost">${l.offer ? `<div data-offer data-offer-all>${levelCost(l.offer)}</div><div data-offer-over hidden>${levelCost(l.over)}</div>` : levelCost(l)}</td>
+<td data-label="Cost">${levelCost(l)}</td>
 </tr>`).join("\n")}</tbody>
 </table></div>
-<p class="small">Paid plans open later. <span data-offer data-offer-all>When a free year ends you go back to Member, and nothing is charged.</span></p>
+<p class="small">Paid plans open later. Until then you can become a Sponsor with a coupon or a gift.</p>
 <p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
 
 // ---------- about ----------
@@ -702,7 +701,7 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: give your email, open the link we send you, and choose a password. Forgot it? Ask for a sign-in link on the same page. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
 ${levelTable}
 <h3>Sponsors</h3>
-<p data-offer data-offer-all>Your first year as a Sponsor is free. Join, then tap <strong>Use my $50 coupon</strong> on <a href="../account/">your account page</a>. No card.</p>
+<p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged.</p>
 <p>Every $0.99 book opens as soon as you're a Sponsor and signed in. To give one away, open its page and tap <strong>Give as a gift</strong>: you get a link to send, and there's no limit. When your Sponsor time ends, books you downloaded and gifts you gave keep working.</p>
 <p>You can also pair devices with a short code: open <a href="../shelf/#sync">Sync</a> on your shelf.</p>
 <h2>Step-by-step guides</h2>
@@ -724,7 +723,8 @@ writeFileSync(join(dist, "membership", "index.html"), page({
 <h1>Membership</h1>
 <p class="lede">Read without an account, join for free, or sponsor Bookstream and give books away.</p>
 ${levelTable}
-<p class="actions"><a class="btn primary" data-offer href="../account/">Become a Sponsor, free for a year</a> <a class="btn" href="../account/">Join or sign in</a></p>
+<p class="actions"><a class="btn primary" href="../account/">Join or sign in</a></p>
+<form class="coupon-form" action="../account/" method="get"><label>Have a coupon? <input name="coupon" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Code"></label><button class="btn">Use it</button></form>
 </article>
 <script defer src="../account.js"></script>`,
 }));
@@ -746,13 +746,13 @@ mkdirSync(join(dist, "christmas"), { recursive: true });
 writeFileSync(join(dist, "christmas", "index.html"), page({
   title: "A Christmas gift of books · Bookstream",
   desc: `A year of books: more than ${sponsorBooks} classics, free to read, keep and give away.`,
-  depth: "../", path: "christmas/",
+  depth: "../", path: "christmas/", noindex: true,
   image: { url: `${SITE}/christmas-card.png`, w: 1200, h: 630, alt: "Merry Christmas from Bookstream: a Christmas tree made of books" },
   body: `
 <div class="xmas">
 <div data-make>
 <h1>Give a year of books for Christmas</h1>
-<p class="lede">Make a card and send it. Whoever opens it gets a free year as a Bookstream Sponsor. It costs you nothing.</p>
+<p class="lede">Make a card and send it. Whoever opens it gets a year as a Bookstream Sponsor, a $50 membership, free.</p>
 <p data-offer-over hidden><strong>All the free years have been taken,</strong> so new cards can't be opened. You can still <a href="../browse/">give a single book</a>.</p>
 </div>
 <div class="xmas-cols">
@@ -771,12 +771,13 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
   <h2 data-hello>Merry Christmas</h2>
   <p class="xmas-lead" data-lead>A friend is giving you a year of books.</p>
   <blockquote data-note hidden></blockquote>
-  <p>More than ${sponsorBooks} classics to read and keep, and to give to anyone you like. Free for a year, no card needed.</p>
+  <p class="xmas-worth">A one-year Bookstream Sponsor membership<br><s>$50</s> <strong>Free with this gift</strong></p>
+  <p>More than ${sponsorBooks} classics to read and keep, and to give to anyone you like.</p>
   <p data-get hidden><a class="xmas-open" data-offer data-offer-all href="../account/?via=gift&amp;card=1">Open my gift</a></p>
   <p data-get hidden><span data-offer-over hidden>All the free years have been taken, so this card can't be opened any more. We're sorry. <a href="../browse/">Read the first chapters of any book free</a>.</span></p>
 </section>
 </div>
-<p class="small" data-get hidden>You join with your email and choose a password. When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a> · <a href="../christmas/">Make a card of your own</a></p>
+<p class="small" data-get hidden>You join with your email and choose a password. No credit card needed. When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a></p>
 <p class="small" data-make>Cards work until Bookstream has 500 accounts, so tell people to open theirs soon. <a href="../membership/">What a Sponsor gets</a></p>
 </div>
 <script defer src="../account.js"></script>
@@ -847,7 +848,7 @@ const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="but
       <label>A note <textarea name="note" maxlength="500" rows="3" placeholder="A few words for them (optional)"></textarea></label>
       <p class="small gift-buy">After you pay, you get a gift link to send them by email or message. It opens the book once, theirs to keep.</p>
       <p class="gift-pay gift-buy"><button class="btn primary">Pay by card · ${money(b.price)}</button><button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button></p>
-      ${b.sponsor === false ? "" : `<p class="small gift-buy" data-offer hidden>Sponsors give books free, as many as they like. <a href="../../membership/">Your first year is free ›</a></p>
+      ${b.sponsor === false ? "" : `<p class="small gift-buy" data-not-sponsor hidden>Sponsors give books free, as many as they like. <a href="../../membership/">See membership ›</a></p>
       <p class="small gift-sponsor" hidden>Free, because you're a Sponsor. You get a gift link to send them by email or message.</p>
       <p><button class="btn primary gift-free" hidden>Make my gift link</button></p>`}
       <p class="gift-error gift-err" role="alert"></p>
@@ -883,7 +884,7 @@ for (const b of books) {
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small by-buying">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p>
       <p class="small by-sponsor" hidden>Free with your Sponsor membership.</p></div>
-    ${b.sponsor === false ? "" : `<p class="small" data-offer hidden>Or read every $0.99 book free: <a href="../../membership/">become a Sponsor</a>. Your first year is free, no card.</p>`}
+    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="../../membership/">See membership ›</a></p>`}
     <script>/* Once bought (the bs_owned cookie, set with the reader's pass), or for a Sponsor (bs_level), swap Buy for Read and Download. */
     (function () {
       var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
@@ -919,7 +920,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "christmas/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
