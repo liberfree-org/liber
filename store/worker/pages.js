@@ -54,7 +54,7 @@ export function paywall(b, path, mine) {
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
-${b.sponsor === false ? "" : `<p class="small" data-offer hidden>Or read every $0.99 book free: <a href="/membership/">become a Sponsor</a>. Your first year is free, no card.</p>`}
+${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="/membership/">See membership ›</a></p>`}
 </article>
 </main>
 <script src="/account.js"></script>

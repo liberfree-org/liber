@@ -359,9 +359,10 @@
       var i = document.createElement("input"); i.type = "hidden"; i.name = "email"; i.value = e; f.appendChild(i);
     });
   }
-  /* Anything marked data-offer speaks of the free first Sponsor year: it shows while the coupon is open, to readers who
-     aren't Sponsors. data-offer-over shows once the coupon has closed. */
+  /* Anything marked data-offer gives the coupon (gifts and Christmas cards): it shows while the coupon is open, to readers
+     who aren't Sponsors. data-offer-over shows once the coupon has closed. data-not-sponsor shows to anyone who isn't a Sponsor. */
   function showOffer() {
+    if (!sponsorHere()) document.querySelectorAll("[data-not-sponsor]").forEach(function (el) { el.hidden = false; });
     var on = document.querySelectorAll("[data-offer]"), over = document.querySelectorAll("[data-offer-over]");
     if (!on.length && !over.length) return;
     offer().then(function (o) {

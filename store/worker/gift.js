@@ -58,10 +58,10 @@ export async function give(request, env) {
   return json(502, { error: "Gifts are not available right now. Please try again in a minute." });
 }
 
-// Under a gift: how the reader can give books too. account.js shows it while the free first year is open, to readers who
+// Under a gift: how the reader can give books too. account.js shows it while the coupon is open, to readers who
 // aren't Sponsors already.
-const JOIN = `<aside class="join-sponsor" data-offer hidden><p><strong>Give books like this yourself.</strong> Become a Sponsor: every $0.99 book free, and as many gifts as you like. Your first year is free, no card.</p>
-<p><a class="btn" href="/membership/?via=gift">Become a Sponsor</a></p></aside>`;
+const JOIN = `<aside class="join-sponsor" data-offer hidden><p><strong>Give books like this yourself.</strong> Your gift comes with a coupon for a year as a Bookstream Sponsor: every $0.99 book free, and as many gifts as you like. It's a $50 membership, free with this gift. No credit card.</p>
+<p><a class="btn" href="/account/?via=gift&amp;card=1">Use my coupon</a></p></aside>`;
 
 const shell = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Bookstream</title>
