@@ -16,6 +16,7 @@
 //        { code } -> { slug, to, from, note, paid, refunded, claimed, country } (country: the buyer's billing country).
 //        { code, claim: true, access_token? } -> claims a paid gift once (to the signed-in reader's email, if any):
 //        200 { ...view, ok: true }, or 409 { ...view } if unpaid or already claimed by someone else.
+//   No-charge gifts (gifts.comp = true, made by hand in SQL) have no purchase: they open like paid gifts and are not sales.
 //   Gift sales: the Stripe client_reference_id is g_<code>_<slug>. A gift is never the buyer's own book: /pass leaves
 //   gift purchases out of the buyer's books, adds claimed gifts to the claimer's, and lists the buyer's gifts as given.
 // Secrets live in table public.bookstream_config (service role only): stripe_webhook_secret (whsec_...)
@@ -102,12 +103,13 @@ async function owned(email: string) {
   const { data } = await db.from("purchases").select("slug,billing_country,gift_code").ilike("email", like).is("refunded_at", null);
   const rows = data ?? [];
   const mine = rows.filter((r) => !r.gift_code);
-  const { data: got } = await db.from("gifts").select("code").ilike("claimed_email", like);
-  const codes = (got ?? []).map((g) => g.code);
+  const { data: got } = await db.from("gifts").select("code,slug,comp").ilike("claimed_email", like);
+  const codes = (got ?? []).filter((g) => !g.comp).map((g) => g.code);
   const { data: gifted } = codes.length
     ? await db.from("purchases").select("slug,billing_country").in("gift_code", codes).is("refunded_at", null)
     : { data: [] };
-  const all = [...mine, ...(gifted ?? [])];
+  const comps = (got ?? []).filter((g) => g.comp).map((g) => ({ slug: g.slug, billing_country: null }));
+  const all = [...mine, ...(gifted ?? []), ...comps];
   const givenCodes = rows.filter((r) => r.gift_code).map((r) => r.gift_code);
   const { data: given } = givenCodes.length
     ? await db.from("gifts").select("code,slug,to_name,claimed_at,created_at").in("code", givenCodes).order("created_at")
@@ -179,7 +181,7 @@ async function onGift(req: Request) {
   const { data: p } = await db.from("purchases").select("billing_country,refunded_at").eq("gift_code", g.code).maybeSingle();
   const view = {
     slug: g.slug, to: g.to_name, from: g.from_name, note: g.note,
-    paid: !!p && !p.refunded_at, refunded: !!p?.refunded_at, claimed: !!g.claimed_at, country: p?.billing_country ?? null,
+    paid: g.comp ? true : !!p && !p.refunded_at, refunded: !g.comp && !!p?.refunded_at, claimed: !!g.claimed_at, country: p?.billing_country ?? null,
   };
   if (b.claim !== true) return json(view);
   if (!view.paid) return json(view, 409);
