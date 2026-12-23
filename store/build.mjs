@@ -621,13 +621,13 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 // price: the free first year is only offered with a coupon, a gift or a Christmas card (Charlie, 12-23).
 const LEVELS = [
   { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
-    cost: "Free", more: ["No account needed"] },
+    cost: "Free", more: ["No account needed"], go: ["Browse books", "/browse/"] },
   { name: "Member", plus: "Everything in Anon, plus:",
     benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
-    cost: "Free", more: ["A verified email and a password"] },
+    cost: "Free", more: ["A verified email and a password"], go: ["Join free", "/account/"] },
   { name: "Sponsor", plus: "Everything in Member, plus:",
     benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
-    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"] },
+    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"], go: ["Become a Sponsor", "/account/?level=sponsor"] },
 ];
 const levelCost = (c) => `<strong>${esc(c.cost)}</strong>${c.more.map((x) => `<p>${esc(x)}</p>`).join("")}`;
 const levelTable = `<div class="levels-box"><table class="levels">
@@ -635,12 +635,11 @@ const levelTable = `<div class="levels-box"><table class="levels">
 <tbody>${LEVELS.map((l) => `<tr>
 <th scope="row">${esc(l.name)}</th>
 <td data-label="Benefits">${l.plus ? `<p>${esc(l.plus)}</p>` : ""}<ul>${l.benefits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td>
-<td data-label="Cost">${levelCost(l)}</td>
+<td data-label="Cost">${levelCost(l)}<p class="level-go"><a class="btn${l.name === "Sponsor" ? " primary" : ""}" href="${l.go[1]}">${l.go[0]}</a></p></td>
 </tr>`).join("\n")}</tbody>
 </table></div>
-<p class="small" data-paid-over>Paid plans open later. Until then you can become a Sponsor with a coupon or a gift.</p>
-<div data-paid hidden><p class="actions"><a class="btn primary" href="/account/?plan=year">$50 a year</a> <a class="btn" href="/account/?plan=month">$5 a month</a> <a class="btn" href="/account/?plan=bitcoin">$40 a year in bitcoin</a></p>
-<p class="small">Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page. Bitcoin is one payment for one year.</p></div>
+<p class="small" data-paid-over hidden>Card and bitcoin payments are paused just now. A coupon or a gift still works.</p>
+<div data-paid hidden><p class="small">Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page. Bitcoin is one payment for one year.</p></div>
 <p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
 
 // ---------- about ----------
@@ -703,7 +702,7 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
 ${levelTable}
 <h3>Sponsors</h3>
-<p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged.</p>
+<p>Have a coupon? Press <a href="../account/?level=sponsor">Become a Sponsor</a> and type it there. When a coupon year ends you go back to Member, and nothing is charged.</p>
 <p>Every $0.99 book opens as soon as you're a Sponsor and signed in. To give one away, open its page and tap <strong>Give as a gift</strong>: you get a link to send, and there's no limit. When your Sponsor time ends, books you downloaded and gifts you gave keep working.</p>
 <p>You can also pair devices with a short code: open <a href="../shelf/#sync">Sync</a> on your shelf.</p>
 <h2>Step-by-step guides</h2>
@@ -725,8 +724,7 @@ writeFileSync(join(dist, "membership", "index.html"), page({
 <h1>Membership</h1>
 <p class="lede">Read without an account, join for free, or sponsor Bookstream and give books away.</p>
 ${levelTable}
-<p class="actions"><a class="btn primary" href="../account/">Join or sign in</a></p>
-<form class="coupon-form" action="../account/" method="get"><label>Have a coupon? <input name="coupon" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Code"></label><button class="btn">Use it</button></form>
+<p>Already a Member? <a href="../account/?mode=signin">Sign in</a>. Have a coupon? Choose <a href="../account/?level=sponsor">Become a Sponsor</a> and type it there.</p>
 </article>
 <script defer src="../account.js"></script>`,
 }));
@@ -810,7 +808,7 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
     `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div>
-<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable.replace(/<div data-paid[\s\S]*?<\/div>\n/, "")}</section></article>`], // the page draws its own plan buttons
+<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable.replace(/<div data-paid[\s\S]*?<\/div>\n/, "").replace(/<p class="level-go">.*?<\/p>/g, "")}</section></article>`], // the page draws its own plan buttons
   ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
     `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
 ]) {
