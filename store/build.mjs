@@ -730,15 +730,26 @@ ${levelTable}
 }));
 
 // ---------- Christmas card: send someone the free first Sponsor year (site/christmas.js) ----------
-// The picture is a Christmas tree made of books. Each book: width, color, and the color of its bands.
+// The picture is a Christmas tree made of books lying in a stack, each with its title on the spine and its
+// pages showing at one end. Each book: title, width, color. textLength keeps a title inside its spine in any font.
 const xmasTree = (() => {
-  const rows = [[26, "#c8452f"], [48, "#2f7d5b"], [70, "#d9a441"], [92, "#8f2d24"], [114, "#3f8f6c"], [136, "#b98a2f"], [158, "#c8452f"]];
-  const books = rows.map(([w, c], i) => {
-    const y = 40 + i * 21, x = 100 - w / 2 + (i % 2 ? 3 : -3);
-    return `<rect x="${x}" y="${y}" width="${w}" height="19" rx="2.5" fill="${c}"/>` +
-      (w > 40 ? `<path d="M${x + 8} ${y}v19M${x + w - 8} ${y}v19" stroke="#f6ecd2" stroke-opacity=".75" stroke-width="2"/>` : "");
+  const rows = [["Emma", 62, "#c8452f"], ["Walden", 80, "#2f7d5b"], ["Moby-Dick", 98, "#a8741a"], ["Little Women", 118, "#8f2d24"],
+    ["Treasure Island", 138, "#2f7d5b"], ["A Christmas Carol", 160, "#a8741a"], ["Pride and Prejudice", 182, "#c8452f"]];
+  const h = 23, ends = 15;
+  const books = rows.map(([title, w, color], i) => {
+    const y = 42 + i * (h + 1), x = 110 - w / 2 + (i % 2 ? 2 : -2);
+    const spine = w - ends, long = Math.min(spine - 22, title.length * 5.6 + 8);
+    // Drawn with the pages at the right; every other book is turned around, title kept the right way.
+    const lines = [7, 10, 13, 16].map((d) => `M${spine} ${d}h${ends - 2.5}`).join("");
+    const mid = i % 2 ? w - spine / 2 : spine / 2;
+    return `<g transform="translate(${x} ${y})"><g${i % 2 ? ` transform="matrix(-1 0 0 1 ${w} 0)"` : ""}>` +
+      `<rect width="${w}" height="${h}" rx="2" fill="${color}"/><rect width="${w}" height="${h}" rx="2" fill="#000" fill-opacity=".28"/>` +
+      `<rect x="${spine - 2}" y="3" width="${ends - 0.5}" height="${h - 6}" fill="#f6ecd2"/><path d="${lines}" stroke="#a8936a" stroke-width=".8"/>` +
+      `<path d="M4 0H${spine}V${h}H4Q0 ${h} 0 ${h - 4}V4Q0 0 4 0z" fill="${color}"/>` +
+      `<path d="M5.5 0v${h}M8 0v${h}M${spine - 5.5} 0v${h}M${spine - 8} 0v${h}" stroke="#f2d58a" stroke-width="1.1"/></g>` +
+      `<text x="${mid}" y="15.5" text-anchor="middle" textLength="${long}" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#fff6dc">${title}</text></g>`;
   }).join("");
-  return `<svg class="xmas-tree" viewBox="0 0 200 214" aria-hidden="true" focusable="false"><path d="M100 6l5.3 10.8 11.900 1.700-8.600 8.400 2 11.900L100 33.200l-10.600 5.600 2-11.900-8.600-8.400 11.900-1.700z" fill="#f2c14e"/>${books}<rect x="88" y="187" width="24" height="21" rx="2" fill="#6d4a2c"/></svg>`;
+  return `<svg class="xmas-tree" viewBox="0 0 220 230" aria-hidden="true" focusable="false"><path transform="translate(10 2)" d="M100 6l5.3 10.8 11.900 1.700-8.600 8.400 2 11.900L100 33.200l-10.600 5.600 2-11.900-8.600-8.400 11.900-1.700z" fill="#f2c14e"/>${books}<rect x="98" y="210" width="24" height="19" rx="2" fill="#6d4a2c"/></svg>`;
 })();
 // Only the books every reader can open: not the ones limited to one country.
 const sponsorBooks = Math.floor(live.filter((b) => b.price > 0 && b.sponsor !== false && !b.rights).length / 50) * 50;
