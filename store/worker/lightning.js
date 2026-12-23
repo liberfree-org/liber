@@ -10,7 +10,7 @@
 //        the key needs scope partner.webhooks.manage). Answers Strike's reply.
 // Gifts (worker/gift.js): POST with gift=1 (and to_name, from_name, note) makes the sale a gift. Once paid, the check
 // answers { state: "paid", slug, gift: <code> } and sets no pass (the book is the giftee's), and the claim link opens
-// the buyer's gift page (/gift/?c=<code>&sent=1) instead of the book.
+// the buyer's gift page (/gift/?c=<code>) instead of the book.
 // A Sponsor year (worker/sponsor.js): $40 in sats at the current rate. Its token names the reader's account instead of a
 // book; once paid, the check answers { state: "paid", sponsor: true } and the claim link opens the account page.
 // The token holds the receive request id, the book, the email and the share code, sealed with PASS_SECRET, so
@@ -21,7 +21,7 @@
 //      PASS_SECRET, PASS_KEY, PURCHASES_URL. Without STRIKE_API_KEY the button stays hidden.
 import qrcode from "./qrcode.js";
 import { passCookies, paid } from "./pass.js";
-import { makeGift } from "./gift.js";
+import { makeGift, gaveCookie } from "./gift.js";
 
 const STRIKE = "https://api.strike.me/v1";
 const EXPIRY = 600; // seconds the sats price holds (the plan's 10-minute lock)
@@ -241,8 +241,9 @@ async function status(request, env, url) {
   if (o.u) return go ? Response.redirect(new URL("/account/?sponsor=thanks", url).toString(), 303) : json({ state: res.state, ...(res.sponsor ? { sponsor: true } : {}) });
   // A gift's book goes to whoever claims the gift, not to this device.
   if (res.state === "paid" && !res.gift) for (const c of await passCookies([res.slug], request, env)) headers.append("set-cookie", c);
+  if (res.state === "paid" && res.gift) headers.append("set-cookie", gaveCookie(res.gift, request));
   if (go) {
-    headers.set("location", res.state === "paid" ? (res.gift ? `/gift/?c=${res.gift}&sent=1` : `/books/${res.slug}/?bought=1`)
+    headers.set("location", res.state === "paid" ? (res.gift ? `/gift/?c=${res.gift}` : `/books/${res.slug}/?bought=1`)
       : o.g ? `/books/${o.s}/?lngift=${encodeURIComponent(url.searchParams.get("t"))}` : `/books/${o.s}/?ln=${encodeURIComponent(url.searchParams.get("t"))}`);
     headers.set("cache-control", "no-store");
     return new Response(null, { status: 303, headers });

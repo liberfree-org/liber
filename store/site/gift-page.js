@@ -1,4 +1,4 @@
-/* The buyer's gift page (/gift/?c=<code>&sent=1, made by worker/gift.js): Copy link, Share, and "Add to calendar".
+/* The giver's gift page (/gift/?c=<code>, made by worker/gift.js): Copy link, Share, and "Add to calendar".
    The page's data (gift code, link, message, names) is in <script type="application/json" id="gift-data">.
    The calendar reminder is made here on the device (an .ics file, or a Google Calendar link): Bookstream keeps no date
    and sends nothing (Charlie, 12-22: no Bookstream-sent gift email). */
@@ -6,10 +6,13 @@
   var el = document.getElementById("gift-data");
   if (!el) return;
   var d; try { d = JSON.parse(el.textContent); } catch (e) { return; }
-  /* This device bought the gift: opening the link here shows this page, not "Open my gift". */
-  try { var k = "bookstream:gifts", g = JSON.parse(localStorage.getItem(k) || "[]"); if (g.indexOf(d.code) < 0) { g.push(d.code); localStorage.setItem(k, JSON.stringify(g.slice(-50))); } } catch (e) {}
   var c = document.querySelector("[data-copy]");
-  if (c) c.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(d.link); c.textContent = "Copied"; };
+  if (c) c.onclick = function () {
+    var box = document.querySelector(".gift-link input"), say = document.querySelector(".gift-copied"), who = d.to || "your friend";
+    var ok = function () { c.textContent = "Copied"; say.textContent = "Now paste it into a text or email to " + who + "."; };
+    var old = function () { box.select(); try { if (document.execCommand("copy")) return ok(); } catch (e) {} say.textContent = "Press and hold the link above to copy it."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.link).then(ok, old); else old();
+  };
   var s = document.querySelector("[data-share]");
   if (s && navigator.share) { s.hidden = false; s.onclick = function () { navigator.share({ title: d.subject, text: d.body.replace(/Open your gift here: .*\n$/, ""), url: d.link }).catch(function () {}); }; }
 

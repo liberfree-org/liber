@@ -254,7 +254,11 @@ select { font-size: 16px; }
 .gift-link input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); }
 .gift-error { color: #b3261e; }
 .gift-remind { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid var(--line); }
-.gift-remind h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.gift-remind summary { cursor: pointer; font-weight: 600; }
+.gift-send { margin: 1.25rem 0 0.75rem; padding: 1rem; border: 2px solid var(--accent); border-radius: 0.75rem; }
+.gift-send p { margin: 0 0 0.75rem; }
+.gift-send .gift-copied { margin: 0; }
+.gift-copied:empty { display: none; }
 .gift-remind input[type=date] { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); margin-left: 0.5rem; }
 
 /* ---------- membership: the three levels ---------- */

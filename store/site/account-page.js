@@ -287,7 +287,7 @@
       return '<li><a class="me-cover" href="/books/' + esc(g.slug) + '/"><img src="/covers/' + esc(g.slug) + '.jpg" alt="" loading="lazy"></a>' +
         '<div class="me-bk"><a class="me-t" href="/books/' + esc(g.slug) + '/">' + esc(c.t || g.slug) + "</a>" +
         '<div class="me-where">' + (g.to ? "For " + esc(g.to) + " · " : "") + (g.claimed ? "Opened" : "Not opened yet") + "</div>" +
-        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1">Gift link</a></div>') + "</div></li>";
+        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '">Gift link</a></div>') + "</div></li>";
     }).join("") + "</ul>";
   }
 
