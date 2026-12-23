@@ -824,7 +824,12 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
     <p class="xmas-fine">No credit card needed.</p>
     <p class="xmas-have">Already have a Bookstream account?<br><a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in to add this gift</a></p>
   </form>
-  <p data-member hidden><a class="xmas-open" href="../account/?via=gift&amp;card=1">Start my free year</a></p>
+  <div class="xmas-start" data-member hidden>
+    <p>You're signed in as <strong data-email></strong>.</p>
+    <p data-has hidden></p>
+    <a class="xmas-open" data-add href="../account/?via=gift&amp;card=1&amp;add=1">Add this gift to my account</a>
+    <p class="xmas-have"><button type="button" data-other>Use a different email</button></p>
+  </div>
   </div></div>
   <p data-get hidden><span data-offer-over hidden>All the free years have been taken, so this card can't be opened any more. We're sorry. <a href="../browse/">Read the first chapters of any book free</a>.</span></p>
 </section>

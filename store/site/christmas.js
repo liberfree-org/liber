@@ -63,14 +63,34 @@
     share.addEventListener("click", function () { var d = typed(); navigator.share({ title: "A Christmas gift for you", text: "Merry Christmas" + (d.to ? ", " + d.to : "") + "!", url: link(d) }).catch(function () {}); });
   }
 
-  /* Starting the year, right on the card. Someone signed in already only needs the button. */
+  /* Starting the year, right on the card. It always opens as a card: someone signed in already sees which account the gift
+     would go to, and nothing is added until they press. */
   var A = window.LiberAccount, NEXT = "?via=gift&card=1", start = card.querySelector("[data-start]"), member = card.querySelector("[data-member]");
-  if (A && A.signedIn()) { start.hidden = true; member.hidden = false; }
+  function who() {
+    var on = !!(A && A.signedIn());
+    start.hidden = on; member.hidden = !on;
+    if (!on) return;
+    var has = member.querySelector("[data-has]"), add = member.querySelector("[data-add]");
+    member.querySelector("[data-email]").textContent = A.email() || "a Bookstream Member";
+    has.hidden = true; add.hidden = false;
+    A.membership().then(function (m) {
+      if (!A.signedIn()) { who(); return; }   /* the sign-in had run out */
+      if (!m || !m.sponsor) return;
+      has.textContent = "That account is a Sponsor already, until " + new Date(m.sponsor_until).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + ".";
+      has.hidden = false; add.hidden = true;
+    }).catch(function () {});
+  }
+  member.querySelector("[data-other]").addEventListener("click", function (e) {
+    var b = e.currentTarget; b.disabled = true;
+    A.signOut().then(function () { b.disabled = false; who(); start.email.focus(); });
+  });
+  who();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) who(); });
   start.addEventListener("submit", function (e) {
     e.preventDefault();
     var b = start.querySelector("button"), bad = start.querySelector("[role=alert]");
     b.disabled = true; bad.textContent = "";
-    A.join(start.email.value.trim(), start.password.value, NEXT).then(function () { location.href = "/account/" + NEXT; })
+    A.join(start.email.value.trim(), start.password.value, NEXT).then(function () { location.href = "/account/" + NEXT + (A.signedIn() ? "&add=1" : ""); })
       .catch(function (x) { bad.textContent = x.message; b.disabled = false; });
   });
 

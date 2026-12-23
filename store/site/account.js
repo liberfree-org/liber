@@ -62,7 +62,7 @@
     }).then(function (r) {
       return r.text().then(function (t) {
         var j = t ? JSON.parse(t) : null;
-        if (!r.ok) throw new Error((j && (j.message || j.msg)) || ("Error " + r.status));
+        if (!r.ok) { var er = new Error((j && (j.message || j.msg)) || ("Error " + r.status)); er.status = r.status; throw er; }
         return j;
       });
     });
@@ -145,14 +145,16 @@
     var t = hex(crypto.getRandomValues(new Uint8Array(16)));
     var v = { email: email, how: "join", back: back + "&j=" + t, t: Date.now() };
     unsaved = null;
-    return rest("rpc/join_again", { method: "POST", body: { p_email: email, p_password: password, p_tag: t, p_gift: gift } }).then(function (r) {
+    return rest("rpc/join_again", { method: "POST", body: { p_email: email, p_password: password, p_tag: t, p_gift: gift } }).catch(function (e) {
+      if (e.status !== 404) throw e;   /* the function isn’t there yet: join as before */
+    }).then(function (r) {
       if (r === "wait") { var e = new Error(); e.status = 429; throw e; }
       return sha(t);
     }).then(function (h) {
       return auth("signup?redirect_to=" + encodeURIComponent(v.back), { email: email, password: password, data: { has_password: true, gift: gift, join: h } });
     }).then(function (d) {
       var u = d.user || d;
-      if (!u.identities || u.identities.length) { sent(v); return; }
+      if (!u.identities || u.identities.length) { unsaved = { email: email, password: password }; sent(v); return; }
       /* They have an account already, and no email was sent. The right password signs them in; otherwise the email does. */
       return signIn(email, password).catch(function () {
         v.how = "link"; v.back = back;
@@ -160,7 +162,7 @@
       });
     }).catch(function (e) { throw plain(e); });
   }
-  /* An old account with no password at all: once the email's button signs this browser in, the tab where they typed one saves it. */
+  /* An account that still has no password: once the email's button signs this browser in, the tab where they typed one saves it. */
   window.addEventListener("storage", function () {
     var s = load(SESSION, null), p = unsaved;
     if (!p || !s || (s.email || "").toLowerCase() !== p.email.toLowerCase()) return;
