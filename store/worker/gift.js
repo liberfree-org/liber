@@ -3,10 +3,11 @@
 //   POST /api/lightning book=<slug>&gift=1[&to_name=...]                  (lightning.js) -> invoice; paid -> the same page
 //   POST /api/give      book=<slug>&access_token=[&to_name=...]           a Sponsor's gift: free, no limit -> { code }
 //   GET  /gift/?c=<code>         the gift page. The giftee sees the book, who it's from and the note, and an
-//                                "Open my gift" button. The giver sees the link to copy, email or share instead. Both have
-//                                this one address, so copying it from the address bar always sends the gift (Charlie,
-//                                12-23). The bs_gave cookie says which gifts this device gave; &sent=1 (old links, and
-//                                the wait for a payment) only redirects here and proves nothing.
+//                                "Open my gift" button. Everyone who opens this address sees that, the giver too (Charlie,
+//                                12-23: a sent link must never open the giver's page).
+//   GET  /gift/?c=<code>&sent=1  the giver's page, with the link to copy, email or share: only on a device that gave the
+//                                gift (cookie bs_gave), else it redirects to the gift. It changes its own address to the
+//                                plain one at once, so copying the address bar also sends the gift.
 //   POST /api/gift  c=<code>[&access_token=]   claims the gift (once): the book goes on this device's pass, and on the
 //                                reader's account if they are signed in; then the book page opens.
 // The gift and its sale live in Supabase (edge function bookstream-purchases, /gift route; table gifts). A gift purchase
@@ -17,8 +18,7 @@ import { passCookies, heldSlugs, isSponsor, sponsored, giftable, book, paid, can
 export const GIFT_CODE = /^[A-Za-z0-9]{16}$/;
 
 // The gifts given from this device: codes joined by ".", newest first. It only picks which page to show; the gift's
-// address already shows the same book, names and note to anyone who has it. The gift page's script also sets it for a
-// signed-in giver on another device.
+// address already shows the same book, names and note to anyone who has it. The account page's "Gift link" sets it too.
 const GAVE_MAX = 30, GAVE_AGE = 365 * 24 * 3600;
 const gaveCodes = (request) => (((request.headers.get("cookie") || "").match(/(?:^|;\s*)bs_gave=([A-Za-z0-9.]+)/) || [])[1] || "").split(".").filter((c) => GIFT_CODE.test(c));
 export function gaveCookie(code, request) {
@@ -96,7 +96,7 @@ function bookLine(b) {
   <span><strong>${esc(b.title)}</strong><br>${esc(b.author)}</span></p>`;
 }
 
-function buyerView(url, b, view, code) {
+function buyerView(url, b, view, code, mine) {
   const link = new URL(`/gift/?c=${code}`, url).toString();
   const to = view.to ? esc(view.to) : "your friend";
   const subject = `A book for you: ${b.title}`;
@@ -104,9 +104,11 @@ function buyerView(url, b, view, code) {
   const listed = `<p class="small">Signed in, or bought with your account's email? Your gifts and their links are on <a href="/account/">your account page</a>.</p>`;
   if (view.claimed) return `<h1>Your gift was opened</h1>
 ${bookLine(b)}
+${mine ? `<p>The book is on this device: <a class="btn primary" href="/${esc(b.slug)}/">Read it</a></p>` : ""}
 <p>${view.to ? to : "Your friend"} has the book now. There's nothing more to send: this link opened once and won't open for anyone else.</p>
 ${listed}`;
-  return `<h1>Your gift is ready to send</h1>
+  return `<script>history.replaceState(null, "", "/gift/?c=${code}");</script>
+<h1>Your gift is ready to send</h1>
 ${bookLine(b)}
 <section class="gift-send"><p><strong>Send this link to ${to}.</strong> It opens their gift.</p>
 <p class="gift-link"><input readonly value="${esc(link)}" aria-label="Gift link" onclick="this.select()"></p>
@@ -121,14 +123,16 @@ ${bookLine(b)}
 <p class="actions"><button class="btn" type="button" data-ics>Add to calendar</button>
 <a class="btn" data-gcal href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener">Google Calendar</a></p></details>
 ${listed}
-<p class="small"><a href="/gift/?c=${code}&amp;open=1">This gift is for me: open it here</a></p>
+<p class="small"><a href="/gift/?c=${code}">See what ${to} will see</a></p>
 <script type="application/json" id="gift-data">${js({ code, link, subject, body, to: view.to || "", title: b.title })}</script>
 <script defer src="/gift-page.js"></script>`;
 }
 
-function gifteeView(b, view, code, error) {
+function gifteeView(b, view, code, error, gave) {
   const from = view.from ? esc(view.from) : "Someone";
-  return `<h1>${view.to ? "A gift for " + esc(view.to) : "A gift for you"}</h1>
+  return `${gave ? `<aside class="gift-yours"><p><strong>You gave this gift.</strong> This is the page ${view.to ? esc(view.to) : "your friend"} sees. Opening it here uses it up.</p>
+<p><a class="btn" href="/gift/?c=${code}&amp;sent=1">Get the link to send</a></p></aside>` : ""}
+<h1>${view.to ? "A gift for " + esc(view.to) : "A gift for you"}</h1>
 <p>${from} sent you a book from Bookstream.</p>
 ${bookLine(b)}
 ${view.note ? `<blockquote class="gift-note">${esc(view.note).replace(/\n/g, "<br>")}</blockquote>` : ""}
@@ -136,8 +140,7 @@ ${error ? `<p class="gift-error" role="alert">${error}</p>` : ""}
 <form method="post" action="/api/gift" class="gift-claim"><input type="hidden" name="c" value="${code}"><input type="hidden" name="access_token" value="">
 <button class="btn primary">Open my gift</button></form>
 <p class="small gift-acct">Have a Bookstream account? <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">Sign in first</a> and the book opens on every device where you sign in. Without one, it opens on this device.</p>
-${JOIN}
-${giverHere(code)}
+${gave ? "" : JOIN}
 <script>
 (function () {
   var f = document.querySelector(".gift-claim");
@@ -152,21 +155,6 @@ ${giverHere(code)}
 })();
 </script>`;
 }
-
-// A signed-in giver on a device that didn't make the gift: their account lists it (account.js, bookstream:owned), so mark
-// this device and load the page again as theirs. Not after "This gift is for me", and never twice (no cookies, no reload).
-const giverHere = (code) => `<script>
-(function () {
-  if (/[?&](open|e)=1/.test(location.search)) return;
-  try {
-    var o = JSON.parse(localStorage.getItem("bookstream:owned") || "null");
-    if (!o || !(o.given || []).some(function (g) { return g.code === ${js(code)}; })) return;
-    var had = (document.cookie.match(/(?:^|; )bs_gave=([A-Za-z0-9.]+)/) || [])[1];
-    document.cookie = "bs_gave=${code}" + (had ? "." + had.split(".").slice(0, ${GAVE_MAX - 1}).join(".") : "") + "; path=/; max-age=${GAVE_AGE}; secure; " + (top !== self ? "samesite=none; partitioned" : "samesite=lax");
-    if (document.cookie.indexOf("bs_gave=${code}") >= 0) location.reload();
-  } catch (e) {}
-})();
-</script>`;
 
 const GONE = "This gift link isn't right. Check that you copied all of it, or ask the person who sent it.";
 
@@ -189,23 +177,24 @@ export async function giftPage(request, env, url) {
       ? `<h1>Thank you!</h1>${bookLine(b)}<p>Your payment went through. Making your gift link…</p>`
       : `<h1>This gift isn't ready</h1>${bookLine(b)}<p>It hasn't been paid for yet. If you bought it, open the link from the end of checkout again in a minute.</p>`), headers);
   }
-  // The page's address is the link people copy, so it is always the plain one.
-  if (sent) return new Response(null, { status: 303, headers: { location: `/gift/?c=${code}`, "cache-control": "no-store" } });
-  const asFriend = url.searchParams.get("open") === "1" || url.searchParams.get("e") === "1";
-  if (!asFriend && gaveCodes(request).includes(code)) return html(200, shell(view.claimed ? "Your gift was opened" : "Your gift is ready to send", buyerView(url, b, view, code)));
+  const gave = gaveCodes(request).includes(code);
+  if (sent && !gave) return new Response(null, { status: 303, headers: { location: `/gift/?c=${code}`, "cache-control": "no-store" } });
+  if (gave && (sent || view.claimed)) {
+    const mine = view.claimed && (await heldSlugs(request, env)).includes(b.slug);
+    return html(200, shell(view.claimed ? "Your gift was opened" : "Your gift is ready to send", buyerView(url, b, view, code, mine)));
+  }
   if (view.claimed) {
     const mine = (await heldSlugs(request, env)).includes(b.slug) || (sponsored(b) && (await isSponsor(request, env)));
     return html(200, shell("Gift opened", `<h1>This gift has been opened</h1>${bookLine(b)}
 ${mine ? `<p>It's on this device: <a class="btn primary" href="/${esc(b.slug)}/">Read it</a></p>`
   : `<p>Someone has already opened it. If that was you, open it on the device you used, or <a href="/account/?then=${encodeURIComponent(`/gift/?c=${code}`)}">sign in</a> with the account you used and press Open my gift again.</p>
 <form method="post" action="/api/gift" class="gift-claim"><input type="hidden" name="c" value="${code}"><input type="hidden" name="access_token" value=""><button class="btn">Open my gift</button></form>
-<script>(function(){var f=document.querySelector(".gift-claim");f.addEventListener("submit",function(e){var A=window.LiberAccount;if(!A||!A.signedIn()||!A.token||f.dataset.go)return;e.preventDefault();A.token().then(function(t){if(t)f.access_token.value=t;}).catch(function(){}).then(function(){f.dataset.go=1;f.submit();});});})();</script>`}
-${giverHere(code)}`));
+<script>(function(){var f=document.querySelector(".gift-claim");f.addEventListener("submit",function(e){var A=window.LiberAccount;if(!A||!A.signedIn()||!A.token||f.dataset.go)return;e.preventDefault();A.token().then(function(t){if(t)f.access_token.value=t;}).catch(function(){}).then(function(){f.dataset.go=1;f.submit();});});})();</script>`}`));
   }
   if (!opensHere(request, env, view)) {
     return html(451, shell("Available in the United States only", `<h1>Available in the United States only</h1>${bookLine(b)}<p>${esc(b.title)} is in the public domain in the United States, but still under copyright in many other countries, so Bookstream can open it only for readers in the US. The gift stays unopened.</p>`));
   }
-  return html(200, shell(view.to ? `A gift for ${view.to}` : "A gift for you", gifteeView(b, view, code, url.searchParams.get("e") === "1" ? "That didn't work. Please try again." : "")));
+  return html(200, shell(view.to ? `A gift for ${view.to}` : "A gift for you", gifteeView(b, view, code, url.searchParams.get("e") === "1" ? "That didn't work. Please try again." : "", gave)));
 }
 
 // POST /api/gift  c=<code>[&access_token=]

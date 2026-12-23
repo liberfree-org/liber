@@ -1,4 +1,4 @@
-/* The giver's gift page (/gift/?c=<code>, made by worker/gift.js): Copy link, Share, and "Add to calendar".
+/* The giver's gift page (/gift/?c=<code>&sent=1, made by worker/gift.js): Copy link, Share, and "Add to calendar".
    The page's data (gift code, link, message, names) is in <script type="application/json" id="gift-data">.
    The calendar reminder is made here on the device (an .ics file, or a Google Calendar link): Bookstream keeps no date
    and sends nothing (Charlie, 12-22: no Bookstream-sent gift email). */

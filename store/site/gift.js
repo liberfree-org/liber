@@ -1,6 +1,7 @@
 /* Give as a gift: the book page's "Give as a gift" button opens a small form (to, from, a note). "Pay by card" posts it
    to /api/checkout with gift=1 (Stripe, then the gift page with the link to send). "Pay with Lightning" pays through
-   lightning.js's dialog, then opens the same gift page. A Sponsor's gifts are free: the form then has one button, "Make my gift link", and no payment. */
+   lightning.js's dialog, then opens the same gift page. A Sponsor's gifts are free: the form then has one button,
+   "Make my gift link", and no payment. */
 (function () {
   var open = document.querySelector("button[data-gift]"), dlg = document.querySelector("dialog.gift-dlg");
   if (!open || !dlg) return;
@@ -9,7 +10,7 @@
   var get = function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   var put = function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
   /* The answer that carried the code also marked this device as the giver's (cookie bs_gave, worker/gift.js). */
-  function done(code) { location.href = "/gift/?c=" + encodeURIComponent(code); }
+  function done(code) { location.href = "/gift/?c=" + encodeURIComponent(code) + "&sent=1"; }
 
   if (typeof dlg.showModal !== "function") { open.parentNode.hidden = true; return; }
   open.addEventListener("click", function () { dlg.showModal(); var t = form.querySelector("input[name=to_name]"); if (t) t.focus(); });

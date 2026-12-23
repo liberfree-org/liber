@@ -54,7 +54,7 @@ async function unlock(request, env, url) {
   const { status, data } = await lookup({ session_id: id }, env).catch(() => ({ status: 0, data: {} }));
   // A gift: the buyer gets the gift link to send, not the book.
   if (status === 200 && typeof data.gift === "string" && /^[A-Za-z0-9]{16}$/.test(data.gift)) {
-    headers.set("location", `/gift/?c=${data.gift}`);
+    headers.set("location", `/gift/?c=${data.gift}&sent=1`);
     headers.append("set-cookie", gaveCookie(data.gift, request));
     return html(303, null);
   }
