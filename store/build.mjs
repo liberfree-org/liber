@@ -674,10 +674,10 @@ const LEVELS = [
   { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
     cost: "Free", more: ["No account needed"] },
   { name: "Member", plus: "Everything in Anon, plus:",
-    benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes on every device", "Your own bookplate"],
+    benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
     cost: "Free", more: ["A verified email and a password"] },
   { name: "Sponsor", plus: "Everything in Member, plus:",
-    benefits: ["Every $0.99 book, to read and download", "Unlimited gifts: give those books to anyone, free"],
+    benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
     cost: "Free for your first year", more: ["With the $50 coupon", "Then $50 a year or $5 a month by card, or $40 a year in bitcoin"] },
 ];
 const levelTable = `<table class="levels">
