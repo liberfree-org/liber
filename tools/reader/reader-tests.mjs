@@ -533,6 +533,7 @@ const CHECKS = [
 
 /* ---------- running them ---------- */
 
+const LIMIT = 90000;
 async function runOne(browser, site, { check, book, size, run }) {
   const context = await browser.newContext({ ...SIZES[size], serviceWorkers: run === readOffline ? "allow" : "block" });
   const page = await context.newPage(), errors = [];
@@ -540,7 +541,10 @@ async function runOne(browser, site, { check, book, size, run }) {
   page.setDefaultTimeout(10000);
   try {
     await stayHome(context, site);
-    await run({ browser, context, page, site, book, size });
+    /* Asking a stuck page anything waits forever, so a check gets 90 seconds (the slowest takes about 25) and says where it stood. */
+    let timer;
+    const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error(`still running after ${LIMIT / 1000} s, at ${page.url()}`)), LIMIT); });
+    await Promise.race([run({ browser, context, page, site, book, size }), late]).finally(() => clearTimeout(timer));
     return errors.length ? `script error: ${errors[0]}` : "";
   } catch (e) { return (errors.length ? `script error: ${errors[0]}; ` : "") + e.message.split("\n")[0]; }
   finally { await context.close(); }
