@@ -127,7 +127,7 @@
     bookplate();
     if (!window.LiberAccount) window.addEventListener("liber-account", bookplate, { once: true });
     var start = document.querySelector(".book-head .start");
-    if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
+    if (shelfHref() && start) { var sh = el("a", "start secondary lx-to-shelf", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
     if (storeHref() && start) { var st = el("a", "start secondary", "‹ Bookstream"); st.href = storeHref(); start.parentNode.appendChild(st); }
     var place = load(bookKey + "place", null);
     if (start && place && place.file) {

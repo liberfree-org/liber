@@ -53,6 +53,7 @@
       ".lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}" +
       ".lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}" +
       ".lx-mynote-form .lx-actions{margin-top:.6rem}" +
+      ".lx-no-shelf .lx-to-shelf{display:none!important}" +
       ".lx-bm{position:relative}" +
       ".lx-bm::before{content:\"\";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}" +
       ".lx-actions [data-act=bookmark]{display:inline-flex;align-items:center;gap:.3rem}" +
@@ -1044,6 +1045,7 @@
   }
   function bookmarkAt(id) { var all = bookmarks(); for (var i = 0; i < all.length; i++) if (all[i].file === file && all[i].at === id) return i; return -1; }
   function bmBtn(id) {
+    if (hides("bookmarks")) return "";
     var on = bookmarkAt(id) >= 0;
     return '<button data-act="bookmark" aria-pressed="' + on + '">' + ICON_BM + (on ? "Bookmarked" : "Bookmark") + "</button>";
   }
@@ -1051,6 +1053,7 @@
   function bmTarget(b) { return (b && b.closest && b.closest("p[id], figure[id]")) || b; }
   function markBookmarks() {
     section.querySelectorAll(".lx-bm").forEach(function (b) { b.classList.remove("lx-bm"); });
+    if (hides("bookmarks")) return;
     bookmarks().forEach(function (b) {
       var e = b.file === file && document.getElementById(b.at);
       if (e && section.contains(e)) bmTarget(e).classList.add("lx-bm");
@@ -1080,7 +1083,7 @@
   /* At the top of the chapter list: every bookmark in this book, in reading order. */
   function bookmarksBlock() {
     var all = bookmarks();
-    if (!all.length) return "";
+    if (!all.length || hides("bookmarks")) return "";
     all = all.map(function (b, i) { b.i = i; return b; }).sort(function (a, b) { return a.file < b.file ? -1 : a.file > b.file ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     return '<div class="lx-kicker">Bookmarks</div><ul class="lx-bmlist">' + all.map(function (b) {
       return '<li><a href="' + esc(b.file + "#" + b.at) + '" data-bm="' + b.i + '"><strong>' + esc(b.label || "") + "</strong>" + esc(b.text || "") + "</a>" +
@@ -1217,7 +1220,7 @@
         by: x.by, lang: x.lang, badge: x.badge, ext: true, on: true };
     }));
     m.layers = m.layers.filter(function (l) { return l.id !== "mynotes"; });
-    if (myNotes().length) m.layers.push({ id: "mynotes", kind: "mynotes", title: "My notes",
+    if (myNotes().length && !hides("notes")) m.layers.push({ id: "mynotes", kind: "mynotes", title: "My notes",
       about: "Your own notes, kept on this device.", ai: false, mine: true, on: true });
     return m;
   }
@@ -1875,7 +1878,7 @@
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
-  var MYNOTE_BTN = '<button data-act="mynote">Note</button>';
+  function noteBtn() { return hides("notes") ? "" : '<button data-act="mynote">Note</button>'; }
   function onFeedback(s, block, passage) {
     var b = s.querySelector('[data-act="feedback"]');
     if (!b) return;
@@ -1907,8 +1910,8 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN + (quote ? "" : bmBtn(p.id)) +
-        (window.LiberAccount ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + noteBtn() + (quote ? "" : bmBtn(p.id)) +
+        (window.LiberAccount && !hides("quotes") ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" + joinLine() +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1922,7 +1925,8 @@
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
       onBookmark(s, p);
-      s.querySelector('[data-act="mynote"]').addEventListener("click", function () { myNoteSheet(p, quote); });
+      var note = s.querySelector('[data-act="mynote"]');
+      if (note) note.addEventListener("click", function () { myNoteSheet(p, quote); });
       var keep = s.querySelector('[data-act="keep"]');
       if (keep) keep.addEventListener("click", function () {
         keep.disabled = true;
@@ -1947,7 +1951,7 @@
         '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
         '</span><button data-step="1" aria-label="Next">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + bmBtn(f.id) + FEEDBACK_BTN + "</div>" +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + bmBtn(f.id) + FEEDBACK_BTN + "</div>" + joinLine() +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
@@ -2035,7 +2039,7 @@
         "<span>Line " + (idx + 1) + (n > 1 ? "–" + (idx + n) : "") + " of " + lines.length + '</span><button data-step="1" aria-label="Next line">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (idx + n < lines.length && n < 12 ? '<button data-more="1">+ Next line</button>' : "") +
-        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + bmBtn(run[0].id) + FEEDBACK_BTN + "</div>" +
+        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + bmBtn(run[0].id) + FEEDBACK_BTN + "</div>" + joinLine() +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to ' + (n > 1 ? "these lines" : "this line") + '">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(lines.length - n, idx + +b.dataset.step)); render(); });
@@ -2639,6 +2643,25 @@
       }
     });
   }
+  /* A store can keep some features for its members: LiberAccount.membersOnly lists them ("notes", "bookmarks", "quotes",
+     "shelf", "bookplate"). While nobody is signed in the reader leaves those out: buttons, panels and saved marks. What is
+     saved on the device stays there, untouched. No account, or no list: nothing is left out. */
+  function hides(feature) {
+    var A = window.LiberAccount;
+    return !!(A && Array.isArray(A.membersOnly) && A.membersOnly.indexOf(feature) >= 0 && !A.signedIn());
+  }
+  function joinUrl() { return window.LiberAccount.accountUrl + "?then=" + encodeURIComponent(location.pathname); }
+  function joinLine() { return hides("notes") ? '<p class="lx-hint lx-join"><a href="' + esc(joinUrl()) + '">Join free to keep notes ›</a></p>' : ""; }
+  /* The store's account script can arrive after the page is drawn, and a reader can sign in or out: bring the page in line. */
+  var leftOut = "";
+  function membersChanged() {
+    var now = ["notes", "bookmarks", "quotes", "shelf", "bookplate"].filter(hides).join();
+    if (now === leftOut) return;
+    leftOut = now;
+    root.classList.toggle("lx-no-shelf", hides("shelf"));
+    markBookmarks(); bookplate(); syncLayerTabs();
+    if (manifest) { withExtensions(manifest); reapplyKind("mynotes").then(relayout); }
+  }
   /* Members: only when a store offers an account (window.LiberAccount). The store says what each tier includes. */
   function membersBlock() {
     var A = window.LiberAccount;
@@ -2646,11 +2669,11 @@
     var tiers = (A.tiers || []).map(function (t) {
       return '<p class="lx-hint"><strong>' + esc(t.name) + "</strong> · " + esc(t.price || "") + "<br>" + (t.items || []).map(esc).join(" · ") + "</p>";
     }).join("");
-    return '<div class="lx-kicker">Members</div>' +
+    return '<div class="lx-kicker">Membership</div>' +
       (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
       '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' +
         (A.signOut ? '<a href="#" data-signout>Sign out</a>' : "") :
-        '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
+        '<a href="' + esc(joinUrl()) + '">Sign in or join free ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
   /* The book's other editions (translation layers). With two or more, they are one choice, not a row of switches. */
@@ -2771,7 +2794,7 @@
      A book at /<slug>/ is packed at /<slug>.liber, so any store laid out that way gets the button. */
   var inApp = /\/(read|shelf)\/books\/[^\/]+\//.test(location.pathname);
   function keepRow() {
-    if (inApp) return '<div class="lx-kicker">Your books</div><div class="lx-extras"><a href="../../">‹ Back to your shelf</a></div>';
+    if (inApp) return hides("shelf") ? "" : '<div class="lx-kicker">Your books</div><div class="lx-extras"><a href="../../">‹ Back to your shelf</a></div>';
     if (location.protocol === "file:") return "";
     var liber = location.origin + location.pathname.replace(/\/[^\/]*$/, "") + ".liber";
     var b = currentBlock && section ? currentBlock() : null;
@@ -2807,7 +2830,7 @@
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
       layersBlock +
-      (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
+      (isChapter && manifest && !hides("notes") ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
           "Tap <strong>Share</strong>, then <strong>Note</strong>, to write a note on any paragraph. Only you see it.") +
         '</p><div class="lx-extras">' + (myNotes().length ? '<a href="#" data-mynotes-export>Export my notes ›</a>' : "") +
@@ -2815,7 +2838,7 @@
         (window.LiberAccount ? (window.LiberAccount.signedIn() ?
           '<p class="lx-hint">Backed up to your ' + esc(window.LiberAccount.name) + " account.</p>" +
             (myNotes().length ? '<div class="lx-extras"><a href="#" data-mynotes-share>Share my notes as a link ›</a></div>' : "") :
-          '<div class="lx-extras"><a href="' + esc(window.LiberAccount.accountUrl) + '?then=' + encodeURIComponent(location.pathname) + '">Back up and share notes with a free ' +
+          '<div class="lx-extras"><a href="' + esc(joinUrl()) + '">Back up and share notes with a free ' +
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (mapStays() ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
@@ -2846,7 +2869,7 @@
     var so = s.querySelector("[data-signout]");
     if (so) so.addEventListener("click", function (e) {
       e.preventDefault();
-      window.LiberAccount.signOut().then(function () { closeSheet(); settingsPanel(); toast("Signed out"); })
+      window.LiberAccount.signOut().then(function () { membersChanged(); closeSheet(); settingsPanel(); toast("Signed out"); })
         .catch(function (x) { toast("Couldn’t sign out: " + x.message); });
     });
     var noteLink = s.querySelector("[data-note]");
@@ -3185,7 +3208,7 @@
     }
     var home = shelfHref();
     if (home) {
-      var sh = el("a", "lx-shelf", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+      var sh = el("a", "lx-shelf lx-to-shelf", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
       sh.href = home; sh.setAttribute("aria-label", "Your shelf"); sh.title = "Your shelf";
       sh.style.cssText = "display:inline-flex;align-items:center;padding:0.55rem 0.5rem;border-radius:0.5rem;color:var(--accent)";
       nav.appendChild(sh);
@@ -3356,7 +3379,7 @@
     bookplate();
     if (!window.LiberAccount) window.addEventListener("liber-account", bookplate, { once: true });
     var start = document.querySelector(".book-head .start");
-    if (shelfHref() && start) { var sh = el("a", "start secondary", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
+    if (shelfHref() && start) { var sh = el("a", "start secondary lx-to-shelf", "‹ Your shelf"); sh.href = shelfHref(); start.parentNode.appendChild(sh); }
     if (storeHref() && start) { var st = el("a", "start secondary", "‹ Bookstream"); st.href = storeHref(); start.parentNode.appendChild(st); }
     var place = load(bookKey + "place", null);
     if (start && place && place.file) {
@@ -3621,7 +3644,7 @@
     if (wks.length) out.push({ id: "wiki", key: "glossary", layer: wks[0], layers: wks, label: "Glossary", onlyWhenOn: true });
     if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
     if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
-    if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
+    if (myNotes().length && !hides("notes")) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
     return out;
   }
   function tabsStyle() {
@@ -3713,8 +3736,9 @@
   function syncLayerTabs() {
     if (!tabsBar) return;
     tabList.forEach(function (t) {
-      if (!t.onlyWhenOn) return;
-      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = (t.layers || [t.layer]).some(isOn);
+      var mine = t.id === "mynotes";
+      if (!t.onlyWhenOn && !mine) return;
+      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = mine ? !hides("notes") : (t.layers || [t.layer]).some(isOn);
       if (b) b.style.display = on ? "" : "none";
       if (!on && tabNow === t.id) openTab(tabText);
     });
@@ -4740,6 +4764,9 @@
   fromHash();
   if (regions) void getComputedStyle(document.body).backgroundColor;   /* the page opens in its color: only later changes fade */
   root.classList.add("lx-up");   /* style.css keeps the page hidden until now: no one-page flash before a spread */
+  membersChanged();
+  window.addEventListener("liber-account", membersChanged);
+  window.addEventListener("pageshow", membersChanged);   /* back to a page kept in memory, after signing in or out */
   startLayers().then(function () { return isChapter ? getStructure() : null; }).then(function () {
     if (held && !manifest) { twoPages = held.two; dropShape(); }   /* book.json never came: plain text gets its room back */
     relabel();

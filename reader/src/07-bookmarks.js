@@ -12,6 +12,7 @@
   }
   function bookmarkAt(id) { var all = bookmarks(); for (var i = 0; i < all.length; i++) if (all[i].file === file && all[i].at === id) return i; return -1; }
   function bmBtn(id) {
+    if (hides("bookmarks")) return "";
     var on = bookmarkAt(id) >= 0;
     return '<button data-act="bookmark" aria-pressed="' + on + '">' + ICON_BM + (on ? "Bookmarked" : "Bookmark") + "</button>";
   }
@@ -19,6 +20,7 @@
   function bmTarget(b) { return (b && b.closest && b.closest("p[id], figure[id]")) || b; }
   function markBookmarks() {
     section.querySelectorAll(".lx-bm").forEach(function (b) { b.classList.remove("lx-bm"); });
+    if (hides("bookmarks")) return;
     bookmarks().forEach(function (b) {
       var e = b.file === file && document.getElementById(b.at);
       if (e && section.contains(e)) bmTarget(e).classList.add("lx-bm");
@@ -48,7 +50,7 @@
   /* At the top of the chapter list: every bookmark in this book, in reading order. */
   function bookmarksBlock() {
     var all = bookmarks();
-    if (!all.length) return "";
+    if (!all.length || hides("bookmarks")) return "";
     all = all.map(function (b, i) { b.i = i; return b; }).sort(function (a, b) { return a.file < b.file ? -1 : a.file > b.file ? 1 : a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     return '<div class="lx-kicker">Bookmarks</div><ul class="lx-bmlist">' + all.map(function (b) {
       return '<li><a href="' + esc(b.file + "#" + b.at) + '" data-bm="' + b.i + '"><strong>' + esc(b.label || "") + "</strong>" + esc(b.text || "") + "</a>" +
