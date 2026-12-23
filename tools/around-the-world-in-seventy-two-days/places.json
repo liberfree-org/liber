@@ -1,0 +1,871 @@
+{
+ "id": "places",
+ "title": "Route map",
+ "description": "Nellie Bly’s 72 days around the world, eastward from Hoboken, page by page.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes and rail lines are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Bly",
+ "start": "hoboken",
+ "view": {
+  "world": true,
+  "center": [
+   60,
+   25
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract, built by .github/workflows/world-tiles.yml. Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "europe",
+   "New York to Brindisi",
+   [
+    "New York",
+    "New Jersey",
+    "England",
+    "France",
+    "Italy"
+   ]
+  ],
+  [
+   "suez",
+   "Suez, the Red Sea and Ceylon",
+   [
+    "Egypt",
+    "Yemen",
+    "Sri Lanka"
+   ]
+  ],
+  [
+   "east",
+   "The China Seas and Japan",
+   [
+    "Malaysia",
+    "Singapore",
+    "Hong Kong",
+    "China",
+    "Japan"
+   ]
+  ],
+  [
+   "america",
+   "Across America",
+   [
+    "California",
+    "New Mexico",
+    "Kansas",
+    "Missouri",
+    "Illinois",
+    "Indiana",
+    "Ohio",
+    "Pennsylvania"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "Home of the New York World, the paper that sent her.",
+   "major": true
+  },
+  {
+   "id": "hoboken",
+   "name": "Hoboken",
+   "lat": 40.744,
+   "lon": -74.028,
+   "region": "New Jersey",
+   "names": [
+    "Hoboken"
+   ],
+   "about": "The Hamburg American pier, where she sailed on 14 November 1889.",
+   "major": true
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "Landing in England, at 2:30 in the morning of 22 November.",
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "A dash to the American Legation for a passport and to the P. & O. office for tickets.",
+   "major": true
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.166,
+   "region": "England",
+   "names": [
+    "Folkestone"
+   ],
+   "about": "Channel port for the boat to Boulogne."
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "Across the Channel, on to Amiens."
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "names": [
+    "Amiens"
+   ],
+   "about": "Jules Verne’s home town: a visit to the man who invented Phileas Fogg.",
+   "major": true
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "Where she caught the India Mail.",
+   "major": true
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.687,
+   "region": "Italy",
+   "names": [
+    "Turin"
+   ],
+   "about": "The India Mail came down from the Alps through Turin."
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.633,
+   "lon": 17.942,
+   "region": "Italy",
+   "names": [
+    "Brindisi"
+   ],
+   "about": "The heel of Italy, where the mail met the P. & O. steamer Victoria.",
+   "major": true
+  },
+  {
+   "id": "port-said",
+   "name": "Port Said",
+   "lat": 31.266,
+   "lon": 32.302,
+   "region": "Egypt",
+   "names": [
+    "Port Said"
+   ],
+   "about": "The Mediterranean mouth of the Suez Canal.",
+   "major": true
+  },
+  {
+   "id": "ismailia",
+   "name": "Ismailia",
+   "lat": 30.59,
+   "lon": 32.27,
+   "region": "Egypt",
+   "names": [
+    "Ismailia"
+   ],
+   "about": "Halfway town on the canal."
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Egypt",
+   "names": [
+    "Suez"
+   ],
+   "about": "The Red Sea end of the canal.",
+   "major": true
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 44.975,
+   "region": "Yemen",
+   "names": [
+    "Aden"
+   ],
+   "about": "British coaling port at the mouth of the Red Sea: seven hours ashore in the heat.",
+   "major": true
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "lat": 6.934,
+   "lon": 79.843,
+   "region": "Sri Lanka",
+   "names": [
+    "Colombo"
+   ],
+   "about": "Five days’ delay at the Grand Oriental Hotel, waiting for the Oriental.",
+   "major": true
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "lat": 7.291,
+   "lon": 80.636,
+   "region": "Sri Lanka",
+   "names": [
+    "Kandy"
+   ],
+   "about": "The old royal city in the hills of Ceylon: a day trip by rail."
+  },
+  {
+   "id": "penang",
+   "name": "Penang",
+   "lat": 5.414,
+   "lon": 100.329,
+   "region": "Malaysia",
+   "names": [
+    "Penang"
+   ],
+   "about": "Prince of Wales Island, one of the Straits Settlements.",
+   "major": true
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Singapore",
+   "names": [
+    "Singapore"
+   ],
+   "about": "Where she bought her monkey.",
+   "major": true
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.283,
+   "lon": 114.158,
+   "region": "Hong Kong",
+   "names": [
+    "Hong Kong"
+   ],
+   "about": "Where she learned that another woman was racing her the other way.",
+   "major": true
+  },
+  {
+   "id": "canton",
+   "name": "Canton",
+   "lat": 23.129,
+   "lon": 113.264,
+   "region": "China",
+   "names": [
+    "Canton",
+    "Shameen"
+   ],
+   "about": "Guangzhou: Christmas Day with the guide Ah Cum.",
+   "major": true
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.444,
+   "lon": 139.638,
+   "region": "Japan",
+   "names": [
+    "Yokohama"
+   ],
+   "about": "Five days in Japan, waiting for the Oceanic to sail.",
+   "major": true
+  },
+  {
+   "id": "kamakura",
+   "name": "Kamakura",
+   "lat": 35.317,
+   "lon": 139.536,
+   "region": "Japan",
+   "names": [
+    "Kamakura"
+   ],
+   "about": "The Great Buddha, the Daibutsu."
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.712,
+   "lon": 139.774,
+   "region": "Japan",
+   "names": [
+    "Tokio",
+    "Uyeno"
+   ],
+   "about": "Ueno Park and the Shiba temples."
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Back in America on 21 January 1890, two days early.",
+   "major": true
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271,
+   "region": "California",
+   "names": [
+    "Oakland"
+   ],
+   "about": "The Oakland Mole, where her special train was waiting."
+  },
+  {
+   "id": "merced",
+   "name": "Merced",
+   "lat": 37.302,
+   "lon": -120.483,
+   "region": "California",
+   "names": [
+    "Merced"
+   ],
+   "about": "A crowd and a band in the San Joaquin Valley."
+  },
+  {
+   "id": "mojave",
+   "name": "Mojave",
+   "lat": 35.052,
+   "lon": -118.174,
+   "region": "California",
+   "names": [
+    "Mojave"
+   ],
+   "about": "Where the special train turned east across the desert."
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "lat": 35.084,
+   "lon": -106.651,
+   "region": "New Mexico",
+   "names": [
+    "Albuquerque"
+   ],
+   "about": "On the Atlantic and Pacific line."
+  },
+  {
+   "id": "dodge-city",
+   "name": "Dodge City",
+   "lat": 37.753,
+   "lon": -100.017,
+   "region": "Kansas",
+   "names": [
+    "Dodge City"
+   ],
+   "about": "The mayor read resolutions of praise."
+  },
+  {
+   "id": "topeka",
+   "name": "Topeka",
+   "lat": 39.048,
+   "lon": -95.678,
+   "region": "Kansas",
+   "names": [
+    "Topeka"
+   ],
+   "about": "Over ten thousand people at the station."
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.578,
+   "region": "Missouri",
+   "names": [
+    "Kansas City"
+   ],
+   "about": "The train stopped outside the city to save thirty minutes."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago",
+    "Joliet"
+   ],
+   "about": "The Press Club and the Board of Trade.",
+   "major": true
+  },
+  {
+   "id": "logansport",
+   "name": "Logansport",
+   "lat": 40.754,
+   "lon": -86.357,
+   "region": "Indiana",
+   "names": [
+    "Logansport"
+   ],
+   "about": "Dinner stop on the Pennsylvania line."
+  },
+  {
+   "id": "columbus",
+   "name": "Columbus",
+   "lat": 39.961,
+   "lon": -82.999,
+   "region": "Ohio",
+   "names": [
+    "Columbus"
+   ],
+   "about": "A depot packed after dark."
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "Pennsylvania",
+   "names": [
+    "Pittsburgh"
+   ],
+   "about": "Passed in the night."
+  },
+  {
+   "id": "harrisburg",
+   "name": "Harrisburg",
+   "lat": 40.273,
+   "lon": -76.887,
+   "region": "Pennsylvania",
+   "names": [
+    "Harrisburg"
+   ],
+   "about": "Flowers from the Harrisburg Wheelmen."
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "Pennsylvania",
+   "names": [
+    "Philadelphia"
+   ],
+   "about": "Speeches from here on to the end."
+  },
+  {
+   "id": "jersey-city",
+   "name": "Jersey City",
+   "lat": 40.718,
+   "lon": -74.044,
+   "region": "New Jersey",
+   "names": [
+    "Jersey City"
+   ],
+   "about": "The finish: 3:51 p.m., 25 January 1890, after 72 days, 6 hours and 11 minutes.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "Ghormley",
+   "new-york"
+  ],
+  [
+   2,
+   "Augusta Victoria",
+   "hoboken"
+  ],
+  [
+   2,
+   "leaving at Southampton",
+   "southampton"
+  ],
+  [
+   3,
+   "Peninsular and Oriental Steamship Company",
+   "london"
+  ],
+  [
+   3,
+   "Boulogne to Amiens",
+   "boulogne"
+  ],
+  [
+   3,
+   "we were at Amiens",
+   "amiens"
+  ],
+  [
+   4,
+   "the streets of Amiens",
+   "amiens"
+  ],
+  [
+   5,
+   "carried us to Calais",
+   "calais"
+  ],
+  [
+   5,
+   "arrived at Brindisi",
+   "brindisi"
+  ],
+  [
+   6,
+   "steamer-chair",
+   "brindisi"
+  ],
+  [
+   7,
+   "anchored at Port Said",
+   "port-said"
+  ],
+  [
+   7,
+   "fronting Ismailia",
+   "ismailia"
+  ],
+  [
+   7,
+   "the Bay of Suez",
+   "suez"
+  ],
+  [
+   7,
+   "came to Aden",
+   "aden"
+  ],
+  [
+   8,
+   "The town of Aden",
+   "aden"
+  ],
+  [
+   9,
+   "the bay at Colombo",
+   "colombo"
+  ],
+  [
+   9,
+   "Arriving at Kandy",
+   "kandy"
+  ],
+  [
+   10,
+   "five days in Colombo",
+   "colombo"
+  ],
+  [
+   10,
+   "anchored at Penang",
+   "penang"
+  ],
+  [
+   10,
+   "in Singapore",
+   "singapore"
+  ],
+  [
+   12,
+   "the city of Hong Kong",
+   "hong-kong"
+  ],
+  [
+   13,
+   "anchored at Canton",
+   "canton"
+  ],
+  [
+   14,
+   "my return to Hong Kong",
+   "hong-kong"
+  ],
+  [
+   15,
+   "Yokohama has a cleaned-up",
+   "yokohama"
+  ],
+  [
+   15,
+   "went to Kamakura",
+   "kamakura"
+  ],
+  [
+   15,
+   "Uyeno park",
+   "tokyo"
+  ],
+  [
+   16,
+   "when I left Yokohama",
+   "yokohama"
+  ],
+  [
+   16,
+   "would be in San Francisco",
+   "san-francisco"
+  ],
+  [
+   17,
+   "Oakland Mole",
+   "oakland"
+  ],
+  [
+   17,
+   "At Merced",
+   "merced"
+  ],
+  [
+   17,
+   "greeted me at Topeka",
+   "topeka"
+  ],
+  [
+   17,
+   "Joliet",
+   "chicago"
+  ],
+  [
+   17,
+   "reached Columbus",
+   "columbus"
+  ],
+  [
+   17,
+   "at Philadelphia",
+   "philadelphia"
+  ],
+  [
+   17,
+   "Jersey City",
+   "jersey-city"
+  ],
+  [
+   18,
+   "from Hoboken",
+   "hoboken"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "Augusta Victoria",
+   [
+    "hoboken",
+    "southampton"
+   ],
+   "The Atlantic on the Augusta Victoria, 14–22 November 1889"
+  ],
+  [
+   3,
+   "Boulogne to Amiens",
+   [
+    "southampton",
+    "london",
+    "folkestone",
+    "boulogne",
+    "amiens",
+    "calais"
+   ],
+   "By rail and Channel boat to Amiens, then Calais, 22–23 November"
+  ],
+  [
+   5,
+   "carried us to Calais",
+   [
+    "calais",
+    "turin",
+    "brindisi"
+   ],
+   "The India Mail to Brindisi, 23–25 November"
+  ],
+  [
+   7,
+   "anchored at Port Said",
+   [
+    "brindisi",
+    "port-said",
+    "ismailia",
+    "suez",
+    "aden",
+    "colombo"
+   ],
+   "The P. & O. Victoria, 25 November–8 December"
+  ],
+  [
+   10,
+   "five days in Colombo",
+   [
+    "colombo",
+    "penang",
+    "singapore",
+    "hong-kong"
+   ],
+   "The Oriental, 13–23 December"
+  ],
+  [
+   13,
+   "anchored at Canton",
+   [
+    "hong-kong",
+    "canton",
+    "hong-kong"
+   ],
+   "Up the Pearl River on the Powan, Christmas Eve"
+  ],
+  [
+   14,
+   "my return to Hong Kong",
+   [
+    "hong-kong",
+    "yokohama"
+   ],
+   "The Oceanic to Japan, 28 December–2 January 1890"
+  ],
+  [
+   16,
+   "when I left Yokohama",
+   [
+    "yokohama",
+    "san-francisco"
+   ],
+   "The Oceanic across the Pacific, 7–21 January"
+  ],
+  [
+   17,
+   "Oakland Mole",
+   [
+    "oakland",
+    "merced",
+    "mojave",
+    "albuquerque",
+    "dodge-city",
+    "topeka",
+    "kansas-city",
+    "chicago",
+    "logansport",
+    "columbus",
+    "pittsburgh",
+    "harrisburg",
+    "philadelphia",
+    "jersey-city"
+   ],
+   "The special train across the continent, 21–25 January"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "Brindisi",
+   "brindisi"
+  ],
+  [
+   4,
+   "Port Said, Ismailia, Suez",
+   "port-said"
+  ],
+  [
+   9,
+   "Kandy",
+   "kandy"
+  ],
+  [
+   11,
+   "sailed for Hong Kong",
+   "hong-kong"
+  ],
+  [
+   12,
+   "Victoria Peak",
+   "hong-kong"
+  ],
+  [
+   13,
+   "Shameen",
+   "canton"
+  ],
+  [
+   15,
+   "Shiba temple",
+   "tokyo"
+  ],
+  [
+   17,
+   "Dodge City",
+   "dodge-city"
+  ],
+  [
+   17,
+   "Kansas City",
+   "kansas-city"
+  ],
+  [
+   17,
+   "Logansport",
+   "logansport"
+  ],
+  [
+   17,
+   "Pittsburgh",
+   "pittsburgh"
+  ],
+  [
+   17,
+   "Harrisburg",
+   "harrisburg"
+  ],
+  [
+   17,
+   "Chicago Board of Trade",
+   "chicago"
+  ]
+ ],
+ "today": "world"
+}
