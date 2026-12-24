@@ -1,0 +1,940 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Route map",
+ "description": "Nellie Bly’s 72 days around the world, eastward from Hoboken, page by page.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes and rail lines are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hoboken",
+ "author": "Bly",
+ "view": {
+  "world": true,
+  "center": [
+   60,
+   25
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract, built by .github/workflows/world-tiles.yml. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "about": "Home of the New York World, the paper that sent her.",
+   "major": true,
+   "named": [
+    "c001-p0048",
+    "c002-p0048",
+    "c003-p0026",
+    "c004-p0022",
+    "c005-p0027",
+    "c008-p0006",
+    "c009-p0051",
+    "c010-p0008",
+    "c012-p0007",
+    "c013-p0013",
+    "c015-p0005",
+    "c016-p0005",
+    "c017-p0003",
+    "c018-p0010"
+   ],
+   "first": "c001-p0026"
+  },
+  {
+   "id": "hoboken",
+   "name": "Hoboken",
+   "lat": 40.744,
+   "lon": -74.028,
+   "region": "New Jersey",
+   "about": "The Hamburg American pier, where she sailed on 14 November 1889.",
+   "major": true,
+   "named": [
+    "c002-p0056",
+    "c018-p0001"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "about": "Landing in England, at 2:30 in the morning of 22 November.",
+   "major": true,
+   "named": [
+    "c002-p0062",
+    "c003-h"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "about": "A dash to the American Legation for a passport and to the P. & O. office for tickets.",
+   "major": true,
+   "named": [
+    "c001-p0024",
+    "c002-p0066",
+    "c003-p0001",
+    "c004-p0017",
+    "c005-p0008",
+    "c006-p0018",
+    "c010-p0012",
+    "c011-p0020",
+    "c012-p0066",
+    "c018-p0007"
+   ],
+   "first": "c001-p0024"
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.166,
+   "region": "England",
+   "about": "Channel port for the boat to Boulogne.",
+   "named": [],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "about": "Across the Channel, on to Amiens.",
+   "named": [
+    "c003-p0057"
+   ],
+   "first": "c003-p0057"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "about": "Jules Verne’s home town: a visit to the man who invented Phileas Fogg.",
+   "major": true,
+   "named": [
+    "c003-p0061",
+    "c004-p0002",
+    "c005-p0006",
+    "c018-p0009"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "about": "Where she caught the India Mail.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c005-p0004",
+    "c006-p0014"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.687,
+   "region": "Italy",
+   "about": "The India Mail came down from the Alps through Turin.",
+   "named": [],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.633,
+   "lon": 17.942,
+   "region": "Italy",
+   "about": "The heel of Italy, where the mail met the P. & O. steamer Victoria.",
+   "major": true,
+   "named": [
+    "c001-p0049",
+    "c004-p0027",
+    "c005-h",
+    "c006-p0012",
+    "c009-p0054"
+   ],
+   "first": "c001-p0049"
+  },
+  {
+   "id": "port-said",
+   "name": "Port Said",
+   "lat": 31.266,
+   "lon": 32.302,
+   "region": "Egypt",
+   "about": "The Mediterranean mouth of the Suez Canal.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c007-p0001",
+    "c010-p0079"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "ismailia",
+   "name": "Ismailia",
+   "lat": 30.59,
+   "lon": 32.27,
+   "region": "Egypt",
+   "about": "Halfway town on the canal.",
+   "named": [
+    "c004-p0027",
+    "c007-p0020"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Egypt",
+   "about": "The Red Sea end of the canal.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c007-p0017",
+    "c018-p0012"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 44.975,
+   "region": "Yemen",
+   "about": "British coaling port at the mouth of the Red Sea: seven hours ashore in the heat.",
+   "major": true,
+   "named": [
+    "c001-p0053",
+    "c004-p0027",
+    "c007-p0037",
+    "c008-h",
+    "c009-p0001",
+    "c018-p0012"
+   ],
+   "first": "c001-p0053"
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "lat": 6.934,
+   "lon": 79.843,
+   "region": "Sri Lanka",
+   "about": "Five days’ delay at the Grand Oriental Hotel, waiting for the Oriental.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c008-h",
+    "c009-p0001",
+    "c010-p0001",
+    "c012-p0007",
+    "c018-p0013"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "lat": 7.291,
+   "lon": 80.636,
+   "region": "Sri Lanka",
+   "about": "The old royal city in the hills of Ceylon: a day trip by rail.",
+   "named": [
+    "c009-p0054"
+   ],
+   "first": "c009-p0054"
+  },
+  {
+   "id": "penang",
+   "name": "Penang",
+   "lat": 5.414,
+   "lon": 100.329,
+   "region": "Malaysia",
+   "about": "Prince of Wales Island, one of the Straits Settlements.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c010-p0018",
+    "c018-p0013"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Singapore",
+   "about": "Where she bought her monkey.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c010-p0051",
+    "c018-p0013"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.283,
+   "lon": 114.158,
+   "region": "Hong Kong",
+   "about": "Where she learned that another woman was racing her the other way.",
+   "major": true,
+   "named": [
+    "c001-p0055",
+    "c004-p0027",
+    "c006-p0031",
+    "c009-p0054",
+    "c010-p0051",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0049",
+    "c014-p0001",
+    "c015-p0001",
+    "c018-p0013"
+   ],
+   "first": "c001-p0055"
+  },
+  {
+   "id": "canton",
+   "name": "Canton",
+   "lat": 23.129,
+   "lon": 113.264,
+   "region": "China",
+   "about": "Guangzhou: Christmas Day with the guide Ah Cum.",
+   "major": true,
+   "named": [
+    "c012-p0074",
+    "c013-h"
+   ],
+   "first": "c012-p0074"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.444,
+   "lon": 139.638,
+   "region": "Japan",
+   "about": "Five days in Japan, waiting for the Oceanic to sail.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c014-p0003",
+    "c015-p0001",
+    "c016-p0001"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "kamakura",
+   "name": "Kamakura",
+   "lat": 35.317,
+   "lon": 139.536,
+   "region": "Japan",
+   "about": "The Great Buddha, the Daibutsu.",
+   "named": [
+    "c015-p0016"
+   ],
+   "first": "c015-p0016"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.712,
+   "lon": 139.774,
+   "region": "Japan",
+   "about": "Ueno Park and the Shiba temples.",
+   "named": [
+    "c015-p0016"
+   ],
+   "first": "c015-p0016"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "about": "Back in America on 21 January 1890, two days early.",
+   "major": true,
+   "named": [
+    "c001-p0054",
+    "c004-p0022",
+    "c012-p0025",
+    "c014-p0002",
+    "c016-p0023",
+    "c017-p0001",
+    "c018-p0010"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271,
+   "region": "California",
+   "about": "The Oakland Mole, where her special train was waiting.",
+   "named": [
+    "c017-p0006"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "merced",
+   "name": "Merced",
+   "lat": 37.302,
+   "lon": -120.483,
+   "region": "California",
+   "about": "A crowd and a band in the San Joaquin Valley.",
+   "named": [
+    "c017-p0007"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "mojave",
+   "name": "Mojave",
+   "lat": 35.052,
+   "lon": -118.174,
+   "region": "California",
+   "about": "Where the special train turned east across the desert.",
+   "named": [],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "lat": 35.084,
+   "lon": -106.651,
+   "region": "New Mexico",
+   "about": "On the Atlantic and Pacific line.",
+   "named": [],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "dodge-city",
+   "name": "Dodge City",
+   "lat": 37.753,
+   "lon": -100.017,
+   "region": "Kansas",
+   "about": "The mayor read resolutions of praise.",
+   "named": [
+    "c017-p0020"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "topeka",
+   "name": "Topeka",
+   "lat": 39.048,
+   "lon": -95.678,
+   "region": "Kansas",
+   "about": "Over ten thousand people at the station.",
+   "named": [
+    "c017-p0020",
+    "c018-p0007"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.578,
+   "region": "Missouri",
+   "about": "The train stopped outside the city to save thirty minutes.",
+   "named": [
+    "c017-p0020",
+    "c018-p0010"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "about": "The Press Club and the Board of Trade.",
+   "major": true,
+   "named": [
+    "c017-p0021",
+    "c018-p0010"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "logansport",
+   "name": "Logansport",
+   "lat": 40.754,
+   "lon": -86.357,
+   "region": "Indiana",
+   "about": "Dinner stop on the Pennsylvania line.",
+   "named": [
+    "c017-p0028"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "columbus",
+   "name": "Columbus",
+   "lat": 39.961,
+   "lon": -82.999,
+   "region": "Ohio",
+   "about": "A depot packed after dark.",
+   "named": [
+    "c002-p0060",
+    "c017-p0031"
+   ],
+   "first": "c002-p0060"
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "Pennsylvania",
+   "about": "Passed in the night.",
+   "named": [
+    "c017-p0031"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "harrisburg",
+   "name": "Harrisburg",
+   "lat": 40.273,
+   "lon": -76.887,
+   "region": "Pennsylvania",
+   "about": "Flowers from the Harrisburg Wheelmen.",
+   "named": [
+    "c017-p0031"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "Pennsylvania",
+   "about": "Speeches from here on to the end.",
+   "named": [
+    "c017-p0031"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "jersey-city",
+   "name": "Jersey City",
+   "lat": 40.718,
+   "lon": -74.044,
+   "region": "New Jersey",
+   "about": "The finish: 3:51 p.m., 25 January 1890, after 72 days, 6 hours and 11 minutes.",
+   "major": true,
+   "named": [
+    "c017-p0032"
+   ],
+   "first": "c017-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0026",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c001-p0049",
+   "kind": "mention",
+   "place": "brindisi"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "scene",
+   "place": "hoboken"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "route",
+   "route": [
+    "hoboken",
+    "southampton"
+   ],
+   "label": "The Atlantic on the Augusta Victoria, 14–22 November 1889"
+  },
+  {
+   "at": "c002-p0062",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "london",
+    "folkestone",
+    "boulogne",
+    "amiens",
+    "calais"
+   ],
+   "label": "By rail and Channel boat to Amiens, then Calais, 22–23 November"
+  },
+  {
+   "at": "c003-p0069",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "mention",
+   "place": "port-said"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "route",
+   "route": [
+    "calais",
+    "turin",
+    "brindisi"
+   ],
+   "label": "The India Mail to Brindisi, 23–25 November"
+  },
+  {
+   "at": "c005-p0039",
+   "kind": "scene",
+   "place": "brindisi"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "scene",
+   "place": "brindisi"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "port-said"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "route",
+   "route": [
+    "brindisi",
+    "port-said",
+    "ismailia",
+    "suez",
+    "aden",
+    "colombo"
+   ],
+   "label": "The P. & O. Victoria, 25 November–8 December"
+  },
+  {
+   "at": "c007-p0020",
+   "kind": "scene",
+   "place": "ismailia"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "scene",
+   "place": "suez"
+  },
+  {
+   "at": "c007-p0037",
+   "kind": "scene",
+   "place": "aden"
+  },
+  {
+   "at": "c008-p0009",
+   "kind": "scene",
+   "place": "aden"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "colombo"
+  },
+  {
+   "at": "c009-p0054",
+   "kind": "mention",
+   "place": "kandy"
+  },
+  {
+   "at": "c009-p0057",
+   "kind": "scene",
+   "place": "kandy"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "colombo"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "colombo",
+    "penang",
+    "singapore",
+    "hong-kong"
+   ],
+   "label": "The Oriental, 13–23 December"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "scene",
+   "place": "penang"
+  },
+  {
+   "at": "c010-p0055",
+   "kind": "scene",
+   "place": "singapore"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c012-p0067",
+   "kind": "mention",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "scene",
+   "place": "canton"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "route",
+   "route": [
+    "hong-kong",
+    "canton",
+    "hong-kong"
+   ],
+   "label": "Up the Pearl River on the Powan, Christmas Eve"
+  },
+  {
+   "at": "c013-p0012",
+   "kind": "mention",
+   "place": "canton"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "route",
+   "route": [
+    "hong-kong",
+    "yokohama"
+   ],
+   "label": "The Oceanic to Japan, 28 December–2 January 1890"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "yokohama"
+  },
+  {
+   "at": "c015-p0016",
+   "kind": "scene",
+   "place": "kamakura"
+  },
+  {
+   "at": "c015-p0017",
+   "kind": "mention",
+   "place": "tokyo"
+  },
+  {
+   "at": "c015-p0029",
+   "kind": "scene",
+   "place": "tokyo"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "yokohama"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "yokohama",
+    "san-francisco"
+   ],
+   "label": "The Oceanic across the Pacific, 7–21 January"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "merced",
+    "mojave",
+    "albuquerque",
+    "dodge-city",
+    "topeka",
+    "kansas-city",
+    "chicago",
+    "logansport",
+    "columbus",
+    "pittsburgh",
+    "harrisburg",
+    "philadelphia",
+    "jersey-city"
+   ],
+   "label": "The special train across the continent, 21–25 January"
+  },
+  {
+   "at": "c017-p0007",
+   "kind": "scene",
+   "place": "merced"
+  },
+  {
+   "at": "c017-p0020",
+   "kind": "scene",
+   "place": "topeka"
+  },
+  {
+   "at": "c017-p0020",
+   "kind": "mention",
+   "place": "dodge-city"
+  },
+  {
+   "at": "c017-p0020",
+   "kind": "mention",
+   "place": "kansas-city"
+  },
+  {
+   "at": "c017-p0021",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c017-p0022",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c017-p0028",
+   "kind": "mention",
+   "place": "logansport"
+  },
+  {
+   "at": "c017-p0031",
+   "kind": "scene",
+   "place": "columbus"
+  },
+  {
+   "at": "c017-p0031",
+   "kind": "mention",
+   "place": "pittsburgh"
+  },
+  {
+   "at": "c017-p0031",
+   "kind": "mention",
+   "place": "harrisburg"
+  },
+  {
+   "at": "c017-p0032",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c017-p0032",
+   "kind": "scene",
+   "place": "jersey-city"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "hoboken"
+  }
+ ]
+}
