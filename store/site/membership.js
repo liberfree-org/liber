@@ -20,7 +20,7 @@
     if (m.plan && !m.plan.ends) { late(view("sponsor"), "You’re a Member"); root.querySelector("[data-give]").hidden = true; return; }
     var v = view("member"), ended = v.querySelector("[data-ended]");
     ended.hidden = !m.sponsor_until;
-    if (m.sponsor_until) ended.textContent = "Your Sponsor time ended on " + date(m.sponsor_until) + ". Books you downloaded and gifts you gave keep working.";
+    if (m.sponsor_until) ended.textContent = "Your Sponsor time ended on " + date(m.sponsor_until) + ". Books you downloaded and gifts you gave keep working. Other $0.99 books are locked again.";
     plans(v);
   }
   function sponsor(m) {

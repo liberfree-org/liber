@@ -33,6 +33,8 @@ const checks = [
   ["/gift.js", 200, { type: /javascript/ }],
   ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
   ["/membership/", 200, { type: /text\/html/, body: /class="levels"/ }],
+  ["/terms/", 200, { type: /text\/html/, body: /Coworkers Global, Inc\./ }],
+  ["/privacy/", 200, { type: /text\/html/, body: /id="your-data"/ }],
   ["/christmas/", 200, { type: /text\/html/, body: /id="xmas-card"/ }],
   ["/api/give", 405, {}], // a Sponsor's free gift: POST only
   ["/api/sponsor", 405, {}], // paid Sponsor plans: POST only
