@@ -1,0 +1,976 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "River map",
+ "description": "Powell’s 1869 voyage down the Green and Colorado, page by page, and the overland trips of 1870.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the river line is drawn by hand between camps and is approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "green-river-city",
+ "author": "Powell",
+ "view": {
+  "center": [
+   -110.6,
+   38.2
+  ],
+  "zoom": 5.4,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "green-river-city",
+   "name": "Green River City",
+   "lat": 41.528,
+   "lon": -109.466,
+   "region": "Wyoming",
+   "about": "Railroad town where the Union Pacific crosses the Green. The voyage began here on 24 May 1869.",
+   "major": true,
+   "named": [
+    "c006-h",
+    "c012-p0029"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "flaming-gorge",
+   "name": "Flaming Gorge",
+   "lat": 40.914,
+   "lon": -109.422,
+   "region": "Utah",
+   "about": "The first canyon, named for its red rocks. A dam (1964) now floods it.",
+   "major": true,
+   "named": [
+    "c006-h",
+    "c007-h",
+    "c008-p0031"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "kingfisher-canyon",
+   "name": "Kingfisher Canyon",
+   "lat": 40.935,
+   "lon": -109.36,
+   "region": "Utah",
+   "about": "Named for the birds playing about the streams; now under Flaming Gorge Reservoir.",
+   "named": [
+    "c007-p0009"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "red-canyon",
+   "name": "Red Canyon",
+   "lat": 40.905,
+   "lon": -109.25,
+   "region": "Utah",
+   "about": "Canyon of the Green through the eastern Uinta Mountains, below Flaming Gorge.",
+   "named": [
+    "c007-p0024"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "gate-of-lodore",
+   "name": "Gate of Lodore",
+   "lat": 40.723,
+   "lon": -108.888,
+   "region": "Colorado",
+   "about": "The 2,000-foot portal of the Canyon of Lodore, named by Andy Hall from a poem by Robert Southey. Now in Dinosaur National Monument.",
+   "major": true,
+   "named": [
+    "c007-h",
+    "c008-h",
+    "c009-p0010"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "disaster-falls",
+   "name": "Disaster Falls",
+   "lat": 40.655,
+   "lon": -108.905,
+   "region": "Colorado",
+   "about": "Where the No Name was wrecked on 9 June 1869, and with it a third of the food and most of the barometers.",
+   "major": true,
+   "named": [
+    "c008-p0017"
+   ],
+   "first": "c008-p0017"
+  },
+  {
+   "id": "echo-park",
+   "name": "Echo Park",
+   "lat": 40.522,
+   "lon": -108.994,
+   "region": "Colorado",
+   "about": "Where the Yampa joins the Green below Steamboat Rock, which throws back every shout.",
+   "major": true,
+   "named": [
+    "c008-p0031",
+    "c009-h"
+   ],
+   "first": "c008-p0031"
+  },
+  {
+   "id": "split-mountain",
+   "name": "Split Mountain Canyon",
+   "lat": 40.445,
+   "lon": -109.253,
+   "region": "Utah",
+   "about": "The river cuts straight through a mountain here.",
+   "named": [
+    "c009-p0021"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "uinta-mouth",
+   "name": "Mouth of the Uinta",
+   "lat": 40.09,
+   "lon": -109.67,
+   "region": "Utah",
+   "about": "Where the Uinta River comes in from the west. The party rested here and walked to the Indian agency.",
+   "major": true,
+   "named": [
+    "c004-p0011",
+    "c005-p0019",
+    "c009-p0025",
+    "c010-p0001"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "uinta-agency",
+   "name": "Uinta Indian agency",
+   "lat": 40.47,
+   "lon": -109.93,
+   "region": "Utah",
+   "about": "The reservation of the Uinta Utes, 40 miles up the valley. Frank Goodman left the party here.",
+   "named": [
+    "c004-p0011",
+    "c009-p0025",
+    "c015-p0003"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "desolation",
+   "name": "Canyon of Desolation",
+   "lat": 39.62,
+   "lon": -110.0,
+   "region": "Utah",
+   "about": "97 miles of wild, barren canyon through the Tavaputs Plateau.",
+   "major": true,
+   "named": [
+    "c010-p0006"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "gunnison-crossing",
+   "name": "Gunnison Valley",
+   "lat": 38.995,
+   "lon": -110.16,
+   "region": "Utah",
+   "about": "The old Spanish Trail ford at today’s town of Green River, Utah, where John W. Gunnison crossed in 1853.",
+   "named": [
+    "c010-p0020"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "labyrinth",
+   "name": "Labyrinth Canyon",
+   "lat": 38.64,
+   "lon": -110.07,
+   "region": "Utah",
+   "about": "Quiet water through winding walls, with the great Bowknot Bend.",
+   "major": true,
+   "named": [
+    "c010-p0033",
+    "c011-p0033"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "confluence",
+   "name": "Junction of the Grand and Green",
+   "lat": 38.19,
+   "lon": -109.885,
+   "region": "Utah",
+   "about": "Where the Green meets the Grand (since 1921 called the Colorado). Now in Canyonlands National Park.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0023",
+    "c010-p0044",
+    "c011-p0074",
+    "c013-p0004"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "cataract",
+   "name": "Cataract Canyon",
+   "lat": 38.02,
+   "lon": -110.05,
+   "region": "Utah",
+   "about": "The worst rapids yet: portage after portage for 41 miles.",
+   "major": true,
+   "named": [
+    "c003-p0023",
+    "c011-p0012"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "dirty-devil",
+   "name": "Dirty Devil River",
+   "lat": 37.83,
+   "lon": -110.4,
+   "region": "Utah",
+   "about": "Named when Dunn said the muddy stream was no trout stream but “a dirty devil.” Now under Lake Powell.",
+   "named": [
+    "c011-p0029",
+    "c013-p0004"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "glen-canyon",
+   "name": "Glen Canyon",
+   "lat": 37.3,
+   "lon": -110.9,
+   "region": "Utah",
+   "about": "149 miles of curving orange sandstone, alcoves and glens. Lake Powell has covered most of it since 1963.",
+   "major": true,
+   "named": [
+    "c003-p0017",
+    "c011-p0043"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "music-temple",
+   "name": "Music Temple",
+   "lat": 37.2,
+   "lon": -110.86,
+   "region": "Utah",
+   "about": "A great echoing alcove where the men carved their names. Under Lake Powell since the 1960s.",
+   "named": [
+    "c011-p0039"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "paria",
+   "name": "Mouth of the Paria",
+   "lat": 36.865,
+   "lon": -111.588,
+   "region": "Arizona",
+   "about": "Later Lee’s Ferry, the dividing point between the upper and lower Colorado.",
+   "major": true,
+   "named": [
+    "c004-p0017",
+    "c005-p0001",
+    "c011-p0046",
+    "c013-p0003",
+    "c014-p0001"
+   ],
+   "first": "c004-p0017"
+  },
+  {
+   "id": "vaseys-paradise",
+   "name": "Vasey’s Paradise",
+   "lat": 36.497,
+   "lon": -111.857,
+   "region": "Arizona",
+   "about": "Springs gushing from the wall of Marble Canyon, green with ferns and moss.",
+   "named": [
+    "c005-p0005",
+    "c011-p0059",
+    "c012-p0035",
+    "c013-p0004",
+    "c014-p0007",
+    "c016-p0006"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "little-colorado",
+   "name": "Mouth of the Little Colorado",
+   "lat": 36.192,
+   "lon": -111.802,
+   "region": "Arizona",
+   "about": "The Colorado Chiquito, or Little Colorado. Below it begins the Grand Canyon proper.",
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c011-p0065",
+    "c012-p0050"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "bright-angel",
+   "name": "Bright Angel Creek",
+   "lat": 36.101,
+   "lon": -112.093,
+   "region": "Arizona",
+   "about": "Named by Powell as a contrast to the Dirty Devil. Phantom Ranch stands here today.",
+   "major": true,
+   "named": [
+    "c012-p0022"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "separation",
+   "name": "Separation Canyon",
+   "lat": 35.83,
+   "lon": -113.44,
+   "region": "Arizona",
+   "about": "Where the Howland brothers and William Dunn left the river on 28 August 1869. They were never seen again by the party.",
+   "major": true,
+   "named": [
+    "c012-p0063"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "grand-wash",
+   "name": "Grand Wash Cliffs",
+   "lat": 36.03,
+   "lon": -114.03,
+   "region": "Arizona",
+   "about": "The foot of the Grand Canyon, reached on 29 August 1869.",
+   "named": [
+    "c012-p0074"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "virgin-mouth",
+   "name": "Mouth of the Rio Virgen",
+   "lat": 36.33,
+   "lon": -114.36,
+   "region": "Nevada",
+   "about": "The end of the voyage, 30 August 1869. The site lies under Lake Mead.",
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c005-p0009",
+    "c011-p0045",
+    "c012-p0064",
+    "c013-h"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "callville",
+   "name": "Callville",
+   "lat": 36.15,
+   "lon": -114.72,
+   "region": "Nevada",
+   "about": "A Mormon landing on the Colorado, near where the men who went on downriver ended.",
+   "named": [
+    "c012-p0075"
+   ],
+   "first": "c012-p0075"
+  },
+  {
+   "id": "kanab",
+   "name": "Kanab",
+   "lat": 37.048,
+   "lon": -112.526,
+   "region": "Utah",
+   "about": "Mormon settlement, Powell’s base for the overland trips of 1870 and after.",
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c005-p0005",
+    "c013-p0004",
+    "c014-p0001",
+    "c016-p0024"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "pipe-spring",
+   "name": "Pipe Spring",
+   "lat": 36.862,
+   "lon": -112.737,
+   "region": "Arizona",
+   "about": "A spring with a herders’ cabin, now Pipe Spring National Monument.",
+   "named": [
+    "c013-p0025"
+   ],
+   "first": "c013-p0025"
+  },
+  {
+   "id": "mount-trumbull",
+   "name": "Mount Trumbull",
+   "lat": 36.41,
+   "lon": -113.137,
+   "region": "Arizona",
+   "about": "Volcanic peak of the Uinkaret Mountains, named for Senator Lyman Trumbull.",
+   "major": true,
+   "named": [
+    "c005-p0005",
+    "c013-h"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "schunesburg",
+   "name": "Schunesburg",
+   "lat": 37.155,
+   "lon": -112.948,
+   "region": "Utah",
+   "about": "A Mormon town on the Virgin River, long since abandoned.",
+   "named": [
+    "c013-p0021"
+   ],
+   "first": "c013-p0021"
+  },
+  {
+   "id": "mukuntuweap",
+   "name": "Mukuntuweap",
+   "lat": 37.27,
+   "lon": -112.95,
+   "region": "Utah",
+   "about": "The Paiute name for the canyon now in Zion National Park.",
+   "named": [
+    "c013-p0022"
+   ],
+   "first": "c013-p0022"
+  },
+  {
+   "id": "oraibi",
+   "name": "Oraibi",
+   "lat": 35.873,
+   "lon": -110.637,
+   "region": "Arizona",
+   "about": "The westernmost of the seven pueblos of Tusayan (the Hopi villages), lived in since about 1100.",
+   "major": true,
+   "named": [
+    "c003-p0016",
+    "c012-p0026",
+    "c014-p0012",
+    "c015-p0002"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "walpi",
+   "name": "Walpi",
+   "lat": 35.828,
+   "lon": -110.389,
+   "region": "Arizona",
+   "about": "Hopi village on a narrow mesa top, reached by a steep trail.",
+   "named": [
+    "c003-p0016",
+    "c014-p0013",
+    "c015-p0002"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "navajo-church",
+   "name": "Navajo Church",
+   "lat": 35.52,
+   "lon": -108.6,
+   "region": "New Mexico",
+   "about": "A spired sandstone butte, today called Church Rock.",
+   "named": [
+    "c015-p0005"
+   ],
+   "first": "c015-p0005"
+  },
+  {
+   "id": "fort-wingate",
+   "name": "Fort Wingate",
+   "lat": 35.48,
+   "lon": -108.53,
+   "region": "New Mexico",
+   "about": "Army post at the foot of the Zuñi Mountains, where the 1870 pack-train journey ended.",
+   "major": true,
+   "named": [
+    "c014-p0024",
+    "c015-p0005"
+   ],
+   "first": "c014-p0024"
+  },
+  {
+   "id": "zuni",
+   "name": "Zuñi",
+   "lat": 35.069,
+   "lon": -108.851,
+   "region": "New Mexico",
+   "about": "The great pueblo of the Zuni people.",
+   "major": true,
+   "named": [
+    "c003-p0010",
+    "c015-h"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "santa-fe",
+   "name": "Santa Fe",
+   "lat": 35.687,
+   "lon": -105.938,
+   "region": "New Mexico",
+   "about": "Capital of New Mexico Territory, Powell’s road home.",
+   "named": [
+    "c003-p0021",
+    "c011-p0045",
+    "c014-p0001",
+    "c015-p0005"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "grand-lake",
+   "name": "Grand Lake",
+   "lat": 40.252,
+   "lon": -105.823,
+   "region": "Colorado",
+   "about": "Source lake of the Grand River, under Longs Peak.",
+   "named": [
+    "c002-p0002",
+    "c003-p0024",
+    "c009-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "fremont-peak",
+   "name": "Fremont Peak",
+   "lat": 43.125,
+   "lon": -109.618,
+   "region": "Wyoming",
+   "about": "In the Wind River Range, near the head of the Green.",
+   "named": [
+    "c002-p0003",
+    "c004-p0001",
+    "c014-p0006"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "point-sublime",
+   "name": "Point Sublime",
+   "lat": 36.198,
+   "lon": -112.244,
+   "region": "Arizona",
+   "about": "Point on the North Rim, the viewpoint of the great panoramas in the last chapter.",
+   "named": [
+    "c005-p0004",
+    "c014-p0001",
+    "c015-p0005",
+    "c016-p0022"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "pink-cliffs",
+   "name": "Pink Cliffs",
+   "lat": 37.6,
+   "lon": -112.17,
+   "region": "Utah",
+   "about": "The highest step of the Grand Staircase; Bryce Canyon is carved in them.",
+   "named": [
+    "c005-p0008",
+    "c013-p0008"
+   ],
+   "first": "c005-p0008"
+  },
+  {
+   "id": "vermilion-cliffs",
+   "name": "Vermilion Cliffs",
+   "lat": 37.0,
+   "lon": -112.3,
+   "region": "Utah",
+   "about": "Red step of the Grand Staircase, near Kanab.",
+   "named": [
+    "c005-p0005",
+    "c011-p0072",
+    "c013-p0025",
+    "c014-p0002",
+    "c015-p0005"
+   ],
+   "first": "c005-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "grand-lake"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "fremont-peak"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "vermilion-cliffs"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "mention",
+   "place": "pink-cliffs"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "mention",
+   "place": "pink-cliffs"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "green-river-city"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "route",
+   "route": [
+    "green-river-city",
+    "flaming-gorge"
+   ],
+   "label": "Green River City to Flaming Gorge, 24–30 May 1869"
+  },
+  {
+   "at": "c006-p0033",
+   "kind": "scene",
+   "place": "flaming-gorge"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "scene",
+   "place": "flaming-gorge"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "route",
+   "route": [
+    "flaming-gorge",
+    "kingfisher-canyon",
+    "red-canyon",
+    "gate-of-lodore"
+   ],
+   "label": "Flaming Gorge to the Gate of Lodore, 30 May–7 June"
+  },
+  {
+   "at": "c007-p0009",
+   "kind": "scene",
+   "place": "kingfisher-canyon"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "scene",
+   "place": "red-canyon"
+  },
+  {
+   "at": "c008-p0017",
+   "kind": "scene",
+   "place": "disaster-falls"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "scene",
+   "place": "gate-of-lodore"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "scene",
+   "place": "echo-park"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "route",
+   "route": [
+    "gate-of-lodore",
+    "disaster-falls",
+    "echo-park"
+   ],
+   "label": "The Canyon of Lodore, 8–17 June"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "echo-park"
+  },
+  {
+   "at": "c009-p0022",
+   "kind": "scene",
+   "place": "split-mountain"
+  },
+  {
+   "at": "c009-p0022",
+   "kind": "route",
+   "route": [
+    "echo-park",
+    "split-mountain",
+    "uinta-mouth"
+   ],
+   "label": "Echo Park to the mouth of the Uinta, 18 June–5 July"
+  },
+  {
+   "at": "c009-p0025",
+   "kind": "scene",
+   "place": "uinta-agency"
+  },
+  {
+   "at": "c009-p0030",
+   "kind": "scene",
+   "place": "uinta-agency"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "uinta-mouth"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "desolation"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "route",
+   "route": [
+    "uinta-mouth",
+    "desolation",
+    "gunnison-crossing",
+    "labyrinth",
+    "confluence"
+   ],
+   "label": "Desolation, Gray, Labyrinth and Stillwater canyons, 6–16 July"
+  },
+  {
+   "at": "c010-p0023",
+   "kind": "scene",
+   "place": "gunnison-crossing"
+  },
+  {
+   "at": "c010-p0035",
+   "kind": "scene",
+   "place": "labyrinth"
+  },
+  {
+   "at": "c010-p0044",
+   "kind": "scene",
+   "place": "confluence"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "cataract"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "route",
+   "route": [
+    "confluence",
+    "cataract",
+    "dirty-devil",
+    "glen-canyon",
+    "music-temple",
+    "paria",
+    "vaseys-paradise",
+    "little-colorado"
+   ],
+   "label": "Cataract, Glen and Marble canyons, 21 July–10 August"
+  },
+  {
+   "at": "c011-p0028",
+   "kind": "scene",
+   "place": "dirty-devil"
+  },
+  {
+   "at": "c011-p0039",
+   "kind": "scene",
+   "place": "music-temple"
+  },
+  {
+   "at": "c011-p0043",
+   "kind": "scene",
+   "place": "glen-canyon"
+  },
+  {
+   "at": "c011-p0046",
+   "kind": "scene",
+   "place": "paria"
+  },
+  {
+   "at": "c011-p0059",
+   "kind": "scene",
+   "place": "vaseys-paradise"
+  },
+  {
+   "at": "c011-p0065",
+   "kind": "scene",
+   "place": "little-colorado"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "little-colorado"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "little-colorado",
+    "bright-angel",
+    "separation",
+    "grand-wash",
+    "virgin-mouth"
+   ],
+   "label": "The Grand Canyon, 13–30 August 1869"
+  },
+  {
+   "at": "c012-p0022",
+   "kind": "scene",
+   "place": "bright-angel"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "scene",
+   "place": "separation"
+  },
+  {
+   "at": "c012-p0074",
+   "kind": "scene",
+   "place": "grand-wash"
+  },
+  {
+   "at": "c012-p0075",
+   "kind": "mention",
+   "place": "callville"
+  },
+  {
+   "at": "c012-p0082",
+   "kind": "scene",
+   "place": "virgin-mouth"
+  },
+  {
+   "at": "c013-p0004",
+   "kind": "mention",
+   "place": "kanab"
+  },
+  {
+   "at": "c013-p0006",
+   "kind": "scene",
+   "place": "kanab"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "scene",
+   "place": "kanab"
+  },
+  {
+   "at": "c013-p0021",
+   "kind": "scene",
+   "place": "schunesburg"
+  },
+  {
+   "at": "c013-p0025",
+   "kind": "scene",
+   "place": "pipe-spring"
+  },
+  {
+   "at": "c013-p0140",
+   "kind": "scene",
+   "place": "mount-trumbull"
+  },
+  {
+   "at": "c013-p0140",
+   "kind": "mention",
+   "place": "mount-trumbull"
+  },
+  {
+   "at": "c014-p0012",
+   "kind": "scene",
+   "place": "oraibi"
+  },
+  {
+   "at": "c014-p0012",
+   "kind": "route",
+   "route": [
+    "kanab",
+    "oraibi",
+    "walpi"
+   ],
+   "label": "Across the Colorado to Tusayan, autumn 1870"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "scene",
+   "place": "walpi"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "scene",
+   "place": "navajo-church"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "scene",
+   "place": "fort-wingate"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "route",
+   "route": [
+    "walpi",
+    "navajo-church",
+    "fort-wingate"
+   ],
+   "label": "Tusayan to Fort Wingate, October–November 1870"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "mention",
+   "place": "santa-fe"
+  },
+  {
+   "at": "c015-p0007",
+   "kind": "scene",
+   "place": "zuni"
+  },
+  {
+   "at": "c016-p0022",
+   "kind": "mention",
+   "place": "point-sublime"
+  }
+ ]
+}
