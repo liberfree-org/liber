@@ -28,7 +28,7 @@ export const terms = `
 <li><strong>Yearly, in bitcoin:</strong> $40 a year. Doesn't renew. It ends after 12 months unless you pay again.</li>
 </ul>
 <p>Tax is added where the law requires it. The bitcoin price is $40, converted at the rate shown when you pay.</p>
-<p><strong>Renewal.</strong> Card plans renew by themselves at the price you signed up for, on the card you gave, until you cancel. A free coupon year never turns into a paid plan unless you choose one and pay.</p>
+<p><strong>Renewal.</strong> Card plans renew by themselves at the price you signed up for, on the card you gave, until you cancel. About 15 days before each renewal, we email you a reminder with the renewal date. A free coupon year never turns into a paid plan unless you choose one and pay.</p>
 <p><strong>Cancelling.</strong> Cancel any time from <a href="../account/">your account page</a>, or by emailing ${MAIL}. You stay a Sponsor until the end of the time you paid for, and you aren't charged again.</p>
 <p id="refunds"><strong>Refunds.</strong> Changed your mind? Ask within 14 days of your first payment, or of a yearly renewal, and we'll refund that payment in full. You don't have to give a reason. Your Sponsor time then ends, and anything you downloaded or gave away stays good. After 14 days we don't refund part of a month or a year. Card refunds go back to your card. Bitcoin refunds are paid in bitcoin worth the dollar price you paid, at the rate on the day we refund you.</p>
 <p><strong>Price changes.</strong> If a price goes up, we'll email you 15 to 30 days before your next renewal, and you can cancel before then.</p>
