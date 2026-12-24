@@ -15,8 +15,8 @@
      "source" names where the recording comes from ("" for none, say an author reading their own
      book); left out, it is LibriVox when the page or archive is LibriVox's, else none.
      "licence" is shown as written. */
-  function recordingInfo(ch) {
-    var d = layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
+  function recordingInfo(ch, data) {
+    var d = data || layerData.audio || {}, r = (ch && d.recordings && d.recordings[ch.rec]) || {};
     function pick(k) { return r[k] != null && r[k] !== "" ? r[k] : d[k]; }
     var source = "source" in r ? r.source : "source" in d ? d.source :
       /librivox/i.test((pick("page") || "") + " " + (pick("archive") || "")) ? "LibriVox" : "";
@@ -32,8 +32,8 @@
     return isLibriVox(info) ? name + " · LibriVox" : "Read by " + name + (info.source ? " · " + esc(info.source) : "");
   }
   /* The small print under the recording in ⚙ > Read to me. */
-  function recordingAbout(ch) {
-    var info = recordingInfo(ch);
+  function recordingAbout(ch, data) {
+    var info = recordingInfo(ch, data);
     if (isLibriVox(info)) return "LibriVox, public domain. Streams from archive.org.";
     var src = ch && ((ch.segments && ch.segments[0] && ch.segments[0].src) || ch.src) || "", m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(src);
     var bits = [info.source, info.licence].filter(Boolean).join(", ");
@@ -45,17 +45,108 @@
     var d = layerData.audio;
     return d && d.chapters && d.chapters[file] && audioTimes && load("liber:voice", "recording") !== "device" ? d.chapters[file] : null;
   }
+  /* A book can have more than one human reading, say Homer in English and in Greek. The audio layer is the first
+     reader; it lists the others in "voices" [{id, label, lang, file}], each file in the same shape as the layer.
+     The pick is kept for the book. A reader who did only some chapters: the first one reads the rest. */
+  var firstVoice = null, voices = [];
+  function pickedVoice() {
+    var id = load(bookKey + "voice", "");
+    return voices.filter(function (v) { return v.id === id; })[0] || null;
+  }
+  function hasChapter(d, chapter) { return !!(d && d.chapters && d.chapters[chapter]); }
+  function voiceFor(chapter) {
+    var v = pickedVoice();
+    return v && hasChapter(v.data, chapter) ? v.data : firstVoice;
+  }
+  function getJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function loadVoice(v) {
+    if (!v || v.data) return Promise.resolve();
+    return getJson(v.file).then(function (d) { v.data = d; }, function () {});
+  }
+  function loadTimes(d, chapter) {
+    var ch = hasChapter(d, chapter) ? d.chapters[chapter] : null;
+    if (!ch || ch.times) return Promise.resolve();
+    return getJson(ch.file).then(function (t) { ch.times = t; }, function () {});
+  }
+  /* Make the picked reader the one that plays, with the timings of the chapter on the page. */
+  function useVoice(d) {
+    if (d) layerData.audio = d;
+    var ch = hasChapter(d, file) ? d.chapters[file] : null;
+    audioTimes = null;
+    if (!ch || !ch.times) return;
+    audioTimes = ch.times.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
+      .filter(function (it) { return it.el; });
+    audioTimes.end = ch.times.end || ch.duration;
+    if (!audioTimes.length) audioTimes = null;
+  }
+  /* Every reader's files for this chapter, fetched when Settings opens: a pick can then start the sound within the
+     tap itself, as iPhones insist. */
+  function readyVoices() {
+    if (!voices.length) return Promise.resolve();
+    return Promise.all([loadTimes(firstVoice, file)].concat(voices.map(function (v) {
+      return loadVoice(v).then(function () { return loadTimes(v.data, file); });
+    })));
+  }
+  function readingNow() {
+    if (!listen || listen.idx < 0) return null;
+    return listen.mode === "audio" ? audioTimes[listen.idx].el : blocks()[listen.idx];
+  }
+  /* A new pick in Settings: whoever was reading stops, and the new voice goes on from the same paragraph. */
+  function switchVoice(value) {
+    save("liber:voice", value === "device" ? "device" : "recording");
+    if (value !== "device" && firstVoice) save(bookKey + "voice", value.indexOf("voice:") === 0 ? value.slice(6) : "");
+    var goOn = !!listen, at = readingNow(), picked = pickedVoice();
+    if (goOn) { stopListening(); closeSheet(); }
+    ahead = null;   /* the next chapter was fetched for the voice before */
+    if (!firstVoice) { if (goOn) startListening(at); return; }
+    function go() {
+      if (pickedVoice() !== picked) return;   /* changed again meanwhile */
+      if (listen) { goOn = true; at = readingNow(); stopListening(); }
+      useVoice(voiceFor(file));
+      if (goOn) startListening(at);
+    }
+    var d = voiceFor(file);
+    if ((!picked || picked.data) && (!hasChapter(d, file) || d.chapters[file].times)) go();
+    else loadVoice(picked).then(function () { return loadTimes(voiceFor(file), file); }).then(go);
+  }
+  /* The choices in ⚙ > Read to me. */
+  function voiceAbout(v) {
+    if (!v.data) return "";
+    if (hasChapter(v.data, file)) return recordingAbout(v.data.chapters[file], v.data);
+    var info = recordingInfo(null, v.data);
+    return [info.source, info.licence].filter(Boolean).concat("").join(". ") + "Not in this chapter, so " +
+      (hasChapter(firstVoice, file) ? recordingInfo(firstVoice.chapters[file], firstVoice).reader : "your device") + " reads it.";
+  }
+  function voiceRows() {
+    var device = load("liber:voice", "recording") === "device", picked = pickedVoice();
+    var d = firstVoice || layerData.audio, ch = d && d.chapters && d.chapters[file];
+    function row(value, on, name, about) {
+      return '<label><input type="radio" name="lx-voice" value="' + esc(value) + '"' + (on ? " checked" : "") + "><span><strong>" + esc(name) +
+        "</strong><small>" + esc(about) + "</small></span></label>";
+    }
+    return row("recording", !device && !picked, (d && recordingInfo(ch, d).reader) || "Human recording", recordingAbout(ch, d)) +
+      voices.map(function (v) { return row("voice:" + v.id, !device && picked === v, v.label || v.id, voiceAbout(v)); }).join("") +
+      row("device", device, "Your device’s voice", "Works offline. Sounds like your phone.");
+  }
+  function voiceHooks(s) {
+    var radios = s.querySelectorAll('[name="lx-voice"]');
+    radios.forEach(function (r) { r.addEventListener("change", function () { switchVoice(r.value); }); });
+    if (radios.length) readyVoices().then(function () {
+      voices.forEach(function (v) {
+        radios.forEach(function (r) {
+          if (r.value === "voice:" + v.id) r.parentNode.querySelector("small").textContent = voiceAbout(v) || "Can’t be reached just now.";
+        });
+      });
+    });
+  }
   /* Fetch the small timing files ahead, so a tap can start the sound at once (iPhones insist). */
   function prefetchAudio() {
     if (!isChapter || !layerInfo("audio")) return;
     getLayer("audio").then(function (d) {
-      var ch = d && d.chapters && d.chapters[file];
-      if (!ch) return;
-      return fetch(ch.file).then(function (r) { return r.json(); }).then(function (t) {
-        audioTimes = t.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
-          .filter(function (it) { return it.el; });
-        audioTimes.end = t.end || ch.duration;
-      });
+      if (!d) return;
+      firstVoice = d; voices = d.voices || [];
+      return loadVoice(pickedVoice()).then(function () { return loadTimes(voiceFor(file), file); })
+        .then(function () { useVoice(voiceFor(file)); });
     }).catch(function () {}).then(function () {
       if (listenBtn) listenBtn.hidden = !recording() && !canSpeak();
       var cont = null;
@@ -73,6 +164,8 @@
   function readingIndex(block) {
     var list = listen.mode === "audio" ? audioTimes.map(function (x) { return x.el; }) : [].slice.call(blocks());
     var i = list.indexOf(block);
+    /* No time for this paragraph in the recording: start from the last one before it that has one. */
+    if (i < 0 && block) list.forEach(function (x, k) { if (x.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING) i = k; });
     return i < 0 ? 0 : i;
   }
   function startListening(from, continuing) {
@@ -249,8 +342,8 @@
     var a = ahead = { href: href };
     a.job = fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
       a.doc = new DOMParser().parseFromString(html, "text/html");
-      var d = layerData.audio, ch = d && d.chapters && d.chapters[href];
-      if (ch) return fetch(ch.file).then(function (r) { return r.json(); }).then(function (t) { a.times = t; a.ch = ch; }, function () {});
+      a.voice = voiceFor(href);
+      return loadTimes(a.voice, href);
     }).then(function () { a.ready = true; return a; }, function () { if (ahead === a) ahead = null; return null; });
     return a.job;
   }
@@ -285,13 +378,7 @@
     relabel();
     var w = document.querySelector(".lx-bar .lx-where");
     if (w && !(structure && entryOf(chapterNo))) { w.firstChild.textContent = headingShort(); whereLabel(w, ""); }
-    audioTimes = null;
-    if (a.times) {
-      audioTimes = a.times.items.map(function (it) { return { el: document.getElementById(it.at), t: it.t }; })
-        .filter(function (it) { return it.el; });
-      audioTimes.end = a.times.end || a.ch.duration;
-      if (!audioTimes.length) audioTimes = null;
-    }
+    useVoice(a.voice);
     layout();
     if (tabsBar) { if (!section.id) section.id = "lx-text"; tabsBar.querySelectorAll('[aria-controls]:not([aria-controls="lx-tabpanel"])').forEach(function (b) { b.setAttribute("aria-controls", section.id); }); tabEmpties(); }
     if (scrollMode) main.scrollTop = 0;

@@ -25,6 +25,12 @@ const RIGHTS = read("rights.json").rights;
   const n = cat.books.filter((b) => b.rights).length;
   if (n) console.log(`Rights: ${n} books limited by territory (${Object.keys(RIGHTS).map((k) => `${k}: ${cat.books.filter((b) => b.rights === k).length}`).join(", ")})`);
 }
+// Sponsors read every $0.99 book free. A book at another price must say whether they do ("sponsor": true or false), so a new
+// title at a higher price is never given away by accident.
+{
+  const bad = cat.books.filter((b) => b.price > 0 && b.price !== 99 && typeof b.sponsor !== "boolean");
+  if (bad.length) throw new Error(`catalog.json: ${bad.map((b) => b.slug).join(", ")}: not $0.99, so set "sponsor" to true (free for Sponsors) or false.`);
+}
 const usOnly = (b) => b.rights === "US-ONLY";
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
@@ -197,7 +203,10 @@ for (const f of MAP_CODE) cpSync(join(MAP_TEMPLATE, f), join(dist, "shelf", "map
 { // Same app as liberfree.org/read; here it is Bookstream's shelf, so the tab says so.
   const f = join(dist, "shelf", "index.html");
   writeFileSync(f, readFileSync(f, "utf8").replace(/<title>[^<]*<\/title>/, "<title>Your shelf · Bookstream</title>").replace("<h1>LIBER</h1>", "<h1>BOOKSTREAM</h1>")
-    .replace("Your books, kept on this device. They open with no signal.", "Your books, kept on this device. They open with no signal. Runs on the free, open <a href=\"https://liberfree.org\">Liber</a> reader."));
+    .replace("Your books, kept on this device. They open with no signal.", "Your books, kept on this device. They open with no signal. Runs on the free, open <a href=\"https://liberfree.org\">Liber</a> reader.")
+    // The shelf is for Members (Charlie, 12-23): signed out, it leads to the Account page and back. Checked on the device,
+    // so a Member's shelf opens with no signal.
+    .replace("</head>", `<script>try { if (!localStorage.getItem("bookstream:session")) location.replace("/account/?then=" + encodeURIComponent("/shelf/" + location.hash) + "&why=shelf"); } catch (e) {}</script>\n</head>`));
 }
 writeFileSync(join(dist, "shelf", "catalog.json"), JSON.stringify({
   about: "Free books from Bookstream.",
@@ -259,7 +268,7 @@ ${body}
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: classics in enhanced editions at $0.99 each, with the first chapters free to read, and more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
-  <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
+  <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}membership/">Membership</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
 </footer>
 </body>
 </html>
@@ -606,6 +615,35 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
   }));
 }
 
+// ---------- membership: the three levels, their benefits and cost ----------
+// Edit the levels here: the table is on /membership/, About, Help and the Account page. In a narrow column each row becomes
+// its own block, with the column names repeated (data-label). "more" lines go under the cost, and "button" is the level's
+// one button on /membership/. The public pages show the real price: the free first year is only offered with a coupon, a gift
+// or a Christmas card (Charlie, 12-23).
+const LEVELS = [
+  { name: "Anon", benefits: ["Read the free preview of every book", "Buy books and gifts for $0.99 each, yours to keep"],
+    cost: "Free", more: ["No account needed"], button: ["Start browsing", "../browse/"] },
+  { name: "Member", plus: "Everything in Anon, plus:",
+    benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
+    cost: "Free", more: ["A verified email and a password"], button: ["Join free", "../account/?level=member"] },
+  { name: "Sponsor", plus: "Everything in Member, plus:",
+    benefits: ["Every $0.99 book free, to read and download", "Unlimited gifts: give those books to anyone, free"],
+    cost: "$50 a year or $5 a month", more: ["By card, or $40 a year in bitcoin"], button: ["Become a Sponsor", "../account/?level=sponsor"] },
+];
+const levelRows = (levels, cost) => `<div class="levels-box"><table class="levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Benefits</th><th scope="col">Cost</th></tr></thead>
+<tbody>${levels.map((l) => `<tr>
+<th scope="row">${esc(l.name)}</th>
+<td data-label="Benefits">${l.plus ? `<p>${esc(l.plus)}</p>` : ""}<ul>${l.benefits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td>
+<td data-label="Cost">${cost(l)}</td>
+</tr>`).join("\n")}</tbody>
+</table></div>`;
+const levelCost = (l) => `<strong>${esc(l.cost)}</strong>${l.more.map((x) => `<p>${esc(x)}</p>`).join("")}`;
+const usOnlyNote = `<p class="small">Some books are in the public domain in the United States only. They open only for readers in the US and can't be given as gifts.</p>`;
+const levelTable = `${levelRows(LEVELS, levelCost)}
+<p><a href="/membership/">Choose or change your level ›</a></p>
+${usOnlyNote}`;
+
 // ---------- about ----------
 mkdirSync(join(dist, "about"), { recursive: true });
 writeFileSync(join(dist, "about", "index.html"), page({
@@ -633,11 +671,14 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <p>Public-domain texts come from <a href="https://standardebooks.org">Standard Ebooks</a> and <a href="https://www.gutenberg.org">Project Gutenberg</a>, audio from <a href="https://librivox.org">LibriVox</a> volunteers, and maps from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. None of them is affiliated with Bookstream. Notes written with AI are always labelled.</p>
 <h2>Use Bookstream in your reading app</h2>
 <p>Our whole catalog is a public <a href="../opds/">OPDS feed</a>, the open standard reading apps use to browse a bookstore. Add <code>${SITE}/opds/catalog.json</code> to any app that supports OPDS.</p>
+<h2 id="membership">Membership</h2>
+${levelTable}
 <h2>Your privacy</h2>
 <p>We count visits without cookies or personal data. No account is needed to read. A free <a href="../account/">account</a> is optional: it keeps your quotes and backs up your notes, private to you, and you can export or delete them any time.</p>
 <h2>Contact</h2>
 <p>Questions, corrections, or a book you'd like us to publish: <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>
-</article>`,
+</article>
+<script defer src="../account.js"></script>`,
 }));
 
 // ---------- help: the store's own page (reading, keeping, accounts, contact); device steps live on liberfree.org ----------
@@ -655,30 +696,163 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <p>Some books have <strong>layers</strong>: a translation, a story map, pictures, notes, people and a timeline. They sit in a tab bar along the bottom; on a phone, swipe the bar sideways to see them all.</p>
 <h2>Keep a book</h2>
 <ul class="features">
-<li><strong>On this device, for reading with no signal:</strong> on the book's page tap <em>Keep on this device</em>. It goes to <a href="../shelf/">your shelf</a>.</li>
+<li><strong>On this device, for reading with no signal:</strong> on the book's page tap <em>Keep on this device</em>. It goes to <a href="../shelf/">your shelf</a>, for Members.</li>
 <li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it anywhere.</li>
 </ul>
-<h2>Your account</h2>
-<p>An account is optional and free. It keeps your books, notes and quotes on every device, and includes a free year of Premium. There is no password: we email you a sign-in link. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
-<p>To carry your place and notes to another device, open <a href="../shelf/#sync">Sync</a> on your shelf and pair the device with a short code.</p>
+<h2 id="account">Your account</h2>
+<p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
+${levelTable}
+<h3>Sponsors</h3>
+<p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged.</p>
+<p>Every $0.99 book opens as soon as you're a Sponsor and signed in. To give one away, open its page and tap <strong>Give as a gift</strong>: you get a link to send, and there's no limit. When your Sponsor time ends, books you downloaded and gifts you gave keep working.</p>
+<p>You can also pair devices with a short code: open <a href="../shelf/#sync">Sync</a> on your shelf.</p>
 <h2>Step-by-step guides</h2>
 <p>Bookstream runs on the free, open Liber reader, so its guides fit our books too: <a href="https://liberfree.org/help/">iPhone and iPad, Android, computer, and Kindle</a>.</p>
 <h2 id="contact">Still stuck?</h2>
 <p>Email <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>, or in any book tap <strong>Share</strong>, then <strong>Feedback</strong>. We read every message.</p>
-</article>`,
+</article>
+<script defer src="../account.js"></script>`,
+}));
+
+// ---------- membership page ----------
+// Three pages in one: each visitor sees only what fits them (site/membership.js). Signed out: one button per level, and the
+// level is chosen here, so joining doesn't ask again. A Member: the upgrade. A Sponsor: what they have, nothing to buy.
+const sponsorLevel = LEVELS.find((l) => l.name === "Sponsor");
+const PLAN_BUTTONS = [["year", "$50 a year"], ["month", "$5 a month"], ["bitcoin", "$40 a year in bitcoin"]];
+const planButtons = `<div class="plan-buttons" data-paid>${PLAN_BUTTONS.map(([k, label]) => `<button class="btn${k === "year" ? " primary" : ""}" type="button" data-plan="${k}"${k === "bitcoin" ? " hidden" : ""}>${esc(label)}</button>`).join("")}</div>`;
+const planNote = `<p class="small" data-paid>Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page, and you stay a Sponsor to the end of the time you paid for. Bitcoin is one payment for one year.</p>
+<p class="small" data-paid-over hidden>Card and bitcoin payments are closed just now. You can still become a Sponsor with a coupon.</p>`;
+mkdirSync(join(dist, "membership"), { recursive: true });
+writeFileSync(join(dist, "membership", "index.html"), page({
+  title: "Membership · Bookstream",
+  desc: "Anon, Member or Sponsor: the benefits and cost of each level of Bookstream.",
+  depth: "../", path: "membership/",
+  body: `
+<article class="membership" id="membership">
+<div data-view="out">
+<h1>Membership</h1>
+<p class="lede">Already have an account? <a href="../account/?mode=signin&amp;then=/membership/">Sign in</a></p>
+${levelRows(LEVELS, (l) => `${levelCost(l)}<p class="level-go"><a class="btn${l === sponsorLevel ? " primary" : ""}" href="${l.button[1]}">${esc(l.button[0])}</a></p>`)}
+${usOnlyNote}
+</div>
+<div data-view="wait" hidden><h1>Membership</h1><p role="status">Checking your membership…</p></div>
+<div data-view="member" hidden>
+<h1>You’re a Member</h1>
+<p class="lede" data-ended hidden></p>
+<h2>Upgrade to Sponsor</h2>
+${levelRows([{ ...sponsorLevel, plus: "Everything you have now, plus:" }], () => planButtons)}
+<p class="err" role="alert" data-err></p>
+${planNote}
+<details class="coupon"><summary>Have a coupon?</summary><form class="coupon-form" action="../account/" method="get"><label>Coupon <input name="coupon" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><button class="btn">Use it</button></form></details>
+${usOnlyNote}
+</div>
+<div data-view="sponsor" hidden>
+<h1 data-title>You’re a Sponsor</h1>
+<p class="lede" data-status></p>
+<p class="actions"><a class="btn primary" href="../browse/">Give a book</a> <a class="btn" href="../account/">Manage my plan</a></p>
+<p class="small" data-give>To give a book, open its page and press <strong>Give as a gift</strong>. It’s free, as often as you like.</p>
+<div data-stay hidden><h2>Stay a Sponsor</h2><p>New time is added to what you have left.</p>${planButtons}<p class="err" role="alert" data-err></p>${planNote}</div>
+</div>
+</article>
+<script>try{if(localStorage.getItem("bookstream:session")){document.querySelector("[data-view=out]").hidden=true;document.querySelector("[data-view=wait]").hidden=false}}catch(e){}</script>
+<script defer src="../account.js"></script>
+<script defer src="../lightning.js"></script>
+<script defer src="../membership.js"></script>`,
+}));
+
+// ---------- Christmas card: send someone the free first Sponsor year (site/christmas.js) ----------
+// The picture is a Christmas tree made of books lying in a stack, each with its title on the spine and its
+// pages showing at one end. Each book: title, width, color. textLength keeps a title inside its spine in any font.
+const xmasTree = (() => {
+  const rows = [["Emma", 62, "#c8452f"], ["Walden", 80, "#2f7d5b"], ["Moby-Dick", 98, "#a8741a"], ["Little Women", 118, "#8f2d24"],
+    ["Treasure Island", 138, "#2f7d5b"], ["A Christmas Carol", 160, "#a8741a"], ["Pride and Prejudice", 182, "#c8452f"]];
+  const h = 23, ends = 15;
+  const books = rows.map(([title, w, color], i) => {
+    const y = 42 + i * (h + 1), x = 110 - w / 2 + (i % 2 ? 2 : -2);
+    const spine = w - ends, long = Math.min(spine - 22, title.length * 5.6 + 8);
+    // Drawn with the pages at the right; every other book is turned around, title kept the right way.
+    const lines = [7, 10, 13, 16].map((d) => `M${spine} ${d}h${ends - 2.5}`).join("");
+    const mid = i % 2 ? w - spine / 2 : spine / 2;
+    return `<g transform="translate(${x} ${y})"><g${i % 2 ? ` transform="matrix(-1 0 0 1 ${w} 0)"` : ""}>` +
+      `<rect width="${w}" height="${h}" rx="2" fill="${color}"/><rect width="${w}" height="${h}" rx="2" fill="#000" fill-opacity=".28"/>` +
+      `<rect x="${spine - 2}" y="3" width="${ends - 0.5}" height="${h - 6}" fill="#f6ecd2"/><path d="${lines}" stroke="#a8936a" stroke-width=".8"/>` +
+      `<path d="M4 0H${spine}V${h}H4Q0 ${h} 0 ${h - 4}V4Q0 0 4 0z" fill="${color}"/>` +
+      `<path d="M5.5 0v${h}M8 0v${h}M${spine - 5.5} 0v${h}M${spine - 8} 0v${h}" stroke="#f2d58a" stroke-width="1.1"/></g>` +
+      `<text x="${mid}" y="15.5" text-anchor="middle" textLength="${long}" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="700" fill="#fff6dc">${title}</text></g>`;
+  }).join("");
+  return `<svg class="xmas-tree" viewBox="0 0 220 230" aria-hidden="true" focusable="false"><path transform="translate(10 2)" d="M100 6l5.3 10.8 11.900 1.700-8.600 8.400 2 11.900L100 33.200l-10.600 5.600 2-11.900-8.600-8.400 11.900-1.700z" fill="#f2c14e"/>${books}<rect x="98" y="210" width="24" height="19" rx="2" fill="#6d4a2c"/></svg>`;
+})();
+// Only the books every reader can open: not the ones limited to one country.
+const sponsorBooks = Math.floor(live.filter((b) => b.price > 0 && b.sponsor !== false && !b.rights).length / 50) * 50;
+mkdirSync(join(dist, "christmas"), { recursive: true });
+writeFileSync(join(dist, "christmas", "index.html"), page({
+  title: "A Christmas gift of books · Bookstream",
+  desc: `A year of books: more than ${sponsorBooks} classics, free to read, keep and give away.`,
+  depth: "../", path: "christmas/", noindex: true,
+  image: { url: `${SITE}/christmas-card.png`, w: 1200, h: 630, alt: "Merry Christmas from Bookstream: a Christmas tree made of books" },
+  body: `
+<div class="xmas">
+<div data-make>
+<h1>Give a year of books for Christmas</h1>
+<p class="lede">Make a card and send it. Whoever opens it gets a year as a Bookstream Sponsor, a $50 membership, free.</p>
+<p data-offer-over hidden><strong>All the free years have been taken,</strong> so new cards can't be opened. You can still <a href="../browse/">give a single book</a>.</p>
+</div>
+<div class="xmas-cols">
+<form id="xmas-form" class="acct-form" data-make autocomplete="off">
+  <label>To <input name="to" maxlength="40" placeholder="Their name"></label>
+  <label>From <input name="from" maxlength="40" placeholder="Your name"></label>
+  <label>Note <textarea name="note" maxlength="240" rows="4" placeholder="Optional"></textarea></label>
+  <p class="actions"><button class="btn primary" type="button" data-copy>Copy link</button>
+  <a class="btn" data-mail href="mailto:">Email it</a>
+  <button class="btn" type="button" data-share hidden>Share…</button></p>
+  <input data-link readonly hidden aria-label="Card link">
+  <p class="note">Send it to one person, or leave "To" empty and send it to everyone you know. The names and note are kept in the link, not by Bookstream.</p>
+</form>
+<section id="xmas-card" class="xmas-card" aria-label="Christmas card">
+  ${xmasTree}
+  <h2 data-hello>Merry Christmas</h2>
+  <p class="xmas-lead" data-lead>A friend is giving you a year of books.</p>
+  <blockquote data-note hidden></blockquote>
+  <p class="xmas-worth">A one-year Bookstream Sponsor membership<br><s>$50</s> <strong>Free with this gift</strong></p>
+  <p>More than ${sponsorBooks} classics to read and keep, and to give to anyone you like.</p>
+  <div data-get hidden><div data-offer data-offer-all>
+  <form class="xmas-start" data-start>
+    <label>Email <input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"></label>
+    <label>Password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <button class="xmas-open" type="submit">Start my free year</button>
+    <p class="xmas-err" role="alert"></p>
+    <p class="xmas-fine">No credit card needed.</p>
+    <p class="xmas-have">Already have a Bookstream account?<br><a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in to add this gift</a></p>
+  </form>
+  <div class="xmas-start" data-member hidden>
+    <p>You're signed in as <strong data-email></strong>.</p>
+    <p data-has hidden></p>
+    <a class="xmas-open" data-add href="../account/?via=gift&amp;card=1&amp;add=1">Add this gift to my account</a>
+    <p class="xmas-have"><button type="button" data-other>Use a different email</button></p>
+  </div>
+  </div></div>
+  <p data-get hidden><span data-offer-over hidden>All the free years have been taken, so this card can't be opened any more. We're sorry. <a href="../browse/">Read the first chapters of any book free</a>.</span></p>
+</section>
+</div>
+<p class="small" data-get hidden>When the year ends you go back to a free membership, and nothing is charged. The free years are for Bookstream's first 500 accounts. <a href="../membership/">What a Sponsor gets</a></p>
+<p class="small" data-make>Cards work until Bookstream has 500 accounts, so tell people to open theirs soon. <a href="../membership/">What a Sponsor gets</a></p>
+</div>
+<script defer src="../account.js"></script>
+<script defer src="../christmas.js"></script>`,
 }));
 
 // ---------- free account and My quotes (Bookstream only; the open reader never needs them) ----------
 for (const [dir, title, desc, body] of [
   ["account", "My reading · Bookstream", "Your books, notes, quotes and shares, your membership, devices and sync: all in one place, and yours to export.",
-    `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div></article>`],
+    `<article class="about acct me"><h1 class="sr">My reading</h1><div id="account"><p>Loading…</p></div>
+<section class="me-sec" aria-labelledby="h-levels"><h2 id="h-levels">Membership levels</h2>${levelTable}</section></article>`],
   ["quotes", "My quotes · Bookstream", "Every passage you saved while reading, searchable and yours to export.",
     `<article class="about acct"><h1>My quotes</h1><div id="quotes"><p>Loading…</p></div></article>`],
 ]) {
   mkdirSync(join(dist, dir), { recursive: true });
   writeFileSync(join(dist, dir, "index.html"), page({ title, desc, depth: "../", noindex: true,
     body: body + (dir === "account" ? `\n<script src="../shelf/sync.js" data-app></script>` : "") +
-      `\n<script src="../account.js"></script>\n<script src="../account-page.js"></script>` }));
+      `\n<script src="../account.js"></script>${dir === "account" ? `\n<script src="../lightning.js"></script>` : ""}\n<script src="../account-page.js"></script>` }));
 }
 
 // ---------- the feed's own page: what it is and how to add it ----------
@@ -720,6 +894,8 @@ const buy = (b) => b.price > 0
   : `<a class="btn" href="../../${b.slug}.liber" download>Download .liber</a>`;
 // Give as a gift (site/gift.js, worker/gift.js): the buyer pays and gets a link to send; it opens the book once.
 const lnLabel = (b) => `⚡${Math.round(Math.max(100, Math.round(b.price / 99 * 20) * 100) / 100) / 10}k sats`;
+// Not the books that are limited to one country (Charlie, 12-23); worker/pass.js giftable() refuses them too.
+const canGive = (b) => b.price > 0 && !b.rights;
 const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="button" data-gift="${esc(b.slug)}" aria-haspopup="dialog">🎁 Give as a gift</button></p>
     <dialog class="gift-dlg" aria-labelledby="gift-h"><form class="buy gift-form" method="post" action="/api/checkout">
       <h2 id="gift-h">Give ${esc(b.title)}</h2>
@@ -727,8 +903,12 @@ const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="but
       <label>To <input name="to_name" maxlength="80" autocomplete="off" placeholder="Their name (optional)"></label>
       <label>From <input name="from_name" maxlength="80" autocomplete="name" placeholder="Your name (optional)"></label>
       <label>A note <textarea name="note" maxlength="500" rows="3" placeholder="A few words for them (optional)"></textarea></label>
-      <p class="small">After you pay, you get a gift link to send them by email or message. It opens the book once, theirs to keep.${b.rights ? " This edition opens only for readers in the United States." : ""}</p>
-      <p class="gift-pay"><button class="btn primary">Pay by card · ${money(b.price)}</button>${b.rights ? "" : `<button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button>`}</p>
+      <p class="small gift-buy">After you pay, you get a gift link to send them by email or message. It opens the book once, theirs to keep.</p>
+      <p class="gift-pay gift-buy"><button class="btn primary">Pay by card · ${money(b.price)}</button><button class="btn primary gift-ln" type="button" hidden>Pay · ${lnLabel(b)}</button></p>
+      ${b.sponsor === false ? "" : `<p class="small gift-buy" data-not-sponsor hidden>Sponsors give books free, as many as they like. <a href="../../membership/">See membership ›</a></p>
+      <p class="small gift-sponsor" hidden>Free, because you're a Sponsor. You get a gift link to send them by email or message.</p>
+      <p><button class="btn primary gift-free" hidden>Make my gift link</button></p>`}
+      <p class="gift-error gift-err" role="alert"></p>
       <p><button class="btn small gift-x" type="button">Cancel</button></p>
     </form></dialog>`;
 
@@ -755,17 +935,21 @@ for (const b of books) {
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
-    ${b.price > 0 ? giftBox(b) : ""}
+    ${canGive(b) ? giftBox(b) : ""}
     ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "The first chapters are free to read.")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
-      <p class="small">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p></div>
-    <script>/* Once bought (the bs_owned cookie, set with the reader's pass), swap Buy for Read and Download. */
+      <p class="small by-buying">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p>
+      <p class="small by-sponsor" hidden>Free with your Sponsor membership.</p></div>
+    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="../../membership/">See membership ›</a></p>`}
+    <script>/* Once bought (the bs_owned cookie, set with the reader's pass), or for a Sponsor (bs_level), swap Buy for Read and Download. */
     (function () {
       var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
       var box = document.querySelector("[data-owned]");
-      if (!box || owned.indexOf(box.getAttribute("data-owned")) < 0) return;
+      var bought = box && owned.indexOf(box.getAttribute("data-owned")) >= 0, sponsor = ${b.sponsor === false ? "false" : "/(?:^|;\\s*)bs_level=sponsor(?:;|$)/.test(document.cookie)"};
+      if (!bought && !sponsor) return;
       box.hidden = false;
+      if (!bought) { box.querySelector(".by-buying").hidden = true; box.querySelector(".by-sponsor").hidden = false; }
       [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
       if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
       if (/[?&]gift=1/.test(location.search)) { var t = box.querySelector(".thanks"); t.innerHTML = "<strong>Enjoy your gift!</strong> The full edition is yours to read and download."; t.hidden = false; }
@@ -787,13 +971,13 @@ for (const b of books) {
   </div>
 </div>
 <script defer src="../../account.js"></script>
-<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && b.price > 0 ? '\n<script defer src="../../gift.js"></script>' : ""}`,
+<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && canGive(b) ? '\n<script defer src="../../gift.js"></script>' : ""}`,
   }));
 }
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

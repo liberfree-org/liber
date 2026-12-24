@@ -45,6 +45,42 @@ export async function passCookies(slugs, request, env) {
   ];
 }
 
+// ---------- Sponsors ----------
+// A Sponsor opens every $0.99 book without buying it, so the books aren't on the pass: a second cookie, bs_sponsor, holds
+// only the time it runs out (the end of the Sponsor time, or 7 days from now if that's sooner) and its signature. The
+// account refreshes it through /api/restore, so a Sponsor whose time ends goes back to the books they bought.
+const WEEK = 7 * 24 * 3600;
+const SPONSOR = /(?:^|;\s*)bs_sponsor=(\d{10})\.([0-9a-f]{64})/;
+// The signed text says "sponsor.", so a signature made for a pass never fits here, nor the other way round.
+const sponsorText = (exp) => `sponsor.${exp}`;
+
+export async function isSponsor(request, env) {
+  const m = (request.headers.get("cookie") || "").match(SPONSOR);
+  if (!m || !env.PASS_SECRET || Number(m[1]) <= Date.now() / 1000) return false;
+  const sig = new Uint8Array(m[2].match(/../g).map((h) => parseInt(h, 16)));
+  return crypto.subtle.verify("HMAC", await key(env.PASS_SECRET, "verify"), sig, enc.encode(sponsorText(m[1])));
+}
+
+// until: the end of the reader's Sponsor time (ISO), or null to take the cookies off this device.
+export async function sponsorCookies(until, request, env) {
+  const site = framed(request) ? "SameSite=None; Partitioned" : "SameSite=Lax";
+  const now = Math.floor(Date.now() / 1000);
+  const exp = Math.min(Math.floor(Date.parse(until || "") / 1000) || 0, now + WEEK);
+  const on = exp > now;
+  const age = on ? exp - now : 0;
+  return [
+    `bs_sponsor=${on ? `${exp}.${await sign(sponsorText(exp), env.PASS_SECRET)}` : ""}; Path=/; Max-Age=${age}; HttpOnly; Secure; ${site}`,
+    // Readable by the store pages, only to show Read instead of Buy. It unlocks nothing.
+    `bs_level=${on ? "sponsor" : ""}; Path=/; Max-Age=${age}; Secure; ${site}`,
+  ];
+}
+
+// Books a Sponsor gets: every priced book, unless its catalog entry says "sponsor": false. The build refuses a book at
+// another price than $0.99 that doesn't say which.
+export const sponsored = (b) => !!b && b.price > 0 && b.sponsor !== false;
+// Books that can be given as gifts: not the US-ONLY ones (Charlie, 12-23). Gifts of them sold earlier still open in the US.
+export const giftable = (b) => !!b && b.price > 0 && !b.rights;
+
 export async function lookup(body, env) {
   const r = await fetch(env.PURCHASES_URL + "/pass", {
     method: "POST",

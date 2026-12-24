@@ -11,6 +11,8 @@
 // Gifts (worker/gift.js): POST with gift=1 (and to_name, from_name, note) makes the sale a gift. Once paid, the check
 // answers { state: "paid", slug, gift: <code> } and sets no pass (the book is the giftee's), and the claim link opens
 // the buyer's gift page (/gift/?c=<code>&sent=1) instead of the book.
+// A Sponsor year (worker/sponsor.js): $40 in sats at the current rate. Its token names the reader's account instead of a
+// book; once paid, the check answers { state: "paid", sponsor: true } and the claim link opens the account page.
 // The token holds the receive request id, the book, the email and the share code, sealed with PASS_SECRET, so
 // nobody can swap the book. It is also the buyer's receipt: whoever holds it can open that one book. The order is
 // also saved in Supabase (lightning_orders), so the Strike webhook can record the sale if the buyer leaves early.
@@ -19,7 +21,7 @@
 //      PASS_SECRET, PASS_KEY, PURCHASES_URL. Without STRIKE_API_KEY the button stays hidden.
 import qrcode from "./qrcode.js";
 import { passCookies, paid } from "./pass.js";
-import { makeGift } from "./gift.js";
+import { makeGift, gaveCookie } from "./gift.js";
 
 const STRIKE = "https://api.strike.me/v1";
 const EXPIRY = 600; // seconds the sats price holds (the plan's 10-minute lock)
@@ -120,16 +122,10 @@ async function create(request, env) {
   const rate = await btcUsd(env);
   const sats = rate ? Math.min(lightningSats(b), Math.floor(b.price / 100 / rate * 1e8)) : lightningSats(b);
   const usd = rate ? (sats / 1e8 * rate).toFixed(2) : null;
-  const r = await strike(env, "POST", "/receive-requests", {
-    bolt11: { amount: { amount: (sats / 1e8).toFixed(8), currency: "BTC" }, description: `Bookstream: ${b.title}`.slice(0, 250), expiryInSeconds: EXPIRY },
-  });
-  const inv = r.data && r.data.bolt11;
-  if (r.status < 200 || r.status >= 300 || !r.data.receiveRequestId || !inv || !inv.invoice) {
-    console.log("strike receive-request refused", r.status, JSON.stringify(r.data).slice(0, 300));
-    return json({ error: "Lightning payments are not available right now. Please try again, or pay by card." }, 502);
-  }
+  const inv = await invoice(env, sats, b.title);
+  if (!inv) return json({ error: OFF }, 502);
   const order = {
-    r: r.data.receiveRequestId, s: b.slug,
+    r: inv.id, s: b.slug,
     e: EMAIL.test(email) && email.length <= 254 ? email : "",
     f: /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : "",
   };
@@ -137,11 +133,37 @@ async function create(request, env) {
   // Saved for the webhook; if this fails the page's own check still records the sale while it stays open.
   const saved = await record(env, { order: true, receive_request_id: order.r, slug: order.s, email: order.e || null, referrer: order.f || null, gift_code: order.g || null }).catch((e) => ({ status: 0, data: String(e) }));
   if (saved.status !== 200) console.log("save lightning order failed", saved.status, JSON.stringify(saved.data).slice(0, 200));
-  const token = await makeToken(order, env);
-  return json({
-    token, invoice: inv.invoice, qr: svg(inv.invoice), sats, usd,
-    expires: inv.expires || new Date(Date.now() + EXPIRY * 1000).toISOString(),
+  return invoiceJson(env, order, inv, sats, usd);
+}
+
+const OFF = "Lightning payments are not available right now. Please try again, or pay by card.";
+// Asks Strike for an invoice good for EXPIRY seconds; null if it refused.
+async function invoice(env, sats, what) {
+  const r = await strike(env, "POST", "/receive-requests", {
+    bolt11: { amount: { amount: (sats / 1e8).toFixed(8), currency: "BTC" }, description: `Bookstream: ${what}`.slice(0, 250), expiryInSeconds: EXPIRY },
   });
+  const inv = r.data && r.data.bolt11;
+  if (r.status >= 200 && r.status < 300 && r.data.receiveRequestId && inv && inv.invoice) return { ...inv, id: r.data.receiveRequestId };
+  console.log("strike receive-request refused", r.status, JSON.stringify(r.data).slice(0, 300));
+  return null;
+}
+const invoiceJson = async (env, order, inv, sats, usd) => json({
+  token: await makeToken(order, env), invoice: inv.invoice, qr: svg(inv.invoice), sats, usd,
+  expires: inv.expires || new Date(Date.now() + EXPIRY * 1000).toISOString(),
+});
+
+// A Sponsor year in bitcoin, for a reader the edge function has checked: { user, email }.
+export const SPONSOR_YEAR_USD = 40;
+export async function sponsorInvoice(env, reader) {
+  const rate = lightningOn(env) ? await btcUsd(env) : 0;   // no rate, no price: nothing to sell
+  const sats = rate ? Math.round(SPONSOR_YEAR_USD / rate * 1e8) : 0;
+  const inv = sats && await invoice(env, sats, "one year as a Sponsor");
+  if (!inv) return json({ error: OFF }, 502);
+  const order = { r: inv.id, s: "", e: reader.email || "", u: reader.user };
+  // Must be saved: the webhook has to know whose year this is if the reader closes the page.
+  const saved = await record(env, { order: true, receive_request_id: order.r, sponsor_user: order.u, email: order.e }).catch((e) => ({ status: 0, data: String(e) }));
+  if (saved.status !== 200) { console.log("save sponsor order failed", saved.status, JSON.stringify(saved.data).slice(0, 200)); return json({ error: OFF }, 502); }
+  return invoiceJson(env, order, inv, sats, SPONSOR_YEAR_USD.toFixed(2));
 }
 
 // The edge function's /lightning route: records a paid receive request (idempotent) or says whether it already is.
@@ -158,11 +180,18 @@ async function record(env, body) {
 async function check(env, o) {
   const known = await record(env, { receive_request_id: o.r });
   if (known.status === 200 && known.data.slug) return { state: "paid", slug: known.data.slug, gift: known.data.gift || "" };
+  if (known.status === 200 && known.data.sponsor) return { state: "paid", sponsor: true };
   const r = await strike(env, "GET", `/receive-requests/${encodeURIComponent(o.r)}/receives`);
   if (r.status !== 200) return { state: "error" };
   const done = (r.data.items || []).find((x) => x.state === "COMPLETED" && x.receiveRequestId === o.r);
   if (!done) return { state: "waiting" };
   const sats = Math.round(Number(done.amountReceived && done.amountReceived.amount) * 1e8) || null;
+  if (o.u) {
+    const year = await record(env, { receive_request_id: o.r, sponsor_user: o.u, email: o.e || null, amount_sats: sats });
+    if (year.status === 200 && year.data.sponsor) return { state: "paid", sponsor: true };
+    console.log("record sponsor year failed", year.status, JSON.stringify(year.data));
+    return { state: "error" };
+  }
   const credited = done.amountCredited && done.amountCredited.currency === "USD" ? Math.round(Number(done.amountCredited.amount) * 100) : null;
   const saved = await record(env, {
     receive_request_id: o.r, receive_id: done.receiveId, slug: o.s, email: o.e || null, referrer: o.f || null,
@@ -183,11 +212,12 @@ async function hook(request, env) {
   if (ev.eventType !== "receive-request.receive-completed" || typeof id !== "string") return json({ ok: true, ignored: ev.eventType });
   const known = await record(env, { receive_request_id: id });
   if (known.status === 200 && known.data.slug) return json({ ok: true, recorded: known.data.slug });
+  if (known.status === 200 && known.data.sponsor) return json({ ok: true, recorded: "sponsor" });
   const o = known.data && known.data.order;
   if (known.status !== 404) return json({ error: "lookup failed" }, 502);
   if (!o) return json({ ok: true, skipped: "not a Bookstream order" });
-  const res = await check(env, { r: id, s: o.slug, e: o.email || "", f: o.referrer || "", g: o.gift_code || "" });
-  if (res.state === "paid") return json({ ok: true, recorded: res.slug });
+  const res = await check(env, { r: id, s: o.slug || "", e: o.email || "", f: o.referrer || "", g: o.gift_code || "", u: o.sponsor_user || "" });
+  if (res.state === "paid") return json({ ok: true, recorded: res.sponsor ? "sponsor" : res.slug });
   return json({ error: "not recorded yet", state: res.state }, 503);
 }
 
@@ -207,8 +237,11 @@ async function status(request, env, url) {
   if (!o) return go ? Response.redirect(new URL("/account/", url).toString(), 303) : json({ error: "bad token" }, 400);
   const res = await check(env, o).catch((e) => { console.log("lightning check", String(e)); return { state: "error" }; });
   const headers = new Headers();
+  // A Sponsor year has no book: the account page picks up the new level (/api/restore sets this device's cookie).
+  if (o.u) return go ? Response.redirect(new URL("/account/?sponsor=thanks", url).toString(), 303) : json({ state: res.state, ...(res.sponsor ? { sponsor: true } : {}) });
   // A gift's book goes to whoever claims the gift, not to this device.
   if (res.state === "paid" && !res.gift) for (const c of await passCookies([res.slug], request, env)) headers.append("set-cookie", c);
+  if (res.state === "paid" && res.gift) headers.append("set-cookie", gaveCookie(res.gift, request));
   if (go) {
     headers.set("location", res.state === "paid" ? (res.gift ? `/gift/?c=${res.gift}&sent=1` : `/books/${res.slug}/?bought=1`)
       : o.g ? `/books/${o.s}/?lngift=${encodeURIComponent(url.searchParams.get("t"))}` : `/books/${o.s}/?ln=${encodeURIComponent(url.searchParams.get("t"))}`);

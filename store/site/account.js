@@ -1,11 +1,12 @@
-/* Bookstream account: the Free tier (and its free first year of Premium).
-   Sign in with your email, no password. Your quotes and notes are private to you, and you can export or
+/* Bookstream account: Members (free, a verified email and a password) and Sponsors (every $0.99 book free, unlimited
+   gifts). Readers without an account (Anon) read previews and buy books; notes, lists and sync come with an account.
+   Your quotes and notes are private to you, and you can export or
    delete them at any time. This file is Bookstream's own: the open Liber reader works without it, and
    any store can offer its own account by setting window.LiberAccount the same way. */
 (function () {
   "use strict";
   var API = "https://hxoagtvagflcnkedhasl.supabase.co", KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
-  var SESSION = "bookstream:session", PENDING = "bookstream:pending-quote", ACCOUNT_URL = "/account/";
+  var SESSION = "bookstream:session", PENDING = "bookstream:pending-quote", PENDING_WANT = "bookstream:pending-want", ACCOUNT_URL = "/account/";
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -21,13 +22,13 @@
     save(SESSION, s);
     return s;
   }
-  function auth(path, body, token) {
+  function auth(path, body, token, method) {
     var h = { apikey: KEY, "Content-Type": "application/json" };
     if (token) h.Authorization = "Bearer " + token;
-    return fetch(API + "/auth/v1/" + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
+    return fetch(API + "/auth/v1/" + path, { method: method || "POST", headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
       return r.text().then(function (t) {
         var j = t ? JSON.parse(t) : {};
-        if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.status = r.status; throw er; }
+        if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.status = r.status; er.code = j.error_code || ""; throw er; }
         return j;
       });
     });
@@ -61,14 +62,33 @@
     }).then(function (r) {
       return r.text().then(function (t) {
         var j = t ? JSON.parse(t) : null;
-        if (!r.ok) throw new Error((j && (j.message || j.msg)) || ("Error " + r.status));
+        if (!r.ok) { var er = new Error((j && (j.message || j.msg)) || ("Error " + r.status)); er.status = r.status; throw er; }
         return j;
       });
     });
   }
 
-  /* A sign-in link lands here with the session in the address (#access_token=...). */
-  if (/access_token=/.test(location.hash)) {
+  /* The button in an email lands here: with the session in the address (#access_token=...); or with a one-time token
+     (?token_hash=...) that this page trades for a session, so a mail scanner that only opens links can't use it up; or,
+     too old or already used, with an error. */
+  var here = new URLSearchParams(location.search), hash = here.get("token_hash"), arriving = false;
+  var fromLink = /access_token=/.test(location.hash) || !!hash, linkError = /^#(.*&)?error=/.test(location.hash);
+  if (linkError) history.replaceState(null, "", location.pathname + location.search);
+  var tag = here.get("j");
+  if (tag) { here.delete("j"); history.replaceState(null, "", location.pathname + (here.toString() ? "?" + here : "") + location.hash); }
+  if (hash) {
+    var kind = here.get("type") || "email";
+    here.delete("token_hash"); here.delete("type");
+    history.replaceState(null, "", location.pathname + (here.toString() ? "?" + here : ""));
+    arriving = true;
+    auth("verify", { type: kind, token_hash: hash }).then(function (d) { setSession(d); return ownPassword(d.user); }, function (e) { api.linkError = !signedIn(); return false; })
+      .then(function (ok) {
+        api.arriving = false;
+        if (ok) return afterSignIn();
+        if (signedIn()) return;   /* on the way to choosing a password */
+        if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      }).catch(function () {});
+  } else if (fromLink) {
     var q = {};
     location.hash.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); });
     setSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_at: +q.expires_at || null, expires_in: +q.expires_in || 3600 });
@@ -76,16 +96,131 @@
     fetch(API + "/auth/v1/user", { headers: { apikey: KEY, Authorization: "Bearer " + q.access_token } })
       .then(function (r) { return r.json(); }).then(function (u) {
         var s = load(SESSION, null); if (s) { s.email = u.email; s.user_id = u.id; save(SESSION, s); }
-        afterSignIn();
+        return ownPassword(u).then(function (ok) { if (ok) return afterSignIn(); });
       }).catch(function () {});
+  }
+
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(hex); }
+  /* An email's button just confirmed this account. Its password must be the one typed for that very email: anyone can type
+     someone else's address into Join. Each join puts a random tag in its own link (?j=) and only the tag's hash on the
+     account (join_again in Supabase). If they differ, the owner chooses a new password before anything else. */
+  function ownPassword(u) {
+    var kept = u && u.user_metadata && u.user_metadata.join;
+    if (!kept || !u.email_confirmed_at || Math.abs(new Date(u.last_sign_in_at) - new Date(u.email_confirmed_at)) > 10000) return Promise.resolve(true);
+    return (tag ? sha(tag) : Promise.resolve("")).then(function (h) {
+      if (h === kept) return true;
+      here.set("reset", "1");
+      location.replace(ACCOUNT_URL + "?" + here);
+      return false;
+    });
+  }
+
+  /* ---------- joining and signing in ----------
+     Join: an email and a password, then the button in one email. Used by the Account page and the Christmas card. */
+  /* The email just sent, kept on this device for an hour: phones often reload a page after a trip to the mail app.
+     { email, how: join | forgot | link, back, t }. The password is never kept. */
+  var SENT = "bookstream:sent", LAST = "", unsaved = null;
+  function sent(v) {
+    if (v !== undefined) { if (v) LAST = v.email; save(SENT, v); return v; }
+    v = load(SENT, null);
+    return v && Date.now() - v.t < 3600000 ? v : null;
+  }
+  function plain(e) {
+    if (e.status === 429) return new Error("We just sent one. Please wait a minute, then try again.");
+    if (e.code === "weak_password") return new Error("Please choose a stronger password: at least 8 characters, and not a common one.");
+    if (e.code === "email_address_invalid" || e.code === "validation_failed") return new Error("Please check that email address.");
+    return e;
+  }
+  /* Where the email's button goes: the page they're on, with its gift, coupon or "then" in the address. */
+  function backTo(search) { return location.origin + ACCOUNT_URL + (search || "?from=email"); }
+  function mail(v) {
+    var to = "?redirect_to=" + encodeURIComponent(v.back);
+    return v.how === "join" ? auth("resend" + to, { type: "signup", email: v.email }) : auth("otp" + to, { email: v.email, create_user: false });
+  }
+  /* data goes to the email's wording too: supabase/templates/confirm.html. join_again comes first: Supabase drops the
+     password of someone who joined before and never pressed the button. */
+  function join(email, password, search) {
+    var back = backTo(search === undefined ? location.search : search), gift = /[?&]card=1(&|$)/.test(back);
+    var t = hex(crypto.getRandomValues(new Uint8Array(16)));
+    var v = { email: email, how: "join", back: back + "&j=" + t, t: Date.now() };
+    unsaved = null;
+    return rest("rpc/join_again", { method: "POST", body: { p_email: email, p_password: password, p_tag: t, p_gift: gift } }).catch(function (e) {
+      if (e.status !== 404) throw e;   /* the function isn’t there yet: join as before */
+    }).then(function (r) {
+      if (r === "wait") { var e = new Error(); e.status = 429; throw e; }
+      return sha(t);
+    }).then(function (h) {
+      return auth("signup?redirect_to=" + encodeURIComponent(v.back), { email: email, password: password, data: { has_password: true, gift: gift, join: h } });
+    }).then(function (d) {
+      var u = d.user || d;
+      if (!u.identities || u.identities.length) { unsaved = { email: email, password: password }; sent(v); return; }
+      /* They have an account already, and no email was sent. The right password signs them in; otherwise the email does. */
+      return signIn(email, password).catch(function () {
+        v.how = "link"; v.back = back;
+        return mail(v).then(function () { unsaved = { email: email, password: password }; sent(v); });
+      });
+    }).catch(function (e) { throw plain(e); });
+  }
+  /* An account that still has no password: once the email's button signs this browser in, the tab where they typed one saves it. */
+  window.addEventListener("storage", function () {
+    var s = load(SESSION, null), p = unsaved;
+    if (!p || !s || (s.email || "").toLowerCase() !== p.email.toLowerCase()) return;
+    unsaved = null;
+    membership().then(function (m) { if (m && !m.has_password) return api.setPassword(p.password); }).catch(function () {});
+  });
+  function signIn(email, password) {
+    return auth("token?grant_type=password", { email: email, password: password }).then(function (d) { setSession(d); return afterSignIn(); }, function (e) {
+      /* Joined, but never pressed the button: send it again. */
+      if (e.code === "email_not_confirmed") {
+        var v = { email: email, how: "join", back: backTo(location.search), t: Date.now() };
+        return mail(v).then(function () { sent(v); }, function (x) { if (x.status === 429) sent(v); else throw plain(x); });
+      }
+      throw e.status === 400 ? new Error("That email and password don’t match. Try again, or press Forgot password.") : plain(e);
+    });
+  }
+  /* The same answer whether or not the address has an account. */
+  function forgot(email) {
+    var p = new URLSearchParams(location.search); p.delete("mode"); p.set("reset", "1");
+    var v = { email: email, how: "forgot", back: backTo("?" + p), t: Date.now() };
+    return mail(v).catch(function (e) { if (e.status !== 400 && e.status !== 422) throw plain(e); }).then(function () { sent(v); });
+  }
+  function resend() {
+    var v = sent();
+    if (!v) return Promise.reject(new Error("Please enter your email again."));
+    return mail(v).catch(function (e) { if (v.how !== "forgot" || (e.status !== 400 && e.status !== 422)) throw plain(e); });
   }
 
   function signedIn() { return !!load(SESSION, null); }
   function membership() {
-    return rest("members?select=plan,premium_until,created_at").then(function (rows) { return rows && rows[0] || null; });
+    /* { created_at, verified, has_password, sponsor, sponsor_until, sponsor_source, coupon_used,
+         plan: null, or the card plan { plan: month|year, status, ends, date, email } } */
+    return rest("rpc/my_membership", { method: "POST", body: {} });
   }
-  function premium() {
-    return membership().then(function (m) { return !!m && (m.plan === "premium" || new Date(m.premium_until) > new Date()); }).catch(function () { return false; });
+  /* paid: whether the paid Sponsor plans are open. The rest is the launch coupon, while it lasts: { open, code, months }. It closes by itself (see redeem_sponsor_coupon in Supabase). */
+  var offerP = null;
+  function offer(fresh) {
+    if (!offerP || fresh) offerP = rest("rpc/sponsor_offer", { method: "POST", body: {} }).then(function (o) { return o || { open: false }; }).catch(function () { return { open: false, unknown: true }; });
+    return offerP;
+  }
+  function redeem(code) {
+    var gift = false; try { gift = sessionStorage.getItem("bookstream:via") === "gift"; } catch (e) {}
+    return rest("rpc/redeem_sponsor_coupon", { method: "POST", body: { p_code: code, p_via_gift: gift } }).then(function (r) {
+      offer(true);
+      if (!r || !r.ok) return r || { ok: false };
+      return restorePurchases().then(function () { return r; });
+    });
+  }
+  /* Is this device showing a Sponsor's books? The cookie is set by the store with the Sponsor's pass and only changes what
+     the pages say; the store checks its own signed one. */
+  function sponsorHere() { return /(?:^|;\s*)bs_level=sponsor(?:;|$)/.test(document.cookie); }
+  /* Give a book as a Sponsor: free, no limit. fields: to_name, from_name, note. Answers the gift's code. */
+  function give(slug, fields) {
+    return token().then(function (t) {
+      if (!t) throw new Error("Sign in first.");
+      var f = new URLSearchParams(fields || {}); f.set("book", slug); f.set("access_token", t);
+      return fetch("/api/give", { method: "POST", body: f });
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Please try again in a minute."); return j.code; }); });
   }
 
   /* ---------- quotes ---------- */
@@ -101,6 +236,8 @@
       .then(function () { return "Saved to My quotes"; });
   }
   function savePending() {
+    var w = load(PENDING_WANT, null);
+    if (w) { save(PENDING_WANT, null); setStatus(w, "want"); }
     var q = load(PENDING, null);
     if (!q) return Promise.resolve();
     save(PENDING, null);
@@ -149,7 +286,11 @@
   }
 
   function signOut() {
-    return token().then(function (t) { if (t) return auth("logout", {}, t).catch(function () {}); }).then(function () { save(SESSION, null); save(OWNED, null); });
+    return token().then(function (t) { if (t) return auth("logout?scope=local", {}, t).catch(function () {}); }).then(function () {
+      save(SESSION, null); save(OWNED, null); save(RESTORED, null);
+      /* The Sponsor's books leave this device with the account; books bought on it stay. */
+      return fetch("/api/restore", { method: "POST", headers: top !== self ? { "content-type": "application/json", "x-bs-framed": "1" } : { "content-type": "application/json" }, body: '{"sign_out":true}' }).catch(function () {});
+    });
   }
   /* Books bought with this account's email: the store's API checks and sets this device's pass.
      The answer is kept on this device (bookstream:owned, cleared on sign-out) for the Account page's
@@ -174,17 +315,23 @@
   function afterSignIn() {
     savePending().catch(function () {});
     seeDevice(true); syncList();
-    var then = new URLSearchParams(location.search).get("then");
-    restorePurchases().then(function () {
+    return restorePurchases().then(function () {
       save(RESTORED, Date.now()); tagBuyForms();
-      if (then && then.charAt(0) === "/" && then.charAt(1) !== "/") location.href = then;
-      else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      /* Someone who forgot their password chooses one first; the Account page goes on from there. */
+      if (/[?&]reset=1(&|$)/.test(location.search) && typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
+      else goOn();
     });
+  }
+  /* Back to the page the reader signed in from, or the Account page. */
+  function goOn() {
+    var then = new URLSearchParams(location.search).get("then");
+    if (then && then.charAt(0) === "/" && !/^\/[\/\\]/.test(then)) location.href = then;
+    else if (typeof window.bookstreamAccountPage === "function") window.bookstreamAccountPage();
   }
 
   /* ---------- the reader page's data: book lists, reading days, shares, devices ----------
-     Kept on this device first (so readers without an account have a page too); book lists and devices
-     also go to the account when signed in. Shares and reading days stay on this device. */
+     Members only. Kept on this device first, so they work with no signal; book lists and devices also go
+     to the account. Shares and reading days stay on this device. */
   var LIST = "bookstream:list", DAYS = "bookstream:days", SHARES = "bookstream:shares", DEV = "bookstream:device";
   function devName() {
     var u = navigator.userAgent;
@@ -222,9 +369,9 @@
   }
   function list() { return load(LIST, {}); }
   function setStatus(slug, status) {
+    if (!signedIn()) return Promise.resolve();
     var l = list(), t = Date.now();
     l[slug] = { s: status || "none", t: t }; save(LIST, l);
-    if (!signedIn()) return Promise.resolve();
     return rest("reading_list?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
       body: { book_slug: slug, status: status || "none", updated_at: new Date(t).toISOString() } }).catch(function () {});
   }
@@ -265,7 +412,7 @@
     });
     function check() {
       var now = null; try { now = localStorage.getItem(pk); } catch (e) {}
-      if (!touched || now === start) return;
+      if (!touched || now === start || !signedIn()) return;
       start = now; readToday();
       var p = null; try { p = JSON.parse(now); } catch (e) {}
       var cur = list()[slug], s = cur && cur.s;
@@ -279,7 +426,7 @@
     /* Shares: the Share window's buttons. The log stays on this device. */
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest(".lx-sheet .lx-actions a, .lx-sheet .lx-actions button");
-      if (!b) return;
+      if (!b || !signedIn()) return;
       var act = b.getAttribute("data-act");
       if (act && ["link", "copy", "image"].indexOf(act) < 0) return;
       var sh = b.closest(".lx-sheet"), u = sh.querySelector(".lx-url"), q = sh.querySelector(".lx-card blockquote, .lx-card figcaption");
@@ -301,9 +448,12 @@
     if (!signedIn()) return;
     var before = ownedHere(), last = load(RESTORED, 0);
     /* The Account page lists purchases, so it asks every visit. */
-    if (before.length && Date.now() - last < 6 * 3600000 && !document.getElementById("account")) return;
+    var sponsor = sponsorHere();
+    if ((before.length || sponsor) && Date.now() - last < 6 * 3600000 && !document.getElementById("account")) return;
     restorePurchases().then(function (slugs) {
       save(RESTORED, Date.now());
+      /* The device just became a Sponsor's, or stopped being one: a book page says so. */
+      if (sponsorHere() !== sponsor && document.querySelector("[data-owned]")) { location.reload(); return; }
       var fresh = slugs.filter(function (x) { return before.indexOf(x) < 0; });
       if (!fresh.length) return;
       /* A store page still offering Buy for a book this account owns: show it as bought. */
@@ -320,32 +470,63 @@
       var i = document.createElement("input"); i.type = "hidden"; i.name = "email"; i.value = e; f.appendChild(i);
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tagBuyForms(); refreshPass(); });
-  else { tagBuyForms(); refreshPass(); }
+  /* Anything marked data-offer gives the coupon (gifts and Christmas cards): it shows while the coupon is open, to readers
+     who aren't Sponsors. data-offer-over shows once the coupon has closed. data-not-sponsor shows to anyone who isn't a Sponsor.
+     data-paid shows while the paid plans are open, data-paid-over while they aren't. */
+  function showOffer() {
+    if (!sponsorHere()) document.querySelectorAll("[data-not-sponsor]").forEach(function (el) { el.hidden = false; });
+    var on = document.querySelectorAll("[data-offer]"), over = document.querySelectorAll("[data-offer-over]"),
+      paid = document.querySelectorAll("[data-paid]"), later = document.querySelectorAll("[data-paid-over]");
+    if (!on.length && !over.length && !paid.length) return;
+    offer().then(function (o) {
+      if (o.unknown) return;
+      on.forEach(function (el) { el.hidden = !o.open || (sponsorHere() && !el.hasAttribute("data-offer-all")); });
+      over.forEach(function (el) { el.hidden = !!o.open; });
+      paid.forEach(function (el) { el.hidden = !o.paid; });
+      later.forEach(function (el) { el.hidden = !!o.paid; });
+    });
+  }
+  /* Came from a gift page: remembered until the coupon is used, to learn how far gifts travel. */
+  if (/[?&]via=gift(&|$)/.test(location.search)) try { sessionStorage.setItem("bookstream:via", "gift"); } catch (e) {}
+  /* Pay for Sponsor time: "month" or "year" answers { url }, the Stripe page. (Bitcoin goes through site/lightning.js.) */
+  function sponsorBody(plan) { return token().then(function (t) { if (!t) throw new Error("Sign in first."); return new URLSearchParams({ plan: plan, access_token: t }); }); }
+  function sponsorCheckout(plan) {
+    return sponsorBody(plan).then(function (b) { return fetch("/api/sponsor", { method: "POST", body: b }); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Please try again in a minute."); return j.url; }); });
+  }
+  function start() { tagBuyForms(); refreshPass(); showOffer(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 
-  /* What each tier includes: shown in the reader's ⚙ › Members and on the Account page. Edit freely. */
+  /* What each level includes: shown in the reader's ⚙ › Members. The full table is on /membership/ (LEVELS in build.mjs). */
   var TIERS = [
-    { name: "Free", price: "Free account", items: ["Your books, notes and quotes on every device", "Save to my quotes", "Share your notes by link"] },
-    { name: "Premium", price: "Free for your first year, then $5 a month or $50 a year", items: ["Premium layers and features as we build them"] }
+    { name: "Member", price: "Free", items: ["Your library, place and notes on every device", "Notes, bookmarks and saved quotes", "Your own bookplate"] },
+    { name: "Sponsor", price: "See bookstream.global/membership", items: ["Every $0.99 book free", "Unlimited free gifts"] }
   ];
 
-  window.LiberAccount = {
+  var api = window.LiberAccount = {
     name: "Bookstream", accountUrl: ACCOUNT_URL, quotesUrl: "/quotes/", tiers: TIERS,
+    /* What a reader needs an account for on Bookstream: the Liber reader hides these when nobody is signed in.
+       On liberfree.org there is no account and the reader keeps them all. */
+    membersOnly: ["notes", "bookmarks", "quotes", "shelf", "bookplate"],
     signedIn: signedIn, email: function () { return (load(SESSION, {}) || {}).email || null; },
-    membership: membership, premium: premium,
+    membership: membership, sponsorHere: sponsorHere, offer: offer, redeem: redeem, give: give, sponsorBody: sponsorBody, sponsorCheckout: sponsorCheckout,
+    want: function (slug) { save(PENDING_WANT, slug); location.href = ACCOUNT_URL + "?then=" + encodeURIComponent(location.pathname) + "&why=want"; },
     saveQuote: saveQuote, syncNotes: syncNotes, pushNotes: pushNotes, syncBookmarks: syncBookmarks, pushBookmarks: pushBookmarks, shareNotes: shareNotes, sharedNotes: sharedNotes,
     rest: rest, signOut: signOut, restorePurchases: restorePurchases, owned: owned, token: token,
     device: device, seeDevice: seeDevice, list: list, setStatus: setStatus, syncList: syncList,
     days: function () { return load(DAYS, []); }, shares: function () { return load(SHARES, []); },
     clearShares: function () { save(SHARES, null); },
-    sendLink: function (email) {
-      var back = location.origin + ACCOUNT_URL + (location.search || "");
-      return auth("otp?redirect_to=" + encodeURIComponent(back), { email: email, create_user: true });
+    fromLink: fromLink, linkError: linkError, arriving: arriving,
+    join: join, signIn: signIn, forgot: forgot, resend: resend, sent: sent, lastEmail: function (v) { if (v !== undefined) LAST = v; return LAST; },
+    setPassword: function (password) {
+      return token().then(function (t) {
+        if (!t) throw new Error("Sign in first.");
+        return auth("user", { password: password, data: { has_password: true } }, t, "PUT");
+      });
     },
-    verifyCode: function (email, code) {
-      return auth("verify", { type: "email", email: email, token: code }).then(function (d) { setSession(d); afterSignIn(); });
-    },
-    deleteAccount: function () { return rest("rpc/delete_my_account", { method: "POST", body: {} }).then(function () { save(SESSION, null); }); },
+    goOn: goOn,
+    deleteAccount: function () { return rest("rpc/delete_my_account", { method: "POST", body: {} }).then(signOut); },
     esc: esc
   };
   try { window.dispatchEvent(new Event("liber-account")); } catch (e) {}

@@ -1,8 +1,9 @@
 // The store's endpoints under /api/, ported from the Vercel functions in store/api/.
-import { passCookies, lookup, deliverable, book, paid, canSellHere } from "./pass.js";
+import { passCookies, sponsorCookies, giftable, lookup, deliverable, book, paid, canSellHere } from "./pass.js";
 // The store build writes this index (gitignored), so the build must run before the Worker is bundled.
 import { lightning } from "./lightning.js";
-import { makeGift, giftClaim } from "./gift.js";
+import { makeGift, giftClaim, give, gaveCookie } from "./gift.js";
+import { sponsor } from "./sponsor.js";
 import opdsIndex from "../api/_opds-index.json";
 
 const withCookies = (headers, cookies) => { for (const c of cookies) headers.append("set-cookie", c); return headers; };
@@ -27,6 +28,7 @@ async function checkout(request, env, url) {
   // Every $0.99 book shares one Payment Link: the book rides along as client_reference_id, and the webhook reads it.
   to.searchParams.set("client_reference_id", b.slug);
   if (form && form.get("gift") === "1") {
+    if (!giftable(b)) return new Response("This book can't be given as a gift.", { status: 404, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
     const code = await makeGift(env, b.slug, form);
     if (!code) return new Response("Gifts are not available right now. Please try again in a minute.", { status: 502, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
     to.searchParams.set("client_reference_id", `g_${code}_${b.slug}`);
@@ -53,6 +55,7 @@ async function unlock(request, env, url) {
   // A gift: the buyer gets the gift link to send, not the book.
   if (status === 200 && typeof data.gift === "string" && /^[A-Za-z0-9]{16}$/.test(data.gift)) {
     headers.set("location", `/gift/?c=${data.gift}&sent=1`);
+    headers.append("set-cookie", gaveCookie(data.gift, request));
     return html(303, null);
   }
   if (status === 200 && data.slugs && data.slugs.length) {
@@ -75,20 +78,24 @@ async function unlock(request, env, url) {
 }
 
 // Restore purchases on a new device: a signed-in reader posts their Bookstream sign-in token here,
-// and gets a pass for every book bought with that email.
+// and gets a pass for every book bought with that email. A Sponsor also gets the Sponsor cookie (pass.js), a former one
+// loses it. Posting { sign_out: true } takes it off this device.
 async function restore(request, env) {
   const headers = new Headers({ "cache-control": "no-store", "content-type": "application/json" });
   if (request.method !== "POST") return new Response("{}", { status: 405, headers });
-  let token = "";
-  try { token = JSON.parse(await request.text()).access_token || ""; } catch (e) {}
+  let body = {};
+  try { body = JSON.parse(await request.text()) || {}; } catch (e) {}
+  if (body.sign_out === true) return new Response("{}", { headers: withCookies(headers, await sponsorCookies(null, request, env)) });
+  const token = body.access_token || "";
   const { status, data } = await lookup({ access_token: token }, env).catch(() => ({ status: 0, data: {} }));
   if (status !== 200) return new Response(JSON.stringify({ slugs: [] }), { status: status === 401 ? 401 : 502, headers });
   // US-ONLY books go on the pass only for a US reader who paid with a US billing address.
   const { ok, held } = deliverable(request, env, data);
   if (ok.length) withCookies(headers, await passCookies(ok, request, env));
-  // given: gifts this reader bought for others ({ code, slug, to, claimed }), for the account page.
+  withCookies(headers, await sponsorCookies(data.sponsor_until, request, env));
+  // given: gifts this reader gave ({ code, slug, to, claimed }), for the account page.
   const given = (data.given || []).filter((g) => g && /^[A-Za-z0-9]{16}$/.test(g.code)).map((g) => ({ code: g.code, slug: g.slug, to: g.to || "", claimed: !!g.claimed }));
-  return new Response(JSON.stringify({ slugs: ok, unavailable: held, email: data.email, given }), { headers });
+  return new Response(JSON.stringify({ slugs: ok, unavailable: held, email: data.email, given, sponsor: !!data.sponsor_until }), { headers });
 }
 
 // OPDS search: /api/opds-search?query=austen (OPDS 2.0 JSON) and /api/opds-search?format=atom&query=austen (OPDS 1.2 Atom).
@@ -132,7 +139,7 @@ ${hits.map((b) => opdsIndex.entries[b.s]).join("")}</feed>
   return new Response(JSON.stringify(feed), { headers: { ...headers, "content-type": OPDS2 + "; charset=utf-8" } });
 }
 
-const ROUTES = { checkout, unlock, restore, lightning, gift: giftClaim, "opds-search": opdsSearch };
+const ROUTES = { checkout, unlock, restore, lightning, gift: giftClaim, give, sponsor, "opds-search": opdsSearch };
 
 export function api(request, env, url) {
   const name = url.pathname.replace(/^\/api\/|\/$/g, "");

@@ -8,8 +8,8 @@
 
   /* ---------- Account: the reader page ----------
      One page for everything a reader has here: books (Reading, Want to read, Read), notes, quotes,
-     shares, membership, devices and sync, bookplate, and their data. Without an account it shows what
-     this device knows, and nothing leaves the device. No reading-time estimates, ever. */
+     shares, membership, devices and sync, bookplate, and their data. All of that is for Members and Sponsors;
+     without an account (Anon) the page shows the books bought on this device and how to join. No reading-time estimates, ever. */
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function ago(t) {
@@ -86,34 +86,52 @@
     return n;
   }
 
-  var state = { tab: "reading", member: null, quotes: null, serverNotes: [], devices: null, syncDoc: null };
+  var state = { tab: "reading", member: null, quotes: null, serverNotes: [], devices: null, syncDoc: null, gift: null };
 
+  /* Joining and signing in have the page to themselves: one form, "Check your email", then in. So has a gift when it opens.
+     "steps" is any of those; otherwise it's the whole page. */
+  var article = box && box.closest("article"), current = "";
+  function view() {
+    if (A.arriving) return "steps wait";
+    if (!A.signedIn()) return "steps out";
+    var m = state.member;
+    if (state.gift) return "steps in";
+    if (!m) return auto || upgrade || A.fromLink ? "steps in" : "in";
+    return !m.error && (auto || reset || (upgrade && !thanks && !m.sponsor)) ? "steps in" : "in";
+  }
   function shell() {
+    var v = view();
+    if (v === current) return;
+    current = v;
+    if (article) article.classList.toggle("is-steps", v.indexOf("steps") === 0);
+    if (v.indexOf("steps") === 0) {
+      box.innerHTML = '<section class="me-sec first me-step"><div id="me-member"></div><p class="err" id="err" role="alert"></p>' + (v === "steps out" ? '<div id="me-bought"></div>' : "") + "</section>";
+      return;
+    }
     box.innerHTML =
       '<header class="me-head"><div class="me-avatar" id="me-av" aria-hidden="true"></div><div><p class="me-name" id="me-name"></p>' +
         '<p class="me-sub" id="me-sub"></p><p class="me-act" id="me-act"></p></div></header>' +
       '<div class="me-stats" id="me-stats"></div>' +
+      '<section class="me-sec" aria-labelledby="h-member"><h2 id="h-member">Membership</h2><div id="me-member"></div><p class="err" id="err" role="alert"></p></section>' +
       '<section class="me-sec" aria-labelledby="h-books"><h2 id="h-books">My books</h2>' +
         '<div class="me-tabs" role="tablist" id="me-tabs"></div><div id="me-books"><p class="note">Loading…</p></div></section>' +
       '<section class="me-sec" aria-labelledby="h-bought"><h2 id="h-bought">My purchases</h2><div id="me-bought"></div></section>' +
-      '<section class="me-sec" aria-labelledby="h-member"><h2 id="h-member">Membership</h2><div id="me-member"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-notes"><h2 id="h-notes">My notes</h2><div id="me-notes"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-quotes"><h2 id="h-quotes">My quotes</h2><div id="me-quotes"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-shares"><h2 id="h-shares">My shares</h2><div id="me-shares"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-dev"><h2 id="h-dev">Devices and sync</h2><div id="me-dev"></div></section>' +
       '<section class="me-sec" aria-labelledby="h-plate"><h2 id="h-plate">Bookplate</h2><div id="me-plate"></div></section>' +
-      '<section class="me-sec" aria-labelledby="h-data"><h2 id="h-data">My data</h2><div id="me-data"></div></section>' +
-      '<p class="err" id="err" role="alert"></p>';
+      '<section class="me-sec" aria-labelledby="h-data"><h2 id="h-data">My data</h2><div id="me-data"></div></section>';
   }
 
   function render() {
     if (qbox) quotesView();
     if (!box) return;
-    shell();
+    if (!A.signedIn()) state.member = null;
     drawAll();
     catalog().then(drawAll);
     if (A.signedIn()) {
-      A.membership().then(function (m) { state.member = m || { plan: "free" }; drawAll(); })
+      A.membership().then(function (m) { if (state.gift !== "busy") { state.member = m || { error: "Please try again in a minute." }; drawAll(); } })
         .catch(function (x) { state.member = { error: x.message }; drawAll(); });
       A.rest("quotes?select=id,quote,book_title,book_slug,author,url,created_at&order=created_at.desc").then(function (r) { state.quotes = r || []; drawAll(); })
         .catch(function () { state.quotes = []; drawAll(); });
@@ -126,29 +144,26 @@
     window.addEventListener("liber-sync", function (e) { state.syncDoc = (e.detail && e.detail.doc) || state.syncDoc; drawDevices(); drawBooks(); });
     if (window.LiberSync && window.LiberSync.state()) window.LiberSync.sync();
   }
-  function drawAll() { drawHead(); drawBooks(); drawBought(); drawMember(); drawNotes(); drawQuotes(); drawShares(); drawDevices(); drawPlate(); drawData(); }
+  function drawAll() {
+    shell();
+    if (current === "steps wait") { document.getElementById("me-member").innerHTML = '<p class="note" role="status">Opening your account…</p>'; return; }
+    if (current !== "in") { drawMember(); drawBought(); return; }
+    drawHead(); drawBooks(); drawBought(); drawMember(); drawNotes(); drawQuotes(); drawShares(); drawDevices(); drawPlate(); drawData();
+  }
 
   /* ---------- who ---------- */
   function plateName() { var b = load("liber:bookplate", {}) || {}; return (b.name || "").trim(); }
-  function tier() {
-    if (!A.signedIn()) return { name: "Private", cls: "private" };
-    var m = state.member;
-    if (!m || m.error) return { name: "Free", cls: "free" };
-    if (m.plan === "premium") return { name: "Premium", cls: "premium" };
-    if (new Date(m.premium_until) > new Date()) return { name: "Premium · free year", cls: "premium" };
-    return { name: "Free", cls: "free" };
-  }
+  function tier() { return state.member && state.member.sponsor ? { name: "Sponsor", cls: "sponsor" } : { name: "Member", cls: "member" }; }
   function drawHead() {
-    var name = plateName() || (A.signedIn() ? A.email() : "") || "Your reading", t = tier();
+    var name = plateName() || A.email() || "Your reading", t = tier();
     document.getElementById("me-av").textContent = (name.charAt(0) || "B").toUpperCase();
     document.getElementById("me-name").textContent = name;
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
-      (A.signedIn() ? (plateName() && A.email() ? esc(A.email()) : "Signed in") : "Not signed in. Reading privately on this device.");
-    /* Always a plain button here, so readers can find how to sign in or out without scrolling. */
-    document.getElementById("me-act").innerHTML = (A.signedIn() ? '<button class="btn small" id="me-out" type="button">Sign out</button>' :
-        '<a class="btn small" href="#h-member" id="me-in">Sign in</a>');
+      (plateName() && A.email() ? esc(A.email()) : "Signed in");
+    /* Always a plain button here, so readers can find how to sign out without scrolling. */
+    document.getElementById("me-act").innerHTML = '<button class="btn small" id="me-out" type="button">Sign out</button>';
     var out = document.getElementById("me-out");
-    if (out) out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
+    out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
     var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
       [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
@@ -240,7 +255,9 @@
     var el = document.getElementById("me-bought");
     if (!el) return;
     if (!A.signedIn()) {
-      el.innerHTML = '<p class="note">Bought a book? <a href="#h-member">Sign in</a> with the email you used to buy it, and it opens on this device.</p>';
+      /* bs_owned: the books on this device's pass, readable so the store can say Read instead of Buy. */
+      var m = document.cookie.match(/(?:^|;\s*)bs_owned=([^;]*)/), here = uniq(m ? decodeURIComponent(m[1]).split(",").filter(Boolean) : []);
+      el.innerHTML = here.length && !gifted && !A.sent() ? '<h2 class="me-here">Books you bought on this device</h2><ul class="me-books">' + here.map(function (x) { return row(x, true); }).join("") + "</ul>" : "";
       return;
     }
     var o = owned();
@@ -262,7 +279,13 @@
     el.innerHTML = '<ul class="me-books">' + slugs.map(function (x) { return row(x, true); }).concat(held.map(function (x) { return row(x, false); })).join("") + "</ul>" +
       '<p class="note">Bought with ' + esc(A.email() || "this account’s email") + ". Missing a book? It may be under another email: sign in with that one.</p>" + givenList(o.given || []);
   }
-  /* Gifts bought with this email for someone else, each with its gift link, so a lost link can be sent again. */
+  /* "Gift link" opens the giver's page, which needs this device marked as the giver's (cookie bs_gave, worker/gift.js). */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-gave]"); if (!a) return;
+    var had = ((document.cookie.match(/(?:^|; )bs_gave=([A-Za-z0-9.]+)/) || [])[1] || "").split(".").filter(function (c) { return c && c !== a.dataset.gave; });
+    document.cookie = "bs_gave=" + [a.dataset.gave].concat(had).slice(0, 30).join(".") + "; path=/; max-age=31536000; secure; " + (top !== self ? "samesite=none; partitioned" : "samesite=lax");
+  });
+  /* Gifts this reader gave, bought or free as a Sponsor, each with its gift link, so a lost link can be sent again. */
   function givenList(given) {
     if (!given.length) return "";
     return '<h3>Gifts you gave</h3><ul class="me-books">' + given.map(function (g) {
@@ -270,68 +293,298 @@
       return '<li><a class="me-cover" href="/books/' + esc(g.slug) + '/"><img src="/covers/' + esc(g.slug) + '.jpg" alt="" loading="lazy"></a>' +
         '<div class="me-bk"><a class="me-t" href="/books/' + esc(g.slug) + '/">' + esc(c.t || g.slug) + "</a>" +
         '<div class="me-where">' + (g.to ? "For " + esc(g.to) + " · " : "") + (g.claimed ? "Opened" : "Not opened yet") + "</div>" +
-        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1">Gift link</a></div>') + "</div></li>";
+        (g.claimed ? "" : '<div class="me-row"><a class="btn small" href="' + esc(link) + '&amp;sent=1" data-gave="' + esc(g.code) + '">Gift link</a></div>') + "</div></li>";
     }).join("") + "</ul>";
   }
 
   /* ---------- membership ---------- */
-  function perks() {
-    return (A.tiers || []).map(function (t) {
-      return '<div class="me-tier"><strong>' + esc(t.name) + '</strong> <span class="note">' + esc(t.price) + "</span><ul>" +
-        t.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
-    }).join("");
+  /* Signed out: join with an email and a password, then press the button in one email; or sign in. The email has a link and
+     no code, so the page never asks for one. A gift goes the same way, with its own words. */
+  /* Came from a Christmas card (christmas.js), a book gift (worker/gift.js) or with a coupon typed on /membership/ (?coupon=):
+     it's used for them, once, as soon as their email is confirmed. It travels in the emailed link's address, so the button
+     works in any browser or on another device. The coupon itself is only shown to someone who already has one. */
+  var card = params.get("card") === "1", typed = (params.get("coupon") || "").trim().slice(0, 24), auto = card || !!typed, gifted = auto;
+  /* Signed in before they came, and not by this gift's own email: ask before adding it, since it may be the wrong account. */
+  var ask = card && A.signedIn() && !A.fromLink && !A.arriving && !params.has("add");
+  /* Chose a paid plan on another page (?plan=), or back from paying (?sponsor=thanks). */
+  var chosen = /^(month|year|bitcoin)$/.test(params.get("plan") || "") ? params.get("plan") : "", thanks = params.get("sponsor") === "thanks";
+  /* The level chosen on Join (?level=sponsor from /membership/). Someone who chose Sponsor pays, or uses a coupon, as soon as they're in. */
+  var level = chosen || typed || params.get("level") === "sponsor" ? "sponsor" : "member", upgrade = level === "sponsor" && !typed;
+  /* Which level? Only asked of someone who came to Join by itself: the Membership page, a coupon or a page they came from has settled it. */
+  var asks = !["level", "plan", "coupon", "then", "why", "card"].some(function (k) { return params.has(k); });
+  /* From "Forgot password?": the emailed link comes back with reset=1. */
+  var reset = params.get("reset") === "1";
+  var mode = params.get("mode") === "signin" ? "signin" : "join";
+  var WHY = { quote: "Your quote is saved as soon as you’re in.", share: "Join or sign in to share your notes by link.", want: "The book goes on your Want to read list as soon as you’re in.", shelf: "Your shelf keeps books on this device, to read with no signal. It’s for Members, and joining is free." };
+  function giftNote() {
+    return card ? '<p class="me-gift" data-gift>Your gift: a year as a Bookstream Sponsor. <s>$50</s> Free.</p>' :
+      typed ? '<p class="me-gift">Your coupon is used as soon as you’re in.</p>' : "";
+  }
+  /* Keep the choice in the address: the emailed link brings it back, and so does a reload. Sponsor finishes here, so "then" goes. */
+  function choose(to, code) {
+    level = to; typed = to === "sponsor" ? code.trim() : "";
+    if (to !== "sponsor" || typed) chosen = "";
+    auto = !!typed; gifted = auto; upgrade = to === "sponsor" && !typed;
+    ["level", "plan", "coupon"].concat(to === "sponsor" ? ["then", "why"] : []).forEach(function (k) { params.delete(k); });
+    if (typed) params.set("coupon", typed); else if (chosen) params.set("plan", chosen); else if (upgrade || !asks) params.set("level", to);
+    address();
+  }
+  function pick(value, title, text) {
+    return '<label class="pick"><input type="radio" name="level" value="' + value + '"' + (value === level ? " checked" : "") + "><span><strong>" + title + "</strong><span>" + text + "</span></span></label>";
+  }
+  function levelPicks() {
+    return '<fieldset class="picks"><legend class="sr">Choose a level</legend>' +
+      pick("member", "Member <em>Free</em>", "Your library, notes and quotes, and your place on every device.") +
+      pick("sponsor", "Sponsor <em>$50 a year</em>", "Everything in Member, plus every $0.99 book free and unlimited gifts. Or $5 a month, or $40 a year in bitcoin.") + "</fieldset>";
+  }
+  /* A Sponsor's coupon, behind a small link. It's the only way in while card and bitcoin payments are switched off. */
+  var COUPON = '<div id="with-coupon" hidden><p class="note"><button class="link" type="button" id="has-coupon">Have a coupon?</button></p>' +
+    '<label hidden>Coupon <input name="coupon" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><p class="note" id="pay-next"></p></div>';
+  function wireLevel(form) {
+    var box = form.querySelector("#with-coupon"), link = form.querySelector("#has-coupon"), c = form.elements.coupon, next = form.querySelector("#pay-next"), open = !!typed, paid = true;
+    c.value = typed;
+    function show() {
+      var sponsor = (form.elements.level ? form.elements.level.value : level) === "sponsor", must = sponsor && (open || !paid);
+      box.hidden = !sponsor; link.parentNode.hidden = must; c.parentNode.hidden = !must; c.disabled = !must; c.required = must && !paid;
+      next.textContent = !paid ? "Card and bitcoin payments are paused just now. A coupon still works." : must && c.value.trim() ? "" : "Next, you choose how to pay.";
+      form.querySelector("[data-start]").textContent = sponsor ? "Continue" : "Join free";
+    }
+    link.addEventListener("click", function () { open = true; show(); c.focus(); });
+    form.addEventListener("input", show);
+    A.offer().then(function (o) { if (!o.unknown) paid = !!o.paid; if (form.isConnected) show(); });
+    show();
+  }
+  /* All the free years gone: say so before they join, not after. */
+  function checkGift(el) {
+    if (card) A.offer().then(function (o) {
+      var n = el.querySelector("[data-gift]"), b = el.querySelector("[data-start]");
+      if (!n || o.open || o.unknown) return;
+      n.textContent = "Sorry, all the free years have been taken. You can still join free as a Member."; n.classList.add("over");
+      if (b && mode === "join") { b.textContent = "Join free"; el.querySelector("h2").textContent = "Join Bookstream"; }
+    });
+  }
+  function busy(p, b) { b.disabled = true; err(""); return p.catch(function (x) { err(x.message); }).then(function () { b.disabled = false; }); }
+  function top() { window.scrollTo(0, 0); }
+  var EMAIL = '<label>Email <input type="email" name="email" required autocomplete="AC" autocapitalize="off" spellcheck="false" maxlength="254"></label>';
+  function drawJoin(el) {
+    if (A.sent()) { drawSent(el); return; }
+    if (el.querySelector("form")) return;   /* keep a half-typed email */
+    if (A.linkError || (thanks && !el.dataset.seen)) mode = "signin";
+    el.dataset.seen = "1";
+    var why = thanks ? "Thank you! Sign in to open your Sponsor membership." : upgrade && mode === "signin" ? "Sign in first. Then you become a Sponsor." : WHY[params.get("why")], join = mode === "join", was = A.lastEmail();
+    var levels = join && !card;
+    el.innerHTML = (levels ? "" : giftNote()) + "<h2>" + (join ? (card ? "Start your free year" : level === "sponsor" && !asks ? "Become a Sponsor" : "Join Bookstream") : mode === "forgot" ? "Forgot your password?" : "Sign in") + "</h2>" +
+      (why ? '<p class="note">' + esc(why) + "</p>" : "") +
+      (mode === "forgot" ? "<p>We’ll email you a button to choose a new one.</p>" : !levels || asks || why ? "" : level === "sponsor"
+        ? "<p>Every $0.99 book free, and unlimited gifts. $50 a year, $5 a month, or $40 a year in bitcoin.</p>"
+        : "<p>Free. Keep your library, notes and quotes, and your place on every device.</p>") +
+      '<form class="acct-form">' + (levels && asks ? levelPicks() : "") + EMAIL.replace("AC", join ? "email" : "username") +
+      (mode === "forgot" ? "" : '<label>Password <input type="password" name="password" required maxlength="72" ' + (join ? 'minlength="8" autocomplete="new-password" placeholder="At least 8 characters"' : 'autocomplete="current-password"') + "></label>") +
+      (levels ? COUPON : "") +
+      '<button class="btn primary" type="submit" data-start>' + (join ? (card ? "Start my free year" : "Join free") : mode === "forgot" ? "Email me" : "Sign in") + "</button></form>" +
+      (mode === "signin" ? '<p class="note"><button class="link" type="button" data-mode="forgot">Forgot password?</button></p>' : "") +
+      '<p class="note">' + (join ? (card ? 'Already have a Bookstream account? <button class="link" type="button" data-mode="signin">Sign in to add this gift</button>' : 'Already have an account? <button class="link" type="button" data-mode="signin">Sign in</button>') : 'New here? <button class="link" type="button" data-mode="join">' + (card ? "Start your free year" : "Join free") + "</button>") + "</p>";
+    checkGift(el);
+    var form = el.querySelector("form");
+    if (levels) wireLevel(form);
+    function chose() { if (levels) choose(form.elements.level ? form.elements.level.value : level, form.elements.coupon.disabled ? "" : form.elements.coupon.value); }
+    if (was) form.email.value = was;
+    if (A.linkError) {
+      err("That button was already used, or is too old. " + (card ? "Sign in and your free year starts." : "Sign in to carry on."));
+      A.linkError = false;
+    }
+    el.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { chose(); mode = b.dataset.mode; A.lastEmail(form.email.value.trim()); el.innerHTML = ""; err(""); drawJoin(el); });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim(), pw = form.password && form.password.value, b = form.querySelector("button[type=submit]");
+      chose();
+      busy((mode === "forgot" ? A.forgot(email) : join ? A.join(email, pw) : A.signIn(email, pw)).then(function () { if (A.sent()) { drawAll(); top(); } }), b);
+    });
+  }
+  /* "Check your email": nothing to type. The address is shown plainly: a typo is the usual reason no email arrives. */
+  function drawSent(el) {
+    if (el.querySelector("#me-sent")) return;
+    var v = A.sent();
+    el.innerHTML = '<div id="me-sent">' + giftNote() + "<h2>Check your email</h2>" +
+      "<p>" + (v.how === "forgot" ? "If <strong>" + esc(v.email) + "</strong> has an account, we’ve sent it an email. Press the button in it to choose a new password." :
+        "We sent an email to <strong>" + esc(v.email) + "</strong>. Press the button in it" + (upgrade ? ", then" : "") + " " + (card ? "and your free year starts." : typed ? "and your coupon is used." : upgrade ? "choose how to pay, and you’re a Sponsor." : "and you’re in.")) + "</p>" +
+      '<p class="note">Nothing after a minute? Look in your spam folder, or <button class="link" type="button" id="again">send it again</button>.</p>' +
+      '<p class="note">Wrong address? <button class="link" type="button" id="redo">Change it</button></p><p class="note" id="again-ok" role="status"></p></div>';
+    checkGift(el);
+    el.querySelector("#redo").addEventListener("click", function () { A.lastEmail(v.email); A.sent(null); el.innerHTML = ""; err(""); drawAll(); });
+    var again = el.querySelector("#again"), ok = el.querySelector("#again-ok");
+    again.addEventListener("click", function () { ok.textContent = ""; busy(A.resend().then(function () { ok.textContent = "Sent again. Use the newest one."; }), again); });
+  }
+  /* The email's button opens its own tab. This one then points there, instead of still asking for the email to be opened. */
+  window.addEventListener("storage", function () {
+    var el = document.getElementById("me-sent");
+    if (!el || !A.signedIn()) return;
+    el.innerHTML = "<h2>You’re in</h2><p>Carry on in the tab that the email opened. You can close this one.</p>" +
+      '<p><button class="btn" type="button" id="here">Carry on here instead</button></p>';
+    err("");
+    el.querySelector("#here").addEventListener("click", function () { location.reload(); });
+  });
+  /* A password form: "reset" after Forgot password, or to add or change one. */
+  function passwordForm(el, how) {
+    el.innerHTML = '<form class="acct-form" id="newpass">' + (how ? "<h2>Choose a new password</h2>" : "") +
+      '<input type="email" name="email" value="' + esc(A.email() || "") + '" autocomplete="username" hidden>' +
+      '<label>New password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>' +
+      '<button class="btn primary" type="submit">Save password</button></form>';
+    var f = el.querySelector("form");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var b = f.querySelector("button"); b.disabled = true; err("");
+      A.setPassword(f.password.value).then(function () {
+        if (state.member) state.member.has_password = true;
+        el.innerHTML = '<p class="note" role="status">Password saved.</p>';
+        if (how) { reset = false; clean(); A.goOn(); }
+      }).catch(function (x) { b.disabled = false; err(x.message); });
+    });
+  }
+  /* What brought them here is done: a reload shouldn't start it again. */
+  function address() { var q = params.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "")); }
+  function clean() { ["reset", "mode", "add", "card", "coupon", "via", "level", "plan"].forEach(function (k) { params.delete(k); }); address(); }
+  /* "Have a coupon?": type one in to become a Sponsor. */
+  var NOT = { closed: "All the free years have been taken.", used: "This account has already had its free year.", unknown: "That coupon isn’t right. Check it and try again." };
+  function couponBox(c) {
+    c.innerHTML = '<form class="coupon-form"><label>Have a coupon? <input name="code" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Coupon"></label>' +
+      '<button class="btn" type="submit">Use it</button></form>';
+    var f = c.querySelector("form"), b = f.querySelector("button");
+    function use(code) {
+      b.disabled = true; err("");
+      return A.redeem(code).then(function (r) {
+        b.disabled = false;
+        if (r.ok) return A.membership().then(function (x) { state.member = x; if (upgrade) state.gift = "on"; document.getElementById("me-member").innerHTML = ""; drawAll(); });
+        err(NOT[r.reason] || "The coupon didn’t work. Please try again in a minute.");
+      }).catch(function (x) { b.disabled = false; err(x.message); });
+    }
+    f.addEventListener("submit", function (e) { e.preventDefault(); use(f.code.value); });
+  }
+  /* A card, a gift or a coupon from /membership/ is used by itself. state.gift: "busy", "on", or why it didn't work. */
+  function useGift() {
+    auto = false;
+    if (state.member.sponsor) { state.gift = "on"; return; }   /* the button pressed twice, or a Sponsor already */
+    state.gift = "busy";
+    (typed ? Promise.resolve(typed) : A.offer().then(function (o) {
+      if (o.unknown) throw new Error("offline");
+      return o.open ? o.code : null;
+    })).then(function (c) { return c ? A.redeem(c) : { reason: "closed" }; }).then(function (r) {
+      return A.membership().then(function (x) { state.member = x; state.gift = x.sponsor ? "on" : NOT[r.reason] || "Please try again in a minute."; });
+    }).catch(function () { state.gift = "We couldn’t reach Bookstream just now. Reload this page to try again."; })
+      .then(function () { drawAll(); top(); });
+  }
+  function drawAsk(el) {
+    if (el.querySelector("#me-add")) return;
+    el.innerHTML = giftNote() + "<h2>Add this gift?</h2><p>You’re signed in as <strong>" + esc(A.email() || "a Member") + "</strong>.</p>" +
+      '<p><button class="btn primary" type="button" id="me-add">Add this gift to my account</button></p><p class="note"><button class="link" type="button" id="me-other">Use a different email</button></p>';
+    el.querySelector("#me-add").addEventListener("click", function () { ask = false; drawAll(); });
+    el.querySelector("#me-other").addEventListener("click", function () { ask = false; A.signOut().then(function () { location.reload(); }); });
+  }
+  function drawGift(el) {
+    var on = state.gift === "on";
+    if (state.gift === "busy") { el.innerHTML = '<p class="note" role="status">Starting your free year…</p>'; return; }
+    el.innerHTML = on
+      ? '<div role="status"><h2>Your ' + (state.member.sponsor_source === "coupon" ? "free year" : "Sponsor membership") + ' is on</h2><p>It’s on your account, <strong>' + esc(A.email() || "") + '</strong>. Every $0.99 book on Bookstream is free for you until <strong>' + esc(fmtDate(state.member.sponsor_until)) + "</strong>, and you can give as many as you like to friends.</p></div>" +
+        '<p><a class="btn primary" href="/browse/">Start reading</a></p><p class="note"><button class="link" type="button" id="me-go">Go to my account</button></p>'
+      : '<div role="status"><h2>The free year didn’t start</h2><p>' + esc(state.gift) + ' You’re a Bookstream Member, and that’s free.</p></div><p><button class="btn primary" type="button" id="me-go">Go to my account</button></p>';
+    el.querySelector("#me-go").addEventListener("click", function () {
+      state.gift = null; gifted = upgrade = false; clean(); drawAll(); top();
+    });
+  }
+  /* Signed in and chose Sponsor: one screen to pay or type a coupon. */
+  function drawUpgrade(el) {
+    if (el.querySelector("#up-plans")) return;
+    el.innerHTML = "<h2>" + (A.fromLink ? "You’re in. One step left" : "Become a Sponsor") + '</h2><div id="up-plans"></div><div id="up-coupon"></div><p class="note"><button class="link" type="button" id="me-go">Not now, go to my account</button></p>';
+    var c = el.querySelector("#up-plans");
+    A.offer().then(function (o) { if (!o.paid && c.isConnected) c.innerHTML = '<p>Every $0.99 book free, and unlimited gifts.</p><p class="note">Card and bitcoin payments are paused just now. A coupon still works.</p>'; });
+    planBox(c); couponBox(el.querySelector("#up-coupon"));
+    el.querySelector("#me-go").addEventListener("click", function () { upgrade = false; clean(); drawAll(); top(); });
+  }
+  /* ---------- paid Sponsor plans ---------- */
+  var PORTAL = "https://billing.stripe.com/p/login/eVq00k8544Aq4jD5Ldebu00";
+  var PLANS = { year: "$50 a year", month: "$5 a month", bitcoin: "$40 a year in bitcoin" };
+  function planBox(c, more) {
+    A.offer().then(function (o) {
+      if (!o.paid || !c.isConnected) return;
+      var L = window.BookstreamLightning;
+      c.innerHTML = '<div class="join-sponsor"><p><strong>' + (more ? "Stay a Sponsor." : upgrade ? "Sponsor." : "Become a Sponsor.") + "</strong> Every $0.99 book, and as many gifts as you like." + (more ? " New time is added to what you have left." : "") + "</p>" +
+        '<p class="actions">' + Object.keys(PLANS).map(function (k) {
+          return '<button class="btn' + (k === (chosen || "year") ? " primary" : "") + '" type="button" data-plan="' + k + '"' + (k === "bitcoin" ? " hidden" : "") + ">" + PLANS[k] + "</button>";
+        }).join("") + "</p>" +
+        '<p class="note">Card plans renew by themselves, $50 every year or $5 every month plus any sales tax, until you cancel. Cancel any time on this page and you stay a Sponsor to the end of the time you paid for. ' +
+        "Bitcoin is one payment for one year, over Lightning, and doesn’t renew.</p></div>";
+      if (L) L.on.then(function (y) { var b = c.querySelector("[data-plan=bitcoin]"); if (b) b.hidden = !y; });
+      c.querySelectorAll("[data-plan]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.dataset.plan; err(""); b.disabled = true;
+          (k === "bitcoin" ? A.sponsorBody(k).then(function (body) { b.disabled = false; L.open("/api/sponsor", body, paidUp); })
+            : A.sponsorCheckout(k).then(function (url) { location.href = url; })).catch(function (x) { b.disabled = false; err(x.message); });
+        });
+      });
+    });
+  }
+  /* Just paid: the level changes as soon as Stripe or Strike has told us, usually within seconds. */
+  function paidUp() {
+    var tries = 0, was = state.member && state.member.sponsor_until, el = document.getElementById("me-member");
+    thanks = false;
+    try { history.replaceState(null, "", "/account/"); } catch (e) {}
+    el.innerHTML = '<p role="status" data-paying><strong>Thank you!</strong> Opening your Sponsor membership…</p>';
+    (function look() {
+      A.membership().then(function (m) {
+        if (m && m.sponsor && (m.plan || m.sponsor_until !== was || m.sponsor_source === "bitcoin")) {
+          state.member = m; el.innerHTML = ""; drawAll();
+          return A.restorePurchases();
+        }
+        throw 0;
+      }).catch(function () {
+        if (++tries < 20) return setTimeout(look, 2000);
+        el.innerHTML = '<p role="status"><strong>Thank you!</strong> Your payment is taking longer than usual to arrive. Reload this page in a few minutes. Still a Member then? Email <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>';
+      });
+    })();
+  }
+  /* The card plan's lines in the membership list: when it renews or ends, and where to change it. */
+  function planLines(p) {
+    var late = p.status === "past_due" || p.status === "unpaid", price = p.plan === "year" ? "$50 a year" : "$5 a month";
+    return "<dt>Your plan</dt><dd>" + price + " by card, plus any sales tax</dd>" +
+      (late ? '<dt>Payment</dt><dd class="err">Your last card payment didn’t go through. Update your card to stay a Sponsor.</dd>'
+        : "<dt>" + (p.ends ? "Ends" : "Renews") + "</dt><dd>" + esc(fmtDate(p.date)) + (p.ends ? ". You won’t be charged again." : "") + "</dd>") +
+      '<dt>Change it</dt><dd><a href="' + PORTAL + "?prefilled_email=" + encodeURIComponent(p.email) + '" target="_blank" rel="noopener">Cancel, change your card or see receipts ›</a><br>' +
+      '<span class="note">Opens Stripe, under the name of our company, Coworkers.Global. It emails a sign-in link to ' + esc(p.email) + ".</span></dd>";
   }
   function drawMember() {
     var el = document.getElementById("me-member");
     if (!el) return;
-    if (!A.signedIn()) {
-      if (el.querySelector("#send")) return;   /* keep a half-typed email */
-      el.innerHTML = '<p><span class="me-badge private">Private</span> No account. Everything on this page lives only on this device, and nothing about your reading leaves it.</p>' +
-        '<p>A free account keeps your books, notes and quotes on every device, and includes <strong>a free year of Premium</strong>. No password: we email you a sign-in link.</p>' +
-        (params.get("why") === "quote" ? '<p class="note">Your quote is saved as soon as you sign in.</p>' : params.get("why") === "share" ? '<p class="note">Sign in to share your notes by link.</p>' : "") +
-        '<form class="acct-form" id="send"><label>Email <input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"></label>' +
-        '<button class="btn primary" type="submit">Email me a sign-in link</button></form>' +
-        '<form class="acct-form" id="code" hidden><p class="note" id="sent"></p>' +
-        '<label>Or type the code from the email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>' +
-        '<button class="btn" type="submit">Sign in with code</button></form>' + perks() +
-        '<p class="note">Reading never needs an account.</p>';
-      var email = "";
-      el.querySelector("#send").addEventListener("submit", function (e) {
-        e.preventDefault();
-        email = e.target.email.value.trim();
-        var b = e.target.querySelector("button"); b.disabled = true;
-        A.sendLink(email).then(function () {
-          /* Show the address plainly: a typo here is the usual reason no email arrives. */
-          document.getElementById("sent").innerHTML = "We sent a sign-in link and code to <strong>" + esc(email) + "</strong>. Open it on this device. " +
-            '<a href="#" id="redo">Wrong address? Change it</a>';
-          document.getElementById("redo").addEventListener("click", function (ev) {
-            ev.preventDefault(); document.getElementById("code").hidden = true; var i = el.querySelector("#send input"); i.focus(); i.select();
-          });
-          document.getElementById("code").hidden = false; err("");
-        }).catch(function (x) { err(x.message); }).then(function () { b.disabled = false; });
-      });
-      el.querySelector("#code").addEventListener("submit", function (e) {
-        e.preventDefault();
-        A.verifyCode(email, e.target.code.value.trim()).catch(function (x) { err(x.message); });
-      });
-      return;
-    }
+    if (!A.signedIn()) { drawJoin(el); return; }
+    A.sent(null);
+    if (state.gift) { drawGift(el); return; }
     var m = state.member;
     if (!m) { el.innerHTML = '<p class="note">Checking your membership…</p>'; return; }
     if (m.error) { el.innerHTML = '<p class="err">Couldn’t load your membership: ' + esc(m.error) + "</p>"; return; }
-    var until = m.premium_until ? new Date(m.premium_until) : null, now = new Date(), left = until ? Math.ceil((until - now) / 86400000) : 0;
-    var html = "";
-    if (m.plan === "premium") html = '<p><span class="me-badge premium">Premium</span></p>';
-    else if (until && until > now) html =
-      '<p><span class="me-badge premium">Premium · free year</span></p>' +
-      '<dl class="me-dl"><dt>Plan</dt><dd>Free account, with Premium included</dd>' +
-      "<dt>Premium included until</dt><dd>" + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>" +
-      "<dt>After that</dt><dd>$5 a month or $50 a year, or stay on Free. Nothing renews by itself: there is no card on file.</dd>" +
-      (m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "") + "</dl>" +
-      '<div class="me-meter" aria-label="Free year of Premium used"><i style="width:' + Math.max(2, Math.min(100, Math.round((365 - left) / 365 * 100))) + '%"></i></div>';
-    else html = '<p><span class="me-badge free">Free</span></p><dl class="me-dl"><dt>Premium</dt><dd>$5 a month or $50 a year (coming soon)</dd>' +
-      (m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "") + "</dl>";
-    el.innerHTML = html + "<details><summary>What each plan includes</summary>" + perks() + "</details>";
+    if (el.querySelector("form:not(.coupon-form), [data-paying]")) return;   /* keep a half-typed password, or the wait for a payment */
+    if (reset) { passwordForm(el, "reset"); return; }
+    if (ask && !m.sponsor) { drawAsk(el); return; }
+    if (auto) { useGift(); drawGift(el); return; }
+    if (thanks) { paidUp(); return; }
+    if (upgrade && !m.sponsor) { drawUpgrade(el); return; }
+    var until = m.sponsor_until ? new Date(m.sponsor_until) : null, now = new Date(), since = m.created_at ? "<dt>Member since</dt><dd>" + esc(fmtDate(m.created_at)) + "</dd>" : "";
+    var table = '<p><a href="/membership/">What each level includes ›</a></p><p><button class="link" type="button" id="chpass">' + (m.has_password ? "Change password" : "Add a password") + '</button></p><div id="chbox"></div>';
+    if (m.sponsor) {
+      var left = Math.ceil((until - now) / 86400000);
+      el.innerHTML = '<p><span class="me-badge sponsor">Sponsor</span> Every $0.99 book is yours to read and download, and you can give them away free.</p>' +
+        '<dl class="me-dl">' + (m.plan ? planLines(m.plan) : "<dt>Sponsor until</dt><dd>" + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>") +
+        (m.plan && !m.plan.ends ? "" : "<dt>After that</dt><dd>You’re a Member again" + (m.plan ? "" : ". There is no card on file, so nothing is charged") + ". Books you downloaded and gifts you gave keep working.</dd>") + since + "</dl>" + '<div id="plans"></div>' +
+        '<p class="note">To give a book, open its page and tap <strong>Give as a gift</strong>. <a href="/browse/">Find one ›</a></p>' + table;
+      if (left <= 30 && (!m.plan || m.plan.ends)) planBox(document.getElementById("plans"), true);
+    } else {
+      el.innerHTML = '<p><span class="me-badge member">Member</span></p>' +
+        (until ? '<p class="note">Your Sponsor time ended on ' + esc(fmtDate(until)) + ". Books you bought or downloaded, and gifts you gave, keep working.</p>" : "") +
+        '<div id="plans"></div><div id="coupon"></div><dl class="me-dl">' + (m.plan ? planLines(m.plan) : "") + since + "</dl>" + table;
+      if (!m.plan || m.plan.ends) planBox(document.getElementById("plans"));
+      couponBox(document.getElementById("coupon"));
+    }
+    document.getElementById("chpass").addEventListener("click", function () { passwordForm(document.getElementById("chbox")); });
   }
 
   /* ---------- notes ---------- */
@@ -358,7 +611,7 @@
     el.innerHTML = all.map(function (b) {
       var c = (cat && cat[to(b.slug)]) || {};
       return '<details class="me-nb" data-slug="' + esc(b.slug) + '"><summary><strong>' + esc(c.t || b.slug) + "</strong> · " + plural(b.items.length, "note") +
-        (b.share ? ' · <span class="me-badge free">Shared</span>' : "") + "</summary><ul>" +
+        (b.share ? ' · <span class="me-badge member">Shared</span>' : "") + "</summary><ul>" +
         b.items.slice().sort(function (x, y) { return (y.t || 0) - (x.t || 0); }).map(function (n) {
           return '<li><span class="me-q">“' + esc(n.quote || "") + '…”</span><p>' + esc(n.text) + '</p><a data-at="' + esc(n.at) + '" href="/' + esc(b.slug) + '/#' + esc(n.at) + '">Open in the book ›</a>' +
             (n.t ? ' <span class="note">' + esc(ago(n.t)) + "</span>" : "") + "</li>";
@@ -479,7 +732,7 @@
     var out = document.getElementById("out"), del = document.getElementById("del");
     if (out) out.addEventListener("click", function () { A.signOut().then(render); });
     if (del) del.addEventListener("click", function () {
-      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? Notes on this device stay.")) return;
+      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? A Sponsor year ends with the account.")) return;
       A.deleteAccount().then(render).catch(function (x) { err(x.message); });
     });
   }
@@ -491,7 +744,7 @@
   function quotesView() {
     if (!A.signedIn()) {
       qbox.innerHTML = '<p>Save any passage with <strong>Share › Save to my quotes</strong> while you read. ' +
-        '<a href="/account/?then=/quotes/">Sign in or create a free account</a> to see your quotes here.</p>';
+        '<a href="/account/?then=/quotes/">Join free or sign in</a> to see your quotes here.</p>';
       return;
     }
     qbox.innerHTML = '<div class="q-tools"><input type="search" id="qs" placeholder="Search my quotes" aria-label="Search my quotes">' +

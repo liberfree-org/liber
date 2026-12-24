@@ -54,6 +54,7 @@ export function paywall(b, path, mine) {
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
+${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="/membership/">See membership ›</a></p>`}
 </article>
 </main>
 <script src="/account.js"></script>
@@ -61,13 +62,13 @@ export function paywall(b, path, mine) {
 (function () {
   var A = window.LiberAccount, a = document.getElementById("restore");
   if (!A || !A.signedIn() || !A.restorePurchases) return;
-  /* Signed in: check the account's purchases straight away, and open the book if this account bought it. */
+  /* Signed in: check the account straight away, and open the book if this account bought it or is a Sponsor. */
   var mine = ${JSON.stringify(mine)};
   function check() {
     a.textContent = "Checking your purchases…";
     A.restorePurchases().then(function (s) {
       var tried = false; try { tried = sessionStorage.getItem("bs-reopened") === location.pathname; sessionStorage.setItem("bs-reopened", location.pathname); } catch (e) {}
-      if (mine.some(function (x) { return s.indexOf(x) >= 0; }) && !tried) { location.reload(); return; }
+      if ((mine.some(function (x) { return s.indexOf(x) >= 0; }) || ${b.sponsor === false ? "false" : "A.sponsorHere()"}) && !tried) { location.reload(); return; }
       a.textContent = "No purchase of this book under " + A.email() + ". Check again";
     });
   }
