@@ -1,0 +1,765 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Route map",
+ "description": "The Roosevelt from New York to Cape Sheridan and home again, and the sledge journey over the polar sea.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places and are approximate. The map cannot show latitudes beyond about 85°, so the camps north of there and the Pole are drawn much farther south than they were, in the right order.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "new-york",
+ "trail": false,
+ "author": "Henson",
+ "view": {
+  "center": [
+   -62,
+   68
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.74,
+   "lon": -73.97,
+   "region": "South",
+   "about": "The Roosevelt sailed from here on July 6, 1908, and came back in 1909.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c003-p0002",
+    "c004-p0020",
+    "c005-p0008",
+    "c020-p0013",
+    "c023-p0001"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "oyster-bay",
+   "name": "Oyster Bay",
+   "lat": 40.88,
+   "lon": -73.53,
+   "region": "South",
+   "about": "President Roosevelt’s home on Long Island, where he visited the ship.",
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "eagle-island",
+   "name": "Eagle Island",
+   "lat": 43.71,
+   "lon": -70.06,
+   "region": "South",
+   "about": "Peary’s summer home in Casco Bay, Maine.",
+   "named": [
+    "c023-p0026"
+   ],
+   "first": "c023-p0026"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney, Nova Scotia",
+   "lat": 46.14,
+   "lon": -60.19,
+   "region": "Canada",
+   "about": "Last port going north and the first big welcome coming home.",
+   "major": true,
+   "named": [
+    "c004-p0005",
+    "c020-p0003",
+    "c023-p0018"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "battle-harbour",
+   "name": "Battle Harbour",
+   "lat": 52.27,
+   "lon": -55.59,
+   "region": "Canada",
+   "about": "A Labrador fishing station where the expedition stopped on the way home.",
+   "named": [
+    "c023-p0020"
+   ],
+   "first": "c023-p0003"
+  },
+  {
+   "id": "hawks",
+   "name": "Hawks Harbor",
+   "lat": 53.04,
+   "lon": -55.83,
+   "region": "Canada",
+   "about": "A whaling station in Labrador, where the Erik met them.",
+   "approx": true,
+   "named": [
+    "c004-p0016"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "indian-harbor",
+   "name": "Indian Harbor",
+   "lat": 54.45,
+   "lon": -57.2,
+   "region": "Canada",
+   "about": "Labrador wireless station from which Peary sent his news.",
+   "approx": true,
+   "named": [
+    "c023-p0015"
+   ],
+   "first": "c023-p0003"
+  },
+  {
+   "id": "turnavik",
+   "name": "Turnavik",
+   "lat": 55.3,
+   "lon": -59.35,
+   "region": "Canada",
+   "about": "Fishing place in Labrador belonging to Captain Bartlett’s father.",
+   "approx": true,
+   "named": [
+    "c004-p0016",
+    "c023-p0014"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "disco",
+   "name": "Disko Island",
+   "lat": 69.8,
+   "lon": -53.5,
+   "region": "Greenland",
+   "about": "A large island off west Greenland, passed going north.",
+   "named": [
+    "c004-p0020"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "duck",
+   "name": "Duck Islands",
+   "lat": 73.8,
+   "lon": -57.6,
+   "region": "Greenland",
+   "about": "Small islands on the whalers’ route across Melville Bay.",
+   "approx": true,
+   "named": [
+    "c004-p0020"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "cape-york",
+   "name": "Cape York",
+   "lat": 75.92,
+   "lon": -66.5,
+   "region": "Greenland",
+   "about": "The first Inuit families on the way north, and the last to be landed going home.",
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c004-p0018",
+    "c023-p0011"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "north-star",
+   "name": "North Star Bay",
+   "lat": 76.53,
+   "lon": -68.8,
+   "region": "Greenland",
+   "about": "Danish mission station where the Jeanie’s coal was moved to the Roosevelt.",
+   "named": [
+    "c022-p0013",
+    "c023-p0008"
+   ],
+   "first": "c022-p0013"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Island",
+   "lat": 77.36,
+   "lon": -72.0,
+   "region": "Greenland",
+   "about": "Scene of the rifle accident and the lost anchor.",
+   "named": [
+    "c022-p0002"
+   ],
+   "first": "c021-p0002"
+  },
+  {
+   "id": "karnah",
+   "name": "Karnah",
+   "lat": 77.47,
+   "lon": -69.23,
+   "region": "Greenland",
+   "about": "An Inuit settlement Henson calls the most delightful spot on the coast.",
+   "approx": true,
+   "named": [
+    "c021-p0016",
+    "c022-p0002"
+   ],
+   "first": "c021-p0002"
+  },
+  {
+   "id": "etah",
+   "name": "Etah",
+   "lat": 78.31,
+   "lon": -72.61,
+   "region": "Greenland",
+   "about": "The northernmost settlement on the route, where the ship took on coal.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0002",
+    "c007-p0006",
+    "c013-p0023",
+    "c021-p0010",
+    "c022-p0001",
+    "c023-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "sabine",
+   "name": "Cape Sabine",
+   "lat": 78.73,
+   "lon": -74.4,
+   "region": "Ellesmere Island",
+   "about": "Site of the Greely expedition’s starvation camp.",
+   "named": [
+    "c005-p0016",
+    "c021-p0008"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln Bay",
+   "lat": 82.1,
+   "lon": -61.9,
+   "region": "Ellesmere Island",
+   "about": "The ice held the Roosevelt here both going and coming.",
+   "approx": true,
+   "named": [
+    "c005-p0019",
+    "c021-p0003"
+   ],
+   "first": "c005-p0017"
+  },
+  {
+   "id": "conger",
+   "name": "Fort Conger",
+   "lat": 81.74,
+   "lon": -64.75,
+   "region": "Ellesmere Island",
+   "about": "The old headquarters of the Greely expedition.",
+   "named": [
+    "c020-p0005"
+   ],
+   "first": "c020-p0005"
+  },
+  {
+   "id": "sheridan",
+   "name": "Cape Sheridan",
+   "lat": 82.47,
+   "lon": -61.4,
+   "region": "Ellesmere Island",
+   "about": "Winter quarters of the Roosevelt.",
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c005-p0017",
+    "c006-p0001",
+    "c008-p0002",
+    "c009-p0004",
+    "c010-p0018",
+    "c017-p0018",
+    "c019-p0002",
+    "c020-p0003",
+    "c021-p0002",
+    "c022-p0012"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "columbia",
+   "name": "Cape Columbia",
+   "lat": 83.11,
+   "lon": -69.95,
+   "region": "Ellesmere Island",
+   "about": "The northern tip of land, where the sledges left for the sea ice.",
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c008-p0003",
+    "c009-p0001",
+    "c010-p0003",
+    "c011-p0004",
+    "c013-p0015",
+    "c014-p0013",
+    "c018-p0005",
+    "c019-p0002",
+    "c020-p0005"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "jesup-cape",
+   "name": "Cape Morris Jesup",
+   "lat": 83.62,
+   "lon": -33.0,
+   "region": "Greenland",
+   "about": "The northernmost cape of Greenland, where MacMillan and Borup took soundings.",
+   "named": [
+    "c019-p0008",
+    "c020-p0004"
+   ],
+   "first": "c019-p0008"
+  },
+  {
+   "id": "big-lead",
+   "name": "The Big Lead",
+   "lat": 84.0,
+   "lon": -70,
+   "region": "The polar sea",
+   "about": "A lane of open water near the 84th parallel. Its position shifted with the ice.",
+   "approx": true,
+   "named": [
+    "c003-p0007",
+    "c013-p0001",
+    "c014-p0004",
+    "c015-p0023",
+    "c017-p0022",
+    "c020-p0009",
+    "c022-p0007"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "first-back",
+   "name": "84° 29′: first party turns back",
+   "lat": 84.45,
+   "lon": -70,
+   "region": "The polar sea",
+   "about": "Dr. Goodsell turned back on March 14; Henson gives 84° 29′ as the Doctor’s northing.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "marvin-back",
+   "name": "86° 38′: Marvin turns back",
+   "lat": 84.72,
+   "lon": -70,
+   "region": "The polar sea",
+   "about": "Actually about 86° 38′ north. Drawn farther south because the map cannot show latitudes near the Pole.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bartlett-back",
+   "name": "87° 47′: Bartlett turns back",
+   "lat": 84.86,
+   "lon": -70,
+   "region": "The polar sea",
+   "about": "Actually about 87° 47′ north. Drawn farther south because the map cannot show latitudes near the Pole.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "pole",
+   "name": "North Pole (Camp Jesup)",
+   "lat": 85.0,
+   "lon": -70,
+   "region": "The polar sea",
+   "about": "The Pole is at 90° north. The map stops at about 85°, so this marker only shows the direction; whether the party reached the exact spot is disputed.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c003-p0002",
+    "c004-p0003",
+    "c007-p0011",
+    "c012-p0002",
+    "c016-p0011",
+    "c017-p0012",
+    "c018-p0005",
+    "c020-p0002",
+    "c022-p0009",
+    "c023-p0016",
+    "c024-p0017"
+   ],
+   "first": "c001-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "oyster-bay",
+    "sydney"
+   ],
+   "label": "New York to Sydney, Nova Scotia"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "oyster-bay"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "scene",
+   "place": "hawks"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "hawks",
+    "turnavik"
+   ],
+   "label": "Up the Labrador coast"
+  },
+  {
+   "at": "c004-p0018",
+   "kind": "route",
+   "route": [
+    "turnavik",
+    "disco",
+    "duck",
+    "cape-york"
+   ],
+   "label": "Across to Greenland"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "scene",
+   "place": "cape-york"
+  },
+  {
+   "at": "c004-p0031",
+   "kind": "route",
+   "route": [
+    "cape-york",
+    "etah"
+   ],
+   "label": "Cape York to Etah"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "etah"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "route",
+   "route": [
+    "etah",
+    "sabine",
+    "lincoln",
+    "sheridan"
+   ],
+   "label": "Through the ice to Cape Sheridan"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "mention",
+   "place": "lincoln"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "sheridan"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "route",
+   "route": [
+    "sheridan",
+    "columbia"
+   ],
+   "label": "Sledging to Cape Columbia"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "scene",
+   "place": "columbia"
+  },
+  {
+   "at": "c012-p0011",
+   "kind": "route",
+   "route": [
+    "columbia",
+    "big-lead",
+    "first-back",
+    "marvin-back",
+    "bartlett-back",
+    "pole"
+   ],
+   "label": "Over the polar sea (northern part not to scale)"
+  },
+  {
+   "at": "c013-p0013",
+   "kind": "scene",
+   "place": "big-lead"
+  },
+  {
+   "at": "c014-p0006",
+   "kind": "scene",
+   "place": "first-back"
+  },
+  {
+   "at": "c015-p0021",
+   "kind": "scene",
+   "place": "marvin-back"
+  },
+  {
+   "at": "c016-p0019",
+   "kind": "scene",
+   "place": "bartlett-back"
+  },
+  {
+   "at": "c017-p0010",
+   "kind": "scene",
+   "place": "pole"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "route",
+   "route": [
+    "pole",
+    "bartlett-back",
+    "marvin-back",
+    "first-back",
+    "big-lead",
+    "columbia",
+    "sheridan"
+   ],
+   "label": "Back to the ship"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "scene",
+   "place": "columbia"
+  },
+  {
+   "at": "c019-p0004",
+   "kind": "scene",
+   "place": "sheridan"
+  },
+  {
+   "at": "c020-p0004",
+   "kind": "mention",
+   "place": "jesup-cape"
+  },
+  {
+   "at": "c020-p0005",
+   "kind": "mention",
+   "place": "conger"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "route",
+   "route": [
+    "sheridan",
+    "lincoln",
+    "sabine",
+    "karnah",
+    "northumberland",
+    "etah"
+   ],
+   "label": "Homeward to Etah"
+  },
+  {
+   "at": "c022-p0002",
+   "kind": "mention",
+   "place": "karnah"
+  },
+  {
+   "at": "c022-p0007",
+   "kind": "scene",
+   "place": "etah"
+  },
+  {
+   "at": "c023-p0003",
+   "kind": "route",
+   "route": [
+    "etah",
+    "north-star",
+    "cape-york",
+    "turnavik",
+    "indian-harbor",
+    "battle-harbour",
+    "sydney"
+   ],
+   "label": "Etah to Sydney"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "mention",
+   "place": "north-star"
+  },
+  {
+   "at": "c023-p0011",
+   "kind": "scene",
+   "place": "cape-york"
+  },
+  {
+   "at": "c023-p0014",
+   "kind": "scene",
+   "place": "turnavik"
+  },
+  {
+   "at": "c023-p0016",
+   "kind": "scene",
+   "place": "indian-harbor"
+  },
+  {
+   "at": "c023-p0021",
+   "kind": "scene",
+   "place": "battle-harbour"
+  },
+  {
+   "at": "c023-p0024",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c023-p0026",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c023-p0026",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "eagle-island",
+    "new-york"
+   ],
+   "label": "Sydney to New York"
+  }
+ ]
+}

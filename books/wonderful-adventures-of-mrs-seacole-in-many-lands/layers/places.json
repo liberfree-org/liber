@@ -1,0 +1,746 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Route map",
+ "description": "Mary Seacole’s travels: Jamaica, the Isthmus of Panama, England, Turkey and the Crimea.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "kingston",
+ "trail": false,
+ "author": "Seacole",
+ "view": {
+  "world": true,
+  "center": [
+   -25,
+   30
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 17.971,
+   "lon": -76.793,
+   "region": "Jamaica",
+   "about": "Mary Seacole’s home town.",
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0001",
+    "c005-p0007",
+    "c007-p0005",
+    "c008-p0022",
+    "c009-p0012",
+    "c010-p0024",
+    "c011-p0005",
+    "c012-p0007",
+    "c015-p0010"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "black-river",
+   "name": "Black River",
+   "lat": 18.026,
+   "lon": -77.849,
+   "region": "Jamaica",
+   "about": "Where she and her husband kept a store.",
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "nassau",
+   "name": "New Providence",
+   "lat": 25.06,
+   "lon": -77.345,
+   "region": "Caribbean",
+   "about": "Bahamian island she visited for shells.",
+   "named": [
+    "c003-p0009"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "haiti",
+   "name": "Haiti",
+   "lat": 18.59,
+   "lon": -72.31,
+   "region": "Caribbean",
+   "about": "One of her early trading voyages.",
+   "approx": true,
+   "named": [
+    "c003-p0009"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "lat": 23.11,
+   "lon": -82.37,
+   "region": "Caribbean",
+   "about": "Visited on her early travels.",
+   "approx": true,
+   "named": [
+    "c003-p0009"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "Caribbean",
+   "about": "Port blamed for bringing cholera.",
+   "named": [
+    "c004-p0009",
+    "c005-p0002",
+    "c006-p0003",
+    "c008-p0011"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "chagres",
+   "name": "Chagres",
+   "lat": 9.32,
+   "lon": -80.0,
+   "region": "Panama",
+   "about": "Old town at the mouth of the Chagres River.",
+   "named": [
+    "c004-p0001",
+    "c007-p0017",
+    "c008-p0019",
+    "c009-p0032",
+    "c015-p0077"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "navy-bay",
+   "name": "Navy Bay (Colón)",
+   "lat": 9.36,
+   "lon": -79.9,
+   "region": "Panama",
+   "about": "Atlantic end of the new Panama Railroad.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0002",
+    "c008-p0009",
+    "c009-p0001",
+    "c010-p0002",
+    "c011-p0015",
+    "c016-p0012"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "gatun",
+   "name": "Gatun",
+   "lat": 9.26,
+   "lon": -79.92,
+   "region": "Panama",
+   "about": "Where travelers left the rails for the river.",
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "gorgona",
+   "name": "Gorgona",
+   "lat": 9.11,
+   "lon": -79.73,
+   "region": "Panama",
+   "about": "River town on the Chagres; its site is near today’s canal.",
+   "approx": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0002",
+    "c008-p0001",
+    "c009-p0014"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "cruces",
+   "name": "Cruces",
+   "lat": 9.11,
+   "lon": -79.68,
+   "region": "Panama",
+   "about": "Head of river travel, where the mule road to Panama began.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0023",
+    "c016-p0012"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "panama",
+   "name": "Panama City",
+   "lat": 8.953,
+   "lon": -79.535,
+   "region": "Panama",
+   "about": "Pacific port for California.",
+   "named": [
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0003",
+    "c007-p0005",
+    "c008-p0022",
+    "c009-p0001",
+    "c010-p0009",
+    "c015-p0077"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "escribanos",
+   "name": "Escribanos",
+   "lat": 8.92,
+   "lon": -80.85,
+   "region": "Panama",
+   "about": "Gold-mining village on the north coast of Veraguas.",
+   "approx": true,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where she petitioned to go to the war.",
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c004-p0012",
+    "c010-p0001",
+    "c014-p0007",
+    "c015-p0003",
+    "c016-p0003",
+    "c022-p0004"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "aldershot",
+   "name": "Aldershot",
+   "lat": 51.248,
+   "lon": -0.759,
+   "region": "England",
+   "about": "Army camp where the partners tried again.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.354,
+   "region": "On the way",
+   "about": "British fortress at the mouth of the Mediterranean.",
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.899,
+   "lon": 14.514,
+   "region": "On the way",
+   "about": "Port of call on the voyage east.",
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.015,
+   "lon": 28.977,
+   "region": "On the way",
+   "about": "The Ottoman capital, now Istanbul.",
+   "major": true,
+   "named": [
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0008",
+    "c014-p0024",
+    "c016-p0007"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "scutari",
+   "name": "Scutari",
+   "lat": 41.008,
+   "lon": 29.017,
+   "region": "On the way",
+   "about": "Site of the great British military hospital.",
+   "named": [
+    "c010-p0005",
+    "c011-p0001",
+    "c012-p0011"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "balaclava",
+   "name": "Balaclava",
+   "lat": 44.503,
+   "lon": 33.6,
+   "region": "Crimea",
+   "about": "The British army’s supply port.",
+   "major": true,
+   "named": [
+    "c010-p0004",
+    "c011-p0008",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0006",
+    "c015-p0077",
+    "c016-p0007",
+    "c017-p0006",
+    "c018-p0015",
+    "c021-p0001"
+   ],
+   "first": "c010-p0004"
+  },
+  {
+   "id": "spring-hill",
+   "name": "Spring Hill",
+   "lat": 44.53,
+   "lon": 33.6,
+   "region": "Crimea",
+   "about": "Site of the British Hotel, near Kadikoi.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c013-p0001",
+    "c014-p0002",
+    "c015-p0038",
+    "c016-p0007",
+    "c017-p0002",
+    "c018-p0004",
+    "c019-p0002",
+    "c020-p0001",
+    "c021-p0001",
+    "c022-p0005"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "kamiesch",
+   "name": "Kamiesch",
+   "lat": 44.585,
+   "lon": 33.43,
+   "region": "Crimea",
+   "about": "The French supply port.",
+   "named": [
+    "c013-p0009",
+    "c014-p0008",
+    "c018-p0013"
+   ],
+   "first": "c013-p0009"
+  },
+  {
+   "id": "cathcarts-hill",
+   "name": "Cathcart’s Hill",
+   "lat": 44.575,
+   "lon": 33.54,
+   "region": "Crimea",
+   "about": "Lookout over the siege lines.",
+   "approx": true,
+   "named": [
+    "c017-p0005",
+    "c018-p0004",
+    "c019-p0001",
+    "c021-p0019"
+   ],
+   "first": "c017-p0005"
+  },
+  {
+   "id": "sebastopol",
+   "name": "Sebastopol",
+   "lat": 44.605,
+   "lon": 33.522,
+   "region": "Crimea",
+   "about": "The besieged Russian naval base.",
+   "major": true,
+   "named": [
+    "c004-p0008",
+    "c010-p0001",
+    "c012-p0004",
+    "c014-p0007",
+    "c015-p0008",
+    "c016-p0003",
+    "c017-p0005",
+    "c018-p0002",
+    "c019-p0001",
+    "c020-p0002",
+    "c021-p0001",
+    "c022-p0003"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "tchernaya",
+   "name": "Tchernaya River",
+   "lat": 44.56,
+   "lon": 33.66,
+   "region": "Crimea",
+   "about": "River east of the British camps, scene of an August battle.",
+   "approx": true,
+   "named": [
+    "c014-p0025",
+    "c017-p0003",
+    "c018-p0001",
+    "c019-p0002",
+    "c020-p0012",
+    "c021-p0002"
+   ],
+   "first": "c014-p0025"
+  },
+  {
+   "id": "kamara",
+   "name": "Kamara",
+   "lat": 44.515,
+   "lon": 33.67,
+   "region": "Crimea",
+   "about": "Village taken by the Turks.",
+   "approx": true,
+   "named": [
+    "c013-p0019",
+    "c017-p0001"
+   ],
+   "first": "c013-p0019"
+  },
+  {
+   "id": "simferopol",
+   "name": "Simferopol",
+   "lat": 44.952,
+   "lon": 34.102,
+   "region": "Crimea",
+   "about": "Chief town of the Crimea.",
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "bakhchysarai",
+   "name": "Bakhchysarai",
+   "lat": 44.752,
+   "lon": 33.861,
+   "region": "Crimea",
+   "about": "Old Tatar capital.",
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "kingston"
+  },
+  {
+   "at": "c003-p0006",
+   "kind": "route",
+   "route": [
+    "kingston",
+    "london"
+   ],
+   "label": "To England as a young woman"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "route",
+   "route": [
+    "kingston",
+    "nassau"
+   ],
+   "label": "Trading trips to the Bahamas, Haiti and Cuba"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "scene",
+   "place": "black-river"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "kingston"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "route",
+   "route": [
+    "kingston",
+    "chagres",
+    "navy-bay"
+   ],
+   "label": "By sea to the Isthmus"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "scene",
+   "place": "navy-bay"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "route",
+   "route": [
+    "navy-bay",
+    "gatun",
+    "gorgona",
+    "cruces"
+   ],
+   "label": "By rail and river to Cruces"
+  },
+  {
+   "at": "c004-p0026",
+   "kind": "scene",
+   "place": "cruces"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "gorgona"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "route",
+   "route": [
+    "gorgona",
+    "navy-bay",
+    "kingston"
+   ],
+   "label": "Home to Jamaica"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "kingston"
+  },
+  {
+   "at": "c009-p0013",
+   "kind": "scene",
+   "place": "navy-bay"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "route",
+   "route": [
+    "navy-bay",
+    "gorgona",
+    "panama"
+   ],
+   "label": "Across the Isthmus by mule"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "scene",
+   "place": "escribanos"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "route",
+   "route": [
+    "navy-bay",
+    "escribanos"
+   ],
+   "label": "By sea to the gold mines"
+  },
+  {
+   "at": "c009-p0030",
+   "kind": "route",
+   "route": [
+    "navy-bay",
+    "london"
+   ],
+   "label": "To England"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "gibraltar"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "route",
+   "route": [
+    "london",
+    "gibraltar",
+    "malta",
+    "constantinople"
+   ],
+   "label": "Voyage out in the Hollander"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "scene",
+   "place": "malta"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "scene",
+   "place": "constantinople"
+  },
+  {
+   "at": "c011-p0018",
+   "kind": "scene",
+   "place": "scutari"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "constantinople"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "route",
+   "route": [
+    "constantinople",
+    "balaclava"
+   ],
+   "label": "Across the Black Sea"
+  },
+  {
+   "at": "c012-p0004",
+   "kind": "scene",
+   "place": "balaclava"
+  },
+  {
+   "at": "c013-p0011",
+   "kind": "scene",
+   "place": "spring-hill"
+  },
+  {
+   "at": "c013-p0011",
+   "kind": "route",
+   "route": [
+    "balaclava",
+    "spring-hill"
+   ],
+   "label": "Up the road to Spring Hill"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "scene",
+   "place": "cathcarts-hill"
+  },
+  {
+   "at": "c018-p0018",
+   "kind": "scene",
+   "place": "tchernaya"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "scene",
+   "place": "sebastopol"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "route",
+   "route": [
+    "spring-hill",
+    "cathcarts-hill",
+    "sebastopol"
+   ],
+   "label": "Into Sebastopol"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "spring-hill"
+  },
+  {
+   "at": "c021-p0005",
+   "kind": "route",
+   "route": [
+    "balaclava",
+    "bakhchysarai",
+    "simferopol"
+   ],
+   "label": "Excursions inland"
+  },
+  {
+   "at": "c021-p0018",
+   "kind": "scene",
+   "place": "balaclava"
+  },
+  {
+   "at": "c021-p0021",
+   "kind": "route",
+   "route": [
+    "balaclava",
+    "constantinople"
+   ],
+   "label": "Leaving the Crimea"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "aldershot"
+  }
+ ]
+}
