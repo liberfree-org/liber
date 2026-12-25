@@ -1,0 +1,566 @@
+{
+ "id": "places",
+ "title": "Western Front map",
+ "description": "The British front in France and Belgium, as Gibbs saw it.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Gibbs",
+ "start": "stomer",
+ "view": {
+  "center": [
+   2.9,
+   50.2
+  ],
+  "zoom": 6.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "trail": false,
+ "groups": [
+  [
+   "coast",
+   "The Channel coast",
+   [
+    "Coast"
+   ]
+  ],
+  [
+   "base",
+   "Headquarters and billets",
+   [
+    "Behind the lines"
+   ]
+  ],
+  [
+   "flanders",
+   "Flanders",
+   [
+    "Flanders"
+   ]
+  ],
+  [
+   "artois",
+   "Artois",
+   [
+    "Artois"
+   ]
+  ],
+  [
+   "somme",
+   "The Somme",
+   [
+    "Somme"
+   ]
+  ],
+  [
+   "east",
+   "Behind the German lines",
+   [
+    "Farther east"
+   ]
+  ],
+  [
+   "far",
+   "Farther afield",
+   [
+    "Farther afield"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Coast",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "Channel port through which troops and men on leave passed.",
+   "zoom": 7
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "Coast",
+   "names": [
+    "Calais"
+   ],
+   "about": "Channel port that the German armies tried to reach in 1914.",
+   "zoom": 7
+  },
+  {
+   "id": "stomer",
+   "name": "St.-Omer",
+   "lat": 50.748,
+   "lon": 2.261,
+   "region": "Behind the lines",
+   "names": [
+    "St.-Omer",
+    "Tatinghem",
+    "Tilques",
+    "Wizerne"
+   ],
+   "about": "Early site of General Headquarters. The correspondents lived in nearby villages.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montreuil",
+   "name": "Montreuil",
+   "lat": 50.464,
+   "lon": 1.763,
+   "region": "Behind the lines",
+   "names": [
+    "Montreuil"
+   ],
+   "about": "Walled hill town that later housed General Headquarters.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cassel",
+   "name": "Cassel",
+   "lat": 50.8,
+   "lon": 2.486,
+   "region": "Behind the lines",
+   "names": [
+    "Cassel"
+   ],
+   "about": "Hill town looking over Flanders, where the correspondents were billeted in 1917.",
+   "zoom": 7
+  },
+  {
+   "id": "ypres",
+   "name": "Ypres",
+   "lat": 50.851,
+   "lon": 2.886,
+   "region": "Flanders",
+   "names": [
+    "Ypres"
+   ],
+   "about": "Belgian cloth town shelled to ruins, at the center of a much fought-over salient.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hooge",
+   "name": "Hooge",
+   "lat": 50.846,
+   "lon": 2.944,
+   "region": "Flanders",
+   "names": [
+    "Hooge"
+   ],
+   "about": "A shattered château and mine craters on the Menin road, just east of Ypres.",
+   "zoom": 7
+  },
+  {
+   "id": "kemmel",
+   "name": "Kemmel",
+   "lat": 50.783,
+   "lon": 2.827,
+   "region": "Flanders",
+   "names": [
+    "Kemmel",
+    "Scherpenberg"
+   ],
+   "about": "Village and hill south of Ypres, a viewpoint over the line.",
+   "zoom": 7
+  },
+  {
+   "id": "messines",
+   "name": "Messines",
+   "lat": 50.765,
+   "lon": 2.898,
+   "region": "Flanders",
+   "names": [
+    "Messines",
+    "Wytschaete"
+   ],
+   "about": "Ridge south of Ypres, taken with huge mines in June 1917.",
+   "zoom": 7
+  },
+  {
+   "id": "armentieres",
+   "name": "Armentières",
+   "lat": 50.687,
+   "lon": 2.882,
+   "region": "Flanders",
+   "names": [
+    "Armentières",
+    "Nieppe"
+   ],
+   "about": "Town near the Belgian frontier, close to the line.",
+   "zoom": 7
+  },
+  {
+   "id": "neuve",
+   "name": "Neuve Chapelle",
+   "lat": 50.586,
+   "lon": 2.782,
+   "region": "Artois",
+   "names": [
+    "Neuve Chapelle"
+   ],
+   "about": "Scene of a British attack in March 1915.",
+   "zoom": 7
+  },
+  {
+   "id": "bethune",
+   "name": "Béthune",
+   "lat": 50.53,
+   "lon": 2.64,
+   "region": "Artois",
+   "names": [
+    "Béthune"
+   ],
+   "about": "Mining-country town that served as a base behind the Loos front.",
+   "zoom": 7
+  },
+  {
+   "id": "loos",
+   "name": "Loos",
+   "lat": 50.458,
+   "lon": 2.794,
+   "region": "Artois",
+   "names": [
+    "Loos",
+    "Hohenzollern",
+    "Hill 70"
+   ],
+   "about": "Mining village among slag heaps, the center of the battle of September 1915.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "vermelles",
+   "name": "Vermelles",
+   "lat": 50.491,
+   "lon": 2.747,
+   "region": "Artois",
+   "names": [
+    "Vermelles"
+   ],
+   "about": "Ruined village and château behind the Loos front, taken by the French.",
+   "zoom": 7
+  },
+  {
+   "id": "vimy",
+   "name": "Vimy Ridge",
+   "lat": 50.379,
+   "lon": 2.774,
+   "region": "Artois",
+   "names": [
+    "Vimy",
+    "Notre Dame de Lorette"
+   ],
+   "about": "High ground north of Arras, fought over by French, British, and Canadians.",
+   "zoom": 7
+  },
+  {
+   "id": "arras",
+   "name": "Arras",
+   "lat": 50.291,
+   "lon": 2.777,
+   "region": "Artois",
+   "names": [
+    "Arras"
+   ],
+   "about": "City close to the front and under shellfire for years, held by the British from 1916.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gommecourt",
+   "name": "Gommecourt",
+   "lat": 50.14,
+   "lon": 2.646,
+   "region": "Somme",
+   "names": [
+    "Gommecourt"
+   ],
+   "about": "Fortified village at the northern end of the attack of July 1, 1916.",
+   "zoom": 7
+  },
+  {
+   "id": "thiepval",
+   "name": "Thiepval",
+   "lat": 50.054,
+   "lon": 2.688,
+   "region": "Somme",
+   "names": [
+    "Thièpval",
+    "Beaumont Hamel"
+   ],
+   "about": "Strongly defended high ground above the Ancre.",
+   "zoom": 7
+  },
+  {
+   "id": "albert",
+   "name": "Albert",
+   "lat": 50.002,
+   "lon": 2.652,
+   "region": "Somme",
+   "names": [
+    "Albert"
+   ],
+   "about": "Town just behind the British lines on the Somme.",
+   "zoom": 7
+  },
+  {
+   "id": "fricourt",
+   "name": "Fricourt",
+   "lat": 49.999,
+   "lon": 2.714,
+   "region": "Somme",
+   "names": [
+    "Fricourt",
+    "Mametz",
+    "Montauban"
+   ],
+   "about": "Village on the southern side of the British attack of July 1916.",
+   "zoom": 7
+  },
+  {
+   "id": "pozieres",
+   "name": "Pozières",
+   "lat": 50.042,
+   "lon": 2.723,
+   "region": "Somme",
+   "names": [
+    "Pozières"
+   ],
+   "about": "Village on a ridge, where the Australians fought in the summer of 1916.",
+   "zoom": 7
+  },
+  {
+   "id": "bapaume",
+   "name": "Bapaume",
+   "lat": 50.104,
+   "lon": 2.851,
+   "region": "Somme",
+   "names": [
+    "Bapaume"
+   ],
+   "about": "Town behind the German lines, long a goal of the Somme fighting.",
+   "zoom": 7
+  },
+  {
+   "id": "peronne",
+   "name": "Péronne",
+   "lat": 49.929,
+   "lon": 2.934,
+   "region": "Somme",
+   "names": [
+    "Péronne"
+   ],
+   "about": "Town on the Somme, gutted in the German withdrawal of 1917.",
+   "zoom": 7
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "Somme",
+   "names": [
+    "Amiens",
+    "Three Pebbles"
+   ],
+   "about": "Cathedral city that was the British army’s town during the Somme battles.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cambrai",
+   "name": "Cambrai",
+   "lat": 50.175,
+   "lon": 3.235,
+   "region": "Farther east",
+   "names": [
+    "Cambrai"
+   ],
+   "about": "German-held town, the object of the tank attack of November 1917.",
+   "zoom": 7
+  },
+  {
+   "id": "stquentin",
+   "name": "St.-Quentin",
+   "lat": 49.847,
+   "lon": 3.287,
+   "region": "Farther east",
+   "names": [
+    "St.-Quentin"
+   ],
+   "about": "Town on the Hindenburg line, near where the British line was broken in March 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "verdun",
+   "name": "Verdun",
+   "lat": 49.16,
+   "lon": 5.384,
+   "region": "Farther afield",
+   "names": [
+    "Verdun",
+    "Douaumont"
+   ],
+   "about": "French fortress city attacked by the Germans in 1916.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Farther afield",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital.",
+   "zoom": 7
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.938,
+   "lon": 6.96,
+   "region": "Farther afield",
+   "names": [
+    "Cologne"
+   ],
+   "about": "German city on the Rhine, occupied by the British after the armistice.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "stomer"
+  ],
+  [
+   5,
+   null,
+   "vermelles"
+  ],
+  [
+   9,
+   null,
+   "stomer"
+  ],
+  [
+   10,
+   null,
+   "montreuil"
+  ],
+  [
+   13,
+   null,
+   "kemmel"
+  ],
+  [
+   29,
+   null,
+   "ypres"
+  ],
+  [
+   31,
+   null,
+   "hooge"
+  ],
+  [
+   35,
+   null,
+   "armentieres"
+  ],
+  [
+   44,
+   null,
+   "bethune"
+  ],
+  [
+   46,
+   null,
+   "loos"
+  ],
+  [
+   69,
+   null,
+   "arras"
+  ],
+  [
+   76,
+   null,
+   "amiens"
+  ],
+  [
+   97,
+   null,
+   "boulogne"
+  ],
+  [
+   99,
+   null,
+   "albert"
+  ],
+  [
+   101,
+   null,
+   "thiepval"
+  ],
+  [
+   111,
+   null,
+   "pozieres"
+  ],
+  [
+   112,
+   null,
+   "bapaume"
+  ],
+  [
+   120,
+   null,
+   "messines"
+  ],
+  [
+   121,
+   null,
+   "ypres"
+  ],
+  [
+   122,
+   null,
+   "cassel"
+  ],
+  [
+   123,
+   null,
+   "cambrai"
+  ],
+  [
+   124,
+   null,
+   "stquentin"
+  ],
+  [
+   126,
+   null,
+   "cologne"
+  ]
+ ],
+ "routes": [],
+ "mentions": []
+}
