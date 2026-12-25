@@ -88,7 +88,7 @@ def heading_parts(el):
         return None, None, None, None
     if tag(h) == "header":
         inner = next((c for c in h if tag(c) in ("hgroup", "h2", "h3", "h4", "h5", "h6")), None)
-        sub_p = [flat(c) for c in h if tag(c) == "p" and "se:bridgehead" not in types(c)]
+        sub_p = [flat(c) for c in h if tag(c) == "p" and not types(c)]
         if inner is None:
             return None, None, None, h
         lab, tit, sub, _ = heading_parts_from(inner)
@@ -221,8 +221,13 @@ class Book:
         if t == "span" and re.fullmatch(r"i\d", el.get("class") or ""):
             cls.append(el.get("class"))
         if t == "img":
-            self.r.images += 1
-            return ""
+            return self.picture(el, "inline-art") if self.entry.get("images") else self.drop()
+        if t == "figure" and self.entry.get("images") and el.find(f".//{X}img") is not None:
+            # Pictures the story itself prints (a plan, a note in someone's hand, a bar of music): content with its own ID.
+            pid = self.nid(u)
+            cap = el.find(f".//{X}figcaption")
+            text = "" if cap is None else f"<figcaption>{self.inner(u, cap)}</figcaption>"
+            return f'<figure id="{pid}" class="photo">{"".join(self.picture(i) for i in el.iter(X + "img"))}{text}</figure>'
         if t == "figure":
             self.r.images += 1
             cap = el.find(f".//{X}figcaption")
@@ -286,6 +291,25 @@ class Book:
             s = s.strip()
             u.words += len(re.sub(r"<[^>]+>", " ", s).split())
         return f"{open_tag}{s}</{t}>"
+
+    def drop(self):
+        self.r.images += 1
+        return ""
+
+    def picture(self, img, cls=""):
+        """Copy a picture from the EPUB (the 2x file if there is one), on white so it shows on any page colour."""
+        from PIL import Image  # only books with pictures need Pillow
+        src = (self.epub / "text" / img.get("src")).resolve()
+        big = src.with_name(f"{src.stem}-2x{src.suffix}")
+        pic = Image.open(big if big.exists() else src).convert("RGBA")
+        flat_pic = Image.new("RGB", pic.size, "white")
+        flat_pic.paste(pic, mask=pic.getchannel("A"))
+        name = f"images/{src.stem}.jpg" if src.suffix.lower() in (".jpg", ".jpeg") else f"images/{src.stem}.png"
+        (self.out / "images").mkdir(parents=True, exist_ok=True)
+        flat_pic.save(self.out / name, quality=85) if name.endswith("jpg") else flat_pic.quantize(32).save(self.out / name)
+        w, h = Image.open(src).size
+        c = f' class="{cls}"' if cls else ""
+        return f'<img{c} src="{name}" alt="{escape(img.get("alt") or "")}" width="{w}" height="{h}">'
 
     def inner(self, u, el, drama=False):
         s = escape(re.sub(r"\s+", " ", el.text or ""), quote=False)
@@ -368,9 +392,17 @@ class Book:
             ol = u.el.find(f".//{X}ol")
             blocks = [self.render(u, ol)] if ol is not None else []
         else:
-            # A bridgehead (a chapter's summary, as in Bryant's Iliad) is reading text: keep it as a
-            # shareable paragraph under the heading, not as a subtitle.
-            bridge = [c for c in h if tag(c) == "p" and "se:bridgehead" in types(c)] if h is not None and tag(h) == "header" else []
+            # Everything else a chapter's header holds is reading text: a summary (bridgehead), an epigraph,
+            # a letter's date line and salutation, a newspaper's headline. Keep each as a shareable block
+            # under the heading. Only the title, and one plain subtitle line, are already in the <h1>.
+            bridge = []
+            if h is not None and tag(h) == "header":
+                for c in h:
+                    if tag(c) in ("hgroup", "h1", "h2", "h3", "h4", "h5", "h6"):
+                        continue
+                    if tag(c) == "p" and not types(c) and sub and flat(c) == sub:
+                        continue
+                    bridge.append(c)
             blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h
                                                                              and not (getattr(u, "intro", False) and tag(c) in ("section", "article"))]
         kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")
