@@ -1,0 +1,218 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London, Paris, Scotland, and the edge of Dartmoor, 1928 to 1930.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Sayers and Eustace",
+ "start": "london",
+ "view": {
+  "center": [
+   -1.5,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London and around",
+   [
+    "London",
+    "Surrey"
+   ]
+  ],
+  [
+   "devon",
+   "Devon",
+   [
+    "Devon"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Oxfordshire",
+    "Scotland",
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.18,
+   "region": "London",
+   "names": [
+    "London",
+    "Bayswater",
+    "Bloomsbury",
+    "Chelsea"
+   ],
+   "about": "Bayswater, where the two maisonettes are, and later Bloomsbury and Chelsea.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "virginia",
+   "name": "Virginia Water",
+   "lat": 51.404,
+   "lon": -0.58,
+   "region": "Surrey",
+   "names": [
+    "Virginia Water"
+   ],
+   "about": "A lake in Surrey, within reach of London by bus.",
+   "zoom": 7
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Oxfordshire",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Munting stays here with friends to get some work done.",
+   "zoom": 7
+  },
+  {
+   "id": "kirkcudbright",
+   "name": "Kirkcudbright",
+   "lat": 54.837,
+   "lon": -4.05,
+   "region": "Scotland",
+   "names": [
+    "Kirkcudbright"
+   ],
+   "about": "A town in southwest Scotland popular with artists, where Elizabeth Drake is.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Harrisons take a winter holiday.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "manaton",
+   "name": "Manaton",
+   "lat": 50.605,
+   "lon": -3.765,
+   "region": "Devon",
+   "names": [
+    "Manaton",
+    "The Shack"
+   ],
+   "about": "A village on the eastern edge of Dartmoor. George Harrison’s holiday cottage, The Shack, is in the valley below it.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bovey",
+   "name": "Bovey Tracey",
+   "lat": 50.593,
+   "lon": -3.674,
+   "region": "Devon",
+   "names": [
+    "Bovey Tracey"
+   ],
+   "about": "A small town with a railway station and the police station that serves Manaton.",
+   "zoom": 7
+  },
+  {
+   "id": "newton",
+   "name": "Newton Abbot",
+   "lat": 50.529,
+   "lon": -3.611,
+   "region": "Devon",
+   "names": [
+    "Newton Abbot"
+   ],
+   "about": "The junction on the main line to London.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "london"
+  ],
+  [
+   19,
+   "running down to Oxford",
+   "oxford"
+  ],
+  [
+   27,
+   "were in Paris from the 15th",
+   "paris"
+  ],
+  [
+   29,
+   null,
+   "london"
+  ],
+  [
+   47,
+   "we stood at the door of the shack",
+   "manaton"
+  ],
+  [
+   52,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   47,
+   "The express ran us down",
+   [
+    "london",
+    "newton",
+    "bovey",
+    "manaton"
+   ],
+   "By train and taxi to The Shack"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "went out to Virginia Water",
+   "virginia"
+  ],
+  [
+   17,
+   "down in the old shack",
+   "manaton"
+  ],
+  [
+   34,
+   "run up to Kirkcudbright",
+   "kirkcudbright"
+  ]
+ ]
+}

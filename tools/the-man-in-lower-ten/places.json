@@ -1,0 +1,345 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The night train from Pittsburgh toward Washington, and the journeys that follow.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Rinehart",
+ "start": "washington",
+ "view": {
+  "center": [
+   -77.8,
+   39.4
+  ],
+  "zoom": 5.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "pa",
+   "Pennsylvania",
+   [
+    "Pennsylvania"
+   ]
+  ],
+  [
+   "capital",
+   "Maryland and Washington",
+   [
+    "Maryland",
+    "District of Columbia",
+    "Maryland or Virginia"
+   ]
+  ],
+  [
+   "va",
+   "Virginia",
+   [
+    "Virginia"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "Pennsylvania",
+   "names": [
+    "Pittsburg"
+   ],
+   "about": "The smoky steel city where Blakeley calls on John Gilmore and boards the night train home.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cresson",
+   "name": "Cresson",
+   "lat": 40.46,
+   "lon": -78.588,
+   "region": "Pennsylvania",
+   "names": [
+    "Cresson"
+   ],
+   "about": "A resort town in the Allegheny Mountains, a stop for the night train.",
+   "zoom": 7
+  },
+  {
+   "id": "altoona",
+   "name": "Altoona",
+   "lat": 40.519,
+   "lon": -78.395,
+   "region": "Pennsylvania",
+   "names": [
+    "Altoona"
+   ],
+   "about": "Railroad town at the foot of the mountains east of Cresson.",
+   "zoom": 7
+  },
+  {
+   "id": "harrisburg",
+   "name": "Harrisburg",
+   "lat": 40.264,
+   "lon": -76.884,
+   "region": "Pennsylvania",
+   "names": [
+    "Harrisburg"
+   ],
+   "about": "The state capital, passed in the night.",
+   "zoom": 7
+  },
+  {
+   "id": "wreck",
+   "name": "M— and the wreck",
+   "lat": 39.48,
+   "lon": -76.65,
+   "region": "Maryland",
+   "names": [
+    "M—"
+   ],
+   "about": "The country near the station the book calls M—, short of Baltimore. The spot is invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "Maryland",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "The nearest city to the wreck, with its hospital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.899,
+   "lon": -77.026,
+   "region": "District of Columbia",
+   "names": [
+    "Washington"
+   ],
+   "about": "Blakeley’s home, his law office, and McKnight’s apartment.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bay",
+   "name": "The shore on the bay",
+   "lat": 38.55,
+   "lon": -76.45,
+   "region": "Maryland or Virginia",
+   "names": [
+    "the Shack"
+   ],
+   "about": "The Forbeses’ house on the water. The book does not say exactly where it is, so it is placed very roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.541,
+   "lon": -77.436,
+   "region": "Virginia",
+   "names": [
+    "Richmond"
+   ],
+   "about": "Alison West’s home.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hotsprings",
+   "name": "Hot Springs",
+   "lat": 37.999,
+   "lon": -79.832,
+   "region": "Virginia",
+   "names": [
+    "Hot Springs"
+   ],
+   "about": "A Virginia mountain spa.",
+   "zoom": 7
+  },
+  {
+   "id": "sealharbor",
+   "name": "Seal Harbor",
+   "lat": 44.295,
+   "lon": -68.243,
+   "region": "Elsewhere",
+   "names": [
+    "Seal Harbor"
+   ],
+   "about": "A summer resort on the coast of Maine.",
+   "zoom": 7
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.903,
+   "lon": 12.496,
+   "region": "Elsewhere",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where Alison and her mother once took a villa for a year.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "washington"
+  ],
+  [
+   1,
+   "I was more cheerful after I had",
+   "pittsburgh"
+  ],
+  [
+   2,
+   "At Cresson I got up",
+   "cresson"
+  ],
+  [
+   2,
+   "We passed Harrisburg as I stood",
+   "harrisburg"
+  ],
+  [
+   8,
+   "There has been a terrible accident",
+   "wreck"
+  ],
+  [
+   11,
+   "I had my arm done up temporarily",
+   "washington"
+  ],
+  [
+   17,
+   "We got out at M",
+   "wreck"
+  ],
+  [
+   19,
+   "It was late when we got to Washington",
+   "washington"
+  ],
+  [
+   23,
+   "It was raining when we reached Cresson",
+   "cresson"
+  ],
+  [
+   25,
+   "Hotchkiss and I arrived in Washington",
+   "washington"
+  ],
+  [
+   27,
+   "I telephoned as soon as I reached",
+   "richmond"
+  ],
+  [
+   27,
+   "Sam met me himself",
+   "bay"
+  ],
+  [
+   29,
+   "by four that afternoon we were in Washington",
+   "washington"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "The trip west was without incident",
+   [
+    "washington",
+    "pittsburgh"
+   ],
+   "The night train to Pittsburgh"
+  ],
+  [
+   2,
+   "ten minutes more saw us under way",
+   [
+    "pittsburgh",
+    "cresson",
+    "altoona",
+    "harrisburg",
+    "wreck"
+   ],
+   "The Washington Flier"
+  ],
+  [
+   10,
+   "We said little on the car",
+   [
+    "wreck",
+    "baltimore"
+   ],
+   "By trolley into Baltimore"
+  ],
+  [
+   11,
+   "took the next train home",
+   [
+    "baltimore",
+    "washington"
+   ],
+   "Home to Washington"
+  ],
+  [
+   23,
+   "I slept most of the way to Cresson",
+   [
+    "washington",
+    "cresson"
+   ],
+   "To Cresson"
+  ],
+  [
+   26,
+   "I made my escape the next morning",
+   [
+    "washington",
+    "richmond"
+   ],
+   "To Richmond"
+  ],
+  [
+   29,
+   "by four that afternoon we were in Washington",
+   [
+    "bay",
+    "washington"
+   ],
+   "Back to Washington"
+  ]
+ ],
+ "mentions": []
+}

@@ -1,0 +1,695 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Rough Riders’ road from San Antonio to Santiago de Cuba and Montauk, 1898.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; battlefield sites are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Roosevelt",
+ "start": "washington",
+ "view": {
+  "center": [
+   -84,
+   30
+  ],
+  "zoom": 3.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "west",
+   "The West",
+   [
+    "West"
+   ]
+  ],
+  [
+   "east",
+   "Washington and New York",
+   [
+    "East"
+   ]
+  ],
+  [
+   "florida",
+   "Florida",
+   [
+    "Florida"
+   ]
+  ],
+  [
+   "santiago",
+   "Around Santiago",
+   [
+    "Santiago"
+   ]
+  ],
+  [
+   "cuba",
+   "Elsewhere in Cuba",
+   [
+    "Cuba"
+   ]
+  ],
+  [
+   "pr",
+   "Puerto Rico",
+   [
+    "Puerto Rico"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.036,
+   "region": "East",
+   "names": [
+    "Washington"
+   ],
+   "about": "Where Roosevelt serves in the Navy Department and plans with Wood to get to the war.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "prescott",
+   "name": "Prescott",
+   "lat": 34.54,
+   "lon": -112.468,
+   "region": "West",
+   "names": [
+    "Prescott"
+   ],
+   "about": "Bucky O’Neill’s town in Arizona Territory.",
+   "zoom": 7
+  },
+  {
+   "id": "santafe",
+   "name": "Santa Fe",
+   "lat": 35.687,
+   "lon": -105.938,
+   "region": "West",
+   "names": [
+    "Santa Fe"
+   ],
+   "about": "Capital of New Mexico Territory, one of the homes of the recruits.",
+   "zoom": 7
+  },
+  {
+   "id": "muskogee",
+   "name": "Muskogee",
+   "lat": 35.748,
+   "lon": -95.37,
+   "region": "West",
+   "names": [
+    "Muscogee"
+   ],
+   "about": "Town in Indian Territory from which Alice Robertson writes.",
+   "zoom": 7
+  },
+  {
+   "id": "sanantonio",
+   "name": "San Antonio",
+   "lat": 29.424,
+   "lon": -98.494,
+   "region": "West",
+   "names": [
+    "San Antonio"
+   ],
+   "about": "The mustering camp in Texas, where the regiment is equipped and drilled.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tampa",
+   "name": "Tampa",
+   "lat": 27.95,
+   "lon": -82.457,
+   "region": "Florida",
+   "names": [
+    "Tampa"
+   ],
+   "about": "Gathering place of the army in Florida, reached after four days by train.",
+   "zoom": 7,
+   "major": true,
+   "via": {
+    "sanantonio": [
+     [
+      -95.37,
+      29.76
+     ],
+     [
+      -90.07,
+      29.95
+     ],
+     [
+      -88.04,
+      30.69
+     ],
+     [
+      -87.2,
+      30.45
+     ],
+     [
+      -84.28,
+      30.44
+     ],
+     [
+      -82.6,
+      29.9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "porttampa",
+   "name": "Port Tampa",
+   "lat": 27.862,
+   "lon": -82.531,
+   "region": "Florida",
+   "names": [
+    "Port Tampa"
+   ],
+   "about": "The quay, nine miles from Tampa by rail, where the regiment boards the transport Yucatan.",
+   "zoom": 7
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.136,
+   "lon": -82.359,
+   "region": "Cuba",
+   "names": [
+    "Havana"
+   ],
+   "about": "The Cuban capital, where the Maine was lost and where a fall campaign was expected.",
+   "zoom": 7
+  },
+  {
+   "id": "guantanamo",
+   "name": "Guantanamo Bay",
+   "lat": 19.92,
+   "lon": -75.15,
+   "region": "Cuba",
+   "names": [
+    "Guantanamo"
+   ],
+   "about": "Passed on the voyage, with American picket ships on watch.",
+   "zoom": 7,
+   "via": {
+    "porttampa": [
+     [
+      -82.8,
+      27.55
+     ],
+     [
+      -83.2,
+      26.0
+     ],
+     [
+      -83.0,
+      24.3
+     ],
+     [
+      -81.0,
+      23.8
+     ],
+     [
+      -79.8,
+      23.4
+     ],
+     [
+      -78.5,
+      22.75
+     ],
+     [
+      -77.4,
+      22.15
+     ],
+     [
+      -75.6,
+      21.45
+     ],
+     [
+      -74.4,
+      20.75
+     ],
+     [
+      -73.9,
+      20.25
+     ],
+     [
+      -74.6,
+      19.85
+     ]
+    ]
+   }
+  },
+  {
+   "id": "daiquiri",
+   "name": "Daiquiri",
+   "lat": 19.915,
+   "lon": -75.636,
+   "region": "Santiago",
+   "names": [
+    "Daiquiri"
+   ],
+   "about": "The village where the army lands on June 22.",
+   "zoom": 7,
+   "major": true,
+   "via": {
+    "guantanamo": [
+     [
+      -75.4,
+      19.82
+     ],
+     [
+      -75.87,
+      19.88
+     ]
+    ],
+    "porttampa": [
+     [
+      -82.8,
+      27.55
+     ],
+     [
+      -83.2,
+      26.0
+     ],
+     [
+      -83.0,
+      24.3
+     ],
+     [
+      -81.0,
+      23.8
+     ],
+     [
+      -79.8,
+      23.4
+     ],
+     [
+      -78.5,
+      22.75
+     ],
+     [
+      -77.4,
+      22.15
+     ],
+     [
+      -75.6,
+      21.45
+     ],
+     [
+      -74.4,
+      20.75
+     ],
+     [
+      -73.9,
+      20.25
+     ],
+     [
+      -74.6,
+      19.85
+     ],
+     [
+      -75.15,
+      19.85
+     ],
+     [
+      -75.4,
+      19.82
+     ],
+     [
+      -75.87,
+      19.88
+     ]
+    ]
+   }
+  },
+  {
+   "id": "siboney",
+   "name": "Siboney",
+   "lat": 19.955,
+   "lon": -75.71,
+   "region": "Santiago",
+   "names": [
+    "Siboney"
+   ],
+   "about": "Coast hamlet used as a base and hospital.",
+   "zoom": 7
+  },
+  {
+   "id": "guasimas",
+   "name": "Las Guasimas",
+   "lat": 19.975,
+   "lon": -75.75,
+   "region": "Santiago",
+   "names": [
+    "Las Guasimas",
+    "Guasimas"
+   ],
+   "about": "Where the trails from Siboney join, scene of the fight of June 24. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "elpozo",
+   "name": "El Poso",
+   "lat": 20.0,
+   "lon": -75.775,
+   "region": "Santiago",
+   "names": [
+    "El Poso"
+   ],
+   "about": "Hill with a ruined ranch and sugar works, where the army’s guns open on July 1. Placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "caney",
+   "name": "El Caney",
+   "lat": 20.055,
+   "lon": -75.77,
+   "region": "Santiago",
+   "names": [
+    "El Caney",
+    "Caney"
+   ],
+   "about": "Village north of the San Juan heights, attacked by Lawton’s infantry and later crowded with refugees.",
+   "zoom": 7
+  },
+  {
+   "id": "sanjuan",
+   "name": "San Juan heights",
+   "lat": 20.018,
+   "lon": -75.797,
+   "region": "Santiago",
+   "names": [
+    "San Juan",
+    "Kettle Hill"
+   ],
+   "about": "The ridge and Kettle Hill, stormed on July 1, and then the regiment’s trenches. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago de Cuba",
+   "lat": 20.021,
+   "lon": -75.83,
+   "region": "Santiago",
+   "names": [
+    "Santiago"
+   ],
+   "about": "The city the campaign aims to take.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "morro",
+   "name": "Morro Castle",
+   "lat": 19.968,
+   "lon": -75.87,
+   "region": "Santiago",
+   "names": [
+    "Morro Castle"
+   ],
+   "about": "The old fortress guarding the narrow entrance to Santiago Bay.",
+   "zoom": 7
+  },
+  {
+   "id": "puertorico",
+   "name": "Puerto Rico",
+   "lat": 18.22,
+   "lon": -66.45,
+   "region": "Puerto Rico",
+   "names": [
+    "Puerto Rico"
+   ],
+   "about": "The next American target, where the men hoped to serve.",
+   "zoom": 7
+  },
+  {
+   "id": "montauk",
+   "name": "Montauk",
+   "lat": 41.045,
+   "lon": -71.955,
+   "region": "East",
+   "names": [
+    "Montauk"
+   ],
+   "about": "Tip of Long Island, site of Camp Wikoff, where the army recovers and the regiment is disbanded.",
+   "zoom": 7,
+   "major": true,
+   "via": {
+    "santiago": [
+     [
+      -75.87,
+      19.9
+     ],
+     [
+      -74.6,
+      19.8
+     ],
+     [
+      -73.9,
+      20.25
+     ],
+     [
+      -74.2,
+      21.5
+     ],
+     [
+      -74.5,
+      22.6
+     ],
+     [
+      -73.8,
+      23.6
+     ],
+     [
+      -72.8,
+      26.0
+     ],
+     [
+      -72.0,
+      32.0
+     ],
+     [
+      -71.9,
+      40.0
+     ]
+    ],
+    "morro": [
+     [
+      -75.87,
+      19.9
+     ],
+     [
+      -74.6,
+      19.8
+     ],
+     [
+      -73.9,
+      20.25
+     ],
+     [
+      -74.2,
+      21.5
+     ],
+     [
+      -74.5,
+      22.6
+     ],
+     [
+      -73.8,
+      23.6
+     ],
+     [
+      -72.8,
+      26.0
+     ],
+     [
+      -72.0,
+      32.0
+     ],
+     [
+      -71.9,
+      40.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "East",
+   "names": [
+    "New York"
+   ],
+   "about": "Home of many recruits and of friends who send money and supplies.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "washington"
+  ],
+  [
+   3,
+   "Then I went down to San Antonio myself",
+   "sanantonio"
+  ],
+  [
+   4,
+   "Tampa lay in the pine-covered sand-flats",
+   "tampa"
+  ],
+  [
+   4,
+   "some coal-cars came by",
+   "porttampa"
+  ],
+  [
+   4,
+   "The port at which we landed was called Daiquiri",
+   "daiquiri"
+  ],
+  [
+   5,
+   "the squalid coast hamlet of Siboney",
+   "siboney"
+  ],
+  [
+   5,
+   "The place was called Las Guasimas",
+   "guasimas"
+  ],
+  [
+   6,
+   "climbed El Poso hill",
+   "elpozo"
+  ],
+  [
+   6,
+   "then my “crowded hour” began",
+   "sanjuan"
+  ],
+  [
+   8,
+   "In this palace Wood had now been established",
+   "santiago"
+  ],
+  [
+   8,
+   "went down the bay to visit Morro Castle",
+   "morro"
+  ],
+  [
+   8,
+   "cast anchor off Montauk",
+   "montauk"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "It was on Sunday, May 29th",
+   [
+    "sanantonio",
+    "tampa"
+   ],
+   "By train to Tampa"
+  ],
+  [
+   4,
+   "we received the welcome order to start",
+   [
+    "porttampa",
+    "guantanamo",
+    "daiquiri"
+   ],
+   "By transport to Cuba"
+  ],
+  [
+   5,
+   "It was long after nightfall when we tramped",
+   [
+    "daiquiri",
+    "siboney"
+   ],
+   "March to Siboney"
+  ],
+  [
+   5,
+   "at six o’clock, the Rough Riders began",
+   [
+    "siboney",
+    "guasimas"
+   ],
+   "The hill trail"
+  ],
+  [
+   6,
+   "On June 30th we received orders",
+   [
+    "guasimas",
+    "elpozo"
+   ],
+   "Toward Santiago"
+  ],
+  [
+   8,
+   "next morning we sailed on the transport Miami",
+   [
+    "santiago",
+    "montauk"
+   ],
+   "Home on the Miami"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "great campaign against Havana",
+   "havana"
+  ],
+  [
+   4,
+   "attack Santiago or Puerto Rico",
+   "puertorico"
+  ],
+  [
+   6,
+   "which was to take El Caney",
+   "caney"
+  ],
+  [
+   7,
+   "went to El Caney in our rear",
+   "caney"
+  ],
+  [
+   8,
+   "the great campaign against Havana",
+   "havana"
+  ]
+ ]
+}

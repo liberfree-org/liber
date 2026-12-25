@@ -1,0 +1,496 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From an Essex village to the fronts of the First World War, 1914 to 1915.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wells",
+ "start": "matching",
+ "view": {
+  "center": [
+   9,
+   49
+  ],
+  "zoom": 3.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "front",
+   "Belgium and France",
+   [
+    "Belgium",
+    "France"
+   ]
+  ],
+  [
+   "germany",
+   "Germany and the way there",
+   [
+    "Germany and the way there"
+   ]
+  ],
+  [
+   "wider",
+   "The wider war",
+   [
+    "The Balkans",
+    "The wider war"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "matching",
+   "name": "Matching’s Easy",
+   "lat": 51.89,
+   "lon": 0.34,
+   "region": "England",
+   "names": [
+    "Matching’s Easy",
+    "Dower House"
+   ],
+   "about": "Mr. Britling’s Essex village, with the Dower House and Claverings park. An invented name, placed roughly near Great Dunmow.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "saffron",
+   "name": "Market Saffron",
+   "lat": 52.02,
+   "lon": 0.24,
+   "region": "England",
+   "names": [
+    "Market Saffron"
+   ],
+   "about": "The market town where Mr. Direck looks for his ancestors. An invented name, placed roughly near Saffron Walden.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where Mr. Britling takes the train to his club, and where the recruits crowd the recruiting offices.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "colchester",
+   "name": "Colchester",
+   "lat": 51.889,
+   "lon": 0.904,
+   "region": "England",
+   "names": [
+    "Colchester"
+   ],
+   "about": "The Essex garrison town where Hugh trains.",
+   "zoom": 7
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket",
+   "lat": 52.245,
+   "lon": 0.409,
+   "region": "England",
+   "names": [
+    "Newmarket"
+   ],
+   "about": "Where Mr. Britling finds himself at one in the morning on his moonlight drive.",
+   "zoom": 7
+  },
+  {
+   "id": "filmington",
+   "name": "Filmington-on-Sea",
+   "lat": 51.85,
+   "lon": 1.27,
+   "region": "England",
+   "names": [
+    "Filmington"
+   ],
+   "about": "The seaside town where Aunt Wilshire is staying. Invented, so placed roughly on the Essex coast.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.158,
+   "region": "England",
+   "names": [
+    "Nottingham"
+   ],
+   "about": "Where Mr. Van der Pant finds work.",
+   "zoom": 7
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.283,
+   "lon": -0.4,
+   "region": "England",
+   "names": [
+    "Scarborough"
+   ],
+   "about": "Yorkshire seaside town shelled by German warships in December 1914.",
+   "zoom": 7
+  },
+  {
+   "id": "sarajevo",
+   "name": "Sarajevo",
+   "lat": 43.856,
+   "lon": 18.413,
+   "region": "The Balkans",
+   "names": [
+    "Sarajevo"
+   ],
+   "about": "Capital of Bosnia, where the Archduke Francis Ferdinand was assassinated on June 28, 1914.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "lat": 44.817,
+   "lon": 20.457,
+   "region": "The Balkans",
+   "names": [
+    "Belgrade"
+   ],
+   "about": "Capital of Serbia, bombarded by Austria at the end of July 1914.",
+   "zoom": 7
+  },
+  {
+   "id": "liege",
+   "name": "Liège",
+   "lat": 50.633,
+   "lon": 5.567,
+   "region": "Belgium",
+   "names": [
+    "Liège"
+   ],
+   "about": "Belgian fortress city that held up the first German advance.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "louvain",
+   "name": "Louvain",
+   "lat": 50.879,
+   "lon": 4.701,
+   "region": "Belgium",
+   "names": [
+    "Louvain"
+   ],
+   "about": "Belgian university town burned by German troops in August 1914.",
+   "zoom": 7
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.219,
+   "lon": 4.402,
+   "region": "Belgium",
+   "names": [
+    "Antwerp"
+   ],
+   "about": "The Van der Pants’ home city, which fell to the Germans in October 1914.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ypres",
+   "name": "Ypres",
+   "lat": 50.851,
+   "lon": 2.886,
+   "region": "Belgium",
+   "names": [
+    "Ypres"
+   ],
+   "about": "Flemish town at the center of long and bloody fighting.",
+   "zoom": 7
+  },
+  {
+   "id": "mons",
+   "name": "Mons",
+   "lat": 50.454,
+   "lon": 3.956,
+   "region": "Belgium",
+   "names": [
+    "Mons"
+   ],
+   "about": "Where the British army first fought the Germans, in August 1914.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The goal of the German advance in the first weeks of the war.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.924,
+   "lon": 4.478,
+   "region": "Germany and the way there",
+   "names": [
+    "Rotterdam"
+   ],
+   "about": "The Dutch port where Mr. Direck begins his continental tour.",
+   "zoom": 7
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.938,
+   "lon": 6.96,
+   "region": "Germany and the way there",
+   "names": [
+    "Cologne"
+   ],
+   "about": "German city on the Rhine, where Mr. Direck sees the mobilization.",
+   "zoom": 7
+  },
+  {
+   "id": "neunkirchen",
+   "name": "Neunkirchen",
+   "lat": 49.726,
+   "lon": 8.773,
+   "region": "Germany and the way there",
+   "names": [
+    "Neunkirchen"
+   ],
+   "about": "A hill village in the Odenwald where the Britlings spent a happy holiday before the war.",
+   "zoom": 7
+  },
+  {
+   "id": "pomerania",
+   "name": "Pomerania",
+   "lat": 53.9,
+   "lon": 15.8,
+   "region": "Germany and the way there",
+   "names": [
+    "Pomerania"
+   ],
+   "about": "The German Baltic province that is Herr Heinrich’s home. Placed roughly.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "carpathians",
+   "name": "The Carpathians",
+   "lat": 49.2,
+   "lon": 22.3,
+   "region": "The wider war",
+   "names": [
+    "Carpathians"
+   ],
+   "about": "Mountains where Austrian and German troops fought the Russians through a hard winter. Placed roughly.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "gallipoli",
+   "name": "Gallipoli",
+   "lat": 40.25,
+   "lon": 26.35,
+   "region": "The wider war",
+   "names": [
+    "Gallipoli"
+   ],
+   "about": "The Turkish peninsula where British, French, and empire troops landed in 1915 to force the Dardanelles.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "matching"
+  ],
+  [
+   5,
+   null,
+   "matching"
+  ],
+  [
+   9,
+   "He had started for London",
+   "london"
+  ],
+  [
+   9,
+   "On Wednesday morning",
+   "matching"
+  ],
+  [
+   10,
+   "Late one afternoon came a telegram",
+   "filmington"
+  ],
+  [
+   11,
+   null,
+   "matching"
+  ],
+  [
+   13,
+   null,
+   "matching"
+  ],
+  [
+   14,
+   null,
+   "matching"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "branch line of the little old",
+   [
+    "london",
+    "matching"
+   ],
+   "Mr. Direck’s train into Essex"
+  ],
+  [
+   6,
+   "Britling started for his moonlight ride",
+   [
+    "matching",
+    "newmarket",
+    "matching"
+   ],
+   "The moonlight drive"
+  ],
+  [
+   9,
+   "Britling was proud to lead off",
+   [
+    "antwerp",
+    "london",
+    "matching"
+   ],
+   "The Van der Pants’ flight"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Market Saffron church",
+   "saffron"
+  ],
+  [
+   4,
+   "by a river that ran through",
+   "sarajevo"
+  ],
+  [
+   6,
+   "his postcard from Rotterdam",
+   "rotterdam"
+  ],
+  [
+   6,
+   "he wrote her from Cologne",
+   "cologne"
+  ],
+  [
+   6,
+   "Austria was bombarding Belgrade",
+   "belgrade"
+  ],
+  [
+   8,
+   "very largely destroyed at Liège",
+   "liege"
+  ],
+  [
+   8,
+   "abruptly at Mons",
+   "mons"
+  ],
+  [
+   8,
+   "they have got Paris",
+   "paris"
+  ],
+  [
+   9,
+   "Hugh to Colchester",
+   "colchester"
+  ],
+  [
+   9,
+   "found a job that he could",
+   "nottingham"
+  ],
+  [
+   9,
+   "but held Ypres and beat back",
+   "ypres"
+  ],
+  [
+   10,
+   "the crime of Louvain",
+   "louvain"
+  ],
+  [
+   10,
+   "at Neunkirchen in the Odenwald",
+   "neunkirchen"
+  ],
+  [
+   10,
+   "raid on Whitby and Scarborough",
+   "scarborough"
+  ],
+  [
+   10,
+   "now he was in the Carpathians",
+   "carpathians"
+  ],
+  [
+   11,
+   "and presently to Gallipoli",
+   "gallipoli"
+  ],
+  [
+   14,
+   "away there in Pomerania",
+   "pomerania"
+  ]
+ ]
+}

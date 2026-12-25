@@ -37,6 +37,12 @@ UA = {"User-Agent": "liber-queue-bot (+https://liberfree.org)"}
 HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-baskervilles|sign-of-the-four|study-in-scarlet")
 
 
+# Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
+PICTURES_IN_TEXT = {"elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
+                    "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
+                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case"}
+
+
 def now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
@@ -171,7 +177,7 @@ def prep(slugs):
             d = fetch_epub(r, WORK / slug)
             opf = next(d.glob("src/**/content.opf")).read_text(encoding="utf-8")
             lang = (re.search(r"<dc:language>([^<]+)", opf) or [None, "en-GB"])[1]
-            authors = [{"name": r["author"], "role": "author"}]
+            authors = [{"name": a.strip(), "role": "author"} for a in r["author"].split(";")]
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
@@ -183,6 +189,8 @@ def prep(slugs):
                    "edition": datetime.date.today().isoformat(), "source": r["source_url"],
                    "rights_check": f"{r['rights']} (rights_gate.py, {datetime.date.today():%d %b %Y})"
                    + (f"; flagged UK/EU risk: {r['rights_note']}" if r["rights"] == "US-ONLY" else "")}
+            if r["slug"] in PICTURES_IN_TEXT:
+                cfg["images"] = True
             pub = cfg["published"] if isinstance(cfg["published"], int) else 0
             if pub > 1930:   # US public domain only because the copyright was never renewed (Charlie, 12 Dec 2026)
                 cfg["rightsRegion"] = "US"
@@ -203,6 +211,10 @@ def prep(slugs):
             shutil.copy("books/read/liber.js", book / "liber.js")
             (book / "style.css").write_text(Path("books/pride-and-prejudice/style.css").read_text(encoding="utf-8")
                                             + Path("tools/bulk/shapes.css").read_text(encoding="utf-8"), encoding="utf-8")
+            if cfg.get("images"):
+                with open(book / "style.css", "a", encoding="utf-8") as f:
+                    f.write(Path("tools/imagebook/figures.css").read_text(encoding="utf-8"))
+                    f.write("/* ---- This book only ---- */\n.chapter img.inline-art { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }\n")
             gain = "0.06" if any(g in r["genres"] for g in ("Poetry", "Drama", "Plays")) or int(r["words"] or 0) < 40000 else "0.03"
             run(["python3", "tools/bulk/check_book.py", str(book), str(d)], env={"LIBER_MAX_GAIN": gain})
             msg = "converted"
@@ -231,7 +243,8 @@ def about(slug, man, src, layers):
     text = (f"<strong>Text.</strong> {', '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
             + (f", translated by {' and '.join(t)}" if t else "") + f". The transcription comes from "
             f"<a href=\"{man['source']}\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). "
-            "Only the text and metadata were used.")
+            + ("Only the text, the figures printed in it, and the metadata were used." if slug in PICTURES_IN_TEXT
+               else "Only the text and metadata were used."))
     if "gutenberg.org" in man.get("source", ""):   # pg_convert books: plain credit, no PG trademark beyond it
         pg = Path("catalog/gutenberg") / f"{slug}.json"
         extra = json.loads(pg.read_text(encoding="utf-8")).get("about", "") if pg.exists() else ""
@@ -278,7 +291,7 @@ def store_entry(slug, man, st, r, counts):
     hl.append("Keep the whole book on your phone: it opens offline, at your page")
     if t:
         hl.append(f"Translated by {' and '.join(t)}")
-    entry = {"slug": slug, "title": man["title"], "author": r["author"], "year": int(str(man["published"])[:4]) if str(man["published"])[:4].isdigit() else man["published"],
+    entry = {"slug": slug, "title": man["title"], "author": " and ".join(a.strip() for a in r["author"].split(";")), "year": int(str(man["published"])[:4]) if str(man["published"])[:4].isdigit() else man["published"],
              "edition": "The Liber edition", "price": 0, "stripePriceId": None, "blurb": st["blurb"], "features": feats,
              "genres": st.get("genres", [])[:2], "lang": man["language"][:2], "highlights": hl}
     if r["rights"] == "US-ONLY":

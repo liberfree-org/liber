@@ -1,0 +1,367 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Devon, London, Paris, and Brittany.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Braddon",
+ "start": "hazlehurst",
+ "trail": false,
+ "view": {
+  "center": [
+   -1.8,
+   50.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "devon",
+   "Devon and Cornwall",
+   [
+    "Devon",
+    "Cornwall"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hazlehurst",
+   "name": "Hazlehurst",
+   "lat": 50.66,
+   "lon": -3.84,
+   "region": "Devon",
+   "names": [
+    "Hazlehurst"
+   ],
+   "about": "The village under Dartmoor with its Manor House. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "beechampton",
+   "name": "Beechampton",
+   "lat": 50.73,
+   "lon": -3.75,
+   "region": "Devon",
+   "names": [
+    "Beechampton"
+   ],
+   "about": "The market town near Hazlehurst. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.722,
+   "lon": -3.533,
+   "region": "Devon",
+   "names": [
+    "Exeter"
+   ],
+   "about": "The county town of Devon, on the line to London.",
+   "zoom": 7
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.376,
+   "lon": -4.143,
+   "region": "Devon",
+   "names": [
+    "Plymouth"
+   ],
+   "about": "A port in the far southwest of Devon.",
+   "zoom": 7
+  },
+  {
+   "id": "camelot",
+   "name": "Camelot",
+   "lat": 50.62,
+   "lon": -4.68,
+   "region": "Cornwall",
+   "names": [
+    "Camelot"
+   ],
+   "about": "A remote moorland parish in Cornwall. Placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "scilly",
+   "name": "Scilly Isles",
+   "lat": 49.92,
+   "lon": -6.31,
+   "region": "Cornwall",
+   "names": [
+    "Scilly Isles"
+   ],
+   "about": "Islands off the tip of Cornwall.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.511,
+   "lon": -0.129,
+   "region": "London",
+   "names": [
+    "London",
+    "Cibber Street",
+    "Leicester Square",
+    "Bow Street"
+   ],
+   "about": "The theaters and lodgings around Leicester Square. Cibber Street is invented.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chiswick",
+   "name": "Chiswick",
+   "lat": 51.49,
+   "lon": -0.255,
+   "region": "London",
+   "names": [
+    "Chiswick"
+   ],
+   "about": "A riverside village on the western edge of London.",
+   "zoom": 7
+  },
+  {
+   "id": "harrow",
+   "name": "Harrow",
+   "lat": 51.573,
+   "lon": -0.336,
+   "region": "London",
+   "names": [
+    "Harrow"
+   ],
+   "about": "A hill town northwest of London.",
+   "zoom": 7
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "Elsewhere",
+   "names": [
+    "Brighton"
+   ],
+   "about": "The fashionable seaside resort in Sussex.",
+   "zoom": 7
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Elsewhere",
+   "names": [
+    "Southampton"
+   ],
+   "about": "A port for steamers to France.",
+   "zoom": 7
+  },
+  {
+   "id": "stmalo",
+   "name": "St. Malo",
+   "lat": 48.649,
+   "lon": -2.026,
+   "region": "France",
+   "names": [
+    "St. Malo"
+   ],
+   "about": "A walled port on the north coast of Brittany.",
+   "zoom": 7
+  },
+  {
+   "id": "auray",
+   "name": "Auray",
+   "lat": 47.668,
+   "lon": -2.982,
+   "region": "France",
+   "names": [
+    "Auray"
+   ],
+   "about": "An old town in southern Brittany, near the shrine of St. Anne. La Chicot’s home.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, with its student quarter, theaters, and boulevards.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "hazlehurst"
+  ],
+  [
+   4,
+   null,
+   "london"
+  ],
+  [
+   5,
+   null,
+   "hazlehurst"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   7,
+   null,
+   "hazlehurst"
+  ],
+  [
+   8,
+   null,
+   "london"
+  ],
+  [
+   9,
+   null,
+   "hazlehurst"
+  ],
+  [
+   14,
+   null,
+   "london"
+  ],
+  [
+   19,
+   null,
+   "hazlehurst"
+  ],
+  [
+   21,
+   null,
+   "hazlehurst"
+  ],
+  [
+   28,
+   null,
+   "london"
+  ],
+  [
+   29,
+   null,
+   "hazlehurst"
+  ],
+  [
+   36,
+   null,
+   "auray"
+  ],
+  [
+   37,
+   null,
+   "hazlehurst"
+  ],
+  [
+   40,
+   null,
+   "london"
+  ],
+  [
+   45,
+   null,
+   "paris"
+  ],
+  [
+   46,
+   null,
+   "hazlehurst"
+  ],
+  [
+   20,
+   "they came to Camelot",
+   "camelot"
+  ]
+ ],
+ "routes": [
+  [
+   35,
+   null,
+   [
+    "southampton",
+    "stmalo",
+    "auray"
+   ],
+   "By night steamer to St. Malo and on to Auray"
+  ],
+  [
+   39,
+   null,
+   [
+    "hazlehurst",
+    "london"
+   ],
+   "Up to London by train"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "Auray",
+   "auray"
+  ],
+  [
+   20,
+   "Scilly Isles",
+   "scilly"
+  ],
+  [
+   42,
+   "go down to Chiswick",
+   "chiswick"
+  ]
+ ]
+}
