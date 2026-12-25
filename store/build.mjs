@@ -353,8 +353,10 @@ const botdCard = (b, depth, label, eager = false) => `<div class="botd-card">
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
 const readyCount = (p) => p.steps.filter((s) => bySlug.get(s.book)?.status === "live").length;
-// Home shows the readiest paths first (books are still arriving), so its cards are mostly "Read now", not "Coming soon".
-const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
+// Home shows finished paths first, then the ones with the largest share of books ready, so a long path that is
+// mostly "Coming soon" never beats a short one you can read right through. Ties go to the path with more books ready.
+const readyShare = (p) => readyCount(p) / p.steps.length;
+const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => readyShare(b[0]) - readyShare(a[0]) || readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
 const pathCard = (p, depth) => {
   const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
   const ready = bs.filter((b) => b.status === "live").length;
