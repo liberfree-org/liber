@@ -178,7 +178,8 @@ main, .foot { overflow-wrap: break-word; }
 .me-cover { flex: none; width: 4.2rem; }
 .me-cover img { width: 100%; border-radius: 3px; box-shadow: 0 3px 10px rgba(0,0,0,0.18); display: block; }
 .me-bk { min-width: 0; flex: 1; }
-.me-t { display: block; font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.25; }
+/* 44 px tall to tap: the padding is taken back by the margin, so rows keep their height. */
+.me-t { display: block; position: relative; padding: 0.75rem 0; margin: -0.75rem 0; font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.25; }
 .me-a, .me-where { color: var(--muted); font-size: 0.88rem; }
 .me-bar, .me-meter { height: 5px; border-radius: 3px; background: var(--line); margin: 0.35rem 0 0.1rem; overflow: hidden; max-width: 16rem; }
 .me-bar i, .me-meter i { display: block; height: 100%; background: var(--accent); }
