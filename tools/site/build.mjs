@@ -23,11 +23,16 @@ const NAV = [["read/", "Read"], ["write/", "Write"], ["authors/", "Authors"], ["
 const FOOT = [["/check/", "Check a book"], ["/plugin/", "Claude plugin"], ["/extensions/", "Extensions"], ["/award/", "The Liber Award"], ["/components/", "Components"], ["/stores/", "Add a store"],
   [CODE, "GitHub"], [CODE + "/discussions", "Discuss"]];
 
+// The standard paragraph on what Liber is, word for word everywhere (approved by Charlie, 2026-12-25). Start keeps a copy in dossiers/liber.md.
+const ABOUT = "Liber is an open book format made of web pages. A Liber book opens in any browser, with no app and no account. Readers can send a friend a link to any sentence. Maps, notes, pictures and audio wait one tap away, so the page stays clean. Nothing is locked: readers keep the book for good, and authors keep their rights, set the price and sell it anywhere.";
+const ABOUT_ON = { "": ' class="lede"', "authors/": "", "award/": "" };
+
 const link = ([href, name], here) => `<a href="${href}"${here ? ' aria-current="true"' : ""}>${name}</a>`;
 
 function parts(path, section, title, description) {
   const app = section === null, share = awardShare[path] || { src: "site/share.png", alt: "Liber. Free the book." };
   return {
+    ...(path in ABOUT_ON ? { about: `<p${ABOUT_ON[path]}>${ABOUT}</p>` } : {}),
     head: [
       ...(app ? [] : ['<link rel="icon" href="/read/icon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">']),
       // Bookstream serves the reader page too, so that page names no address of its own.
