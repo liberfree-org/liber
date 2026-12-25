@@ -97,6 +97,15 @@ def heading_parts(el):
     return lab, tit, sub, h
 
 
+def header_text(el):
+    """What a section's <header> holds besides its title and one plain subtitle line (those go in the <h1>)."""
+    _, _, sub, h = heading_parts(el)
+    if h is None or tag(h) != "header":
+        return []
+    return [c for c in h if tag(c) not in ("hgroup", "h1", "h2", "h3", "h4", "h5", "h6")
+            and not (tag(c) == "p" and not types(c) and sub and flat(c) == sub)]
+
+
 def heading_parts_from(h):
     if tag(h) == "hgroup":
         hs = [c for c in h]
@@ -147,6 +156,8 @@ class Book:
             self.parts.append({"title": title, "from": len(self.units) + 1})
             self.idmap.setdefault(f"{fname}#{el.get('id')}", None)
             self._pending.append(f"{fname}#{el.get('id')}")
+            if not content:   # no page of its own: the part's summary or epigraph opens its first chapter
+                self._opening += header_text(el)
             if content:
                 self.r.add("part-intro-text")
                 self.units.append(Unit(len(self.units) + 1, fname, el, title))
@@ -155,6 +166,7 @@ class Book:
                 self.collect(fname, k, title)
             return
         u = Unit(len(self.units) + 1, fname, el, part)
+        u.opening, self._opening = self._opening, []
         self.units.append(u)
         for p in self._pending:
             self.idmap[p] = u.file
@@ -166,6 +178,7 @@ class Book:
 
     def structure(self):
         self._pending = []
+        self._opening = []
         self.endnotes = None
         for href in self.spine():
             name = Path(href).stem
@@ -395,14 +408,7 @@ class Book:
             # Everything else a chapter's header holds is reading text: a summary (bridgehead), an epigraph,
             # a letter's date line and salutation, a newspaper's headline. Keep each as a shareable block
             # under the heading. Only the title, and one plain subtitle line, are already in the <h1>.
-            bridge = []
-            if h is not None and tag(h) == "header":
-                for c in h:
-                    if tag(c) in ("hgroup", "h1", "h2", "h3", "h4", "h5", "h6"):
-                        continue
-                    if tag(c) == "p" and not types(c) and sub and flat(c) == sub:
-                        continue
-                    bridge.append(c)
+            bridge = getattr(u, "opening", []) + header_text(u.el)
             blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h
                                                                              and not (getattr(u, "intro", False) and tag(c) in ("section", "article"))]
         kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")
