@@ -11,6 +11,7 @@ import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { packTo } from "../tools/liber-pack.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
+import { AWARD, WINNERS, monthName } from "../tools/site/award.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -368,6 +369,11 @@ const pathCard = (p, depth) => {
   </a>`;
 };
 
+// Winners of The Liber Award that Bookstream sells, newest first (books/award/winners.json). The newest leads the home page;
+// from the second winner on, they also get a shelf.
+const awarded = WINNERS.map((w) => ({ ...w, book: bySlug.get(w.bookstream) })).filter((w) => w.book?.status === "live");
+const awardLabel = (w) => `${AWARD}, ${monthName(w.month)} · ${w.kind}`;
+
 // The home page shows shelves, not the whole catalog (534 covers made it 18,000 px tall): the newest books
 // (catalog.json is in the order books arrived), then a row per big genre in featured order, each book once.
 const SHELF = 12;
@@ -398,8 +404,13 @@ ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse
   ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
   <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
 </section>` : ""}
-${bySlug.get("the-book-re-bound")?.status === "live" ? `<section class="botd start-here" aria-label="Start here">
-  ${botdCard(bySlug.get("the-book-re-bound"), "", "New · Start here: what a Liber book can do", true)}
+${awarded.length ? `<section class="botd start-here" aria-label="${AWARD}">
+  ${botdCard(awarded[0].book, "", awardLabel(awarded[0]), true)}
+  <p class="small">${awarded[0].disclosure ? `${esc(awarded[0].disclosure)} ` : ""}<a href="https://liberfree.org/award/" rel="noopener">About ${AWARD}</a></p>
+</section>` : ""}
+${awarded.length > 1 ? `<section>
+  <div class="sec-h"><h2>Winners of ${AWARD}</h2><a href="https://liberfree.org/award/winners/" rel="noopener">All winners ›</a></div>
+  <div class="shelf row">${awarded.map((w) => card(w.book, "")).join("")}</div>
 </section>` : ""}
 ${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start-here" aria-label="New">
   ${botdCard(bySlug.get("lewis-and-clark"), "", "New · Lewis and Clark, with every day of their journals", true)}
