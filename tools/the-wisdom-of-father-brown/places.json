@@ -1,0 +1,330 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Where Father Brown’s twelve cases happen, from Scarborough to a toy-like German state.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Chesterton",
+ "start": "scarborough",
+ "view": {
+  "center": [
+   2.0,
+   50.0
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England and Wales",
+   [
+    "England",
+    "Wales"
+   ]
+  ],
+  [
+   "europe",
+   "The Continent",
+   [
+    "France",
+    "Italy",
+    "Germany"
+   ]
+  ],
+  [
+   "far",
+   "Farther afield",
+   [
+    "United States",
+    "Egypt",
+    "Malta"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The theater in the Adelphi, the Temple Gardens and the long street where Father Brown watches from a tavern window are all here.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.283,
+   "lon": -0.4,
+   "region": "England",
+   "names": [
+    "Scarborough"
+   ],
+   "about": "Yorkshire seaside town where Dr. Hood has his consulting rooms.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "apennines",
+   "name": "The Apennines",
+   "lat": 44.1,
+   "lon": 10.6,
+   "region": "Italy",
+   "names": [
+    "Apennines"
+   ],
+   "about": "The mountain road of “The Paradise of Thieves.” The story gives no exact spot, so the marker is approximate.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Dr. Hirsch lives, near the Élysée.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "United States",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Where Father Brown was once a prison chaplain.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "wales",
+   "name": "South Wales",
+   "lat": 51.62,
+   "lon": -3.94,
+   "region": "Wales",
+   "names": [
+    "South Wales"
+   ],
+   "about": "Christabel Carstairs’s childhood watering-place. The town is not named.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "devon",
+   "name": "Devon",
+   "lat": 50.75,
+   "lon": -3.75,
+   "region": "England",
+   "names": [
+    "Devon",
+    "Devonshire"
+   ],
+   "about": "Orchard country where Mr. Finn follows the legend of the Exmoors.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cornwall",
+   "name": "Cornwall",
+   "lat": 50.35,
+   "lon": -4.9,
+   "region": "England",
+   "names": [
+    "Cornwall",
+    "Cornish"
+   ],
+   "about": "The river and island of the Pendragons. The story’s exact spot is invented.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "seawood",
+   "name": "Seawood",
+   "lat": 51.8,
+   "lon": 1.15,
+   "region": "England",
+   "names": [
+    "Seawood"
+   ],
+   "about": "The new resort on the Essex coast. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom",
+   "lat": 51.312,
+   "lon": -0.257,
+   "region": "England",
+   "names": [
+    "Epsom"
+   ],
+   "about": "Racecourse town in Surrey, home of the Derby and its grandstand.",
+   "zoom": 7
+  },
+  {
+   "id": "cumnor",
+   "name": "Cumnor",
+   "lat": 51.734,
+   "lon": -1.33,
+   "region": "England",
+   "names": [
+    "Cumnor"
+   ],
+   "about": "Village outside Oxford near the Boulnois cottage and Pendragon Park.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "portsaid",
+   "name": "Port Said",
+   "lat": 31.256,
+   "lon": 32.284,
+   "region": "Egypt",
+   "names": [
+    "Port Said"
+   ],
+   "about": "A port at the Mediterranean end of the Suez Canal, a stop on Colonel Cray’s voyage home.",
+   "zoom": 7
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.9,
+   "lon": 14.51,
+   "region": "Malta",
+   "names": [
+    "Malta"
+   ],
+   "about": "Island fortress in the Mediterranean, another stop on the Colonel’s way home.",
+   "zoom": 7
+  },
+  {
+   "id": "heilig",
+   "name": "Heiligwaldenstein",
+   "lat": 49.0,
+   "lon": 11.0,
+   "region": "Germany",
+   "names": [
+    "Heiligwaldenstein"
+   ],
+   "about": "An invented small German state. The marker only places it somewhere in Germany.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "scarborough"
+  ],
+  [
+   3,
+   null,
+   "apennines"
+  ],
+  [
+   4,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   null,
+   "london"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   6,
+   "It happened nearly twenty years before",
+   "chicago"
+  ],
+  [
+   7,
+   null,
+   "london"
+  ],
+  [
+   8,
+   "I was walking along a public path",
+   "devon"
+  ],
+  [
+   9,
+   null,
+   "cornwall"
+  ],
+  [
+   10,
+   null,
+   "seawood"
+  ],
+  [
+   11,
+   null,
+   "london"
+  ],
+  [
+   12,
+   null,
+   "cumnor"
+  ],
+  [
+   13,
+   null,
+   "heilig"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   10,
+   "It’s odd you should mention Epsom",
+   "epsom"
+  ],
+  [
+   11,
+   "a lodging in Port Said",
+   "portsaid"
+  ],
+  [
+   11,
+   "The third happened in Malta",
+   "malta"
+  ],
+  [
+   7,
+   "at a little seaside watering-place in South Wales",
+   "wales"
+  ]
+ ]
+}
