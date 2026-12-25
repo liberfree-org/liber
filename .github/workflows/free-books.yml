@@ -1,0 +1,16 @@
+# The reader's list of free books matches Bookstream's prices, so every Add button works.
+# Fix with: node tools/site/free-books.mjs
+name: Free books list
+on:
+  pull_request:
+    paths: ["store/catalog.json", "books/read/catalog.json", "tools/site/free-books.mjs", ".github/workflows/free-books.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node tools/site/free-books.mjs --check
