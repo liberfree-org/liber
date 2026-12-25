@@ -382,6 +382,7 @@
       (mode === "forgot" ? "" : '<label>Password <input type="password" name="password" required maxlength="72" ' + (join ? 'minlength="8" autocomplete="new-password" placeholder="At least 8 characters"' : 'autocomplete="current-password"') + "></label>") +
       (levels ? COUPON : "") +
       '<button class="btn primary" type="submit" data-start>' + (join ? (card ? "Start my free year" : "Join free") : mode === "forgot" ? "Email me" : "Sign in") + "</button></form>" +
+      (join ? '<p class="note">By joining you agree to the <a href="/terms/" target="_blank" rel="noopener">terms</a> and <a href="/privacy/" target="_blank" rel="noopener">privacy page</a>.</p>' : "") +
       (mode === "signin" ? '<p class="note"><button class="link" type="button" data-mode="forgot">Forgot password?</button></p>' : "") +
       '<p class="note">' + (join ? (card ? 'Already have a Bookstream account? <button class="link" type="button" data-mode="signin">Sign in to add this gift</button>' : 'Already have an account? <button class="link" type="button" data-mode="signin">Sign in</button>') : 'New here? <button class="link" type="button" data-mode="join">' + (card ? "Start your free year" : "Join free") + "</button>") + "</p>";
     checkGift(el);
@@ -514,7 +515,7 @@
           return '<button class="btn' + (k === (chosen || "year") ? " primary" : "") + '" type="button" data-plan="' + k + '"' + (k === "bitcoin" ? " hidden" : "") + ">" + PLANS[k] + "</button>";
         }).join("") + "</p>" +
         '<p class="note">Card plans renew by themselves, $50 every year or $5 every month plus any sales tax, until you cancel. Cancel any time on this page and you stay a Sponsor to the end of the time you paid for. ' +
-        "Bitcoin is one payment for one year, over Lightning, and doesn’t renew.</p></div>";
+        "Bitcoin is one payment for one year, over Lightning, and doesn’t renew. Full refund within 14 days: see the <a href=\"/terms/#plans\">terms</a>.</p></div>";
       if (L) L.on.then(function (y) { var b = c.querySelector("[data-plan=bitcoin]"); if (b) b.hidden = !y; });
       c.querySelectorAll("[data-plan]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -574,7 +575,7 @@
       var left = Math.ceil((until - now) / 86400000);
       el.innerHTML = '<p><span class="me-badge sponsor">Sponsor</span> Every $0.99 book is yours to read and download, and you can give them away free.</p>' +
         '<dl class="me-dl">' + (m.plan ? planLines(m.plan) : "<dt>Sponsor until</dt><dd>" + esc(fmtDate(until)) + " (" + plural(left, "day") + " left)</dd>") +
-        (m.plan && !m.plan.ends ? "" : "<dt>After that</dt><dd>You’re a Member again" + (m.plan ? "" : ". There is no card on file, so nothing is charged") + ". Books you downloaded and gifts you gave keep working.</dd>") + since + "</dl>" + '<div id="plans"></div>' +
+        (m.plan && !m.plan.ends ? "" : "<dt>After that</dt><dd>You’re a Member again" + (m.plan ? "" : ". There is no card on file, so nothing is charged") + ". Books you downloaded and gifts you gave keep working. Other $0.99 books lock again.</dd>") + since + "</dl>" + '<div id="plans"></div>' +
         '<p class="note">To give a book, open its page and tap <strong>Give as a gift</strong>. <a href="/browse/">Find one ›</a></p>' + table;
       if (left <= 30 && (!m.plan || m.plan.ends)) planBox(document.getElementById("plans"), true);
     } else {
@@ -718,7 +719,7 @@
   function drawData() {
     var el = document.getElementById("me-data");
     if (!el) return;
-    el.innerHTML = '<p>Your reading is yours. Download all of it, any time.' + (A.signedIn() ? " Delete your account and everything stored with it, any time." : "") + "</p>" +
+    el.innerHTML = '<p>Your reading is yours. Download all of it, any time.' + (A.signedIn() ? " Delete your account, with its library, notes, bookmarks and quotes, any time. Records of purchases and gifts stay: <a href=\"/privacy/#your-data\">what we keep</a>." : "") + "</p>" +
       '<p class="me-row"><button class="btn small" id="export" type="button">Download my data (JSON)</button>' +
       (A.signedIn() ? '<button class="btn small" id="out" type="button">Sign out</button><button class="btn small" id="del" type="button">Delete my account</button>' : "") + "</p>";
     document.getElementById("export").addEventListener("click", function () {
@@ -732,7 +733,7 @@
     var out = document.getElementById("out"), del = document.getElementById("del");
     if (out) out.addEventListener("click", function () { A.signOut().then(render); });
     if (del) del.addEventListener("click", function () {
-      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? A Sponsor year ends with the account.")) return;
+      if (!window.confirm("Delete your account, quotes, book lists and backed-up notes and bookmarks? A Sponsor year ends with the account. Records of purchases and gifts stay.")) return;
       A.deleteAccount().then(render).catch(function (x) { err(x.message); });
     });
   }

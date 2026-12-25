@@ -156,6 +156,8 @@ def main():
     (BOOK / "index.html").write_text(idx, encoding="utf-8")
     print(json.dumps({"chapters": len(chapters), "words": sum(c["words"] for c in chapters),
                       "per_story": {s["id"]: sum(c["words"] for c in chapters if c["title"] == s["title"]) for s in CONF["stories"]}}, indent=1))
+    # Quotation-mark fixes (frame quotes, Gaskell house style, one mis-curled quote)
+    subprocess.run([sys.executable, str(Path(__file__).with_name("fix_quotes.py"))], check=True)
 
 
 if __name__ == "__main__":

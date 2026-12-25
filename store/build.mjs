@@ -10,6 +10,7 @@ import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { packTo } from "../tools/liber-pack.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
+import { terms, privacy } from "./legal.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const booksDir = join(here, "..", "books");
@@ -268,7 +269,7 @@ ${body}
 <footer class="foot">
   <p><strong>Yours to keep.</strong> Every Bookstream book is a DRM-free <code>.liber</code> file: no account, no app, no lock. It opens in any web browser, and any Liber reader.</p>
   <p>Bookstream publishes books in <a href="https://liberfree.org">Liber</a>, the open book format: classics in enhanced editions at $0.99 each, with the first chapters free to read, and more coming. Liber is an independent, open standard: any store can sell Liber books.</p>
-  <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}membership/">Membership</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · We count visits without cookies or personal data.</p>
+  <p><a href="${depth}about/">About Bookstream</a> · <a href="${depth}membership/">Membership</a> · <a href="${depth}help/">Help: how to read, keep and sync books</a> · <a href="${depth}terms/">Terms</a> · <a href="${depth}privacy/">Privacy</a></p>
 </footer>
 </body>
 </html>
@@ -674,7 +675,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
 <h2 id="membership">Membership</h2>
 ${levelTable}
 <h2>Your privacy</h2>
-<p>We count visits without cookies or personal data. No account is needed to read. A free <a href="../account/">account</a> is optional: it keeps your quotes and backs up your notes, private to you, and you can export or delete them any time.</p>
+<p>No account is needed to read previews or buy books. We don't use tracking or advertising cookies. A cookie on your device remembers the books you own. A free <a href="../account/">account</a> keeps your library, notes and quotes, private to you, and you can download or delete them any time. <a href="../privacy/">Read the full privacy page</a>.</p>
 <h2>Contact</h2>
 <p>Questions, corrections, or a book you'd like us to publish: <a href="mailto:cs@coworkers.global">cs@coworkers.global</a>.</p>
 </article>
@@ -700,11 +701,11 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it anywhere.</li>
 </ul>
 <h2 id="account">Your account</h2>
-<p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete everything from <a href="../account/">Me</a> at any time.</p>
+<p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete your library, notes and quotes from <a href="../account/">Me</a> at any time. Records of purchases and gifts stay: see <a href="../privacy/#your-data">what we keep</a>.</p>
 ${levelTable}
 <h3>Sponsors</h3>
-<p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged.</p>
-<p>Every $0.99 book opens as soon as you're a Sponsor and signed in. To give one away, open its page and tap <strong>Give as a gift</strong>: you get a link to send, and there's no limit. When your Sponsor time ends, books you downloaded and gifts you gave keep working.</p>
+<p>Have a coupon? Join or sign in, then type its code under <strong>Have a coupon?</strong> on <a href="../account/">your account page</a>. When a coupon year ends you go back to Member, and nothing is charged. The coupon closes when we reach 500 accounts.</p>
+<p>Every $0.99 book opens as soon as you're a Sponsor and signed in. To give one away, open its page and tap <strong>Give as a gift</strong>: you get a link to send, and there's no limit. When your Sponsor time ends, books you downloaded and gifts you gave keep working. Other $0.99 books lock again.</p>
 <p>You can also pair devices with a short code: open <a href="../shelf/#sync">Sync</a> on your shelf.</p>
 <h2>Step-by-step guides</h2>
 <p>Bookstream runs on the free, open Liber reader, so its guides fit our books too: <a href="https://liberfree.org/help/">iPhone and iPad, Android, computer, and Kindle</a>.</p>
@@ -714,13 +715,22 @@ ${levelTable}
 <script defer src="../account.js"></script>`,
 }));
 
+// ---------- terms and privacy (legal.mjs) ----------
+for (const [slug, title, desc, body] of [
+  ["terms", "Terms", "The terms for reading, buying and giving books on Bookstream, and for the Member and Sponsor levels.", terms],
+  ["privacy", "Privacy", "What Bookstream keeps about you, why, and how to download or delete it.", privacy],
+]) {
+  mkdirSync(join(dist, slug), { recursive: true });
+  writeFileSync(join(dist, slug, "index.html"), page({ title: `${title} · Bookstream`, desc, depth: "../", path: `${slug}/`, body }));
+}
+
 // ---------- membership page ----------
 // Three pages in one: each visitor sees only what fits them (site/membership.js). Signed out: one button per level, and the
 // level is chosen here, so joining doesn't ask again. A Member: the upgrade. A Sponsor: what they have, nothing to buy.
 const sponsorLevel = LEVELS.find((l) => l.name === "Sponsor");
 const PLAN_BUTTONS = [["year", "$50 a year"], ["month", "$5 a month"], ["bitcoin", "$40 a year in bitcoin"]];
 const planButtons = `<div class="plan-buttons" data-paid>${PLAN_BUTTONS.map(([k, label]) => `<button class="btn${k === "year" ? " primary" : ""}" type="button" data-plan="${k}"${k === "bitcoin" ? " hidden" : ""}>${esc(label)}</button>`).join("")}</div>`;
-const planNote = `<p class="small" data-paid>Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page, and you stay a Sponsor to the end of the time you paid for. Bitcoin is one payment for one year.</p>
+const planNote = `<p class="small" data-paid>Card plans renew by themselves, plus any sales tax, until you cancel. Cancel any time on your account page, and you stay a Sponsor to the end of the time you paid for. Bitcoin is one payment for one year. Full refund within 14 days: see the <a href="../terms/#plans">terms</a>.</p>
 <p class="small" data-paid-over hidden>Card and bitcoin payments are closed just now. You can still become a Sponsor with a coupon.</p>`;
 mkdirSync(join(dist, "membership"), { recursive: true });
 writeFileSync(join(dist, "membership", "index.html"), page({
@@ -821,7 +831,7 @@ writeFileSync(join(dist, "christmas", "index.html"), page({
     <label>Password <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"></label>
     <button class="xmas-open" type="submit">Start my free year</button>
     <p class="xmas-err" role="alert"></p>
-    <p class="xmas-fine">No credit card needed.</p>
+    <p class="xmas-fine">No credit card needed. By joining you agree to the <a href="../terms/" target="_blank" rel="noopener">terms</a> and <a href="../privacy/" target="_blank" rel="noopener">privacy page</a>.</p>
     <p class="xmas-have">Already have a Bookstream account?<br><a href="../account/?via=gift&amp;card=1&amp;mode=signin">Sign in to add this gift</a></p>
   </form>
   <div class="xmas-start" data-member hidden>
@@ -977,7 +987,7 @@ for (const b of books) {
 
 // ---------- sitemap and robots: store pages, live book pages, and each book's title page ----------
 {
-  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
+  const urls = ["", "browse/", "authors/", "paths/", "about/", "help/", "membership/", "terms/", "privacy/", "opds/", ...pathsData.paths.map((p) => `paths/${p.slug}/`), "series/", ...seriesPages, ...authorPages, ...genrePages,
     ...live.flatMap((b) => [`books/${b.slug}/`, `${b.slug}/`])];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

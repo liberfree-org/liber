@@ -101,7 +101,21 @@
       "mark.lx-hit-pulse{animation:lx-hit-pulse .6s ease-out}" +
       "@keyframes lx-hit-pulse{0%{box-shadow:0 0 0 2px #f0a020}40%{box-shadow:0 0 0 8px color-mix(in srgb,#f0a020 45%,transparent)}100%{box-shadow:0 0 0 2px #f0a020}}" +
       ".lx-store{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 2.6rem .9rem 0;padding:.65rem .9rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:600 .95rem var(--sans,system-ui,sans-serif);text-decoration:none}" +
-      "@media (prefers-reduced-motion:no-preference){html.lx-up[data-region] :is(body,.lx-fp,.lx-tabs,.lx-tabpanel,.lx-dock){transition:background-color .6s}}";
+      "@media (prefers-reduced-motion:no-preference){html.lx-up[data-region] :is(body,.lx-fp,.lx-tabs,.lx-tabpanel,.lx-dock){transition:background-color .6s}}" +
+      "html[data-theme=eink]{--muted:#111}" +
+      "html[data-theme=eink] body{-webkit-text-stroke:.011em currentColor}" +
+      "html[data-theme=eink] :is(h1,h2,h3,strong,b,button,.lx-map,svg){-webkit-text-stroke-width:0}" +
+      "html[data-theme=eink] :is(main,.lx-fp,.lx-mini,.lx-light,.lx-sheet,.lx-tabpanel) img{filter:grayscale(1) contrast(1.2)}" +
+      "html[data-theme=eink] :is(.lx-note,.lx-name,.lx-wiki,.lx-money){background:none;text-decoration-color:#000}" +
+      "html[data-theme=eink] .lx-mynote{background:none;text-decoration:underline solid #000 2px;text-underline-offset:.18em}" +
+      "html[data-theme=eink] mark.lx-shared{background:none;text-decoration:underline solid #000 3px;text-underline-offset:.18em}" +
+      "html[data-theme=eink] :is(.lx-reading,.lx-shared-p){background:none;outline:2px solid #000;outline-offset:.15em}" +
+      "html[data-theme=eink] mark.lx-hit{background:none;outline:1px solid #000}" +
+      "html[data-theme=eink] :is(.lx-active,mark.lx-hit-now){background:#000;color:#fff}" +
+      "html[data-theme=eink] .lx-edge span{opacity:.75;font-weight:400}" +
+      "html[data-theme=eink].lx-edge-quiet .lx-edge span{opacity:0}" +
+      "html[data-theme=eink] .lx-fp-strip button{opacity:1}" +
+      "html[data-theme=eink] ::placeholder{font-style:italic}";
     document.head.appendChild(st);
   })();
 
