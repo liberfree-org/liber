@@ -1,0 +1,25 @@
+-- LibriVox titles, group 2: 99 cents each, like every book.
+insert into public.paid_books (slug, price_cents) values
+  ('the-nature-of-a-crime', 99),
+  ('the-cloven-foot', 99),
+  ('psmith-journalist', 99),
+  ('contending-forces', 99),
+  ('king-coal', 99),
+  ('a-hazard-of-new-fortunes', 99),
+  ('the-place-called-dagon', 99),
+  ('scarhaven-keep', 99),
+  ('the-borough-treasurer', 99),
+  ('the-charing-cross-mystery', 99),
+  ('the-middle-of-things', 99),
+  ('the-talleyrand-maxim', 99),
+  ('ashton-kirk-investigator', 99),
+  ('the-end-of-the-tether', 99),
+  ('queen-victoria', 99),
+  ('the-man-in-lower-ten', 99),
+  ('the-uncalled', 99),
+  ('wonderful-adventures-of-mrs-seacole-in-many-lands', 99),
+  ('the-roots-of-the-mountains', 99),
+  ('the-wood-beyond-the-world', 99),
+  ('old-indian-legends', 99),
+  ('the-airlords-of-han', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;
