@@ -1,0 +1,16 @@
+/* The Liber Award pages. Everything else comes from /site/site.css. */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: 1rem 0 1.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); font: 0.95rem var(--sans); }
+.tabs a { padding: 0.5rem 0; text-decoration: none; }
+.tabs a:hover { text-decoration: underline; }
+.tabs a[aria-current] { color: var(--ink); font-weight: 600; }
+.book { display: grid; grid-template-columns: 120px 1fr; gap: 1.25rem; align-items: start; margin: 1.5rem 0; }
+.book + .book { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.book img { display: block; width: 120px; height: 180px; object-fit: cover; background: var(--line); border-radius: 4px; }
+.book h2 { margin: 0; padding: 0; border: 0; }
+.book p { margin: 0.5rem 0; }
+.book .when { margin: 0 0 0.2rem; font: 0.9rem var(--sans); color: var(--accent); }
+.book .by { margin-top: 0.1rem; color: var(--soft); }
+td:last-child.n, th:last-child.n { text-align: right; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+legend { padding: 0; margin-bottom: 0.3rem; }
+@media (max-width: 30rem) { .book { grid-template-columns: 84px 1fr; gap: 1rem; } .book img { width: 84px; height: 126px; } }

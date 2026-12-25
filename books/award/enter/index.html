@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter a book · The Liber Award</title>
+<meta name="description" content="Enter your Liber book for the monthly award. Free, for any author or publisher.">
+<!-- site:head -->
+<link rel="icon" href="/read/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/read/apple-touch-icon.png">
+<link rel="canonical" href="https://liberfree.org/award/enter/">
+<meta property="og:url" content="https://liberfree.org/award/enter/">
+<meta property="og:site_name" content="Liber">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enter a book · The Liber Award">
+<meta property="og:description" content="Enter your Liber book for the monthly award. Free, for any author or publisher.">
+<meta property="og:image" content="https://liberfree.org/site/share.png">
+<meta property="og:image:alt" content="Liber. Free the book.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site/site.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /site:head -->
+<link rel="stylesheet" href="/award/award.css">
+</head>
+<body>
+<!-- site:header -->
+<header class="site-head"><a class="brand" href="/">LIBER</a>
+<nav aria-label="Site"><a href="/read/">Read</a><a href="/write/">Write</a><a href="/authors/" aria-current="true">Authors</a><a href="/spec/">Spec</a><a href="/help/">Help</a></nav></header>
+<!-- /site:header -->
+<main>
+<nav class="tabs" aria-label="The Liber Award"><a href="/award/">The award</a><a href="/award/rules/">Rules</a><a href="/award/enter/" aria-current="page">Enter a book</a><a href="/award/winners/">Past winners</a><a href="/award/judges/">Judges</a></nav>
+  <h1>Enter a book</h1>
+  <p class="lede">Entry is free. For the March 1, 2027 award, send your book by February 15, 11:59 PM Eastern.</p>
+  <p>First, drop your .liber file on <a href="/check/">Check a book</a>. It needs to pass with no errors. If you want help getting there, say so below.</p>
+
+  <form id="f" class="ask" novalidate>
+    <label>Your name, as on the book
+      <input name="author_name" required maxlength="120" autocomplete="name">
+    </label>
+    <label>Book title
+      <input name="book_title" required maxlength="200">
+    </label>
+    <label>Link to the book
+      <input name="book_url" type="url" required maxlength="500" placeholder="https://">
+      <small>Where readers can open or buy it.</small>
+    </label>
+    <label>Free copy for the judges (optional)
+      <input name="judge_copy" maxlength="500" placeholder="A download link or a coupon code">
+      <small>If the book is for sale. Only the judges see this.</small>
+    </label>
+    <label>What should we look at first?
+      <textarea name="showcase" rows="4" required maxlength="2000" placeholder="The map in chapter 3 follows the journey; I read chapter 1 aloud myself"></textarea>
+      <small>The parts of your book that use the format best.</small>
+    </label>
+    <fieldset>
+      <legend>Did AI make any of it?</legend>
+      <label class="check"><input type="radio" name="ai_use" value="none"><span>No</span></label>
+      <label class="check"><input type="radio" name="ai_use" value="some"><span>Some of it, such as notes, pictures or a translation</span></label>
+      <label class="check"><input type="radio" name="ai_use" value="text"><span>AI wrote some or all of the main text</span></label>
+    </fieldset>
+    <label>What did AI make? (if any)
+      <input name="ai_note" maxlength="500">
+    </label>
+    <fieldset>
+      <legend>Help from Sideways</legend>
+      <label class="check"><input type="radio" name="sideways_help" value="no" checked><span>No help needed</span></label>
+      <label class="check"><input type="radio" name="sideways_help" value="wanted"><span>I’d like free help getting the book ready</span></label>
+      <label class="check"><input type="radio" name="sideways_help" value="had"><span>Sideways has already worked on this book</span></label>
+      <small>Your answer does not affect the score. <a href="/award/rules/#help">How it works</a></small>
+    </fieldset>
+    <label>Contact email
+      <input name="contact_email" type="email" required maxlength="254" autocomplete="email">
+      <small>We use it to reply and tell you the result. Never shown, and shared only with Sideways if you ask for its help.</small>
+    </label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="rights_ok">
+      <span>I am 18 or older, and I wrote this book or hold the rights to publish it.</span>
+    </label>
+    <label class="check"><input type="checkbox" name="rules_ok">
+      <span>I have read the <a href="/award/rules/">rules</a> and agree to them.</span>
+    </label>
+    <button type="submit" class="primary">Send entry</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="small">We keep these details only to judge the award and reply to you, and delete them on request.</p>
+  </form>
+</main>
+<!-- site:footer -->
+<footer class="site-foot">
+<nav aria-label="More"><a href="/check/">Check a book</a><a href="/plugin/">Claude plugin</a><a href="/extensions/">Extensions</a><a href="/award/">The Liber Award</a><a href="/components/">Components</a><a href="/stores/">Add a store</a><a href="https://github.com/liberfree-org/liber">GitHub</a><a href="https://github.com/liberfree-org/liber/discussions">Discuss</a></nav>
+<p>Liber is an open book format. Code MIT, words CC BY 4.0, The Liber contributors. We count visits without cookies or personal data.</p>
+</footer>
+<!-- /site:footer -->
+<script>
+(function () {
+  var API = "https://hxoagtvagflcnkedhasl.supabase.co/rest/v1/award_entries",
+      KEY = "sb_publishable_7t3f-6kOy1rO5jDcrWRzQw_IkZ8-5ic";
+  var f = document.getElementById("f"), st = document.getElementById("status"), btn = f.querySelector("button");
+  function say(msg, cls) { st.textContent = msg; st.className = cls || ""; }
+  function v(n) { return f[n].value.trim(); }
+  function stop(field, msg) { (field.focus ? field : field[0]).focus(); say(msg, "err"); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f.website.value) { f.reset(); return say("Thanks, your book is entered.", "ok"); }
+    if (v("author_name").length < 2) return stop(f.author_name, "Please add your name as it appears on the book.");
+    if (!v("book_title")) return stop(f.book_title, "Please add the book’s title.");
+    if (!/^https?:\/\/\S+\.\S+/i.test(v("book_url"))) return stop(f.book_url, "Please add a link to the book, starting with https://");
+    if (!v("showcase")) return stop(f.showcase, "Please tell us what to look at first.");
+    if (!f.ai_use.value) return stop(f.ai_use, "Please say whether AI made any of the book.");
+    if (f.ai_use.value !== "none" && !v("ai_note")) return stop(f.ai_note, "Please say what AI made.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("contact_email"))) return stop(f.contact_email, "Please add an email we can reply to.");
+    if (!f.rights_ok.checked) return stop(f.rights_ok, "Please confirm your age and that you hold the rights.");
+    if (!f.rules_ok.checked) return stop(f.rules_ok, "Please confirm you agree to the rules.");
+    btn.disabled = true; btn.textContent = "Sending…"; say("");
+    fetch(API, {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        author_name: v("author_name"), book_title: v("book_title"), book_url: v("book_url"), judge_copy: v("judge_copy") || null,
+        showcase: v("showcase"), ai_use: f.ai_use.value, ai_note: v("ai_note") || null, sideways_help: f.sideways_help.value,
+        contact_email: v("contact_email"), rights_ok: true, rules_ok: true
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); say("Thanks, your book is entered. We will email you the result.", "ok");
+    }).catch(function () {
+      say("Couldn’t send just now. Your answers are still here; please try again in a few minutes.", "err");
+    }).then(function () { btn.disabled = false; btn.textContent = "Send entry"; });
+  });
+})();
+</script>
+</body>
+</html>
