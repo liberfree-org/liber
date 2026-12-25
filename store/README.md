@@ -10,6 +10,7 @@ for now so the store build can read the open book sources in `../books`; it can 
   `bookstream_config.shared_payment_link`). Each priced book also needs a `paid_books` row (price_cents 99).
   A new book: `"price": 99`, that `checkoutUrl`, a `preview` list (first chapters, about 10% of the words, at most 5, never the whole book),
   plus a `paid_books` row.
+  When a book becomes free or stops being free, run `node ../tools/site/free-books.mjs`: it updates the free list in the Liber reader (`books/read/catalog.json`), and GitHub fails the pull request if you forget.
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
