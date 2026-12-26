@@ -1,0 +1,819 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Aeneas’s voyage from Troy to the Tiber, leg by leg, and the places of the war in Latium.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Legendary places are put where tradition puts them and marked uncertain where it matters. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "troy",
+ "author": "Virgil",
+ "view": {
+  "center": [
+   18.0,
+   39.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "East",
+   "about": "The city near the entrance to the Dardanelles whose fall starts the journey.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0002",
+    "c004-p0003",
+    "c005-p0009",
+    "c006-p0004",
+    "c007-p0016",
+    "c008-p0007",
+    "c009-p0009",
+    "c010-p0004",
+    "c011-p0017",
+    "c012-p0052"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "ida",
+   "name": "Mount Ida",
+   "lat": 39.7,
+   "lon": 26.85,
+   "region": "East",
+   "about": "The wooded mountain south of Troy, where the fleet is built.",
+   "named": [
+    "c003-p0002",
+    "c009-p0007"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "antandros",
+   "name": "Antandros",
+   "lat": 39.57,
+   "lon": 26.79,
+   "region": "East",
+   "about": "A harbor town below Mount Ida.",
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "tenedos",
+   "name": "Tenedos",
+   "lat": 39.83,
+   "lon": 26.04,
+   "region": "East",
+   "about": "The small island off Troy behind which the Greek fleet hides.",
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "aenos",
+   "name": "Aenos, in Thrace",
+   "lat": 40.72,
+   "lon": 26.08,
+   "region": "East",
+   "about": "The first landing. The town of Enez in Turkey keeps the name.",
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "delos",
+   "name": "Delos",
+   "lat": 37.396,
+   "lon": 25.269,
+   "region": "East",
+   "about": "Apollo’s sacred island, with a famous oracle.",
+   "named": [
+    "c003-p0001",
+    "c004-p0011"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.3,
+   "lon": 24.9,
+   "region": "East",
+   "about": "The Trojans try to settle here, taking it for their ancestral home. The site of their short-lived town is a guess.",
+   "approx": true,
+   "named": [
+    "c003-p0001",
+    "c006-p0002"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "argos",
+   "name": "Argos and Mycenae",
+   "lat": 37.68,
+   "lon": 22.74,
+   "region": "East",
+   "about": "Cities of the Greek leaders, and Juno’s favorite ground.",
+   "named": [
+    "c001-p0004",
+    "c002-p0006",
+    "c006-p0030",
+    "c007-p0016",
+    "c010-p0059",
+    "c011-p0019"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre",
+   "lat": 33.27,
+   "lon": 35.2,
+   "region": "East",
+   "about": "The Phoenician city from which Dido fled.",
+   "named": [
+    "c001-p0021",
+    "c004-p0034"
+   ],
+   "first": "c001-p0021"
+  },
+  {
+   "id": "strophades",
+   "name": "The Strophades",
+   "lat": 37.25,
+   "lon": 21.01,
+   "region": "Voyage",
+   "about": "Two tiny islands in the Ionian Sea, here the home of the Harpies.",
+   "named": [
+    "c003-p0012"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "lat": 38.367,
+   "lon": 20.72,
+   "region": "Voyage",
+   "about": "The island of Ulysses, passed with a curse.",
+   "named": [
+    "c003-p0014"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "actium",
+   "name": "Actium and Leucate",
+   "lat": 38.95,
+   "lon": 20.74,
+   "region": "Voyage",
+   "about": "The headlands where the Trojans hold games, and where Augustus would later win his great sea battle.",
+   "named": [
+    "c003-p0014",
+    "c008-p0025"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "corcyra",
+   "name": "Phaeacia (Corfu)",
+   "lat": 39.6,
+   "lon": 19.86,
+   "region": "Voyage",
+   "about": "The island of Homer’s Phaeacians, usually taken to be Corfu.",
+   "approx": true,
+   "named": [
+    "c003-p0014"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "buthrotum",
+   "name": "Buthrotum",
+   "lat": 39.745,
+   "lon": 20.02,
+   "region": "Voyage",
+   "about": "A town in Epirus, now Butrint in Albania, where Helenus rules.",
+   "named": [
+    "c003-p0015"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "landfall",
+   "name": "Minerva’s temple",
+   "lat": 40.01,
+   "lon": 18.43,
+   "region": "Voyage",
+   "about": "The first sight of Italy, in the heel. Usually placed near Castro.",
+   "approx": true,
+   "named": [
+    "c003-p0028"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "aetna",
+   "name": "Mount Etna",
+   "lat": 37.75,
+   "lon": 15.0,
+   "region": "Voyage",
+   "about": "The volcano of eastern Sicily, near the land of the Cyclops.",
+   "named": [
+    "c003-p0029",
+    "c008-p0016"
+   ],
+   "first": "c003-p0029"
+  },
+  {
+   "id": "charybdis",
+   "name": "Scylla and Charybdis",
+   "lat": 38.25,
+   "lon": 15.63,
+   "region": "Voyage",
+   "about": "The monster and the whirlpool, traditionally in the Strait of Messina.",
+   "approx": true,
+   "named": [
+    "c001-p0013",
+    "c003-p0020",
+    "c005-p0006",
+    "c011-p0019"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "pachynus",
+   "name": "Cape Pachynus",
+   "lat": 36.69,
+   "lon": 15.13,
+   "region": "Voyage",
+   "about": "The southeastern tip of Sicily.",
+   "named": [
+    "c003-p0020",
+    "c007-p0019"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "drepanum",
+   "name": "Drepanum",
+   "lat": 38.017,
+   "lon": 12.515,
+   "region": "Voyage",
+   "about": "A harbor in western Sicily, now Trapani.",
+   "major": true,
+   "named": [
+    "c003-p0034"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "eryx",
+   "name": "Mount Eryx",
+   "lat": 38.037,
+   "lon": 12.59,
+   "region": "Voyage",
+   "about": "A mountain above Drepanum with a famous temple of Venus.",
+   "named": [
+    "c005-p0019",
+    "c012-p0063"
+   ],
+   "first": "c005-p0019"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.853,
+   "lon": 10.32,
+   "region": "Voyage",
+   "about": "Dido’s new city, near modern Tunis.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c004-p0001",
+    "c006-p0030",
+    "c010-p0003"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cumae",
+   "name": "Cumae and Lake Avernus",
+   "lat": 40.848,
+   "lon": 14.054,
+   "region": "Italy",
+   "about": "The Sibyl’s cave and, close by, the lake where the way to the underworld begins.",
+   "named": [
+    "c003-p0021",
+    "c006-p0002"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "caieta",
+   "name": "Caieta",
+   "lat": 41.21,
+   "lon": 13.58,
+   "region": "Italy",
+   "about": "Now Gaeta, named here for Aeneas’s old nurse.",
+   "named": [
+    "c006-p0032",
+    "c007-p0002"
+   ],
+   "first": "c006-p0032"
+  },
+  {
+   "id": "circeii",
+   "name": "Circe’s coast",
+   "lat": 41.235,
+   "lon": 13.07,
+   "region": "Italy",
+   "about": "Mount Circeo, traditionally the home of the enchantress Circe.",
+   "approx": true,
+   "named": [
+    "c003-p0019",
+    "c007-p0003"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "tiber",
+   "name": "The Tiber’s mouth",
+   "lat": 41.74,
+   "lon": 12.24,
+   "region": "Italy",
+   "about": "Where the Trojans land and build their camp.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c007-p0023"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "laurentum",
+   "name": "Laurentum",
+   "lat": 41.68,
+   "lon": 12.43,
+   "region": "Italy",
+   "about": "The city of King Latinus. Its exact site is uncertain.",
+   "approx": true,
+   "named": [
+    "c007-p0007",
+    "c008-p0002",
+    "c010-p0050",
+    "c011-p0007",
+    "c012-p0005"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "ardea",
+   "name": "Ardea",
+   "lat": 41.61,
+   "lon": 12.545,
+   "region": "Italy",
+   "about": "Turnus’s city, south of Rome.",
+   "named": [
+    "c007-p0023",
+    "c009-p0048"
+   ],
+   "first": "c007-p0023"
+  },
+  {
+   "id": "rome",
+   "name": "Pallanteum (Rome)",
+   "lat": 41.889,
+   "lon": 12.487,
+   "region": "Italy",
+   "about": "Evander’s village on the hill where Rome will grow.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c004-p0020",
+    "c005-p0027",
+    "c006-p0029",
+    "c007-p0042",
+    "c008-p0004",
+    "c009-p0043",
+    "c010-p0003",
+    "c012-p0017"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "alba",
+   "name": "Alba Longa",
+   "lat": 41.75,
+   "lon": 12.66,
+   "region": "Italy",
+   "about": "The city Ascanius is to found in the Alban Hills.",
+   "approx": true,
+   "named": [
+    "c001-p0018"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "caere",
+   "name": "Caere",
+   "lat": 42.0,
+   "lon": 12.1,
+   "region": "Italy",
+   "about": "An Etruscan city, once ruled by Mezentius. Now Cerveteri.",
+   "named": [
+    "c008-p0018",
+    "c010-p0016"
+   ],
+   "first": "c008-p0018"
+  },
+  {
+   "id": "mantua",
+   "name": "Mantua",
+   "lat": 45.157,
+   "lon": 10.79,
+   "region": "Italy",
+   "about": "The town in northern Italy near which Virgil was born.",
+   "named": [
+    "c010-p0018"
+   ],
+   "first": "c010-p0018"
+  },
+  {
+   "id": "arpi",
+   "name": "Argyripa (Arpi)",
+   "lat": 41.54,
+   "lon": 15.55,
+   "region": "Italy",
+   "about": "The city founded in southern Italy by the Greek Diomedes.",
+   "named": [
+    "c011-p0019"
+   ],
+   "first": "c011-p0019"
+  },
+  {
+   "id": "privernum",
+   "name": "Privernum",
+   "lat": 41.47,
+   "lon": 13.18,
+   "region": "Italy",
+   "about": "Camilla’s birthplace among the Volscians.",
+   "named": [
+    "c011-p0033"
+   ],
+   "first": "c011-p0033"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0004",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "argos"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "route",
+   "route": [
+    "drepanum",
+    "carthage"
+   ],
+   "label": "Storm-driven to Africa"
+  },
+  {
+   "at": "c001-p0012",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c001-p0021",
+   "kind": "mention",
+   "place": "tyre"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "troy"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "tenedos"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "route",
+   "route": [
+    "troy",
+    "antandros",
+    "aenos"
+   ],
+   "label": "From Troy to Thrace"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "antandros"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "aenos"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "route",
+   "route": [
+    "aenos",
+    "delos"
+   ],
+   "label": "To Delos"
+  },
+  {
+   "at": "c003-p0006",
+   "kind": "scene",
+   "place": "delos"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "crete"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "route",
+   "route": [
+    "delos",
+    "crete"
+   ],
+   "label": "Through the Cyclades to Crete"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "scene",
+   "place": "strophades"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "route",
+   "route": [
+    "crete",
+    "strophades"
+   ],
+   "label": "Blown to the Strophades"
+  },
+  {
+   "at": "c003-p0014",
+   "kind": "route",
+   "route": [
+    "strophades",
+    "ithaca",
+    "actium"
+   ],
+   "label": "North past Ithaca to Actium"
+  },
+  {
+   "at": "c003-p0014",
+   "kind": "route",
+   "route": [
+    "actium",
+    "corcyra",
+    "buthrotum"
+   ],
+   "label": "Along Epirus to Buthrotum"
+  },
+  {
+   "at": "c003-p0014",
+   "kind": "mention",
+   "place": "ithaca"
+  },
+  {
+   "at": "c003-p0014",
+   "kind": "mention",
+   "place": "actium"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "scene",
+   "place": "buthrotum"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "charybdis"
+  },
+  {
+   "at": "c003-p0027",
+   "kind": "route",
+   "route": [
+    "buthrotum",
+    "landfall"
+   ],
+   "label": "Across to Italy"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "scene",
+   "place": "aetna"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "route",
+   "route": [
+    "landfall",
+    "aetna"
+   ],
+   "label": "Around the south of Italy to Sicily"
+  },
+  {
+   "at": "c003-p0034",
+   "kind": "route",
+   "route": [
+    "aetna",
+    "pachynus",
+    "drepanum"
+   ],
+   "label": "Around Sicily to Drepanum"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "route",
+   "route": [
+    "carthage",
+    "drepanum"
+   ],
+   "label": "Back to Sicily"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "drepanum"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "mention",
+   "place": "eryx"
+  },
+  {
+   "at": "c005-p0040",
+   "kind": "route",
+   "route": [
+    "drepanum",
+    "cumae"
+   ],
+   "label": "From Sicily to Cumae"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "cumae"
+  },
+  {
+   "at": "c006-p0032",
+   "kind": "route",
+   "route": [
+    "cumae",
+    "caieta"
+   ],
+   "label": "Up the coast to Caieta"
+  },
+  {
+   "at": "c007-p0003",
+   "kind": "route",
+   "route": [
+    "caieta",
+    "circeii",
+    "tiber"
+   ],
+   "label": "Past Circe’s shore to the Tiber"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "scene",
+   "place": "tiber"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "mention",
+   "place": "tiber"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "scene",
+   "place": "laurentum"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "route",
+   "route": [
+    "tiber",
+    "rome"
+   ],
+   "label": "Up the Tiber to Evander"
+  },
+  {
+   "at": "c008-p0018",
+   "kind": "mention",
+   "place": "caere"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "route",
+   "route": [
+    "rome",
+    "caere"
+   ],
+   "label": "To the Etruscan camp near Caere"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "scene",
+   "place": "tiber"
+  },
+  {
+   "at": "c010-p0013",
+   "kind": "route",
+   "route": [
+    "caere",
+    "tiber"
+   ],
+   "label": "Back by sea to the camp"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "mention",
+   "place": "mantua"
+  },
+  {
+   "at": "c011-p0019",
+   "kind": "mention",
+   "place": "arpi"
+  },
+  {
+   "at": "c011-p0025",
+   "kind": "scene",
+   "place": "laurentum"
+  },
+  {
+   "at": "c011-p0033",
+   "kind": "mention",
+   "place": "privernum"
+  }
+ ]
+}
