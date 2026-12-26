@@ -1,0 +1,756 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Harker’s road to the Carpathians, the Demeter’s voyage to Whitby, London, and the far side of the Black Sea.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bistritz",
+ "trail": false,
+ "author": "Stoker",
+ "view": {
+  "center": [
+   12,
+   47.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Road East",
+   "about": "Harker leaves by the evening train on 1 May.",
+   "zoom": 6,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Road East",
+   "about": "Harker arrives an hour late early on 2 May.",
+   "zoom": 6,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "lat": 47.498,
+   "lon": 19.04,
+   "region": "Road East",
+   "about": "The Danube city where Harker feels he is leaving the West.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c005-p0021",
+    "c010-p0048",
+    "c011-p0003",
+    "c020-p0049",
+    "c025-p0005"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "klausenburgh",
+   "name": "Klausenburgh (Cluj)",
+   "lat": 46.771,
+   "lon": 23.59,
+   "region": "Road East",
+   "about": "Harker stops the night at the Hotel Royale and eats a chicken dish with red pepper.",
+   "zoom": 7,
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "bistritz",
+   "name": "Bistritz (Bistrița)",
+   "lat": 47.135,
+   "lon": 24.5,
+   "region": "Carpathians",
+   "about": "The frontier town where the Count’s first letter waits at the Golden Krone.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c005-p0004",
+    "c006-p0007",
+    "c028-p0086",
+    "c029-p0004"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "borgo",
+   "name": "The Borgo Pass",
+   "lat": 47.263,
+   "lon": 25.0,
+   "region": "Carpathians",
+   "about": "The mountain road toward Bukovina, where the Count’s carriage meets the coach.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0010",
+    "c006-p0052",
+    "c028-p0075",
+    "c029-p0008"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "castle",
+   "name": "Castle Dracula",
+   "lat": 47.11,
+   "lon": 25.24,
+   "region": "Carpathians",
+   "about": "Stoker’s invented castle on a great rock. Placed roughly, in the mountains south of the Borgo Pass.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0006",
+    "c006-p0052",
+    "c008-p0055",
+    "c026-p0010",
+    "c027-p0071",
+    "c028-p0086"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "whitby",
+   "name": "Whitby",
+   "lat": 54.486,
+   "lon": -0.613,
+   "region": "England",
+   "about": "The Yorkshire port with its ruined abbey, steep steps, and churchyard on the East Cliff.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c004-p0052",
+    "c005-p0021",
+    "c008-p0004",
+    "c009-p0006",
+    "c010-p0025",
+    "c011-p0005",
+    "c013-p0085",
+    "c015-p0074",
+    "c016-p0030",
+    "c019-p0006",
+    "c020-p0048",
+    "c021-p0046",
+    "c023-p0063",
+    "c028-p0008"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "robinhood",
+   "name": "Robin Hood’s Bay",
+   "lat": 54.434,
+   "lon": -0.537,
+   "region": "England",
+   "about": "A fishing village down the coast, the end of a long walk for Mina and Lucy.",
+   "zoom": 9,
+   "named": [
+    "c009-p0007",
+    "c010-p0004"
+   ],
+   "first": "c009-p0007"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.722,
+   "lon": -3.529,
+   "region": "England",
+   "about": "The cathedral city in Devon where Mr. Hawkins has his practice.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c004-p0037",
+    "c005-p0011",
+    "c010-p0051",
+    "c014-p0061",
+    "c015-p0073",
+    "c016-p0011",
+    "c019-p0053",
+    "c022-p0012",
+    "c027-p0071"
+   ],
+   "first": "c004-p0037"
+  },
+  {
+   "id": "purfleet",
+   "name": "Purfleet",
+   "lat": 51.481,
+   "lon": 0.236,
+   "region": "London",
+   "about": "East of London on the Thames, the setting for Carfax, the Count’s old house, which is invented.",
+   "zoom": 12,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0047",
+    "c010-p0028",
+    "c013-p0074",
+    "c019-p0068",
+    "c020-p0051",
+    "c022-p0004",
+    "c023-p0059",
+    "c024-p0017",
+    "c025-p0013",
+    "c029-p0012"
+   ],
+   "first": "c004-p0047"
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoological Gardens",
+   "lat": 51.535,
+   "lon": -0.156,
+   "region": "London",
+   "about": "London Zoo in Regent’s Park, home of the wolf Bersicker.",
+   "zoom": 13,
+   "named": [
+    "c013-p0031",
+    "c017-p0014"
+   ],
+   "first": "c013-p0031"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead Heath",
+   "lat": 51.561,
+   "lon": -0.163,
+   "region": "London",
+   "about": "The high open common in north London, near the churchyard Stoker calls Kingstead.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c015-p0102",
+    "c016-p0095",
+    "c017-p0042"
+   ],
+   "first": "c015-p0102"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.506,
+   "lon": -0.146,
+   "region": "London",
+   "about": "A grand street in the West End, running from the Circus to Hyde Park Corner.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c015-p0076",
+    "c017-p0059",
+    "c022-p0013",
+    "c024-p0017"
+   ],
+   "first": "c015-p0076"
+  },
+  {
+   "id": "walworth",
+   "name": "Walworth",
+   "lat": 51.488,
+   "lon": -0.093,
+   "region": "London",
+   "about": "South of the river, where Harker tracks down the carter Sam Bloxam.",
+   "zoom": 13,
+   "named": [
+    "c014-p0071",
+    "c022-p0004",
+    "c024-p0033"
+   ],
+   "first": "c014-p0071"
+  },
+  {
+   "id": "bermondsey",
+   "name": "Bermondsey",
+   "lat": 51.498,
+   "lon": -0.064,
+   "region": "London",
+   "about": "A riverside district where some of the boxes are sent.",
+   "zoom": 13,
+   "named": [
+    "c022-p0004",
+    "c024-p0031",
+    "c025-p0024"
+   ],
+   "first": "c022-p0004"
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End",
+   "lat": 51.525,
+   "lon": -0.035,
+   "region": "London",
+   "about": "An East End district where more of the boxes are sent.",
+   "zoom": 13,
+   "named": [
+    "c022-p0004",
+    "c024-p0031",
+    "c025-p0024"
+   ],
+   "first": "c022-p0004"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.125,
+   "region": "London",
+   "about": "A London station for boat trains to the Continent.",
+   "zoom": 14,
+   "named": [
+    "c027-p0033"
+   ],
+   "first": "c027-p0033"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.372,
+   "lon": 4.894,
+   "region": "Europe",
+   "about": "Van Helsing’s home city.",
+   "zoom": 6,
+   "named": [
+    "c011-p0056",
+    "c012-p0043",
+    "c013-p0026",
+    "c015-p0090",
+    "c016-p0108",
+    "c017-p0012",
+    "c018-p0018"
+   ],
+   "first": "c011-p0056"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "A stop on the railway route east, where the Orient Express starts.",
+   "zoom": 6,
+   "named": [
+    "c027-p0033"
+   ],
+   "first": "c027-p0033"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.35,
+   "region": "Sea",
+   "about": "The straits where the Demeter passes out of the Mediterranean.",
+   "zoom": 6,
+   "named": [
+    "c009-p0036",
+    "c028-p0032"
+   ],
+   "first": "c009-p0027"
+  },
+  {
+   "id": "matapan",
+   "name": "Cape Matapan",
+   "lat": 36.388,
+   "lon": 22.483,
+   "region": "Sea",
+   "about": "The southern tip of mainland Greece.",
+   "zoom": 6,
+   "named": [
+    "c009-p0030"
+   ],
+   "first": "c009-p0027"
+  },
+  {
+   "id": "bosphorus",
+   "name": "The Bosphorus",
+   "lat": 41.09,
+   "lon": 29.06,
+   "region": "Sea",
+   "about": "The strait at Constantinople, where Turkish officers board and expect their tip.",
+   "zoom": 7,
+   "named": [
+    "c009-p0028",
+    "c028-p0034"
+   ],
+   "first": "c009-p0027"
+  },
+  {
+   "id": "dardanelles",
+   "name": "The Dardanelles",
+   "lat": 40.2,
+   "lon": 26.4,
+   "region": "Sea",
+   "about": "The second Turkish strait, leading to the Aegean.",
+   "zoom": 7,
+   "named": [
+    "c009-p0029",
+    "c027-p0038",
+    "c028-p0032"
+   ],
+   "first": "c009-p0027"
+  },
+  {
+   "id": "varna",
+   "name": "Varna",
+   "lat": 43.205,
+   "lon": 27.915,
+   "region": "Black Sea",
+   "about": "A Bulgarian port on the Black Sea, where ships load for England.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0021",
+    "c009-p0020",
+    "c019-p0071",
+    "c026-p0018",
+    "c027-p0033",
+    "c028-p0004"
+   ],
+   "first": "c005-p0021"
+  },
+  {
+   "id": "galatz",
+   "name": "Galatz (Galați)",
+   "lat": 45.435,
+   "lon": 28.05,
+   "region": "Black Sea",
+   "about": "The Romanian river port on the Danube, near the mouth of the Sereth.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c027-p0064",
+    "c028-p0004"
+   ],
+   "first": "c027-p0064"
+  },
+  {
+   "id": "fundu",
+   "name": "Fundu",
+   "lat": 46.52,
+   "lon": 26.95,
+   "region": "Carpathians",
+   "about": "A river point where the Bistritza joins the Sereth, as the story has it. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c028-p0075"
+   ],
+   "first": "c028-p0075"
+  },
+  {
+   "id": "veresti",
+   "name": "Veresti (Verești)",
+   "lat": 47.57,
+   "lon": 26.38,
+   "region": "Carpathians",
+   "about": "A railway stop where the road to the mountains begins.",
+   "zoom": 7,
+   "named": [
+    "c028-p0091",
+    "c029-p0008"
+   ],
+   "first": "c028-p0091"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bistritz"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "route",
+   "route": [
+    "munich",
+    "vienna",
+    "budapest",
+    "klausenburgh",
+    "bistritz"
+   ],
+   "label": "Harker’s journey out, by train"
+  },
+  {
+   "at": "c003-p0025",
+   "kind": "route",
+   "route": [
+    "bistritz",
+    "borgo",
+    "castle"
+   ],
+   "label": "Harker’s coach and carriage to the castle"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "castle"
+  },
+  {
+   "at": "c004-p0047",
+   "kind": "mention",
+   "place": "purfleet"
+  },
+  {
+   "at": "c004-p0052",
+   "kind": "mention",
+   "place": "whitby"
+  },
+  {
+   "at": "c005-p0011",
+   "kind": "mention",
+   "place": "exeter"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "purfleet"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "whitby"
+  },
+  {
+   "at": "c009-p0027",
+   "kind": "route",
+   "route": [
+    "varna",
+    "bosphorus",
+    "dardanelles",
+    "matapan",
+    "gibraltar",
+    "whitby"
+   ],
+   "label": "The voyage of the Demeter"
+  },
+  {
+   "at": "c009-p0064",
+   "kind": "mention",
+   "place": "robinhood"
+  },
+  {
+   "at": "c010-p0028",
+   "kind": "mention",
+   "place": "purfleet"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "scene",
+   "place": "budapest"
+  },
+  {
+   "at": "c011-p0024",
+   "kind": "scene",
+   "place": "purfleet"
+  },
+  {
+   "at": "c011-p0083",
+   "kind": "mention",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c013-p0031",
+   "kind": "mention",
+   "place": "zoo"
+  },
+  {
+   "at": "c014-p0063",
+   "kind": "scene",
+   "place": "exeter"
+  },
+  {
+   "at": "c014-p0063",
+   "kind": "route",
+   "route": [
+    "budapest",
+    "exeter"
+   ],
+   "label": "The Harkers come home"
+  },
+  {
+   "at": "c015-p0073",
+   "kind": "scene",
+   "place": "exeter"
+  },
+  {
+   "at": "c015-p0102",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c017-p0019",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c019-p0057",
+   "kind": "scene",
+   "place": "purfleet"
+  },
+  {
+   "at": "c022-p0011",
+   "kind": "mention",
+   "place": "walworth"
+  },
+  {
+   "at": "c024-p0031",
+   "kind": "mention",
+   "place": "bermondsey"
+  },
+  {
+   "at": "c024-p0031",
+   "kind": "mention",
+   "place": "mileend"
+  },
+  {
+   "at": "c024-p0062",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c025-p0033",
+   "kind": "scene",
+   "place": "purfleet"
+  },
+  {
+   "at": "c026-p0042",
+   "kind": "mention",
+   "place": "varna"
+  },
+  {
+   "at": "c027-p0033",
+   "kind": "scene",
+   "place": "varna"
+  },
+  {
+   "at": "c027-p0033",
+   "kind": "route",
+   "route": [
+    "charing",
+    "paris",
+    "budapest",
+    "varna"
+   ],
+   "label": "The hunters race east"
+  },
+  {
+   "at": "c027-p0046",
+   "kind": "mention",
+   "place": "dardanelles"
+  },
+  {
+   "at": "c028-p0012",
+   "kind": "route",
+   "route": [
+    "varna",
+    "galatz"
+   ],
+   "label": "The night train to Galatz"
+  },
+  {
+   "at": "c028-p0022",
+   "kind": "scene",
+   "place": "galatz"
+  },
+  {
+   "at": "c028-p0081",
+   "kind": "route",
+   "route": [
+    "galatz",
+    "fundu"
+   ],
+   "label": "The launch and the riders follow the river"
+  },
+  {
+   "at": "c028-p0115",
+   "kind": "scene",
+   "place": "veresti"
+  },
+  {
+   "at": "c028-p0115",
+   "kind": "route",
+   "route": [
+    "galatz",
+    "veresti",
+    "borgo"
+   ],
+   "label": "Mina and Van Helsing by train and carriage"
+  },
+  {
+   "at": "c029-p0014",
+   "kind": "scene",
+   "place": "borgo"
+  },
+  {
+   "at": "c029-p0019",
+   "kind": "route",
+   "route": [
+    "borgo",
+    "castle"
+   ],
+   "label": "The last stage to the castle"
+  },
+  {
+   "at": "c029-p0047",
+   "kind": "scene",
+   "place": "castle"
+  }
+ ]
+}

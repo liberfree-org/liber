@@ -177,7 +177,15 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words and Spanish and Maori terms, South American places and peoples, early nineteenth-century science and the scientists Darwin cites, explained in a line or two, with a few pointers to how Darwin’s ideas take shape.",
+      "about": "Old words, Spanish and Māori terms, South American places and peoples, and the science of Darwin’s day are explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see the officers, passengers, hosts, and scientists who appear in Darwin’s journal.",
       "ai": true,
       "on": false
     },
@@ -185,9 +193,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Voyage map",
-      "about": "The Beagle’s voyage round the world, 1831–36, with the main places Darwin visits. The map button lights up when the Beagle moves on.",
+      "about": "The map follows the Beagle round the world from 1831 to 1836, through Brazil, Patagonia, the Galápagos, and the other main places Darwin visits.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Spanish words, natural history names, and old geology terms are explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     }
   ],
   "extras": [
@@ -224,8 +241,20 @@
       "title": "My Notes"
     },
     {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -240,5 +269,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

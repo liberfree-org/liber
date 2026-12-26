@@ -1,0 +1,609 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Tom’s and Sophia’s roads from Somerset to London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paradise",
+ "trail": false,
+ "author": "Fielding",
+ "view": {
+  "center": [
+   -1.5,
+   51.7
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paradise",
+   "name": "Paradise Hall",
+   "lat": 51.13,
+   "lon": -2.62,
+   "region": "West",
+   "about": "Squire Allworthy’s house in Somerset, on the southeast side of a hill. The house is invented and its position is a guess; Squire Western lives a few miles off.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c022-p0006",
+    "c045-p0007",
+    "c092-p0023",
+    "c094-p0016",
+    "c104-p0005",
+    "c107-p0002",
+    "c124-p0011",
+    "c127-p0021",
+    "c138-p0005",
+    "c143-p0016",
+    "c150-p0006",
+    "c172-p0011",
+    "c183-p0010"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "mark",
+   "name": "Mark",
+   "lat": 51.228,
+   "lon": -2.89,
+   "region": "West",
+   "about": "The Somerset village where the Man of the Hill was born.",
+   "named": [
+    "c107-p0002"
+   ],
+   "first": "c107-p0002"
+  },
+  {
+   "id": "bridgewater",
+   "name": "Bridgwater",
+   "lat": 51.128,
+   "lon": -3.003,
+   "region": "West",
+   "about": "Where the Man of the Hill joined the Duke of Monmouth’s rising in 1685.",
+   "named": [
+    "c110-p0019"
+   ],
+   "first": "c110-p0019"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "West",
+   "about": "The spa town where the Fitzpatricks met and married.",
+   "named": [
+    "c053-p0010",
+    "c077-p0017",
+    "c092-p0023",
+    "c109-p0024",
+    "c115-p0005",
+    "c119-p0008",
+    "c122-p0010",
+    "c125-p0003",
+    "c126-p0013",
+    "c127-p0020",
+    "c133-p0005",
+    "c134-p0007",
+    "c135-p0002",
+    "c137-p0025",
+    "c138-p0020",
+    "c140-p0009",
+    "c146-p0013",
+    "c199-p0011",
+    "c202-p0004",
+    "c203-p0002",
+    "c213-p0011"
+   ],
+   "first": "c053-p0010"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.587,
+   "region": "West",
+   "about": "The port Jones makes for when he means to go to sea.",
+   "named": [
+    "c003-p0005",
+    "c082-p0011",
+    "c090-p0002",
+    "c129-p0008",
+    "c220-p0006"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "hambrook",
+   "name": "Hambrook",
+   "lat": 51.52,
+   "lon": -2.527,
+   "region": "Road",
+   "about": "A village near Bristol where Sophia asks which way Jones has gone.",
+   "named": [
+    "c129-p0028"
+   ],
+   "first": "c129-p0016"
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.865,
+   "lon": -2.245,
+   "region": "Road",
+   "about": "Jones stops at the Bell, then walks out into a moonlit winter night.",
+   "major": true,
+   "named": [
+    "c093-p0011",
+    "c095-p0004",
+    "c104-p0001",
+    "c105-p0002",
+    "c114-p0003",
+    "c118-p0005",
+    "c129-p0024",
+    "c132-p0020",
+    "c150-p0002",
+    "c220-p0006"
+   ],
+   "first": "c093-p0011"
+  },
+  {
+   "id": "hill",
+   "name": "The Man of the Hill’s cottage",
+   "lat": 52.03,
+   "lon": -2.3,
+   "region": "Road",
+   "about": "A lonely house at the foot of a steep hill, with Mazard Hill nearby. The position is a guess.",
+   "approx": true,
+   "named": [
+    "c114-p0002",
+    "c119-p0015"
+   ],
+   "first": "c105-p0002"
+  },
+  {
+   "id": "upton",
+   "name": "Upton",
+   "lat": 52.062,
+   "lon": -2.216,
+   "region": "Road",
+   "about": "Upton-on-Severn, whose inn is the crossroads of the whole story.",
+   "major": true,
+   "named": [
+    "c114-p0013",
+    "c115-p0001",
+    "c127-p0001",
+    "c128-p0002",
+    "c129-p0020",
+    "c132-p0001",
+    "c133-p0002",
+    "c143-p0002",
+    "c144-p0001",
+    "c149-p0011",
+    "c150-p0002",
+    "c158-p0014",
+    "c167-p0005",
+    "c171-p0011",
+    "c192-p0002",
+    "c203-p0003",
+    "c213-p0011",
+    "c216-p0004",
+    "c225-p0006",
+    "c226-p0007"
+   ],
+   "first": "c114-p0002"
+  },
+  {
+   "id": "worcester",
+   "name": "Worcester",
+   "lat": 52.192,
+   "lon": -2.221,
+   "region": "Road",
+   "about": "Squire Western takes the Worcester road out of Upton.",
+   "named": [
+    "c094-p0013",
+    "c105-p0002",
+    "c119-p0007",
+    "c126-p0014",
+    "c127-p0012",
+    "c129-p0027",
+    "c143-p0004",
+    "c222-p0003"
+   ],
+   "first": "c094-p0013"
+  },
+  {
+   "id": "coventry",
+   "name": "Coventry",
+   "lat": 52.408,
+   "lon": -1.511,
+   "region": "Road",
+   "about": "Jones and Partridge lose their way here and fall in with the gypsies.",
+   "named": [
+    "c150-p0006",
+    "c151-p0022",
+    "c152-p0001",
+    "c153-p0007",
+    "c154-p0003"
+   ],
+   "first": "c150-p0006"
+  },
+  {
+   "id": "daventry",
+   "name": "Daventry",
+   "lat": 52.258,
+   "lon": -1.161,
+   "region": "Road",
+   "about": "A stage on the road to London.",
+   "named": [
+    "c154-p0005"
+   ],
+   "first": "c154-p0005"
+  },
+  {
+   "id": "stratford",
+   "name": "Stony Stratford",
+   "lat": 52.057,
+   "lon": -0.854,
+   "region": "Road",
+   "about": "The “Stratford” on Jones’s road, on the old Roman Watling Street.",
+   "named": [
+    "c154-p0005"
+   ],
+   "first": "c154-p0005"
+  },
+  {
+   "id": "dunstable",
+   "name": "Dunstable",
+   "lat": 51.886,
+   "lon": -0.521,
+   "region": "Road",
+   "about": "Jones arrives only hours after Sophia has left.",
+   "named": [
+    "c154-p0005"
+   ],
+   "first": "c154-p0005"
+  },
+  {
+   "id": "stalbans",
+   "name": "St. Albans",
+   "lat": 51.752,
+   "lon": -0.336,
+   "region": "Road",
+   "about": "The last town before the final ride into London.",
+   "named": [
+    "c154-p0005",
+    "c155-p0001"
+   ],
+   "first": "c132-p0002"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.147,
+   "region": "London",
+   "about": "The hill north of London where a stranger draws a pistol on Jones.",
+   "zoom": 13,
+   "named": [
+    "c155-p0005"
+   ],
+   "first": "c155-p0002"
+  },
+  {
+   "id": "graysinn",
+   "name": "Gray’s Inn Lane",
+   "lat": 51.522,
+   "lon": -0.113,
+   "region": "London",
+   "about": "Jones’s way into London, far from the fashionable squares.",
+   "zoom": 15,
+   "named": [
+    "c158-p0004"
+   ],
+   "first": "c155-p0002"
+  },
+  {
+   "id": "hanover",
+   "name": "Hanover and Grosvenor Squares",
+   "lat": 51.512,
+   "lon": -0.148,
+   "region": "London",
+   "about": "The fashionable West End that Jones searches for.",
+   "zoom": 14,
+   "named": [
+    "c068-p0007",
+    "c158-p0004"
+   ],
+   "first": "c068-p0007"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.5127,
+   "lon": -0.1442,
+   "region": "London",
+   "about": "Mrs. Miller’s lodging house, Jones’s home in town.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c161-p0005"
+   ],
+   "first": "c161-h"
+  },
+  {
+   "id": "hercules",
+   "name": "The Hercules Pillars",
+   "lat": 51.5031,
+   "lon": -0.1515,
+   "region": "London",
+   "about": "The inn at Hyde Park Corner where Squire Western puts up his horses, near his lodgings in Piccadilly.",
+   "zoom": 15,
+   "named": [
+    "c109-p0007",
+    "c195-p0002",
+    "c196-p0015",
+    "c202-p0003",
+    "c207-p0002"
+   ],
+   "first": "c109-p0007"
+  },
+  {
+   "id": "gatehouse",
+   "name": "The Gatehouse",
+   "lat": 51.4996,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "The Westminster prison where Jones is held.",
+   "zoom": 15,
+   "named": [
+    "c203-p0014",
+    "c209-p0002",
+    "c213-p0014"
+   ],
+   "first": "c203-p0014"
+  },
+  {
+   "id": "commons",
+   "name": "Doctors’ Commons",
+   "lat": 51.5123,
+   "lon": -0.0995,
+   "region": "London",
+   "about": "The church lawyers’ quarter near St. Paul’s, where a marriage license could be had.",
+   "zoom": 15,
+   "named": [
+    "c188-p0010",
+    "c207-p0009",
+    "c227-p0009"
+   ],
+   "first": "c188-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "paradise"
+  },
+  {
+   "at": "c082-p0011",
+   "kind": "route",
+   "route": [
+    "paradise",
+    "bristol"
+   ],
+   "label": "Jones sets out for Bristol and the sea"
+  },
+  {
+   "at": "c104-h",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c105-p0002",
+   "kind": "route",
+   "route": [
+    "gloucester",
+    "hill"
+   ],
+   "label": "By moonlight out of Gloucester"
+  },
+  {
+   "at": "c106-h",
+   "kind": "scene",
+   "place": "hill"
+  },
+  {
+   "at": "c107-p0002",
+   "kind": "mention",
+   "place": "mark"
+  },
+  {
+   "at": "c110-p0019",
+   "kind": "mention",
+   "place": "bridgewater"
+  },
+  {
+   "at": "c114-p0002",
+   "kind": "route",
+   "route": [
+    "hill",
+    "upton"
+   ],
+   "label": "Down to Upton"
+  },
+  {
+   "at": "c115-h",
+   "kind": "scene",
+   "place": "upton"
+  },
+  {
+   "at": "c129-p0016",
+   "kind": "scene",
+   "place": "hambrook"
+  },
+  {
+   "at": "c129-p0016",
+   "kind": "route",
+   "route": [
+    "paradise",
+    "hambrook",
+    "upton"
+   ],
+   "label": "Sophia’s flight in search of Jones"
+  },
+  {
+   "at": "c129-p0028",
+   "kind": "route",
+   "route": [
+    "paradise",
+    "upton"
+   ],
+   "label": "Squire Western in pursuit"
+  },
+  {
+   "at": "c132-p0002",
+   "kind": "route",
+   "route": [
+    "upton",
+    "stalbans"
+   ],
+   "label": "Sophia takes the London road, roughly"
+  },
+  {
+   "at": "c134-h",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c143-h",
+   "kind": "scene",
+   "place": "upton"
+  },
+  {
+   "at": "c143-p0004",
+   "kind": "route",
+   "route": [
+    "upton",
+    "worcester"
+   ],
+   "label": "The squire takes the Worcester road"
+  },
+  {
+   "at": "c153-h",
+   "kind": "scene",
+   "place": "coventry"
+  },
+  {
+   "at": "c154-p0005",
+   "kind": "route",
+   "route": [
+    "coventry",
+    "daventry",
+    "stratford",
+    "dunstable",
+    "stalbans"
+   ],
+   "label": "The road to London"
+  },
+  {
+   "at": "c155-p0002",
+   "kind": "route",
+   "route": [
+    "stalbans",
+    "highgate",
+    "graysinn"
+   ],
+   "label": "Into London"
+  },
+  {
+   "at": "c155-p0005",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c158-h",
+   "kind": "scene",
+   "place": "graysinn"
+  },
+  {
+   "at": "c161-h",
+   "kind": "scene",
+   "place": "bond"
+  },
+  {
+   "at": "c188-p0010",
+   "kind": "mention",
+   "place": "commons"
+  },
+  {
+   "at": "c195-h",
+   "kind": "scene",
+   "place": "hercules"
+  },
+  {
+   "at": "c198-h",
+   "kind": "scene",
+   "place": "bond"
+  },
+  {
+   "at": "c203-p0014",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c213-h",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c217-h",
+   "kind": "scene",
+   "place": "bond"
+  },
+  {
+   "at": "c227-h",
+   "kind": "scene",
+   "place": "paradise"
+  }
+ ]
+}
