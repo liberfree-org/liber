@@ -1,0 +1,459 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Jane’s road through the north of England, and the far places that reach into her story.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gateshead",
+ "trail": false,
+ "author": "Brontë",
+ "view": {
+  "center": [
+   -1.9,
+   53.6
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gateshead",
+   "name": "Gateshead Hall",
+   "lat": 53.9,
+   "lon": -2.06,
+   "region": "North",
+   "about": "The Reeds’ house, where Jane spends her first ten years. It is invented; the pin is near Stonegappe, a house often suggested as its model.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0020",
+    "c005-p0003",
+    "c006-p0011",
+    "c007-p0001",
+    "c009-p0010",
+    "c010-p0062",
+    "c012-p0009",
+    "c023-p0005",
+    "c024-p0001",
+    "c029-p0151",
+    "c035-p0039"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "lowood",
+   "name": "Lowood school",
+   "lat": 54.184,
+   "lon": -2.565,
+   "region": "North",
+   "about": "A charity school in a wooded valley, fifty miles from Gateshead. The pin is at Cowan Bridge, where Brontë herself was at a school like it.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0057",
+    "c007-p0055",
+    "c008-p0003",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0016",
+    "c015-p0012",
+    "c016-p0101",
+    "c023-p0114",
+    "c024-p0008",
+    "c026-p0127",
+    "c027-p0001",
+    "c031-p0108",
+    "c035-p0039"
+   ],
+   "first": "c006-p0057"
+  },
+  {
+   "id": "millcote",
+   "name": "Millcote",
+   "lat": 53.8,
+   "lon": -1.55,
+   "region": "North",
+   "about": "The busy manufacturing town near Thornfield. It is invented; the pin is at Leeds, which it is often thought to resemble.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c012-p0034",
+    "c013-p0001",
+    "c014-p0014",
+    "c015-p0003",
+    "c016-p0001",
+    "c018-p0045",
+    "c019-p0010",
+    "c020-p0034",
+    "c021-p0058",
+    "c024-p0012",
+    "c026-p0026",
+    "c029-p0160",
+    "c038-p0038"
+   ],
+   "first": "c012-p0034"
+  },
+  {
+   "id": "thornfield",
+   "name": "Thornfield Hall",
+   "lat": 53.9,
+   "lon": -1.62,
+   "region": "North",
+   "about": "An old battlemented manor house where Jane goes as a governess. It is invented, so its position here is only rough.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c012-p0034",
+    "c013-p0002",
+    "c014-p0001",
+    "c015-p0002",
+    "c017-p0007",
+    "c018-p0021",
+    "c019-p0001",
+    "c020-p0001",
+    "c022-p0003",
+    "c023-p0113",
+    "c024-p0008",
+    "c025-p0001",
+    "c026-p0018",
+    "c027-p0006",
+    "c028-p0043",
+    "c029-p0002",
+    "c035-p0041",
+    "c038-p0013",
+    "c039-p0016"
+   ],
+   "first": "c012-p0034"
+  },
+  {
+   "id": "whitcross",
+   "name": "Whitcross",
+   "lat": 53.38,
+   "lon": -1.69,
+   "region": "North",
+   "about": "A stone signpost where four roads meet on the moors. Invented, and placed roughly on the Derbyshire moors.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c030-p0001",
+    "c031-p0110",
+    "c036-p0033",
+    "c038-p0004"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "moorhouse",
+   "name": "Moor House and Morton",
+   "lat": 53.33,
+   "lon": -1.65,
+   "region": "North",
+   "about": "The Rivers family’s house on the moor and the village below. The pin is at Hathersage in Derbyshire, often taken as the model.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c030-p0039",
+    "c031-p0036",
+    "c032-p0001",
+    "c033-p0009",
+    "c034-p0008",
+    "c035-p0110",
+    "c036-p0001",
+    "c038-p0013",
+    "c039-p0119",
+    "c040-p0008"
+   ],
+   "first": "c030-p0039"
+  },
+  {
+   "id": "ferndean",
+   "name": "Ferndean",
+   "lat": 53.85,
+   "lon": -2.1,
+   "region": "North",
+   "about": "A lonely manor house deep in a wood, about thirty miles from Thornfield. The pin is near Wycoller, often suggested as its model.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c028-p0043",
+    "c029-p0027",
+    "c038-p0074",
+    "c039-p0001"
+   ],
+   "first": "c028-p0043"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "The capital, where the fashionable go for the season and where business and law are done.",
+   "zoom": 7,
+   "named": [
+    "c007-p0082",
+    "c012-p0035",
+    "c019-p0001",
+    "c023-p0011",
+    "c024-p0001",
+    "c026-p0018",
+    "c027-p0001",
+    "c028-p0038",
+    "c031-p0066",
+    "c035-p0057",
+    "c040-p0019"
+   ],
+   "first": "c007-p0082"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Britain",
+   "about": "A university town, where St. John has friends.",
+   "zoom": 7,
+   "named": [
+    "c036-p0150",
+    "c037-p0001",
+    "c040-p0008"
+   ],
+   "first": "c036-p0150"
+  },
+  {
+   "id": "ireland",
+   "name": "Connaught, Ireland",
+   "lat": 53.8,
+   "lon": -9.0,
+   "region": "Abroad",
+   "about": "The western province where Mr. Rochester speaks of a place for Jane, at “Bitternutt Lodge.”",
+   "approx": true,
+   "zoom": 6,
+   "named": [
+    "c025-p0036"
+   ],
+   "first": "c025-p0036"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "Where Mr. Rochester once lived for a time, and a city Adèle knows.",
+   "zoom": 6,
+   "named": [
+    "c016-p0005",
+    "c017-p0003",
+    "c026-p0028",
+    "c029-p0092"
+   ],
+   "first": "c016-p0005"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "Abroad",
+   "about": "A Portuguese island in the Atlantic, known for its wine and home to British merchants.",
+   "zoom": 5,
+   "named": [
+    "c012-p0081",
+    "c023-p0180",
+    "c026-p0126",
+    "c028-p0082",
+    "c035-p0059",
+    "c039-p0056"
+   ],
+   "first": "c012-p0081"
+  },
+  {
+   "id": "jamaica",
+   "name": "Spanish Town, Jamaica",
+   "lat": 17.99,
+   "lon": -76.955,
+   "region": "Abroad",
+   "about": "Then the capital of the British colony of Jamaica, which Mr. Mason names as his home.",
+   "zoom": 5,
+   "named": [
+    "c020-p0050",
+    "c021-p0109",
+    "c022-p0079",
+    "c028-p0043",
+    "c029-p0066"
+   ],
+   "first": "c020-p0050"
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta (Kolkata)",
+   "lat": 22.573,
+   "lon": 88.364,
+   "region": "Abroad",
+   "about": "Calcutta was the capital of British India. India is where St. John means to work as a missionary.",
+   "zoom": 4,
+   "named": [
+    "c036-p0088",
+    "c037-p0067"
+   ],
+   "first": "c036-p0088"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "gateshead"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "lowood"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "route",
+   "route": [
+    "gateshead",
+    "lowood"
+   ],
+   "label": "Fifty miles by coach to school"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "scene",
+   "place": "thornfield"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c021-p0109",
+   "kind": "mention",
+   "place": "jamaica"
+  },
+  {
+   "at": "c023-p0104",
+   "kind": "scene",
+   "place": "gateshead"
+  },
+  {
+   "at": "c023-p0104",
+   "kind": "route",
+   "route": [
+    "thornfield",
+    "gateshead"
+   ],
+   "label": "A hundred miles back to Gateshead"
+  },
+  {
+   "at": "c024-p0009",
+   "kind": "scene",
+   "place": "thornfield"
+  },
+  {
+   "at": "c025-p0036",
+   "kind": "mention",
+   "place": "ireland"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "whitcross"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "route",
+   "route": [
+    "thornfield",
+    "whitcross"
+   ],
+   "label": "Flight by coach, as far as her money goes"
+  },
+  {
+   "at": "c030-p0115",
+   "kind": "scene",
+   "place": "moorhouse"
+  },
+  {
+   "at": "c036-p0088",
+   "kind": "mention",
+   "place": "calcutta"
+  },
+  {
+   "at": "c038-p0014",
+   "kind": "route",
+   "route": [
+    "whitcross",
+    "thornfield"
+   ],
+   "label": "Thirty-six hours back by coach"
+  },
+  {
+   "at": "c038-p0025",
+   "kind": "scene",
+   "place": "thornfield"
+  },
+  {
+   "at": "c039-p0001",
+   "kind": "scene",
+   "place": "ferndean"
+  },
+  {
+   "at": "c039-p0001",
+   "kind": "route",
+   "route": [
+    "thornfield",
+    "ferndean"
+   ],
+   "label": "Thirty miles on to Ferndean"
+  }
+ ]
+}
