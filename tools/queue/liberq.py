@@ -130,6 +130,9 @@ def fetch_epub(row, dest):
     if len(parts) > 4:                          # several authors: SE joins them with "_" in the path, "-" in the file
         authors = parts[2:-1]
         tries.append(("/ebooks/" + "_".join(authors) + "/" + parts[-1], "-".join(authors) + "_" + parts[-1]))
+    if len(parts) > 5:                          # several translators: "_" in the path, "-" in the file name
+        two = "/".join(parts[:4])
+        tries.append((two + "/" + "_".join(parts[4:]), f"{parts[2]}_{parts[3]}_" + "-".join(parts[4:])))
     for i, (p, name) in enumerate(tries):
         try:
             page = get(f"https://standardebooks.org{p}/downloads/{name}.epub")

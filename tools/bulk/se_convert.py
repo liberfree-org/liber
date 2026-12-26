@@ -354,9 +354,12 @@ class Book:
             text_td = body[-1] if body else None
             if text_td is None:
                 continue
+            labels = set()
+
             def speech_blocks(el):  # <td><div epub:type="z3998:verse"><p>...</p></div></td> too
                 for c in el:
-                    if tag(c) in ("div", "blockquote"):
+                    if tag(c) in ("div", "blockquote", "header"):  # a header holds a chorus label: "Strophe 1"
+                        labels.update(id(p) for p in c if tag(c) == "header")
                         yield from speech_blocks(c)
                     elif tag(c) in ("p", "table"):
                         yield c
@@ -381,6 +384,8 @@ class Book:
                         self.lines.update({id(c): f"{pid}-l{n:02d}" for n, c in enumerate(spans, 1)})
                     s = self.inner(u, b, True).strip()
                     u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+                    if id(b) in labels:
+                        s = f'<span class="direction">{s}</span>'
                     cls = "speech" if first and persona else "speech cont"
                     out.append(f'<p id="{pid}" class="{cls}">{persona if first else ""}{s}</p>')
                     first = False
