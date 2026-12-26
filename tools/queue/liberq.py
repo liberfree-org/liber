@@ -202,6 +202,9 @@ def prep(slugs):
                 cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
                                      + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
                                         f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+            opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
+            if opts.exists():
+                cfg.update(json.loads(opts.read_text(encoding="utf-8")))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
