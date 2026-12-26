@@ -1,0 +1,647 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "David Copperfield’s England, from the Suffolk and Norfolk coast through London to Dover, and the places beyond.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "blunderstone",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   0.25,
+   51.75
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "blunderstone",
+   "name": "Blunderstone",
+   "lat": 52.512,
+   "lon": 1.694,
+   "region": "East",
+   "about": "David’s birthplace in Suffolk, with its churchyard beside the house. Dickens took the name, slightly altered, from Blundeston.",
+   "zoom": 7,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c004-p0006",
+    "c006-p0112",
+    "c008-p0034",
+    "c013-p0015",
+    "c016-p0080",
+    "c017-p0080",
+    "c019-p0002",
+    "c024-p0029",
+    "c025-p0002",
+    "c034-p0001",
+    "c041-p0065",
+    "c048-p0062",
+    "c054-p0075",
+    "c062-p0093"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth",
+   "lat": 52.606,
+   "lon": 1.729,
+   "region": "East",
+   "about": "The fishing port on the Norfolk coast where Mr. Peggotty’s boat house stands on the sands.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0102",
+    "c006-p0001",
+    "c008-p0011",
+    "c010-p0109",
+    "c012-p0024",
+    "c013-p0017",
+    "c016-p0016",
+    "c020-p0003",
+    "c024-p0017",
+    "c025-p0007",
+    "c026-p0002",
+    "c027-p0005",
+    "c031-p0045",
+    "c033-p0001",
+    "c034-p0012",
+    "c037-p0003",
+    "c043-p0012",
+    "c049-p0033",
+    "c053-p0003",
+    "c054-p0056",
+    "c058-p0005",
+    "c061-p0020",
+    "c066-p0011"
+   ],
+   "first": "c005-p0102"
+  },
+  {
+   "id": "salem",
+   "name": "Salem House, near Blackheath",
+   "lat": 51.468,
+   "lon": 0.008,
+   "region": "London",
+   "about": "Mr. Creakle’s school, a bare brick building behind a high wall.",
+   "zoom": 12,
+   "fictional": true,
+   "named": [
+    "c008-p0104",
+    "c009-p0001",
+    "c010-h",
+    "c011-p0095",
+    "c012-p0002",
+    "c016-p0014",
+    "c022-p0109",
+    "c023-p0067",
+    "c024-p0150",
+    "c028-p0064",
+    "c030-p0044",
+    "c031-p0122"
+   ],
+   "first": "c008-p0088"
+  },
+  {
+   "id": "blackfriars",
+   "name": "Murdstone and Grinby’s, Blackfriars",
+   "lat": 51.5105,
+   "lon": -0.103,
+   "region": "London",
+   "about": "A rotting riverside warehouse where David washes and labels bottles.",
+   "zoom": 14,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c014-p0002",
+    "c015-p0057",
+    "c049-p0135"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "cityroad",
+   "name": "Windsor Terrace, City Road",
+   "lat": 51.531,
+   "lon": -0.093,
+   "region": "London",
+   "about": "The Micawbers’ shabby house, where David lodges.",
+   "zoom": 14,
+   "named": [
+    "c014-p0014",
+    "c030-p0061"
+   ],
+   "first": "c014-p0014"
+  },
+  {
+   "id": "kingsbench",
+   "name": "King’s Bench Prison",
+   "lat": 51.4992,
+   "lon": -0.098,
+   "region": "London",
+   "about": "The debtors’ prison in the Borough, south of the river.",
+   "zoom": 15,
+   "named": [
+    "c014-p0055",
+    "c015-p0002",
+    "c019-p0026",
+    "c052-p0008",
+    "c057-p0129",
+    "c064-p0020"
+   ],
+   "first": "c014-p0055"
+  },
+  {
+   "id": "goldencross",
+   "name": "The Golden Cross, Charing Cross",
+   "lat": 51.5078,
+   "lon": -0.1264,
+   "region": "London",
+   "about": "A great coaching inn, where David lodges on his first grown-up visit to London.",
+   "zoom": 15,
+   "named": [
+    "c022-p0110",
+    "c023-p0002",
+    "c043-p0017",
+    "c052-p0026",
+    "c062-p0005"
+   ],
+   "first": "c022-p0110"
+  },
+  {
+   "id": "adelphi",
+   "name": "Buckingham Street, Adelphi",
+   "lat": 51.5085,
+   "lon": -0.1224,
+   "region": "London",
+   "about": "David’s chambers, under Mrs. Crupp’s uncertain care.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c014-p0035",
+    "c026-p0091",
+    "c027-p0005",
+    "c029-p0055",
+    "c036-p0074",
+    "c037-p0050",
+    "c038-p0057",
+    "c039-p0071",
+    "c040-p0003",
+    "c041-p0003",
+    "c043-p0001",
+    "c044-p0127",
+    "c046-p0008"
+   ],
+   "first": "c014-p0035"
+  },
+  {
+   "id": "commons",
+   "name": "Doctors’ Commons",
+   "lat": 51.5125,
+   "lon": -0.0995,
+   "region": "London",
+   "about": "The old courts near St. Paul’s where David is articled.",
+   "zoom": 15,
+   "named": [
+    "c026-p0021",
+    "c028-p0006",
+    "c029-p0007",
+    "c031-p0113",
+    "c038-p0059",
+    "c039-p0050",
+    "c042-p0135",
+    "c044-p0052"
+   ],
+   "first": "c026-p0021"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.147,
+   "region": "London",
+   "about": "The village on the northern heights where Mrs. Steerforth lives.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c023-p0004",
+    "c027-p0004",
+    "c031-p0151",
+    "c032-p0002",
+    "c038-p0144",
+    "c039-p0001",
+    "c040-p0029",
+    "c044-p0125",
+    "c045-p0062",
+    "c046-p0032",
+    "c050-p0066",
+    "c052-p0056",
+    "c057-p0124",
+    "c058-p0005",
+    "c059-p0006"
+   ],
+   "first": "c023-p0004"
+  },
+  {
+   "id": "norwood",
+   "name": "Norwood",
+   "lat": 51.425,
+   "lon": -0.095,
+   "region": "London",
+   "about": "Mr. Spenlow’s house and garden, south of London.",
+   "zoom": 13,
+   "named": [
+    "c029-p0007",
+    "c036-p0003",
+    "c038-p0139",
+    "c041-p0023"
+   ],
+   "first": "c029-p0007"
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 51.461,
+   "lon": -0.217,
+   "region": "London",
+   "about": "A riverside village southwest of London.",
+   "zoom": 13,
+   "named": [
+    "c041-p0110",
+    "c044-p0006",
+    "c045-p0036",
+    "c051-p0028"
+   ],
+   "first": "c041-p0110"
+  },
+  {
+   "id": "millbank",
+   "name": "Millbank",
+   "lat": 51.4915,
+   "lon": -0.127,
+   "region": "London",
+   "about": "A dreary stretch of the Thames near the great prison.",
+   "zoom": 15,
+   "named": [
+    "c050-p0001"
+   ],
+   "first": "c050-p0001"
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham",
+   "lat": 51.381,
+   "lon": 0.524,
+   "region": "Kent",
+   "about": "A garrison and dockyard town on the Dover Road, where David sleeps beside a cannon.",
+   "zoom": 9,
+   "named": [
+    "c016-p0017",
+    "c017-p0118",
+    "c022-p0109"
+   ],
+   "first": "c016-p0017"
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "lat": 51.279,
+   "lon": 1.08,
+   "region": "Kent",
+   "about": "The cathedral city where David goes to school and the Wickfields live.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c016-p0061",
+    "c018-p0005",
+    "c019-p0026",
+    "c020-p0006",
+    "c021-p0010",
+    "c022-p0025",
+    "c023-p0062",
+    "c028-p0008",
+    "c029-p0001",
+    "c030-p0073",
+    "c036-p0043",
+    "c038-p0173",
+    "c039-p0007",
+    "c042-p0005",
+    "c045-p0159",
+    "c046-p0013",
+    "c048-p0106",
+    "c052-p0001",
+    "c055-p0012",
+    "c057-p0006",
+    "c060-p0041",
+    "c063-p0002",
+    "c065-p0010"
+   ],
+   "first": "c016-p0017"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "Kent",
+   "about": "Miss Betsey’s neat cottage stands on the cliffs near here.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c015-p0054",
+    "c016-p0001",
+    "c018-p0011",
+    "c020-p0001",
+    "c022-p0082",
+    "c026-p0036",
+    "c027-p0051",
+    "c038-p0105",
+    "c042-p0001",
+    "c043-p0062",
+    "c046-p0008",
+    "c054-p0025",
+    "c055-p0012",
+    "c058-p0005",
+    "c062-p0003",
+    "c063-p0001",
+    "c064-p0001"
+   ],
+   "first": "c015-p0054"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.443,
+   "lon": 0.37,
+   "region": "Kent",
+   "about": "A town on the Thames estuary below London, where outward-bound ships lie at anchor.",
+   "zoom": 9,
+   "named": [
+    "c010-p0119",
+    "c019-p0148",
+    "c045-p0044",
+    "c060-p0064"
+   ],
+   "first": "c010-p0119"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.371,
+   "lon": -4.143,
+   "region": "Beyond",
+   "about": "The Devon port where Mrs. Micawber’s family have influence.",
+   "zoom": 7,
+   "named": [
+    "c015-p0011",
+    "c020-p0091"
+   ],
+   "first": "c015-p0011"
+  },
+  {
+   "id": "switzerland",
+   "name": "The Swiss Alps",
+   "lat": 46.58,
+   "lon": 7.9,
+   "region": "Beyond",
+   "about": "High passes and mountain valleys. No single valley is named.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c049-p0033",
+    "c061-p0009",
+    "c065-p0008"
+   ],
+   "first": "c049-p0033"
+  },
+  {
+   "id": "middlebay",
+   "name": "Port Middlebay, Australia",
+   "lat": -37.85,
+   "lon": 144.9,
+   "region": "Beyond",
+   "about": "A colonial town in Australia. The book does not say which colony it is in.",
+   "zoom": 5,
+   "fictional": true,
+   "named": [
+    "c054-p0038",
+    "c055-p0199",
+    "c060-p0041",
+    "c066-p0045"
+   ],
+   "first": "c054-p0038"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "blunderstone"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "blunderstone",
+    "yarmouth"
+   ],
+   "label": "By carrier’s cart to Yarmouth"
+  },
+  {
+   "at": "c006-p0017",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "blunderstone"
+  },
+  {
+   "at": "c008-p0088",
+   "kind": "route",
+   "route": [
+    "yarmouth",
+    "salem"
+   ],
+   "label": "By coach to school"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "salem"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "blunderstone"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "scene",
+   "place": "blackfriars"
+  },
+  {
+   "at": "c014-p0014",
+   "kind": "mention",
+   "place": "cityroad"
+  },
+  {
+   "at": "c014-p0055",
+   "kind": "mention",
+   "place": "kingsbench"
+  },
+  {
+   "at": "c015-p0011",
+   "kind": "mention",
+   "place": "plymouth"
+  },
+  {
+   "at": "c016-p0017",
+   "kind": "route",
+   "route": [
+    "blackfriars",
+    "salem",
+    "chatham",
+    "canterbury",
+    "dover"
+   ],
+   "label": "David’s walk to Dover, roughly"
+  },
+  {
+   "at": "c016-p0085",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "canterbury"
+  },
+  {
+   "at": "c022-p0110",
+   "kind": "scene",
+   "place": "goldencross"
+  },
+  {
+   "at": "c023-p0017",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c026-p0021",
+   "kind": "mention",
+   "place": "commons"
+  },
+  {
+   "at": "c026-p0092",
+   "kind": "scene",
+   "place": "adelphi"
+  },
+  {
+   "at": "c029-p0007",
+   "kind": "mention",
+   "place": "norwood"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "adelphi"
+  },
+  {
+   "at": "c044-p0006",
+   "kind": "mention",
+   "place": "putney"
+  },
+  {
+   "at": "c050-p0001",
+   "kind": "scene",
+   "place": "millbank"
+  },
+  {
+   "at": "c054-p0038",
+   "kind": "mention",
+   "place": "middlebay"
+  },
+  {
+   "at": "c058-p0028",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c060-p0064",
+   "kind": "scene",
+   "place": "gravesend"
+  },
+  {
+   "at": "c061-p0009",
+   "kind": "scene",
+   "place": "switzerland"
+  },
+  {
+   "at": "c062-p0001",
+   "kind": "scene",
+   "place": "adelphi"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "canterbury"
+  }
+ ]
+}
