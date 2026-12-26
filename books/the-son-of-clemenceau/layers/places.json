@@ -1,0 +1,374 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Munich to the villas above Paris, with the far-off cities the characters come from.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "munich",
+ "author": "Dumas fils",
+ "view": {
+  "center": [
+   10.0,
+   50.0
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Germany",
+   "about": "The Bavarian capital, where the story begins.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0011",
+    "c003-p0036",
+    "c004-p0015",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0004",
+    "c009-p0001",
+    "c010-p0007",
+    "c011-p0012",
+    "c012-p0024",
+    "c015-p0004",
+    "c017-p0032",
+    "c020-p0048"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "montmorency",
+   "name": "Montmorency",
+   "lat": 48.99,
+   "lon": 2.322,
+   "region": "France",
+   "about": "The suburb north of Paris where the Villa Reine-Claude stands.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c011-p0024",
+    "c012-p0042",
+    "c014-p0038",
+    "c015-p0001",
+    "c016-p0082",
+    "c020-p0001",
+    "c022-p0048"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Capital of the Second Empire.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0011",
+    "c003-p0039",
+    "c006-p0055",
+    "c007-p0005",
+    "c009-p0005",
+    "c010-p0022",
+    "c011-p0012",
+    "c012-p0057",
+    "c014-p0002",
+    "c015-p0011",
+    "c016-p0082",
+    "c017-p0032",
+    "c020-p0034",
+    "c021-p0028",
+    "c022-p0049"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "stdenis",
+   "name": "Saint-Denis",
+   "lat": 48.936,
+   "lon": 2.357,
+   "region": "France",
+   "about": "Just north of Paris; the Lesperons live a little way out of it.",
+   "zoom": 7,
+   "named": [
+    "c011-p0045"
+   ],
+   "first": "c011-p0045"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "France",
+   "about": "The great port on France’s Mediterranean coast.",
+   "zoom": 6,
+   "named": [
+    "c003-p0021",
+    "c011-p0018",
+    "c015-p0001",
+    "c016-p0006",
+    "c017-p0002",
+    "c018-p0047",
+    "c019-p0010",
+    "c020-p0024"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.702,
+   "lon": 7.268,
+   "region": "France",
+   "about": "Where an old count buys a villa against the day of disgrace.",
+   "zoom": 6,
+   "named": [
+    "c003-p0041",
+    "c020-p0010"
+   ],
+   "first": "c003-p0041"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.05,
+   "lon": 8.309,
+   "region": "Switzerland",
+   "about": "The Swiss town named as the fugitives’ destination at a country station.",
+   "zoom": 6,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "ulm",
+   "name": "Ulm",
+   "lat": 48.401,
+   "lon": 9.988,
+   "region": "Germany",
+   "about": "A stop on one escape plan out of Bavaria.",
+   "zoom": 6,
+   "named": [
+    "c006-p0020"
+   ],
+   "first": "c006-p0020"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lon": 9.994,
+   "region": "Germany",
+   "about": "The port named on a clerk’s travel papers.",
+   "zoom": 6,
+   "named": [
+    "c006-p0018"
+   ],
+   "first": "c006-p0018"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "about": "The Prussian capital.",
+   "zoom": 6,
+   "named": [
+    "c002-p0036",
+    "c003-p0037"
+   ],
+   "first": "c002-p0036"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria and Italy",
+   "about": "The Austrian capital, scene of a diplomatic scandal.",
+   "zoom": 6,
+   "named": [
+    "c002-p0011",
+    "c003-p0039"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.496,
+   "region": "Austria and Italy",
+   "about": "Where the sculptor is working when an anonymous letter reaches him.",
+   "zoom": 6,
+   "named": [
+    "c009-p0010"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "wilna",
+   "name": "Wilna (Vilnius)",
+   "lat": 54.687,
+   "lon": 25.28,
+   "region": "East",
+   "about": "The university town the student comes from.",
+   "zoom": 6,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.23,
+   "lon": 21.012,
+   "region": "East",
+   "about": "Where the Dobronowska sisters knew a Grand Duke as children.",
+   "zoom": 6,
+   "named": [
+    "c009-p0004"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.938,
+   "lon": 30.314,
+   "region": "East",
+   "about": "The Russian imperial capital.",
+   "zoom": 6,
+   "named": [
+    "c009-p0004",
+    "c010-p0061",
+    "c011-p0028"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa",
+   "lat": 46.482,
+   "lon": 30.723,
+   "region": "East",
+   "about": "Black Sea port; Daniel Daniels gives it first among his addresses.",
+   "zoom": 6,
+   "named": [
+    "c003-p0021"
+   ],
+   "first": "c003-p0021"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "munich"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "mention",
+   "place": "wilna"
+  },
+  {
+   "at": "c003-p0021",
+   "kind": "mention",
+   "place": "odessa"
+  },
+  {
+   "at": "c003-p0041",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c006-p0018",
+   "kind": "mention",
+   "place": "hamburg"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "mention",
+   "place": "ulm"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "munich",
+    "lucerne",
+    "paris"
+   ],
+   "label": "By train toward Lucerne, and on to Paris"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "mention",
+   "place": "warsaw"
+  },
+  {
+   "at": "c009-p0010",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "montmorency"
+  },
+  {
+   "at": "c010-p0061",
+   "kind": "mention",
+   "place": "petersburg"
+  },
+  {
+   "at": "c011-p0044",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c011-p0045",
+   "kind": "scene",
+   "place": "stdenis"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "montmorency"
+  },
+  {
+   "at": "c015-p0022",
+   "kind": "mention",
+   "place": "marseilles"
+  }
+ ]
+}

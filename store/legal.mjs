@@ -1,7 +1,8 @@
 // The terms (/terms/) and privacy (/privacy/) pages. Drafted by Devorah, approved by Charlie on 2026-12-24.
 // Wording changes need Charlie's yes. Change UPDATED with them, and keep both pages true to what the store does:
 // a new thing we store, a new service that sees reader data or a new price belongs here in the same pull request.
-const UPDATED = "December 24, 2026";
+const UPDATED = "December 24, 2026"; // terms
+const PRIVACY_UPDATED = "December 26, 2026";
 const MAIL = '<a href="mailto:cs@coworkers.global">cs@coworkers.global</a>';
 const ADDRESS = "548 Market Street PMB 72296, San Francisco, CA 94104";
 
@@ -63,10 +64,10 @@ export const terms = `
 export const privacy = `
 <article class="about">
 <h1>Bookstream privacy</h1>
-<p class="small">Effective: ${UPDATED}</p>
+<p class="small">Effective: ${PRIVACY_UPDATED}</p>
 <p>You can read previews and buy books on Bookstream without an account. This page says what we keep, why, and how to get it or delete it. We don't sell your data, show ads, or use your notes to train AI.</p>
 <h2>If you just visit</h2>
-<p>We don't use advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which doesn't use cookies. Our host sees your internet address, as every website's does. We use it to work out your country, because some books can be opened only in the United States. Your reading place, text size and similar settings stay on your own device.</p>
+<p>We don't use advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which doesn't use cookies. We also keep a daily total of how often each book's pages, and links to its lines, are opened. The totals don't say who opened them. Our host sees your internet address, as every website's does. We use it to work out your country, because some books can be opened only in the United States. Your reading place, text size and similar settings stay on your own device.</p>
 <h2>If you buy a book or a Sponsor plan</h2>
 <p>We keep your email address, the book or plan, the date, the price and tax, and for a card purchase of a book, your billing country. For a card plan we also keep when it renews or ends. If you buy a book with bitcoin, giving an email is optional, and we keep the amount and the payment's reference number. If you came from a reader's share link, we may keep its share code with the purchase. Stripe handles cards and Strike handles bitcoin. We never see your card number.</p>
 <p>We put a cookie on your device that lists the books you own, so they open there. It lasts up to a year.</p>

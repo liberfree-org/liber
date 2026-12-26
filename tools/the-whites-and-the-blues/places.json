@@ -1,0 +1,545 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "description": "From revolutionary Strasbourg to Paris, the Jura, Brittany, Italy, Egypt, and the walls of Acre.",
+ "start": "strasbourg",
+ "trail": false,
+ "view": {
+  "center": [
+   16,
+   41
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "east",
+   "The Rhine and the east",
+   [
+    "East"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "south",
+   "The Jura and the south",
+   [
+    "South"
+   ]
+  ],
+  [
+   "west",
+   "The west",
+   [
+    "West"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "egypt",
+   "Egypt",
+   [
+    "Egypt"
+   ]
+  ],
+  [
+   "syria",
+   "Syria and Palestine",
+   [
+    "Syria"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "besancon",
+   "name": "Besançon",
+   "lat": 47.238,
+   "lon": 6.024,
+   "region": "East",
+   "names": [
+    "Besançon"
+   ],
+   "about": "Charles’s home town.",
+   "zoom": 7
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "lat": 48.573,
+   "lon": 7.752,
+   "region": "East",
+   "names": [
+    "Strasbourg"
+   ],
+   "about": "Chief city of Alsace, on the Rhine frontier.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "dawendorff",
+   "name": "Dawendorf",
+   "lat": 48.846,
+   "lon": 7.59,
+   "region": "East",
+   "names": [
+    "Dawendorff"
+   ],
+   "about": "Village where Pichegru makes his headquarters during the advance.",
+   "zoom": 7
+  },
+  {
+   "id": "froeschwiller",
+   "name": "Froeschwiller",
+   "lat": 48.94,
+   "lon": 7.718,
+   "region": "East",
+   "names": [
+    "Froeschwiller",
+    "Frœschwiller"
+   ],
+   "about": "Heights held by the Prussians.",
+   "zoom": 7
+  },
+  {
+   "id": "wissembourg",
+   "name": "Wissembourg",
+   "lat": 49.037,
+   "lon": 7.945,
+   "region": "East",
+   "names": [
+    "Weissembourg",
+    "Wissembourg"
+   ],
+   "about": "Town whose fortified lines guard the northern edge of Alsace.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Paris",
+   "names": [
+    "Paris"
+   ],
+   "about": "Seat of the Convention and then of the Directory.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "bourg",
+   "name": "Bourg-en-Bresse",
+   "lat": 46.205,
+   "lon": 5.228,
+   "region": "South",
+   "names": [
+    "Bourg"
+   ],
+   "about": "Town near the old charterhouse of Seillon.",
+   "zoom": 7
+  },
+  {
+   "id": "seillon",
+   "name": "Chartreuse of Seillon",
+   "lat": 46.185,
+   "lon": 5.25,
+   "region": "South",
+   "names": [
+    "Seillon"
+   ],
+   "about": "A ruined monastery in the woods near Bourg, a hiding place of the Companions of Jehu.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "nantua",
+   "name": "Nantua",
+   "lat": 46.153,
+   "lon": 5.606,
+   "region": "South",
+   "names": [
+    "Nantua"
+   ],
+   "about": "Small town by a lake in the Jura mountains.",
+   "zoom": 7
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "South",
+   "names": [
+    "Avignon"
+   ],
+   "about": "Former papal city on the Rhône.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "angers",
+   "name": "Angers",
+   "lat": 47.474,
+   "lon": -0.554,
+   "region": "West",
+   "names": [
+    "Angers"
+   ],
+   "about": "A stage on the road west.",
+   "zoom": 7
+  },
+  {
+   "id": "vitre",
+   "name": "Vitré",
+   "lat": 48.124,
+   "lon": -1.214,
+   "region": "West",
+   "names": [
+    "Vitré"
+   ],
+   "about": "Town on the eastern edge of Brittany.",
+   "zoom": 7
+  },
+  {
+   "id": "laguerche",
+   "name": "La Guerche",
+   "lat": 47.943,
+   "lon": -1.232,
+   "region": "West",
+   "names": [
+    "La Guerche"
+   ],
+   "about": "Small Breton town south of Vitré.",
+   "zoom": 7
+  },
+  {
+   "id": "rochefort",
+   "name": "Rochefort",
+   "lat": 45.937,
+   "lon": -0.962,
+   "region": "West",
+   "names": [
+    "Rochefort"
+   ],
+   "about": "Atlantic naval port from which convicts were shipped overseas.",
+   "zoom": 7
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Bonaparte’s headquarters in Italy.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Egypt",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Egypt’s great port.",
+   "zoom": 7
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Capital of Egypt and Bonaparte’s base.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "aboukir",
+   "name": "Aboukir",
+   "lat": 31.316,
+   "lon": 30.066,
+   "region": "Egypt",
+   "names": [
+    "Aboukir"
+   ],
+   "about": "Bay and headland east of Alexandria.",
+   "zoom": 7
+  },
+  {
+   "id": "gaza",
+   "name": "Gaza",
+   "lat": 31.502,
+   "lon": 34.467,
+   "region": "Syria",
+   "names": [
+    "Gaza"
+   ],
+   "about": "Ancient town on the coast road.",
+   "zoom": 7
+  },
+  {
+   "id": "jaffa",
+   "name": "Jaffa",
+   "lat": 32.054,
+   "lon": 34.752,
+   "region": "Syria",
+   "names": [
+    "Jaffa"
+   ],
+   "about": "Old port city, stormed on the march north.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "acre",
+   "name": "Saint-Jean-d’Acre",
+   "lat": 32.928,
+   "lon": 35.076,
+   "region": "Syria",
+   "names": [
+    "Saint-Jean-d’Acre",
+    "Acre"
+   ],
+   "about": "Walled port held by Djezzar Pasha.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.702,
+   "lon": 35.297,
+   "region": "Syria",
+   "names": [
+    "Nazareth"
+   ],
+   "about": "Hill town in Galilee.",
+   "zoom": 7
+  },
+  {
+   "id": "tabor",
+   "name": "Mount Tabor",
+   "lat": 32.687,
+   "lon": 35.39,
+   "region": "Syria",
+   "names": [
+    "Mount Tabor"
+   ],
+   "about": "Rounded hill above the plain of Esdrelon.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "strasbourg"
+  ],
+  [
+   23,
+   null,
+   "dawendorff"
+  ],
+  [
+   30,
+   null,
+   "froeschwiller"
+  ],
+  [
+   35,
+   null,
+   "wissembourg"
+  ],
+  [
+   38,
+   null,
+   "paris"
+  ],
+  [
+   70,
+   null,
+   "seillon"
+  ],
+  [
+   74,
+   null,
+   "nantua"
+  ],
+  [
+   78,
+   null,
+   "avignon"
+  ],
+  [
+   80,
+   null,
+   "milan"
+  ],
+  [
+   84,
+   null,
+   "paris"
+  ],
+  [
+   88,
+   null,
+   "angers"
+  ],
+  [
+   93,
+   null,
+   "laguerche"
+  ],
+  [
+   96,
+   null,
+   "paris"
+  ],
+  [
+   103,
+   null,
+   "rochefort"
+  ],
+  [
+   105,
+   null,
+   "acre"
+  ],
+  [
+   106,
+   null,
+   "jaffa"
+  ],
+  [
+   109,
+   null,
+   "acre"
+  ],
+  [
+   112,
+   null,
+   "nazareth"
+  ],
+  [
+   114,
+   null,
+   "tabor"
+  ],
+  [
+   115,
+   null,
+   "acre"
+  ],
+  [
+   121,
+   null,
+   "jaffa"
+  ],
+  [
+   122,
+   null,
+   "cairo"
+  ],
+  [
+   123,
+   null,
+   "alexandria"
+  ]
+ ],
+ "routes": [
+  [
+   87,
+   "The road to Orléans",
+   [
+    "paris",
+    "angers"
+   ],
+   "Diane’s road west"
+  ],
+  [
+   101,
+   "The condemned men began their journey",
+   [
+    "paris",
+    "rochefort"
+   ],
+   "The wagons of the deported"
+  ],
+  [
+   120,
+   "the army began its retreat",
+   [
+    "acre",
+    "jaffa",
+    "cairo"
+   ],
+   "The retreat to Egypt"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "from Besançon to Strasbourg",
+   "besancon"
+  ],
+  [
+   75,
+   "started immediately for Bourg",
+   "bourg"
+  ],
+  [
+   94,
+   "a hundred in the town of Vitré",
+   "vitre"
+  ],
+  [
+   105,
+   "he took Alexandria by assault",
+   "alexandria"
+  ],
+  [
+   106,
+   "within a mile of Gaza",
+   "gaza"
+  ],
+  [
+   122,
+   "Turkish force assembled",
+   "cairo"
+  ]
+ ]
+}
