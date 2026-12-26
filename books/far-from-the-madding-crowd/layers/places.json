@@ -1,0 +1,633 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Hardy’s Wessex laid over real Dorset and its neighbors, from Norcombe to Weatherbury, Bath, and the sea.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "weatherbury",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.35,
+   50.82
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "norcombe",
+   "name": "Norcombe Hill",
+   "lat": 50.834,
+   "lon": -2.63,
+   "region": "West",
+   "about": "Oak’s sheep farm, near “lonely Toller-Down” in west Dorset. Placed near Toller Down; the hill itself is Hardy’s.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c003-p0002",
+    "c006-p0007",
+    "c007-p0017",
+    "c008-p0001",
+    "c009-p0010",
+    "c016-p0027",
+    "c042-p0065",
+    "c050-p0010",
+    "c058-p0047"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "emminster",
+   "name": "Emminster (Beaminster)",
+   "lat": 50.8087,
+   "lon": -2.7385,
+   "region": "West",
+   "about": "Hardy’s name for the small town of Beaminster.",
+   "zoom": 7,
+   "named": [
+    "c002-p0007"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "chalknewton",
+   "name": "Chalk-Newton (Maiden Newton)",
+   "lat": 50.7775,
+   "lon": -2.5727,
+   "region": "West",
+   "about": "Hardy’s name for the village of Maiden Newton; the highway past Norcombe runs toward it.",
+   "zoom": 7,
+   "named": [
+    "c002-p0007"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "weatherbury",
+   "name": "Weatherbury (Puddletown)",
+   "lat": 50.748,
+   "lon": -2.3465,
+   "region": "Weatherbury",
+   "about": "Hardy’s name for the village of Puddletown, home of Bathsheba’s farm, the malthouse, and the church.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c005-p0090",
+    "c006-p0003",
+    "c007-p0027",
+    "c008-p0025",
+    "c009-p0024",
+    "c010-p0026",
+    "c012-p0001",
+    "c013-p0008",
+    "c014-p0055",
+    "c015-p0013",
+    "c016-p0080",
+    "c019-p0001",
+    "c022-p0001",
+    "c023-p0002",
+    "c026-p0012",
+    "c028-p0001",
+    "c030-p0062",
+    "c032-p0057",
+    "c033-p0001",
+    "c034-p0061",
+    "c035-p0013",
+    "c037-p0001",
+    "c040-p0001",
+    "c042-p0094",
+    "c043-p0005",
+    "c044-p0017",
+    "c046-p0012",
+    "c047-p0001",
+    "c048-p0001",
+    "c049-p0015",
+    "c050-p0036",
+    "c051-p0003",
+    "c052-p0001",
+    "c053-p0001",
+    "c054-p0031",
+    "c055-p0003",
+    "c056-p0001",
+    "c057-p0066",
+    "c058-p0051"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "yalbury",
+   "name": "Yalbury Hill and Wood (Yellowham)",
+   "lat": 50.735,
+   "lon": -2.39,
+   "region": "Weatherbury",
+   "about": "Hardy’s name for Yellowham Hill and Wood, on the road between Casterbridge and Weatherbury.",
+   "zoom": 7,
+   "named": [
+    "c007-p0032",
+    "c009-p0054",
+    "c011-p0008",
+    "c032-p0001",
+    "c033-p0087",
+    "c035-p0009",
+    "c040-p0001",
+    "c043-p0006",
+    "c052-p0037",
+    "c055-p0001",
+    "c056-p0001",
+    "c058-p0019"
+   ],
+   "first": "c007-p0031"
+  },
+  {
+   "id": "casterbridge",
+   "name": "Casterbridge (Dorchester)",
+   "lat": 50.7154,
+   "lon": -2.4367,
+   "region": "Weatherbury",
+   "about": "Hardy’s name for Dorchester, the county town, with its hiring fair, corn market, barracks, and workhouse.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0001",
+    "c009-p0051",
+    "c010-p0031",
+    "c011-p0009",
+    "c012-p0062",
+    "c013-p0001",
+    "c014-p0032",
+    "c015-p0019",
+    "c016-p0088",
+    "c018-p0001",
+    "c025-p0061",
+    "c027-p0001",
+    "c028-p0023",
+    "c031-p0004",
+    "c033-p0049",
+    "c035-p0137",
+    "c040-p0001",
+    "c041-h",
+    "c042-p0066",
+    "c043-p0001",
+    "c045-p0066",
+    "c046-p0004",
+    "c049-p0003",
+    "c052-p0001",
+    "c053-p0014",
+    "c054-p0002",
+    "c055-p0001",
+    "c056-p0001",
+    "c058-p0004"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "greysbridge",
+   "name": "Grey’s Bridge",
+   "lat": 50.7178,
+   "lon": -2.427,
+   "region": "Weatherbury",
+   "about": "The stone bridge over the river Frome (Hardy’s “Froom”) just east of Dorchester.",
+   "zoom": 7,
+   "named": [
+    "c040-p0035"
+   ],
+   "first": "c040-p0035"
+  },
+  {
+   "id": "shottsford",
+   "name": "Shottsford (Blandford Forum)",
+   "lat": 50.8565,
+   "lon": -2.164,
+   "region": "Further",
+   "about": "Hardy’s name for the market town of Blandford Forum.",
+   "zoom": 7,
+   "named": [
+    "c007-p0025"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "kingsbere",
+   "name": "Kingsbere (Bere Regis)",
+   "lat": 50.754,
+   "lon": -2.217,
+   "region": "Further",
+   "about": "Hardy’s name for the old village of Bere Regis.",
+   "zoom": 7,
+   "named": [
+    "c009-p0105",
+    "c051-p0003",
+    "c052-p0002"
+   ],
+   "first": "c009-p0105"
+  },
+  {
+   "id": "greenhill",
+   "name": "Greenhill (Woodbury Hill)",
+   "lat": 50.76,
+   "lon": -2.207,
+   "region": "Further",
+   "about": "Hardy’s name for Woodbury Hill by Bere Regis, an ancient earthwork where a great sheep fair was held each September.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0051",
+    "c050-p0036",
+    "c051-p0001",
+    "c053-p0046",
+    "c056-p0009"
+   ],
+   "first": "c009-p0051"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth (Weymouth)",
+   "lat": 50.61,
+   "lon": -2.454,
+   "region": "Further",
+   "about": "Hardy’s name for Weymouth, the seaside town and port, with its races.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c040-p0005",
+    "c042-p0001",
+    "c046-p0004",
+    "c047-p0030",
+    "c048-p0002",
+    "c049-p0010",
+    "c051-p0018"
+   ],
+   "first": "c040-p0005"
+  },
+  {
+   "id": "lulwind",
+   "name": "Lulwind Cove (Lulworth Cove)",
+   "lat": 50.618,
+   "lon": -2.247,
+   "region": "Further",
+   "about": "Hardy’s name for Lulworth Cove, a nearly round bay with a narrow mouth to the sea.",
+   "zoom": 7,
+   "named": [
+    "c049-p0010",
+    "c051-p0018"
+   ],
+   "first": "c048-p0001"
+  },
+  {
+   "id": "melchester",
+   "name": "Melchester (Salisbury)",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Beyond",
+   "about": "Hardy’s name for Salisbury, in Wiltshire.",
+   "zoom": 7,
+   "named": [
+    "c011-p0072",
+    "c042-p0090",
+    "c043-p0061"
+   ],
+   "first": "c011-p0072"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "Beyond",
+   "about": "The spa city in Somerset, famous for its hot springs.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c031-p0001",
+    "c032-p0057",
+    "c033-p0046",
+    "c034-p0002",
+    "c035-p0003",
+    "c036-p0011",
+    "c038-p0040",
+    "c056-p0009"
+   ],
+   "first": "c031-p0001"
+  },
+  {
+   "id": "sherton",
+   "name": "Sherton (Sherborne)",
+   "lat": 50.9466,
+   "lon": -2.5165,
+   "region": "Beyond",
+   "about": "Hardy’s name for Sherborne. The turnpike gate of that name stands on the way to Bath; placed at the town.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c033-p0049"
+   ],
+   "first": "c033-p0049"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4075,
+   "lon": -2.9916,
+   "region": "Beyond",
+   "about": "The great Atlantic port in northwest England.",
+   "zoom": 6,
+   "named": [
+    "c051-p0018"
+   ],
+   "first": "c051-p0018"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "norcombe"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "mention",
+   "place": "emminster"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "mention",
+   "place": "chalknewton"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "mention",
+   "place": "shottsford"
+  },
+  {
+   "at": "c007-p0031",
+   "kind": "route",
+   "route": [
+    "casterbridge",
+    "yalbury",
+    "weatherbury"
+   ],
+   "label": "Oak walks from the fair toward Weatherbury"
+  },
+  {
+   "at": "c007-p0050",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c011-p0072",
+   "kind": "mention",
+   "place": "melchester"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c031-p0001",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c033-p0026",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c033-p0049",
+   "kind": "scene",
+   "place": "sherton"
+  },
+  {
+   "at": "c033-p0087",
+   "kind": "route",
+   "route": [
+    "weatherbury",
+    "sherton",
+    "bath"
+   ],
+   "label": "Bathsheba’s night drive to Bath, roughly"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c040-p0005",
+   "kind": "mention",
+   "place": "budmouth"
+  },
+  {
+   "at": "c041-p0001",
+   "kind": "route",
+   "route": [
+    "yalbury",
+    "greysbridge",
+    "casterbridge"
+   ],
+   "label": "The walk into Casterbridge"
+  },
+  {
+   "at": "c041-p0025",
+   "kind": "scene",
+   "place": "greysbridge"
+  },
+  {
+   "at": "c041-p0038",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c042-p0090",
+   "kind": "mention",
+   "place": "melchester"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c043-p0009",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c046-p0004",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c046-p0023",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c048-p0001",
+   "kind": "route",
+   "route": [
+    "weatherbury",
+    "lulwind"
+   ],
+   "label": "Troy’s walk to the coast"
+  },
+  {
+   "at": "c048-p0002",
+   "kind": "scene",
+   "place": "lulwind"
+  },
+  {
+   "at": "c049-p0003",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c049-p0015",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "greenhill"
+  },
+  {
+   "at": "c051-p0003",
+   "kind": "route",
+   "route": [
+    "weatherbury",
+    "kingsbere",
+    "greenhill"
+   ],
+   "label": "The flocks go to Greenhill Fair"
+  },
+  {
+   "at": "c051-p0018",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c052-p0002",
+   "kind": "route",
+   "route": [
+    "greenhill",
+    "kingsbere",
+    "weatherbury"
+   ],
+   "label": "The drive home from the fair"
+  },
+  {
+   "at": "c052-p0049",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c053-p0036",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c055-p0003",
+   "kind": "scene",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c056-p0001",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c056-p0010",
+   "kind": "scene",
+   "place": "weatherbury"
+  }
+ ]
+}

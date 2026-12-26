@@ -1,0 +1,457 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Orlando’s great house, London over three centuries, and the years in Turkey.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "house",
+ "trail": false,
+ "author": "Woolf",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "house",
+   "name": "Orlando’s great house",
+   "lat": 51.266,
+   "lon": 0.206,
+   "region": "England",
+   "about": "The family seat, with its courts, galleries, and oak tree. Woolf never names it; it is modeled on Knole, near Sevenoaks in Kent.",
+   "zoom": 12,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c004-p0007",
+    "c005-p0002",
+    "c006-p0058",
+    "c007-p0021",
+    "c009-p0095"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.6309,
+   "lon": 1.2974,
+   "region": "England",
+   "about": "The city of the doctor and writer Sir Thomas Browne.",
+   "zoom": 10,
+   "named": [
+    "c004-p0025",
+    "c005-p0005",
+    "c007-p0029"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.1526,
+   "lon": -5.0663,
+   "region": "England",
+   "about": "A Cornish port where ships wait for a wind.",
+   "zoom": 10,
+   "named": [
+    "c008-p0042"
+   ],
+   "first": "c008-p0042"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.46,
+   "lon": -0.308,
+   "region": "London",
+   "about": "Elizabeth I’s palace on the Thames.",
+   "zoom": 13,
+   "named": [
+    "c004-p0015",
+    "c005-p0038",
+    "c007-p0098"
+   ],
+   "first": "c004-p0015"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5045,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "The royal Palace of Whitehall, whose name passed to a street of government offices.",
+   "zoom": 14,
+   "named": [
+    "c004-p0012",
+    "c005-p0079",
+    "c007-p0008"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.4826,
+   "lon": -0.0077,
+   "region": "London",
+   "about": "A royal palace downriver, where the Court is during the Great Frost.",
+   "zoom": 13,
+   "named": [
+    "c004-p0026",
+    "c005-p0018",
+    "c007-p0018"
+   ],
+   "first": "c004-p0026"
+  },
+  {
+   "id": "wapping",
+   "name": "Wapping Old Stairs",
+   "lat": 51.504,
+   "lon": -0.0605,
+   "region": "London",
+   "about": "Riverside steps among sailors’ taverns and beer gardens.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0018",
+    "c007-p0015",
+    "c009-p0060"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "London",
+   "about": "Old St. Paul’s, and later Wren’s domed cathedral.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0045",
+    "c005-p0010",
+    "c007-p0018"
+   ],
+   "first": "c004-p0045"
+  },
+  {
+   "id": "blackfriars",
+   "name": "Blackfriars",
+   "lat": 51.5115,
+   "lon": -0.1035,
+   "region": "London",
+   "about": "The riverside district where Orlando’s family has a town house.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0053",
+    "c007-p0020",
+    "c008-p0004",
+    "c009-p0026"
+   ],
+   "first": "c004-p0053"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5105,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "Where Orlando walks at night.",
+   "zoom": 15,
+   "named": [
+    "c007-p0092"
+   ],
+   "first": "c007-p0092"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane and Mayfair",
+   "lat": 51.508,
+   "lon": -0.153,
+   "region": "London",
+   "about": "The fashionable West End, where Orlando later lives.",
+   "zoom": 14,
+   "named": [
+    "c007-p0071",
+    "c009-p0026"
+   ],
+   "first": "c007-p0071"
+  },
+  {
+   "id": "serpentine",
+   "name": "The Serpentine, Hyde Park",
+   "lat": 51.505,
+   "lon": -0.1665,
+   "region": "London",
+   "about": "The lake in Hyde Park, where toy boats sail.",
+   "zoom": 14,
+   "named": [
+    "c009-p0042"
+   ],
+   "first": "c009-p0042"
+  },
+  {
+   "id": "oxfordst",
+   "name": "Marshall & Snelgrove, Oxford Street",
+   "lat": 51.5147,
+   "lon": -0.148,
+   "region": "London",
+   "about": "A large department store.",
+   "zoom": 15,
+   "named": [
+    "c009-p0060"
+   ],
+   "first": "c009-p0060"
+  },
+  {
+   "id": "kew",
+   "name": "Kew",
+   "lat": 51.4787,
+   "lon": -0.2956,
+   "region": "London",
+   "about": "Home of the Royal Botanic Gardens, bright with spring bulbs.",
+   "zoom": 13,
+   "named": [
+    "c009-p0051"
+   ],
+   "first": "c009-p0051"
+  },
+  {
+   "id": "oldkent",
+   "name": "Old Kent Road",
+   "lat": 51.487,
+   "lon": -0.076,
+   "region": "London",
+   "about": "The crowded road out of London toward Kent.",
+   "zoom": 14,
+   "named": [
+    "c009-p0072"
+   ],
+   "first": "c009-p0071"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.0082,
+   "lon": 28.9784,
+   "region": "Abroad",
+   "about": "The Ottoman capital, now Istanbul, where Orlando serves as Ambassador.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0079",
+    "c006-p0006",
+    "c008-p0053",
+    "c009-p0053"
+   ],
+   "first": "c005-p0079"
+  },
+  {
+   "id": "broussa",
+   "name": "Broussa",
+   "lat": 40.1885,
+   "lon": 29.061,
+   "region": "Abroad",
+   "about": "Now Bursa, in northwestern Turkey, below a great mountain.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0045",
+    "c007-p0019"
+   ],
+   "first": "c006-p0044"
+  },
+  {
+   "id": "athos",
+   "name": "Mount Athos",
+   "lat": 40.158,
+   "lon": 24.327,
+   "region": "Abroad",
+   "about": "A holy mountain in northern Greece, where the story has goats graze.",
+   "zoom": 7,
+   "named": [
+    "c006-p0057"
+   ],
+   "first": "c006-p0057"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c004-p0015",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c004-p0025",
+   "kind": "mention",
+   "place": "norwich"
+  },
+  {
+   "at": "c004-p0026",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c004-p0053",
+   "kind": "scene",
+   "place": "blackfriars"
+  },
+  {
+   "at": "c004-p0057",
+   "kind": "scene",
+   "place": "wapping"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "constantinople"
+  },
+  {
+   "at": "c006-p0044",
+   "kind": "route",
+   "route": [
+    "constantinople",
+    "broussa"
+   ],
+   "label": "By donkey to the gipsy camp"
+  },
+  {
+   "at": "c006-p0045",
+   "kind": "scene",
+   "place": "broussa"
+  },
+  {
+   "at": "c006-p0057",
+   "kind": "scene",
+   "place": "athos"
+  },
+  {
+   "at": "c007-p0018",
+   "kind": "scene",
+   "place": "stpauls"
+  },
+  {
+   "at": "c007-p0021",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c007-p0053",
+   "kind": "scene",
+   "place": "blackfriars"
+  },
+  {
+   "at": "c007-p0092",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c008-p0042",
+   "kind": "mention",
+   "place": "falmouth"
+  },
+  {
+   "at": "c009-p0025",
+   "kind": "route",
+   "route": [
+    "house",
+    "parklane"
+   ],
+   "label": "By train to London"
+  },
+  {
+   "at": "c009-p0042",
+   "kind": "scene",
+   "place": "serpentine"
+  },
+  {
+   "at": "c009-p0051",
+   "kind": "scene",
+   "place": "kew"
+  },
+  {
+   "at": "c009-p0060",
+   "kind": "scene",
+   "place": "oxfordst"
+  },
+  {
+   "at": "c009-p0071",
+   "kind": "route",
+   "route": [
+    "oxfordst",
+    "oldkent",
+    "house"
+   ],
+   "label": "The drive home"
+  },
+  {
+   "at": "c009-p0072",
+   "kind": "scene",
+   "place": "oldkent"
+  },
+  {
+   "at": "c009-p0082",
+   "kind": "scene",
+   "place": "house"
+  }
+ ]
+}

@@ -1,0 +1,801 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London, the Dover road, and Paris.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "shooters",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   1.1,
+   50.2
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "tellsons",
+   "name": "Tellson’s Bank, Temple Bar",
+   "lat": 51.5138,
+   "lon": -0.112,
+   "region": "London",
+   "about": "The old bank where Mr. Lorry works, beside the gateway between Westminster and the City.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0059",
+    "c005-p0006",
+    "c010-p0001",
+    "c012-p0107",
+    "c021-p0004",
+    "c033-p0006",
+    "c048-p0059"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "whitefriars",
+   "name": "Hanging-sword-alley, Whitefriars",
+   "lat": 51.5136,
+   "lon": -0.1083,
+   "region": "London",
+   "about": "A narrow court off Fleet Street where the Crunchers lodge.",
+   "zoom": 15,
+   "named": [
+    "c010-p0007"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5122,
+   "lon": -0.1108,
+   "region": "London",
+   "about": "The lawyers’ quarter where Stryver has his chambers.",
+   "zoom": 15,
+   "named": [
+    "c010-p0029",
+    "c014-p0011",
+    "c021-p0004",
+    "c022-p0002",
+    "c033-p0053"
+   ],
+   "first": "c010-p0029"
+  },
+  {
+   "id": "oldbailey",
+   "name": "The Old Bailey",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "London’s central criminal court, beside Newgate prison.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c011-p0001",
+    "c012-p0131",
+    "c014-p0002",
+    "c021-p0054",
+    "c023-p0019",
+    "c042-p0036"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "soho",
+   "name": "The quiet corner in Soho",
+   "lat": 51.5142,
+   "lon": -0.1315,
+   "region": "London",
+   "about": "Doctor Manette’s lodgings, near Soho Square, with a plane tree behind and a corner full of echoes.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0022",
+    "c015-p0001",
+    "c019-p0006",
+    "c021-p0003",
+    "c026-p0001",
+    "c030-p0010",
+    "c042-p0023",
+    "c047-p0011"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell",
+   "lat": 51.5236,
+   "lon": -0.1056,
+   "region": "London",
+   "about": "Where Mr. Lorry lives.",
+   "zoom": 14,
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "pancras",
+   "name": "Saint Pancras Old Church",
+   "lat": 51.535,
+   "lon": -0.1304,
+   "region": "London",
+   "about": "Then a church out in the fields, with a large burial ground.",
+   "zoom": 15,
+   "named": [
+    "c023-p0025",
+    "c042-p0099"
+   ],
+   "first": "c023-p0025"
+  },
+  {
+   "id": "tyburn",
+   "name": "Tyburn",
+   "lat": 51.5133,
+   "lon": -0.1589,
+   "region": "London",
+   "about": "The old place of public hanging, near where Marble Arch now stands.",
+   "zoom": 14,
+   "named": [
+    "c011-p0023"
+   ],
+   "first": "c011-p0023"
+  },
+  {
+   "id": "shooters",
+   "name": "Shooter’s Hill",
+   "lat": 51.4692,
+   "lon": 0.07,
+   "region": "Road",
+   "about": "A long, muddy climb on the Dover road, where we first join the mail coach.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "Road",
+   "about": "The port for France. Mr. Lorry waits at the Royal George Hotel.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c006-p0001",
+    "c012-p0009",
+    "c015-p0019",
+    "c033-p0090",
+    "c042-p0055"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "Road",
+   "about": "The French end of the sea crossing.",
+   "zoom": 7,
+   "named": [
+    "c006-p0003",
+    "c012-p0005"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "beauvais",
+   "name": "Beauvais",
+   "lat": 49.4295,
+   "lon": 2.081,
+   "region": "Road",
+   "about": "A town north of Paris, Doctor Manette’s birthplace and a stage on the road.",
+   "zoom": 7,
+   "named": [
+    "c006-p0057",
+    "c019-p0076",
+    "c026-p0019",
+    "c035-p0017",
+    "c044-p0001"
+   ],
+   "first": "c006-p0057"
+  },
+  {
+   "id": "antoine",
+   "name": "Saint Antoine",
+   "lat": 48.852,
+   "lon": 2.378,
+   "region": "Paris",
+   "about": "A crowded, hungry quarter of eastern Paris, where the Defarges keep their wine-shop.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0004",
+    "c015-p0016",
+    "c016-p0009",
+    "c024-p0005",
+    "c025-p0001",
+    "c030-p0029",
+    "c031-p0001",
+    "c035-p0063",
+    "c039-p0002",
+    "c041-p0046",
+    "c042-p0081",
+    "c044-p0113",
+    "c046-p0002",
+    "c048-p0026"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "bastille",
+   "name": "The Bastille",
+   "lat": 48.8532,
+   "lon": 2.369,
+   "region": "Paris",
+   "about": "The royal fortress and state prison on the edge of Saint Antoine.",
+   "zoom": 7,
+   "named": [
+    "c013-p0002",
+    "c030-p0037",
+    "c031-p0034",
+    "c035-p0061",
+    "c036-p0023",
+    "c038-p0002",
+    "c043-p0120",
+    "c044-p0001",
+    "c046-p0031",
+    "c047-p0007"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "hotel-ville",
+   "name": "Hôtel de Ville",
+   "lat": 48.8565,
+   "lon": 2.3524,
+   "region": "Paris",
+   "about": "The city hall of Paris.",
+   "zoom": 7,
+   "named": [
+    "c030-p0077",
+    "c031-p0015"
+   ],
+   "first": "c030-p0077"
+  },
+  {
+   "id": "laforce",
+   "name": "La Force prison",
+   "lat": 48.8558,
+   "lon": 2.3612,
+   "region": "Paris",
+   "about": "A prison in the Marais district.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c035-p0054",
+    "c036-p0025",
+    "c037-p0017",
+    "c038-p0002",
+    "c040-p0003",
+    "c043-p0061",
+    "c047-p0017"
+   ],
+   "first": "c035-p0017"
+  },
+  {
+   "id": "conciergerie",
+   "name": "The Conciergerie",
+   "lat": 48.856,
+   "lon": 2.3455,
+   "region": "Paris",
+   "about": "The prison beside the law courts, on the island in the Seine.",
+   "zoom": 7,
+   "named": [
+    "c039-p0044",
+    "c040-p0007",
+    "c041-p0039",
+    "c042-p0039",
+    "c044-p0117",
+    "c047-p0001"
+   ],
+   "first": "c039-p0044"
+  },
+  {
+   "id": "abbaye",
+   "name": "The Abbaye prison",
+   "lat": 48.8538,
+   "lon": 2.3345,
+   "region": "Paris",
+   "about": "A prison in Saint Germain.",
+   "zoom": 7,
+   "named": [
+    "c033-p0055",
+    "c035-p0004",
+    "c040-p0032"
+   ],
+   "first": "c033-p0055"
+  },
+  {
+   "id": "tellsons-paris",
+   "name": "Tellson’s in Paris",
+   "lat": 48.853,
+   "lon": 2.33,
+   "region": "Paris",
+   "about": "The bank’s French house, in a nobleman’s former mansion in Saint Germain.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c036-p0001"
+   ],
+   "first": "c036-h"
+  },
+  {
+   "id": "notredame",
+   "name": "Notre-Dame",
+   "lat": 48.853,
+   "lon": 2.3499,
+   "region": "Paris",
+   "about": "The cathedral, whose two towers are seen across the city.",
+   "zoom": 7,
+   "named": [
+    "c007-p0048",
+    "c016-p0007",
+    "c038-p0008"
+   ],
+   "first": "c007-p0048"
+  },
+  {
+   "id": "tuileries",
+   "name": "The Tuileries",
+   "lat": 48.8622,
+   "lon": 2.3335,
+   "region": "Paris",
+   "about": "The royal palace, later renamed the National Palace. It no longer stands.",
+   "zoom": 7,
+   "named": [
+    "c016-p0010",
+    "c042-p0002"
+   ],
+   "first": "c016-p0010"
+  },
+  {
+   "id": "guillotine",
+   "name": "The place of execution",
+   "lat": 48.8656,
+   "lon": 2.3212,
+   "region": "Paris",
+   "about": "The great square, then the Place de la Révolution and now the Place de la Concorde, where the guillotine stood. The book does not name it.",
+   "zoom": 7,
+   "named": [
+    "c049-p0016"
+   ],
+   "first": "c049-p0016"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "region": "Paris",
+   "about": "The royal court’s palace and town, southwest of Paris.",
+   "zoom": 7,
+   "named": [
+    "c024-p0078"
+   ],
+   "first": "c024-p0078"
+  },
+  {
+   "id": "chateau",
+   "name": "The Marquis’s village and château",
+   "lat": 48.0,
+   "lon": 3.5,
+   "region": "Country",
+   "about": "An invented village far from Paris. The book does not say exactly where it is, so the marker is placed very roughly.",
+   "zoom": 6,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c017-p0060",
+    "c018-p0001",
+    "c019-p0005",
+    "c024-p0067",
+    "c025-p0001",
+    "c032-p0037"
+   ],
+   "first": "c017-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "shooters"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "tellsons",
+    "shooters",
+    "dover"
+   ],
+   "label": "The Dover mail"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "route",
+   "route": [
+    "dover",
+    "calais",
+    "antoine"
+   ],
+   "label": "Lorry and Lucie’s way to Paris"
+  },
+  {
+   "at": "c006-p0017",
+   "kind": "mention",
+   "place": "tellsons"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c007-p0048",
+   "kind": "mention",
+   "place": "notredame"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "tellsons"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "scene",
+   "place": "whitefriars"
+  },
+  {
+   "at": "c011-p0023",
+   "kind": "mention",
+   "place": "tyburn"
+  },
+  {
+   "at": "c011-p0024",
+   "kind": "scene",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "clerkenwell"
+  },
+  {
+   "at": "c016-p0010",
+   "kind": "mention",
+   "place": "tuileries"
+  },
+  {
+   "at": "c016-p0018",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "chateau"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "tellsons"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "tellsons"
+  },
+  {
+   "at": "c023-p0025",
+   "kind": "scene",
+   "place": "pancras"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c024-p0078",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c030-p0030",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c030-p0038",
+   "kind": "scene",
+   "place": "bastille"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c031-p0022",
+   "kind": "scene",
+   "place": "hotel-ville"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "chateau"
+  },
+  {
+   "at": "c033-p0007",
+   "kind": "scene",
+   "place": "tellsons"
+  },
+  {
+   "at": "c033-p0055",
+   "kind": "mention",
+   "place": "abbaye"
+  },
+  {
+   "at": "c033-p0090",
+   "kind": "route",
+   "route": [
+    "tellsons",
+    "dover",
+    "calais"
+   ],
+   "label": "Darnay sets out for France"
+  },
+  {
+   "at": "c035-p0017",
+   "kind": "scene",
+   "place": "beauvais"
+  },
+  {
+   "at": "c035-p0017",
+   "kind": "route",
+   "route": [
+    "calais",
+    "beauvais",
+    "laforce"
+   ],
+   "label": "Under escort to Paris"
+  },
+  {
+   "at": "c035-p0082",
+   "kind": "scene",
+   "place": "laforce"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "laforce"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "laforce"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "laforce"
+  },
+  {
+   "at": "c040-p0007",
+   "kind": "scene",
+   "place": "conciergerie"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c042-p0055",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c043-p0061",
+   "kind": "scene",
+   "place": "laforce"
+  },
+  {
+   "at": "c043-p0097",
+   "kind": "scene",
+   "place": "conciergerie"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "conciergerie"
+  },
+  {
+   "at": "c046-p0004",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c046-p0040",
+   "kind": "scene",
+   "place": "tellsons-paris"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "conciergerie"
+  },
+  {
+   "at": "c047-p0100",
+   "kind": "route",
+   "route": [
+    "tellsons-paris",
+    "beauvais",
+    "calais",
+    "dover"
+   ],
+   "label": "The coach for England"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "antoine"
+  },
+  {
+   "at": "c049-p0016",
+   "kind": "scene",
+   "place": "guillotine"
+  }
+ ]
+}

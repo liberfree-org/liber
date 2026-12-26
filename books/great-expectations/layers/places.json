@@ -1,0 +1,692 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Pip’s two countries, the Kent marshes and London, and the river that joins them.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "churchyard",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   0.17,
+   51.47
+  ],
+  "zoom": 9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "churchyard",
+   "name": "The marsh churchyard",
+   "lat": 51.4556,
+   "lon": 0.5237,
+   "region": "Marshes",
+   "about": "Where Pip’s parents lie and the story opens. It is usually identified with Cooling church.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0004",
+    "c005-p0031",
+    "c007-p0001",
+    "c014-p0005",
+    "c017-p0021",
+    "c031-p0004",
+    "c035-p0013",
+    "c039-p0028",
+    "c040-p0072",
+    "c050-p0037",
+    "c059-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "forge",
+   "name": "Joe’s forge",
+   "lat": 51.4535,
+   "lon": 0.519,
+   "region": "Marshes",
+   "about": "Joe’s forge and the house beside it, in a village near the marshes. Placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c002-p0004",
+    "c005-p0008",
+    "c006-p0004",
+    "c007-p0002",
+    "c008-p0105",
+    "c009-p0008",
+    "c012-p0007",
+    "c013-p0002",
+    "c014-p0002",
+    "c015-p0037",
+    "c016-p0014",
+    "c017-p0010",
+    "c018-p0091",
+    "c019-p0053",
+    "c027-p0064",
+    "c029-p0013",
+    "c030-p0041",
+    "c034-p0001",
+    "c035-p0003",
+    "c039-p0079",
+    "c041-p0027",
+    "c057-p0106",
+    "c058-p0039",
+    "c059-p0046"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "sluice",
+   "name": "The sluice-house by the limekiln",
+   "lat": 51.468,
+   "lon": 0.54,
+   "region": "Marshes",
+   "about": "A lonely building far out on the marshes. Placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c052-p0019",
+    "c053-p0006"
+   ],
+   "first": "c052-p0019"
+  },
+  {
+   "id": "town",
+   "name": "The market town and the Blue Boar",
+   "lat": 51.3886,
+   "lon": 0.5047,
+   "region": "Town",
+   "about": "Pumblechook’s town, never named in the book, is modeled on Rochester.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c013-p0064",
+    "c021-p0020",
+    "c028-p0001",
+    "c030-p0001",
+    "c032-p0005",
+    "c035-p0003",
+    "c043-p0007",
+    "c052-p0024",
+    "c053-p0076",
+    "c058-p0001"
+   ],
+   "first": "c013-p0064"
+  },
+  {
+   "id": "satis",
+   "name": "Satis House",
+   "lat": 51.3855,
+   "lon": 0.504,
+   "region": "Town",
+   "about": "Miss Havisham’s house. Dickens is said to have had Restoration House in Rochester in mind.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c008-p0022",
+    "c038-p0016",
+    "c039-p0099",
+    "c043-p0004",
+    "c049-p0001",
+    "c052-p0024",
+    "c058-p0003"
+   ],
+   "first": "c008-p0022"
+  },
+  {
+   "id": "crosskeys",
+   "name": "The Cross Keys, Wood Street",
+   "lat": 51.5146,
+   "lon": -0.0945,
+   "region": "London",
+   "about": "The coach yard off Cheapside where Pip arrives in London.",
+   "zoom": 15,
+   "named": [
+    "c020-p0001",
+    "c028-p0003",
+    "c032-p0005"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "littlebritain",
+   "name": "Little Britain",
+   "lat": 51.5178,
+   "lon": -0.0985,
+   "region": "London",
+   "about": "Mr. Jaggers’s office, close to Smithfield.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c020-p0003",
+    "c024-p0003",
+    "c025-p0054",
+    "c032-p0046",
+    "c036-p0003",
+    "c037-p0034",
+    "c040-p0075",
+    "c045-p0029",
+    "c047-p0001",
+    "c048-p0011",
+    "c051-p0003",
+    "c052-p0001",
+    "c055-p0063"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate Prison",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "London’s great criminal prison, which stood beside the Old Bailey courthouse.",
+   "zoom": 15,
+   "named": [
+    "c015-p0076",
+    "c020-p0018",
+    "c024-p0035",
+    "c025-p0038",
+    "c032-p0010",
+    "c033-p0038",
+    "c037-p0022",
+    "c041-p0031",
+    "c046-p0032",
+    "c051-p0058"
+   ],
+   "first": "c015-p0076"
+  },
+  {
+   "id": "barnards",
+   "name": "Barnard’s Inn",
+   "lat": 51.5178,
+   "lon": -0.1105,
+   "region": "London",
+   "about": "A shabby old inn of chambers off Holborn, where Pip first lives with Herbert.",
+   "zoom": 16,
+   "named": [
+    "c020-p0071",
+    "c021-p0020",
+    "c022-p0001",
+    "c024-p0003",
+    "c027-p0006",
+    "c030-p0008",
+    "c034-p0007",
+    "c036-p0002",
+    "c039-p0001"
+   ],
+   "first": "c020-p0071"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5118,
+   "lon": -0.1105,
+   "region": "London",
+   "about": "Pip’s later chambers, in Garden Court beside the river.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c014-p0002",
+    "c039-p0001",
+    "c040-p0031",
+    "c041-p0005",
+    "c044-p0073",
+    "c045-p0001",
+    "c046-p0034",
+    "c047-p0005",
+    "c048-p0003",
+    "c053-p0078",
+    "c054-p0002",
+    "c056-p0035",
+    "c057-p0001"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "gerrard",
+   "name": "Gerrard Street, Soho",
+   "lat": 51.5117,
+   "lon": -0.1312,
+   "region": "London",
+   "about": "Mr. Jaggers’s house.",
+   "zoom": 16,
+   "named": [
+    "c026-p0003",
+    "c033-p0050",
+    "c036-p0075",
+    "c048-p0013",
+    "c051-p0003"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.512,
+   "lon": -0.1225,
+   "region": "London",
+   "about": "The great market, and the Hummums hotel beside it.",
+   "zoom": 15,
+   "named": [
+    "c021-p0036",
+    "c034-p0004",
+    "c045-p0001",
+    "c048-p0011"
+   ],
+   "first": "c021-p0036"
+  },
+  {
+   "id": "hammersmith",
+   "name": "Hammersmith",
+   "lat": 51.491,
+   "lon": -0.23,
+   "region": "London",
+   "about": "The Pockets’ house by the river, west of London.",
+   "zoom": 14,
+   "named": [
+    "c021-p0015",
+    "c022-p0094",
+    "c025-p0003",
+    "c026-p0044",
+    "c027-p0006",
+    "c033-p0053",
+    "c034-p0006",
+    "c046-p0017",
+    "c050-p0002"
+   ],
+   "first": "c021-p0015"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.46,
+   "lon": -0.304,
+   "region": "London",
+   "about": "A fashionable town up the Thames, where Estella lodges.",
+   "zoom": 14,
+   "named": [
+    "c033-p0003",
+    "c034-p0006",
+    "c038-p0001",
+    "c043-p0003",
+    "c044-p0004"
+   ],
+   "first": "c033-p0003"
+  },
+  {
+   "id": "walworth",
+   "name": "Walworth",
+   "lat": 51.488,
+   "lon": -0.094,
+   "region": "London",
+   "about": "Wemmick’s Castle, south of the river.",
+   "zoom": 14,
+   "named": [
+    "c024-p0043",
+    "c025-p0007",
+    "c026-p0001",
+    "c036-p0070",
+    "c037-p0001",
+    "c045-p0005",
+    "c048-p0013",
+    "c052-p0006",
+    "c055-p0038"
+   ],
+   "first": "c024-p0043"
+  },
+  {
+   "id": "londonbridge",
+   "name": "London Bridge",
+   "lat": 51.5079,
+   "lon": -0.0877,
+   "region": "River",
+   "about": "The old bridge, whose narrow arches made a dangerous rush of water for small boats.",
+   "zoom": 15,
+   "named": [
+    "c044-p0073",
+    "c046-p0043",
+    "c047-p0005",
+    "c054-p0006"
+   ],
+   "first": "c044-p0073"
+  },
+  {
+   "id": "millpond",
+   "name": "Mill Pond Bank",
+   "lat": 51.499,
+   "lon": -0.048,
+   "region": "River",
+   "about": "Mrs. Whimple’s house among the shipyards below London Bridge. Placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c046-p0001",
+    "c047-p0040",
+    "c052-p0016",
+    "c053-p0054",
+    "c054-p0006",
+    "c058-p0063"
+   ],
+   "first": "c046-h"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.444,
+   "lon": 0.37,
+   "region": "River",
+   "about": "Below it the Thames widens into long, lonely reaches.",
+   "zoom": 12,
+   "named": [
+    "c052-p0014",
+    "c054-p0003"
+   ],
+   "first": "c052-p0014"
+  },
+  {
+   "id": "ship",
+   "name": "The Ship, a lonely public house",
+   "lat": 51.483,
+   "lon": 0.5,
+   "region": "River",
+   "about": "A lonely riverside inn below Gravesend. Placed roughly.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c054-p0056"
+   ],
+   "first": "c054-p0002"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "Abroad",
+   "about": "The eastern branch of Clarriker’s business.",
+   "zoom": 5,
+   "named": [
+    "c055-p0008"
+   ],
+   "first": "c055-p0008"
+  },
+  {
+   "id": "nsw",
+   "name": "New South Wales",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Abroad",
+   "about": "The Australian colony to which convicts were transported.",
+   "zoom": 4,
+   "named": [
+    "c040-p0081",
+    "c051-p0023",
+    "c055-p0003"
+   ],
+   "first": "c040-p0081"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "churchyard"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c005-p0039",
+   "kind": "scene",
+   "place": "churchyard"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "scene",
+   "place": "satis"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "satis"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "littlebritain"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "town",
+    "crosskeys",
+    "littlebritain"
+   ],
+   "label": "Pip’s first journey to London"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "mention",
+   "place": "crosskeys"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "mention",
+   "place": "littlebritain"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "barnards"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "hammersmith"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "walworth"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "gerrard"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "barnards"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "satis"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "newgate"
+  },
+  {
+   "at": "c033-p0003",
+   "kind": "mention",
+   "place": "richmond"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c040-p0081",
+   "kind": "mention",
+   "place": "nsw"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "satis"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "covent"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "millpond"
+  },
+  {
+   "at": "c046-p0001",
+   "kind": "mention",
+   "place": "millpond"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "gerrard"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "satis"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "littlebritain"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "sluice"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c054-p0002",
+   "kind": "route",
+   "route": [
+    "temple",
+    "londonbridge",
+    "millpond",
+    "gravesend",
+    "ship"
+   ],
+   "label": "The boat down the river"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c055-p0008",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "newgate"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "forge"
+  },
+  {
+   "at": "c059-p0012",
+   "kind": "scene",
+   "place": "satis"
+  }
+ ]
+}

@@ -1,0 +1,525 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hardy",
+ "today": "world",
+ "trail": false,
+ "description": "Hardy’s Wessex laid over real Dorset and its neighbors, from Norcombe to Weatherbury, Bath, and the sea.",
+ "start": "weatherbury",
+ "view": {
+  "center": [
+   -2.35,
+   50.82
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "west",
+   "Around Norcombe Hill",
+   [
+    "West"
+   ]
+  ],
+  [
+   "weatherbury",
+   "Weatherbury and Casterbridge",
+   [
+    "Weatherbury"
+   ]
+  ],
+  [
+   "further",
+   "Further afield in Dorset",
+   [
+    "Further"
+   ]
+  ],
+  [
+   "beyond",
+   "Beyond Dorset",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "norcombe",
+   "name": "Norcombe Hill",
+   "lat": 50.834,
+   "lon": -2.63,
+   "region": "West",
+   "names": [
+    "Norcombe"
+   ],
+   "about": "Oak’s sheep farm, near “lonely Toller-Down” in west Dorset. Placed near Toller Down; the hill itself is Hardy’s.",
+   "approx": true,
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "emminster",
+   "name": "Emminster (Beaminster)",
+   "lat": 50.8087,
+   "lon": -2.7385,
+   "region": "West",
+   "names": [
+    "Emminster"
+   ],
+   "about": "Hardy’s name for the small town of Beaminster.",
+   "zoom": 7
+  },
+  {
+   "id": "chalknewton",
+   "name": "Chalk-Newton (Maiden Newton)",
+   "lat": 50.7775,
+   "lon": -2.5727,
+   "region": "West",
+   "names": [
+    "Chalk-Newton"
+   ],
+   "about": "Hardy’s name for the village of Maiden Newton; the highway past Norcombe runs toward it.",
+   "zoom": 7
+  },
+  {
+   "id": "weatherbury",
+   "name": "Weatherbury (Puddletown)",
+   "lat": 50.748,
+   "lon": -2.3465,
+   "region": "Weatherbury",
+   "names": [
+    "Weatherbury"
+   ],
+   "about": "Hardy’s name for the village of Puddletown, home of Bathsheba’s farm, the malthouse, and the church.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "yalbury",
+   "name": "Yalbury Hill and Wood (Yellowham)",
+   "lat": 50.735,
+   "lon": -2.39,
+   "region": "Weatherbury",
+   "names": [
+    "Yalbury"
+   ],
+   "about": "Hardy’s name for Yellowham Hill and Wood, on the road between Casterbridge and Weatherbury.",
+   "zoom": 7
+  },
+  {
+   "id": "casterbridge",
+   "name": "Casterbridge (Dorchester)",
+   "lat": 50.7154,
+   "lon": -2.4367,
+   "region": "Weatherbury",
+   "names": [
+    "Casterbridge"
+   ],
+   "about": "Hardy’s name for Dorchester, the county town, with its hiring fair, corn market, barracks, and workhouse.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "greysbridge",
+   "name": "Grey’s Bridge",
+   "lat": 50.7178,
+   "lon": -2.427,
+   "region": "Weatherbury",
+   "names": [
+    "Grey’s Bridge"
+   ],
+   "about": "The stone bridge over the river Frome (Hardy’s “Froom”) just east of Dorchester.",
+   "zoom": 7
+  },
+  {
+   "id": "shottsford",
+   "name": "Shottsford (Blandford Forum)",
+   "lat": 50.8565,
+   "lon": -2.164,
+   "region": "Further",
+   "names": [
+    "Shottsford"
+   ],
+   "about": "Hardy’s name for the market town of Blandford Forum.",
+   "zoom": 7
+  },
+  {
+   "id": "kingsbere",
+   "name": "Kingsbere (Bere Regis)",
+   "lat": 50.754,
+   "lon": -2.217,
+   "region": "Further",
+   "names": [
+    "Kingsbere"
+   ],
+   "about": "Hardy’s name for the old village of Bere Regis.",
+   "zoom": 7
+  },
+  {
+   "id": "greenhill",
+   "name": "Greenhill (Woodbury Hill)",
+   "lat": 50.76,
+   "lon": -2.207,
+   "region": "Further",
+   "names": [
+    "Greenhill"
+   ],
+   "about": "Hardy’s name for Woodbury Hill by Bere Regis, an ancient earthwork where a great sheep fair was held each September.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth (Weymouth)",
+   "lat": 50.61,
+   "lon": -2.454,
+   "region": "Further",
+   "names": [
+    "Budmouth"
+   ],
+   "about": "Hardy’s name for Weymouth, the seaside town and port, with its races.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lulwind",
+   "name": "Lulwind Cove (Lulworth Cove)",
+   "lat": 50.618,
+   "lon": -2.247,
+   "region": "Further",
+   "names": [
+    "Lulwind"
+   ],
+   "about": "Hardy’s name for Lulworth Cove, a nearly round bay with a narrow mouth to the sea.",
+   "zoom": 7
+  },
+  {
+   "id": "melchester",
+   "name": "Melchester (Salisbury)",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Beyond",
+   "names": [
+    "Melchester"
+   ],
+   "about": "Hardy’s name for Salisbury, in Wiltshire.",
+   "zoom": 7
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "Beyond",
+   "names": [
+    "Bath"
+   ],
+   "about": "The spa city in Somerset, famous for its hot springs.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sherton",
+   "name": "Sherton (Sherborne)",
+   "lat": 50.9466,
+   "lon": -2.5165,
+   "region": "Beyond",
+   "names": [
+    "Sherton"
+   ],
+   "about": "Hardy’s name for Sherborne. The turnpike gate of that name stands on the way to Bath; placed at the town.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4075,
+   "lon": -2.9916,
+   "region": "Beyond",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great Atlantic port in northwest England.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "norcombe"
+  ],
+  [
+   7,
+   "the county-town of Casterbridge",
+   "casterbridge"
+  ],
+  [
+   7,
+   "A rick-yard was the source of the fire",
+   "weatherbury"
+  ],
+  [
+   13,
+   null,
+   "casterbridge"
+  ],
+  [
+   14,
+   null,
+   "weatherbury"
+  ],
+  [
+   18,
+   null,
+   "casterbridge"
+  ],
+  [
+   19,
+   null,
+   "weatherbury"
+  ],
+  [
+   33,
+   "They came to cross-roads",
+   "weatherbury"
+  ],
+  [
+   33,
+   "Sherton Turnpike",
+   "sherton"
+  ],
+  [
+   34,
+   null,
+   "weatherbury"
+  ],
+  [
+   40,
+   null,
+   "yalbury"
+  ],
+  [
+   41,
+   "That stone bridge is the end of my journey",
+   "greysbridge"
+  ],
+  [
+   41,
+   "the Casterbridge lamps lay before them",
+   "casterbridge"
+  ],
+  [
+   43,
+   null,
+   "casterbridge"
+  ],
+  [
+   43,
+   "the old inn Buck’s Head",
+   "yalbury"
+  ],
+  [
+   44,
+   null,
+   "weatherbury"
+  ],
+  [
+   46,
+   "On reaching Casterbridge he left",
+   "casterbridge"
+  ],
+  [
+   46,
+   "Troy entered Weatherbury churchyard",
+   "weatherbury"
+  ],
+  [
+   48,
+   "near the town and port of Budmouth",
+   "lulwind"
+  ],
+  [
+   49,
+   "she went to Casterbridge alone",
+   "casterbridge"
+  ],
+  [
+   49,
+   "Bathsheba reached home",
+   "weatherbury"
+  ],
+  [
+   51,
+   null,
+   "greenhill"
+  ],
+  [
+   52,
+   "One day she was led by an accident",
+   "weatherbury"
+  ],
+  [
+   53,
+   "Troy was sitting in a corner",
+   "casterbridge"
+  ],
+  [
+   54,
+   null,
+   "weatherbury"
+  ],
+  [
+   55,
+   null,
+   "casterbridge"
+  ],
+  [
+   55,
+   "Long before this time Weatherbury",
+   "weatherbury"
+  ],
+  [
+   56,
+   "On Yalbury Hill",
+   "yalbury"
+  ],
+  [
+   56,
+   "These somewhat pathetic evidences",
+   "weatherbury"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "struck out at once into the high road",
+   [
+    "casterbridge",
+    "yalbury",
+    "weatherbury"
+   ],
+   "Oak walks from the fair toward Weatherbury"
+  ],
+  [
+   33,
+   "drive at once to Bath",
+   [
+    "weatherbury",
+    "sherton",
+    "bath"
+   ],
+   "Bathsheba’s night drive to Bath, roughly"
+  ],
+  [
+   41,
+   "For a considerable time the woman walked on",
+   [
+    "yalbury",
+    "greysbridge",
+    "casterbridge"
+   ],
+   "The walk into Casterbridge"
+  ],
+  [
+   48,
+   "Troy wandered along towards the south",
+   [
+    "weatherbury",
+    "lulwind"
+   ],
+   "Troy’s walk to the coast"
+  ],
+  [
+   51,
+   "through the decayed old town of Kingsbere",
+   [
+    "weatherbury",
+    "kingsbere",
+    "greenhill"
+   ],
+   "The flocks go to Greenhill Fair"
+  ],
+  [
+   52,
+   "traversed Kingsbere, and got upon the high road",
+   [
+    "greenhill",
+    "kingsbere",
+    "weatherbury"
+   ],
+   "The drive home from the fair"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "between Emminster and Chalk-Newton",
+   "emminster"
+  ],
+  [
+   2,
+   "between Emminster and Chalk-Newton",
+   "chalknewton"
+  ],
+  [
+   6,
+   "gone to a place called Weatherbury",
+   "weatherbury"
+  ],
+  [
+   7,
+   "there was another fair at Shottsford",
+   "shottsford"
+  ],
+  [
+   11,
+   "gone away, and new troops have come",
+   "melchester"
+  ],
+  [
+   31,
+   "to be spent at Bath",
+   "bath"
+  ],
+  [
+   40,
+   "just out of Budmouth",
+   "budmouth"
+  ],
+  [
+   42,
+   "picking up a living at seampstering in Melchester",
+   "melchester"
+  ],
+  [
+   51,
+   "on landing at Liverpool",
+   "liverpool"
+  ]
+ ]
+}

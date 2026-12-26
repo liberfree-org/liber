@@ -1,0 +1,537 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Heights, the Grange, and the village between, set roughly on the moors above Haworth, with the roads out to Liverpool and London.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the book’s moorland places are invented and are placed only roughly, on the moors above Haworth.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "heights",
+ "trail": false,
+ "author": "Brontë",
+ "view": {
+  "center": [
+   -1.985,
+   53.821
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "heights",
+   "name": "Wuthering Heights",
+   "lat": 53.8163,
+   "lon": -2.0262,
+   "region": "Moors",
+   "about": "The Earnshaws’ old farmhouse on an exposed hilltop. Invented; it is often linked with the ruin of Top Withens above Haworth, which is where it is pinned here.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0010",
+    "c002-p0001",
+    "c003-p0043",
+    "c004-p0022",
+    "c006-p0006",
+    "c007-p0014",
+    "c008-p0007",
+    "c009-p0082",
+    "c010-p0020",
+    "c011-p0002",
+    "c012-p0029",
+    "c013-p0003",
+    "c014-p0001",
+    "c015-p0002",
+    "c016-p0001",
+    "c017-p0004",
+    "c018-p0002",
+    "c019-p0017",
+    "c020-p0001",
+    "c021-p0002",
+    "c022-p0032",
+    "c023-p0073",
+    "c024-p0017",
+    "c025-p0011",
+    "c026-p0011",
+    "c027-p0017",
+    "c028-p0015",
+    "c029-p0013",
+    "c030-p0001",
+    "c031-p0001",
+    "c032-p0013",
+    "c033-p0042",
+    "c034-p0070"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "grange",
+   "name": "Thrushcross Grange",
+   "lat": 53.8205,
+   "lon": -1.933,
+   "region": "Valley",
+   "about": "The Lintons’ house in its park, four miles from the Heights. Invented, and pinned by the distance the book gives.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c002-p0031",
+    "c004-p0008",
+    "c006-p0006",
+    "c007-p0001",
+    "c009-p0123",
+    "c010-p0010",
+    "c011-p0002",
+    "c012-p0001",
+    "c013-p0010",
+    "c014-p0005",
+    "c015-p0005",
+    "c016-p0007",
+    "c017-p0013",
+    "c018-p0017",
+    "c020-p0004",
+    "c021-p0005",
+    "c023-p0018",
+    "c024-p0017",
+    "c025-p0009",
+    "c026-p0002",
+    "c027-p0018",
+    "c028-p0004",
+    "c029-p0002",
+    "c030-p0020",
+    "c031-p0006",
+    "c032-p0004",
+    "c033-p0001",
+    "c034-p0070"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "park",
+   "name": "Thrushcross Park",
+   "lat": 53.8188,
+   "lon": -1.9795,
+   "region": "Valley",
+   "about": "The walled grounds of the Grange; the gate lies two miles from the house.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c003-p0043",
+    "c018-p0010"
+   ],
+   "first": "c003-p0043"
+  },
+  {
+   "id": "gimmerton",
+   "name": "Gimmerton",
+   "lat": 53.8285,
+   "lon": -1.956,
+   "region": "Valley",
+   "about": "The nearest village, with its chapel, fair, and doctor. Invented.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0008",
+    "c007-p0042",
+    "c009-p0018",
+    "c010-p0016",
+    "c011-p0002",
+    "c012-p0040",
+    "c015-p0005",
+    "c016-p0007",
+    "c017-p0004",
+    "c018-p0002",
+    "c021-p0002",
+    "c023-p0013",
+    "c025-p0005",
+    "c028-p0002",
+    "c030-p0021",
+    "c032-p0001",
+    "c034-p0028"
+   ],
+   "first": "c005-p0008"
+  },
+  {
+   "id": "kirk",
+   "name": "Gimmerton Kirk",
+   "lat": 53.8232,
+   "lon": -1.9685,
+   "region": "Valley",
+   "about": "The old church and its graveyard in a hollow by the moor. Invented.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c012-p0040",
+    "c016-p0020",
+    "c017-p0019",
+    "c021-p0005",
+    "c025-p0005",
+    "c034-p0034"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "stone",
+   "name": "The guide-stone",
+   "lat": 53.8172,
+   "lon": -1.988,
+   "region": "Moors",
+   "about": "A stone post at the crossroads, pointing to the Heights, the Grange, and the village.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c011-p0002",
+    "c026-p0001"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "marsh",
+   "name": "Blackhorse marsh",
+   "lat": 53.8085,
+   "lon": -1.996,
+   "region": "Moors",
+   "about": "A bog on the moors, dangerous to strangers. Invented and pinned only roughly.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c009-p0002",
+    "c028-p0002"
+   ],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "crags",
+   "name": "Penistone Crags",
+   "lat": 53.824,
+   "lon": -2.052,
+   "region": "Moors",
+   "about": "Steep rocks with a “Fairy Cave,” a mile and a half beyond the Heights. Often linked with Ponden Kirk.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c008-p0029",
+    "c012-p0016",
+    "c018-p0006",
+    "c021-p0023"
+   ],
+   "first": "c008-p0029"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.406,
+   "lon": -2.991,
+   "region": "Beyond",
+   "about": "The great port, sixty miles from the Heights by the book’s reckoning.",
+   "zoom": 10,
+   "named": [
+    "c004-p0033",
+    "c006-p0011"
+   ],
+   "first": "c004-p0033"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Beyond",
+   "about": "The capital, and the world of society that Lockwood comes from.",
+   "zoom": 9,
+   "named": [
+    "c002-p0065",
+    "c017-p0066",
+    "c018-p0050",
+    "c030-p0040",
+    "c031-p0032",
+    "c032-p0027"
+   ],
+   "first": "c002-p0065"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "route",
+   "route": [
+    "grange",
+    "heights"
+   ],
+   "label": "Lockwood walks up to the Heights"
+  },
+  {
+   "at": "c003-p0016",
+   "kind": "mention",
+   "place": "kirk"
+  },
+  {
+   "at": "c003-p0043",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c003-p0043",
+   "kind": "mention",
+   "place": "park"
+  },
+  {
+   "at": "c004-p0033",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c004-p0033",
+   "kind": "route",
+   "route": [
+    "heights",
+    "liverpool",
+    "heights"
+   ],
+   "label": "Mr. Earnshaw’s walk to Liverpool and back"
+  },
+  {
+   "at": "c006-p0008",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "mention",
+   "place": "marsh"
+  },
+  {
+   "at": "c010-p0010",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "mention",
+   "place": "stone"
+  },
+  {
+   "at": "c012-p0016",
+   "kind": "mention",
+   "place": "crags"
+  },
+  {
+   "at": "c012-p0079",
+   "kind": "route",
+   "route": [
+    "grange",
+    "gimmerton"
+   ],
+   "label": "The elopement, by way of Gimmerton"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c014-p0005",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c015-p0002",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c017-p0016",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c017-p0065",
+   "kind": "route",
+   "route": [
+    "heights",
+    "grange"
+   ],
+   "label": "Isabella’s flight across the moor"
+  },
+  {
+   "at": "c017-p0066",
+   "kind": "route",
+   "route": [
+    "grange",
+    "london"
+   ],
+   "label": "Isabella goes south"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "mention",
+   "place": "crags"
+  },
+  {
+   "at": "c018-p0021",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c019-p0005",
+   "kind": "route",
+   "route": [
+    "london",
+    "grange"
+   ],
+   "label": "Linton is brought north"
+  },
+  {
+   "at": "c020-p0008",
+   "kind": "route",
+   "route": [
+    "grange",
+    "heights"
+   ],
+   "label": "Nelly takes Linton to his father"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c021-p0033",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c021-p0080",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c023-p0077",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c027-p0035",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c028-p0025",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c031-p0001",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c031-p0032",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c032-p0006",
+   "kind": "scene",
+   "place": "grange"
+  },
+  {
+   "at": "c032-p0016",
+   "kind": "scene",
+   "place": "heights"
+  },
+  {
+   "at": "c034-p0083",
+   "kind": "scene",
+   "place": "kirk"
+  }
+ ]
+}

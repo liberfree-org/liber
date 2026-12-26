@@ -1,0 +1,594 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Dickens",
+ "description": "From Ralph Nickleby’s London to a Yorkshire school, the Portsmouth stage, and the Devon countryside.",
+ "start": "golden",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.11,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "thames",
+   "Up the Thames",
+   [
+    "Thames"
+   ]
+  ],
+  [
+   "north",
+   "The road north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "south",
+   "The south and west",
+   [
+    "South"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "golden",
+   "name": "Golden Square",
+   "lat": 51.5118,
+   "lon": -0.1372,
+   "region": "London",
+   "names": [
+    "Golden Square"
+   ],
+   "about": "Ralph Nickleby’s house, and nearby the lodgings of Newman Noggs and the Kenwigses.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "snowhill",
+   "name": "The Saracen’s Head, Snow Hill",
+   "lat": 51.5166,
+   "lon": -0.1045,
+   "region": "London",
+   "names": [
+    "Snow Hill",
+    "Saracen’s Head"
+   ],
+   "about": "The coaching inn where Squeers meets parents and from which the Yorkshire coach leaves.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5111,
+   "lon": -0.1195,
+   "region": "London",
+   "names": [
+    "Strand"
+   ],
+   "about": "Miss La Creevy lets rooms here.",
+   "zoom": 15
+  },
+  {
+   "id": "cavendish",
+   "name": "Cavendish Square",
+   "lat": 51.517,
+   "lon": -0.1453,
+   "region": "London",
+   "names": [
+    "Cavendish Square"
+   ],
+   "about": "Near Madame Mantalini’s dressmaking establishment.",
+   "zoom": 15
+  },
+  {
+   "id": "thames",
+   "name": "Thames Street",
+   "lat": 51.5105,
+   "lon": -0.0915,
+   "region": "London",
+   "names": [
+    "Thames Street"
+   ],
+   "about": "A riverside street of warehouses, where Ralph lodges the Nicklebys in an empty house.",
+   "zoom": 15
+  },
+  {
+   "id": "westminster",
+   "name": "Manchester Buildings, Westminster",
+   "lat": 51.5012,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Manchester Buildings"
+   ],
+   "about": "Lodgings of members of Parliament, where Nicholas seeks a post.",
+   "zoom": 15
+  },
+  {
+   "id": "cadogan",
+   "name": "Cadogan Place",
+   "lat": 51.4955,
+   "lon": -0.1582,
+   "region": "London",
+   "names": [
+    "Cadogan Place"
+   ],
+   "about": "Home of the Wititterlys, off Sloane Street.",
+   "zoom": 15
+  },
+  {
+   "id": "city",
+   "name": "Threadneedle Street",
+   "lat": 51.5142,
+   "lon": -0.0857,
+   "region": "London",
+   "names": [
+    "Threadneedle Street"
+   ],
+   "about": "In the heart of the City, near the business house of the Cheeryble brothers.",
+   "zoom": 15
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "lat": 51.5275,
+   "lon": -0.0205,
+   "region": "London",
+   "names": [
+    "Bow"
+   ],
+   "about": "East of London, where the brothers have a little cottage to let.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "bench",
+   "name": "The Rules of the King’s Bench",
+   "lat": 51.4985,
+   "lon": -0.1045,
+   "region": "London",
+   "names": [
+    "King’s Bench"
+   ],
+   "about": "Streets by the debtors’ prison in Southwark, where the Brays live.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton racecourse",
+   "lat": 51.407,
+   "lon": -0.365,
+   "region": "Thames",
+   "names": [
+    "Hampton"
+   ],
+   "about": "Moulsey Hurst, the course by the Thames near Hampton.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "twickenham",
+   "name": "Meadows near Twickenham",
+   "lat": 51.444,
+   "lon": -0.317,
+   "region": "Thames",
+   "names": [
+    "Twickenham",
+    "Petersham"
+   ],
+   "about": "Quiet meadows beside the Thames, southwest of London.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.511,
+   "lon": -0.1385,
+   "region": "London",
+   "names": [
+    "Regent Street"
+   ],
+   "about": "Sir Mulberry Hawk’s handsome apartments.",
+   "zoom": 15
+  },
+  {
+   "id": "islington",
+   "name": "Islington",
+   "lat": 51.5335,
+   "lon": -0.1055,
+   "region": "London",
+   "names": [
+    "Islington"
+   ],
+   "about": "The coaches north stop here on the way out of town.",
+   "zoom": 14
+  },
+  {
+   "id": "grantham",
+   "name": "Grantham",
+   "lat": 52.912,
+   "lon": -0.642,
+   "region": "North",
+   "names": [
+    "Grantham"
+   ],
+   "about": "A town on the Great North Road; the coach overturns beyond it.",
+   "zoom": 7
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.962,
+   "lon": -1.082,
+   "region": "North",
+   "names": [
+    "York",
+    "York Minster"
+   ],
+   "about": "The setting of the tale of the five sisters.",
+   "zoom": 7
+  },
+  {
+   "id": "boroughbridge",
+   "name": "Boroughbridge",
+   "lat": 54.093,
+   "lon": -1.399,
+   "region": "North",
+   "names": [
+    "Boroughbridge"
+   ],
+   "about": "Where Nicholas looks for a resting place on the road south.",
+   "zoom": 7
+  },
+  {
+   "id": "greta",
+   "name": "Dotheboys Hall, near Greta Bridge",
+   "lat": 54.513,
+   "lon": -1.874,
+   "region": "North",
+   "names": [
+    "Greta Bridge",
+    "Dotheboys Hall",
+    "Dotheboys"
+   ],
+   "about": "The coach stop near Squeers’s school. Dotheboys Hall itself is invented.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "godalming",
+   "name": "Godalming",
+   "lat": 51.186,
+   "lon": -0.611,
+   "region": "South",
+   "names": [
+    "Godalming"
+   ],
+   "about": "A night’s halt on the walk to the coast.",
+   "zoom": 7
+  },
+  {
+   "id": "punchbowl",
+   "name": "Devil’s Punch Bowl",
+   "lat": 51.116,
+   "lon": -0.732,
+   "region": "South",
+   "names": [
+    "Devil’s Punch Bowl"
+   ],
+   "about": "The great hollow at Hindhead, beside the Portsmouth road.",
+   "zoom": 7
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.799,
+   "lon": -1.093,
+   "region": "South",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The naval town where the Crummles company plays.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ryde",
+   "name": "Ryde",
+   "lat": 50.73,
+   "lon": -1.162,
+   "region": "South",
+   "names": [
+    "Ryde"
+   ],
+   "about": "A resort across the water on the Isle of Wight.",
+   "zoom": 7
+  },
+  {
+   "id": "dawlish",
+   "name": "The Nickleby farm, near Dawlish",
+   "lat": 50.581,
+   "lon": -3.466,
+   "region": "South",
+   "names": [
+    "Dawlish"
+   ],
+   "about": "The Nicklebys’ old farm in Devon.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "dawlish"
+  ],
+  [
+   4,
+   null,
+   "golden"
+  ],
+  [
+   5,
+   "made the best of his way to the Strand",
+   "strand"
+  ],
+  [
+   6,
+   null,
+   "snowhill"
+  ],
+  [
+   7,
+   "the Peacock at Islington",
+   "islington"
+  ],
+  [
+   7,
+   "halfway between it and Newark",
+   "grantham"
+  ],
+  [
+   9,
+   null,
+   "greta"
+  ],
+  [
+   12,
+   null,
+   "golden"
+  ],
+  [
+   12,
+   "towards Cavendish Square",
+   "cavendish"
+  ],
+  [
+   13,
+   "Thames Street",
+   "thames"
+  ],
+  [
+   14,
+   null,
+   "greta"
+  ],
+  [
+   15,
+   "Boroughbridge",
+   "boroughbridge"
+  ],
+  [
+   16,
+   null,
+   "golden"
+  ],
+  [
+   18,
+   "Manchester Buildings, Westminster",
+   "westminster"
+  ],
+  [
+   19,
+   null,
+   "cavendish"
+  ],
+  [
+   21,
+   null,
+   "golden"
+  ],
+  [
+   23,
+   "Cadogan Place, Sloane Street",
+   "cadogan"
+  ],
+  [
+   24,
+   "To Godalming they came at last",
+   "godalming"
+  ],
+  [
+   24,
+   "yet twelve miles short of Portsmouth",
+   "portsmouth"
+  ],
+  [
+   28,
+   "apartments in Regent Street",
+   "regent"
+  ],
+  [
+   31,
+   null,
+   "portsmouth"
+  ],
+  [
+   33,
+   null,
+   "golden"
+  ],
+  [
+   37,
+   "that little cottage at Bow",
+   "bow"
+  ],
+  [
+   48,
+   "George’s Fields",
+   "bench"
+  ],
+  [
+   52,
+   null,
+   "hampton"
+  ],
+  [
+   52,
+   "meadows opposite Twickenham",
+   "twickenham"
+  ],
+  [
+   53,
+   null,
+   "golden"
+  ],
+  [
+   56,
+   null,
+   "bench"
+  ],
+  [
+   60,
+   null,
+   "dawlish"
+  ],
+  [
+   61,
+   null,
+   "golden"
+  ],
+  [
+   66,
+   null,
+   "greta"
+  ],
+  [
+   67,
+   null,
+   "dawlish"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "the Peacock at Islington",
+   [
+    "snowhill",
+    "islington",
+    "grantham",
+    "greta"
+   ],
+   "The coach north"
+  ],
+  [
+   15,
+   "Boroughbridge",
+   [
+    "greta",
+    "boroughbridge",
+    "golden"
+   ],
+   "Back to London on foot and by road"
+  ],
+  [
+   24,
+   "We are bound for Portsmouth",
+   [
+    "golden",
+    "godalming",
+    "punchbowl",
+    "portsmouth"
+   ],
+   "Walking to Portsmouth"
+  ],
+  [
+   60,
+   "Dividing the distance into two days",
+   [
+    "bow",
+    "dawlish"
+   ],
+   "To Devon"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "near Dawlish in Devonshire",
+   "dawlish"
+  ],
+  [
+   5,
+   "near Greta Bridge in Yorkshire",
+   "greta"
+  ],
+  [
+   8,
+   "the antiquities of York",
+   "york"
+  ],
+  [
+   24,
+   "Devil’s Punch Bowl",
+   "punchbowl"
+  ],
+  [
+   27,
+   "departed for Ryde",
+   "ryde"
+  ]
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Bath street by street, and the roads to Northanger Abbey and home.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "pulteney",
+ "trail": false,
+ "author": "Austen",
+ "view": {
+  "center": [
+   -2.36,
+   51.383
+  ],
+  "zoom": 7,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "pulteney",
+   "name": "Great Pulteney Street",
+   "lat": 51.3855,
+   "lon": -2.3533,
+   "region": "Bath",
+   "about": "The broad new street across the Avon where the Allens and Catherine lodge.",
+   "major": true,
+   "named": [
+    "c003-p0006",
+    "c008-p0054",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0064",
+    "c012-p0051",
+    "c014-p0029",
+    "c018-p0009",
+    "c020-p0001",
+    "c021-p0001"
+   ],
+   "first": "c002-p0024"
+  },
+  {
+   "id": "pump",
+   "name": "The Pump Room",
+   "lat": 51.3813,
+   "lon": -2.3597,
+   "region": "Bath",
+   "about": "Beside the abbey church. Visitors drink the water, parade, and look for one another.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c010-p0001",
+    "c011-p0008",
+    "c012-p0013",
+    "c013-p0003",
+    "c016-p0002",
+    "c019-p0001",
+    "c020-p0001",
+    "c028-p0005"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "upper",
+   "name": "The Upper Rooms",
+   "lat": 51.3858,
+   "lon": -2.3631,
+   "region": "Bath",
+   "about": "The newer assembly rooms, off the Circus, where Catherine goes to her first Bath ball.",
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c004-p0002",
+    "c009-p0001"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "lower",
+   "name": "The Lower Rooms",
+   "lat": 51.3806,
+   "lon": -2.3575,
+   "region": "Bath",
+   "about": "The older assembly rooms near the river, long since gone.",
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0002",
+    "c012-p0019",
+    "c030-p0024"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "theatre",
+   "name": "The theater in Orchard Street",
+   "lat": 51.3801,
+   "lon": -2.3584,
+   "region": "Bath",
+   "about": "Bath’s theater of the 1790s. Austen does not name the street.",
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c005-p0007",
+    "c006-p0001",
+    "c011-p0001",
+    "c013-p0004",
+    "c024-p0003",
+    "c025-p0018",
+    "c031-p0012"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "cheap",
+   "name": "Cheap Street and Union Passage",
+   "lat": 51.3819,
+   "lon": -2.3599,
+   "region": "Bath",
+   "about": "A busy crossing just north of the Pump Room, thick with carriages.",
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "edgar",
+   "name": "Edgar’s Buildings",
+   "lat": 51.3851,
+   "lon": -2.3619,
+   "region": "Bath",
+   "about": "The Thorpes’ lodgings, at the top of Milsom Street.",
+   "named": [
+    "c007-p0039",
+    "c008-p0018",
+    "c013-p0003",
+    "c015-p0050",
+    "c016-p0001",
+    "c019-p0013",
+    "c020-p0001"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "milsom",
+   "name": "Milsom Street",
+   "lat": 51.384,
+   "lon": -2.3616,
+   "region": "Bath",
+   "about": "The smart shopping street, where the Tilneys take lodgings.",
+   "major": true,
+   "named": [
+    "c007-p0004",
+    "c008-p0018",
+    "c013-p0003",
+    "c014-p0025",
+    "c017-p0001",
+    "c021-p0001",
+    "c023-p0007",
+    "c030-p0027"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "crescent",
+   "name": "The Royal Crescent",
+   "lat": 51.3871,
+   "lon": -2.3685,
+   "region": "Bath",
+   "about": "The great curve of houses above the town, where people walk on a fine Sunday.",
+   "named": [
+    "c006-p0002",
+    "c010-p0040",
+    "c014-p0001"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "laura",
+   "name": "Laura Place and Argyle Street",
+   "lat": 51.384,
+   "lon": -2.3552,
+   "region": "Bath",
+   "about": "Between Pulteney Bridge and Great Pulteney Street, on the Thorpes’ road out of town.",
+   "named": [
+    "c012-p0051",
+    "c013-p0007"
+   ],
+   "first": "c012-p0051"
+  },
+  {
+   "id": "beechen",
+   "name": "Beechen Cliff",
+   "lat": 51.3742,
+   "lon": -2.358,
+   "region": "Bath",
+   "about": "The steep wooded hill south of the city, with the whole of Bath below.",
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "claverton",
+   "name": "Claverton Down",
+   "lat": 51.372,
+   "lon": -2.327,
+   "region": "Around Bath",
+   "about": "High open ground southeast of Bath, a favorite drive.",
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "keynsham",
+   "name": "Keynsham",
+   "lat": 51.414,
+   "lon": -2.497,
+   "region": "Around Bath",
+   "about": "A small town on the Bristol road.",
+   "named": [
+    "c012-p0054"
+   ],
+   "first": "c012-p0054"
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton and Bristol",
+   "lat": 51.456,
+   "lon": -2.62,
+   "region": "Around Bath",
+   "about": "The spa village above the Avon Gorge, on the edge of Bristol.",
+   "major": true,
+   "named": [
+    "c012-p0018",
+    "c014-p0001",
+    "c015-p0050"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "blaise",
+   "name": "Blaise Castle",
+   "lat": 51.5006,
+   "lon": -2.6418,
+   "region": "Around Bath",
+   "about": "An eighteenth-century sham castle on a wooded hill north of Bristol.",
+   "named": [
+    "c012-p0021",
+    "c014-p0025",
+    "c016-p0003"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "petty",
+   "name": "Petty France",
+   "lat": 51.572,
+   "lon": -2.316,
+   "region": "Road",
+   "about": "A halt with an inn on the road north from Bath.",
+   "named": [
+    "c021-p0004"
+   ],
+   "first": "c021-p0004"
+  },
+  {
+   "id": "northanger",
+   "name": "Northanger Abbey",
+   "lat": 51.76,
+   "lon": -2.25,
+   "region": "Road",
+   "about": "The Tilneys’ home in Gloucestershire, thirty miles from Bath. Invented; placed roughly.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c018-p0007",
+    "c019-p0003",
+    "c020-p0001",
+    "c021-p0004",
+    "c022-p0009",
+    "c023-p0019",
+    "c024-p0004",
+    "c025-p0018",
+    "c026-p0002",
+    "c027-p0002",
+    "c029-p0001",
+    "c030-p0004",
+    "c031-p0004",
+    "c032-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "woodston",
+   "name": "Woodston",
+   "lat": 51.56,
+   "lon": -2.06,
+   "region": "Road",
+   "about": "Henry’s parish, nearly twenty miles from Northanger. Invented; placed roughly, on the way toward Salisbury.",
+   "fictional": true,
+   "named": [
+    "c021-p0007",
+    "c023-p0013",
+    "c027-p0005",
+    "c028-p0008",
+    "c029-p0007",
+    "c030-p0001",
+    "c031-p0010"
+   ],
+   "first": "c021-p0007"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Home",
+   "about": "The nearest city to Fullerton, eight or nine miles away.",
+   "named": [
+    "c004-p0046",
+    "c016-p0023",
+    "c029-p0017",
+    "c030-p0006"
+   ],
+   "first": "c004-p0046"
+  },
+  {
+   "id": "fullerton",
+   "name": "Fullerton",
+   "lat": 51.15,
+   "lon": -1.93,
+   "region": "Home",
+   "about": "The Wiltshire village where the Morlands and Allens live. Invented; placed roughly, about nine miles from Salisbury.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c002-p0024",
+    "c016-p0015",
+    "c018-p0010",
+    "c022-p0009",
+    "c024-p0004",
+    "c026-p0005",
+    "c027-p0016",
+    "c029-p0014",
+    "c030-p0005",
+    "c031-p0007",
+    "c032-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "tetbury",
+   "name": "Tetbury",
+   "lat": 51.637,
+   "lon": -2.16,
+   "region": "Farther",
+   "about": "The Gloucestershire town where James and John Thorpe start their last stage to Bath.",
+   "named": [
+    "c008-p0005"
+   ],
+   "first": "c008-p0005"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Farther",
+   "about": "Where James and John Thorpe are students.",
+   "named": [
+    "c005-p0002",
+    "c008-p0001",
+    "c010-p0023",
+    "c015-p0011",
+    "c026-p0005",
+    "c028-p0005"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London and Putney",
+   "lat": 51.464,
+   "lon": -0.216,
+   "region": "Farther",
+   "about": "The Thorpes live at Putney, then a village just outside London.",
+   "named": [
+    "c005-p0005",
+    "c008-p0001",
+    "c011-p0047",
+    "c013-p0004",
+    "c015-p0029",
+    "c016-p0021",
+    "c026-p0031",
+    "c028-p0005",
+    "c029-p0001"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "hereford",
+   "name": "Hereford",
+   "lat": 52.056,
+   "lon": -2.716,
+   "region": "Farther",
+   "about": "Near Lord Longtown’s house.",
+   "named": [
+    "c029-p0013",
+    "c030-p0028"
+   ],
+   "first": "c029-p0013"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "fullerton"
+  },
+  {
+   "at": "c002-p0024",
+   "kind": "scene",
+   "place": "pulteney"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "lower"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "crescent"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "cheap"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "mention",
+   "place": "tetbury"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "pulteney"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "route",
+   "route": [
+    "pulteney",
+    "claverton"
+   ],
+   "label": "A morning’s drive with John Thorpe"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "theatre"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "pulteney"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "blaise"
+  },
+  {
+   "at": "c012-p0054",
+   "kind": "route",
+   "route": [
+    "pulteney",
+    "laura",
+    "keynsham"
+   ],
+   "label": "Toward Bristol, and back again"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "scene",
+   "place": "milsom"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "crescent"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "beechen"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "edgar"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "milsom"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "pulteney"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "pump"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "edgar"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "milsom"
+  },
+  {
+   "at": "c021-p0004",
+   "kind": "route",
+   "route": [
+    "milsom",
+    "petty",
+    "northanger"
+   ],
+   "label": "Thirty miles to Northanger"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "northanger"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "scene",
+   "place": "woodston"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "route",
+   "route": [
+    "northanger",
+    "woodston"
+   ],
+   "label": "An outing to Henry’s parsonage"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "northanger"
+  },
+  {
+   "at": "c030-p0006",
+   "kind": "scene",
+   "place": "fullerton"
+  },
+  {
+   "at": "c030-p0006",
+   "kind": "route",
+   "route": [
+    "northanger",
+    "salisbury",
+    "fullerton"
+   ],
+   "label": "Home alone by post chaise"
+  }
+ ]
+}

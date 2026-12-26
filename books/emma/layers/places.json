@@ -1,0 +1,712 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Highbury and its neighborhood, London, and the places people come from and go to.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "highbury",
+ "trail": false,
+ "author": "Austen",
+ "view": {
+  "center": [
+   -0.4,
+   51.35
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "highbury",
+   "name": "Highbury",
+   "lat": 51.3,
+   "lon": -0.33,
+   "region": "Surrey",
+   "about": "The large village where the story is set, sixteen miles from London. Austen invented it, so its spot here is a guess, near Leatherhead.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0010",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0013",
+    "c006-p0006",
+    "c008-p0041",
+    "c009-p0017",
+    "c010-p0007",
+    "c011-p0001",
+    "c013-p0046",
+    "c016-p0016",
+    "c017-p0009",
+    "c018-p0002",
+    "c019-p0005",
+    "c020-p0003",
+    "c021-p0003",
+    "c022-p0038",
+    "c023-p0002",
+    "c024-p0026",
+    "c025-p0001",
+    "c026-p0004",
+    "c027-p0013",
+    "c028-p0022",
+    "c030-p0002",
+    "c031-p0009",
+    "c032-p0005",
+    "c033-p0035",
+    "c034-p0002",
+    "c035-p0001",
+    "c037-p0023",
+    "c038-p0003",
+    "c040-p0005",
+    "c042-p0001",
+    "c043-p0001",
+    "c046-p0016",
+    "c047-p0037",
+    "c049-p0017",
+    "c051-p0004",
+    "c054-p0035",
+    "c056-p0007"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "hartfield",
+   "name": "Hartfield",
+   "lat": 51.303,
+   "lon": -0.334,
+   "region": "Surrey",
+   "about": "The Woodhouses’ house, part of Highbury but with its own lawn and shrubberies. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0009",
+    "c003-p0011",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0011",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0015",
+    "c012-p0001",
+    "c013-p0002",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0010",
+    "c017-p0007",
+    "c018-p0001",
+    "c021-p0015",
+    "c022-p0001",
+    "c023-p0010",
+    "c024-p0005",
+    "c025-p0001",
+    "c026-p0004",
+    "c027-p0001",
+    "c028-p0025",
+    "c029-p0055",
+    "c030-p0020",
+    "c031-p0009",
+    "c033-p0016",
+    "c035-p0004",
+    "c036-p0023",
+    "c037-p0050",
+    "c038-p0003",
+    "c040-p0002",
+    "c042-p0001",
+    "c043-p0018",
+    "c044-p0001",
+    "c046-p0016",
+    "c047-p0069",
+    "c048-p0002",
+    "c049-p0001",
+    "c050-p0001",
+    "c051-p0005",
+    "c052-p0031",
+    "c053-p0031",
+    "c054-p0028",
+    "c055-p0072",
+    "c056-p0004"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "randalls",
+   "name": "Randalls",
+   "lat": 51.303,
+   "lon": -0.32,
+   "region": "Surrey",
+   "about": "The Westons’ house, half a mile from Hartfield. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0015",
+    "c003-p0006",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0031",
+    "c007-p0014",
+    "c009-p0054",
+    "c010-p0057",
+    "c012-p0010",
+    "c014-p0002",
+    "c016-p0003",
+    "c017-p0020",
+    "c019-p0001",
+    "c022-p0021",
+    "c024-p0004",
+    "c026-p0006",
+    "c028-p0025",
+    "c029-p0055",
+    "c030-p0002",
+    "c031-p0014",
+    "c032-p0001",
+    "c033-p0044",
+    "c037-p0046",
+    "c038-p0003",
+    "c039-p0001",
+    "c042-p0002",
+    "c045-p0029",
+    "c046-p0011",
+    "c047-p0002",
+    "c048-p0003",
+    "c049-p0020",
+    "c051-p0006",
+    "c054-p0028",
+    "c055-p0038"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "donwell",
+   "name": "Donwell Abbey",
+   "lat": 51.296,
+   "lon": -0.345,
+   "region": "Surrey",
+   "about": "Mr. Knightley’s house and estate, about a mile from Highbury. Invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0027",
+    "c009-p0007",
+    "c012-p0002",
+    "c013-p0016",
+    "c014-p0006",
+    "c017-p0009",
+    "c019-p0029",
+    "c024-p0002",
+    "c026-p0004",
+    "c027-p0007",
+    "c028-p0051",
+    "c037-p0049",
+    "c042-p0041",
+    "c043-p0008",
+    "c045-p0002",
+    "c048-p0035",
+    "c049-p0001",
+    "c051-p0014",
+    "c052-p0031",
+    "c053-p0029",
+    "c054-p0036"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "abbeymill",
+   "name": "Abbey-Mill Farm",
+   "lat": 51.292,
+   "lon": -0.351,
+   "region": "Surrey",
+   "about": "The Martins’ farm on the Donwell estate. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0004",
+    "c008-p0024",
+    "c009-p0025"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "crown",
+   "name": "The Crown Inn",
+   "lat": 51.299,
+   "lon": -0.329,
+   "region": "Surrey",
+   "about": "The principal inn of Highbury, with a room built long ago for balls. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c024-p0036",
+    "c025-p0005",
+    "c029-p0042",
+    "c030-p0021",
+    "c037-p0046",
+    "c038-p0010",
+    "c039-p0002",
+    "c045-p0029",
+    "c053-p0030"
+   ],
+   "first": "c024-p0036"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 51.41,
+   "lon": -0.3,
+   "region": "Surrey",
+   "about": "The market town where Robert Martin and Mr. Knightley go on business.",
+   "zoom": 7,
+   "named": [
+    "c005-p0013",
+    "c029-p0039"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "boxhill",
+   "name": "Box Hill",
+   "lat": 51.256,
+   "lon": -0.312,
+   "region": "Surrey",
+   "about": "A chalk hill near Dorking with a famous view, seven miles from Highbury.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c043-p0002",
+    "c044-p0001",
+    "c045-p0001",
+    "c049-p0017",
+    "c050-p0041",
+    "c051-p0014",
+    "c052-p0021",
+    "c053-p0008"
+   ],
+   "first": "c043-p0002"
+  },
+  {
+   "id": "cobham",
+   "name": "Cobham",
+   "lat": 51.33,
+   "lon": -0.41,
+   "region": "Surrey",
+   "about": "A village where a report of scarlet fever once worried Isabella.",
+   "zoom": 7,
+   "named": [
+    "c012-p0020"
+   ],
+   "first": "c012-p0020"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "London",
+   "about": "A town on the Thames where the Churchills take a house to be out of the noise of London.",
+   "zoom": 12,
+   "named": [
+    "c038-p0006",
+    "c040-p0005",
+    "c043-p0035",
+    "c045-p0029",
+    "c046-p0011",
+    "c047-p0018",
+    "c051-p0014"
+   ],
+   "first": "c038-p0006"
+  },
+  {
+   "id": "brunswick",
+   "name": "Brunswick Square",
+   "lat": 51.5243,
+   "lon": -0.1224,
+   "region": "London",
+   "about": "Where Isabella and John Knightley live, in what Isabella insists is a very airy part of town.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0021",
+    "c007-p0021",
+    "c013-p0037",
+    "c046-p0008",
+    "c047-p0010",
+    "c049-p0014",
+    "c050-p0026",
+    "c051-p0004",
+    "c053-p0003"
+   ],
+   "first": "c002-p0021"
+  },
+  {
+   "id": "astleys",
+   "name": "Astley’s",
+   "lat": 51.4995,
+   "lon": -0.1165,
+   "region": "London",
+   "about": "Astley’s Amphitheatre, south of the Thames, famous for horsemanship shows.",
+   "zoom": 13,
+   "named": [
+    "c055-p0020",
+    "c056-p0002"
+   ],
+   "first": "c055-p0020"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The spa city where people go for the waters and for company.",
+   "zoom": 7,
+   "named": [
+    "c018-p0002",
+    "c020-p0007",
+    "c022-p0027",
+    "c023-p0006",
+    "c024-p0001",
+    "c033-p0030",
+    "c035-p0003",
+    "c037-p0019",
+    "c044-p0040"
+   ],
+   "first": "c018-p0002"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.455,
+   "lon": -2.59,
+   "region": "England",
+   "about": "The great western port, home of the Hawkins family, with Maple Grove nearby.",
+   "zoom": 7,
+   "named": [
+    "c023-p0009",
+    "c033-p0017",
+    "c043-p0035",
+    "c051-p0014"
+   ],
+   "first": "c023-p0009"
+  },
+  {
+   "id": "weymouth",
+   "name": "Weymouth",
+   "lat": 50.611,
+   "lon": -2.454,
+   "region": "England",
+   "about": "A fashionable seaside resort in Dorset, where Jane spent part of the autumn with the Campbells.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c012-p0025",
+    "c019-p0012",
+    "c020-p0023",
+    "c021-p0016",
+    "c024-p0038",
+    "c025-p0013",
+    "c027-p0087",
+    "c029-p0008",
+    "c039-p0018",
+    "c047-p0035",
+    "c051-p0014"
+   ],
+   "first": "c012-p0025"
+  },
+  {
+   "id": "southend",
+   "name": "South End",
+   "lat": 51.537,
+   "lon": 0.714,
+   "region": "England",
+   "about": "Southend, the seaside village in Essex where Isabella’s family bathed.",
+   "zoom": 7,
+   "named": [
+    "c013-p0020"
+   ],
+   "first": "c013-p0020"
+  },
+  {
+   "id": "cromer",
+   "name": "Cromer",
+   "lat": 52.931,
+   "lon": 1.301,
+   "region": "England",
+   "about": "A bathing place on the Norfolk coast, which Mr. Perry is said to prefer.",
+   "zoom": 7,
+   "named": [
+    "c013-p0056"
+   ],
+   "first": "c013-p0056"
+  },
+  {
+   "id": "enscombe",
+   "name": "Enscombe",
+   "lat": 54.0,
+   "lon": -1.5,
+   "region": "England",
+   "about": "The Churchills’ estate in Yorkshire. Invented, so its spot here is a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c015-p0011",
+    "c019-p0015",
+    "c024-p0009",
+    "c025-p0005",
+    "c027-p0048",
+    "c030-p0059",
+    "c031-p0002",
+    "c032-p0005",
+    "c037-p0007",
+    "c038-p0003",
+    "c042-p0016",
+    "c049-p0020",
+    "c051-p0014",
+    "c053-p0059",
+    "c054-p0031"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.483,
+   "lon": -0.608,
+   "region": "England",
+   "about": "The royal town on the Thames, where the Churchills have an old friend to visit.",
+   "zoom": 7,
+   "named": [
+    "c046-p0015",
+    "c047-p0020",
+    "c051-p0013",
+    "c053-p0020"
+   ],
+   "first": "c046-p0015"
+  },
+  {
+   "id": "ireland",
+   "name": "Baly-craig, Ireland",
+   "lat": 53.3,
+   "lon": -7.0,
+   "region": "Ireland",
+   "about": "Mr. Dixon’s country seat, where the Campbells go to visit their daughter. Its spot here is a guess.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c020-p0020",
+    "c021-p0010",
+    "c025-p0033",
+    "c027-p0032",
+    "c029-p0012",
+    "c034-p0017",
+    "c042-p0001",
+    "c044-p0003"
+   ],
+   "first": "c020-p0020"
+  },
+  {
+   "id": "holyhead",
+   "name": "Holyhead",
+   "lat": 53.309,
+   "lon": -4.632,
+   "region": "Wales",
+   "about": "The port in Wales for the crossing to Ireland.",
+   "zoom": 7,
+   "named": [
+    "c020-p0031"
+   ],
+   "first": "c020-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c012-p0020",
+   "kind": "mention",
+   "place": "cobham"
+  },
+  {
+   "at": "c013-p0020",
+   "kind": "mention",
+   "place": "southend"
+  },
+  {
+   "at": "c013-p0056",
+   "kind": "mention",
+   "place": "cromer"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "randalls"
+  },
+  {
+   "at": "c015-h",
+   "kind": "route",
+   "route": [
+    "hartfield",
+    "randalls"
+   ],
+   "label": "Christmas Eve to Randalls"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "mention",
+   "place": "weymouth"
+  },
+  {
+   "at": "c020-p0020",
+   "kind": "mention",
+   "place": "ireland"
+  },
+  {
+   "at": "c020-p0031",
+   "kind": "mention",
+   "place": "holyhead"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "crown"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "donwell"
+  },
+  {
+   "at": "c043-h",
+   "kind": "route",
+   "route": [
+    "hartfield",
+    "donwell"
+   ],
+   "label": "To the strawberries at Donwell"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "boxhill"
+  },
+  {
+   "at": "c044-h",
+   "kind": "route",
+   "route": [
+    "highbury",
+    "boxhill"
+   ],
+   "label": "The outing to Box Hill"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c046-p0015",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "randalls"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "hartfield"
+  },
+  {
+   "at": "c055-p0020",
+   "kind": "mention",
+   "place": "astleys"
+  }
+ ]
+}

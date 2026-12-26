@@ -1,0 +1,758 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Pickwickians’ travels by coach and chaise, from London to Kent, Suffolk, Bath, Bristol, and Birmingham.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "goldencross",
+ "author": "Dickens",
+ "view": {
+  "center": [
+   -0.8,
+   51.8
+  ],
+  "zoom": 6.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "goswell",
+   "name": "Goswell Street",
+   "lat": 51.527,
+   "lon": -0.0995,
+   "region": "London",
+   "about": "Mr. Pickwick’s lodgings in Mrs. Bardell’s house.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c013-p0002",
+    "c027-p0007",
+    "c035-p0060",
+    "c047-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "goldencross",
+   "name": "The Golden Cross, Charing Cross",
+   "lat": 51.5076,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The coaching inn where the first journey begins.",
+   "zoom": 14,
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "whitehart",
+   "name": "The White Hart, Borough",
+   "lat": 51.5045,
+   "lon": -0.0895,
+   "region": "London",
+   "about": "A galleried coaching inn in Southwark, where boots are cleaned in the yard.",
+   "zoom": 14,
+   "named": [
+    "c011-p0005"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "georgevulture",
+   "name": "The George and Vulture",
+   "lat": 51.513,
+   "lon": -0.0867,
+   "region": "London",
+   "about": "A tavern and hotel off Lombard Street that becomes the Pickwickians’ London base.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c027-p0003",
+    "c028-p0002",
+    "c029-p0111",
+    "c031-p0133",
+    "c032-p0005",
+    "c034-p0002",
+    "c035-p0163",
+    "c036-p0013",
+    "c041-p0002",
+    "c042-p0046",
+    "c048-p0101",
+    "c051-p0130",
+    "c053-p0002",
+    "c055-p0082"
+   ],
+   "first": "c023-p0002"
+  },
+  {
+   "id": "graysinn",
+   "name": "Gray’s Inn",
+   "lat": 51.5195,
+   "lon": -0.1121,
+   "region": "London",
+   "about": "One of the Inns of Court, where Mr. Perker the lawyer has his chambers.",
+   "zoom": 14,
+   "named": [
+    "c011-p0106",
+    "c021-p0141",
+    "c032-p0015",
+    "c048-p0002",
+    "c054-p0001"
+   ],
+   "first": "c011-p0106"
+  },
+  {
+   "id": "guildhall",
+   "name": "Guildhall",
+   "lat": 51.5156,
+   "lon": -0.0919,
+   "region": "London",
+   "about": "The court where the City’s civil cases are tried.",
+   "zoom": 14,
+   "named": [
+    "c035-p0008",
+    "c036-p0081"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "fleet",
+   "name": "The Fleet Prison",
+   "lat": 51.515,
+   "lon": -0.105,
+   "region": "London",
+   "about": "The old debtors’ prison off Farringdon Street, pulled down in 1846.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0011",
+    "c041-p0052",
+    "c042-p0086",
+    "c043-p0082",
+    "c044-p0099",
+    "c045-p0001",
+    "c048-p0104",
+    "c054-p0107",
+    "c056-p0026"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "lant",
+   "name": "Lant Street, Borough",
+   "lat": 51.5013,
+   "lon": -0.096,
+   "region": "London",
+   "about": "Cheap lodgings near Guy’s Hospital, popular with medical students.",
+   "zoom": 14,
+   "named": [
+    "c031-p0136",
+    "c033-p0002",
+    "c039-p0011"
+   ],
+   "first": "c031-p0136"
+  },
+  {
+   "id": "dulwich",
+   "name": "Dulwich",
+   "lat": 51.446,
+   "lon": -0.086,
+   "region": "London",
+   "about": "A green village south of London, with a famous picture gallery.",
+   "zoom": 12,
+   "named": [
+    "c058-p0009"
+   ],
+   "first": "c058-p0009"
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.233,
+   "lon": -0.3303,
+   "region": "South",
+   "about": "A Surrey market town, home of the Marquis of Granby public house.",
+   "zoom": 7,
+   "named": [
+    "c011-p0033",
+    "c028-p0001",
+    "c034-p0146",
+    "c053-p0049"
+   ],
+   "first": "c011-p0033"
+  },
+  {
+   "id": "rochester",
+   "name": "Rochester",
+   "lat": 51.3885,
+   "lon": 0.5054,
+   "region": "Kent",
+   "about": "A cathedral and castle town on the Medway, next to the military town of Chatham.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0049",
+    "c004-p0071",
+    "c005-p0004",
+    "c006-p0002",
+    "c008-p0087",
+    "c009-p0062",
+    "c012-p0028",
+    "c054-p0062"
+   ],
+   "first": "c003-p0049"
+  },
+  {
+   "id": "dingley",
+   "name": "Manor Farm, Dingley Dell",
+   "lat": 51.29,
+   "lon": 0.5,
+   "region": "Kent",
+   "about": "Mr. Wardle’s home. Placed near Maidstone.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c005-p0105",
+    "c006-p0023",
+    "c007-p0003",
+    "c008-p0001",
+    "c009-p0002",
+    "c011-p0173",
+    "c012-p0002",
+    "c017-p0224",
+    "c020-p0112",
+    "c027-p0003",
+    "c028-p0002",
+    "c029-p0010",
+    "c031-p0129",
+    "c048-p0067",
+    "c058-p0028"
+   ],
+   "first": "c005-p0105"
+  },
+  {
+   "id": "muggleton",
+   "name": "Muggleton",
+   "lat": 51.272,
+   "lon": 0.523,
+   "region": "Kent",
+   "about": "The nearest town to Dingley Dell.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c008-p0001",
+    "c010-p0022",
+    "c011-p0085",
+    "c012-p0014",
+    "c029-p0005",
+    "c031-p0031",
+    "c055-p0067",
+    "c058-p0016"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "cobham",
+   "name": "Cobham",
+   "lat": 51.3895,
+   "lon": 0.4015,
+   "region": "Kent",
+   "about": "A village near Rochester, with an inn called the Leather Bottle.",
+   "zoom": 7,
+   "named": [
+    "c012-p0018"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "eatanswill",
+   "name": "Eatanswill",
+   "lat": 52.039,
+   "lon": 0.729,
+   "region": "East",
+   "about": "A borough in the middle of an election. Often identified with Sudbury in Suffolk.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c012-p0064",
+    "c013-p0003",
+    "c014-p0001",
+    "c016-p0005",
+    "c017-p0028",
+    "c019-p0002",
+    "c049-p0133",
+    "c052-p0041"
+   ],
+   "first": "c012-p0064"
+  },
+  {
+   "id": "bury",
+   "name": "Bury St. Edmunds",
+   "lat": 52.244,
+   "lon": 0.714,
+   "region": "East",
+   "about": "A Suffolk town, with the Angel inn facing the old abbey gate.",
+   "zoom": 7,
+   "named": [
+    "c016-p0164",
+    "c017-p0024"
+   ],
+   "first": "c016-p0164"
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "lat": 52.057,
+   "lon": 1.153,
+   "region": "East",
+   "about": "The Suffolk county town, home of the Great White Horse inn.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c021-p0120",
+    "c023-p0001",
+    "c025-p0086",
+    "c027-p0002",
+    "c034-p0012",
+    "c035-p0162",
+    "c040-p0039"
+   ],
+   "first": "c021-p0120"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3813,
+   "lon": -2.359,
+   "region": "West",
+   "about": "The spa city of assembly rooms, pump room, and fashionable visitors.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c036-p0001",
+    "c037-p0002",
+    "c038-p0008",
+    "c039-p0117",
+    "c040-p0002",
+    "c041-p0002"
+   ],
+   "first": "c036-p0001"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.4545,
+   "lon": -2.5879,
+   "region": "West",
+   "about": "A busy port; Clifton, with its villas and walled gardens, rises above it.",
+   "zoom": 7,
+   "named": [
+    "c015-p0038",
+    "c038-p0145",
+    "c039-p0002",
+    "c040-p0011",
+    "c048-p0075",
+    "c049-p0031",
+    "c051-p0020"
+   ],
+   "first": "c015-p0038"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley Heath",
+   "lat": 51.688,
+   "lon": -2.447,
+   "region": "West",
+   "about": "A coaching stop on the road north from Bristol.",
+   "zoom": 7,
+   "named": [
+    "c051-p0069"
+   ],
+   "first": "c051-p0069"
+  },
+  {
+   "id": "tewkesbury",
+   "name": "Tewkesbury",
+   "lat": 51.992,
+   "lon": -2.1601,
+   "region": "West",
+   "about": "A Gloucestershire town where the chaise stops to dine at the Hop Pole.",
+   "zoom": 7,
+   "named": [
+    "c051-p0076"
+   ],
+   "first": "c051-p0069"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.9,
+   "region": "Midlands",
+   "about": "A great manufacturing town, approached through smoke and the glare of furnaces.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c048-p0088",
+    "c051-p0077",
+    "c052-p0034",
+    "c054-p0002",
+    "c057-p0134",
+    "c058-p0002"
+   ],
+   "first": "c048-p0088"
+  },
+  {
+   "id": "coventry",
+   "name": "Coventry",
+   "lat": 52.408,
+   "lon": -1.51,
+   "region": "Midlands",
+   "about": "A change of horses on the wet road back to London.",
+   "zoom": 7,
+   "named": [
+    "c052-p0006"
+   ],
+   "first": "c052-h"
+  },
+  {
+   "id": "towcester",
+   "name": "Towcester",
+   "lat": 52.133,
+   "lon": -0.989,
+   "region": "Midlands",
+   "about": "A coaching town in Northamptonshire, with the Saracen’s Head inn.",
+   "zoom": 7,
+   "named": [
+    "c052-p0024"
+   ],
+   "first": "c052-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0002",
+   "kind": "scene",
+   "place": "goldencross"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "goldencross"
+  },
+  {
+   "at": "c003-p0051",
+   "kind": "route",
+   "route": [
+    "goldencross",
+    "rochester"
+   ],
+   "label": "By coach to Rochester"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "rochester"
+  },
+  {
+   "at": "c006-p0023",
+   "kind": "route",
+   "route": [
+    "rochester",
+    "dingley"
+   ],
+   "label": "To Dingley Dell"
+  },
+  {
+   "at": "c006-p0096",
+   "kind": "scene",
+   "place": "dingley"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "whitehart"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "route",
+   "route": [
+    "muggleton",
+    "whitehart"
+   ],
+   "label": "The chase to London"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "dingley"
+  },
+  {
+   "at": "c012-p0028",
+   "kind": "route",
+   "route": [
+    "dingley",
+    "muggleton",
+    "rochester",
+    "cobham"
+   ],
+   "label": "In search of a friend"
+  },
+  {
+   "at": "c012-p0068",
+   "kind": "scene",
+   "place": "cobham"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "goswell"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "eatanswill"
+  },
+  {
+   "at": "c017-p0024",
+   "kind": "scene",
+   "place": "bury"
+  },
+  {
+   "at": "c017-p0024",
+   "kind": "route",
+   "route": [
+    "eatanswill",
+    "bury"
+   ],
+   "label": "To Bury St. Edmunds"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "graysinn"
+  },
+  {
+   "at": "c023-p0002",
+   "kind": "route",
+   "route": [
+    "georgevulture",
+    "ipswich"
+   ],
+   "label": "By coach to Ipswich"
+  },
+  {
+   "at": "c023-p0074",
+   "kind": "scene",
+   "place": "ipswich"
+  },
+  {
+   "at": "c027-p0003",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "dorking"
+  },
+  {
+   "at": "c029-p0010",
+   "kind": "scene",
+   "place": "dingley"
+  },
+  {
+   "at": "c029-p0010",
+   "kind": "route",
+   "route": [
+    "georgevulture",
+    "muggleton",
+    "dingley"
+   ],
+   "label": "Down for Christmas"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "lant"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "guildhall"
+  },
+  {
+   "at": "c036-p0012",
+   "kind": "route",
+   "route": [
+    "georgevulture",
+    "bath"
+   ],
+   "label": "To Bath"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "route",
+   "route": [
+    "bath",
+    "bristol"
+   ],
+   "label": "From Bath to Bristol"
+  },
+  {
+   "at": "c039-p0003",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "route",
+   "route": [
+    "graysinn",
+    "fleet"
+   ],
+   "label": "To the Fleet"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "graysinn"
+  },
+  {
+   "at": "c049-p0031",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c051-p0069",
+   "kind": "route",
+   "route": [
+    "bristol",
+    "berkeley",
+    "tewkesbury",
+    "birmingham"
+   ],
+   "label": "By post-chaise to Birmingham"
+  },
+  {
+   "at": "c051-p0077",
+   "kind": "scene",
+   "place": "birmingham"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "coventry"
+  },
+  {
+   "at": "c052-p0006",
+   "kind": "route",
+   "route": [
+    "birmingham",
+    "coventry",
+    "towcester",
+    "georgevulture"
+   ],
+   "label": "Back to London through the rain"
+  },
+  {
+   "at": "c052-p0025",
+   "kind": "scene",
+   "place": "towcester"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c053-p0049",
+   "kind": "scene",
+   "place": "dorking"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "graysinn"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "georgevulture"
+  },
+  {
+   "at": "c058-p0009",
+   "kind": "scene",
+   "place": "dulwich"
+  }
+ ]
+}
