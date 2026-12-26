@@ -1,0 +1,304 @@
+{
+ "id": "places",
+ "title": "Places",
+ "description": "The towns and cities of Augustine’s life, from North Africa to Italy and back.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Augustine",
+ "start": "thagaste",
+ "trail": false,
+ "view": {
+  "center": [
+   9.5,
+   41
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "africa",
+   "North Africa",
+   [
+    "Africa"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "thagaste",
+   "name": "Thagaste",
+   "lat": 36.29,
+   "lon": 7.95,
+   "region": "Africa",
+   "names": [
+    "Thagaste"
+   ],
+   "about": "Augustine’s home town, now Souk Ahras in Algeria.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "madaura",
+   "name": "Madaura",
+   "lat": 36.08,
+   "lon": 7.82,
+   "region": "Africa",
+   "names": [
+    "Madaura"
+   ],
+   "about": "A neighboring town where he went to school; its ruins are in Algeria.",
+   "zoom": 7
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "Africa",
+   "names": [
+    "Carthage"
+   ],
+   "about": "The great city of Roman Africa, beside modern Tunis, where he studied and taught.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hippo",
+   "name": "Hippo",
+   "lat": 36.88,
+   "lon": 7.75,
+   "region": "Africa",
+   "names": [
+    "Hippo"
+   ],
+   "about": "Hippo Regius, now Annaba in Algeria. Augustine was bishop here when he wrote the book, though the text does not name the town.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.49,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "The old capital, where he taught for about a year.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ostia",
+   "name": "Ostia",
+   "lat": 41.76,
+   "lon": 12.29,
+   "region": "Italy",
+   "names": [
+    "Ostia"
+   ],
+   "about": "The port of Rome, where Monnica died.",
+   "zoom": 7
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.46,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Then the seat of the western imperial court and of Bishop Ambrose.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cassiciacum",
+   "name": "Cassiciacum",
+   "lat": 45.73,
+   "lon": 9.29,
+   "region": "Italy",
+   "names": [
+    "Cassiacum",
+    "Cassiciacum"
+   ],
+   "about": "Verecundus’s country estate near Milan. The site is uncertain; Cassago Brianza is one proposal.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "trier",
+   "name": "Trier",
+   "lat": 49.75,
+   "lon": 6.64,
+   "region": "Elsewhere",
+   "names": [
+    "Triers"
+   ],
+   "about": "An imperial city in what is now Germany (spelled “Triers” here), the setting of Pontitianus’s story.",
+   "zoom": 7
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.9,
+   "region": "Elsewhere",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "The chief city of Roman Egypt, where Athanasius was bishop.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "thagaste"
+  ],
+  [
+   2,
+   "after my return from Madaura",
+   "thagaste"
+  ],
+  [
+   3,
+   null,
+   "carthage"
+  ],
+  [
+   4,
+   "first began to teach rhetoric in my native town",
+   "thagaste"
+  ],
+  [
+   4,
+   "And thus from Thagaste, I came to Carthage",
+   "carthage"
+  ],
+  [
+   5,
+   "and I to Rome",
+   "rome"
+  ],
+  [
+   5,
+   "To Milan I came",
+   "milan"
+  ],
+  [
+   6,
+   null,
+   "milan"
+  ],
+  [
+   9,
+   "retiring with all mine to the villa",
+   "cassiciacum"
+  ],
+  [
+   9,
+   "we left the country and returned to Milan",
+   "milan"
+  ],
+  [
+   9,
+   "leaning in a certain window",
+   "ostia"
+  ],
+  [
+   10,
+   null,
+   "hippo"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "after my return from Madaura",
+   [
+    "madaura",
+    "thagaste"
+   ],
+   "Home from school"
+  ],
+  [
+   3,
+   null,
+   [
+    "thagaste",
+    "carthage"
+   ],
+   "To Carthage to study"
+  ],
+  [
+   5,
+   "and I to Rome",
+   [
+    "carthage",
+    "rome"
+   ],
+   "By sea to Rome"
+  ],
+  [
+   5,
+   "To Milan I came",
+   [
+    "rome",
+    "milan"
+   ],
+   "To the professorship at Milan"
+  ],
+  [
+   9,
+   "were together returning to Africa",
+   [
+    "milan",
+    "ostia"
+   ],
+   "Setting out for Africa"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "after my return from Madaura",
+   "madaura"
+  ],
+  [
+   8,
+   "one afternoon at Triers",
+   "trier"
+  ],
+  [
+   10,
+   "Athanasius, Bishop of Alexandria",
+   "alexandria"
+  ]
+ ]
+}
