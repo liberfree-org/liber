@@ -37,6 +37,7 @@ const checks = [
   ["/privacy/", 200, { type: /text\/html/, body: /id="your-data"/ }],
   ["/christmas/", 200, { type: /text\/html/, body: /id="xmas-card"/ }],
   ["/api/give", 405, {}], // a Sponsor's free gift: POST only
+  ["/api/count", 405, {}], // daily totals per book: POST only
   ["/api/sponsor", 405, {}], // paid Sponsor plans: POST only
   usOnly && usOnly.price > 0 && [`/books/${usOnly.slug}/`, 200, { body: /^(?![\s\S]*data-gift=)/ }], // US-ONLY books can't be given
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
