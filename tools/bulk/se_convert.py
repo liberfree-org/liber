@@ -139,6 +139,11 @@ class Book:
 
     # ---- pass 1: structure
     def spine(self):
+        for old, new in self.entry.get("fixes", []):   # slips and editors' asides in the source, each found once
+            hits = [f for f in sorted((self.epub / "text").glob("*.xhtml")) if old in f.read_text(encoding="utf-8")]
+            if len(hits) != 1 or hits[0].read_text(encoding="utf-8").count(old) != 1:
+                sys.exit(f"fix not found exactly once: {old[:80]}")
+            hits[0].write_text(hits[0].read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
         opf = ET.parse(self.epub / "content.opf").getroot()
         items = {i.get("id"): i.get("href") for i in opf.iter(OPF + "item")}
         self.meta = opf.find(OPF + "metadata")
@@ -147,6 +152,10 @@ class Book:
     def collect(self, fname, el, part):
         kids = [c for c in el if tag(c) in ("section", "article")]
         is_part = any(t in types(el) for t in ("part", "volume", "z3998:volume", "z3998:part", "division"))
+        if self.entry.get("flat_parts"):    # numbered sections of a few lines (Beyond Good and Evil): one page per part
+            is_part = False
+        if self.entry.get("split_chapters") and kids and part is None:   # a "chapter" that is a whole book of chapters
+            is_part = True                  # (Epictetus' Discourses): one page per section, grouped under it
         content = [c for c in el if tag(c) not in ("section", "article", "header", "hgroup", "h2", "h3", "h4", "h5", "h6")]
         if is_part and kids:
             lab, tit, sub, _ = heading_parts(el)
@@ -195,7 +204,7 @@ class Book:
                         first.extend(list(ol))
                         break
                 continue
-            if base in SKIP:
+            if base in SKIP or fname in self.entry.get("skip_files", []):   # skip_files: a page that only held a picture
                 continue
             body = ET.parse(self.epub / href).getroot().find(X + "body")
             tops = [c for c in body if tag(c) in ("section", "article")]
@@ -390,7 +399,7 @@ class Book:
         lab, tit, sub, h = heading_parts(u.el)
         if u.kind == "notes":
             lab, tit, sub, h = None, "Notes", None, None
-        if not lab and tit and re.fullmatch(r"[IVXLCDM]+|\d+", tit) and "chapter" in types(u.el):
+        if not lab and tit and re.fullmatch(r"[IVXLCDM]+|\d+", tit) and ("chapter" in types(u.el) or self.entry.get("split_chapters")):
             lab = "Chapter"
         if not (lab or tit):
             base = re.sub(r"-\d+$", "", Path(u.src).stem)
