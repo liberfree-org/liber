@@ -1,0 +1,467 @@
+{
+ "id": "places",
+ "title": "Places map",
+ "description": "The places named in Roosevelt’s life story, from New York and the Dakota ranches to Cuba and Panama.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Roosevelt",
+ "start": "nyc",
+ "trail": false,
+ "view": {
+  "center": [
+   -85,
+   37
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "home",
+   "New York and New England",
+   [
+    "New York",
+    "Massachusetts",
+    "New Hampshire"
+   ]
+  ],
+  [
+   "west",
+   "The West",
+   [
+    "North Dakota",
+    "South Dakota",
+    "Montana",
+    "Wyoming",
+    "California",
+    "Arizona",
+    "Texas"
+   ]
+  ],
+  [
+   "east",
+   "Washington and the East",
+   [
+    "District of Columbia",
+    "Virginia",
+    "Pennsylvania",
+    "Florida"
+   ]
+  ],
+  [
+   "south",
+   "Cuba, the Caribbean, and Panama",
+   [
+    "Cuba",
+    "Panama",
+    "Dominican Republic"
+   ]
+  ],
+  [
+   "abroad",
+   "Across the oceans",
+   [
+    "Germany",
+    "Egypt",
+    "England",
+    "Japan"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "nyc",
+   "name": "New York City",
+   "lat": 40.737,
+   "lon": -73.989,
+   "region": "New York",
+   "names": [
+    "New York City"
+   ],
+   "about": "His birthplace, and the scene of his early politics and police work.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "oyster",
+   "name": "Oyster Bay (Sagamore Hill)",
+   "lat": 40.885,
+   "lon": -73.498,
+   "region": "New York",
+   "names": [
+    "Oyster Bay",
+    "Sagamore Hill"
+   ],
+   "about": "The family’s summer place and later his home.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cambridge",
+   "name": "Harvard (Cambridge)",
+   "lat": 42.374,
+   "lon": -71.117,
+   "region": "Massachusetts",
+   "names": [
+    "Harvard"
+   ],
+   "about": "Where he studied from 1876 to 1880.",
+   "zoom": 7
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.653,
+   "lon": -73.756,
+   "region": "New York",
+   "names": [
+    "Albany"
+   ],
+   "about": "State capital: the Legislature and later the Governorship.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "lat": 42.887,
+   "lon": -78.878,
+   "region": "New York",
+   "names": [
+    "Buffalo, New York",
+    "city of Buffalo"
+   ],
+   "about": "Where McKinley was shot in 1901.",
+   "zoom": 7
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.898,
+   "lon": -77.037,
+   "region": "District of Columbia",
+   "names": [
+    "Washington, DC",
+    "White House"
+   ],
+   "about": "Civil Service Commission, Navy Department, and the Presidency.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "medora",
+   "name": "Medora and the Little Missouri",
+   "lat": 46.914,
+   "lon": -103.524,
+   "region": "North Dakota",
+   "names": [
+    "Medora",
+    "Little Missouri"
+   ],
+   "about": "His cattle ranches in the Badlands.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "milescity",
+   "name": "Miles City",
+   "lat": 46.408,
+   "lon": -105.84,
+   "region": "Montana",
+   "names": [
+    "Miles City"
+   ],
+   "about": "Where the stockmen met.",
+   "zoom": 7
+  },
+  {
+   "id": "deadwood",
+   "name": "Deadwood",
+   "lat": 44.377,
+   "lon": -103.73,
+   "region": "South Dakota",
+   "names": [
+    "Deadwood"
+   ],
+   "about": "Black Hills town he visited on ranch and sheriff’s business.",
+   "zoom": 7
+  },
+  {
+   "id": "yellowstone",
+   "name": "Yellowstone Park",
+   "lat": 44.6,
+   "lon": -110.5,
+   "region": "Wyoming",
+   "names": [
+    "Yellowstone Park",
+    "Yellowstone National Park"
+   ],
+   "about": "The park he toured with John Burroughs.",
+   "zoom": 7
+  },
+  {
+   "id": "yosemite",
+   "name": "Yosemite",
+   "lat": 37.746,
+   "lon": -119.593,
+   "region": "California",
+   "names": [
+    "Yosemite"
+   ],
+   "about": "Visited with John Muir.",
+   "zoom": 7
+  },
+  {
+   "id": "roosevelt-dam",
+   "name": "Roosevelt Dam",
+   "lat": 33.672,
+   "lon": -111.162,
+   "region": "Arizona",
+   "names": [
+    "Roosevelt Dam"
+   ],
+   "about": "Irrigation dam on the Salt River, opened in 1911.",
+   "zoom": 7
+  },
+  {
+   "id": "sanantonio",
+   "name": "San Antonio",
+   "lat": 29.424,
+   "lon": -98.494,
+   "region": "Texas",
+   "names": [
+    "San Antonio"
+   ],
+   "about": "Where the Rough Riders assembled.",
+   "zoom": 7
+  },
+  {
+   "id": "tampa",
+   "name": "Tampa",
+   "lat": 27.951,
+   "lon": -82.457,
+   "region": "Florida",
+   "names": [
+    "Tampa"
+   ],
+   "about": "Port of embarkation for Cuba.",
+   "zoom": 7
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago de Cuba",
+   "lat": 20.02,
+   "lon": -75.83,
+   "region": "Cuba",
+   "names": [
+    "Santiago",
+    "San Juan Hill"
+   ],
+   "about": "The 1898 campaign and the San Juan fight.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montauk",
+   "name": "Montauk Point",
+   "lat": 41.071,
+   "lon": -71.857,
+   "region": "New York",
+   "names": [
+    "Montauk"
+   ],
+   "about": "Where the regiment landed and disbanded.",
+   "zoom": 7
+  },
+  {
+   "id": "wilkes",
+   "name": "Wilkes-Barre",
+   "lat": 41.246,
+   "lon": -75.881,
+   "region": "Pennsylvania",
+   "names": [
+    "Wilkes-Barre"
+   ],
+   "about": "Center of the anthracite strike of 1902.",
+   "zoom": 7
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 43.072,
+   "lon": -70.763,
+   "region": "New Hampshire",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "Russia and Japan made peace here in 1905.",
+   "zoom": 7
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Roads",
+   "lat": 36.97,
+   "lon": -76.34,
+   "region": "Virginia",
+   "names": [
+    "Hampton Roads"
+   ],
+   "about": "The battle fleet sailed from and returned to these waters.",
+   "zoom": 7
+  },
+  {
+   "id": "panama",
+   "name": "Panama",
+   "lat": 9.12,
+   "lon": -79.75,
+   "region": "Panama",
+   "names": [
+    "Panama",
+    "Isthmus"
+   ],
+   "about": "The Canal and the revolution of 1903.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "santodomingo",
+   "name": "Santo Domingo",
+   "lat": 18.47,
+   "lon": -69.9,
+   "region": "Dominican Republic",
+   "names": [
+    "Santo Domingo"
+   ],
+   "about": "The name then used for the Dominican Republic, whose customs houses the United States took over.",
+   "zoom": 7
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "Germany",
+   "names": [
+    "Dresden"
+   ],
+   "about": "A boyhood summer with a German family.",
+   "zoom": 7
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Start of the family’s trip up the Nile.",
+   "zoom": 7
+  },
+  {
+   "id": "newforest",
+   "name": "New Forest",
+   "lat": 50.87,
+   "lon": -1.63,
+   "region": "England",
+   "names": [
+    "New Forest"
+   ],
+   "about": "Where he went to hear English birds in 1910.",
+   "zoom": 7
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.444,
+   "lon": 139.638,
+   "region": "Japan",
+   "names": [
+    "Yokohama"
+   ],
+   "about": "Where the fleet was welcomed in 1908.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "On October 27, 1858, I was born",
+   "nyc"
+  ],
+  [
+   5,
+   "I was elected to the Legislature in the fall of 1881",
+   "albany"
+  ],
+  [
+   6,
+   "I first reached the Little Missouri",
+   "medora"
+  ],
+  [
+   7,
+   "In the spring of 1899 I was appointed",
+   "washington"
+  ],
+  [
+   8,
+   "In the spring of 1895 I was appointed",
+   "nyc"
+  ],
+  [
+   9,
+   "In the spring of 1897",
+   "washington"
+  ],
+  [
+   9,
+   "The regiment assembled at San Antonio",
+   "sanantonio"
+  ],
+  [
+   9,
+   "At San Antonio we entrained for Tampa",
+   "tampa"
+  ],
+  [
+   9,
+   "Early in the morning our artillery began firing",
+   "santiago"
+  ],
+  [
+   12,
+   "In September, 1898",
+   "montauk"
+  ],
+  [
+   12,
+   "After being nominated, I made a hard",
+   "albany"
+  ],
+  [
+   15,
+   "Sagamore Hill takes its name",
+   "oyster"
+  ],
+  [
+   16,
+   "On September 6, 1901",
+   "buffalo"
+  ],
+  [
+   16,
+   "I at once announced",
+   "washington"
+  ]
+ ]
+}
