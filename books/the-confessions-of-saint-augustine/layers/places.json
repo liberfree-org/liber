@@ -1,0 +1,301 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "The towns and cities of Augustine’s life, from North Africa to Italy and back.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "thagaste",
+ "trail": false,
+ "author": "Augustine",
+ "view": {
+  "center": [
+   9.5,
+   41
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "thagaste",
+   "name": "Thagaste",
+   "lat": 36.29,
+   "lon": 7.95,
+   "region": "Africa",
+   "about": "Augustine’s home town, now Souk Ahras in Algeria.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c004-p0012"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "madaura",
+   "name": "Madaura",
+   "lat": 36.08,
+   "lon": 7.82,
+   "region": "Africa",
+   "about": "A neighboring town where he went to school; its ruins are in Algeria.",
+   "zoom": 7,
+   "named": [
+    "c002-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "Africa",
+   "about": "The great city of Roman Africa, beside modern Tunis, where he studied and taught.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0022",
+    "c002-p0005",
+    "c003-p0001",
+    "c004-p0012",
+    "c005-p0003",
+    "c006-p0011",
+    "c007-p0003",
+    "c010-p0025"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "hippo",
+   "name": "Hippo",
+   "lat": 36.88,
+   "lon": 7.75,
+   "region": "Africa",
+   "about": "Hippo Regius, now Annaba in Algeria. Augustine was bishop here when he wrote the book, though the text does not name the town.",
+   "zoom": 7,
+   "major": true,
+   "named": [],
+   "first": "c010-h"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.49,
+   "region": "Italy",
+   "about": "The old capital, where he taught for about a year.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0021",
+    "c005-p0014",
+    "c006-p0013",
+    "c008-p0003",
+    "c009-p0005"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "ostia",
+   "name": "Ostia",
+   "lat": 41.76,
+   "lon": 12.29,
+   "region": "Italy",
+   "about": "The port of Rome, where Monnica died.",
+   "zoom": 7,
+   "named": [
+    "c009-p0017"
+   ],
+   "first": "c009-p0017"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.46,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "Then the seat of the western imperial court and of Bishop Ambrose.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0023",
+    "c006-p0009",
+    "c008-p0014",
+    "c009-p0014"
+   ],
+   "first": "c005-p0023"
+  },
+  {
+   "id": "cassiciacum",
+   "name": "Cassiciacum",
+   "lat": 45.73,
+   "lon": 9.29,
+   "region": "Italy",
+   "about": "Verecundus’s country estate near Milan. The site is uncertain; Cassago Brianza is one proposal.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c009-p0005"
+   ],
+   "first": "c009-p0005"
+  },
+  {
+   "id": "trier",
+   "name": "Trier",
+   "lat": 49.75,
+   "lon": 6.64,
+   "region": "Elsewhere",
+   "about": "An imperial city in what is now Germany (spelled “Triers” here), the setting of Pontitianus’s story.",
+   "zoom": 7,
+   "named": [
+    "c008-p0016"
+   ],
+   "first": "c008-p0016"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.9,
+   "region": "Elsewhere",
+   "about": "The chief city of Roman Egypt, where Athanasius was bishop.",
+   "zoom": 7,
+   "named": [
+    "c010-p0050"
+   ],
+   "first": "c010-p0050"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "thagaste"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "scene",
+   "place": "thagaste"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "route",
+   "route": [
+    "madaura",
+    "thagaste"
+   ],
+   "label": "Home from school"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "mention",
+   "place": "madaura"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c003-h",
+   "kind": "route",
+   "route": [
+    "thagaste",
+    "carthage"
+   ],
+   "label": "To Carthage to study"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "scene",
+   "place": "thagaste"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "carthage"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "route",
+   "route": [
+    "carthage",
+    "rome"
+   ],
+   "label": "By sea to Rome"
+  },
+  {
+   "at": "c005-p0023",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c005-p0023",
+   "kind": "route",
+   "route": [
+    "rome",
+    "milan"
+   ],
+   "label": "To the professorship at Milan"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "mention",
+   "place": "trier"
+  },
+  {
+   "at": "c009-p0007",
+   "kind": "scene",
+   "place": "cassiciacum"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "route",
+   "route": [
+    "milan",
+    "ostia"
+   ],
+   "label": "Setting out for Africa"
+  },
+  {
+   "at": "c009-p0023",
+   "kind": "scene",
+   "place": "ostia"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hippo"
+  },
+  {
+   "at": "c010-p0050",
+   "kind": "mention",
+   "place": "alexandria"
+  }
+ ]
+}
