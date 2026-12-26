@@ -1,0 +1,488 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Journey map",
+ "description": "The real places behind Marlow’s journey, following Conrad’s own voyage of 1890.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Conrad names few places: most markers show where Conrad himself went in 1890, and are marked approximate. Positions come from general reference, not from OpenStreetMap; routes join stopping places in order and do not follow the true track of ship or river.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gravesend",
+ "author": "Conrad",
+ "view": {
+  "world": true,
+  "center": [
+   8,
+   20
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gravesend",
+   "name": "Gravesend and the Thames",
+   "lat": 51.47,
+   "lon": 0.55,
+   "region": "England",
+   "about": "The Nellie waits for the tide in the estuary below Gravesend, where Marlow tells the story.",
+   "major": true,
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.11,
+   "region": "England",
+   "about": "Marlow comes home from the East and sees the map in a shop window off Fleet Street. Conrad applied for his Congo post from here.",
+   "major": true,
+   "named": [
+    "c001-p0015"
+   ],
+   "first": "c001-p0015"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels (the “sepulchral city”)",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "Belgium",
+   "about": "The book never names it. Brussels held the offices of Conrad’s Congo employer.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0057",
+    "c003-p0049"
+   ],
+   "first": "c001-p0021"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.57,
+   "region": "France",
+   "about": "Conrad sailed from here in May 1890. The book says only that Marlow left in a French steamer.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "tenerife",
+   "name": "Tenerife",
+   "lat": 28.47,
+   "lon": -16.25,
+   "region": "The coast voyage",
+   "about": "A call on Conrad’s 1890 voyage out; not mentioned in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "freetown",
+   "name": "Freetown",
+   "lat": 8.49,
+   "lon": -13.23,
+   "region": "The coast voyage",
+   "about": "Another call on Conrad’s 1890 voyage out; not mentioned in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bassam",
+   "name": "Grand-Bassam",
+   "lat": 5.2,
+   "lon": -3.74,
+   "region": "The coast voyage",
+   "about": "One of the trading places Marlow names.",
+   "named": [
+    "c001-p0030"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "popo",
+   "name": "Little Popo (Aného)",
+   "lat": 6.23,
+   "lon": 1.6,
+   "region": "The coast voyage",
+   "about": "A trading place Marlow names, now Aného in Togo.",
+   "named": [
+    "c001-p0030"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "libreville",
+   "name": "Libreville",
+   "lat": 0.39,
+   "lon": 9.45,
+   "region": "The coast voyage",
+   "about": "A call on Conrad’s 1890 voyage out; not mentioned in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "boma",
+   "name": "Boma (seat of government)",
+   "lat": -5.85,
+   "lon": 13.05,
+   "region": "The Congo",
+   "about": "The unnamed seat of government near the river mouth; Boma was the Free State’s capital.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "matadi",
+   "name": "Matadi (Company’s station)",
+   "lat": -5.82,
+   "lon": 13.46,
+   "region": "The Congo",
+   "about": "The model for the first station, with the railway works, about thirty miles above Boma. Conrad was here in June 1890.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "kinshasa",
+   "name": "Kinshasa (Central Station)",
+   "lat": -4.32,
+   "lon": 15.31,
+   "region": "The Congo",
+   "about": "The model for the Central Station, above the rapids. Conrad walked here from Matadi.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0047"
+   ],
+   "first": "c001-p0047"
+  },
+  {
+   "id": "bolobo",
+   "name": "Bolobo",
+   "lat": -2.16,
+   "lon": 16.23,
+   "region": "The river",
+   "about": "A river station on Conrad’s steamer route; not named in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "equateur",
+   "name": "Équateur station (Mbandaka)",
+   "lat": 0.05,
+   "lon": 18.26,
+   "region": "The river",
+   "about": "A river station on Conrad’s steamer route; not named in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bangala",
+   "name": "Bangala station",
+   "lat": 1.62,
+   "lon": 19.14,
+   "region": "The river",
+   "about": "A river station on Conrad’s steamer route; not named in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "basoko",
+   "name": "Basoko",
+   "lat": 1.24,
+   "lon": 23.61,
+   "region": "The river",
+   "about": "A river station on Conrad’s steamer route; not named in the book.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "falls",
+   "name": "Stanley Falls (Inner Station)",
+   "lat": 0.52,
+   "lon": 25.2,
+   "region": "The river",
+   "about": "The end of Conrad’s run upriver, today’s Kisangani, and the usual model for the Inner Station. Conrad does not say where Kurtz’s station is.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0059",
+    "c002-p0009"
+   ],
+   "first": "c001-p0059"
+  },
+  {
+   "id": "tambov",
+   "name": "Tambov",
+   "lat": 52.72,
+   "lon": 41.45,
+   "region": "Elsewhere",
+   "about": "The Russian’s home province.",
+   "named": [
+    "c002-p0035"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "ravenna",
+   "name": "Ravenna",
+   "lat": 44.42,
+   "lon": 12.2,
+   "region": "Elsewhere",
+   "about": "A base of the Roman fleet, in Marlow’s picture of a Roman commander on the Thames.",
+   "named": [
+    "c001-p0010"
+   ],
+   "first": "c001-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "gravesend"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "gravesend"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "ravenna"
+  },
+  {
+   "at": "c001-p0015",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c001-p0021",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c001-p0021",
+   "kind": "route",
+   "route": [
+    "london",
+    "brussels"
+   ],
+   "label": "To the Company’s offices (Conrad: Brussels)"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "scene",
+   "place": "bassam"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "route",
+   "route": [
+    "brussels",
+    "bordeaux",
+    "tenerife",
+    "freetown",
+    "bassam"
+   ],
+   "label": "Out along the coast (Conrad’s 1890 ports)"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "route",
+   "route": [
+    "bassam",
+    "popo",
+    "libreville",
+    "boma"
+   ],
+   "label": "On to the big river"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "mention",
+   "place": "popo"
+  },
+  {
+   "at": "c001-p0032",
+   "kind": "scene",
+   "place": "boma"
+  },
+  {
+   "at": "c001-p0033",
+   "kind": "scene",
+   "place": "matadi"
+  },
+  {
+   "at": "c001-p0033",
+   "kind": "route",
+   "route": [
+    "boma",
+    "matadi"
+   ],
+   "label": "Thirty miles up the river"
+  },
+  {
+   "at": "c001-p0049",
+   "kind": "route",
+   "route": [
+    "matadi",
+    "kinshasa"
+   ],
+   "label": "The 200-mile march"
+  },
+  {
+   "at": "c001-p0050",
+   "kind": "scene",
+   "place": "kinshasa"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "route",
+   "route": [
+    "kinshasa",
+    "bolobo",
+    "equateur",
+    "bangala",
+    "basoko",
+    "falls"
+   ],
+   "label": "Upriver by steamboat"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "scene",
+   "place": "falls"
+  },
+  {
+   "at": "c002-p0035",
+   "kind": "mention",
+   "place": "tambov"
+  },
+  {
+   "at": "c003-p0030",
+   "kind": "route",
+   "route": [
+    "falls",
+    "basoko",
+    "bangala",
+    "equateur",
+    "bolobo",
+    "kinshasa"
+   ],
+   "label": "Downriver"
+  },
+  {
+   "at": "c003-p0039",
+   "kind": "scene",
+   "place": "bangala"
+  },
+  {
+   "at": "c003-p0049",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c003-p0049",
+   "kind": "route",
+   "route": [
+    "kinshasa",
+    "matadi",
+    "boma",
+    "brussels"
+   ],
+   "label": "Home to Europe"
+  },
+  {
+   "at": "c003-p0087",
+   "kind": "scene",
+   "place": "gravesend"
+  }
+ ]
+}

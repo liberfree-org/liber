@@ -1,0 +1,750 @@
+{
+ "id": "places",
+ "title": "The courier’s road",
+ "description": "Michael Strogoff’s road from Moscow to Irkutsk, leg by leg.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several small post stations are placed only roughly, and route lines join stops without following the old road.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "moscow",
+ "view": {
+  "center": [
+   70,
+   55
+  ],
+  "zoom": 2.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "europe",
+   "Russia in Europe",
+   [
+    "europe"
+   ]
+  ],
+  [
+   "west",
+   "Western Siberia",
+   [
+    "west"
+   ]
+  ],
+  [
+   "east",
+   "Eastern Siberia",
+   [
+    "east"
+   ]
+  ],
+  [
+   "asia",
+   "Central Asia",
+   [
+    "asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.752,
+   "lon": 37.617,
+   "region": "europe",
+   "names": [
+    "Moscow"
+   ],
+   "about": "Where the Czar gives Michael his mission.",
+   "major": true
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "europe",
+   "names": [
+    "St. Petersburg"
+   ],
+   "about": "The imperial capital."
+  },
+  {
+   "id": "riga",
+   "name": "Riga",
+   "lat": 56.95,
+   "lon": 24.11,
+   "region": "europe",
+   "names": [
+    "Riga"
+   ],
+   "about": "Nadia’s home on the Baltic."
+  },
+  {
+   "id": "vladimir",
+   "name": "Vladimir",
+   "lat": 56.129,
+   "lon": 40.407,
+   "region": "europe",
+   "names": [
+    "Vladimir"
+   ],
+   "about": "A stop on the railway east of Moscow."
+  },
+  {
+   "id": "nizhny",
+   "name": "Nizhny Novgorod",
+   "lat": 56.327,
+   "lon": 44.006,
+   "region": "europe",
+   "names": [
+    "Nizhny Novgorod"
+   ],
+   "about": "The end of the railway, at the meeting of the Volga and Oka, and home of the great fair.",
+   "major": true
+  },
+  {
+   "id": "kazan",
+   "name": "Kazan",
+   "lat": 55.79,
+   "lon": 49.114,
+   "region": "europe",
+   "names": [
+    "Kazan"
+   ],
+   "about": "The “Gate of Asia,” where the steamer calls."
+  },
+  {
+   "id": "perm",
+   "name": "Perm",
+   "lat": 58.01,
+   "lon": 56.25,
+   "region": "europe",
+   "names": [
+    "Perm"
+   ],
+   "about": "End of the river journey on the Kama."
+  },
+  {
+   "id": "yekaterinburg",
+   "name": "Yekaterinburg",
+   "lat": 56.838,
+   "lon": 60.6,
+   "region": "west",
+   "names": [
+    "Yekaterinburg"
+   ],
+   "about": "The first large town beyond the Urals.",
+   "major": true
+  },
+  {
+   "id": "tyumen",
+   "name": "Tyumen",
+   "lat": 57.153,
+   "lon": 65.534,
+   "region": "west",
+   "names": [
+    "Tyumen"
+   ],
+   "about": "An early industrial town of Siberia."
+  },
+  {
+   "id": "novo-zaimsk",
+   "name": "Novo-Saimsk",
+   "lat": 56.75,
+   "lon": 65.9,
+   "region": "west",
+   "names": [
+    "Novo-Saimsk",
+    "Novo-Zaimskoe"
+   ],
+   "about": "Where the last hills give way to the steppe.",
+   "approx": true
+  },
+  {
+   "id": "tobolsk",
+   "name": "Tobolsk",
+   "lat": 58.2,
+   "lon": 68.25,
+   "region": "west",
+   "names": [
+    "Tobolsk"
+   ],
+   "about": "Old capital of western Siberia."
+  },
+  {
+   "id": "ishim",
+   "name": "Ishim",
+   "lat": 56.11,
+   "lon": 69.49,
+   "region": "west",
+   "names": [
+    "Ishim"
+   ],
+   "about": "A post town on the river of the same name."
+  },
+  {
+   "id": "abatsk",
+   "name": "Abatskaia",
+   "lat": 56.28,
+   "lon": 70.45,
+   "region": "west",
+   "names": [
+    "Abatskaia"
+   ],
+   "about": "Where the road crosses the Ishim.",
+   "approx": true
+  },
+  {
+   "id": "tioukalmsk",
+   "name": "Tioukalmsk",
+   "lat": 55.87,
+   "lon": 72.19,
+   "region": "west",
+   "names": [
+    "Tioukalmsk"
+   ],
+   "about": "A posting stage on the way to Omsk.",
+   "approx": true
+  },
+  {
+   "id": "omsk",
+   "name": "Omsk",
+   "lat": 54.99,
+   "lon": 73.37,
+   "region": "west",
+   "names": [
+    "Omsk"
+   ],
+   "about": "Michael’s home town, on the Irtysh.",
+   "major": true
+  },
+  {
+   "id": "semipalatinsk",
+   "name": "Semipalatinsk",
+   "lat": 50.41,
+   "lon": 80.25,
+   "region": "asia",
+   "names": [
+    "Semipalatinsk"
+   ],
+   "about": "A frontier town on the upper Irtysh."
+  },
+  {
+   "id": "kamsk",
+   "name": "Kamskiy (in the Baraba)",
+   "lat": 55.45,
+   "lon": 78.31,
+   "region": "west",
+   "names": [
+    "little town of Kamskiy"
+   ],
+   "about": "A village in the middle of the marshes; the old town of Kainsk, now Kuybyshev.",
+   "approx": true
+  },
+  {
+   "id": "oubinsk",
+   "name": "Oubinsk",
+   "lat": 55.3,
+   "lon": 79.69,
+   "region": "west",
+   "names": [
+    "Oubinsk"
+   ],
+   "about": "A halt in the Baraba.",
+   "approx": true
+  },
+  {
+   "id": "kargatsk",
+   "name": "Kargatsk",
+   "lat": 55.19,
+   "lon": 80.28,
+   "region": "west",
+   "names": [
+    "Kargatsk"
+   ],
+   "about": "Near the eastern edge of the marshes.",
+   "approx": true
+  },
+  {
+   "id": "kolyvan",
+   "name": "Kolyvan",
+   "lat": 55.31,
+   "lon": 82.74,
+   "region": "west",
+   "names": [
+    "Kolyvan"
+   ],
+   "about": "A small town near the Ob.",
+   "major": true
+  },
+  {
+   "id": "zabediero",
+   "name": "Zabediero",
+   "lat": 56.35,
+   "lon": 84.75,
+   "region": "west",
+   "names": [
+    "Zabediero"
+   ],
+   "about": "A village on the Tom, short of Tomsk.",
+   "approx": true
+  },
+  {
+   "id": "tomsk",
+   "name": "Tomsk",
+   "lat": 56.49,
+   "lon": 84.95,
+   "region": "west",
+   "names": [
+    "Tomsk"
+   ],
+   "about": "A rich mining town, taken by the Emir.",
+   "major": true
+  },
+  {
+   "id": "semilowsk",
+   "name": "Semilowskoë",
+   "lat": 56.4,
+   "lon": 85.8,
+   "region": "west",
+   "names": [
+    "Semilowskoë"
+   ],
+   "about": "A nearly empty village east of Tomsk.",
+   "approx": true
+  },
+  {
+   "id": "achinsk",
+   "name": "Achinsk",
+   "lat": 56.27,
+   "lon": 90.5,
+   "region": "east",
+   "names": [
+    "Achinsk"
+   ],
+   "about": "A town on the road to Krasnoyarsk."
+  },
+  {
+   "id": "krasnoyarsk",
+   "name": "Krasnoyarsk",
+   "lat": 56.01,
+   "lon": 92.87,
+   "region": "east",
+   "names": [
+    "Krasnoyarsk"
+   ],
+   "about": "A town on the Yenisey.",
+   "major": true
+  },
+  {
+   "id": "balaisk",
+   "name": "Balaisk",
+   "lat": 55.95,
+   "lon": 94.0,
+   "region": "east",
+   "names": [
+    "Balaisk"
+   ],
+   "about": "A stage east of Krasnoyarsk.",
+   "approx": true
+  },
+  {
+   "id": "rybinsk",
+   "name": "Rybinsk",
+   "lat": 55.8,
+   "lon": 94.75,
+   "region": "east",
+   "names": [
+    "Rybinsk"
+   ],
+   "about": "A stage east of Krasnoyarsk.",
+   "approx": true
+  },
+  {
+   "id": "kansk",
+   "name": "Kamskiy (on the Kan)",
+   "lat": 56.2,
+   "lon": 95.71,
+   "region": "east",
+   "names": [
+    "larger place, watered"
+   ],
+   "about": "A larger town on a tributary of the Yenisey; today’s Kansk.",
+   "approx": true
+  },
+  {
+   "id": "biriousensk",
+   "name": "Biriousensk",
+   "lat": 55.96,
+   "lon": 97.82,
+   "region": "east",
+   "names": [
+    "Biriousensk"
+   ],
+   "about": "A stage on the river Biriousa.",
+   "approx": true
+  },
+  {
+   "id": "alsalevsk",
+   "name": "Alsalevok",
+   "lat": 55.55,
+   "lon": 98.66,
+   "region": "east",
+   "names": [
+    "Alsalevok",
+    "Alsalevsk"
+   ],
+   "about": "A deserted village.",
+   "approx": true
+  },
+  {
+   "id": "nijni-oudinsk",
+   "name": "Nijni-Oudinsk",
+   "lat": 54.9,
+   "lon": 99.03,
+   "region": "east",
+   "names": [
+    "Nijni-Oudinsk"
+   ],
+   "about": "The last town of any size before Irkutsk.",
+   "major": true
+  },
+  {
+   "id": "joulounovsk",
+   "name": "Joulounovskoë",
+   "lat": 54.56,
+   "lon": 100.58,
+   "region": "east",
+   "names": [
+    "Joulounovskoë",
+    "Toulounovskoë"
+   ],
+   "about": "A burned village, today’s Tulun.",
+   "approx": true
+  },
+  {
+   "id": "kouitounsk",
+   "name": "Kouitounskoë",
+   "lat": 54.34,
+   "lon": 101.5,
+   "region": "east",
+   "names": [
+    "Kouitounskoë"
+   ],
+   "about": "A village on the road.",
+   "approx": true
+  },
+  {
+   "id": "kimilteisk",
+   "name": "Kimilteiskoë",
+   "lat": 54.15,
+   "lon": 102.05,
+   "region": "east",
+   "names": [
+    "Kimilteiskoë"
+   ],
+   "about": "A village near the Dinka River.",
+   "approx": true
+  },
+  {
+   "id": "baikal",
+   "name": "Lake Baikal",
+   "lat": 51.72,
+   "lon": 103.72,
+   "region": "east",
+   "names": [
+    "Lake Baikal"
+   ],
+   "about": "The great lake, reached at its southwest end.",
+   "major": true
+  },
+  {
+   "id": "livenitchnaia",
+   "name": "Livenitchnaia",
+   "lat": 51.85,
+   "lon": 104.87,
+   "region": "east",
+   "names": [
+    "Livenitchnaia"
+   ],
+   "about": "A small lake port where the Angara flows out; today’s Listvyanka."
+  },
+  {
+   "id": "irkutsk",
+   "name": "Irkutsk",
+   "lat": 52.29,
+   "lon": 104.3,
+   "region": "east",
+   "names": [
+    "Irkutsk"
+   ],
+   "about": "Capital of Eastern Siberia and the goal of the journey.",
+   "major": true
+  },
+  {
+   "id": "kyakhta",
+   "name": "Kyakhta",
+   "lat": 50.35,
+   "lon": 106.45,
+   "region": "east",
+   "names": [
+    "Kyakhta"
+   ],
+   "about": "A trading town on the Chinese frontier."
+  },
+  {
+   "id": "bukhara",
+   "name": "Bukhara",
+   "lat": 39.77,
+   "lon": 64.43,
+   "region": "asia",
+   "names": [
+    "Bukhara"
+   ],
+   "about": "Capital of the khanate ruled by Feofar."
+  },
+  {
+   "id": "samarkand",
+   "name": "Samarkand",
+   "lat": 39.65,
+   "lon": 66.96,
+   "region": "asia",
+   "names": [
+    "Samarkand"
+   ],
+   "about": "City of Tamerlane’s tomb."
+  },
+  {
+   "id": "kokand",
+   "name": "Kokand",
+   "lat": 40.53,
+   "lon": 70.94,
+   "region": "asia",
+   "names": [
+    "Kokand"
+   ],
+   "about": "A khanate allied with Bukhara."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "at this fête given at the New Palace",
+   "moscow"
+  ],
+  [
+   5,
+   "arrived at the station of Nizhny Novgorod",
+   "nizhny"
+  ],
+  [
+   9,
+   "reached the Kazan quay",
+   "kazan"
+  ],
+  [
+   10,
+   "the Caucasus reached Perm",
+   "perm"
+  ],
+  [
+   13,
+   "Yekaterinburg, geographically, is an Asiatic city",
+   "yekaterinburg"
+  ],
+  [
+   13,
+   "arrived at the post-house in Ishim",
+   "ishim"
+  ],
+  [
+   15,
+   "Omsk is the official capital of Western Siberia",
+   "omsk"
+  ],
+  [
+   18,
+   "This is Kolyvan, where",
+   "kolyvan"
+  ],
+  [
+   22,
+   "reached the little village of Zabediero",
+   "zabediero"
+  ],
+  [
+   23,
+   "Tomsk, founded in 1604",
+   "tomsk"
+  ],
+  [
+   26,
+   "kibitka came in sight of Krasnoyarsk",
+   "krasnoyarsk"
+  ],
+  [
+   27,
+   "entered Nijni-Oudinsk",
+   "nijni-oudinsk"
+  ],
+  [
+   28,
+   "It was Lake Baikal",
+   "baikal"
+  ],
+  [
+   31,
+   "Irkutsk, the capital of Eastern Siberia",
+   "irkutsk"
+  ],
+  [
+   29,
+   "the raft touched",
+   "livenitchnaia"
+  ],
+  [
+   32,
+   "A courier from the Czar arrived",
+   "irkutsk"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "on the morning of the 16th of July",
+   [
+    "moscow",
+    "vladimir",
+    "nizhny"
+   ],
+   "Moscow to Nizhny Novgorod by train"
+  ],
+  [
+   8,
+   "the warps were cast off",
+   [
+    "nizhny",
+    "kazan"
+   ],
+   "Down the Volga on the Caucasus"
+  ],
+  [
+   9,
+   "She was ready to start",
+   [
+    "kazan",
+    "perm"
+   ],
+   "Down the Volga and up the Kama to Perm"
+  ],
+  [
+   10,
+   "tarantass left Perm in a cloud of dust",
+   [
+    "perm",
+    "yekaterinburg"
+   ],
+   "Over the Urals by tarantass"
+  ],
+  [
+   13,
+   "the two vehicles left the town of Yekaterinburg together",
+   [
+    "yekaterinburg",
+    "tyumen",
+    "novo-zaimsk",
+    "ishim"
+   ],
+   "Across the steppe to Ishim"
+  ],
+  [
+   14,
+   "At eight o’clock the next morning, the 24th of July",
+   [
+    "ishim",
+    "abatsk",
+    "tioukalmsk",
+    "omsk"
+   ],
+   "Ishim to Omsk"
+  ],
+  [
+   16,
+   "his horse was galloping over the steppe",
+   [
+    "omsk",
+    "kamsk",
+    "oubinsk",
+    "kargatsk",
+    "kolyvan"
+   ],
+   "Through the Baraba marshes on horseback"
+  ],
+  [
+   21,
+   "A hundred and fifty versts lay between the camp",
+   [
+    "kolyvan",
+    "zabediero",
+    "tomsk"
+   ],
+   "With the prisoners to Tomsk"
+  ],
+  [
+   25,
+   "Michael and Nadia had left Tomsk",
+   [
+    "tomsk",
+    "semilowsk",
+    "achinsk",
+    "krasnoyarsk"
+   ],
+   "East from Tomsk"
+  ],
+  [
+   27,
+   "our travelers passed the town of Balaisk",
+   [
+    "krasnoyarsk",
+    "balaisk",
+    "rybinsk",
+    "kansk",
+    "biriousensk",
+    "alsalevsk",
+    "nijni-oudinsk"
+   ],
+   "Krasnoyarsk to Nijni-Oudinsk"
+  ],
+  [
+   28,
+   "twenty versts further, they made a short halt",
+   [
+    "nijni-oudinsk",
+    "joulounovsk",
+    "kouitounsk",
+    "kimilteisk",
+    "baikal"
+   ],
+   "On foot to Lake Baikal"
+  ],
+  [
+   29,
+   "At eight in the evening the moorings were cast off",
+   [
+    "baikal",
+    "livenitchnaia",
+    "irkutsk"
+   ],
+   "By raft on the lake and down the Angara"
+  ]
+ ],
+ "mentions": []
+}

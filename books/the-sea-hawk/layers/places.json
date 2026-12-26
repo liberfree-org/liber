@@ -1,0 +1,597 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Cornwall, the Atlantic coasts, and the Mediterranean, with the voyages of the story.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places roughly and do not follow a ship’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "penarrow",
+ "author": "Sabatini",
+ "view": {
+  "center": [
+   0,
+   42
+  ],
+  "zoom": 3.4,
+  "minZoom": 2,
+  "maxBounds": [
+   [
+    -25,
+    25
+   ],
+   [
+    35,
+    60
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "penarrow",
+   "name": "Penarrow",
+   "lat": 50.168,
+   "lon": -5.045,
+   "region": "Cornwall",
+   "about": "The Tressilians’ house on the heights above Penarrow Point. The house is Sabatini’s; the point is real.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0021",
+    "c005-p0047",
+    "c006-p0004",
+    "c007-p0008",
+    "c008-p0001",
+    "c009-p0001",
+    "c013-p0001",
+    "c015-p0002",
+    "c022-p0102",
+    "c031-p0008",
+    "c036-p0090",
+    "c037-p0031"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "godolphin",
+   "name": "Godolphin Court",
+   "lat": 50.16,
+   "lon": -5.052,
+   "region": "Cornwall",
+   "about": "The Godolphins’ house above Trefusis Point. The real family seat of the Godolphins lies west of Helston.",
+   "fictional": true,
+   "named": [
+    "c003-p0023",
+    "c004-p0043",
+    "c005-p0012",
+    "c006-p0004",
+    "c007-p0008",
+    "c008-p0001",
+    "c009-p0002",
+    "c010-p0038",
+    "c013-p0063",
+    "c015-p0004",
+    "c032-p0047",
+    "c037-p0045"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "trefusis",
+   "name": "Trefusis Point",
+   "lat": 50.157,
+   "lon": -5.05,
+   "region": "Cornwall",
+   "about": "A headland across the water from Falmouth.",
+   "named": [
+    "c004-p0043",
+    "c006-p0004",
+    "c008-p0104",
+    "c010-p0042",
+    "c031-p0008"
+   ],
+   "first": "c004-p0043"
+  },
+  {
+   "id": "arwenack",
+   "name": "Arwenack",
+   "lat": 50.1497,
+   "lon": -5.0637,
+   "region": "Cornwall",
+   "about": "The Killigrews’ fortified manor at the entrance to the Fal estuary.",
+   "named": [
+    "c003-p0064",
+    "c004-p0010",
+    "c005-p0013",
+    "c007-p0041",
+    "c008-p0087",
+    "c009-p0014",
+    "c013-p0059",
+    "c015-p0001",
+    "c017-p0040",
+    "c030-p0016",
+    "c035-p0063",
+    "c036-p0041"
+   ],
+   "first": "c003-p0064"
+  },
+  {
+   "id": "smithick",
+   "name": "Smithick",
+   "lat": 50.1545,
+   "lon": -5.07,
+   "region": "Cornwall",
+   "about": "A fishing village with a forge, later the town of Falmouth.",
+   "approx": true,
+   "named": [
+    "c003-p0064",
+    "c004-p0051",
+    "c005-p0013",
+    "c008-p0034",
+    "c009-p0046",
+    "c015-p0001"
+   ],
+   "first": "c003-p0064"
+  },
+  {
+   "id": "penryn",
+   "name": "Penryn",
+   "lat": 50.169,
+   "lon": -5.107,
+   "region": "Cornwall",
+   "about": "A market town at the head of its own creek.",
+   "named": [
+    "c003-p0064",
+    "c004-p0043",
+    "c005-p0044",
+    "c006-p0002"
+   ],
+   "first": "c003-p0064"
+  },
+  {
+   "id": "truro",
+   "name": "Truro",
+   "lat": 50.263,
+   "lon": -5.051,
+   "region": "Cornwall",
+   "about": "The town up the river where the justices sit.",
+   "named": [
+    "c003-p0043",
+    "c005-p0044",
+    "c007-p0067",
+    "c009-p0001",
+    "c015-p0002",
+    "c022-p0071"
+   ],
+   "first": "c003-p0043"
+  },
+  {
+   "id": "helston",
+   "name": "Helston",
+   "lat": 50.102,
+   "lon": -5.274,
+   "region": "Cornwall",
+   "about": "A town to the southwest.",
+   "named": [
+    "c003-p0043",
+    "c004-p0021",
+    "c005-p0044",
+    "c013-p0055",
+    "c015-p0002"
+   ],
+   "first": "c003-p0043"
+  },
+  {
+   "id": "malpas",
+   "name": "Malpas",
+   "lat": 50.246,
+   "lon": -5.025,
+   "region": "Cornwall",
+   "about": "A riverside hamlet below Truro.",
+   "named": [
+    "c004-p0016",
+    "c005-p0044",
+    "c006-p0009",
+    "c022-p0105"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "swanpool",
+   "name": "Swanpool",
+   "lat": 50.1415,
+   "lon": -5.076,
+   "region": "Cornwall",
+   "about": "A cove west of Pendennis.",
+   "named": [
+    "c015-p0026"
+   ],
+   "first": "c014-p0024"
+  },
+  {
+   "id": "lizard",
+   "name": "The Lizard",
+   "lat": 49.959,
+   "lon": -5.206,
+   "region": "Cornwall",
+   "about": "England’s southernmost headland, the last and first sight of home.",
+   "named": [
+    "c004-p0035",
+    "c008-p0034",
+    "c014-p0025"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "finisterre",
+   "name": "Cape Finisterre",
+   "lat": 42.882,
+   "lon": -9.272,
+   "region": "Atlantic",
+   "about": "The northwestern tip of Spain.",
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "roca",
+   "name": "Cape Roca",
+   "lat": 38.781,
+   "lon": -9.5,
+   "region": "Atlantic",
+   "about": "The westernmost point of mainland Europe, near the mouth of the Tagus.",
+   "named": [
+    "c010-p0052"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.71,
+   "lon": -9.137,
+   "region": "Spain and Portugal",
+   "about": "Capital of Portugal, then ruled by the king of Spain.",
+   "major": true,
+   "named": [
+    "c013-p0002"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.292,
+   "region": "Spain and Portugal",
+   "about": "A great Spanish naval and trading port.",
+   "named": [
+    "c012-p0032",
+    "c013-p0009"
+   ],
+   "first": "c012-p0032"
+  },
+  {
+   "id": "stvincent",
+   "name": "Cape St. Vincent",
+   "lat": 37.023,
+   "lon": -8.996,
+   "region": "Atlantic",
+   "about": "The southwestern corner of Portugal.",
+   "named": [
+    "c014-p0025"
+   ],
+   "first": "c014-p0024"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.838,
+   "lon": 14.255,
+   "region": "Italy and Malta",
+   "about": "A port then under Spanish rule.",
+   "named": [
+    "c013-p0011",
+    "c019-p0002"
+   ],
+   "first": "c013-p0011"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.405,
+   "lon": 8.92,
+   "region": "Italy and Malta",
+   "about": "An Italian seafaring republic.",
+   "named": [
+    "c013-p0030",
+    "c030-p0082"
+   ],
+   "first": "c013-p0030"
+  },
+  {
+   "id": "messina",
+   "name": "Strait of Messina",
+   "lat": 38.2,
+   "lon": 15.6,
+   "region": "Italy and Malta",
+   "about": "Between Sicily and mainland Italy.",
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "minorca",
+   "name": "Minorca",
+   "lat": 39.95,
+   "lon": 4.05,
+   "region": "Balearic Isles",
+   "about": "One of the Balearic Isles.",
+   "named": [
+    "c013-p0030"
+   ],
+   "first": "c013-p0030"
+  },
+  {
+   "id": "formentera",
+   "name": "Formentera",
+   "lat": 38.66,
+   "lon": 1.5,
+   "region": "Balearic Isles",
+   "about": "The southernmost of the larger Balearic Isles, with a sheltered cove used by corsairs.",
+   "approx": true,
+   "named": [
+    "c027-p0001"
+   ],
+   "first": "c026-p0002"
+  },
+  {
+   "id": "spartel",
+   "name": "Cape Spartel",
+   "lat": 35.791,
+   "lon": -5.926,
+   "region": "Barbary",
+   "about": "The headland of Morocco at the western entrance to the Strait of Gibraltar.",
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0066",
+    "c014-p0020",
+    "c030-p0013"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.785,
+   "lon": 3.06,
+   "region": "Barbary",
+   "about": "Chief city of the Barbary corsairs, ruled for the Ottoman sultan.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c012-p0032",
+    "c013-p0001",
+    "c014-p0017",
+    "c015-p0077",
+    "c016-p0001",
+    "c018-p0001",
+    "c019-p0001",
+    "c021-p0107",
+    "c023-p0059",
+    "c024-p0022",
+    "c026-p0007",
+    "c027-p0015",
+    "c028-p0006",
+    "c029-p0060",
+    "c030-p0059",
+    "c032-p0030",
+    "c033-p0061",
+    "c034-p0002",
+    "c035-p0058",
+    "c036-p0066"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "jerba",
+   "name": "Jerba",
+   "lat": 33.81,
+   "lon": 10.86,
+   "region": "Barbary",
+   "about": "An island off Tunisia, remembered for Dragut’s escape.",
+   "named": [
+    "c030-p0081",
+    "c032-p0015"
+   ],
+   "first": "c030-p0081"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "penarrow"
+  },
+  {
+   "at": "c003-p0043",
+   "kind": "mention",
+   "place": "truro"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "mention",
+   "place": "malpas"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "scene",
+   "place": "arwenack"
+  },
+  {
+   "at": "c004-p0043",
+   "kind": "scene",
+   "place": "godolphin"
+  },
+  {
+   "at": "c005-p0048",
+   "kind": "scene",
+   "place": "smithick"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "penarrow"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "mention",
+   "place": "lizard"
+  },
+  {
+   "at": "c008-p0105",
+   "kind": "mention",
+   "place": "trefusis"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "finisterre"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "smithick",
+    "finisterre",
+    "roca"
+   ],
+   "label": "The Swallow’s run south"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "spartel"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "cadiz"
+   ],
+   "label": "Overland to the galleys"
+  },
+  {
+   "at": "c013-p0010",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c013-p0011",
+   "kind": "route",
+   "route": [
+    "cadiz",
+    "naples"
+   ],
+   "label": "By galley to Naples"
+  },
+  {
+   "at": "c013-p0030",
+   "kind": "route",
+   "route": [
+    "genoa",
+    "minorca",
+    "algiers"
+   ],
+   "label": "From Genoa to Barbary"
+  },
+  {
+   "at": "c014-p0024",
+   "kind": "route",
+   "route": [
+    "spartel",
+    "stvincent",
+    "lizard",
+    "swanpool"
+   ],
+   "label": "North to Cornwall"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "arwenack"
+  },
+  {
+   "at": "c015-p0075",
+   "kind": "route",
+   "route": [
+    "swanpool",
+    "stvincent",
+    "spartel",
+    "algiers"
+   ],
+   "label": "Back through the Strait to Algiers"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "algiers"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "messina"
+  },
+  {
+   "at": "c026-p0002",
+   "kind": "route",
+   "route": [
+    "algiers",
+    "formentera"
+   ],
+   "label": "The galeasse to Formentera"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "formentera"
+  },
+  {
+   "at": "c030-p0081",
+   "kind": "mention",
+   "place": "jerba"
+  }
+ ]
+}
