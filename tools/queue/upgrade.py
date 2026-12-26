@@ -87,7 +87,7 @@ def store(slug, book, up, counts):
     had = e["features"]
     e["features"] = [f for f in ("pictures", "map", "audio") if f in had or (f == "pictures" and counts.get("plates")) or (f == "map" and counts.get("places"))]
     keep = [h for h in e["highlights"] if not re.search(
-        r"^\d+ (illustrations|pictures)|^Notes on|^\d+ notes|story map|Story map|Who’s who|who’s who|glossary|^Characters, timeline", h)]
+        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^\d+ notes|story map|Story map|Who’s who|who’s who|glossary|^Characters, timeline", h)]
     new = []
     if counts.get("plates"):
         new.append(up.get("pictures_line") or f"{counts['plates']} pictures beside the moments they show")
@@ -99,6 +99,8 @@ def store(slug, book, up, counts):
     if counts.get("people"):
         new.append(g + (", and a timeline" if counts.get("timeline") and counts.get("glossary") else " and a timeline" if counts.get("timeline") else "")
                    + ", spoiler-safe: nothing past the page you have reached")
+    # "25 1837–39 illustrations by X, ..." reads better as "25 illustrations by X (1837–39), ..."
+    new = [re.sub(r"^(\d+) (\d{4}(?:–\d+)?) (\w+) by ([^,]+)", r"\1 \3 by \4 (\2)", h) for h in new]
     e["highlights"] = new + keep
     save("store/catalog.json", cat, 2)
 
