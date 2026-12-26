@@ -22,6 +22,8 @@ queues so parallel sessions never edit the same state file:
 - `h/` Alexandre Dumas (Sideways, 25 Dec 2026; Charlie: "Publish all the Dumas books next"): every Dumas père work with a
   clean public-domain English text, except The Three Musketeers (already live). The Vicomte de Bragelonne ships as three
   books that don't overlap, split where Standard Ebooks splits its edition into parts. Dumas fils is not included.
+- `i/` Nonfiction classics (Sideways, 26 Dec 2026; Charlie: "Do some non-fiction classics"): philosophy, science,
+  politics, memoir, and essays, best known first, released in small batches at $0.99.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 

@@ -181,7 +181,7 @@ def prep(slugs):
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
-            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}[slug]
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": ""})   # a title newer than the seed: its queue row says the year
             if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
                 seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
@@ -202,6 +202,9 @@ def prep(slugs):
                 cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
                                      + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
                                         f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+            opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
+            if opts.exists():
+                cfg.update(json.loads(opts.read_text(encoding="utf-8")))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
