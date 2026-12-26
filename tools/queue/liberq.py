@@ -181,7 +181,7 @@ def prep(slugs):
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
-            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}[slug]
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": ""})   # a title newer than the seed: its queue row says the year
             if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
                 seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
