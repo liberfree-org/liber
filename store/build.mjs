@@ -60,9 +60,12 @@ const FRAMED = `<script>(function(){if(top===self)return;function out(u){parent.
   `addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form.buy"))return;e.preventDefault();` +
   `out(location.origin+"/api/checkout?book="+encodeURIComponent(f.elements.book.value))},true)})()</script>`;
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
-// Counts a shared-line open (the reader fires liber:shared-open) as an anonymous Vercel event: book and link kind only.
-const SHARE_COUNT = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};' +
-  'document.addEventListener("liber:shared-open",function(e){try{window.va("event",{name:"share_open",data:{book:location.pathname.split("/")[1]||"",kind:(e.detail&&e.detail.kind)||"paragraph"}})}catch(x){}});</script>';
+// Adds one to the book's daily total (store/worker/count.js): a book page opened, its /books/ page opened, or a shared line
+// opened (the reader fires liber:shared-open). Sends the book and the kind, nothing about the reader. Automated browsers
+// (navigator.webdriver: our own site tests) aren't counted. Bookstream pages only, never in book sources or .liber files.
+const COUNT = '<script>(function(){if(navigator.webdriver)return;var p=location.pathname.split("/"),s=p[1]==="books";' +
+  'function c(k){try{navigator.sendBeacon("/api/count",JSON.stringify({slug:s?p[2]:p[1],kind:k}))}catch(e){}}c(s?"store":"read");' +
+  'document.addEventListener("liber:shared-open",function(e){c(e.detail&&e.detail.kind==="quote"?"share_quote":"share_paragraph")})})()</script>';
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
@@ -161,12 +164,12 @@ for (const b of BOOKS_ON_R2 ? [] : cat.books) {
   for (const f of MAP_CODE) if (existsSync(join(dist, b.slug, "map", f))) cpSync(join(MAP_TEMPLATE, f), join(dist, b.slug, "map", f));
   // A book saved to the Home Screen opens as an app (see homeScreen above).
   writeFileSync(join(dist, b.slug, "manifest.json"), JSON.stringify(appManifest(b), null, 2) + "\n");
-  // Cookie-free visit counts and sync on the streamed pages only; book sources and .liber files stay script-free.
+  // Daily totals (COUNT) and sync on the streamed pages only; book sources and .liber files stay script-free.
   for (const f of readdirSync(join(dist, b.slug))) {
     if (!f.endsWith(".html")) continue;
     const p = join(dist, b.slug, f);
     // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", ANALYTICS + "\n" + SHARE_COUNT + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
+    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", COUNT + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
   }
 }
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
@@ -948,7 +951,7 @@ for (const b of books) {
     desc: b.blurb || b.summary || `${b.title} by ${b.author}.`,
     depth: "../../", path: `books/${b.slug}/`, image: coverMeta(b), type: isLive ? "book" : "website", ld: isLive ? bookLd(b) : null,
     noindex: !isLive,
-    body: `
+    body: `${isLive ? COUNT : ""}
 <div class="book">
   ${cover(b, "../../", "cover", true)}
   <div class="info">

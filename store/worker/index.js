@@ -45,11 +45,11 @@ function withHeaders(response, pathname) {
   return r;
 }
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const { pathname } = url;
   if (REDIRECTS[pathname]) return Response.redirect(REDIRECTS[pathname], 307);
-  if (pathname.startsWith("/api/")) return api(request, env, url);
+  if (pathname.startsWith("/api/")) return api(request, env, url, ctx);
   // Claude connector (worker/mcp.js). Before the trailing-slash redirect: MCP clients POST to /mcp exactly.
   if (pathname === "/mcp" || pathname === "/mcp/") return mcp(request);
   // The Books view's start page: reopen the last page read inside Claude, else the Mastering Claude path.
@@ -82,5 +82,5 @@ function finish(response) {
 
 export default {
   // Pages opened inside the Books view (a frame) note where the reader is, so the next open resumes there.
-  fetch: async (request, env) => remember(request, finish(await handle(request, env))),
+  fetch: async (request, env, ctx) => remember(request, finish(await handle(request, env, ctx))),
 };
