@@ -64,7 +64,9 @@ async function findArt(slug, book) {
   if (o === null || o?.art === null) return null; // explicitly type-only
   if (o?.art) {
     const file = o.art.file ? join(root, o.art.file) : join(cache, slug + "-art" + (o.art.url.match(/\.(jpe?g|png)$/i)?.[0] || ".jpg"));
+    const fresh = !o.art.file && !existsSync(file);
     if (!o.art.file && !(await fetchTo(o.art.url, file))) return null;
+    if (fresh && o.art.crop) py("crop", file, ...o.art.crop); // a caption or an oval mat to cut away
     return { file, credit: o.art.credit, kind: o.art.kind, layout: o.layout || {} };
   }
   const m = String(book.source || "").match(/standardebooks\.org\/ebooks\/(.+?)\/?$/);

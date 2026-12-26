@@ -19,6 +19,9 @@ queues so parallel sessions never edit the same state file:
 - `g/` Public Domain Day 2027 (Sideways, 22 Dec 2026; Charlie yes): the 1931 class. The Waves and Shadows on the Rock
   (WORLD), The Good Earth, The Glass Key and Sanctuary (US-ONLY, authors died after 1956). All held until 1 Jan 2027:
   sources (Standard Ebooks, Gutenberg) appear that day. One release a day from 2 Jan, worldwide titles first.
+- `h/` Alexandre Dumas (Sideways, 25 Dec 2026; Charlie: "Publish all the Dumas books next"): every Dumas père work with a
+  clean public-domain English text, except The Three Musketeers (already live). The Vicomte de Bragelonne ships as three
+  books that don't overlap, split where Standard Ebooks splits its edition into parts. Dumas fils is not included.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 

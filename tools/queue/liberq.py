@@ -252,6 +252,9 @@ def about(slug, man, src, layers):
                 + (f", translated by {' and '.join(t)}" if t else "") + f". Text from <a href=\"{man['source']}\">Project Gutenberg</a>. "
                 "Only the public-domain text was used: the transcribers’ header, licence and added matter are left out."
                 + (f" {extra}" if extra else ""))
+    st = Path("tools") / slug / "store.json"          # "text_note": a word on the edition (a split, a joined volume)
+    if st.exists() and (note := json.loads(st.read_text(encoding="utf-8")).get("text_note")):
+        text += f" {note}"
     made = [n for n, k in (("the notes", "notes"), ("who’s who", "people"), ("timeline", "timeline"), ("story map", "places"))
             if k in layers]
     lay = "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button."

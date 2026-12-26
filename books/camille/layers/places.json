@@ -1,0 +1,279 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Rue d’Antin to the river at Bougival, with the spa, the Channel port, and the Mediterranean beyond.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Dumas fils",
+ "view": {
+  "center": [
+   2.3,
+   48.86
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris: the Rue d’Antin",
+   "lat": 48.8693,
+   "lon": 2.3342,
+   "region": "Paris",
+   "about": "Marguerite’s apartment is at No. 9, near the Opera and the boulevards.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0002",
+    "c005-p0036",
+    "c006-p0032",
+    "c007-p0005",
+    "c008-p0006",
+    "c011-p0019",
+    "c013-p0009",
+    "c014-p0021",
+    "c015-p0010",
+    "c016-p0005",
+    "c017-p0010",
+    "c018-p0013",
+    "c019-p0006",
+    "c020-p0043",
+    "c021-p0015",
+    "c022-p0004",
+    "c023-p0007",
+    "c024-p0046",
+    "c025-p0003",
+    "c026-p0010",
+    "c027-p0015"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "montmartre",
+   "name": "Montmartre Cemetery",
+   "lat": 48.8878,
+   "lon": 2.33,
+   "region": "Paris",
+   "about": "The cemetery north of the boulevards where Marguerite is buried.",
+   "zoom": 7,
+   "named": [
+    "c005-p0036",
+    "c006-p0038",
+    "c026-p0099"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "bougival",
+   "name": "Bougival",
+   "lat": 48.865,
+   "lon": 2.142,
+   "region": "Near Paris",
+   "about": "A village on the Seine where Marguerite and Armand spend their summer.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0027",
+    "c017-p0002",
+    "c019-p0003",
+    "c020-p0063",
+    "c021-p0020",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0100",
+    "c025-p0007",
+    "c026-p0040"
+   ],
+   "first": "c016-p0027"
+  },
+  {
+   "id": "bagneres",
+   "name": "Bagnères",
+   "lat": 42.79,
+   "lon": 0.593,
+   "region": "Pyrenees",
+   "about": "A spa where invalids take the waters. The book does not say which Bagnères; placed at Bagnères-de-Luchon.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0013",
+    "c007-p0092",
+    "c008-p0026"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Channel coast",
+   "about": "The port where travelers from Paris took ship for England.",
+   "zoom": 7,
+   "named": [
+    "c024-p0117"
+   ],
+   "first": "c024-p0117"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "England",
+   "about": "Where the Comte de G. spends some of the winter.",
+   "zoom": 7,
+   "named": [
+    "c026-p0008"
+   ],
+   "first": "c024-p0117"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.1242,
+   "lon": 5.928,
+   "region": "Mediterranean coast",
+   "about": "Where Marguerite’s answer reaches Armand on his way home.",
+   "zoom": 7,
+   "named": [
+    "c024-p0122"
+   ],
+   "first": "c024-p0121"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2001,
+   "lon": 29.9187,
+   "region": "Egypt",
+   "about": "On his tour of the East, Armand has news of Marguerite here.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c024-p0121"
+   ],
+   "first": "c024-p0121"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "bagneres"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "montmartre"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "mention",
+   "place": "montmartre"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c016-p0021",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c016-p0027",
+   "kind": "route",
+   "route": [
+    "paris",
+    "bougival"
+   ],
+   "label": "A day in the country"
+  },
+  {
+   "at": "c016-p0027",
+   "kind": "mention",
+   "place": "bougival"
+  },
+  {
+   "at": "c017-p0017",
+   "kind": "scene",
+   "place": "bougival"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bougival"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c024-p0117",
+   "kind": "route",
+   "route": [
+    "paris",
+    "boulogne",
+    "london"
+   ],
+   "label": "Marguerite leaves for England"
+  },
+  {
+   "at": "c024-p0117",
+   "kind": "mention",
+   "place": "boulogne"
+  },
+  {
+   "at": "c024-p0121",
+   "kind": "route",
+   "route": [
+    "alexandria",
+    "toulon",
+    "paris"
+   ],
+   "label": "Armand’s way home"
+  },
+  {
+   "at": "c024-p0121",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c024-p0122",
+   "kind": "mention",
+   "place": "toulon"
+  },
+  {
+   "at": "c026-p0008",
+   "kind": "mention",
+   "place": "london"
+  }
+ ]
+}
