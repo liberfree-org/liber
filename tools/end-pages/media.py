@@ -194,9 +194,9 @@ def sound_page(b):
     return "\n".join(out)
 
 
-# A full stop after an initial ("George R. Goergens") or a short title ("St. Louis", "Mt. Hood") does not
+# A full stop after an initial ("George R. Goergens"), "(d. 1952)", "p. 110", or a short title ("St. Louis", "Mt. Hood") does not
 # end a sentence, so the splitters below never cut a name in half.
-NOT_ABBR = r"(?<!\b[A-Z])(?<!\bSt)(?<!\bMt)(?<!\bFt)(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\bJr)(?<!\bSr)"
+NOT_ABBR = r"(?<!\b[A-Z])(?<!\(d)(?<!\bp)(?<!\bSt)(?<!\bMt)(?<!\bFt)(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\bJr)(?<!\bSr)"
 
 
 def first_sentence(s):
