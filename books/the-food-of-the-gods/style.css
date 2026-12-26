@@ -639,6 +639,7 @@ p.caption { font-style: italic; text-align: center; text-indent: 0; }
 .chapter h1 + p.gloss::first-line { font-variant: normal; letter-spacing: 0; }
 .poem p.gloss, p.gloss { font-style: italic; font-size: 0.85em; line-height: 1.45; text-indent: 0; padding-left: 0; margin: 0.2em 0 0.7em; }
 
+
 /* Pictures as content (image-first books): a plate is a block with its own ID, like a paragraph.
    It never splits across pages and always fits one page; tap it to see it full size. */
 .chapter figure.plate, .chapter figure.photo { margin: 0.4rem 0 1.2rem; break-inside: avoid; text-align: center; text-indent: 0; }
@@ -674,5 +675,6 @@ html[data-theme="dark"] .chapter figure.lineart img { filter: invert(0.9); }
 @media (orientation: landscape) { .lx-fig-light.lx-zoomed img { width: 180%; } }
 .lx-card-pic img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto; background: #fff; }
 html[data-theme="dark"] .lx-fig-light img, html[data-theme="dark"] .lx-card-pic img { filter: none; }
+
 /* ---- This book only ---- */
 .chapter img.inline-art { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }
