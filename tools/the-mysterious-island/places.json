@@ -1,0 +1,296 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The balloon’s flight and the real places the story names.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and are not the exact courses. Lincoln Island and Tabor Island are placed where the book puts them.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "richmond",
+ "view": {
+  "world": true,
+  "center": [
+   -130,
+   5
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ],
+  [
+   "pacific",
+   "The Pacific",
+   [
+    "Pacific"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.541,
+   "lon": -77.434,
+   "region": "America",
+   "names": [
+    "Richmond"
+   ],
+   "about": "Capital of the Confederacy, under siege in March 1865, and where the balloon sets off.",
+   "major": true
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.036,
+   "region": "America",
+   "names": [
+    "Washington"
+   ],
+   "about": "The colonists keep a watch set to its time to find their longitude."
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "Home of Spilett’s newspaper."
+  },
+  {
+   "id": "vineyard",
+   "name": "Martha’s Vineyard",
+   "lat": 41.39,
+   "lon": -70.64,
+   "region": "America",
+   "names": [
+    "Vineyard"
+   ],
+   "about": "Pencroff’s birthplace, off the coast of Massachusetts."
+  },
+  {
+   "id": "gulf",
+   "name": "Gulf of Mexico",
+   "lat": 25.0,
+   "lon": -90.0,
+   "region": "America",
+   "names": [
+    "Gulf of Mexico"
+   ],
+   "about": "On Smith’s reckoning of the balloon’s course."
+  },
+  {
+   "id": "mexico",
+   "name": "Mexico",
+   "lat": 19.5,
+   "lon": -101.0,
+   "region": "America",
+   "names": [
+    "Mexico"
+   ],
+   "about": "Smith believes the storm carried them across its narrow part."
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln Island",
+   "lat": -34.95,
+   "lon": -150.5,
+   "region": "Pacific",
+   "names": [
+    "Lincoln Island"
+   ],
+   "about": "Verne’s invented island, at 34°57′ south, 150°30′ west.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "tabor",
+   "name": "Tabor Island",
+   "lat": -37.18,
+   "lon": -153.0,
+   "region": "Pacific",
+   "names": [
+    "Tabor Island"
+   ],
+   "about": "A small island marked on the colonists’ atlas. No island lies at this spot.",
+   "approx": true
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "lat": -17.65,
+   "lon": -149.43,
+   "region": "Pacific",
+   "names": [
+    "Tahiti"
+   ],
+   "about": "At least 1,200 miles away, by Smith’s estimate."
+  },
+  {
+   "id": "low",
+   "name": "Low Archipelago",
+   "lat": -17.5,
+   "lon": -142.0,
+   "region": "Pacific",
+   "names": [
+    "Low Archipelago"
+   ],
+   "about": "The Tuamotu atolls, the nearest group of islands the castaways think of."
+  },
+  {
+   "id": "marquesas",
+   "name": "Marquesas Islands",
+   "lat": -9.4,
+   "lon": -139.9,
+   "region": "Pacific",
+   "names": [
+    "Marquesas Islands"
+   ],
+   "about": "One of Smith’s first guesses at where they might be."
+  },
+  {
+   "id": "new-zealand",
+   "name": "New Zealand",
+   "lat": -41.3,
+   "lon": 174.8,
+   "region": "Pacific",
+   "names": [
+    "New Zealand"
+   ],
+   "about": "Some 1,800 miles to the west."
+  },
+  {
+   "id": "norfolk",
+   "name": "Norfolk Island",
+   "lat": -29.04,
+   "lon": 167.95,
+   "region": "Pacific",
+   "names": [
+    "Norfolk Island"
+   ],
+   "about": "A British penal settlement east of Australia."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "lincoln"
+  ],
+  [
+   3,
+   "This same year, in the month of February, 1865",
+   "richmond"
+  ],
+  [
+   4,
+   null,
+   "lincoln"
+  ],
+  [
+   37,
+   "In a few hours they would be upon its shore",
+   "tabor"
+  ],
+  [
+   39,
+   null,
+   "lincoln"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "we crossed North and South Carolina, Georgia",
+   [
+    "richmond",
+    "gulf",
+    "mexico",
+    "lincoln"
+   ],
+   "The balloon, March 1865 (Smith’s guess at the course)"
+  ],
+  [
+   37,
+   "Claw Cape, which had to be doubled",
+   [
+    "lincoln",
+    "tabor"
+   ],
+   "The Good Luck to Tabor Island"
+  ],
+  [
+   38,
+   "At daybreak the next day, the 17th",
+   [
+    "tabor",
+    "lincoln"
+   ],
+   "The voyage back"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Pencroff, in the early part of this year",
+   "richmond"
+  ],
+  [
+   15,
+   "five hours difference between the meridian of Washington",
+   "washington"
+  ],
+  [
+   10,
+   "as far as New Zealand",
+   "new-zealand"
+  ],
+  [
+   10,
+   "either to the Marquesas Islands",
+   "marquesas"
+  ],
+  [
+   15,
+   "1,200 miles from Tahiti",
+   "tahiti"
+  ],
+  [
+   15,
+   "Is not the Low Archipelago nearest",
+   "low"
+  ],
+  [
+   34,
+   "A ship from the Vineyard! A ship",
+   "vineyard"
+  ],
+  [
+   35,
+   "the honorable John Bennett",
+   "new-york"
+  ],
+  [
+   47,
+   "escaped from Norfolk Island",
+   "norfolk"
+  ]
+ ]
+}

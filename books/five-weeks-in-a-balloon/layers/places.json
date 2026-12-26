@@ -1,0 +1,1175 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Flight map",
+ "description": "The voyage out, the flight across Africa, and the way home.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and the bearings in the text, not from OpenStreetMap; many in the interior are approximate, and routes join stopping places in order rather than tracing a real track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   15,
+   10
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain and the voyage",
+   "about": "Where the plan is announced and the balloon is built.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0010",
+    "c003-p0001",
+    "c004-p0012",
+    "c005-p0020",
+    "c009-p0003",
+    "c012-p0068",
+    "c014-p0015",
+    "c016-p0010",
+    "c020-p0014",
+    "c030-p0031",
+    "c031-p0016",
+    "c038-p0035",
+    "c044-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "leith",
+   "name": "Leith",
+   "lat": 55.975,
+   "lon": -3.17,
+   "region": "Britain and the voyage",
+   "about": "Kennedy’s home, the port of Edinburgh.",
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.481,
+   "lon": -0.006,
+   "region": "Britain and the voyage",
+   "about": "The Resolute loads the balloon here.",
+   "named": [
+    "c007-p0020",
+    "c008-p0004"
+   ],
+   "first": "c007-p0020"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Britain and the voyage",
+   "about": "A coaling stop on the way east.",
+   "named": [
+    "c009-p0003"
+   ],
+   "first": "c008-p0015"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.165,
+   "lon": 39.2,
+   "region": "East Africa",
+   "about": "The island off East Africa where the flight begins.",
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c003-p0075",
+    "c004-p0002",
+    "c005-p0033",
+    "c006-p0023",
+    "c008-p0022",
+    "c011-p0001",
+    "c012-p0003",
+    "c013-p0035",
+    "c014-p0093",
+    "c017-p0081",
+    "c023-p0100",
+    "c039-p0027"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "koumbeni",
+   "name": "Koumbeni",
+   "lat": -6.27,
+   "lon": 39.17,
+   "region": "East Africa",
+   "about": "The small island where the balloon is filled.",
+   "approx": true,
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "kaole",
+   "name": "Kaole",
+   "lat": -6.47,
+   "lon": 38.95,
+   "region": "East Africa",
+   "about": "A coast village the balloon passes over.",
+   "named": [
+    "c012-p0018"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "duthumi",
+   "name": "Mount Duthumi",
+   "lat": -7.3,
+   "lon": 37.8,
+   "region": "East Africa",
+   "about": "The first night is spent beyond this mountain.",
+   "approx": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0039"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "rubeho",
+   "name": "Mount Rubeho",
+   "lat": -6.8,
+   "lon": 36.5,
+   "region": "East Africa",
+   "about": "The high range on the way inland.",
+   "approx": true,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "kazeh",
+   "name": "Kazeh",
+   "lat": -5.02,
+   "lon": 32.8,
+   "region": "East Africa",
+   "about": "A caravan town near modern Tabora.",
+   "major": true,
+   "named": [
+    "c004-p0027",
+    "c005-p0035",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0003",
+    "c017-p0008",
+    "c019-p0025"
+   ],
+   "first": "c004-p0027"
+  },
+  {
+   "id": "karagwah",
+   "name": "Karagwah",
+   "lat": -1.7,
+   "lon": 31.1,
+   "region": "East Africa",
+   "about": "The kingdom of Karagwe, west of the great lake.",
+   "approx": true,
+   "named": [
+    "c017-p0016",
+    "c018-p0001"
+   ],
+   "first": "c017-p0016"
+  },
+  {
+   "id": "victoria",
+   "name": "Lake Victoria",
+   "lat": -1.0,
+   "lon": 33.0,
+   "region": "East Africa",
+   "about": "The great lake Speke sighted, which he believed feeds the Nile.",
+   "major": true,
+   "named": [
+    "c017-p0008",
+    "c018-p0001",
+    "c029-p0033"
+   ],
+   "first": "c017-p0008"
+  },
+  {
+   "id": "benga",
+   "name": "Benga Island",
+   "lat": 2.3,
+   "lon": 32.3,
+   "region": "Upper Nile and the center",
+   "about": "An island in the Nile where the doctor wants to land.",
+   "approx": true,
+   "named": [
+    "c018-p0001"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "gondokoro",
+   "name": "Gondokoro",
+   "lat": 4.9,
+   "lon": 31.66,
+   "region": "Upper Nile and the center",
+   "about": "The furthest point usually reached up the Nile from the north.",
+   "named": [
+    "c004-p0016",
+    "c005-p0028",
+    "c018-p0057",
+    "c019-p0005"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "battle",
+   "name": "War country",
+   "lat": 4.33,
+   "lon": 27.0,
+   "region": "Upper Nile and the center",
+   "about": "A night’s anchorage at 27° east, after a battle seen from the air.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "volcano",
+   "name": "The volcano",
+   "lat": 4.7,
+   "lon": 24.25,
+   "region": "Upper Nile and the center",
+   "about": "A volcano of Verne’s invention.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "goldravine",
+   "name": "The ravine",
+   "lat": 4.92,
+   "lon": 22.38,
+   "region": "Upper Nile and the center",
+   "about": "A barren ravine at the bearings the doctor records.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "calm",
+   "name": "The dead calm",
+   "lat": 6.85,
+   "lon": 19.58,
+   "region": "Upper Nile and the center",
+   "about": "Where the balloon comes down on the sand without wind.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "oasis",
+   "name": "The oasis",
+   "lat": 8.53,
+   "lon": 15.72,
+   "region": "Upper Nile and the center",
+   "about": "A spring and palms, at the doctor’s bearings.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "yola",
+   "name": "Yola",
+   "lat": 9.21,
+   "lon": 12.48,
+   "region": "Lake Chad country",
+   "about": "Barth’s farthest point south, in Adamawa.",
+   "named": [
+    "c004-p0010",
+    "c029-p0001"
+   ],
+   "first": "c004-p0010"
+  },
+  {
+   "id": "mendif",
+   "name": "Mount Mendif",
+   "lat": 10.4,
+   "lon": 14.43,
+   "region": "Lake Chad country",
+   "about": "A peak the balloon must climb to cross.",
+   "approx": true,
+   "named": [
+    "c029-p0001"
+   ],
+   "first": "c029-p0001"
+  },
+  {
+   "id": "mosfeia",
+   "name": "Mosfeia",
+   "lat": 11.0,
+   "lon": 14.0,
+   "region": "Lake Chad country",
+   "about": "A town of the Mandara country visited by Denham.",
+   "approx": true,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "kernak",
+   "name": "Kernak",
+   "lat": 11.78,
+   "lon": 15.1,
+   "region": "Lake Chad country",
+   "about": "Capital of Logone, on the river south of Lake Chad.",
+   "approx": true,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "chad",
+   "name": "Lake Chad",
+   "lat": 13.3,
+   "lon": 14.2,
+   "region": "Lake Chad country",
+   "about": "The wide, marshy lake of the central Sudan.",
+   "major": true,
+   "named": [
+    "c004-p0009",
+    "c005-p0063",
+    "c026-p0014",
+    "c029-p0048",
+    "c030-p0015",
+    "c031-p0001",
+    "c032-p0002",
+    "c033-p0012",
+    "c034-p0019",
+    "c035-p0015",
+    "c037-p0012",
+    "c038-p0033",
+    "c044-p0026"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "kouka",
+   "name": "Kouka",
+   "lat": 12.92,
+   "lon": 13.57,
+   "region": "Lake Chad country",
+   "about": "Kukawa, capital of Bornu.",
+   "named": [
+    "c004-p0009",
+    "c030-p0013",
+    "c032-p0003",
+    "c034-p0034"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "shore",
+   "name": "The northern shore",
+   "lat": 13.75,
+   "lon": 13.6,
+   "region": "Lake Chad country",
+   "about": "Marshes near Lari where the balloon anchors.",
+   "approx": true,
+   "named": [
+    "c033-p0001"
+   ],
+   "first": "c032-p0002"
+  },
+  {
+   "id": "zinder",
+   "name": "Zinder",
+   "lat": 13.8,
+   "lon": 8.99,
+   "region": "Lake Chad country",
+   "about": "A town of the Damergu country.",
+   "named": [
+    "c037-p0006"
+   ],
+   "first": "c037-p0004"
+  },
+  {
+   "id": "agades",
+   "name": "Aghades",
+   "lat": 16.97,
+   "lon": 7.99,
+   "region": "Lake Chad country",
+   "about": "Agadez, an old desert trading city.",
+   "named": [
+    "c004-p0008",
+    "c037-p0001",
+    "c038-p0003"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "gao",
+   "name": "Goa",
+   "lat": 16.27,
+   "lon": -0.04,
+   "region": "The west",
+   "about": "Gao, once a great capital, where Barth crossed the Niger.",
+   "named": [
+    "c038-p0001"
+   ],
+   "first": "c038-p0001"
+  },
+  {
+   "id": "hombori",
+   "name": "Hombori Mountains",
+   "lat": 15.28,
+   "lon": -1.7,
+   "region": "The west",
+   "about": "Sheer rock towers in the bend of the Niger.",
+   "named": [
+    "c039-p0001"
+   ],
+   "first": "c039-p0001"
+  },
+  {
+   "id": "timbuktu",
+   "name": "Timbuktu",
+   "lat": 16.77,
+   "lon": -3.01,
+   "region": "The west",
+   "about": "The fabled city of trade and learning.",
+   "major": true,
+   "named": [
+    "c004-p0012",
+    "c008-p0017",
+    "c037-p0009",
+    "c038-p0014",
+    "c039-p0001",
+    "c040-p0026"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "jenne",
+   "name": "Jenné",
+   "lat": 13.9,
+   "lon": -4.55,
+   "region": "The west",
+   "about": "A trading city of clay architecture on the inland delta.",
+   "named": [
+    "c038-p0043",
+    "c039-p0011",
+    "c040-p0001"
+   ],
+   "first": "c038-p0043"
+  },
+  {
+   "id": "sego",
+   "name": "Sego",
+   "lat": 13.45,
+   "lon": -6.26,
+   "region": "The west",
+   "about": "Ségou, on the Niger.",
+   "named": [
+    "c040-p0001",
+    "c041-p0024"
+   ],
+   "first": "c040-p0001"
+  },
+  {
+   "id": "gouina",
+   "name": "Gouina Falls",
+   "lat": 14.01,
+   "lon": -11.1,
+   "region": "The west",
+   "about": "Cataracts on the Senegal River.",
+   "major": true,
+   "named": [
+    "c043-p0001",
+    "c044-p0002"
+   ],
+   "first": "c041-p0002"
+  },
+  {
+   "id": "medina",
+   "name": "Medina",
+   "lat": 14.36,
+   "lon": -11.36,
+   "region": "The west",
+   "about": "A French fort on the Senegal.",
+   "named": [
+    "c044-p0001"
+   ],
+   "first": "c044-p0001"
+  },
+  {
+   "id": "stlouis",
+   "name": "Saint Louis",
+   "lat": 16.03,
+   "lon": -16.5,
+   "region": "The west",
+   "about": "The capital of French Senegal, at the river mouth.",
+   "named": [
+    "c008-p0026",
+    "c044-p0001"
+   ],
+   "first": "c008-p0026"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "Britain and the voyage",
+   "about": "The English port where the travelers land.",
+   "named": [
+    "c044-p0027"
+   ],
+   "first": "c044-p0027"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "mention",
+   "place": "leith"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "mention",
+   "place": "greenwich"
+  },
+  {
+   "at": "c008-p0015",
+   "kind": "route",
+   "route": [
+    "greenwich",
+    "capetown",
+    "zanzibar"
+   ],
+   "label": "The Resolute: London to Zanzibar"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "scene",
+   "place": "zanzibar"
+  },
+  {
+   "at": "c011-p0018",
+   "kind": "mention",
+   "place": "koumbeni"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "scene",
+   "place": "zanzibar"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "koumbeni",
+    "kaole",
+    "duthumi"
+   ],
+   "label": "First day: across the strait and inland"
+  },
+  {
+   "at": "c012-p0018",
+   "kind": "mention",
+   "place": "kaole"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "scene",
+   "place": "duthumi"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "duthumi",
+    "rubeho"
+   ],
+   "label": "Over the mountains"
+  },
+  {
+   "at": "c013-p0025",
+   "kind": "mention",
+   "place": "rubeho"
+  },
+  {
+   "at": "c014-p0086",
+   "kind": "route",
+   "route": [
+    "rubeho",
+    "kazeh"
+   ],
+   "label": "To Kazeh"
+  },
+  {
+   "at": "c014-p0092",
+   "kind": "scene",
+   "place": "kazeh"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "route",
+   "route": [
+    "kazeh",
+    "karagwah",
+    "victoria"
+   ],
+   "label": "To the great lake"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c018-p0022",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "benga"
+   ],
+   "label": "Across the lake and down the Nile"
+  },
+  {
+   "at": "c018-p0057",
+   "kind": "mention",
+   "place": "gondokoro"
+  },
+  {
+   "at": "c018-p0062",
+   "kind": "scene",
+   "place": "benga"
+  },
+  {
+   "at": "c019-p0006",
+   "kind": "route",
+   "route": [
+    "benga",
+    "battle"
+   ],
+   "label": "West into unknown country"
+  },
+  {
+   "at": "c020-p0056",
+   "kind": "scene",
+   "place": "battle"
+  },
+  {
+   "at": "c022-p0067",
+   "kind": "scene",
+   "place": "volcano"
+  },
+  {
+   "at": "c022-p0067",
+   "kind": "route",
+   "route": [
+    "battle",
+    "volcano",
+    "goldravine"
+   ],
+   "label": "Past the volcano"
+  },
+  {
+   "at": "c023-p0019",
+   "kind": "scene",
+   "place": "goldravine"
+  },
+  {
+   "at": "c024-p0003",
+   "kind": "route",
+   "route": [
+    "goldravine",
+    "calm"
+   ],
+   "label": "Into the desert"
+  },
+  {
+   "at": "c026-p0014",
+   "kind": "scene",
+   "place": "calm"
+  },
+  {
+   "at": "c027-p0047",
+   "kind": "scene",
+   "place": "oasis"
+  },
+  {
+   "at": "c027-p0047",
+   "kind": "route",
+   "route": [
+    "calm",
+    "oasis"
+   ],
+   "label": "Carried by the sandstorm"
+  },
+  {
+   "at": "c029-p0002",
+   "kind": "route",
+   "route": [
+    "oasis",
+    "yola",
+    "mendif"
+   ],
+   "label": "Into Adamawa"
+  },
+  {
+   "at": "c029-p0003",
+   "kind": "scene",
+   "place": "oasis"
+  },
+  {
+   "at": "c029-p0035",
+   "kind": "mention",
+   "place": "yola"
+  },
+  {
+   "at": "c029-p0050",
+   "kind": "scene",
+   "place": "mendif"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "route",
+   "route": [
+    "mendif",
+    "mosfeia",
+    "kernak"
+   ],
+   "label": "Toward Lake Chad"
+  },
+  {
+   "at": "c030-p0004",
+   "kind": "scene",
+   "place": "mosfeia"
+  },
+  {
+   "at": "c030-p0027",
+   "kind": "scene",
+   "place": "kernak"
+  },
+  {
+   "at": "c031-p0002",
+   "kind": "route",
+   "route": [
+    "kernak",
+    "chad"
+   ],
+   "label": "Down the Shari"
+  },
+  {
+   "at": "c031-p0028",
+   "kind": "scene",
+   "place": "chad"
+  },
+  {
+   "at": "c032-p0002",
+   "kind": "route",
+   "route": [
+    "chad",
+    "kouka",
+    "shore"
+   ],
+   "label": "Over the lake"
+  },
+  {
+   "at": "c032-p0003",
+   "kind": "mention",
+   "place": "kouka"
+  },
+  {
+   "at": "c033-p0002",
+   "kind": "scene",
+   "place": "shore"
+  },
+  {
+   "at": "c037-p0004",
+   "kind": "route",
+   "route": [
+    "shore",
+    "zinder",
+    "agades"
+   ],
+   "label": "North toward the Sahara"
+  },
+  {
+   "at": "c037-p0006",
+   "kind": "mention",
+   "place": "zinder"
+  },
+  {
+   "at": "c037-p0051",
+   "kind": "scene",
+   "place": "agades"
+  },
+  {
+   "at": "c038-p0002",
+   "kind": "route",
+   "route": [
+    "agades",
+    "gao"
+   ],
+   "label": "Southwest to the Niger"
+  },
+  {
+   "at": "c038-p0028",
+   "kind": "scene",
+   "place": "gao"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "route",
+   "route": [
+    "gao",
+    "hombori",
+    "timbuktu"
+   ],
+   "label": "Around the bend of the Niger"
+  },
+  {
+   "at": "c039-p0006",
+   "kind": "mention",
+   "place": "hombori"
+  },
+  {
+   "at": "c039-p0016",
+   "kind": "scene",
+   "place": "timbuktu"
+  },
+  {
+   "at": "c040-p0002",
+   "kind": "route",
+   "route": [
+    "timbuktu",
+    "jenne",
+    "sego"
+   ],
+   "label": "Up the Niger"
+  },
+  {
+   "at": "c040-p0026",
+   "kind": "scene",
+   "place": "jenne"
+  },
+  {
+   "at": "c041-p0002",
+   "kind": "route",
+   "route": [
+    "sego",
+    "gouina"
+   ],
+   "label": "Toward the Senegal"
+  },
+  {
+   "at": "c043-p0067",
+   "kind": "scene",
+   "place": "gouina"
+  },
+  {
+   "at": "c044-p0023",
+   "kind": "route",
+   "route": [
+    "gouina",
+    "medina",
+    "stlouis"
+   ],
+   "label": "Down the Senegal by steamer"
+  },
+  {
+   "at": "c044-p0024",
+   "kind": "scene",
+   "place": "stlouis"
+  },
+  {
+   "at": "c044-p0027",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c044-p0027",
+   "kind": "route",
+   "route": [
+    "stlouis",
+    "portsmouth",
+    "london"
+   ],
+   "label": "Home by sea"
+  }
+ ]
+}
