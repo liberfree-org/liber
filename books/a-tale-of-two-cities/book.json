@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1859",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities",
   "cover": "images/cover.jpg",
@@ -320,10 +320,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Phiz’s illustrations of 1859, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Money, laws, places and the French Revolution, explained in a line or two, with a few pointers to what Dickens is doing.",
+      "about": "Money, law, London, and the French Revolution, explained in a line or two, with a few pointers to what Dickens is doing.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "London, the Dover road, and Paris, following the story as it crosses the Channel.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, legal, and French words in the story, explained in plain English.",
       "ai": true,
       "on": false
     },
@@ -357,8 +390,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -367,6 +408,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -380,5 +441,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

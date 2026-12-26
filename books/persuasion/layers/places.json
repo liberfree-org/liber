@@ -1,0 +1,507 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Kellynch and Uppercross to the Cobb at Lyme and the streets of Bath.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "kellynch",
+ "trail": false,
+ "author": "Austen",
+ "view": {
+  "center": [
+   -2.7,
+   51.0
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "kellynch",
+   "name": "Kellynch Hall",
+   "lat": 50.99,
+   "lon": -2.87,
+   "region": "Somerset",
+   "about": "Sir Walter’s house and estate.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0004",
+    "c003-p0001",
+    "c004-p0007",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0038",
+    "c009-p0001",
+    "c010-p0046",
+    "c011-p0001",
+    "c012-p0015",
+    "c013-p0009",
+    "c014-p0012",
+    "c015-p0003",
+    "c016-p0012",
+    "c017-p0025",
+    "c018-p0003",
+    "c020-p0040",
+    "c021-p0066",
+    "c022-p0030",
+    "c023-p0066"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "uppercross",
+   "name": "Uppercross",
+   "lat": 50.955,
+   "lon": -2.86,
+   "region": "Somerset",
+   "about": "The Musgroves’ village, three miles from Kellynch.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c005-p0007",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0003",
+    "c009-p0001",
+    "c010-p0002",
+    "c011-p0002",
+    "c012-p0002",
+    "c013-p0001",
+    "c014-p0001",
+    "c015-p0003",
+    "c018-p0001",
+    "c019-p0008",
+    "c020-p0047",
+    "c022-p0020",
+    "c023-p0062",
+    "c024-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "winthrop",
+   "name": "Winthrop",
+   "lat": 50.935,
+   "lon": -2.82,
+   "region": "Somerset",
+   "about": "The Hayters’ farmhouse, over the hill from Uppercross.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c009-p0015",
+    "c010-p0012",
+    "c022-p0023",
+    "c023-p0059"
+   ],
+   "first": "c009-p0015"
+  },
+  {
+   "id": "taunton",
+   "name": "Taunton",
+   "lat": 51.015,
+   "lon": -3.103,
+   "region": "Somerset",
+   "about": "The county town where Mr. Shepherd meets Admiral Croft.",
+   "zoom": 7,
+   "named": [
+    "c003-p0018",
+    "c005-p0004",
+    "c009-p0015"
+   ],
+   "first": "c003-p0018"
+  },
+  {
+   "id": "crewkerne",
+   "name": "Crewkerne",
+   "lat": 50.884,
+   "lon": -2.795,
+   "region": "Somerset",
+   "about": "A market town where a chaise can be hired.",
+   "zoom": 7,
+   "named": [
+    "c012-p0013",
+    "c013-p0003"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "minehead",
+   "name": "Minehead",
+   "lat": 51.204,
+   "lon": -3.475,
+   "region": "Somerset",
+   "about": "A port on the Somerset coast that the Crofts visit.",
+   "zoom": 7,
+   "named": [
+    "c018-p0039"
+   ],
+   "first": "c018-p0039"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "Bath",
+   "about": "The spa city where Sir Walter goes to live more cheaply.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0009",
+    "c004-p0007",
+    "c005-p0005",
+    "c006-p0001",
+    "c012-p0013",
+    "c013-p0011",
+    "c014-p0033",
+    "c015-p0003",
+    "c016-p0001",
+    "c017-p0002",
+    "c018-p0001",
+    "c019-p0001",
+    "c020-p0003",
+    "c021-p0003",
+    "c022-p0014",
+    "c023-p0043",
+    "c024-p0007"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton",
+   "lat": 51.456,
+   "lon": -2.62,
+   "region": "Bath",
+   "about": "A spa suburb of Bristol from which the Musgroves once returned.",
+   "zoom": 7,
+   "named": [
+    "c006-p0033"
+   ],
+   "first": "c006-p0033"
+  },
+  {
+   "id": "lyme",
+   "name": "Lyme Regis",
+   "lat": 50.7256,
+   "lon": -2.937,
+   "region": "Coast",
+   "about": "A seaside town with a long stone harbor wall, the Cobb.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c011-p0006",
+    "c012-p0002",
+    "c013-p0002",
+    "c014-p0001",
+    "c015-p0012",
+    "c016-p0009",
+    "c018-p0001",
+    "c019-p0016",
+    "c020-p0004",
+    "c021-p0089",
+    "c022-p0039",
+    "c023-p0015"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "charmouth",
+   "name": "Charmouth",
+   "lat": 50.739,
+   "lon": -2.903,
+   "region": "Coast",
+   "about": "A village and bay just east of Lyme.",
+   "zoom": 7,
+   "named": [
+    "c011-p0009",
+    "c014-p0003"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "sidmouth",
+   "name": "Sidmouth",
+   "lat": 50.679,
+   "lon": -3.239,
+   "region": "Coast",
+   "about": "A Devon resort on the road Mr. Elliot travels.",
+   "zoom": 7,
+   "named": [
+    "c012-p0013"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.722,
+   "lon": -3.533,
+   "region": "Coast",
+   "about": "Where the Musgrove daughters went to school.",
+   "zoom": 7,
+   "named": [
+    "c005-p0045"
+   ],
+   "first": "c005-p0045"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.366,
+   "lon": -4.142,
+   "region": "Ports",
+   "about": "A great naval port.",
+   "zoom": 7,
+   "named": [
+    "c008-p0017",
+    "c012-p0029",
+    "c014-p0025",
+    "c018-p0039"
+   ],
+   "first": "c008-p0017"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.798,
+   "lon": -1.091,
+   "region": "Ports",
+   "about": "The Royal Navy’s chief harbor.",
+   "zoom": 7,
+   "named": [
+    "c008-p0040",
+    "c012-p0029"
+   ],
+   "first": "c008-p0040"
+  },
+  {
+   "id": "wight",
+   "name": "Isle of Wight",
+   "lat": 50.69,
+   "lon": -1.3,
+   "region": "Ports",
+   "about": "Famous for its scenery, to which Lyme’s is compared.",
+   "zoom": 7,
+   "named": [
+    "c011-p0009"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "deal",
+   "name": "Deal",
+   "lat": 51.223,
+   "lon": 1.404,
+   "region": "Ports",
+   "about": "A port on the Kent coast where Mrs. Croft once waited out a winter.",
+   "zoom": 7,
+   "named": [
+    "c008-p0054",
+    "c018-p0035"
+   ],
+   "first": "c008-p0054"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth",
+   "lat": 52.607,
+   "lon": 1.725,
+   "region": "Ports",
+   "about": "The Norfolk port where the Crofts had early lodgings.",
+   "zoom": 7,
+   "named": [
+    "c010-p0044",
+    "c018-p0035"
+   ],
+   "first": "c010-p0044"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Elsewhere",
+   "about": "The capital, where Sir Walter went each spring.",
+   "zoom": 7,
+   "named": [
+    "c001-p0015",
+    "c002-p0006",
+    "c003-p0018",
+    "c012-p0013",
+    "c015-p0006",
+    "c016-p0019",
+    "c021-p0071",
+    "c024-p0007"
+   ],
+   "first": "c001-p0015"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.263,
+   "region": "Elsewhere",
+   "about": "A spa town in Kent, the address on an old letter.",
+   "zoom": 7,
+   "named": [
+    "c021-p0071"
+   ],
+   "first": "c021-p0071"
+  },
+  {
+   "id": "shropshire",
+   "name": "Shropshire",
+   "lat": 52.66,
+   "lon": -2.74,
+   "region": "Elsewhere",
+   "about": "The county where Edward Wentworth is settled.",
+   "zoom": 7,
+   "named": [
+    "c009-p0001",
+    "c014-p0031",
+    "c023-p0069"
+   ],
+   "first": "c009-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "kellynch"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "mention",
+   "place": "taunton"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "scene",
+   "place": "uppercross"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "route",
+   "route": [
+    "kellynch",
+    "uppercross"
+   ],
+   "label": "Anne moves to Uppercross"
+  },
+  {
+   "at": "c010-p0013",
+   "kind": "scene",
+   "place": "winthrop"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "scene",
+   "place": "lyme"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "route",
+   "route": [
+    "uppercross",
+    "lyme"
+   ],
+   "label": "The outing to Lyme"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "mention",
+   "place": "crewkerne"
+  },
+  {
+   "at": "c012-p0066",
+   "kind": "route",
+   "route": [
+    "lyme",
+    "uppercross"
+   ],
+   "label": "Back to Uppercross with the news"
+  },
+  {
+   "at": "c012-p0076",
+   "kind": "scene",
+   "place": "uppercross"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "scene",
+   "place": "kellynch"
+  },
+  {
+   "at": "c014-p0033",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c014-p0033",
+   "kind": "route",
+   "route": [
+    "kellynch",
+    "bath"
+   ],
+   "label": "Anne travels to Bath"
+  },
+  {
+   "at": "c018-p0039",
+   "kind": "mention",
+   "place": "minehead"
+  },
+  {
+   "at": "c021-p0071",
+   "kind": "mention",
+   "place": "tunbridge"
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Oliver’s London, from Pentonville to Jacob’s Island, and the roads out to Chertsey and Hatfield.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "saffron",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "barnet",
+   "name": "Barnet",
+   "lat": 51.653,
+   "lon": -0.2,
+   "region": "North",
+   "about": "A coaching town north of London, where Oliver sits on a doorstep after a week on the road.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c008-p0010"
+   ],
+   "first": "c008-p0010"
+  },
+  {
+   "id": "islington",
+   "name": "The Angel, Islington",
+   "lat": 51.5322,
+   "lon": -0.1058,
+   "region": "London",
+   "about": "The great coaching inn at the edge of the town, passed by travelers coming down from the north.",
+   "zoom": 14,
+   "named": [
+    "c008-p0037",
+    "c012-p0001",
+    "c042-p0026",
+    "c048-p0008"
+   ],
+   "first": "c008-p0037"
+  },
+  {
+   "id": "pentonville",
+   "name": "Pentonville",
+   "lat": 51.5318,
+   "lon": -0.1135,
+   "region": "London",
+   "about": "A respectable new suburb, where Mr. Brownlow lives.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0071",
+    "c015-p0050",
+    "c017-p0063",
+    "c040-p0011"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell Green",
+   "lat": 51.5228,
+   "lon": -0.1055,
+   "region": "London",
+   "about": "The open square near the bookstall where Mr. Brownlow is robbed.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c010-p0006",
+    "c015-p0040",
+    "c016-p0053"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron Hill",
+   "lat": 51.5208,
+   "lon": -0.1075,
+   "region": "London",
+   "about": "A poor, crowded street by Field Lane, the heart of Fagin’s territory and home of the Three Cripples.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c008-p0037",
+    "c013-p0049",
+    "c015-p0001",
+    "c022-p0006",
+    "c026-p0002"
+   ],
+   "first": "c008-p0037"
+  },
+  {
+   "id": "smithfield",
+   "name": "Smithfield",
+   "lat": 51.519,
+   "lon": -0.1017,
+   "region": "London",
+   "about": "London’s live cattle market, crossed through fog and mud.",
+   "zoom": 15,
+   "named": [
+    "c016-p0011",
+    "c021-p0002",
+    "c042-p0026"
+   ],
+   "first": "c016-p0011"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.5157,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "London’s chief prison, with the gallows set up in the street outside.",
+   "zoom": 15,
+   "named": [
+    "c011-p0008",
+    "c025-p0011",
+    "c039-p0052",
+    "c043-p0041",
+    "c052-p0025"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5165,
+   "lon": -0.069,
+   "region": "London",
+   "about": "A poor East End district, near one of Fagin’s houses.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c019-p0002"
+   ],
+   "first": "c019-p0002"
+  },
+  {
+   "id": "bethnal",
+   "name": "Bethnal Green",
+   "lat": 51.527,
+   "lon": -0.061,
+   "region": "London",
+   "about": "Where Sikes has a room in a maze of mean streets.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c019-p0004",
+    "c021-p0002",
+    "c026-p0035"
+   ],
+   "first": "c019-p0004"
+  },
+  {
+   "id": "camden",
+   "name": "Camden Town",
+   "lat": 51.539,
+   "lon": -0.1426,
+   "region": "London",
+   "about": "One of the beats Fagin suggests to a new recruit.",
+   "zoom": 14,
+   "named": [
+    "c042-p0110"
+   ],
+   "first": "c042-p0110"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park Corner",
+   "lat": 51.5027,
+   "lon": -0.1527,
+   "region": "London",
+   "about": "The western way out of town.",
+   "zoom": 14,
+   "named": [
+    "c021-p0008",
+    "c039-p0110"
+   ],
+   "first": "c021-p0008"
+  },
+  {
+   "id": "craven",
+   "name": "Craven Street",
+   "lat": 51.508,
+   "lon": -0.1243,
+   "region": "London",
+   "about": "A quiet street off the Strand with an important address.",
+   "zoom": 16,
+   "named": [
+    "c041-p0013"
+   ],
+   "first": "c041-p0013"
+  },
+  {
+   "id": "bridge",
+   "name": "London Bridge",
+   "lat": 51.5079,
+   "lon": -0.0877,
+   "region": "London",
+   "about": "The great bridge over the Thames, with stairs down to the river on the Surrey side.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c040-p0051",
+    "c046-p0001",
+    "c047-p0038"
+   ],
+   "first": "c040-p0051"
+  },
+  {
+   "id": "jacobs",
+   "name": "Jacob’s Island",
+   "lat": 51.5005,
+   "lon": -0.0715,
+   "region": "London",
+   "about": "A rotting riverside slum in Bermondsey, ringed by a tidal ditch.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c050-p0001"
+   ],
+   "first": "c050-p0001"
+  },
+  {
+   "id": "isleworth",
+   "name": "Isleworth",
+   "lat": 51.47,
+   "lon": -0.333,
+   "region": "West",
+   "about": "A riverside village, the first lift on the way out to the burglary.",
+   "zoom": 13,
+   "named": [
+    "c021-p0008"
+   ],
+   "first": "c021-p0008"
+  },
+  {
+   "id": "sunbury",
+   "name": "Sunbury",
+   "lat": 51.405,
+   "lon": -0.413,
+   "region": "West",
+   "about": "A Thames village passed in the dark.",
+   "zoom": 13,
+   "named": [
+    "c021-p0037"
+   ],
+   "first": "c021-p0008"
+  },
+  {
+   "id": "shepperton",
+   "name": "Shepperton",
+   "lat": 51.394,
+   "lon": -0.446,
+   "region": "West",
+   "about": "Sikes and Oliver walk on past here to a ruined house by the river.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c021-p0024"
+   ],
+   "first": "c021-p0008"
+  },
+  {
+   "id": "chertsey",
+   "name": "Chertsey",
+   "lat": 51.391,
+   "lon": -0.505,
+   "region": "West",
+   "about": "A small Surrey town on the Thames, where a housebreaking is planned.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c019-p0023",
+    "c022-p0038",
+    "c028-p0087",
+    "c031-p0032",
+    "c032-p0012",
+    "c033-p0029",
+    "c035-p0021",
+    "c039-p0002",
+    "c053-p0007"
+   ],
+   "first": "c019-p0023"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.1465,
+   "region": "North",
+   "about": "A hill village north of London, with Whittington’s stone.",
+   "zoom": 13,
+   "named": [
+    "c042-p0003",
+    "c048-p0008"
+   ],
+   "first": "c042-p0003"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead Heath",
+   "lat": 51.565,
+   "lon": -0.167,
+   "region": "North",
+   "about": "Open high ground above London.",
+   "zoom": 13,
+   "named": [
+    "c048-p0008"
+   ],
+   "first": "c048-p0008"
+  },
+  {
+   "id": "hendon",
+   "name": "Hendon",
+   "lat": 51.583,
+   "lon": -0.226,
+   "region": "North",
+   "about": "A village where a fugitive looks for something to eat.",
+   "zoom": 13,
+   "named": [
+    "c048-p0010"
+   ],
+   "first": "c048-p0010"
+  },
+  {
+   "id": "hatfield",
+   "name": "Hatfield",
+   "lat": 51.763,
+   "lon": -0.223,
+   "region": "North",
+   "about": "A market town on the Great North Road, with a small inn and a mail coach stop.",
+   "zoom": 12,
+   "named": [
+    "c048-p0011"
+   ],
+   "first": "c048-p0011"
+  },
+  {
+   "id": "stalbans",
+   "name": "St. Albans",
+   "lat": 51.752,
+   "lon": -0.336,
+   "region": "North",
+   "about": "The old abbey town west of Hatfield.",
+   "zoom": 12,
+   "named": [
+    "c048-p0037"
+   ],
+   "first": "c048-p0037"
+  }
+ ],
+ "items": [
+  {
+   "at": "c008-p0010",
+   "kind": "scene",
+   "place": "barnet"
+  },
+  {
+   "at": "c008-p0037",
+   "kind": "scene",
+   "place": "islington"
+  },
+  {
+   "at": "c008-p0037",
+   "kind": "route",
+   "route": [
+    "barnet",
+    "islington",
+    "saffron"
+   ],
+   "label": "The Dodger leads Oliver into London"
+  },
+  {
+   "at": "c008-p0040",
+   "kind": "scene",
+   "place": "saffron"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "clerkenwell"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "pentonville"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "saffron"
+  },
+  {
+   "at": "c016-p0011",
+   "kind": "scene",
+   "place": "smithfield"
+  },
+  {
+   "at": "c019-p0002",
+   "kind": "mention",
+   "place": "whitechapel"
+  },
+  {
+   "at": "c019-p0004",
+   "kind": "scene",
+   "place": "bethnal"
+  },
+  {
+   "at": "c021-p0008",
+   "kind": "route",
+   "route": [
+    "bethnal",
+    "smithfield",
+    "hydepark",
+    "isleworth",
+    "sunbury",
+    "shepperton"
+   ],
+   "label": "Sikes and Oliver go out of town"
+  },
+  {
+   "at": "c022-p0038",
+   "kind": "scene",
+   "place": "chertsey"
+  },
+  {
+   "at": "c022-p0038",
+   "kind": "route",
+   "route": [
+    "shepperton",
+    "chertsey"
+   ],
+   "label": "Through the fog to Chertsey"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "chertsey"
+  },
+  {
+   "at": "c041-p0015",
+   "kind": "mention",
+   "place": "craven"
+  },
+  {
+   "at": "c042-p0110",
+   "kind": "mention",
+   "place": "camden"
+  },
+  {
+   "at": "c046-p0001",
+   "kind": "scene",
+   "place": "bridge"
+  },
+  {
+   "at": "c048-p0008",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c048-p0010",
+   "kind": "scene",
+   "place": "hendon"
+  },
+  {
+   "at": "c048-p0011",
+   "kind": "scene",
+   "place": "hatfield"
+  },
+  {
+   "at": "c048-p0011",
+   "kind": "route",
+   "route": [
+    "highgate",
+    "hampstead",
+    "hendon",
+    "hatfield"
+   ],
+   "label": "The fugitive’s wanderings"
+  },
+  {
+   "at": "c048-p0037",
+   "kind": "mention",
+   "place": "stalbans"
+  },
+  {
+   "at": "c050-p0003",
+   "kind": "scene",
+   "place": "jacobs"
+  },
+  {
+   "at": "c052-p0025",
+   "kind": "scene",
+   "place": "newgate"
+  }
+ ]
+}

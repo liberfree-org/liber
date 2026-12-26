@@ -1,0 +1,487 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Austen",
+ "today": "world",
+ "trail": false,
+ "description": "Highbury and its neighborhood, London, and the places people come from and go to.",
+ "start": "highbury",
+ "view": {
+  "center": [
+   -0.4,
+   51.35
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "surrey",
+   "Highbury and Surrey",
+   [
+    "Surrey"
+   ]
+  ],
+  [
+   "london",
+   "London and Richmond",
+   [
+    "London"
+   ]
+  ],
+  [
+   "far",
+   "Farther afield",
+   [
+    "England",
+    "Wales",
+    "Ireland"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "highbury",
+   "name": "Highbury",
+   "lat": 51.3,
+   "lon": -0.33,
+   "region": "Surrey",
+   "names": [
+    "Highbury"
+   ],
+   "about": "The large village where the story is set, sixteen miles from London. Austen invented it, so its spot here is a guess, near Leatherhead.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "hartfield",
+   "name": "Hartfield",
+   "lat": 51.303,
+   "lon": -0.334,
+   "region": "Surrey",
+   "names": [
+    "Hartfield"
+   ],
+   "about": "The Woodhouses’ house, part of Highbury but with its own lawn and shrubberies. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "randalls",
+   "name": "Randalls",
+   "lat": 51.303,
+   "lon": -0.32,
+   "region": "Surrey",
+   "names": [
+    "Randalls"
+   ],
+   "about": "The Westons’ house, half a mile from Hartfield. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "donwell",
+   "name": "Donwell Abbey",
+   "lat": 51.296,
+   "lon": -0.345,
+   "region": "Surrey",
+   "names": [
+    "Donwell Abbey",
+    "Donwell"
+   ],
+   "about": "Mr. Knightley’s house and estate, about a mile from Highbury. Invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "abbeymill",
+   "name": "Abbey-Mill Farm",
+   "lat": 51.292,
+   "lon": -0.351,
+   "region": "Surrey",
+   "names": [
+    "Abbey-Mill Farm",
+    "Abbey-Mill"
+   ],
+   "about": "The Martins’ farm on the Donwell estate. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "crown",
+   "name": "The Crown Inn",
+   "lat": 51.299,
+   "lon": -0.329,
+   "region": "Surrey",
+   "names": [
+    "Crown"
+   ],
+   "about": "The principal inn of Highbury, with a room built long ago for balls. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 51.41,
+   "lon": -0.3,
+   "region": "Surrey",
+   "names": [
+    "Kingston"
+   ],
+   "about": "The market town where Robert Martin and Mr. Knightley go on business.",
+   "zoom": 7
+  },
+  {
+   "id": "boxhill",
+   "name": "Box Hill",
+   "lat": 51.256,
+   "lon": -0.312,
+   "region": "Surrey",
+   "names": [
+    "Box Hill"
+   ],
+   "about": "A chalk hill near Dorking with a famous view, seven miles from Highbury.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cobham",
+   "name": "Cobham",
+   "lat": 51.33,
+   "lon": -0.41,
+   "region": "Surrey",
+   "names": [
+    "Cobham"
+   ],
+   "about": "A village where a report of scarlet fever once worried Isabella.",
+   "zoom": 7
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "London",
+   "names": [
+    "Richmond"
+   ],
+   "about": "A town on the Thames where the Churchills take a house to be out of the noise of London.",
+   "zoom": 12
+  },
+  {
+   "id": "brunswick",
+   "name": "Brunswick Square",
+   "lat": 51.5243,
+   "lon": -0.1224,
+   "region": "London",
+   "names": [
+    "Brunswick Square"
+   ],
+   "about": "Where Isabella and John Knightley live, in what Isabella insists is a very airy part of town.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "astleys",
+   "name": "Astley’s",
+   "lat": 51.4995,
+   "lon": -0.1165,
+   "region": "London",
+   "names": [
+    "Astley’s"
+   ],
+   "about": "Astley’s Amphitheatre, south of the Thames, famous for horsemanship shows.",
+   "zoom": 13
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "names": [
+    "Bath"
+   ],
+   "about": "The spa city where people go for the waters and for company.",
+   "zoom": 7
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.455,
+   "lon": -2.59,
+   "region": "England",
+   "names": [
+    "Bristol"
+   ],
+   "about": "The great western port, home of the Hawkins family, with Maple Grove nearby.",
+   "zoom": 7
+  },
+  {
+   "id": "weymouth",
+   "name": "Weymouth",
+   "lat": 50.611,
+   "lon": -2.454,
+   "region": "England",
+   "names": [
+    "Weymouth"
+   ],
+   "about": "A fashionable seaside resort in Dorset, where Jane spent part of the autumn with the Campbells.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "southend",
+   "name": "South End",
+   "lat": 51.537,
+   "lon": 0.714,
+   "region": "England",
+   "names": [
+    "South End"
+   ],
+   "about": "Southend, the seaside village in Essex where Isabella’s family bathed.",
+   "zoom": 7
+  },
+  {
+   "id": "cromer",
+   "name": "Cromer",
+   "lat": 52.931,
+   "lon": 1.301,
+   "region": "England",
+   "names": [
+    "Cromer"
+   ],
+   "about": "A bathing place on the Norfolk coast, which Mr. Perry is said to prefer.",
+   "zoom": 7
+  },
+  {
+   "id": "enscombe",
+   "name": "Enscombe",
+   "lat": 54.0,
+   "lon": -1.5,
+   "region": "England",
+   "names": [
+    "Enscombe"
+   ],
+   "about": "The Churchills’ estate in Yorkshire. Invented, so its spot here is a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.483,
+   "lon": -0.608,
+   "region": "England",
+   "names": [
+    "Windsor"
+   ],
+   "about": "The royal town on the Thames, where the Churchills have an old friend to visit.",
+   "zoom": 7
+  },
+  {
+   "id": "ireland",
+   "name": "Baly-craig, Ireland",
+   "lat": 53.3,
+   "lon": -7.0,
+   "region": "Ireland",
+   "names": [
+    "Baly-craig",
+    "Ireland"
+   ],
+   "about": "Mr. Dixon’s country seat, where the Campbells go to visit their daughter. Its spot here is a guess.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "holyhead",
+   "name": "Holyhead",
+   "lat": 53.309,
+   "lon": -4.632,
+   "region": "Wales",
+   "names": [
+    "Holyhead"
+   ],
+   "about": "The port in Wales for the crossing to Ireland.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "hartfield"
+  ],
+  [
+   10,
+   null,
+   "highbury"
+  ],
+  [
+   11,
+   null,
+   "highbury"
+  ],
+  [
+   12,
+   null,
+   "hartfield"
+  ],
+  [
+   14,
+   null,
+   "randalls"
+  ],
+  [
+   16,
+   null,
+   "highbury"
+  ],
+  [
+   17,
+   null,
+   "hartfield"
+  ],
+  [
+   24,
+   null,
+   "highbury"
+  ],
+  [
+   27,
+   null,
+   "highbury"
+  ],
+  [
+   39,
+   null,
+   "crown"
+  ],
+  [
+   40,
+   null,
+   "hartfield"
+  ],
+  [
+   43,
+   null,
+   "donwell"
+  ],
+  [
+   44,
+   null,
+   "boxhill"
+  ],
+  [
+   45,
+   null,
+   "hartfield"
+  ],
+  [
+   47,
+   null,
+   "randalls"
+  ],
+  [
+   48,
+   null,
+   "hartfield"
+  ]
+ ],
+ "routes": [
+  [
+   15,
+   null,
+   [
+    "hartfield",
+    "randalls"
+   ],
+   "Christmas Eve to Randalls"
+  ],
+  [
+   43,
+   null,
+   [
+    "hartfield",
+    "donwell"
+   ],
+   "To the strawberries at Donwell"
+  ],
+  [
+   44,
+   null,
+   [
+    "highbury",
+    "boxhill"
+   ],
+   "The outing to Box Hill"
+  ]
+ ],
+ "mentions": [
+  [
+   12,
+   "scarlet fever at Cobham",
+   "cobham"
+  ],
+  [
+   13,
+   "South End",
+   "southend"
+  ],
+  [
+   13,
+   "Cromer",
+   "cromer"
+  ],
+  [
+   19,
+   "he was at Weymouth",
+   "weymouth"
+  ],
+  [
+   20,
+   "Holyhead",
+   "holyhead"
+  ],
+  [
+   20,
+   "Baly",
+   "ireland"
+  ],
+  [
+   46,
+   "Windsor",
+   "windsor"
+  ],
+  [
+   55,
+   "Astley",
+   "astleys"
+  ]
+ ]
+}

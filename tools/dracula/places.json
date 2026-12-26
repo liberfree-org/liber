@@ -1,0 +1,696 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stoker",
+ "today": "world",
+ "trail": false,
+ "description": "Harker’s road to the Carpathians, the Demeter’s voyage to Whitby, London, and the far side of the Black Sea.",
+ "start": "bistritz",
+ "view": {
+  "center": [
+   12,
+   47.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "roadeast",
+   "The road east",
+   [
+    "Road East"
+   ]
+  ],
+  [
+   "carpathians",
+   "Transylvania and the rivers",
+   [
+    "Carpathians"
+   ]
+  ],
+  [
+   "england",
+   "Whitby and Exeter",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London and Purfleet",
+   [
+    "London"
+   ]
+  ],
+  [
+   "sea",
+   "The Demeter’s passage",
+   [
+    "Sea"
+   ]
+  ],
+  [
+   "blacksea",
+   "The Black Sea and Danube",
+   [
+    "Black Sea"
+   ]
+  ],
+  [
+   "europe",
+   "Elsewhere in Europe",
+   [
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Road East",
+   "names": [
+    "Munich"
+   ],
+   "about": "Harker leaves by the evening train on 1 May.",
+   "zoom": 6
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Road East",
+   "names": [
+    "Vienna"
+   ],
+   "about": "Harker arrives an hour late early on 2 May.",
+   "zoom": 6
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "lat": 47.498,
+   "lon": 19.04,
+   "region": "Road East",
+   "names": [
+    "Budapest"
+   ],
+   "about": "The Danube city where Harker feels he is leaving the West.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "klausenburgh",
+   "name": "Klausenburgh (Cluj)",
+   "lat": 46.771,
+   "lon": 23.59,
+   "region": "Road East",
+   "names": [
+    "Klausenburgh"
+   ],
+   "about": "Harker stops the night at the Hotel Royale and eats a chicken dish with red pepper.",
+   "zoom": 7
+  },
+  {
+   "id": "bistritz",
+   "name": "Bistritz (Bistrița)",
+   "lat": 47.135,
+   "lon": 24.5,
+   "region": "Carpathians",
+   "names": [
+    "Bistritz"
+   ],
+   "about": "The frontier town where the Count’s first letter waits at the Golden Krone.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "borgo",
+   "name": "The Borgo Pass",
+   "lat": 47.263,
+   "lon": 25.0,
+   "region": "Carpathians",
+   "names": [
+    "Borgo Pass",
+    "Borgo Prund",
+    "Borgo"
+   ],
+   "about": "The mountain road toward Bukovina, where the Count’s carriage meets the coach.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "castle",
+   "name": "Castle Dracula",
+   "lat": 47.11,
+   "lon": 25.24,
+   "region": "Carpathians",
+   "names": [
+    "Castle Dracula",
+    "the Castle"
+   ],
+   "about": "Stoker’s invented castle on a great rock. Placed roughly, in the mountains south of the Borgo Pass.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "whitby",
+   "name": "Whitby",
+   "lat": 54.486,
+   "lon": -0.613,
+   "region": "England",
+   "names": [
+    "Whitby"
+   ],
+   "about": "The Yorkshire port with its ruined abbey, steep steps, and churchyard on the East Cliff.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "robinhood",
+   "name": "Robin Hood’s Bay",
+   "lat": 54.434,
+   "lon": -0.537,
+   "region": "England",
+   "names": [
+    "Robin Hood’s Bay"
+   ],
+   "about": "A fishing village down the coast, the end of a long walk for Mina and Lucy.",
+   "zoom": 9
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.722,
+   "lon": -3.529,
+   "region": "England",
+   "names": [
+    "Exeter"
+   ],
+   "about": "The cathedral city in Devon where Mr. Hawkins has his practice.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "purfleet",
+   "name": "Purfleet",
+   "lat": 51.481,
+   "lon": 0.236,
+   "region": "London",
+   "names": [
+    "Purfleet",
+    "Carfax"
+   ],
+   "about": "East of London on the Thames, the setting for Carfax, the Count’s old house, which is invented.",
+   "zoom": 12,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoological Gardens",
+   "lat": 51.535,
+   "lon": -0.156,
+   "region": "London",
+   "names": [
+    "Zoölogical Gardens",
+    "Zoo"
+   ],
+   "about": "London Zoo in Regent’s Park, home of the wolf Bersicker.",
+   "zoom": 13
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead Heath",
+   "lat": 51.561,
+   "lon": -0.163,
+   "region": "London",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "The high open common in north London, near the churchyard Stoker calls Kingstead.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.506,
+   "lon": -0.146,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "A grand street in the West End, running from the Circus to Hyde Park Corner.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "walworth",
+   "name": "Walworth",
+   "lat": 51.488,
+   "lon": -0.093,
+   "region": "London",
+   "names": [
+    "Walworth"
+   ],
+   "about": "South of the river, where Harker tracks down the carter Sam Bloxam.",
+   "zoom": 13
+  },
+  {
+   "id": "bermondsey",
+   "name": "Bermondsey",
+   "lat": 51.498,
+   "lon": -0.064,
+   "region": "London",
+   "names": [
+    "Bermondsey"
+   ],
+   "about": "A riverside district where some of the boxes are sent.",
+   "zoom": 13
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End",
+   "lat": 51.525,
+   "lon": -0.035,
+   "region": "London",
+   "names": [
+    "Mile End"
+   ],
+   "about": "An East End district where more of the boxes are sent.",
+   "zoom": 13
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.125,
+   "region": "London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "A London station for boat trains to the Continent.",
+   "zoom": 14
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.372,
+   "lon": 4.894,
+   "region": "Europe",
+   "names": [
+    "Amsterdam"
+   ],
+   "about": "Van Helsing’s home city.",
+   "zoom": 6
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "A stop on the railway route east, where the Orient Express starts.",
+   "zoom": 6
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.35,
+   "region": "Sea",
+   "names": [
+    "Gibraltar",
+    "Gibralter"
+   ],
+   "about": "The straits where the Demeter passes out of the Mediterranean.",
+   "zoom": 6
+  },
+  {
+   "id": "matapan",
+   "name": "Cape Matapan",
+   "lat": 36.388,
+   "lon": 22.483,
+   "region": "Sea",
+   "names": [
+    "Cape Matapan"
+   ],
+   "about": "The southern tip of mainland Greece.",
+   "zoom": 6
+  },
+  {
+   "id": "bosphorus",
+   "name": "The Bosphorus",
+   "lat": 41.09,
+   "lon": 29.06,
+   "region": "Sea",
+   "names": [
+    "Bosphorus",
+    "Bosporus"
+   ],
+   "about": "The strait at Constantinople, where Turkish officers board and expect their tip.",
+   "zoom": 7
+  },
+  {
+   "id": "dardanelles",
+   "name": "The Dardanelles",
+   "lat": 40.2,
+   "lon": 26.4,
+   "region": "Sea",
+   "names": [
+    "Dardanelles"
+   ],
+   "about": "The second Turkish strait, leading to the Aegean.",
+   "zoom": 7
+  },
+  {
+   "id": "varna",
+   "name": "Varna",
+   "lat": 43.205,
+   "lon": 27.915,
+   "region": "Black Sea",
+   "names": [
+    "Varna"
+   ],
+   "about": "A Bulgarian port on the Black Sea, where ships load for England.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "galatz",
+   "name": "Galatz (Galați)",
+   "lat": 45.435,
+   "lon": 28.05,
+   "region": "Black Sea",
+   "names": [
+    "Galatz"
+   ],
+   "about": "The Romanian river port on the Danube, near the mouth of the Sereth.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "fundu",
+   "name": "Fundu",
+   "lat": 46.52,
+   "lon": 26.95,
+   "region": "Carpathians",
+   "names": [
+    "Fundu"
+   ],
+   "about": "A river point where the Bistritza joins the Sereth, as the story has it. Placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "veresti",
+   "name": "Veresti (Verești)",
+   "lat": 47.57,
+   "lon": 26.38,
+   "region": "Carpathians",
+   "names": [
+    "Veresti"
+   ],
+   "about": "A railway stop where the road to the mountains begins.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "bistritz"
+  ],
+  [
+   4,
+   null,
+   "castle"
+  ],
+  [
+   7,
+   null,
+   "purfleet"
+  ],
+  [
+   8,
+   "24 July. Whitby.",
+   "whitby"
+  ],
+  [
+   11,
+   "Budapest, 24 August.",
+   "budapest"
+  ],
+  [
+   11,
+   "The case of Renfield grows even more",
+   "purfleet"
+  ],
+  [
+   14,
+   "from both my bedroom and the drawing-room",
+   "exeter"
+  ],
+  [
+   15,
+   "In the train to Exeter",
+   "exeter"
+  ],
+  [
+   17,
+   "We dined at Jack Straw’s Castle",
+   "hampstead"
+  ],
+  [
+   19,
+   "Mr. Harker arrived at nine o’clock",
+   "purfleet"
+  ],
+  [
+   24,
+   "At length we saw a four-wheeler",
+   "piccadilly"
+  ],
+  [
+   25,
+   "we came back to my house",
+   "purfleet"
+  ],
+  [
+   27,
+   "15 October, Varna.",
+   "varna"
+  ],
+  [
+   28,
+   "we are nearing Galatz",
+   "galatz"
+  ],
+  [
+   28,
+   "Arrived at Veresti at noon",
+   "veresti"
+  ],
+  [
+   29,
+   "We got to the Borgo Pass just after sunrise",
+   "borgo"
+  ],
+  [
+   29,
+   "I am at least sane",
+   "castle"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "3 May. Bistritz.",
+   [
+    "munich",
+    "vienna",
+    "budapest",
+    "klausenburgh",
+    "bistritz"
+   ],
+   "Harker’s journey out, by train"
+  ],
+  [
+   3,
+   "we set off on our journey",
+   [
+    "bistritz",
+    "borgo",
+    "castle"
+   ],
+   "Harker’s coach and carriage to the castle"
+  ],
+  [
+   9,
+   "On 6 July we finished taking in cargo",
+   [
+    "varna",
+    "bosphorus",
+    "dardanelles",
+    "matapan",
+    "gibraltar",
+    "whitby"
+   ],
+   "The voyage of the Demeter"
+  ],
+  [
+   14,
+   "from both my bedroom and the drawing-room",
+   [
+    "budapest",
+    "exeter"
+   ],
+   "The Harkers come home"
+  ],
+  [
+   27,
+   "We left Charing Cross",
+   [
+    "charing",
+    "paris",
+    "budapest",
+    "varna"
+   ],
+   "The hunters race east"
+  ],
+  [
+   28,
+   "we are travelling towards Galatz",
+   [
+    "varna",
+    "galatz"
+   ],
+   "The night train to Galatz"
+  ],
+  [
+   28,
+   "I shall get a steam launch",
+   [
+    "galatz",
+    "fundu"
+   ],
+   "The launch and the riders follow the river"
+  ],
+  [
+   28,
+   "Arrived at Veresti at noon",
+   [
+    "galatz",
+    "veresti",
+    "borgo"
+   ],
+   "Mina and Van Helsing by train and carriage"
+  ],
+  [
+   29,
+   "So we came down this road",
+   [
+    "borgo",
+    "castle"
+   ],
+   "The last stage to the castle"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "Exeter, and Whitby on the Yorkshire coast",
+   "whitby"
+  ],
+  [
+   4,
+   "business of the purchase of the estate",
+   "purfleet"
+  ],
+  [
+   5,
+   "beautiful cathedral at Exeter",
+   "exeter"
+  ],
+  [
+   9,
+   "walk by the cliffs to Robin Hood’s Bay",
+   "robinhood"
+  ],
+  [
+   10,
+   "delivered at Carfax, near Purfleet",
+   "purfleet"
+  ],
+  [
+   11,
+   "Telegram, Seward, London, to Van Helsing",
+   "amsterdam"
+  ],
+  [
+   13,
+   "Zoölogical Gardens",
+   "zoo"
+  ],
+  [
+   15,
+   "over Hampstead Hill",
+   "hampstead"
+  ],
+  [
+   22,
+   "Poters Cort",
+   "walworth"
+  ],
+  [
+   24,
+   "at Bermondsey and Mile End",
+   "bermondsey"
+  ],
+  [
+   24,
+   "at Bermondsey and Mile End",
+   "mileend"
+  ],
+  [
+   26,
+   "The Czarina Catherine left the Thames",
+   "varna"
+  ],
+  [
+   27,
+   "reported this morning from Dardanelles",
+   "dardanelles"
+  ]
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of the play, from Half-Moon Street to Victoria Station, and the country addresses its people talk about.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "halfmoon",
+ "trail": false,
+ "author": "Wilde",
+ "view": {
+  "center": [
+   -0.145,
+   51.506
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "halfmoon",
+   "name": "Half-Moon Street",
+   "lat": 51.5064,
+   "lon": -0.1462,
+   "region": "London",
+   "about": "Algernon’s flat, off Piccadilly, where the play opens.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5093,
+   "lon": -0.1387,
+   "region": "London",
+   "about": "Bachelor chambers off Piccadilly, the town address of Ernest Worthing.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0077",
+    "c004-p0041"
+   ],
+   "first": "c003-p0077"
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.4993,
+   "lon": -0.1532,
+   "region": "London",
+   "about": "Jack’s town house is at number 149, on the unfashionable side.",
+   "zoom": 15,
+   "named": [
+    "c003-p0202",
+    "c005-p0066"
+   ],
+   "first": "c003-p0202"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.495,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "The terminus whose cloakroom held a very unusual handbag.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0222",
+    "c005-p0139"
+   ],
+   "first": "c003-p0222"
+  },
+  {
+   "id": "grosvenorsq",
+   "name": "Grosvenor Square",
+   "lat": 51.5116,
+   "lon": -0.1515,
+   "region": "London",
+   "about": "Lady Bracknell’s example of where education might lead to violence.",
+   "zoom": 15,
+   "named": [
+    "c003-p0195"
+   ],
+   "first": "c003-p0195"
+  },
+  {
+   "id": "uppergrosvenor",
+   "name": "Upper Grosvenor Street",
+   "lat": 51.5107,
+   "lon": -0.1542,
+   "region": "London",
+   "about": "Lord Bracknell’s house twenty-eight years ago.",
+   "zoom": 15,
+   "named": [
+    "c005-p0132"
+   ],
+   "first": "c005-p0132"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.5122,
+   "lon": -0.181,
+   "region": "London",
+   "about": "A district north of Hyde Park, with a remote corner that figures in an old police inquiry.",
+   "zoom": 13,
+   "named": [
+    "c005-p0132"
+   ],
+   "first": "c005-p0132"
+  },
+  {
+   "id": "gower",
+   "name": "Gower Street",
+   "lat": 51.5225,
+   "lon": -0.1322,
+   "region": "London",
+   "about": "A Bloomsbury street, known here for an omnibus accident.",
+   "zoom": 15,
+   "named": [
+    "c005-p0152"
+   ],
+   "first": "c005-p0152"
+  },
+  {
+   "id": "willis",
+   "name": "Willis’s",
+   "lat": 51.5069,
+   "lon": -0.1372,
+   "region": "London",
+   "about": "The restaurant in St. James’s where Algernon means to dine at Jack’s expense.",
+   "zoom": 15,
+   "named": [
+    "c003-p0095"
+   ],
+   "first": "c003-p0095"
+  },
+  {
+   "id": "empire",
+   "name": "The Empire",
+   "lat": 51.5108,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "The music hall in Leicester Square that Algernon suggests for after dinner.",
+   "zoom": 15,
+   "named": [
+    "c003-p0273"
+   ],
+   "first": "c003-p0273"
+  },
+  {
+   "id": "scotlandyard",
+   "name": "Scotland Yard",
+   "lat": 51.5026,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "Police headquarters, to which Jack has been writing about his cigarette case.",
+   "zoom": 15,
+   "named": [
+    "c003-p0061"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "woolton",
+   "name": "The Manor House, Woolton",
+   "lat": 51.81,
+   "lon": -0.21,
+   "region": "Country",
+   "about": "Jack’s country house in Hertfordshire. Woolton is Wilde’s village, so the spot is only approximate.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0289"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.263,
+   "region": "Country",
+   "about": "A genteel spa town in Kent, where Jack says a certain aunt lives.",
+   "zoom": 9,
+   "named": [
+    "c003-p0072"
+   ],
+   "first": "c003-p0072"
+  },
+  {
+   "id": "shropshire",
+   "name": "Shropshire",
+   "lat": 52.66,
+   "lon": -2.7,
+   "region": "Country",
+   "about": "The county where Algernon supposes Jack’s house to be, and where Algernon says he has been Bunburying.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c003-p0032"
+   ],
+   "first": "c003-p0032"
+  },
+  {
+   "id": "worthing",
+   "name": "Worthing",
+   "lat": 50.815,
+   "lon": -0.372,
+   "region": "Country",
+   "about": "A seaside town in Sussex that gave Jack his surname.",
+   "zoom": 9,
+   "named": [
+    "c001-p0002",
+    "c003-p0009",
+    "c004-p0009",
+    "c005-p0015"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.232,
+   "lon": -0.331,
+   "region": "Country",
+   "about": "A Surrey town, near which Mr. Cardew had Gervase Park.",
+   "zoom": 9,
+   "named": [
+    "c005-p0066"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "leamington",
+   "name": "Leamington",
+   "lat": 52.291,
+   "lon": -1.535,
+   "region": "Country",
+   "about": "A spa town in Warwickshire where a bottle once exploded.",
+   "zoom": 9,
+   "named": [
+    "c005-p0152"
+   ],
+   "first": "c005-p0152"
+  },
+  {
+   "id": "fife",
+   "name": "Fifeshire",
+   "lat": 56.21,
+   "lon": -3.02,
+   "region": "Further",
+   "about": "The Scottish county of Mr. Cardew’s third address, the Sporran.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c005-p0066"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Further",
+   "about": "Where Jack chooses to have his brother die.",
+   "zoom": 7,
+   "named": [
+    "c003-p0254",
+    "c004-p0113"
+   ],
+   "first": "c003-p0254"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c003-p0032",
+   "kind": "mention",
+   "place": "shropshire"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "mention",
+   "place": "scotlandyard"
+  },
+  {
+   "at": "c003-p0072",
+   "kind": "mention",
+   "place": "tunbridge"
+  },
+  {
+   "at": "c003-p0077",
+   "kind": "mention",
+   "place": "albany"
+  },
+  {
+   "at": "c003-p0095",
+   "kind": "mention",
+   "place": "willis"
+  },
+  {
+   "at": "c003-p0195",
+   "kind": "mention",
+   "place": "grosvenorsq"
+  },
+  {
+   "at": "c003-p0202",
+   "kind": "mention",
+   "place": "belgrave"
+  },
+  {
+   "at": "c003-p0216",
+   "kind": "mention",
+   "place": "worthing"
+  },
+  {
+   "at": "c003-p0222",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c003-p0273",
+   "kind": "mention",
+   "place": "empire"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "woolton"
+  },
+  {
+   "at": "c004-p0113",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "woolton"
+  },
+  {
+   "at": "c005-p0066",
+   "kind": "mention",
+   "place": "dorking"
+  },
+  {
+   "at": "c005-p0066",
+   "kind": "mention",
+   "place": "fife"
+  },
+  {
+   "at": "c005-p0132",
+   "kind": "mention",
+   "place": "uppergrosvenor"
+  },
+  {
+   "at": "c005-p0132",
+   "kind": "mention",
+   "place": "bayswater"
+  },
+  {
+   "at": "c005-p0152",
+   "kind": "mention",
+   "place": "gower"
+  },
+  {
+   "at": "c005-p0152",
+   "kind": "mention",
+   "place": "leamington"
+  }
+ ]
+}

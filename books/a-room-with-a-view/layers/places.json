@@ -1,0 +1,383 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Florence and the hills above it, the Surrey of Windy Corner, and the journeys people dream of.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "florence",
+ "trail": false,
+ "author": "Forster",
+ "view": {
+  "center": [
+   13.0,
+   45.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Italy",
+   "about": "The Pension Bertolini by the Arno, the church of Santa Croce, and the Piazza Signoria.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c003-h",
+    "c004-p0028",
+    "c005-p0006",
+    "c006-p0006",
+    "c007-p0005",
+    "c008-p0011",
+    "c010-p0083",
+    "c011-p0038",
+    "c012-p0053",
+    "c013-p0020",
+    "c014-p0019",
+    "c015-p0053",
+    "c016-p0049",
+    "c017-p0044",
+    "c018-p0008",
+    "c020-p0003",
+    "c021-p0021"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "fiesole",
+   "name": "The hills by Fiesole",
+   "lat": 43.806,
+   "lon": 11.2932,
+   "region": "Italy",
+   "about": "The drive out to see a view over Florence and the valley of the Arno.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0040",
+    "c006-p0036",
+    "c007-p0001",
+    "c017-p0073"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Italy",
+   "about": "The great city south of Florence, on every tourist’s route.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0093",
+    "c006-p0111",
+    "c007-p0011",
+    "c008-p0081",
+    "c010-p0039",
+    "c011-p0020",
+    "c013-p0007",
+    "c018-p0018",
+    "c020-p0113"
+   ],
+   "first": "c003-p0093"
+  },
+  {
+   "id": "alps",
+   "name": "The Italian Alps",
+   "lat": 46.0,
+   "lon": 8.4,
+   "region": "Italy",
+   "about": "The mountains along Italy’s northern edge. The book gives no exact spot.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c003-p0125",
+    "c010-p0078"
+   ],
+   "first": "c003-p0125"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4408,
+   "lon": 12.3155,
+   "region": "Italy",
+   "about": "A stop on many tours, remembered by one of the Miss Alans for an unwelcome creature in the bedroom.",
+   "zoom": 6,
+   "named": [
+    "c002-p0079",
+    "c007-p0011",
+    "c020-p0070"
+   ],
+   "first": "c002-p0079"
+  },
+  {
+   "id": "amalfi",
+   "name": "Amalfi",
+   "lat": 40.634,
+   "lon": 14.6027,
+   "region": "Italy",
+   "about": "The cliff-top hotel where Miss Lavish’s first novel is said to have been lost.",
+   "zoom": 6,
+   "named": [
+    "c004-p0041"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "perugia",
+   "name": "Perugia",
+   "lat": 43.1107,
+   "lon": 12.3908,
+   "region": "Italy",
+   "about": "Where Miss Lavish first looked for an idea for her new novel.",
+   "zoom": 6,
+   "named": [
+    "c004-p0041"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "windy",
+   "name": "Windy Corner and Summer Street",
+   "lat": 51.17,
+   "lon": -0.35,
+   "region": "England",
+   "about": "The Honeychurches’ house above the Weald, and the village beside it, about five miles from Dorking.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0032",
+    "c003-p0030",
+    "c006-p0109",
+    "c010-p0001",
+    "c011-p0029",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0001",
+    "c015-p0049",
+    "c016-p0002",
+    "c017-p0003",
+    "c018-p0089",
+    "c020-p0001",
+    "c021-p0022",
+    "c022-p0027"
+   ],
+   "first": "c002-p0032"
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.232,
+   "lon": -0.3338,
+   "region": "England",
+   "about": "The Surrey market town with the nearest railway stations.",
+   "zoom": 7,
+   "named": [
+    "c003-p0022",
+    "c011-p0068",
+    "c016-p0009",
+    "c021-p0045"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "England",
+   "about": "The capital, with the National Gallery, the British Museum, and Bloomsbury.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c006-p0060",
+    "c010-p0096",
+    "c011-p0058",
+    "c012-p0001",
+    "c013-p0002",
+    "c014-p0021",
+    "c015-p0018",
+    "c016-p0009",
+    "c017-p0056",
+    "c018-p0072",
+    "c019-p0017",
+    "c021-p0001"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.2637,
+   "region": "England",
+   "about": "Miss Bartlett’s home, a byword for respectability.",
+   "zoom": 7,
+   "named": [
+    "c002-p0030",
+    "c004-p0004",
+    "c010-p0119",
+    "c013-p0009",
+    "c015-p0071",
+    "c020-p0111"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.9838,
+   "lon": 23.7275,
+   "region": "Greece",
+   "about": "The Greek capital, a bolder journey than Italy for an English tourist of the time.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c004-p0004",
+    "c020-p0003",
+    "c021-p0001",
+    "c022-p0001"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.4824,
+   "lon": 22.501,
+   "region": "Greece",
+   "about": "The ancient shrine of Apollo below Mount Parnassus, “if the roads are safe.”",
+   "zoom": 6,
+   "named": [
+    "c020-p0074",
+    "c022-p0001"
+   ],
+   "first": "c020-p0074"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.0082,
+   "lon": 28.9784,
+   "region": "Greece",
+   "about": "Today’s Istanbul, where Europe meets Asia.",
+   "zoom": 6,
+   "named": [
+    "c020-p0003",
+    "c022-p0001"
+   ],
+   "first": "c020-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c004-p0041",
+   "kind": "mention",
+   "place": "amalfi"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "fiesole"
+  },
+  {
+   "at": "c008-p0035",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c008-p0127",
+   "kind": "route",
+   "route": [
+    "florence",
+    "rome"
+   ],
+   "label": "By train to Rome"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "windy"
+  },
+  {
+   "at": "c010-p0078",
+   "kind": "mention",
+   "place": "alps"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "windy"
+  },
+  {
+   "at": "c020-p0002",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "mention",
+   "place": "constantinople"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c021-p0045",
+   "kind": "scene",
+   "place": "windy"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "florence"
+  }
+ ]
+}

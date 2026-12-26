@@ -1,0 +1,353 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; unnamed and invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stevenson",
+ "today": "world",
+ "trail": false,
+ "description": "Stevenson’s London, from Cavendish Square to Soho. Several addresses in the story are unnamed or invented and are placed only roughly.",
+ "start": "bystreet",
+ "view": {
+  "center": [
+   -0.138,
+   51.515
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 14,
+  "overviewZoom": 13
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "west",
+   "The West End and Soho",
+   [
+    "West"
+   ]
+  ],
+  [
+   "east",
+   "Toward the river",
+   [
+    "East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bystreet",
+   "name": "The door in the bystreet",
+   "lat": 51.5128,
+   "lon": -0.1385,
+   "region": "West",
+   "names": [
+    "bystreet"
+   ],
+   "about": "A neglected door with neither bell nor knocker, which Enfield points out on a Sunday walk. The book never names the street, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "square",
+   "name": "Dr. Jekyll’s house",
+   "lat": 51.5124,
+   "lon": -0.1372,
+   "region": "West",
+   "names": [
+    "Dr. Jekyll’s door"
+   ],
+   "about": "A handsome house in a square of old houses that have come down in the world. The book does not name the square, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "gaunt",
+   "name": "Utterson’s house, Gaunt Street",
+   "lat": 51.5105,
+   "lon": -0.147,
+   "region": "West",
+   "names": [
+    "Gaunt Street"
+   ],
+   "about": "The lawyer’s bachelor home, near a church whose clock he can hear. The book’s Gaunt Street cannot be matched to a real address, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15
+  },
+  {
+   "id": "cavendish",
+   "name": "Cavendish Square",
+   "lat": 51.517,
+   "lon": -0.1443,
+   "region": "West",
+   "names": [
+    "Cavendish Square"
+   ],
+   "about": "“That citadel of medicine,” where Dr. Lanyon lives and sees his patients.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.133,
+   "region": "West",
+   "names": [
+    "Soho"
+   ],
+   "about": "A crowded, shabby quarter in the 1880s, where Mr. Hyde has rooms.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "portland",
+   "name": "The hotel in Portland Street",
+   "lat": 51.5205,
+   "lon": -0.1432,
+   "region": "West",
+   "names": [
+    "Portland Street"
+   ],
+   "about": "Now Great Portland Street. A hotel here is remembered in the last chapter; the book does not name it.",
+   "approx": true,
+   "zoom": 15
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.53,
+   "lon": -0.1545,
+   "region": "West",
+   "names": [
+    "Regent’s Park"
+   ],
+   "about": "A large public park north of the West End, where someone sits on a bench one January day.",
+   "zoom": 14
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5062,
+   "lon": -0.1265,
+   "region": "East",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, off Whitehall.",
+   "zoom": 15
+  },
+  {
+   "id": "coutts",
+   "name": "Coutts’s bank, the Strand",
+   "lat": 51.5095,
+   "lon": -0.1243,
+   "region": "East",
+   "names": [
+    "Coutts’s"
+   ],
+   "about": "An old and distinguished private bank, on which a surprising check is drawn.",
+   "zoom": 15
+  },
+  {
+   "id": "lane",
+   "name": "The lane near the river",
+   "lat": 51.494,
+   "lon": -0.128,
+   "region": "East",
+   "names": [
+    "not far from the river"
+   ],
+   "about": "A maid’s window here overlooks a moonlit lane. The book gives no address, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "bystreet"
+  ],
+  [
+   2,
+   null,
+   "gaunt"
+  ],
+  [
+   2,
+   "ushered direct from the door",
+   "cavendish"
+  ],
+  [
+   2,
+   "began to haunt the door",
+   "bystreet"
+  ],
+  [
+   2,
+   "A well-dressed, elderly servant",
+   "square"
+  ],
+  [
+   3,
+   null,
+   "square"
+  ],
+  [
+   4,
+   null,
+   "lane"
+  ],
+  [
+   4,
+   "Very well, then, we wish",
+   "soho"
+  ],
+  [
+   5,
+   null,
+   "square"
+  ],
+  [
+   5,
+   "on one side of his own hearth",
+   "gaunt"
+  ],
+  [
+   6,
+   null,
+   "square"
+  ],
+  [
+   6,
+   "he was shocked at the change",
+   "cavendish"
+  ],
+  [
+   6,
+   "As soon as he got home",
+   "gaunt"
+  ],
+  [
+   7,
+   null,
+   "bystreet"
+  ],
+  [
+   8,
+   null,
+   "gaunt"
+  ],
+  [
+   8,
+   "The square, when they got there",
+   "square"
+  ],
+  [
+   9,
+   null,
+   "cavendish"
+  ],
+  [
+   9,
+   "got into a hansom",
+   "square"
+  ],
+  [
+   9,
+   "Here I proceeded to examine",
+   "cavendish"
+  ],
+  [
+   10,
+   null,
+   "square"
+  ],
+  [
+   10,
+   "I sat in the sun on a bench",
+   "regents"
+  ],
+  [
+   10,
+   "drove to an hotel",
+   "portland"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "set forth in the direction of Cavendish Square",
+   [
+    "gaunt",
+    "cavendish"
+   ],
+   "Utterson goes to see Lanyon"
+  ],
+  [
+   8,
+   "It was a wild, cold, seasonable night",
+   [
+    "gaunt",
+    "square"
+   ],
+   "Utterson and Poole hurry to the house"
+  ],
+  [
+   9,
+   "got into a hansom",
+   [
+    "cavendish",
+    "square",
+    "cavendish"
+   ],
+   "Lanyon fetches the drawer"
+  ],
+  [
+   10,
+   "drove to an hotel",
+   [
+    "regents",
+    "portland"
+   ],
+   "From the park to the hotel"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "cheque for the balance",
+   "coutts"
+  ],
+  [
+   2,
+   "a street in Soho",
+   "soho"
+  ],
+  [
+   4,
+   "Inspector Newcomen of Scotland Yard",
+   "yard"
+  ]
+ ]
+}
