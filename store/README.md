@@ -72,3 +72,16 @@ Payment keys (Worker secrets; Previews get none, so checkout is off there):
   (project `hxoagtvagflcnkedhasl`, table `public.bookstream_config`, row `pass_key`), so the Worker gets the same
   value (`npx wrangler secret put PASS_KEY`) and Vercel keeps working as the fallback. Rotate it only after Vercel
   is shut down: update that row and the Worker secret together.
+
+## Daily totals per book
+
+`worker/count.js` (`POST /api/count`) adds one to a book's total for the day in `public.book_counts` (Supabase, project
+`hxoagtvagflcnkedhasl`): `read` = a page of the book opened (contents page or chapter), `store` = its `/books/` page
+opened, `share_quote` and `share_paragraph` = a shared line opened (KPI 3). It stores the day (Eastern), book, kind and
+total, and nothing about the reader. Previews, local runs, crawlers and automated browsers don't add to it. Last week:
+
+```sql
+select slug, kind, sum(n) as opens from public.book_counts
+where day >= (now() at time zone 'America/New_York')::date - 7 and day < (now() at time zone 'America/New_York')::date
+group by slug, kind order by opens desc;
+```
