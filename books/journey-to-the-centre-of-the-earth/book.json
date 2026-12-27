@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1864",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/jules-verne/journey-to-the-center-of-the-earth/f-a-malleson",
   "cover": "images/cover.jpg",
@@ -307,10 +307,42 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "52 engravings by Édouard Riou from the 1867 illustrated edition, each beside the moment it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Hamburg, Iceland, the science of 1864 and the real places and ideas behind the descent, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The Hamburg household, the helpers in Denmark and Iceland, and the scholar behind the message.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Journey map",
+      "about": "From Hamburg by train and schooner to Iceland, then onward below ground. The map follows the story.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Rocks, fossils, gear, and old scientific words, explained where they first appear.",
       "ai": true,
       "on": false
     }
@@ -337,12 +369,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -356,5 +416,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

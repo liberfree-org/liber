@@ -18,7 +18,7 @@
   ],
   "language": "en-US",
   "published": "1865",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier",
   "cover": "images/cover.jpg",
@@ -175,10 +175,42 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Henri de Montaut’s engravings from 1868, each beside the passage it shows. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Guns, science, money and the 1860s dream of reaching the Moon, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "The road to the Moon",
+      "about": "Baltimore, Florida, the Rockies, and the other real places of the project. The map button lights up when the story moves or names a place.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Words of gunnery and astronomy (perigee, windage, azote, Selenites), explained where they first appear on a page.",
       "ai": true,
       "on": false
     }
@@ -205,12 +237,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -224,5 +284,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

@@ -1,0 +1,384 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Journey map",
+ "description": "The way from London to Maple White Land and home again.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow an actual track. Everything beyond Manaus is invented or deliberately hidden by the book and is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Doyle",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   20
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "Where Malone works, where the quarrel with Challenger is fought out, and where the travelers hope to return.",
+   "major": true,
+   "named": [
+    "c005-p0047",
+    "c006-p0010",
+    "c007-p0033",
+    "c008-p0043",
+    "c009-p0003",
+    "c010-p0038",
+    "c011-p0056",
+    "c012-p0043",
+    "c013-p0048",
+    "c014-p0002",
+    "c016-p0031",
+    "c017-p0047",
+    "c018-p0020"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Britain",
+   "about": "The port for the Amazon voyage.",
+   "major": true,
+   "named": [
+    "c009-p0002",
+    "c018-p0002"
+   ],
+   "first": "c008-p0042"
+  },
+  {
+   "id": "start-point",
+   "name": "Start Point",
+   "lat": 50.222,
+   "lon": -3.642,
+   "region": "Britain",
+   "about": "A headland on the Devon coast, a landmark for shipping in the Channel.",
+   "named": [
+    "c018-p0036"
+   ],
+   "first": "c018-p0036"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Europe",
+   "about": "Where Challenger started an uproar at a zoological congress.",
+   "named": [
+    "c004-p0026",
+    "c005-p0029"
+   ],
+   "first": "c004-p0026"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Elsewhere",
+   "about": "Maple White’s home town.",
+   "named": [
+    "c006-p0052"
+   ],
+   "first": "c006-p0052"
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.738,
+   "lon": 24.762,
+   "region": "Elsewhere",
+   "about": "The South African town famous for its diamond mines.",
+   "named": [
+    "c018-p0066"
+   ],
+   "first": "c018-p0066"
+  },
+  {
+   "id": "para",
+   "name": "Pará (Belém)",
+   "lat": -1.455,
+   "lon": -48.503,
+   "region": "The Amazon",
+   "about": "The port near the mouth of the Amazon, now called Belém, where the party equips and hires men.",
+   "major": true,
+   "named": [
+    "c008-p0023",
+    "c009-p0001",
+    "c011-p0034",
+    "c017-p0080",
+    "c018-p0001"
+   ],
+   "first": "c008-p0023"
+  },
+  {
+   "id": "obidos",
+   "name": "Óbidos",
+   "lat": -1.917,
+   "lon": -55.518,
+   "region": "The Amazon",
+   "about": "A town where the Amazon narrows.",
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "manaus",
+   "name": "Manaus",
+   "lat": -3.119,
+   "lon": -60.022,
+   "region": "The Amazon",
+   "about": "The river city a thousand miles inland, where the sealed instructions are to be opened.",
+   "major": true,
+   "named": [
+    "c008-p0043",
+    "c009-p0001"
+   ],
+   "first": "c008-p0043"
+  },
+  {
+   "id": "putumayo",
+   "name": "Putumayo River",
+   "lat": -2.3,
+   "lon": -71.6,
+   "region": "The Amazon",
+   "about": "A tributary on the borders of Peru and Colombia, notorious for the abuse of rubber gatherers, where Roxton made his private war.",
+   "approx": true,
+   "named": [
+    "c008-p0034",
+    "c011-p0129"
+   ],
+   "first": "c008-p0034"
+  },
+  {
+   "id": "village",
+   "name": "The river village",
+   "lat": -1.3,
+   "lon": -63.2,
+   "region": "The plateau country",
+   "about": "The village up a tributary where the steam launch turns back. The book hides its position on purpose.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c009-p0035",
+    "c010-p0002"
+   ],
+   "first": "c009-p0035"
+  },
+  {
+   "id": "stream",
+   "name": "The hidden stream",
+   "lat": -0.4,
+   "lon": -64.0,
+   "region": "The plateau country",
+   "about": "The entrance through the rushes, marked for Challenger by a palm. Placed roughly: the book gives no true bearings.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c010-p0023"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "plateau",
+   "name": "Maple White Land",
+   "lat": 0.6,
+   "lon": -65.0,
+   "region": "The plateau country",
+   "about": "The cliff-girt plateau. It is invented, and the narrator says the compass points are deliberately confused.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c012-p0020",
+    "c013-p0003",
+    "c016-p0002",
+    "c017-p0010"
+   ],
+   "first": "c010-p0053"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c004-p0048",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c006-p0052",
+   "kind": "mention",
+   "place": "detroit"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "mention",
+   "place": "putumayo"
+  },
+  {
+   "at": "c008-p0042",
+   "kind": "route",
+   "route": [
+    "london",
+    "southampton",
+    "para"
+   ],
+   "label": "Across the Atlantic to Pará"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "para"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "manaus"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "para",
+    "obidos",
+    "manaus"
+   ],
+   "label": "Up the Amazon to Manaus"
+  },
+  {
+   "at": "c009-p0036",
+   "kind": "route",
+   "route": [
+    "manaus",
+    "village"
+   ],
+   "label": "By steam launch to the river village"
+  },
+  {
+   "at": "c010-p0020",
+   "kind": "route",
+   "route": [
+    "village",
+    "stream"
+   ],
+   "label": "By canoe to the hidden stream"
+  },
+  {
+   "at": "c010-p0053",
+   "kind": "scene",
+   "place": "plateau"
+  },
+  {
+   "at": "c010-p0053",
+   "kind": "route",
+   "route": [
+    "stream",
+    "plateau"
+   ],
+   "label": "Up the stream and overland to the cliffs"
+  },
+  {
+   "at": "c011-p0034",
+   "kind": "mention",
+   "place": "para"
+  },
+  {
+   "at": "c011-p0129",
+   "kind": "mention",
+   "place": "putumayo"
+  },
+  {
+   "at": "c012-p0020",
+   "kind": "mention",
+   "place": "plateau"
+  },
+  {
+   "at": "c017-p0079",
+   "kind": "route",
+   "route": [
+    "plateau",
+    "manaus",
+    "para"
+   ],
+   "label": "Back to the Amazon"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "route",
+   "route": [
+    "para",
+    "southampton"
+   ],
+   "label": "Home on the Ivernia"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "london"
+   ],
+   "label": "To London"
+  },
+  {
+   "at": "c018-p0036",
+   "kind": "mention",
+   "place": "start-point"
+  },
+  {
+   "at": "c018-p0066",
+   "kind": "mention",
+   "place": "kimberley"
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "id": "places",
+ "title": "Journey map",
+ "description": "The way from London to Maple White Land and home again.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow an actual track. Everything beyond Manaus is invented or deliberately hidden by the book and is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Doyle",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   20
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "britain",
+   "Britain",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "amazon",
+   "The Amazon",
+   [
+    "The Amazon"
+   ]
+  ],
+  [
+   "plateau",
+   "The plateau country",
+   [
+    "The plateau country"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "names": [
+    "London"
+   ],
+   "about": "Where Malone works, where the quarrel with Challenger is fought out, and where the travelers hope to return.",
+   "major": true
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Britain",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port for the Amazon voyage.",
+   "major": true
+  },
+  {
+   "id": "start-point",
+   "name": "Start Point",
+   "lat": 50.222,
+   "lon": -3.642,
+   "region": "Britain",
+   "names": [
+    "Start Point"
+   ],
+   "about": "A headland on the Devon coast, a landmark for shipping in the Channel."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "Where Challenger started an uproar at a zoological congress."
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Elsewhere",
+   "names": [
+    "Detroit"
+   ],
+   "about": "Maple White’s home town."
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.738,
+   "lon": 24.762,
+   "region": "Elsewhere",
+   "names": [
+    "Kimberley"
+   ],
+   "about": "The South African town famous for its diamond mines."
+  },
+  {
+   "id": "para",
+   "name": "Pará (Belém)",
+   "lat": -1.455,
+   "lon": -48.503,
+   "region": "The Amazon",
+   "names": [
+    "Pará"
+   ],
+   "about": "The port near the mouth of the Amazon, now called Belém, where the party equips and hires men.",
+   "major": true
+  },
+  {
+   "id": "obidos",
+   "name": "Óbidos",
+   "lat": -1.917,
+   "lon": -55.518,
+   "region": "The Amazon",
+   "names": [
+    "Obidos",
+    "Óbidos"
+   ],
+   "about": "A town where the Amazon narrows."
+  },
+  {
+   "id": "manaus",
+   "name": "Manaus",
+   "lat": -3.119,
+   "lon": -60.022,
+   "region": "The Amazon",
+   "names": [
+    "Manaus"
+   ],
+   "about": "The river city a thousand miles inland, where the sealed instructions are to be opened.",
+   "major": true
+  },
+  {
+   "id": "putumayo",
+   "name": "Putumayo River",
+   "lat": -2.3,
+   "lon": -71.6,
+   "region": "The Amazon",
+   "names": [
+    "Putomayo",
+    "Putumayo"
+   ],
+   "about": "A tributary on the borders of Peru and Colombia, notorious for the abuse of rubber gatherers, where Roxton made his private war.",
+   "approx": true
+  },
+  {
+   "id": "village",
+   "name": "The river village",
+   "lat": -1.3,
+   "lon": -63.2,
+   "region": "The plateau country",
+   "names": [
+    "Indian village where",
+    "reached an Indian village"
+   ],
+   "about": "The village up a tributary where the steam launch turns back. The book hides its position on purpose.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "stream",
+   "name": "The hidden stream",
+   "lat": -0.4,
+   "lon": -64.0,
+   "region": "The plateau country",
+   "names": [
+    "secret opening"
+   ],
+   "about": "The entrance through the rushes, marked for Challenger by a palm. Placed roughly: the book gives no true bearings.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "plateau",
+   "name": "Maple White Land",
+   "lat": 0.6,
+   "lon": -65.0,
+   "region": "The plateau country",
+   "names": [
+    "Maple White Land"
+   ],
+   "about": "The cliff-girt plateau. It is invented, and the narrator says the compass points are deliberately confused.",
+   "approx": true,
+   "fictional": true,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "london"
+  ],
+  [
+   9,
+   "I will not bore those whom this narrative",
+   "para"
+  ],
+  [
+   9,
+   "reached the town of Manaus",
+   "manaus"
+  ],
+  [
+   10,
+   "When we had crossed the second ridge",
+   "plateau"
+  ],
+  [
+   18,
+   "we found Southampton full of pressmen",
+   "southampton"
+  ],
+  [
+   18,
+   "It was for the second evening after our arrival",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "the saloon of the Booth liner",
+   [
+    "london",
+    "southampton",
+    "para"
+   ],
+   "Across the Atlantic to Pará"
+  ],
+  [
+   9,
+   "reached the town of Manaus",
+   [
+    "para",
+    "obidos",
+    "manaus"
+   ],
+   "Up the Amazon to Manaus"
+  ],
+  [
+   9,
+   "It was August 2nd when we snapped",
+   [
+    "manaus",
+    "village"
+   ],
+   "By steam launch to the river village"
+  ],
+  [
+   10,
+   "we made the great departure",
+   [
+    "village",
+    "stream"
+   ],
+   "By canoe to the hidden stream"
+  ],
+  [
+   10,
+   "When we had crossed the second ridge",
+   [
+    "stream",
+    "plateau"
+   ],
+   "Up the stream and overland to the cliffs"
+  ],
+  [
+   17,
+   "At least we shall have no difficulty now",
+   [
+    "plateau",
+    "manaus",
+    "para"
+   ],
+   "Back to the Amazon"
+  ],
+  [
+   18,
+   "It was not until the Ivernia",
+   [
+    "para",
+    "southampton"
+   ],
+   "Home on the Ivernia"
+  ],
+  [
+   18,
+   "It was for the second evening after our arrival",
+   [
+    "southampton",
+    "london"
+   ],
+   "To London"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "He had a fearful row about it in Vienna",
+   "vienna"
+  ],
+  [
+   6,
+   "Lake Avenue, Detroit, Michigan",
+   "detroit"
+  ],
+  [
+   8,
+   "in a backwater of the Putomayo River",
+   "putumayo"
+  ],
+  [
+   11,
+   "on the Putomayo River. I am his brother",
+   "putumayo"
+  ],
+  [
+   11,
+   "At Pará they knew nothing",
+   "para"
+  ],
+  [
+   18,
+   "Start Point being at the time ten miles",
+   "start-point"
+  ],
+  [
+   18,
+   "the great De Beers Diamond Mine of Kimberley",
+   "kimberley"
+  ],
+  [
+   12,
+   "It is called after the pioneer",
+   "plateau"
+  ]
+ ]
+}

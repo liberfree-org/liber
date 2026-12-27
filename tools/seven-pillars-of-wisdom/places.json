@@ -1,0 +1,860 @@
+{
+ "id": "places",
+ "title": "Campaign map",
+ "description": "The places and routes of the Arab Revolt, from Jidda to Damascus.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly, and route lines only join the main halts.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Lawrence",
+ "start": "jidda",
+ "trail": false,
+ "view": {
+  "center": [
+   37.0,
+   28.0
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "hejaz",
+   "The Hejaz",
+   [
+    "Hejaz"
+   ]
+  ],
+  [
+   "desert",
+   "The desert and the railway",
+   [
+    "Desert"
+   ]
+  ],
+  [
+   "jordan",
+   "Akaba and beyond the Jordan",
+   [
+    "Transjordan"
+   ]
+  ],
+  [
+   "palestine",
+   "Palestine",
+   [
+    "Palestine"
+   ]
+  ],
+  [
+   "syria",
+   "Syria",
+   [
+    "Syria"
+   ]
+  ],
+  [
+   "egypt",
+   "Egypt",
+   [
+    "Egypt"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther afield",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.04,
+   "lon": 31.24,
+   "region": "Egypt",
+   "names": [
+    "Cairo"
+   ],
+   "about": "British headquarters and the Arab Bureau, where Lawrence began the war in intelligence.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "region": "Egypt",
+   "names": [
+    "Suez"
+   ],
+   "about": "The port for ships down the Red Sea.",
+   "zoom": 7
+  },
+  {
+   "id": "jidda",
+   "name": "Jidda (Jeddah)",
+   "lat": 21.49,
+   "lon": 39.19,
+   "region": "Hejaz",
+   "names": [
+    "Jidda",
+    "Jeddah"
+   ],
+   "about": "The port of Mecca, where Lawrence lands in October 1916.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "mecca",
+   "name": "Mecca",
+   "lat": 21.42,
+   "lon": 39.83,
+   "region": "Hejaz",
+   "names": [
+    "Mecca"
+   ],
+   "about": "Hussein’s capital and the holy city of Islam.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rabegh",
+   "name": "Rabegh",
+   "lat": 22.8,
+   "lon": 39.03,
+   "region": "Hejaz",
+   "names": [
+    "Rabegh"
+   ],
+   "about": "Red Sea base on the road from Medina to Mecca, argued over as the point to defend.",
+   "zoom": 7
+  },
+  {
+   "id": "safra",
+   "name": "Wadi Safra",
+   "lat": 23.9,
+   "lon": 38.9,
+   "region": "Hejaz",
+   "names": [
+    "Wadi Safra"
+   ],
+   "about": "The palm valley where Lawrence first meets Feisal.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "medina",
+   "name": "Medina",
+   "lat": 24.47,
+   "lon": 39.61,
+   "region": "Hejaz",
+   "names": [
+    "Medina"
+   ],
+   "about": "Southern end of the Hejaz Railway, held by a Turkish garrison throughout the war.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "yenbo",
+   "name": "Yenbo",
+   "lat": 24.09,
+   "lon": 38.06,
+   "region": "Hejaz",
+   "names": [
+    "Yenbo"
+   ],
+   "about": "Port and base of Feisal’s army in the winter of 1916–17.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ais",
+   "name": "Wadi Ais",
+   "lat": 25.3,
+   "lon": 38.6,
+   "region": "Hejaz",
+   "names": [
+    "Wadi Ais"
+   ],
+   "about": "Abdulla’s camp, where Lawrence lies ill and thinks out how the war should be fought.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "wejh",
+   "name": "Wejh",
+   "lat": 26.23,
+   "lon": 36.47,
+   "region": "Hejaz",
+   "names": [
+    "Wejh"
+   ],
+   "about": "Port taken in January 1917 and Feisal’s base for attacks on the railway.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tebuk",
+   "name": "Tebuk",
+   "lat": 28.38,
+   "lon": 36.57,
+   "region": "Hejaz",
+   "names": [
+    "Tebuk"
+   ],
+   "about": "A station and Turkish post on the Hejaz Railway.",
+   "zoom": 7
+  },
+  {
+   "id": "sirhan",
+   "name": "Wadi Sirhan",
+   "lat": 30.9,
+   "lon": 37.9,
+   "region": "Desert",
+   "names": [
+    "Sirhan",
+    "Wadi Sirhan"
+   ],
+   "about": "A long chain of wells and salt ground crossed on the way to recruit the Howeitat.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "nebk",
+   "name": "Nebk",
+   "lat": 31.3,
+   "lon": 37.4,
+   "region": "Desert",
+   "names": [
+    "Nebk"
+   ],
+   "about": "The rallying place in Wadi Sirhan before the march on Akaba.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "bair",
+   "name": "Bair",
+   "lat": 30.77,
+   "lon": 36.68,
+   "region": "Desert",
+   "names": [
+    "Bair"
+   ],
+   "about": "Desert wells used as a staging post.",
+   "zoom": 7
+  },
+  {
+   "id": "jefer",
+   "name": "El Jefer",
+   "lat": 30.34,
+   "lon": 36.19,
+   "region": "Desert",
+   "names": [
+    "Jefer"
+   ],
+   "about": "Wells east of Maan and Auda’s country.",
+   "zoom": 7
+  },
+  {
+   "id": "azrak",
+   "name": "Azrak",
+   "lat": 31.83,
+   "lon": 36.82,
+   "region": "Desert",
+   "names": [
+    "Azrak"
+   ],
+   "about": "An oasis with an old stone fort, Lawrence’s northern base.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "mudowwara",
+   "name": "Mudowwara",
+   "lat": 29.32,
+   "lon": 35.98,
+   "region": "Desert",
+   "names": [
+    "Mudowwara"
+   ],
+   "about": "A railway station and well, repeatedly targeted until its capture in August 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "maan",
+   "name": "Maan",
+   "lat": 30.19,
+   "lon": 35.73,
+   "region": "Transjordan",
+   "names": [
+    "Maan"
+   ],
+   "about": "The main Turkish garrison on the railway north of Akaba.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "abaellissan",
+   "name": "Aba el Lissan",
+   "lat": 30.0,
+   "lon": 35.6,
+   "region": "Transjordan",
+   "names": [
+    "Aba el Lissan"
+   ],
+   "about": "The spring at the head of the pass, scene of the fight before Akaba and later an Arab base.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "guweira",
+   "name": "Guweira",
+   "lat": 29.8,
+   "lon": 35.35,
+   "region": "Transjordan",
+   "names": [
+    "Guweira"
+   ],
+   "about": "A post on the road between Akaba and Maan.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "rumm",
+   "name": "Rumm (Wadi Rum)",
+   "lat": 29.58,
+   "lon": 35.42,
+   "region": "Transjordan",
+   "names": [
+    "Rumm"
+   ],
+   "about": "Sandstone cliffs and springs that Lawrence describes with wonder.",
+   "zoom": 7
+  },
+  {
+   "id": "akaba",
+   "name": "Akaba (Aqaba)",
+   "lat": 29.53,
+   "lon": 35.0,
+   "region": "Transjordan",
+   "names": [
+    "Akaba"
+   ],
+   "about": "The port at the head of its gulf, taken in July 1917 and then the base for the northern war.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "shobek",
+   "name": "Shobek",
+   "lat": 30.53,
+   "lon": 35.56,
+   "region": "Transjordan",
+   "names": [
+    "Shobek"
+   ],
+   "about": "A hill village with a Crusader castle.",
+   "zoom": 7
+  },
+  {
+   "id": "tafileh",
+   "name": "Tafileh",
+   "lat": 30.84,
+   "lon": 35.6,
+   "region": "Transjordan",
+   "names": [
+    "Tafileh"
+   ],
+   "about": "A town above the Dead Sea, scene of the battle of January 1918.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kerak",
+   "name": "Kerak",
+   "lat": 31.18,
+   "lon": 35.7,
+   "region": "Transjordan",
+   "names": [
+    "Kerak"
+   ],
+   "about": "A fortress town held by the Turks east of the Dead Sea.",
+   "zoom": 7
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "lat": 32.04,
+   "lon": 35.73,
+   "region": "Transjordan",
+   "names": [
+    "Salt station",
+    "in Salt",
+    "to Salt",
+    "from Salt"
+   ],
+   "about": "Town raided by the British in 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "amman",
+   "name": "Amman",
+   "lat": 31.95,
+   "lon": 35.93,
+   "region": "Transjordan",
+   "names": [
+    "Amman"
+   ],
+   "about": "A railway town, target of British raids in 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "beersheba",
+   "name": "Beersheba",
+   "lat": 31.25,
+   "lon": 34.79,
+   "region": "Palestine",
+   "names": [
+    "Beersheba"
+   ],
+   "about": "Where Allenby broke the Turkish line in the autumn of 1917.",
+   "zoom": 7
+  },
+  {
+   "id": "gaza",
+   "name": "Gaza",
+   "lat": 31.5,
+   "lon": 34.47,
+   "region": "Palestine",
+   "names": [
+    "Gaza"
+   ],
+   "about": "The coastal end of the Turkish line.",
+   "zoom": 7
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.78,
+   "lon": 35.23,
+   "region": "Palestine",
+   "names": [
+    "Jerusalem"
+   ],
+   "about": "Taken by Allenby in December 1917.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "jericho",
+   "name": "Jericho",
+   "lat": 31.87,
+   "lon": 35.45,
+   "region": "Palestine",
+   "names": [
+    "Jericho"
+   ],
+   "about": "In the Jordan valley, taken in February 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "shehab",
+   "name": "Tell el Shehab",
+   "lat": 32.69,
+   "lon": 35.97,
+   "region": "Syria",
+   "names": [
+    "Tell el Shehab"
+   ],
+   "about": "A railway bridge in the Yarmuk gorge.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "deraa",
+   "name": "Deraa",
+   "lat": 32.62,
+   "lon": 36.1,
+   "region": "Syria",
+   "names": [
+    "Deraa"
+   ],
+   "about": "The railway junction of the Hauran.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tafas",
+   "name": "Tafas",
+   "lat": 32.74,
+   "lon": 36.07,
+   "region": "Syria",
+   "names": [
+    "at Tafas",
+    "to Tafas",
+    "of Tafas",
+    "from Tafas",
+    "through Tafas"
+   ],
+   "about": "Talal’s village, scene of a massacre and reprisal in September 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.51,
+   "lon": 36.29,
+   "region": "Syria",
+   "names": [
+    "Damascus"
+   ],
+   "about": "The goal of the campaign, entered on October 1, 1918.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "aleppo",
+   "name": "Aleppo",
+   "lat": 36.2,
+   "lon": 37.16,
+   "region": "Syria",
+   "names": [
+    "Aleppo"
+   ],
+   "about": "The great city of northern Syria, taken after Lawrence had left.",
+   "zoom": 7
+  },
+  {
+   "id": "beirut",
+   "name": "Beirut",
+   "lat": 33.89,
+   "lon": 35.5,
+   "region": "Syria",
+   "names": [
+    "Beirut"
+   ],
+   "about": "The main port of Syria.",
+   "zoom": 7
+  },
+  {
+   "id": "baghdad",
+   "name": "Baghdad",
+   "lat": 33.31,
+   "lon": 44.37,
+   "region": "Beyond",
+   "names": [
+    "Baghdad"
+   ],
+   "about": "The chief city of Mesopotamia.",
+   "zoom": 7
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.98,
+   "region": "Beyond",
+   "names": [
+    "Constantinople"
+   ],
+   "about": "The Ottoman capital, now Istanbul.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   9,
+   null,
+   "cairo"
+  ],
+  [
+   12,
+   null,
+   "suez"
+  ],
+  [
+   13,
+   null,
+   "jidda"
+  ],
+  [
+   14,
+   null,
+   "rabegh"
+  ],
+  [
+   16,
+   null,
+   "safra"
+  ],
+  [
+   20,
+   null,
+   "yenbo"
+  ],
+  [
+   22,
+   null,
+   "cairo"
+  ],
+  [
+   23,
+   null,
+   "yenbo"
+  ],
+  [
+   28,
+   null,
+   "yenbo"
+  ],
+  [
+   32,
+   null,
+   "wejh"
+  ],
+  [
+   35,
+   null,
+   "wejh"
+  ],
+  [
+   39,
+   null,
+   "ais"
+  ],
+  [
+   44,
+   null,
+   "wejh"
+  ],
+  [
+   46,
+   null,
+   "wejh"
+  ],
+  [
+   53,
+   null,
+   "sirhan"
+  ],
+  [
+   55,
+   null,
+   "nebk"
+  ],
+  [
+   56,
+   null,
+   "bair"
+  ],
+  [
+   60,
+   null,
+   "abaellissan"
+  ],
+  [
+   61,
+   null,
+   "akaba"
+  ],
+  [
+   64,
+   null,
+   "cairo"
+  ],
+  [
+   66,
+   null,
+   "akaba"
+  ],
+  [
+   70,
+   null,
+   "guweira"
+  ],
+  [
+   72,
+   null,
+   "mudowwara"
+  ],
+  [
+   76,
+   null,
+   "akaba"
+  ],
+  [
+   84,
+   null,
+   "azrak"
+  ],
+  [
+   89,
+   null,
+   "deraa"
+  ],
+  [
+   90,
+   null,
+   "azrak"
+  ],
+  [
+   92,
+   null,
+   "jerusalem"
+  ],
+  [
+   93,
+   null,
+   "akaba"
+  ],
+  [
+   95,
+   null,
+   "tafileh"
+  ],
+  [
+   103,
+   null,
+   "cairo"
+  ],
+  [
+   108,
+   null,
+   "abaellissan"
+  ],
+  [
+   113,
+   null,
+   "akaba"
+  ],
+  [
+   120,
+   null,
+   "azrak"
+  ],
+  [
+   124,
+   null,
+   "shehab"
+  ],
+  [
+   130,
+   null,
+   "tafas"
+  ],
+  [
+   132,
+   null,
+   "damascus"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   null,
+   [
+    "suez",
+    "jidda"
+   ],
+   "To Arabia, October 1916"
+  ],
+  [
+   14,
+   null,
+   [
+    "jidda",
+    "rabegh",
+    "safra"
+   ],
+   "To find Feisal"
+  ],
+  [
+   28,
+   null,
+   [
+    "yenbo",
+    "wejh"
+   ],
+   "The march to Wejh, January 1917"
+  ],
+  [
+   37,
+   null,
+   [
+    "wejh",
+    "ais"
+   ],
+   "To Abdulla in Wadi Ais, March 1917"
+  ],
+  [
+   46,
+   "By May the ninth all things were ready",
+   [
+    "wejh",
+    "sirhan",
+    "nebk",
+    "bair",
+    "jefer",
+    "abaellissan",
+    "guweira",
+    "akaba"
+   ],
+   "The march on Akaba, May–July 1917"
+  ],
+  [
+   64,
+   null,
+   [
+    "akaba",
+    "suez",
+    "cairo"
+   ],
+   "To report in Egypt"
+  ],
+  [
+   80,
+   null,
+   [
+    "akaba",
+    "rumm",
+    "jefer",
+    "bair",
+    "azrak",
+    "shehab"
+   ],
+   "The raid on the Yarmuk bridges, November 1917"
+  ],
+  [
+   120,
+   null,
+   [
+    "abaellissan",
+    "bair",
+    "azrak",
+    "deraa"
+   ],
+   "North for the final offensive, September 1918"
+  ],
+  [
+   132,
+   null,
+   [
+    "deraa",
+    "damascus"
+   ],
+   "The advance on Damascus"
+  ]
+ ]
+}
