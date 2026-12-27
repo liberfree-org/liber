@@ -1,0 +1,986 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; camps and moorings are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Jerome",
+ "trail": true,
+ "start": "kingston",
+ "description": "The boat’s journey up the Thames from Kingston to Oxford, and the way home.",
+ "view": {
+  "center": [
+   -0.75,
+   51.56
+  ],
+  "zoom": 9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 10,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "lower",
+   "Kingston to Runnymede",
+   [
+    "Lower"
+   ]
+  ],
+  [
+   "middle",
+   "Old Windsor to Sonning",
+   [
+    "Middle"
+   ]
+  ],
+  [
+   "upper",
+   "Reading to Oxford",
+   [
+    "Upper"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "waterloo",
+   "name": "Waterloo station",
+   "lat": 51.5033,
+   "lon": -0.1133,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "Where the friends hunt for the Kingston train.",
+   "zoom": 11
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 51.4114,
+   "lon": -0.3082,
+   "region": "Lower",
+   "names": [
+    "Kingston"
+   ],
+   "about": "The boat waits just below the bridge. The trip begins here.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "hamptoncourt",
+   "name": "Hampton Court",
+   "lat": 51.4033,
+   "lon": -0.3378,
+   "region": "Lower",
+   "names": [
+    "Hampton Court"
+   ],
+   "about": "The Tudor palace, with its old riverside wall and its maze.",
+   "zoom": 11
+  },
+  {
+   "id": "moulsey",
+   "name": "Moulsey Lock",
+   "lat": 51.4058,
+   "lon": -0.3442,
+   "region": "Lower",
+   "names": [
+    "Moulsey"
+   ],
+   "about": "One of the busiest locks on the river.",
+   "zoom": 11
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Church",
+   "lat": 51.4129,
+   "lon": -0.3624,
+   "region": "Lower",
+   "names": [
+    "Hampton Church"
+   ],
+   "about": "Harris wants to land and see a comic tomb.",
+   "zoom": 11
+  },
+  {
+   "id": "kempton",
+   "name": "Kempton Park riverside",
+   "lat": 51.4072,
+   "lon": -0.3945,
+   "region": "Lower",
+   "names": [
+    "Kempton Park"
+   ],
+   "about": "Lunch under the willows.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "sunbury",
+   "name": "Sunbury Lock",
+   "lat": 51.404,
+   "lon": -0.407,
+   "region": "Lower",
+   "names": [
+    "Sunbury"
+   ],
+   "about": "Reached at half past three.",
+   "zoom": 11
+  },
+  {
+   "id": "walton",
+   "name": "Walton",
+   "lat": 51.3885,
+   "lon": -0.4305,
+   "region": "Lower",
+   "names": [
+    "Walton"
+   ],
+   "about": "Church, bridge, and supposed traces of Caesar.",
+   "zoom": 11
+  },
+  {
+   "id": "shepperton",
+   "name": "Halliford and Shepperton",
+   "lat": 51.3825,
+   "lon": -0.448,
+   "region": "Lower",
+   "names": [
+    "Halliford",
+    "Shepperton"
+   ],
+   "about": "Riverside villages with a tempting churchyard.",
+   "zoom": 11
+  },
+  {
+   "id": "weybridge",
+   "name": "Weybridge Lock",
+   "lat": 51.3819,
+   "lon": -0.4592,
+   "region": "Lower",
+   "names": [
+    "Weybridge"
+   ],
+   "about": "The Wey joins the Thames, and George is waiting on the lock gates.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "penton",
+   "name": "Penton Hook",
+   "lat": 51.4108,
+   "lon": -0.4985,
+   "region": "Lower",
+   "names": [
+    "Penton Hook"
+   ],
+   "about": "The place where they wish they had camped.",
+   "zoom": 11
+  },
+  {
+   "id": "staines",
+   "name": "Staines",
+   "lat": 51.4335,
+   "lon": -0.5155,
+   "region": "Lower",
+   "names": [
+    "Staines"
+   ],
+   "about": "George tows as far as here.",
+   "zoom": 11
+  },
+  {
+   "id": "picnic",
+   "name": "Picnic Point",
+   "lat": 51.4415,
+   "lon": -0.547,
+   "region": "Lower",
+   "names": [
+    "Picnic Point"
+   ],
+   "about": "The first night’s camp, under an elm.",
+   "zoom": 11,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "magna",
+   "name": "Magna Charta Island",
+   "lat": 51.4444,
+   "lon": -0.5565,
+   "region": "Lower",
+   "names": [
+    "Magna Charta Island",
+    "Runnymede",
+    "Runningmede"
+   ],
+   "about": "The island and meadow linked with the sealing of Magna Carta in 1215.",
+   "zoom": 11
+  },
+  {
+   "id": "oldwindsor",
+   "name": "Old Windsor",
+   "lat": 51.461,
+   "lon": -0.5755,
+   "region": "Middle",
+   "names": [
+    "Old Windsor"
+   ],
+   "about": "Past the Bells of Ouseley inn to Old Windsor Lock.",
+   "zoom": 11
+  },
+  {
+   "id": "datchet",
+   "name": "Datchet",
+   "lat": 51.483,
+   "lon": -0.5785,
+   "region": "Middle",
+   "names": [
+    "Datchet"
+   ],
+   "about": "Scene of an earlier night spent hunting for beds.",
+   "zoom": 11
+  },
+  {
+   "id": "monkey",
+   "name": "Below Monkey Island",
+   "lat": 51.499,
+   "lon": -0.684,
+   "region": "Middle",
+   "names": [
+    "Monkey Island"
+   ],
+   "about": "Lunch, and no mustard.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "maidenhead",
+   "name": "Maidenhead",
+   "lat": 51.524,
+   "lon": -0.701,
+   "region": "Middle",
+   "names": [
+    "Maidenhead"
+   ],
+   "about": "Too showy for J.’s taste.",
+   "zoom": 11
+  },
+  {
+   "id": "cookham",
+   "name": "Cookham",
+   "lat": 51.5615,
+   "lon": -0.704,
+   "region": "Middle",
+   "names": [
+    "Cookham"
+   ],
+   "about": "Tea in the backwater just below the village, after the Cliveden woods.",
+   "zoom": 11
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow",
+   "lat": 51.567,
+   "lon": -0.774,
+   "region": "Middle",
+   "names": [
+    "Marlow"
+   ],
+   "about": "Sunday night at the Crown.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "bisham",
+   "name": "Bisham Abbey",
+   "lat": 51.5592,
+   "lon": -0.779,
+   "region": "Middle",
+   "names": [
+    "Bisham"
+   ],
+   "about": "Old abbey house and church just above Marlow.",
+   "zoom": 11
+  },
+  {
+   "id": "medmenham",
+   "name": "Medmenham Abbey",
+   "lat": 51.551,
+   "lon": -0.8395,
+   "region": "Middle",
+   "names": [
+    "Medmenham"
+   ],
+   "about": "Once the haunt of the “Hell Fire Club.”",
+   "zoom": 11
+  },
+  {
+   "id": "hambledon",
+   "name": "Hambledon Lock",
+   "lat": 51.5612,
+   "lon": -0.8735,
+   "region": "Middle",
+   "names": [
+    "Hambledon"
+   ],
+   "about": "The lock-keeper offers them all the water they like.",
+   "zoom": 11
+  },
+  {
+   "id": "henley",
+   "name": "Henley",
+   "lat": 51.5378,
+   "lon": -0.9005,
+   "region": "Middle",
+   "names": [
+    "Henley"
+   ],
+   "about": "Getting ready for the regatta.",
+   "zoom": 11
+  },
+  {
+   "id": "wargrave",
+   "name": "Wargrave",
+   "lat": 51.4995,
+   "lon": -0.8745,
+   "region": "Middle",
+   "names": [
+    "Wargrave"
+   ],
+   "about": "A shortcut by the backwater, and lunch in a meadow.",
+   "zoom": 11
+  },
+  {
+   "id": "sonning",
+   "name": "Sonning",
+   "lat": 51.4755,
+   "lon": -0.9135,
+   "region": "Middle",
+   "names": [
+    "Sonning"
+   ],
+   "about": "The prettiest village on the river, in J.’s view.",
+   "zoom": 11
+  },
+  {
+   "id": "shiplake",
+   "name": "Shiplake islands",
+   "lat": 51.4975,
+   "lon": -0.8835,
+   "region": "Middle",
+   "names": [
+    "Shiplake",
+    "Skiplake"
+   ],
+   "about": "Night’s mooring, and the home of the swans.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.4625,
+   "lon": -0.966,
+   "region": "Upper",
+   "names": [
+    "Reading"
+   ],
+   "about": "Dirty and dismal from the river, says J.; here a launch takes them in tow.",
+   "zoom": 11
+  },
+  {
+   "id": "mapledurham",
+   "name": "Mapledurham",
+   "lat": 51.4852,
+   "lon": -1.0378,
+   "region": "Upper",
+   "names": [
+    "Mapledurham"
+   ],
+   "about": "A glorious stretch begins.",
+   "zoom": 11
+  },
+  {
+   "id": "pangbourne",
+   "name": "Pangbourne",
+   "lat": 51.4862,
+   "lon": -1.087,
+   "region": "Upper",
+   "names": [
+    "Pangbourne"
+   ],
+   "about": "Home of the Swan inn, and the railway station.",
+   "zoom": 11
+  },
+  {
+   "id": "goring",
+   "name": "Goring and Streatley",
+   "lat": 51.5225,
+   "lon": -1.142,
+   "region": "Upper",
+   "names": [
+    "Goring",
+    "Streatley"
+   ],
+   "about": "Twin villages facing each other across the river.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "wallingford",
+   "name": "Wallingford",
+   "lat": 51.6003,
+   "lon": -1.121,
+   "region": "Upper",
+   "names": [
+    "Wallingford"
+   ],
+   "about": "An ancient walled town.",
+   "zoom": 11
+  },
+  {
+   "id": "days",
+   "name": "Day’s Lock and Dorchester",
+   "lat": 51.639,
+   "lon": -1.178,
+   "region": "Upper",
+   "names": [
+    "Day’s Lock",
+    "Dorchester"
+   ],
+   "about": "Dorchester lies half a mile from the river, across the fields from Day’s Lock.",
+   "zoom": 11
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton Hampden",
+   "lat": 51.6553,
+   "lon": -1.211,
+   "region": "Upper",
+   "names": [
+    "Clifton Hampden",
+    "Clifton"
+   ],
+   "about": "A pretty village with the thatched Barley Mow inn by the bridge.",
+   "zoom": 11
+  },
+  {
+   "id": "culham",
+   "name": "Culham",
+   "lat": 51.6515,
+   "lon": -1.2715,
+   "region": "Upper",
+   "names": [
+    "Culham"
+   ],
+   "about": "A night under canvas in the backwater.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "abingdon",
+   "name": "Abingdon",
+   "lat": 51.6695,
+   "lon": -1.2805,
+   "region": "Upper",
+   "names": [
+    "Abingdon"
+   ],
+   "about": "The river passes right by the streets.",
+   "zoom": 11
+  },
+  {
+   "id": "nuneham",
+   "name": "Nuneham Park",
+   "lat": 51.68,
+   "lon": -1.238,
+   "region": "Upper",
+   "names": [
+    "Nuneham"
+   ],
+   "about": "A lovely reach and a great house.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "sandford",
+   "name": "Sandford Lock",
+   "lat": 51.7095,
+   "lon": -1.2325,
+   "region": "Upper",
+   "names": [
+    "Sandford lasher"
+   ],
+   "about": "The pool below the weir is notoriously dangerous.",
+   "zoom": 11
+  },
+  {
+   "id": "iffley",
+   "name": "Iffley Lock",
+   "lat": 51.729,
+   "lon": -1.24,
+   "region": "Upper",
+   "names": [
+    "Iffley"
+   ],
+   "about": "Lock and mill, a mile before Oxford.",
+   "zoom": 11
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.7462,
+   "lon": -1.256,
+   "region": "Upper",
+   "names": [
+    "Oxford"
+   ],
+   "about": "The turning point of the journey.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington station",
+   "lat": 51.516,
+   "lon": -0.1765,
+   "region": "London",
+   "names": [
+    "Paddington"
+   ],
+   "about": "Where the train from Pangbourne comes in.",
+   "zoom": 11
+  },
+  {
+   "id": "alhambra",
+   "name": "The Alhambra, Leicester Square",
+   "lat": 51.5105,
+   "lon": -0.1297,
+   "region": "London",
+   "names": [
+    "Alhambra"
+   ],
+   "about": "A night at the ballet in boating clothes.",
+   "zoom": 11
+  }
+ ],
+ "scenes": [
+  [
+   6,
+   "We got to Waterloo at eleven",
+   "waterloo"
+  ],
+  [
+   6,
+   "Our boat was waiting for us at Kingston",
+   "kingston"
+  ],
+  [
+   7,
+   "ran the boat on past Hampton Court",
+   "hamptoncourt"
+  ],
+  [
+   8,
+   "passing through Moulsey Lock",
+   "moulsey"
+  ],
+  [
+   8,
+   "wanted to get out at Hampton Church",
+   "hampton"
+  ],
+  [
+   9,
+   "under the willows by Kempton Park",
+   "kempton"
+  ],
+  [
+   9,
+   "We reached Sunbury Lock",
+   "sunbury"
+  ],
+  [
+   9,
+   "We sculled up to Walton",
+   "walton"
+  ],
+  [
+   9,
+   "Halliford and Shepperton are both",
+   "shepperton"
+  ],
+  [
+   9,
+   "The lock is just opposite the town",
+   "weybridge"
+  ],
+  [
+   10,
+   "towed us steadily on to Penton Hook",
+   "penton"
+  ],
+  [
+   11,
+   "George had towed us up to Staines",
+   "staines"
+  ],
+  [
+   11,
+   "a very pleasant nook under a great elm-tree",
+   "picnic"
+  ],
+  [
+   13,
+   "We went over to Magna Charta Island",
+   "magna"
+  ],
+  [
+   13,
+   "From Picnic Point to Old Windsor Lock",
+   "oldwindsor"
+  ],
+  [
+   13,
+   "and as we were passing Datchet",
+   "datchet"
+  ],
+  [
+   13,
+   "a little below Monkey Island",
+   "monkey"
+  ],
+  [
+   13,
+   "never paused till we reached Maidenhead",
+   "maidenhead"
+  ],
+  [
+   13,
+   "We pulled up in the backwater, just below Cookham",
+   "cookham"
+  ],
+  [
+   13,
+   "brought us up to Marlow",
+   "marlow"
+  ],
+  [
+   14,
+   "is passed on the right bank",
+   "bisham"
+  ],
+  [
+   14,
+   "is what is left of Medmenham Abbey",
+   "medmenham"
+  ],
+  [
+   14,
+   "short of water at Hambledon Lock",
+   "hambledon"
+  ],
+  [
+   14,
+   "We went up the backwater to Wargrave",
+   "wargrave"
+  ],
+  [
+   15,
+   "We got out at Sonning",
+   "sonning"
+  ],
+  [
+   15,
+   "go back to one of the Shiplake islands",
+   "shiplake"
+  ],
+  [
+   15,
+   "settled to go for a mouch round Henley",
+   "henley"
+  ],
+  [
+   15,
+   "Just when we had given up all hope, then",
+   "shiplake"
+  ],
+  [
+   17,
+   "We came in sight of Reading",
+   "reading"
+  ],
+  [
+   17,
+   "but from Mapledurham up to Streatley",
+   "mapledurham"
+  ],
+  [
+   17,
+   "The neighbourhood of Pangbourne",
+   "pangbourne"
+  ],
+  [
+   17,
+   "went up into Streatley, and lunched",
+   "goring"
+  ],
+  [
+   18,
+   "went for a walk to Wallingford",
+   "wallingford"
+  ],
+  [
+   18,
+   "coming home, we called in at a little riverside inn",
+   "goring"
+  ],
+  [
+   19,
+   "We left Streatley early the next morning",
+   "goring"
+  ],
+  [
+   19,
+   "We passed through Iffley Lock",
+   "iffley"
+  ],
+  [
+   19,
+   "set to work on our last mile",
+   "oxford"
+  ],
+  [
+   20,
+   "we started from Oxford upon our homeward journey",
+   "oxford"
+  ],
+  [
+   20,
+   "a little below Day’s Lock",
+   "days"
+  ],
+  [
+   20,
+   "We were a little past Goring then",
+   "goring"
+  ],
+  [
+   20,
+   "creeping stealthily from the boathouse",
+   "pangbourne"
+  ],
+  [
+   20,
+   "We reached Paddington at seven",
+   "paddington"
+  ],
+  [
+   20,
+   "We attracted a good deal of attention at the Alhambra",
+   "alhambra"
+  ],
+  [
+   19,
+   "Wallingford, six miles above Streatley",
+   "wallingford"
+  ],
+  [
+   19,
+   "Dorchester stands half a mile from the river",
+   "days"
+  ],
+  [
+   19,
+   "itself a wonderfully pretty village",
+   "clifton"
+  ],
+  [
+   19,
+   "the river passes by the streets",
+   "abingdon"
+  ],
+  [
+   19,
+   "is a lovely stretch",
+   "nuneham"
+  ],
+  [
+   19,
+   "The pool under Sandford lasher",
+   "sandford"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "out we shot on to the waters",
+   [
+    "kingston",
+    "hamptoncourt",
+    "moulsey"
+   ],
+   "Setting out from Kingston"
+  ],
+  [
+   9,
+   "We sculled up to Walton",
+   [
+    "sunbury",
+    "walton",
+    "shepperton",
+    "weybridge"
+   ],
+   "Up to meet George"
+  ],
+  [
+   13,
+   "never paused till we reached Maidenhead",
+   [
+    "monkey",
+    "maidenhead",
+    "cookham",
+    "marlow"
+   ],
+   "Sunday’s run to Marlow"
+  ],
+  [
+   14,
+   "Our departure from Marlow I regard",
+   [
+    "marlow",
+    "medmenham",
+    "hambledon",
+    "henley",
+    "wargrave"
+   ],
+   "Monday: Marlow to Wargrave"
+  ],
+  [
+   17,
+   "they towed us up to within about a mile of Streatley",
+   [
+    "reading",
+    "mapledurham",
+    "pangbourne",
+    "goring"
+   ],
+   "Towed by a steam launch"
+  ],
+  [
+   19,
+   "We left Streatley early the next morning",
+   [
+    "goring",
+    "wallingford",
+    "days",
+    "clifton",
+    "culham",
+    "abingdon",
+    "nuneham",
+    "sandford",
+    "iffley",
+    "oxford"
+   ],
+   "The last reaches to Oxford"
+  ],
+  [
+   20,
+   "we started from Oxford upon our homeward journey",
+   [
+    "oxford",
+    "iffley",
+    "sandford",
+    "nuneham",
+    "abingdon",
+    "culham",
+    "clifton",
+    "days"
+   ],
+   "Homeward in the rain"
+  ],
+  [
+   20,
+   "we decided to paddle on to Pangbourne",
+   [
+    "days",
+    "wallingford",
+    "goring",
+    "pangbourne"
+   ],
+   "The second wet day"
+  ],
+  [
+   20,
+   "We reached Paddington at seven",
+   [
+    "pangbourne",
+    "paddington",
+    "alhambra"
+   ],
+   "Back to town by train"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "from Kingston",
+   "kingston"
+  ],
+  [
+   5,
+   "tried to get away from it at Marlow",
+   "marlow"
+  ],
+  [
+   7,
+   "ran the boat on past Hampton Court",
+   "hamptoncourt"
+  ],
+  [
+   10,
+   "we were pulling down to Goring",
+   "goring"
+  ],
+  [
+   20,
+   "There are plenty of dogs in the town of Oxford",
+   "oxford"
+  ]
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "id": "places",
+ "title": "Places",
+ "description": "The towns of the story and a few places named in it.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Fitz Hugh Ludlow",
+ "start": "pough",
+ "trail": false,
+ "view": {
+  "center": [
+   -75,
+   42
+  ],
+  "zoom": 5.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "ny",
+   "New York State",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "far",
+   "Named or imagined abroad",
+   [
+    "India",
+    "Italy",
+    "Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "pough",
+   "name": "Poughkeepsie",
+   "lat": 41.7,
+   "lon": -73.92,
+   "region": "New York",
+   "names": [],
+   "about": "The town on the Hudson that the book calls P——, usually identified as Poughkeepsie, where the first experiments take place.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "sch",
+   "name": "Schenectady",
+   "lat": 42.81,
+   "lon": -73.94,
+   "region": "New York",
+   "names": [
+    "Schenectady"
+   ],
+   "about": "Home of Union College, where Ludlow spends most of his hashish life.",
+   "zoom": 7,
+   "approx": false,
+   "major": true
+  },
+  {
+   "id": "nyc",
+   "name": "New York City",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "New York",
+   "names": [
+    "New York",
+    "Broadway"
+   ],
+   "about": "Ludlow’s birthplace, reached in the story by a night steamer down the Hudson.",
+   "zoom": 7,
+   "approx": false,
+   "major": false
+  },
+  {
+   "id": "niag",
+   "name": "Niagara Falls",
+   "lat": 43.08,
+   "lon": -79.07,
+   "region": "New York",
+   "names": [
+    "Niagara",
+    "Goat Island"
+   ],
+   "about": "Visited without hashish; its rapids, falls, and stone face haunt later dreams.",
+   "zoom": 7,
+   "approx": false,
+   "major": true
+  },
+  {
+   "id": "water",
+   "name": "Watertown",
+   "lat": 43.97,
+   "lon": -75.91,
+   "region": "New York",
+   "names": [],
+   "about": "Usually identified as the town the book calls W——, where Ludlow teaches.",
+   "zoom": 7,
+   "approx": true,
+   "major": false
+  },
+  {
+   "id": "roslyn",
+   "name": "Roslyn",
+   "lat": 40.8,
+   "lon": -73.65,
+   "region": "New York",
+   "names": [
+    "Roslyn"
+   ],
+   "about": "Long Island home of Dr. J. W. Palmer.",
+   "zoom": 7,
+   "approx": false,
+   "major": false
+  },
+  {
+   "id": "calc",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "India",
+   "names": [
+    "Calcutta"
+   ],
+   "about": "Where O’Shaughnessy and Palmer studied the drug.",
+   "zoom": 7,
+   "approx": false,
+   "major": false
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.34,
+   "region": "Italy",
+   "names": [
+    "Venice"
+   ],
+   "about": "Its lagoons appear in the first night’s visions.",
+   "zoom": 7,
+   "approx": false,
+   "major": false
+  },
+  {
+   "id": "kash",
+   "name": "Kashmir",
+   "lat": 34.08,
+   "lon": 74.8,
+   "region": "Asia",
+   "names": [
+    "Cashmere"
+   ],
+   "about": "Ludlow’s “Cashmere,” seen in a vision from an ordinary hill on the Hudson.",
+   "zoom": 7,
+   "approx": false,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "pough"
+  ],
+  [
+   8,
+   "went to live in the town of Schenectady",
+   "sch"
+  ],
+  [
+   15,
+   "until we reached the pier",
+   "nyc"
+  ],
+  [
+   21,
+   "I spent a short time at Niagara",
+   "niag"
+  ],
+  [
+   23,
+   "a cry had gone up for a teacher",
+   "water"
+  ]
+ ],
+ "routes": [
+  [
+   15,
+   "accompanied by several of my friends",
+   [
+    "sch",
+    "nyc"
+   ],
+   "Down the Hudson by steamer"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "I was on the steps of a palace",
+   "pough"
+  ],
+  [
+   31,
+   "of Roslyn, Long Island",
+   "roslyn"
+  ],
+  [
+   4,
+   "moonlit lagoons of Venice",
+   "venice"
+  ],
+  [
+   7,
+   "beheld Cashmere sleeping",
+   "kash"
+  ]
+ ]
+}

@@ -1,0 +1,594 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Cloisterham, modeled on Rochester in Kent, and the London of the Inns, the docks, and the river.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "den",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   0.19,
+   51.45
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cloisterham",
+   "name": "Cloisterham",
+   "lat": 51.389,
+   "lon": 0.5033,
+   "region": "Cloisterham",
+   "about": "Dickens’s invented cathedral town, usually identified with Rochester in Kent.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0002",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0030",
+    "c006-p0001",
+    "c007-p0030",
+    "c008-p0003",
+    "c009-p0003",
+    "c010-p0034",
+    "c011-p0002",
+    "c012-p0001",
+    "c013-p0010",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0035",
+    "c017-p0060",
+    "c018-h",
+    "c019-p0002",
+    "c020-p0008",
+    "c021-p0001",
+    "c022-p0106",
+    "c023-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "gatehouse",
+   "name": "The Gate-house",
+   "lat": 51.3893,
+   "lon": 0.5046,
+   "region": "Cloisterham",
+   "about": "Jasper’s rooms over an archway by the Close, placed by one of Rochester’s old gates.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0019",
+    "c003-p0010",
+    "c005-p0068",
+    "c008-p0030",
+    "c009-p0093",
+    "c010-p0086",
+    "c012-p0003",
+    "c013-p0012",
+    "c014-p0003",
+    "c018-p0042",
+    "c023-p0004"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "nuns",
+   "name": "The Nuns’ House",
+   "lat": 51.3884,
+   "lon": 0.5063,
+   "region": "Cloisterham",
+   "about": "Miss Twinkleton’s school for young ladies, often identified with Eastgate House in Rochester.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0138",
+    "c003-h",
+    "c004-p0004",
+    "c006-p0034",
+    "c007-p0068",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0034",
+    "c011-p0059",
+    "c013-p0001",
+    "c014-p0014",
+    "c019-p0001",
+    "c023-p0116"
+   ],
+   "first": "c002-p0138"
+  },
+  {
+   "id": "corner",
+   "name": "Minor Canon Corner",
+   "lat": 51.388,
+   "lon": 0.5028,
+   "region": "Cloisterham",
+   "about": "The quiet nook where the Crisparkles live, like Minor Canon Row in Rochester.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-h",
+    "c007-p0080",
+    "c008-p0030",
+    "c010-p0035",
+    "c012-p0053",
+    "c014-p0002",
+    "c017-p0082",
+    "c021-p0003",
+    "c023-p0196"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "weir",
+   "name": "Cloisterham Weir",
+   "lat": 51.37,
+   "lon": 0.475,
+   "region": "Cloisterham",
+   "about": "Two miles upriver, where Mr. Crisparkle takes his cold plunges. Its position here is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0001",
+    "c010-p0034",
+    "c016-p0035"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "den",
+   "name": "The opium den",
+   "lat": 51.511,
+   "lon": -0.056,
+   "region": "London",
+   "about": "A miserable court in east London, near the docks. The exact spot is not given.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "staple",
+   "name": "Staple Inn",
+   "lat": 51.5182,
+   "lon": -0.1112,
+   "region": "London",
+   "about": "An old Inn of Chancery on Holborn, where Mr. Grewgious has his chambers.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c011-p0001",
+    "c013-p0011",
+    "c017-p0049",
+    "c020-p0016",
+    "c021-p0017"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "furnival",
+   "name": "Furnival’s Inn",
+   "lat": 51.5184,
+   "lon": -0.109,
+   "region": "London",
+   "about": "A former Inn across Holborn with a hotel, where Mr. Grewgious dines.",
+   "zoom": 15,
+   "named": [
+    "c011-p0012",
+    "c020-p0037",
+    "c022-p0056"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Southampton Street, Bloomsbury",
+   "lat": 51.5181,
+   "lon": -0.1214,
+   "region": "London",
+   "about": "Mrs. Billickin lets furnished rooms here. The street is now Southampton Place.",
+   "zoom": 15,
+   "named": [
+    "c022-p0065"
+   ],
+   "first": "c022-p0065"
+  },
+  {
+   "id": "aldersgate",
+   "name": "Aldersgate Street",
+   "lat": 51.518,
+   "lon": -0.0972,
+   "region": "London",
+   "about": "A small hotel behind this street, near the General Post Office.",
+   "zoom": 15,
+   "named": [
+    "c023-p0007"
+   ],
+   "first": "c023-p0006"
+  },
+  {
+   "id": "temple",
+   "name": "Temple Stairs",
+   "lat": 51.5107,
+   "lon": -0.1115,
+   "region": "London",
+   "about": "Steps down to the Thames, where Mr. Tartar keeps a boat.",
+   "zoom": 15,
+   "named": [
+    "c022-p0102"
+   ],
+   "first": "c022-p0102"
+  },
+  {
+   "id": "haven",
+   "name": "The Haven of Philanthropy",
+   "lat": 51.514,
+   "lon": -0.1,
+   "region": "London",
+   "about": "The London offices of Mr. Honeythunder’s society. The book gives no address, so the spot here is a guess.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c006-p0016",
+    "c017-p0001"
+   ],
+   "first": "c006-p0016"
+  },
+  {
+   "id": "greenhithe",
+   "name": "Greenhithe",
+   "lat": 51.4505,
+   "lon": 0.28,
+   "region": "England",
+   "about": "A riverside village in Kent, near where Mr. Tartar’s yacht lies.",
+   "zoom": 7,
+   "named": [
+    "c022-p0105"
+   ],
+   "first": "c022-p0105"
+  },
+  {
+   "id": "wells",
+   "name": "Tunbridge Wells",
+   "lat": 51.1324,
+   "lon": 0.2637,
+   "region": "England",
+   "about": "A spa town, scene of Miss Twinkleton’s remembered season.",
+   "zoom": 7,
+   "named": [
+    "c003-p0007"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.6309,
+   "lon": 1.2974,
+   "region": "England",
+   "about": "Near the farm that sends Mr. Grewgious his Christmas turkey.",
+   "zoom": 7,
+   "named": [
+    "c009-p0086",
+    "c020-p0074"
+   ],
+   "first": "c009-p0086"
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon",
+   "lat": 7.29,
+   "lon": 80.63,
+   "region": "Abroad",
+   "about": "Now Sri Lanka, where Neville and Helena Landless grew up.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c007-p0005"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.04,
+   "lon": 31.24,
+   "region": "Abroad",
+   "about": "Where Edwin expects to go as an engineer.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c003-p0096",
+    "c004-p0021",
+    "c008-p0005"
+   ],
+   "first": "c003-p0096"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "den"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c002-p0027",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "mention",
+   "place": "wells"
+  },
+  {
+   "at": "c003-p0096",
+   "kind": "mention",
+   "place": "egypt"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c005-p0068",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "corner"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "mention",
+   "place": "ceylon"
+  },
+  {
+   "at": "c007-p0069",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c008-p0033",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c009-p0086",
+   "kind": "mention",
+   "place": "norwich"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "corner"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "staple"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c014-p0090",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c016-p0035",
+   "kind": "scene",
+   "place": "weir"
+  },
+  {
+   "at": "c016-p0048",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "haven"
+  },
+  {
+   "at": "c017-p0049",
+   "kind": "scene",
+   "place": "staple"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "nuns"
+  },
+  {
+   "at": "c020-p0010",
+   "kind": "route",
+   "route": [
+    "nuns",
+    "staple"
+   ],
+   "label": "Rosa flees to London"
+  },
+  {
+   "at": "c020-p0018",
+   "kind": "scene",
+   "place": "staple"
+  },
+  {
+   "at": "c020-p0089",
+   "kind": "scene",
+   "place": "furnival"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "furnival"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "staple"
+  },
+  {
+   "at": "c022-p0065",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c022-p0102",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c022-p0105",
+   "kind": "mention",
+   "place": "greenhithe"
+  },
+  {
+   "at": "c022-p0107",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "route",
+   "route": [
+    "gatehouse",
+    "aldersgate",
+    "den"
+   ],
+   "label": "Jasper goes up to London"
+  },
+  {
+   "at": "c023-p0007",
+   "kind": "scene",
+   "place": "aldersgate"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "scene",
+   "place": "den"
+  },
+  {
+   "at": "c023-p0116",
+   "kind": "scene",
+   "place": "cloisterham"
+  },
+  {
+   "at": "c023-p0116",
+   "kind": "route",
+   "route": [
+    "den",
+    "cloisterham"
+   ],
+   "label": "The woman goes down to Cloisterham"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "cloisterham"
+  }
+ ]
+}

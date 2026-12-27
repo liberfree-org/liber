@@ -1,0 +1,596 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Braddon",
+ "description": "Follow the story across England and beyond as you read.",
+ "start": "audley",
+ "view": {
+  "center": [
+   -1.2,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 2,
+  "maxBounds": [
+   [
+    -20,
+    -50
+   ],
+   [
+    170,
+    66
+   ]
+  ],
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "essex",
+   "Essex",
+   [
+    "Essex"
+   ]
+  ],
+  [
+   "london",
+   "London and the Thames",
+   [
+    "London"
+   ]
+  ],
+  [
+   "south",
+   "Hampshire and the Isle of Wight",
+   [
+    "South"
+   ]
+  ],
+  [
+   "dorset",
+   "Dorsetshire",
+   [
+    "Dorset"
+   ]
+  ],
+  [
+   "north",
+   "The north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "audley",
+   "name": "Audley Court",
+   "lat": 51.665,
+   "lon": 0.4,
+   "region": "Essex",
+   "names": [
+    "Audley Court"
+   ],
+   "about": "Sir Michael’s rambling old house and the village beside it, in Essex.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true
+  },
+  {
+   "id": "mountstanning",
+   "name": "Mount Stanning",
+   "lat": 51.66,
+   "lon": 0.37,
+   "region": "Essex",
+   "names": [
+    "Mount Stanning"
+   ],
+   "about": "A lonely village on a hilltop, with a small inn called the Castle.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "brentwood",
+   "name": "Brentwood",
+   "lat": 51.62,
+   "lon": 0.305,
+   "region": "Essex",
+   "names": [
+    "Brentwood"
+   ],
+   "about": "An Essex market town on the railway to London.",
+   "zoom": 7
+  },
+  {
+   "id": "chelmsford",
+   "name": "Chelmsford",
+   "lat": 51.736,
+   "lon": 0.469,
+   "region": "Essex",
+   "names": [
+    "Chelmsford"
+   ],
+   "about": "The county town of Essex.",
+   "zoom": 7
+  },
+  {
+   "id": "temple",
+   "name": "Figtree Court, Temple",
+   "lat": 51.512,
+   "lon": -0.11,
+   "region": "London",
+   "names": [
+    "Figtree Court",
+    "Temple"
+   ],
+   "about": "Robert Audley’s chambers, among the lawyers of the Temple.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "westminster",
+   "name": "Bridge Street, Westminster",
+   "lat": 51.501,
+   "lon": -0.125,
+   "region": "London",
+   "names": [
+    "Bridge Street"
+   ],
+   "about": "A coffeehouse near the Houses of Parliament.",
+   "zoom": 13
+  },
+  {
+   "id": "shoreditch",
+   "name": "Shoreditch station",
+   "lat": 51.523,
+   "lon": -0.077,
+   "region": "London",
+   "names": [
+    "Shoreditch"
+   ],
+   "about": "The London end of the line into Essex.",
+   "zoom": 13
+  },
+  {
+   "id": "brompton",
+   "name": "West Brompton",
+   "lat": 51.488,
+   "lon": -0.192,
+   "region": "London",
+   "names": [
+    "Brompton"
+   ],
+   "about": "A western suburb of London, where Mrs. Vincent kept a school.",
+   "zoom": 13
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham Grove",
+   "lat": 51.476,
+   "lon": -0.082,
+   "region": "London",
+   "names": [
+    "Peckham"
+   ],
+   "about": "A quiet road in a suburb south of the Thames.",
+   "zoom": 13
+  },
+  {
+   "id": "teddington",
+   "name": "Teddington",
+   "lat": 51.428,
+   "lon": -0.325,
+   "region": "London",
+   "names": [
+    "Teddington"
+   ],
+   "about": "A village on the upper Thames, with green lawns running down to the water.",
+   "zoom": 12
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.902,
+   "lon": -1.404,
+   "region": "South",
+   "names": [
+    "Southampton"
+   ],
+   "about": "A busy port on the south coast.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.093,
+   "region": "South",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The naval port where travelers cross to the Isle of Wight.",
+   "zoom": 7
+  },
+  {
+   "id": "ventnor",
+   "name": "Ventnor",
+   "lat": 50.595,
+   "lon": -1.206,
+   "region": "South",
+   "names": [
+    "Ventnor"
+   ],
+   "about": "A seaside town on the Isle of Wight.",
+   "zoom": 7
+  },
+  {
+   "id": "grangeheath",
+   "name": "Grange Heath",
+   "lat": 50.68,
+   "lon": -2.16,
+   "region": "Dorset",
+   "names": [
+    "Grange Heath"
+   ],
+   "about": "Harcourt Talboys’s square redbrick mansion, near a small Dorset village.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "wareham",
+   "name": "Wareham",
+   "lat": 50.687,
+   "lon": -2.11,
+   "region": "Dorset",
+   "names": [
+    "Wareham"
+   ],
+   "about": "A small Dorset town with a railway station.",
+   "zoom": 7
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.995,
+   "region": "North",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port for emigrant ships.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "wildernsea",
+   "name": "Wildernsea",
+   "lat": 53.73,
+   "lon": 0.03,
+   "region": "North",
+   "names": [
+    "Wildernsea"
+   ],
+   "about": "A bleak little seaport on the Yorkshire coast.",
+   "zoom": 9,
+   "fictional": true
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "North",
+   "names": [
+    "Harrowgate",
+    "Harrogate"
+   ],
+   "about": "A Yorkshire spa town, spelled Harrowgate in the book.",
+   "zoom": 7
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.934,
+   "lon": 30.335,
+   "region": "Abroad",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The capital of Russia.",
+   "zoom": 5
+  },
+  {
+   "id": "villebrumeuse",
+   "name": "Villebrumeuse",
+   "lat": 50.6,
+   "lon": 4.2,
+   "region": "Abroad",
+   "names": [
+    "Villebrumeuse"
+   ],
+   "about": "An old, quiet town in Belgium, reached by road from Brussels.",
+   "zoom": 8,
+   "fictional": true
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Abroad",
+   "names": [
+    "Sydney"
+   ],
+   "about": "The Australian port from which the Argus sailed.",
+   "zoom": 4
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "audley"
+  ],
+  [
+   4,
+   null,
+   "temple"
+  ],
+  [
+   5,
+   null,
+   "ventnor"
+  ],
+  [
+   6,
+   null,
+   "ventnor"
+  ],
+  [
+   7,
+   null,
+   "temple"
+  ],
+  [
+   7,
+   "under the windows of the Sun Inn",
+   "audley"
+  ],
+  [
+   8,
+   null,
+   "audley"
+  ],
+  [
+   11,
+   null,
+   "audley"
+  ],
+  [
+   12,
+   null,
+   "temple"
+  ],
+  [
+   12,
+   "It was growing dusk when he reached Southampton",
+   "southampton"
+  ],
+  [
+   13,
+   null,
+   "temple"
+  ],
+  [
+   13,
+   "It was eight o’clock in the evening when Robert got into Liverpool",
+   "liverpool"
+  ],
+  [
+   14,
+   null,
+   "temple"
+  ],
+  [
+   15,
+   null,
+   "mountstanning"
+  ],
+  [
+   16,
+   null,
+   "audley"
+  ],
+  [
+   17,
+   null,
+   "mountstanning"
+  ],
+  [
+   19,
+   null,
+   "temple"
+  ],
+  [
+   20,
+   "Brigsome’s Terrace was",
+   "southampton"
+  ],
+  [
+   21,
+   null,
+   "southampton"
+  ],
+  [
+   22,
+   null,
+   "grangeheath"
+  ],
+  [
+   24,
+   "reached Waterloo Bridge an hour or two",
+   "temple"
+  ],
+  [
+   25,
+   null,
+   "temple"
+  ],
+  [
+   25,
+   "a rapid journey to Audley Court",
+   "audley"
+  ],
+  [
+   26,
+   null,
+   "brompton"
+  ],
+  [
+   27,
+   null,
+   "wildernsea"
+  ],
+  [
+   28,
+   null,
+   "audley"
+  ],
+  [
+   32,
+   null,
+   "mountstanning"
+  ],
+  [
+   33,
+   null,
+   "audley"
+  ],
+  [
+   37,
+   null,
+   "villebrumeuse"
+  ],
+  [
+   38,
+   null,
+   "temple"
+  ],
+  [
+   39,
+   null,
+   "mountstanning"
+  ],
+  [
+   40,
+   null,
+   "grangeheath"
+  ],
+  [
+   40,
+   "So Robert Audley went back to London",
+   "temple"
+  ],
+  [
+   41,
+   null,
+   "teddington"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   null,
+   [
+    "sydney",
+    "liverpool"
+   ],
+   "The Argus sails for England"
+  ],
+  [
+   5,
+   null,
+   [
+    "temple",
+    "portsmouth",
+    "ventnor"
+   ],
+   "To the Isle of Wight"
+  ],
+  [
+   13,
+   "The Liverpool express had started half an hour",
+   [
+    "temple",
+    "liverpool"
+   ],
+   "Robert follows George’s trail"
+  ],
+  [
+   20,
+   "Brigsome’s Terrace was",
+   [
+    "temple",
+    "southampton"
+   ],
+   "To Southampton"
+  ],
+  [
+   22,
+   null,
+   [
+    "southampton",
+    "wareham",
+    "grangeheath"
+   ],
+   "To Dorsetshire"
+  ],
+  [
+   27,
+   null,
+   [
+    "temple",
+    "wildernsea"
+   ],
+   "North to Yorkshire"
+  ],
+  [
+   37,
+   null,
+   [
+    "audley",
+    "villebrumeuse"
+   ],
+   "To Belgium"
+  ]
+ ],
+ "mentions": []
+}

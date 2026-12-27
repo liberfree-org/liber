@@ -1,0 +1,519 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The town and its roads, and the wider world the characters talk about.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented places around the town are put roughly near Staraya Russa, and routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dostoevsky",
+ "start": "town",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   35,
+   52
+  ],
+  "zoom": 2.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "town",
+   "The town and its neighborhood",
+   [
+    "Town"
+   ]
+  ],
+  [
+   "russia",
+   "Russia",
+   [
+    "Russia"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "town",
+   "name": "The town (modeled on Staraya Russa)",
+   "lat": 57.99,
+   "lon": 31.36,
+   "region": "Town",
+   "names": [
+    "our town",
+    "Skotoprigonyevsk"
+   ],
+   "about": "The country town where almost everything happens. Dostoevsky drew it from Staraya Russa, south of Lake Ilmen, where he had a summer house and wrote much of the book.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "monastery",
+   "name": "The monastery",
+   "lat": 57.985,
+   "lon": 31.3,
+   "region": "Town",
+   "names": [
+    "monastery"
+   ],
+   "about": "The monastery just outside the town, with its hermitage where the elder lives. It is invented and placed roughly.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "mokroe",
+   "name": "Mokroe",
+   "lat": 57.82,
+   "lon": 31.65,
+   "region": "Town",
+   "names": [
+    "Mokroe"
+   ],
+   "about": "A large village with an inn, a little more than twenty versts from the town.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "chermashnya",
+   "name": "Tchermashnya",
+   "lat": 57.93,
+   "lon": 30.95,
+   "region": "Town",
+   "names": [
+    "Tchermashnya"
+   ],
+   "about": "A village where Fyodor owns land and a wood. The name comes from a village of Dostoevsky’s own father; its position here is a guess.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "volovya",
+   "name": "Volovya station",
+   "lat": 57.95,
+   "lon": 31.1,
+   "region": "Town",
+   "names": [
+    "Volovya"
+   ],
+   "about": "The posting station on the way to Tchermashnya. Placed roughly.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "petersburg",
+   "name": "Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "Russia",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The capital of the Russian Empire, home of newspapers, courts, and new ideas.",
+   "major": true
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Russia",
+   "names": [
+    "Moscow"
+   ],
+   "about": "The old capital, where Ivan and Katerina have connections.",
+   "major": true
+  },
+  {
+   "id": "optina",
+   "name": "Optina Pustyn",
+   "lat": 54.05,
+   "lon": 35.83,
+   "region": "Russia",
+   "names": [
+    "Optin"
+   ],
+   "about": "A real monastery near Kozelsk, famous for its elders, and a model for Father Zossima’s."
+  },
+  {
+   "id": "smolensk",
+   "name": "Smolensk",
+   "lat": 54.78,
+   "lon": 32.05,
+   "region": "Russia",
+   "names": [
+    "Smolensk"
+   ],
+   "about": "A city and province in western Russia."
+  },
+  {
+   "id": "kostroma",
+   "name": "Kostroma",
+   "lat": 57.77,
+   "lon": 40.93,
+   "region": "Russia",
+   "names": [
+    "Kostroma"
+   ],
+   "about": "A town on the Volga, where Zossima began his life as a monk."
+  },
+  {
+   "id": "kiev",
+   "name": "Kiev",
+   "lat": 50.45,
+   "lon": 30.52,
+   "region": "Russia",
+   "names": [
+    "Kiev"
+   ],
+   "about": "An old holy city, with monasteries that drew pilgrims from all Russia."
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa",
+   "lat": 46.48,
+   "lon": 30.73,
+   "region": "Russia",
+   "names": [
+    "Odessa"
+   ],
+   "about": "A port on the Black Sea, where Fyodor spent several years."
+  },
+  {
+   "id": "caucasus",
+   "name": "The Caucasus",
+   "lat": 42.9,
+   "lon": 44.6,
+   "region": "Russia",
+   "names": [
+    "Caucasus"
+   ],
+   "about": "Mountain frontier of the empire, where young officers served.",
+   "approx": true
+  },
+  {
+   "id": "obdorsk",
+   "name": "Obdorsk",
+   "lat": 66.53,
+   "lon": 66.6,
+   "region": "Russia",
+   "names": [
+    "Obdorsk"
+   ],
+   "about": "Now Salekhard, on the Arctic Circle."
+  },
+  {
+   "id": "siberia",
+   "name": "Siberia",
+   "lat": 58.2,
+   "lon": 68.25,
+   "region": "Russia",
+   "names": [
+    "Siberia"
+   ],
+   "about": "The vast land east of the Urals, where convicts and exiles were sent.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Miüsov lived, and a byword for Western ideas."
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2,
+   "lon": 6.14,
+   "region": "Abroad",
+   "names": [
+    "Geneva"
+   ],
+   "about": "The Swiss city of one of Ivan’s stories."
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.39,
+   "lon": -5.98,
+   "region": "Abroad",
+   "names": [
+    "Seville"
+   ],
+   "about": "The Spanish city where Ivan sets his poem."
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 37.07,
+   "lon": 15.29,
+   "region": "Abroad",
+   "names": [
+    "Syracuse"
+   ],
+   "about": "A port in Sicily with a mild climate."
+  },
+  {
+   "id": "athos",
+   "name": "Mount Athos",
+   "lat": 40.16,
+   "lon": 24.33,
+   "region": "Abroad",
+   "names": [
+    "Athos"
+   ],
+   "about": "The Greek peninsula of monasteries, center of Orthodox monastic life."
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.78,
+   "lon": 35.23,
+   "region": "Abroad",
+   "names": [
+    "Jerusalem"
+   ],
+   "about": "The holy city, a goal of Russian pilgrims."
+  },
+  {
+   "id": "america",
+   "name": "America",
+   "lat": 40.7,
+   "lon": -74.0,
+   "region": "Abroad",
+   "names": [
+    "America"
+   ],
+   "about": "To the characters, the far end of the world and a place to begin again. The marker is at New York.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "town"
+  ],
+  [
+   10,
+   null,
+   "monastery"
+  ],
+  [
+   19,
+   null,
+   "town"
+  ],
+  [
+   29,
+   "not much more than three-quarters of a mile",
+   "town"
+  ],
+  [
+   32,
+   null,
+   "monastery"
+  ],
+  [
+   33,
+   null,
+   "town"
+  ],
+  [
+   48,
+   null,
+   "monastery"
+  ],
+  [
+   53,
+   null,
+   "monastery"
+  ],
+  [
+   55,
+   null,
+   "town"
+  ],
+  [
+   56,
+   null,
+   "monastery"
+  ],
+  [
+   58,
+   null,
+   "town"
+  ],
+  [
+   59,
+   "So he must drive at full speed",
+   "chermashnya"
+  ],
+  [
+   60,
+   null,
+   "town"
+  ],
+  [
+   64,
+   null,
+   "mokroe"
+  ],
+  [
+   67,
+   null,
+   "town"
+  ],
+  [
+   69,
+   null,
+   "mokroe"
+  ],
+  [
+   78,
+   null,
+   "town"
+  ]
+ ],
+ "routes": [
+  [
+   46,
+   "Go to Tchermashnya on the way",
+   [
+    "town",
+    "volovya",
+    "chermashnya"
+   ],
+   "Fyodor’s errand: by Volovya to Tchermashnya"
+  ],
+  [
+   59,
+   "So he must drive at full speed",
+   [
+    "town",
+    "volovya",
+    "chermashnya"
+   ],
+   "Dmitri drives out after the timber merchant"
+  ],
+  [
+   63,
+   "was speeding along the road",
+   [
+    "town",
+    "mokroe"
+   ],
+   "The gallop to Mokroe"
+  ],
+  [
+   75,
+   "When the protocol had been signed",
+   [
+    "mokroe",
+    "town"
+   ],
+   "From Mokroe back to town"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "turned out to be in Petersburg",
+   "petersburg"
+  ],
+  [
+   5,
+   "had moved to Moscow",
+   "moscow"
+  ],
+  [
+   5,
+   "happened to return from Paris",
+   "paris"
+  ],
+  [
+   5,
+   "went to the Caucasus",
+   "caucasus"
+  ],
+  [
+   7,
+   "finally turned up in Odessa",
+   "odessa"
+  ],
+  [
+   8,
+   "celebrated Kozelski Optin",
+   "optina"
+  ],
+  [
+   8,
+   "to quit Athos",
+   "athos"
+  ],
+  [
+   8,
+   "go first to Jerusalem",
+   "jerusalem"
+  ],
+  [
+   13,
+   "from the far north, from Obdorsk",
+   "obdorsk"
+  ],
+  [
+   43,
+   "day laborer in Geneva",
+   "geneva"
+  ],
+  [
+   44,
+   "My story is laid in Spain, in Seville",
+   "seville"
+  ],
+  [
+   48,
+   "monastery at Kostroma",
+   "kostroma"
+  ],
+  [
+   60,
+   "This is from Kiev",
+   "kiev"
+  ],
+  [
+   64,
+   "the Province of Smolensk",
+   "smolensk"
+  ],
+  [
+   83,
+   "Why go to America",
+   "america"
+  ],
+  [
+   84,
+   "is in Sicily",
+   "syracuse"
+  ]
+ ]
+}

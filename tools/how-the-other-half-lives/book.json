@@ -4,7 +4,7 @@
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "The streets, gangs, charities, laws, rents and wages of 1880s New York, explained in a line or two, with a word where Riis’s language is a stereotype of his time.",
+   "about": "The streets, gangs, charities, laws, rents, and wages of 1880s New York, explained in a line or two, with a word where Riis’s language is a stereotype of his time.",
    "ai": true,
    "on": false
   },
@@ -12,7 +12,24 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "Tap a name to see who they are.",
+   "about": "Tap to see who the officials, reformers, landlords, and tenants in the book are.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Old New York",
+   "about": "The alleys, quarters, and islands of Riis’s city, with a switch to today’s streets, and the map button lights up when the book names a place.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Words of the tenements, the streets, and the sweatshops (growler, padrone, rookery, sweater), explained where they first appear on a page.",
    "ai": true,
    "on": false
   }
@@ -20,11 +37,19 @@
  "extras": [
   {
    "file": "people.html",
-   "title": "Characters"
+   "title": "Who’s who"
   },
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [

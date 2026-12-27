@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1862",
-  "edition": "2026-12-15",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-small-house-at-allington",
   "cover": "images/cover.jpg",
@@ -387,10 +387,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Millais’s illustrations for the story’s first publication, beside the scenes they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Entails and squires, clerks’ pay and promotion boards, Bloomsbury boardinghouses, earls’ daughters, money, and who’s who from the earlier Barsetshire novels, in a line or two.",
+      "about": "Entails, clerks’ pay, London lodgings, earls’ daughters, money, and faces from the earlier Barsetshire novels, in a line or two.",
       "ai": true,
       "on": false
     },
@@ -399,6 +407,23 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "Tap a name to see who they are, from the Great House and the Small House to Courcy Castle and Burton Crescent.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Allington and Guestwick, Courcy and Barchester, and Johnny Eames’s and Crosbie’s London on a map.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, legal, slang, and foreign words, from jointure and ha-ha to swell and hobbledehoy.",
       "ai": true,
       "on": false
     },
@@ -432,8 +457,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -452,6 +485,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -463,5 +508,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

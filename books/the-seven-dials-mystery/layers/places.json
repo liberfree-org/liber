@@ -1,0 +1,478 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of the story, from Jermyn Street to Scotland Yard and Seven Dials, and its country houses, which are invented and placed only roughly.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chimneys",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "jermyn",
+   "name": "103 Jermyn Street",
+   "lat": 51.5085,
+   "lon": -0.1375,
+   "region": "West",
+   "about": "Jimmy Thesiger’s rooms, where his valet Stevens presides.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c007-p0036",
+    "c033-p0053"
+   ],
+   "first": "c007-p0036"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Square",
+   "lat": 51.5074,
+   "lon": -0.1347,
+   "region": "West",
+   "about": "A quiet square near Jermyn Street, handy for leaving a car.",
+   "zoom": 15,
+   "named": [
+    "c029-p0084"
+   ],
+   "first": "c029-p0084"
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5128,
+   "lon": -0.1478,
+   "region": "West",
+   "about": "The Caterhams’ London house, in Mayfair.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c012-p0109",
+    "c015-p0018"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5093,
+   "lon": -0.1391,
+   "region": "West",
+   "about": "Bachelor chambers off Piccadilly, Ronny Devereux’s London address.",
+   "zoom": 15,
+   "named": [
+    "c006-p0021"
+   ],
+   "first": "c006-p0021"
+  },
+  {
+   "id": "harrods",
+   "name": "Harrods",
+   "lat": 51.4995,
+   "lon": -0.1633,
+   "region": "West",
+   "about": "The great department store in Knightsbridge.",
+   "zoom": 15,
+   "named": [
+    "c017-p0071",
+    "c020-p0006",
+    "c021-p0094"
+   ],
+   "first": "c017-p0071"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5023,
+   "lon": -0.1246,
+   "region": "Whitehall",
+   "about": "Headquarters of the Metropolitan Police, then on the Victoria Embankment, where Superintendent Battle has his room.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0071",
+    "c010-h",
+    "c013-p0035",
+    "c016-p0062",
+    "c017-p0071",
+    "c023-p0057"
+   ],
+   "first": "c006-p0071"
+  },
+  {
+   "id": "fo",
+   "name": "The Foreign Office",
+   "lat": 51.503,
+   "lon": -0.128,
+   "region": "Whitehall",
+   "about": "In Whitehall, where several of the young men are supposed to be at work.",
+   "zoom": 15,
+   "named": [
+    "c001-p0078",
+    "c006-p0022",
+    "c009-p0088",
+    "c033-p0003"
+   ],
+   "first": "c001-p0078"
+  },
+  {
+   "id": "sevendials",
+   "name": "Seven Dials",
+   "lat": 51.5138,
+   "lon": -0.127,
+   "region": "Dials",
+   "about": "The junction of seven streets near Covent Garden, once a notorious slum.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0082",
+    "c005-p0041",
+    "c006-h",
+    "c007-p0087",
+    "c008-p0067",
+    "c009-p0002",
+    "c010-p0027",
+    "c011-p0054",
+    "c012-p0136",
+    "c013-h",
+    "c014-h",
+    "c015-p0054",
+    "c017-p0053",
+    "c018-p0042",
+    "c022-p0095",
+    "c025-p0060",
+    "c029-p0091",
+    "c030-p0041",
+    "c031-h",
+    "c032-p0022",
+    "c033-p0002"
+   ],
+   "first": "c004-p0082"
+  },
+  {
+   "id": "club",
+   "name": "The Seven Dials Club",
+   "lat": 51.5167,
+   "lon": -0.1305,
+   "region": "Dials",
+   "about": "A night club at 14 Hunstanton Street, a street invented for the story, so its position here is a guess from Bill’s “round about Tottenham Court Road way.”",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0096",
+    "c013-p0001",
+    "c030-p0063"
+   ],
+   "first": "c011-p0096"
+  },
+  {
+   "id": "tcr",
+   "name": "Tottenham Court Road",
+   "lat": 51.5188,
+   "lon": -0.1315,
+   "region": "Dials",
+   "about": "The long shopping street north of Seven Dials.",
+   "zoom": 15,
+   "named": [
+    "c011-p0068"
+   ],
+   "first": "c011-p0068"
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon Street",
+   "lat": 51.5113,
+   "lon": -0.0904,
+   "region": "City",
+   "about": "A City station with a hotel where companies held their meetings.",
+   "zoom": 14,
+   "named": [
+    "c012-p0068"
+   ],
+   "first": "c012-p0068"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool Street",
+   "lat": 51.5177,
+   "lon": -0.0818,
+   "region": "City",
+   "about": "Another City station with a meeting-room hotel.",
+   "zoom": 14,
+   "named": [
+    "c012-p0068"
+   ],
+   "first": "c012-p0068"
+  },
+  {
+   "id": "chimneys",
+   "name": "Chimneys",
+   "lat": 51.85,
+   "lon": -0.85,
+   "region": "Country",
+   "about": "The Caterhams’ great country house, let for the time being to the Cootes. Invented; placed roughly.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0133",
+    "c006-p0022",
+    "c009-p0088",
+    "c010-p0006",
+    "c011-p0101",
+    "c012-h",
+    "c013-p0018",
+    "c014-p0050",
+    "c015-p0006",
+    "c016-p0035",
+    "c019-p0010",
+    "c023-p0102",
+    "c024-p0003",
+    "c025-p0044",
+    "c026-p0002",
+    "c028-p0103",
+    "c033-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "abbey",
+   "name": "Wyvern Abbey",
+   "lat": 51.89,
+   "lon": -0.78,
+   "region": "Country",
+   "about": "George Lomax’s country house. Invented; placed roughly, a few miles from Chimneys.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c014-p0059",
+    "c015-p0043",
+    "c016-p0001",
+    "c020-p0012"
+   ],
+   "first": "c014-p0059"
+  },
+  {
+   "id": "letherbury",
+   "name": "Letherbury",
+   "lat": 51.76,
+   "lon": -0.72,
+   "region": "Country",
+   "about": "A country house taken over from the Duke of Alton. Invented; placed roughly, not very far from Chimneys.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c025-p0075",
+    "c026-p0039",
+    "c027-p0001"
+   ],
+   "first": "c025-p0075"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "chimneys"
+  },
+  {
+   "at": "c001-p0119",
+   "kind": "mention",
+   "place": "fo"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "mention",
+   "place": "sevendials"
+  },
+  {
+   "at": "c006-p0021",
+   "kind": "mention",
+   "place": "albany"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c007-p0052",
+   "kind": "scene",
+   "place": "jermyn"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "jermyn"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "route",
+   "route": [
+    "jermyn",
+    "yard"
+   ],
+   "label": "Bundle drives from Jimmy’s rooms to Scotland Yard"
+  },
+  {
+   "at": "c010-p0029",
+   "kind": "mention",
+   "place": "sevendials"
+  },
+  {
+   "at": "c011-p0068",
+   "kind": "mention",
+   "place": "tcr"
+  },
+  {
+   "at": "c011-p0096",
+   "kind": "scene",
+   "place": "club"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "chimneys"
+  },
+  {
+   "at": "c012-p0068",
+   "kind": "mention",
+   "place": "cannon"
+  },
+  {
+   "at": "c012-p0109",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "club"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "route",
+   "route": [
+    "brook",
+    "club"
+   ],
+   "label": "Bundle goes to the club in her maid’s clothes"
+  },
+  {
+   "at": "c015-p0018",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "abbey"
+  },
+  {
+   "at": "c020-p0006",
+   "kind": "mention",
+   "place": "harrods"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "chimneys"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "letherbury"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "chimneys"
+  },
+  {
+   "at": "c029-p0084",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c029-p0084",
+   "kind": "route",
+   "route": [
+    "stjames",
+    "jermyn"
+   ],
+   "label": "Bill hurries to Jimmy’s rooms"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "chimneys"
+  },
+  {
+   "at": "c030-p0058",
+   "kind": "scene",
+   "place": "club"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "club"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "chimneys"
+  }
+ ]
+}
