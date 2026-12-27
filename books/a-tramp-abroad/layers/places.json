@@ -1,0 +1,711 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Twain’s tramp through Germany, Switzerland, France, and Italy.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "heidelberg",
+ "author": "Mark Twain",
+ "view": {
+  "center": [
+   8.8,
+   47.5
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.55,
+   "lon": 9.99,
+   "region": "Germany",
+   "about": "The port where the travelers land.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c010-p0013",
+    "c020-p0001",
+    "c046-p0026",
+    "c052-p0003",
+    "c055-p0041",
+    "c057-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "frankfurt",
+   "name": "Frankfurt am Main",
+   "lat": 50.11,
+   "lon": 8.68,
+   "region": "Germany",
+   "about": "Goethe’s birthplace, and the first stop on the way south.",
+   "zoom": 7,
+   "named": [
+    "c001-p0006",
+    "c046-p0027",
+    "c057-p0001"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "mannheim",
+   "name": "Mannheim",
+   "lat": 49.49,
+   "lon": 8.47,
+   "region": "Germany",
+   "about": "Where Twain goes to the theater and the opera.",
+   "zoom": 7,
+   "named": [
+    "c009-p0001",
+    "c010-p0005",
+    "c020-p0002",
+    "c055-p0054"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "heidelberg",
+   "name": "Heidelberg",
+   "lat": 49.41,
+   "lon": 8.71,
+   "region": "Germany",
+   "about": "University town on the Neckar, with a great ruined castle.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c004-p0001",
+    "c007-p0004",
+    "c010-p0005",
+    "c011-p0001",
+    "c014-p0002",
+    "c018-p0014",
+    "c019-p0060",
+    "c020-p0001",
+    "c021-p0040",
+    "c022-p0024",
+    "c023-p0050",
+    "c031-p0013",
+    "c038-p0005",
+    "c048-p0019",
+    "c053-h",
+    "c054-p0044",
+    "c055-p0002",
+    "c056-p0003",
+    "c057-p0004"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "heilbronn",
+   "name": "Heilbronn",
+   "lat": 49.14,
+   "lon": 9.22,
+   "region": "Germany",
+   "about": "The goal of the first walking tour, where the raft voyage begins.",
+   "zoom": 7,
+   "named": [
+    "c011-p0006",
+    "c012-p0002",
+    "c014-p0002",
+    "c047-p0023"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "dilsberg",
+   "name": "Dilsberg",
+   "lat": 49.4,
+   "lon": 8.83,
+   "region": "Germany",
+   "about": "A walled village on a hill above the Neckar.",
+   "zoom": 7,
+   "named": [
+    "c019-p0001"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.76,
+   "lon": 8.24,
+   "region": "Germany",
+   "about": "A fashionable spa town at the edge of the Black Forest.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c018-p0031",
+    "c020-p0010",
+    "c021-p0001",
+    "c022-p0001",
+    "c024-p0001"
+   ],
+   "first": "c018-p0031"
+  },
+  {
+   "id": "oppenau",
+   "name": "Oppenau",
+   "lat": 48.47,
+   "lon": 8.16,
+   "region": "Germany",
+   "about": "A Black Forest town reached on foot.",
+   "zoom": 7,
+   "named": [
+    "c023-p0001",
+    "c028-p0002"
+   ],
+   "first": "c023-h"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.05,
+   "lon": 8.31,
+   "region": "Switzerland",
+   "about": "The lake town where the Swiss tour begins.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c025-p0001",
+    "c026-p0002",
+    "c027-p0001",
+    "c028-p0001",
+    "c030-p0001",
+    "c031-p0001"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "rigi",
+   "name": "Rigi-Kulm",
+   "lat": 47.06,
+   "lon": 8.49,
+   "region": "Switzerland",
+   "about": "The summit of the Rigi, famous for its sunrise.",
+   "zoom": 7,
+   "named": [
+    "c027-p0003",
+    "c028-p0001",
+    "c029-p0001"
+   ],
+   "first": "c027-p0003"
+  },
+  {
+   "id": "interlaken",
+   "name": "Interlaken",
+   "lat": 46.69,
+   "lon": 7.85,
+   "region": "Switzerland",
+   "about": "Resort between two lakes, facing the Jungfrau.",
+   "zoom": 7,
+   "named": [
+    "c031-p0001",
+    "c033-p0001"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "kandersteg",
+   "name": "Kandersteg",
+   "lat": 46.49,
+   "lon": 7.67,
+   "region": "Switzerland",
+   "about": "The valley village below the Gemmi Pass.",
+   "zoom": 7,
+   "named": [
+    "c033-p0014",
+    "c034-p0006",
+    "c035-p0011"
+   ],
+   "first": "c033-h"
+  },
+  {
+   "id": "leuk",
+   "name": "Leukerbad",
+   "lat": 46.38,
+   "lon": 7.63,
+   "region": "Switzerland",
+   "about": "Hot baths where bathers sit for hours.",
+   "zoom": 7,
+   "named": [
+    "c035-p0022"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "zermatt",
+   "name": "Zermatt",
+   "lat": 46.02,
+   "lon": 7.75,
+   "region": "Switzerland",
+   "about": "The climbers’ village under the Matterhorn.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c033-p0007",
+    "c034-p0030",
+    "c035-p0047",
+    "c036-p0004",
+    "c037-p0011",
+    "c039-p0001",
+    "c041-p0002",
+    "c042-p0002"
+   ],
+   "first": "c033-p0007"
+  },
+  {
+   "id": "matterhorn",
+   "name": "Matterhorn",
+   "lat": 45.98,
+   "lon": 7.66,
+   "region": "Switzerland and Italy",
+   "about": "The great peak first climbed in 1865.",
+   "zoom": 7,
+   "named": [
+    "c034-p0018",
+    "c036-p0020",
+    "c037-p0020",
+    "c038-p0055",
+    "c041-p0001",
+    "c044-p0024"
+   ],
+   "first": "c034-p0018"
+  },
+  {
+   "id": "chillon",
+   "name": "Castle of Chillon",
+   "lat": 46.41,
+   "lon": 6.93,
+   "region": "Switzerland",
+   "about": "The lakeside castle of Byron’s prisoner.",
+   "zoom": 7,
+   "named": [
+    "c042-p0021"
+   ],
+   "first": "c042-h"
+  },
+  {
+   "id": "chamonix",
+   "name": "Chamonix",
+   "lat": 45.92,
+   "lon": 6.87,
+   "region": "France",
+   "about": "The town at the foot of Mont Blanc.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c040-p0026",
+    "c042-p0028",
+    "c043-p0008",
+    "c044-p0001",
+    "c045-p0001",
+    "c046-p0014"
+   ],
+   "first": "c040-p0026"
+  },
+  {
+   "id": "montblanc",
+   "name": "Mont Blanc",
+   "lat": 45.83,
+   "lon": 6.86,
+   "region": "France and Italy",
+   "about": "The highest mountain in the Alps.",
+   "zoom": 7,
+   "named": [
+    "c034-p0022",
+    "c035-p0007",
+    "c040-p0004",
+    "c042-p0022",
+    "c043-p0002",
+    "c044-p0001",
+    "c045-p0001",
+    "c046-p0032"
+   ],
+   "first": "c034-p0022"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2,
+   "lon": 6.14,
+   "region": "Switzerland",
+   "about": "City of watches and shops.",
+   "zoom": 7,
+   "named": [
+    "c027-p0039",
+    "c043-p0001",
+    "c046-p0033",
+    "c047-p0001"
+   ],
+   "first": "c027-p0039"
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.69,
+   "region": "Italy",
+   "about": "The first Italian city on the way.",
+   "zoom": 7,
+   "named": [
+    "c047-p0025"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.46,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "Its cathedral and arcade.",
+   "zoom": 7,
+   "named": [
+    "c048-p0001",
+    "c052-p0012"
+   ],
+   "first": "c048-h"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.33,
+   "region": "Italy",
+   "about": "St. Mark’s, the Doge’s Palace, and the Hair Trunk.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c038-p0039",
+    "c048-p0009",
+    "c049-p0001"
+   ],
+   "first": "c038-p0039"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.26,
+   "region": "Italy",
+   "about": "The Uffizi galleries.",
+   "zoom": 7,
+   "named": [
+    "c048-p0008",
+    "c050-p0001"
+   ],
+   "first": "c048-p0008"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "about": "A short visit near the end.",
+   "zoom": 7,
+   "named": [
+    "c016-p0039",
+    "c034-p0009",
+    "c038-p0031",
+    "c048-p0008",
+    "c050-p0001"
+   ],
+   "first": "c016-p0039"
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.14,
+   "lon": 11.58,
+   "region": "Germany",
+   "about": "A city Twain returns to on the way out of Italy.",
+   "zoom": 7,
+   "named": [
+    "c010-p0001",
+    "c016-p0021",
+    "c018-p0037",
+    "c031-p0013",
+    "c046-p0020",
+    "c050-p0009",
+    "c057-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "France",
+   "about": "Scene of the duel, and a stop on the way home.",
+   "zoom": 7,
+   "named": [
+    "c008-p0001",
+    "c014-p0003",
+    "c022-p0024",
+    "c026-p0006",
+    "c027-p0023",
+    "c038-p0031",
+    "c043-p0024",
+    "c046-p0020",
+    "c047-p0002",
+    "c050-p0009"
+   ],
+   "first": "c008-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "hamburg"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "scene",
+   "place": "frankfurt"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "heidelberg"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "mannheim"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "heidelberg"
+  },
+  {
+   "at": "c011-p0011",
+   "kind": "scene",
+   "place": "heilbronn"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "heilbronn"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "dilsberg"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "heidelberg"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "oppenau"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c025-h",
+   "kind": "route",
+   "route": [
+    "baden",
+    "lucerne"
+   ],
+   "label": "By train to Switzerland"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "rigi"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c031-h",
+   "kind": "route",
+   "route": [
+    "lucerne",
+    "interlaken"
+   ],
+   "label": "Over the Brünig Pass"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "interlaken"
+  },
+  {
+   "at": "c033-h",
+   "kind": "route",
+   "route": [
+    "interlaken",
+    "kandersteg"
+   ],
+   "label": "To the foot of the Gemmi"
+  },
+  {
+   "at": "c033-p0014",
+   "kind": "scene",
+   "place": "kandersteg"
+  },
+  {
+   "at": "c035-h",
+   "kind": "route",
+   "route": [
+    "kandersteg",
+    "leuk"
+   ],
+   "label": "Over the Gemmi Pass"
+  },
+  {
+   "at": "c035-p0035",
+   "kind": "scene",
+   "place": "leuk"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "zermatt"
+  },
+  {
+   "at": "c036-h",
+   "kind": "route",
+   "route": [
+    "leuk",
+    "zermatt"
+   ],
+   "label": "Up the valley to Zermatt"
+  },
+  {
+   "at": "c042-h",
+   "kind": "route",
+   "route": [
+    "zermatt",
+    "chillon",
+    "chamonix"
+   ],
+   "label": "By Lake Geneva to Chamonix"
+  },
+  {
+   "at": "c042-p0017",
+   "kind": "scene",
+   "place": "chillon"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "chamonix"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c047-h",
+   "kind": "route",
+   "route": [
+    "geneva",
+    "turin"
+   ],
+   "label": "Into Italy"
+  },
+  {
+   "at": "c047-p0025",
+   "kind": "scene",
+   "place": "turin"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c050-h",
+   "kind": "route",
+   "route": [
+    "venice",
+    "florence",
+    "rome",
+    "munich",
+    "paris"
+   ],
+   "label": "The way out of Italy"
+  },
+  {
+   "at": "c050-p0009",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c050-p0010",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}

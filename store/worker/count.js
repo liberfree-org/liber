@@ -1,10 +1,12 @@
 // POST /api/count { slug, kind }: adds one to a book's total for the day (public.book_counts in Supabase), for the weekly
 // adoption report. Sent by the small script in every book page and /books/ page (COUNT in store/build.mjs).
+// The home page (site/keep-reading.js) sends the slug "(home)": a visit, or its "Keep reading" link used. Never which book.
 // Only the book and the kind are passed on. Never the reader's address, cookies, browser, country or the page they were on:
 // the privacy page (store/legal.mjs) promises totals that don't say who opened a book.
 import catalog from "../catalog.json";
 
 const KINDS = new Set(["read", "store", "share_quote", "share_paragraph"]);
+const HOME = "(home)", HOME_KINDS = new Set(["home", "home_continue"]);
 const live = new Set(catalog.books.map((b) => b.slug));
 // Crawlers that run scripts. The browser's name is looked at here and dropped.
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit/i;
@@ -30,7 +32,7 @@ export async function count(request, env, url, ctx) {
   if (request.headers.get("origin") !== url.origin || BOT.test(request.headers.get("user-agent") || "bot")) return done;
   let body = null;
   try { body = JSON.parse((await request.text()).slice(0, 300)); } catch (e) {}
-  if (!body || !live.has(body.slug) || !KINDS.has(body.kind)) return done;
+  if (!body || !(body.slug === HOME ? HOME_KINDS.has(body.kind) : live.has(body.slug) && KINDS.has(body.kind))) return done;
   ctx.waitUntil(add(env, body.slug, body.kind).catch(() => console.error("count: no answer")));
   return done;
 }

@@ -368,7 +368,7 @@ class Book:
 
             def speech_blocks(el):  # <td><div epub:type="z3998:verse"><p>...</p></div></td> too
                 for c in el:
-                    if tag(c) in ("div", "blockquote", "header"):  # a header holds a chorus label: "Strophe 1"
+                    if tag(c) in ("div", "blockquote", "header", "footer"):  # a header holds a chorus label ("Strophe 1"), a footer a letter's signature
                         labels.update(id(p) for p in c if tag(c) == "header")
                         yield from speech_blocks(c)
                     elif tag(c) in ("p", "table"):
