@@ -27,6 +27,7 @@ def norm(s):
 
 class Doc:
     def __init__(self, path):
+        self.path = path
         self.s = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         for c in self.s.find_all(string=lambda x: isinstance(x, Comment)):
             c.extract()
@@ -444,13 +445,757 @@ def areopagitica(d):
     d.set(h, "A Speech for the Liberty of Unlicensed Printing")
 
 
+def link_notes(d, rx, find):
+    """Notes linked by id: every note that find() yields as (marker, note), in text order, cleaned of its label and back links."""
+    pairs = []
+    for mark, note in find(d.s):
+        for x in note.select("a, .sidenote, .label"):
+            t = norm(x.get_text())
+            if x.name != "a" or not t or re.fullmatch(r"\[?\d+\]?|Return|\(return\)", t):
+                x.decompose()
+        strip_label(note, rx)
+        pairs.append((mark, note))
+    d.notes(pairs)
+
+
+def numerals(t):
+    """Keep "II" and "XIV" whole when a heading is put in title case."""
+    return re.sub(r"\b[ivxIVX]+\b(?=[:.,]|$)", lambda m: m[0].upper(), t)
+
+
+def bushido(d):
+    d.before(d.head("PREFACE"))
+    end = d.s.find("div", lang="ja")  # the printer's page, in Japanese
+    end.find_previous("img").extract()
+    d.after(end)
+    for h in d.heads():
+        t = norm(h.get_text(" ")).rstrip(".,")
+        if t == "CONTENTS":
+            toc = h
+        elif t == "PREFACE":
+            d.set(h, "Preface to the First Edition")
+        else:
+            d.set(h, headline(t))
+    x = toc.next_sibling
+    while x is not None and getattr(x, "name", None) != "h2":
+        x, y = x.next_sibling, x
+        y.extract()
+    toc.extract()
+
+    def find(s):
+        for a in s.find_all("a", href=re.compile(r"^#Footnote_")):
+            note = s.find(id=a["href"][1:]).find_parent("div")
+            if note.find("p") is None:
+                p = s.new_tag("p")
+                for c in list(note.contents):
+                    p.append(c.extract())
+                note.append(p)
+            yield a, note
+    link_notes(d, r"^\s*\[\d+\]\s*", find)
+    for n in d.s.select("div.note"):
+        n.extract()
+
+
+def nursing(d):
+    d.before(d.head("PREFACE"))
+    toc, title = d.head("TABLE OF CONTENTS"), d.head("NOTES ON NURSING")
+    x = toc
+    while x is not title:
+        x, y = x.next_sibling, x
+        y.extract()
+        if x is None:
+            raise SystemExit("contents not followed by the title")
+    for x in d.s.select(".sidenote"):
+        x.decompose()
+    names = {"PREFACE": "Preface", "I.": "Ventilation and Warming", "II.": "Health of Houses", "III.": "Petty Management", "IV.": "Noise",
+             "V.": "Variety", "VI.": "Taking Food", "VII.": "What Food?", "VIII.": "Bed and Bedding", "IX.": "Light",
+             "X.": "Cleanliness of Rooms and Walls", "XI.": "Personal Cleanliness", "XII.": "Chattering Hopes and Advices",
+             "XIII.": "Observation of the Sick", "CONCLUSION": "Conclusion", "APPENDIX": "Appendix"}
+    d.set(title, "Introduction: What Nursing Is, and What It Is Not")
+    foot = d.head("FOOTNOTES")
+    last = d.s.select("div.footnote")[-1]
+    for x in [*last.next_siblings]:  # the publisher's advertisements
+        x.extract()
+    for t in d.s.body.find_all(string=re.compile("Transcriber")):
+        if t.strip().startswith("[Transcriber"):
+            t.find_parent("p").decompose()
+
+    def find(s):
+        for a in s.select("a.fnanchor"):
+            note = s.find(id=a["href"][1:]).find_parent("div", class_="footnote")
+            h = a.find_parent(HEADS)
+            if h is not None:
+                h.find_next("p").append(a.extract())
+            yield a, note
+    marks = list(find(d.s))
+    link_notes(d, r"^\s*\[\d+\]\s*", lambda s: marks)
+    foot.extract()
+    for x in d.s.select("div.footnote"):
+        if x.select_one(".label") is None or not x.get_text(strip=True):
+            x.extract()
+    for t in d.s.body.find_all(string=re.compile("Transcriber")):  # the word the printer dropped, as the transcriber suggests
+        t.replace_with(NavigableString(re.sub(r"\[Transcriber.*?original\.\]", "[it]", str(t), flags=re.S)))
+    for t, title in names.items():
+        d.set(d.head(t), title)
+    for h in d.s.body.find_all("h4"):
+        h.name = "p"
+
+
+def ethics(d):
+    pairs = []
+    # The file repeats every note after the last page.
+    end = next(t for t in d.s.find_all(string=re.compile("End of the Ethics")))
+    d.after(end.find_parent("p") or end.parent)
+    for p in d.s.select("p.footnote"):
+        n = re.match(r"\[(\d+)\]", norm(p.get_text()))[1]
+        t = next(t for t in p.find_all_previous(string=True) if f"[{n}]" in t and not t.find_parent(class_="footnote"))
+        a, b = str(t).rsplit(f"[{n}]", 1)
+        mark = d.s.new_tag("span")
+        t.replace_with(NavigableString(a), mark, NavigableString(b))
+        strip_label(p, r"^\s*\[\d+\]\s*")
+        pairs.append((mark, p))
+    d.notes(pairs)
+    d.before(d.head("PART I."))
+    d.set(d.head("PART I."), "Part I: Concerning God")
+    for part, sub, title in [("PART II.", "ON THE NATURE", "Part II: On the Nature and Origin of the Mind"),
+                             ("PART III.", "ON THE ORIGIN", "Part III: On the Origin and Nature of the Emotions"),
+                             ("PART IV:", "Of Human Bondage", "Part IV: Of Human Bondage, or the Strength of the Emotions"),
+                             ("PART V:", "Of the Power", "Part V: Of the Power of the Understanding, or of Human Freedom")]:
+        d.head(sub).extract()
+        d.set(d.head(part), title)
+    d.set(d.head("DEFINITIONS OF THE EMOTIONS"), "Part III: Definitions of the Emotions")
+    for h in d.s.body.find_all(["h3", "h4"]):
+        d.set(h, headline(norm(h.get_text(" ")).rstrip(".:")), "h3")
+
+
+def small(t):
+    """Of, the, and their like in lower case, except as the first word after a colon."""
+    return re.sub(r"(?<=[^:.] )(Of|The|In|And|To|On|A|An|By|For|At|From|Or|But|Into|Upon|Than|With)(?= )", lambda m: m[0].lower(), t)
+
+
+def lettered_notes(d):
+    """Notes marked *a, *b in the text and "a [ ... ]" under the paragraph; an unlettered one goes on from the note above it."""
+    for t in d.s.body.find_all(string=re.compile(r"\[Footnote [a-z*]:")):  # a few stand in the text itself
+        q, late = t.find_parent("p"), []
+
+        def move(m):
+            late.append((m[1], m[2]))
+            return "" if m.string[:m.start()].rstrip().endswith("*" + m[1]) else f" *{m[1]}"
+        new = re.sub(r"\s*\[Footnote ([a-z*]):\s*([^\]]*)\]", move, str(t))
+        t.replace_with(NavigableString(new))
+        for a, b in reversed(late):
+            n = d.s.new_tag("p", attrs={"class": "footnote"})
+            n.string = f"{a} [ {b} ]"
+            q.insert_after(n)
+    pairs = []
+    for p in d.s.select("p.footnote"):
+        m = re.match(r"([a-z]{1,2}|\*) \[", norm(p.get_text(" ")))
+        if not m:
+            pairs[-1][1].append(p)
+            continue
+        want = "*" + m[1] if m[1] != "*" else "*"
+        rx = re.compile(re.escape(want) + r"(?![a-z*])")
+        back = list(p.find_all_previous(string=rx))
+        if not back:  # printed above the paragraph it belongs to
+            back = [t for q in p.find_next_siblings("p", limit=3) for t in q.find_all(string=rx)]
+        t = next((t for t in back if not t.find_parent(class_="footnote")), back[0] if back else None)
+        mark = d.s.new_tag("span")
+        if t is None:  # a note without a mark in the text: it goes with the paragraph above it
+            q = next(q for q in p.find_all_previous("p") if "footnote" not in (q.get("class") or []))
+            q.append(mark)
+            strip_label(p, r"^\s*([a-z]{1,2}|\*)\s*")
+            pairs.append((mark, [p]))
+            continue
+        hits = list(rx.finditer(str(t)))
+        a, b = str(t)[:hits[-1].start()].rstrip(), str(t)[hits[-1].end():]
+        t.replace_with(NavigableString(a), mark, NavigableString(b))
+        strip_label(p, r"^\s*([a-z]{1,2}|\*)\s*")
+        pairs.append((mark, [p]))
+    place = {id(x): n for n, x in enumerate(d.s.body.descendants)}
+    pairs.sort(key=lambda x: place[id(x[0])])
+    out = []
+    for mark, ps in pairs:
+        box = d.s.new_tag("div")
+        ps[0].insert_before(box)
+        for p in ps:
+            box.append(p.extract())
+            for br in p.find_all("br"):
+                br.replace_with(NavigableString(" "))
+        first = next(t for t in ps[0].find_all(string=True) if t.strip())
+        first.replace_with(NavigableString(re.sub(r"^\s*\[\s*", "", str(first))))
+        last = [t for t in ps[-1].find_all(string=True) if t.strip()][-1]
+        last.replace_with(NavigableString(re.sub(r"\s*\]\s*$", "", str(last))))
+        out.append((mark, box))
+    d.notes(out)
+    for mark, box in out:
+        box.extract()
+    for t in d.s.body.find_all(string=re.compile(r"\*[a-z]\b")):  # marks whose notes the printed book does not have
+        t.replace_with(NavigableString(re.sub(r"\s*\*[a-z]\b", "", str(t))))
+
+
+def tocqueville(d):
+    t = d.s.find(string=re.compile(r"The Executive Power \*p"))  # a side heading run into the note above it
+    q = d.s.new_tag("p")
+    q.string = "The Executive Power *p"
+    t.find_parent("p").insert_after(q)
+    t.replace_with(NavigableString(re.sub(r"\s*The Executive Power \*p\s*", "", str(t))))
+    two = Doc(d.path.with_name("pg816.html"))
+    d.before(d.head("Introductory Chapter"))
+    two.before(two.head("De Tocqueville's Preface"))
+    two.after(two.head("Constitution Of The United States Of America"))
+    book = ""
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if t == "Introductory Chapter":
+            d.set(h, "Introduction")
+        elif re.match(r"Chapter [IVX]+:", t):
+            t = re.sub(r"—Part ([IVX]+)$", lambda m: f", Part {m[1]}", t)
+            t = re.sub(r"Govern In The United$", "Govern In The United States", t)
+            d.set(h, "Volume One, " + small(numerals(headline(t))))
+        elif t == "Conclusion":
+            d.set(h, "Volume One: Conclusion")
+        else:
+            d.set(h, small(headline(t)), "h3")
+    for h in two.heads():
+        t = norm(h.get_text(" "))
+        m = re.match(r"(Section [I2]+|Book (?:Three|Four)): (.*)", t)
+        if t.startswith("De Tocqueville's Preface"):
+            two.set(h, "Volume Two: Preface")
+        elif m:
+            book = {"Section I": "Book One", "Section 2": "Book Two"}.get(m[1], m[1])
+            h.extract()
+        elif re.match(r"Chapter [IVX]+:", t):
+            two.set(h, f"Volume Two, {book}, " + small(numerals(headline(t))))
+        elif t.startswith("APPENDIX TO PARTS"):
+            two.set(h, "Appendix")
+        elif t.startswith("We read in Jefferson"):
+            h.name = "p"
+        elif t in ("Part I.", "Part II."):
+            h.extract()
+        else:
+            two.set(h, small(headline(t)), "h3")
+    for x in list(two.s.body.contents):
+        d.s.body.append(x.extract())
+    for p in d.s.select("p.foot"):
+        p["class"] = "footnote"
+    lettered_notes(d)
+
+
+KANT = [("PREFACE TO THE FIRST", "Preface to the First Edition, 1781"), ("PREFACE TO THE SECOND", "Preface to the Second Edition, 1787"),
+        ("Introduction", "Introduction"), ("FIRST PART. TRANSCENDENTAL", "Transcendental Aesthetic"),
+        ("INTRODUCTION. Idea of a Transcendental Logic", "Transcendental Logic: Introduction"),
+        ("BOOK I. Analytic", "Analytic of Conceptions, Chapter I: The Clue to the Pure Conceptions"),
+        ("Chapter II. Of the Deduction", "Analytic of Conceptions, Chapter II: The Deduction of the Pure Conceptions"),
+        ("BOOK II. Analytic", "Analytic of Principles: Introduction"),
+        ("Chapter I. Of the Schematism", "Analytic of Principles, Chapter I: The Schematism"),
+        ("Chapter II. System of all", "Analytic of Principles, Chapter II: The System of All Principles"),
+        ("Chapter III Of the Ground", "Analytic of Principles, Chapter III: Phenomena and Noumena"),
+        ("SECOND DIVISION", "Transcendental Dialectic: Introduction"),
+        ("TRANSCENDENTAL DIALECTIC—BOOK I—", "Transcendental Dialectic, Book I: The Conceptions of Pure Reason"),
+        ("TRANSCENDENTAL DIALECTIC—BOOK II", "Transcendental Dialectic, Book II: The Dialectical Procedure of Pure Reason"),
+        ("Chapter I. Of the Paralogisms", "Transcendental Dialectic, Book II, Chapter I: The Paralogisms"),
+        ("Chapter II. The Antinomy", "Transcendental Dialectic, Book II, Chapter II: The Antinomy"),
+        ("Chapter III. The Ideal", "Transcendental Dialectic, Book II, Chapter III: The Ideal"),
+        ("APPENDIX. Of the Regulative", "Transcendental Dialectic: Appendix"),
+        ("Chapter I. The Discipline", "Doctrine of Method, Chapter I: The Discipline of Pure Reason"),
+        ("Chapter II. The Canon", "Doctrine of Method, Chapter II: The Canon of Pure Reason"),
+        ("Chapter III. The Architectonic", "Doctrine of Method, Chapter III: The Architectonic of Pure Reason"),
+        ("Chapter IV. The History", "Doctrine of Method, Chapter IV: The History of Pure Reason")]
+
+
+def kant(d):
+    d.before(d.head("PREFACE TO THE FIRST"))
+
+    def find(s):
+        for a in s.find_all("a", id=re.compile("^linknoteref-")):
+            yield a, s.find(id=a["href"][1:]).find_parent("p")
+    link_notes(d, r"^\s*\[\d+\]\s*", find)
+    done = [d.head("FOOTNOTES")]
+    for t, title in KANT:
+        h = d.head(t)
+        d.set(h, title)
+        done.append(h)
+    for h in d.heads():
+        if any(h is x for x in done):
+            continue
+        t = norm(h.get_text(" "))
+        # A part title standing directly over a chapter heading, or repeated under it, has no text of its own.
+        n = h.find_next(["p", *["h%d" % i for i in range(1, 7)]])
+        if re.match(r"(I\. TRANSCENDENTAL DOCTRINE|II\. Transcendental Doctrine|Second Part|TRANSCENDENTAL DIALECTIC\. INTRO)", t) or (n is not None and any(n is x for x in done)):
+            print("  left out heading:", t)
+            h.extract()
+        else:
+            d.set(h, t, "h3")
+
+
+def mackay(d):
+    t = d.s.find(string=re.compile(r"Millot\[15\]"))  # the note's number is there twice
+    t.replace_with(NavigableString(str(t).replace("[15]", "")))
+    for x in d.s.select("a.pagenum, .returnTOC"):
+        x.decompose()
+    d.after(d.head("INDEX"))
+
+    def find(s):
+        for a in s.select("a.fnmarker"):
+            cap = a.find_parent("p", class_="caption")
+            if cap is not None:  # a caption leaves the text with its picture
+                cap.find_previous("p", class_=lambda c: c != "caption").append(a.extract())
+            yield a, s.find(id=a["href"][1:])
+    marks = list(find(d.s))
+    link_notes(d, r"^$", lambda s: marks)
+    foot = [h for h in d.heads() if norm(h.get_text()) == "FOOTNOTES"][-1]
+    keep = "preface miss_scheme south-sea tulipomania alchymists prophecies fortune-telling magnetisers beards crusades witch poisoners haunted follies thieves duels relics".split()
+    names = ["Preface", "Money Mania: The Mississippi Scheme", "The South-Sea Bubble", "The Tulipomania", "The Alchymists", "Modern Prophecies",
+             "Fortune-Telling", "The Magnetisers", "Influence of Politics and Religion on the Hair and Beard", "The Crusades", "The Witch Mania",
+             "The Slow Poisoners", "Haunted Houses", "Popular Follies of Great Cities", "Popular Admiration of Great Thieves",
+             "Duels and Ordeals", "Relics"]
+    secs = [d.s.find(id=k) for k in keep]
+    for sec, name in zip(secs, names):
+        sec.extract()
+        h = sec.find("h2")
+        d.set(h, name)
+        sec.insert(0, h.extract())
+        for i in sec.find_all("img"):
+            a = i.find_parent("a")
+            if a is not None and a.get("href", "").startswith("images/"):
+                i["src"] = a["href"]
+                a.unwrap()
+    tail = [foot, *foot.find_next_siblings()]
+    d.s.body.clear()
+    for x in secs + tail:
+        d.s.body.append(x)
+
+
+def side_notes(d, sel, mark):
+    """Notes that stand under the paragraph they belong to, each marked the same way there and in the text ("*", "**", "[2]").
+
+    sel: the class of a note; mark: a pattern for the marker, wherever it stands. A note whose marker the file has lost
+    goes to the end of the paragraph above it.
+    """
+    pairs, open_, last = [], [], None
+    for p in d.s.body.find_all(["p", "h2", "h3", "h4", "h5"]):
+        if sel in p.get("class", []):
+            m = re.match(rf"\s*({mark})", p.get_text())
+            if not m and pairs and "“Look" not in p.get_text():
+                pairs[-1][1].append(p)
+                continue
+            lab = m[1] if m else None
+            hit = next((x for x in open_ if x[0] == lab), None)
+            if hit is None:
+                print("  no marker for the note:", norm(p.get_text())[:60])
+                hit = (lab, d.s.new_tag("a"))
+                last.append(hit[1])
+            else:
+                open_.remove(hit)
+            if m:
+                strip_label(p, rf"^\s*{re.escape(lab)}\s*")
+            pairs.append((hit[1], [p]))
+            continue
+        for t in list(p.find_all(string=re.compile(mark))):
+            bits = re.split(rf"({mark})", str(t))
+            new = []
+            for i, b in enumerate(bits):
+                if i % 2:
+                    a = d.s.new_tag("a")
+                    open_.append((b, a))
+                    new.append(a)
+                elif b:
+                    new.append(NavigableString(b))
+            t.replace_with(*new)
+        if p.name == "p" and norm(p.get_text()):
+            last = p
+    for lab, a in open_:
+        print("  marker without a note:", lab, norm(a.parent.get_text(" "))[:60])
+        a.replace_with(NavigableString(lab))
+    order = {id(x): i for i, x in enumerate(d.s.body.find_all("a"))}
+    pairs.sort(key=lambda x: order[id(x[0])])
+    out = []
+    for a, ps in pairs:
+        div = d.s.new_tag("div")
+        for p in ps:
+            div.append(p.extract())
+        if a.parent.name != "p":  # a marker in a heading goes to the end of the first paragraph under it
+            q = a.parent.find_next("p")
+            q.append(a.extract())
+        out.append((a, div))
+    d.notes(out)
+
+
+ROMAN = re.compile(r"^[IVXLC]+$")
+
+
+def cellini(d):
+    for t in d.s.body.find_all(string=re.compile("&(oelig|hellip);")):  # entities the file escaped twice
+        t.replace_with(NavigableString(str(t).replace("&oelig;", "œ").replace("&hellip;.", "…").replace("&hellip;", "…")))
+    for t in [t for t in d.s.body.find_all(string=re.compile(r"^\s*(End of|Autobiography of Benvenuto Cellini)"))]:
+        t.find_parent("p").extract()
+    hs = d.heads()
+    d.before(hs[0])
+    part, n = 0, 0
+    group = []
+    for h in hs:
+        t = norm(h.get_text(" "))
+        if t == "I":
+            part, n = part + 1, 0
+        if ROMAN.match(t):
+            n += 1
+            if n % 10 == 1:
+                top = d.s.new_tag("h2")
+                h.insert_before(top)
+                group.append((top, part, t))
+            last = t
+            group[-1] = (*group[-1][:3], t)
+            d.set(h, t, "h3")
+        else:
+            d.set(h, "This Capitolo I Write to Luca Martini, Addressing Him in It as Will Appear", "h3")
+    for top, part, a, b in group:
+        top.string = f"Part {['One', 'Two'][part - 1]}, {a} to {b}"
+    pairs, marks, last, sect = [], [], None, []
+
+    def flush():
+        used = []
+        for num, note in sect:
+            a = next((x for x in marks if x[0] == num and x not in used), None)
+            if a is None:  # the file has lost the number in the text: the note goes to the end of its chapter
+                a = (num, d.s.new_tag("a"))
+                last.append(a[1])
+            used.append(a)
+            pairs.append((a[1], note))
+        for x in marks:
+            if x not in used:
+                print("  marker without a note:", x[0])
+                x[1].decompose()
+        marks.clear()
+        sect.clear()
+    for p in d.s.body.find_all(["p", "h2", "h3"]):
+        if p.name != "p":
+            flush()
+            continue
+        m = re.match(r"\s*Note (\d+)\.\s*", p.get_text())
+        if m:
+            strip_label(p, r"^\s*Note \d+\.\s*")
+            sect.append((m[1], p))
+            continue
+        for t in list(p.find_all(string=re.compile(r"\[\d+\]"))):
+            new = []
+            for i, b in enumerate(re.split(r"\s*\[(\d+)\]", str(t))):
+                if i % 2:
+                    a = d.s.new_tag("a")
+                    marks.append((b, a))
+                    new.append(a)
+                elif b:
+                    new.append(NavigableString(b))
+            t.replace_with(*new)
+        last = p
+    flush()
+    order = {id(x): i for i, x in enumerate(d.s.body.find_all("a"))}
+    pairs.sort(key=lambda x: order[id(x[0])])
+    d.notes(pairs)
+
+
+def selborne(d):
+    d.before(d.head("ADVERTISEMENT"))
+    side_notes(d, "footnote", r"(?<![* ])\*{1,3}(?![* ]?\*)|^\s*\*{1,3}(?= )|\[\d+\]")
+    to = None
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if t == "ADVERTISEMENT":
+            d.set(h, "Advertisement")
+        elif t.startswith("Letter "):
+            who = norm(h.find_next("p").get_text())
+            to = "Pennant" if "Pennant" in who else "Barrington"
+            d.set(h, f"To {'Thomas Pennant' if to == 'Pennant' else 'Daines Barrington'}: {t}")
+        elif t != "FOOTNOTES":
+            p = h.find_next_sibling("p")
+            if p is not None and "LETTERS" in p.get_text():
+                p.extract()
+            h.extract()
+
+
+def heroes(d):
+    names = ["The Hero as Divinity: Odin. Paganism: Scandinavian Mythology", "The Hero as Prophet: Mahomet. Islam", "The Hero as Poet: Dante, Shakspeare",
+             "The Hero as Priest: Luther, Reformation; Knox, Puritanism", "The Hero as Man of Letters: Johnson, Rousseau, Burns",
+             "The Hero as King: Cromwell, Napoleon. Modern Revolutionism"]
+    d.before(d.head("LECTURE I."))
+    for h in d.heads():
+        if h.name == "h2":
+            d.set(h, names.pop(0))
+        else:
+            h.name = "p"
+    assert not names
+
+
+def renaissance(d):
+    d.before(d.head("PREFACE"))
+    side_notes(d, "footnote", r"\*")
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if t == "CONTENTS":
+            h.find_next("h4").extract()
+            h.extract()
+        elif h.name == "h4":
+            h.name = "p"
+        elif t != "FOOTNOTES":
+            d.set(h, headline(t).replace("Du ", "du ").replace("Da ", "da ").replace("Della ", "della "))
+
+
+def method(d):
+    d.before(d.head("PREFATORY"))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        d.set(h, "Prefatory Note by the Author" if t.startswith("PREF") else "Part " + t.split()[1])
+
+
+def population(d):
+    d.before(d.head("Preface"))
+    for h in d.heads():
+        d.set(h, norm(h.get_text(" ")).title())
+
+
+def gita(d):
+    d.before(d.head("PREFACE"))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if t == "PREFACE":
+            d.set(h, "Preface")
+            toc = next(x for x in d.s.body.find_all(["p", "h3", "h4"]) if norm(x.get_text()) == "CONTENTS")
+            for x in list(toc.find_next_siblings()):
+                if x in d.heads():
+                    break
+                x.extract()
+            toc.extract()
+            continue
+        for p in h.find_all_next("p"):
+            m = re.search(r"HERE END.*?\bOr,?\s*\"The Book of (.*?)[.,]?\"", norm(p.get_text(" ")), re.I)
+            if m:
+                break
+        d.set(h, f"Chapter {t.split()[1]}: {m[1][0].upper() + m[1][1:].replace('attaining', 'Attaining')}")
+    marks, notes = [], []
+    for t in d.s.body.find_all(string=re.compile(r"\[FN#\w+\]")):
+        if re.match(r"\s*\[FN#", str(t)) and t.parent.name == "p" and "poem" not in t.parent.get("class", []):
+            t.replace_with(NavigableString(re.sub(r"^\s*\[FN#\w+\]\s*", "", str(t)).replace("here-which", "here--which").replace(',"anap', '," anap')))
+            continue
+        for x in re.split(r"(\[FN#\w+\])", str(t)):
+            n = NavigableString(x)
+            if x.startswith("[FN#"):
+                n = d.s.new_tag("a")
+                n.string = x
+                marks.append(n)
+            t.insert_before(n)
+        t.extract()
+    for t in d.s.body.find_all(string=re.compile("worse-who|think-who|Drona-O")):  # one hyphen for a dash
+        t.replace_with(NavigableString(re.sub("(worse|think|Drona)-(who|O)", r"\1--\2", str(t))))
+    end = next(p for p in d.s.body.find_all("p") if norm(p.get_text(" ")).endswith("THE BHAGAVAD-GITA.") and "XVIII" in p.get_text())
+    notes = [p for p in end.find_next_siblings("p") if norm(p.get_text())]
+    assert len(marks) == len(notes), (len(marks), len(notes))  # two labels are misprinted, the order is right
+    d.notes(list(zip(marks, notes)))
+
+
+def dhammapada(d):
+    d.before(d.head("Chapter I."))
+    for h in d.heads():
+        d.set(h, norm(h.get_text(" ")).split(". ", 1)[1].rstrip("."))
+
+
+def descent(d):
+    d.before(d.head("INTRODUCTION"))
+    for h in d.heads():
+        if norm(h.get_text()) == "THE END.":
+            h.extract()
+    for p in d.s.body.find_all("p"):
+        if re.match(r"\s*\[\s*Fig\.", p.get_text()) and p.get_text().strip().endswith("]"):
+            p.extract()
+    part = None
+    for h in d.heads():
+        t = norm(h.get_text(" ")).strip("—").rstrip(".").replace("DISUSE OF A PARTS", "DISUSE OF PARTS").replace("GENERAL A SUMMARY", "GENERAL SUMMARY")
+        t = re.sub(r"^A SUMMARY", "SUMMARY", t)
+        if t.startswith("PART "):
+            part = t
+            h.extract()
+        elif t.startswith("CHAPTER"):
+            num, name = t[8:].split(". ", 1)
+            if num == "XI":
+                name = "INSECTS, continued: BUTTERFLIES AND MOTHS"
+            name = re.sub(r"—(continued|concluded)$", ", \\1", name)
+            d.set(h, f"{num}. {small(re.sub(', Con(?=tinued\\b|cluded$)', ', con', headline(name.upper())))}")
+            if part:
+                x = d.s.new_tag("h3")
+                x.string = numerals(small(headline(part.replace(". ", ": ", 1))))
+                h.insert_after(x)
+                part = None
+        else:
+            d.set(h, small(headline(t)), "h2" if t == "INTRODUCTION" else "h3")
+            if t == "INTRODUCTION":
+                part_h = h
+    verse = next(p for p in d.s.body.find_all("p") if norm(p.get_text()).endswith("He thus writes:"))
+    for p in list(verse.find_next_siblings("p")):  # the lines of Theognis belong to a note
+        verse.append(p.extract())
+        if ")" in p.get_text():
+            break
+    # Darwin's notes stand in the text itself: "(1. 'Lec. sur la Phys.' 1866, page 890.)"
+    pairs = []
+    for p in d.s.body.find_all("p"):
+        html = p.decode_contents()
+        out, i = "", 0
+        for m in re.finditer(r"\s*\((\d{1,3})\.\s", html):
+            if m.start() < i:
+                continue
+            depth, j = 0, m.start() + len(m[0]) - len(m[0].lstrip())
+            start = j
+            while j < len(html):
+                depth += {"(": 1, ")": -1}.get(html[j], 0)
+                j += 1
+                if not depth:
+                    break
+            if depth:  # the file lost the closing bracket: the note runs to the end of the paragraph, one of them to "p. 2)."
+                e = re.compile(r"(?<=p\. 2)\)\.(?=,)|\s*$").search(html, m.end())
+                html = html[:e.start()] + ")" + html[e.end():]
+                j = e.start() + 1
+            out += html[i:m.start()] + f'<a class="nn" id="nn{len(pairs)}"></a>'
+            body = html[m.end():j - 1].strip()
+            note = BeautifulSoup(f"<div><p>{body}</p></div>", "html.parser").div
+            pairs.append(note)
+            i = j
+        if i:
+            new = BeautifulSoup(f"<p>{out + html[i:]}</p>", "html.parser").p
+            p.clear()
+            for c in list(new.contents):
+                p.append(c.extract())
+    d.notes([(d.s.find(id=f"nn{k}"), n) for k, n in enumerate(pairs)])
+
+
+def on_war(d):
+    d.before(d.head("PREFACE TO THE FIRST"))
+    for p in d.s.select("p.footnote"):  # two notes in one paragraph
+        for t in p.find_all(string=re.compile(r"\n\(\*\*\)")):
+            a, b = str(t).split("\n(**)", 1)
+            q = d.s.new_tag("p", attrs={"class": "footnote"})
+            q.append(NavigableString("(**)" + b))
+            for x in list(t.next_siblings):
+                q.append(x.extract())
+            t.replace_with(NavigableString(a))
+            p.insert_after(q)
+    side_notes(d, "footnote", r"\(\*+\)")
+    book = None
+    for h in d.heads():
+        t = norm(h.get_text(" ")).rstrip(".")
+        if h.name == "h4":
+            t = re.sub(r"^(\d+)\.? (\w)", lambda m: f"{m[1]}. {m[2].upper()}", numerals(small(headline(t))))
+            d.set(h, t, "h3")
+        elif re.match(r"(SKETCHES FOR )?BOOK ", t):
+            book, name = re.search(r"BOOK ([IVX]+)\.? (.*)", t).groups()
+            name = small(headline(name)) + (", Sketches" if t.startswith("SK") else "")
+            x = d.s.new_tag("h3")
+            x.string = f"Book {book}: {name}"
+            nx = h.find_next(["h2", "h3", "h4", "p"])
+            h.extract()
+            if nx.name == "h3":
+                nx.insert_after(x)
+            else:
+                nx.insert_before(x)
+        elif t == "FOOTNOTES":
+            pass
+        elif t.startswith("CHAPTER"):
+            m = re.match(r"CHAPTER ([IVXL]+)\.? (.*)", t)
+            d.set(h, f"Book {book}, {m[1]}. {small(headline(m[2])).replace('( continuation )', '(continuation)').replace('( continued )', '(continued)')}")
+        elif re.match(r"[AB]\. ", t):
+            d.set(h, small(headline(t[3:])), "h3")
+        else:
+            d.set(h, small(headline(t)))
+
+
+def politics(d):
+    d.before([h for h in d.heads() if norm(h.get_text()) == "BOOK I"][0])
+    d.after(d.head("INDEX"))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        d.set(h, t.title().split()[0] + " " + t.split()[1], "h2" if t.startswith("BOOK") else "h3")
+    for t in d.s.body.find_all(string=re.compile(r"\[\*\*\*tr\.")):  # a passage the transcriber could not read
+        t.replace_with(NavigableString(re.sub(r"\s*\[\*\*\*tr\.:[^\]]*\]", " […];", str(t))))
+
+
+def common_law(d):
+    d.before([h for h in d.heads() if norm(h.get_text()).startswith("LECTURE I.")][0])
+    end = d.head("FOOTNOTES")
+    notes = {}
+    for f in d.s.select("p.foot"):
+        num = re.match(r"\s*(\d+)", f.get_text())[1]
+        div = d.s.new_tag("div")
+        for x in list(f.find_next_siblings()):
+            if "foot" in x.get("class", []):
+                break
+            if x.name == "p" and norm(x.get_text()):
+                div.append(x.extract())
+        for p in div.find_all("p")[:1]:
+            strip_label(p, r"^\s*\d+/\d+\s*")
+        notes[num] = div
+    d.after(end)
+    for t in d.s.body.find_all(string=re.compile(r"\[\d+\]")):  # the page numbers of the first edition
+        if t.parent.name != "a":
+            t.replace_with(NavigableString(re.sub(r"\[\d+\]\s*", "", str(t))))
+    d.notes([(a, notes[a["href"].split("-")[1]]) for a in d.s.select('a[href^="#linknote-"]')])
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if t != "FOOTNOTES":
+            t = re.sub(r"^LECTURE [IVX]+\. — ", "", t).rstrip(".").replace("SUCCESSIONS INTER VIVOS", "SUCCESSIONS.—I. INTER VIVOS")
+            t = re.sub(r"\.?—(?=[A-Z])", ": ", t).replace(": I.", ", I.").replace(": II.", ", II.").replace(": III.", ", III.").replace(". II.", ", II.").replace(".: II.", ", II.")
+            d.set(h, numerals(small(headline(t))))
+
+
+def letters_england(d):
+    d.before(d.head("LETTER I."))
+    for h in d.heads():
+        num, name = norm(h.get_text(" "))[7:].split(".—", 1)
+        d.set(h, f"{num}. {small(headline(name))}")
+
+
+def eighty(d):
+    d.before(d.head("CHAPTER I."))
+    d.after(d.head("INDEX OF"))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        if h.name == "h4":
+            note = h.find_next("p")
+            a = d.s.new_tag("a")
+            h.find_previous("p").append(a)
+            h.extract()
+        elif not t.startswith("CHAPTER"):
+            t = small(headline(t.rstrip("."))).replace("SUSAN B. ANTHONY— Continued", "Susan B. Anthony, continued").replace("Kansas—our", "Kansas: Our")
+            d.set(h, re.sub(r'"the ([^"]*)"', r"“The \1”", t))
+        else:
+            h.extract()
+    for x in d.s.find_all("table"):
+        im = x.find_all("img")
+        if im:
+            for i in im:
+                x.insert_before(i.extract())
+            x.extract()
+    d.notes([(a, note)])
+
+
+def plutarch(d):
+    d.before(d.head("THESEUS"))
+    for h in d.heads():
+        t = norm(h.get_text(" ")).replace("COMPARISION", "COMPARISON")
+        d.set(h, re.sub(r"(?<= )(Of|With|And|The)(?= )", lambda m: m[0].lower(), t.title()).rstrip("."))
+
+
 BOOKS = {"common-sense": (147, common_sense), "utopia": (2130, utopia), "the-confessions-of-saint-augustine": (3296, augustine),
          "poetics": (6763, poetics), "utilitarianism": (11224, utilitarianism), "pensees": (18269, pensees),
          "the-interpretation-of-dreams": (66048, dreams), "as-a-man-thinketh": (4507, thinketh),
          "how-to-live-on-24-hours-a-day": (2274, bennett), "de-profundis": (921, profundis),
          "the-autobiography-of-charles-darwin": (2010, darwin), "the-crowd": (445, crowd),
          "my-bondage-and-my-freedom": (202, bondage), "the-narrative-of-sojourner-truth": (1674, truth),
-         "the-science-of-getting-rich": (59844, rich), "areopagitica": (608, areopagitica)}
+         "the-science-of-getting-rich": (59844, rich), "areopagitica": (608, areopagitica),
+         "bushido": (12096, bushido), "notes-on-nursing": (17366, nursing), "ethics": (3800, ethics),
+         "democracy-in-america": (815, tocqueville), "critique-of-pure-reason": (4280, kant),
+         "extraordinary-popular-delusions": (24518, mackay),
+         "the-autobiography-of-benvenuto-cellini": (4028, cellini), "the-natural-history-of-selborne": (1408, selborne),
+         "on-heroes-hero-worship-and-the-heroic-in-history": (1091, heroes), "the-renaissance": (2398, renaissance),
+         "discourse-on-the-method": (59, method), "an-essay-on-the-principle-of-population": (4239, population),
+         "the-bhagavad-gita": (2388, gita), "the-dhammapada": (2017, dhammapada), "the-descent-of-man": (2300, descent),
+         "on-war": (1946, on_war), "politics": (6762, politics), "the-common-law": (2449, common_law),
+         "letters-on-england": (2445, letters_england), "eighty-years-and-more": (11982, eighty), "plutarchs-lives": (674, plutarch)}
 
 if __name__ == "__main__":
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
