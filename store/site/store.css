@@ -346,3 +346,14 @@ a.me-stat { color: var(--ink); text-decoration: none; } a.me-stat:hover { border
 .pg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .pg-finish[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .pg-line .pg-finish { margin-top: 0.8rem; }
+/* My reading journey (site/journey.js). */
+.jn-open { display: flex; gap: 1.1rem; align-items: center; } .jn-open p { margin: 0 0 0.5rem; }
+.jn-big { flex: none; width: 7rem; border-radius: 3px; box-shadow: 0 6px 20px rgba(0,0,0,0.16); } .jn-cv { display: block; width: 100%; }
+.jn-none { display: block; aspect-ratio: 2 / 3; border: 1px dashed var(--line); border-radius: 3px; }
+.jn-t { font-weight: 700; margin: 0; } .jn-t a { color: var(--ink); text-decoration: none; } .jn-t a:hover { text-decoration: underline; }
+.jn-tick { color: var(--accent); }
+.jn-list { list-style: none; margin: 0; padding: 0; } .jn-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); } .jn-list p { margin: 0.15rem 0; } .jn-list .me-bar { max-width: none; }
+.me-bk .note { margin: 0.15rem 0; } .me-bk blockquote { margin: 0.6rem 0 0; padding-left: 0.8rem; border-left: 3px solid var(--line); font-family: Georgia, serif; }
+#jn-card { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 0.6rem; }
+.jn-opts { display: grid; gap: 0.3rem; margin: 0.9rem 0; } .jn-opts label { display: flex; gap: 0.5rem; align-items: center; min-height: 44px; }
+.jn-opts input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }

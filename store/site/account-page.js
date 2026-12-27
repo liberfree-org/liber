@@ -161,12 +161,12 @@
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
       (plateName() && A.email() ? esc(A.email()) : "Signed in");
     /* Always a plain button here, so readers can find how to sign out without scrolling. */
-    document.getElementById("me-act").innerHTML = '<button class="btn small" id="me-out" type="button">Sign out</button>';
+    document.getElementById("me-act").innerHTML = '<a class="btn small primary" href="/journey/">My reading journey</a> <button class="btn small" id="me-out" type="button">Sign out</button>';
     var out = document.getElementById("me-out");
     out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
     var tiles = [[d.reading.length, "Reading"], [d.read.length, "Finished"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
-      [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"], [pathsDone(d.read), "Paths completed", "/paths/"]];
+      [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"], [pathsDone(d.read), "Paths completed", "/journey/"]];
     document.getElementById("me-stats").innerHTML = tiles.map(function (x) {
       var t = x[2] ? "a" : "div";
       return "<" + t + ' class="me-stat"' + (x[2] ? ' href="' + x[2] + '"' : "") + "><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></" + t + ">";

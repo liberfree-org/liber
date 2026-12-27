@@ -32,6 +32,7 @@ const checks = [
   ["/lightning.js", 200, { type: /javascript/, cache: /^public, max-age=300$/ }],
   ["/gift.js", 200, { type: /javascript/ }],
   ["/progress.js", 200, { type: /javascript/ }],
+  ["/journey/", 200, { type: /text\/html/, body: /id="journey"/ }],
   ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
   ["/membership/", 200, { type: /text\/html/, body: /class="levels"/ }],
   ["/terms/", 200, { type: /text\/html/, body: /Coworkers Global, Inc\./ }],

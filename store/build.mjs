@@ -240,8 +240,8 @@ console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsSta
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
   books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: workYear(b), e: b.era, r: seriesOf.get(b.slug)?.x.title, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
-  // Reading paths, for "Paths completed" on the Account page.
-  paths: pathsData.paths.map((p) => ({ s: p.slug, t: p.title, b: p.steps.map((x) => x.book) })),
+  // Reading paths, for the Account and My reading journey pages. x: titles of books on the path that aren't in the list above.
+  paths: pathsData.paths.map((p) => ({ s: p.slug, t: p.title, b: p.steps.map((x) => x.book), x: Object.fromEntries(p.steps.filter((x) => !shown.includes(bySlug.get(x.book))).map((x) => [x.book, bySlug.get(x.book).title])) })),
   // Retired editions (renamed.json): the Account page shows them as the book that replaced them.
   renamed: Object.fromEntries(Object.entries(read("renamed.json").books).map(([old, r]) => [old, { to: r.to, pages: r.pages || {} }])),
 }));
@@ -638,7 +638,7 @@ for (const p of pathsData.paths) {
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
-<div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div></div>
+<div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
 <p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
 <ol class="steps">${steps}</ol>
 ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}
@@ -895,6 +895,17 @@ for (const [dir, title, desc, body] of [
     body: body + (dir === "account" ? `\n<script src="../shelf/sync.js" data-app></script>` : "") +
       `\n<script src="../account.js"></script>${dir === "account" ? `\n<script src="../lightning.js"></script>` : ""}\n<script src="../account-page.js"></script>` }));
 }
+
+// ---------- My reading journey (site/journey.js): private to the reader, so search engines stay out ----------
+mkdirSync(join(dist, "journey"), { recursive: true });
+writeFileSync(join(dist, "journey", "index.html"), page({
+  title: "My reading journey · Bookstream", desc: "The book you have open, the reading paths you're on, and everything you've finished.",
+  depth: "../", noindex: true,
+  body: `<article class="about acct me"><h1>My reading journey</h1><div id="journey"><p>Loading…</p></div></article>
+<script src="../open-book.js"></script>
+<script src="../account.js"></script>
+<script src="../journey.js"></script>`,
+}));
 
 // ---------- the feed's own page: what it is and how to add it ----------
 mkdirSync(join(dist, "opds"), { recursive: true });
