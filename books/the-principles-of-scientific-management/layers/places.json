@@ -1,0 +1,192 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places in the book",
+ "description": "The steelworks and other places named in Taylor’s argument.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bethlehem",
+ "trail": false,
+ "author": "Frederick Winslow Taylor",
+ "view": {
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "washington",
+   "name": "The White House, Washington",
+   "lat": 38.897,
+   "lon": -77.037,
+   "region": "United States",
+   "about": "Where Roosevelt addressed the state governors in 1908.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "midvale",
+   "name": "Midvale Steel works, Philadelphia",
+   "lat": 40.01,
+   "lon": -75.155,
+   "region": "Pennsylvania",
+   "about": "Steelworks in the Nicetown district of Philadelphia, where Taylor started in 1878 and began his experiments.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0060"
+   ],
+   "first": "c003-p0060"
+  },
+  {
+   "id": "bethlehem",
+   "name": "Bethlehem",
+   "lat": 40.615,
+   "lon": -75.37,
+   "region": "Pennsylvania",
+   "about": "Home of the Bethlehem Steel Company, scene of the pig-iron and shoveling examples.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0029"
+   ],
+   "first": "c003-p0029"
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.44,
+   "lon": -79.99,
+   "region": "Pennsylvania",
+   "about": "The steel city whose works tried to hire away the Bethlehem ore handlers.",
+   "zoom": 7,
+   "named": [
+    "c003-p0107"
+   ],
+   "first": "c003-p0107"
+  },
+  {
+   "id": "superior",
+   "name": "Lake Superior region",
+   "lat": 47.3,
+   "lon": -90.5,
+   "region": "United States",
+   "about": "The iron-mining country that supplied much of the ore shoveled at Bethlehem and Pittsburgh.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c003-p0107"
+   ],
+   "first": "c003-p0107"
+  },
+  {
+   "id": "england",
+   "name": "England",
+   "lat": 52.6,
+   "lon": -1.5,
+   "region": "Britain",
+   "about": "Taylor repeatedly compares English with American workers and their habit of slow working.",
+   "zoom": 5,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0010",
+    "c003-p0316"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "scotland",
+   "name": "Scotland",
+   "lat": 56.5,
+   "lon": -4.0,
+   "region": "Britain",
+   "about": "Where slow working was called “ca canae.”",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c002-p0011"
+   ],
+   "first": "c002-p0011"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "england"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "mention",
+   "place": "england"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "mention",
+   "place": "scotland"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "scene",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "mention",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c003-p0060",
+   "kind": "scene",
+   "place": "midvale"
+  },
+  {
+   "at": "c003-p0060",
+   "kind": "mention",
+   "place": "midvale"
+  },
+  {
+   "at": "c003-p0081",
+   "kind": "scene",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c003-p0107",
+   "kind": "mention",
+   "place": "superior"
+  },
+  {
+   "at": "c003-p0107",
+   "kind": "mention",
+   "place": "pittsburgh"
+  }
+ ]
+}

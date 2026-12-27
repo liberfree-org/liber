@@ -1,0 +1,582 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Chopin",
+ "description": "Where the stories happen, mostly in Louisiana, with each place keyed to the paragraphs where it comes in.",
+ "start": "neworleans",
+ "view": {
+  "center": [
+   -91.5,
+   31.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "city",
+   "New Orleans",
+   [
+    "City"
+   ]
+  ],
+  [
+   "caneriver",
+   "Natchitoches and the Red River country",
+   [
+    "CaneRiver"
+   ]
+  ],
+  [
+   "prairie",
+   "Central Louisiana and the Acadian country",
+   [
+    "Prairie"
+   ]
+  ],
+  [
+   "coast",
+   "The bayous and the Gulf",
+   [
+    "Coast"
+   ]
+  ],
+  [
+   "illinois",
+   "The Illinois country",
+   [
+    "Illinois"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.958,
+   "lon": -90.064,
+   "region": "City",
+   "names": [
+    "New Orleans"
+   ],
+   "about": "The great Creole city, with its French Quarter, French Market, and American side across Canal Street.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bayoustjohn",
+   "name": "Bayou St. John",
+   "lat": 29.978,
+   "lon": -90.085,
+   "region": "City",
+   "names": [
+    "Bayou St. John"
+   ],
+   "about": "A short bayou in New Orleans, where Madame Delisle has her old house.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "natchitoches",
+   "name": "Natchitoches",
+   "lat": 31.761,
+   "lon": -93.086,
+   "region": "CaneRiver",
+   "names": [
+    "Natchitoches"
+   ],
+   "about": "The old town and parish of northwest Louisiana, home ground for many of the stories.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cloutierville",
+   "name": "Cloutierville",
+   "lat": 31.546,
+   "lon": -92.918,
+   "region": "CaneRiver",
+   "names": [
+    "Cloutierville"
+   ],
+   "about": "A village on Cane River where Chopin once lived.",
+   "zoom": 7
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.311,
+   "lon": -92.445,
+   "region": "CaneRiver",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "A town on Red River in central Louisiana.",
+   "zoom": 7
+  },
+  {
+   "id": "shreveport",
+   "name": "Shreveport",
+   "lat": 32.525,
+   "lon": -93.75,
+   "region": "CaneRiver",
+   "names": [
+    "Shreveport"
+   ],
+   "about": "The chief town of northwest Louisiana, a steamboat port on Red River.",
+   "zoom": 7
+  },
+  {
+   "id": "sabine",
+   "name": "Sabine Parish",
+   "lat": 31.57,
+   "lon": -93.5,
+   "region": "CaneRiver",
+   "names": [
+    "Sabine"
+   ],
+   "about": "Lonely piney-woods country on the Texas border.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "marksville",
+   "name": "Marksville and Avoyelles",
+   "lat": 31.128,
+   "lon": -92.066,
+   "region": "Prairie",
+   "names": [
+    "Marksville",
+    "Avoyelles"
+   ],
+   "about": "The seat of Avoyelles Parish, in central Louisiana.",
+   "zoom": 7
+  },
+  {
+   "id": "grandcoteau",
+   "name": "Grand Coteau",
+   "lat": 30.418,
+   "lon": -92.047,
+   "region": "Prairie",
+   "names": [
+    "Grand Coteau"
+   ],
+   "about": "Home of a Jesuit college for boys and a convent school for girls.",
+   "zoom": 7
+  },
+  {
+   "id": "teche",
+   "name": "Bayou Teche",
+   "lat": 30.0,
+   "lon": -91.82,
+   "region": "Prairie",
+   "names": [
+    "Bayou Têche",
+    "Têche"
+   ],
+   "about": "A slow bayou through the Acadian sugar country.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "lafourche",
+   "name": "Bayou Lafourche",
+   "lat": 29.8,
+   "lon": -90.82,
+   "region": "Coast",
+   "names": [
+    "Bayou-Lafourche",
+    "Bayou Lafourche",
+    "Lafourche"
+   ],
+   "about": "A long bayou through the sugar country west of New Orleans.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "grandisle",
+   "name": "Grand Isle",
+   "lat": 29.236,
+   "lon": -89.987,
+   "region": "Coast",
+   "names": [
+    "Grand Isle"
+   ],
+   "about": "A Gulf island and summer resort for New Orleans families.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "caminada",
+   "name": "Chênière Caminada",
+   "lat": 29.215,
+   "lon": -90.04,
+   "region": "Coast",
+   "names": [
+    "Chênière Caminada",
+    "Caminada"
+   ],
+   "about": "A fishing village facing Grand Isle.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "stphilippe",
+   "name": "Saint Phillippe",
+   "lat": 38.22,
+   "lon": -90.17,
+   "region": "Illinois",
+   "names": [
+    "Saint Phillippe"
+   ],
+   "about": "A French village in the Illinois country, on the Mississippi near Fort Chartres.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "stlouis",
+   "name": "Saint Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Illinois",
+   "names": [
+    "Saint Louis",
+    "St. Louis"
+   ],
+   "about": "The new trading post across the river, founded in 1764.",
+   "zoom": 6
+  },
+  {
+   "id": "batonrouge",
+   "name": "Baton Rouge",
+   "lat": 30.451,
+   "lon": -91.187,
+   "region": "Prairie",
+   "names": [
+    "Baton Rouge"
+   ],
+   "about": "A river town above New Orleans, then also home of the state penitentiary.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "neworleans"
+  ],
+  [
+   3,
+   null,
+   "cloutierville"
+  ],
+  [
+   4,
+   null,
+   "stphilippe"
+  ],
+  [
+   9,
+   null,
+   "natchitoches"
+  ],
+  [
+   10,
+   null,
+   "natchitoches"
+  ],
+  [
+   19,
+   null,
+   "marksville"
+  ],
+  [
+   24,
+   null,
+   "natchitoches"
+  ],
+  [
+   26,
+   null,
+   "natchitoches"
+  ],
+  [
+   27,
+   null,
+   "neworleans"
+  ],
+  [
+   29,
+   null,
+   "bayoustjohn"
+  ],
+  [
+   30,
+   null,
+   "bayoustjohn"
+  ],
+  [
+   31,
+   null,
+   "caminada"
+  ],
+  [
+   32,
+   null,
+   "teche"
+  ],
+  [
+   33,
+   null,
+   "sabine"
+  ],
+  [
+   40,
+   null,
+   "neworleans"
+  ],
+  [
+   43,
+   null,
+   "neworleans"
+  ],
+  [
+   47,
+   null,
+   "natchitoches"
+  ],
+  [
+   49,
+   null,
+   "neworleans"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   ". The mailbag’s on its way to New Orleans”﻿—",
+   "neworleans"
+  ],
+  [
+   6,
+   "the eve of a business trip to New Orleans that he t",
+   "neworleans"
+  ],
+  [
+   18,
+   ", just as her son Didier, the New Orleans one, woul",
+   "neworleans"
+  ],
+  [
+   23,
+   "fic” had joined the cities of New Orleans and Shrev",
+   "neworleans"
+  ],
+  [
+   24,
+   "king up abstractedly from his New Orleans paper. Gi",
+   "neworleans"
+  ],
+  [
+   31,
+   "gers at the French Market, in New Orleans, and had ",
+   "neworleans"
+  ],
+  [
+   34,
+   " time had also been passed in New Orleans in variou",
+   "neworleans"
+  ],
+  [
+   47,
+   "ylvie, on Dauphine Street, in New Orleans﻿—a three-",
+   "neworleans"
+  ],
+  [
+   49,
+   "mong the reeds and willows of Bayou St. John, in a des",
+   "bayoustjohn"
+  ],
+  [
+   2,
+   " is a thing yet remembered in Natchitoches.",
+   "natchitoches"
+  ],
+  [
+   6,
+   "at? Fu feed de lazies’ man in Natchitoches pa’ish.”",
+   "natchitoches"
+  ],
+  [
+   8,
+   "is the great shopping time in Natchitoches Parish. S",
+   "natchitoches"
+  ],
+  [
+   12,
+   "ittle daughter in a corner of Natchitoches town, and",
+   "natchitoches"
+  ],
+  [
+   17,
+   "bissaint’s “oyster saloon” in Natchitoches, asking f",
+   "natchitoches"
+  ],
+  [
+   18,
+   "allière planting cotton up in Natchitoches, he would",
+   "natchitoches"
+  ],
+  [
+   19,
+   "sta Doudouce, f’om ’way yonda Natchitoches w’ere yo’",
+   "natchitoches"
+  ],
+  [
+   23,
+   "ithin a half day’s journey of Natchitoches. From the",
+   "natchitoches"
+  ],
+  [
+   33,
+   "He had come out of Natchitoches parish, a",
+   "natchitoches"
+  ],
+  [
+   45,
+   " mouth of Cane river plumb to Natchitoches.” Hence i",
+   "natchitoches"
+  ],
+  [
+   48,
+   "y sight, a French priest from Natchitoches and a few",
+   "natchitoches"
+  ],
+  [
+   23,
+   ", except the little hamlet of Cloutierville, through ",
+   "cloutierville"
+  ],
+  [
+   25,
+   "“I come frum Cloutierville this mo’n",
+   "cloutierville"
+  ],
+  [
+   33,
+   "had made a fool of himself in Cloutierville.",
+   "cloutierville"
+  ],
+  [
+   42,
+   "broading at such a season! At Cloutierville, where he",
+   "cloutierville"
+  ],
+  [
+   25,
+   " She die two year ago down by Alexandria.”",
+   "alexandria"
+  ],
+  [
+   26,
+   " he’s making money down roun’ Alexandria w’en he w",
+   "alexandria"
+  ],
+  [
+   47,
+   "running” it for a merchant in Alexandria. The hous",
+   "alexandria"
+  ],
+  [
+   48,
+   "ere were often gentlemen from Alexandria. Telèspho",
+   "alexandria"
+  ],
+  [
+   2,
+   "“Write me from Shreveport, then; or",
+   "shreveport"
+  ],
+  [
+   23,
+   "the cities of New Orleans and Shreveport with its ",
+   "shreveport"
+  ],
+  [
+   24,
+   "hitoches, and she had been to Shreveport and even ",
+   "shreveport"
+  ],
+  [
+   46,
+   "d of it; I just returned from Shreveport this morn",
+   "shreveport"
+  ],
+  [
+   47,
+   " her aboard the St. Louis and Shreveport packet wh",
+   "shreveport"
+  ],
+  [
+   25,
+   " Peloté who lived formerly in Avoyelles parish?”",
+   "marksville"
+  ],
+  [
+   48,
+   "end Sunday in the vicinity of Marksville.",
+   "marksville"
+  ],
+  [
+   2,
+   "ought about at the college of Grand Coteau when thei",
+   "grandcoteau"
+  ],
+  [
+   5,
+   " recalled from the college of Grand Coteau to his ho",
+   "grandcoteau"
+  ],
+  [
+   16,
+   "visit her cousins down on the Bayou-Lafourche where the",
+   "lafourche"
+  ],
+  [
+   31,
+   "it was only a young lady from Grand Isle. A rather",
+   "grandisle"
+  ],
+  [
+   4,
+   "“The one they call Saint Louis?” she ask",
+   "stlouis"
+  ],
+  [
+   42,
+   "ad been sent all the way from St. Louis, and whic",
+   "stlouis"
+  ],
+  [
+   47,
+   ", after seeing her aboard the St. Louis and Shrev",
+   "stlouis"
+  ],
+  [
+   28,
+   "don’ know I could sen’ you to Baton Rouge fo’ that?",
+   "batonrouge"
+  ]
+ ]
+}

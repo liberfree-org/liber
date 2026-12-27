@@ -1,0 +1,269 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Ferber",
+ "description": "Selina’s Chicago, from the cabbage fields of High Prairie to the Haymarket and the grand houses on the lake.",
+ "start": "chicago",
+ "view": {
+  "center": [
+   -87.65,
+   41.86
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "city",
+   "Chicago and High Prairie",
+   [
+    "City"
+   ]
+  ],
+  [
+   "north",
+   "The North Shore",
+   [
+    "North"
+   ]
+  ],
+  [
+   "east",
+   "Back East",
+   [
+    "East"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.8819,
+   "lon": -87.6278,
+   "region": "City",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Where Selina comes as a girl with her gambler father, and the market for everything High Prairie grows.",
+   "major": true
+  },
+  {
+   "id": "highprairie",
+   "name": "High Prairie",
+   "lat": 41.7,
+   "lon": -87.63,
+   "region": "City",
+   "names": [
+    "High Prairie"
+   ],
+   "about": "The Dutch truck-farming district where Selina teaches. Ferber borrows the name of a real Dutch settlement south of the city; the village of the book is her own.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "haymarket",
+   "name": "The Haymarket",
+   "lat": 41.884,
+   "lon": -87.6446,
+   "region": "City",
+   "names": [
+    "Haymarket"
+   ],
+   "about": "The open produce market on Randolph Street, where farmers drive in overnight and sell from their wagons.",
+   "major": true
+  },
+  {
+   "id": "southwater",
+   "name": "South Water Street",
+   "lat": 41.8873,
+   "lon": -87.627,
+   "region": "City",
+   "names": [
+    "South Water Street"
+   ],
+   "about": "The wholesale produce street by the river, where the commission merchants did business."
+  },
+  {
+   "id": "prairieave",
+   "name": "Prairie Avenue",
+   "lat": 41.856,
+   "lon": -87.6207,
+   "region": "City",
+   "names": [
+    "Prairie Avenue"
+   ],
+   "about": "A street of great stone mansions, where Chicago’s rich families lived in the 1890s."
+  },
+  {
+   "id": "university",
+   "name": "Midwest University",
+   "lat": 41.7886,
+   "lon": -87.5987,
+   "region": "City",
+   "names": [
+    "Midwest University",
+    "Midway Plaisance"
+   ],
+   "about": "Dirk’s university, a fiction placed on the old World’s Fair Midway, where the University of Chicago stands.",
+   "approx": true
+  },
+  {
+   "id": "fortsheridan",
+   "name": "Fort Sheridan",
+   "lat": 42.216,
+   "lon": -87.814,
+   "region": "North",
+   "names": [
+    "Fort Sheridan"
+   ],
+   "about": "An army post on Lake Michigan where officers were trained in the First World War."
+  },
+  {
+   "id": "lakeforest",
+   "name": "Lake Forest",
+   "lat": 42.2586,
+   "lon": -87.8407,
+   "region": "North",
+   "names": [
+    "Lake Forest"
+   ],
+   "about": "A wealthy lakeside suburb of country houses north of Chicago."
+  },
+  {
+   "id": "ithaca",
+   "name": "Ithaca, New York",
+   "lat": 42.447,
+   "lon": -76.485,
+   "region": "East",
+   "names": [
+    "Ithaca",
+    "Cornell"
+   ],
+   "about": "Home of Cornell University."
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "lat": 44.26,
+   "lon": -72.58,
+   "region": "East",
+   "names": [
+    "Vermont"
+   ],
+   "about": "Simeon Peake’s home state, where his sisters still live.",
+   "approx": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital of art, to which the talk of painters and sculptors keeps returning."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "chicago"
+  ],
+  [
+   2,
+   "up the long Halsted road",
+   "highprairie"
+  ],
+  [
+   10,
+   "for though the September afternoon",
+   "haymarket"
+  ],
+  [
+   11,
+   null,
+   "chicago"
+  ],
+  [
+   12,
+   null,
+   "chicago"
+  ],
+  [
+   13,
+   null,
+   "highprairie"
+  ],
+  [
+   13,
+   "in the autumn of 1909",
+   "university"
+  ],
+  [
+   14,
+   "for his graduation in 1913",
+   "ithaca"
+  ],
+  [
+   15,
+   null,
+   "chicago"
+  ],
+  [
+   17,
+   null,
+   "chicago"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "up the long Halsted road",
+   [
+    "chicago",
+    "highprairie"
+   ],
+   "By farm wagon to High Prairie"
+  ],
+  [
+   10,
+   "for though the September afternoon",
+   [
+    "highprairie",
+    "haymarket"
+   ],
+   "Selina’s load goes to market"
+  ],
+  [
+   14,
+   "for his graduation in 1913",
+   [
+    "highprairie",
+    "ithaca"
+   ],
+   "East to Dirk’s graduation"
+  ]
+ ],
+ "mentions": []
+}
