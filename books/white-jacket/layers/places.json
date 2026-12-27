@@ -1,0 +1,362 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Neversink’s way home around Cape Horn, and places the sailors remember.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "callao",
+ "author": "Melville",
+ "view": {
+  "center": [
+   -55,
+   -5
+  ],
+  "zoom": 1.8,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.05,
+   "lon": -77.15,
+   "region": "Pacific",
+   "about": "The port of Lima, Peru, where the voyage home begins.",
+   "named": [
+    "c002-p0003",
+    "c015-p0001",
+    "c027-p0008",
+    "c029-p0006",
+    "c032-p0010",
+    "c043-p0003",
+    "c050-p0001",
+    "c054-p0004",
+    "c070-p0016"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "mazatlan",
+   "name": "Mazatlán",
+   "lat": 23.2,
+   "lon": -106.42,
+   "region": "Pacific",
+   "about": "A port on Mexico’s Pacific coast, visited earlier in the cruise.",
+   "named": [
+    "c054-p0004"
+   ],
+   "first": "c054-p0004"
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaíso",
+   "lat": -33.04,
+   "lon": -71.62,
+   "region": "Pacific",
+   "about": "Chile’s main port, a stop earlier in the cruise.",
+   "named": [
+    "c075-p0024",
+    "c091-p0033"
+   ],
+   "first": "c075-p0024"
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Cape Horn",
+   "about": "The storm-beaten southern tip of South America.",
+   "named": [
+    "c002-p0003",
+    "c009-p0005",
+    "c016-p0031",
+    "c020-p0019",
+    "c022-p0004",
+    "c024-p0001",
+    "c025-h",
+    "c026-h",
+    "c027-p0002",
+    "c028-p0008",
+    "c029-p0006",
+    "c030-p0014",
+    "c048-p0015",
+    "c055-p0020",
+    "c067-p0016",
+    "c078-p0016",
+    "c085-p0011"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "staten",
+   "name": "Staten Land",
+   "lat": -54.8,
+   "lon": -64.3,
+   "region": "Cape Horn",
+   "about": "The mountainous island east of Tierra del Fuego.",
+   "named": [
+    "c029-p0007"
+   ],
+   "first": "c029-p0007"
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.9,
+   "lon": -43.17,
+   "region": "Atlantic",
+   "about": "Brazil’s capital, where the frigate lies for weeks.",
+   "named": [
+    "c040-p0001",
+    "c042-p0002",
+    "c043-p0010",
+    "c044-p0009",
+    "c045-p0001",
+    "c046-p0001",
+    "c047-p0012",
+    "c048-p0002",
+    "c050-p0001",
+    "c051-p0001",
+    "c052-p0001",
+    "c055-p0018",
+    "c057-p0001",
+    "c059-p0001",
+    "c060-p0003",
+    "c062-p0006",
+    "c066-p0001",
+    "c070-p0016",
+    "c075-p0001",
+    "c079-p0002"
+   ],
+   "first": "c029-p0006"
+  },
+  {
+   "id": "line",
+   "name": "The Line",
+   "lat": 0,
+   "lon": -35,
+   "region": "Atlantic",
+   "about": "The Equator, where the frigate is becalmed.",
+   "approx": true,
+   "named": [
+    "c024-p0001",
+    "c079-p0001",
+    "c094-p0009"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "virginia",
+   "name": "Capes of Virginia",
+   "lat": 36.98,
+   "lon": -75.99,
+   "region": "Home",
+   "about": "The entrance to Chesapeake Bay.",
+   "named": [
+    "c093-p0002",
+    "c094-p0001"
+   ],
+   "first": "c066-p0002"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "Home",
+   "about": "America’s great port.",
+   "named": [
+    "c001-p0002",
+    "c016-p0005",
+    "c017-p0024",
+    "c027-p0008",
+    "c030-p0020",
+    "c036-p0012",
+    "c043-p0022",
+    "c048-p0005",
+    "c060-p0006",
+    "c074-p0006"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth, New Hampshire",
+   "lat": 43.07,
+   "lon": -70.76,
+   "region": "Home",
+   "about": "A New England naval port.",
+   "named": [
+    "c083-p0002"
+   ],
+   "first": "c083-p0002"
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.28,
+   "lon": -70.1,
+   "region": "Home",
+   "about": "An island off Massachusetts, famous for whaling.",
+   "named": [
+    "c005-p0013",
+    "c086-p0013"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.75,
+   "lon": -16.95,
+   "region": "Elsewhere",
+   "about": "An Atlantic island famous for its wine, called at on the way out.",
+   "named": [
+    "c031-p0008",
+    "c038-p0012",
+    "c043-p0013"
+   ],
+   "first": "c031-p0008"
+  },
+  {
+   "id": "navarino",
+   "name": "Navarino",
+   "lat": 36.9,
+   "lon": 21.69,
+   "region": "Elsewhere",
+   "about": "The bay in Greece where Jack Chase fought in 1827.",
+   "named": [
+    "c005-p0004",
+    "c076-p0004",
+    "c093-p0003"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Elsewhere",
+   "about": "The great port of southern Italy.",
+   "named": [
+    "c089-p0016"
+   ],
+   "first": "c089-p0016"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "callao"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "callao",
+    "horn"
+   ],
+   "label": "South to Cape Horn"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "mention",
+   "place": "navarino"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "horn"
+  },
+  {
+   "at": "c029-p0006",
+   "kind": "route",
+   "route": [
+    "horn",
+    "rio"
+   ],
+   "label": "North to Rio"
+  },
+  {
+   "at": "c029-p0007",
+   "kind": "mention",
+   "place": "staten"
+  },
+  {
+   "at": "c038-p0012",
+   "kind": "mention",
+   "place": "madeira"
+  },
+  {
+   "at": "c040-p0001",
+   "kind": "scene",
+   "place": "rio"
+  },
+  {
+   "at": "c054-p0004",
+   "kind": "mention",
+   "place": "mazatlan"
+  },
+  {
+   "at": "c066-p0002",
+   "kind": "route",
+   "route": [
+    "rio",
+    "line",
+    "virginia"
+   ],
+   "label": "From Rio home to Virginia"
+  },
+  {
+   "at": "c078-p0001",
+   "kind": "scene",
+   "place": "line"
+  },
+  {
+   "at": "c083-p0002",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c089-p0016",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c091-p0033",
+   "kind": "mention",
+   "place": "valparaiso"
+  },
+  {
+   "at": "c093-p0002",
+   "kind": "scene",
+   "place": "virginia"
+  }
+ ]
+}

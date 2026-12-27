@@ -1,0 +1,293 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places behind the poem, from the Pipestone quarry and the south shore of Lake Superior to the Rocky Mountains.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "pipestone",
+ "trail": false,
+ "author": "Longfellow",
+ "view": {
+  "center": [
+   -91,
+   45
+  ],
+  "zoom": 3.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "pipestone",
+   "name": "Pipe-stone Quarry",
+   "lat": 44.01,
+   "lon": -96.33,
+   "region": "Minnesota",
+   "about": "The red stone quarries where Gitche Manito calls the nations together.",
+   "named": [
+    "c002-p0001",
+    "c005-p0009"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "tawasentha",
+   "name": "Vale of Tawasentha",
+   "lat": 42.62,
+   "lon": -73.8,
+   "region": "New York",
+   "about": "Home of the singer Nawadaha, who is said to have sung these songs.",
+   "named": [
+    "c001-p0006",
+    "c002-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "superior",
+   "name": "Gitche Gumee (Lake Superior)",
+   "lat": 46.75,
+   "lon": -85.6,
+   "region": "Lake Superior",
+   "about": "The great lake beside which Nokomis’s wigwam stands. The poem sets its village on the southern shore.",
+   "approx": true,
+   "named": [
+    "c004-p0008",
+    "c006-p0002",
+    "c009-p0001",
+    "c010-p0001",
+    "c012-p0013",
+    "c013-p0031",
+    "c016-p0003",
+    "c017-p0002",
+    "c018-p0036",
+    "c022-p0017",
+    "c023-p0001",
+    "c024-p0015"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "rockies",
+   "name": "Rocky Mountains",
+   "lat": 44.5,
+   "lon": -110.0,
+   "region": "The West",
+   "about": "The kingdom of the West-Wind.",
+   "approx": true,
+   "named": [
+    "c002-p0005",
+    "c005-p0009"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "escanaba",
+   "name": "Esconaba (Escanaba River)",
+   "lat": 45.8,
+   "lon": -87.1,
+   "region": "Michigan",
+   "about": "A river Hiawatha crosses on his way west.",
+   "named": [
+    "c005-p0009"
+   ],
+   "first": "c005-p0009"
+  },
+  {
+   "id": "minnehaha",
+   "name": "Falls of Minnehaha",
+   "lat": 44.915,
+   "lon": -93.211,
+   "region": "Minnesota",
+   "about": "The waterfall near the Arrow-maker’s wigwam, now in Minneapolis.",
+   "named": [
+    "c005-p0031",
+    "c011-p0010",
+    "c021-p0013"
+   ],
+   "first": "c005-p0031"
+  },
+  {
+   "id": "pauwating",
+   "name": "Pauwating (Sault Ste. Marie)",
+   "lat": 46.5,
+   "lon": -84.35,
+   "region": "Michigan and Ontario",
+   "about": "The rapids of the St. Marys River.",
+   "named": [
+    "c007-p0020",
+    "c008-p0023"
+   ],
+   "first": "c007-p0020"
+  },
+  {
+   "id": "taquamenaw",
+   "name": "Taquamenaw (Tahquamenon River)",
+   "lat": 46.56,
+   "lon": -85.04,
+   "region": "Michigan",
+   "about": "The river where Hiawatha builds his canoe.",
+   "named": [
+    "c008-p0003",
+    "c019-p0006"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "dunes",
+   "name": "Nagow Wudjoo (Grand Sable Dunes)",
+   "lat": 46.66,
+   "lon": -86.0,
+   "region": "Michigan",
+   "about": "Great sand dunes on the lake shore, home of Pau-Puk-Keewis.",
+   "named": [
+    "c012-p0013",
+    "c017-p0002"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "pictured",
+   "name": "Pictured Rocks",
+   "lat": 46.56,
+   "lon": -86.4,
+   "region": "Michigan",
+   "about": "Sandstone cliffs on the south shore of Lake Superior.",
+   "named": [
+    "c018-p0036"
+   ],
+   "first": "c018-p0036"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "tawasentha"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "pipestone"
+  },
+  {
+   "at": "c004-p0008",
+   "kind": "scene",
+   "place": "superior"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "scene",
+   "place": "rockies"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "route",
+   "route": [
+    "superior",
+    "escanaba",
+    "pipestone",
+    "rockies"
+   ],
+   "label": "Hiawatha’s journey to his father"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "scene",
+   "place": "superior"
+  },
+  {
+   "at": "c005-p0031",
+   "kind": "scene",
+   "place": "minnehaha"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "scene",
+   "place": "superior"
+  },
+  {
+   "at": "c007-p0020",
+   "kind": "mention",
+   "place": "pauwating"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "taquamenaw"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "superior"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "route",
+   "route": [
+    "superior",
+    "minnehaha"
+   ],
+   "label": "Hiawatha goes to ask for Minnehaha"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "scene",
+   "place": "minnehaha"
+  },
+  {
+   "at": "c011-p0033",
+   "kind": "scene",
+   "place": "superior"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "mention",
+   "place": "dunes"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "dunes"
+  },
+  {
+   "at": "c018-p0036",
+   "kind": "scene",
+   "place": "pictured"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "taquamenaw"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "superior"
+  }
+ ]
+}

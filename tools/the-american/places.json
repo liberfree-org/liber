@@ -1,0 +1,371 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "James",
+ "description": "Newman’s Paris, his summer tour of Europe, the château country near Poitiers, and the places he goes to afterward.",
+ "start": "paris",
+ "view": {
+  "center": [
+   4,
+   48
+  ],
+  "zoom": 4.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "tour",
+   "The summer tour",
+   [
+    "Tour"
+   ]
+  ],
+  [
+   "britain",
+   "England",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.342,
+   "region": "France",
+   "names": [
+    "Paris",
+    "Louvre"
+   ],
+   "about": "The Louvre, the Palais Royal, the Faubourg Saint-Germain, and Newman’s gilded rooms.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "poitiers",
+   "name": "Poitiers",
+   "lat": 46.58,
+   "lon": 0.34,
+   "region": "France",
+   "names": [
+    "Poitiers"
+   ],
+   "about": "An old hill town, the station for the Bellegardes’ country house.",
+   "zoom": 7
+  },
+  {
+   "id": "fleurieres",
+   "name": "Fleurières",
+   "lat": 46.42,
+   "lon": 0.55,
+   "region": "France",
+   "names": [
+    "Fleurières"
+   ],
+   "about": "The Bellegardes’ château. The place is invented and put roughly near Poitiers.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "brussels",
+   "name": "Belgium",
+   "lat": 50.846,
+   "lon": 4.352,
+   "region": "Tour",
+   "names": [
+    "Belgium"
+   ],
+   "about": "Part of Newman’s summer ramble.",
+   "zoom": 7
+  },
+  {
+   "id": "amsterdam",
+   "name": "Holland",
+   "lat": 52.373,
+   "lon": 4.893,
+   "region": "Tour",
+   "names": [
+    "Holland",
+    "Amsterdam"
+   ],
+   "about": "Where Newman falls in with a traveling companion.",
+   "zoom": 7
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Tour",
+   "names": [
+    "Geneva"
+   ],
+   "about": "A Swiss city on the lake, reached from Paris by night express.",
+   "zoom": 7
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.332,
+   "region": "Tour",
+   "names": [
+    "Venice"
+   ],
+   "about": "A city Newman was particularly eager to see.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Tour",
+   "names": [
+    "Vienna"
+   ],
+   "about": "A stop on the way home from Italy.",
+   "zoom": 7
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Tour",
+   "names": [
+    "Baden-Baden"
+   ],
+   "about": "A spa town, where Newman spends some weeks in the autumn.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "names": [
+    "London",
+    "Hyde Park"
+   ],
+   "about": "The great city in the height of the season.",
+   "zoom": 7
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "Britain",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The port for the American steamers.",
+   "zoom": 7
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "Where Wall Street is, the scene of a turning point in Newman’s business life.",
+   "zoom": 6
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "America",
+   "names": [
+    "St. Louis"
+   ],
+   "about": "One of the cities of Newman’s business past.",
+   "zoom": 6
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "America",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "One of the cities where Newman has business and friends.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   "He lounged through Belgium and Holland",
+   "amsterdam"
+  ],
+  [
+   5,
+   "At last they crossed the Simplon",
+   "venice"
+  ],
+  [
+   5,
+   "through the Tyrol to Vienna",
+   "vienna"
+  ],
+  [
+   5,
+   "The autumn found him at Baden-Baden",
+   "baden"
+  ],
+  [
+   6,
+   null,
+   "paris"
+  ],
+  [
+   19,
+   null,
+   "geneva"
+  ],
+  [
+   20,
+   "The journey took him far southward",
+   "fleurieres"
+  ],
+  [
+   21,
+   null,
+   "poitiers"
+  ],
+  [
+   21,
+   "left his conveyance at the inn",
+   "fleurieres"
+  ],
+  [
+   23,
+   null,
+   "paris"
+  ],
+  [
+   25,
+   "He arrived in London",
+   "london"
+  ],
+  [
+   26,
+   "repair to Liverpool",
+   "liverpool"
+  ],
+  [
+   26,
+   "This letter came to Newman in the morning",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "He lounged through Belgium and Holland",
+   [
+    "paris",
+    "brussels",
+    "amsterdam",
+    "geneva",
+    "venice"
+   ],
+   "The summer tour, roughly"
+  ],
+  [
+   5,
+   "through the Tyrol to Vienna",
+   [
+    "venice",
+    "vienna",
+    "baden",
+    "paris"
+   ],
+   "The way back"
+  ],
+  [
+   19,
+   null,
+   [
+    "paris",
+    "geneva"
+   ],
+   "The night express"
+  ],
+  [
+   20,
+   "The journey took him far southward",
+   [
+    "paris",
+    "poitiers",
+    "fleurieres"
+   ],
+   "South to Fleurières"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "It was in St. Louis",
+   "stlouis"
+  ],
+  [
+   2,
+   "in Wall Street, but I sat still",
+   "newyork"
+  ],
+  [
+   14,
+   "To New York, to St. Louis, and to San Francisco",
+   "sanfrancisco"
+  ],
+  [
+   20,
+   "went straight to Paris and to Poitiers",
+   "poitiers"
+  ]
+ ]
+}

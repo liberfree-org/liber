@@ -15,7 +15,7 @@ const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) =
 // Reader files and book data are reused between chapters (stale-while-revalidate); the paywall is never stored.
 const BOOK_CACHE = /^public, max-age=300, stale-while-revalidate=86400$/;
 const checks = [
-  ["/", 200, { type: /text\/html/ }],
+  ["/", 200, { type: /text\/html/, body: /id="keep-reading"/ }],
   ["/about", 308, { location: /\/about\/$/ }],
   ["/browse/", 200, { type: /text\/html/ }],
   ["/store.css", 200, { type: /text\/css/ }],
@@ -31,6 +31,8 @@ const checks = [
   ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
   ["/lightning.js", 200, { type: /javascript/, cache: /^public, max-age=300$/ }],
   ["/gift.js", 200, { type: /javascript/ }],
+  ["/progress.js", 200, { type: /javascript/ }],
+  ["/journey/", 200, { type: /text\/html/, body: /id="journey"/ }],
   ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
   ["/membership/", 200, { type: /text\/html/, body: /class="levels"/ }],
   ["/terms/", 200, { type: /text\/html/, body: /Coworkers Global, Inc\./ }],

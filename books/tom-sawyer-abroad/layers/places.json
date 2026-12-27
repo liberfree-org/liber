@@ -1,0 +1,352 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Mississippi to Mount Sinai by balloon.",
+ "by": "Places, positions, routes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "village",
+ "author": "Twain",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   32
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "village",
+   "name": "The village",
+   "lat": 39.708,
+   "lon": -91.358,
+   "region": "America",
+   "about": "Tom and Huck’s home on the Mississippi. It is called St. Petersburg in the earlier books and modeled on Hannibal, Missouri.",
+   "major": true,
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c001-p0001",
+    "c002-p0004",
+    "c013-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "America",
+   "about": "The city where the balloon waits in a vacant lot.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c003-p0046",
+    "c006-p0009",
+    "c013-p0013"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.89,
+   "lon": -77.01,
+   "region": "America",
+   "about": "Where Nat Parsons carried the unpaid letter.",
+   "named": [
+    "c001-p0005",
+    "c010-p0052",
+    "c012-p0004"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "America",
+   "about": "Its custom-house worries Tom.",
+   "named": [
+    "c003-p0044",
+    "c007-p0001",
+    "c009-p0019",
+    "c010-p0050",
+    "c011-p0048"
+   ],
+   "first": "c003-p0044"
+  },
+  {
+   "id": "atlantic",
+   "name": "The Atlantic Ocean",
+   "lat": 37.0,
+   "lon": -38.0,
+   "region": "Ocean",
+   "about": "The first ocean any of the three has seen.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0079",
+    "c009-p0019",
+    "c011-p0071",
+    "c013-p0015"
+   ],
+   "first": "c003-p0046"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Elsewhere",
+   "about": "The professor’s goal, and Tom’s.",
+   "named": [
+    "c004-p0003",
+    "c005-p0036",
+    "c007-p0001"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "sahara",
+   "name": "The Sahara",
+   "lat": 23.5,
+   "lon": 9.0,
+   "region": "Africa",
+   "about": "Sand, lions, caravans, and mirages. The position shown is only a point in a vast desert.",
+   "major": true,
+   "approx": true,
+   "zoom": 4,
+   "named": [
+    "c006-p0003",
+    "c009-p0001",
+    "c010-p0052",
+    "c011-p0027"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "giza",
+   "name": "The pyramids",
+   "lat": 29.979,
+   "lon": 31.134,
+   "region": "Egypt",
+   "about": "The pyramids of Giza, near Cairo.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c012-p0003",
+    "c013-p0001"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "sphinx",
+   "name": "The Sphinx",
+   "lat": 29.975,
+   "lon": 31.139,
+   "region": "Egypt",
+   "about": "The great stone figure beside the pyramids.",
+   "zoom": 7,
+   "named": [
+    "c012-p0016"
+   ],
+   "first": "c012-p0016"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "about": "Narrow lanes, mosques, and crowds.",
+   "zoom": 7,
+   "named": [
+    "c013-p0002"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "redsea",
+   "name": "The Red Sea crossing",
+   "lat": 29.7,
+   "lon": 32.55,
+   "region": "Sinai",
+   "about": "Where the guide shows them the Israelites crossed. Nobody knows the real spot.",
+   "approx": true,
+   "named": [
+    "c013-p0009"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "sinai",
+   "name": "Mount Sinai",
+   "lat": 28.539,
+   "lon": 33.975,
+   "region": "Sinai",
+   "about": "The mountain where Moses received the Commandments, by long tradition this peak in the Sinai Peninsula.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c013-p0009"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "basra",
+   "name": "Balsora (Basra)",
+   "lat": 30.51,
+   "lon": 47.78,
+   "region": "Elsewhere",
+   "about": "The port in Tom’s tale of the camel-driver.",
+   "named": [
+    "c010-p0010"
+   ],
+   "first": "c010-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "village"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "route",
+   "route": [
+    "village",
+    "washington"
+   ],
+   "label": "Nat Parsons’ three-week journey"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "stlouis"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c003-p0044",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c003-p0046",
+   "kind": "route",
+   "route": [
+    "stlouis",
+    "atlantic"
+   ],
+   "label": "East, faster than they know"
+  },
+  {
+   "at": "c003-p0077",
+   "kind": "scene",
+   "place": "atlantic"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "sahara"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "route",
+   "route": [
+    "atlantic",
+    "sahara"
+   ],
+   "label": "South of east to Africa, roughly"
+  },
+  {
+   "at": "c010-p0010",
+   "kind": "mention",
+   "place": "basra"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "giza"
+  },
+  {
+   "at": "c012-p0016",
+   "kind": "scene",
+   "place": "sphinx"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "giza",
+    "cairo",
+    "redsea",
+    "sinai"
+   ],
+   "label": "From the pyramids to Sinai"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "scene",
+   "place": "redsea"
+  },
+  {
+   "at": "c013-p0009",
+   "kind": "scene",
+   "place": "sinai"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "route",
+   "route": [
+    "sinai",
+    "village"
+   ],
+   "label": "The way home for the pipe"
+  }
+ ]
+}

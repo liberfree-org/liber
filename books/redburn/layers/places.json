@@ -1,0 +1,443 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "New York to Liverpool and back, with a night in London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are placed roughly, and the lines do not show the actual courses sailed.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "author": "Melville",
+ "view": {
+  "center": [
+   -37,
+   47
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "America",
+   "about": "Where Redburn joins the Highlander and where the voyage ends.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0003",
+    "c007-p0006",
+    "c008-p0022",
+    "c009-p0011",
+    "c012-p0002",
+    "c014-p0013",
+    "c017-p0001",
+    "c018-p0004",
+    "c023-p0001",
+    "c025-p0007",
+    "c027-p0017",
+    "c028-p0002",
+    "c029-p0012",
+    "c030-p0049",
+    "c031-p0029",
+    "c032-p0002",
+    "c033-p0006",
+    "c038-p0003",
+    "c041-p0006",
+    "c044-p0018",
+    "c046-p0003",
+    "c050-p0041",
+    "c051-p0007",
+    "c056-p0012",
+    "c058-p0034",
+    "c060-p0010",
+    "c062-p0018"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "capecod",
+   "name": "Cape Cod",
+   "lat": 41.9,
+   "lon": -70.0,
+   "region": "America",
+   "about": "The first American land neared on the way home.",
+   "zoom": 6,
+   "named": [
+    "c059-p0001"
+   ],
+   "first": "c059-h"
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.28,
+   "lon": -70.1,
+   "region": "America",
+   "about": "The Massachusetts whaling island Larry sailed from.",
+   "zoom": 6,
+   "named": [
+    "c021-p0006",
+    "c023-p0002",
+    "c062-p0017"
+   ],
+   "first": "c021-p0006"
+  },
+  {
+   "id": "banks",
+   "name": "Grand Banks of Newfoundland",
+   "lat": 46.0,
+   "lon": -51.0,
+   "region": "At sea",
+   "about": "Shallow fishing grounds famous for fog, crossed going out and coming home.",
+   "zoom": 5,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c015-p0013",
+    "c017-p0001",
+    "c020-p0002",
+    "c058-p0034"
+   ],
+   "first": "c015-p0013"
+  },
+  {
+   "id": "capeclear",
+   "name": "Cape Clear",
+   "lat": 51.43,
+   "lon": -9.5,
+   "region": "Britain and Ireland",
+   "about": "The southwestern tip of Ireland, the last land the emigrants see.",
+   "zoom": 6,
+   "named": [
+    "c023-p0029",
+    "c051-p0001",
+    "c058-p0002"
+   ],
+   "first": "c023-p0029"
+  },
+  {
+   "id": "holyhead",
+   "name": "Holyhead",
+   "lat": 53.31,
+   "lon": -4.63,
+   "region": "Britain and Ireland",
+   "about": "The Welsh headland passed on the way into Liverpool.",
+   "zoom": 6,
+   "named": [
+    "c027-p0015"
+   ],
+   "first": "c027-p0015"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -3.0,
+   "region": "Britain and Ireland",
+   "about": "The great port on the Mersey where the Highlander lies for more than six weeks.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0016",
+    "c003-p0009",
+    "c005-p0026",
+    "c006-p0016",
+    "c007-p0011",
+    "c016-p0014",
+    "c017-p0020",
+    "c018-p0017",
+    "c019-p0009",
+    "c023-p0001",
+    "c024-p0001",
+    "c027-h",
+    "c028-p0002",
+    "c029-p0003",
+    "c030-p0011",
+    "c031-p0001",
+    "c032-p0003",
+    "c033-p0001",
+    "c035-p0001",
+    "c036-p0001",
+    "c038-p0001",
+    "c039-p0008",
+    "c040-p0001",
+    "c041-p0001",
+    "c043-p0027",
+    "c044-p0003",
+    "c045-p0014",
+    "c046-p0003",
+    "c047-p0001",
+    "c049-p0005",
+    "c050-p0018",
+    "c051-p0006",
+    "c054-p0001",
+    "c055-p0003",
+    "c058-p0005",
+    "c060-p0006",
+    "c061-p0021"
+   ],
+   "first": "c001-p0016"
+  },
+  {
+   "id": "armagh",
+   "name": "Armagh",
+   "lat": 54.35,
+   "lon": -6.65,
+   "region": "Britain and Ireland",
+   "about": "The Irish home of the two widows and their triplets.",
+   "zoom": 6,
+   "named": [
+    "c053-p0002"
+   ],
+   "first": "c053-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Britain and Ireland",
+   "about": "Where Harry takes Redburn for one night.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0013",
+    "c009-p0011",
+    "c017-p0017",
+    "c018-p0014",
+    "c020-p0002",
+    "c023-p0003",
+    "c026-p0004",
+    "c029-p0012",
+    "c030-p0001",
+    "c032-p0004",
+    "c034-p0021",
+    "c041-p0013",
+    "c042-p0005",
+    "c043-p0004",
+    "c044-p0007",
+    "c045-h",
+    "c046-h",
+    "c047-p0002",
+    "c050-p0018",
+    "c051-p0023",
+    "c056-p0011",
+    "c058-p0038",
+    "c061-p0021",
+    "c062-p0018"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "bury",
+   "name": "Bury St. Edmunds",
+   "lat": 52.25,
+   "lon": 0.71,
+   "region": "Britain and Ireland",
+   "about": "Harry Bolton’s native town.",
+   "zoom": 6,
+   "named": [
+    "c044-p0007",
+    "c045-p0014",
+    "c046-p0045",
+    "c050-p0011",
+    "c056-p0008"
+   ],
+   "first": "c044-p0007"
+  },
+  {
+   "id": "greenland",
+   "name": "Greenland",
+   "lat": 64.2,
+   "lon": -51.7,
+   "region": "Farther afield",
+   "about": "Home of one of the sailors.",
+   "zoom": 3,
+   "approx": true,
+   "named": [
+    "c008-p0015",
+    "c019-p0012",
+    "c021-p0003",
+    "c023-p0016",
+    "c030-p0041",
+    "c058-p0026"
+   ],
+   "first": "c008-p0015"
+  },
+  {
+   "id": "messina",
+   "name": "Messina",
+   "lat": 38.19,
+   "lon": 15.55,
+   "region": "Farther afield",
+   "about": "The Sicilian port Carlo sailed from.",
+   "zoom": 6,
+   "named": [
+    "c021-p0016",
+    "c049-p0005"
+   ],
+   "first": "c021-p0016"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay (Mumbai)",
+   "lat": 18.96,
+   "lon": 72.82,
+   "region": "Farther afield",
+   "about": "Home port of the Indian ship Irrawaddy.",
+   "zoom": 6,
+   "named": [
+    "c009-p0004",
+    "c034-p0001",
+    "c044-p0012",
+    "c050-p0026"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.05,
+   "lon": -77.15,
+   "region": "Farther afield",
+   "about": "The port of Lima, in Peru.",
+   "zoom": 6,
+   "named": [
+    "c062-p0023"
+   ],
+   "first": "c062-p0023"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "banks"
+  },
+  {
+   "at": "c027-p0002",
+   "kind": "scene",
+   "place": "capeclear"
+  },
+  {
+   "at": "c027-p0015",
+   "kind": "scene",
+   "place": "holyhead"
+  },
+  {
+   "at": "c027-p0015",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "banks",
+    "capeclear",
+    "holyhead",
+    "liverpool"
+   ],
+   "label": "Outward to Liverpool"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c034-p0001",
+   "kind": "mention",
+   "place": "bombay"
+  },
+  {
+   "at": "c045-p0025",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c045-p0025",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "london"
+   ],
+   "label": "By rail to London"
+  },
+  {
+   "at": "c046-p0090",
+   "kind": "route",
+   "route": [
+    "london",
+    "liverpool"
+   ],
+   "label": "Back by rail"
+  },
+  {
+   "at": "c047-p0001",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c058-p0002",
+   "kind": "scene",
+   "place": "capeclear"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "capecod"
+  },
+  {
+   "at": "c059-p0001",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "capeclear",
+    "banks",
+    "capecod",
+    "newyork"
+   ],
+   "label": "Home with the emigrants"
+  },
+  {
+   "at": "c060-p0017",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c062-p0023",
+   "kind": "mention",
+   "place": "callao"
+  }
+ ]
+}
