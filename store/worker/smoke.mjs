@@ -15,7 +15,7 @@ const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) =
 // Reader files and book data are reused between chapters (stale-while-revalidate); the paywall is never stored.
 const BOOK_CACHE = /^public, max-age=300, stale-while-revalidate=86400$/;
 const checks = [
-  ["/", 200, { type: /text\/html/ }],
+  ["/", 200, { type: /text\/html/, body: /id="keep-reading"/ }],
   ["/about", 308, { location: /\/about\/$/ }],
   ["/browse/", 200, { type: /text\/html/ }],
   ["/store.css", 200, { type: /text\/css/ }],

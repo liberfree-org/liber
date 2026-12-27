@@ -332,6 +332,7 @@
   /* ---------- the reader page's data: book lists, reading days, shares, devices ----------
      Members only. Kept on this device first, so they work with no signal; book lists and devices also go
      to the account. Shares and reading days stay on this device. */
+  var OPENED = "bookstream:opened";   /* { slug: when last opened }, signed in or not, for the home page's Keep reading link; stays on this device */
   var LIST = "bookstream:list", DAYS = "bookstream:days", SHARES = "bookstream:shares", DEV = "bookstream:device";
   function devName() {
     var u = navigator.userAgent;
@@ -407,6 +408,7 @@
     var here = location.pathname.replace(/[^\/]*$/, ""), m = /^\/([a-z0-9-]+)\/$/.exec(here);
     if (!m) return;
     var slug = m[1], pk = "liber:" + here + "place", start = null, touched = false, last = null;
+    if (/\/ch-\d+\.html$/.test(location.pathname)) { var opened = load(OPENED, {}); opened[slug] = Date.now(); save(OPENED, opened); }
     try { start = localStorage.getItem(pk); } catch (e) {}
     fetch(here + "book.json").then(function (r) { return r.json(); }).then(function (b) { last = lastChapter(b.chapters || []); }).catch(function () {});
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {

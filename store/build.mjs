@@ -406,6 +406,12 @@ writeFileSync(join(dist, "index.html"), page({
     { "@context": "https://schema.org", "@type": "Organization", name: "Bookstream", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" },
   ],
   body: `
+<a class="keep-reading" id="keep-reading" hidden>
+  <img alt="" width="600" height="900">
+  <span class="kr-b"><span class="kicker">Keep reading</span> <strong class="kr-t"></strong> <span class="kr-p"></span></span>
+  <span class="kr-go" aria-hidden="true">›</span>
+</a>
+<script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
@@ -608,11 +614,11 @@ writeFileSync(join(dist, "search", "index.html"), page({
 mkdirSync(join(dist, "paths"), { recursive: true });
 writeFileSync(join(dist, "paths", "index.html"), page({
   title: "Reading paths · Bookstream",
-  desc: "Seven books, in the order to read them, with a line on why each one is there.",
+  desc: "Short lists of books, in the order to read them, with a line on why each one is there.",
   depth: "../", path: "paths/",
   body: `
 <h1>Reading paths</h1>
-<p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
+<p class="lede">Pick a goal. Each path is a short list of books in the order to read them, with a line on why each one comes next.</p>
 <div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>
 <script defer src="../account.js"></script>
 <script defer src="../progress.js"></script>`,
@@ -641,7 +647,7 @@ ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
 <p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}
 <script defer src="../../account.js"></script>
 <script defer src="../../progress.js"></script>`,
   }));
