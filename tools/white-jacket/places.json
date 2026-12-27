@@ -1,0 +1,305 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Neversink’s way home around Cape Horn, and places the sailors remember.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Melville",
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "view": {
+  "center": [
+   -55,
+   -5
+  ],
+  "zoom": 1.8,
+  "placeZoom": 5
+ },
+ "start": "callao",
+ "groups": [
+  [
+   "pacific",
+   "The Pacific coast",
+   [
+    "Pacific"
+   ]
+  ],
+  [
+   "horn",
+   "Around Cape Horn",
+   [
+    "Cape Horn"
+   ]
+  ],
+  [
+   "atlantic",
+   "Up the Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "home",
+   "Home waters",
+   [
+    "Home"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "callao",
+   "name": "Callao",
+   "names": [
+    "Callao"
+   ],
+   "lat": -12.05,
+   "lon": -77.15,
+   "region": "Pacific",
+   "about": "The port of Lima, Peru, where the voyage home begins."
+  },
+  {
+   "id": "mazatlan",
+   "name": "Mazatlán",
+   "names": [
+    "Mazatlan"
+   ],
+   "lat": 23.2,
+   "lon": -106.42,
+   "region": "Pacific",
+   "about": "A port on Mexico’s Pacific coast, visited earlier in the cruise."
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaíso",
+   "names": [
+    "Valparaiso"
+   ],
+   "lat": -33.04,
+   "lon": -71.62,
+   "region": "Pacific",
+   "about": "Chile’s main port, a stop earlier in the cruise."
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "names": [
+    "Cape Horn"
+   ],
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Cape Horn",
+   "about": "The storm-beaten southern tip of South America."
+  },
+  {
+   "id": "staten",
+   "name": "Staten Land",
+   "names": [
+    "Staten Land"
+   ],
+   "lat": -54.8,
+   "lon": -64.3,
+   "region": "Cape Horn",
+   "about": "The mountainous island east of Tierra del Fuego."
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "names": [
+    "Rio de Janeiro",
+    "Rio"
+   ],
+   "lat": -22.9,
+   "lon": -43.17,
+   "region": "Atlantic",
+   "about": "Brazil’s capital, where the frigate lies for weeks."
+  },
+  {
+   "id": "line",
+   "name": "The Line",
+   "names": [
+    "Equator"
+   ],
+   "lat": 0,
+   "lon": -35,
+   "region": "Atlantic",
+   "about": "The Equator, where the frigate is becalmed.",
+   "approx": true
+  },
+  {
+   "id": "virginia",
+   "name": "Capes of Virginia",
+   "names": [
+    "Capes of Virginia"
+   ],
+   "lat": 36.98,
+   "lon": -75.99,
+   "region": "Home",
+   "about": "The entrance to Chesapeake Bay."
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "names": [
+    "New York"
+   ],
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "Home",
+   "about": "America’s great port."
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth, New Hampshire",
+   "names": [
+    "Portsmouth, New Hampshire"
+   ],
+   "lat": 43.07,
+   "lon": -70.76,
+   "region": "Home",
+   "about": "A New England naval port."
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "names": [
+    "Nantucket"
+   ],
+   "lat": 41.28,
+   "lon": -70.1,
+   "region": "Home",
+   "about": "An island off Massachusetts, famous for whaling."
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "names": [
+    "Madeira"
+   ],
+   "lat": 32.75,
+   "lon": -16.95,
+   "region": "Elsewhere",
+   "about": "An Atlantic island famous for its wine, called at on the way out."
+  },
+  {
+   "id": "navarino",
+   "name": "Navarino",
+   "names": [
+    "Navarino"
+   ],
+   "lat": 36.9,
+   "lon": 21.69,
+   "region": "Elsewhere",
+   "about": "The bay in Greece where Jack Chase fought in 1827."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "names": [
+    "Naples"
+   ],
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Elsewhere",
+   "about": "The great port of southern Italy."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "When our frigate lay in Callao",
+   "callao"
+  ],
+  [
+   25,
+   "our wet-decked frigate drew nearer",
+   "horn"
+  ],
+  [
+   40,
+   "In good time we were up with the parallel",
+   "rio"
+  ],
+  [
+   78,
+   "After running with a fine steady breeze",
+   "line"
+  ],
+  [
+   93,
+   "now somewhere off the Capes of Virginia",
+   "virginia"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "“All hands up anchor! Man the capstan!”",
+   [
+    "callao",
+    "horn"
+   ],
+   "South to Cape Horn"
+  ],
+  [
+   29,
+   "we had made sufficient Easting to stand",
+   [
+    "horn",
+    "rio"
+   ],
+   "North to Rio"
+  ],
+  [
+   66,
+   "But at last good tidings came.",
+   [
+    "rio",
+    "line",
+    "virginia"
+   ],
+   "From Rio home to Virginia"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "great battle of Navarino",
+   "navarino"
+  ],
+  [
+   29,
+   "especially Staten Land",
+   "staten"
+  ],
+  [
+   38,
+   "the Neversink had touched at Madeira",
+   "madeira"
+  ],
+  [
+   54,
+   "long, tedious run from Mazatlan",
+   "mazatlan"
+  ],
+  [
+   83,
+   "lives in Portsmouth, New Hampshire",
+   "portsmouth"
+  ],
+  [
+   89,
+   "at anchor in the Bay of Naples",
+   "naples"
+  ],
+  [
+   91,
+   "who shipped with us at Valparaiso",
+   "valparaiso"
+  ]
+ ]
+}

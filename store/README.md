@@ -15,7 +15,7 @@ for now so the store build can read the open book sources in `../books`; it can 
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
   Book files are rewritten to R2 (`files.bookstream.cloud`). Vercel must not cache those rewrites (`x-vercel-enable-rewrite-caching: 0`): its cache ignores the Range header (map tiles, audio) and serves R2's zstd copy to browsers without zstd (iOS Safari before 26.3).
-- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (15, from 7reads). `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
+- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (from 7reads, plus Bookstream's own), and an optional `note` shown under the steps. `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
 
 Home Screen: the build writes `/<slug>/manifest.json` for every book (scope `/`, display standalone, start at `/<slug>/?app=1`) and links it from every streamed page, so a book saved to an iPhone's Home Screen stays full screen from chapter to chapter, and opens where the reader stopped.
 
@@ -78,10 +78,19 @@ Payment keys (Worker secrets; Previews get none, so checkout is off there):
 `worker/count.js` (`POST /api/count`) adds one to a book's total for the day in `public.book_counts` (Supabase, project
 `hxoagtvagflcnkedhasl`): `read` = a page of the book opened (contents page or chapter), `store` = its `/books/` page
 opened, `share_quote` and `share_paragraph` = a shared line opened (KPI 3). It stores the day (Eastern), book, kind and
-total, and nothing about the reader. Previews, local runs, crawlers and automated browsers don't add to it. Last week:
+total, and nothing about the reader. The home page has two totals of its own, under the slug `(home)`: `home` = opened,
+`home_continue` = its "Keep reading" link used (`site/keep-reading.js`). Previews, local runs, crawlers and automated browsers don't add to it. Last week:
 
 ```sql
 select slug, kind, sum(n) as opens from public.book_counts
 where day >= (now() at time zone 'America/New_York')::date - 7 and day < (now() at time zone 'America/New_York')::date
 group by slug, kind order by opens desc;
+```
+
+How often the "Keep reading" link is used, per 100 home page visits:
+
+```sql
+select sum(n) filter (where kind = 'home') as visits, sum(n) filter (where kind = 'home_continue') as used,
+  round(100.0 * sum(n) filter (where kind = 'home_continue') / sum(n) filter (where kind = 'home'), 1) as per_100
+from public.book_counts where slug = '(home)';
 ```

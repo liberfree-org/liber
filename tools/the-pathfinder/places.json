@@ -1,0 +1,262 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Cooper",
+ "description": "From the Oswego River to the Thousand Islands.",
+ "start": "falls",
+ "view": {
+  "center": [
+   -76.8,
+   43.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "colony",
+   "New York colony",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "water",
+   "The lake and the St. Lawrence",
+   [
+    "The lake and the St. Lawrence"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "New York",
+   "names": [
+    "York"
+   ],
+   "about": "The seaport Cap calls York, his home after a life at sea.",
+   "zoom": 6
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.652,
+   "lon": -73.757,
+   "region": "New York",
+   "names": [
+    "Albany"
+   ],
+   "about": "The town on the Hudson where journeys into the western wilderness began.",
+   "zoom": 7
+  },
+  {
+   "id": "mohawk",
+   "name": "Mohawk River",
+   "lat": 43.08,
+   "lon": -75.0,
+   "region": "New York",
+   "names": [
+    "Mohawk"
+   ],
+   "about": "The river route west from Albany. The point marked is only a rough spot along it.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "falls",
+   "name": "Oswego River",
+   "lat": 43.32,
+   "lon": -76.42,
+   "region": "New York",
+   "names": [
+    "Oswego Falls"
+   ],
+   "about": "The river of falls and rapids the travelers descend by canoe. Marked near its falls, at today’s Fulton.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "oswego",
+   "name": "Fort Oswego",
+   "lat": 43.46,
+   "lon": -76.51,
+   "region": "New York",
+   "names": [
+    "Oswego"
+   ],
+   "about": "A British frontier post at the mouth of the Oswego River.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lake",
+   "name": "Lake Ontario",
+   "lat": 43.65,
+   "lon": -77.8,
+   "region": "The lake and the St. Lawrence",
+   "names": [
+    "Ontario"
+   ],
+   "about": "The broad lake where the cutter Scud sails, and where a gale can raise a sea.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara",
+   "lat": 43.263,
+   "lon": -79.063,
+   "region": "New York",
+   "names": [
+    "Niagara"
+   ],
+   "about": "The French fort at the mouth of the Niagara River, with the great falls upstream.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "frontenac",
+   "name": "Frontenac",
+   "lat": 44.23,
+   "lon": -76.48,
+   "region": "The lake and the St. Lawrence",
+   "names": [
+    "Frontenac"
+   ],
+   "about": "The French fort and harbor at the head of the St. Lawrence, now Kingston, Ontario.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "islands",
+   "name": "Thousand Islands",
+   "lat": 44.33,
+   "lon": -75.95,
+   "region": "The lake and the St. Lawrence",
+   "names": [
+    "Thousand Islands",
+    "Thousand Isles",
+    "Station Island"
+   ],
+   "about": "A maze of islands in the upper St. Lawrence, hiding the small British station. The station’s island cannot be identified, so the spot is a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "falls"
+  ],
+  [
+   9,
+   null,
+   "oswego"
+  ],
+  [
+   15,
+   null,
+   "lake"
+  ],
+  [
+   21,
+   null,
+   "islands"
+  ],
+  [
+   31,
+   null,
+   "lake"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "They told us many stories at Albany",
+   [
+    "albany",
+    "mohawk",
+    "falls"
+   ],
+   "Mabel’s journey west"
+  ],
+  [
+   4,
+   "nor the Genessee, nor the Cahoos, nor Glenn’s",
+   [
+    "falls",
+    "oswego"
+   ],
+   "Down the river to the fort"
+  ],
+  [
+   14,
+   "The Scud’s kedge was lifted",
+   [
+    "oswego",
+    "lake"
+   ],
+   "The Scud puts out"
+  ],
+  [
+   17,
+   "she is standing in for the Niagara",
+   [
+    "lake",
+    "niagara"
+   ],
+   "Driven westward by the gale"
+  ],
+  [
+   20,
+   "a regular York branch could make nothing",
+   [
+    "niagara",
+    "oswego",
+    "islands"
+   ],
+   "To the station among the islands"
+  ],
+  [
+   31,
+   "induced them to join him in New York",
+   [
+    "oswego",
+    "albany",
+    "new-york"
+   ],
+   "Later years"
+  ]
+ ],
+ "mentions": [
+  [
+   9,
+   "never show their faces outside of Frontenac",
+   "frontenac"
+  ],
+  [
+   9,
+   "to relieve a post among the Thousand Islands",
+   "islands"
+  ]
+ ]
+}

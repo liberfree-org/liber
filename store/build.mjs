@@ -90,6 +90,10 @@ const books = [...all.values()].map((b) => ({ ...b, era: era(workYear(b)), genre
 const live = books.filter((b) => b.status === "live");
 const shown = books.filter((b) => b.status === "live" || SHOW_SOON);
 const bySlug = new Map(books.map((b) => [b.slug, b]));
+// For path progress (site/progress.js): a path's books in order, each with the retired editions it replaced ("new|old").
+const wasOf = (slug) => Object.entries(read("renamed.json").books).filter(([, r]) => r.to === slug).map(([old]) => old);
+const pathBooks = (p) => p.steps.map((s) => [s.book, ...wasOf(s.book)].join("|")).join(" ");
+const finishButton = (slug, cls = "") => `<button class="btn ${cls}pg-finish" type="button" data-finish="${esc(slug)}"${wasOf(slug).length ? ` data-was="${esc(wasOf(slug).join(" "))}"` : ""} hidden>Mark as finished</button>`;
 const pathsFor = (slug) => pathsData.paths.filter((p) => p.steps.some((s) => s.book === slug));
 // Series in reading order (series.json): only live books show, and a series shows once two of its books are live.
 const series = read("series.json").series.map((x) => ({ ...x, items: x.books.filter(([slug]) => bySlug.get(slug)?.status === "live").map(([slug, n]) => ({ b: bySlug.get(slug), n })) }))
@@ -236,6 +240,8 @@ console.log(`OPDS: ${opdsStats.books} books, ${opdsStats.paths} paths, ${opdsSta
 writeFileSync(join(dist, "catalog.json"), JSON.stringify({
   store: cat.store,
   books: shown.map((b) => ({ s: b.slug, t: b.title, a: b.author, y: workYear(b), e: b.era, r: seriesOf.get(b.slug)?.x.title, g: b.genres, f: b.features, live: b.status === "live", d: short(b.blurb || b.summary || "", 200) })),
+  // Reading paths, for the Account and My reading journey pages. x: titles of books on the path that aren't in the list above.
+  paths: pathsData.paths.map((p) => ({ s: p.slug, t: p.title, b: p.steps.map((x) => x.book), x: Object.fromEntries(p.steps.filter((x) => !shown.includes(bySlug.get(x.book))).map((x) => [x.book, bySlug.get(x.book).title])) })),
   // Retired editions (renamed.json): the Account page shows them as the book that replaced them.
   renamed: Object.fromEntries(Object.entries(read("renamed.json").books).map(([old, r]) => [old, { to: r.to, pages: r.pages || {} }])),
 }));
@@ -367,6 +373,7 @@ const pathCard = (p, depth) => {
   return `<a class="path-card" href="${depth}paths/${p.slug}/">
     <span class="kicker">${p.steps.length} ${p.steps.length === 1 ? "book" : "books"}${p.filling ? " · filling in" : ""}${ready ? ` · ${ready} ready` : ""}</span>
     <span class="pt">${esc(p.title)}</span>
+    <span class="pg-count" data-pg-count data-books="${esc(pathBooks(p))}" hidden></span>
     ${p.goal ? `<span class="pg">${esc(p.goal)}</span>` : ""}
     <span class="pl">${bs.slice(0, 3).map((b) => esc(b.title)).join(" · ")}${bs.length > 3 ? " …" : ""}</span>
   </a>`;
@@ -399,6 +406,12 @@ writeFileSync(join(dist, "index.html"), page({
     { "@context": "https://schema.org", "@type": "Organization", name: "Bookstream", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" },
   ],
   body: `
+<a class="keep-reading" id="keep-reading" hidden>
+  <img alt="" width="600" height="900">
+  <span class="kr-b"><span class="kicker">Keep reading</span> <strong class="kr-t"></strong> <span class="kr-p"></span></span>
+  <span class="kr-go" aria-hidden="true">›</span>
+</a>
+<script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
@@ -442,7 +455,9 @@ ${SHOW_SOON ? `<section>
   <div class="sec-h"><h2>Coming soon</h2><a href="browse/?status=soon">All ${shown.length - live.length} ›</a></div>
   <div class="shelf">${shown.filter((b) => b.status !== "live").slice(0, 10).map((b) => card(b, "")).join("")}</div>
 </section>` : ""}
-<script src="store.js" defer></script>`,
+<script src="store.js" defer></script>
+<script defer src="account.js"></script>
+<script defer src="progress.js"></script>`,
 }));
 
 // ---------- browse ----------
@@ -599,13 +614,17 @@ writeFileSync(join(dist, "search", "index.html"), page({
 mkdirSync(join(dist, "paths"), { recursive: true });
 writeFileSync(join(dist, "paths", "index.html"), page({
   title: "Reading paths · Bookstream",
-  desc: "Seven books, in the order to read them, with a line on why each one is there.",
+  desc: "Short lists of books, in the order to read them, with a line on why each one is there.",
   depth: "../", path: "paths/",
   body: `
 <h1>Reading paths</h1>
-<p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
-<div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>`,
+<p class="lede">Pick a goal. Each path is a short list of books in the order to read them, with a line on why each one comes next.</p>
+<div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>
+<script defer src="../account.js"></script>
+<script defer src="../progress.js"></script>`,
 }));
+// Plain text with [title](https://...) links, as in a step's sources.
+const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
 for (const p of pathsData.paths) {
   const dir = join(dist, "paths", p.slug);
   mkdirSync(dir, { recursive: true });
@@ -613,9 +632,9 @@ for (const p of pathsData.paths) {
     const b = bySlug.get(s.book);
     return `<li class="step${b.status === "live" ? "" : " soon"}">
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
-      <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
-      <p>${esc(s.why)}</p>
-      ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
+      <div><span class="n" data-n="${i + 1}">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
+      <p>${esc(s.why)}</p>${s.praise ? `<p class="praise">${esc(s.praise)}</p><p class="praise-src">${s.sources.split("](").length > 2 ? "Sources" : "Source"}: ${linked(s.sources)}</p>` : ""}
+      <div class="pg-row">${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}${finishButton(b.slug, "small ")}</div></div>
     </li>`;
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
@@ -627,8 +646,12 @@ for (const p of pathsData.paths) {
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
+<div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
+<p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}
+<script defer src="../../account.js"></script>
+<script defer src="../../progress.js"></script>`,
   }));
 }
 
@@ -881,6 +904,17 @@ for (const [dir, title, desc, body] of [
       `\n<script src="../account.js"></script>${dir === "account" ? `\n<script src="../lightning.js"></script>` : ""}\n<script src="../account-page.js"></script>` }));
 }
 
+// ---------- My reading journey (site/journey.js): private to the reader, so search engines stay out ----------
+mkdirSync(join(dist, "journey"), { recursive: true });
+writeFileSync(join(dist, "journey", "index.html"), page({
+  title: "My reading journey · Bookstream", desc: "The book you have open, the reading paths you're on, and everything you've finished.",
+  depth: "../", noindex: true,
+  body: `<article class="about acct me"><h1>My reading journey</h1><div id="journey"><p>Loading…</p></div></article>
+<script src="../open-book.js"></script>
+<script src="../account.js"></script>
+<script src="../journey.js"></script>`,
+}));
+
 // ---------- the feed's own page: what it is and how to add it ----------
 mkdirSync(join(dist, "opds"), { recursive: true });
 writeFileSync(join(dist, "opds", "index.html"), page({
@@ -961,6 +995,7 @@ for (const b of books) {
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>
     <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
+    <div class="pg-line">${finishButton(b.slug, "small ")}</div>
     ${canGive(b) ? giftBox(b) : ""}
     ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "The first chapters are free to read.")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
@@ -990,14 +1025,15 @@ for (const b of books) {
     ${isLive ? `<h2>In this edition</h2><ul class="features">${(b.highlights || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
       : b.features.length ? `<h2>Planned for this edition</h2><ul class="features">${b.features.map((f) => `<li>${FEATURES[f]}</li>`).join("")}</ul>` : ""}
     ${seriesOf.has(b.slug) ? seriesRow(seriesOf.get(b.slug)) : ""}
-    ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}</li>`).join("")}</ul>` : ""}
+    ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}<span class="pg-count" data-pg-count data-books="${esc(pathBooks(p))}" hidden></span></li>`).join("")}</ul>` : ""}
     ${more.length ? `<div class="sec-h"><h2>More by ${esc(b.author)}</h2>${byAuthor > 7 && people(b).length === 1 ? `<a href="${authorHref(people(b)[0], "../../")}">All ${byAuthor} ›</a>` : ""}</div><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
     ${isLive ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
     ${isLive ? coverCredit(b.slug) : ""}
   </div>
 </div>
 <script defer src="../../account.js"></script>
-<script defer src="../../want.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && canGive(b) ? '\n<script defer src="../../gift.js"></script>' : ""}`,
+<script defer src="../../want.js"></script>
+<script defer src="../../progress.js"></script>${isLive && b.price > 0 && !b.rights ? '\n<script defer src="../../lightning.js"></script>' : ""}${isLive && canGive(b) ? '\n<script defer src="../../gift.js"></script>' : ""}`,
   }));
 }
 
