@@ -1,0 +1,28 @@
+-- English novels and mysteries 9 at $0.99 (paid_books rows).
+insert into public.paid_books (slug, price_cents) values
+  ('the-trumpet-major', 99),
+  ('armadale', 99),
+  ('felix-holt', 99),
+  ('humphry-clinker', 99),
+  ('ruth', 99),
+  ('sylvias-lovers', 99),
+  ('pendennis', 99),
+  ('two-on-a-tower', 99),
+  ('coningsby', 99),
+  ('hardy-short-stories', 99),
+  ('le-fanu-short-stories', 99),
+  ('ukridge-stories', 99),
+  ('wodehouse-school-stories', 99),
+  ('the-gold-bat', 99),
+  ('the-head-of-kays', 99),
+  ('the-pothunters', 99),
+  ('a-prefects-uncle', 99),
+  ('those-barren-leaves', 99),
+  ('rachel-ray', 99),
+  ('the-trail-of-the-serpent', 99),
+  ('the-cheyne-mystery', 99),
+  ('giants-bread', 99),
+  ('the-murders-in-praed-street', 99),
+  ('the-perpetual-curate', 99),
+  ('brood-of-the-witch-queen', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

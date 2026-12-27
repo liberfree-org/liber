@@ -1,0 +1,507 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The England of the story, from Abbots Puissants to Birmingham and London, with a few places abroad.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "abbots",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   -1.2,
+   51.6
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 9,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "abbots",
+   "name": "Abbots Puissants",
+   "lat": 50.9,
+   "lon": -1.7,
+   "region": "South",
+   "about": "The Deyres’ old house, invented. Placed south of Wiltsbury, in the direction of Ringwood.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c005-p0027",
+    "c007-p0003",
+    "c008-p0004",
+    "c009-p0049",
+    "c010-p0022",
+    "c012-p0019",
+    "c013-p0003",
+    "c014-p0007",
+    "c015-p0017",
+    "c016-p0129",
+    "c018-p0095",
+    "c020-p0116",
+    "c021-p0023",
+    "c022-p0039",
+    "c025-p0067",
+    "c027-p0001",
+    "c030-p0025",
+    "c031-p0161",
+    "c032-p0001",
+    "c033-p0061",
+    "c034-p0025"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "deerfields",
+   "name": "Deerfields",
+   "lat": 50.91,
+   "lon": -1.66,
+   "region": "South",
+   "about": "The invented estate next door, placed roughly.",
+   "approx": true,
+   "named": [
+    "c009-p0085",
+    "c010-p0015",
+    "c012-p0049",
+    "c013-p0042"
+   ],
+   "first": "c009-p0085"
+  },
+  {
+   "id": "wiltsbury",
+   "name": "Wiltsbury",
+   "lat": 51.07,
+   "lon": -1.8,
+   "region": "South",
+   "about": "An invented cathedral town near Salisbury Plain, placed about where Salisbury stands.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c025-p0026",
+    "c026-p0061",
+    "c027-p0054",
+    "c030-p0001",
+    "c031-p0006",
+    "c032-p0062"
+   ],
+   "first": "c025-p0026"
+  },
+  {
+   "id": "plain",
+   "name": "Salisbury Plain",
+   "lat": 51.2,
+   "lon": -1.9,
+   "region": "South",
+   "about": "Open chalk country used for army training.",
+   "named": [
+    "c025-p0026"
+   ],
+   "first": "c025-p0026"
+  },
+  {
+   "id": "eton",
+   "name": "Eton",
+   "lat": 51.491,
+   "lon": -0.608,
+   "region": "South",
+   "about": "The public school.",
+   "named": [
+    "c009-p0234",
+    "c012-p0019",
+    "c031-p0165"
+   ],
+   "first": "c009-p0234"
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "Abroad",
+   "about": "Gaming resort on the Riviera.",
+   "named": [
+    "c007-p0067",
+    "c009-p0033",
+    "c023-p0094"
+   ],
+   "first": "c007-p0067"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "Abroad",
+   "about": "Port on the south coast of France.",
+   "named": [
+    "c009-p0033"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "dinard",
+   "name": "Dinard",
+   "lat": 48.632,
+   "lon": -2.062,
+   "region": "Abroad",
+   "about": "A seaside resort in Brittany popular with the English.",
+   "named": [
+    "c015-p0036",
+    "c018-p0001"
+   ],
+   "first": "c015-p0036"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "The French capital.",
+   "named": [
+    "c025-p0059",
+    "c026-p0145",
+    "c027-p0042",
+    "c033-p0107"
+   ],
+   "first": "c025-p0059"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.479,
+   "lon": -1.902,
+   "region": "Midlands",
+   "about": "Home of the Bents and their business.",
+   "major": true,
+   "named": [
+    "c007-p0054",
+    "c010-p0050",
+    "c012-p0052",
+    "c013-p0001",
+    "c015-p0041",
+    "c016-p0148",
+    "c018-p0006",
+    "c021-p0002",
+    "c022-p0003",
+    "c025-p0066",
+    "c026-p0151",
+    "c031-p0165"
+   ],
+   "first": "c007-p0054"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.122,
+   "region": "Midlands",
+   "about": "The university town.",
+   "major": true,
+   "named": [
+    "c012-p0019",
+    "c013-p0019",
+    "c014-p0047",
+    "c018-p0009",
+    "c021-p0036",
+    "c023-p0190",
+    "c031-p0165"
+   ],
+   "first": "c012-p0019"
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester Cathedral",
+   "lat": 51.867,
+   "lon": -2.247,
+   "region": "Midlands",
+   "about": "Its Norman crypt gives Vernon an image.",
+   "named": [
+    "c012-p0157"
+   ],
+   "first": "c012-p0157"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.516,
+   "lon": -0.176,
+   "region": "London",
+   "about": "The station for Birmingham and the west.",
+   "named": [
+    "c015-p0119",
+    "c023-p0137"
+   ],
+   "first": "c015-p0119"
+  },
+  {
+   "id": "albert",
+   "name": "Albert Hall",
+   "lat": 51.501,
+   "lon": -0.177,
+   "region": "London",
+   "about": "The great concert hall in Kensington.",
+   "major": true,
+   "named": [
+    "c012-p0089"
+   ],
+   "first": "c012-p0089"
+  },
+  {
+   "id": "kensington",
+   "name": "South Kensington Museum",
+   "lat": 51.497,
+   "lon": -0.172,
+   "region": "London",
+   "about": "The Victoria and Albert Museum.",
+   "named": [
+    "c022-p0099",
+    "c034-p0146"
+   ],
+   "first": "c022-p0099"
+  },
+  {
+   "id": "chelsea",
+   "name": "Jane’s flat, Chelsea",
+   "lat": 51.483,
+   "lon": -0.17,
+   "region": "London",
+   "about": "A top-floor flat overlooking the river, placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c016-p0139",
+    "c020-p0001",
+    "c023-p0139"
+   ],
+   "first": "c016-p0139"
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.513,
+   "lon": -0.122,
+   "region": "London",
+   "about": "The Royal Opera House.",
+   "named": [
+    "c001-p0019",
+    "c020-p0060",
+    "c021-p0039",
+    "c022-p0145"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh",
+   "lat": 51.478,
+   "lon": -0.232,
+   "region": "London",
+   "about": "A club with grounds beside the Thames at Barnes.",
+   "named": [
+    "c015-p0023",
+    "c016-p0005",
+    "c021-p0036",
+    "c022-p0016",
+    "c023-p0190"
+   ],
+   "first": "c015-p0023"
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.515,
+   "lon": -0.302,
+   "region": "London",
+   "about": "A western suburb.",
+   "named": [
+    "c017-p0009"
+   ],
+   "first": "c017-p0009"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.512,
+   "lon": -0.146,
+   "region": "London",
+   "about": "The street of the art dealers.",
+   "named": [
+    "c012-p0015"
+   ],
+   "first": "c012-p0015"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The capital, placed at its center.",
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c004-p0016",
+    "c008-p0026",
+    "c009-p0108",
+    "c010-p0050",
+    "c012-p0062",
+    "c013-p0007",
+    "c014-p0037",
+    "c015-p0025",
+    "c016-p0035",
+    "c021-p0001",
+    "c022-p0042",
+    "c023-p0199",
+    "c025-p0010",
+    "c026-p0135",
+    "c027-p0045",
+    "c028-p0020",
+    "c030-p0102",
+    "c031-p0051",
+    "c032-p0005",
+    "c033-p0057"
+   ],
+   "first": "c001-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "abbots"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c012-p0124",
+   "kind": "scene",
+   "place": "albert"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "birmingham"
+  },
+  {
+   "at": "c014-p0064",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c015-p0023",
+   "kind": "scene",
+   "place": "ranelagh"
+  },
+  {
+   "at": "c017-p0010",
+   "kind": "scene",
+   "place": "ealing"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "birmingham"
+  },
+  {
+   "at": "c018-p0017",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c022-p0145",
+   "kind": "scene",
+   "place": "covent"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c025-p0080",
+   "kind": "scene",
+   "place": "wiltsbury"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "abbots"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "wiltsbury"
+  },
+  {
+   "at": "c030-p0030",
+   "kind": "scene",
+   "place": "abbots"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c031-p0008",
+   "kind": "scene",
+   "place": "wiltsbury"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "abbots"
+  }
+ ]
+}
