@@ -1,22 +1,24 @@
 {
  "id": "places",
  "title": "Story map",
- "description": "One day in Dublin, from the Sandycove tower to Eccles Street, page by page.",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the base map is zoomed too far out to show the streets, so each marker is only roughly placed.",
+ "description": "One day in Dublin, 16 June 1904, episode by episode, from the Sandycove tower to Eccles Street.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate. The book view is zoomed too far out to show streets; the Today view does.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Joyce",
  "start": "tower",
+ "trail": false,
+ "today": "world",
  "view": {
-  "world": true,
   "center": [
-   -6.26,
-   53.34
+   -6.22,
+   53.33
   ],
-  "zoom": 7,
+  "zoom": 10,
   "minZoom": 4,
   "maxBounds": null,
-  "placeZoom": 7
+  "placeZoom": 11,
+  "overviewZoom": 10
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
@@ -25,23 +27,23 @@
  "groups": [
   [
    "south",
-   "South of the bay",
+   "South of the bay and the south-east",
    [
-    "South of the bay"
+    "South of the bay and the south-east"
    ]
   ],
   [
    "city",
-   "The city centre",
+   "The city south of the Liffey",
    [
-    "The city centre"
+    "The city south of the Liffey"
    ]
   ],
   [
    "north",
-   "North Dublin",
+   "North of the Liffey",
    [
-    "North Dublin"
+    "North of the Liffey"
    ]
   ],
   [
@@ -56,260 +58,467 @@
   {
    "id": "tower",
    "name": "Martello tower, Sandycove",
-   "lat": 53.2884,
-   "lon": -6.1131,
-   "region": "South of the bay",
+   "lat": 53.2887,
+   "lon": -6.1136,
+   "region": "South of the bay and the south-east",
    "names": [
     "Martello tower",
-    "tower"
+    "Sandycove"
    ],
-   "about": "The round stone fort where Stephen, Mulligan and Haines live, and where the book opens. One of a ring of towers built around 1804 against a feared French invasion. Joyce lived here briefly in 1904. It is now the James Joyce Tower and Museum.",
-   "zoom": 7,
+   "about": "A squat stone fort on the shore, one of a ring built about 1804 against a feared French invasion. Stephen, Mulligan, and Haines live in it, and the book opens on its roof. It is now the James Joyce Tower and Museum.",
    "major": true
   },
   {
-   "id": "dalkey",
-   "name": "Dalkey school",
-   "lat": 53.277,
-   "lon": -6.1,
-   "region": "South of the bay",
+   "id": "fortyfoot",
+   "name": "The Forty Foot",
+   "lat": 53.2893,
+   "lon": -6.1139,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Dalkey"
+    "fortyfoot",
+    "Forty Foot"
    ],
-   "about": "Mr Deasy’s boys’ school, where Stephen teaches history and is paid his wages.",
-   "zoom": 7
-  },
-  {
-   "id": "sandymount",
-   "name": "Sandymount Strand",
-   "lat": 53.3327,
-   "lon": -6.206,
-   "region": "South of the bay",
-   "names": [
-    "Sandymount strand",
-    "Sandymount shore",
-    "Sandymount"
-   ],
-   "about": "A wide beach on the south-east of Dublin Bay. Stephen walks along it in the morning, and Bloom comes in the evening, where he watches Gerty MacDowell.",
-   "zoom": 7,
-   "major": true
+   "about": "A rock bathing place just below the tower, where Mulligan goes for a swim."
   },
   {
    "id": "kingstown",
    "name": "Kingstown",
-   "lat": 53.294,
-   "lon": -6.134,
-   "region": "South of the bay",
+   "lat": 53.2943,
+   "lon": -6.1352,
+   "region": "South of the bay and the south-east",
    "names": [
     "Kingstown"
    ],
-   "about": "The mail-boat harbour of Dublin, now Dún Laoghaire, on the south shore of the bay. It is named in Stephen’s view from the tower.",
-   "zoom": 7
+   "about": "The mail-boat harbor on the south shore of the bay, now Dún Laoghaire."
   },
   {
-   "id": "eccles",
-   "name": "7 Eccles Street",
-   "lat": 53.3585,
-   "lon": -6.265,
-   "region": "North Dublin",
+   "id": "dalkey",
+   "name": "Mr Deasy’s school, Dalkey",
+   "lat": 53.2752,
+   "lon": -6.105,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Eccles’ Street",
-    "Eccles street",
-    "Eccles"
+    "Dalkey"
    ],
-   "about": "The Blooms’ home. Bloom leaves it in the morning, and it is where the book ends, with Molly in bed. The house was demolished long ago.",
-   "zoom": 7,
-   "major": true
+   "about": "The boys’ school where Stephen teaches. It is in Dalkey, a village just south of Sandycove; the exact house is a guess.",
+   "approx": true
   },
   {
-   "id": "glasnevin",
-   "name": "Glasnevin Cemetery",
-   "lat": 53.3715,
-   "lon": -6.279,
-   "region": "North Dublin",
+   "id": "sandymount",
+   "name": "Sandymount Strand",
+   "lat": 53.331,
+   "lon": -6.2065,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Glasnevin"
+    "Sandymount strand",
+    "Sandymount"
    ],
-   "about": "Dublin’s great Catholic cemetery. Paddy Dignam is buried here; so are Daniel O’Connell and Charles Stewart Parnell.",
-   "zoom": 7,
-   "major": true
+   "about": "A broad tidal beach on Dublin Bay. Stephen walks here before noon.",
+   "major": true,
+   "approx": true
   },
   {
-   "id": "phoenix",
-   "name": "Phoenix Park",
-   "lat": 53.356,
-   "lon": -6.33,
-   "region": "North Dublin",
+   "id": "shore",
+   "name": "Sandymount shore by the Star of the Sea",
+   "lat": 53.3342,
+   "lon": -6.215,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Phoenix Park"
+    "Sandymount shore",
+    "Star of the sea",
+    "Leahy’s terrace"
    ],
-   "about": "Dublin’s great park, where the viceroy lived at the Viceregal Lodge, and where the Phoenix Park murders took place in 1882.",
-   "zoom": 7
+   "about": "The rocks and seawall near the church of Mary, Star of the Sea, where friends bring small children to play on a summer evening.",
+   "major": true,
+   "approx": true
   },
   {
-   "id": "kiernan",
-   "name": "Barney Kiernan’s",
-   "lat": 53.3495,
-   "lon": -6.2745,
-   "region": "North Dublin",
+   "id": "newbridge",
+   "name": "9 Newbridge Avenue",
+   "lat": 53.3343,
+   "lon": -6.2222,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Barney Kiernan’s"
+    "Newbridge Avenue",
+    "Newbridge avenue"
    ],
-   "about": "A pub on Little Britain Street near the courthouse, where the citizen holds forth and Bloom is thrown out.",
-   "zoom": 7
+   "about": "Paddy Dignam’s house in Sandymount, where the funeral carriages set out.",
+   "approx": true
   },
   {
-   "id": "ormond",
-   "name": "Ormond Hotel",
-   "lat": 53.347,
-   "lon": -6.268,
-   "region": "The city centre",
+   "id": "irishtown",
+   "name": "Irishtown",
+   "lat": 53.338,
+   "lon": -6.223,
+   "region": "South of the bay and the south-east",
    "names": [
-    "Ormond"
+    "Irishtown"
    ],
-   "about": "A hotel and bar on Ormond Quay, on the north bank of the Liffey, where the barmaids hear the viceroy go by and Ben Dollard and Simon Dedalus sing.",
-   "zoom": 7,
-   "major": true
+   "about": "A working district near the mouth of the Liffey, on the funeral’s road into town."
+  },
+  {
+   "id": "ringsend",
+   "name": "Ringsend",
+   "lat": 53.3418,
+   "lon": -6.2275,
+   "region": "South of the bay and the south-east",
+   "names": [
+    "Ringsend"
+   ],
+   "about": "A district of dockers and seamen where the Dodder meets the Liffey."
+  },
+  {
+   "id": "pigeon-house",
+   "name": "Pigeon House",
+   "lat": 53.3412,
+   "lon": -6.1945,
+   "region": "South of the bay and the south-east",
+   "names": [
+    "Pigeonhouse",
+    "Pigeon House"
+   ],
+   "about": "An old fort and power station at the end of the long wall that runs out into the bay."
+  },
+  {
+   "id": "rogerson",
+   "name": "Sir John Rogerson’s Quay",
+   "lat": 53.3464,
+   "lon": -6.2415,
+   "region": "The city south of the Liffey",
+   "names": [
+    "sir John Rogerson’s quay"
+   ],
+   "about": "A dockside quay on the south bank of the Liffey, where Bloom’s roundabout walk to the post office begins."
   },
   {
    "id": "westland",
    "name": "Westland Row post office",
-   "lat": 53.3425,
-   "lon": -6.249,
-   "region": "The city centre",
+   "lat": 53.343,
+   "lon": -6.2492,
+   "region": "The city south of the Liffey",
    "names": [
     "Westland row",
     "Westland Row"
    ],
-   "about": "The post office where Bloom collects his secret letter, next to a Catholic church where he looks in on a Mass.",
-   "zoom": 7
+   "about": "The post office on Westland Row, near the church of All Hallows and the railway station.",
+   "major": true
+  },
+  {
+   "id": "sweny",
+   "name": "Sweny’s the chemist, Lincoln Place",
+   "lat": 53.3421,
+   "lon": -6.251,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Sweny’s",
+    "Lincoln place"
+   ],
+   "about": "A real chemist’s shop, still standing, with the Turkish baths a few doors off."
+  },
+  {
+   "id": "trinity",
+   "name": "College Green",
+   "lat": 53.3445,
+   "lon": -6.2592,
+   "region": "The city south of the Liffey",
+   "names": [
+    "College green",
+    "college green"
+   ],
+   "about": "The open space before Trinity College and the old Parliament House, by then the Bank of Ireland."
+  },
+  {
+   "id": "grafton",
+   "name": "Grafton Street",
+   "lat": 53.3416,
+   "lon": -6.2603,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Grafton street"
+   ],
+   "about": "Dublin’s smartest shopping street."
+  },
+  {
+   "id": "byrne",
+   "name": "Davy Byrne’s",
+   "lat": 53.3418,
+   "lon": -6.2593,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Davy Byrne’s"
+   ],
+   "about": "A real pub at 21 Duke Street, still open.",
+   "major": true
+  },
+  {
+   "id": "library",
+   "name": "National Library",
+   "lat": 53.3409,
+   "lon": -6.2546,
+   "region": "The city south of the Liffey",
+   "names": [
+    "national library",
+    "National Library"
+   ],
+   "about": "The National Library of Ireland on Kildare Street, beside the National Museum.",
+   "major": true
+  },
+  {
+   "id": "holles",
+   "name": "Holles Street hospital",
+   "lat": 53.3399,
+   "lon": -6.2443,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Holles street",
+    "Holles"
+   ],
+   "about": "The National Maternity Hospital at the corner of Holles Street and Merrion Square. Burke’s pub was close by.",
+   "major": true
+  },
+  {
+   "id": "merrion",
+   "name": "Merrion Square",
+   "lat": 53.3399,
+   "lon": -6.2492,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Merrion square"
+   ],
+   "about": "A large Georgian square of doctors’ and lawyers’ houses."
+  },
+  {
+   "id": "ballsbridge",
+   "name": "Ballsbridge",
+   "lat": 53.329,
+   "lon": -6.229,
+   "region": "The city south of the Liffey",
+   "names": [
+    "Ballsbridge",
+    "Mirus bazaar"
+   ],
+   "about": "The suburb where the viceroy is headed to open the Mirus bazaar.",
+   "approx": true
+  },
+  {
+   "id": "freeman",
+   "name": "Freeman’s Journal office",
+   "lat": 53.3494,
+   "lon": -6.2603,
+   "region": "North of the Liffey",
+   "names": [
+    "Freeman’s Journal",
+    "Prince’s street",
+    "Evening Telegraph"
+   ],
+   "about": "The offices of the Freeman’s Journal and the Evening Telegraph in Prince’s Street, beside the General Post Office.",
+   "approx": true
   },
   {
    "id": "pillar",
    "name": "Nelson’s Pillar",
    "lat": 53.3498,
    "lon": -6.2603,
-   "region": "The city centre",
+   "region": "North of the Liffey",
    "names": [
     "Nelson’s pillar",
-    "Nelson’s Pillar"
+    "the pillar"
    ],
-   "about": "A tall column to Admiral Nelson in the middle of Sackville Street, now O’Connell Street, and the hub of the tram network. Newspaper offices stand around it. The pillar was blown up in 1966.",
-   "zoom": 7,
+   "about": "A tall column to Admiral Nelson in the middle of Sackville Street, now O’Connell Street, and the hub of the tramlines. It was blown up in 1966.",
    "major": true
   },
   {
-   "id": "byrne",
-   "name": "Davy Byrne’s",
-   "lat": 53.341,
-   "lon": -6.2615,
-   "region": "The city centre",
+   "id": "rutland",
+   "name": "Rutland Square",
+   "lat": 53.3535,
+   "lon": -6.2644,
+   "region": "North of the Liffey",
    "names": [
-    "Davy Byrne’s"
+    "Rutland square"
    ],
-   "about": "The pub on Duke Street where Bloom eats a cheese sandwich and drinks a glass of burgundy.",
-   "zoom": 7
+   "about": "Now Parnell Square, at the top of Sackville Street."
   },
   {
-   "id": "library",
-   "name": "National Library",
-   "lat": 53.3405,
-   "lon": -6.255,
-   "region": "The city centre",
+   "id": "gardiner",
+   "name": "Gardiner Street presbytery",
+   "lat": 53.3569,
+   "lon": -6.2612,
+   "region": "North of the Liffey",
    "names": [
-    "national library",
-    "National Library"
+    "Gardiner street",
+    "Gardiner"
    ],
-   "about": "On Kildare Street, where Stephen argues Hamlet in the afternoon.",
-   "zoom": 7,
+   "about": "The Jesuit church of St Francis Xavier in Upper Gardiner Street, where Father Conmee is superior."
+  },
+  {
+   "id": "artane",
+   "name": "Artane",
+   "lat": 53.385,
+   "lon": -6.213,
+   "region": "North of the Liffey",
+   "names": [
+    "Artane"
+   ],
+   "about": "A district on the north edge of the city with a large school for orphan and destitute boys."
+  },
+  {
+   "id": "eccles",
+   "name": "7 Eccles Street",
+   "lat": 53.3589,
+   "lon": -6.2653,
+   "region": "North of the Liffey",
+   "names": [
+    "Eccles street",
+    "Eccles’ Street",
+    "Eccles"
+   ],
+   "about": "The Blooms’ house, a few minutes’ walk from Dorset Street. The house has been demolished.",
    "major": true
   },
   {
-   "id": "holles",
-   "name": "Holles Street hospital",
-   "lat": 53.3395,
-   "lon": -6.2455,
-   "region": "The city centre",
+   "id": "dorset",
+   "name": "Dorset Street",
+   "lat": 53.358,
+   "lon": -6.263,
+   "region": "North of the Liffey",
    "names": [
-    "Holles"
+    "Dorset street"
    ],
-   "about": "The National Maternity Hospital, where Bloom goes in the evening to ask after Mrs Purefoy.",
-   "zoom": 7
+   "about": "The shopping street around the corner from Eccles Street, where Bloom buys his kidney."
+  },
+  {
+   "id": "glasnevin",
+   "name": "Glasnevin Cemetery",
+   "lat": 53.3712,
+   "lon": -6.2775,
+   "region": "North of the Liffey",
+   "names": [
+    "Glasnevin"
+   ],
+   "about": "Prospect Cemetery, Dublin’s great Catholic burying ground. O’Connell and Parnell lie there.",
+   "major": true
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix Park",
+   "lat": 53.3598,
+   "lon": -6.3175,
+   "region": "North of the Liffey",
+   "names": [
+    "Phœnix Park",
+    "Phoenix Park",
+    "Phoenix park"
+   ],
+   "about": "The great park on the west side of the city, with the Viceregal Lodge, home of the Lord Lieutenant."
+  },
+  {
+   "id": "ormond",
+   "name": "Ormond Hotel",
+   "lat": 53.3461,
+   "lon": -6.2686,
+   "region": "North of the Liffey",
+   "names": [
+    "Ormond"
+   ],
+   "about": "A hotel and bar on Upper Ormond Quay, facing the Liffey.",
+   "major": true
+  },
+  {
+   "id": "kiernan",
+   "name": "Barney Kiernan’s",
+   "lat": 53.3491,
+   "lon": -6.2713,
+   "region": "North of the Liffey",
+   "names": [
+    "Barney Kiernan’s"
+   ],
+   "about": "A pub at 8–10 Little Britain Street, near the courts in Green Street.",
+   "major": true
   },
   {
    "id": "nighttown",
    "name": "Nighttown",
-   "lat": 53.351,
-   "lon": -6.2525,
-   "region": "The city centre",
+   "lat": 53.3522,
+   "lon": -6.252,
+   "region": "North of the Liffey",
    "names": [
+    "Mabbot",
     "nighttown",
-    "Nighttown"
+    "Tyrone street"
    ],
-   "about": "The red-light district around Montgomery Street, called Monto. Bloom follows Stephen here after midnight.",
-   "zoom": 7,
-   "major": true
+   "about": "The red-light district, called Monto, around Mabbot Street and Tyrone Street. The streets have since been renamed and rebuilt.",
+   "major": true,
+   "approx": true
   },
   {
-   "id": "butt",
-   "name": "Butt Bridge cabmen’s shelter",
-   "lat": 53.3478,
-   "lon": -6.251,
-   "region": "The city centre",
+   "id": "shelter",
+   "name": "Cabman’s shelter by Butt Bridge",
+   "lat": 53.3482,
+   "lon": -6.2537,
+   "region": "North of the Liffey",
    "names": [
     "Butt Bridge",
+    "Butt bridge",
     "cabman’s shelter"
    ],
-   "about": "A cab drivers’ hut by the river near the Custom House, where Bloom and Stephen have coffee.",
-   "zoom": 7
+   "about": "A wooden hut near the Custom House and Butt Bridge, where cab drivers can get coffee at night.",
+   "approx": true
   },
   {
    "id": "howth",
-   "name": "Howth Head",
-   "lat": 53.379,
-   "lon": -6.065,
-   "region": "North Dublin",
+   "name": "Howth",
+   "lat": 53.3775,
+   "lon": -6.07,
+   "region": "Beyond Dublin",
    "names": [
     "Howth"
    ],
-   "about": "The headland on the north side of Dublin Bay. Molly remembers the day Bloom proposed to her among the rhododendrons.",
-   "zoom": 7
+   "about": "The headland on the north side of Dublin Bay, much in Molly’s and Bloom’s memories."
   },
   {
    "id": "roundwood",
    "name": "Roundwood reservoir",
-   "lat": 53.008,
-   "lon": -6.217,
+   "lat": 53.075,
+   "lon": -6.24,
    "region": "Beyond Dublin",
    "names": [
     "Roundwood"
    ],
    "about": "The reservoir in the Wicklow hills that supplies Dublin’s water.",
-   "zoom": 7
+   "approx": true
   },
   {
    "id": "mullingar",
    "name": "Mullingar",
-   "lat": 53.526,
-   "lon": -7.338,
+   "lat": 53.5259,
+   "lon": -7.3381,
    "region": "Beyond Dublin",
    "names": [
     "Mullingar"
    ],
-   "about": "A market town in the midlands, where Milly works in a photographer’s shop.",
-   "zoom": 7
+   "about": "A market town in the midlands, where Milly works for a photographer."
   },
   {
    "id": "ennis",
    "name": "Ennis",
-   "lat": 52.846,
-   "lon": -8.981,
+   "lat": 52.8436,
+   "lon": -8.9864,
    "region": "Beyond Dublin",
    "names": [
     "Ennis"
    ],
-   "about": "The County Clare town where Bloom’s father, Rudolph, died.",
-   "zoom": 7
+   "about": "The county town of Clare, which Bloom connects with his father."
+  },
+  {
+   "id": "szombathely",
+   "name": "Szombathely",
+   "lat": 47.2307,
+   "lon": 16.6218,
+   "region": "Beyond Dublin",
+   "names": [
+    "Szombathely"
+   ],
+   "about": "A town in western Hungary, then part of Austria-Hungary, from which Bloom’s father came."
   },
   {
    "id": "gibraltar",
@@ -320,8 +529,7 @@
    "names": [
     "Gibraltar"
    ],
-   "about": "The British naval fortress on the south coast of Spain, where Molly was born and grew up.",
-   "zoom": 7,
+   "about": "The British fortress at the southern tip of Spain, where Molly grew up.",
    "major": true
   }
  ],
@@ -347,13 +555,38 @@
    "eccles"
   ],
   [
+   6,
+   "Turning into Dorset street",
+   "dorset"
+  ],
+  [
+   6,
+   "He walked back along Dorset street",
+   "eccles"
+  ],
+  [
    7,
    null,
+   "rogerson"
+  ],
+  [
+   7,
+   "In Westland row he halted",
    "westland"
+  ],
+  [
+   7,
+   "Sweny’s in Lincoln place",
+   "sweny"
   ],
   [
    8,
    null,
+   "newbridge"
+  ],
+  [
+   8,
+   "The high railings of Prospect",
    "glasnevin"
   ],
   [
@@ -362,9 +595,34 @@
    "pillar"
   ],
   [
+   9,
+   "Mr Bloom turned and saw the liveried porter",
+   "freeman"
+  ],
+  [
    10,
    null,
+   "pillar"
+  ],
+  [
+   10,
+   "He crossed Westmoreland street",
+   "trinity"
+  ],
+  [
+   10,
+   "Grafton street gay with housed awnings",
+   "grafton"
+  ],
+  [
+   10,
+   "Duke street. Here we are",
    "byrne"
+  ],
+  [
+   10,
+   "Mr Bloom came to Kildare street",
+   "library"
   ],
   [
    11,
@@ -374,7 +632,12 @@
   [
    12,
    null,
-   "pillar"
+   "gardiner"
+  ],
+  [
+   12,
+   "The cavalcade passed out",
+   "phoenix"
   ],
   [
    13,
@@ -389,7 +652,7 @@
   [
    15,
    null,
-   "sandymount"
+   "shore"
   ],
   [
    16,
@@ -404,11 +667,21 @@
   [
    19,
    null,
-   "butt"
+   "nighttown"
+  ],
+  [
+   19,
+   "the propriety of the cabman’s shelter",
+   "shelter"
   ],
   [
    20,
    null,
+   "shelter"
+  ],
+  [
+   20,
+   "At the housesteps of the 4th",
    "eccles"
   ],
   [
@@ -420,28 +693,54 @@
  "routes": [
   [
    8,
-   "Phibsborough road",
+   "Irishtown, Martin Cunningham said",
    [
-    "eccles",
+    "newbridge",
+    "irishtown",
+    "ringsend",
+    "pillar",
+    "rutland",
     "glasnevin"
    ],
-   "Bloom rides north to Glasnevin for the funeral"
+   "The funeral carriages cross the city from Sandymount to Glasnevin"
   ],
   [
-   19,
-   "debouching into Amiens Street",
+   12,
+   "The cavalcade passed out",
    [
-    "butt",
+    "phoenix",
+    "ormond",
+    "trinity",
+    "merrion",
+    "ballsbridge"
+   ],
+   "The viceroy drives across Dublin to open the Mirus bazaar"
+  ],
+  [
+   13,
+   "Jingle into Dorset street",
+   [
+    "ormond",
+    "dorset",
     "eccles"
    ],
-   "Bloom and Stephen walk home from the shelter"
+   "Boylan’s car takes him to Eccles Street"
+  ],
+  [
+   20,
+   "Starting united both at normal walking pace",
+   [
+    "shelter",
+    "eccles"
+   ],
+   "Bloom and Stephen walk to Eccles Street"
   ]
  ],
  "mentions": [
   [
    2,
-   "Sandycove milk",
-   "tower"
+   "fortyfoot hole",
+   "fortyfoot"
   ],
   [
    2,
@@ -455,8 +754,13 @@
   ],
   [
    4,
-   "the Pigeonhouse",
-   "sandymount"
+   "firmer sand towards the Pigeonhouse",
+   "pigeon-house"
+  ],
+  [
+   4,
+   "Ringsend: wigwams",
+   "ringsend"
   ],
   [
    6,
@@ -474,9 +778,14 @@
    "glasnevin"
   ],
   [
-   19,
-   "Skin-the-Goat, Fitzharris",
-   "phoenix"
+   10,
+   "An eightpenny in the Burton",
+   "byrne"
+  ],
+  [
+   12,
+   "Just nice time to walk to Artane",
+   "artane"
   ],
   [
    20,
@@ -486,11 +795,11 @@
   [
    20,
    "Rudolf Bloom) of Szombathely",
-   "ennis"
+   "szombathely"
   ],
   [
    21,
-   "Howth Id like",
+   "Howth",
    "howth"
   ],
   [

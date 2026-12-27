@@ -1,0 +1,579 @@
+{
+ "id": "places",
+ "title": "Map of the war",
+ "description": "Judea, Galilee, and the wider Roman world of Josephus’s history.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Josephus",
+ "start": "jerusalem",
+ "trail": false,
+ "view": {
+  "center": [
+   30,
+   35
+  ],
+  "zoom": 3.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "judea",
+   "Judea and Samaria",
+   [
+    "Judea",
+    "Samaria"
+   ]
+  ],
+  [
+   "galilee",
+   "Galilee",
+   [
+    "Galilee"
+   ]
+  ],
+  [
+   "jordan",
+   "Beyond the Jordan",
+   [
+    "Beyond the Jordan"
+   ]
+  ],
+  [
+   "syria",
+   "Coast and Syria",
+   [
+    "Coast and Syria"
+   ]
+  ],
+  [
+   "world",
+   "The wider world",
+   [
+    "Wider world"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "Judea",
+   "names": [
+    "Jerusalem"
+   ],
+   "about": "The capital and the temple city, whose siege fills the last books.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "caesarea",
+   "name": "Caesarea",
+   "lat": 32.5,
+   "lon": 34.89,
+   "region": "Judea",
+   "names": [
+    "Cesarea"
+   ],
+   "about": "Herod’s harbor city and the Roman governors’ seat.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "jericho",
+   "name": "Jericho",
+   "lat": 31.87,
+   "lon": 35.44,
+   "region": "Judea",
+   "names": [
+    "Jericho"
+   ],
+   "about": "Oasis city near the Jordan, famous for palms and balsam.",
+   "zoom": 7
+  },
+  {
+   "id": "joppa",
+   "name": "Joppa",
+   "lat": 32.05,
+   "lon": 34.75,
+   "region": "Judea",
+   "names": [
+    "Joppa"
+   ],
+   "about": "The old port, now Jaffa.",
+   "zoom": 7
+  },
+  {
+   "id": "masada",
+   "name": "Masada",
+   "lat": 31.316,
+   "lon": 35.354,
+   "region": "Judea",
+   "names": [
+    "Masada"
+   ],
+   "about": "Rock fortress above the Dead Sea.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "herodium",
+   "name": "Herodium",
+   "lat": 31.666,
+   "lon": 35.241,
+   "region": "Judea",
+   "names": [
+    "Herodium"
+   ],
+   "about": "Herod’s fortress and monument south of Jerusalem.",
+   "zoom": 7
+  },
+  {
+   "id": "hebron",
+   "name": "Hebron",
+   "lat": 31.53,
+   "lon": 35.1,
+   "region": "Judea",
+   "names": [
+    "Hebron"
+   ],
+   "about": "Ancient town in Idumea, taken by Simon.",
+   "zoom": 7
+  },
+  {
+   "id": "sebaste",
+   "name": "Sebaste (Samaria)",
+   "lat": 32.28,
+   "lon": 35.19,
+   "region": "Samaria",
+   "names": [
+    "Sebaste",
+    "Samaria"
+   ],
+   "about": "The old city of Samaria, rebuilt by Herod and renamed for Augustus.",
+   "zoom": 7
+  },
+  {
+   "id": "sepphoris",
+   "name": "Sepphoris",
+   "lat": 32.746,
+   "lon": 35.279,
+   "region": "Galilee",
+   "names": [
+    "Sepphoris"
+   ],
+   "about": "Chief city of Galilee, which sided with Rome.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "jotapata",
+   "name": "Jotapata",
+   "lat": 32.833,
+   "lon": 35.278,
+   "region": "Galilee",
+   "names": [
+    "Jotapata"
+   ],
+   "about": "Hill town that Josephus defended, now Yodfat.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tiberias",
+   "name": "Tiberias",
+   "lat": 32.79,
+   "lon": 35.54,
+   "region": "Galilee",
+   "names": [
+    "Tiberias"
+   ],
+   "about": "City on the Sea of Galilee, founded by Herod Antipas.",
+   "zoom": 7
+  },
+  {
+   "id": "taricheae",
+   "name": "Taricheae",
+   "lat": 32.825,
+   "lon": 35.515,
+   "region": "Galilee",
+   "names": [
+    "Taricheae"
+   ],
+   "about": "Lakeside town, usually identified with Magdala.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "gischala",
+   "name": "Gischala",
+   "lat": 33.02,
+   "lon": 35.445,
+   "region": "Galilee",
+   "names": [
+    "Gischala"
+   ],
+   "about": "John’s home town in Upper Galilee, now Jish.",
+   "zoom": 7
+  },
+  {
+   "id": "gamala",
+   "name": "Gamala",
+   "lat": 32.903,
+   "lon": 35.74,
+   "region": "Beyond the Jordan",
+   "names": [
+    "Gamala"
+   ],
+   "about": "Steep ridge town in the Golan.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gadara",
+   "name": "Gadara (in Perea)",
+   "lat": 32.04,
+   "lon": 35.73,
+   "region": "Beyond the Jordan",
+   "names": [
+    "Gadara"
+   ],
+   "about": "The book uses the name for more than one town; this marks the chief town of Perea.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "machaerus",
+   "name": "Machaerus",
+   "lat": 31.567,
+   "lon": 35.624,
+   "region": "Beyond the Jordan",
+   "names": [
+    "Machaerus"
+   ],
+   "about": "Fortress east of the Dead Sea.",
+   "zoom": 7
+  },
+  {
+   "id": "scythopolis",
+   "name": "Scythopolis",
+   "lat": 32.5,
+   "lon": 35.5,
+   "region": "Beyond the Jordan",
+   "names": [
+    "Scythopolis"
+   ],
+   "about": "Greek city also known as Beth-shan.",
+   "zoom": 7
+  },
+  {
+   "id": "ptolemais",
+   "name": "Ptolemais",
+   "lat": 32.92,
+   "lon": 35.07,
+   "region": "Coast and Syria",
+   "names": [
+    "Ptolemais"
+   ],
+   "about": "Port now called Acre, Vespasian’s base.",
+   "zoom": 7
+  },
+  {
+   "id": "ascalon",
+   "name": "Ascalon",
+   "lat": 31.665,
+   "lon": 34.55,
+   "region": "Coast and Syria",
+   "names": [
+    "Ascalon"
+   ],
+   "about": "Coastal city near which Jewish attackers were heavily defeated.",
+   "zoom": 7
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.51,
+   "lon": 36.3,
+   "region": "Coast and Syria",
+   "names": [
+    "Damascus"
+   ],
+   "about": "Ancient city of Syria.",
+   "zoom": 7
+  },
+  {
+   "id": "antioch",
+   "name": "Antioch",
+   "lat": 36.2,
+   "lon": 36.16,
+   "region": "Coast and Syria",
+   "names": [
+    "Antioch"
+   ],
+   "about": "Capital of the Roman province of Syria.",
+   "zoom": 7
+  },
+  {
+   "id": "berytus",
+   "name": "Berytus",
+   "lat": 33.9,
+   "lon": 35.5,
+   "region": "Coast and Syria",
+   "names": [
+    "Berytus"
+   ],
+   "about": "Roman colony, now Beirut.",
+   "zoom": 7
+  },
+  {
+   "id": "petra",
+   "name": "Petra",
+   "lat": 30.33,
+   "lon": 35.44,
+   "region": "Wider world",
+   "names": [
+    "Petra"
+   ],
+   "about": "Capital of the Nabatean Arabs.",
+   "zoom": 7
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Wider world",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Great city of Egypt with a large Jewish population.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Wider world",
+   "names": [
+    "Rome"
+   ],
+   "about": "The imperial capital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cyrene",
+   "name": "Cyrene",
+   "lat": 32.82,
+   "lon": 21.86,
+   "region": "Wider world",
+   "names": [
+    "Cyrene"
+   ],
+   "about": "Greek city in what is now Libya.",
+   "zoom": 7
+  }
+ ],
+ "mentions": [
+  [
+   1,
+   "labors about Jerusalem will",
+   "jerusalem"
+  ],
+  [
+   2,
+   "with that Cesarea which",
+   "caesarea"
+  ],
+  [
+   2,
+   "were about Jericho, which",
+   "jericho"
+  ],
+  [
+   2,
+   "Gazara, and Joppa, and",
+   "joppa"
+  ],
+  [
+   2,
+   "them all, Masada.",
+   "masada"
+  ],
+  [
+   2,
+   "own name, Herodium. Now",
+   "herodium"
+  ],
+  [
+   5,
+   "the city Hebron, and",
+   "hebron"
+  ],
+  [
+   2,
+   "far as Samaria, where",
+   "sebaste"
+  ],
+  [
+   2,
+   "was allotted Sepphoris, a",
+   "sepphoris"
+  ],
+  [
+   3,
+   "places about Jotapata, and",
+   "jotapata"
+  ],
+  [
+   3,
+   "note to Tiberias, and",
+   "tiberias"
+  ],
+  [
+   2,
+   "his taking Taricheae, he",
+   "taricheae"
+  ],
+  [
+   3,
+   "same with Gischala, which",
+   "gischala"
+  ],
+  [
+   2,
+   "fortress of Gamala, and",
+   "gamala"
+  ],
+  [
+   2,
+   "Alexander besieged Gadara, and",
+   "gadara"
+  ],
+  [
+   2,
+   "Hyrcanium, and Machaerus, that",
+   "machaerus"
+  ],
+  [
+   2,
+   "far as Scythopolis by",
+   "scythopolis"
+  ],
+  [
+   2,
+   "going to Ptolemais to",
+   "ptolemais"
+  ],
+  [
+   2,
+   "them to Ascalon, who",
+   "ascalon"
+  ],
+  [
+   2,
+   "people of Damascus, out",
+   "damascus"
+  ],
+  [
+   2,
+   "Scipio at Antioch, and",
+   "antioch"
+  ],
+  [
+   2,
+   "market-places at Berytus and",
+   "berytus"
+  ],
+  [
+   2,
+   "place called Petra, which",
+   "petra"
+  ],
+  [
+   2,
+   "him to Alexandria; and",
+   "alexandria"
+  ],
+  [
+   1,
+   "happened at Rome, and",
+   "rome"
+  ],
+  [
+   7,
+   "beheaded in Cyrene, and",
+   "cyrene"
+  ]
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "jerusalem"
+  ],
+  [
+   2,
+   null,
+   "jerusalem"
+  ],
+  [
+   3,
+   null,
+   "jerusalem"
+  ],
+  [
+   4,
+   null,
+   "ptolemais"
+  ],
+  [
+   4,
+   "on the forty-seventh day [of the siege]",
+   "jotapata"
+  ],
+  [
+   5,
+   null,
+   "gamala"
+  ],
+  [
+   6,
+   null,
+   "jerusalem"
+  ],
+  [
+   7,
+   null,
+   "jerusalem"
+  ],
+  [
+   8,
+   null,
+   "jerusalem"
+  ],
+  [
+   8,
+   "the temple of Jupiter Capitolinus",
+   "rome"
+  ],
+  [
+   8,
+   "fortress Masada together with him",
+   "masada"
+  ]
+ ],
+ "routes": []
+}

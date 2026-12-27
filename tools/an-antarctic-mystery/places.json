@@ -1,0 +1,605 @@
+{
+ "id": "places",
+ "title": "The voyage of the Halbrane",
+ "description": "From Kerguelen across the southern ocean and over the bottom of the world.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and from the figures in the text. The far southern places are invented and roughly placed, points beyond 85° south are drawn at 85°, and routes join stops in order without following the ship’s track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "kerguelen",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   -55
+  ],
+  "zoom": 1.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "america",
+   "America",
+   [
+    "america"
+   ]
+  ],
+  [
+   "indian",
+   "Southern Indian Ocean",
+   [
+    "indian"
+   ]
+  ],
+  [
+   "atlantic",
+   "South Atlantic",
+   [
+    "atlantic"
+   ]
+  ],
+  [
+   "southern",
+   "Sub-Antarctic islands",
+   [
+    "southern"
+   ]
+  ],
+  [
+   "antarctic",
+   "Antarctica",
+   [
+    "antarctic"
+   ]
+  ],
+  [
+   "poe",
+   "Poe’s islands",
+   [
+    "poe"
+   ]
+  ],
+  [
+   "pacific",
+   "Australia",
+   [
+    "pacific"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "providence",
+   "name": "Providence",
+   "lat": 41.82,
+   "lon": -71.41,
+   "region": "america",
+   "names": [
+    "Providence"
+   ],
+   "about": "Jeorling’s home town."
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.28,
+   "lon": -70.1,
+   "region": "america",
+   "names": [
+    "Nantucket"
+   ],
+   "about": "Arthur Pym’s birthplace and the starting point of Poe’s story."
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.61,
+   "region": "america",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "Where Len Guy went looking for Edgar Poe."
+  },
+  {
+   "id": "vandalia",
+   "name": "Vandalia",
+   "lat": 38.96,
+   "lon": -89.09,
+   "region": "america",
+   "names": [
+    "Vandalia"
+   ],
+   "about": "The Illinois town where Dirk Peters had lived."
+  },
+  {
+   "id": "kerguelen",
+   "name": "Christmas Harbour, Kerguelen",
+   "lat": -48.68,
+   "lon": 69.02,
+   "region": "indian",
+   "names": [
+    "Christmas Harbour",
+    "Kerguelen"
+   ],
+   "about": "The anchorage in the southern Indian Ocean where the voyage begins.",
+   "major": true
+  },
+  {
+   "id": "crozet",
+   "name": "Crozet Islands",
+   "lat": -46.42,
+   "lon": 51.75,
+   "region": "indian",
+   "names": [
+    "Crozet",
+    "Possession Island"
+   ],
+   "about": "A lonely group of islands, passed on August 18."
+  },
+  {
+   "id": "prince-edward",
+   "name": "Prince Edward Island",
+   "lat": -46.64,
+   "lon": 37.95,
+   "region": "indian",
+   "names": [
+    "Prince Edward Island",
+    "Prince Edward’s Island"
+   ],
+   "about": "Sighted on August 22."
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "atlantic",
+   "names": [
+    "Cape of Good Hope"
+   ],
+   "about": "The southwestern tip of Africa."
+  },
+  {
+   "id": "tristan",
+   "name": "Tristan d’Acunha",
+   "lat": -37.07,
+   "lon": -12.31,
+   "region": "atlantic",
+   "names": [
+    "Tristan d’Acunha"
+   ],
+   "about": "A remote volcanic island in the South Atlantic, now usually spelled Tristan da Cunha.",
+   "major": true
+  },
+  {
+   "id": "falklands",
+   "name": "Port Egmont, Falklands",
+   "lat": -51.36,
+   "lon": -60.07,
+   "region": "atlantic",
+   "names": [
+    "Port Egmont"
+   ],
+   "about": "Where the Halbrane is refitted and takes on new hands.",
+   "major": true
+  },
+  {
+   "id": "south-georgia",
+   "name": "South Georgia",
+   "lat": -54.43,
+   "lon": -36.5,
+   "region": "southern",
+   "names": [
+    "South Georgia",
+    "New Georgia"
+   ],
+   "about": "A mountainous, uninhabited island; the Halbrane stops for water."
+  },
+  {
+   "id": "sandwich",
+   "name": "South Sandwich Islands",
+   "lat": -59.3,
+   "lon": -26.9,
+   "region": "southern",
+   "names": [
+    "Sandwich Islands",
+    "Sandwich Isles",
+    "Southern Thule",
+    "Bristol Island"
+   ],
+   "about": "Cook’s Sandwich Land, searched for castaways. Not the Sandwich Islands of Hawaii."
+  },
+  {
+   "id": "orkneys",
+   "name": "South Orkneys",
+   "lat": -60.65,
+   "lon": -45.0,
+   "region": "southern",
+   "names": [
+    "South Orkneys",
+    "New South Orkneys"
+   ],
+   "about": "The last islands before the run south."
+  },
+  {
+   "id": "circle",
+   "name": "Antarctic Circle",
+   "lat": -66.55,
+   "lon": -43.0,
+   "region": "antarctic",
+   "names": [
+    "Antarctic Circle",
+    "Polar Circle"
+   ],
+   "about": "Crossed by the Halbrane on November 30."
+  },
+  {
+   "id": "barrier",
+   "name": "The ice barrier",
+   "lat": -73.0,
+   "lon": -40.5,
+   "region": "antarctic",
+   "names": [
+    "ice barrier",
+    "ice-barrier"
+   ],
+   "about": "The wall of ice through which a passage must be found.",
+   "approx": true
+  },
+  {
+   "id": "bennet",
+   "name": "Bennet Islet",
+   "lat": -82.83,
+   "lon": -42.33,
+   "region": "poe",
+   "names": [
+    "Bennet Islet"
+   ],
+   "about": "A barren islet of Poe’s story. It does not exist.",
+   "approx": true
+  },
+  {
+   "id": "tsalal",
+   "name": "Tsalal Island",
+   "lat": -83.33,
+   "lon": -43.08,
+   "region": "poe",
+   "names": [
+    "Tsalal Island",
+    "Tsalal"
+   ],
+   "about": "The island of Poe’s story, where the Jane met disaster. It does not exist.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "iceberg",
+   "name": "Where the iceberg grounds",
+   "lat": -84.9,
+   "lon": -39.03,
+   "region": "antarctic",
+   "names": [],
+   "about": "The captain reckons 88° 5′ south here; the map draws it at about 85°.",
+   "approx": true
+  },
+  {
+   "id": "halbrane-land",
+   "name": "Halbrane Land",
+   "lat": -84.9,
+   "lon": 114.3,
+   "region": "antarctic",
+   "names": [
+    "Halbrane Land"
+   ],
+   "about": "Verne’s invented coast beyond the pole, at 86° south in the story and drawn here at about 85°.",
+   "approx": true
+  },
+  {
+   "id": "sphinx",
+   "name": "Land of the Sphinx",
+   "lat": -74.5,
+   "lon": 117.5,
+   "region": "antarctic",
+   "names": [
+    "Land of the Sphinx",
+    "Antarctic Sphinx"
+   ],
+   "about": "An invented coast on the way north, placed roughly from the positions in the text.",
+   "approx": true
+  },
+  {
+   "id": "rescue",
+   "name": "South of the barrier’s far side",
+   "lat": -63.0,
+   "lon": 128.0,
+   "region": "antarctic",
+   "names": [],
+   "about": "Open sea near the Clarie Coast, where the boat reaches the Pacific side. The position is a guess from the text.",
+   "approx": true
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "pacific",
+   "names": [
+    "Hobart Town"
+   ],
+   "about": "Tasmanian port, then called Hobart Town."
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.82,
+   "lon": 144.96,
+   "region": "pacific",
+   "names": [
+    "Melbourne"
+   ],
+   "about": "Where the survivors are landed."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "kerguelen"
+  ],
+  [
+   7,
+   null,
+   "tristan"
+  ],
+  [
+   9,
+   null,
+   "falklands"
+  ],
+  [
+   11,
+   null,
+   "orkneys"
+  ],
+  [
+   13,
+   null,
+   "barrier"
+  ],
+  [
+   15,
+   null,
+   "bennet"
+  ],
+  [
+   16,
+   null,
+   "tsalal"
+  ],
+  [
+   20,
+   null,
+   "iceberg"
+  ],
+  [
+   22,
+   null,
+   "halbrane-land"
+  ],
+  [
+   26,
+   null,
+   "melbourne"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "The next morning at daybreak",
+   [
+    "kerguelen",
+    "crozet",
+    "prince-edward",
+    "tristan"
+   ],
+   "Kerguelen to Tristan d’Acunha"
+  ],
+  [
+   8,
+   "On the following day, before dawn",
+   [
+    "tristan",
+    "falklands"
+   ],
+   "Tristan to the Falklands"
+  ],
+  [
+   9,
+   "On the 27th, in the morning",
+   [
+    "falklands",
+    "south-georgia",
+    "sandwich"
+   ],
+   "From the Falklands to the Sandwich Islands"
+  ],
+  [
+   11,
+   "sighted the New South Orkneys group",
+   [
+    "sandwich",
+    "orkneys",
+    "circle"
+   ],
+   "Southward past the Orkneys"
+  ],
+  [
+   13,
+   "The schooner’s head was put to the southeast",
+   [
+    "circle",
+    "barrier",
+    "bennet",
+    "tsalal"
+   ],
+   "Through the ice to Tsalal"
+  ],
+  [
+   17,
+   "Early in the morning of the 27th of December",
+   [
+    "tsalal",
+    "iceberg"
+   ],
+   "Beyond Tsalal"
+  ],
+  [
+   21,
+   "The mist did not lift during the 2nd",
+   [
+    "iceberg",
+    "halbrane-land"
+   ],
+   "Adrift on the iceberg, past the pole"
+  ],
+  [
+   25,
+   "On the 21st of February",
+   [
+    "halbrane-land",
+    "sphinx"
+   ],
+   "North in the Paracuta"
+  ],
+  [
+   26,
+   "That same day, in the afternoon",
+   [
+    "sphinx",
+    "rescue",
+    "melbourne"
+   ],
+   "Home through the barrier"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "to return to Connecticut, to Providence",
+   "providence"
+  ],
+  [
+   1,
+   "set me down at Christmas Harbour",
+   "kerguelen"
+  ],
+  [
+   3,
+   "Do you know Nantucket Island",
+   "nantucket"
+  ],
+  [
+   4,
+   "I immediately started for Baltimore",
+   "baltimore"
+  ],
+  [
+   4,
+   "He lived in the hamlet of Vandalia",
+   "vandalia"
+  ],
+  [
+   4,
+   "the mountains of the Crozet group",
+   "crozet"
+  ],
+  [
+   4,
+   "the outline of Prince Edward’s Island was sighted",
+   "prince-edward"
+  ],
+  [
+   7,
+   "the towering volcano of the chief island",
+   "tristan"
+  ],
+  [
+   9,
+   "cast anchor in Port Egmont",
+   "falklands"
+  ],
+  [
+   10,
+   "This land could only be the Isle",
+   "south-georgia"
+  ],
+  [
+   10,
+   "the Archipelago to which Cook gave",
+   "sandwich"
+  ],
+  [
+   11,
+   "southeastern extremity of Laurie Island",
+   "orkneys"
+  ],
+  [
+   11,
+   "had then crossed the Polar Circle",
+   "circle"
+  ],
+  [
+   13,
+   "last signalled the icebergs",
+   "barrier"
+  ],
+  [
+   15,
+   "within sight of Bennet Islet",
+   "bennet"
+  ],
+  [
+   16,
+   "We had cast anchor in ten fathoms",
+   "tsalal"
+  ],
+  [
+   20,
+   "The iceberg is not stirring",
+   "iceberg"
+  ],
+  [
+   23,
+   "It was named Halbrane Land",
+   "halbrane-land"
+  ],
+  [
+   25,
+   "upon this Land of the Sphinx",
+   "sphinx"
+  ],
+  [
+   26,
+   "he returned to Hobart Town",
+   "hobart"
+  ],
+  [
+   26,
+   "at Melbourne, and it was there",
+   "melbourne"
+  ],
+  [
+   1,
+   "between the Kerguelens and the Cape of Good Hope",
+   "cape"
+  ]
+ ]
+}

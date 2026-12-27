@@ -1,0 +1,673 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Bay of Naples to the mountains of Abruzzo, the Adriatic shore, and Rome.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "naples",
+ "trail": false,
+ "author": "Radcliffe",
+ "view": {
+  "center": [
+   14.0,
+   41.5
+  ],
+  "zoom": 6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "City",
+   "about": "Capital of the Kingdom of Naples, where the story begins.",
+   "named": [
+    "c002-p0001",
+    "c003-p0003",
+    "c004-p0010",
+    "c005-p0006",
+    "c006-p0003",
+    "c007-p0010",
+    "c008-p0013",
+    "c009-p0003",
+    "c011-p0009",
+    "c012-p0027",
+    "c014-p0109",
+    "c015-p0003",
+    "c016-p0003",
+    "c018-p0024",
+    "c019-p0011",
+    "c022-p0006",
+    "c023-p0009",
+    "c024-p0003",
+    "c025-p0003",
+    "c026-p0005",
+    "c027-p0009",
+    "c028-p0003",
+    "c029-p0043",
+    "c030-p0010",
+    "c031-p0055",
+    "c032-p0096",
+    "c033-p0011",
+    "c034-p0024",
+    "c035-p0019",
+    "c036-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lorenzo",
+   "name": "Church of San Lorenzo",
+   "lat": 40.8507,
+   "lon": 14.2578,
+   "region": "City",
+   "about": "An old church in the heart of Naples.",
+   "named": [
+    "c003-p0003",
+    "c013-p0017",
+    "c023-p0051",
+    "c028-p0079"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "spirito",
+   "name": "The Spirito Santo",
+   "lat": 40.8466,
+   "lon": 14.2487,
+   "region": "City",
+   "about": "A Dominican convent. The story gives no exact site.",
+   "approx": true,
+   "named": [
+    "c004-p0059",
+    "c011-p0022",
+    "c012-p0003",
+    "c018-p0068",
+    "c019-p0081",
+    "c022-p0006",
+    "c023-p0009",
+    "c025-p0133",
+    "c028-p0056",
+    "c029-p0015",
+    "c030-p0006",
+    "c032-p0069"
+   ],
+   "first": "c004-p0059"
+  },
+  {
+   "id": "pianto",
+   "name": "Santa Maria del Pianto",
+   "lat": 40.868,
+   "lon": 14.29,
+   "region": "City",
+   "about": "The church and house of the Black Penitents, near Naples.",
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c009-p0004",
+    "c028-p0102",
+    "c029-p0043",
+    "c030-p0013"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "altieri",
+   "name": "Villa Altieri",
+   "lat": 40.838,
+   "lon": 14.215,
+   "region": "Bay",
+   "about": "Ellena’s home outside the city. An invented house, placed roughly.",
+   "approx": true,
+   "named": [
+    "c003-p0013",
+    "c004-p0004",
+    "c005-p0003",
+    "c007-p0004",
+    "c008-p0005",
+    "c009-p0003",
+    "c010-p0038",
+    "c011-p0003",
+    "c013-p0047",
+    "c014-p0109",
+    "c018-p0046",
+    "c025-p0121",
+    "c027-p0003",
+    "c028-p0083",
+    "c032-p0069",
+    "c034-p0059"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "paluzzi",
+   "name": "Fortress of Paluzzi",
+   "lat": 40.84,
+   "lon": 14.228,
+   "region": "Bay",
+   "about": "A ruined fortress on the road to the Villa Altieri. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c003-p0100",
+    "c004-p0011",
+    "c005-p0073",
+    "c006-p0008",
+    "c007-p0010",
+    "c008-p0010",
+    "c009-p0003",
+    "c011-p0003",
+    "c028-p0009",
+    "c029-p0058",
+    "c030-p0141",
+    "c034-p0056"
+   ],
+   "first": "c003-p0100"
+  },
+  {
+   "id": "pieta",
+   "name": "Santa della Pietà",
+   "lat": 40.836,
+   "lon": 14.205,
+   "region": "Bay",
+   "about": "A convent on a hill above the bay. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c005-p0068",
+    "c008-p0011",
+    "c013-p0047",
+    "c025-p0121",
+    "c026-p0039",
+    "c027-p0003",
+    "c031-p0071",
+    "c032-p0007",
+    "c035-p0020"
+   ],
+   "first": "c005-p0068"
+  },
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius",
+   "lat": 40.821,
+   "lon": 14.426,
+   "region": "Bay",
+   "about": "The volcano across the bay.",
+   "named": [
+    "c003-p0023",
+    "c004-p0013",
+    "c015-p0082",
+    "c025-p0128",
+    "c026-p0005",
+    "c036-p0011"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "portici",
+   "name": "Portici",
+   "lat": 40.819,
+   "lon": 14.339,
+   "region": "Bay",
+   "about": "A town on the bay at the foot of Vesuvius.",
+   "named": [
+    "c004-p0011"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "posillipo",
+   "name": "Posillipo",
+   "lat": 40.806,
+   "lon": 14.195,
+   "region": "Bay",
+   "about": "A headland west of Naples.",
+   "named": [
+    "c005-p0007",
+    "c027-p0010"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "pozzuoli",
+   "name": "Pozzuoli",
+   "lat": 40.823,
+   "lon": 14.122,
+   "region": "Bay",
+   "about": "A port west of Naples.",
+   "named": [
+    "c005-p0007",
+    "c027-p0009"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "baia",
+   "name": "Baia",
+   "lat": 40.817,
+   "lon": 14.072,
+   "region": "Bay",
+   "about": "A shore known for its Roman ruins.",
+   "named": [
+    "c005-p0007",
+    "c027-p0009"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "stefano",
+   "name": "San Stefano",
+   "lat": 42.13,
+   "lon": 13.7,
+   "region": "Abruzzo",
+   "about": "A convent high in the mountains. The story’s convent is placed roughly.",
+   "approx": true,
+   "named": [
+    "c010-p0003",
+    "c011-p0055",
+    "c012-p0026",
+    "c013-p0042",
+    "c015-p0003",
+    "c016-p0003",
+    "c018-p0067",
+    "c019-p0003",
+    "c025-p0121",
+    "c027-p0013",
+    "c032-p0009",
+    "c033-p0014"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "celano",
+   "name": "Celano",
+   "lat": 42.084,
+   "lon": 13.547,
+   "region": "Abruzzo",
+   "about": "A town above the Fucine Lake.",
+   "named": [
+    "c015-p0003",
+    "c016-p0008",
+    "c018-p0003",
+    "c019-p0066",
+    "c023-p0011",
+    "c032-p0017",
+    "c033-p0013",
+    "c036-p0009"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "velino",
+   "name": "Monte Velino",
+   "lat": 42.147,
+   "lon": 13.381,
+   "region": "Abruzzo",
+   "about": "A high peak north of the lake.",
+   "named": [
+    "c015-p0080"
+   ],
+   "first": "c015-p0080"
+  },
+  {
+   "id": "aquila",
+   "name": "L’Aquila",
+   "lat": 42.351,
+   "lon": 13.399,
+   "region": "Abruzzo",
+   "about": "A chief town of the Abruzzo.",
+   "named": [
+    "c014-p0143",
+    "c015-p0004"
+   ],
+   "first": "c014-p0143"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Rome",
+   "about": "The city of the popes, far north of Naples.",
+   "named": [
+    "c015-p0080",
+    "c019-p0008",
+    "c023-p0009",
+    "c025-p0117",
+    "c030-p0004",
+    "c031-p0054",
+    "c032-p0003",
+    "c033-p0006",
+    "c034-p0003",
+    "c035-p0003"
+   ],
+   "first": "c015-p0080"
+  },
+  {
+   "id": "manfredonia",
+   "name": "Manfredonia",
+   "lat": 41.63,
+   "lon": 15.917,
+   "region": "Apulia",
+   "about": "A port in Apulia.",
+   "named": [
+    "c017-p0042",
+    "c031-p0051"
+   ],
+   "first": "c017-p0042"
+  },
+  {
+   "id": "gargano",
+   "name": "The Gargano",
+   "lat": 41.8,
+   "lon": 15.95,
+   "region": "Apulia",
+   "about": "A wooded, mountainous headland on the Adriatic.",
+   "approx": true,
+   "named": [
+    "c020-p0004",
+    "c023-p0014",
+    "c024-p0014",
+    "c026-p0033",
+    "c028-p0003",
+    "c031-p0051"
+   ],
+   "first": "c020-p0004"
+  },
+  {
+   "id": "shore",
+   "name": "The house on the shore",
+   "lat": 41.69,
+   "lon": 16.1,
+   "region": "Apulia",
+   "about": "A lonely house on the Adriatic, not far from Manfredonia. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "ragusa",
+   "name": "Ragusa",
+   "lat": 42.65,
+   "lon": 18.094,
+   "region": "Beyond",
+   "about": "Now Dubrovnik, across the Adriatic.",
+   "named": [
+    "c031-p0051"
+   ],
+   "first": "c031-p0051"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "region": "Beyond",
+   "about": "Chief city of a duchy in the north.",
+   "named": [
+    "c022-p0005",
+    "c023-p0003"
+   ],
+   "first": "c022-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lorenzo"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "altieri"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "altieri"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "pozzuoli"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "paluzzi"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "stefano"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "route",
+   "route": [
+    "altieri",
+    "stefano"
+   ],
+   "label": "Ellena is carried off to the mountains"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "altieri"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "stefano"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "stefano"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "celano"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "route",
+   "route": [
+    "stefano",
+    "celano"
+   ],
+   "label": "Down to the lake"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "celano"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "route",
+   "route": [
+    "celano",
+    "rome"
+   ],
+   "label": "Vivaldi is taken to Rome"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "scene",
+   "place": "shore"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "route",
+   "route": [
+    "celano",
+    "shore"
+   ],
+   "label": "Ellena is taken to the Adriatic"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "shore"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "gargano"
+  },
+  {
+   "at": "c025-p0130",
+   "kind": "scene",
+   "place": "altieri"
+  },
+  {
+   "at": "c025-p0130",
+   "kind": "route",
+   "route": [
+    "shore",
+    "altieri"
+   ],
+   "label": "Back to Naples"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "pieta"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c031-p0051",
+   "kind": "mention",
+   "place": "ragusa"
+  },
+  {
+   "at": "c031-p0051",
+   "kind": "mention",
+   "place": "manfredonia"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "pieta"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c035-p0003",
+   "kind": "route",
+   "route": [
+    "rome",
+    "naples"
+   ],
+   "label": "Vivaldi goes home"
+  },
+  {
+   "at": "c035-p0031",
+   "kind": "scene",
+   "place": "pieta"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "naples"
+  }
+ ]
+}

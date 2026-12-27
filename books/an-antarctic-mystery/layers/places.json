@@ -1,0 +1,711 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "The voyage of the Halbrane",
+ "description": "From Kerguelen across the southern ocean and over the bottom of the world.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and from the figures in the text. The far southern places are invented and roughly placed, points beyond 85° south are drawn at 85°, and routes join stops in order without following the ship’s track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "kerguelen",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   -55
+  ],
+  "zoom": 1.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "providence",
+   "name": "Providence",
+   "lat": 41.82,
+   "lon": -71.41,
+   "region": "america",
+   "about": "Jeorling’s home town.",
+   "named": [
+    "c001-p0018",
+    "c003-p0051",
+    "c004-p0036",
+    "c011-p0020",
+    "c019-p0020",
+    "c023-p0033",
+    "c024-p0025"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.28,
+   "lon": -70.1,
+   "region": "america",
+   "about": "Arthur Pym’s birthplace and the starting point of Poe’s story.",
+   "named": [
+    "c003-p0052",
+    "c004-p0023",
+    "c005-p0005"
+   ],
+   "first": "c003-p0052"
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.61,
+   "region": "america",
+   "about": "Where Len Guy went looking for Edgar Poe.",
+   "named": [
+    "c004-p0042",
+    "c017-p0032"
+   ],
+   "first": "c004-p0042"
+  },
+  {
+   "id": "vandalia",
+   "name": "Vandalia",
+   "lat": 38.96,
+   "lon": -89.09,
+   "region": "america",
+   "about": "The Illinois town where Dirk Peters had lived.",
+   "named": [
+    "c004-p0046",
+    "c017-p0062"
+   ],
+   "first": "c004-p0046"
+  },
+  {
+   "id": "kerguelen",
+   "name": "Christmas Harbour, Kerguelen",
+   "lat": -48.68,
+   "lon": 69.02,
+   "region": "indian",
+   "about": "The anchorage in the southern Indian Ocean where the voyage begins.",
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-p0009",
+    "c003-p0026",
+    "c004-h",
+    "c006-p0007",
+    "c019-p0122",
+    "c020-p0055",
+    "c026-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "crozet",
+   "name": "Crozet Islands",
+   "lat": -46.42,
+   "lon": 51.75,
+   "region": "indian",
+   "about": "A lonely group of islands, passed on August 18.",
+   "named": [
+    "c004-p0011",
+    "c005-p0049"
+   ],
+   "first": "c003-p0078"
+  },
+  {
+   "id": "prince-edward",
+   "name": "Prince Edward Island",
+   "lat": -46.64,
+   "lon": 37.95,
+   "region": "indian",
+   "about": "Sighted on August 22.",
+   "named": [
+    "c004-h",
+    "c005-p0049",
+    "c024-p0034"
+   ],
+   "first": "c003-p0078"
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "atlantic",
+   "about": "The southwestern tip of Africa.",
+   "named": [
+    "c001-p0036",
+    "c013-p0017"
+   ],
+   "first": "c001-p0036"
+  },
+  {
+   "id": "tristan",
+   "name": "Tristan d’Acunha",
+   "lat": -37.07,
+   "lon": -12.31,
+   "region": "atlantic",
+   "about": "A remote volcanic island in the South Atlantic, now usually spelled Tristan da Cunha.",
+   "major": true,
+   "named": [
+    "c001-p0038",
+    "c002-p0037",
+    "c003-p0031",
+    "c004-p0013",
+    "c005-p0051",
+    "c006-p0001",
+    "c007-h",
+    "c008-p0001",
+    "c009-p0011",
+    "c010-p0008"
+   ],
+   "first": "c001-p0038"
+  },
+  {
+   "id": "falklands",
+   "name": "Port Egmont, Falklands",
+   "lat": -51.36,
+   "lon": -60.07,
+   "region": "atlantic",
+   "about": "Where the Halbrane is refitted and takes on new hands.",
+   "major": true,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "south-georgia",
+   "name": "South Georgia",
+   "lat": -54.43,
+   "lon": -36.5,
+   "region": "southern",
+   "about": "A mountainous, uninhabited island; the Halbrane stops for water.",
+   "named": [
+    "c009-p0043",
+    "c010-p0006",
+    "c020-p0215",
+    "c025-p0014"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "sandwich",
+   "name": "South Sandwich Islands",
+   "lat": -59.3,
+   "lon": -26.9,
+   "region": "southern",
+   "about": "Cook’s Sandwich Land, searched for castaways. Not the Sandwich Islands of Hawaii.",
+   "named": [
+    "c009-p0043",
+    "c010-p0006",
+    "c011-h",
+    "c020-p0215",
+    "c025-p0014"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "orkneys",
+   "name": "South Orkneys",
+   "lat": -60.65,
+   "lon": -45.0,
+   "region": "southern",
+   "about": "The last islands before the run south.",
+   "named": [
+    "c011-p0001",
+    "c012-p0023",
+    "c025-p0014"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "circle",
+   "name": "Antarctic Circle",
+   "lat": -66.55,
+   "lon": -43.0,
+   "region": "antarctic",
+   "about": "Crossed by the Halbrane on November 30.",
+   "named": [
+    "c009-p0043",
+    "c011-h",
+    "c012-h",
+    "c013-p0001",
+    "c023-p0026",
+    "c025-p0025",
+    "c026-p0010"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "barrier",
+   "name": "The ice barrier",
+   "lat": -73.0,
+   "lon": -40.5,
+   "region": "antarctic",
+   "about": "The wall of ice through which a passage must be found.",
+   "approx": true,
+   "named": [
+    "c012-p0019",
+    "c013-p0054",
+    "c020-p0038",
+    "c025-p0081",
+    "c026-p0015"
+   ],
+   "first": "c012-p0019"
+  },
+  {
+   "id": "bennet",
+   "name": "Bennet Islet",
+   "lat": -82.83,
+   "lon": -42.33,
+   "region": "poe",
+   "about": "A barren islet of Poe’s story. It does not exist.",
+   "approx": true,
+   "named": [
+    "c005-p0055",
+    "c012-p0017",
+    "c014-p0006",
+    "c015-h",
+    "c019-p0005"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "tsalal",
+   "name": "Tsalal Island",
+   "lat": -83.33,
+   "lon": -43.08,
+   "region": "poe",
+   "about": "The island of Poe’s story, where the Jane met disaster. It does not exist.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0060",
+    "c005-p0060",
+    "c006-p0042",
+    "c007-p0002",
+    "c008-p0006",
+    "c009-p0014",
+    "c011-p0010",
+    "c012-p0003",
+    "c013-p0043",
+    "c014-p0003",
+    "c015-p0007",
+    "c016-h",
+    "c017-p0048",
+    "c018-p0008",
+    "c019-p0005",
+    "c020-p0164",
+    "c021-p0024",
+    "c022-p0010",
+    "c023-p0030",
+    "c024-p0003",
+    "c025-p0004",
+    "c026-p0007"
+   ],
+   "first": "c004-p0060"
+  },
+  {
+   "id": "iceberg",
+   "name": "Where the iceberg grounds",
+   "lat": -84.9,
+   "lon": -39.03,
+   "region": "antarctic",
+   "about": "The captain reckons 88° 5′ south here; the map draws it at about 85°.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "halbrane-land",
+   "name": "Halbrane Land",
+   "lat": -84.9,
+   "lon": 114.3,
+   "region": "antarctic",
+   "about": "Verne’s invented coast beyond the pole, at 86° south in the story and drawn here at about 85°.",
+   "approx": true,
+   "named": [
+    "c023-p0029",
+    "c024-p0026",
+    "c025-p0002",
+    "c026-p0008"
+   ],
+   "first": "c021-p0004"
+  },
+  {
+   "id": "sphinx",
+   "name": "Land of the Sphinx",
+   "lat": -74.5,
+   "lon": 117.5,
+   "region": "antarctic",
+   "about": "An invented coast on the way north, placed roughly from the positions in the text.",
+   "approx": true,
+   "named": [
+    "c025-p0058",
+    "c026-p0001"
+   ],
+   "first": "c025-p0002"
+  },
+  {
+   "id": "rescue",
+   "name": "South of the barrier’s far side",
+   "lat": -63.0,
+   "lon": 128.0,
+   "region": "antarctic",
+   "about": "Open sea near the Clarie Coast, where the boat reaches the Pacific side. The position is a guess from the text.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "pacific",
+   "about": "Tasmanian port, then called Hobart Town.",
+   "named": [
+    "c002-p0037",
+    "c026-p0019"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.82,
+   "lon": 144.96,
+   "region": "pacific",
+   "about": "Where the survivors are landed.",
+   "named": [
+    "c026-p0028"
+   ],
+   "first": "c026-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "kerguelen"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "mention",
+   "place": "kerguelen"
+  },
+  {
+   "at": "c001-p0018",
+   "kind": "mention",
+   "place": "providence"
+  },
+  {
+   "at": "c001-p0036",
+   "kind": "mention",
+   "place": "cape"
+  },
+  {
+   "at": "c003-p0052",
+   "kind": "mention",
+   "place": "nantucket"
+  },
+  {
+   "at": "c003-p0078",
+   "kind": "route",
+   "route": [
+    "kerguelen",
+    "crozet",
+    "prince-edward",
+    "tristan"
+   ],
+   "label": "Kerguelen to Tristan d’Acunha"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "mention",
+   "place": "crozet"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "mention",
+   "place": "baltimore"
+  },
+  {
+   "at": "c004-p0046",
+   "kind": "mention",
+   "place": "vandalia"
+  },
+  {
+   "at": "c004-p0075",
+   "kind": "mention",
+   "place": "prince-edward"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "tristan"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "mention",
+   "place": "tristan"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "tristan",
+    "falklands"
+   ],
+   "label": "Tristan to the Falklands"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "falklands"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "falklands"
+  },
+  {
+   "at": "c009-p0085",
+   "kind": "route",
+   "route": [
+    "falklands",
+    "south-georgia",
+    "sandwich"
+   ],
+   "label": "From the Falklands to the Sandwich Islands"
+  },
+  {
+   "at": "c010-p0020",
+   "kind": "mention",
+   "place": "south-georgia"
+  },
+  {
+   "at": "c010-p0029",
+   "kind": "mention",
+   "place": "sandwich"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "orkneys"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "sandwich",
+    "orkneys",
+    "circle"
+   ],
+   "label": "Southward past the Orkneys"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "mention",
+   "place": "orkneys"
+  },
+  {
+   "at": "c011-p0051",
+   "kind": "mention",
+   "place": "circle"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "barrier"
+  },
+  {
+   "at": "c013-p0031",
+   "kind": "mention",
+   "place": "barrier"
+  },
+  {
+   "at": "c013-p0053",
+   "kind": "route",
+   "route": [
+    "circle",
+    "barrier",
+    "bennet",
+    "tsalal"
+   ],
+   "label": "Through the ice to Tsalal"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bennet"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "bennet"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "tsalal"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "mention",
+   "place": "tsalal"
+  },
+  {
+   "at": "c017-p0191",
+   "kind": "route",
+   "route": [
+    "tsalal",
+    "iceberg"
+   ],
+   "label": "Beyond Tsalal"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "iceberg"
+  },
+  {
+   "at": "c020-p0004",
+   "kind": "mention",
+   "place": "iceberg"
+  },
+  {
+   "at": "c021-p0004",
+   "kind": "route",
+   "route": [
+    "iceberg",
+    "halbrane-land"
+   ],
+   "label": "Adrift on the iceberg, past the pole"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "halbrane-land"
+  },
+  {
+   "at": "c023-p0029",
+   "kind": "mention",
+   "place": "halbrane-land"
+  },
+  {
+   "at": "c025-p0002",
+   "kind": "route",
+   "route": [
+    "halbrane-land",
+    "sphinx"
+   ],
+   "label": "North in the Paracuta"
+  },
+  {
+   "at": "c025-p0081",
+   "kind": "mention",
+   "place": "sphinx"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "melbourne"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "route",
+   "route": [
+    "sphinx",
+    "rescue",
+    "melbourne"
+   ],
+   "label": "Home through the barrier"
+  },
+  {
+   "at": "c026-p0019",
+   "kind": "mention",
+   "place": "hobart"
+  },
+  {
+   "at": "c026-p0028",
+   "kind": "mention",
+   "place": "melbourne"
+  }
+ ]
+}

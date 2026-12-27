@@ -17,7 +17,7 @@
     "Gwendolen",
     "Miss Harleth"
    ],
-   "about": "A beautiful, high-spirited young woman who likes to be admired and to have her own way. Money troubles at home push her towards a choice she may regret.",
+   "about": "A beautiful, high-spirited young woman who likes to be admired and to have her own way. Money troubles at home push her toward a choice she may regret.",
    "first": "c005-p0008"
   },
   {
@@ -92,7 +92,7 @@
    "names": [
     "Warham"
    ],
-   "about": "The rector’s elder son, a sober young man who is not much taken with his cousin.",
+   "about": "The rector’s elder son, a sober young man who is studying for India.",
    "first": "c007-p0096"
   },
   {
@@ -126,7 +126,7 @@
     "Mrs. Glasher",
     "Lydia Glasher"
    ],
-   "about": "A woman living apart, with several children, who has a claim on Grandcourt that society does not recognise.",
+   "about": "A woman living apart, with several children, who has a claim on Grandcourt that society does not recognize.",
    "first": "c019-p0045"
   },
   {
@@ -179,7 +179,7 @@
    "names": [
     "Mrs. Arrowpoint"
    ],
-   "about": "A talkative lady who likes to patronise artists and writers, and who sets great store by rank.",
+   "about": "A talkative lady who likes to patronize artists and writers, and who sets great store by rank.",
    "first": "c007-p0072"
   },
   {
@@ -310,17 +310,26 @@
    "first": "c041-p0001"
   },
   {
-   "id": "princess",
-   "name": "The Princess",
+   "id": "alcharisi",
+   "name": "Alcharisi",
    "family": "others",
    "names": [
-    "the Princess",
-    "Alcharisi",
-    "Halm-Eberstein",
-    "Leonora"
+    "Alcharisi"
    ],
-   "about": "A famous singer and a woman of strong will, once known by a stage name, who has long lived apart from Deronda’s world.",
-   "first": "c009-p0021"
+   "about": "A celebrated singer of an earlier day, first heard of in a piece of gossip.",
+   "first": "c044-p0055"
+  },
+  {
+   "id": "princess",
+   "name": "Princess Halm-Eberstein",
+   "family": "others",
+   "names": [
+    "Princess Halm-Eberstein",
+    "the Princess Halm-Eberstein",
+    "Halm-Eberstein"
+   ],
+   "about": "A lady who writes to ask for a meeting in Genoa.",
+   "first": "c060-p0003"
   },
   {
    "id": "kalonymos",
@@ -330,7 +339,7 @@
     "Joseph Kalonymos",
     "Kalonymos"
    ],
-   "about": "A banker and scholar in Mainz, who is keeper of a family chest.",
+   "about": "An old Jewish man of business from Mainz, with a long memory.",
    "first": "c061-p0058"
   }
  ],
@@ -369,15 +378,14 @@
    "id": "grandcourt",
    "title": "Grandcourt’s circle",
    "place": "Diplow and Gadsmere",
-   "parents": [
-    "grandcourt"
-   ],
-   "children": [
+   "parents": [],
+   "children": [],
+   "note": "The heir of the Mallinger lands and those who depend on him.",
+   "also": [
+    "grandcourt",
     "lush",
     "glasher"
-   ],
-   "note": "The heir of the Mallinger lands and those who depend on him.",
-   "also": []
+   ]
   },
   {
    "id": "mallinger",
@@ -387,11 +395,11 @@
     "sir-hugo",
     "lady-mallinger"
    ],
-   "children": [
+   "children": [],
+   "note": "A baronet, his wife, and the young man he has brought up.",
+   "also": [
     "deronda"
-   ],
-   "note": "A baronet, his wife and daughters, and the young man he has brought up.",
-   "also": []
+   ]
   },
   {
    "id": "arrowpoint",
@@ -402,11 +410,12 @@
     "mrs-arrowpoint"
    ],
    "children": [
-    "catherine",
-    "klesmer"
+    "catherine"
    ],
-   "note": "The richest family near Offendene, and the musician who comes to teach.",
-   "also": []
+   "note": "A rich family near Offendene, and the musician who visits them.",
+   "also": [
+    "klesmer"
+   ]
   },
   {
    "id": "meyricks",
@@ -432,11 +441,11 @@
     "ezra-cohen",
     "mrs-cohen"
    ],
-   "children": [
-    "mordecai"
-   ],
+   "children": [],
    "note": "A pawnbroker’s household, with a lodger who works at the bench.",
-   "also": []
+   "also": [
+    "mordecai"
+   ]
   },
   {
    "id": "mirah-family",
@@ -456,10 +465,27 @@
    "title": "Others",
    "parents": [],
    "children": [
+    "alcharisi",
     "kalonymos",
     "princess"
    ]
   }
  ],
- "marriages": []
+ "marriages": [
+  {
+   "a": "gwendolen",
+   "b": "grandcourt",
+   "ch": 38
+  },
+  {
+   "a": "catherine",
+   "b": "klesmer",
+   "ch": 43
+  },
+  {
+   "a": "deronda",
+   "b": "mirah",
+   "ch": 81
+  }
+ ]
 }

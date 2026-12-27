@@ -4,7 +4,7 @@
  "id": "places",
  "title": "Story map",
  "description": "The Hintock woods and the Dorset market towns around them, with the real places behind Hardy’s Wessex names, and the cities that his characters visit or talk about.",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s Wessex names are shown here by the real places they are standardly taken to be; Little Hintock itself is placed only roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s Wessex names are shown here by the real places they are standardly taken to be; Little Hintock itself is placed only roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "hintock",
@@ -31,7 +31,7 @@
    "lat": 50.882,
    "lon": -2.568,
    "region": "Dorset",
-   "about": "Hardy’s invented woodland hamlet. It is usually placed in the Blackmoor Vale hills of north-west Dorset around Melbury Osmond, his mother’s home village; the identification is a matter of tradition, not of the text, so the position here is only approximate.",
+   "about": "Hardy’s invented woodland hamlet. It is usually placed in the Blackmoor Vale hills of northwest Dorset around Melbury Osmond, his mother’s home village; the identification is a matter of tradition, not of the text, so the position here is only approximate.",
    "zoom": 7,
    "major": true,
    "approx": true,
@@ -207,7 +207,7 @@
    "lat": 51.381,
    "lon": -2.359,
    "region": "Beyond Dorset",
-   "about": "The Somerset spa city named among the places Grace might know.",
+   "about": "The Somerset spa city, one of the places Grace offers to tell Giles about.",
    "zoom": 6,
    "major": false,
    "named": [
@@ -221,7 +221,7 @@
    "lat": 51.507,
    "lon": -0.128,
    "region": "Beyond Dorset",
-   "about": "The capital, where Fitzpiers goes on professional business.",
+   "about": "The capital, a long journey from the Hintock woods.",
    "zoom": 6,
    "major": true,
    "named": [
@@ -258,7 +258,7 @@
    "lat": 48.761,
    "lon": 8.24,
    "region": "Germany",
-   "about": "The German spa town, a favourite resort of rich English visitors.",
+   "about": "The German spa town, a favorite resort of rich English visitors.",
    "zoom": 6,
    "major": false,
    "named": [
@@ -267,6 +267,53 @@
     "c043-p0095"
    ],
    "first": "c026-p0026"
+  },
+  {
+   "id": "middleton",
+   "name": "Milton Abbas (Hardy’s Middleton Abbey)",
+   "lat": 50.817,
+   "lon": -2.275,
+   "region": "Dorset",
+   "about": "Hardy’s name for Milton Abbas and its great house beside the old abbey church. The identification is the standard one.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c027-p0039",
+    "c028-p0001",
+    "c029-p0024"
+   ],
+   "first": "c027-p0039"
+  },
+  {
+   "id": "sandbourne",
+   "name": "Bournemouth (Hardy’s Sandbourne)",
+   "lat": 50.719,
+   "lon": -1.88,
+   "region": "Beyond Dorset",
+   "about": "Hardy’s name for the fashionable resort of Bournemouth, then in Hampshire.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c024-p0039"
+   ],
+   "first": "c024-p0039"
+  },
+  {
+   "id": "blackmoor",
+   "name": "Blackmoor Vale",
+   "lat": 50.93,
+   "lon": -2.38,
+   "region": "Dorset",
+   "about": "The broad dairy and orchard valley of north Dorset, seen from the hill above Hintock. The marker is for the middle of the valley.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c028-p0003",
+    "c029-p0020",
+    "c038-p0010"
+   ],
+   "first": "c028-p0003"
   }
  ],
  "items": [
@@ -301,9 +348,24 @@
    "place": "bath"
   },
   {
+   "at": "c006-p0035",
+   "kind": "scene",
+   "place": "hintock"
+  },
+  {
+   "at": "c024-p0039",
+   "kind": "mention",
+   "place": "sandbourne"
+  },
+  {
    "at": "c025-p0001",
    "kind": "scene",
    "place": "sherton"
+  },
+  {
+   "at": "c025-p0043",
+   "kind": "scene",
+   "place": "hintock"
   },
   {
    "at": "c025-p0073",
@@ -323,7 +385,12 @@
   {
    "at": "c027-p0039",
    "kind": "mention",
-   "place": "shottsford"
+   "place": "middleton"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "blackmoor"
   },
   {
    "at": "c034-p0001",
@@ -341,9 +408,34 @@
    "place": "budmouth"
   },
   {
+   "at": "c037-p0005",
+   "kind": "mention",
+   "place": "baden"
+  },
+  {
+   "at": "c038-p0012",
+   "kind": "scene",
+   "place": "sherton"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "hintock"
+  },
+  {
    "at": "c040-p0035",
    "kind": "mention",
    "place": "exeter"
+  },
+  {
+   "at": "c048-p0011",
+   "kind": "scene",
+   "place": "sherton"
+  },
+  {
+   "at": "c048-p0059",
+   "kind": "scene",
+   "place": "hintock"
   }
  ]
 }
