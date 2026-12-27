@@ -1,0 +1,28 @@
+-- English novels and mysteries 8 at $0.99 (paid_books rows).
+insert into public.paid_books (slug, price_cents) values
+  ('decline-and-fall', 99),
+  ('vile-bodies', 99),
+  ('lolly-willowes', 99),
+  ('saki-short-stories', 99),
+  ('m-r-james-ghost-stories', 99),
+  ('e-f-benson-ghost-stories', 99),
+  ('e-m-forster-short-stories', 99),
+  ('arthur-machen-short-stories', 99),
+  ('john-silence-stories', 99),
+  ('mr-mulliner-stories', 99),
+  ('golf-stories', 99),
+  ('the-coming-of-bill', 99),
+  ('aurora-floyd', 99),
+  ('the-claverings', 99),
+  ('dr-wortles-school', 99),
+  ('the-american-senator', 99),
+  ('inspector-frenchs-greatest-case', 99),
+  ('the-three-taps', 99),
+  ('the-mind-of-mr-j-g-reeder', 99),
+  ('the-mystery-of-31-new-inn', 99),
+  ('the-paradise-mystery', 99),
+  ('the-pit-prop-syndicate', 99),
+  ('kai-lungs-golden-hours', 99),
+  ('the-prisoner-in-the-opal', 99),
+  ('miss-marjoribanks', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

@@ -1,0 +1,452 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Mason",
+ "description": "Aix-les-Bains, London, and the vineyards of the Gironde around Bordeaux.",
+ "start": "bordeaux",
+ "view": {
+  "center": [
+   -0.7,
+   45.0
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "gironde",
+   "The Gironde",
+   [
+    "gironde"
+   ]
+  ],
+  [
+   "bordeaux",
+   "In Bordeaux",
+   [
+    "bordeaux"
+   ]
+  ],
+  [
+   "france",
+   "Elsewhere in France",
+   [
+    "france"
+   ]
+  ],
+  [
+   "britain",
+   "Britain",
+   [
+    "britain"
+   ]
+  ]
+ ],
+ "trail": false,
+ "today": "world",
+ "places": [
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.841,
+   "lon": -0.574,
+   "region": "gironde",
+   "names": [
+    "Bordeaux"
+   ],
+   "about": "The great port and wine city of southwest France, on the river Garonne.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "suvlac",
+   "name": "Château Suvlac",
+   "lat": 45.245,
+   "lon": -0.765,
+   "region": "gironde",
+   "names": [
+    "Château Suvlac",
+    "Suvlac"
+   ],
+   "about": "Diana Tasborough’s rose-pink house among its vineyards above the Gironde. It is invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "mirandol",
+   "name": "Mirandol",
+   "lat": 45.252,
+   "lon": -0.772,
+   "region": "gironde",
+   "names": [
+    "Mirandol"
+   ],
+   "about": "The Vicomte’s château, close to Suvlac. Invented and placed roughly.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "villeblanche",
+   "name": "Villeblanche",
+   "lat": 45.215,
+   "lon": -0.77,
+   "region": "gironde",
+   "names": [
+    "Villeblanche"
+   ],
+   "about": "The small town that is the seat of the local administration. Invented and placed roughly.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "pauillac",
+   "name": "Pauillac",
+   "lat": 45.199,
+   "lon": -0.747,
+   "region": "gironde",
+   "names": [
+    "Pauillac"
+   ],
+   "about": "A small river port in the Médoc, with the nearest large post office.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "styzans",
+   "name": "St. Yzans",
+   "lat": 45.329,
+   "lon": -0.81,
+   "region": "gironde",
+   "names": [
+    "St. Yzans"
+   ],
+   "about": "A wine village of the Médoc, nearer the mouth of the river than Suvlac.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "arcachon",
+   "name": "Arcachon",
+   "lat": 44.659,
+   "lon": -1.168,
+   "region": "gironde",
+   "names": [
+    "Arcachon"
+   ],
+   "about": "A seaside resort on a bay southwest of Bordeaux.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "stmichel",
+   "name": "Tower of St. Michel",
+   "lat": 44.834,
+   "lon": -0.566,
+   "region": "bordeaux",
+   "names": [
+    "St. Michel"
+   ],
+   "about": "The tall bell tower that stands apart from the church of St. Michel, in an old quarter of Bordeaux.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "quinconces",
+   "name": "Place des Quinconces",
+   "lat": 44.845,
+   "lon": -0.573,
+   "region": "bordeaux",
+   "names": [
+    "Place des Quinconces"
+   ],
+   "about": "A vast square beside the river, planted with rows of trees.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "intendance",
+   "name": "Cours de l’Intendance",
+   "lat": 44.842,
+   "lon": -0.578,
+   "region": "bordeaux",
+   "names": [
+    "Cours de l’Intendance"
+   ],
+   "about": "A smart street in the middle of Bordeaux, where Mr. Ricardo’s hotel is.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "biarritz",
+   "name": "Biarritz",
+   "lat": 43.483,
+   "lon": -1.559,
+   "region": "france",
+   "names": [
+    "Biarritz"
+   ],
+   "about": "A fashionable resort on the Bay of Biscay near the Spanish border.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "aix",
+   "name": "Aix-les-Bains",
+   "lat": 45.689,
+   "lon": 5.915,
+   "region": "france",
+   "names": [
+    "Aix-les-Bains"
+   ],
+   "about": "A spa town in Savoy, where Mr. Ricardo takes his yearly cure.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bourget",
+   "name": "Lake Bourget",
+   "lat": 45.735,
+   "lon": 5.868,
+   "region": "france",
+   "names": [
+    "Lake Bourget"
+   ],
+   "about": "The long lake beside Aix-les-Bains.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.639,
+   "lon": -1.622,
+   "region": "france",
+   "names": [
+    "Cherbourg"
+   ],
+   "about": "A port in Normandy where liners called on the way to America.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, headquarters of the Sûreté Générale.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.511,
+   "lon": -0.15,
+   "region": "britain",
+   "names": [
+    "London",
+    "Grosvenor Square"
+   ],
+   "about": "Home of Mr. Ricardo, who lives in Grosvenor Square.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood",
+   "lat": 50.875,
+   "lon": -0.759,
+   "region": "britain",
+   "names": [
+    "Goodwood"
+   ],
+   "about": "The racecourse on the Sussex Downs near Chichester.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "oban",
+   "name": "Oban",
+   "lat": 56.415,
+   "lon": -5.471,
+   "region": "britain",
+   "names": [
+    "Oban"
+   ],
+   "about": "A port on the west coast of Scotland, across the water from Morven.",
+   "zoom": 7,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "trouble began in a London drawing-room",
+   "london"
+  ],
+  [
+   3,
+   "I am Hanaudski",
+   "aix"
+  ],
+  [
+   4,
+   "arrived at the Château Suvlac",
+   "suvlac"
+  ],
+  [
+   7,
+   "had stopped at the Prefecture",
+   "villeblanche"
+  ],
+  [
+   9,
+   "For half an hour Hanaud was busy",
+   "suvlac"
+  ],
+  [
+   15,
+   "painting the gate",
+   "mirandol"
+  ],
+  [
+   15,
+   "at the post office of Pauillac",
+   "pauillac"
+  ],
+  [
+   16,
+   "a stroll through the Botanical Gardens",
+   "bordeaux"
+  ],
+  [
+   18,
+   "The small hotel at which Hanaud put up",
+   "quinconces"
+  ],
+  [
+   18,
+   "By the side of that tower",
+   "stmichel"
+  ],
+  [
+   20,
+   "At the door of the hotel",
+   "intendance"
+  ],
+  [
+   20,
+   "We will go in by the gate that was painted",
+   "mirandol"
+  ],
+  [
+   23,
+   "sat down afterwards to luncheon",
+   "bordeaux"
+  ],
+  [
+   24,
+   "stood at the top of the staircase",
+   "mirandol"
+  ],
+  [
+   26,
+   "On the following evening four people",
+   "quinconces"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "arrived at the Château Suvlac",
+   [
+    "bordeaux",
+    "suvlac"
+   ],
+   "Ricardo drives to Suvlac"
+  ],
+  [
+   15,
+   "To Bordeaux,",
+   [
+    "mirandol",
+    "pauillac",
+    "bordeaux"
+   ],
+   "Back to Bordeaux by way of Pauillac"
+  ],
+  [
+   18,
+   "The car glided without noise",
+   [
+    "quinconces",
+    "stmichel"
+   ],
+   "To the Rue Grégoire"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "by the train to Aix-les-Bains",
+   "aix"
+  ],
+  [
+   1,
+   "the pleasant town of Arcachon",
+   "arcachon"
+  ],
+  [
+   2,
+   "week which preceded Goodwood races",
+   "goodwood"
+  ],
+  [
+   2,
+   "all the summer at Biarritz",
+   "biarritz"
+  ],
+  [
+   3,
+   "motor in your fine car to the Lake Bourget",
+   "bourget"
+  ],
+  [
+   4,
+   "tomorrow for Cherbourg",
+   "cherbourg"
+  ],
+  [
+   5,
+   "Albert Cordeau, aged fourteen",
+   "styzans"
+  ],
+  [
+   8,
+   "And from Bordeaux to Paris",
+   "paris"
+  ],
+  [
+   9,
+   "sailed across in a little sloop to Oban",
+   "oban"
+  ]
+ ]
+}

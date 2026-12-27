@@ -1,0 +1,440 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The places of the six cases, from Putney to the Black Forest and the Swedish islands.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; unnamed and invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "putney",
+ "trail": false,
+ "author": "Blackwood",
+ "view": {
+  "center": [
+   5,
+   52
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "putney",
+   "name": "Putney Hill",
+   "lat": 51.453,
+   "lon": -0.22,
+   "region": "London",
+   "about": "Where Felix Pender’s small house stands.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0031"
+   ],
+   "first": "c002-p0031"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "Hubbard joins the doctor here for the journey to the Manor House.",
+   "zoom": 13,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "clapham",
+   "name": "Clapham Junction",
+   "lat": 51.4642,
+   "lon": -0.1705,
+   "region": "London",
+   "about": "The great railway junction in southwest London.",
+   "zoom": 13,
+   "named": [
+    "c004-p0010",
+    "c007-p0096"
+   ],
+   "first": "c004-p0010"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5085,
+   "lon": -0.139,
+   "region": "London",
+   "about": "The busy London street Hubbard contrasts with the remote house.",
+   "zoom": 13,
+   "named": [
+    "c004-p0069"
+   ],
+   "first": "c004-p0069"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Churchyard",
+   "lat": 51.5135,
+   "lon": -0.099,
+   "region": "London",
+   "about": "Where Harris’s silk firm does business.",
+   "zoom": 13,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "ludgate",
+   "name": "Ludgate Circus",
+   "lat": 51.5141,
+   "lon": -0.1044,
+   "region": "London",
+   "about": "The address of Thomas Cook & Sons.",
+   "zoom": 13,
+   "named": [
+    "c007-p0140"
+   ],
+   "first": "c007-p0140"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Silence sees Hubbard off here before the summer camp.",
+   "zoom": 13,
+   "named": [
+    "c006-p0007"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.3925,
+   "lon": -0.304,
+   "region": "London",
+   "about": "The suburb where Vezin lives with his sister.",
+   "zoom": 12,
+   "named": [
+    "c003-p0009"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "manor",
+   "name": "The Manor House",
+   "lat": 50.75,
+   "lon": -2.2,
+   "region": "England",
+   "about": "Colonel Wragge’s old house among heather and pines, in the south of England. The book hides the place names; placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "hilltown",
+   "name": "The hill town",
+   "lat": 49.55,
+   "lon": 3.0,
+   "region": "France",
+   "about": "An old town with a ruined cathedral, somewhere in northern France. It is never named; placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "lat": 48.5839,
+   "lon": 7.7455,
+   "region": "Germany",
+   "about": "German at the time of the book, now French. Harris takes the mountain railway from here.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "hornberg",
+   "name": "Hornberg",
+   "lat": 48.214,
+   "lon": 8.232,
+   "region": "Germany",
+   "about": "A Black Forest town on the railway.",
+   "zoom": 7,
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "sommerau",
+   "name": "Sommerau",
+   "lat": 48.13,
+   "lon": 8.305,
+   "region": "Germany",
+   "about": "The highest point on the line, one station short of Harris’s stop.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0018"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.3293,
+   "lon": 18.0686,
+   "region": "Baltic",
+   "about": "The Swedish capital, where the island journey starts.",
+   "zoom": 6,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "vaxholm",
+   "name": "Waxholm (Vaxholm)",
+   "lat": 59.402,
+   "lon": 18.351,
+   "region": "Baltic",
+   "about": "Steamer stop and nearest telegraph to the camp.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "island",
+   "name": "The campers’ island",
+   "lat": 59.75,
+   "lon": 19.1,
+   "region": "Baltic",
+   "about": "A small horseshoe-shaped island with a lagoon, far beyond the steamer route. Invented; placed roughly.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0004"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Further",
+   "about": "Where Hubbard is due to meet Silence in August.",
+   "zoom": 6,
+   "named": [
+    "c006-p0006"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.58,
+   "region": "Further",
+   "about": "Home of Mr. Mudge’s French relations.",
+   "zoom": 6,
+   "named": [
+    "c007-p0058"
+   ],
+   "first": "c007-p0058"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay (Mumbai)",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "Further",
+   "about": "The city in India now called Mumbai.",
+   "zoom": 6,
+   "named": [
+    "c007-p0138"
+   ],
+   "first": "c007-p0138"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0050",
+   "kind": "scene",
+   "place": "putney"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "scene",
+   "place": "hilltown"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "surbiton"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "clapham",
+    "manor"
+   ],
+   "label": "By train from London"
+  },
+  {
+   "at": "c004-p0032",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c004-p0069",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "strasbourg"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "stpauls"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "scene",
+   "place": "hornberg"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "route",
+   "route": [
+    "strasbourg",
+    "hornberg",
+    "sommerau"
+   ],
+   "label": "Up the mountain railway"
+  },
+  {
+   "at": "c005-p0018",
+   "kind": "scene",
+   "place": "sommerau"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "stockholm"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "route",
+   "route": [
+    "vaxholm",
+    "island"
+   ],
+   "label": "By boat to the island"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "mention",
+   "place": "berlin"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c006-p0226",
+   "kind": "route",
+   "route": [
+    "island",
+    "vaxholm"
+   ],
+   "label": "To send a telegram"
+  },
+  {
+   "at": "c007-p0058",
+   "kind": "mention",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c007-p0138",
+   "kind": "mention",
+   "place": "bombay"
+  },
+  {
+   "at": "c007-p0140",
+   "kind": "mention",
+   "place": "ludgate"
+  }
+ ]
+}
