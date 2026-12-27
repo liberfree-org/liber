@@ -78,10 +78,19 @@ Payment keys (Worker secrets; Previews get none, so checkout is off there):
 `worker/count.js` (`POST /api/count`) adds one to a book's total for the day in `public.book_counts` (Supabase, project
 `hxoagtvagflcnkedhasl`): `read` = a page of the book opened (contents page or chapter), `store` = its `/books/` page
 opened, `share_quote` and `share_paragraph` = a shared line opened (KPI 3). It stores the day (Eastern), book, kind and
-total, and nothing about the reader. Previews, local runs, crawlers and automated browsers don't add to it. Last week:
+total, and nothing about the reader. The home page has two totals of its own, under the slug `(home)`: `home` = opened,
+`home_continue` = its "Keep reading" link used (`site/keep-reading.js`). Previews, local runs, crawlers and automated browsers don't add to it. Last week:
 
 ```sql
 select slug, kind, sum(n) as opens from public.book_counts
 where day >= (now() at time zone 'America/New_York')::date - 7 and day < (now() at time zone 'America/New_York')::date
 group by slug, kind order by opens desc;
+```
+
+How often the "Keep reading" link is used, per 100 home page visits:
+
+```sql
+select sum(n) filter (where kind = 'home') as visits, sum(n) filter (where kind = 'home_continue') as used,
+  round(100.0 * sum(n) filter (where kind = 'home_continue') / sum(n) filter (where kind = 'home'), 1) as per_100
+from public.book_counts where slug = '(home)';
 ```

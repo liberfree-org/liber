@@ -399,6 +399,12 @@ writeFileSync(join(dist, "index.html"), page({
     { "@context": "https://schema.org", "@type": "Organization", name: "Bookstream", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" },
   ],
   body: `
+<a class="keep-reading" id="keep-reading" hidden>
+  <img alt="" width="600" height="900">
+  <span class="kr-b"><span class="kicker">Keep reading</span> <strong class="kr-t"></strong> <span class="kr-p"></span></span>
+  <span class="kr-go" aria-hidden="true">›</span>
+</a>
+<script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
