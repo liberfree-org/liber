@@ -1,0 +1,783 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London’s squares, clubs, and City courts, the Duke’s country houses, and Herefordshire.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "city",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -1.4,
+   51.7
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "manchester",
+   "name": "Manchester Square",
+   "lat": 51.5173,
+   "lon": -0.1529,
+   "region": "London",
+   "about": "Where the Whartons live, north of Oxford Street.",
+   "major": true,
+   "zoom": 15,
+   "named": [
+    "c002-p0043",
+    "c003-p0005",
+    "c004-p0001",
+    "c005-p0001",
+    "c010-p0002",
+    "c013-p0053",
+    "c015-p0003",
+    "c016-p0062",
+    "c022-p0072",
+    "c023-p0007",
+    "c024-p0041",
+    "c026-p0034",
+    "c029-p0038",
+    "c030-p0033",
+    "c031-p0052",
+    "c035-p0059",
+    "c036-p0013",
+    "c039-p0002",
+    "c042-p0082",
+    "c043-p0003",
+    "c045-p0013",
+    "c047-p0013",
+    "c049-p0001",
+    "c052-p0017",
+    "c053-p0001",
+    "c054-p0011",
+    "c058-p0002",
+    "c059-p0001",
+    "c060-p0007",
+    "c061-p0022",
+    "c062-p0001",
+    "c065-p0014",
+    "c067-p0013",
+    "c071-p0001",
+    "c074-p0001",
+    "c075-p0032",
+    "c077-h"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5165,
+   "lon": -0.114,
+   "region": "London",
+   "about": "Mr. Wharton’s chambers are here, in Stone Buildings.",
+   "major": true,
+   "zoom": 15,
+   "named": [
+    "c003-p0005",
+    "c013-p0023",
+    "c014-p0016",
+    "c039-p0001",
+    "c043-p0011",
+    "c044-p0044",
+    "c053-p0090",
+    "c059-p0002",
+    "c061-p0001",
+    "c069-p0018",
+    "c071-p0001",
+    "c074-p0007"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "city",
+   "name": "The City",
+   "lat": 51.515,
+   "lon": -0.089,
+   "region": "London",
+   "about": "London’s business quarter, where Lopez and Sexty Parker deal.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c001-p0004",
+    "c003-p0051",
+    "c010-p0077",
+    "c011-p0035",
+    "c020-p0024",
+    "c044-p0066",
+    "c046-p0023",
+    "c052-p0057",
+    "c053-p0075",
+    "c054-p0002",
+    "c058-p0040"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The Houses of Parliament.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c001-p0009",
+    "c011-p0022",
+    "c040-p0007",
+    "c065-p0028"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "carlton",
+   "name": "Carlton House Terrace",
+   "lat": 51.5062,
+   "lon": -0.1317,
+   "region": "London",
+   "about": "The Duke and Duchess’s London house, above St. James’s Park.",
+   "major": true,
+   "zoom": 15,
+   "named": [
+    "c006-p0032",
+    "c010-p0024",
+    "c011-h",
+    "c015-p0004",
+    "c030-p0032",
+    "c034-p0005",
+    "c037-p0005",
+    "c038-p0013",
+    "c072-p0040",
+    "c073-p0021",
+    "c076-p0062",
+    "c078-p0003"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1348,
+   "region": "London",
+   "about": "The royal park between Whitehall and Buckingham Palace.",
+   "zoom": 15,
+   "named": [
+    "c022-h",
+    "c023-p0026"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5076,
+   "lon": -0.1535,
+   "region": "London",
+   "about": "Where Phineas Finn and his wife live.",
+   "zoom": 15,
+   "named": [
+    "c006-p0032",
+    "c076-p0029"
+   ],
+   "first": "c006-p0032"
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Mansions",
+   "lat": 51.4975,
+   "lon": -0.147,
+   "region": "London",
+   "about": "A block of flats near Victoria.",
+   "zoom": 15,
+   "named": [
+    "c024-p0033",
+    "c029-p0001",
+    "c030-p0032",
+    "c034-p0069",
+    "c040-p0031",
+    "c049-p0093"
+   ],
+   "first": "c024-p0033"
+  },
+  {
+   "id": "ponders",
+   "name": "Ponders End",
+   "lat": 51.646,
+   "lon": -0.045,
+   "region": "England",
+   "about": "A village on the River Lea north of London, where the Parkers live.",
+   "zoom": 11,
+   "named": [
+    "c001-p0030"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.4839,
+   "lon": -0.6044,
+   "region": "England",
+   "about": "The Queen’s castle, where party leaders are sent for.",
+   "named": [
+    "c006-h",
+    "c076-p0001"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4613,
+   "lon": -0.3037,
+   "region": "England",
+   "about": "The town up the Thames where the Duchess has a villa, The Horns.",
+   "zoom": 11,
+   "named": [
+    "c037-h",
+    "c038-p0001",
+    "c039-p0001",
+    "c047-p0070",
+    "c059-p0004",
+    "c077-p0002"
+   ],
+   "first": "c037-h"
+  },
+  {
+   "id": "gatherum",
+   "name": "Gatherum Castle",
+   "lat": 51.01,
+   "lon": -2.08,
+   "region": "England",
+   "about": "The Duke’s enormous seat in Barsetshire. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0001",
+    "c018-p0001",
+    "c019-p0001",
+    "c020-p0003",
+    "c021-p0001",
+    "c022-p0001",
+    "c023-p0039",
+    "c024-p0002",
+    "c027-p0001",
+    "c028-p0013",
+    "c029-p0014",
+    "c030-p0033",
+    "c031-p0042",
+    "c032-p0001",
+    "c034-p0009",
+    "c038-p0013",
+    "c041-p0015",
+    "c042-p0002",
+    "c050-p0012",
+    "c072-p0031",
+    "c073-p0056",
+    "c078-p0051",
+    "c080-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "silverbridge",
+   "name": "Silverbridge",
+   "lat": 51.045,
+   "lon": -1.97,
+   "region": "England",
+   "about": "The Barsetshire borough where the Omnium family has long had a say in elections. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0023",
+    "c021-p0012",
+    "c022-p0006",
+    "c024-p0004",
+    "c027-p0013",
+    "c028-p0005",
+    "c029-h",
+    "c030-p0038",
+    "c031-p0026",
+    "c032-p0002",
+    "c033-p0001",
+    "c034-h",
+    "c035-p0001",
+    "c036-p0006",
+    "c037-p0011",
+    "c038-p0005",
+    "c040-p0007",
+    "c042-p0001",
+    "c043-p0002",
+    "c045-p0021",
+    "c047-p0026",
+    "c050-p0001",
+    "c051-p0011",
+    "c052-p0008",
+    "c056-p0006",
+    "c057-p0026",
+    "c061-p0022",
+    "c062-p0001",
+    "c072-p0031",
+    "c076-p0059",
+    "c077-p0002",
+    "c080-p0015"
+   ],
+   "first": "c008-p0023"
+  },
+  {
+   "id": "matching",
+   "name": "Matching Priory",
+   "lat": 53.95,
+   "lon": -1.3,
+   "region": "England",
+   "about": "The Duke’s smaller and better-loved country house. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c011-p0004",
+    "c018-p0043",
+    "c027-p0001",
+    "c037-p0015",
+    "c041-p0014",
+    "c042-p0001",
+    "c050-p0023",
+    "c051-p0075",
+    "c062-p0046",
+    "c063-p0017",
+    "c067-p0001",
+    "c068-p0001",
+    "c072-p0001",
+    "c077-p0002",
+    "c080-h"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "wharton",
+   "name": "Wharton Hall",
+   "lat": 52.02,
+   "lon": -2.66,
+   "region": "England",
+   "about": "Sir Alured Wharton’s house on the Wye in Herefordshire. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c013-p0053",
+    "c015-p0001",
+    "c016-p0001",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0005",
+    "c046-p0033",
+    "c061-p0021",
+    "c070-p0001",
+    "c075-p0032",
+    "c079-p0013"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "longbarns",
+   "name": "Longbarns",
+   "lat": 52.05,
+   "lon": -2.7,
+   "region": "England",
+   "about": "The Fletchers’ house, near Wharton Hall. Invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c015-p0001",
+    "c016-p0006",
+    "c017-p0026",
+    "c024-p0005",
+    "c033-p0001",
+    "c036-p0001",
+    "c045-p0013",
+    "c061-p0021",
+    "c067-p0029",
+    "c070-p0033",
+    "c071-h",
+    "c074-p0007",
+    "c075-p0010",
+    "c079-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "dovercourt",
+   "name": "Dovercourt",
+   "lat": 51.933,
+   "lon": 1.271,
+   "region": "England",
+   "about": "A small seaside resort in Essex, beside Harwich.",
+   "named": [
+    "c043-p0006",
+    "c044-p0015",
+    "c045-p0028",
+    "c046-p0034",
+    "c047-p0001",
+    "c055-p0020",
+    "c069-p0001"
+   ],
+   "first": "c043-p0006"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Abroad",
+   "about": "The Italian city on the Arno, a favorite with English travelers.",
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "guatemala",
+   "name": "Guatemala",
+   "lat": 14.6349,
+   "lon": -90.5069,
+   "region": "Abroad",
+   "about": "The Central American country where the San Juan mines are said to be.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c049-h",
+    "c051-p0085",
+    "c052-p0001",
+    "c053-p0030",
+    "c054-p0002",
+    "c055-p0001",
+    "c058-p0011",
+    "c059-p0001",
+    "c060-p0001",
+    "c061-p0012"
+   ],
+   "first": "c049-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "city"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "mention",
+   "place": "ponders"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lincolns"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "wharton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "longbarns"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "gatherum"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "wharton"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "gatherum"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "longbarns"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "silverbridge"
+  },
+  {
+   "at": "c034-p0001",
+   "kind": "route",
+   "route": [
+    "longbarns",
+    "silverbridge"
+   ],
+   "label": "To the Silverbridge election"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "longbarns"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "belgrave"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "city"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "ponders"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "dovercourt"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c049-p0032",
+   "kind": "mention",
+   "place": "guatemala"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c065-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c069-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c070-h",
+   "kind": "scene",
+   "place": "wharton"
+  },
+  {
+   "at": "c071-h",
+   "kind": "scene",
+   "place": "longbarns"
+  },
+  {
+   "at": "c072-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c074-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c076-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "wharton"
+  },
+  {
+   "at": "c080-h",
+   "kind": "scene",
+   "place": "matching"
+  }
+ ]
+}

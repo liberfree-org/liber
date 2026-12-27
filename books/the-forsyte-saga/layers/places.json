@@ -1,0 +1,868 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Forsytes’ London around Hyde Park, their country houses, and the places abroad that reach into the family story.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stanhope",
+ "trail": false,
+ "author": "Galsworthy",
+ "view": {
+  "center": [
+   -0.17,
+   51.5
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "stanhope",
+   "name": "Stanhope Gate",
+   "lat": 51.5062,
+   "lon": -0.1527,
+   "region": "London",
+   "about": "Old Jolyon’s house by Hyde Park, where the saga opens.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c007-p0002",
+    "c008-p0100",
+    "c013-p0053",
+    "c014-p0011",
+    "c015-p0055",
+    "c018-p0053",
+    "c028-p0021",
+    "c033-p0011",
+    "c034-p0041",
+    "c039-p0043",
+    "c044-p0003",
+    "c053-p0019",
+    "c129-p0003"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "timothys",
+   "name": "Timothy’s, Bayswater Road",
+   "lat": 51.5118,
+   "lon": -0.176,
+   "region": "London",
+   "about": "The house of Timothy and the aunts, and the family’s exchange for news.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c007-p0009",
+    "c012-p0017",
+    "c015-p0024",
+    "c019-p0012",
+    "c020-p0012",
+    "c033-p0021",
+    "c037-p0001",
+    "c053-p0003",
+    "c061-p0048",
+    "c092-p0006",
+    "c107-p0001",
+    "c127-p0053",
+    "c138-p0001",
+    "c139-p0011"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "montpellier",
+   "name": "Montpellier Square",
+   "lat": 51.4998,
+   "lon": -0.1655,
+   "region": "London",
+   "about": "Soames’s house in Knightsbridge.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c007-p0107",
+    "c010-p0011",
+    "c012-p0033",
+    "c014-p0080",
+    "c017-p0052",
+    "c018-p0091",
+    "c021-p0150",
+    "c025-p0040",
+    "c027-p0051",
+    "c028-p0064",
+    "c056-p0001",
+    "c058-p0016",
+    "c094-p0004",
+    "c104-p0003",
+    "c139-p0028"
+   ],
+   "first": "c007-p0107"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.508,
+   "lon": -0.1555,
+   "region": "London",
+   "about": "James and Emily’s house, facing Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c007-p0120",
+    "c009-p0056",
+    "c012-p0050",
+    "c015-p0020",
+    "c025-p0039",
+    "c033-p0003",
+    "c037-p0060",
+    "c039-p0010",
+    "c055-p0017",
+    "c056-p0008",
+    "c061-p0048",
+    "c064-p0021",
+    "c069-p0006",
+    "c074-p0034",
+    "c076-p0001",
+    "c080-p0023",
+    "c081-p0009",
+    "c087-p0022",
+    "c090-p0001",
+    "c091-p0002",
+    "c092-p0002",
+    "c096-p0005",
+    "c104-p0003",
+    "c107-p0018"
+   ],
+   "first": "c007-p0120"
+  },
+  {
+   "id": "princes",
+   "name": "Prince’s Gardens",
+   "lat": 51.4992,
+   "lon": -0.1738,
+   "region": "London",
+   "about": "Roger’s house, south of Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c007-p0120",
+    "c023-p0034",
+    "c024-p0001"
+   ],
+   "first": "c007-p0120"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s Cricket Ground",
+   "lat": 51.5298,
+   "lon": -0.1727,
+   "region": "London",
+   "about": "The cricket ground in St. John’s Wood.",
+   "zoom": 14,
+   "named": [
+    "c013-p0001",
+    "c127-p0001",
+    "c129-p0001",
+    "c139-p0028"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "wistaria",
+   "name": "Wistaria Avenue",
+   "lat": 51.5345,
+   "lon": -0.176,
+   "region": "London",
+   "about": "Young Jolyon’s little house in St. John’s Wood. The street is invented.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c008-p0074",
+    "c013-p0001",
+    "c026-p0082",
+    "c034-p0081",
+    "c038-p0044",
+    "c070-p0001",
+    "c072-p0050",
+    "c077-p0006"
+   ],
+   "first": "c008-p0074"
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoo and Botanical Gardens",
+   "lat": 51.53,
+   "lon": -0.154,
+   "region": "London",
+   "about": "Regent’s Park: the London Zoo and, nearby, the Botanical Gardens of the time.",
+   "zoom": 14,
+   "named": [
+    "c007-p0027",
+    "c008-p0023",
+    "c022-h",
+    "c034-p0002",
+    "c047-p0032",
+    "c058-p0016",
+    "c060-p0016"
+   ],
+   "first": "c007-p0027"
+  },
+  {
+   "id": "sloane",
+   "name": "Sloane Street",
+   "lat": 51.4962,
+   "lon": -0.1588,
+   "region": "London",
+   "about": "Bosinney’s top-floor rooms and office.",
+   "zoom": 14,
+   "named": [
+    "c010-p0028",
+    "c014-p0003",
+    "c021-p0021",
+    "c028-p0058",
+    "c030-p0032",
+    "c035-p0032",
+    "c037-p0057"
+   ],
+   "first": "c010-p0028"
+  },
+  {
+   "id": "greenst",
+   "name": "Green Street, Mayfair",
+   "lat": 51.5124,
+   "lon": -0.1555,
+   "region": "London",
+   "about": "The Darties’ house.",
+   "zoom": 14,
+   "named": [
+    "c025-p0011",
+    "c053-p0023",
+    "c054-p0006",
+    "c056-p0008",
+    "c061-p0048",
+    "c071-p0073",
+    "c092-p0002",
+    "c093-p0033",
+    "c108-p0084",
+    "c120-h",
+    "c121-p0001",
+    "c122-p0001",
+    "c124-p0003",
+    "c132-p0007",
+    "c135-p0001",
+    "c138-p0001"
+   ],
+   "first": "c025-p0011"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.132,
+   "region": "London",
+   "about": "Foreign, crowded, and full of restaurants: not Forsyte territory.",
+   "zoom": 14,
+   "named": [
+    "c008-p0124",
+    "c053-p0010",
+    "c055-p0019",
+    "c056-h",
+    "c066-p0022",
+    "c081-p0002",
+    "c091-p0006",
+    "c092-p0059"
+   ],
+   "first": "c008-p0124"
+  },
+  {
+   "id": "cork",
+   "name": "Cork Street",
+   "lat": 51.51,
+   "lon": -0.1406,
+   "region": "London",
+   "about": "A street of picture galleries in Mayfair.",
+   "zoom": 14,
+   "named": [
+    "c070-p0027",
+    "c104-p0001",
+    "c112-p0053",
+    "c118-p0001",
+    "c119-p0094",
+    "c135-p0062"
+   ],
+   "first": "c070-p0027"
+  },
+  {
+   "id": "chiswick",
+   "name": "Chiswick",
+   "lat": 51.487,
+   "lon": -0.251,
+   "region": "Thames",
+   "about": "A riverside district where June later has a studio.",
+   "zoom": 14,
+   "named": [
+    "c118-p0001",
+    "c123-p0001",
+    "c124-p0023"
+   ],
+   "first": "c118-p0001"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond Park",
+   "lat": 51.442,
+   "lon": -0.275,
+   "region": "Thames",
+   "about": "Park, river, and terrace: a place for lovers and for spying neighbors.",
+   "zoom": 13,
+   "named": [
+    "c008-p0020",
+    "c012-p0073",
+    "c019-p0030",
+    "c025-h",
+    "c027-p0001",
+    "c032-p0049",
+    "c033-p0003",
+    "c035-p0087",
+    "c037-p0015",
+    "c045-p0064",
+    "c056-p0027",
+    "c059-p0031",
+    "c061-p0001",
+    "c072-p0021",
+    "c074-p0010",
+    "c075-p0001",
+    "c085-h",
+    "c087-p0005",
+    "c088-p0001",
+    "c099-p0003",
+    "c105-p0024"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "robinhill",
+   "name": "Robin Hill",
+   "lat": 51.375,
+   "lon": -0.285,
+   "region": "Thames",
+   "about": "The house on the hill with a view toward Epsom. The name is Galsworthy’s; the position is a guess.",
+   "zoom": 12,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0017",
+    "c011-p0009",
+    "c017-p0001",
+    "c019-p0029",
+    "c020-p0036",
+    "c029-p0005",
+    "c032-p0004",
+    "c036-p0016",
+    "c037-p0020",
+    "c038-p0059",
+    "c039-p0001",
+    "c044-p0001",
+    "c053-p0003",
+    "c055-p0036",
+    "c058-p0001",
+    "c061-p0001",
+    "c065-p0031",
+    "c070-p0055",
+    "c072-p0021",
+    "c074-p0010",
+    "c075-p0001",
+    "c076-p0066",
+    "c077-p0001",
+    "c079-p0012",
+    "c085-p0001",
+    "c086-p0002",
+    "c088-p0006",
+    "c089-p0010",
+    "c093-p0022",
+    "c099-p0001",
+    "c104-p0115",
+    "c105-p0022",
+    "c106-h",
+    "c108-p0090",
+    "c109-p0003",
+    "c113-p0020",
+    "c115-p0109",
+    "c118-p0001",
+    "c119-p0075",
+    "c120-p0004",
+    "c123-p0040",
+    "c124-p0030",
+    "c126-p0025",
+    "c129-p0004",
+    "c133-p0008",
+    "c134-p0001",
+    "c135-p0004",
+    "c136-p0001",
+    "c138-p0035",
+    "c139-p0022"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "mapledurham",
+   "name": "Mapledurham",
+   "lat": 51.485,
+   "lon": -1.037,
+   "region": "England",
+   "about": "Soames’s house by the Thames above Reading.",
+   "zoom": 12,
+   "named": [
+    "c053-p0009",
+    "c056-p0008",
+    "c058-p0013",
+    "c062-p0001",
+    "c069-p0012",
+    "c092-p0065",
+    "c096-p0006",
+    "c104-p0004",
+    "c106-p0055",
+    "c112-p0001",
+    "c139-p0012"
+   ],
+   "first": "c053-p0009"
+  },
+  {
+   "id": "henley",
+   "name": "Henley",
+   "lat": 51.5375,
+   "lon": -0.902,
+   "region": "England",
+   "about": "The riverside town of the July regatta.",
+   "zoom": 12,
+   "named": [
+    "c025-p0020",
+    "c027-p0001"
+   ],
+   "first": "c025-p0020"
+  },
+  {
+   "id": "wansdon",
+   "name": "Wansdon, on the Sussex Downs",
+   "lat": 50.89,
+   "lon": -0.45,
+   "region": "England",
+   "about": "Val Dartie’s manor house and stud on the north side of the Downs. The name is invented.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c113-p0001",
+    "c114-p0098",
+    "c115-p0109",
+    "c119-p0091",
+    "c126-p0024",
+    "c137-p0004"
+   ],
+   "first": "c108-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "about": "Where Jolly is an undergraduate.",
+   "zoom": 12,
+   "named": [
+    "c034-p0087",
+    "c054-p0015",
+    "c055-p0036",
+    "c058-p0004",
+    "c059-p0017",
+    "c061-p0001",
+    "c064-p0055",
+    "c068-p0001",
+    "c069-p0007",
+    "c070-p0079",
+    "c072-p0002",
+    "c074-p0003",
+    "c108-p0003",
+    "c110-p0017"
+   ],
+   "first": "c034-p0087"
+  },
+  {
+   "id": "broadstairs",
+   "name": "Broadstairs",
+   "lat": 51.3589,
+   "lon": 1.4394,
+   "region": "England",
+   "about": "A seaside town in Kent.",
+   "zoom": 11,
+   "named": [
+    "c025-p0008",
+    "c026-p0008",
+    "c028-p0001"
+   ],
+   "first": "c025-p0008"
+  },
+  {
+   "id": "dorset",
+   "name": "The Forsytes’ Dorset",
+   "lat": 50.63,
+   "lon": -2.2,
+   "region": "England",
+   "about": "The coastal hollow where the first Forsytes farmed. The exact spot is not given.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c007-p0110"
+   ],
+   "first": "c007-p0110"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Where Forsytes go for pictures, dresses, and escape.",
+   "zoom": 11,
+   "named": [
+    "c022-p0016",
+    "c032-p0071",
+    "c034-p0040",
+    "c048-p0006",
+    "c053-p0010",
+    "c056-p0027",
+    "c058-p0003",
+    "c065-p0002",
+    "c072-p0021",
+    "c073-p0001",
+    "c076-p0056",
+    "c078-p0033",
+    "c079-p0002",
+    "c083-h",
+    "c084-p0009",
+    "c085-p0011",
+    "c087-p0005",
+    "c088-p0005",
+    "c091-p0002",
+    "c092-p0001",
+    "c094-p0004",
+    "c104-p0007",
+    "c117-p0021",
+    "c127-p0103",
+    "c130-p0001",
+    "c137-p0014"
+   ],
+   "first": "c022-p0016"
+  },
+  {
+   "id": "granada",
+   "name": "Granada",
+   "lat": 37.176,
+   "lon": -3.5881,
+   "region": "Abroad",
+   "about": "The Spanish city below the Alhambra.",
+   "zoom": 10,
+   "named": [
+    "c117-p0005"
+   ],
+   "first": "c117-h"
+  },
+  {
+   "id": "karoo",
+   "name": "The Karoo",
+   "lat": -32.3,
+   "lon": 22.6,
+   "region": "Abroad",
+   "about": "Dry South African plateau, a theater of the Boer War.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c072-p0019",
+    "c086-p0001"
+   ],
+   "first": "c072-p0019"
+  }
+ ],
+ "items": [
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "stanhope"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "stanhope"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "montpellier"
+  },
+  {
+   "at": "c010-p0050",
+   "kind": "route",
+   "route": [
+    "montpellier",
+    "robinhill"
+   ],
+   "label": "Soames takes Bosinney to see the site"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "montpellier"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "lords"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "timothys"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "montpellier"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "timothys"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "zoo"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "timothys"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "princes"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "montpellier"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "broadstairs"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "zoo"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "timothys"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "timothys"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "greenst"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c056-h",
+   "kind": "route",
+   "route": [
+    "greenst",
+    "soho"
+   ],
+   "label": "Soames crosses to Soho"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "mapledurham"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c077-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c083-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c083-p0001",
+   "kind": "route",
+   "route": [
+    "mapledurham",
+    "paris"
+   ],
+   "label": "Soames goes to Paris"
+  },
+  {
+   "at": "c085-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c086-h",
+   "kind": "scene",
+   "place": "karoo"
+  },
+  {
+   "at": "c094-h",
+   "kind": "scene",
+   "place": "mapledurham"
+  },
+  {
+   "at": "c095-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c099-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c104-h",
+   "kind": "scene",
+   "place": "cork"
+  },
+  {
+   "at": "c106-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c108-h",
+   "kind": "scene",
+   "place": "wansdon"
+  },
+  {
+   "at": "c112-h",
+   "kind": "scene",
+   "place": "mapledurham"
+  },
+  {
+   "at": "c117-h",
+   "kind": "scene",
+   "place": "granada"
+  },
+  {
+   "at": "c117-p0001",
+   "kind": "route",
+   "route": [
+    "robinhill",
+    "granada"
+   ],
+   "label": "Jon and his mother go to Spain"
+  },
+  {
+   "at": "c120-h",
+   "kind": "scene",
+   "place": "greenst"
+  },
+  {
+   "at": "c127-h",
+   "kind": "scene",
+   "place": "lords"
+  },
+  {
+   "at": "c129-h",
+   "kind": "scene",
+   "place": "lords"
+  },
+  {
+   "at": "c136-h",
+   "kind": "scene",
+   "place": "robinhill"
+  },
+  {
+   "at": "c139-h",
+   "kind": "scene",
+   "place": "timothys"
+  }
+ ]
+}

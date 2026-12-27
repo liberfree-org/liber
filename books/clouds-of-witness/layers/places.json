@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "meurice",
+ "trail": false,
  "author": "Sayers",
  "view": {
   "center": [
@@ -23,6 +24,22 @@
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
  },
  "places": [
   {
@@ -70,7 +87,7 @@
    "lat": 48.8686,
    "lon": 2.3315,
    "region": "Paris",
-   "about": "The street of jewellers where Parker sees a diamond cat in a window.",
+   "about": "The street of jewelers, where Parker goes shopping and learns more than he expected.",
    "zoom": 7,
    "named": [
     "c008-h",
@@ -114,9 +131,9 @@
    "id": "riddlesdale",
    "name": "Riddlesdale Lodge, North Riding",
    "lat": 54.38,
-   "lon": -1.6,
+   "lon": -1.9,
    "region": "Yorkshire",
-   "about": "The shooting-box on the moor where the guests gather and the story begins. An invented place, set roughly in the North Riding.",
+   "about": "The shooting-box on the moor where the Duke’s party gathers and the trouble starts. An invented place, set roughly in the North Riding.",
    "zoom": 7,
    "major": true,
    "named": [
@@ -144,8 +161,8 @@
   {
    "id": "stapley",
    "name": "Stapley",
-   "lat": 54.31,
-   "lon": -1.55,
+   "lat": 54.37,
+   "lon": -1.57,
    "region": "Yorkshire",
    "about": "The town fourteen miles away where the doctor and the police inspector live. An invented place, set roughly.",
    "zoom": 7,
@@ -165,8 +182,8 @@
   {
    "id": "kings-fenton",
    "name": "King’s Fenton",
-   "lat": 54.45,
-   "lon": -1.45,
+   "lat": 54.43,
+   "lon": -1.75,
    "region": "Yorkshire",
    "about": "The village a motor-cyclist is said to have ridden toward. An invented place, set roughly.",
    "zoom": 7,
@@ -201,7 +218,7 @@
    "lat": 53.9591,
    "lon": -1.0815,
    "region": "Yorkshire",
-   "about": "Where the Duke is held while the assizes sit, and where Peter breaks his journey north.",
+   "about": "Where the Duke is moved to prison after the assizes, and where Peter breaks his journey north.",
    "zoom": 7,
    "named": [
     "c009-p0001",
@@ -229,8 +246,8 @@
   {
    "id": "piccadilly",
    "name": "110A Piccadilly",
-   "lat": 51.5068,
-   "lon": -0.143,
+   "lat": 51.5052,
+   "lon": -0.1478,
    "region": "London",
    "about": "Peter’s flat, where Parker waits for news and the household gather round the fire.",
    "zoom": 7,
@@ -261,6 +278,7 @@
    "major": true,
    "named": [
     "c015-p0116",
+    "c017-p0214",
     "c018-p0022",
     "c022-p0008"
    ],
@@ -272,12 +290,104 @@
    "lat": 50.3,
    "lon": -4.9,
    "region": "Further afield",
-   "about": "Where a person says they will go home to their own people when the trial is over.",
+   "about": "The far southwestern county that one person in the story calls home.",
    "zoom": 6,
    "named": [
     "c022-p0032"
    ],
    "first": "c022-p0032"
+  },
+  {
+   "id": "griders-hole",
+   "name": "Grider’s Hole",
+   "lat": 54.415,
+   "lon": -1.9,
+   "region": "Yorkshire",
+   "about": "A lonely farm on the edge of the moor, about two and a half miles from the Lodge. An invented place, set roughly.",
+   "zoom": 7,
+   "named": [
+    "c007-p0038",
+    "c013-p0111",
+    "c014-p0065",
+    "c015-p0001",
+    "c016-p0012",
+    "c019-p0059"
+   ],
+   "first": "c007-p0038"
+  },
+  {
+   "id": "gerrard-street",
+   "name": "Gerrard Street, Soho",
+   "lat": 51.5117,
+   "lon": -0.1312,
+   "region": "London",
+   "about": "The Soho street where Miss Tarrant’s club has its orange door.",
+   "zoom": 7,
+   "named": [
+    "c010-p0104"
+   ],
+   "first": "c010-p0104"
+  },
+  {
+   "id": "staple-inn",
+   "name": "Staple Inn, Holborn",
+   "lat": 51.5178,
+   "lon": -0.111,
+   "region": "London",
+   "about": "An old Holborn building of chambers, where Mr. Murbles has his rooms overlooking a garden.",
+   "zoom": 7,
+   "named": [
+    "c013-p0052"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "ormond-street",
+   "name": "Great Ormond Street",
+   "lat": 51.5226,
+   "lon": -0.1188,
+   "region": "London",
+   "about": "The Bloomsbury street where Parker lives.",
+   "zoom": 7,
+   "named": [
+    "c017-p0003",
+    "c018-p0022",
+    "c022-p0058"
+   ],
+   "first": "c017-p0003"
+  },
+  {
+   "id": "scotland-yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, by the river in Whitehall.",
+   "zoom": 7,
+   "named": [
+    "c004-p0105",
+    "c005-p0006",
+    "c006-p0185",
+    "c009-p0086",
+    "c010-p0007",
+    "c012-p0001"
+   ],
+   "first": "c004-p0105"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "Further afield",
+   "about": "The far side of the Atlantic, several days from England by liner.",
+   "zoom": 4,
+   "named": [
+    "c018-p0002",
+    "c020-p0013",
+    "c021-p0026"
+   ],
+   "first": "c018-p0002"
   }
  ],
  "items": [
@@ -337,6 +447,11 @@
    "place": "northallerton"
   },
   {
+   "at": "c007-p0038",
+   "kind": "mention",
+   "place": "griders-hole"
+  },
+  {
    "at": "c008-h",
    "kind": "scene",
    "place": "paris"
@@ -357,9 +472,19 @@
    "place": "piccadilly"
   },
   {
+   "at": "c010-p0007",
+   "kind": "mention",
+   "place": "scotland-yard"
+  },
+  {
    "at": "c010-p0090",
    "kind": "mention",
    "place": "marylebone"
+  },
+  {
+   "at": "c010-p0104",
+   "kind": "mention",
+   "place": "gerrard-street"
   },
   {
    "at": "c011-h",
@@ -372,6 +497,16 @@
    "place": "piccadilly"
   },
   {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "staple-inn"
+  },
+  {
+   "at": "c013-p0052",
+   "kind": "mention",
+   "place": "staple-inn"
+  },
+  {
    "at": "c014-h",
    "kind": "scene",
    "place": "york"
@@ -379,7 +514,12 @@
   {
    "at": "c015-h",
    "kind": "scene",
-   "place": "riddlesdale"
+   "place": "griders-hole"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "piccadilly"
   },
   {
    "at": "c017-h",
@@ -387,9 +527,19 @@
    "place": "westminster"
   },
   {
+   "at": "c017-p0003",
+   "kind": "mention",
+   "place": "ormond-street"
+  },
+  {
    "at": "c018-h",
    "kind": "scene",
    "place": "westminster"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "mention",
+   "place": "new-york"
   },
   {
    "at": "c019-p0050",
