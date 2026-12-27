@@ -19,7 +19,8 @@ from diagram import ROOT
 
 def main(slug, vid):
     layers = ROOT / "books" / slug / "layers"
-    voice = json.loads((ROOT / "tools" / slug / "voices" / f"{vid}.json").read_text(encoding="utf-8"))
+    own = ROOT / "tools" / slug / "voices" / f"{vid}.json"   # a second Odyssey uses the voices of the first
+    voice = json.loads((own if own.exists() else ROOT / "tools" / "the-odyssey" / "voices" / f"{vid}.json").read_text(encoding="utf-8"))
     lines = json.loads((ROOT / "tools" / slug / "greek-lines.json").read_text(encoding="utf-8"))
     name = f"audio-{vid}"
     (layers / name).mkdir(exist_ok=True)

@@ -167,7 +167,7 @@ def greek(t, words_):
     if len(gaps) != len(words_):
         sys.exit(f"{len(gaps)} gaps for {len(words_)} Greek passages: {t[:90]}")
     it = iter(words_)
-    return GAP.sub(lambda m: f'<span lang="grc">{next(it)}</span>', t)
+    return GAP.sub(lambda m: f'<span lang="grc">{next(it).replace(" / ", "<br>")}</span>', t)
 
 
 def prefaces(sec):
@@ -241,6 +241,7 @@ def notes(sec):
         if GREEK.get(i):
             t = greek(t, GREEK[i])
         if i in CONTINUED:
+            out[-1][-1] = re.sub(r"\s*\]$", "", out[-1][-1])
             out[-1].append(t)
         else:
             out.append([t])
@@ -295,7 +296,7 @@ def main():
     m = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {
         "liber": "0.1", "id": f"urn:liber:{SLUG}:gutenberg-1727", "title": TITLE,
         "authors": [{"name": "Homer", "role": "author"}, {"name": "Samuel Butler", "role": "translator"}],
-        "language": LANG, "published": "-725", "edition": "2026-12-27", "rights": "public-domain",
+        "coverAuthor": "Homer · Samuel Butler", "language": LANG, "published": "-725", "edition": "2026-12-27", "rights": "public-domain",
         "source": "https://www.gutenberg.org/ebooks/1727",
         "rights_check": "WORLD (Butler d. 1902; Henry Festing Jones, second preface, d. 1928; 27 Dec 2026)"}
     m["chapters"] = [{"file": f, "title": c.title, "words": c.words} for f, c in zip(files, chs)] + [
