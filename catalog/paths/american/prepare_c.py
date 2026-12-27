@@ -3,7 +3,8 @@
 
 Usage: python3 catalog/paths/american/prepare_c.py <folder of PG html files, named <pg>.html> <out folder> [slug ...]
 
-Headings, captions, contents pages and publishers' matter only; no word of the authors' text is changed. MIT licence.
+Headings, captions, contents pages and publishers' matter only (and, in Puck, paragraphs a picture broke in two are
+joined); no word of the authors' text is changed. MIT licence.
 """
 import re
 import sys
@@ -106,8 +107,39 @@ def rename(s, h, text, name="h2"):
     return n
 
 
+def rejoin(s):
+    """Join a paragraph that a picture or page break stopped in mid-sentence: only rules and page anchors
+    stand between, the first part has no closing punctuation, and the second starts in lowercase or a picture's
+    rules stood between (the second may then start with a name)."""
+    def gap(x):
+        if isinstance(x, NavigableString):
+            return not x.strip()
+        return x.name == "hr" or "pg_body_wrapper" in (x.get("class") or []) and not norm(x.get_text())
+
+    for p in s.body.find_all("p", recursive=False):
+        if p.parent is None or not re.search(r"[^\W\d_]$|[,;]$", norm(p.get_text())):
+            continue
+        between, n = [], p.next_sibling
+        while n is not None and gap(n):
+            between.append(n)
+            n = n.next_sibling
+        ruled = any(isinstance(x, Tag) and x.name == "hr" for x in between)   # the rules that framed a picture
+        if not between or n is None or n.name != "p" or not (ruled or norm(n.get_text())[:1].islower()):
+            continue
+        for x in between:
+            x.extract()
+        last = p.contents[-1]
+        if isinstance(last, NavigableString):
+            last.replace_with(NavigableString(str(last).rstrip()))
+        p.append(" ")
+        for x in list(n.contents):
+            p.append(x)
+        n.extract()
+
+
 def puck(s):
     pictures(s)
+    rejoin(s)
     cut_before(heads(s, "^WELAND.S SWORD$")[0])
     names = {"WELAND'S SWORD": "Weland’s Sword", "ON THE GREAT WALL": "On the Great Wall"}
     subs = {"BRITISH-ROMAN SONG": "A British-Roman Song (A.D. 406)"}

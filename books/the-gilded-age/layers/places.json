@@ -1,0 +1,445 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Tennessee hills to the Mississippi, the eastern cities, and the capital.",
+ "by": "Places, positions, routes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "obedstown",
+ "author": "Twain and Warner",
+ "view": {
+  "world": false,
+  "center": [
+   -83,
+   38
+  ],
+  "zoom": 4,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "obedstown",
+   "name": "Obedstown",
+   "lat": 36.3,
+   "lon": -84.9,
+   "region": "West",
+   "about": "A mountain hamlet in East Tennessee, invented. Placed roughly.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0002",
+    "c003-p0013",
+    "c005-p0020",
+    "c061-p0054"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "hawkeye",
+   "name": "Hawkeye",
+   "lat": 39.3,
+   "lon": -92.0,
+   "region": "West",
+   "about": "A town in interior Missouri, invented. Placed roughly.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0052",
+    "c007-p0003",
+    "c010-p0035",
+    "c011-p0001",
+    "c013-p0041",
+    "c016-p0027",
+    "c017-p0017",
+    "c018-p0008",
+    "c019-p0001",
+    "c020-p0001",
+    "c022-p0007",
+    "c025-p0010",
+    "c027-p0024",
+    "c028-p0086",
+    "c030-p0004",
+    "c032-p0005",
+    "c040-p0005",
+    "c041-p0030",
+    "c044-p0011",
+    "c046-p0029",
+    "c050-p0003",
+    "c051-p0046",
+    "c055-p0008",
+    "c061-p0002"
+   ],
+   "first": "c005-p0027"
+  },
+  {
+   "id": "stonelanding",
+   "name": "Stone’s Landing",
+   "lat": 39.45,
+   "lon": -92.2,
+   "region": "West",
+   "about": "A muddy hamlet on a creek that the promoters have great plans for. Invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c016-p0013",
+    "c017-p0013",
+    "c018-p0012",
+    "c019-p0009",
+    "c020-p0022",
+    "c022-p0007",
+    "c025-p0008",
+    "c027-p0024",
+    "c028-p0086"
+   ],
+   "first": "c016-p0013"
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "West",
+   "about": "The great city of the upper river, with its grand hotels.",
+   "major": true,
+   "named": [
+    "c004-p0111",
+    "c005-p0005",
+    "c006-p0002",
+    "c008-p0015",
+    "c011-p0011",
+    "c013-p0007",
+    "c014-p0055",
+    "c016-p0005",
+    "c018-p0014",
+    "c023-p0004",
+    "c024-p0001",
+    "c027-p0014",
+    "c061-p0052"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "West",
+   "about": "The port at the foot of the Mississippi.",
+   "named": [
+    "c001-p0029",
+    "c005-p0003",
+    "c007-p0005",
+    "c013-p0002",
+    "c018-p0037",
+    "c039-p0002",
+    "c046-p0012",
+    "c055-p0034"
+   ],
+   "first": "c001-p0029"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "East",
+   "about": "Where Philip and Harry start out, and where money is raised and spent.",
+   "major": true,
+   "named": [
+    "c008-p0004",
+    "c010-p0015",
+    "c012-p0012",
+    "c013-p0003",
+    "c016-p0019",
+    "c017-p0004",
+    "c019-p0002",
+    "c021-p0017",
+    "c022-p0005",
+    "c023-p0002",
+    "c025-p0011",
+    "c026-p0032",
+    "c028-p0001",
+    "c030-p0004",
+    "c031-p0002",
+    "c032-p0018",
+    "c033-p0037",
+    "c038-p0010",
+    "c040-p0006",
+    "c043-p0006",
+    "c046-p0012",
+    "c047-p0003",
+    "c048-p0024",
+    "c050-p0003",
+    "c052-p0001",
+    "c054-p0001",
+    "c055-p0002",
+    "c056-p0038",
+    "c057-p0002",
+    "c058-p0015",
+    "c061-p0052"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "East",
+   "about": "The home of the Boltons.",
+   "major": true,
+   "named": [
+    "c005-p0033",
+    "c014-p0001",
+    "c019-p0036",
+    "c021-p0036",
+    "c022-p0028",
+    "c026-p0001",
+    "c031-p0005",
+    "c032-p0023",
+    "c046-p0019",
+    "c047-p0041",
+    "c048-p0023",
+    "c049-p0050",
+    "c050-p0004",
+    "c058-p0053",
+    "c063-p0012"
+   ],
+   "first": "c005-p0033"
+  },
+  {
+   "id": "fallkill",
+   "name": "Fallkill",
+   "lat": 42.3,
+   "lon": -72.6,
+   "region": "East",
+   "about": "A New England town with a young women’s seminary. Invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c021-p0011",
+    "c022-p0004",
+    "c026-p0001",
+    "c031-p0016",
+    "c050-p0008",
+    "c063-p0041"
+   ],
+   "first": "c021-p0011"
+  },
+  {
+   "id": "ilium",
+   "name": "Ilium",
+   "lat": 40.95,
+   "lon": -76.6,
+   "region": "East",
+   "about": "A station near wild Pennsylvania land where there may be coal. Invented and placed roughly.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c029-p0001",
+    "c031-p0013",
+    "c047-p0041",
+    "c048-p0025",
+    "c049-p0048",
+    "c050-p0002",
+    "c058-p0053",
+    "c063-p0001"
+   ],
+   "first": "c029-h"
+  },
+  {
+   "id": "harrisburg",
+   "name": "Harrisburg",
+   "lat": 40.273,
+   "lon": -76.884,
+   "region": "East",
+   "about": "The capital of Pennsylvania, where the legislature meets.",
+   "named": [
+    "c015-p0026",
+    "c048-p0001"
+   ],
+   "first": "c015-p0026"
+  },
+  {
+   "id": "washington",
+   "name": "Washington, D.C.",
+   "lat": 38.89,
+   "lon": -77.03,
+   "region": "Capital",
+   "about": "Congress, the departments, and the lobby.",
+   "major": true,
+   "named": [
+    "c020-p0021",
+    "c024-p0006",
+    "c038-p0028",
+    "c040-p0012",
+    "c042-p0006",
+    "c044-p0006",
+    "c046-p0001",
+    "c051-p0001",
+    "c057-p0030"
+   ],
+   "first": "c020-p0021"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "obedstown"
+  },
+  {
+   "at": "c002-h",
+   "kind": "route",
+   "route": [
+    "obedstown",
+    "stlouis"
+   ],
+   "label": "The move west, roughly"
+  },
+  {
+   "at": "c005-p0027",
+   "kind": "scene",
+   "place": "hawkeye"
+  },
+  {
+   "at": "c005-p0027",
+   "kind": "route",
+   "route": [
+    "stlouis",
+    "hawkeye"
+   ],
+   "label": "On to Hawkeye"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c012-p0050",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "stlouis"
+   ],
+   "label": "Philip and Harry go west"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "stlouis"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c017-p0021",
+   "kind": "scene",
+   "place": "stonelanding"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "hawkeye"
+  },
+  {
+   "at": "c021-p0012",
+   "kind": "scene",
+   "place": "fallkill"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "stonelanding"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "ilium"
+  },
+  {
+   "at": "c030-p0008",
+   "kind": "route",
+   "route": [
+    "hawkeye",
+    "washington"
+   ],
+   "label": "Laura goes to Washington"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c046-p0038",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c048-p0001",
+   "kind": "mention",
+   "place": "harrisburg"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "ilium"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "ilium"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "philadelphia"
+  }
+ ]
+}

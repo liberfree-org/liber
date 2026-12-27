@@ -1,0 +1,674 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Glen St. Mary, and the places the war news brings home to it.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "glen",
+ "trail": false,
+ "author": "Montgomery",
+ "view": {
+  "center": [
+   -20,
+   47
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glen",
+   "name": "Glen St. Mary",
+   "lat": 46.5,
+   "lon": -63.4,
+   "region": "Prince Edward Island",
+   "about": "The village of the story, near Four Winds Harbor on the north shore of Prince Edward Island. It is invented and placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0063",
+    "c005-p0072",
+    "c008-p0001",
+    "c010-p0001",
+    "c016-p0027",
+    "c017-p0031",
+    "c020-p0010",
+    "c026-p0001",
+    "c027-p0005",
+    "c031-p0034",
+    "c032-p0022",
+    "c034-p0005",
+    "c035-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "charlottetown",
+   "name": "Charlottetown",
+   "lat": 46.238,
+   "lon": -63.131,
+   "region": "Prince Edward Island",
+   "about": "The capital of Prince Edward Island, where the Glen goes for news and business and its volunteers go to enlist.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0065",
+    "c003-p0063",
+    "c004-p0001",
+    "c005-p0007",
+    "c006-p0036",
+    "c007-p0011",
+    "c010-p0004",
+    "c013-p0001",
+    "c017-p0044",
+    "c018-p0029",
+    "c019-p0031",
+    "c020-p0011",
+    "c021-p0011",
+    "c025-p0002",
+    "c027-p0010",
+    "c028-p0016",
+    "c031-p0002",
+    "c032-p0016",
+    "c034-p0020"
+   ],
+   "first": "c001-p0065"
+  },
+  {
+   "id": "kingsport",
+   "name": "Kingsport",
+   "lat": 44.649,
+   "lon": -63.575,
+   "region": "Canada",
+   "about": "The college town where the young Blythes study at Redmond. It is invented, and stands where Halifax is.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c007-p0012",
+    "c013-p0006",
+    "c014-p0028",
+    "c015-p0006",
+    "c016-p0007",
+    "c017-p0001",
+    "c019-p0048",
+    "c025-p0032",
+    "c026-p0001",
+    "c035-p0014"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "valcartier",
+   "name": "Valcartier",
+   "lat": 46.9,
+   "lon": -71.5,
+   "region": "Canada",
+   "about": "The great army camp near Quebec City where the first Canadian volunteers gathered in 1914.",
+   "zoom": 6,
+   "named": [
+    "c005-p0036",
+    "c006-p0001",
+    "c008-p0005"
+   ],
+   "first": "c005-p0036"
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.502,
+   "lon": -73.567,
+   "region": "Canada",
+   "about": "Canada’s largest city at the time.",
+   "zoom": 6,
+   "named": [
+    "c004-p0001",
+    "c016-p0003",
+    "c022-p0008",
+    "c035-p0017"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "toronto",
+   "name": "Toronto",
+   "lat": 43.653,
+   "lon": -79.383,
+   "region": "Canada",
+   "about": "Home of the Ford family.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c003-p0061",
+    "c006-p0026",
+    "c008-p0010",
+    "c016-p0010"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "The capital of the British Empire.",
+   "zoom": 6,
+   "named": [
+    "c007-p0006",
+    "c010-p0004",
+    "c017-p0019",
+    "c019-p0027"
+   ],
+   "first": "c007-p0006"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury Plain",
+   "lat": 51.2,
+   "lon": -1.8,
+   "region": "Britain",
+   "about": "Army training ground in southern England.",
+   "zoom": 6,
+   "named": [
+    "c010-p0005"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France and Belgium",
+   "about": "The French capital, whose safety the Glen watches anxiously.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c007-p0010",
+    "c008-p0005",
+    "c027-p0002",
+    "c028-p0011",
+    "c029-p0012",
+    "c030-p0009"
+   ],
+   "first": "c007-p0010"
+  },
+  {
+   "id": "liege",
+   "name": "Liège",
+   "lat": 50.633,
+   "lon": 5.567,
+   "region": "France and Belgium",
+   "about": "Belgian fortress city taken in August 1914.",
+   "zoom": 6,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "namur",
+   "name": "Namur",
+   "lat": 50.467,
+   "lon": 4.867,
+   "region": "France and Belgium",
+   "about": "Belgian fortress city taken in August 1914.",
+   "zoom": 6,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "France and Belgium",
+   "about": "The capital of Belgium.",
+   "zoom": 6,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "senlis",
+   "name": "Senlis",
+   "lat": 49.207,
+   "lon": 2.587,
+   "region": "France and Belgium",
+   "about": "A town just north of Paris, reached by the Germans in 1914.",
+   "zoom": 6,
+   "named": [
+    "c008-p0023"
+   ],
+   "first": "c008-p0023"
+  },
+  {
+   "id": "rheims",
+   "name": "Rheims",
+   "lat": 49.258,
+   "lon": 4.032,
+   "region": "France and Belgium",
+   "about": "French cathedral city, badly shelled.",
+   "zoom": 6,
+   "named": [
+    "c008-p0031"
+   ],
+   "first": "c008-p0031"
+  },
+  {
+   "id": "langemarck",
+   "name": "Langemarck",
+   "lat": 50.912,
+   "lon": 2.919,
+   "region": "France and Belgium",
+   "about": "Belgian village near Ypres, where Canadians fought under gas attack in 1915.",
+   "zoom": 6,
+   "named": [
+    "c012-h",
+    "c023-p0015"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "ypres",
+   "name": "Ypres",
+   "lat": 50.851,
+   "lon": 2.886,
+   "region": "France and Belgium",
+   "about": "Belgian town fought over through much of the war.",
+   "zoom": 6,
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "verdun",
+   "name": "Verdun",
+   "lat": 49.16,
+   "lon": 5.384,
+   "region": "France and Belgium",
+   "about": "French fortress city, scene of a ten-month battle in 1916.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c019-p0007",
+    "c021-p0010",
+    "c022-p0012",
+    "c023-p0015",
+    "c024-p0006",
+    "c026-p0026"
+   ],
+   "first": "c019-p0007"
+  },
+  {
+   "id": "courcelette",
+   "name": "Courcelette",
+   "lat": 50.058,
+   "lon": 2.747,
+   "region": "France and Belgium",
+   "about": "Village on the Somme battlefield, taken by Canadians in 1916.",
+   "zoom": 6,
+   "named": [
+    "c022-p0038",
+    "c023-p0010",
+    "c024-p0019",
+    "c027-p0082",
+    "c029-p0027"
+   ],
+   "first": "c022-p0038"
+  },
+  {
+   "id": "vimy",
+   "name": "Vimy Ridge",
+   "lat": 50.379,
+   "lon": 2.774,
+   "region": "France and Belgium",
+   "about": "High ground in northern France, captured by the Canadian Corps in 1917.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c025-p0034",
+    "c026-p0026"
+   ],
+   "first": "c025-p0034"
+  },
+  {
+   "id": "cambrai",
+   "name": "Cambrai",
+   "lat": 50.176,
+   "lon": 3.234,
+   "region": "France and Belgium",
+   "about": "Town in northern France, scene of a British attack with tanks in 1917.",
+   "zoom": 6,
+   "named": [
+    "c027-p0027"
+   ],
+   "first": "c027-p0027"
+  },
+  {
+   "id": "stquentin",
+   "name": "St. Quentin",
+   "lat": 49.848,
+   "lon": 3.287,
+   "region": "France and Belgium",
+   "about": "Town in northern France, near where the line broke in March 1918.",
+   "zoom": 6,
+   "named": [
+    "c028-p0037",
+    "c029-p0001"
+   ],
+   "first": "c028-p0037"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.316,
+   "region": "Italy and the East",
+   "about": "The Italian city threatened late in 1917.",
+   "zoom": 6,
+   "named": [
+    "c027-p0002"
+   ],
+   "first": "c027-p0002"
+  },
+  {
+   "id": "piave",
+   "name": "The Piave",
+   "lat": 45.75,
+   "lon": 12.3,
+   "region": "Italy and the East",
+   "about": "River in northeastern Italy where the Italian army held firm.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c027-p0016",
+    "c030-p0017"
+   ],
+   "first": "c027-p0016"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.23,
+   "lon": 21.012,
+   "region": "Italy and the East",
+   "about": "Polish city, then in the Russian Empire, taken by the Germans in 1915.",
+   "zoom": 6,
+   "named": [
+    "c010-p0012",
+    "c016-p0001"
+   ],
+   "first": "c010-p0012"
+  },
+  {
+   "id": "przemysl",
+   "name": "Przemyśl",
+   "lat": 49.784,
+   "lon": 22.768,
+   "region": "Italy and the East",
+   "about": "Fortress town on the eastern front, now in Poland, which changed hands more than once.",
+   "zoom": 6,
+   "named": [
+    "c011-p0040",
+    "c015-p0001",
+    "c027-p0037"
+   ],
+   "first": "c011-p0040"
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "lat": 44.787,
+   "lon": 20.457,
+   "region": "Italy and the East",
+   "about": "Capital of Serbia.",
+   "zoom": 6,
+   "named": [
+    "c010-p0020"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "sarajevo",
+   "name": "Sarajevo",
+   "lat": 43.856,
+   "lon": 18.413,
+   "region": "Italy and the East",
+   "about": "Where Archduke Franz Ferdinand was assassinated in June 1914.",
+   "zoom": 6,
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "bucharest",
+   "name": "Bucharest",
+   "lat": 44.427,
+   "lon": 26.103,
+   "region": "Italy and the East",
+   "about": "Capital of Romania, spelled “Rumania” in the book.",
+   "zoom": 6,
+   "named": [
+    "c024-p0014"
+   ],
+   "first": "c024-p0014"
+  },
+  {
+   "id": "gallipoli",
+   "name": "Gallipoli",
+   "lat": 40.25,
+   "lon": 26.4,
+   "region": "Italy and the East",
+   "about": "Peninsula in Turkey, where the Allies landed in 1915 and later withdrew.",
+   "zoom": 6,
+   "named": [
+    "c017-p0006"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "kut",
+   "name": "Kut",
+   "lat": 32.5,
+   "lon": 45.82,
+   "region": "Italy and the East",
+   "about": "Town on the Tigris River in what is now Iraq.",
+   "zoom": 6,
+   "named": [
+    "c017-p0031",
+    "c019-p0049",
+    "c025-p0008"
+   ],
+   "first": "c017-p0031"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.225,
+   "region": "Italy and the East",
+   "about": "Taken by British forces in December 1917.",
+   "zoom": 6,
+   "named": [
+    "c027-p0034",
+    "c030-p0030"
+   ],
+   "first": "c027-p0034"
+  },
+  {
+   "id": "holland",
+   "name": "Holland",
+   "lat": 52.1,
+   "lon": 5.3,
+   "region": "France and Belgium",
+   "about": "The Netherlands, which stayed neutral in the war.",
+   "zoom": 6,
+   "named": [
+    "c032-p0032"
+   ],
+   "first": "c032-p0032"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "glen"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "sarajevo"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "mention",
+   "place": "valcartier"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "brussels"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0023",
+   "kind": "mention",
+   "place": "senlis"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "mention",
+   "place": "salisbury"
+  },
+  {
+   "at": "c010-p0020",
+   "kind": "mention",
+   "place": "belgrade"
+  },
+  {
+   "at": "c013-p0031",
+   "kind": "mention",
+   "place": "kingsport"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "route",
+   "route": [
+    "glen",
+    "charlottetown",
+    "kingsport"
+   ],
+   "label": "Walter goes to Kingsport for training"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "mention",
+   "place": "kingsport"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "warsaw"
+  },
+  {
+   "at": "c017-p0020",
+   "kind": "mention",
+   "place": "gallipoli"
+  },
+  {
+   "at": "c019-p0009",
+   "kind": "mention",
+   "place": "verdun"
+  },
+  {
+   "at": "c019-p0049",
+   "kind": "mention",
+   "place": "kut"
+  },
+  {
+   "at": "c022-p0038",
+   "kind": "mention",
+   "place": "courcelette"
+  },
+  {
+   "at": "c025-p0034",
+   "kind": "mention",
+   "place": "vimy"
+  },
+  {
+   "at": "c027-p0027",
+   "kind": "mention",
+   "place": "cambrai"
+  },
+  {
+   "at": "c027-p0034",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c028-p0037",
+   "kind": "mention",
+   "place": "stquentin"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "mention",
+   "place": "piave"
+  },
+  {
+   "at": "c031-p0002",
+   "kind": "route",
+   "route": [
+    "glen",
+    "charlottetown"
+   ],
+   "label": "Rilla and Jims take the train toward town"
+  },
+  {
+   "at": "c032-p0032",
+   "kind": "mention",
+   "place": "holland"
+  }
+ ]
+}
