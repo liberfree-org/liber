@@ -1,0 +1,396 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Hardy’s Mellstock and the country around it, placed on the Dorset villages and towns on which he is generally thought to have drawn.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "mellstock",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.43,
+   50.71
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mellstock",
+   "name": "Mellstock",
+   "lat": 50.72,
+   "lon": -2.411,
+   "region": "Mellstock",
+   "about": "The parish of the story, drawn from Stinsford, just east of Dorchester.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-h",
+    "c005-p0002",
+    "c006-p0025",
+    "c007-p0008",
+    "c010-p0001",
+    "c012-p0002",
+    "c013-p0012",
+    "c016-p0001",
+    "c018-p0002",
+    "c019-p0003",
+    "c020-p0029",
+    "c024-p0091",
+    "c025-p0001",
+    "c026-p0002",
+    "c027-p0001",
+    "c029-p0025",
+    "c030-p0094",
+    "c031-p0005"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "upper",
+   "name": "Upper Mellstock",
+   "lat": 50.726,
+   "lon": -2.392,
+   "region": "Mellstock",
+   "about": "The hamlet where the tranter lives, linked with Higher Bockhampton, where Hardy was born.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0004",
+    "c005-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lower",
+   "name": "Lower Mellstock",
+   "lat": 50.714,
+   "lon": -2.397,
+   "region": "Mellstock",
+   "about": "The main village of the parish, usually identified with Lower Bockhampton.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0006",
+    "c005-p0002",
+    "c030-p0096"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "yalbury",
+   "name": "Yalbury Wood",
+   "lat": 50.732,
+   "lon": -2.376,
+   "region": "Around",
+   "about": "Geoffrey Day’s wood and keeper’s house, linked with Yellowham Wood.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0014",
+    "c005-p0008",
+    "c016-h",
+    "c023-p0007",
+    "c024-p0001",
+    "c026-p0007",
+    "c028-p0001",
+    "c030-p0002",
+    "c031-p0001"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "casterbridge",
+   "name": "Casterbridge",
+   "lat": 50.715,
+   "lon": -2.438,
+   "region": "Around",
+   "about": "The county town, Hardy’s name for Dorchester.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0025",
+    "c004-p0029",
+    "c009-p0025",
+    "c016-p0003",
+    "c019-p0012",
+    "c026-p0014",
+    "c029-p0001"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "greys",
+   "name": "Grey’s Bridge",
+   "lat": 50.717,
+   "lon": -2.427,
+   "region": "Around",
+   "about": "A bridge over the Frome on the east side of Dorchester.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c029-p0019"
+   ],
+   "first": "c029-p0019"
+  },
+  {
+   "id": "weatherbury",
+   "name": "Weatherbury",
+   "lat": 50.747,
+   "lon": -2.348,
+   "region": "Around",
+   "about": "A neighboring parish, Hardy’s name for Puddletown.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0026",
+    "c005-p0015",
+    "c030-p0120"
+   ],
+   "first": "c002-p0026"
+  },
+  {
+   "id": "longpuddle",
+   "name": "Longpuddle",
+   "lat": 50.799,
+   "lon": -2.424,
+   "region": "Around",
+   "about": "A village over the hills, linked with the Piddle valley north of Dorchester.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0026",
+    "c023-p0023"
+   ],
+   "first": "c002-p0026"
+  },
+  {
+   "id": "chalknewton",
+   "name": "Chalk-Newton",
+   "lat": 50.779,
+   "lon": -2.572,
+   "region": "Around",
+   "about": "Hardy’s name for Maiden Newton.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "ridgeway",
+   "name": "The Ridgeway",
+   "lat": 50.67,
+   "lon": -2.465,
+   "region": "Coast",
+   "about": "The high chalk ridge between Weymouth and Dorchester.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c020-p0081"
+   ],
+   "first": "c020-p0057"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth-Regis",
+   "lat": 50.614,
+   "lon": -2.455,
+   "region": "Coast",
+   "about": "The seaside resort, Hardy’s name for Weymouth.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c018-p0062",
+    "c019-h",
+    "c020-p0029",
+    "c021-p0002"
+   ],
+   "first": "c018-p0062"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c002-p0026",
+   "kind": "mention",
+   "place": "weatherbury"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "lower"
+  },
+  {
+   "at": "c005-p0016",
+   "kind": "mention",
+   "place": "chalknewton"
+  },
+  {
+   "at": "c007-p0009",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "lower"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c018-p0056",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c019-p0002",
+   "kind": "route",
+   "route": [
+    "budmouth",
+    "mellstock"
+   ],
+   "label": "Dick drives Fancy home from Budmouth"
+  },
+  {
+   "at": "c020-p0057",
+   "kind": "scene",
+   "place": "ridgeway"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "upper"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c026-p0005",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "scene",
+   "place": "mellstock"
+  },
+  {
+   "at": "c029-p0023",
+   "kind": "scene",
+   "place": "greys"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "yalbury"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "yalbury"
+  }
+ ]
+}

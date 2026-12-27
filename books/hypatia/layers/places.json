@@ -1,0 +1,415 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where Hypatia happens, from the Egyptian desert to Italy and North Africa.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "laura",
+ "trail": false,
+ "author": "Kingsley",
+ "view": {
+  "center": [
+   21,
+   35.5
+  ],
+  "zoom": 3.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "sardinia",
+   "name": "Sardinia",
+   "lat": 40.0,
+   "lon": 9.0,
+   "region": "Italy",
+   "about": "The island off Italy’s western coast, passed on the voyage to Africa.",
+   "named": [
+    "c019-p0001"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "laura",
+   "name": "The Laura in the glen",
+   "lat": 28.0,
+   "lon": 30.85,
+   "region": "Egypt",
+   "about": "Abbot Pambo’s monastery, which Kingsley sets some three hundred miles up the Nile. The real Scetis lay much farther north, near Nitria.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-h",
+    "c005-p0001",
+    "c007-p0033",
+    "c009-p0003",
+    "c010-p0051",
+    "c011-p0002",
+    "c012-p0052",
+    "c013-h",
+    "c014-p0002",
+    "c016-p0002",
+    "c018-p0059",
+    "c026-p0072",
+    "c028-p0089",
+    "c032-p0078"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "nitria",
+   "name": "Nitria",
+   "lat": 30.85,
+   "lon": 30.35,
+   "region": "Egypt",
+   "about": "A desert settlement of thousands of monks southeast of Alexandria.",
+   "named": [
+    "c003-p0037",
+    "c006-p0065",
+    "c007-p0075",
+    "c009-p0106",
+    "c011-p0002",
+    "c012-p0007",
+    "c018-p0059",
+    "c022-p0183",
+    "c028-p0080"
+   ],
+   "first": "c003-p0037"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.9,
+   "region": "Egypt",
+   "about": "The great Greek city of Egypt, with its harbors, lighthouse, Museum, and quarreling peoples.",
+   "major": true,
+   "named": [
+    "c002-p0016",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0034",
+    "c007-h",
+    "c008-p0004",
+    "c009-p0042",
+    "c010-p0024",
+    "c011-p0002",
+    "c012-p0060",
+    "c013-p0075",
+    "c014-p0001",
+    "c015-p0046",
+    "c016-p0003",
+    "c018-p0001",
+    "c019-p0010",
+    "c020-p0023",
+    "c021-p0056",
+    "c022-p0009",
+    "c023-p0010",
+    "c024-p0018",
+    "c025-p0013",
+    "c026-p0037",
+    "c027-p0017",
+    "c028-p0064",
+    "c029-p0058",
+    "c031-p0004",
+    "c032-p0051"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "canopus",
+   "name": "Canopus",
+   "lat": 31.31,
+   "lon": 30.08,
+   "region": "Egypt",
+   "about": "A resort town just east of Alexandria.",
+   "named": [
+    "c013-p0054",
+    "c025-p0033"
+   ],
+   "first": "c013-p0054"
+  },
+  {
+   "id": "pelusium",
+   "name": "Pelusium",
+   "lat": 31.04,
+   "lon": 32.55,
+   "region": "Egypt",
+   "about": "A fortress port at the eastern edge of the Delta.",
+   "named": [
+    "c002-p0017",
+    "c009-p0040",
+    "c021-p0020",
+    "c025-p0033",
+    "c032-p0044"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "berenice",
+   "name": "Berenice",
+   "lat": 32.12,
+   "lon": 20.07,
+   "region": "Africa",
+   "about": "A port of Cyrenaica, today Benghazi.",
+   "named": [
+    "c019-p0039",
+    "c023-p0027",
+    "c032-p0063"
+   ],
+   "first": "c019-p0039"
+  },
+  {
+   "id": "cyrene",
+   "name": "Cyrene",
+   "lat": 32.82,
+   "lon": 21.86,
+   "region": "Africa",
+   "about": "The old Greek city of which Kingsley makes Synesius bishop (his real see was Ptolemais), in a land harried by desert raiders.",
+   "major": true,
+   "named": [
+    "c004-p0071",
+    "c008-p0050",
+    "c009-p0022",
+    "c010-p0029",
+    "c019-p0037",
+    "c020-p0160",
+    "c021-p0114",
+    "c023-p0001",
+    "c032-p0001"
+   ],
+   "first": "c004-p0071"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "Africa",
+   "about": "The capital of Roman Africa and Heraclian’s base.",
+   "named": [
+    "c004-p0129",
+    "c010-p0002",
+    "c019-p0029",
+    "c020-p0160",
+    "c024-p0079",
+    "c025-p0010"
+   ],
+   "first": "c004-p0129"
+  },
+  {
+   "id": "hippo",
+   "name": "Hippo",
+   "lat": 36.88,
+   "lon": 7.75,
+   "region": "Africa",
+   "about": "Augustine’s city, on the coast of what is now Algeria.",
+   "named": [
+    "c009-p0042",
+    "c015-p0124",
+    "c019-p0029",
+    "c023-p0174",
+    "c025-p0010",
+    "c029-p0050",
+    "c032-p0077"
+   ],
+   "first": "c009-p0042"
+  },
+  {
+   "id": "ostia",
+   "name": "Ostia",
+   "lat": 41.76,
+   "lon": 12.29,
+   "region": "Italy",
+   "about": "The port of Rome.",
+   "major": true,
+   "named": [
+    "c004-p0123",
+    "c015-p0011",
+    "c021-p0012",
+    "c022-p0011",
+    "c024-p0079",
+    "c032-p0077"
+   ],
+   "first": "c004-p0123"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.48,
+   "region": "Italy",
+   "about": "The old capital, sacked by Alaric’s Goths three years before the story opens.",
+   "named": [
+    "c002-p0010",
+    "c003-p0032",
+    "c004-p0032",
+    "c005-p0007",
+    "c007-p0001",
+    "c009-p0023",
+    "c010-p0002",
+    "c013-p0013",
+    "c014-p0100",
+    "c015-p0005",
+    "c017-p0072",
+    "c022-p0181",
+    "c023-p0170",
+    "c024-p0031",
+    "c025-p0041",
+    "c027-p0059",
+    "c032-p0018"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "ravenna",
+   "name": "Ravenna",
+   "lat": 44.42,
+   "lon": 12.2,
+   "region": "Italy",
+   "about": "The seat of the Western emperor’s court.",
+   "named": [
+    "c005-p0091",
+    "c018-p0142",
+    "c021-p0033"
+   ],
+   "first": "c005-p0091"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "region": "Greece",
+   "about": "The old home of philosophy, in a Greece overrun by Alaric’s Goths some years earlier.",
+   "named": [
+    "c004-p0032",
+    "c007-p0015",
+    "c010-p0030",
+    "c018-p0066",
+    "c024-p0063",
+    "c026-p0072",
+    "c027-p0017",
+    "c029-p0077",
+    "c030-p0048",
+    "c032-p0072"
+   ],
+   "first": "c004-p0032"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.97,
+   "region": "East",
+   "about": "Capital of the Eastern Empire, where the court of the young Theodosius II sits.",
+   "named": [
+    "c002-p0014",
+    "c003-p0042",
+    "c004-p0038",
+    "c005-p0042",
+    "c009-p0042",
+    "c013-p0073",
+    "c020-p0020",
+    "c022-p0013",
+    "c025-p0010",
+    "c027-p0036",
+    "c028-p0078",
+    "c032-p0022"
+   ],
+   "first": "c002-p0014"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "laura"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "laura"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "ostia"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "sardinia"
+  },
+  {
+   "at": "c019-p0064",
+   "kind": "scene",
+   "place": "berenice"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "cyrene"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "alexandria"
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Gaskell",
+ "description": "Manchester, Liverpool, and the places its people talk of.",
+ "start": "greenheys",
+ "view": {
+  "center": [
+   -2.45,
+   53.5
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "manchester",
+   "Manchester",
+   [
+    "Manchester"
+   ]
+  ],
+  [
+   "liverpool",
+   "Liverpool and the line",
+   [
+    "Liverpool",
+    "On the line"
+   ]
+  ],
+  [
+   "away",
+   "Farther off",
+   [
+    "Farther off",
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "greenheys",
+   "name": "Green Heys Fields",
+   "lat": 53.4625,
+   "lon": -2.238,
+   "region": "Manchester",
+   "names": [
+    "Green Heys Fields",
+    "Green Heys"
+   ],
+   "about": "Fields on the southern edge of the town, a favorite holiday walk.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "region": "Manchester",
+   "names": [
+    "Manchester"
+   ],
+   "about": "The cotton town where most of the story happens.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ancoats",
+   "name": "Ancoats",
+   "lat": 53.4843,
+   "lon": -2.2255,
+   "region": "Manchester",
+   "names": [
+    "Ancoats"
+   ],
+   "about": "A crowded mill district.",
+   "zoom": 7
+  },
+  {
+   "id": "oxfordroad",
+   "name": "Oxford Road",
+   "lat": 53.47,
+   "lon": -2.239,
+   "region": "Manchester",
+   "names": [
+    "Oxford Road"
+   ],
+   "about": "A main road running south out of the town.",
+   "zoom": 7
+  },
+  {
+   "id": "londonroad",
+   "name": "London Road",
+   "lat": 53.4775,
+   "lon": -2.2305,
+   "region": "Manchester",
+   "names": [
+    "London Road"
+   ],
+   "about": "A busy street with lit shop fronts.",
+   "zoom": 7
+  },
+  {
+   "id": "newbailey",
+   "name": "New Bailey",
+   "lat": 53.483,
+   "lon": -2.252,
+   "region": "Manchester",
+   "names": [
+    "New Bailey"
+   ],
+   "about": "The prison and courthouse across the river in Salford.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "Liverpool",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great seaport at the other end of the railway.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "docks",
+   "name": "Prince’s Pier",
+   "lat": 53.405,
+   "lon": -2.999,
+   "region": "Liverpool",
+   "names": [
+    "Prince’s Pier"
+   ],
+   "about": "Landing stairs on the Mersey.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "kirkdale",
+   "name": "Kirkdale",
+   "lat": 53.439,
+   "lon": -2.978,
+   "region": "Liverpool",
+   "names": [
+    "Kirkdale"
+   ],
+   "about": "A district north of Liverpool with a county prison.",
+   "zoom": 7
+  },
+  {
+   "id": "chatmoss",
+   "name": "Chat Moss",
+   "lat": 53.463,
+   "lon": -2.445,
+   "region": "On the line",
+   "names": [
+    "Chat-Moss"
+   ],
+   "about": "A wide peat bog crossed by the railway.",
+   "zoom": 7
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 53.727,
+   "lon": -1.8575,
+   "region": "Farther off",
+   "names": [
+    "Halifax"
+   ],
+   "about": "A Yorkshire textile town.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Farther off",
+   "names": [
+    "London"
+   ],
+   "about": "Seat of Parliament.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "burton",
+   "name": "Burton",
+   "lat": 54.188,
+   "lon": -2.719,
+   "region": "Farther off",
+   "names": [
+    "Burton"
+   ],
+   "about": "Alice’s home country, near Milnthorpe in the north.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "toronto",
+   "name": "Toronto",
+   "lat": 43.6532,
+   "lon": -79.3832,
+   "region": "Abroad",
+   "names": [
+    "Toronto"
+   ],
+   "about": "A growing town in Canada.",
+   "zoom": 7
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "region": "Abroad",
+   "names": [
+    "Boston"
+   ],
+   "about": "A port in the United States that Will’s ship is bound for.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "greenheys"
+  ],
+  [
+   3,
+   null,
+   "manchester"
+  ],
+  [
+   6,
+   null,
+   "manchester"
+  ],
+  [
+   11,
+   null,
+   "manchester"
+  ],
+  [
+   24,
+   null,
+   "manchester"
+  ],
+  [
+   27,
+   null,
+   "liverpool"
+  ],
+  [
+   33,
+   null,
+   "liverpool"
+  ],
+  [
+   34,
+   null,
+   "liverpool"
+  ],
+  [
+   35,
+   null,
+   "liverpool"
+  ],
+  [
+   35,
+   "When they reached Manchester",
+   "manchester"
+  ],
+  [
+   36,
+   null,
+   "manchester"
+  ],
+  [
+   39,
+   "I see a long, low, wooden house",
+   "toronto"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "walked on and on through many a street",
+   [
+    "manchester",
+    "london"
+   ],
+   "John’s journey to London"
+  ],
+  [
+   27,
+   "cloud-shadows which give beauty to Chat-Moss",
+   [
+    "manchester",
+    "chatmoss",
+    "liverpool"
+   ],
+   "Mary’s railway journey"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "see them Buckinghamshire people",
+   "manchester"
+  ],
+  [
+   13,
+   "he were in Halifax",
+   "halifax"
+  ],
+  [
+   14,
+   "I’m going to Boston, U. S.",
+   "boston"
+  ],
+  [
+   37,
+   "they are establishing at Toronto",
+   "toronto"
+  ]
+ ]
+}

@@ -1,0 +1,540 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Cambridge to the suburb of Sawston and the chalk downs of Wiltshire.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cambridge",
+ "trail": false,
+ "author": "Forster",
+ "view": {
+  "center": [
+   -0.9,
+   51.6
+  ],
+  "zoom": 6.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Cambridge",
+   "about": "The university town where Rickie is a student.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-p0043",
+    "c003-p0001",
+    "c006-p0003",
+    "c007-p0004",
+    "c009-p0002",
+    "c011-p0040",
+    "c012-p0046",
+    "c013-p0026",
+    "c015-p0027",
+    "c016-p0002",
+    "c017-p0008",
+    "c018-p0018",
+    "c021-p0015",
+    "c023-p0057",
+    "c024-p0030",
+    "c026-p0056",
+    "c032-p0010",
+    "c034-p0033"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "madingley",
+   "name": "Madingley",
+   "lat": 52.227,
+   "lon": 0.042,
+   "region": "Cambridge",
+   "about": "A village west of Cambridge, with a church and an old hall.",
+   "zoom": 14,
+   "named": [
+    "c002-p0001",
+    "c007-p0086",
+    "c013-p0058",
+    "c020-p0043",
+    "c033-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "dell",
+   "name": "The dell",
+   "lat": 52.217,
+   "lon": 0.072,
+   "region": "Cambridge",
+   "about": "A disused chalk pit planted with firs, on the road to Madingley. Placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c007-p0098",
+    "c033-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "sawston",
+   "name": "Sawston",
+   "lat": 51.41,
+   "lon": 0.07,
+   "region": "Sawston",
+   "about": "An invented suburb near London with a public school; not the village of Sawston near Cambridge. Placed roughly.",
+   "zoom": 11,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0033",
+    "c004-p0001",
+    "c006-p0014",
+    "c007-p0071",
+    "c009-p0007",
+    "c016-h",
+    "c017-p0008",
+    "c018-p0003",
+    "c019-p0019",
+    "c020-p0003",
+    "c022-p0002",
+    "c024-p0002",
+    "c025-p0002",
+    "c026-p0002",
+    "c030-p0010",
+    "c032-p0006",
+    "c033-p0023"
+   ],
+   "first": "c003-p0033"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5136,
+   "lon": -0.132,
+   "region": "London",
+   "about": "The London district of cheap foreign restaurants.",
+   "zoom": 15,
+   "named": [
+    "c015-p0013",
+    "c016-p0016",
+    "c018-p0001"
+   ],
+   "first": "c015-p0010"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "Its round reading room is a haunt of scholars.",
+   "zoom": 16,
+   "named": [
+    "c020-p0001"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 51.5032,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "The London terminus for trains from Wiltshire.",
+   "zoom": 15,
+   "named": [
+    "c024-p0004",
+    "c026-p0089"
+   ],
+   "first": "c024-p0004"
+  },
+  {
+   "id": "cadover",
+   "name": "Cadover",
+   "lat": 51.097,
+   "lon": -1.73,
+   "region": "Wiltshire",
+   "about": "Mrs. Failing’s house, above the village of Cadford. Invented; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0028",
+    "c009-p0032",
+    "c010-p0099",
+    "c011-p0001",
+    "c012-p0011",
+    "c013-p0018",
+    "c014-p0029",
+    "c019-p0018",
+    "c023-p0017",
+    "c024-p0003",
+    "c025-p0001",
+    "c026-p0062",
+    "c027-p0002",
+    "c029-p0001",
+    "c031-p0021",
+    "c033-p0001",
+    "c034-p0089",
+    "c035-p0030"
+   ],
+   "first": "c003-p0028"
+  },
+  {
+   "id": "rings",
+   "name": "Cadbury Rings",
+   "lat": 51.106,
+   "lon": -1.74,
+   "region": "Wiltshire",
+   "about": "A double ring of ancient earthworks with a tree in the middle. Invented name; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c010-p0008",
+    "c011-p0037",
+    "c012-p0100",
+    "c013-p0038",
+    "c014-p0004",
+    "c026-p0076",
+    "c031-p0057",
+    "c033-p0030",
+    "c034-p0079",
+    "c035-p0059"
+   ],
+   "first": "c010-p0008"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Wiltshire",
+   "about": "The cathedral city, with its tall spire and market.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0025",
+    "c011-p0008",
+    "c012-p0001",
+    "c013-p0040",
+    "c026-p0061",
+    "c030-p0011",
+    "c033-p0009",
+    "c034-p0045"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "sarum",
+   "name": "Old Sarum",
+   "lat": 51.093,
+   "lon": -1.806,
+   "region": "Wiltshire",
+   "about": "The huge earthwork site of the first city, just north of Salisbury.",
+   "zoom": 14,
+   "named": [
+    "c011-p0008",
+    "c012-p0049",
+    "c013-p0040"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "amesbury",
+   "name": "Amesbury",
+   "lat": 51.173,
+   "lon": -1.78,
+   "region": "Wiltshire",
+   "about": "A small town on the Avon, north of Salisbury.",
+   "zoom": 13,
+   "named": [
+    "c012-p0038"
+   ],
+   "first": "c012-p0038"
+  },
+  {
+   "id": "stonehenge",
+   "name": "Stonehenge",
+   "lat": 51.1789,
+   "lon": -1.8262,
+   "region": "Wiltshire",
+   "about": "The prehistoric stone circle on Salisbury Plain.",
+   "zoom": 14,
+   "named": [
+    "c009-p0034",
+    "c013-p0040",
+    "c024-p0004",
+    "c030-p0015",
+    "c033-p0076"
+   ],
+   "first": "c009-p0034"
+  },
+  {
+   "id": "andover",
+   "name": "Andover",
+   "lat": 51.208,
+   "lon": -1.48,
+   "region": "Elsewhere",
+   "about": "A market town east of Salisbury Plain.",
+   "zoom": 12,
+   "named": [
+    "c026-p0085",
+    "c027-p0016",
+    "c031-p0052"
+   ],
+   "first": "c026-p0085"
+  },
+  {
+   "id": "ilfracombe",
+   "name": "Ilfracombe",
+   "lat": 51.208,
+   "lon": -4.114,
+   "region": "Elsewhere",
+   "about": "A seaside resort on the north Devon coast.",
+   "zoom": 12,
+   "named": [
+    "c019-p0001",
+    "c020-p0022"
+   ],
+   "first": "c019-p0001"
+  },
+  {
+   "id": "morthoe",
+   "name": "Morthoe",
+   "lat": 51.186,
+   "lon": -4.205,
+   "region": "Elsewhere",
+   "about": "A village on a rocky headland near Ilfracombe, spelled Mortehoe today.",
+   "zoom": 13,
+   "named": [
+    "c019-p0019"
+   ],
+   "first": "c019-p0019"
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.329,
+   "lon": 18.069,
+   "region": "Elsewhere",
+   "about": "The Swedish capital, seen in a photograph on Rickie’s wall.",
+   "zoom": 6,
+   "named": [
+    "c001-p0047",
+    "c017-p0008",
+    "c029-p0041",
+    "c035-p0044"
+   ],
+   "first": "c001-p0047"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c001-p0047",
+   "kind": "mention",
+   "place": "stockholm"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "dell"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c007-p0094",
+   "kind": "scene",
+   "place": "madingley"
+  },
+  {
+   "at": "c007-p0129",
+   "kind": "scene",
+   "place": "dell"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c009-p0034",
+   "kind": "mention",
+   "place": "stonehenge"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "cadover"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "cadover",
+    "sarum",
+    "salisbury"
+   ],
+   "label": "The ride toward Salisbury"
+  },
+  {
+   "at": "c012-p0038",
+   "kind": "mention",
+   "place": "amesbury"
+  },
+  {
+   "at": "c012-p0098",
+   "kind": "scene",
+   "place": "salisbury"
+  },
+  {
+   "at": "c013-p0040",
+   "kind": "scene",
+   "place": "rings"
+  },
+  {
+   "at": "c014-p0005",
+   "kind": "scene",
+   "place": "cadover"
+  },
+  {
+   "at": "c015-p0010",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "ilfracombe"
+  },
+  {
+   "at": "c019-p0019",
+   "kind": "mention",
+   "place": "morthoe"
+  },
+  {
+   "at": "c019-p0020",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c024-p0004",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c026-p0085",
+   "kind": "mention",
+   "place": "andover"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "cadover"
+  },
+  {
+   "at": "c029-p0041",
+   "kind": "mention",
+   "place": "stockholm"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c033-p0009",
+   "kind": "scene",
+   "place": "cadover"
+  },
+  {
+   "at": "c033-p0081",
+   "kind": "route",
+   "route": [
+    "salisbury",
+    "cadover"
+   ],
+   "label": "Driving to Cadover"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "cadover"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "cadover"
+  }
+ ]
+}

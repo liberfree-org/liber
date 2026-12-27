@@ -1,0 +1,565 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wodehouse",
+ "today": "world",
+ "description": "Bertie and Jeeves between Mayfair, the English country house, France, and New York.",
+ "start": "flat",
+ "view": {
+  "center": [
+   -1.2,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "trail": false,
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "country",
+   "Out of town",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "abroad",
+   "France",
+   [
+    "Abroad"
+   ]
+  ],
+  [
+   "america",
+   "New York",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "flat",
+   "name": "Bertie’s flat, Berkeley Street",
+   "lat": 51.5085,
+   "lon": -0.1445,
+   "region": "London",
+   "names": [
+    "Berkeley Street",
+    "Crichton Mansions"
+   ],
+   "about": "Number 6A, Crichton Mansions, the London home of Bertie and Jeeves. The building is invented, the street is real.",
+   "zoom": 15,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5074,
+   "lon": -0.142,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "The heart of Bertie’s London.",
+   "zoom": 14
+  },
+  {
+   "id": "marblearch",
+   "name": "Marble Arch",
+   "lat": 51.5131,
+   "lon": -0.1589,
+   "region": "London",
+   "names": [
+    "Marble Arch"
+   ],
+   "about": "The corner of Hyde Park where speakers address the Sunday crowds.",
+   "zoom": 15
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.1486,
+   "region": "London",
+   "names": [
+    "Harley Street"
+   ],
+   "about": "The street of fashionable doctors, where Sir Roderick Glossop lives.",
+   "zoom": 15
+  },
+  {
+   "id": "wembley",
+   "name": "Wembley",
+   "lat": 51.556,
+   "lon": -0.2796,
+   "region": "London",
+   "names": [
+    "Wembley"
+   ],
+   "about": "Site of the British Empire Exhibition, where Bertie takes a party.",
+   "zoom": 13
+  },
+  {
+   "id": "easeby",
+   "name": "Easeby",
+   "lat": 52.6,
+   "lon": -2.75,
+   "region": "Country",
+   "names": [
+    "Easeby"
+   ],
+   "about": "Uncle Willoughby’s house in Shropshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "ditteredge",
+   "name": "Ditteredge",
+   "lat": 51.05,
+   "lon": -1.25,
+   "region": "Country",
+   "names": [
+    "Ditteredge"
+   ],
+   "about": "The Glossops’ country house in Hampshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "twing",
+   "name": "Twing",
+   "lat": 51.9,
+   "lon": -1.95,
+   "region": "Country",
+   "names": [
+    "Twing Hall",
+    "Twing"
+   ],
+   "about": "Lord Wickhammersley’s house and village in Gloucestershire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "woollam",
+   "name": "Woollam Chersey",
+   "lat": 51.82,
+   "lon": -0.2,
+   "region": "Country",
+   "names": [
+    "Woollam Chersey"
+   ],
+   "about": "Aunt Agatha’s place in Hertfordshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "marvis",
+   "name": "Marvis Bay",
+   "lat": 50.68,
+   "lon": -2.3,
+   "region": "Country",
+   "names": [
+    "Marvis Bay"
+   ],
+   "about": "A quiet seaside spot in Dorset. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "Country",
+   "names": [
+    "Brighton"
+   ],
+   "about": "The seaside town near which Jeeves’s tale of a girls’ school takes place.",
+   "zoom": 11
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood",
+   "lat": 50.877,
+   "lon": -0.75,
+   "region": "Country",
+   "names": [
+    "Goodwood"
+   ],
+   "about": "The Sussex racecourse.",
+   "zoom": 11
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "Country",
+   "names": [
+    "Harrogate"
+   ],
+   "about": "A Yorkshire spa where people go to recover from good living.",
+   "zoom": 11
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1218,
+   "region": "Country",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "The university town, where Bertie finds himself dining with a professor’s family.",
+   "zoom": 11
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "names": [
+    "Paris",
+    "Sorbonne"
+   ],
+   "about": "Where Bertie runs into old Biffy.",
+   "zoom": 10
+  },
+  {
+   "id": "roville",
+   "name": "Roville-sur-mer",
+   "lat": 49.35,
+   "lon": 0.1,
+   "region": "Abroad",
+   "names": [
+    "Roville"
+   ],
+   "about": "A French seaside resort where Aunt Agatha is staying. Invented and placed roughly on the Normandy coast.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "timessq",
+   "name": "Times Square",
+   "lat": 40.758,
+   "lon": -73.9855,
+   "region": "America",
+   "names": [
+    "Times Square",
+    "Broadway"
+   ],
+   "about": "The theater district, where Bertie first goes looking for Gussie.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "washsq",
+   "name": "Washington Square",
+   "lat": 40.7308,
+   "lon": -73.9973,
+   "region": "America",
+   "names": [
+    "Washington Square"
+   ],
+   "about": "The Greenwich Village square around which artistic New Yorkers gather.",
+   "zoom": 14
+  },
+  {
+   "id": "grant",
+   "name": "Grant’s Tomb",
+   "lat": 40.8134,
+   "lon": -73.9632,
+   "region": "America",
+   "names": [
+    "Grant’s Tomb"
+   ],
+   "about": "A sight to show a visiting duke.",
+   "zoom": 14
+  },
+  {
+   "id": "longisland",
+   "name": "Long Island",
+   "lat": 40.8,
+   "lon": -73.1,
+   "region": "America",
+   "names": [
+    "Long Island"
+   ],
+   "about": "Where Rocky Todd lives his quiet life. The exact spot is not said.",
+   "zoom": 9,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "flat"
+  ],
+  [
+   1,
+   "Times Square",
+   "timessq"
+  ],
+  [
+   2,
+   null,
+   "washsq"
+  ],
+  [
+   3,
+   null,
+   "timessq"
+  ],
+  [
+   4,
+   null,
+   "easeby"
+  ],
+  [
+   5,
+   null,
+   "timessq"
+  ],
+  [
+   6,
+   null,
+   "timessq"
+  ],
+  [
+   7,
+   null,
+   "flat"
+  ],
+  [
+   8,
+   null,
+   "roville"
+  ],
+  [
+   9,
+   null,
+   "ditteredge"
+  ],
+  [
+   10,
+   null,
+   "flat"
+  ],
+  [
+   11,
+   null,
+   "timessq"
+  ],
+  [
+   12,
+   null,
+   "marblearch"
+  ],
+  [
+   13,
+   null,
+   "twing"
+  ],
+  [
+   14,
+   null,
+   "twing"
+  ],
+  [
+   15,
+   null,
+   "twing"
+  ],
+  [
+   16,
+   null,
+   "flat"
+  ],
+  [
+   17,
+   null,
+   "piccadilly"
+  ],
+  [
+   18,
+   null,
+   "paris"
+  ],
+  [
+   19,
+   null,
+   "piccadilly"
+  ],
+  [
+   19,
+   "Trumpington Road",
+   "cambridge"
+  ],
+  [
+   20,
+   null,
+   "marvis"
+  ],
+  [
+   21,
+   null,
+   "flat"
+  ],
+  [
+   22,
+   null,
+   "brighton"
+  ],
+  [
+   23,
+   null,
+   "flat"
+  ],
+  [
+   24,
+   null,
+   "woollam"
+  ],
+  [
+   25,
+   null,
+   "flat"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "So you will start at once",
+   [
+    "flat",
+    "timessq"
+   ],
+   "Bertie sails for New York"
+  ],
+  [
+   10,
+   "There are excellent boats leaving",
+   [
+    "flat",
+    "timessq"
+   ],
+   "A strategic withdrawal to America"
+  ],
+  [
+   8,
+   "The curse has come upon us",
+   [
+    "flat",
+    "roville"
+   ],
+   "Summoned to France"
+  ],
+  [
+   18,
+   "I was putting in a week or two in Paris",
+   [
+    "flat",
+    "paris"
+   ],
+   "A week in Paris"
+  ],
+  [
+   20,
+   "take him down to Marvis Bay",
+   [
+    "flat",
+    "marvis"
+   ],
+   "To the seaside"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "people down Washington Square way",
+   "washsq"
+  ],
+  [
+   3,
+   "lived down on Long Island",
+   "longisland"
+  ],
+  [
+   6,
+   "Grant’s Tomb",
+   "grant"
+  ],
+  [
+   10,
+   "Crichton Mansions",
+   "flat"
+  ],
+  [
+   10,
+   "Hyde Park Corner",
+   "piccadilly"
+  ],
+  [
+   12,
+   "at the Marble Arch end",
+   "marblearch"
+  ],
+  [
+   13,
+   "After Goodwood’s over",
+   "goodwood"
+  ],
+  [
+   16,
+   "to Harrogate for a few weeks",
+   "harrogate"
+  ],
+  [
+   18,
+   "Harley Street",
+   "harley"
+  ],
+  [
+   18,
+   "now situated at Wembley",
+   "wembley"
+  ],
+  [
+   22,
+   "down Brighton",
+   "brighton"
+  ]
+ ]
+}
