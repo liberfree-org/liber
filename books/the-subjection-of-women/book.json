@@ -56,7 +56,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Victorian marriage and property law, slavery and serfdom, and the kings, queens, poets and thinkers Mill names, explained in a line or two.",
+      "about": "Victorian marriage and property law, slavery and serfdom, and the rulers, poets, and thinkers Mill names, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -64,7 +64,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The real people Mill cites, from Aristotle to Queen Victoria. Tap a name to see who they are.",
+      "about": "The real people Mill cites, from Aristotle to Queen Victoria; tap to see who each one is.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Legal, political, and Latin terms such as suffrage, vassal, and prima facie, with meanings you can tap to see.",
       "ai": true,
       "on": false
     }
@@ -100,7 +109,15 @@
     },
     {
       "file": "people.html",
-      "title": "People"
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -114,5 +131,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

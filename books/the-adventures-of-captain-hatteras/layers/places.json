@@ -1,0 +1,783 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Follow the Forward and her crew from Liverpool into the Arctic.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual track. Points beyond 85° N are placed at 84.9° N.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "liverpool",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   -55,
+   68
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -3.0,
+   "region": "Britain",
+   "about": "Where the Forward is fitted out and sails from.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0004",
+    "c004-p0018",
+    "c006-p0001",
+    "c010-p0029",
+    "c012-p0018",
+    "c013-p0103",
+    "c015-p0004",
+    "c019-p0037",
+    "c026-p0005",
+    "c028-p0001",
+    "c037-p0042",
+    "c039-p0086",
+    "c044-p0007",
+    "c054-p0003",
+    "c057-p0038",
+    "c058-p0012",
+    "c061-p0021"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "calf",
+   "name": "Calf of Man",
+   "lat": 54.05,
+   "lon": -4.83,
+   "region": "Britain",
+   "about": "Islet at the southern tip of the Isle of Man.",
+   "named": [
+    "c006-p0003"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "malin",
+   "name": "Malin Head",
+   "lat": 55.38,
+   "lon": -7.37,
+   "region": "Britain",
+   "about": "The northern tip of Ireland, the crew’s last sight of Europe.",
+   "named": [
+    "c006-p0031"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "farewell",
+   "name": "Cape Farewell",
+   "lat": 59.77,
+   "lon": -43.92,
+   "region": "Greenland",
+   "about": "The southern tip of Greenland.",
+   "major": true,
+   "named": [
+    "c005-p0065",
+    "c006-p0076",
+    "c007-p0003",
+    "c008-p0012",
+    "c011-p0017",
+    "c049-p0076"
+   ],
+   "first": "c005-p0065"
+  },
+  {
+   "id": "holsteinborg",
+   "name": "Holsteinborg",
+   "lat": 66.94,
+   "lon": -53.67,
+   "region": "Greenland",
+   "about": "Danish settlement, today Sisimiut.",
+   "named": [
+    "c006-p0024",
+    "c008-p0040",
+    "c010-p0001"
+   ],
+   "first": "c006-p0024"
+  },
+  {
+   "id": "disco",
+   "name": "Disco (Godhavn)",
+   "lat": 69.25,
+   "lon": -53.53,
+   "region": "Greenland",
+   "about": "Settlement on Disco Island, today Qeqertarsuaq.",
+   "named": [
+    "c007-p0024",
+    "c008-p0010",
+    "c010-p0048",
+    "c011-p0003",
+    "c018-p0007",
+    "c055-p0039"
+   ],
+   "first": "c007-p0024"
+  },
+  {
+   "id": "upernavik",
+   "name": "Upernavik",
+   "lat": 72.79,
+   "lon": -56.15,
+   "region": "Greenland",
+   "about": "Danish settlement where the doctor goes ashore.",
+   "major": true,
+   "named": [
+    "c006-p0024",
+    "c008-p0010",
+    "c010-p0048",
+    "c011-p0007",
+    "c015-p0026",
+    "c029-p0007"
+   ],
+   "first": "c006-p0024"
+  },
+  {
+   "id": "thumb",
+   "name": "Devil’s Thumb",
+   "lat": 74.6,
+   "lon": -57.2,
+   "region": "Greenland",
+   "about": "Rock pinnacle above Melville Bay.",
+   "approx": true,
+   "named": [
+    "c012-h"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "capeyork",
+   "name": "Cape York",
+   "lat": 73.8,
+   "lon": -86.0,
+   "region": "Arctic islands",
+   "about": "Headland on the south side of Lancaster Sound.",
+   "approx": true,
+   "named": [
+    "c015-p0009",
+    "c036-p0051"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "leopold",
+   "name": "Leopold Harbor",
+   "lat": 73.85,
+   "lon": -90.3,
+   "region": "Arctic islands",
+   "about": "Harbor on Somerset Island where James Ross wintered.",
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "creswell",
+   "name": "Creswell Bay",
+   "lat": 72.7,
+   "lon": -93.5,
+   "region": "Arctic islands",
+   "about": "Bay on the east coast of Somerset Island.",
+   "approx": true,
+   "named": [
+    "c016-p0033"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "bellot",
+   "name": "Bellot Sound",
+   "lat": 72.0,
+   "lon": -94.6,
+   "region": "Arctic islands",
+   "about": "Narrow strait between Somerset Island and the mainland.",
+   "major": true,
+   "named": [
+    "c015-p0036",
+    "c016-p0016",
+    "c017-p0001"
+   ],
+   "first": "c015-p0036"
+  },
+  {
+   "id": "magpole",
+   "name": "Magnetic pole (1831)",
+   "lat": 70.09,
+   "lon": -96.77,
+   "region": "Arctic islands",
+   "about": "Where James Ross located the north magnetic pole, which has since moved far away.",
+   "named": [
+    "c007-p0041",
+    "c014-p0025",
+    "c015-p0030",
+    "c017-p0041",
+    "c053-p0008",
+    "c055-p0023"
+   ],
+   "first": "c007-p0041"
+  },
+  {
+   "id": "felix",
+   "name": "Cape Felix",
+   "lat": 69.9,
+   "lon": -97.9,
+   "region": "Arctic islands",
+   "about": "Northern tip of King William Island.",
+   "approx": true,
+   "named": [
+    "c018-p0002"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "walker",
+   "name": "Cape Walker",
+   "lat": 74.0,
+   "lon": -101.0,
+   "region": "Arctic islands",
+   "about": "Headland off Prince of Wales Island.",
+   "approx": true,
+   "named": [
+    "c015-p0032",
+    "c021-p0003",
+    "c049-p0066"
+   ],
+   "first": "c015-p0032"
+  },
+  {
+   "id": "beechey",
+   "name": "Beechey Island",
+   "lat": 74.72,
+   "lon": -91.85,
+   "region": "Arctic islands",
+   "about": "Rendezvous of Arctic expeditions, with Franklin’s first winter quarters.",
+   "major": true,
+   "named": [
+    "c014-p0038",
+    "c015-p0008",
+    "c017-p0049",
+    "c018-p0007",
+    "c019-p0012",
+    "c021-h",
+    "c022-p0027",
+    "c029-p0004",
+    "c049-p0074"
+   ],
+   "first": "c014-p0038"
+  },
+  {
+   "id": "baring",
+   "name": "Baring Bay",
+   "lat": 76.0,
+   "lon": -93.5,
+   "region": "Arctic islands",
+   "about": "Anchorage at the head of Wellington Channel.",
+   "approx": true,
+   "named": [
+    "c022-p0036"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Bay",
+   "lat": 76.87,
+   "lon": -97.0,
+   "region": "Arctic islands",
+   "about": "Bay where Sir Edward Belcher wintered.",
+   "approx": true,
+   "named": [
+    "c014-p0021",
+    "c015-p0032",
+    "c023-p0062"
+   ],
+   "first": "c014-p0021"
+  },
+  {
+   "id": "winter",
+   "name": "Winter quarters",
+   "lat": 78.25,
+   "lon": -95.58,
+   "region": "The far north",
+   "about": "Where the brig is frozen in, near the “pole of cold” (78°15′ N, 95°35′ W).",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c025-p0004",
+    "c028-p0078",
+    "c040-p0011",
+    "c050-p0015",
+    "c055-p0039"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "belcher",
+   "name": "Cape Belcher",
+   "lat": 77.5,
+   "lon": -95.0,
+   "region": "The far north",
+   "about": "Where the doctor hopes to find coal.",
+   "approx": true,
+   "named": [
+    "c031-p0011"
+   ],
+   "first": "c030-h"
+  },
+  {
+   "id": "providence",
+   "name": "Fort Providence and the Porpoise",
+   "lat": 83.58,
+   "lon": -120.25,
+   "region": "The far north",
+   "about": "The wreck and the snow-house built beside it, at the position given in the story.",
+   "major": true,
+   "named": [
+    "c031-p0056",
+    "c032-p0002",
+    "c033-p0042",
+    "c035-p0034",
+    "c036-p0077",
+    "c037-p0003",
+    "c038-p0009",
+    "c039-p0061",
+    "c040-h",
+    "c041-p0002",
+    "c042-p0006",
+    "c044-p0004",
+    "c045-p0006",
+    "c046-p0004",
+    "c047-p0031",
+    "c048-p0005",
+    "c049-p0001",
+    "c050-p0007",
+    "c051-p0002",
+    "c052-p0016",
+    "c053-p0003",
+    "c056-p0026",
+    "c057-p0046",
+    "c060-p0002"
+   ],
+   "first": "c031-p0056"
+  },
+  {
+   "id": "altharbor",
+   "name": "Altamont Harbor",
+   "lat": 84.9,
+   "lon": -118.58,
+   "region": "The far north",
+   "about": "The story puts it at 87°5′ N. It is shown at 84.9° N because the map cannot go past 85°.",
+   "approx": true,
+   "named": [
+    "c054-p0082",
+    "c055-p0001",
+    "c060-p0012",
+    "c061-p0020"
+   ],
+   "first": "c053-h"
+  },
+  {
+   "id": "queen",
+   "name": "Queen’s Island (North Pole)",
+   "lat": 84.9,
+   "lon": -90.0,
+   "region": "The far north",
+   "about": "The island of the story, at the Pole. It is shown at 84.9° N because the map cannot go past 85°.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c057-p0029",
+    "c059-p0046",
+    "c060-p0002",
+    "c061-p0020"
+   ],
+   "first": "c055-h"
+  },
+  {
+   "id": "eden",
+   "name": "Cape Eden",
+   "lat": 76.3,
+   "lon": -85.0,
+   "region": "The way home",
+   "about": "On the shore of Jones Sound.",
+   "approx": true,
+   "named": [
+    "c008-p0013",
+    "c060-p0024"
+   ],
+   "first": "c008-p0013"
+  },
+  {
+   "id": "horsburgh",
+   "name": "Cape Horsburgh",
+   "lat": 75.0,
+   "lon": -79.3,
+   "region": "The way home",
+   "about": "At the eastern end of North Devon.",
+   "approx": true,
+   "named": [
+    "c061-p0001"
+   ],
+   "first": "c060-p0024"
+  },
+  {
+   "id": "korsor",
+   "name": "Korsør",
+   "lat": 55.33,
+   "lon": 11.14,
+   "region": "The way home",
+   "about": "Danish port, spelled “Korsoeur” in the book.",
+   "named": [
+    "c061-p0013"
+   ],
+   "first": "c061-p0013"
+  },
+  {
+   "id": "kiel",
+   "name": "Kiel",
+   "lat": 54.32,
+   "lon": 10.14,
+   "region": "The way home",
+   "about": "Port in northern Germany.",
+   "named": [
+    "c061-p0013"
+   ],
+   "first": "c061-p0013"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.55,
+   "lon": 9.99,
+   "region": "The way home",
+   "about": "Passed through on the way to England.",
+   "named": [
+    "c061-p0013"
+   ],
+   "first": "c061-p0013"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "The way home",
+   "about": "Home of the Royal Geographical Society.",
+   "major": true,
+   "named": [
+    "c007-p0044",
+    "c013-p0064",
+    "c037-p0042",
+    "c043-p0039",
+    "c044-p0025",
+    "c049-p0076",
+    "c054-p0003",
+    "c055-p0028",
+    "c057-p0036",
+    "c061-p0013"
+   ],
+   "first": "c007-p0044"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c006-h",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "calf",
+    "malin",
+    "farewell"
+   ],
+   "label": "Out across the Atlantic"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "farewell"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "holsteinborg"
+  },
+  {
+   "at": "c008-h",
+   "kind": "route",
+   "route": [
+    "farewell",
+    "holsteinborg",
+    "disco",
+    "upernavik",
+    "thumb"
+   ],
+   "label": "Up the Greenland coast"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "disco"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "upernavik"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "thumb"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "capeyork"
+  },
+  {
+   "at": "c015-h",
+   "kind": "route",
+   "route": [
+    "thumb",
+    "capeyork",
+    "leopold"
+   ],
+   "label": "Into Lancaster Sound"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "leopold"
+  },
+  {
+   "at": "c016-h",
+   "kind": "route",
+   "route": [
+    "leopold",
+    "creswell",
+    "bellot",
+    "magpole",
+    "felix"
+   ],
+   "label": "South, then through Bellot Sound"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "bellot"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "felix"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "walker"
+  },
+  {
+   "at": "c019-h",
+   "kind": "route",
+   "route": [
+    "felix",
+    "walker",
+    "beechey"
+   ],
+   "label": "Back north to Beechey Island"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "beechey"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "baring"
+  },
+  {
+   "at": "c022-h",
+   "kind": "route",
+   "route": [
+    "beechey",
+    "baring",
+    "northumberland",
+    "winter"
+   ],
+   "label": "Up Wellington Channel"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "northumberland"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "winter"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "winter"
+  },
+  {
+   "at": "c030-h",
+   "kind": "route",
+   "route": [
+    "winter",
+    "belcher"
+   ],
+   "label": "Sledge journey for coal"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "belcher"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "winter"
+  },
+  {
+   "at": "c037-h",
+   "kind": "route",
+   "route": [
+    "winter",
+    "providence"
+   ],
+   "label": "March to the Porpoise"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "providence"
+  },
+  {
+   "at": "c053-h",
+   "kind": "route",
+   "route": [
+    "providence",
+    "altharbor"
+   ],
+   "label": "North by sledge"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "altharbor"
+  },
+  {
+   "at": "c055-h",
+   "kind": "route",
+   "route": [
+    "altharbor",
+    "queen"
+   ],
+   "label": "By boat to the Pole"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "queen"
+  },
+  {
+   "at": "c060-h",
+   "kind": "route",
+   "route": [
+    "queen",
+    "altharbor",
+    "providence",
+    "eden"
+   ],
+   "label": "Southward again"
+  },
+  {
+   "at": "c060-p0012",
+   "kind": "scene",
+   "place": "altharbor"
+  },
+  {
+   "at": "c060-p0024",
+   "kind": "route",
+   "route": [
+    "eden",
+    "horsburgh"
+   ],
+   "label": "Across North Devon"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "horsburgh"
+  },
+  {
+   "at": "c061-p0013",
+   "kind": "scene",
+   "place": "korsor"
+  },
+  {
+   "at": "c061-p0013",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c061-p0013",
+   "kind": "route",
+   "route": [
+    "horsburgh",
+    "korsor",
+    "kiel",
+    "hamburg",
+    "london"
+   ],
+   "label": "Home"
+  },
+  {
+   "at": "c061-p0023",
+   "kind": "scene",
+   "place": "liverpool"
+  }
+ ]
+}

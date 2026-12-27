@@ -12,7 +12,16 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The philosophers, heroes and tyrants Cicero cites, and the men of his own age. Tap a name to see who they are.",
+   "about": "The philosophers, heroes, and tyrants that Cicero cites, and the men of his own age; tap a name to see who they are.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Roman offices, Stoic terms, and the key words of Cicero’s argument, such as expediency, propriety, and mean duty; tap an underlined word to see its meaning.",
    "ai": true,
    "on": false
   }
@@ -20,11 +29,15 @@
  "extras": [
   {
    "file": "people.html",
-   "title": "Characters"
+   "title": "Who’s who"
   },
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [

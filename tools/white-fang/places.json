@@ -1,0 +1,318 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Mackenzie River to the Yukon and south to California.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are only rough guesses, and routes join stopping places in order without following the actual rivers or sea lanes.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "London",
+ "start": "mcgurry",
+ "view": {
+  "world": true,
+  "center": [
+   -132,
+   52
+  ],
+  "zoom": 2.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "mackenzie",
+   "The Mackenzie country",
+   [
+    "Mackenzie country"
+   ]
+  ],
+  [
+   "yukon",
+   "The Yukon and Alaska",
+   [
+    "Yukon and Alaska"
+   ]
+  ],
+  [
+   "california",
+   "California",
+   [
+    "California"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "mcgurry",
+   "name": "Fort McGurry",
+   "lat": 64.9,
+   "lon": -125.6,
+   "region": "Mackenzie country",
+   "names": [
+    "Fort McGurry",
+    "McGurry"
+   ],
+   "about": "The trading post Henry and Bill are struggling to reach. The book does not say where it is.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "mackenzie",
+   "name": "Mackenzie River",
+   "lat": 65.28,
+   "lon": -126.83,
+   "region": "Mackenzie country",
+   "names": [
+    "Mackenzie"
+   ],
+   "about": "The great river of the Canadian northwest. The lair and Grey Beaver’s village are near it; the book does not say exactly where.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "greatslave",
+   "name": "Great Slave Lake",
+   "lat": 61.5,
+   "lon": -114.0,
+   "region": "Mackenzie country",
+   "names": [
+    "Great Slave Lake"
+   ],
+   "about": "A large lake at the head of the Mackenzie, with villages Grey Beaver visits."
+  },
+  {
+   "id": "rockies",
+   "name": "The Rockies",
+   "lat": 67.7,
+   "lon": -136.3,
+   "region": "Mackenzie country",
+   "names": [
+    "Rockies"
+   ],
+   "about": "The mountain divide between the Mackenzie and the Yukon. The marked crossing point is a guess.",
+   "approx": true
+  },
+  {
+   "id": "porcupine",
+   "name": "Porcupine River",
+   "lat": 67.57,
+   "lon": -139.83,
+   "region": "Yukon and Alaska",
+   "names": [
+    "Porcupine"
+   ],
+   "about": "A tributary of the Yukon; Grey Beaver paddles down it after the ice breaks up."
+  },
+  {
+   "id": "fortyukon",
+   "name": "Fort Yukon",
+   "lat": 66.565,
+   "lon": -145.27,
+   "region": "Yukon and Alaska",
+   "names": [
+    "Fort Yukon"
+   ],
+   "about": "An old Hudson’s Bay Company post where the Porcupine joins the Yukon, just under the Arctic Circle.",
+   "major": true
+  },
+  {
+   "id": "circle",
+   "name": "Circle City",
+   "lat": 65.826,
+   "lon": -144.061,
+   "region": "Yukon and Alaska",
+   "names": [
+    "Circle City"
+   ],
+   "about": "A gold-mining town on the Yukon River in Alaska."
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "lat": 64.06,
+   "lon": -139.43,
+   "region": "Yukon and Alaska",
+   "names": [
+    "Dawson"
+   ],
+   "about": "The boom town of the Klondike gold rush, below Moosehide Mountain.",
+   "major": true
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "The port where the steamer from the north lands White Fang.",
+   "major": true
+  },
+  {
+   "id": "sanquentin",
+   "name": "San Quentin",
+   "lat": 37.939,
+   "lon": -122.488,
+   "region": "California",
+   "names": [
+    "San Quentin"
+   ],
+   "about": "The California state prison on San Francisco Bay."
+  },
+  {
+   "id": "sierravista",
+   "name": "Sierra Vista",
+   "lat": 37.27,
+   "lon": -121.96,
+   "region": "California",
+   "names": [
+    "Sierra Vista"
+   ],
+   "about": "Judge Scott’s country place in the Santa Clara Valley. London gives no exact spot.",
+   "approx": true,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "sanjose",
+   "name": "San Jose",
+   "lat": 37.338,
+   "lon": -121.886,
+   "region": "California",
+   "names": [
+    "San Jose"
+   ],
+   "about": "The town near Sierra Vista."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "mcgurry"
+  ],
+  [
+   6,
+   "down to the Mackenzie River",
+   "mackenzie"
+  ],
+  [
+   16,
+   "It was in a village at the Great Slave Lake",
+   "greatslave"
+  ],
+  [
+   17,
+   "The spring of the year was at hand",
+   "mackenzie"
+  ],
+  [
+   19,
+   "White Fang arrived at Fort Yukon",
+   "fortyukon"
+  ],
+  [
+   21,
+   "When the steamboat arrived at Dawson",
+   "dawson"
+  ],
+  [
+   27,
+   "White Fang landed from the steamer in San Francisco",
+   "sanfrancisco"
+  ],
+  [
+   28,
+   "which was the name of Judge Scott’s place",
+   "sierravista"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "When December was well along, Grey Beaver went",
+   [
+    "mackenzie",
+    "greatslave"
+   ],
+   "Up the Mackenzie by sled"
+  ],
+  [
+   17,
+   "Grey Beaver finished his long journey",
+   [
+    "greatslave",
+    "mackenzie"
+   ],
+   "Home to the village"
+  ],
+  [
+   19,
+   "across the Rockies, and down the Porcupine to the Yukon",
+   [
+    "mackenzie",
+    "rockies",
+    "porcupine",
+    "fortyukon"
+   ],
+   "Over the Rockies and down the Porcupine"
+  ],
+  [
+   21,
+   "Beauty Smith took passage for himself and White Fang",
+   [
+    "fortyukon",
+    "circle",
+    "dawson"
+   ],
+   "By steamboat up the Yukon to Dawson"
+  ],
+  [
+   26,
+   "The Aurora was the first steamboat of the year",
+   [
+    "dawson",
+    "sanfrancisco"
+   ],
+   "To the Outside (the book does not give the route)"
+  ],
+  [
+   27,
+   "He was put into a baggage-car",
+   [
+    "sanfrancisco",
+    "sierravista"
+   ],
+   "By train and carriage to Sierra Vista"
+  ]
+ ],
+ "mentions": [
+  [
+   13,
+   "on a trip up the Mackenzie to the Great Slave Lake",
+   "greatslave"
+  ],
+  [
+   24,
+   "reading the letter down in Circle City",
+   "circle"
+  ],
+  [
+   28,
+   "when he went to town, in to San Jose",
+   "sanjose"
+  ],
+  [
+   30,
+   "convict from San Quentin prison",
+   "sanquentin"
+  ]
+ ]
+}
