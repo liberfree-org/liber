@@ -1,0 +1,289 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From small-town Wisconsin to Chicago and beyond.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dreiser",
+ "start": "chicago",
+ "view": {
+  "center": [
+   -82,
+   42.5
+  ],
+  "zoom": 4.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "wisconsin",
+   "Wisconsin",
+   [
+    "Wisconsin"
+   ]
+  ],
+  [
+   "chicago",
+   "Chicago",
+   [
+    "Chicago"
+   ]
+  ],
+  [
+   "north",
+   "The way east",
+   [
+    "North"
+   ]
+  ],
+  [
+   "newyork",
+   "New York",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "other",
+   "Farther afield",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "columbia",
+   "name": "Columbia City",
+   "lat": 43.3,
+   "lon": -89.0,
+   "region": "Wisconsin",
+   "names": [
+    "Columbia City"
+   ],
+   "about": "Carrie’s home town, a small place in Wisconsin. It is not a town you will find on the map, so it is placed roughly.",
+   "fictional": true
+  },
+  {
+   "id": "waukesha",
+   "name": "Waukesha",
+   "lat": 43.012,
+   "lon": -88.231,
+   "region": "Wisconsin",
+   "names": [
+    "Waukesha"
+   ],
+   "about": "A Wisconsin town with mineral springs, then a summer resort for Chicago people."
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "lat": 43.039,
+   "lon": -87.906,
+   "region": "Wisconsin",
+   "names": [
+    "Milwaukee"
+   ],
+   "about": "Wisconsin’s largest city, on Lake Michigan."
+  },
+  {
+   "id": "lacrosse",
+   "name": "La Crosse",
+   "lat": 43.801,
+   "lon": -91.24,
+   "region": "Wisconsin",
+   "names": [
+    "La Crosse"
+   ],
+   "about": "A Mississippi River town on Drouet’s selling rounds."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.881,
+   "lon": -87.628,
+   "region": "Chicago",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The fast-growing city that draws Carrie from home. It passed a million people around 1890.",
+   "major": true
+  },
+  {
+   "id": "indianapolis",
+   "name": "Indianapolis",
+   "lat": 39.768,
+   "lon": -86.158,
+   "region": "Elsewhere",
+   "names": [
+    "Indianapolis"
+   ],
+   "about": "The capital of Indiana."
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "North",
+   "names": [
+    "Detroit"
+   ],
+   "about": "Michigan’s largest city, across the river from Canada."
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.501,
+   "lon": -73.567,
+   "region": "North",
+   "names": [
+    "Montreal"
+   ],
+   "about": "Then the largest city in Canada."
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.99,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "The country’s greatest city, with its theaters, hotels, and crowds along Broadway. Then it was mainly Manhattan and part of the mainland to the north.",
+   "major": true
+  },
+  {
+   "id": "brooklyn",
+   "name": "Brooklyn",
+   "lat": 40.68,
+   "lon": -73.955,
+   "region": "New York",
+   "names": [
+    "Brooklyn"
+   ],
+   "about": "A separate city until 1898, reached from Manhattan by bridge or ferry."
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "Elsewhere",
+   "names": [
+    "Philadelphia"
+   ],
+   "about": "Pennsylvania’s largest city."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Elsewhere",
+   "names": [
+    "London"
+   ],
+   "about": "The British capital, with its own theater district."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "columbia"
+  ],
+  [
+   1,
+   "The train was just pulling out of Waukesha",
+   "waukesha"
+  ],
+  [
+   1,
+   "They were nearing Chicago",
+   "chicago"
+  ],
+  [
+   28,
+   "train rolled into Detroit",
+   "detroit"
+  ],
+  [
+   29,
+   "train pulled safely into Montreal",
+   "montreal"
+  ],
+  [
+   29,
+   "enjoyed the entry into the latter city",
+   "newyork"
+  ],
+  [
+   40,
+   "He made his way there by horsecar and ferry",
+   "brooklyn"
+  ],
+  [
+   41,
+   null,
+   "brooklyn"
+  ],
+  [
+   41,
+   "He walked homeward in a blinding snowstorm",
+   "newyork"
+  ]
+ ],
+ "routes": [
+  [
+   28,
+   "To Detroit,” said Hurstwood",
+   [
+    "chicago",
+    "detroit",
+    "montreal"
+   ],
+   "The night train east and on into Canada"
+  ],
+  [
+   29,
+   "enjoyed the entry into the latter city",
+   [
+    "montreal",
+    "newyork"
+   ],
+   "Down the Hudson to New York"
+  ]
+ ],
+ "mentions": [
+  [
+   14,
+   "that La Crosse man",
+   "lacrosse"
+  ],
+  [
+   9,
+   "junket had been arranged to visit Philadelphia",
+   "philadelphia"
+  ],
+  [
+   32,
+   "I am just on here from Indianapolis",
+   "indianapolis"
+  ],
+  [
+   46,
+   "try subduing London",
+   "london"
+  ]
+ ]
+}

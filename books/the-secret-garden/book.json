@@ -189,10 +189,34 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Maria L. Kirk’s four color plates from the Stokes edition of 1911. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "India, Yorkshire dialect, moor and garden lore, servants, money and Edwardian customs, explained in a line or two, with pointers to what Burnett is doing.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The family and servants at Misselthwaite, the Sowerbys, and Dickon’s creatures. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Yorkshire speech, garden words, words from India, and everyday things of 1911.",
       "ai": true,
       "on": false
     },
@@ -226,6 +250,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -236,6 +264,22 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     },
     {
       "file": "end-liber.html",
@@ -249,5 +293,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

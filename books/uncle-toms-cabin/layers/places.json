@@ -1,0 +1,623 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Two journeys from a Kentucky farm: north toward Canada and south down the Mississippi.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "shelby",
+ "trail": false,
+ "author": "Stowe",
+ "view": {
+  "center": [
+   -86.5,
+   37.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "shelby",
+   "name": "The Shelby farm",
+   "lat": 38.52,
+   "lon": -83.86,
+   "region": "Kentucky",
+   "about": "Where the story begins, in a county the book leaves as “P——.” Its position here is only a guess.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [],
+   "first": "c002-h"
+  },
+  {
+   "id": "kentucky",
+   "name": "Kentucky",
+   "lat": 37.8,
+   "lon": -85.3,
+   "region": "Kentucky",
+   "about": "A slave state, separated from free Ohio by the river.",
+   "zoom": 6,
+   "named": [
+    "c002-p0001",
+    "c003-p0002",
+    "c008-p0022",
+    "c009-p0042",
+    "c010-p0013",
+    "c011-p0061",
+    "c012-p0001",
+    "c013-p0008",
+    "c014-p0001",
+    "c015-p0009",
+    "c018-p0012",
+    "c019-p0163",
+    "c023-h",
+    "c030-p0006",
+    "c032-p0007",
+    "c033-p0003",
+    "c034-p0063",
+    "c040-p0008",
+    "c043-p0056",
+    "c044-p0032",
+    "c047-p0037"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "crossing",
+   "name": "The Ohio River crossing",
+   "lat": 38.73,
+   "lon": -83.84,
+   "region": "Kentucky",
+   "about": "Eliza makes for the river near a village the book calls only “T——.” The spot shown is approximate.",
+   "approx": true,
+   "named": [
+    "c008-p0014",
+    "c047-p0003"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "birds",
+   "name": "Senator Bird’s house",
+   "lat": 39.0,
+   "lon": -83.7,
+   "region": "Ohio",
+   "about": "A comfortable home somewhere in Ohio, not far from the river.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "columbus",
+   "name": "Columbus",
+   "lat": 39.961,
+   "lon": -82.999,
+   "region": "Ohio",
+   "about": "The Ohio capital, where the state senate sits.",
+   "named": [
+    "c010-p0105"
+   ],
+   "first": "c010-p0105"
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "lat": 39.103,
+   "lon": -84.512,
+   "region": "Ohio",
+   "about": "The great river city on the free side of the Ohio. Stowe lived there for many years.",
+   "named": [
+    "c002-p0010",
+    "c009-p0056",
+    "c012-p0027",
+    "c044-p0026",
+    "c047-p0006"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "quakers",
+   "name": "The Quaker settlement",
+   "lat": 39.85,
+   "lon": -84.95,
+   "region": "Indiana",
+   "about": "A community of Friends in Indiana that shelters fugitives.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c018-p0012"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "sandusky",
+   "name": "Sandusky",
+   "lat": 41.449,
+   "lon": -82.708,
+   "region": "Ohio",
+   "about": "A port on Lake Erie, a way out to Canada.",
+   "named": [
+    "c009-p0070",
+    "c039-p0016"
+   ],
+   "first": "c009-p0070"
+  },
+  {
+   "id": "amherstburg",
+   "name": "Amherstburg",
+   "lat": 42.101,
+   "lon": -83.109,
+   "region": "Canada",
+   "about": "A town in Canada (now Ontario) where fugitives came ashore.",
+   "major": true,
+   "named": [
+    "c039-p0063",
+    "c045-p0002"
+   ],
+   "first": "c039-p0063"
+  },
+  {
+   "id": "canada",
+   "name": "Canada",
+   "lat": 43.4,
+   "lon": -80.5,
+   "region": "Canada",
+   "about": "Under British law, free ground.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c002-p0010",
+    "c004-p0041",
+    "c006-p0069",
+    "c010-p0093",
+    "c011-p0020",
+    "c012-p0073",
+    "c014-p0003",
+    "c016-p0002",
+    "c018-p0003",
+    "c039-p0030",
+    "c044-p0040",
+    "c045-p0002",
+    "c047-p0029"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.508,
+   "lon": -73.562,
+   "region": "Canada",
+   "about": "A city in what is now Quebec.",
+   "named": [
+    "c045-p0002"
+   ],
+   "first": "c045-p0002"
+  },
+  {
+   "id": "washingtonky",
+   "name": "Washington, Kentucky",
+   "lat": 38.616,
+   "lon": -83.808,
+   "region": "Kentucky",
+   "about": "A small town near the Ohio where Haley attends a sale at the courthouse.",
+   "named": [
+    "c013-p0008"
+   ],
+   "first": "c011-p0055"
+  },
+  {
+   "id": "louisville",
+   "name": "Louisville",
+   "lat": 38.256,
+   "lon": -85.751,
+   "region": "Kentucky",
+   "about": "Kentucky’s river port on the Ohio.",
+   "named": [
+    "c013-p0107",
+    "c023-p0039",
+    "c024-p0003"
+   ],
+   "first": "c013-p0053"
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.954,
+   "lon": -90.07,
+   "region": "Louisiana",
+   "about": "The great port and slave market of the South, and the St. Clares’ home.",
+   "major": true,
+   "via": {
+    "louisville": [
+     [
+      -86.5,
+      37.9
+     ],
+     [
+      -88.1,
+      37.6
+     ],
+     [
+      -89.17,
+      37.0
+     ],
+     [
+      -89.7,
+      36.0
+     ],
+     [
+      -90.1,
+      35.1
+     ],
+     [
+      -91.0,
+      33.5
+     ],
+     [
+      -90.9,
+      32.35
+     ],
+     [
+      -91.4,
+      31.56
+     ],
+     [
+      -91.2,
+      30.45
+     ]
+    ]
+   },
+   "named": [
+    "c009-p0042",
+    "c015-p0011",
+    "c016-p0012",
+    "c018-p0012",
+    "c019-p0128",
+    "c021-p0092",
+    "c029-p0033",
+    "c030-p0005",
+    "c032-p0001",
+    "c033-p0005",
+    "c034-p0042",
+    "c036-p0048",
+    "c043-p0007",
+    "c044-p0055",
+    "c045-p0035",
+    "c047-p0003"
+   ],
+   "first": "c009-p0042"
+  },
+  {
+   "id": "pontchartrain",
+   "name": "Lake Pontchartrain",
+   "lat": 30.035,
+   "lon": -90.1,
+   "region": "Louisiana",
+   "about": "The St. Clares’ summer villa stands by the lake, just north of the city.",
+   "approx": true,
+   "named": [
+    "c016-p0004",
+    "c024-p0009",
+    "c034-p0081"
+   ],
+   "first": "c016-p0004"
+  },
+  {
+   "id": "redriver",
+   "name": "The Red River",
+   "lat": 31.76,
+   "lon": -93.09,
+   "region": "Louisiana",
+   "about": "A winding tributary of the Mississippi system leading into cotton country.",
+   "approx": true,
+   "named": [
+    "c009-p0022",
+    "c032-p0082",
+    "c033-p0003",
+    "c041-p0071",
+    "c043-p0003",
+    "c044-p0024"
+   ],
+   "first": "c009-p0022"
+  },
+  {
+   "id": "legree",
+   "name": "Legree’s plantation",
+   "lat": 31.95,
+   "lon": -93.33,
+   "region": "Louisiana",
+   "about": "A remote and run-down cotton plantation up the Red River.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c034-p0004",
+    "c044-p0030"
+   ],
+   "first": "c033-p0003"
+  },
+  {
+   "id": "natchez",
+   "name": "Natchez",
+   "lat": 31.56,
+   "lon": -91.403,
+   "region": "Mississippi",
+   "about": "A river town with a large slave market.",
+   "named": [
+    "c002-p0051",
+    "c006-p0005",
+    "c009-p0012"
+   ],
+   "first": "c002-p0051"
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "lat": 44.0,
+   "lon": -72.7,
+   "region": "New England",
+   "about": "Miss Ophelia’s home state in New England.",
+   "zoom": 6,
+   "named": [
+    "c016-p0002",
+    "c017-p0079",
+    "c019-p0086",
+    "c021-p0067",
+    "c030-p0059",
+    "c045-p0053",
+    "c047-p0017"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "france",
+   "name": "France",
+   "lat": 46.6,
+   "lon": 2.4,
+   "region": "Europe",
+   "about": "Across the Atlantic.",
+   "zoom": 5,
+   "named": [
+    "c024-p0067",
+    "c025-p0048",
+    "c045-p0028"
+   ],
+   "first": "c024-p0067"
+  },
+  {
+   "id": "liberia",
+   "name": "Liberia",
+   "lat": 6.31,
+   "lon": -10.8,
+   "region": "Africa",
+   "about": "A young republic on the coast of West Africa.",
+   "zoom": 5,
+   "named": [
+    "c045-p0040",
+    "c047-p0027"
+   ],
+   "first": "c045-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "shelby"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "shelby"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "shelby",
+    "crossing"
+   ],
+   "label": "Eliza’s flight to the river"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "crossing"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "birds"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "shelby"
+  },
+  {
+   "at": "c011-p0055",
+   "kind": "route",
+   "route": [
+    "shelby",
+    "washingtonky"
+   ],
+   "label": "Tom leaves with Haley"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "kentucky"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "washingtonky"
+  },
+  {
+   "at": "c013-p0053",
+   "kind": "route",
+   "route": [
+    "washingtonky",
+    "louisville",
+    "neworleans"
+   ],
+   "label": "Down the Ohio and Mississippi"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "quakers"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "quakers"
+  },
+  {
+   "at": "c018-p0157",
+   "kind": "route",
+   "route": [
+    "quakers",
+    "sandusky"
+   ],
+   "label": "North toward Lake Erie"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "shelby"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "pontchartrain"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "pontchartrain"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "redriver"
+  },
+  {
+   "at": "c033-p0003",
+   "kind": "route",
+   "route": [
+    "neworleans",
+    "redriver",
+    "legree"
+   ],
+   "label": "Up the Red River"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "legree"
+  },
+  {
+   "at": "c039-p0003",
+   "kind": "scene",
+   "place": "sandusky"
+  },
+  {
+   "at": "c039-p0063",
+   "kind": "scene",
+   "place": "amherstburg"
+  },
+  {
+   "at": "c039-p0063",
+   "kind": "route",
+   "route": [
+    "sandusky",
+    "amherstburg"
+   ],
+   "label": "Across the lake to Canada"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "legree"
+  },
+  {
+   "at": "c043-p0058",
+   "kind": "scene",
+   "place": "legree"
+  },
+  {
+   "at": "c045-p0006",
+   "kind": "scene",
+   "place": "montreal"
+  },
+  {
+   "at": "c045-p0006",
+   "kind": "route",
+   "route": [
+    "amherstburg",
+    "montreal"
+   ],
+   "label": "To Montreal"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "shelby"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "cincinnati"
+  }
+ ]
+}

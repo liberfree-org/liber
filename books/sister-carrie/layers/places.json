@@ -1,0 +1,339 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From small-town Wisconsin to Chicago and beyond.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chicago",
+ "author": "Dreiser",
+ "view": {
+  "center": [
+   -82,
+   42.5
+  ],
+  "zoom": 4.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "columbia",
+   "name": "Columbia City",
+   "lat": 43.3,
+   "lon": -89.0,
+   "region": "Wisconsin",
+   "about": "Carrie’s home town, a small place in Wisconsin. It is not a town you will find on the map, so it is placed roughly.",
+   "fictional": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0028",
+    "c004-p0049",
+    "c006-p0018",
+    "c007-p0022",
+    "c012-p0035",
+    "c026-p0020",
+    "c044-p0074"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "waukesha",
+   "name": "Waukesha",
+   "lat": 43.012,
+   "lon": -88.231,
+   "region": "Wisconsin",
+   "about": "A Wisconsin town with mineral springs, then a summer resort for Chicago people.",
+   "named": [
+    "c001-p0007",
+    "c020-p0029",
+    "c022-p0017"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "lat": 43.039,
+   "lon": -87.906,
+   "region": "Wisconsin",
+   "about": "Wisconsin’s largest city, on Lake Michigan.",
+   "named": [
+    "c005-p0022"
+   ],
+   "first": "c005-p0022"
+  },
+  {
+   "id": "lacrosse",
+   "name": "La Crosse",
+   "lat": 43.801,
+   "lon": -91.24,
+   "region": "Wisconsin",
+   "about": "A Mississippi River town on Drouet’s selling rounds.",
+   "named": [
+    "c014-p0039"
+   ],
+   "first": "c014-p0039"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.881,
+   "lon": -87.628,
+   "region": "Chicago",
+   "about": "The fast-growing city that draws Carrie from home. It passed a million people around 1890.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0002",
+    "c003-p0041",
+    "c005-p0007",
+    "c007-p0015",
+    "c010-p0006",
+    "c011-p0037",
+    "c015-p0070",
+    "c016-p0001",
+    "c022-p0061",
+    "c026-p0017",
+    "c028-p0031",
+    "c029-p0055",
+    "c030-p0001",
+    "c031-p0005",
+    "c032-p0001",
+    "c033-p0003",
+    "c034-p0001",
+    "c035-p0051",
+    "c036-p0117",
+    "c037-p0012",
+    "c038-p0076",
+    "c041-p0083",
+    "c042-p0078",
+    "c044-p0093",
+    "c045-p0002",
+    "c046-p0011",
+    "c047-p0092"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "indianapolis",
+   "name": "Indianapolis",
+   "lat": 39.768,
+   "lon": -86.158,
+   "region": "Elsewhere",
+   "about": "The capital of Indiana.",
+   "named": [
+    "c032-p0043"
+   ],
+   "first": "c032-p0043"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "North",
+   "about": "Michigan’s largest city, across the river from Canada.",
+   "named": [
+    "c022-p0061",
+    "c027-p0089",
+    "c028-p0014"
+   ],
+   "first": "c022-p0061"
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.501,
+   "lon": -73.567,
+   "region": "North",
+   "about": "Then the largest city in Canada.",
+   "named": [
+    "c027-p0094",
+    "c028-p0075",
+    "c029-p0003",
+    "c036-p0097"
+   ],
+   "first": "c027-p0094"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.99,
+   "region": "New York",
+   "about": "The country’s greatest city, with its theaters, hotels, and crowds along Broadway. Then it was mainly Manhattan and part of the mainland to the north.",
+   "major": true,
+   "named": [
+    "c001-p0023",
+    "c015-p0029",
+    "c026-p0033",
+    "c028-p0075",
+    "c029-p0077",
+    "c030-p0001",
+    "c031-p0001",
+    "c032-p0002",
+    "c033-p0052",
+    "c034-p0004",
+    "c036-p0022",
+    "c037-p0027",
+    "c039-p0033",
+    "c040-p0095",
+    "c041-p0052",
+    "c043-p0042",
+    "c046-p0001",
+    "c047-p0001"
+   ],
+   "first": "c001-p0023"
+  },
+  {
+   "id": "brooklyn",
+   "name": "Brooklyn",
+   "lat": 40.68,
+   "lon": -73.955,
+   "region": "New York",
+   "about": "A separate city until 1898, reached from Manhattan by bridge or ferry.",
+   "named": [
+    "c034-p0092",
+    "c040-p0047",
+    "c041-p0164",
+    "c042-p0001",
+    "c045-p0136"
+   ],
+   "first": "c034-p0092"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "Elsewhere",
+   "about": "Pennsylvania’s largest city.",
+   "named": [
+    "c009-p0057"
+   ],
+   "first": "c009-p0057"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Elsewhere",
+   "about": "The British capital, with its own theater district.",
+   "named": [
+    "c046-p0098"
+   ],
+   "first": "c046-p0098"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "columbia"
+  },
+  {
+   "at": "c001-p0007",
+   "kind": "scene",
+   "place": "waukesha"
+  },
+  {
+   "at": "c001-p0044",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c009-p0057",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c014-p0039",
+   "kind": "mention",
+   "place": "lacrosse"
+  },
+  {
+   "at": "c028-p0077",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "detroit",
+    "montreal"
+   ],
+   "label": "The night train east and on into Canada"
+  },
+  {
+   "at": "c028-p0106",
+   "kind": "scene",
+   "place": "detroit"
+  },
+  {
+   "at": "c029-p0003",
+   "kind": "scene",
+   "place": "montreal"
+  },
+  {
+   "at": "c029-p0138",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c029-p0138",
+   "kind": "route",
+   "route": [
+    "montreal",
+    "newyork"
+   ],
+   "label": "Down the Hudson to New York"
+  },
+  {
+   "at": "c032-p0043",
+   "kind": "mention",
+   "place": "indianapolis"
+  },
+  {
+   "at": "c040-p0094",
+   "kind": "scene",
+   "place": "brooklyn"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "brooklyn"
+  },
+  {
+   "at": "c041-p0220",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c046-p0099",
+   "kind": "mention",
+   "place": "london"
+  }
+ ]
+}
