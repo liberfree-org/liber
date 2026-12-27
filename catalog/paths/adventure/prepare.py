@@ -96,7 +96,137 @@ BOOKS = {
     "a-gentleman-of-france": dict(heads=["h2"], start=r"^CHAPTER I\."),
     "the-sea-lady": dict(heads=["h2"], start="^CHAPTER THE FIRST", strip=r"^CHAPTER THE \w+\.?\s+", sub="^[IVXL]+$", stop="^Transcriber"),
     "the-phantom-ship": dict(heads=["h2", "h3"], start="^Chapter I$"),
+    "rob-roy": dict(stars=True, heads=["h2"], start="^VOLUME ONE$", part="^VOLUME (ONE|TWO)$", skip="^ROB ROY$", ords=True, sub=".",
+        titles={"Volume One": "Epigraph", "Introduction—-(1829)": "Introduction (1829)"},
+        retag=[(r"No\. (II|IV|V)|COPY OF GRAHAME|THE DUKE OF MONTROSE TO|Note [A-I]\.|STATE PAPER", "h5")]),
+    "the-heart-of-midlothian": dict(stars=True, heads=["h2"], start="^EDITOR.S INTRODUCTION", ords=True, sub=".", part=r"^VOLUME I+\.$",
+        retag=[(r"NOTE [A-T]\b|POSTSCRIPT", "h5")],
+        titles={"Introduction to the Heart of Mid-Lothian—(1830)": "Introduction to the Heart of Mid-Lothian (1830)"},
+        reword=[("THE HEART OF MIDLOTHIAN", "VOLUME I."), (r"THE HEART OF MID-LOTHIAN,\s+VOLUME II\.", "VOLUME II.")]),
+    "old-mortality": dict(brackets=dict(pat=r"\[Note: "), heads=["h2"], start="^EDITOR.S INTRODUCTION", part=r"^VOLUME I+\.$", sub="^Preliminary"),
+    "the-antiquary": dict(stars=True, heads=["h2"], start="^VOLUME ONE$", part="^VOLUME (ONE|TWO)$", ords=True, sub="^(BLEW|The Fortunes)",
+        titles={"Volume One": "Epigraph"}, reword=[("VOLUME II\\.", "VOLUME TWO")]),
+    "guy-mannering": dict(brackets=dict(pat=r"\[(Footnote: |Dr\. John Brown)"), heads=["h2"], start="^VOLUME I$", part="^VOLUME I+$", sub="^ADDITIONAL",
+        skip=r"^(TO|GUY MANNERING\.|THE ASTROLOGER|BY SIR WALTER SCOTT)$", titles={"Volume I": "Epigraph"},
+        fixes=[("<p>\n      THE END\n    </p>", "")], retag=[("NOTES TO VOLUME", "h2")]),
+    "redgauntlet": dict(brackets=dict(pat=r"\[(?!\d+\])", skip="the Chevalier|To carry on"), heads=["h2"], start="^INTRODUCTION", sub="."),
+    "woodstock": dict(heads=["h2"], start="^INTRODUCTION", titles={"Introduction—(1832.)": "Introduction (1832)"}, skip=r"^WOODSTOCK\.$", ords=True, sub=".", retag=[("THE PREFACE TO THE", "h5")]),
+    "moonfleet": dict(heads=["h2", "h5"], start="^CHAPTER 1$", text=r"^(SACRED|G\.|HOLDERNESSE)", label=r"(CHAPTER\s+)(\d+)"),
+    "peter-simple": dict(heads=["h3"], start=r"^Chapter One\.", sub="."),
+    "masterman-ready": dict(heads=["h3"], start=r"^Chapter One\.", sub="."),
+    "desert-gold": dict(heads=["h3"], start="^PROLOGUE", sub="."),
+    "the-border-legion": dict(heads=["h2"], start="^1$", label=r"(\d+)"),
+    "smoke-bellew": dict(heads=["h2"], start=r"^I\. THE TASTE", strip=r"^[IVXLC]+\.\s+", sub="."),
+    "the-mysterious-rider": dict(quotes=True, heads=["h2"], start=r"^CHAPTER I\b"),
+    "the-new-machiavelli": dict(heads=["h1", "h2"], start="^BOOK THE FIRST", part="^BOOK THE", strip=r"^CHAPTER THE \w+ ~~ ", sub="."),
+    "count-hannibal": dict(heads=["h2"], start=CH1, strip=NUM),
 }
+
+
+ORD = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth".split()
+
+
+def ordinal(m):
+    """CHAPTER THE THIRTY SECOND -> CHAPTER XXXII"""
+    w = re.findall(r"[a-z]+", m[2].lower())
+    n = 0
+    for x in w:
+        n += {"twenty": 20, "twentieth": 20, "thirty": 30, "thirtieth": 30, "thirteeth": 13}.get(x) or next(
+            (i for i, o in enumerate(ORD, 1) if x == o or (x[-4:] == "teen" and o == x + "th")), 0)
+    if not n:
+        return m[0]
+    r = "X" * (n // 10) + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10]
+    return m[1] + "CHAPTER " + r + m[3]
+
+
+def stars(raw, slug):
+    """Scott's notes: a paragraph "* words" under the page whose line ends in "word,*" -> a numbered note."""
+    toks = [(m.start(), m.end(), m[3], m[1]) for m in re.finditer(r"<(p|pre)([^>]*)>\s*(\*{1,4})(?=[^*]).*?</\1>", raw, re.S)
+            if not re.fullmatch(r"[*\s]+", re.sub("<[^>]+>", "", m[0]))]
+    spans = [(a, b) for a, b, *_ in toks]
+    marks = [(m.start(), m.end(), m[0], None) for m in re.finditer(r"(?<![*])\*{1,4}(?![*]|\s+\*)", raw)
+             if not any(a <= m.start() < b for a, b in spans)]
+    open_, pairs, lost = [], [], []
+    for x in sorted(toks + marks):
+        if x[3] is None:
+            open_.append(x)
+            continue
+        hit = next((o for o in reversed(open_) if o[2] == x[2]), None)
+        if hit and x[0] - hit[0] < 9000:
+            open_.remove(hit)
+            pairs.append((hit, x))
+        else:
+            lost.append(re.sub(r"\s+", " ", re.sub("<[^>]+>", "", raw[x[0]:x[1]]))[:70])
+    order = [h[0] for h, _ in pairs]
+    print(f"   stars {slug}: {len(pairs)} notes, unmatched notes {lost}, unmatched marks",
+          [re.sub(r"\s+", " ", raw[o[0] - 30:o[1] + 5]) for o in open_], "" if order == sorted(order) else "OUT OF ORDER")
+    edits = [(h[0], h[1], '<a class="fnanchor">[*]</a>') for h, _ in pairs]
+    for _, n in pairs:
+        s = re.sub(r"^(<[^>]+>\s*)\*+\s*", r"\1", raw[n[0]:n[1]])
+        if s.startswith("<pre"):    # prose set as <pre>; what follows a blank line is the story again
+            note, *rest = re.split(r"\n\s*\n", re.sub(r"</?pre[^>]*>", "", s).strip())
+            edits.append((n[0], n[1], f'<div class="footnote"><p>{note}</p></div>' + "".join(f"\n<p>{x}</p>" for x in rest)))
+            continue
+        edits.append((n[0], n[1], f'<div class="footnote">{s}</div>'))
+    for a, b, s in sorted(edits, reverse=True):
+        raw = raw[:a] + s + raw[b:]
+    return raw
+
+
+def brackets(raw, slug, o):
+    """Notes the Gutenberg file prints in the text as [Note: …] or [Footnote: …] -> numbered notes again."""
+    out, i, n, kept = [], 0, 0, []
+    while True:
+        m = re.compile(o["pat"]).search(raw, i)
+        if not m:
+            break
+        depth, e = 0, m.start()
+        while True:    # the closing bracket, past any nested pair
+            depth += {"[": 1, "]": -1}.get(raw[e], 0)
+            e += 1
+            if not depth:
+                break
+        body = raw[m.start() + 1:e - 1]
+        flat = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", body))
+        if re.match(o.get("skip", "$^"), flat) or len(flat) < 8 or re.match(r"/?(START|END)|\W*Illus", flat):
+            kept.append(flat[:50])
+            out.append(raw[i:e])
+            i = e
+            continue
+        n += 1
+        body = re.sub(r"^\s*(Foot)?[Nn]ote:\s*", "", body)
+        before = "".join(out) + raw[i:m.start()]
+        own = re.search(r"\s*<(p|pre)[^>]*>\s*$", before)
+        end = re.compile(r"\s*\.?\s*</(p|pre)>").match(raw, e) if own else None
+        if own and end:    # the note stands alone: its number goes to the end of the paragraph before
+            if "." in end[0]:
+                body += "."
+            before = before[:own.start()]
+            j = max(before.rfind("</p>"), before.rfind("</pre>"))
+            before = before[:j].rstrip() + '<a class="fnanchor">[*]</a>' + before[j:]
+            i = end.end()
+        else:
+            stop = re.compile(r"(</blockquote>|</p>|</pre>)").search(raw, e)
+            before = before.rstrip() + '<a class="fnanchor">[*]</a>'
+            tail = raw[e:stop.end()]
+            if re.search(o["pat"], tail):    # another note in the same paragraph
+                tail = tail[:re.search(o["pat"], tail).start()]
+            before += tail
+            i = e + len(tail)
+        out = [before]
+        paras = [x.strip() for x in re.split(r"</?p[^>]*>|</?pre[^>]*>|\n\s*\n", body) if x.strip()]
+        NOTES.append('<div class="footnote">' + "".join(f"<p>{x}</p>" for x in paras) + "</div>")
+    raw = "".join(out) + raw[i:]
+    j = raw.find('<div id="pg-end-separator"')
+    j = j if j > 0 else raw.rfind("*** END OF")
+    j = raw.rfind("</p>", 0, j) + 4 if j > 0 else len(raw)
+    raw = raw[:j] + "\n" + "\n".join(NOTES) + raw[j:]
+    NOTES.clear()
+    print(f"   brackets {slug}: {n} notes, kept in the text: {kept}")
+    return raw
+
+
+NOTES = []
 
 
 def cards(m):
@@ -124,12 +254,36 @@ def main(src, out, *slugs):
         if 'class="fnanchor"' not in raw and 'class="footnote"' in raw:    # bare [1] or [*] marks
             parts = re.split(r'(<div class="footnote">.*?</div>)', raw, flags=re.S)
             raw = "".join(x if i % 2 else re.sub(r"\[(\d|\*)\]", r'<a class="fnanchor">[\1]</a>', x) for i, x in enumerate(parts))
-        for bad, good in typos.get(slug, []):    # plain scanning errors, each found exactly once
-            hits = re.findall(r"(?<![A-Za-z])" + r"\s+".join(map(re.escape, bad.split())) + r"(?![A-Za-z])", raw)
-            if len(set(hits)) != 1:
-                print(f"   typo not found once: {slug}: {bad} ({len(hits)})")
-            for h in hits:
-                raw = raw.replace(h, good)
+        def fix_typos(raw, when):
+            for bad, good in typos.get(slug + when, []):    # plain scanning errors, each found exactly once
+                hits = re.findall(r"(?<![A-Za-z])" + r"\s+".join(map(re.escape, bad.split())) + r"(?![A-Za-z])", raw)
+                if len(set(hits)) != 1:
+                    print(f"   typo not found once: {slug}: {bad} ({len(hits)})")
+                for h in hits:
+                    raw = raw.replace(h, good)
+            return raw
+        raw = fix_typos(raw, " before notes")    # corrections the star notes depend on
+        if BOOKS[slug].get("brackets"):
+            raw = brackets(raw, slug, BOOKS[slug]["brackets"])
+        if BOOKS[slug].get("stars"):
+            raw = stars(raw, slug)
+        if BOOKS[slug].get("ords"):
+            raw = re.sub(r"(<h2[^>]*>\s*(?:<a [^>]*>\s*</a>\s*)?)CHAPTER ((?:THE )?[A-Z -]+?)\.?(\s*</h2>)", ordinal, raw)
+        for a, b in BOOKS[slug].get("reword", []):
+            raw = re.sub(rf"(<h2[^>]*>\s*(?:<a [^>]*>\s*</a>\s*)?){a}(\s*</h2>)", rf"\g<1>{b}\g<2>", raw)
+        for pat, tag in BOOKS[slug].get("retag", []):
+            raw = re.sub(rf"<h[1-6][^>]*>(\s*(?:<a [^>]*>\s*</a>\s*)?(?:{pat}).*?)</h[1-6]>", rf"<{tag}>\g<1></{tag}>", raw, flags=re.S)
+        if slug == "desert-gold":    # the prologue's own numbered sections
+            a, b = raw.index("PROLOGUE"), raw.index("OLD FRIENDS")
+            b = raw.rindex("<h3", 0, b)
+            raw = raw[:a] + re.sub(r"<h3[^>]*>(.*?)</h3>", r"<h5>\1</h5>", raw[a:b], flags=re.S) + raw[b:]
+        raw = re.sub(r"\|\s*<a [^>]*>Chapter 1</a>\s*\|(\s*(<br\s*/?>)?\s*\|\s*<a [^>]*>Chapter \d+</a>\s*\|)+", "", raw)    # a chapter list after the last line
+        raw = re.sub(r"—+-(?=[\w“‘ ,.;:?!”’])", lambda m: m[0][:-1], raw)    # "—-": one dash typed twice
+        raw = re.sub(r"(?<!\w)_(\w+)_(?!\w)", r"<i>\1</i>", raw)
+        if BOOKS[slug].get("quotes"):    # letters set as loose lines with <br><br> between the paragraphs
+            raw = re.sub(r"<blockquote><div>(?!\s*<)(.*?)</div>\s*</blockquote>", lambda m: "<blockquote>" + "".join(
+                f"<p>{x.strip()}</p>" for x in re.split(r"(?:<br\s*/?>\s*)+", m[1]) if x.strip()) + "</blockquote>", raw, flags=re.S)
+        raw = fix_typos(raw, "")
         (tmp / f"{slug}.html").write_text(raw, encoding="utf-8")
         p = base.Prep(BOOKS[slug])
         p.run([tmp / f"{slug}.html"])
