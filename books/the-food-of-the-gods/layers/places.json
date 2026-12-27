@@ -1,0 +1,716 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Kent countryside and the London of the story, with the few places farther off.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "sloane",
+ "author": "Wells",
+ "view": {
+  "center": [
+   0.05,
+   51.37
+  ],
+  "zoom": 8.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "sloane",
+   "name": "Sloane Street",
+   "lat": 51.4955,
+   "lon": -0.1591,
+   "region": "london",
+   "about": "Bensington’s flat, where the Food is named.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0013",
+    "c004-p0048",
+    "c005-p0020"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.5126,
+   "lon": -0.1446,
+   "region": "london",
+   "about": "Redwood’s college is here in the story; the college is invented.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0007"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "kensington",
+   "name": "West Kensington",
+   "lat": 51.4907,
+   "lon": -0.2064,
+   "region": "london",
+   "about": "The Redwoods’ neighborhood, where the giant nursery is built.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0181"
+   ],
+   "first": "c005-p0163"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "london",
+   "about": "The station for Kent.",
+   "zoom": 14,
+   "named": [
+    "c004-p0125"
+   ],
+   "first": "c004-p0125"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "london",
+   "about": "A giant wasp drops into its courtyard.",
+   "zoom": 15,
+   "named": [
+    "c003-p0118"
+   ],
+   "first": "c003-p0118"
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.513,
+   "lon": -0.305,
+   "region": "london",
+   "about": "Where Cossar’s men come from, and later one of the places the Food breaks out.",
+   "zoom": 12,
+   "named": [
+    "c004-p0126",
+    "c006-p0020"
+   ],
+   "first": "c004-p0126"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "london",
+   "about": "Baby Redwood’s airings; later, the scene of an angry meeting.",
+   "zoom": 13,
+   "named": [
+    "c005-p0182",
+    "c006-p0023"
+   ],
+   "first": "c005-p0182"
+  },
+  {
+   "id": "newkent",
+   "name": "New Kent Road",
+   "lat": 51.4942,
+   "lon": -0.0912,
+   "region": "london",
+   "about": "Where the narrator always pictures young Caddles in London.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c013-p0016"
+   ],
+   "first": "c013-p0007"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.51,
+   "lon": -0.1345,
+   "region": "london",
+   "about": "Caddles watches the crowds and the flashing signs at night.",
+   "zoom": 15,
+   "named": [
+    "c013-p0049"
+   ],
+   "first": "c013-p0049"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5313,
+   "lon": -0.157,
+   "region": "london",
+   "about": "Caddles sleeps here for an hour or so.",
+   "zoom": 13,
+   "named": [
+    "c013-p0073"
+   ],
+   "first": "c013-p0073"
+  },
+  {
+   "id": "harrow",
+   "name": "Harrow Road",
+   "lat": 51.524,
+   "lon": -0.193,
+   "region": "london",
+   "about": "The bakers’ shops where hunger overtakes Caddles.",
+   "zoom": 14,
+   "named": [
+    "c013-p0078"
+   ],
+   "first": "c013-p0074"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.5716,
+   "lon": -0.1466,
+   "region": "london",
+   "about": "A hill overlooking London.",
+   "zoom": 13,
+   "named": [
+    "c013-p0081"
+   ],
+   "first": "c013-p0074"
+  },
+  {
+   "id": "farm",
+   "name": "Hickleybrow and the Experimental Farm",
+   "lat": 51.29,
+   "lon": 0.19,
+   "region": "kent",
+   "about": "Invented village and farm. Placed roughly, in the North Downs country of west Kent.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-h",
+    "c004-p0155",
+    "c005-p0001",
+    "c006-p0020",
+    "c008-p0001",
+    "c009-p0021",
+    "c011-p0012",
+    "c014-p0047"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "eyebright",
+   "name": "Cheasing Eyebright",
+   "lat": 51.31,
+   "lon": 0.14,
+   "region": "kent",
+   "about": "Invented village, nine miles from the farm in the story. Its spot here is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0142",
+    "c004-p0347",
+    "c008-p0010",
+    "c009-p0005",
+    "c011-p0010",
+    "c013-p0001",
+    "c014-p0045"
+   ],
+   "first": "c003-p0142"
+  },
+  {
+   "id": "dunton",
+   "name": "Dunton Green",
+   "lat": 51.296,
+   "lon": 0.171,
+   "region": "kent",
+   "about": "Where Bensington hires the Skinners.",
+   "zoom": 7,
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "sevenoaks",
+   "name": "Sevenoaks",
+   "lat": 51.272,
+   "lon": 0.19,
+   "region": "kent",
+   "about": "The Cossar sons’ great house and works stand in the hills just north of the town.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0114",
+    "c011-p0022",
+    "c013-p0013"
+   ],
+   "first": "c003-p0114"
+  },
+  {
+   "id": "tonbridge",
+   "name": "Tonbridge",
+   "lat": 51.196,
+   "lon": 0.275,
+   "region": "kent",
+   "about": "A wasp is seen on the road from Sevenoaks.",
+   "zoom": 7,
+   "named": [
+    "c003-p0114",
+    "c011-p0010"
+   ],
+   "first": "c003-p0114"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.263,
+   "region": "kent",
+   "about": "A spa town, with its Pantiles and mineral water.",
+   "zoom": 7,
+   "named": [
+    "c003-p0164",
+    "c006-p0052"
+   ],
+   "first": "c003-p0164"
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.529,
+   "region": "kent",
+   "about": "The first giant wasp is shot on an estate nearby.",
+   "zoom": 7,
+   "named": [
+    "c003-p0110",
+    "c004-p0176"
+   ],
+   "first": "c003-p0110"
+  },
+  {
+   "id": "whitstable",
+   "name": "Whitstable",
+   "lat": 51.361,
+   "lon": 1.025,
+   "region": "kent",
+   "about": "A wasp kills a puppy near this coastal town.",
+   "zoom": 7,
+   "named": [
+    "c003-p0119",
+    "c008-p0060"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "keston",
+   "name": "Keston",
+   "lat": 51.364,
+   "lon": 0.027,
+   "region": "kent",
+   "about": "Winkles’s summer cottage, beside the common.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001",
+    "c015-p0011"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "chislehurst",
+   "name": "Chislehurst",
+   "lat": 51.417,
+   "lon": 0.069,
+   "region": "kent",
+   "about": "On the railway from Kent to London, near the Giants’ pit of shelter.",
+   "zoom": 7,
+   "named": [
+    "c011-p0026",
+    "c014-p0084",
+    "c015-p0007"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "kent",
+   "about": "Where a released prisoner starts his journey to London.",
+   "zoom": 7,
+   "named": [
+    "c002-p0005",
+    "c009-p0021",
+    "c011-p0001"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.167,
+   "region": "kent",
+   "about": "On the line from Dover.",
+   "zoom": 7,
+   "named": [
+    "c011-p0004"
+   ],
+   "first": "c011-p0004"
+  },
+  {
+   "id": "rochester",
+   "name": "Rochester",
+   "lat": 51.388,
+   "lon": 0.505,
+   "region": "kent",
+   "about": "On the road Caddles takes to London.",
+   "zoom": 7,
+   "named": [
+    "c013-p0007"
+   ],
+   "first": "c013-p0007"
+  },
+  {
+   "id": "sunbury",
+   "name": "Sunbury",
+   "lat": 51.405,
+   "lon": -0.418,
+   "region": "beyond",
+   "about": "A Thames-side town that breeds ferocious eels.",
+   "zoom": 7,
+   "named": [
+    "c006-p0020"
+   ],
+   "first": "c006-p0020"
+  },
+  {
+   "id": "pangbourne",
+   "name": "Pangbourne",
+   "lat": 51.485,
+   "lon": -1.089,
+   "region": "beyond",
+   "about": "A Berkshire village that fights giant ants.",
+   "zoom": 7,
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "oakham",
+   "name": "Oakham",
+   "lat": 52.67,
+   "lon": -0.729,
+   "region": "beyond",
+   "about": "Home of the story’s “great hog.”",
+   "zoom": 7,
+   "named": [
+    "c011-p0077",
+    "c014-p0045"
+   ],
+   "first": "c011-p0077"
+  },
+  {
+   "id": "sunderland",
+   "name": "Sunderland",
+   "lat": 54.906,
+   "lon": -1.381,
+   "region": "beyond",
+   "about": "Other giants grow up in the north.",
+   "zoom": 7,
+   "named": [
+    "c011-p0099",
+    "c013-p0016",
+    "c015-p0071"
+   ],
+   "first": "c011-p0099"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "sloane"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "mention",
+   "place": "dunton"
+  },
+  {
+   "at": "c003-p0110",
+   "kind": "mention",
+   "place": "maidstone"
+  },
+  {
+   "at": "c003-p0118",
+   "kind": "mention",
+   "place": "museum"
+  },
+  {
+   "at": "c003-p0119",
+   "kind": "mention",
+   "place": "whitstable"
+  },
+  {
+   "at": "c003-p0120",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c003-p0137",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c004-p0038",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c004-p0125",
+   "kind": "mention",
+   "place": "charing"
+  },
+  {
+   "at": "c004-p0126",
+   "kind": "mention",
+   "place": "ealing"
+  },
+  {
+   "at": "c004-p0155",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c005-p0163",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c005-p0182",
+   "kind": "mention",
+   "place": "hydepark"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "keston"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "mention",
+   "place": "sunbury"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "mention",
+   "place": "ealing"
+  },
+  {
+   "at": "c006-p0023",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c006-p0052",
+   "kind": "scene",
+   "place": "tunbridge"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "eyebright"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "mention",
+   "place": "pangbourne"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "eyebright"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "folkestone"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "route",
+   "route": [
+    "dover",
+    "folkestone",
+    "tonbridge",
+    "sevenoaks",
+    "chislehurst",
+    "charing"
+   ],
+   "label": "A released prisoner’s train from Dover to London"
+  },
+  {
+   "at": "c011-p0020",
+   "kind": "scene",
+   "place": "sevenoaks"
+  },
+  {
+   "at": "c011-p0030",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c011-p0045",
+   "kind": "scene",
+   "place": "sevenoaks"
+  },
+  {
+   "at": "c011-p0077",
+   "kind": "mention",
+   "place": "oakham"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "eyebright"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "route",
+   "route": [
+    "eyebright",
+    "rochester",
+    "newkent"
+   ],
+   "label": "Young Caddles walks to London, roughly"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "mention",
+   "place": "sunderland"
+  },
+  {
+   "at": "c013-p0023",
+   "kind": "scene",
+   "place": "newkent"
+  },
+  {
+   "at": "c013-p0050",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c013-p0073",
+   "kind": "scene",
+   "place": "regents"
+  },
+  {
+   "at": "c013-p0074",
+   "kind": "route",
+   "route": [
+    "newkent",
+    "piccadilly",
+    "regents",
+    "harrow",
+    "highgate"
+   ],
+   "label": "Caddles about London, roughly"
+  },
+  {
+   "at": "c013-p0078",
+   "kind": "scene",
+   "place": "harrow"
+  },
+  {
+   "at": "c013-p0081",
+   "kind": "scene",
+   "place": "highgate"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c014-p0045",
+   "kind": "mention",
+   "place": "oakham"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "chislehurst"
+  },
+  {
+   "at": "c015-p0011",
+   "kind": "route",
+   "route": [
+    "charing",
+    "chislehurst",
+    "keston"
+   ],
+   "label": "Redwood’s night journey to the Giants"
+  }
+ ]
+}

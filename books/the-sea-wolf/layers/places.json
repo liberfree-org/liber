@@ -1,0 +1,387 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The course of the Ghost and of an open boat across the North Pacific.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the book gives few bearings, so the routes are rough.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "sausalito",
+ "author": "London",
+ "view": {
+  "world": true,
+  "center": [
+   -178,
+   38
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mill-valley",
+   "name": "Mill Valley",
+   "lat": 37.906,
+   "lon": -122.545,
+   "region": "San Francisco Bay",
+   "about": "Where Charley Furuseth has his summer cottage, below Mount Tamalpais.",
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "sausalito",
+   "name": "Sausalito",
+   "lat": 37.859,
+   "lon": -122.485,
+   "region": "San Francisco Bay",
+   "about": "The ferry landing Van Weyden leaves from.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.795,
+   "lon": -122.393,
+   "region": "San Francisco Bay",
+   "about": "Van Weyden’s city and the Ghost’s home port.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0043",
+    "c003-p0039",
+    "c006-p0003",
+    "c007-p0002",
+    "c016-p0033",
+    "c026-p0096"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "golden-gate",
+   "name": "Golden Gate",
+   "lat": 37.81,
+   "lon": -122.48,
+   "region": "San Francisco Bay",
+   "about": "The strait between the bay and the Pacific.",
+   "named": [
+    "c001-p0008"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "farallones",
+   "name": "Farallon Islands",
+   "lat": 37.7,
+   "lon": -123.0,
+   "region": "San Francisco Bay",
+   "about": "Rocky islets off the Golden Gate, near where the Ghost is first placed.",
+   "named": [
+    "c002-p0018"
+   ],
+   "first": "c002-p0018"
+  },
+  {
+   "id": "wainwright",
+   "name": "Wainwright Island",
+   "lat": 27.1,
+   "lon": 142.2,
+   "region": "North Pacific",
+   "about": "A steep volcanic islet where the Ghost takes on water. It is placed here, near the Bonin Islands, only by guess.",
+   "approx": true,
+   "named": [
+    "c016-p0019"
+   ],
+   "first": "c016-p0019"
+  },
+  {
+   "id": "japan",
+   "name": "Japan coast",
+   "lat": 37.0,
+   "lon": 143.5,
+   "region": "Japan",
+   "about": "Where the hunting season begins, following the seals north.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0018",
+    "c005-p0009",
+    "c010-p0037",
+    "c011-p0001",
+    "c017-p0001",
+    "c020-p0012",
+    "c026-p0098",
+    "c027-p0001",
+    "c028-p0005",
+    "c036-p0030",
+    "c038-p0046",
+    "c039-p0026"
+   ],
+   "first": "c002-p0018"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.45,
+   "lon": 139.65,
+   "region": "Japan",
+   "about": "The great port for ships from San Francisco.",
+   "major": true,
+   "named": [
+    "c006-p0012",
+    "c018-p0010",
+    "c019-p0015",
+    "c020-p0005"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "hakodate",
+   "name": "Hakodate",
+   "lat": 41.77,
+   "lon": 140.73,
+   "region": "Japan",
+   "about": "A port in Hokkaido used by sealers, where Louis remembers Wolf Larsen.",
+   "named": [
+    "c006-p0008"
+   ],
+   "first": "c006-p0008"
+  },
+  {
+   "id": "sealing-grounds",
+   "name": "Sealing grounds",
+   "lat": 44.0,
+   "lon": 152.0,
+   "region": "North Pacific",
+   "about": "The herd’s northward road, about the forty-fourth parallel.",
+   "approx": true,
+   "named": [
+    "c012-p0002",
+    "c016-p0005",
+    "c039-p0018"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "copper-island",
+   "name": "Copper Island",
+   "lat": 54.6,
+   "lon": 167.8,
+   "region": "Bering Sea",
+   "about": "A Russian seal island where Smoke was once caught poaching.",
+   "named": [
+    "c006-p0012"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "bering-sea",
+   "name": "Bering Sea",
+   "lat": 57.0,
+   "lon": 178.0,
+   "region": "Bering Sea",
+   "about": "The northern sea where the fur seals go to breed.",
+   "approx": true,
+   "named": [
+    "c004-p0028",
+    "c006-p0005",
+    "c017-p0001",
+    "c028-p0005",
+    "c029-p0035"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "endeavour",
+   "name": "Endeavour Island",
+   "lat": 54.0,
+   "lon": 171.0,
+   "region": "Bering Sea",
+   "about": "A bleak island with a seal rookery, named by the castaways.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c028-p0041",
+    "c029-p0037",
+    "c030-p0001",
+    "c031-p0015",
+    "c032-p0002",
+    "c034-p0020",
+    "c036-p0033",
+    "c039-p0001"
+   ],
+   "first": "c027-p0009"
+  },
+  {
+   "id": "unalaska",
+   "name": "Unalaska",
+   "lat": 53.87,
+   "lon": -166.53,
+   "region": "Bering Sea",
+   "about": "An Aleutian port in the cook’s tale of hardships.",
+   "named": [
+    "c013-p0016"
+   ],
+   "first": "c013-p0016"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "sausalito"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "mill-valley"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "route",
+   "route": [
+    "sausalito",
+    "san-francisco"
+   ],
+   "label": "The ferry Martinez sets out in fog"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c002-p0018",
+   "kind": "scene",
+   "place": "farallones"
+  },
+  {
+   "at": "c002-p0018",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "golden-gate",
+    "farallones"
+   ],
+   "label": "The Ghost puts to sea"
+  },
+  {
+   "at": "c006-p0008",
+   "kind": "mention",
+   "place": "hakodate"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "mention",
+   "place": "copper-island"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "mention",
+   "place": "unalaska"
+  },
+  {
+   "at": "c016-p0019",
+   "kind": "scene",
+   "place": "wainwright"
+  },
+  {
+   "at": "c016-p0019",
+   "kind": "route",
+   "route": [
+    "farallones",
+    "wainwright"
+   ],
+   "label": "Southwest with the trades, then west and north to water"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "japan"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "wainwright",
+    "japan"
+   ],
+   "label": "To the coast of Japan"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "bering-sea"
+  },
+  {
+   "at": "c018-p0010",
+   "kind": "mention",
+   "place": "yokohama"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "sealing-grounds"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "route",
+   "route": [
+    "japan",
+    "sealing-grounds"
+   ],
+   "label": "North with the seal herd"
+  },
+  {
+   "at": "c027-p0009",
+   "kind": "route",
+   "route": [
+    "sealing-grounds",
+    "endeavour"
+   ],
+   "label": "The open boat, driven by gales"
+  },
+  {
+   "at": "c028-p0041",
+   "kind": "scene",
+   "place": "endeavour"
+  },
+  {
+   "at": "c039-p0001",
+   "kind": "route",
+   "route": [
+    "endeavour",
+    "japan"
+   ],
+   "label": "Setting course for Japan"
+  }
+ ]
+}
