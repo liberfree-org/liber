@@ -1,0 +1,499 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Collins",
+ "description": "From London and Ireland across the Continent to Venice.",
+ "start": "london",
+ "trail": false,
+ "today": "world",
+ "view": {
+  "center": [
+   6,
+   48
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "britain",
+   "Scotland and Ireland",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "europe",
+   "Across Europe",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "Where Doctor Wybrow practices and Agnes has her lodgings."
+  },
+  {
+   "id": "spanish",
+   "name": "Spanish Place",
+   "lat": 51.5177,
+   "lon": -0.1525,
+   "region": "London",
+   "names": [
+    "Spanish Place"
+   ],
+   "about": "The Roman Catholic chapel where Montbarry’s wedding takes place."
+  },
+  {
+   "id": "golden",
+   "name": "Golden Square",
+   "lat": 51.5115,
+   "lon": -0.137,
+   "region": "London",
+   "names": [
+    "Golden Square"
+   ],
+   "about": "The couriers’ office in Soho."
+  },
+  {
+   "id": "ireland",
+   "name": "The Westwicks’ house in Ireland",
+   "lat": 53.23,
+   "lon": -7.6,
+   "region": "Britain",
+   "names": [
+    "Ireland"
+   ],
+   "about": "A country house in Ireland. The title is ‘of Montbarry, King’s County,’ but the story gives no exact spot.",
+   "approx": true
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Britain",
+   "names": [
+    "Dublin"
+   ],
+   "about": "Where travelers from the Irish house take the boat to England."
+  },
+  {
+   "id": "scotland",
+   "name": "Scottish Highlands",
+   "lat": 57.1,
+   "lon": -4.7,
+   "region": "Britain",
+   "names": [
+    "Scotland",
+    "Highlands"
+   ],
+   "about": "The honeymoon destination.",
+   "approx": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "A first stop on the way to Italy."
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.4944,
+   "lon": 0.1079,
+   "region": "Europe",
+   "names": [
+    "Havre"
+   ],
+   "about": "A French port for ships crossing the Atlantic."
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.9375,
+   "lon": 6.9603,
+   "region": "Europe",
+   "names": [
+    "Cologne"
+   ],
+   "about": "A stop on a wedding tour."
+  },
+  {
+   "id": "homburg",
+   "name": "Homburg",
+   "lat": 50.2268,
+   "lon": 8.6182,
+   "region": "Europe",
+   "names": [
+    "Homburg"
+   ],
+   "about": "A German spa known for its gaming tables."
+  },
+  {
+   "id": "frankfurt",
+   "name": "Frankfurt",
+   "lat": 50.1109,
+   "lon": 8.6821,
+   "region": "Europe",
+   "names": [
+    "Frankfort"
+   ],
+   "about": "A banking city, spelled Frankfort in the book."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "One of the cities where gossip follows the Countess."
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "lat": 46.0748,
+   "lon": 11.1217,
+   "region": "Italy",
+   "names": [
+    "Trent"
+   ],
+   "about": "A stop on the road south to Venice."
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Home of La Scala, where Francis goes looking for a dancer."
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.4056,
+   "lon": 8.9463,
+   "region": "Italy",
+   "names": [
+    "Genoa"
+   ],
+   "about": "A port on the Montbarrys’ route."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Italy",
+   "names": [
+    "Florence"
+   ],
+   "about": "On the travelers’ routes through Italy."
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where the Baron joins the Montbarrys."
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.4064,
+   "lon": 11.8768,
+   "region": "Italy",
+   "names": [
+    "Padua"
+   ],
+   "about": "A university city a short train ride from Venice."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4343,
+   "lon": 12.3388,
+   "region": "Italy",
+   "names": [
+    "Venice"
+   ],
+   "about": "The city of canals, where the travelers’ roads meet."
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "An American port with steamers to Europe."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "london"
+  ],
+  [
+   5,
+   "On the day of the wedding",
+   "spanish"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   8,
+   "returned unexpectedly to London",
+   "london"
+  ],
+  [
+   11,
+   "we arrived in Venice on December 6",
+   "venice"
+  ],
+  [
+   12,
+   null,
+   "london"
+  ],
+  [
+   14,
+   null,
+   "london"
+  ],
+  [
+   17,
+   "In the spring of the year 1861",
+   "ireland"
+  ],
+  [
+   18,
+   "As the summer months advanced",
+   "venice"
+  ],
+  [
+   18,
+   "the lapse of the summer months in Ireland",
+   "ireland"
+  ],
+  [
+   21,
+   "when Agnes and the children reached Paris",
+   "paris"
+  ],
+  [
+   22,
+   null,
+   "venice"
+  ],
+  [
+   23,
+   null,
+   "venice"
+  ],
+  [
+   24,
+   null,
+   "venice"
+  ],
+  [
+   26,
+   null,
+   "venice"
+  ],
+  [
+   31,
+   null,
+   "venice"
+  ],
+  [
+   34,
+   "returned to England",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "departure of Lord and Lady Montbarry",
+   [
+    "london",
+    "paris"
+   ],
+   "The Montbarrys leave for Italy"
+  ],
+  [
+   8,
+   "insisted on taking Agnes back with her",
+   [
+    "london",
+    "ireland"
+   ],
+   "Agnes visits Ireland"
+  ],
+  [
+   19,
+   "they took their departure to meet",
+   [
+    "ireland",
+    "london",
+    "paris"
+   ],
+   "The wedding party sets out"
+  ],
+  [
+   19,
+   "The travellers reached Dublin that day",
+   [
+    "ireland",
+    "dublin",
+    "london",
+    "paris"
+   ],
+   "Agnes and the children follow"
+  ],
+  [
+   21,
+   "to visit those cities",
+   [
+    "paris",
+    "milan",
+    "florence"
+   ],
+   "Francis goes looking for a dancer"
+  ],
+  [
+   22,
+   "took the afternoon train to Padua",
+   [
+    "venice",
+    "padua"
+   ],
+   "Henry leaves the hotel"
+  ],
+  [
+   24,
+   "I left by the first steamer",
+   [
+    "newyork",
+    "havre",
+    "venice"
+   ],
+   "The Countess returns to Europe"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "at Homburg of no less",
+   "homburg"
+  ],
+  [
+   8,
+   "from the couriers’ office in Golden Square",
+   "golden"
+  ],
+  [
+   8,
+   "travelling in Scotland",
+   "scotland"
+  ],
+  [
+   11,
+   "Torello of Padua",
+   "padua"
+  ],
+  [
+   19,
+   "dated Cologne",
+   "cologne"
+  ],
+  [
+   25,
+   "as far on their way as Trent",
+   "trent"
+  ],
+  [
+   31,
+   "We are at Homburg",
+   "homburg"
+  ],
+  [
+   31,
+   "placed in the charge of her banker",
+   "frankfurt"
+  ]
+ ]
+}

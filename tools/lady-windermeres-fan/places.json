@@ -1,0 +1,252 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wilde",
+ "trail": false,
+ "today": "world",
+ "description": "The Mayfair and St. James’s of the play, and the places abroad its people talk about.",
+ "start": "carlton",
+ "view": {
+  "center": [
+   -0.14,
+   51.508
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "country",
+   "England outside London",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "further",
+   "Farther afield",
+   [
+    "Further"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "carlton",
+   "name": "Carlton House Terrace",
+   "lat": 51.5064,
+   "lon": -0.1322,
+   "region": "London",
+   "names": [
+    "Carlton House Terrace"
+   ],
+   "about": "The Windermeres’ town house, overlooking St. James’s Park.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street",
+   "lat": 51.5068,
+   "lon": -0.1487,
+   "region": "London",
+   "names": [
+    "Curzon Street"
+   ],
+   "about": "The Mayfair street where Mrs. Erlynne has taken a house.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "fo",
+   "name": "The Foreign Office",
+   "lat": 51.5031,
+   "lon": -0.128,
+   "region": "London",
+   "names": [
+    "Foreign Office"
+   ],
+   "about": "Scene of the previous night’s reception, where Lord Darlington paid his compliments.",
+   "zoom": 15
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "names": [
+    "Park"
+   ],
+   "about": "Where Society drives in the afternoon.",
+   "zoom": 13
+  },
+  {
+   "id": "grosvenor",
+   "name": "Grosvenor Square",
+   "lat": 51.5116,
+   "lon": -0.1515,
+   "region": "London",
+   "names": [
+    "Grosvenor Square"
+   ],
+   "about": "The square the Duchess thinks healthier than Australia.",
+   "zoom": 15
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Country",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Where the Duchess’s son was at university.",
+   "zoom": 9
+  },
+  {
+   "id": "homburg",
+   "name": "Homburg",
+   "lat": 50.227,
+   "lon": 8.618,
+   "region": "Further",
+   "names": [
+    "Homburg"
+   ],
+   "about": "A German spa town where the Duchess advises taking a straying husband.",
+   "zoom": 7
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Further",
+   "names": [
+    "Rome"
+   ],
+   "about": "Mrs. Erlynne recalls Prince Doria’s terrace there.",
+   "zoom": 7
+  },
+  {
+   "id": "wiesbaden",
+   "name": "Wiesbaden",
+   "lat": 50.082,
+   "lon": 8.24,
+   "region": "Further",
+   "names": [
+    "Wiesbaden"
+   ],
+   "about": "A German spa town, scene of a story about Mrs. Erlynne.",
+   "zoom": 7
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "region": "Further",
+   "names": [
+    "Sydney",
+    "Australia"
+   ],
+   "about": "Mr. Hopper’s home.",
+   "zoom": 5,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "carlton"
+  ],
+  [
+   5,
+   null,
+   "carlton"
+  ],
+  [
+   7,
+   null,
+   "carlton"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   4,
+   "last night at the Foreign Office",
+   "fo"
+  ],
+  [
+   4,
+   "house in Curzon Street",
+   "curzon"
+  ],
+  [
+   4,
+   "drives her ponies in the Park",
+   "hydepark"
+  ],
+  [
+   4,
+   "to Homburg or to Aix",
+   "homburg"
+  ],
+  [
+   4,
+   "left Oxford a few months",
+   "oxford"
+  ],
+  [
+   5,
+   "exclusive in London as they are in Sydney",
+   "sydney"
+  ],
+  [
+   5,
+   "Prince Doria’s at Rome",
+   "rome"
+  ],
+  [
+   5,
+   "Grosvenor Square would be a more healthy",
+   "grosvenor"
+  ],
+  [
+   6,
+   "the Wiesbaden affair",
+   "wiesbaden"
+  ]
+ ]
+}

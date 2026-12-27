@@ -182,7 +182,7 @@ def release(slug):
                 layers.append({"id": i, "file": f"layers/{i}.json", "title": t, **({"kind": kind} if kind else {}),
                                "about": up["abouts"].get(i) or "Tap a name to see who they are.", "ai": ai, "on": on})
         save(src / "book.json", {"layers": layers, "extras": [{"file": f, "title": t} for f, t in PAGES]})
-        with open("/tmp/liber-queue/liberq.lock", "w") as lock:       # liberq writes shared files (state, catalog)
+        with open("/tmp/liber-queue/catalog.lock", "w") as lock:       # liberq writes shared files (state, catalog)
             fcntl.flock(lock, fcntl.LOCK_EX)
             liberq.finish([slug])
         assert liberq.load_state()[slug]["status"] == "ready", liberq.load_state()[slug].get("reason")

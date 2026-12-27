@@ -1,0 +1,532 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Thackeray",
+ "trail": false,
+ "description": "Esmond’s England and the battlefields of Queen Anne’s wars, from Hampshire and London to Spain, Flanders, and Bavaria.",
+ "start": "castlewood",
+ "view": {
+  "center": [
+   0.5,
+   49.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "home",
+   "Hampshire and England",
+   [
+    "Hampshire",
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "war",
+   "The wars",
+   [
+    "Low Countries",
+    "Germany",
+    "Spain"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "castlewood",
+   "name": "Castlewood",
+   "lat": 51.09,
+   "lon": -1.12,
+   "region": "Hampshire",
+   "names": [
+    "Castlewood"
+   ],
+   "about": "The old house of the Esmonds, invented by Thackeray and placed here in Hampshire.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "walcote",
+   "name": "Walcote",
+   "lat": 51.07,
+   "lon": -1.36,
+   "region": "Hampshire",
+   "names": [
+    "Walcote"
+   ],
+   "about": "The little house about a mile from Winchester where my lord lived before he took his title. Placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester Cathedral",
+   "lat": 51.0606,
+   "lon": -1.3131,
+   "region": "Hampshire",
+   "names": [
+    "Winchester"
+   ],
+   "about": "The cathedral city near Walcote.",
+   "zoom": 7
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.207,
+   "lon": 0.117,
+   "region": "England",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "Where Esmond studies, at Trinity College.",
+   "zoom": 7
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.513,
+   "lon": -0.305,
+   "region": "London",
+   "names": [
+    "Ealing"
+   ],
+   "about": "A village near London, where Harry lived as a small child.",
+   "zoom": 7
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Field",
+   "lat": 51.5105,
+   "lon": -0.1301,
+   "region": "London",
+   "names": [
+    "Leicester Field"
+   ],
+   "about": "Open ground, now Leicester Square, used for duels.",
+   "zoom": 7
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.5157,
+   "lon": -0.1018,
+   "region": "London",
+   "names": [
+    "Newgate"
+   ],
+   "about": "London’s chief prison.",
+   "zoom": 7
+  },
+  {
+   "id": "chelsey",
+   "name": "Chelsey",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "London",
+   "names": [
+    "Chelsey"
+   ],
+   "about": "A riverside village where the Dowager lives.",
+   "zoom": 7
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.502,
+   "lon": -0.188,
+   "region": "London",
+   "names": [
+    "Kensington"
+   ],
+   "about": "The palace of Queen Anne, and the family’s house in Kensington Square.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rochester",
+   "name": "Rochester",
+   "lat": 51.388,
+   "lon": 0.505,
+   "region": "England",
+   "names": [
+    "Rochester"
+   ],
+   "about": "A town on the road from Dover to London.",
+   "zoom": 7
+  },
+  {
+   "id": "alton",
+   "name": "Alton",
+   "lat": 51.149,
+   "lon": -0.975,
+   "region": "Hampshire",
+   "names": [
+    "Alton"
+   ],
+   "about": "A stage on the road between London and Castlewood.",
+   "zoom": 7
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "Spain",
+   "names": [
+    "Cadiz"
+   ],
+   "about": "The Spanish port attacked in 1702.",
+   "zoom": 7
+  },
+  {
+   "id": "vigo",
+   "name": "Vigo Bay",
+   "lat": 42.24,
+   "lon": -8.75,
+   "region": "Spain",
+   "names": [
+    "Vigo"
+   ],
+   "about": "Where the allied fleet destroyed the treasure ships.",
+   "zoom": 7
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.8466,
+   "lon": 4.3528,
+   "region": "Low Countries",
+   "names": [
+    "Brussels",
+    "Bruxelles"
+   ],
+   "about": "The chief city of the Spanish Netherlands.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ramillies",
+   "name": "Ramillies",
+   "lat": 50.634,
+   "lon": 4.91,
+   "region": "Low Countries",
+   "names": [
+    "Ramillies"
+   ],
+   "about": "Marlborough’s victory of 1706.",
+   "zoom": 7
+  },
+  {
+   "id": "lille",
+   "name": "Lille",
+   "lat": 50.633,
+   "lon": 3.066,
+   "region": "Low Countries",
+   "names": [
+    "Lille"
+   ],
+   "about": "The fortress city besieged in 1708.",
+   "zoom": 7
+  },
+  {
+   "id": "wynendael",
+   "name": "Wynendael",
+   "lat": 51.07,
+   "lon": 3.07,
+   "region": "Low Countries",
+   "names": [
+    "Wynendael"
+   ],
+   "about": "Where Webb’s small force guarded a convoy.",
+   "zoom": 7
+  },
+  {
+   "id": "malplaquet",
+   "name": "Malplaquet",
+   "lat": 50.34,
+   "lon": 3.87,
+   "region": "Low Countries",
+   "names": [
+    "Malplaquet"
+   ],
+   "about": "The great battle of 1709.",
+   "zoom": 7
+  },
+  {
+   "id": "blenheim",
+   "name": "Blenheim",
+   "lat": 48.632,
+   "lon": 10.606,
+   "region": "Germany",
+   "names": [
+    "Blenheim"
+   ],
+   "about": "The village on the Danube that gave the 1704 victory its name.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital.",
+   "zoom": 7
+  },
+  {
+   "id": "bar",
+   "name": "Bar-le-Duc",
+   "lat": 48.772,
+   "lon": 5.161,
+   "region": "France",
+   "names": [
+    "Bar, in Lorraine"
+   ],
+   "about": "In Lorraine, where the exiled Prince keeps his court.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "castlewood"
+  ],
+  [
+   6,
+   null,
+   "ealing"
+  ],
+  [
+   7,
+   null,
+   "castlewood"
+  ],
+  [
+   13,
+   "entered a pensioner of Trinity College",
+   "cambridge"
+  ],
+  [
+   14,
+   null,
+   "castlewood"
+  ],
+  [
+   17,
+   "word was privately given to the chairmen",
+   "leicester"
+  ],
+  [
+   19,
+   "took their trial at Newgate",
+   "newgate"
+  ],
+  [
+   21,
+   "up the river to Chelsey",
+   "chelsey"
+  ],
+  [
+   23,
+   "When our fleet came within view of Cadiz",
+   "cadiz"
+  ],
+  [
+   23,
+   "French fleet with a great treasure",
+   "vigo"
+  ],
+  [
+   24,
+   null,
+   "winchester"
+  ],
+  [
+   25,
+   null,
+   "walcote"
+  ],
+  [
+   27,
+   "After the great victory of Blenheim",
+   "blenheim"
+  ],
+  [
+   30,
+   null,
+   "ramillies"
+  ],
+  [
+   31,
+   null,
+   "brussels"
+  ],
+  [
+   33,
+   null,
+   "lille"
+  ],
+  [
+   33,
+   "before the little wood and castle of Wynendael",
+   "wynendael"
+  ],
+  [
+   35,
+   "bloody battle of Blarignies or Malplaquet",
+   "malplaquet"
+  ],
+  [
+   37,
+   "and he took a lodging near to his mistresses",
+   "kensington"
+  ],
+  [
+   41,
+   "Esmond took horses to Castlewood",
+   "castlewood"
+  ],
+  [
+   42,
+   "so departed as silently",
+   "brussels"
+  ],
+  [
+   42,
+   "Simon next travelled was",
+   "bar"
+  ],
+  [
+   43,
+   null,
+   "kensington"
+  ],
+  [
+   43,
+   "Colonel Esmond rode rapidly to Rochester",
+   "rochester"
+  ],
+  [
+   43,
+   "reaching Kensington at nightfall",
+   "kensington"
+  ],
+  [
+   47,
+   "We rode over Castlewood Downs",
+   "castlewood"
+  ],
+  [
+   47,
+   "we got to Hammersmith about four",
+   "kensington"
+  ]
+ ],
+ "routes": [
+  [
+   23,
+   "When our fleet came within view of Cadiz",
+   [
+    "cadiz",
+    "vigo"
+   ],
+   "From Cadiz to Vigo Bay"
+  ],
+  [
+   42,
+   "did not think fit to take leave",
+   [
+    "kensington",
+    "brussels",
+    "bar",
+    "paris",
+    "kensington"
+   ],
+   "Esmond’s secret errand"
+  ],
+  [
+   43,
+   "we rode very quickly to London",
+   [
+    "rochester",
+    "kensington"
+   ],
+   "From Rochester to Kensington"
+  ],
+  [
+   47,
+   "We were just got to Alton",
+   [
+    "kensington",
+    "alton",
+    "castlewood"
+   ],
+   "The night ride to Castlewood"
+  ],
+  [
+   47,
+   "We travelled through the night",
+   [
+    "castlewood",
+    "alton",
+    "kensington"
+   ],
+   "Back to London"
+  ]
+ ],
+ "mentions": [
+  [
+   25,
+   "As they came up to the house at Walcote",
+   "walcote"
+  ],
+  [
+   32,
+   "the Prince of Savoy sat down before Lille",
+   "lille"
+  ]
+ ]
+}

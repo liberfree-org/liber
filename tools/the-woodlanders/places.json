@@ -1,7 +1,7 @@
 {
  "id": "places",
  "title": "Story map",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s Wessex names are shown here by the real places they are standardly taken to be; Little Hintock itself is placed only roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s Wessex names are shown here by the real places they are standardly taken to be; Little Hintock itself is placed only roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Hardy",
@@ -56,7 +56,7 @@
     "Little Hintock",
     "Hintock"
    ],
-   "about": "Hardy’s invented woodland hamlet. It is usually placed in the Blackmoor Vale hills of north-west Dorset around Melbury Osmond, his mother’s home village; the identification is a matter of tradition, not of the text, so the position here is only approximate.",
+   "about": "Hardy’s invented woodland hamlet. It is usually placed in the Blackmoor Vale hills of northwest Dorset around Melbury Osmond, his mother’s home village; the identification is a matter of tradition, not of the text, so the position here is only approximate.",
    "zoom": 7,
    "major": true,
    "approx": true
@@ -151,7 +151,7 @@
    "names": [
     "Bath"
    ],
-   "about": "The Somerset spa city named among the places Grace might know.",
+   "about": "The Somerset spa city, one of the places Grace offers to tell Giles about.",
    "zoom": 6,
    "major": false
   },
@@ -164,7 +164,7 @@
    "names": [
     "London"
    ],
-   "about": "The capital, where Fitzpiers goes on professional business.",
+   "about": "The capital, a long journey from the Hintock woods.",
    "zoom": 6,
    "major": true
   },
@@ -190,9 +190,52 @@
    "names": [
     "Baden"
    ],
-   "about": "The German spa town, a favourite resort of rich English visitors.",
+   "about": "The German spa town, a favorite resort of rich English visitors.",
    "zoom": 6,
    "major": false
+  },
+  {
+   "id": "middleton",
+   "name": "Milton Abbas (Hardy’s Middleton Abbey)",
+   "lat": 50.817,
+   "lon": -2.275,
+   "region": "Dorset",
+   "names": [
+    "Middleton Abbey",
+    "Middleton"
+   ],
+   "about": "Hardy’s name for Milton Abbas and its great house beside the old abbey church. The identification is the standard one.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "sandbourne",
+   "name": "Bournemouth (Hardy’s Sandbourne)",
+   "lat": 50.719,
+   "lon": -1.88,
+   "region": "Beyond Dorset",
+   "names": [
+    "Sandbourne"
+   ],
+   "about": "Hardy’s name for the fashionable resort of Bournemouth, then in Hampshire.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "blackmoor",
+   "name": "Blackmoor Vale",
+   "lat": 50.93,
+   "lon": -2.38,
+   "region": "Dorset",
+   "names": [
+    "Blackmoor Vale",
+    "Vale of the White Hart",
+    "White Hart Vale"
+   ],
+   "about": "The broad dairy and orchard valley of north Dorset, seen from the hill above Hintock. The marker is for the middle of the valley.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
   }
  ],
  "scenes": [
@@ -207,9 +250,39 @@
    "sherton"
   ],
   [
+   6,
+   "turned into Little Hintock",
+   "hintock"
+  ],
+  [
    25,
    "The chief hotel at Sherton-Abbas",
    "sherton"
+  ],
+  [
+   25,
+   "drew near the end of Hintock Lane",
+   "hintock"
+  ],
+  [
+   38,
+   "the obstructions of Sheep Street",
+   "sherton"
+  ],
+  [
+   39,
+   null,
+   "hintock"
+  ],
+  [
+   48,
+   "At the entrance to the High Street",
+   "sherton"
+  ],
+  [
+   48,
+   "by way of Great Hintock",
+   "hintock"
   ]
  ],
  "routes": [],
@@ -235,6 +308,16 @@
    "bath"
   ],
   [
+   24,
+   "fashionable town of Sandbourne",
+   "sandbourne"
+  ],
+  [
+   25,
+   "practice in Budmouth",
+   "budmouth"
+  ],
+  [
    26,
    "when you were studying at Heidelberg",
    "heidelberg"
@@ -247,7 +330,12 @@
   [
    27,
    "Middleton Abbey, near Shottsford",
-   "shottsford"
+   "middleton"
+  ],
+  [
+   28,
+   "Blackmoor Vale, or the Vale",
+   "blackmoor"
   ],
   [
    34,
@@ -265,14 +353,14 @@
    "budmouth"
   ],
   [
+   37,
+   "seen together in Baden",
+   "baden"
+  ],
+  [
    40,
    "and so to Exbury",
    "exeter"
-  ],
-  [
-   25,
-   "practice in Budmouth",
-   "budmouth"
   ]
  ]
 }

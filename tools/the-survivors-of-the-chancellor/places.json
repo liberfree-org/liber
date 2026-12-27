@@ -1,0 +1,403 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The course of the Chancellor and of the raft across the Atlantic.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from the figures in the text and general reference, not from OpenStreetMap; routes join known points in order and are not exact tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "charleston",
+ "view": {
+  "world": true,
+  "center": [
+   -48,
+   22
+  ],
+  "zoom": 2.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "voyage",
+   "Aboard the Chancellor",
+   [
+    "voyage"
+   ]
+  ],
+  [
+   "raft",
+   "On the raft",
+   [
+    "raft"
+   ]
+  ],
+  [
+   "after",
+   "Ashore",
+   [
+    "after"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Other places",
+   [
+    "elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "lat": 32.77,
+   "lon": -79.93,
+   "region": "voyage",
+   "names": [
+    "Charleston"
+   ],
+   "about": "The cotton port in South Carolina where the voyage begins.",
+   "major": true
+  },
+  {
+   "id": "bermuda",
+   "name": "Bermuda",
+   "lat": 32.33,
+   "lon": -64.83,
+   "region": "voyage",
+   "names": [
+    "Bermudas",
+    "Bermuda"
+   ],
+   "about": "Sighted on 7 October, far off the direct route to England.",
+   "major": true
+  },
+  {
+   "id": "sargasso",
+   "name": "Sargasso Sea",
+   "lat": 27.0,
+   "lon": -57.0,
+   "region": "voyage",
+   "names": [
+    "Sargassos Sea"
+   ],
+   "about": "Entered on the night of 11 October. The position here is rough.",
+   "approx": true
+  },
+  {
+   "id": "oct14",
+   "name": "Position of 14 October",
+   "lat": 21.55,
+   "lon": -50.28,
+   "region": "voyage",
+   "names": [],
+   "about": "21° 33′ north, 50° 17′ west, more than ten degrees south of Charleston."
+  },
+  {
+   "id": "ham-rock",
+   "name": "Ham Rock",
+   "lat": 18.08,
+   "lon": -45.88,
+   "region": "voyage",
+   "names": [
+    "Ham Rock"
+   ],
+   "about": "An invented reef, placed where the captain’s observation puts it: 18° 5′ north, 45° 53′ west.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "raft",
+   "name": "Where the raft set out",
+   "lat": 15.12,
+   "lon": -49.58,
+   "region": "raft",
+   "names": [],
+   "about": "The position taken on 7 December: 15° 7′ north, 49° 35′ west.",
+   "major": true
+  },
+  {
+   "id": "magoari",
+   "name": "Cape Magoari",
+   "lat": -0.28,
+   "lon": -48.35,
+   "region": "raft",
+   "names": [
+    "Cape Magoari",
+    "Marajo"
+   ],
+   "about": "The northeastern cape of Marajó, at the mouth of the Amazon. (The book gives the raft’s landing as 0° 12′ north.)",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "para",
+   "name": "Pará (Belém)",
+   "lat": -1.45,
+   "lon": -48.49,
+   "region": "after",
+   "names": [
+    "Para"
+   ],
+   "about": "The city on the Amazon estuary, now called Belém."
+  },
+  {
+   "id": "cayenne",
+   "name": "Cayenne",
+   "lat": 4.93,
+   "lon": -52.33,
+   "region": "after",
+   "names": [
+    "Cayenne"
+   ],
+   "about": "The capital of French Guiana."
+  },
+  {
+   "id": "paramaribo",
+   "name": "Paramaribo",
+   "lat": 5.83,
+   "lon": -55.17,
+   "region": "elsewhere",
+   "names": [
+    "Paramaribo",
+    "Guiana"
+   ],
+   "about": "The chief town of Dutch Guiana (Suriname), the nearest port to the reef."
+  },
+  {
+   "id": "antilles",
+   "name": "Lesser Antilles",
+   "lat": 14.6,
+   "lon": -61.0,
+   "region": "elsewhere",
+   "names": [
+    "Lesser Antilles"
+   ],
+   "about": "The chain of islands on the eastern edge of the Caribbean.",
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "elsewhere",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The cotton port for which the Chancellor is bound.",
+   "major": true
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.46,
+   "lon": -2.97,
+   "region": "elsewhere",
+   "names": [
+    "Dundee"
+   ],
+   "about": "Captain Huntly’s home town."
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.48,
+   "lon": -2.24,
+   "region": "elsewhere",
+   "names": [
+    "Manchester"
+   ],
+   "about": "Center of the English cotton industry, and Falsten’s city."
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.48,
+   "lon": -3.18,
+   "region": "elsewhere",
+   "names": [
+    "Cardiff"
+   ],
+   "about": "Mr. Ruby’s home."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "elsewhere",
+   "names": [
+    "London"
+   ],
+   "about": "Kazallon’s home."
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.11,
+   "region": "elsewhere",
+   "names": [
+    "Havre"
+   ],
+   "about": "The Letourneurs’ home."
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "lat": 42.89,
+   "lon": -78.88,
+   "region": "elsewhere",
+   "names": [
+    "Buffalo"
+   ],
+   "about": "The Kears’ home, in New York State."
+  },
+  {
+   "id": "staffa",
+   "name": "Staffa",
+   "lat": 56.43,
+   "lon": -6.34,
+   "region": "elsewhere",
+   "names": [
+    "Staffa"
+   ],
+   "about": "The Hebridean island with Fingal’s Cave."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "charleston"
+  ],
+  [
+   5,
+   null,
+   "bermuda"
+  ],
+  [
+   6,
+   null,
+   "sargasso"
+  ],
+  [
+   7,
+   null,
+   "oct14"
+  ],
+  [
+   16,
+   null,
+   "ham-rock"
+  ],
+  [
+   31,
+   null,
+   "raft"
+  ],
+  [
+   57,
+   "A few hours after we first sighted land",
+   "magoari"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   null,
+   [
+    "charleston",
+    "bermuda"
+   ],
+   "Charleston to Bermuda"
+  ],
+  [
+   6,
+   "upon the night of the 11th",
+   [
+    "bermuda",
+    "sargasso",
+    "oct14"
+   ],
+   "Southeast through the Sargasso Sea"
+  ],
+  [
+   9,
+   "I have already changed the tack to the southwest",
+   [
+    "oct14",
+    "ham-rock"
+   ],
+   "Turning toward the coast"
+  ],
+  [
+   21,
+   "At high tide this morning, the 24th",
+   [
+    "ham-rock",
+    "raft"
+   ],
+   "Back to sea"
+  ],
+  [
+   31,
+   "Our first day on the raft",
+   [
+    "raft",
+    "magoari"
+   ],
+   "The raft (course only roughly known)"
+  ],
+  [
+   57,
+   "The raft was brought to land",
+   [
+    "magoari",
+    "para",
+    "cayenne"
+   ],
+   "Ashore and homeward"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "how it happens that I have taken",
+   "charleston"
+  ],
+  [
+   5,
+   "lies the enchanted Archipelago",
+   "bermuda"
+  ],
+  [
+   9,
+   "to arrive at Liverpool or Havre",
+   "liverpool"
+  ],
+  [
+   16,
+   "which is the nearest shore",
+   "paramaribo"
+  ],
+  [
+   18,
+   "a fit vestibule for the cathedral cave",
+   "staffa"
+  ],
+  [
+   57,
+   "vessel took us to Cayenne",
+   "cayenne"
+  ]
+ ]
+}

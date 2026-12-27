@@ -1,12 +1,12 @@
 {
  "id": "places",
  "title": "Story map",
- "description": "From the Harwich boat to Hampstead, the real places of Father Brown’s London and Europe.",
+ "description": "From the Harwich boat to Hampstead, with a detour to Paris, Scotland, and the Norfolk rivers.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Chesterton",
- "start": "london",
+ "start": "harwich",
  "view": {
   "center": [
    2.0,
@@ -19,7 +19,18 @@
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
  },
  "groups": [
   [
@@ -31,19 +42,21 @@
   ],
   [
    "europe",
-   "The chase across Europe",
+   "England and the Continent",
    [
     "England",
     "Belgium",
     "Netherlands",
-    "France"
+    "France",
+    "Italy"
    ]
   ],
   [
    "scotland",
-   "Scotland",
+   "Scotland and Ireland",
    [
-    "Scotland"
+    "Scotland",
+    "Ireland"
    ]
   ]
  ],
@@ -58,8 +71,8 @@
    "names": [
     "London"
    ],
-   "about": "Where most of the stories begin. Father Brown’s own parish lies in the south, and the cases carry him to Hampstead, the Thames and the West End.",
-   "zoom": 7
+   "about": "Where many of the stories take place, from Belgravia and Westminster to the northern suburbs.",
+   "zoom": 11
   },
   {
    "id": "harwich",
@@ -70,7 +83,7 @@
    "names": [
     "Harwich"
    ],
-   "about": "The Essex port where the night boat from Holland lands in the first story, the way into England for many continental travellers.",
+   "about": "The Essex port where the night boat from Holland lands, and where the first story opens.",
    "zoom": 7
   },
   {
@@ -82,7 +95,7 @@
    "names": [
     "Ghent"
    ],
-   "about": "The Belgian city where, the police say, Flambeau was last seen before he moved on.",
+   "about": "The Belgian city from which the police tracked Flambeau on to Brussels.",
    "zoom": 7
   },
   {
@@ -119,7 +132,7 @@
    "names": [
     "Paris"
    ],
-   "about": "Valentin’s city, and the setting for his dinner party in The Secret Garden.",
+   "about": "Valentin’s city, and the setting for his dinner party in “The Secret Garden.”",
    "zoom": 7
   },
   {
@@ -131,7 +144,7 @@
    "names": [
     "Glasgow"
    ],
-   "about": "The Scottish city whose business takes Father Brown north before he reaches Glengyle.",
+   "about": "Father Brown has business here when Flambeau calls him to Glengyle.",
    "zoom": 7
   },
   {
@@ -143,8 +156,8 @@
    "names": [
     "Westminster"
    ],
-   "about": "The seat of Parliament, the Abbey and the river bridge, and the scene of The Eye of Apollo.",
-   "zoom": 7
+   "about": "The seat of Parliament, the Abbey, and the river bridge, and the scene of “The Eye of Apollo.”",
+   "zoom": 11
   },
   {
    "id": "hampstead",
@@ -155,8 +168,8 @@
    "names": [
     "Hampstead"
    ],
-   "about": "A leafy hill suburb of north London, home to the heath and, in the last story, a tall house beside a railway line.",
-   "zoom": 7
+   "about": "A hill suburb of north London with a wide, wild heath.",
+   "zoom": 11
   },
   {
    "id": "putney",
@@ -168,7 +181,154 @@
     "Putney"
    ],
    "about": "A suburb in south-west London where the Christmas story is set.",
+   "zoom": 11
+  },
+  {
+   "id": "liverpoolst",
+   "name": "Liverpool Street",
+   "lat": 51.518,
+   "lon": -0.082,
+   "region": "London",
+   "names": [
+    "Liverpool Street"
+   ],
+   "about": "The London station for trains from Harwich and East Anglia.",
+   "zoom": 12
+  },
+  {
+   "id": "belgravia",
+   "name": "Belgravia",
+   "lat": 51.497,
+   "lon": -0.153,
+   "region": "London",
+   "names": [
+    "Belgravia"
+   ],
+   "about": "A rich district of squares. The Vernon Hotel, an invention, stands in a corner of one of them.",
+   "zoom": 12
+  },
+  {
+   "id": "camden",
+   "name": "Camden Town",
+   "lat": 51.539,
+   "lon": -0.143,
+   "region": "London",
+   "names": [
+    "Camden Town"
+   ],
+   "about": "A district of north London where the confectioner’s shop stands.",
+   "zoom": 12
+  },
+  {
+   "id": "camberwell",
+   "name": "Camberwell",
+   "lat": 51.474,
+   "lon": -0.093,
+   "region": "London",
+   "names": [
+    "Camberwell"
+   ],
+   "about": "South London, where Father Brown is attached to a church in “The Eye of Apollo.”",
+   "zoom": 12
+  },
+  {
+   "id": "northroad",
+   "name": "A north road out of London",
+   "lat": 51.63,
+   "lon": -0.19,
+   "region": "London",
+   "names": [
+    "north out of London"
+   ],
+   "about": "Leonard Quinton’s house stands beside one of the great roads north. The exact spot is invented.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "glengyle",
+   "name": "Glengyle Castle",
+   "lat": 56.75,
+   "lon": -4.2,
+   "region": "Scotland",
+   "names": [
+    "Glengyle Castle"
+   ],
+   "about": "An invented castle in a Scottish glen. Chesterton does not say where, so the pin is only a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "broads",
+   "name": "The Norfolk Broads",
+   "lat": 52.68,
+   "lon": 1.55,
+   "region": "England",
+   "names": [
+    "Norfolk Broads",
+    "the Broads"
+   ],
+   "about": "Flat, reedy rivers and lakes where Flambeau takes a boating holiday.",
    "zoom": 7
+  },
+  {
+   "id": "bohun",
+   "name": "Bohun Beacon",
+   "lat": 52.2,
+   "lon": -0.9,
+   "region": "England",
+   "names": [
+    "Bohun Beacon"
+   ],
+   "about": "An invented hill village. Chesterton does not say where in England it is, so the pin is only a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "tomb",
+   "name": "The village of the general’s tomb",
+   "lat": 52.6,
+   "lon": -0.6,
+   "region": "England",
+   "names": [],
+   "about": "An unnamed village among frozen woods. The story does not locate it, so the pin is only a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "hartlepool",
+   "name": "Hartlepool",
+   "lat": 54.686,
+   "lon": -1.213,
+   "region": "England",
+   "names": [
+    "Hartlepool"
+   ],
+   "about": "A port in the northeast where Father Brown was once a curate.",
+   "zoom": 7
+  },
+  {
+   "id": "belfast",
+   "name": "Belfast",
+   "lat": 54.601,
+   "lon": -5.928,
+   "region": "Ireland",
+   "names": [
+    "Belfast"
+   ],
+   "about": "Its Protestant cathedral comes into Father Brown’s tale of the Black River.",
+   "zoom": 7
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.6,
+   "lon": 14.1,
+   "region": "Italy",
+   "names": [
+    "Sicily"
+   ],
+   "about": "The island in the south of Italy where an old scandal in the Saradine story took place.",
+   "zoom": 6
   }
  ],
  "scenes": [
@@ -179,32 +339,67 @@
   ],
   [
    2,
-   "from Ghent to Brussels",
-   "ghent"
+   "He alighted at Liverpool Street",
+   "liverpoolst"
+  ],
+  [
+   2,
+   "eventually strike some part of Hampstead Heath",
+   "hampstead"
   ],
   [
    3,
-   "Aristide Valentin, Chief of the Paris Police, was late for his dinner",
+   null,
    "paris"
   ],
   [
+   4,
+   null,
+   "belgravia"
+  ],
+  [
    5,
-   "I did it in a good old middle-class house near Putney",
+   null,
    "putney"
   ],
   [
+   6,
+   null,
+   "camden"
+  ],
+  [
    7,
-   "The priest had snatched a day from his business at Glasgow",
-   "glasgow"
+   null,
+   "glengyle"
+  ],
+  [
+   8,
+   null,
+   "northroad"
+  ],
+  [
+   9,
+   null,
+   "broads"
+  ],
+  [
+   10,
+   null,
+   "bohun"
   ],
   [
    11,
-   "two men crossed Westminster Bridge",
+   null,
    "westminster"
   ],
   [
+   12,
+   null,
+   "tomb"
+  ],
+  [
    13,
-   "on the rural skirt of Hampstead",
+   null,
    "hampstead"
   ]
  ],
@@ -223,11 +418,6 @@
  "mentions": [
   [
    2,
-   "strike some part of Hampstead Heath",
-   "hampstead"
-  ],
-  [
-   2,
    "to the Hook of Holland",
    "hook"
   ],
@@ -235,6 +425,36 @@
    2,
    "in Westminster. But as the thing seemed so important",
    "westminster"
+  ],
+  [
+   2,
+   "When I was a curate in Hartlepool",
+   "hartlepool"
+  ],
+  [
+   5,
+   "started from Putney police station",
+   "putney"
+  ],
+  [
+   7,
+   "snatched a day from his business at Glasgow",
+   "glasgow"
+  ],
+  [
+   9,
+   "flung himself over a precipice in Sicily",
+   "sicily"
+  ],
+  [
+   11,
+   "Camberwell deathbed",
+   "camberwell"
+  ],
+  [
+   12,
+   "Protestant Cathedral at Belfast",
+   "belfast"
   ]
  ]
 }
