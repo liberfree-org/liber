@@ -38,7 +38,10 @@ HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-b
 
 
 # Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
-PICTURES_IN_TEXT = {"elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
+PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
+                    "the-narrative-of-arthur-gordon-pym-of-nantucket", "the-wheels-of-chance", "tono-bungay", "topsy-turvy",
+                    "when-the-world-shook",  # adventure shelf, 26 Dec 2026
+                    "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
                     "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
                     "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck"}
@@ -189,7 +192,7 @@ def prep(slugs):
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
-            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": r.get("published", "")})   # not in the seed: the queue row has the year
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": ""})   # a title newer than the seed: its queue row says the year
             if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
                 seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
@@ -210,6 +213,9 @@ def prep(slugs):
                 cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
                                      + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
                                         f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+            opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
+            if opts.exists():
+                cfg.update(json.loads(opts.read_text(encoding="utf-8")))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug

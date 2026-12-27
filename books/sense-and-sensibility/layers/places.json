@@ -1,0 +1,723 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Norland in Sussex to Barton in Devon, the streets of fashionable London, and the road home through Somerset.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "norland",
+ "trail": false,
+ "author": "Austen",
+ "view": {
+  "center": [
+   -2.0,
+   50.95
+  ],
+  "zoom": 6.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "norland",
+   "name": "Norland Park",
+   "lat": 50.95,
+   "lon": -0.1,
+   "region": "Sussex",
+   "about": "The Dashwood family estate in Sussex. Invented; Austen does not say where in the county it is.",
+   "zoom": 8,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0020",
+    "c005-p0001",
+    "c006-p0002",
+    "c008-p0014",
+    "c009-p0001",
+    "c011-p0005",
+    "c012-p0023",
+    "c016-p0023",
+    "c019-p0001",
+    "c021-p0023",
+    "c022-p0005",
+    "c023-p0001",
+    "c024-p0025",
+    "c033-p0031",
+    "c034-p0018",
+    "c042-p0001",
+    "c049-p0029"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "barton",
+   "name": "Barton Cottage and Barton Park",
+   "lat": 50.782,
+   "lon": -3.525,
+   "region": "Devon",
+   "about": "The Dashwoods’ new home, four miles north of Exeter. Invented, so placed roughly.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0020",
+    "c005-p0003",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c012-p0006",
+    "c013-p0035",
+    "c014-p0013",
+    "c015-p0014",
+    "c016-p0015",
+    "c017-p0001",
+    "c019-p0002",
+    "c020-p0002",
+    "c021-p0001",
+    "c022-p0045",
+    "c024-p0043",
+    "c025-p0003",
+    "c026-p0012",
+    "c027-p0001",
+    "c029-p0054",
+    "c030-p0022",
+    "c031-p0009",
+    "c032-p0003",
+    "c035-p0031",
+    "c037-p0016",
+    "c039-p0001",
+    "c040-p0055",
+    "c042-p0001",
+    "c043-p0012",
+    "c044-p0045",
+    "c045-p0006",
+    "c046-p0004",
+    "c047-p0011",
+    "c048-p0002",
+    "c049-p0002",
+    "c050-p0006"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "allenham",
+   "name": "Allenham",
+   "lat": 50.795,
+   "lon": -3.552,
+   "region": "Devon",
+   "about": "A village and old house about a mile and a half from the cottage. Invented.",
+   "zoom": 11,
+   "approx": true,
+   "named": [
+    "c009-p0002",
+    "c013-p0065",
+    "c014-p0005",
+    "c015-p0006",
+    "c016-p0002",
+    "c019-p0035",
+    "c020-p0010",
+    "c030-p0020",
+    "c032-p0004",
+    "c044-p0042"
+   ],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.7256,
+   "lon": -3.5269,
+   "region": "Devon",
+   "about": "The county town of Devon, a few miles from Barton.",
+   "zoom": 10,
+   "named": [
+    "c005-p0001",
+    "c021-p0002",
+    "c022-p0051",
+    "c023-p0009",
+    "c024-p0043",
+    "c033-p0009",
+    "c047-p0022",
+    "c049-p0041"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "honiton",
+   "name": "Honiton",
+   "lat": 50.799,
+   "lon": -3.189,
+   "region": "Devon",
+   "about": "A town on the road to London, where travelers from Barton could take post-horses.",
+   "zoom": 10,
+   "named": [
+    "c013-p0042",
+    "c044-p0042"
+   ],
+   "first": "c013-p0042"
+  },
+  {
+   "id": "dawlish",
+   "name": "Dawlish",
+   "lat": 50.581,
+   "lon": -3.466,
+   "region": "Devon",
+   "about": "A small seaside resort on the south coast of Devon.",
+   "zoom": 10,
+   "named": [
+    "c036-p0015",
+    "c048-p0025",
+    "c049-p0016",
+    "c050-p0011"
+   ],
+   "first": "c036-p0015"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "Devon",
+   "about": "A great naval port. Edward has friends near it.",
+   "zoom": 9,
+   "named": [
+    "c016-p0026",
+    "c022-p0027",
+    "c023-p0001",
+    "c047-p0039",
+    "c049-p0041"
+   ],
+   "first": "c016-p0026"
+  },
+  {
+   "id": "longstaple",
+   "name": "Longstaple",
+   "lat": 50.4,
+   "lon": -4.05,
+   "region": "Devon",
+   "about": "Mr. Pratt’s home near Plymouth, where Edward was a pupil. Invented.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c022-p0027",
+    "c024-p0012",
+    "c048-p0017",
+    "c049-p0005"
+   ],
+   "first": "c022-p0027"
+  },
+  {
+   "id": "delaford",
+   "name": "Delaford",
+   "lat": 50.85,
+   "lon": -2.35,
+   "region": "West",
+   "about": "Colonel Brandon’s house and village in Dorset. Invented, so placed roughly.",
+   "zoom": 8,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c014-p0002",
+    "c026-p0012",
+    "c030-p0022",
+    "c031-p0028",
+    "c039-p0019",
+    "c040-p0006",
+    "c041-p0002",
+    "c042-p0001",
+    "c045-p0024",
+    "c046-p0005",
+    "c048-p0003",
+    "c049-p0034",
+    "c050-p0009"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "lat": 51.38,
+   "lon": -2.68,
+   "region": "West",
+   "about": "The Palmers’ house in Somerset, a few miles from Bristol. Invented.",
+   "zoom": 8,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c020-p0029",
+    "c021-p0001",
+    "c032-p0010",
+    "c039-p0001",
+    "c042-p0001",
+    "c043-p0003",
+    "c044-p0021",
+    "c045-p0006",
+    "c046-p0004"
+   ],
+   "first": "c020-p0029"
+  },
+  {
+   "id": "combe",
+   "name": "Combe Magna",
+   "lat": 51.13,
+   "lon": -2.45,
+   "region": "West",
+   "about": "Willoughby’s house in Somerset, less than thirty miles from Cleveland. Invented.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c017-p0015",
+    "c020-p0050",
+    "c026-p0029",
+    "c030-p0037",
+    "c032-p0010",
+    "c042-p0008",
+    "c044-p0065"
+   ],
+   "first": "c017-p0015"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "West",
+   "about": "A fashionable spa city, famous for its mineral waters and its social season.",
+   "zoom": 9,
+   "named": [
+    "c031-p0028",
+    "c043-p0003"
+   ],
+   "first": "c031-p0028"
+  },
+  {
+   "id": "marlborough",
+   "name": "Marlborough",
+   "lat": 51.4208,
+   "lon": -1.7295,
+   "region": "West",
+   "about": "A coaching town in Wiltshire on the road from London to the west.",
+   "zoom": 9,
+   "named": [
+    "c044-p0018"
+   ],
+   "first": "c044-p0018"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "West",
+   "about": "The university city, where Edward studied.",
+   "zoom": 9,
+   "named": [
+    "c019-p0004",
+    "c038-p0022",
+    "c040-p0027",
+    "c047-p0021",
+    "c049-p0005"
+   ],
+   "first": "c019-p0004"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley Street",
+   "lat": 51.5155,
+   "lon": -0.16,
+   "region": "London",
+   "about": "Mrs. Jennings’s London street, near Portman Square.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c027-p0016",
+    "c028-p0009",
+    "c029-p0045",
+    "c033-p0009",
+    "c034-p0003",
+    "c035-p0002",
+    "c037-p0002",
+    "c041-p0003",
+    "c042-p0003",
+    "c044-p0053"
+   ],
+   "first": "c015-p0006"
+  },
+  {
+   "id": "conduit",
+   "name": "Conduit Street",
+   "lat": 51.5121,
+   "lon": -0.1425,
+   "region": "London",
+   "about": "Where the Middletons stay in London.",
+   "zoom": 15,
+   "named": [
+    "c027-p0028",
+    "c030-p0016",
+    "c033-p0015",
+    "c034-p0008",
+    "c036-p0002"
+   ],
+   "first": "c027-p0028"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.519,
+   "lon": -0.147,
+   "region": "London",
+   "about": "A handsome street where John and Fanny Dashwood take a house.",
+   "zoom": 15,
+   "named": [
+    "c034-p0006",
+    "c035-p0015",
+    "c036-p0006",
+    "c037-p0005",
+    "c038-p0003",
+    "c039-p0019",
+    "c042-p0001",
+    "c049-p0011"
+   ],
+   "first": "c034-p0006"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.5118,
+   "lon": -0.1447,
+   "region": "London",
+   "about": "London’s smart shopping street, with lodgings for single gentlemen.",
+   "zoom": 15,
+   "named": [
+    "c026-p0024",
+    "c029-p0014",
+    "c031-p0018",
+    "c044-p0055"
+   ],
+   "first": "c026-p0024"
+  },
+  {
+   "id": "sackville",
+   "name": "Gray’s, Sackville Street",
+   "lat": 51.5101,
+   "lon": -0.1385,
+   "region": "London",
+   "about": "The shop of Gray, a real London jeweler and goldsmith.",
+   "zoom": 15,
+   "named": [
+    "c033-p0001",
+    "c036-p0011"
+   ],
+   "first": "c033-p0001"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5068,
+   "lon": -0.134,
+   "region": "London",
+   "about": "A street of shops, clubs, and lodgings near St. James’s Palace.",
+   "zoom": 15,
+   "named": [
+    "c030-p0037",
+    "c038-p0022"
+   ],
+   "first": "c030-p0037"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.5065,
+   "lon": -0.179,
+   "region": "London",
+   "about": "The royal gardens where fashionable London walked on fine Sundays.",
+   "zoom": 14,
+   "named": [
+    "c038-p0004"
+   ],
+   "first": "c038-p0004"
+  },
+  {
+   "id": "bartlett",
+   "name": "Bartlett’s Buildings",
+   "lat": 51.517,
+   "lon": -0.1085,
+   "region": "London",
+   "about": "A modest court off Holborn, where the Steeles’ relations live.",
+   "zoom": 15,
+   "named": [
+    "c032-p0019",
+    "c034-p0004",
+    "c038-p0003",
+    "c041-p0001",
+    "c050-p0011"
+   ],
+   "first": "c032-p0019"
+  },
+  {
+   "id": "drury",
+   "name": "Drury Lane Theatre",
+   "lat": 51.5129,
+   "lon": -0.1204,
+   "region": "London",
+   "about": "One of London’s two great theaters.",
+   "zoom": 15,
+   "named": [
+    "c044-p0069"
+   ],
+   "first": "c044-p0069"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "norland"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "exeter"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "barton"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "norland",
+    "barton"
+   ],
+   "label": "To Devon"
+  },
+  {
+   "at": "c009-p0010",
+   "kind": "mention",
+   "place": "allenham"
+  },
+  {
+   "at": "c013-p0042",
+   "kind": "mention",
+   "place": "honiton"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "route",
+   "route": [
+    "allenham",
+    "berkeley"
+   ],
+   "label": "Willoughby leaves for London"
+  },
+  {
+   "at": "c016-p0026",
+   "kind": "mention",
+   "place": "plymouth"
+  },
+  {
+   "at": "c020-p0044",
+   "kind": "mention",
+   "place": "combe"
+  },
+  {
+   "at": "c022-p0027",
+   "kind": "mention",
+   "place": "longstaple"
+  },
+  {
+   "at": "c026-p0002",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c026-p0002",
+   "kind": "route",
+   "route": [
+    "barton",
+    "honiton",
+    "berkeley"
+   ],
+   "label": "To London with Mrs. Jennings"
+  },
+  {
+   "at": "c030-p0022",
+   "kind": "mention",
+   "place": "delaford"
+  },
+  {
+   "at": "c030-p0037",
+   "kind": "mention",
+   "place": "pallmall"
+  },
+  {
+   "at": "c031-p0028",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c032-p0019",
+   "kind": "mention",
+   "place": "bartlett"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "scene",
+   "place": "sackville"
+  },
+  {
+   "at": "c033-p0014",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c034-p0012",
+   "kind": "scene",
+   "place": "harley"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c036-p0002",
+   "kind": "scene",
+   "place": "conduit"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c038-p0004",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c038-p0022",
+   "kind": "mention",
+   "place": "pallmall"
+  },
+  {
+   "at": "c038-p0022",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c042-p0006",
+   "kind": "scene",
+   "place": "cleveland"
+  },
+  {
+   "at": "c042-p0006",
+   "kind": "route",
+   "route": [
+    "berkeley",
+    "cleveland"
+   ],
+   "label": "To Somerset"
+  },
+  {
+   "at": "c044-p0020",
+   "kind": "route",
+   "route": [
+    "bond",
+    "marlborough",
+    "cleveland"
+   ],
+   "label": "A day’s drive from London"
+  },
+  {
+   "at": "c044-p0020",
+   "kind": "mention",
+   "place": "marlborough"
+  },
+  {
+   "at": "c044-p0069",
+   "kind": "mention",
+   "place": "drury"
+  },
+  {
+   "at": "c046-p0006",
+   "kind": "scene",
+   "place": "barton"
+  },
+  {
+   "at": "c046-p0006",
+   "kind": "route",
+   "route": [
+    "cleveland",
+    "barton"
+   ],
+   "label": "Home to Barton"
+  },
+  {
+   "at": "c048-p0025",
+   "kind": "mention",
+   "place": "dawlish"
+  },
+  {
+   "at": "c049-p0024",
+   "kind": "route",
+   "route": [
+    "oxford",
+    "barton"
+   ],
+   "label": "Edward comes to Barton"
+  },
+  {
+   "at": "c050-p0007",
+   "kind": "scene",
+   "place": "delaford"
+  }
+ ]
+}

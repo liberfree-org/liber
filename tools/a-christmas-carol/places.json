@@ -1,0 +1,262 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "description": "Scrooge’s London, from the City to Camden Town.",
+ "start": "counting",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "city",
+   "The City of London",
+   [
+    "City"
+   ]
+  ],
+  [
+   "london",
+   "Elsewhere in London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "tales",
+   "From the storybooks",
+   [
+    "Tales"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "counting",
+   "name": "Scrooge and Marley’s counting house",
+   "lat": 51.5128,
+   "lon": -0.0838,
+   "region": "City",
+   "names": [
+    "counting house"
+   ],
+   "about": "In a narrow court in the City. The text gives no address, so it is set near Cornhill, where the clerk goes sliding.",
+   "zoom": 15,
+   "major": true,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "cornhill",
+   "name": "Cornhill",
+   "lat": 51.5133,
+   "lon": -0.0855,
+   "region": "City",
+   "names": [
+    "Cornhill"
+   ],
+   "about": "A main street of the City, where Bob Cratchit goes down a slide twenty times on Christmas Eve.",
+   "zoom": 16
+  },
+  {
+   "id": "change",
+   "name": "The Royal Exchange (’Change)",
+   "lat": 51.5136,
+   "lon": -0.0871,
+   "region": "City",
+   "names": [
+    "’Change"
+   ],
+   "about": "Where the City’s merchants meet, and where a man’s name is good or not.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "mansion",
+   "name": "The Mansion House",
+   "lat": 51.5126,
+   "lon": -0.0894,
+   "region": "City",
+   "names": [
+    "Mansion House",
+    "Lord Mayor"
+   ],
+   "about": "The Lord Mayor’s residence, where fifty cooks and butlers make ready for Christmas.",
+   "zoom": 16
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Churchyard",
+   "lat": 51.5137,
+   "lon": -0.0993,
+   "region": "City",
+   "names": [
+    "St. Paul’s Churchyard"
+   ],
+   "about": "The street around St. Paul’s Cathedral, picked by the narrator as a breezy spot for a ghost to walk.",
+   "zoom": 16
+  },
+  {
+   "id": "camden",
+   "name": "Camden Town",
+   "lat": 51.539,
+   "lon": -0.1426,
+   "region": "London",
+   "names": [
+    "Camden Town"
+   ],
+   "about": "The Cratchits’ home, then a modest suburb north of the City.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "bedlam",
+   "name": "Bedlam (Bethlem Hospital)",
+   "lat": 51.4958,
+   "lon": -0.1087,
+   "region": "London",
+   "names": [
+    "Bedlam"
+   ],
+   "about": "The London asylum, then south of the river in Southwark, where Scrooge says he will retire.",
+   "zoom": 15
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5165,
+   "lon": -0.07,
+   "region": "London",
+   "names": [
+    "Whitechapel"
+   ],
+   "about": "A district just east of the City, whose name was stamped on a well-known kind of needle.",
+   "zoom": 14
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.5138,
+   "lon": 36.2765,
+   "region": "Tales",
+   "names": [
+    "Damascus"
+   ],
+   "about": "A city in Syria, where a sleeper is set down at the gate in one of the boy Scrooge’s Arabian Nights tales.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "old Scrooge sat busy in his counting house",
+   "counting"
+  ],
+  [
+   2,
+   "went down a slide on Cornhill",
+   "cornhill"
+  ],
+  [
+   4,
+   "Bob Cratchit’s dwelling",
+   "camden"
+  ],
+  [
+   5,
+   "on ’Change, amongst the merchants",
+   "change"
+  ],
+  [
+   5,
+   "They entered poor Bob Cratchit’s house",
+   "camden"
+  ],
+  [
+   5,
+   "hastened to the window of his office",
+   "counting"
+  ],
+  [
+   6,
+   "But he was early at the office",
+   "counting"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "ran home to Camden Town",
+   [
+    "cornhill",
+    "camden"
+   ],
+   "Bob Cratchit runs home on Christmas Eve"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "good upon ’Change",
+   "change"
+  ],
+  [
+   2,
+   "say St. Paul’s Churchyard",
+   "stpauls"
+  ],
+  [
+   2,
+   "I’ll retire to Bedlam",
+   "bedlam"
+  ],
+  [
+   2,
+   "The Lord Mayor, in the stronghold",
+   "mansion"
+  ],
+  [
+   3,
+   "at the gate of Damascus",
+   "damascus"
+  ],
+  [
+   4,
+   "best Whitechapel",
+   "whitechapel"
+  ],
+  [
+   6,
+   "carry that to Camden Town",
+   "camden"
+  ]
+ ]
+}
