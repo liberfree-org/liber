@@ -4,7 +4,7 @@
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "The people, places and events of Coolidge’s life, from Vermont town meetings to the 1920s White House, explained in a line or two.",
+   "about": "The people, places, and events of Coolidge’s life, from Vermont town meetings to the 1920s White House, explained in a line or two.",
    "ai": true,
    "on": false
   },
@@ -12,9 +12,33 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "Tap a name to see who they are.",
+   "about": "Tap a name to see Coolidge’s family, teachers, and colleagues.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Places",
+   "about": "Coolidge’s road from Plymouth Notch through Amherst, Northampton, and Boston to Washington, on a map that lights up when the story moves or names a place.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Words of farm life, the law, and politics, explained where they first appear on a page.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "David Gunn’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -25,6 +49,14 @@
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [
