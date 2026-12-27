@@ -1,0 +1,219 @@
+{
+ "id": "places",
+ "title": "The war zone",
+ "description": "East Africa in the First World War, and Tarzan’s way through it.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; places marked approximate are placed roughly, and route lines only join the stops. The country west of the war zone, including the desert and what lies beyond it, is invented and is not mapped.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "start": "farm",
+ "view": {
+  "center": [
+   37.4,
+   -3.3
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "eastafrica",
+   "East Africa",
+   [
+    "eastafrica"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "farm",
+   "name": "The Greystoke farm",
+   "lat": -1.2,
+   "lon": 35.6,
+   "region": "eastafrica",
+   "names": [],
+   "about": "Tarzan’s estate in the Waziri country, west of Nairobi. The book gives no exact spot.",
+   "approx": true
+  },
+  {
+   "id": "nairobi",
+   "name": "Nairobi",
+   "lat": -1.286,
+   "lon": 36.817,
+   "region": "eastafrica",
+   "names": [
+    "Nairobi"
+   ],
+   "about": "Chief town of British East Africa, now the capital of Kenya."
+  },
+  {
+   "id": "mombasa",
+   "name": "Mombasa",
+   "lat": -4.043,
+   "lon": 39.668,
+   "region": "eastafrica",
+   "names": [
+    "Mombasa"
+   ],
+   "about": "British East Africa’s main port."
+  },
+  {
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro",
+   "lat": -3.076,
+   "lon": 37.353,
+   "region": "eastafrica",
+   "names": [
+    "Kilimanjaro"
+   ],
+   "about": "Africa’s highest mountain, then inside German East Africa."
+  },
+  {
+   "id": "taveta",
+   "name": "Taveta",
+   "lat": -3.398,
+   "lon": 37.683,
+   "region": "eastafrica",
+   "names": [
+    "Taveta"
+   ],
+   "about": "Border town near Kilimanjaro, held by the Germans early in the war."
+  },
+  {
+   "id": "pare",
+   "name": "Pare Mountains",
+   "lat": -4.0,
+   "lon": 37.75,
+   "region": "eastafrica",
+   "names": [
+    "Pare Mountains"
+   ],
+   "about": "Range southeast of Kilimanjaro where the Germans have a camp."
+  },
+  {
+   "id": "wilhelmstal",
+   "name": "Wilhelmstal (Lushoto)",
+   "lat": -4.794,
+   "lon": 38.29,
+   "region": "eastafrica",
+   "names": [
+    "Wilhelmstal"
+   ],
+   "about": "German hill station in the Usambara Mountains."
+  },
+  {
+   "id": "tanga",
+   "name": "Tanga",
+   "lat": -5.069,
+   "lon": 39.099,
+   "region": "eastafrica",
+   "names": [
+    "Tanga"
+   ],
+   "about": "German port on the Indian Ocean and start of the northern railway."
+  },
+  {
+   "id": "pangani",
+   "name": "Pangani River",
+   "lat": -4.7,
+   "lon": 37.9,
+   "region": "eastafrica",
+   "names": [
+    "Pangani"
+   ],
+   "about": "River that flows from the Kilimanjaro region to the sea, roughly alongside the Tanga railway."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "farm"
+  ],
+  [
+   2,
+   "large camp hidden in the foothills",
+   "pare"
+  ],
+  [
+   3,
+   "circled Kilimanjaro",
+   "kilimanjaro"
+  ],
+  [
+   5,
+   "Bertha Kircher was lost",
+   "pangani"
+  ],
+  [
+   6,
+   "reached the little hill town",
+   "wilhelmstal"
+  ],
+  [
+   7,
+   "For several days Tarzan traversed",
+   "kilimanjaro"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "Far to the east, Tarzan",
+   [
+    "nairobi",
+    "farm"
+   ],
+   "Tarzan hurries home"
+  ],
+  [
+   2,
+   "He was now in German East Africa",
+   [
+    "farm",
+    "kilimanjaro",
+    "pare"
+   ],
+   "On the raiders’ trail"
+  ],
+  [
+   5,
+   "was sent to Wilhelmstal",
+   [
+    "pare",
+    "wilhelmstal"
+   ],
+   "To Wilhelmstal"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "report to Kraut at Nairobi",
+   "nairobi"
+  ],
+  [
+   1,
+   "before he reaches Mombasa",
+   "mombasa"
+  ],
+  [
+   2,
+   "the railway that led to Tanga",
+   "tanga"
+  ],
+  [
+   11,
+   "camp near Taveta",
+   "taveta"
+  ]
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Sambir and the ports of the Malay Archipelago.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; Sambir and Tanjong Mirrah are placed roughly, and routes join places directly and do not follow any actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "sambir",
+ "trail": false,
+ "author": "Conrad",
+ "view": {
+  "center": [
+   112,
+   -2
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "sambir",
+   "name": "Sambir",
+   "lat": 2.15,
+   "lon": 117.49,
+   "region": "Borneo",
+   "about": "A trading settlement thirty miles up the Pantai River, where most of the story happens. Conrad modeled it on a settlement on the Berau River.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0043",
+    "c005-p0006",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0023",
+    "c012-p0028",
+    "c014-p0070",
+    "c015-p0033"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "tanjong-mirrah",
+   "name": "Tanjong Mirrah",
+   "lat": 1.9,
+   "lon": 118.05,
+   "region": "Borneo",
+   "about": "A red-cliffed cape south of the river mouth.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c015-p0003"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "macassar",
+   "name": "Macassar",
+   "lat": -5.135,
+   "lon": 119.412,
+   "region": "Celebes",
+   "about": "The busy port where Almayer began, now Makassar.",
+   "major": true,
+   "named": [
+    "c004-p0004",
+    "c005-p0007",
+    "c007-p0001",
+    "c009-p0030",
+    "c011-p0037"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "sourabaya",
+   "name": "Sourabaya",
+   "lat": -7.22,
+   "lon": 112.735,
+   "region": "Java",
+   "about": "The great port of eastern Java, now Surabaya.",
+   "named": [
+    "c004-p0012"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "samarang",
+   "name": "Samarang",
+   "lat": -6.97,
+   "lon": 110.42,
+   "region": "Java",
+   "about": "A port on Java’s north coast, with the convent where Lingard sent his ward.",
+   "named": [
+    "c005-p0003",
+    "c006-p0010"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "batavia",
+   "name": "Batavia",
+   "lat": -6.13,
+   "lon": 106.813,
+   "region": "Java",
+   "about": "Capital of the Dutch East Indies, now Jakarta.",
+   "major": true,
+   "named": [
+    "c005-p0005",
+    "c006-p0002",
+    "c009-p0014",
+    "c011-p0037",
+    "c012-p0063"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "buitenzorg",
+   "name": "Buitenzorg",
+   "lat": -6.598,
+   "lon": 106.799,
+   "region": "Java",
+   "about": "Hill town of the Botanical Gardens, where Almayer’s father worked. Now Bogor.",
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Singapore",
+   "about": "British port where Nina was brought up, and home port of Ford’s steamer.",
+   "major": true,
+   "named": [
+    "c005-p0007",
+    "c006-p0010",
+    "c009-p0030",
+    "c011-p0037"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "bali",
+   "name": "Bali",
+   "lat": -8.4,
+   "lon": 115.19,
+   "region": "Bali and Lombok",
+   "about": "The island Dain says he comes from.",
+   "named": [
+    "c004-p0008",
+    "c007-p0035",
+    "c009-p0025",
+    "c015-p0098"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "ampanam",
+   "name": "Ampanam",
+   "lat": -8.57,
+   "lon": 116.075,
+   "region": "Bali and Lombok",
+   "about": "A port on Lombok, now Ampenan.",
+   "named": [
+    "c012-p0021"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "acheen",
+   "name": "Acheen",
+   "lat": 5.55,
+   "lon": 95.32,
+   "region": "Sumatra",
+   "about": "The northern tip of Sumatra, where the Dutch were at war. Now Aceh.",
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "sulu",
+   "name": "Sulu",
+   "lat": 6.05,
+   "lon": 121.0,
+   "region": "Sulu",
+   "about": "The island sultanate from which Mrs. Almayer’s people came.",
+   "named": [
+    "c004-p0010",
+    "c006-p0005"
+   ],
+   "first": "c004-p0010"
+  },
+  {
+   "id": "kuching",
+   "name": "Kuching",
+   "lat": 1.557,
+   "lon": 110.345,
+   "region": "Borneo",
+   "about": "Capital of Sarawak, in northwestern Borneo.",
+   "named": [
+    "c015-p0105"
+   ],
+   "first": "c015-p0105"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.37,
+   "lon": 4.895,
+   "region": "Europe",
+   "about": "The city of Almayer’s mother and of his dreams.",
+   "named": [
+    "c004-p0005",
+    "c008-p0010"
+   ],
+   "first": "c004-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "sambir"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "macassar"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "macassar"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "buitenzorg"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "route",
+   "route": [
+    "macassar",
+    "sourabaya"
+   ],
+   "label": "Almayer’s cruise with Lingard in the Flash"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "mention",
+   "place": "sourabaya"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c004-p0018",
+   "kind": "scene",
+   "place": "sambir"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "samarang"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "batavia"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "route",
+   "route": [
+    "batavia",
+    "sambir"
+   ],
+   "label": "The young couple are taken to Borneo"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "sambir"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "singapore"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "route",
+   "route": [
+    "singapore",
+    "sambir"
+   ],
+   "label": "Nina comes home"
+  },
+  {
+   "at": "c006-p0010",
+   "kind": "mention",
+   "place": "sulu"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "acheen"
+  },
+  {
+   "at": "c007-p0035",
+   "kind": "mention",
+   "place": "bali"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "route",
+   "route": [
+    "sambir",
+    "ampanam"
+   ],
+   "label": "Babalatchi’s plan of escape"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "ampanam"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "tanjong-mirrah"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "mention",
+   "place": "tanjong-mirrah"
+  },
+  {
+   "at": "c015-p0060",
+   "kind": "scene",
+   "place": "sambir"
+  },
+  {
+   "at": "c015-p0105",
+   "kind": "mention",
+   "place": "kuching"
+  }
+ ]
+}

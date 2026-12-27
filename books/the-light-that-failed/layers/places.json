@@ -1,0 +1,549 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where Dick Heldar and his friends go.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join places in order and do not follow actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "keeling",
+ "trail": false,
+ "author": "Kipling",
+ "view": {
+  "world": true,
+  "center": [
+   18,
+   34
+  ],
+  "zoom": 2.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "keeling",
+   "name": "Fort Keeling",
+   "lat": 50.79,
+   "lon": 0.05,
+   "region": "England",
+   "about": "The fort and mud flats of Dick’s childhood. An invented place, put roughly on the south coast.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0014",
+    "c007-p0063",
+    "c008-p0068",
+    "c009-p0005",
+    "c010-p0218"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.118,
+   "region": "England",
+   "about": "The studio and chambers by the Thames, and Maisie’s little house north of the Park.",
+   "major": true,
+   "named": [
+    "c005-p0003",
+    "c006-p0054",
+    "c007-p0089",
+    "c009-p0148",
+    "c010-p0022",
+    "c011-p0052",
+    "c012-p0011",
+    "c014-p0048",
+    "c015-p0007",
+    "c017-p0173"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "Where the night boat leaves for France.",
+   "named": [
+    "c011-p0053",
+    "c015-p0056"
+   ],
+   "first": "c011-p0053"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.958,
+   "lon": 1.852,
+   "region": "France",
+   "about": "The French end of the crossing.",
+   "named": [
+    "c011-p0069",
+    "c015-p0053"
+   ],
+   "first": "c011-p0053"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where Dick studied under Kami.",
+   "named": [
+    "c006-p0012",
+    "c007-p0099",
+    "c010-p0116",
+    "c015-p0034"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "vitry",
+   "name": "Vitry-sur-Marne",
+   "lat": 48.73,
+   "lon": 4.58,
+   "region": "France",
+   "about": "Kami’s summer studio. Placed roughly, on the Marne.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0097",
+    "c011-p0056",
+    "c013-p0070",
+    "c014-p0027",
+    "c015-p0004"
+   ],
+   "first": "c006-p0097"
+  },
+  {
+   "id": "vionville",
+   "name": "Vionville",
+   "lat": 49.095,
+   "lon": 5.95,
+   "region": "France",
+   "about": "Battlefield of 1870 that the Nilghai rode over.",
+   "named": [
+    "c010-p0199"
+   ],
+   "first": "c010-p0199"
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.638,
+   "lon": 17.946,
+   "region": "The Mediterranean",
+   "about": "Italian port where the Egyptian mail was joined.",
+   "named": [
+    "c015-p0146"
+   ],
+   "first": "c015-p0146"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.0,
+   "lon": -5.45,
+   "region": "The Mediterranean",
+   "about": "The way into the Mediterranean.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Egypt",
+   "about": "Egypt’s great Mediterranean port.",
+   "named": [
+    "c004-p0014",
+    "c005-p0004"
+   ],
+   "first": "c004-p0014"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "about": "Base of the British in Egypt.",
+   "named": [
+    "c004-p0013",
+    "c005-p0002",
+    "c006-p0070",
+    "c010-p0146",
+    "c014-p0013",
+    "c017-p0025"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "portsaid",
+   "name": "Port Said",
+   "lat": 31.265,
+   "lon": 32.302,
+   "region": "Egypt",
+   "about": "Port at the mouth of the Suez Canal, home of the Binats.",
+   "major": true,
+   "named": [
+    "c005-p0004",
+    "c007-p0095",
+    "c010-p0172",
+    "c011-p0051",
+    "c016-p0224",
+    "c017-p0006"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "ismailia",
+   "name": "Ismailia",
+   "lat": 30.6,
+   "lon": 32.27,
+   "region": "Egypt",
+   "about": "Town halfway along the Canal.",
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "assiut",
+   "name": "Assioot (Asyut)",
+   "lat": 27.18,
+   "lon": 31.18,
+   "region": "Egypt",
+   "about": "River port where fresh drafts waited.",
+   "named": [
+    "c004-p0012"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "aswan",
+   "name": "Assuan (Aswan)",
+   "lat": 24.09,
+   "lon": 32.9,
+   "region": "Egypt",
+   "about": "At the First Cataract.",
+   "named": [
+    "c004-p0012"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum",
+   "lat": 15.6,
+   "lon": 32.53,
+   "region": "Sudan",
+   "about": "Where Gordon was besieged.",
+   "major": true,
+   "named": [
+    "c004-p0012"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "omdurman",
+   "name": "Omdurman",
+   "lat": 15.65,
+   "lon": 32.48,
+   "region": "Sudan",
+   "about": "Across the river from Khartoum.",
+   "named": [
+    "c014-p0006"
+   ],
+   "first": "c014-p0006"
+  },
+  {
+   "id": "suakin",
+   "name": "Suakin",
+   "lat": 19.105,
+   "lon": 37.332,
+   "region": "Sudan",
+   "about": "Red Sea port and army base.",
+   "major": true,
+   "named": [
+    "c004-p0012",
+    "c014-p0057",
+    "c016-p0031",
+    "c017-p0026"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "tanai",
+   "name": "Tanai-el-Hassan",
+   "lat": 19.06,
+   "lon": 37.22,
+   "region": "Sudan",
+   "about": "Camp at the head of the new railway, seven miles inland. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c017-p0058"
+   ],
+   "first": "c017-p0058"
+  },
+  {
+   "id": "berber",
+   "name": "Berber",
+   "lat": 18.02,
+   "lon": 33.98,
+   "region": "Sudan",
+   "about": "On the Nile; the planned end of the railway from Suakin.",
+   "named": [
+    "c014-p0058",
+    "c017-p0026"
+   ],
+   "first": "c014-p0058"
+  },
+  {
+   "id": "berbera",
+   "name": "Berbera",
+   "lat": 10.44,
+   "lon": 45.01,
+   "region": "Farther afield",
+   "about": "Somali port in one of Dick’s early sketches.",
+   "named": [
+    "c004-p0021"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "hakodate",
+   "name": "Hakodate",
+   "lat": 41.77,
+   "lon": 140.73,
+   "region": "Farther afield",
+   "about": "Japanese port in one of Dick’s early sketches.",
+   "named": [
+    "c004-p0021"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "lat": -12.05,
+   "lon": -77.15,
+   "region": "Farther afield",
+   "about": "Where Dick took ship in his wandering years.",
+   "named": [
+    "c010-p0091"
+   ],
+   "first": "c010-p0091"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.84,
+   "lon": -185.24,
+   "region": "Farther afield",
+   "about": "The other end of that voyage.",
+   "named": [
+    "c010-p0091"
+   ],
+   "first": "c010-p0091"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "keeling"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "khartoum"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "route",
+   "route": [
+    "portsaid",
+    "gibraltar",
+    "london"
+   ],
+   "label": "Dick comes to London"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "keeling"
+  },
+  {
+   "at": "c009-p0202",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c010-p0091",
+   "kind": "route",
+   "route": [
+    "lima",
+    "auckland"
+   ],
+   "label": "Years before: Lima to Auckland"
+  },
+  {
+   "at": "c011-p0053",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c011-p0053",
+   "kind": "route",
+   "route": [
+    "london",
+    "dover",
+    "calais",
+    "vitry"
+   ],
+   "label": "Maisie leaves for France"
+  },
+  {
+   "at": "c011-p0074",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "vitry"
+  },
+  {
+   "at": "c015-p0034",
+   "kind": "route",
+   "route": [
+    "vitry",
+    "paris",
+    "calais",
+    "dover",
+    "london"
+   ],
+   "label": "Maisie comes back with Torpenhow"
+  },
+  {
+   "at": "c015-p0056",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c015-p0146",
+   "kind": "route",
+   "route": [
+    "london",
+    "brindisi",
+    "suakin"
+   ],
+   "label": "Torpenhow goes to the war"
+  },
+  {
+   "at": "c017-p0008",
+   "kind": "route",
+   "route": [
+    "london",
+    "gibraltar",
+    "portsaid"
+   ],
+   "label": "Dick sails for Port Said"
+  },
+  {
+   "at": "c017-p0015",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c017-p0054",
+   "kind": "scene",
+   "place": "suakin"
+  },
+  {
+   "at": "c017-p0054",
+   "kind": "route",
+   "route": [
+    "portsaid",
+    "ismailia",
+    "suakin"
+   ],
+   "label": "Down the Canal and the Red Sea"
+  },
+  {
+   "at": "c017-p0110",
+   "kind": "route",
+   "route": [
+    "suakin",
+    "tanai"
+   ],
+   "label": "The armored train"
+  },
+  {
+   "at": "c017-p0119",
+   "kind": "scene",
+   "place": "tanai"
+  }
+ ]
+}
