@@ -307,7 +307,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Roman offices, Theodoric’s court, the philosophers Boethius calls on and the myths in the verse, explained in a line or two.",
+      "about": "Roman offices, Theodoric’s court, the philosophers Boethius calls on, and the myths in the verse are explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -315,7 +315,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the accusers, the philosophers, the Roman and mythic examples.",
+      "about": "Tap to see who the accusers, philosophers, rulers, and figures of myth are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Terms of the argument, Roman offices, and poetic names (providence, consular, Phoebus) are explained where they first appear on a page.",
       "ai": true,
       "on": false
     }
@@ -351,11 +360,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -369,5 +382,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

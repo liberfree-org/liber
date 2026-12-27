@@ -571,7 +571,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The ancients, the Wars of Religion, coins and customs, and Montaigne’s life, in a line or two.",
+      "about": "The ancient world, the Wars of Religion, coins, customs, and Montaigne’s life, in a line or two.",
       "ai": true,
       "on": false
     },
@@ -579,7 +579,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The ancient authors, friends and kings who recur in the Essays.",
+      "about": "Tap a name to see the ancient authors, friends, and kings who recur in the Essays.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Cotton’s old words, school names, and medical terms (peradventure, complexion, physic), explained where they first appear on a page.",
       "ai": true,
       "on": false
     }
@@ -615,11 +624,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -633,5 +646,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

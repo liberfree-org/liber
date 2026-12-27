@@ -103,7 +103,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Who the inventors, artists and reformers were, and what the trades and terms of Smiles’s day meant.",
+      "about": "Who the inventors, artists, and reformers were, and what the trades and terms of Smiles’s day meant.",
       "ai": true,
       "on": false
     },
@@ -111,7 +111,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are, grouped by engineers, potters, scientists, artists and public figures.",
+      "about": "Tap a name to see who they are, grouped by engineers, potters, scientists, artists, and public figures.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Smiles’s working words, such as mechanician, journeyman, and self-culture, explained where they first appear on a page.",
       "ai": true,
       "on": false
     }
@@ -147,7 +156,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -161,5 +178,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }
