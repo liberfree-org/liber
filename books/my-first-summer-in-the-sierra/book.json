@@ -108,7 +108,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The gold-rush foothills, Sierra plants and animals, glacier geology and the words of 1869, explained in a line or two.",
+      "about": "The gold-rush foothills, Sierra plants and animals, glacier geology, and the words of 1869, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -116,7 +116,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The sheep camp, the old hunter, the visitors and the Portuguese shepherds. Tap a name to see who they are.",
+      "about": "Tap a name to see who’s who among the sheep camp, the old hunter, the valley visitors, and the Portuguese shepherds.",
       "ai": true,
       "on": false
     },
@@ -124,9 +124,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From the San Joaquin plain up the Merced and Tuolumne divide to Yosemite, Tuolumne Meadows and Mono Lake. The map button lights up when the story moves or names a place.",
+      "about": "The map follows the flock from the San Joaquin plain to Yosemite, Tuolumne Meadows, and Mono Lake, and its button lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Plant, rock, weather, and sheep-camp words such as chaparral, moraine, and wether, explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -179,7 +188,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -194,6 +203,10 @@
       "title": "Illustrations"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -206,5 +219,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

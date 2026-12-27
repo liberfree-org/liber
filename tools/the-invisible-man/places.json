@@ -1,0 +1,494 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "author": "Wells",
+ "description": "The Sussex of the story and Griffin’s walks through London, street by street.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Most of the Sussex places are invented, so their positions are guesses; route lines join stops by hand and do not follow streets.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "iping",
+ "trail": false,
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "view": {
+  "center": [
+   -0.5,
+   51.15
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8
+ },
+ "period": {
+  "id": "bacon-1890",
+  "label": "1890",
+  "image": "map/period-bacon-1890.webp",
+  "bounds": [
+   -0.2054,
+   51.4734,
+   -0.0187,
+   51.5617
+  ],
+  "levels": [
+   [
+    "s",
+    0,
+    10.5
+   ],
+   [
+    "m",
+    10.5,
+    12
+   ],
+   [
+    "",
+    12,
+    24
+   ]
+  ],
+  "maxZoom": 15,
+  "title": "Bacon’s New Map of London (G. W. Bacon, about 1890)",
+  "credit": "G. W. Bacon, London, about 1890. Public domain. Scan: Geographicus Rare Antique Maps, via Wikimedia Commons.",
+  "source": "https://commons.wikimedia.org/wiki/File:1890_Bacon_Traveler%27s_Pocket_Map_of_London,_England_-_Geographicus_-_London-bacon-1890.jpg",
+  "scan": "by Geographicus Rare Antique Maps, via Wikimedia Commons",
+  "short": "Map: Bacon’s London, about 1890",
+  "note": "Fitted to modern positions from 32 bridges, parks, and stations (tools/period-maps). Accurate to about 50 meters: a street or so."
+ },
+ "groups": [
+  [
+   "sussex",
+   "Sussex",
+   [
+    "Sussex"
+   ]
+  ],
+  [
+   "london",
+   "Griffin’s London",
+   [
+    "London"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "iping",
+   "name": "Iping",
+   "lat": 50.9935,
+   "lon": -0.7885,
+   "region": "Sussex",
+   "names": [
+    "Iping"
+   ],
+   "about": "A real West Sussex village near Midhurst, where a bandaged stranger takes a room at the Coach and Horses. The inn and the village life in the book are Wells’s own.",
+   "major": true,
+   "zoom": 12
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings",
+   "lat": 50.855,
+   "lon": 0.575,
+   "region": "Sussex",
+   "names": [
+    "Hastings"
+   ],
+   "about": "Seaside town where Teddy Henfrey’s aunt was once swindled by a lodger.",
+   "zoom": 10
+  },
+  {
+   "id": "bramblehurst",
+   "name": "Bramblehurst",
+   "lat": 50.995,
+   "lon": -0.735,
+   "region": "Sussex",
+   "names": [
+    "Bramblehurst"
+   ],
+   "about": "The nearest railway station to Iping. Invented; its position here is a guess.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 11
+  },
+  {
+   "id": "adderdean",
+   "name": "Adderdean",
+   "lat": 50.968,
+   "lon": -0.79,
+   "region": "Sussex",
+   "names": [
+    "Adderdean"
+   ],
+   "about": "A neighboring village, over the down from Iping. Invented; its position here is a guess.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 11
+  },
+  {
+   "id": "port-stowe",
+   "name": "Port Stowe",
+   "lat": 50.81,
+   "lon": -0.55,
+   "region": "Sussex",
+   "names": [
+    "Port Stowe"
+   ],
+   "about": "A small town with an inn on its outskirts and mariners to gossip with. Invented; its position here is a guess.",
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "zoom": 10
+  },
+  {
+   "id": "burdock",
+   "name": "Port Burdock",
+   "lat": 50.795,
+   "lon": -0.95,
+   "region": "Sussex",
+   "names": [
+    "Port Burdock",
+    "Burdock"
+   ],
+   "about": "A port town with a pier, trams, villas on the hill, and Dr. Kemp’s house. Invented; its position here is a guess.",
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "zoom": 10
+  },
+  {
+   "id": "gps",
+   "name": "Great Portland Street",
+   "lat": 51.5205,
+   "lon": -0.1432,
+   "region": "London",
+   "names": [
+    "Great Portland Street"
+   ],
+   "about": "Griffin’s London lodging is in a slum near this street.",
+   "major": true,
+   "zoom": 15
+  },
+  {
+   "id": "titchfield",
+   "name": "Great Titchfield Street",
+   "lat": 51.519,
+   "lon": -0.1413,
+   "region": "London",
+   "names": [
+    "Great Titchfield Street"
+   ],
+   "about": "A street next to Great Portland Street, where a crowd once gathered at a grating.",
+   "zoom": 16
+  },
+  {
+   "id": "albany",
+   "name": "Albany Street",
+   "lat": 51.5288,
+   "lon": -0.1441,
+   "region": "London",
+   "names": [
+    "Albany Street"
+   ],
+   "about": "Beside Regent’s Park, with its army barracks and horse soldiers.",
+   "zoom": 15
+  },
+  {
+   "id": "primrose",
+   "name": "Primrose Hill",
+   "lat": 51.5396,
+   "lon": -0.1607,
+   "region": "London",
+   "names": [
+    "Primrose Hill"
+   ],
+   "about": "A hill north of Regent’s Park with a wide view over London.",
+   "zoom": 14
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford Street",
+   "lat": 51.516,
+   "lon": -0.138,
+   "region": "London",
+   "names": [
+    "Oxford Street"
+   ],
+   "about": "London’s long, crowded shopping street.",
+   "major": true,
+   "zoom": 15
+  },
+  {
+   "id": "mudies",
+   "name": "Mudie’s Library",
+   "lat": 51.5171,
+   "lon": -0.1256,
+   "region": "London",
+   "names": [
+    "Mudie’s"
+   ],
+   "about": "The famous circulating library on New Oxford Street.",
+   "zoom": 16
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury Square",
+   "lat": 51.5184,
+   "lon": -0.1222,
+   "region": "London",
+   "names": [
+    "Bloomsbury Square"
+   ],
+   "about": "A garden square south of the British Museum.",
+   "zoom": 16
+  },
+  {
+   "id": "museum",
+   "name": "Great Russell Street",
+   "lat": 51.5182,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "Great Russell Street"
+   ],
+   "about": "The street that runs along the front of the British Museum.",
+   "zoom": 16
+  },
+  {
+   "id": "montague",
+   "name": "Montague Street",
+   "lat": 51.52,
+   "lon": -0.1252,
+   "region": "London",
+   "names": [
+    "Montague Street"
+   ],
+   "about": "Runs along the east side of the British Museum.",
+   "zoom": 16
+  },
+  {
+   "id": "russell",
+   "name": "Russell Square",
+   "lat": 51.5218,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "Russell Square"
+   ],
+   "about": "A large Bloomsbury square.",
+   "zoom": 16
+  },
+  {
+   "id": "tavistock",
+   "name": "Tavistock Square",
+   "lat": 51.525,
+   "lon": -0.1289,
+   "region": "London",
+   "names": [
+    "Tavistock Square"
+   ],
+   "about": "A square just north of Russell Square.",
+   "zoom": 16
+  },
+  {
+   "id": "gower",
+   "name": "Gower Street",
+   "lat": 51.5222,
+   "lon": -0.1317,
+   "region": "London",
+   "names": [
+    "Gower Street"
+   ],
+   "about": "A long, straight Bloomsbury street. University College is at its northern end.",
+   "zoom": 15
+  },
+  {
+   "id": "tcr",
+   "name": "Tottenham Court Road",
+   "lat": 51.5208,
+   "lon": -0.1341,
+   "region": "London",
+   "names": [
+    "Tottenham Court Road"
+   ],
+   "about": "A busy shopping street. Wells sets the invented department store Omniums on a side road leading to it.",
+   "zoom": 15
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford Street",
+   "lat": 51.5112,
+   "lon": -0.1244,
+   "region": "London",
+   "names": [
+    "Bedford Street"
+   ],
+   "about": "A street running down from Covent Garden to the Strand.",
+   "zoom": 16
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden Market",
+   "lat": 51.512,
+   "lon": -0.1226,
+   "region": "London",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "London’s great fruit, vegetable, and flower market at the time.",
+   "zoom": 16
+  },
+  {
+   "id": "drury",
+   "name": "Drury Lane",
+   "lat": 51.5145,
+   "lon": -0.1216,
+   "region": "London",
+   "names": [
+    "Drury Lane"
+   ],
+   "about": "In the theater district. A costume shop stands in a byway near it.",
+   "major": true,
+   "zoom": 16
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "iping"
+  ],
+  [
+   13,
+   null,
+   "bramblehurst"
+  ],
+  [
+   14,
+   null,
+   "port-stowe"
+  ],
+  [
+   15,
+   null,
+   "burdock"
+  ],
+  [
+   20,
+   "I had taken a room in",
+   "gps"
+  ],
+  [
+   21,
+   null,
+   "oxford"
+  ],
+  [
+   22,
+   null,
+   "tcr"
+  ],
+  [
+   23,
+   null,
+   "drury"
+  ],
+  [
+   24,
+   null,
+   "burdock"
+  ],
+  [
+   29,
+   null,
+   "port-stowe"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "walking from Bramblehurst railway station",
+   "bramblehurst"
+  ],
+  [
+   2,
+   "his aunt at",
+   "hastings"
+  ],
+  [
+   9,
+   "over the down towards",
+   "adderdean"
+  ]
+ ],
+ "routes": [
+  [
+   13,
+   "on the road to",
+   [
+    "iping",
+    "bramblehurst"
+   ],
+   "Marvel on the road from Iping"
+  ],
+  [
+   20,
+   "I must have gone up Great Portland Street",
+   [
+    "gps",
+    "albany",
+    "primrose"
+   ],
+   "Griffin’s morning walk to Primrose Hill"
+  ],
+  [
+   21,
+   "We crawled past Mudie’s",
+   [
+    "gps",
+    "oxford",
+    "mudies",
+    "bloomsbury",
+    "museum",
+    "montague",
+    "russell",
+    "tavistock"
+   ],
+   "Griffin’s first flight through the streets"
+  ],
+  [
+   23,
+   "at the top of Bedford Street",
+   [
+    "gps",
+    "bedford",
+    "covent",
+    "drury"
+   ],
+   "On foot to the costume shops"
+  ]
+ ]
+}

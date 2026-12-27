@@ -1,0 +1,534 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The mill, the town of St. Ogg’s, and the river country around them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The towns and villages along the Floss are invented, so their positions are only a rough guess.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dorlcote",
+ "trail": false,
+ "author": "Eliot",
+ "view": {
+  "world": false,
+  "center": [
+   -0.8,
+   53.3
+  ],
+  "zoom": 6.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dorlcote",
+   "name": "Dorlcote Mill",
+   "lat": 53.36,
+   "lon": -0.75,
+   "region": "The Floss country",
+   "about": "The Tullivers’ mill on the Floss. Invented, like the rest of this country, so the position is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c003-h",
+    "c009-p0019",
+    "c012-p0002",
+    "c017-p0007",
+    "c024-p0001",
+    "c028-p0058",
+    "c030-p0003",
+    "c034-p0006",
+    "c038-p0003",
+    "c043-p0001",
+    "c044-p0004",
+    "c046-p0028",
+    "c052-p0076",
+    "c053-p0013",
+    "c061-p0001",
+    "c066-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "stoggs",
+   "name": "St. Ogg’s",
+   "lat": 53.4,
+   "lon": -0.79,
+   "region": "The Floss country",
+   "about": "An old river port and trading town. Eliot drew on Gainsborough, in Lincolnshire.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0002",
+    "c008-p0001",
+    "c010-p0002",
+    "c012-p0034",
+    "c013-p0001",
+    "c018-p0003",
+    "c022-p0001",
+    "c024-p0003",
+    "c026-p0002",
+    "c028-p0001",
+    "c030-p0007",
+    "c031-p0001",
+    "c034-p0006",
+    "c036-p0005",
+    "c038-p0003",
+    "c039-p0002",
+    "c040-p0015",
+    "c041-p0007",
+    "c042-p0002",
+    "c044-p0002",
+    "c046-p0001",
+    "c047-p0035",
+    "c051-p0001",
+    "c053-p0029",
+    "c054-p0001",
+    "c055-p0001",
+    "c056-p0029",
+    "c057-p0002",
+    "c058-p0001",
+    "c059-p0002",
+    "c061-p0001",
+    "c062-h",
+    "c063-p0001",
+    "c064-p0001",
+    "c065-p0004"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "garum",
+   "name": "Garum Firs",
+   "lat": 53.45,
+   "lon": -0.92,
+   "region": "The Floss country",
+   "about": "The Pullets’ house.",
+   "approx": true,
+   "named": [
+    "c009-p0004",
+    "c010-h",
+    "c011-p0022",
+    "c012-p0002",
+    "c042-p0002",
+    "c057-p0001"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "basset",
+   "name": "Basset",
+   "lat": 53.3,
+   "lon": -0.96,
+   "region": "The Floss country",
+   "about": "A poor parish of deep lanes where the Mosses farm.",
+   "approx": true,
+   "named": [
+    "c009-p0006",
+    "c012-p0054",
+    "c026-p0034",
+    "c055-p0023",
+    "c058-p0019",
+    "c059-p0022"
+   ],
+   "first": "c009-p0006"
+  },
+  {
+   "id": "dunlow",
+   "name": "Dunlow Common",
+   "lat": 53.33,
+   "lon": -0.64,
+   "region": "The Floss country",
+   "about": "The common where Maggie expects to find the gypsies.",
+   "approx": true,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "deeps",
+   "name": "Red Deeps",
+   "lat": 53.31,
+   "lon": -0.77,
+   "region": "The Floss country",
+   "about": "A hollow among old quarry mounds and Scotch firs near the mill.",
+   "approx": true,
+   "named": [
+    "c038-h",
+    "c039-p0115",
+    "c040-p0001",
+    "c041-p0001",
+    "c042-p0001",
+    "c051-p0045",
+    "c052-p0053",
+    "c053-p0013",
+    "c055-p0038",
+    "c066-p0007"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "lorton",
+   "name": "King’s Lorton",
+   "lat": 53.18,
+   "lon": -0.99,
+   "region": "The Floss country",
+   "about": "The village of Mr. Stelling’s parsonage, about fifteen miles from St. Ogg’s.",
+   "approx": true,
+   "named": [
+    "c008-p0104",
+    "c016-p0001",
+    "c019-p0002",
+    "c022-p0001",
+    "c053-p0010"
+   ],
+   "first": "c008-p0104"
+  },
+  {
+   "id": "laceham",
+   "name": "Laceham",
+   "lat": 53.17,
+   "lon": -0.77,
+   "region": "The Floss country",
+   "about": "An old town on the Floss, with Miss Firniss’s boarding school.",
+   "approx": true,
+   "named": [
+    "c022-p0001",
+    "c024-p0003",
+    "c039-p0006",
+    "c047-p0031",
+    "c058-p0019"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "lindum",
+   "name": "Lindum",
+   "lat": 53.23,
+   "lon": -0.54,
+   "region": "The Floss country",
+   "about": "A town where Mr. Tulliver rides to see his attorney. The name is the Roman one for Lincoln.",
+   "approx": true,
+   "named": [
+    "c024-p0001",
+    "c058-p0022"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "luckreth",
+   "name": "Luckreth",
+   "lat": 53.52,
+   "lon": -0.73,
+   "region": "The Floss country",
+   "about": "A village downriver, a usual stopping place for boating parties.",
+   "approx": true,
+   "named": [
+    "c058-p0017",
+    "c061-p0011"
+   ],
+   "first": "c058-p0017"
+  },
+  {
+   "id": "torby",
+   "name": "Torby",
+   "lat": 53.64,
+   "lon": -0.7,
+   "region": "The Floss country",
+   "about": "A town farther down the river.",
+   "approx": true,
+   "named": [
+    "c058-p0047"
+   ],
+   "first": "c058-p0040"
+  },
+  {
+   "id": "mudport",
+   "name": "Mudport",
+   "lat": 53.74,
+   "lon": -0.34,
+   "region": "The Floss country",
+   "about": "The seaport down the river.",
+   "approx": true,
+   "named": [
+    "c003-p0013",
+    "c004-p0057",
+    "c019-p0002",
+    "c052-p0063",
+    "c058-p0057",
+    "c059-p0005",
+    "c061-p0002",
+    "c062-p0003",
+    "c065-p0007"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.958,
+   "lon": -1.082,
+   "region": "Elsewhere",
+   "about": "The cathedral city of northern England.",
+   "named": [
+    "c013-p0007",
+    "c058-p0047",
+    "c059-p0055",
+    "c061-p0005"
+   ],
+   "first": "c013-p0007"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.978,
+   "lon": -1.617,
+   "region": "Elsewhere",
+   "about": "The coal and shipping town on the Tyne, where Guest & Co. has business.",
+   "named": [
+    "c050-p0001",
+    "c057-p0002"
+   ],
+   "first": "c050-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "Elsewhere",
+   "about": "The capital.",
+   "named": [
+    "c016-p0009",
+    "c046-p0030",
+    "c053-p0005"
+   ],
+   "first": "c016-p0009"
+  },
+  {
+   "id": "holland",
+   "name": "Holland",
+   "lat": 52.1,
+   "lon": 4.6,
+   "region": "Elsewhere",
+   "about": "The Netherlands, across the North Sea.",
+   "named": [
+    "c003-p0010",
+    "c062-p0003",
+    "c065-p0007"
+   ],
+   "first": "c003-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "mention",
+   "place": "mudport"
+  },
+  {
+   "at": "c008-p0104",
+   "kind": "mention",
+   "place": "lorton"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "mention",
+   "place": "garum"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "mention",
+   "place": "basset"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "garum"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "dunlow"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "stoggs"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "mention",
+   "place": "york"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "lorton"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "lorton"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "laceham"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "mention",
+   "place": "lindum"
+  },
+  {
+   "at": "c038-p0003",
+   "kind": "mention",
+   "place": "deeps"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "deeps"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "stoggs"
+  },
+  {
+   "at": "c050-p0001",
+   "kind": "mention",
+   "place": "newcastle"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "basset"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "garum"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "stoggs"
+  },
+  {
+   "at": "c058-p0017",
+   "kind": "mention",
+   "place": "luckreth"
+  },
+  {
+   "at": "c058-p0040",
+   "kind": "route",
+   "route": [
+    "stoggs",
+    "luckreth",
+    "torby",
+    "mudport"
+   ],
+   "label": "Down the river by boat and ship"
+  },
+  {
+   "at": "c058-p0056",
+   "kind": "mention",
+   "place": "torby"
+  },
+  {
+   "at": "c059-p0055",
+   "kind": "route",
+   "route": [
+    "mudport",
+    "york"
+   ],
+   "label": "By coach to York"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  },
+  {
+   "at": "c061-p0005",
+   "kind": "route",
+   "route": [
+    "york",
+    "stoggs"
+   ],
+   "label": "The journey home"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "stoggs"
+  },
+  {
+   "at": "c062-p0003",
+   "kind": "mention",
+   "place": "holland"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "dorlcote"
+  }
+ ]
+}

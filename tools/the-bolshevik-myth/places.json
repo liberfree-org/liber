@@ -1,0 +1,412 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Berkman’s travels through Russia and Ukraine, 1920–1921.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Alexander Berkman",
+ "start": "petrograd",
+ "trail": false,
+ "view": {
+  "center": [
+   34,
+   54
+  ],
+  "zoom": 3.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "Petrograd and the north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "central",
+   "Moscow and central Russia",
+   [
+    "Central"
+   ]
+  ],
+  [
+   "ukraine",
+   "Ukraine",
+   [
+    "Ukraine"
+   ]
+  ],
+  [
+   "abroad",
+   "The voyage out",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York (Ellis Island)",
+   "lat": 40.7,
+   "lon": -74.04,
+   "region": "Abroad",
+   "names": [
+    "Ellis Island"
+   ],
+   "about": "Where the deportees were held before the Buford sailed.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kiel",
+   "name": "Kiel",
+   "lat": 54.33,
+   "lon": 10.14,
+   "region": "Abroad",
+   "names": [
+    "Kiel"
+   ],
+   "about": "German port on the canal to the Baltic, where the Buford stopped.",
+   "zoom": 7
+  },
+  {
+   "id": "hango",
+   "name": "Hangö",
+   "lat": 59.82,
+   "lon": 22.97,
+   "region": "Abroad",
+   "names": [
+    "Hango"
+   ],
+   "about": "Finnish port near the end of the Buford’s voyage.",
+   "zoom": 7
+  },
+  {
+   "id": "beloostrov",
+   "name": "Beloostrov",
+   "lat": 60.15,
+   "lon": 30.0,
+   "region": "North",
+   "names": [
+    "Beloostrov"
+   ],
+   "about": "The frontier station between Finland and Soviet Russia.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "petrograd",
+   "name": "Petrograd",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "North",
+   "names": [
+    "Petrograd"
+   ],
+   "about": "The former imperial capital, now Saint Petersburg. Berkman’s base.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kronstadt",
+   "name": "Kronstadt",
+   "lat": 59.99,
+   "lon": 29.77,
+   "region": "North",
+   "names": [
+    "Kronstadt"
+   ],
+   "about": "Naval fortress on an island off Petrograd.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sebezh",
+   "name": "Sebezh",
+   "lat": 56.28,
+   "lon": 28.48,
+   "region": "North",
+   "names": [
+    "Sebezh"
+   ],
+   "about": "Town near the Latvian frontier.",
+   "zoom": 7
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Central",
+   "names": [
+    "Moscow"
+   ],
+   "about": "The Soviet capital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "dmitrov",
+   "name": "Dmitrov",
+   "lat": 56.34,
+   "lon": 37.52,
+   "region": "Central",
+   "names": [
+    "Dmitrov"
+   ],
+   "about": "Small town north of Moscow where Kropotkin spent his last years.",
+   "zoom": 7
+  },
+  {
+   "id": "yaroslavl",
+   "name": "Yaroslavl",
+   "lat": 57.63,
+   "lon": 39.87,
+   "region": "Central",
+   "names": [
+    "Yaroslavl"
+   ],
+   "about": "Old city on the Volga, badly damaged in the rising of 1918.",
+   "zoom": 7
+  },
+  {
+   "id": "vologda",
+   "name": "Vologda",
+   "lat": 59.22,
+   "lon": 39.89,
+   "region": "North",
+   "names": [
+    "Vologda"
+   ],
+   "about": "Rail junction on the way to the far north.",
+   "zoom": 7
+  },
+  {
+   "id": "archangel",
+   "name": "Archangel",
+   "lat": 64.54,
+   "lon": 40.54,
+   "region": "North",
+   "names": [
+    "Archangel"
+   ],
+   "about": "White Sea port, held by Allied and White forces until early 1920.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "petrozavodsk",
+   "name": "Petrozavodsk",
+   "lat": 61.79,
+   "lon": 34.35,
+   "region": "North",
+   "names": [
+    "Petrosavodsk"
+   ],
+   "about": "Capital of Karelia, where snow stopped the journey to Murmansk.",
+   "zoom": 7
+  },
+  {
+   "id": "kharkov",
+   "name": "Kharkov",
+   "lat": 49.99,
+   "lon": 36.23,
+   "region": "Ukraine",
+   "names": [
+    "Kharkov"
+   ],
+   "about": "Then the capital of Soviet Ukraine, now Kharkiv.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gulyaipole",
+   "name": "Gulyai-Pole",
+   "lat": 47.66,
+   "lon": 36.26,
+   "region": "Ukraine",
+   "names": [
+    "Gulyai-Pole"
+   ],
+   "about": "Makhno’s home village, now Huliaipole.",
+   "zoom": 7
+  },
+  {
+   "id": "yekaterinoslav",
+   "name": "Yekaterinoslav",
+   "lat": 48.46,
+   "lon": 35.04,
+   "region": "Ukraine",
+   "names": [
+    "Yekaterinoslav"
+   ],
+   "about": "City on the Dnieper, now Dnipro.",
+   "zoom": 7
+  },
+  {
+   "id": "poltava",
+   "name": "Poltava",
+   "lat": 49.59,
+   "lon": 34.55,
+   "region": "Ukraine",
+   "names": [
+    "Poltava"
+   ],
+   "about": "Ukrainian town on the expedition’s route.",
+   "zoom": 7
+  },
+  {
+   "id": "fastov",
+   "name": "Fastov",
+   "lat": 50.08,
+   "lon": 29.92,
+   "region": "Ukraine",
+   "names": [
+    "Fastov"
+   ],
+   "about": "Town southwest of Kiev, devastated by pogroms, now Fastiv.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kiev",
+   "name": "Kiev",
+   "lat": 50.45,
+   "lon": 30.52,
+   "region": "Ukraine",
+   "names": [
+    "Kiev"
+   ],
+   "about": "The ancient city on the Dnieper, now usually written Kyiv.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa",
+   "lat": 46.48,
+   "lon": 30.73,
+   "region": "Ukraine",
+   "names": [
+    "Odessa"
+   ],
+   "about": "Black Sea port, now Odesa.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nikolayev",
+   "name": "Nikolayev",
+   "lat": 46.97,
+   "lon": 31.99,
+   "region": "Ukraine",
+   "names": [
+    "Nikolayev"
+   ],
+   "about": "Shipbuilding city east of Odessa, now Mykolaiv.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "newyork"
+  ],
+  [
+   3,
+   null,
+   "beloostrov"
+  ],
+  [
+   4,
+   null,
+   "petrograd"
+  ],
+  [
+   5,
+   null,
+   "moscow"
+  ],
+  [
+   11,
+   null,
+   "dmitrov"
+  ],
+  [
+   12,
+   null,
+   "moscow"
+  ],
+  [
+   15,
+   null,
+   "sebezh"
+  ],
+  [
+   16,
+   null,
+   "petrograd"
+  ],
+  [
+   23,
+   null,
+   "kharkov"
+  ],
+  [
+   29,
+   null,
+   "fastov"
+  ],
+  [
+   30,
+   null,
+   "kiev"
+  ],
+  [
+   33,
+   null,
+   "odessa"
+  ],
+  [
+   34,
+   null,
+   "nikolayev"
+  ],
+  [
+   36,
+   null,
+   "odessa"
+  ],
+  [
+   37,
+   null,
+   "yaroslavl"
+  ],
+  [
+   38,
+   null,
+   "moscow"
+  ],
+  [
+   39,
+   null,
+   "petrograd"
+  ],
+  [
+   40,
+   null,
+   "moscow"
+  ]
+ ]
+}

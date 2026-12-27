@@ -108,17 +108,10 @@
   ],
   "layers": [
     {
-      "id": "plates",
-      "file": "layers/plates.json",
-      "title": "Illustrations",
-      "about": "Four full-page pictures by E. Boyd Smith from the 1903 first edition. The picture button lights up when a page has one.",
-      "on": true
-    },
-    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Desert plants and animals, mining words, Native and Spanish names and the places of the eastern Sierra, in a line or two.",
+      "about": "Desert plants and animals, mining words, Native and Spanish names, and the places of the eastern Sierra, in a line or two.",
       "ai": true,
       "on": false
     },
@@ -134,8 +127,24 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "Mount Whitney, Lone Pine, Independence, Death Valley and the Mojave on one map, from Reno in the north to Mojave in the south. The map button lights up when the page names a place.",
+      "about": "Mount Whitney, Lone Pine, Independence, Death Valley, and the Mojave on one map, from Reno in the north to Mojave in the south. The map button lights up when the page names a place.",
       "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Desert plants, animals, and the mining, water, and Spanish words (campoodie, taboose, headgate), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Four full-page pictures by E. Boyd Smith from the 1903 first edition. The picture button lights up when a page has one.",
       "on": true
     },
     {
@@ -189,7 +198,11 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     },
     {
       "file": "places.html",
@@ -198,6 +211,10 @@
     {
       "file": "illustrations.html",
       "title": "Illustrations"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -212,5 +229,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

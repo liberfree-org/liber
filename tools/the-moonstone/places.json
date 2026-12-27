@@ -20,7 +20,18 @@
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
  },
  "groups": [
   [
@@ -64,7 +75,7 @@
    "names": [
     "Seringapatam"
    ],
-   "about": "The island fortress-capital of Tipu Sultan in Mysore, stormed on 4 May 1799. Today it is Srirangapatna, near Mysore. The Diamond is first taken here."
+   "about": "The island fortress-capital of Tipu Sultan in Mysore, stormed on 4 May 1799. Today it is Srirangapatna, near Mysore."
   },
   {
    "id": "somnath",
@@ -76,7 +87,7 @@
    "names": [
     "Somnauth"
    ],
-   "about": "The coastal temple town in Gujarat, sacked in the 11th century in the opening history of the stone. It returns in the final chapter, as a pilgrimage site."
+   "about": "The coastal temple town in Gujarat, sacked in the 11th century, where the story of the stone begins."
   },
   {
    "id": "benares",
@@ -100,40 +111,40 @@
    "names": [
     "Bombay"
    ],
-   "about": "The great port of western India (now Mumbai), where the ship bound from Plymouth lands."
+   "about": "The great port of western India, now Mumbai, where ships from England put in."
   },
   {
    "id": "verinder-house",
    "major": true,
    "name": "Lady Verinder’s house",
    "lat": 54.43,
-   "lon": -0.58,
+   "lon": -0.55,
    "region": "Yorkshire",
    "zoom": 6,
    "names": [
     "Yorkshire"
    ],
-   "about": "The country house “high up on the Yorkshire coast, and close by the sea”. Collins invented it, near Whitby; the position here is approximate.",
+   "about": "The country house “high up on the Yorkshire coast, and close by the sea.” Collins invented it; the position here is approximate.",
    "approx": true
   },
   {
    "id": "frizinghall",
    "name": "Frizinghall",
-   "lat": 54.3,
-   "lon": -0.78,
+   "lat": 54.4,
+   "lon": -0.66,
    "region": "Yorkshire",
    "zoom": 6,
    "names": [
     "Frizinghall"
    ],
-   "about": "The nearest town, with the bank, the doctor and the police. Fictional; its position is approximate.",
+   "about": "The nearest town, with the bank, the doctor, and the police. Invented by Collins (not the Frizinghall in Bradford); its position is approximate.",
    "approx": true
   },
   {
    "id": "cobbs-hole",
    "name": "Cobb’s Hole",
-   "lat": 54.4,
-   "lon": -0.52,
+   "lat": 54.41,
+   "lon": -0.505,
    "region": "Yorkshire",
    "zoom": 6,
    "names": [
@@ -145,14 +156,14 @@
   {
    "id": "shivering-sand",
    "name": "The Shivering Sand",
-   "lat": 54.44,
-   "lon": -0.47,
+   "lat": 54.437,
+   "lon": -0.525,
    "region": "Yorkshire",
    "zoom": 6,
    "names": [
     "Shivering Sand"
    ],
-   "about": "The quicksand off the shore, half a mile out. Fictional; the position is approximate.",
+   "about": "A quicksand between two spits of rock, in a lonely bay near the house. Fictional; the position is approximate.",
    "approx": true
   },
   {
@@ -166,7 +177,7 @@
    "names": [
     "London"
    ],
-   "about": "Where the Verinders keep a house, Montagu Square, and where the lawyer, the dealer in gems and the Thames wharves all lie."
+   "about": "Where the Verinders keep a house in Montagu Square, and where lawyers, bankers, and the Thames wharves are found."
   },
   {
    "id": "hampstead",
@@ -178,7 +189,7 @@
    "names": [
     "Hampstead"
    ],
-   "about": "A village on the northern heights of London, where the Bruff family live."
+   "about": "A village on the northern heights of London, where Mr. Bruff, the family lawyer, lives."
   },
   {
    "id": "brighton",
@@ -190,7 +201,7 @@
    "names": [
     "Brighton"
    ],
-   "about": "The seaside resort on the south coast, where Rachel goes with her relatives."
+   "about": "The seaside resort on the south coast, an easy railway journey from London."
   },
   {
    "id": "dorking",
@@ -202,7 +213,7 @@
    "names": [
     "Dorking"
    ],
-   "about": "A Surrey market town, where Sergeant Cuff has retired to grow roses."
+   "about": "A market town in Surrey, south of London."
   },
   {
    "id": "plymouth",
@@ -214,7 +225,7 @@
    "names": [
     "Plymouth"
    ],
-   "about": "The south-western naval port, from which the ship takes on its passengers for India."
+   "about": "The great naval port of the south-west, where ships for India often called."
   },
   {
    "id": "rotterdam",
@@ -226,7 +237,7 @@
    "names": [
     "Rotterdam"
    ],
-   "about": "The Dutch port where the steamer from London calls, and where Sergeant Cuff’s man follows three travellers."
+   "about": "The Dutch port, reached by steamer from the Thames."
   },
   {
    "id": "brittany",
@@ -238,7 +249,7 @@
    "names": [
     "Brittany"
    ],
-   "about": "The region of north-west France where the impoverished Miss Clack lives when she writes her account. The town is not named.",
+   "about": "The region of north-west France where Miss Clack lives when she writes her account. The town is not named.",
    "approx": true
   }
  ],
@@ -254,11 +265,6 @@
    "verinder-house"
   ],
   [
-   6,
-   "called Cobb’s Hole",
-   "cobbs-hole"
-  ],
-  [
    27,
    "a little town in Brittany",
    "brittany"
@@ -269,23 +275,58 @@
    "london"
   ],
   [
-   34,
-   "my way to Brighton",
+   33,
+   "By Saturday afternoon the house was ready for them",
    "brighton"
   ],
   [
-   38,
-   "I was wandering in the East",
-   "benares"
+   35,
+   null,
+   "london"
   ],
   [
-   41,
-   "his retirement at Dorking",
+   38,
+   "Towards sunset that evening I stood again",
+   "verinder-house"
+  ],
+  [
+   43,
+   "I drove from the railway to his private residence at Hampstead",
+   "hampstead"
+  ],
+  [
+   45,
+   "I set forth for the little town of Dorking",
    "dorking"
   ],
   [
+   45,
+   "I travelled straight to Frizinghall",
+   "frizinghall"
+  ],
+  [
+   48,
+   "We have just arrived at the house",
+   "verinder-house"
+  ],
+  [
+   49,
+   "On our arrival in London",
+   "london"
+  ],
+  [
+   51,
+   null,
+   "frizinghall"
+  ],
+  [
+   52,
+   null,
+   "verinder-house"
+  ],
+  [
    54,
-   "left the steamer at Gravesend",
+   null,
    "london"
   ],
   [
@@ -297,12 +338,12 @@
  "routes": [
   [
    54,
-   "steamer bound for Rotterdam",
+   "proved that they had sailed",
    [
     "london",
-    "rotterdam"
+    "plymouth"
    ],
-   "The three Indians’ steamer, from the Tower Wharf, 27 June 1849"
+   "The three Indians slip back through London to Plymouth, June 1849"
   ],
   [
    55,
@@ -344,6 +385,18 @@
    55,
    "joined us at Plymouth",
    "plymouth"
+  ],
+  [
+   6,
+   "called Cobb’s Hole",
+   "cobbs-hole"
+  ],
+  [
+   54,
+   "Arriving at Rotterdam",
+   "rotterdam"
   ]
- ]
+ ],
+ "today": "world",
+ "trail": false
 }
