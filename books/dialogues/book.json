@@ -185,7 +185,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The trial of Socrates, the Athens of his day, and the myths and places the dialogues refer to, explained in a line or two.",
+      "about": "The trial of Socrates, the Athens of his day, and the myths, people, and places the dialogues refer to, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -194,6 +194,15 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "Tap a name to see who Socrates is talking to, or about.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Platonic and Greek terms (dialectic, rhapsode, temperance, mina), explained where they first appear on a page.",
       "ai": true,
       "on": false
     }
@@ -229,11 +238,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -247,5 +260,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

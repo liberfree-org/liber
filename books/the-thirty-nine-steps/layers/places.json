@@ -1,0 +1,804 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "The chase",
+ "description": "Hannay’s flight from London to Galloway and the Border hills, the return south, and the Kent coast.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; many spots in the book are invented or unnamed and are placed roughly (approx). Route lines join stops and do not follow roads or railways.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "portland",
+ "author": "Buchan",
+ "view": {
+  "center": [
+   -2.0,
+   53.3
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "portland",
+   "name": "Portland Place",
+   "lat": 51.52,
+   "lon": -0.146,
+   "region": "London",
+   "about": "Hannay’s flat is in a new block close by.",
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c004-p0014",
+    "c005-p0045",
+    "c008-p0018",
+    "c009-p0013",
+    "c011-p0043"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "pancras",
+   "name": "St. Pancras",
+   "lat": 51.531,
+   "lon": -0.126,
+   "region": "London",
+   "about": "The London terminus for the trains north.",
+   "named": [
+    "c003-p0013",
+    "c004-p0010"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "queenanne",
+   "name": "Queen Anne’s Gate",
+   "lat": 51.5003,
+   "lon": -0.1335,
+   "region": "London",
+   "about": "Sir Walter’s London house, in Westminster.",
+   "major": true,
+   "named": [
+    "c009-p0011"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.502,
+   "lon": -0.1244,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police.",
+   "named": [
+    "c004-p0015",
+    "c008-p0069",
+    "c009-p0012",
+    "c010-p0036",
+    "c011-p0044"
+   ],
+   "first": "c004-p0015"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1348,
+   "region": "London",
+   "about": "The park between Pall Mall and Westminster.",
+   "named": [
+    "c009-p0034"
+   ],
+   "first": "c009-p0034"
+  },
+  {
+   "id": "dumfries",
+   "name": "Dumfries",
+   "lat": 55.072,
+   "lon": -3.604,
+   "region": "Galloway",
+   "about": "Where Hannay changes for the slow Galloway train.",
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c003-p0030"
+  },
+  {
+   "id": "bog",
+   "name": "The station in the bog",
+   "lat": 54.96,
+   "lon": -4.31,
+   "region": "Galloway",
+   "about": "An unnamed halt in the heart of Galloway, placed roughly.",
+   "approx": true,
+   "named": [
+    "c004-p0006"
+   ],
+   "first": "c003-p0030"
+  },
+  {
+   "id": "cairnsmore",
+   "name": "Cairnsmore of Fleet",
+   "lat": 54.975,
+   "lon": -4.355,
+   "region": "Galloway",
+   "about": "A broad granite hill above the moors.",
+   "named": [
+    "c004-p0011"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "moorstation",
+   "name": "The moorland station",
+   "lat": 55.0,
+   "lon": -4.18,
+   "region": "Galloway",
+   "about": "A lonely station on the single line, placed roughly.",
+   "approx": true,
+   "named": [
+    "c004-p0012"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "newton",
+   "name": "Newton Stewart",
+   "lat": 54.958,
+   "lon": -4.483,
+   "region": "Galloway",
+   "about": "A market town on the River Cree; the name on Hannay’s first ticket.",
+   "named": [
+    "c003-p0031",
+    "c004-p0078"
+   ],
+   "first": "c003-p0031"
+  },
+  {
+   "id": "inn",
+   "name": "The lonely inn",
+   "lat": 55.13,
+   "lon": -4.05,
+   "region": "Galloway",
+   "about": "A solitary inn at the head of a pass. The book does not name it; placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0060"
+   ],
+   "first": "c004-p0024"
+  },
+  {
+   "id": "brattleburn",
+   "name": "Brattleburn",
+   "lat": 55.2,
+   "lon": -3.75,
+   "region": "Galloway",
+   "about": "Sir Harry’s chief town. Invented; placed roughly.",
+   "approx": true,
+   "named": [
+    "c005-p0028"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "pass",
+   "name": "The roadman’s pass",
+   "lat": 55.5,
+   "lon": -3.38,
+   "region": "Border hills",
+   "about": "Turnbull’s stretch of road, which Hannay takes to be near the head of the Tweed. Placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0035"
+   ],
+   "first": "c005-p0058"
+  },
+  {
+   "id": "house",
+   "name": "The moorland house",
+   "lat": 55.6,
+   "lon": -2.95,
+   "region": "Border hills",
+   "about": "A remote house among firs. The book does not say where; placed roughly.",
+   "approx": true,
+   "named": [
+    "c007-p0016",
+    "c008-p0059",
+    "c011-p0009"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "leithen",
+   "name": "Leithen Water",
+   "lat": 55.68,
+   "lon": -3.12,
+   "region": "Border hills",
+   "about": "A tributary of the Tweed, where Turnbull once worked as a shepherd.",
+   "named": [
+    "c006-p0027"
+   ],
+   "first": "c006-p0027"
+  },
+  {
+   "id": "moffat",
+   "name": "Moffat",
+   "lat": 55.332,
+   "lon": -3.443,
+   "region": "The return south",
+   "about": "A small town at the head of Annandale.",
+   "major": true,
+   "named": [
+    "c008-p0022"
+   ],
+   "first": "c008-p0022"
+  },
+  {
+   "id": "junction",
+   "name": "The main-line junction",
+   "lat": 55.305,
+   "lon": -3.461,
+   "region": "The return south",
+   "about": "Two miles from Moffat; Beattock was the station there.",
+   "approx": true,
+   "named": [
+    "c008-p0026"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "crewe",
+   "name": "Crewe",
+   "lat": 53.089,
+   "lon": -2.432,
+   "region": "The return south",
+   "about": "The great railway junction in Cheshire.",
+   "named": [
+    "c008-p0027"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.478,
+   "lon": -1.899,
+   "region": "The return south",
+   "about": "A change of trains on the way south.",
+   "named": [
+    "c008-p0027"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.459,
+   "lon": -0.972,
+   "region": "The return south",
+   "about": "Where Hannay takes a local train into Berkshire.",
+   "named": [
+    "c008-p0027"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "artinswell",
+   "name": "Artinswell",
+   "lat": 51.4,
+   "lon": -1.25,
+   "region": "The return south",
+   "about": "Sir Walter’s country village on the Kenner. Placed roughly in the Kennet country of Berkshire.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0054",
+    "c008-p0027"
+   ],
+   "first": "c005-p0054"
+  },
+  {
+   "id": "bradgate",
+   "name": "Bradgate",
+   "lat": 51.358,
+   "lon": 1.44,
+   "region": "Kent coast",
+   "about": "An invented seaside town, placed at Broadstairs.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0079",
+    "c011-p0001"
+   ],
+   "first": "c010-p0079"
+  },
+  {
+   "id": "ruff",
+   "name": "The Ruff",
+   "lat": 51.372,
+   "lon": 1.445,
+   "region": "Kent coast",
+   "about": "A chalk headland with villas and private staircases. Invented; placed roughly north of Broadstairs.",
+   "approx": true,
+   "named": [
+    "c010-p0077",
+    "c011-p0002"
+   ],
+   "first": "c010-p0077"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "Kent coast",
+   "about": "The Channel port in Kent.",
+   "named": [
+    "c009-p0021",
+    "c010-p0042"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.095,
+   "region": "Elsewhere",
+   "about": "The Royal Navy’s great base.",
+   "named": [
+    "c009-p0009"
+   ],
+   "first": "c009-p0009"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.11,
+   "region": "Elsewhere",
+   "about": "The French port across the Channel.",
+   "named": [
+    "c009-p0009"
+   ],
+   "first": "c009-p0009"
+  },
+  {
+   "id": "cromer",
+   "name": "Cromer",
+   "lat": 52.931,
+   "lon": 1.301,
+   "region": "Elsewhere",
+   "about": "On the Norfolk coast, the northern end of Hannay’s search area.",
+   "named": [
+    "c010-p0042"
+   ],
+   "first": "c010-p0042"
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.795,
+   "lon": -1.548,
+   "region": "The return south",
+   "about": "Where Hannay buys a luncheon basket on the way north.",
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c003-p0030"
+  },
+  {
+   "id": "wigtown",
+   "name": "Wigtown",
+   "lat": 54.868,
+   "lon": -4.442,
+   "region": "Galloway",
+   "about": "A Galloway town that comes into one of Hannay’s cover stories.",
+   "named": [
+    "c007-p0047"
+   ],
+   "first": "c007-p0047"
+  },
+  {
+   "id": "leith",
+   "name": "Leith",
+   "lat": 55.976,
+   "lon": -3.17,
+   "region": "Elsewhere",
+   "about": "The port of Edinburgh.",
+   "named": [
+    "c002-p0040",
+    "c007-p0042"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Elsewhere",
+   "about": "Where Scudder says he completed his evidence.",
+   "named": [
+    "c002-p0040",
+    "c005-p0007",
+    "c009-p0007"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.55,
+   "lon": 9.99,
+   "region": "Elsewhere",
+   "about": "The German port Scudder sailed from in disguise.",
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "bergen",
+   "name": "Bergen",
+   "lat": 60.392,
+   "lon": 5.323,
+   "region": "Elsewhere",
+   "about": "The Norwegian port on Scudder’s roundabout journey.",
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "achensee",
+   "name": "Achensee",
+   "lat": 47.45,
+   "lon": 11.71,
+   "region": "Elsewhere",
+   "about": "A lake in the Tyrol where Scudder got his first hint.",
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "buda",
+   "name": "Budapest",
+   "lat": 47.497,
+   "lon": 19.04,
+   "region": "Elsewhere",
+   "about": "Buda is the western side of the Hungarian capital.",
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.372,
+   "region": "Elsewhere",
+   "about": "Capital of Austria-Hungary.",
+   "named": [
+    "c002-p0004",
+    "c005-p0006",
+    "c008-p0073"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.375,
+   "region": "Elsewhere",
+   "about": "A German city famous for books.",
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "route",
+   "route": [
+    "paris",
+    "hamburg",
+    "bergen",
+    "leith",
+    "portland"
+   ],
+   "label": "Scudder’s roundabout way to London, as he tells it"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "achensee"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "buda"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "mention",
+   "place": "leipzig"
+  },
+  {
+   "at": "c003-p0030",
+   "kind": "scene",
+   "place": "pancras"
+  },
+  {
+   "at": "c003-p0030",
+   "kind": "route",
+   "route": [
+    "portland",
+    "pancras",
+    "leeds",
+    "dumfries",
+    "bog"
+   ],
+   "label": "North by train from London"
+  },
+  {
+   "at": "c003-p0031",
+   "kind": "mention",
+   "place": "newton"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "dumfries"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "scene",
+   "place": "bog"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "scene",
+   "place": "cairnsmore"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "route",
+   "route": [
+    "bog",
+    "cairnsmore",
+    "moorstation"
+   ],
+   "label": "On foot across the moors (positions approx)"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "moorstation"
+  },
+  {
+   "at": "c004-p0024",
+   "kind": "route",
+   "route": [
+    "moorstation",
+    "inn"
+   ],
+   "label": "By train, then on foot to the inn (approx)"
+  },
+  {
+   "at": "c004-p0040",
+   "kind": "scene",
+   "place": "inn"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "route",
+   "route": [
+    "inn",
+    "brattleburn"
+   ],
+   "label": "East in a borrowed car (approx)"
+  },
+  {
+   "at": "c005-p0032",
+   "kind": "scene",
+   "place": "brattleburn"
+  },
+  {
+   "at": "c005-p0058",
+   "kind": "route",
+   "route": [
+    "brattleburn",
+    "pass"
+   ],
+   "label": "By bicycle into the hills (approx)"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "pass"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "mention",
+   "place": "leithen"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "route",
+   "route": [
+    "pass",
+    "house"
+   ],
+   "label": "By car and on foot over the hills (approx)"
+  },
+  {
+   "at": "c007-p0017",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c007-p0047",
+   "kind": "mention",
+   "place": "leith"
+  },
+  {
+   "at": "c007-p0047",
+   "kind": "mention",
+   "place": "wigtown"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "route",
+   "route": [
+    "house",
+    "pass"
+   ],
+   "label": "Back to Turnbull’s cottage (approx)"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "pass"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "route",
+   "route": [
+    "pass",
+    "moffat",
+    "junction"
+   ],
+   "label": "With the drover to Moffat"
+  },
+  {
+   "at": "c008-p0026",
+   "kind": "scene",
+   "place": "moffat"
+  },
+  {
+   "at": "c008-p0027",
+   "kind": "scene",
+   "place": "artinswell"
+  },
+  {
+   "at": "c008-p0027",
+   "kind": "route",
+   "route": [
+    "junction",
+    "crewe",
+    "birmingham",
+    "reading",
+    "artinswell"
+   ],
+   "label": "South by train to Berkshire"
+  },
+  {
+   "at": "c009-p0009",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c009-p0009",
+   "kind": "mention",
+   "place": "havre"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "route",
+   "route": [
+    "artinswell",
+    "reading",
+    "queenanne"
+   ],
+   "label": "By car to London on the Bath Road"
+  },
+  {
+   "at": "c009-p0012",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c009-p0021",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c009-p0034",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c009-p0035",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c010-p0042",
+   "kind": "mention",
+   "place": "cromer"
+  },
+  {
+   "at": "c010-p0086",
+   "kind": "route",
+   "route": [
+    "queenanne",
+    "bradgate"
+   ],
+   "label": "By night through Kent"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "bradgate"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "scene",
+   "place": "ruff"
+  }
+ ]
+}

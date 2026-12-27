@@ -1,0 +1,238 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places Potter names: Gloucester, Sawrey, and the fells and farms of the Lake District.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; approximate places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "sawrey",
+ "author": "Potter",
+ "view": {
+  "center": [
+   -3.2,
+   54.2
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.866,
+   "lon": -2.245,
+   "region": "Gloucester",
+   "about": "The cathedral city where the tailor lives, with his shop in Westgate Street and his kitchen in College Court.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-h"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "sawrey",
+   "name": "Sawrey",
+   "lat": 54.352,
+   "lon": -2.97,
+   "region": "Lakes",
+   "about": "Potter’s own village, near Windermere, where she owned Hill Top farm.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c007-p0038"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "newlands",
+   "name": "Newlands",
+   "lat": 54.565,
+   "lon": -3.19,
+   "region": "Lakes",
+   "about": "A valley west of Derwentwater, home of the “real little Lucie.”",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "littletown",
+   "name": "Little-town",
+   "lat": 54.557,
+   "lon": -3.188,
+   "region": "Lakes",
+   "about": "A tiny farming hamlet (usually written Little Town) in the Newlands valley.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0004"
+   ],
+   "first": "c006-p0004"
+  },
+  {
+   "id": "catbells",
+   "name": "Cat Bells",
+   "lat": 54.568,
+   "lon": -3.17,
+   "region": "Lakes",
+   "about": "A fell between the Newlands valley and Derwentwater.",
+   "zoom": 7,
+   "named": [
+    "c006-p0090"
+   ],
+   "first": "c006-p0090"
+  },
+  {
+   "id": "skelghyl",
+   "name": "Skelghyl",
+   "lat": 54.578,
+   "lon": -3.175,
+   "region": "Lakes",
+   "about": "A hill farm (now usually spelled Skelgill) near Cat Bells.",
+   "zoom": 7,
+   "named": [
+    "c006-p0065"
+   ],
+   "first": "c006-p0065"
+  },
+  {
+   "id": "gatesgarth",
+   "name": "Gatesgarth",
+   "lat": 54.524,
+   "lon": -3.25,
+   "region": "Lakes",
+   "about": "A sheep farm at the head of Buttermere.",
+   "zoom": 7,
+   "named": [
+    "c006-p0067"
+   ],
+   "first": "c006-p0067"
+  },
+  {
+   "id": "lancashire",
+   "name": "Lancashire",
+   "lat": 54.33,
+   "lon": -3.05,
+   "region": "Lakes",
+   "about": "The county Pigling has a permit to go to market in. The marker shows its northern, Lake District part as it then was.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c019-p0026"
+   ],
+   "first": "c019-p0026"
+  },
+  {
+   "id": "westmorland",
+   "name": "Westmorland",
+   "lat": 54.45,
+   "lon": -2.85,
+   "region": "Lakes",
+   "about": "The former county next door to the north and east, now part of Cumbria.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c019-p0150"
+   ],
+   "first": "c019-p0150"
+  },
+  {
+   "id": "ulva",
+   "name": "Ulva",
+   "lat": 56.48,
+   "lon": -6.2,
+   "region": "Scotland",
+   "about": "A small island off Mull on the west coast of Scotland, named in the dedication of Mr. Tod.",
+   "zoom": 7,
+   "named": [
+    "c018-p0001"
+   ],
+   "first": "c018-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0009",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "sawrey"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "newlands"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "scene",
+   "place": "littletown"
+  },
+  {
+   "at": "c006-p0065",
+   "kind": "mention",
+   "place": "skelghyl"
+  },
+  {
+   "at": "c006-p0067",
+   "kind": "mention",
+   "place": "gatesgarth"
+  },
+  {
+   "at": "c006-p0090",
+   "kind": "mention",
+   "place": "catbells"
+  },
+  {
+   "at": "c007-p0038",
+   "kind": "scene",
+   "place": "sawrey"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "mention",
+   "place": "ulva"
+  },
+  {
+   "at": "c019-p0026",
+   "kind": "scene",
+   "place": "lancashire"
+  },
+  {
+   "at": "c019-p0150",
+   "kind": "scene",
+   "place": "westmorland"
+  }
+ ]
+}

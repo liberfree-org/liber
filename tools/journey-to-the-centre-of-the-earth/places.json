@@ -1,0 +1,528 @@
+{
+ "id": "places",
+ "title": "Journey map",
+ "description": "The route from Hamburg to Iceland, under the ground, and home again.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the exact track. Underground points are rough, shown on the surface above where the story puts them.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "hamburg",
+ "view": {
+  "world": true,
+  "center": [
+   -6,
+   52
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "north",
+   "Germany and Denmark",
+   [
+    "North"
+   ]
+  ],
+  [
+   "sea",
+   "The voyage north",
+   [
+    "Sea"
+   ]
+  ],
+  [
+   "iceland",
+   "Iceland",
+   [
+    "Iceland"
+   ]
+  ],
+  [
+   "under",
+   "Under the ground",
+   [
+    "Under"
+   ]
+  ],
+  [
+   "med",
+   "The Mediterranean and home",
+   [
+    "Med"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.548,
+   "lon": 9.99,
+   "region": "North",
+   "names": [
+    "Hamburg"
+   ],
+   "about": "The professor’s city, where the story begins.",
+   "major": true
+  },
+  {
+   "id": "altona",
+   "name": "Altona",
+   "lat": 53.55,
+   "lon": 9.94,
+   "region": "North",
+   "names": [
+    "Altona"
+   ],
+   "about": "Next to Hamburg, and the station for the Kiel railway."
+  },
+  {
+   "id": "kiel",
+   "name": "Kiel",
+   "lat": 54.323,
+   "lon": 10.135,
+   "region": "North",
+   "names": [
+    "Kiel"
+   ],
+   "about": "The Baltic port where they board the steamer."
+  },
+  {
+   "id": "korsor",
+   "name": "Korsør",
+   "lat": 55.33,
+   "lon": 11.14,
+   "region": "North",
+   "names": [
+    "Korsor"
+   ],
+   "about": "Where they land on Zealand and take the train again."
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "lat": 55.676,
+   "lon": 12.568,
+   "region": "North",
+   "names": [
+    "Copenhagen"
+   ],
+   "about": "The Danish capital, with its museum and the spire of the Vor Frelsers Kirke.",
+   "major": true
+  },
+  {
+   "id": "elsinore",
+   "name": "Elsinore",
+   "lat": 56.039,
+   "lon": 12.622,
+   "region": "North",
+   "names": [
+    "Elsinore"
+   ],
+   "about": "Hamlet’s castle town on the Sound."
+  },
+  {
+   "id": "peterhead",
+   "name": "Peterhead",
+   "lat": 57.51,
+   "lon": -1.78,
+   "region": "Sea",
+   "names": [
+    "Peterhead"
+   ],
+   "about": "The coast of Scotland sighted from the Valkyria."
+  },
+  {
+   "id": "mykines",
+   "name": "Mykines",
+   "lat": 62.1,
+   "lon": -7.65,
+   "region": "Sea",
+   "names": [
+    "Mykines"
+   ],
+   "about": "A western island of the Faroes."
+  },
+  {
+   "id": "portland",
+   "name": "Cape Portland",
+   "lat": 63.4,
+   "lon": -19.13,
+   "region": "Iceland",
+   "names": [
+    "Cape Portland"
+   ],
+   "about": "The southern point of Iceland, now usually called Dyrhólaey."
+  },
+  {
+   "id": "westmann",
+   "name": "Westmann Islands",
+   "lat": 63.43,
+   "lon": -20.28,
+   "region": "Iceland",
+   "names": [
+    "Westmann"
+   ],
+   "about": "A cluster of rocky islands off the south coast."
+  },
+  {
+   "id": "reykjanes",
+   "name": "Cape Reykjanes",
+   "lat": 63.81,
+   "lon": -22.71,
+   "region": "Iceland",
+   "names": [
+    "Cape Reykjanes"
+   ],
+   "about": "The southwestern point of Iceland."
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavík",
+   "lat": 64.147,
+   "lon": -21.94,
+   "region": "Iceland",
+   "names": [
+    "Reykjavík"
+   ],
+   "about": "The small capital where the travelers land and find their guide.",
+   "major": true
+  },
+  {
+   "id": "gufunes",
+   "name": "Gufunes",
+   "lat": 64.149,
+   "lon": -21.8,
+   "region": "Iceland",
+   "names": [
+    "Gufunes"
+   ],
+   "about": "The first halt on the road out of Reykjavík."
+  },
+  {
+   "id": "gardar",
+   "name": "Gardär",
+   "lat": 64.32,
+   "lon": -22.05,
+   "region": "Iceland",
+   "names": [
+    "Gardär"
+   ],
+   "about": "A farm stop across the Hvalfjord.",
+   "approx": true
+  },
+  {
+   "id": "budir",
+   "name": "Büdir",
+   "lat": 64.82,
+   "lon": -23.38,
+   "region": "Iceland",
+   "names": [
+    "Büdir"
+   ],
+   "about": "A village on the shore, home to Hans’s relations."
+  },
+  {
+   "id": "stapi",
+   "name": "Stapi",
+   "lat": 64.768,
+   "lon": -23.625,
+   "region": "Iceland",
+   "names": [
+    "Stapi"
+   ],
+   "about": "A village under the volcano, edged by basalt columns. Today it is Arnarstapi."
+  },
+  {
+   "id": "snaefells",
+   "name": "Snæfells",
+   "lat": 64.808,
+   "lon": -23.776,
+   "region": "Iceland",
+   "names": [
+    "Snæfells"
+   ],
+   "about": "The snow-covered volcano, now known as Snæfellsjökull, named in the parchment.",
+   "major": true
+  },
+  {
+   "id": "undersea",
+   "name": "Under the sea",
+   "lat": 63.0,
+   "lon": -18.5,
+   "region": "Under",
+   "names": [
+    "no longer under Iceland"
+   ],
+   "about": "Where Axel reckons they have passed beyond Iceland’s coast, far below the ocean floor.",
+   "approx": true
+  },
+  {
+   "id": "atlantic",
+   "name": "Under the Atlantic",
+   "lat": 61.8,
+   "lon": -16.0,
+   "region": "Under",
+   "names": [
+    "mid-Atlantic"
+   ],
+   "about": "A grotto where the professor works out their position, shown on the surface above it.",
+   "approx": true
+  },
+  {
+   "id": "grauben",
+   "name": "Port Gräuben",
+   "lat": 57.0,
+   "lon": -4.0,
+   "region": "Under",
+   "names": [
+    "Port Gräuben"
+   ],
+   "about": "A harbor on the underground sea, which the professor places beneath the Scottish Highlands.",
+   "approx": true
+  },
+  {
+   "id": "axel-island",
+   "name": "Axel Island",
+   "lat": 52.8,
+   "lon": -1.8,
+   "region": "Under",
+   "names": [
+    "Axel Island"
+   ],
+   "about": "An islet in the underground sea, reckoned to lie beneath England.",
+   "approx": true
+  },
+  {
+   "id": "saknussemm",
+   "name": "Cape Saknussemm",
+   "lat": 41.0,
+   "lon": 11.0,
+   "region": "Under",
+   "names": [
+    "Cape Saknussemm"
+   ],
+   "about": "A headland on the underground shore, shown roughly on the surface above.",
+   "approx": true
+  },
+  {
+   "id": "stromboli",
+   "name": "Stromboli",
+   "lat": 38.794,
+   "lon": 15.213,
+   "region": "Med",
+   "names": [
+    "Stromboli"
+   ],
+   "about": "A volcanic island north of Sicily.",
+   "major": true
+  },
+  {
+   "id": "messina",
+   "name": "Messina",
+   "lat": 38.19,
+   "lon": 15.555,
+   "region": "Med",
+   "names": [
+    "Messina"
+   ],
+   "about": "The Sicilian port on the way home."
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.297,
+   "lon": 5.37,
+   "region": "Med",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "The French port where they come ashore."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "hamburg"
+  ],
+  [
+   8,
+   "we set our feet in Copenhagen",
+   "copenhagen"
+  ],
+  [
+   9,
+   "dropped her anchor before Reykjavík",
+   "reykjavik"
+  ],
+  [
+   14,
+   "Stapi is a village consisting",
+   "stapi"
+  ],
+  [
+   16,
+   "Supper was rapidly devoured",
+   "snaefells"
+  ],
+  [
+   44,
+   "replied the little herdboy",
+   "stromboli"
+  ],
+  [
+   45,
+   "On the 9th of September, in the evening",
+   "hamburg"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "In twenty minutes we were in Holstein",
+   [
+    "hamburg",
+    "altona",
+    "kiel"
+   ],
+   "By train to Kiel"
+  ],
+  [
+   8,
+   "At seven in the morning we landed",
+   [
+    "kiel",
+    "korsor",
+    "copenhagen"
+   ],
+   "By steamer and train to Copenhagen"
+  ],
+  [
+   9,
+   "On the 2nd, at six in the evening",
+   [
+    "copenhagen",
+    "elsinore",
+    "peterhead",
+    "mykines",
+    "portland",
+    "westmann",
+    "reykjanes",
+    "reykjavik"
+   ],
+   "Aboard the Valkyria to Iceland"
+  ],
+  [
+   12,
+   "we got out of Reykjavík",
+   [
+    "reykjavik",
+    "gufunes",
+    "gardar"
+   ],
+   "Overland by pony"
+  ],
+  [
+   13,
+   "we reached Büdir",
+   [
+    "gardar",
+    "budir",
+    "stapi"
+   ],
+   "Round the bay to Stapi"
+  ],
+  [
+   15,
+   "We walked in single file",
+   [
+    "stapi",
+    "snaefells"
+   ],
+   "Up the volcano"
+  ],
+  [
+   24,
+   "We have passed Cape Portland",
+   [
+    "snaefells",
+    "undersea"
+   ],
+   "Down and southeast"
+  ],
+  [
+   25,
+   "we have gone eighty-five leagues",
+   [
+    "undersea",
+    "atlantic"
+   ],
+   "Deeper, under the ocean"
+  ],
+  [
+   31,
+   "the Highlands of Scotland are over our heads",
+   [
+    "atlantic",
+    "grauben"
+   ],
+   "To the underground sea"
+  ],
+  [
+   34,
+   "two hundred and seventy leagues of sea",
+   [
+    "grauben",
+    "axel-island"
+   ],
+   "Across the sea by raft"
+  ],
+  [
+   36,
+   "we have now the Mediterranean above our head",
+   [
+    "axel-island",
+    "saknussemm"
+   ],
+   "Driven on by the storm"
+  ],
+  [
+   44,
+   "Having entered by one volcano",
+   [
+    "saknussemm",
+    "stromboli"
+   ],
+   "Out by another volcano"
+  ],
+  [
+   45,
+   "took us to Messina",
+   [
+    "stromboli",
+    "messina"
+   ],
+   "To Sicily"
+  ],
+  [
+   45,
+   "we embarked on the steamer Volturno",
+   [
+    "messina",
+    "marseilles",
+    "hamburg"
+   ],
+   "Home by Marseilles"
+  ]
+ ],
+ "mentions": []
+}

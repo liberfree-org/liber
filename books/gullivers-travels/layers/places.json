@@ -1,0 +1,897 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Gulliver’s voyages",
+ "description": "The four voyages: the real ports, and Swift’s invented lands placed roughly.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference. Swift’s lands are invented: their positions follow the latitudes and directions in the text and the maps of the early editions where they can, and do not always agree. Route lines join stops and do not follow a real track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "redriff",
+ "author": "Swift",
+ "view": {
+  "world": true,
+  "center": [
+   75,
+   10
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "redriff",
+   "name": "Redriff (Rotherhithe)",
+   "lat": 51.501,
+   "lon": -0.052,
+   "region": "England",
+   "about": "The riverside district of London where Gulliver makes his home.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c011-p0013",
+    "c020-p0015",
+    "c032-p0008",
+    "c044-p0017",
+    "c045-p0014"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.204,
+   "lon": 0.118,
+   "region": "England",
+   "about": "Where Gulliver studied from the age of fourteen.",
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "newark",
+   "name": "Newark",
+   "lat": 53.077,
+   "lon": -0.809,
+   "region": "England",
+   "about": "Near here, says his cousin, Gulliver later retires.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.45,
+   "lon": -2.6,
+   "region": "England",
+   "about": "The port of the first voyage.",
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "downs",
+   "name": "The Downs",
+   "lat": 51.22,
+   "lon": 1.45,
+   "region": "England",
+   "about": "The anchorage off Deal, in Kent, where ships waited for a wind.",
+   "major": true,
+   "named": [
+    "c011-p0012",
+    "c013-p0002",
+    "c020-p0015",
+    "c032-p0008",
+    "c044-p0017"
+   ],
+   "first": "c011-p0010"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.477,
+   "lon": -0.001,
+   "region": "England",
+   "about": "Where Gulliver grazes his tiny cattle.",
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.798,
+   "lon": -1.099,
+   "region": "England",
+   "about": "The port of the fourth voyage.",
+   "named": [
+    "c028-p0003",
+    "c034-p0002"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "leiden",
+   "name": "Leiden",
+   "lat": 52.16,
+   "lon": 4.49,
+   "region": "Europe",
+   "about": "The Dutch university town where Gulliver studied physic.",
+   "named": [
+    "c004-p0002",
+    "c032-p0006"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.374,
+   "lon": 4.89,
+   "region": "Europe",
+   "about": "Where the Dutch ship from Japan brings him.",
+   "named": [
+    "c032-p0001"
+   ],
+   "first": "c032-p0001"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.71,
+   "lon": -9.14,
+   "region": "Europe",
+   "about": "Captain Mendez’s home port.",
+   "named": [
+    "c044-p0009"
+   ],
+   "first": "c044-p0009"
+  },
+  {
+   "id": "teneriffe",
+   "name": "Tenerife",
+   "lat": 28.47,
+   "lon": -16.25,
+   "region": "At sea and abroad",
+   "about": "In the Canary Islands, a port of call on the fourth voyage.",
+   "named": [
+    "c034-p0002"
+   ],
+   "first": "c034-p0002"
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.6,
+   "region": "At sea and abroad",
+   "about": "Where Gulliver takes on new hands.",
+   "named": [
+    "c034-p0003"
+   ],
+   "first": "c034-p0002"
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "At sea and abroad",
+   "about": "The turning point between the Atlantic and the Indian Ocean.",
+   "named": [
+    "c013-p0002",
+    "c020-p0015",
+    "c032-p0007",
+    "c044-p0004"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "madagascar",
+   "name": "Straits of Madagascar",
+   "lat": -17.0,
+   "lon": 42.0,
+   "region": "At sea and abroad",
+   "about": "The channel between Madagascar and Africa, now the Mozambique Channel.",
+   "approx": true,
+   "named": [
+    "c013-p0002",
+    "c034-p0003",
+    "c044-p0004"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "molucca",
+   "name": "Molucca Islands",
+   "lat": -1.0,
+   "lon": 127.5,
+   "region": "At sea and abroad",
+   "about": "The Spice Islands, in what is now Indonesia.",
+   "named": [
+    "c013-p0002"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "diemen",
+   "name": "Van Diemen’s Land",
+   "lat": -42.0,
+   "lon": 146.8,
+   "region": "At sea and abroad",
+   "about": "Tasmania, known then only from a Dutch voyage.",
+   "named": [
+    "c004-p0006",
+    "c011-p0010"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "holland",
+   "name": "New Holland",
+   "lat": -37.5,
+   "lon": 149.8,
+   "region": "At sea and abroad",
+   "about": "Australia. Gulliver says he reaches its southeast point; the position here is rough.",
+   "approx": true,
+   "named": [
+    "c020-p0015",
+    "c044-p0001"
+   ],
+   "first": "c020-p0015"
+  },
+  {
+   "id": "fortstgeorge",
+   "name": "Fort St. George",
+   "lat": 13.08,
+   "lon": 80.29,
+   "region": "At sea and abroad",
+   "about": "The English East India Company’s fort at Madras (Chennai).",
+   "named": [
+    "c022-p0004"
+   ],
+   "first": "c022-p0004"
+  },
+  {
+   "id": "tonquin",
+   "name": "Tonquin",
+   "lat": 20.9,
+   "lon": 106.7,
+   "region": "At sea and abroad",
+   "about": "Tonkin, the north of today’s Vietnam.",
+   "approx": true,
+   "named": [
+    "c020-p0015",
+    "c022-p0004"
+   ],
+   "first": "c020-p0015"
+  },
+  {
+   "id": "xamoschi",
+   "name": "Xamoschi",
+   "lat": 35.0,
+   "lon": 139.8,
+   "region": "At sea and abroad",
+   "about": "The small Japanese port where Gulliver lands; its exact site is uncertain.",
+   "approx": true,
+   "named": [
+    "c032-p0005"
+   ],
+   "first": "c032-p0005"
+  },
+  {
+   "id": "edo",
+   "name": "Edo (Tokyo)",
+   "lat": 35.68,
+   "lon": 139.76,
+   "region": "At sea and abroad",
+   "about": "The Japanese capital.",
+   "named": [
+    "c032-p0005"
+   ],
+   "first": "c032-p0005"
+  },
+  {
+   "id": "nangasac",
+   "name": "Nagasaki",
+   "lat": 32.75,
+   "lon": 129.87,
+   "region": "At sea and abroad",
+   "about": "The one port open to Dutch trade.",
+   "named": [
+    "c032-p0005"
+   ],
+   "first": "c032-p0005"
+  },
+  {
+   "id": "lilliput",
+   "name": "Lilliput",
+   "lat": -30.03,
+   "lon": 101.0,
+   "region": "Invented lands",
+   "about": "Northwest of Van Diemen’s Land, at 30°2′ south by Gulliver’s reckoning. The longitude is a guess, guided by the old maps that put it off Sumatra.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c003-h",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0001",
+    "c011-p0004",
+    "c013-p0006",
+    "c017-p0007",
+    "c020-p0016"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "blefuscu",
+   "name": "Blefuscu",
+   "lat": -28.8,
+   "lon": 102.6,
+   "region": "Invented lands",
+   "about": "The rival island, only 800 yards northeast of Lilliput; spread apart here so both show.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c006-p0017",
+    "c007-p0005",
+    "c008-p0001",
+    "c010-p0001",
+    "c011-p0001"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "brobdingnag",
+   "name": "Brobdingnag",
+   "lat": 48.0,
+   "lon": -132.0,
+   "region": "Invented lands",
+   "about": "A vast peninsula joined to northwest America.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c012-h",
+    "c016-p0009"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "lorbrulgrud",
+   "name": "Lorbrulgrud",
+   "lat": 52.0,
+   "lon": -127.0,
+   "region": "Invented lands",
+   "about": "Capital of Brobdingnag, “Pride of the Universe.”",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c014-p0009",
+    "c016-p0002",
+    "c019-p0012",
+    "c020-p0002"
+   ],
+   "first": "c014-p0007"
+  },
+  {
+   "id": "flanflasnic",
+   "name": "Flanflasnic",
+   "lat": 45.0,
+   "lon": -128.0,
+   "region": "Invented lands",
+   "about": "A city near Brobdingnag’s south coast.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c020-p0004"
+   ],
+   "first": "c020-p0003"
+  },
+  {
+   "id": "island",
+   "name": "The rocky islands",
+   "lat": 45.5,
+   "lon": -178.0,
+   "region": "Invented lands",
+   "about": "Where Gulliver drifts after the pirates, near 46° north.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c022-p0009"
+   ],
+   "first": "c022-p0005"
+  },
+  {
+   "id": "laputa",
+   "name": "Laputa",
+   "lat": 44.0,
+   "lon": 171.0,
+   "region": "Invented lands",
+   "about": "The flying island, which moves over Balnibarbi at the king’s order.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c021-h",
+    "c022-p0001",
+    "c023-p0006",
+    "c025-p0001",
+    "c030-p0003"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "lagado",
+   "name": "Lagado",
+   "lat": 41.0,
+   "lon": 164.0,
+   "region": "Invented lands",
+   "about": "Capital of Balnibarbi, home of the Grand Academy. Placed as the old maps suggest, northeast of Japan.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c023-p0008",
+    "c025-p0007",
+    "c026-p0001",
+    "c028-p0001"
+   ],
+   "first": "c023-p0008"
+  },
+  {
+   "id": "maldonada",
+   "name": "Maldonada",
+   "lat": 39.0,
+   "lon": 168.0,
+   "region": "Invented lands",
+   "about": "A port of Balnibarbi.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c028-p0001",
+    "c030-p0001"
+   ],
+   "first": "c028-p0001"
+  },
+  {
+   "id": "glubbdubdrib",
+   "name": "Glubbdubdrib",
+   "lat": 36.5,
+   "lon": 165.5,
+   "region": "Invented lands",
+   "about": "The island of sorcerers, southwest of Maldonada.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c021-h",
+    "c028-p0001",
+    "c029-p0001",
+    "c030-p0002"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "luggnagg",
+   "name": "Luggnagg",
+   "lat": 29.0,
+   "lon": 140.5,
+   "region": "Invented lands",
+   "about": "An island southeast of Japan, at about 29° north and 140° longitude.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c021-h",
+    "c028-p0002",
+    "c030-p0001",
+    "c031-p0012",
+    "c032-p0001"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "houyhnhnm",
+   "name": "Country of the Houyhnhnms",
+   "lat": -43.0,
+   "lon": 110.0,
+   "region": "Invented lands",
+   "about": "Somewhere southwest of Australia. Gulliver himself can only guess, and the old map puts it there too.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c033-h",
+    "c044-p0009",
+    "c045-p0012"
+   ],
+   "first": "c002-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "redriff"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "newark"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "leiden"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "bristol"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "route",
+   "route": [
+    "bristol",
+    "cape",
+    "diemen",
+    "lilliput"
+   ],
+   "label": "First voyage: Bristol to the South Sea, and wreck"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "scene",
+   "place": "lilliput"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "scene",
+   "place": "blefuscu"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "route",
+   "route": [
+    "lilliput",
+    "blefuscu"
+   ],
+   "label": "Across to Blefuscu"
+  },
+  {
+   "at": "c011-p0010",
+   "kind": "route",
+   "route": [
+    "blefuscu",
+    "cape",
+    "downs"
+   ],
+   "label": "Home by an English merchant ship"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "downs"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "mention",
+   "place": "greenwich"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "scene",
+   "place": "redriff"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "downs",
+    "cape",
+    "madagascar",
+    "molucca",
+    "brobdingnag"
+   ],
+   "label": "Second voyage: the Downs to Brobdingnag"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "scene",
+   "place": "brobdingnag"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "route",
+   "route": [
+    "brobdingnag",
+    "lorbrulgrud"
+   ],
+   "label": "Overland to the capital"
+  },
+  {
+   "at": "c014-p0009",
+   "kind": "scene",
+   "place": "lorbrulgrud"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "route",
+   "route": [
+    "lorbrulgrud",
+    "flanflasnic"
+   ],
+   "label": "To the south coast"
+  },
+  {
+   "at": "c020-p0004",
+   "kind": "scene",
+   "place": "flanflasnic"
+  },
+  {
+   "at": "c020-p0015",
+   "kind": "scene",
+   "place": "downs"
+  },
+  {
+   "at": "c020-p0015",
+   "kind": "route",
+   "route": [
+    "flanflasnic",
+    "holland",
+    "cape",
+    "downs"
+   ],
+   "label": "Home with Captain Wilcocks"
+  },
+  {
+   "at": "c020-p0017",
+   "kind": "scene",
+   "place": "redriff"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "scene",
+   "place": "fortstgeorge"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "scene",
+   "place": "tonquin"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "route",
+   "route": [
+    "downs",
+    "fortstgeorge",
+    "tonquin"
+   ],
+   "label": "Third voyage: to India and Tonquin"
+  },
+  {
+   "at": "c022-p0005",
+   "kind": "route",
+   "route": [
+    "tonquin",
+    "island"
+   ],
+   "label": "The sloop, the storm, and the pirates"
+  },
+  {
+   "at": "c022-p0009",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c022-p0014",
+   "kind": "scene",
+   "place": "laputa"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "route",
+   "route": [
+    "island",
+    "laputa",
+    "lagado"
+   ],
+   "label": "In the flying island to Lagado"
+  },
+  {
+   "at": "c025-p0008",
+   "kind": "scene",
+   "place": "lagado"
+  },
+  {
+   "at": "c028-p0002",
+   "kind": "route",
+   "route": [
+    "lagado",
+    "maldonada"
+   ],
+   "label": "Overland to the port"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "scene",
+   "place": "maldonada"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "route",
+   "route": [
+    "maldonada",
+    "glubbdubdrib"
+   ],
+   "label": "To Glubbdubdrib"
+  },
+  {
+   "at": "c028-p0006",
+   "kind": "scene",
+   "place": "glubbdubdrib"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "scene",
+   "place": "luggnagg"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "route",
+   "route": [
+    "maldonada",
+    "luggnagg"
+   ],
+   "label": "To Luggnagg"
+  },
+  {
+   "at": "c032-p0005",
+   "kind": "scene",
+   "place": "xamoschi"
+  },
+  {
+   "at": "c032-p0005",
+   "kind": "route",
+   "route": [
+    "luggnagg",
+    "xamoschi",
+    "edo",
+    "nangasac"
+   ],
+   "label": "Through Japan"
+  },
+  {
+   "at": "c032-p0006",
+   "kind": "scene",
+   "place": "nangasac"
+  },
+  {
+   "at": "c032-p0007",
+   "kind": "scene",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c032-p0007",
+   "kind": "route",
+   "route": [
+    "nangasac",
+    "cape",
+    "amsterdam",
+    "downs",
+    "redriff"
+   ],
+   "label": "Home by way of Amsterdam"
+  },
+  {
+   "at": "c032-p0008",
+   "kind": "scene",
+   "place": "redriff"
+  },
+  {
+   "at": "c034-p0002",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c034-p0002",
+   "kind": "route",
+   "route": [
+    "portsmouth",
+    "teneriffe",
+    "barbados",
+    "houyhnhnm"
+   ],
+   "label": "Fourth voyage: captain of the Adventurer"
+  },
+  {
+   "at": "c034-p0004",
+   "kind": "scene",
+   "place": "houyhnhnm"
+  },
+  {
+   "at": "c044-p0002",
+   "kind": "route",
+   "route": [
+    "houyhnhnm",
+    "holland"
+   ],
+   "label": "East by canoe to New Holland"
+  },
+  {
+   "at": "c044-p0004",
+   "kind": "scene",
+   "place": "holland"
+  },
+  {
+   "at": "c044-p0013",
+   "kind": "route",
+   "route": [
+    "holland",
+    "lisbon"
+   ],
+   "label": "With Captain Mendez to Lisbon"
+  },
+  {
+   "at": "c044-p0014",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c044-p0017",
+   "kind": "scene",
+   "place": "redriff"
+  },
+  {
+   "at": "c044-p0017",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "downs",
+    "redriff"
+   ],
+   "label": "Home"
+  }
+ ]
+}

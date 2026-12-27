@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1898",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds",
   "cover": "images/cover.jpg",
@@ -211,12 +211,44 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Henrique Alvim Corrêa’s drawings from the 1906 Belgian edition, each beside the passage it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Victorian money, places, weapons and the real science and history behind the Martian invasion of Surrey and London, in a line or two.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "The invasion map",
+      "about": "The narrator’s wanderings through Surrey and London, and his brother’s flight to the Essex coast.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Words of 1890s England, its army, carriages, and science (dog cart, sappers, furze, redoubt), explained where they first appear.",
+      "ai": true,
+      "on": false,
+      "kind": "wiki"
     },
     {
       "id": "audio",
@@ -248,8 +280,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -258,6 +298,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -271,5 +331,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

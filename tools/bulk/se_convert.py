@@ -204,7 +204,8 @@ class Book:
                         first.extend(list(ol))
                         break
                 continue
-            if base in SKIP or fname in self.entry.get("skip_files", []):   # skip_files: a page that only held a picture
+            # skip_files: a page that only held a picture. A frontispiece without "images" is the same.
+            if base in SKIP or fname in self.entry.get("skip_files", []) or (base == "frontispiece" and not self.entry.get("images")):
                 continue
             body = ET.parse(self.epub / href).getroot().find(X + "body")
             tops = [c for c in body if tag(c) in ("section", "article")]

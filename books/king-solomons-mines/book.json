@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1885",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/h-rider-haggard/king-solomons-mines",
   "cover": "images/cover.jpg",
@@ -168,10 +168,42 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Walter Paget’s nine pictures of 1887 and the sketch map, each beside its scene. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Money, guns, places and Africa in the 1880s, explained in a line or two, with a few pointers to what Haggard is doing and where his world view shows.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "on": true,
+      "ai": true
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Map",
+      "about": "The journey from Durban to Kukuanaland. Invented places are marked as approximate.",
+      "on": true,
+      "ai": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Zulu, Cape Dutch and hunting words. Tap an underlined word for its meaning.",
       "ai": true,
       "on": false
     },
@@ -205,8 +237,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -215,6 +255,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -228,5 +288,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

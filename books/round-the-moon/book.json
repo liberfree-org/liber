@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1870",
-  "edition": "2026-12-11",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/jules-verne/round-the-moon/louis-mercier",
   "cover": "images/cover.jpg",
@@ -175,10 +175,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Forty-three engravings by Émile Bayard and Alphonse de Neuville, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Nineteenth-century science, astronomy and lunar geography, French and American references, and Verne’s jokes and allusions, explained in a line or two, with a few pointers to how Verne mixes fact and fiction.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "The travelers, the Gun Club, the officers of the Susquehanna, and the astronomers Barbicane cites.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Back on Earth",
+      "about": "Florida, the Rocky Mountains, the Pacific, and San Francisco. The map button lights up when the story moves or names a place on the ground.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Astronomy and gunnery terms and features of the moon.",
       "ai": true,
       "on": false
     }
@@ -205,12 +238,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -224,5 +285,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
