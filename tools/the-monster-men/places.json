@@ -1,0 +1,284 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "From Ithaca to Singapore, the island camp, and the rivers of Borneo.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places in order and do not follow an actual track. The text does not say which way the Maxons sailed from New York, so no line is drawn for that leg.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "start": "ithaca",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   115,
+   10
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "us",
+   "United States",
+   [
+    "United States"
+   ]
+  ],
+  [
+   "asia",
+   "Singapore and the China Sea",
+   [
+    "Asia"
+   ]
+  ],
+  [
+   "borneo",
+   "Borneo and its waters",
+   [
+    "Borneo"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "lat": 42.444,
+   "lon": -76.497,
+   "region": "United States",
+   "names": [
+    "at Ithaca",
+    "neither Ithaca"
+   ],
+   "about": "The university town where Professor Maxon has his workshop.",
+   "major": true
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "names": [
+    "New York"
+   ],
+   "about": "Where the Maxons’ express train is bound."
+  },
+  {
+   "id": "china-sea",
+   "name": "China Sea",
+   "lat": 14.0,
+   "lon": 115.0,
+   "region": "Asia",
+   "names": [
+    "China Sea"
+   ],
+   "about": "Where a new plan occurs to the professor.",
+   "approx": true
+  },
+  {
+   "id": "manila",
+   "name": "Manila",
+   "lat": 14.59,
+   "lon": 120.975,
+   "region": "Asia",
+   "names": [
+    "Manila"
+   ],
+   "about": "Capital of the Philippines, where the cruise is cut short."
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Asia",
+   "names": [
+    "Singapore"
+   ],
+   "about": "The British port where the expedition is fitted out.",
+   "major": true
+  },
+  {
+   "id": "pamarung",
+   "name": "Pamarung Islands",
+   "lat": -0.55,
+   "lon": 117.4,
+   "region": "Borneo",
+   "names": [
+    "Pamarung Islands",
+    "Pamarung"
+   ],
+   "about": "Islands off eastern Borneo, searched first for a camp site.",
+   "approx": true
+  },
+  {
+   "id": "santang",
+   "name": "Cape Santang",
+   "lat": -0.1,
+   "lon": 117.55,
+   "region": "Borneo",
+   "names": [
+    "Cape Santang"
+   ],
+   "about": "A cape on the east coast of Borneo, passed on the way north.",
+   "approx": true
+  },
+  {
+   "id": "island",
+   "name": "The professor’s island",
+   "lat": 0.2,
+   "lon": 117.75,
+   "region": "Borneo",
+   "names": [
+    "tiny island a few miles off"
+   ],
+   "about": "A small, uninhabited island where the camp is built. It is part of the story, not a real island on the map.",
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "strait",
+   "name": "Macassar Strait",
+   "lat": -0.6,
+   "lon": 118.6,
+   "region": "Borneo",
+   "names": [
+    "Macassar Strait"
+   ],
+   "about": "The broad channel between Borneo and Sulawesi.",
+   "approx": true
+  },
+  {
+   "id": "river",
+   "name": "The great river",
+   "lat": 0.45,
+   "lon": 117.2,
+   "region": "Borneo",
+   "names": [
+    "broad river that flowed"
+   ],
+   "about": "The unnamed river up which the chase goes, into the interior of Borneo.",
+   "fictional": true
+  },
+  {
+   "id": "tebor",
+   "name": "Gunung Tebor",
+   "lat": 2.16,
+   "lon": 117.49,
+   "region": "Borneo",
+   "names": [
+    "Gunung Tebor"
+   ],
+   "about": "A trading place (today Gunung Tabur) on the Berau River, where Ninaka hopes to sell his loot."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "ithaca"
+  ],
+  [
+   1,
+   "They were steaming up the China Sea",
+   "china-sea"
+  ],
+  [
+   1,
+   "at Manila, much to Virginia",
+   "manila"
+  ],
+  [
+   1,
+   "they came to Singapore without",
+   "singapore"
+  ],
+  [
+   1,
+   "found a tiny island a few miles off",
+   "island"
+  ],
+  [
+   9,
+   "entering the dark mouth of a broad river",
+   "river"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "found him and Virginia crossing the station",
+   [
+    "ithaca",
+    "new-york"
+   ],
+   "Ithaca to New York by train"
+  ],
+  [
+   1,
+   "at Manila, much to Virginia",
+   [
+    "china-sea",
+    "manila",
+    "singapore"
+   ],
+   "To Manila and back to Singapore"
+  ],
+  [
+   1,
+   "A week spent among the Pamarung Islands",
+   [
+    "singapore",
+    "pamarung",
+    "santang",
+    "island"
+   ],
+   "Singapore to the island in the schooner Ithaca"
+  ],
+  [
+   9,
+   "entering the dark mouth of a broad river",
+   [
+    "island",
+    "river"
+   ],
+   "Across to Borneo and up the river"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "crossing the station platform to board",
+   "new-york"
+  ],
+  [
+   1,
+   "And to a protracted residence on one",
+   "pamarung"
+  ],
+  [
+   1,
+   "north of the equator and Cape Santang",
+   "santang"
+  ],
+  [
+   1,
+   "the western shore of the Macassar Strait",
+   "strait"
+  ],
+  [
+   13,
+   "Gunung Tebor",
+   "tebor"
+  ]
+ ]
+}
