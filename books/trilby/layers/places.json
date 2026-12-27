@@ -1,0 +1,310 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, London, Devon, and the other places of Trilby.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "du Maurier",
+ "view": {
+  "center": [
+   2.3,
+   49.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "Where the three friends share a studio in the Latin Quarter.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0012",
+    "c002-p0004",
+    "c003-p0096",
+    "c004-p0019",
+    "c005-p0014",
+    "c006-p0004",
+    "c007-p0010",
+    "c008-p0016"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "barbizon",
+   "name": "Barbizon",
+   "lat": 48.445,
+   "lon": 2.605,
+   "region": "France",
+   "about": "A village by the forest of Fontainebleau, much loved by painters.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0196",
+    "c003-p0003",
+    "c004-p0219",
+    "c006-p0272",
+    "c008-p0105"
+   ],
+   "first": "c002-p0196"
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.923,
+   "lon": 1.077,
+   "region": "France",
+   "about": "A port on the Channel coast, Monsieur Carrel’s hometown.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c006-p0047"
+   ],
+   "first": "c006-p0047"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Home of the Royal Academy and of many of the studio friends in later years.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0029",
+    "c002-p0121",
+    "c003-p0122",
+    "c004-p0300",
+    "c005-p0011",
+    "c006-p0029",
+    "c007-p0014",
+    "c008-p0135"
+   ],
+   "first": "c001-p0029"
+  },
+  {
+   "id": "devon",
+   "name": "Devonshire",
+   "lat": 50.95,
+   "lon": -4.3,
+   "region": "England",
+   "about": "The county in southwest England where the Bagots live by the sea. Their village is placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0029",
+    "c004-p0267",
+    "c005-p0154",
+    "c007-p0044",
+    "c008-p0021"
+   ],
+   "first": "c001-p0029"
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.971,
+   "region": "Scotland",
+   "about": "The Laird’s hometown.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c001-p0021",
+    "c003-p0104",
+    "c006-p0009",
+    "c008-p0192"
+   ],
+   "first": "c001-p0021"
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.219,
+   "lon": 4.402,
+   "region": "Belgium",
+   "about": "Flemish city where Taffy goes to paint.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c005-p0015"
+   ],
+   "first": "c005-p0015"
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.375,
+   "region": "Germany",
+   "about": "Its Conservatory is where Svengali trained.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0008",
+    "c005-p0141"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.754,
+   "lon": 3.059,
+   "region": "Algeria",
+   "about": "Where the Laird and Taffy paint for a time.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c005-p0017",
+    "c007-p0114"
+   ],
+   "first": "c005-p0017"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.372,
+   "region": "Austria",
+   "about": "One of the cities where La Svengali has been heard.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c005-p0139",
+    "c007-p0236",
+    "c008-p0055"
+   ],
+   "first": "c005-p0139"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.23,
+   "lon": 21.012,
+   "region": "Poland",
+   "about": "Named in the London talk about La Svengali.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c005-p0149"
+   ],
+   "first": "c005-p0149"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.336,
+   "region": "Russia",
+   "about": "Another city on La Svengali’s road.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c007-p0236",
+    "c008-p0055"
+   ],
+   "first": "c007-p0236"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0078",
+   "kind": "mention",
+   "place": "barbizon"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "mention",
+   "place": "antwerp"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c005-p0037",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0149",
+   "kind": "mention",
+   "place": "warsaw"
+  },
+  {
+   "at": "c005-p0155",
+   "kind": "scene",
+   "place": "devon"
+  },
+  {
+   "at": "c005-p0155",
+   "kind": "route",
+   "route": [
+    "london",
+    "devon"
+   ],
+   "label": "Little Billee goes home by the Great Western Railway"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c007-p0094",
+   "kind": "scene",
+   "place": "devon"
+  },
+  {
+   "at": "c007-p0118",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c008-p0165",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}

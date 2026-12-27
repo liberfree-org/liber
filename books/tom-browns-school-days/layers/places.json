@@ -1,0 +1,350 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Vale of White Horse, the coach road to Rugby, and Tom’s journey back from Scotland.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "whitehorse",
+ "author": "Hughes",
+ "view": {
+  "center": [
+   -1.4,
+   52.0
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "whitehorse",
+   "name": "White Horse Hill",
+   "lat": 51.577,
+   "lon": -1.567,
+   "region": "Vale",
+   "about": "The chalk hill with the ancient white horse cut in its side, above Tom’s home country.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c004-p0003",
+    "c016-p0075"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "wayland",
+   "name": "Wayland Smith’s cave",
+   "lat": 51.567,
+   "lon": -1.596,
+   "region": "Vale",
+   "about": "A stone burial chamber on the Ridgeway, tied to the legend of an invisible smith.",
+   "zoom": 7,
+   "named": [
+    "c002-p0019"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "uffington",
+   "name": "Uffington",
+   "lat": 51.606,
+   "lon": -1.566,
+   "region": "Vale",
+   "about": "Village below the hill; its church and school are part of the Vale Tom knows.",
+   "zoom": 7,
+   "named": [
+    "c002-p0036",
+    "c004-p0025"
+   ],
+   "first": "c002-p0036"
+  },
+  {
+   "id": "blowing",
+   "name": "Blowing Stone",
+   "lat": 51.588,
+   "lon": -1.54,
+   "region": "Vale",
+   "about": "A holed stone beside a country inn that can be blown like a horn.",
+   "zoom": 7,
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "farringdon",
+   "name": "Farringdon",
+   "lat": 51.655,
+   "lon": -1.586,
+   "region": "Vale",
+   "about": "The nearest market town, now usually spelled Faringdon.",
+   "zoom": 7,
+   "named": [
+    "c002-p0010",
+    "c003-p0013",
+    "c008-p0102"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "swindon",
+   "name": "Swindon",
+   "lat": 51.565,
+   "lon": -1.785,
+   "region": "Vale",
+   "about": "Station on the Great Western Railway.",
+   "zoom": 7,
+   "named": [
+    "c002-p0010"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "islington",
+   "name": "The Peacock, Islington",
+   "lat": 51.532,
+   "lon": -0.106,
+   "region": "Road",
+   "about": "The London coaching inn where Tom waits in the dark for the Rugby coach.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "stalbans",
+   "name": "St. Albans",
+   "lat": 51.753,
+   "lon": -0.339,
+   "region": "Road",
+   "about": "On the coach road north from London.",
+   "zoom": 7,
+   "named": [
+    "c005-p0030"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "dunchurch",
+   "name": "Dunchurch",
+   "lat": 52.337,
+   "lon": -1.291,
+   "region": "Road",
+   "about": "Village three miles from Rugby where coaches stopped.",
+   "zoom": 7,
+   "named": [
+    "c005-p0004",
+    "c008-p0044"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "rugby",
+   "name": "Rugby School",
+   "lat": 52.367,
+   "lon": -1.261,
+   "region": "Rugby",
+   "about": "The public school where most of the story happens.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0040",
+    "c005-p0004",
+    "c006-h",
+    "c007-p0017",
+    "c008-p0021",
+    "c009-p0065",
+    "c010-p0004",
+    "c012-p0027",
+    "c013-p0045",
+    "c014-p0013",
+    "c015-p0060",
+    "c017-p0003",
+    "c019-p0006",
+    "c020-p0010"
+   ],
+   "first": "c004-p0040"
+  },
+  {
+   "id": "barby",
+   "name": "Barby",
+   "lat": 52.327,
+   "lon": -1.206,
+   "region": "Rugby",
+   "about": "A village the boys run to and walk toward.",
+   "zoom": 7,
+   "named": [
+    "c008-p0034",
+    "c014-p0026",
+    "c015-p0007"
+   ],
+   "first": "c008-p0034"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Road",
+   "about": "University city between the Vale and Rugby.",
+   "zoom": 7,
+   "named": [
+    "c002-p0011",
+    "c005-p0004",
+    "c007-p0045",
+    "c008-p0056",
+    "c017-p0045",
+    "c019-p0099",
+    "c020-p0003"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s ground, London",
+   "lat": 51.529,
+   "lon": -0.173,
+   "region": "Elsewhere",
+   "about": "London’s great cricket ground.",
+   "zoom": 7,
+   "named": [
+    "c019-p0013"
+   ],
+   "first": "c019-p0013"
+  },
+  {
+   "id": "devon",
+   "name": "Devonshire",
+   "lat": 50.72,
+   "lon": -3.73,
+   "region": "Elsewhere",
+   "about": "The Arthurs’ home county.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0036",
+    "c017-p0075"
+   ],
+   "first": "c012-p0036"
+  },
+  {
+   "id": "skye",
+   "name": "Isle of Skye",
+   "lat": 57.3,
+   "lon": -6.2,
+   "region": "Scotland",
+   "about": "Where a fishing holiday takes Tom in 1842.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c020-p0003"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "canal",
+   "name": "Caledonian Canal",
+   "lat": 57.14,
+   "lon": -4.68,
+   "region": "Scotland",
+   "about": "Waterway across the Scottish Highlands, traveled by steamer.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c020-p0024"
+   ],
+   "first": "c020-p0024"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "whitehorse"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "uffington"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "uffington"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "islington"
+  },
+  {
+   "at": "c005-h",
+   "kind": "route",
+   "route": [
+    "islington",
+    "stalbans",
+    "dunchurch",
+    "rugby"
+   ],
+   "label": "The Tally-ho to Rugby, roughly"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "rugby"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "skye"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "scene",
+   "place": "canal"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "route",
+   "route": [
+    "skye",
+    "canal",
+    "rugby"
+   ],
+   "label": "Back from Scotland, roughly"
+  },
+  {
+   "at": "c020-p0028",
+   "kind": "scene",
+   "place": "rugby"
+  }
+ ]
+}

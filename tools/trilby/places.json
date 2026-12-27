@@ -1,0 +1,285 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "du Maurier",
+ "description": "Paris, London, Devon, and the other places of Trilby.",
+ "start": "paris",
+ "view": {
+  "center": [
+   2.3,
+   49.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "britain",
+   "Britain",
+   [
+    "England",
+    "Scotland"
+   ]
+  ],
+  [
+   "abroad",
+   "Farther afield",
+   [
+    "Belgium",
+    "Germany",
+    "Algeria",
+    "Austria",
+    "Poland",
+    "Russia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the three friends share a studio in the Latin Quarter.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "barbizon",
+   "name": "Barbizon",
+   "lat": 48.445,
+   "lon": 2.605,
+   "region": "France",
+   "names": [
+    "Barbizon"
+   ],
+   "about": "A village by the forest of Fontainebleau, much loved by painters.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.923,
+   "lon": 1.077,
+   "region": "France",
+   "names": [
+    "Dieppe"
+   ],
+   "about": "A port on the Channel coast, Monsieur Carrel’s hometown.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Home of the Royal Academy and of many of the studio friends in later years.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "devon",
+   "name": "Devonshire",
+   "lat": 50.95,
+   "lon": -4.3,
+   "region": "England",
+   "names": [
+    "Devonshire",
+    "Devon"
+   ],
+   "about": "The county in southwest England where the Bagots live by the sea. Their village is placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.971,
+   "region": "Scotland",
+   "names": [
+    "Dundee"
+   ],
+   "about": "The Laird’s hometown.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.219,
+   "lon": 4.402,
+   "region": "Belgium",
+   "names": [
+    "Antwerp"
+   ],
+   "about": "Flemish city where Taffy goes to paint.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.375,
+   "region": "Germany",
+   "names": [
+    "Leipzig"
+   ],
+   "about": "Its Conservatory is where Svengali trained.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.754,
+   "lon": 3.059,
+   "region": "Algeria",
+   "names": [
+    "Algiers"
+   ],
+   "about": "Where the Laird and Taffy paint for a time.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.372,
+   "region": "Austria",
+   "names": [
+    "Vienna"
+   ],
+   "about": "One of the cities where La Svengali has been heard.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "lat": 52.23,
+   "lon": 21.012,
+   "region": "Poland",
+   "names": [
+    "Warsaw"
+   ],
+   "about": "Named in the London talk about La Svengali.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.336,
+   "region": "Russia",
+   "names": [
+    "St. Petersburg"
+   ],
+   "about": "Another city on La Svengali’s road.",
+   "zoom": 7,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   "He had a fine studio",
+   "london"
+  ],
+  [
+   5,
+   "So one fine August morning",
+   "devon"
+  ],
+  [
+   6,
+   null,
+   "paris"
+  ],
+  [
+   7,
+   "Little Billee stayed with his mother",
+   "devon"
+  ],
+  [
+   7,
+   "La Svengali has arrived in London",
+   "london"
+  ],
+  [
+   8,
+   "Taffy wears a short beard",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "So one fine August morning",
+   [
+    "london",
+    "devon"
+   ],
+   "Little Billee goes home by the Great Western Railway"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Little Billee spent a month at Barbizon",
+   "barbizon"
+  ],
+  [
+   5,
+   "It ended in Taffy’s going to Antwerp",
+   "antwerp"
+  ],
+  [
+   5,
+   "So he went and painted his cardinals",
+   "algiers"
+  ],
+  [
+   5,
+   "the woman I heard at Warsaw",
+   "warsaw"
+  ]
+ ]
+}
