@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1887",
-  "edition": "2026-12-11",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/h-rider-haggard/she",
   "cover": "images/cover.jpg",
@@ -211,12 +211,44 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Greiffenhagen’s and Kerr’s illustrations from the 1888 edition, each beside the passage it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Old words and foreign terms, ancient Egyptian and Greek history, Victorian science and attitudes, and literary allusions, explained in a line or two, with a few pointers to how Haggard builds the legend of She.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are, from Holly’s household to the Amahagger.",
+      "on": false,
+      "ai": true
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "The way to Kôr",
+      "about": "A map of Holly’s journey and the places in the family’s history. Kôr itself is invented and only roughly placed.",
+      "on": true,
+      "ai": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Old, nautical, classical, and African words, explained where they first appear.",
+      "on": false,
+      "ai": true
     }
   ],
   "extras": [
@@ -241,12 +273,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -260,5 +320,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
