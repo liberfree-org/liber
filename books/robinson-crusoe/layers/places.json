@@ -1,0 +1,782 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Crusoe’s voyages and journeys.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the island is invented and placed approximately; routes join the stopping places in order and do not follow an actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "york",
+ "author": "Defoe",
+ "view": {
+  "world": true,
+  "center": [
+   -25,
+   22
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.96,
+   "lon": -1.081,
+   "region": "England",
+   "about": "Crusoe’s birthplace.",
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "hull",
+   "name": "Hull",
+   "lat": 53.744,
+   "lon": -0.333,
+   "region": "England",
+   "about": "The port where Crusoe first goes aboard a ship.",
+   "named": [
+    "c001-p0001",
+    "c003-p0033",
+    "c006-p0038",
+    "c009-p0041"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth Roads",
+   "lat": 52.61,
+   "lon": 1.78,
+   "region": "England",
+   "about": "The anchorage off Great Yarmouth where ships wait for a wind.",
+   "major": true,
+   "named": [
+    "c001-p0015",
+    "c006-p0059",
+    "c009-p0041"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "winterton",
+   "name": "Winterton Ness",
+   "lat": 52.718,
+   "lon": 1.7,
+   "region": "England",
+   "about": "A headland with a lighthouse on the Norfolk coast.",
+   "named": [
+    "c001-p0020"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "cromer",
+   "name": "Cromer",
+   "lat": 52.931,
+   "lon": 1.3,
+   "region": "England",
+   "about": "A town on the north Norfolk coast.",
+   "named": [
+    "c001-p0022"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where Crusoe finds his first trading voyage.",
+   "major": true,
+   "named": [
+    "c001-p0011",
+    "c002-p0003",
+    "c003-p0015",
+    "c019-p0022"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "england",
+   "name": "England",
+   "lat": 50.2,
+   "lon": -3.0,
+   "region": "England",
+   "about": "Crusoe’s home country. The mark stands for the unnamed port where he lands, so its position is only approximate.",
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0015",
+    "c004-p0053",
+    "c005-p0039",
+    "c007-p0004",
+    "c008-p0018",
+    "c009-p0031",
+    "c011-p0003",
+    "c012-p0020",
+    "c013-p0018",
+    "c015-p0003",
+    "c016-p0003",
+    "c017-p0019",
+    "c018-p0013",
+    "c019-h",
+    "c020-p0023"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The English end of the crossing from Calais.",
+   "named": [
+    "c019-p0028",
+    "c020-p0015"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "sallee",
+   "name": "Sallee",
+   "lat": 34.04,
+   "lon": -6.815,
+   "region": "Africa and its islands",
+   "about": "Salé, on the Atlantic coast of Morocco, a base for corsairs.",
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c003-p0009",
+    "c006-p0059",
+    "c009-p0037",
+    "c011-p0006",
+    "c014-p0002",
+    "c019-p0003"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "canaries",
+   "name": "Canary Islands",
+   "lat": 28.272,
+   "lon": -16.642,
+   "region": "Africa and its islands",
+   "about": "Crusoe thinks he sights the peak of Tenerife from the boat.",
+   "named": [
+    "c002-p0007"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "guinea",
+   "name": "The Guinea coast",
+   "lat": 8.0,
+   "lon": -13.5,
+   "region": "Africa and its islands",
+   "about": "The old English name for the coast of West Africa. The position is only a general one.",
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c014-p0003"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "river",
+   "name": "The little river",
+   "lat": 23.7,
+   "lon": -15.9,
+   "region": "Africa and its islands",
+   "about": "Where Crusoe and Xury first anchor. He does not know where it is, so the position is a guess.",
+   "approx": true,
+   "named": [
+    "c002-p0022",
+    "c004-p0009"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "cape-verde",
+   "name": "Cape Verde",
+   "lat": 14.74,
+   "lon": -17.52,
+   "region": "Africa and its islands",
+   "about": "The westernmost point of Africa, where Crusoe hopes to meet a European ship.",
+   "major": true,
+   "named": [
+    "c002-p0028",
+    "c003-p0001"
+   ],
+   "first": "c002-p0028"
+  },
+  {
+   "id": "salvador",
+   "name": "All Saints’ Bay",
+   "lat": -12.97,
+   "lon": -38.51,
+   "region": "The Americas",
+   "about": "The bay of Salvador, the port for Crusoe’s plantation in Brazil.",
+   "major": true,
+   "named": [
+    "c003-p0010",
+    "c005-p0039",
+    "c007-p0002",
+    "c008-p0003",
+    "c009-p0018",
+    "c013-p0001",
+    "c014-p0003",
+    "c017-p0002",
+    "c019-p0006",
+    "c020-p0018"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "augustine",
+   "name": "Cape St. Augustino",
+   "lat": -8.34,
+   "lon": -34.95,
+   "region": "The Americas",
+   "about": "Cabo de Santo Agostinho, on the eastern tip of Brazil.",
+   "named": [
+    "c003-p0035"
+   ],
+   "first": "c003-p0035"
+  },
+  {
+   "id": "noronha",
+   "name": "Fernando de Noronha",
+   "lat": -3.85,
+   "lon": -32.42,
+   "region": "The Americas",
+   "about": "Islands off northeastern Brazil, passed on the outward course.",
+   "named": [
+    "c003-p0035"
+   ],
+   "first": "c003-p0035"
+  },
+  {
+   "id": "storm",
+   "name": "The storm",
+   "lat": 11.0,
+   "lon": -57.0,
+   "region": "The Americas",
+   "about": "About where the master reckons the ship to be after twelve days of hurricane.",
+   "approx": true,
+   "named": [
+    "c003-p0038"
+   ],
+   "first": "c003-p0035"
+  },
+  {
+   "id": "island",
+   "name": "Crusoe’s island",
+   "lat": 9.37,
+   "lon": -60.25,
+   "region": "The Americas",
+   "about": "Invented by Defoe. He puts it at 9° 22′ north, off the mouth of the Orinoco; the mark is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0002",
+    "c015-p0036",
+    "c020-p0020"
+   ],
+   "first": "c003-p0038"
+  },
+  {
+   "id": "orinoco",
+   "name": "Mouth of the Orinoco",
+   "lat": 8.62,
+   "lon": -60.85,
+   "region": "The Americas",
+   "about": "The great river whose currents run past the island.",
+   "named": [
+    "c003-p0036",
+    "c015-p0023"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "trinidad",
+   "name": "Trinidad",
+   "lat": 10.45,
+   "lon": -61.25,
+   "region": "The Americas",
+   "about": "The large island Crusoe learns he can see to the west and northwest.",
+   "named": [
+    "c015-p0023"
+   ],
+   "first": "c015-p0023"
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.15,
+   "lon": -59.55,
+   "region": "The Americas",
+   "about": "The English colony the damaged ship tries to reach.",
+   "named": [
+    "c003-p0037"
+   ],
+   "first": "c003-p0037"
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "lat": 18.1,
+   "lon": -77.3,
+   "region": "The Americas",
+   "about": "Where the English ship of the later chapters has come from.",
+   "named": [
+    "c017-p0021"
+   ],
+   "first": "c017-p0021"
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.135,
+   "lon": -82.36,
+   "region": "The Americas",
+   "about": "The Spanish port in Cuba.",
+   "named": [
+    "c013-p0017",
+    "c017-p0001"
+   ],
+   "first": "c013-p0017"
+  },
+  {
+   "id": "plata",
+   "name": "Río de la Plata",
+   "lat": -35.0,
+   "lon": -56.5,
+   "region": "The Americas",
+   "about": "The river estuary by Buenos Aires.",
+   "named": [
+    "c013-p0017",
+    "c017-p0001"
+   ],
+   "first": "c013-p0017"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.71,
+   "lon": -9.14,
+   "region": "Europe",
+   "about": "Home port of the Portuguese captain.",
+   "major": true,
+   "named": [
+    "c003-p0016",
+    "c005-p0072",
+    "c019-p0006",
+    "c020-p0018"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "groyne",
+   "name": "The Groyne",
+   "lat": 43.362,
+   "lon": -8.412,
+   "region": "Europe",
+   "about": "The old English name for A Coruña, in Spain.",
+   "named": [
+    "c019-p0028"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "rochelle",
+   "name": "La Rochelle",
+   "lat": 46.16,
+   "lon": -1.15,
+   "region": "Europe",
+   "about": "A French port on the Bay of Biscay.",
+   "named": [
+    "c019-p0028"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.704,
+   "region": "Europe",
+   "about": "The Spanish capital.",
+   "named": [
+    "c019-p0028"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "pamplona",
+   "name": "Pamplona",
+   "lat": 42.813,
+   "lon": -1.646,
+   "region": "Europe",
+   "about": "The city in Navarre below the Pyrenees.",
+   "named": [
+    "c019-p0031"
+   ],
+   "first": "c019-p0029"
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.604,
+   "lon": 1.444,
+   "region": "Europe",
+   "about": "A city in southern France, north of the Pyrenees.",
+   "named": [
+    "c020-p0014"
+   ],
+   "first": "c019-p0034"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "On the road from the south of France to Calais.",
+   "named": [
+    "c019-p0028",
+    "c020-p0015"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "Europe",
+   "about": "The French port facing Dover.",
+   "named": [
+    "c019-p0028",
+    "c020-p0015"
+   ],
+   "first": "c019-p0028"
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.035,
+   "lon": 2.377,
+   "region": "Europe",
+   "about": "Near the battlefield where Crusoe’s brother dies.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "york"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "dunkirk"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "route",
+   "route": [
+    "hull",
+    "yarmouth"
+   ],
+   "label": "Hull toward London: the first voyage"
+  },
+  {
+   "at": "c001-p0015",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c001-p0022",
+   "kind": "route",
+   "route": [
+    "yarmouth",
+    "winterton",
+    "cromer",
+    "london"
+   ],
+   "label": "Ashore past Winterton, then to London"
+  },
+  {
+   "at": "c001-p0026",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "route",
+   "route": [
+    "london",
+    "guinea",
+    "london"
+   ],
+   "label": "A trading voyage to Guinea and back"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "scene",
+   "place": "sallee"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "route",
+   "route": [
+    "london",
+    "canaries",
+    "sallee"
+   ],
+   "label": "Outward again, and taken to Sallee"
+  },
+  {
+   "at": "c002-p0020",
+   "kind": "route",
+   "route": [
+    "sallee",
+    "river"
+   ],
+   "label": "South along the coast of Africa"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "scene",
+   "place": "river"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "river",
+    "cape-verde"
+   ],
+   "label": "On toward Cape Verde"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "scene",
+   "place": "salvador"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "route",
+   "route": [
+    "cape-verde",
+    "salvador"
+   ],
+   "label": "To Brazil"
+  },
+  {
+   "at": "c003-p0035",
+   "kind": "route",
+   "route": [
+    "salvador",
+    "augustine",
+    "noronha",
+    "storm"
+   ],
+   "label": "From Brazil toward Africa, into the storm"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "mention",
+   "place": "barbados"
+  },
+  {
+   "at": "c003-p0038",
+   "kind": "route",
+   "route": [
+    "storm",
+    "island"
+   ],
+   "label": "Making for the English islands"
+  },
+  {
+   "at": "c003-p0039",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c015-p0023",
+   "kind": "mention",
+   "place": "trinidad"
+  },
+  {
+   "at": "c015-p0023",
+   "kind": "mention",
+   "place": "orinoco"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "plata"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "havana"
+  },
+  {
+   "at": "c017-p0021",
+   "kind": "mention",
+   "place": "jamaica"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "scene",
+   "place": "england"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "route",
+   "route": [
+    "island",
+    "england"
+   ],
+   "label": "Home to England"
+  },
+  {
+   "at": "c019-p0006",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c019-p0006",
+   "kind": "route",
+   "route": [
+    "england",
+    "lisbon"
+   ],
+   "label": "To Lisbon"
+  },
+  {
+   "at": "c019-p0028",
+   "kind": "mention",
+   "place": "groyne"
+  },
+  {
+   "at": "c019-p0028",
+   "kind": "mention",
+   "place": "rochelle"
+  },
+  {
+   "at": "c019-p0029",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "madrid",
+    "pamplona"
+   ],
+   "label": "Overland through Spain"
+  },
+  {
+   "at": "c019-p0031",
+   "kind": "scene",
+   "place": "madrid"
+  },
+  {
+   "at": "c019-p0032",
+   "kind": "scene",
+   "place": "pamplona"
+  },
+  {
+   "at": "c019-p0034",
+   "kind": "route",
+   "route": [
+    "pamplona",
+    "toulouse"
+   ],
+   "label": "Over the Pyrenees"
+  },
+  {
+   "at": "c020-p0014",
+   "kind": "scene",
+   "place": "toulouse"
+  },
+  {
+   "at": "c020-p0015",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c020-p0015",
+   "kind": "route",
+   "route": [
+    "toulouse",
+    "paris",
+    "calais",
+    "dover"
+   ],
+   "label": "Through France to England"
+  },
+  {
+   "at": "c020-p0022",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c020-p0022",
+   "kind": "route",
+   "route": [
+    "england",
+    "island"
+   ],
+   "label": "The voyage of 1694: back to the island"
+  },
+  {
+   "at": "c020-p0025",
+   "kind": "route",
+   "route": [
+    "island",
+    "salvador"
+   ],
+   "label": "On to Brazil"
+  }
+ ]
+}
