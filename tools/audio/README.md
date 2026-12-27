@@ -20,7 +20,8 @@ else (an author or narrator reading for us) works the same way: see *Your own re
 3. **Align.** `python3 tools/audio/align.py <slug> <words-dir>/<slug>` writes
    `books/<slug>/layers/audio.json` and `layers/audio/ch-NNN.json`, plus `tools/<slug>/audio-report.txt`.
    It matches the whole book to the whole recording first, so sections don't have to match
-   chapters. Under about 85% of words matched usually means a different translation or edition.
+   chapters. **A play read by a full cast** doesn't say each speaker's name: put `"speaker_names": false` in
+   `tools/<slug>/audio.json` first, so the names on the page aren't counted as missing words. Under about 85% of words matched usually means a different translation or edition.
 4. **Switch it on.** `python3 tools/audio/install.py <slug>` adds the layer to `book.json` and the
    feature and credit to `store/catalog.json`. Repack (`tools/liber-pack.py`) and run libercheck.
 
