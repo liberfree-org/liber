@@ -12,7 +12,16 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The invented professor and his friends, and the real thinkers Carlyle cites. Tap a name to see who they are.",
+   "about": "The invented professor and his friends, and the real thinkers Carlyle cites, with a tap on any name.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Carlyle’s coinages, German words, and old or special terms, explained where they first appear on a page.",
    "ai": true,
    "on": false
   }
@@ -20,11 +29,15 @@
  "extras": [
   {
    "file": "people.html",
-   "title": "Characters"
+   "title": "Who’s who"
   },
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [
