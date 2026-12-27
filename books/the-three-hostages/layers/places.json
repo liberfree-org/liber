@@ -1,0 +1,573 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Hannay’s trail from the Cotswolds to London, Norway, and the Scottish Highlands.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "fosse",
+ "author": "Buchan",
+ "view": {
+  "center": [
+   0.5,
+   55.0
+  ],
+  "zoom": 4.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "fosse",
+   "name": "Fosse Manor",
+   "lat": 51.87,
+   "lon": -1.8,
+   "region": "England",
+   "about": "Hannay’s house in the Cotswolds, 76 miles from London.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0001",
+    "c006-p0041",
+    "c008-p0045",
+    "c010-p0001",
+    "c011-p0003",
+    "c012-p0057",
+    "c014-p0007",
+    "c015-p0008",
+    "c017-p0033",
+    "c020-p0023",
+    "c021-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "about": "Hannay’s club, Medina’s house in Hill Street, and much of the story.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0021",
+    "c003-p0011",
+    "c004-p0011",
+    "c005-p0006",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0035",
+    "c009-p0017",
+    "c010-p0020",
+    "c011-p0001",
+    "c012-p0044",
+    "c013-p0004",
+    "c014-p0003",
+    "c015-p0007",
+    "c016-p0022",
+    "c017-p0005",
+    "c018-p0035",
+    "c019-p0029",
+    "c020-p0018"
+   ],
+   "first": "c002-p0021"
+  },
+  {
+   "id": "gospel",
+   "name": "Gospel Oak",
+   "lat": 51.554,
+   "lon": -0.151,
+   "region": "London",
+   "about": "A district of north London, where Hannay is sent to Palmyra Square.",
+   "zoom": 7,
+   "named": [
+    "c007-h",
+    "c008-p0001",
+    "c009-p0003",
+    "c011-p0075",
+    "c018-h",
+    "c020-p0001"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "about": "Where Lord Mercot was an undergraduate at Christ Church.",
+   "zoom": 7,
+   "named": [
+    "c003-p0058",
+    "c007-p0001",
+    "c008-p0001",
+    "c011-p0034",
+    "c013-p0003",
+    "c014-p0024",
+    "c021-p0003"
+   ],
+   "first": "c003-p0058"
+  },
+  {
+   "id": "rye",
+   "name": "Rye",
+   "lat": 50.951,
+   "lon": 0.734,
+   "region": "England",
+   "about": "David Warcliff was at a preparatory school nearby.",
+   "zoom": 7,
+   "named": [
+    "c003-p0061"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "northants",
+   "name": "Northamptonshire",
+   "lat": 52.28,
+   "lon": -0.89,
+   "region": "England",
+   "about": "Adela Victor was hunting with friends here.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0015"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "norfolk",
+   "name": "The Norfolk marshes",
+   "lat": 52.95,
+   "lon": 0.85,
+   "region": "England",
+   "about": "Greenslade went duck shooting here and stayed at the Bull at Hanham.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0067"
+   ],
+   "first": "c004-p0067"
+  },
+  {
+   "id": "inn",
+   "name": "The Silent Woman",
+   "lat": 51.83,
+   "lon": -1.84,
+   "region": "England",
+   "about": "An inn on the Fosse Way, on the high ground between the Coln and the Windrush.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c010-p0086",
+    "c011-p0010"
+   ],
+   "first": "c010-p0086"
+  },
+  {
+   "id": "hull",
+   "name": "Hull",
+   "lat": 53.744,
+   "lon": -0.333,
+   "region": "England",
+   "about": "Port for the steamer to Norway.",
+   "zoom": 7,
+   "named": [
+    "c010-p0045",
+    "c011-p0002",
+    "c012-p0001"
+   ],
+   "first": "c010-p0045"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.958,
+   "lon": -1.08,
+   "region": "England",
+   "about": "Hannay leaves his car here on the way to Hull.",
+   "zoom": 7,
+   "named": [
+    "c008-p0005",
+    "c012-p0001",
+    "c013-p0061"
+   ],
+   "first": "c008-p0005"
+  },
+  {
+   "id": "ivinghoe",
+   "name": "Ivinghoe",
+   "lat": 51.837,
+   "lon": -0.628,
+   "region": "England",
+   "about": "A village below the Chiltern downs.",
+   "zoom": 7,
+   "named": [
+    "c019-p0011"
+   ],
+   "first": "c019-p0011"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Sandy reads old manuscripts at the national library here.",
+   "zoom": 7,
+   "named": [
+    "c003-p0015",
+    "c008-p0001",
+    "c009-p0019",
+    "c010-p0082",
+    "c011-p0042",
+    "c015-p0012",
+    "c017-p0001",
+    "c019-p0029",
+    "c021-p0002"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "stavanger",
+   "name": "Stavanger",
+   "lat": 58.97,
+   "lon": 5.733,
+   "region": "Norway",
+   "about": "The Norwegian port where the steamer from Hull calls.",
+   "zoom": 7,
+   "named": [
+    "c010-p0003",
+    "c011-p0002",
+    "c012-p0002",
+    "c013-p0038"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "merdal",
+   "name": "Merdal",
+   "lat": 59.4,
+   "lon": 6.3,
+   "region": "Norway",
+   "about": "A village at the head of a fjord, on the salmon river Skarso.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c011-p0076",
+    "c012-p0002",
+    "c013-p0002",
+    "c017-p0044"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "flacksholm",
+   "name": "Flacksholm",
+   "lat": 59.22,
+   "lon": 5.45,
+   "region": "Norway",
+   "about": "A flat, empty island off the mouth of the Merdalfjord.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c011-p0002",
+    "c012-p0003",
+    "c013-p0039",
+    "c021-p0003"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "christiania",
+   "name": "Christiania",
+   "lat": 59.913,
+   "lon": 10.752,
+   "region": "Norway",
+   "about": "Norway’s capital, now Oslo.",
+   "zoom": 7,
+   "named": [
+    "c017-p0044"
+   ],
+   "first": "c017-p0044"
+  },
+  {
+   "id": "aberdeen",
+   "name": "The coast of Aberdeen",
+   "lat": 57.15,
+   "lon": -2.08,
+   "region": "Scotland",
+   "about": "The first sight of land for anyone flying in from the North Sea.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c013-p0061"
+   ],
+   "first": "c013-p0060"
+  },
+  {
+   "id": "kincardine",
+   "name": "Kincardine",
+   "lat": 56.95,
+   "lon": -2.35,
+   "region": "Scotland",
+   "about": "A county south of Aberdeen.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c013-p0061"
+   ],
+   "first": "c013-p0060"
+  },
+  {
+   "id": "machray",
+   "name": "Machray",
+   "lat": 57.25,
+   "lon": -5.25,
+   "region": "Scotland",
+   "about": "The deer forest in the West Highlands that Hannay rents with Archie.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0042",
+    "c008-p0056",
+    "c021-h",
+    "c022-p0005"
+   ],
+   "first": "c003-p0042"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "fosse"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "mention",
+   "place": "northants"
+  },
+  {
+   "at": "c003-p0058",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "mention",
+   "place": "rye"
+  },
+  {
+   "at": "c004-p0067",
+   "kind": "mention",
+   "place": "norfolk"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c007-p0021",
+   "kind": "scene",
+   "place": "gospel"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0034",
+   "kind": "scene",
+   "place": "inn"
+  },
+  {
+   "at": "c011-p0034",
+   "kind": "route",
+   "route": [
+    "fosse",
+    "inn"
+   ],
+   "label": "By car to meet Sandy"
+  },
+  {
+   "at": "c011-p0042",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "inn",
+    "york",
+    "hull"
+   ],
+   "label": "By car to York and train to Hull"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "scene",
+   "place": "stavanger"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "hull",
+    "stavanger"
+   ],
+   "label": "Across the North Sea in the Gudrun"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "stavanger",
+    "merdal"
+   ],
+   "label": "By motor launch up the fjords"
+  },
+  {
+   "at": "c012-p0005",
+   "kind": "scene",
+   "place": "merdal"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "merdal"
+  },
+  {
+   "at": "c013-p0039",
+   "kind": "route",
+   "route": [
+    "merdal",
+    "flacksholm"
+   ],
+   "label": "Down the fjord to the island"
+  },
+  {
+   "at": "c013-p0040",
+   "kind": "scene",
+   "place": "flacksholm"
+  },
+  {
+   "at": "c013-p0060",
+   "kind": "route",
+   "route": [
+    "flacksholm",
+    "aberdeen",
+    "kincardine",
+    "york"
+   ],
+   "label": "Home by airplane"
+  },
+  {
+   "at": "c013-p0061",
+   "kind": "scene",
+   "place": "aberdeen"
+  },
+  {
+   "at": "c013-p0061",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c013-p0061",
+   "kind": "route",
+   "route": [
+    "york",
+    "oxford",
+    "london"
+   ],
+   "label": "By car and train to London"
+  },
+  {
+   "at": "c017-p0044",
+   "kind": "mention",
+   "place": "christiania"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "gospel"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "mention",
+   "place": "ivinghoe"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "fosse"
+  },
+  {
+   "at": "c021-p0028",
+   "kind": "scene",
+   "place": "machray"
+  },
+  {
+   "at": "c021-p0028",
+   "kind": "route",
+   "route": [
+    "fosse",
+    "machray"
+   ],
+   "label": "North to the Highlands"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "machray"
+  }
+ ]
+}

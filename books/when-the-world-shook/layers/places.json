@@ -1,0 +1,530 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Devon to the South Seas and home again.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; Orofena is invented and placed only roughly. Routes join stopping places in order and do not follow an actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "fulcombe",
+ "author": "Haggard",
+ "view": {
+  "world": true,
+  "center": [
+   100,
+   10
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "fulcombe",
+   "name": "Fulcombe",
+   "lat": 50.64,
+   "lon": -3.36,
+   "region": "England",
+   "about": "Arbuthnot’s Devon village, a disguised or invented name; placed roughly on the south coast.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0001",
+    "c004-p0027",
+    "c005-p0020",
+    "c019-p0037",
+    "c020-p0031",
+    "c029-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where the yacht is chartered, and later seen at war.",
+   "major": true,
+   "named": [
+    "c003-p0027",
+    "c005-p0074",
+    "c016-p0048",
+    "c017-p0048",
+    "c021-p0016",
+    "c024-p0056",
+    "c025-p0108"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "England",
+   "about": "The port where the travelers land on their way home.",
+   "named": [
+    "c027-p0075"
+   ],
+   "first": "c027-p0074"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.49,
+   "region": "Europe",
+   "about": "Where Humphrey meets Natalie.",
+   "major": true,
+   "named": [
+    "c004-p0011",
+    "c011-p0025",
+    "c015-p0036"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "Europe",
+   "about": "The friends board the Star of the South.",
+   "major": true,
+   "named": [
+    "c005-p0077",
+    "c006-p0024"
+   ],
+   "first": "c005-p0077"
+  },
+  {
+   "id": "front",
+   "name": "The war front",
+   "lat": 50.2,
+   "lon": 2.9,
+   "region": "Europe",
+   "about": "A shelled town in northern France or Belgium; the text names no spot.",
+   "approx": true,
+   "named": [
+    "c021-p0080"
+   ],
+   "first": "c021-p0080"
+  },
+  {
+   "id": "armenia",
+   "name": "Armenia",
+   "lat": 40.9,
+   "lon": 40.2,
+   "region": "Asia",
+   "about": "A seashore in the Armenian lands; the text gives no exact place.",
+   "approx": true,
+   "named": [
+    "c021-p0105"
+   ],
+   "first": "c021-p0105"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt and the East",
+   "about": "A week ashore while the yacht passes through the Canal.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "region": "Egypt and the East",
+   "about": "Where the party rejoins the yacht.",
+   "named": [
+    "c005-p0077",
+    "c006-p0001"
+   ],
+   "first": "c005-p0077"
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "lat": 7.29,
+   "lon": 80.63,
+   "region": "Egypt and the East",
+   "about": "A hill town in Ceylon, now Sri Lanka.",
+   "named": [
+    "c006-p0002",
+    "c015-p0057"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "anuradhapura",
+   "name": "Anuradhapura",
+   "lat": 8.33,
+   "lon": 80.4,
+   "region": "Egypt and the East",
+   "about": "Ruined ancient capital of Ceylon, with great Buddhist stupas.",
+   "named": [
+    "c006-p0002",
+    "c015-p0057"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "benares",
+   "name": "Benares",
+   "lat": 25.32,
+   "lon": 83.01,
+   "region": "India",
+   "about": "Now Varanasi, the holy city on the Ganges.",
+   "major": true,
+   "named": [
+    "c004-p0005",
+    "c021-p0134"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "agra",
+   "name": "Agra",
+   "lat": 27.18,
+   "lon": 78.04,
+   "region": "India",
+   "about": "Home of the Taj Mahal.",
+   "named": [
+    "c021-p0132"
+   ],
+   "first": "c021-p0132"
+  },
+  {
+   "id": "fremantle",
+   "name": "Fremantle",
+   "lat": -32.056,
+   "lon": 115.745,
+   "region": "Australia",
+   "about": "Landfall in Western Australia; the port of Perth.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Australia",
+   "about": "A short stay after crossing the Great Australian Bight.",
+   "named": [
+    "c006-p0026"
+   ],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Australia",
+   "about": "Coal and supplies before the Pacific.",
+   "named": [
+    "c006-p0027"
+   ],
+   "first": "c006-p0027"
+  },
+  {
+   "id": "suva",
+   "name": "Suva",
+   "lat": -18.14,
+   "lon": 178.44,
+   "region": "Pacific",
+   "about": "Capital of Fiji.",
+   "named": [
+    "c006-p0028"
+   ],
+   "first": "c006-p0028"
+  },
+  {
+   "id": "apia",
+   "name": "Apia",
+   "lat": -13.83,
+   "lon": -171.77,
+   "region": "Pacific",
+   "about": "Port of Samoa, left in haste ahead of a hurricane.",
+   "major": true,
+   "named": [
+    "c006-p0025",
+    "c007-p0108"
+   ],
+   "first": "c006-p0025"
+  },
+  {
+   "id": "orofena",
+   "name": "Orofena",
+   "lat": -3.5,
+   "lon": -170.0,
+   "region": "Pacific",
+   "about": "An invented island. Its position is a guess: the yacht met the gale some 700 miles north of Samoa and was driven on from there.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0060",
+    "c008-p0017",
+    "c009-p0017",
+    "c010-p0064",
+    "c013-p0016",
+    "c017-p0048",
+    "c018-p0001",
+    "c021-p0122",
+    "c027-p0060",
+    "c028-p0003",
+    "c029-p0001"
+   ],
+   "first": "c006-p0037"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.42,
+   "region": "Pacific",
+   "about": "Where a tramp steamer lands the castaways.",
+   "named": [
+    "c027-p0073"
+   ],
+   "first": "c027-p0073"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "fulcombe"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "fulcombe"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "benares"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "route",
+   "route": [
+    "benares",
+    "rome"
+   ],
+   "label": "Home from India by way of Rome"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "route",
+   "route": [
+    "rome",
+    "fulcombe"
+   ],
+   "label": "Home to Devon"
+  },
+  {
+   "at": "c005-p0077",
+   "kind": "mention",
+   "place": "marseilles"
+  },
+  {
+   "at": "c005-p0079",
+   "kind": "route",
+   "route": [
+    "fulcombe",
+    "marseilles"
+   ],
+   "label": "To join the yacht"
+  },
+  {
+   "at": "c005-p0079",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "marseilles",
+    "cairo",
+    "suez",
+    "kandy",
+    "fremantle"
+   ],
+   "label": "Through Suez and Ceylon to Australia"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "suez"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "kandy"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "anuradhapura"
+  },
+  {
+   "at": "c006-p0016",
+   "kind": "mention",
+   "place": "fremantle"
+  },
+  {
+   "at": "c006-p0026",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "route",
+   "route": [
+    "fremantle",
+    "melbourne",
+    "sydney"
+   ],
+   "label": "Along southern Australia"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c006-p0028",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "suva",
+    "apia"
+   ],
+   "label": "To Fiji and Samoa"
+  },
+  {
+   "at": "c006-p0028",
+   "kind": "mention",
+   "place": "suva"
+  },
+  {
+   "at": "c006-p0029",
+   "kind": "mention",
+   "place": "apia"
+  },
+  {
+   "at": "c006-p0037",
+   "kind": "route",
+   "route": [
+    "apia",
+    "orofena"
+   ],
+   "label": "Before the cyclone"
+  },
+  {
+   "at": "c007-p0059",
+   "kind": "mention",
+   "place": "orofena"
+  },
+  {
+   "at": "c021-p0027",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c021-p0080",
+   "kind": "mention",
+   "place": "front"
+  },
+  {
+   "at": "c021-p0105",
+   "kind": "mention",
+   "place": "armenia"
+  },
+  {
+   "at": "c021-p0132",
+   "kind": "mention",
+   "place": "agra"
+  },
+  {
+   "at": "c021-p0134",
+   "kind": "mention",
+   "place": "benares"
+  },
+  {
+   "at": "c027-p0073",
+   "kind": "route",
+   "route": [
+    "orofena",
+    "sanfrancisco"
+   ],
+   "label": "Homeward by boat and steamer"
+  },
+  {
+   "at": "c027-p0074",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "liverpool",
+    "fulcombe"
+   ],
+   "label": "Across America and the Atlantic"
+  },
+  {
+   "at": "c027-p0074",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c027-p0075",
+   "kind": "mention",
+   "place": "liverpool"
+  }
+ ]
+}
