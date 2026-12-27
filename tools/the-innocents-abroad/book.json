@@ -1,26 +1,55 @@
 {
-  "layers": [
-    {
-      "id": "notes",
-      "file": "layers/notes.json",
-      "title": "Notes",
-      "about": "Old words and foreign terms, European, Ottoman and Holy Land places and history, art and relics, and literary allusions, explained in a line or two, with a few pointers to how Twain makes his jokes.",
-      "ai": true,
-      "on": false
-    },
-    {
-      "id": "places",
-      "file": "layers/places.json",
-      "title": "Tour map",
-      "about": "The Quaker City excursion of 1867, from New York to Paris, Italy, Constantinople, the Holy Land, and Egypt, and home. The map button lights up when the travelers move on.",
-      "ai": true,
-      "on": true
-    }
-  ],
-  "extras": [
-    {
-      "file": "places.html",
-      "title": "Places"
-    }
-  ]
+ "layers": [
+  {
+   "id": "notes",
+   "file": "layers/notes.json",
+   "title": "Notes",
+   "about": "Old words, foreign terms, places, people, art, history, and allusions, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "people",
+   "file": "layers/people.json",
+   "title": "Who’s who",
+   "about": "Tap a name to see who the shipmates, guides, rulers, and historical figures are.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Tour map",
+   "about": "The Quaker City excursion of 1867 from New York to Europe, the Holy Land, Egypt, and home, with a map button that lights up when the travelers move on.",
+   "ai": true,
+   "on": true
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Travel, church, art, and Near Eastern words (dragoman, baksheesh, table d’hôte), explained where they first appear on a page.",
+   "ai": true,
+   "on": false
+  }
+ ],
+ "extras": [
+  {
+   "file": "people.html",
+   "title": "Who’s who"
+  },
+  {
+   "file": "timeline.html",
+   "title": "Timeline"
+  },
+  {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
+  }
+ ]
 }
