@@ -1,0 +1,875 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Journey map",
+ "description": "Kinglake’s road from the Danube to Constantinople, Smyrna, Cyprus, Syria, Palestine, and Egypt, and back.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly, and lines between places are not the exact roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "semlin",
+ "trail": false,
+ "author": "Kinglake",
+ "view": {
+  "center": [
+   31,
+   37
+  ],
+  "zoom": 4.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "semlin",
+   "name": "Semlin (Zemun)",
+   "lat": 44.84,
+   "lon": 20.41,
+   "region": "Balkans",
+   "about": "Austrian frontier town where the journey begins.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "belgrade",
+   "name": "Belgrade",
+   "lat": 44.82,
+   "lon": 20.45,
+   "region": "Balkans",
+   "about": "Frontier fortress with a Turkish garrison.",
+   "zoom": 7,
+   "named": [
+    "c001-p0001",
+    "c002-p0002"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "adrianople",
+   "name": "Adrianople (Edirne)",
+   "lat": 41.68,
+   "lon": 26.56,
+   "region": "Balkans",
+   "about": "City where Methley fell ill.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0020"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "const",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.97,
+   "region": "Turkey",
+   "about": "The Ottoman capital, also called Stamboul; Pera was the European quarter.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-h",
+    "c004-p0018",
+    "c005-p0002",
+    "c006-p0003",
+    "c008-p0020",
+    "c016-p0003",
+    "c018-p0029",
+    "c029-p0004"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "troy",
+   "name": "Troy and the Troad",
+   "lat": 39.96,
+   "lon": 26.24,
+   "region": "Turkey",
+   "about": "The plain of the Iliad.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "pergamon",
+   "name": "Pergamon (Bergama)",
+   "lat": 39.12,
+   "lon": 27.18,
+   "region": "Turkey",
+   "about": "On the road from the Troad to Smyrna.",
+   "zoom": 7,
+   "named": [
+    "c004-p0023"
+   ],
+   "first": "c004-p0023"
+  },
+  {
+   "id": "smyrna",
+   "name": "Smyrna (Izmir)",
+   "lat": 38.42,
+   "lon": 27.14,
+   "region": "Turkey",
+   "about": "The great trading port of the Aegean coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0023",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0012",
+    "c023-p0010",
+    "c029-p0002"
+   ],
+   "first": "c004-p0023"
+  },
+  {
+   "id": "satalieh",
+   "name": "Satalieh (Antalya)",
+   "lat": 36.89,
+   "lon": 30.7,
+   "region": "Turkey",
+   "about": "Port on the south coast of Asia Minor, scene of the last chapter.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c029-h"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "limassol",
+   "name": "Limassol",
+   "lat": 34.68,
+   "lon": 33.04,
+   "region": "Cyprus",
+   "about": "Where Kinglake landed in Cyprus.",
+   "zoom": 7,
+   "named": [
+    "c006-p0013",
+    "c007-p0001"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "paphos",
+   "name": "Paphos",
+   "lat": 34.71,
+   "lon": 32.57,
+   "region": "Cyprus",
+   "about": "Ancient seat of the worship of Aphrodite.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0004",
+    "c016-p0004"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "larnaca",
+   "name": "Larnaca",
+   "lat": 34.92,
+   "lon": 33.63,
+   "region": "Cyprus",
+   "about": "Chief city of the island.",
+   "zoom": 7,
+   "named": [
+    "c006-p0013",
+    "c007-p0013"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "beirut",
+   "name": "Beirut",
+   "lat": 33.89,
+   "lon": 35.5,
+   "region": "Syria",
+   "about": "Port where the Syrian travels begin.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0008",
+    "c007-p0013",
+    "c008-p0001",
+    "c030-p0009"
+   ],
+   "first": "c006-p0008"
+  },
+  {
+   "id": "djoun",
+   "name": "Djoun",
+   "lat": 33.58,
+   "lon": 35.45,
+   "region": "Syria",
+   "about": "Lady Hester Stanhope’s home in the hills near Sidon.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0031",
+    "c030-p0001"
+   ],
+   "first": "c008-p0013"
+  },
+  {
+   "id": "sidon",
+   "name": "Sidon",
+   "lat": 33.56,
+   "lon": 35.37,
+   "region": "Syria",
+   "about": "Old port south of Beirut.",
+   "zoom": 7,
+   "named": [
+    "c008-p0013",
+    "c030-p0001"
+   ],
+   "first": "c008-p0013"
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.51,
+   "lon": 36.29,
+   "region": "Syria",
+   "about": "The garden city on the edge of the desert.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0032",
+    "c008-p0020",
+    "c010-p0002",
+    "c016-p0027",
+    "c026-p0003",
+    "c027-h"
+   ],
+   "first": "c001-p0032"
+  },
+  {
+   "id": "baalbek",
+   "name": "Baalbek",
+   "lat": 34.01,
+   "lon": 36.21,
+   "region": "Syria",
+   "about": "Great Roman temple ruins.",
+   "zoom": 7,
+   "named": [
+    "c028-p0001"
+   ],
+   "first": "c028-p0001"
+  },
+  {
+   "id": "cedars",
+   "name": "The Cedars of Lebanon",
+   "lat": 34.24,
+   "lon": 36.05,
+   "region": "Syria",
+   "about": "The old grove high on Mount Lebanon.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c028-p0005"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.7,
+   "lon": 35.3,
+   "region": "Holy Land",
+   "about": "Town of the Annunciation.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0001",
+    "c010-p0003",
+    "c011-p0001",
+    "c016-p0001"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "tiberias",
+   "name": "Tiberias",
+   "lat": 32.79,
+   "lon": 35.53,
+   "region": "Holy Land",
+   "about": "Town on the Sea of Galilee.",
+   "zoom": 7,
+   "named": [
+    "c011-p0006",
+    "c012-p0001",
+    "c026-p0001"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "safed",
+   "name": "Safed",
+   "lat": 32.96,
+   "lon": 35.5,
+   "region": "Holy Land",
+   "about": "Hill town with a large Jewish community.",
+   "zoom": 7,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "nablus",
+   "name": "Nablus",
+   "lat": 32.22,
+   "lon": 35.26,
+   "region": "Holy Land",
+   "about": "Town of ancient Shechem.",
+   "zoom": 7,
+   "named": [
+    "c024-h",
+    "c025-p0002",
+    "c026-p0005"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "jericho",
+   "name": "Jericho",
+   "lat": 31.86,
+   "lon": 35.46,
+   "region": "Holy Land",
+   "about": "Village near the site of the ancient city.",
+   "zoom": 7,
+   "named": [
+    "c015-p0014"
+   ],
+   "first": "c015-p0014"
+  },
+  {
+   "id": "deadsea",
+   "name": "The Dead Sea",
+   "lat": 31.6,
+   "lon": 35.48,
+   "region": "Holy Land",
+   "about": "The salt lake where Kinglake bathed.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c013-h"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.78,
+   "lon": 35.23,
+   "region": "Holy Land",
+   "about": "The Holy City, crowded with Easter pilgrims.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0011",
+    "c010-p0005",
+    "c011-p0001",
+    "c012-p0001",
+    "c016-p0001",
+    "c017-p0006",
+    "c024-p0005",
+    "c025-p0002",
+    "c028-p0005"
+   ],
+   "first": "c008-p0011"
+  },
+  {
+   "id": "bethlehem",
+   "name": "Bethlehem",
+   "lat": 31.71,
+   "lon": 35.2,
+   "region": "Holy Land",
+   "about": "Village of the Nativity.",
+   "zoom": 7,
+   "named": [
+    "c016-p0019"
+   ],
+   "first": "c016-p0019"
+  },
+  {
+   "id": "gaza",
+   "name": "Gaza",
+   "lat": 31.5,
+   "lon": 34.47,
+   "region": "Desert and Egypt",
+   "about": "The port of the desert, where camels were hired.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c017-p0001",
+    "c023-h",
+    "c024-h",
+    "c025-p0004"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "elarish",
+   "name": "El Arish",
+   "lat": 31.13,
+   "lon": 33.8,
+   "region": "Desert and Egypt",
+   "about": "Oasis and watercourse on the road between Gaza and Egypt.",
+   "zoom": 7,
+   "named": [
+    "c012-p0004",
+    "c023-p0001"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.05,
+   "lon": 31.25,
+   "region": "Desert and Egypt",
+   "about": "Where Kinglake lived through the plague.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c017-p0007",
+    "c018-h",
+    "c021-h",
+    "c022-p0013",
+    "c023-p0007"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "giza",
+   "name": "The Pyramids of Giza",
+   "lat": 29.98,
+   "lon": 31.13,
+   "region": "Desert and Egypt",
+   "about": "The great pyramids and the Sphinx.",
+   "zoom": 7,
+   "named": [
+    "c018-p0027",
+    "c019-p0006"
+   ],
+   "first": "c018-p0027"
+  },
+  {
+   "id": "saqqara",
+   "name": "Saqqara",
+   "lat": 29.87,
+   "lon": 31.22,
+   "region": "Desert and Egypt",
+   "about": "Older pyramids south of Giza.",
+   "zoom": 7,
+   "named": [
+    "c018-p0020",
+    "c019-p0007"
+   ],
+   "first": "c018-p0020"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "region": "Desert and Egypt",
+   "about": "Small port at the head of the Red Sea.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0028",
+    "c021-h",
+    "c022-h",
+    "c023-h"
+   ],
+   "first": "c008-p0028"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "semlin"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "semlin"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "belgrade"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "scene",
+   "place": "belgrade"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "satalieh"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "const"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "route",
+   "route": [
+    "semlin",
+    "belgrade",
+    "adrianople",
+    "const"
+   ],
+   "label": "Belgrade to Constantinople"
+  },
+  {
+   "at": "c002-p0020",
+   "kind": "scene",
+   "place": "adrianople"
+  },
+  {
+   "at": "c002-p0020",
+   "kind": "mention",
+   "place": "adrianople"
+  },
+  {
+   "at": "c002-p0029",
+   "kind": "scene",
+   "place": "const"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "const"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "troy"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "scene",
+   "place": "smyrna"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "route",
+   "route": [
+    "const",
+    "troy",
+    "pergamon",
+    "smyrna"
+   ],
+   "label": "Through the Troad to Smyrna"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "mention",
+   "place": "pergamon"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "mention",
+   "place": "smyrna"
+  },
+  {
+   "at": "c006-p0013",
+   "kind": "mention",
+   "place": "limassol"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "mention",
+   "place": "paphos"
+  },
+  {
+   "at": "c007-p0007",
+   "kind": "scene",
+   "place": "paphos"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "route",
+   "route": [
+    "smyrna",
+    "limassol",
+    "paphos",
+    "larnaca",
+    "beirut"
+   ],
+   "label": "By sea to Cyprus and Beirut"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "mention",
+   "place": "larnaca"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "beirut"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "beirut"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c008-p0013",
+   "kind": "scene",
+   "place": "djoun"
+  },
+  {
+   "at": "c008-p0013",
+   "kind": "mention",
+   "place": "sidon"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "mention",
+   "place": "damascus"
+  },
+  {
+   "at": "c008-p0028",
+   "kind": "mention",
+   "place": "suez"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "mention",
+   "place": "djoun"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "nazareth"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "nazareth"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "scene",
+   "place": "tiberias"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "mention",
+   "place": "tiberias"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "deadsea"
+  },
+  {
+   "at": "c012-p0004",
+   "kind": "mention",
+   "place": "elarish"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "deadsea"
+  },
+  {
+   "at": "c013-h",
+   "kind": "route",
+   "route": [
+    "beirut",
+    "djoun",
+    "nazareth",
+    "tiberias",
+    "deadsea"
+   ],
+   "label": "Beirut to the Dead Sea"
+  },
+  {
+   "at": "c015-p0014",
+   "kind": "scene",
+   "place": "jericho"
+  },
+  {
+   "at": "c015-p0014",
+   "kind": "mention",
+   "place": "jericho"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c016-p0024",
+   "kind": "mention",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "gaza"
+  },
+  {
+   "at": "c017-h",
+   "kind": "route",
+   "route": [
+    "deadsea",
+    "jericho",
+    "jerusalem",
+    "gaza",
+    "cairo"
+   ],
+   "label": "Jerusalem and the desert to Cairo"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "gaza"
+  },
+  {
+   "at": "c017-p0023",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c018-p0020",
+   "kind": "mention",
+   "place": "saqqara"
+  },
+  {
+   "at": "c018-p0027",
+   "kind": "mention",
+   "place": "giza"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "giza"
+  },
+  {
+   "at": "c021-p0017",
+   "kind": "scene",
+   "place": "suez"
+  },
+  {
+   "at": "c023-h",
+   "kind": "route",
+   "route": [
+    "cairo",
+    "suez",
+    "gaza"
+   ],
+   "label": "Cairo by Suez to Gaza"
+  },
+  {
+   "at": "c023-p0009",
+   "kind": "scene",
+   "place": "gaza"
+  },
+  {
+   "at": "c024-p0003",
+   "kind": "scene",
+   "place": "nablus"
+  },
+  {
+   "at": "c024-p0003",
+   "kind": "mention",
+   "place": "nablus"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "safed"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "mention",
+   "place": "safed"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "damascus"
+  },
+  {
+   "at": "c027-h",
+   "kind": "route",
+   "route": [
+    "gaza",
+    "nablus",
+    "safed",
+    "damascus"
+   ],
+   "label": "Gaza to Damascus"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "mention",
+   "place": "baalbek"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "scene",
+   "place": "cedars"
+  },
+  {
+   "at": "c028-p0005",
+   "kind": "mention",
+   "place": "cedars"
+  },
+  {
+   "at": "c029-p0003",
+   "kind": "scene",
+   "place": "satalieh"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "djoun"
+  }
+ ]
+}
