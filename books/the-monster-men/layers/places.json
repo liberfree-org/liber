@@ -1,0 +1,290 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "From Ithaca to Singapore, the island camp, and the rivers of Borneo.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places in order and do not follow an actual track. The text does not say which way the Maxons sailed from New York, so no line is drawn for that leg.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ithaca",
+ "trail": false,
+ "author": "Burroughs",
+ "view": {
+  "world": true,
+  "center": [
+   115,
+   10
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "lat": 42.444,
+   "lon": -76.497,
+   "region": "United States",
+   "about": "The university town where Professor Maxon has his workshop.",
+   "major": true,
+   "named": [
+    "c001-p0032",
+    "c003-p0018",
+    "c017-p0035"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "about": "Where the Maxons’ express train is bound.",
+   "named": [
+    "c001-p0023"
+   ],
+   "first": "c001-p0023"
+  },
+  {
+   "id": "china-sea",
+   "name": "China Sea",
+   "lat": 14.0,
+   "lon": 115.0,
+   "region": "Asia",
+   "about": "Where a new plan occurs to the professor.",
+   "approx": true,
+   "named": [
+    "c001-p0033"
+   ],
+   "first": "c001-p0033"
+  },
+  {
+   "id": "manila",
+   "name": "Manila",
+   "lat": 14.59,
+   "lon": 120.975,
+   "region": "Asia",
+   "about": "Capital of the Philippines, where the cruise is cut short.",
+   "named": [
+    "c001-p0034"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.851,
+   "region": "Asia",
+   "about": "The British port where the expedition is fitted out.",
+   "major": true,
+   "named": [
+    "c001-p0034",
+    "c003-p0011",
+    "c005-p0032",
+    "c007-p0006",
+    "c009-p0001",
+    "c017-p0008"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "pamarung",
+   "name": "Pamarung Islands",
+   "lat": -0.55,
+   "lon": 117.4,
+   "region": "Borneo",
+   "about": "Islands off eastern Borneo, searched first for a camp site.",
+   "approx": true,
+   "named": [
+    "c001-p0041"
+   ],
+   "first": "c001-p0041"
+  },
+  {
+   "id": "santang",
+   "name": "Cape Santang",
+   "lat": -0.1,
+   "lon": 117.55,
+   "region": "Borneo",
+   "about": "A cape on the east coast of Borneo, passed on the way north.",
+   "approx": true,
+   "named": [
+    "c001-p0053"
+   ],
+   "first": "c001-p0053"
+  },
+  {
+   "id": "island",
+   "name": "The professor’s island",
+   "lat": 0.2,
+   "lon": 117.75,
+   "region": "Borneo",
+   "about": "A small, uninhabited island where the camp is built. It is part of the story, not a real island on the map.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0053"
+   ],
+   "first": "c001-p0053"
+  },
+  {
+   "id": "strait",
+   "name": "Macassar Strait",
+   "lat": -0.6,
+   "lon": 118.6,
+   "region": "Borneo",
+   "about": "The broad channel between Borneo and Sulawesi.",
+   "approx": true,
+   "named": [
+    "c001-p0048"
+   ],
+   "first": "c001-p0048"
+  },
+  {
+   "id": "river",
+   "name": "The great river",
+   "lat": 0.45,
+   "lon": 117.2,
+   "region": "Borneo",
+   "about": "The unnamed river up which the chase goes, into the interior of Borneo.",
+   "fictional": true,
+   "named": [
+    "c009-p0029"
+   ],
+   "first": "c009-p0029"
+  },
+  {
+   "id": "tebor",
+   "name": "Gunung Tebor",
+   "lat": 2.16,
+   "lon": 117.49,
+   "region": "Borneo",
+   "about": "A trading place (today Gunung Tabur) on the Berau River, where Ninaka hopes to sell his loot.",
+   "named": [
+    "c013-p0003"
+   ],
+   "first": "c013-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "ithaca"
+  },
+  {
+   "at": "c001-p0023",
+   "kind": "route",
+   "route": [
+    "ithaca",
+    "new-york"
+   ],
+   "label": "Ithaca to New York by train"
+  },
+  {
+   "at": "c001-p0023",
+   "kind": "mention",
+   "place": "new-york"
+  },
+  {
+   "at": "c001-p0033",
+   "kind": "scene",
+   "place": "china-sea"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "scene",
+   "place": "manila"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "route",
+   "route": [
+    "china-sea",
+    "manila",
+    "singapore"
+   ],
+   "label": "To Manila and back to Singapore"
+  },
+  {
+   "at": "c001-p0035",
+   "kind": "scene",
+   "place": "singapore"
+  },
+  {
+   "at": "c001-p0041",
+   "kind": "mention",
+   "place": "pamarung"
+  },
+  {
+   "at": "c001-p0048",
+   "kind": "mention",
+   "place": "strait"
+  },
+  {
+   "at": "c001-p0053",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c001-p0053",
+   "kind": "route",
+   "route": [
+    "singapore",
+    "pamarung",
+    "santang",
+    "island"
+   ],
+   "label": "Singapore to the island in the schooner Ithaca"
+  },
+  {
+   "at": "c001-p0053",
+   "kind": "mention",
+   "place": "santang"
+  },
+  {
+   "at": "c009-p0029",
+   "kind": "scene",
+   "place": "river"
+  },
+  {
+   "at": "c009-p0029",
+   "kind": "route",
+   "route": [
+    "island",
+    "river"
+   ],
+   "label": "Across to Borneo and up the river"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "mention",
+   "place": "tebor"
+  }
+ ]
+}
