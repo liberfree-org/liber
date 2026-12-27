@@ -255,7 +255,8 @@ def build_people(book, src, chapters, book_title):
     people = src["people"]
     for p in people:
         p["_re"] = name_regex(p["names"])
-    first = first_mentions(book, chapters, people, src.get("from_chapter", 1))  # skip an author's preface
+    # "first_from": 2 in people.json skips a printed list of characters that opens the book
+    first = first_mentions(book, chapters, people, src.get("first_from", 1))
     by_id = {p["id"]: p for p in people}
     for p in people:
         if p["id"] in first:
