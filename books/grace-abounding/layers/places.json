@@ -1,0 +1,179 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "Bunyan’s Bedfordshire, London, and Reading.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bedford",
+ "trail": false,
+ "author": "John Bunyan",
+ "view": {
+  "center": [
+   -0.5,
+   51.8
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "elstow",
+   "name": "Elstow",
+   "group": "beds",
+   "lat": 52.114,
+   "lon": -0.467,
+   "region": "Bedfordshire",
+   "about": "Bunyan’s native village, just south of Bedford.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0051",
+    "c004-p0049"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford",
+   "group": "beds",
+   "lat": 52.136,
+   "lon": -0.467,
+   "region": "Bedfordshire",
+   "about": "The county town, where Bunyan joined the church, was jailed, and later ministered.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0012",
+    "c004-p0018",
+    "c005-p0007"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "samsell",
+   "name": "Samsell",
+   "group": "beds",
+   "lat": 51.978,
+   "lon": -0.5,
+   "region": "Bedfordshire",
+   "about": "The hamlet where Bunyan was arrested at a meeting in November 1660.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "harlington",
+   "name": "Harlington",
+   "group": "beds",
+   "lat": 51.963,
+   "lon": -0.491,
+   "region": "Bedfordshire",
+   "about": "The village near Samsell, home of Justice Wingate.",
+   "zoom": 7,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "group": "south",
+   "lat": 51.514,
+   "lon": -0.102,
+   "region": "England",
+   "about": "Where Bunyan often preached in later life, and where he died.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0119",
+    "c005-p0009"
+   ],
+   "first": "c004-p0119"
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "group": "south",
+   "lat": 51.455,
+   "lon": -0.973,
+   "region": "Berkshire",
+   "about": "Bunyan rode here on his last errand, to reconcile a father and son.",
+   "zoom": 7,
+   "named": [
+    "c005-p0016"
+   ],
+   "first": "c005-p0016"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "elstow"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "scene",
+   "place": "bedford"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "mention",
+   "place": "bedford"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "samsell"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "samsell"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "harlington"
+  },
+  {
+   "at": "c004-p0018",
+   "kind": "scene",
+   "place": "bedford"
+  },
+  {
+   "at": "c004-p0049",
+   "kind": "mention",
+   "place": "elstow"
+  },
+  {
+   "at": "c004-p0173",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0016",
+   "kind": "mention",
+   "place": "reading"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "scene",
+   "place": "london"
+  }
+ ]
+}
