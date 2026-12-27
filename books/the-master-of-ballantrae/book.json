@@ -9,8 +9,8 @@
     }
   ],
   "language": "en-GB",
-  "published": "1745",
-  "edition": "2026-12-12",
+  "published": "1889",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/robert-louis-stevenson/the-master-of-ballantrae",
   "cover": "images/cover.jpg",
@@ -115,6 +115,14 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "William Hole’s ten drawings for the story, each beside the passage it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
@@ -137,6 +145,15 @@
       "about": "From Durrisdeer on the Solway to the Adirondacks, by way of Culloden, Paris, the pirate seas and India. The map button lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Scots words, sea terms, and old expressions, explained where they first appear.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -168,6 +185,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -196,6 +217,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -207,5 +236,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
