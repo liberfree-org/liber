@@ -1,0 +1,833 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Conrad’s London from Soho and Belgravia to Westminster and Greenwich Park.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Brett Street, the Embassy’s square, the almshouse, and the cottage are placed by guess; route lines join stops by hand and do not follow streets.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "brett",
+ "trail": false,
+ "author": "Conrad",
+ "view": {
+  "center": [
+   -0.12,
+   51.5
+  ],
+  "zoom": 11.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "period": {
+  "id": "bacon-1890",
+  "label": "1890",
+  "image": "map/period-bacon-1890.webp",
+  "bounds": [
+   -0.2054,
+   51.4734,
+   -0.0187,
+   51.5617
+  ],
+  "levels": [
+   [
+    "s",
+    0,
+    10.5
+   ],
+   [
+    "m",
+    10.5,
+    12
+   ],
+   [
+    "",
+    12,
+    24
+   ]
+  ],
+  "maxZoom": 15,
+  "title": "Bacon’s New Map of London (G. W. Bacon, about 1890)",
+  "credit": "G. W. Bacon, London, about 1890. Public domain. Scan: Geographicus Rare Antique Maps, via Wikimedia Commons.",
+  "source": "https://commons.wikimedia.org/wiki/File:1890_Bacon_Traveler%27s_Pocket_Map_of_London,_England_-_Geographicus_-_London-bacon-1890.jpg",
+  "scan": "by Geographicus Rare Antique Maps, via Wikimedia Commons",
+  "short": "Map: Bacon’s London, about 1890",
+  "note": "Fitted to modern positions from 32 bridges, parks, and stations (tools/period-maps). Accurate to about 50 meters: a street or so."
+ },
+ "places": [
+  {
+   "id": "brett",
+   "name": "Brett Street, Soho",
+   "lat": 51.5131,
+   "lon": -0.1325,
+   "region": "London",
+   "about": "The narrow street with Mr. Verloc’s shop, and the triangular space it branches from. Conrad names them inside real Soho; the position here is a guess.",
+   "zoom": 15,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0081",
+    "c009-p0050",
+    "c010-p0015",
+    "c011-p0150",
+    "c013-p0028",
+    "c014-p0021"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.134,
+   "region": "London",
+   "about": "A crowded central district, known then for small shops, foreign residents, and cheap restaurants.",
+   "zoom": 15,
+   "named": [
+    "c003-p0014",
+    "c012-p0001"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "vauxhall-road",
+   "name": "Vauxhall Bridge Road",
+   "lat": 51.4925,
+   "lon": -0.137,
+   "region": "London",
+   "about": "Near here Winnie’s mother let rooms, in a square that could still call itself part of Belgravia.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c003-p0009",
+    "c005-p0075",
+    "c010-p0045",
+    "c011-p0091",
+    "c013-p0052",
+    "c014-p0128"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "chesham",
+   "name": "Chesham Square",
+   "lat": 51.4975,
+   "lon": -0.1565,
+   "region": "London",
+   "about": "The address of the unnamed Embassy, in wealthy Belgravia. Placed by the real Chesham streets.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0003",
+    "c014-p0069"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "knightsbridge",
+   "name": "Knightsbridge",
+   "lat": 51.5015,
+   "lon": -0.161,
+   "region": "London",
+   "about": "The busy road along the south side of Hyde Park.",
+   "zoom": 15,
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "hyde-park-corner",
+   "name": "Hyde Park Corner",
+   "lat": 51.5028,
+   "lon": -0.152,
+   "region": "London",
+   "about": "The meeting of roads at the southeast corner of Hyde Park.",
+   "zoom": 15,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "green-park",
+   "name": "Green Park",
+   "lat": 51.504,
+   "lon": -0.1435,
+   "region": "London",
+   "about": "The royal park between Piccadilly and the Mall.",
+   "zoom": 15,
+   "named": [
+    "c005-p0049"
+   ],
+   "first": "c005-p0049"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5078,
+   "lon": -0.141,
+   "region": "London",
+   "about": "A great West End street of clubs and shops.",
+   "zoom": 15,
+   "named": [
+    "c004-p0117"
+   ],
+   "first": "c004-p0117"
+  },
+  {
+   "id": "tottenham-court",
+   "name": "Tottenham Court Road",
+   "lat": 51.5185,
+   "lon": -0.132,
+   "region": "London",
+   "about": "A shopping street running north from the edge of Soho.",
+   "zoom": 15,
+   "named": [
+    "c006-p0061"
+   ],
+   "first": "c006-p0061"
+  },
+  {
+   "id": "islington",
+   "name": "Islington",
+   "lat": 51.5362,
+   "lon": -0.1033,
+   "region": "London",
+   "about": "A district north of the center, where the Professor rents a single back room.",
+   "zoom": 14,
+   "named": [
+    "c006-p0011"
+   ],
+   "first": "c006-p0011"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5108,
+   "lon": -0.1195,
+   "region": "London",
+   "about": "The street of shops and theaters between Charing Cross and the City.",
+   "zoom": 15,
+   "named": [
+    "c008-p0098",
+    "c009-p0094"
+   ],
+   "first": "c008-p0098"
+  },
+  {
+   "id": "charing-cross",
+   "name": "Charing Cross Station",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "A main-line station at the west end of the Strand.",
+   "zoom": 15,
+   "named": [
+    "c004-p0114",
+    "c008-p0098",
+    "c009-p0094"
+   ],
+   "first": "c004-p0114"
+  },
+  {
+   "id": "scotland-yard",
+   "name": "Scotland Yard",
+   "lat": 51.5063,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, then just off Whitehall.",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c007-p0039"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5042,
+   "lon": -0.1263,
+   "region": "London",
+   "about": "The broad street of government offices.",
+   "zoom": 16,
+   "named": [
+    "c010-p0021"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "commons",
+   "name": "The House of Commons",
+   "lat": 51.4995,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "The Palace of Westminster, where Parliament sits.",
+   "zoom": 16,
+   "named": [
+    "c001-p0010",
+    "c009-p0082",
+    "c010-p0028"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1274,
+   "region": "London",
+   "about": "The great church facing Parliament.",
+   "zoom": 16,
+   "named": [
+    "c014-p0202"
+   ],
+   "first": "c014-p0202"
+  },
+  {
+   "id": "westminster-bridge",
+   "name": "Westminster Bridge",
+   "lat": 51.5008,
+   "lon": -0.1219,
+   "region": "London",
+   "about": "The bridge over the Thames beside Parliament.",
+   "zoom": 16,
+   "named": [],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "almshouse",
+   "name": "The almshouse",
+   "lat": 51.482,
+   "lon": -0.108,
+   "region": "London",
+   "about": "A charity’s row of little houses for publicans’ widows. The book puts it somewhere in South London; the position is a guess.",
+   "zoom": 14,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c010-p0001"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.495,
+   "lon": -0.144,
+   "region": "London",
+   "about": "A main-line station for trains to the south and the Continent.",
+   "zoom": 15,
+   "named": [
+    "c008-p0108",
+    "c014-p0202"
+   ],
+   "first": "c008-p0108"
+  },
+  {
+   "id": "sloane-square",
+   "name": "Sloane Square",
+   "lat": 51.4924,
+   "lon": -0.1568,
+   "region": "London",
+   "about": "A square at the head of the King’s Road in Chelsea.",
+   "zoom": 15,
+   "named": [
+    "c014-p0202"
+   ],
+   "first": "c014-p0202"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.5065,
+   "lon": -0.1795,
+   "region": "London",
+   "about": "The gardens west of Hyde Park, a place for strolls and meetings.",
+   "zoom": 15,
+   "named": [
+    "c015-p0037"
+   ],
+   "first": "c015-p0037"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5033,
+   "lon": -0.1133,
+   "region": "London",
+   "about": "The station south of the river for trains to Southampton.",
+   "zoom": 15,
+   "named": [
+    "c014-p0097"
+   ],
+   "first": "c014-p0097"
+  },
+  {
+   "id": "greenwich-park",
+   "name": "Greenwich Park and Observatory",
+   "lat": 51.4772,
+   "lon": -0.0005,
+   "region": "Greenwich",
+   "about": "A royal park down the Thames, with the Royal Observatory on its hill.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c004-p0114",
+    "c006-p0065",
+    "c007-p0011",
+    "c009-p0004",
+    "c011-p0040",
+    "c012-p0076",
+    "c013-p0003",
+    "c014-p0054"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "maze-hill",
+   "name": "Maze Hill Station",
+   "lat": 51.4827,
+   "lon": 0.003,
+   "region": "Greenwich",
+   "about": "A small railway station on the east side of Greenwich Park.",
+   "zoom": 15,
+   "named": [
+    "c007-p0025"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4418,
+   "lon": 0.37,
+   "region": "Beyond",
+   "about": "A river town in Kent, downstream from London.",
+   "zoom": 11,
+   "named": [
+    "c007-p0083"
+   ],
+   "first": "c007-p0083"
+  },
+  {
+   "id": "cottage",
+   "name": "Michaelis’s cottage",
+   "lat": 51.36,
+   "lon": 0.26,
+   "region": "Beyond",
+   "about": "A cottage lent to Michaelis, somewhere in the Kent countryside on the London, Chatham, and Dover line. The position is a guess.",
+   "zoom": 10,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c008-p0042",
+    "c011-p0006"
+   ],
+   "first": "c008-p0042"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "Beyond",
+   "about": "The Channel port for Calais.",
+   "zoom": 10,
+   "named": [
+    "c008-p0100",
+    "c011-p0001"
+   ],
+   "first": "c008-p0100"
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.386,
+   "lon": 1.383,
+   "region": "Beyond",
+   "about": "A popular seaside town in Kent.",
+   "zoom": 10,
+   "named": [
+    "c008-p0098"
+   ],
+   "first": "c008-p0098"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Beyond",
+   "about": "The south-coast port with night boats to France.",
+   "zoom": 9,
+   "named": [
+    "c014-p0096"
+   ],
+   "first": "c014-p0096"
+  },
+  {
+   "id": "st-malo",
+   "name": "St. Malo",
+   "lat": 48.649,
+   "lon": -2.0257,
+   "region": "Beyond",
+   "about": "A port in Brittany, across the Channel.",
+   "zoom": 7,
+   "named": [
+    "c014-p0096",
+    "c015-p0040"
+   ],
+   "first": "c014-p0096"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Beyond",
+   "about": "Home of the French police, and a source of the shop’s stock.",
+   "zoom": 6,
+   "named": [
+    "c004-p0049",
+    "c008-p0097",
+    "c010-p0140",
+    "c014-p0145"
+   ],
+   "first": "c004-p0049"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.8467,
+   "lon": 4.3525,
+   "region": "Beyond",
+   "about": "Another source of the packages Verloc receives.",
+   "zoom": 6,
+   "named": [
+    "c008-p0100",
+    "c010-p0140"
+   ],
+   "first": "c008-p0100"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "region": "Beyond",
+   "about": "Where the story’s international conference on political crime meets.",
+   "zoom": 5,
+   "named": [
+    "c004-p0074"
+   ],
+   "first": "c004-p0074"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.5197,
+   "lon": 6.6323,
+   "region": "Beyond",
+   "about": "A Swiss town that sheltered political exiles.",
+   "zoom": 5,
+   "named": [
+    "c004-p0119"
+   ],
+   "first": "c004-p0119"
+  },
+  {
+   "id": "marienbad",
+   "name": "Marienbad",
+   "lat": 49.9646,
+   "lon": 12.7012,
+   "region": "Beyond",
+   "about": "A fashionable spa in Bohemia, now Mariánské Lázně.",
+   "zoom": 5,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "greenwich-park"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "vauxhall-road"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "brett",
+    "hyde-park-corner",
+    "knightsbridge",
+    "chesham"
+   ],
+   "label": "Verloc walks west to the Embassy"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "knightsbridge"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "chesham"
+  },
+  {
+   "at": "c004-p0074",
+   "kind": "mention",
+   "place": "milan"
+  },
+  {
+   "at": "c004-p0114",
+   "kind": "mention",
+   "place": "charing-cross"
+  },
+  {
+   "at": "c004-p0117",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c004-p0119",
+   "kind": "mention",
+   "place": "lausanne"
+  },
+  {
+   "at": "c004-p0135",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "marienbad"
+  },
+  {
+   "at": "c005-p0049",
+   "kind": "mention",
+   "place": "green-park"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "mention",
+   "place": "islington"
+  },
+  {
+   "at": "c006-p0061",
+   "kind": "mention",
+   "place": "tottenham-court"
+  },
+  {
+   "at": "c007-p0017",
+   "kind": "scene",
+   "place": "greenwich-park"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "mention",
+   "place": "maze-hill"
+  },
+  {
+   "at": "c007-p0064",
+   "kind": "scene",
+   "place": "scotland-yard"
+  },
+  {
+   "at": "c007-p0083",
+   "kind": "mention",
+   "place": "gravesend"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "scotland-yard"
+  },
+  {
+   "at": "c008-p0042",
+   "kind": "mention",
+   "place": "cottage"
+  },
+  {
+   "at": "c008-p0098",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0098",
+   "kind": "mention",
+   "place": "margate"
+  },
+  {
+   "at": "c008-p0100",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c008-p0108",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "whitehall"
+  },
+  {
+   "at": "c009-p0094",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c009-p0100",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "route",
+   "route": [
+    "brett",
+    "whitehall",
+    "westminster-bridge",
+    "almshouse"
+   ],
+   "label": "The cab ride to the almshouse"
+  },
+  {
+   "at": "c010-p0067",
+   "kind": "scene",
+   "place": "almshouse"
+  },
+  {
+   "at": "c010-p0124",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c010-p0140",
+   "kind": "mention",
+   "place": "brussels"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c011-p0037",
+   "kind": "route",
+   "route": [
+    "brett",
+    "cottage"
+   ],
+   "label": "Verloc takes Stevie to the country"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "commons"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "brett"
+  },
+  {
+   "at": "c014-p0096",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c014-p0097",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "southampton",
+    "st-malo"
+   ],
+   "label": "The planned way to France"
+  },
+  {
+   "at": "c014-p0176",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c014-p0202",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "abbey",
+    "victoria",
+    "sloane-square"
+   ],
+   "label": "Ossipon’s night walk"
+  },
+  {
+   "at": "c014-p0202",
+   "kind": "mention",
+   "place": "westminster-bridge"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "islington"
+  },
+  {
+   "at": "c015-p0037",
+   "kind": "mention",
+   "place": "kensington"
+  }
+ ]
+}
