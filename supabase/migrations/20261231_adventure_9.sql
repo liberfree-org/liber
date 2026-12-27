@@ -10,7 +10,6 @@ insert into public.paid_books (slug, price_cents) values
   ('green-mansions', 99),
   ('the-talisman', 99),
   ('the-lone-star-ranger', 99),
-  ('the-jewel-of-seven-stars', 99),
   ('the-son-of-the-wolf', 99),
   ('suspense', 99),
   ('the-first-sir-percy', 99),

@@ -1,0 +1,687 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "The roads and sea lanes",
+ "description": "The places of the story, from Judea and Phoenicia to Alexandria and Rome.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines are drawn between stops by hand and do not show the true course.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "caesarea",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   25,
+   36
+  ],
+  "zoom": 4,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "caesarea",
+   "name": "Caesarea",
+   "lat": 32.5,
+   "lon": 34.892,
+   "region": "judea",
+   "about": "The Roman capital on the coast, with its harbor, prison, and amphitheater.",
+   "major": true,
+   "named": [
+    "c002-h",
+    "c004-p0001",
+    "c014-p0080",
+    "c015-p0053",
+    "c021-p0034",
+    "c028-p0040"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "apollonia",
+   "name": "Apollonia",
+   "lat": 32.196,
+   "lon": 34.807,
+   "region": "judea",
+   "about": "A town on the coast between Caesarea and Joppa. The book also spells it “Appolonia.”",
+   "named": [
+    "c004-p0085",
+    "c005-p0032"
+   ],
+   "first": "c004-p0085"
+  },
+  {
+   "id": "wreck",
+   "name": "The wreck shore",
+   "lat": 32.095,
+   "lon": 34.775,
+   "region": "judea",
+   "about": "Where a galley came ashore, about a league from Joppa. The spot is imagined.",
+   "approx": true,
+   "named": [],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "joppa",
+   "name": "Joppa",
+   "lat": 32.053,
+   "lon": 34.752,
+   "region": "judea",
+   "about": "The old port of Judea, now Jaffa.",
+   "named": [
+    "c004-p0085",
+    "c005-p0030",
+    "c006-p0012",
+    "c014-p0018",
+    "c021-p0081"
+   ],
+   "first": "c004-p0085"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.777,
+   "lon": 35.235,
+   "region": "judea",
+   "about": "The holy city and its Temple.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c006-p0012",
+    "c007-p0008",
+    "c008-p0002",
+    "c009-p0049",
+    "c010-p0013",
+    "c011-p0001",
+    "c012-p0003",
+    "c013-p0002",
+    "c014-h",
+    "c015-p0038",
+    "c016-p0001",
+    "c018-p0067",
+    "c020-p0013",
+    "c021-p0034",
+    "c022-p0082",
+    "c023-p0008",
+    "c024-p0046",
+    "c025-p0129",
+    "c026-p0054",
+    "c027-p0033",
+    "c028-p0064"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "jericho",
+   "name": "Jericho",
+   "lat": 31.87,
+   "lon": 35.444,
+   "region": "judea",
+   "about": "The town in the Jordan valley nearest the Essene village.",
+   "named": [
+    "c006-p0012",
+    "c007-p0004",
+    "c008-p0001",
+    "c011-p0031",
+    "c012-p0039",
+    "c015-p0038",
+    "c021-p0030"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "essenes",
+   "name": "The Essene village",
+   "lat": 31.741,
+   "lon": 35.459,
+   "region": "judea",
+   "about": "The community by the Dead Sea where Miriam grows up. Placed near Qumran as a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0056",
+    "c006-p0014",
+    "c007-p0024",
+    "c008-p0046",
+    "c010-p0094",
+    "c013-p0032",
+    "c014-p0078",
+    "c015-p0043",
+    "c025-p0119"
+   ],
+   "first": "c005-p0056"
+  },
+  {
+   "id": "deadsea",
+   "name": "Dead Sea",
+   "lat": 31.5,
+   "lon": 35.48,
+   "region": "judea",
+   "about": "The salt lake below the hills of Judea.",
+   "named": [
+    "c005-p0056",
+    "c006-p0012",
+    "c007-p0004",
+    "c008-p0046",
+    "c009-p0035",
+    "c014-p0001",
+    "c017-p0008"
+   ],
+   "first": "c005-p0056"
+  },
+  {
+   "id": "masada",
+   "name": "Masada",
+   "lat": 31.316,
+   "lon": 35.354,
+   "region": "judea",
+   "about": "A fortress above the Dead Sea, seized by rebels in AD 66.",
+   "named": [
+    "c013-p0045"
+   ],
+   "first": "c013-p0045"
+  },
+  {
+   "id": "pella",
+   "name": "Pella",
+   "lat": 32.45,
+   "lon": 35.615,
+   "region": "judea",
+   "about": "A city east of the Jordan where Christians take refuge.",
+   "named": [
+    "c014-p0001",
+    "c017-p0103",
+    "c020-p0061"
+   ],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre",
+   "lat": 33.27,
+   "lon": 35.196,
+   "region": "phoenicia",
+   "about": "An ancient Phoenician port, partly on an island joined to the shore. Benoni’s home.",
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c004-p0050",
+    "c005-p0056",
+    "c006-p0018",
+    "c008-p0027",
+    "c010-p0108",
+    "c011-p0003",
+    "c012-p0004",
+    "c013-p0001",
+    "c014-p0001",
+    "c015-p0043",
+    "c017-p0050",
+    "c020-p0001",
+    "c021-p0035",
+    "c022-p0077",
+    "c023-p0008",
+    "c024-p0097",
+    "c025-p0004",
+    "c028-p0096",
+    "c029-p0026",
+    "c030-p0002"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "sidon",
+   "name": "Sidon",
+   "lat": 33.563,
+   "lon": 35.369,
+   "region": "phoenicia",
+   "about": "A port north of Tyre.",
+   "named": [
+    "c020-p0032"
+   ],
+   "first": "c020-p0032"
+  },
+  {
+   "id": "berytus",
+   "name": "Berytus",
+   "lat": 33.896,
+   "lon": 35.506,
+   "region": "phoenicia",
+   "about": "Now Beirut. Gladiator games were held in its amphitheater.",
+   "named": [
+    "c002-p0005",
+    "c004-p0084",
+    "c008-p0029",
+    "c021-p0034"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.918,
+   "region": "sea",
+   "about": "Egypt’s great port and the second city of the empire.",
+   "major": true,
+   "named": [
+    "c004-p0085",
+    "c005-p0017",
+    "c011-p0062",
+    "c014-p0060",
+    "c021-p0058",
+    "c024-p0090",
+    "c025-p0009",
+    "c026-p0052",
+    "c027-p0032",
+    "c030-p0030"
+   ],
+   "first": "c004-p0085"
+  },
+  {
+   "id": "paphos",
+   "name": "Paphos",
+   "lat": 34.757,
+   "lon": 32.407,
+   "region": "sea",
+   "about": "A port of Cyprus, famous for the temple of Venus nearby.",
+   "named": [
+    "c021-p0110"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.441,
+   "lon": 28.224,
+   "region": "sea",
+   "about": "An island port off the coast of Asia Minor.",
+   "named": [
+    "c021-p0112"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.24,
+   "lon": 24.81,
+   "region": "sea",
+   "about": "The long island across the southern Aegean.",
+   "named": [
+    "c021-p0110"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "cythera",
+   "name": "Cythera",
+   "lat": 36.152,
+   "lon": 22.999,
+   "region": "sea",
+   "about": "An island off the south of Greece.",
+   "named": [
+    "c021-p0112"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "melita",
+   "name": "Melita (Malta)",
+   "lat": 35.89,
+   "lon": 14.42,
+   "region": "italy",
+   "about": "The island of Malta.",
+   "named": [
+    "c013-p0017"
+   ],
+   "first": "c013-p0017"
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 37.069,
+   "lon": 15.288,
+   "region": "italy",
+   "about": "The chief city of Sicily.",
+   "named": [
+    "c021-p0109"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "rhegium",
+   "name": "Rhegium",
+   "lat": 38.111,
+   "lon": 15.647,
+   "region": "italy",
+   "about": "Now Reggio Calabria, at the toe of Italy.",
+   "named": [
+    "c020-p0071",
+    "c021-p0081",
+    "c029-p0079"
+   ],
+   "first": "c020-p0071"
+  },
+  {
+   "id": "brundisium",
+   "name": "Brundisium",
+   "lat": 40.638,
+   "lon": 17.946,
+   "region": "italy",
+   "about": "Now Brindisi, Italy’s gateway to the East.",
+   "named": [
+    "c011-p0062",
+    "c013-p0017"
+   ],
+   "first": "c011-p0062"
+  },
+  {
+   "id": "centum",
+   "name": "Centum Cellae",
+   "lat": 42.094,
+   "lon": 11.797,
+   "region": "italy",
+   "about": "A harbor north of Rome, now Civitavecchia.",
+   "named": [
+    "c021-p0112",
+    "c025-p0030"
+   ],
+   "first": "c021-p0109"
+  },
+  {
+   "id": "ostia",
+   "name": "Ostia",
+   "lat": 41.756,
+   "lon": 12.29,
+   "region": "italy",
+   "about": "Rome’s own port at the mouth of the Tiber.",
+   "named": [
+    "c028-p0112",
+    "c029-p0001"
+   ],
+   "first": "c028-p0112"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "italy",
+   "about": "The capital of the empire.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c007-p0006",
+    "c008-p0082",
+    "c009-p0009",
+    "c010-p0072",
+    "c011-p0054",
+    "c012-p0030",
+    "c013-p0002",
+    "c014-p0005",
+    "c017-p0084",
+    "c019-p0026",
+    "c020-p0001",
+    "c021-p0033",
+    "c022-p0001",
+    "c023-p0006",
+    "c024-p0001",
+    "c025-p0026",
+    "c026-p0022",
+    "c027-p0001",
+    "c028-p0001",
+    "c029-p0001",
+    "c030-p0001"
+   ],
+   "first": "c003-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "caesarea"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "mention",
+   "place": "berytus"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "mention",
+   "place": "joppa"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "route",
+   "route": [
+    "caesarea",
+    "apollonia",
+    "wreck"
+   ],
+   "label": "Rachel and Nehushta flee by sea"
+  },
+  {
+   "at": "c005-p0049",
+   "kind": "scene",
+   "place": "wreck"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "route",
+   "route": [
+    "wreck",
+    "jerusalem",
+    "jericho",
+    "essenes"
+   ],
+   "label": "Inland to the Essenes"
+  },
+  {
+   "at": "c006-p0014",
+   "kind": "scene",
+   "place": "essenes"
+  },
+  {
+   "at": "c007-p0008",
+   "kind": "mention",
+   "place": "deadsea"
+  },
+  {
+   "at": "c010-p0099",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "tyre"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "essenes"
+  },
+  {
+   "at": "c012-p0034",
+   "kind": "route",
+   "route": [
+    "essenes",
+    "jericho",
+    "jerusalem",
+    "tyre"
+   ],
+   "label": "Miriam goes to Tyre with Benoni"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "tyre"
+  },
+  {
+   "at": "c013-p0017",
+   "kind": "route",
+   "route": [
+    "tyre",
+    "melita",
+    "brundisium",
+    "rome"
+   ],
+   "label": "Marcus’s voyage to Rome"
+  },
+  {
+   "at": "c013-p0045",
+   "kind": "mention",
+   "place": "masada"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "mention",
+   "place": "pella"
+  },
+  {
+   "at": "c014-p0063",
+   "kind": "route",
+   "route": [
+    "tyre",
+    "wreck",
+    "jerusalem"
+   ],
+   "label": "From Tyre to Jerusalem"
+  },
+  {
+   "at": "c014-p0088",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "tyre"
+  },
+  {
+   "at": "c020-p0032",
+   "kind": "mention",
+   "place": "sidon"
+  },
+  {
+   "at": "c020-p0071",
+   "kind": "route",
+   "route": [
+    "jerusalem",
+    "tyre",
+    "rhegium",
+    "rome"
+   ],
+   "label": "Gallus takes his captive to Rome"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "scene",
+   "place": "essenes"
+  },
+  {
+   "at": "c021-p0081",
+   "kind": "route",
+   "route": [
+    "essenes",
+    "joppa",
+    "alexandria",
+    "rhegium",
+    "rome"
+   ],
+   "label": "Marcus and Nehushta make for Rome"
+  },
+  {
+   "at": "c021-p0109",
+   "kind": "route",
+   "route": [
+    "jerusalem",
+    "tyre",
+    "alexandria",
+    "paphos",
+    "rhodes",
+    "crete",
+    "cythera",
+    "syracuse",
+    "rhegium",
+    "centum",
+    "rome"
+   ],
+   "label": "The merchant Demetrius goes to Rome"
+  },
+  {
+   "at": "c021-p0112",
+   "kind": "mention",
+   "place": "rhegium"
+  },
+  {
+   "at": "c022-p0013",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c025-p0030",
+   "kind": "mention",
+   "place": "centum"
+  },
+  {
+   "at": "c028-p0113",
+   "kind": "mention",
+   "place": "ostia"
+  },
+  {
+   "at": "c029-p0055",
+   "kind": "route",
+   "route": [
+    "rome",
+    "ostia",
+    "alexandria"
+   ],
+   "label": "The Luna sails east"
+  },
+  {
+   "at": "c030-p0075",
+   "kind": "scene",
+   "place": "alexandria"
+  }
+ ]
+}

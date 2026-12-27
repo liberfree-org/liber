@@ -5,6 +5,7 @@ Usage: python3 catalog/paths/adventure/prepare.py <folder of PG html files, name
 
 Only headings, footnotes and publishers' matter are touched; no word of the text is changed. MIT licence.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,7 +32,7 @@ BOOKS = {
     "off-on-a-comet": dict(heads=["h1", "h2"], start=r"^BOOK I\.?$", part=r"^BOOK I+\.?$"),
     "prester-john": dict(heads=["h2", "h3"], start="^TO LIONEL", skip="^CONTENTS"),
     "the-ebb-tide": dict(heads=["h2", "h3"], start=CH1, strip=NUM, skip="QUARTETTE$", part="^PART"),
-    "the-wrecker": dict(heads=["h2"], start=r"^PROLOGUE", skip="^(IN THE MARQUESAS|THE YARN)"),
+    "the-wrecker": dict(titles={"Prologue": "Prologue: In the Marquesas", "Epilogue": "Epilogue: To Will H. Low"}, heads=["h2"], start=r"^PROLOGUE", skip="^(IN THE MARQUESAS|THE YARN)"),
     "mr-midshipman-easy": dict(heads=["h3", "h4"], start=r"^CHAPTER I$"),
     "the-ghost-pirates": dict(heads=["h1", "h2"], start="^I$", drop="Gutenberg"),
     "the-boats-of-the-glen-carrig": dict(heads=["h2"], start="^I$"),
@@ -56,7 +57,6 @@ BOOKS = {
     "the-lone-star-ranger": dict(heads=["h1", "h2", "h4"], start="^To CAPTAIN", part="^BOOK I+",
         fixes=[("BOOK I. THE OUTLAW", "BOOK I — THE OUTLAW"), ("BOOK II. THE RANGER", "BOOK II — THE RANGER")] * 2,
         titles={"To CAPTAIN JOHN HUGHES and His Texas Rangers": "To Captain John Hughes and His Texas Rangers"}),
-    "the-jewel-of-seven-stars": dict(heads=["h2"], start="^Chapter I ", strip=NUM),
     "kenilworth": dict(heads=["h2"], start="^INTRODUCTION", skip="^KENILWORTH$"),
     "the-bride-of-lammermoor": dict(heads=["h2"], start="^INTRODUCTION TO"),
     "the-children-of-the-new-forest": dict(heads=["h3"], start=r"^Chapter One\."),
@@ -77,6 +77,25 @@ BOOKS = {
     "stalky-and-co": dict(heads=["h2"], start="IN AMBUSH", skip=r"^Part II\.$",
         fixes=[("SLAVES OF THE LAMP\n", "SLAVES OF THE LAMP, PART I\n"), ("SLAVES OF THE LAMP.\n", "SLAVES OF THE LAMP, PART II\n")]),
     "the-mad-king": dict(heads=["h2"], start="^PART I$", part="^PART I+$", strip=r"^[IVXLC]+\.\s+"),
+    "quentin-durward": dict(heads=["h2"], start="^AUTHOR.S INTRODUCTION"),
+    "rodney-stone": dict(heads=["h2"], start="^PREFACE", skip="^CONTENTS"),
+    "the-refugees": dict(heads=["h2", "h3"], start="^PART I\\.", part="^PART I+\\.", fixes=[("THE END.\n", "THE END-CHAPTER\n")],
+        titles={"The End-Chapter": "The End"}),
+    "the-valley-of-the-moon": dict(heads=["h1", "h2"], text="^“Why, Bert", start="^BOOK I$", part="^BOOK I+$", fixes=[("CHAPTER 1\n", "CHAPTER I\n")] * 2),
+    "tales-of-the-fish-patrol": dict(heads=["h2"], start="^WHITE AND YELLOW"),
+    "queen-shebas-ring": dict(heads=["h2"], start=r"^CHAPTER I\."),
+    "pearl-maiden": dict(heads=["h2", "h4"], start="^DEDICATION", skip="^PEARL-MAIDEN$",
+        fixes=[("<h4>TO GLADYS", "<h4>DEDICATION</h4><p>TO GLADYS"), ("1902.<br>\n<br>\n</h4>", "1902.</p>")]),
+    "red-eve": dict(heads=["h1", "h2", "h3"], start="^DEDICATION", skip="^RED EVE$", text="^Ditchingham"),
+    "the-last-trail": dict(heads=["h2"], start="^CHAPTER I$"),
+    "the-heritage-of-the-desert": dict(heads=["h2"], start=r"^I\. ", strip=r"^[IVXLC]+\.\s+"),
+    "the-u-p-trail": dict(heads=["h2"], start="^1$", label=r"\d+"),
+    "the-lair-of-the-white-worm": dict(heads=["h2"], start="^CHAPTER I\\b"),
+    "salute-to-adventurers": dict(text="^Part of my discomfort", titles={"To Major-General the Hon. Sir Reginald Talbot, K.c.b": "To Major-General the Hon. Sir Reginald Talbot, K.C.B."},
+        heads=["h2", "h3", "h5"], start="^TO MAJOR-GENERAL", skip=r"^(CONTENTS|I\. THE SWEET|SALUTE TO)"),
+    "a-gentleman-of-france": dict(heads=["h2"], start=r"^CHAPTER I\."),
+    "the-sea-lady": dict(heads=["h2"], start="^CHAPTER THE FIRST", strip=r"^CHAPTER THE \w+\.?\s+", sub="^[IVXL]+$", stop="^Transcriber"),
+    "the-phantom-ship": dict(heads=["h2", "h3"], start="^Chapter I$"),
 }
 
 
@@ -92,8 +111,10 @@ def main(src, out, *slugs):
     src, out = Path(src), Path(out)
     tmp = out / "raw"
     tmp.mkdir(parents=True, exist_ok=True)
+    typos = json.loads(Path(__file__).with_name("typos.json").read_text(encoding="utf-8"))
     for slug in slugs or BOOKS:
         raw = (src / f"{slug}.html").read_text(encoding="utf-8")
+        raw = re.sub(r"<p>(\s*\[\*\] )", r'<p class="footnote">\1', raw)    # Pearl-Maiden: one note not marked as one
         raw = re.sub(r'<p class="footnote">(.*?)</p>', r'<div class="footnote"><p>\1</p></div>', raw, flags=re.S)
         # The newer PG style: <a href="#linknote-1" ...>[1]</a> in the text, <a id="linknote-1"> at the note.
         raw = re.sub(r"\s*\[[^\[\]]{1,300}—JB\]", "", raw)    # the transcriber's asides, not the author's words
@@ -103,6 +124,12 @@ def main(src, out, *slugs):
         if 'class="fnanchor"' not in raw and 'class="footnote"' in raw:    # bare [1] or [*] marks
             parts = re.split(r'(<div class="footnote">.*?</div>)', raw, flags=re.S)
             raw = "".join(x if i % 2 else re.sub(r"\[(\d|\*)\]", r'<a class="fnanchor">[\1]</a>', x) for i, x in enumerate(parts))
+        for bad, good in typos.get(slug, []):    # plain scanning errors, each found exactly once
+            hits = re.findall(r"(?<![A-Za-z])" + r"\s+".join(map(re.escape, bad.split())) + r"(?![A-Za-z])", raw)
+            if len(set(hits)) != 1:
+                print(f"   typo not found once: {slug}: {bad} ({len(hits)})")
+            for h in hits:
+                raw = raw.replace(h, good)
         (tmp / f"{slug}.html").write_text(raw, encoding="utf-8")
         p = base.Prep(BOOKS[slug])
         p.run([tmp / f"{slug}.html"])

@@ -1,0 +1,837 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Two continents",
+ "description": "From Versailles and Paris across the Atlantic to New France and New York.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; places marked approximate are guesses or belong to the story, and route lines join stops and do not follow the actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Doyle",
+ "view": {
+  "world": true,
+  "center": [
+   -36,
+   48
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "about": "The Catinats live in the Rue St. Martin.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c004-p0002",
+    "c006-p0001",
+    "c007-p0024",
+    "c009-p0058",
+    "c013-p0017",
+    "c014-p0001",
+    "c015-p0013",
+    "c016-p0012",
+    "c017-p0017",
+    "c018-p0011",
+    "c020-p0012",
+    "c022-p0026",
+    "c023-p0088",
+    "c024-p0012",
+    "c025-p0006",
+    "c028-p0045",
+    "c031-p0007",
+    "c032-p0012",
+    "c033-p0006",
+    "c040-p0042"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "france",
+   "about": "Louis XIV’s palace and seat of government.",
+   "major": true,
+   "named": [
+    "c001-p0034",
+    "c002-p0001",
+    "c004-p0002",
+    "c005-p0034",
+    "c006-p0114",
+    "c007-p0016",
+    "c010-h",
+    "c015-p0050",
+    "c016-p0023",
+    "c017-p0018",
+    "c018-p0013",
+    "c019-p0051",
+    "c021-p0033",
+    "c022-p0049",
+    "c028-p0003",
+    "c029-p0001",
+    "c032-p0016",
+    "c033-p0007",
+    "c040-p0055"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "marly",
+   "name": "Marly",
+   "lat": 48.866,
+   "lon": 2.094,
+   "region": "france",
+   "about": "The king’s smaller country retreat.",
+   "named": [
+    "c002-p0054",
+    "c004-p0051",
+    "c007-p0018",
+    "c009-p0049"
+   ],
+   "first": "c002-p0054"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.402,
+   "lon": 2.702,
+   "region": "france",
+   "about": "A royal palace and hunting forest.",
+   "named": [
+    "c002-p0044",
+    "c003-p0001",
+    "c005-p0057",
+    "c007-p0018",
+    "c009-p0024"
+   ],
+   "first": "c002-p0044"
+  },
+  {
+   "id": "chantilly",
+   "name": "Chantilly",
+   "lat": 49.194,
+   "lon": 2.485,
+   "region": "france",
+   "about": "The Prince of Condé’s castle.",
+   "named": [
+    "c006-p0094"
+   ],
+   "first": "c006-p0094"
+  },
+  {
+   "id": "portillac",
+   "name": "Portillac",
+   "lat": 48.7,
+   "lon": 2.15,
+   "region": "france",
+   "about": "The Marquis de Montespan’s castle in the story, south of Paris. Its position here is a guess.",
+   "approx": true,
+   "named": [
+    "c014-p0051",
+    "c017-h",
+    "c021-p0060",
+    "c022-h",
+    "c023-p0031"
+   ],
+   "first": "c014-p0051"
+  },
+  {
+   "id": "petit-bourg",
+   "name": "Petit Bourg",
+   "lat": 48.637,
+   "lon": 2.459,
+   "region": "france",
+   "about": "A château on the Seine south of Paris.",
+   "named": [
+    "c010-p0057",
+    "c021-p0004",
+    "c022-p0045"
+   ],
+   "first": "c010-p0057"
+  },
+  {
+   "id": "cevennes",
+   "name": "The Cévennes",
+   "lat": 44.2,
+   "lon": 3.6,
+   "region": "france",
+   "about": "Rugged hills in the south, a Protestant stronghold.",
+   "approx": true,
+   "named": [
+    "c023-p0067"
+   ],
+   "first": "c023-p0067"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "france",
+   "about": "River port on the Seine, where the Golden Rod lies.",
+   "major": true,
+   "named": [
+    "c001-p0068",
+    "c006-p0129",
+    "c024-p0001",
+    "c032-p0038"
+   ],
+   "first": "c001-p0068"
+  },
+  {
+   "id": "honfleur",
+   "name": "Honfleur",
+   "lat": 49.419,
+   "lon": 0.233,
+   "region": "france",
+   "about": "Port at the mouth of the Seine.",
+   "named": [
+    "c024-p0018",
+    "c025-p0020"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "la-hague",
+   "name": "Cape La Hague",
+   "lat": 49.723,
+   "lon": -1.954,
+   "region": "france",
+   "about": "The northwestern tip of Normandy.",
+   "named": [
+    "c025-p0001",
+    "c026-p0006"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "isigny",
+   "name": "Isigny",
+   "lat": 49.317,
+   "lon": -1.1,
+   "region": "france",
+   "about": "A small port in Normandy.",
+   "named": [
+    "c025-p0033"
+   ],
+   "first": "c025-p0033"
+  },
+  {
+   "id": "la-rochelle",
+   "name": "La Rochelle",
+   "lat": 46.16,
+   "lon": -1.151,
+   "region": "france",
+   "about": "Atlantic port for ships to Canada.",
+   "named": [
+    "c028-p0001"
+   ],
+   "first": "c028-p0001"
+  },
+  {
+   "id": "iceberg",
+   "name": "The iceberg",
+   "lat": 47.4,
+   "lon": -59.6,
+   "region": "sea",
+   "about": "Somewhere off the Gulf of St. Lawrence; the position is a guess.",
+   "approx": true,
+   "named": [
+    "c026-p0012",
+    "c027-p0007",
+    "c028-p0002"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "cape-breton",
+   "name": "Cape Breton",
+   "lat": 46.9,
+   "lon": -60.5,
+   "region": "canada",
+   "about": "Island at the entrance to the Gulf of St. Lawrence.",
+   "named": [
+    "c028-p0004"
+   ],
+   "first": "c028-p0004"
+  },
+  {
+   "id": "anticosti",
+   "name": "Anticosti",
+   "lat": 49.1,
+   "lon": -62.0,
+   "region": "canada",
+   "about": "Large island in the mouth of the St. Lawrence.",
+   "named": [
+    "c028-p0004"
+   ],
+   "first": "c028-p0004"
+  },
+  {
+   "id": "tadoussac",
+   "name": "Tadoussac",
+   "lat": 48.14,
+   "lon": -69.71,
+   "region": "canada",
+   "about": "Fur-trading post where the Saguenay joins the St. Lawrence.",
+   "named": [
+    "c002-p0106",
+    "c028-p0004",
+    "c029-p0002"
+   ],
+   "first": "c002-p0106"
+  },
+  {
+   "id": "quebec",
+   "name": "Quebec",
+   "lat": 46.813,
+   "lon": -71.208,
+   "region": "canada",
+   "about": "Capital of New France.",
+   "major": true,
+   "named": [
+    "c002-p0122",
+    "c007-p0024",
+    "c008-p0017",
+    "c028-h",
+    "c029-p0038",
+    "c030-p0001",
+    "c031-p0036",
+    "c032-p0005",
+    "c033-p0006",
+    "c037-p0032",
+    "c040-p0042"
+   ],
+   "first": "c002-p0122"
+  },
+  {
+   "id": "trois-rivieres",
+   "name": "Three Rivers",
+   "lat": 46.343,
+   "lon": -72.543,
+   "region": "canada",
+   "about": "Trading town, now Trois-Rivières.",
+   "named": [
+    "c030-p0015",
+    "c033-p0007"
+   ],
+   "first": "c030-p0011"
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.502,
+   "lon": -73.567,
+   "region": "canada",
+   "about": "The second town of New France.",
+   "major": true,
+   "named": [
+    "c007-p0021",
+    "c008-p0011",
+    "c028-p0041",
+    "c029-p0001",
+    "c030-p0015",
+    "c033-p0007"
+   ],
+   "first": "c007-p0021"
+  },
+  {
+   "id": "sorel",
+   "name": "Fort Richelieu",
+   "lat": 46.043,
+   "lon": -73.115,
+   "region": "canada",
+   "about": "Blockhouse at the mouth of the Richelieu, now Sorel.",
+   "named": [
+    "c003-p0020",
+    "c030-p0017"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "chambly",
+   "name": "Fort St. Louis",
+   "lat": 45.449,
+   "lon": -73.278,
+   "region": "canada",
+   "about": "French fort on the Richelieu, now Chambly.",
+   "major": true,
+   "named": [
+    "c030-p0009",
+    "c031-p0011",
+    "c032-p0001",
+    "c037-p0018",
+    "c039-p0022",
+    "c040-p0055"
+   ],
+   "first": "c030-p0009"
+  },
+  {
+   "id": "sainte-marie",
+   "name": "Sainte Marie",
+   "lat": 45.38,
+   "lon": -73.26,
+   "region": "canada",
+   "about": "The seigneur’s manor in the story; its position is a guess.",
+   "approx": true,
+   "named": [
+    "c030-p0007",
+    "c031-p0029",
+    "c032-h",
+    "c033-p0001",
+    "c034-p0011",
+    "c035-p0024",
+    "c037-p0006",
+    "c038-h",
+    "c039-p0001",
+    "c040-p0012"
+   ],
+   "first": "c030-p0007"
+  },
+  {
+   "id": "poitou",
+   "name": "Poitou blockhouse",
+   "lat": 45.22,
+   "lon": -73.28,
+   "region": "canada",
+   "about": "A frontier blockhouse in the story; its position is a guess.",
+   "approx": true,
+   "named": [
+    "c033-p0017",
+    "c034-p0002",
+    "c035-p0005"
+   ],
+   "first": "c033-p0017"
+  },
+  {
+   "id": "champlain",
+   "name": "Lake Champlain",
+   "lat": 44.55,
+   "lon": -73.33,
+   "region": "country",
+   "about": "The long lake on the water road between Canada and New York.",
+   "named": [
+    "c030-p0004",
+    "c032-p0053",
+    "c033-p0011"
+   ],
+   "first": "c030-p0004"
+  },
+  {
+   "id": "st-sacrament",
+   "name": "Lake St. Sacrament",
+   "lat": 43.6,
+   "lon": -73.55,
+   "region": "country",
+   "about": "Now Lake George.",
+   "named": [
+    "c030-p0004",
+    "c032-p0001"
+   ],
+   "first": "c030-p0004"
+  },
+  {
+   "id": "onondaga",
+   "name": "Onondaga",
+   "lat": 42.98,
+   "lon": -76.12,
+   "region": "country",
+   "about": "Meeting place of the Haudenosaunee (Iroquois) league.",
+   "approx": true,
+   "named": [
+    "c002-p0106",
+    "c031-p0054",
+    "c033-p0023",
+    "c040-p0043"
+   ],
+   "first": "c002-p0106"
+  },
+  {
+   "id": "oneida",
+   "name": "Lake Oneida",
+   "lat": 43.2,
+   "lon": -75.9,
+   "region": "country",
+   "about": "Lake in Oneida country.",
+   "named": [
+    "c001-p0050"
+   ],
+   "first": "c001-p0050"
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara",
+   "lat": 43.08,
+   "lon": -79.07,
+   "region": "country",
+   "about": "The falls between Lake Erie and Lake Ontario.",
+   "named": [
+    "c010-p0040"
+   ],
+   "first": "c010-p0040"
+  },
+  {
+   "id": "sault",
+   "name": "Sault Ste. Marie",
+   "lat": 46.5,
+   "lon": -84.35,
+   "region": "country",
+   "about": "Rapids and trading place where the upper Great Lakes meet.",
+   "named": [
+    "c002-p0106",
+    "c007-p0055",
+    "c032-p0020"
+   ],
+   "first": "c002-p0106"
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.652,
+   "lon": -73.756,
+   "region": "english",
+   "about": "Fur-trading town on the Hudson.",
+   "major": true,
+   "named": [
+    "c001-p0059",
+    "c006-p0076",
+    "c007-p0059",
+    "c017-p0048",
+    "c030-p0002"
+   ],
+   "first": "c001-p0059"
+  },
+  {
+   "id": "schenectady",
+   "name": "Schenectady",
+   "lat": 42.814,
+   "lon": -73.94,
+   "region": "english",
+   "about": "Frontier settlement near Albany.",
+   "named": [
+    "c001-p0059",
+    "c007-p0041",
+    "c030-p0002",
+    "c040-p0055"
+   ],
+   "first": "c001-p0059"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.706,
+   "lon": -74.009,
+   "region": "english",
+   "about": "Amos Green’s home port.",
+   "major": true,
+   "named": [
+    "c001-p0046",
+    "c002-p0127",
+    "c003-p0005",
+    "c006-p0070",
+    "c007-p0003",
+    "c010-p0041",
+    "c013-p0037",
+    "c023-p0107",
+    "c026-p0005",
+    "c028-p0003",
+    "c030-p0013",
+    "c033-p0025",
+    "c040-p0055",
+    "c041-p0005"
+   ],
+   "first": "c001-p0046"
+  },
+  {
+   "id": "staten",
+   "name": "Staten Island",
+   "lat": 40.58,
+   "lon": -74.15,
+   "region": "english",
+   "about": "Island in New York harbor where Huguenots settled.",
+   "named": [
+    "c005-p0083",
+    "c040-p0055",
+    "c041-p0005"
+   ],
+   "first": "c005-p0083"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "english",
+   "about": "Ephraim Savage’s home.",
+   "major": true,
+   "named": [
+    "c002-p0129",
+    "c007-p0063",
+    "c010-p0041",
+    "c023-p0108",
+    "c024-p0007",
+    "c025-p0021",
+    "c026-p0008",
+    "c027-p0018",
+    "c028-p0002",
+    "c040-p0052",
+    "c041-p0005"
+   ],
+   "first": "c002-p0129"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c005-p0059",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0091",
+   "kind": "route",
+   "route": [
+    "versailles",
+    "paris"
+   ],
+   "label": "Back to Paris by carriage"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c007-p0011",
+   "kind": "route",
+   "route": [
+    "paris",
+    "versailles"
+   ],
+   "label": "Riding to Versailles"
+  },
+  {
+   "at": "c007-p0066",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c017-p0041",
+   "kind": "scene",
+   "place": "portillac"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c021-p0060",
+   "kind": "route",
+   "route": [
+    "versailles",
+    "portillac"
+   ],
+   "label": "A night drive"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "portillac"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c023-p0090",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c023-p0122",
+   "kind": "route",
+   "route": [
+    "paris",
+    "rouen"
+   ],
+   "label": "Flight from Paris"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "rouen"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "route",
+   "route": [
+    "rouen",
+    "honfleur"
+   ],
+   "label": "Down the Seine"
+  },
+  {
+   "at": "c024-p0034",
+   "kind": "scene",
+   "place": "honfleur"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "la-hague"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "honfleur",
+    "la-hague",
+    "iceberg"
+   ],
+   "label": "Across the Atlantic"
+  },
+  {
+   "at": "c026-p0012",
+   "kind": "scene",
+   "place": "iceberg"
+  },
+  {
+   "at": "c028-p0004",
+   "kind": "scene",
+   "place": "quebec"
+  },
+  {
+   "at": "c028-p0004",
+   "kind": "route",
+   "route": [
+    "iceberg",
+    "cape-breton",
+    "anticosti",
+    "tadoussac",
+    "quebec"
+   ],
+   "label": "Up the St. Lawrence"
+  },
+  {
+   "at": "c030-p0011",
+   "kind": "route",
+   "route": [
+    "quebec",
+    "trois-rivieres",
+    "sorel"
+   ],
+   "label": "By canoe up the river"
+  },
+  {
+   "at": "c030-p0032",
+   "kind": "route",
+   "route": [
+    "sorel",
+    "chambly",
+    "sainte-marie"
+   ],
+   "label": "Through the woods"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "sorel"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "sainte-marie"
+  },
+  {
+   "at": "c033-p0020",
+   "kind": "route",
+   "route": [
+    "sainte-marie",
+    "poitou"
+   ],
+   "label": "Scouting to Poitou"
+  },
+  {
+   "at": "c033-p0139",
+   "kind": "scene",
+   "place": "poitou"
+  },
+  {
+   "at": "c034-p0018",
+   "kind": "route",
+   "route": [
+    "poitou",
+    "sainte-marie"
+   ],
+   "label": "Back to Sainte Marie"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "sainte-marie"
+  },
+  {
+   "at": "c040-p0055",
+   "kind": "scene",
+   "place": "chambly"
+  },
+  {
+   "at": "c040-p0055",
+   "kind": "route",
+   "route": [
+    "chambly",
+    "champlain",
+    "st-sacrament",
+    "albany",
+    "new-york"
+   ],
+   "label": "South to New York"
+  }
+ ]
+}
