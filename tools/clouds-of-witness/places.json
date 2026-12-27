@@ -87,7 +87,7 @@
    "names": [
     "Rue de la Paix"
    ],
-   "about": "The street of jewellers where Parker sees a diamond cat in a window.",
+   "about": "The street of jewelers, where Parker goes shopping and learns more than he expected.",
    "zoom": 7
   },
   {
@@ -118,21 +118,21 @@
    "id": "riddlesdale",
    "name": "Riddlesdale Lodge, North Riding",
    "lat": 54.38,
-   "lon": -1.6,
+   "lon": -1.9,
    "region": "Yorkshire",
    "names": [
     "Riddlesdale Lodge",
     "Riddlesdale"
    ],
-   "about": "The shooting-box on the moor where the guests gather and the story begins. An invented place, set roughly in the North Riding.",
+   "about": "The shooting-box on the moor where the Duke’s party gathers and the trouble starts. An invented place, set roughly in the North Riding.",
    "zoom": 7,
    "major": true
   },
   {
    "id": "stapley",
    "name": "Stapley",
-   "lat": 54.31,
-   "lon": -1.55,
+   "lat": 54.37,
+   "lon": -1.57,
    "region": "Yorkshire",
    "names": [
     "Stapley"
@@ -143,8 +143,8 @@
   {
    "id": "kings-fenton",
    "name": "King’s Fenton",
-   "lat": 54.45,
-   "lon": -1.45,
+   "lat": 54.43,
+   "lon": -1.75,
    "region": "Yorkshire",
    "names": [
     "King’s Fenton"
@@ -173,7 +173,7 @@
    "names": [
     "York"
    ],
-   "about": "Where the Duke is held while the assizes sit, and where Peter breaks his journey north.",
+   "about": "Where the Duke is moved to prison after the assizes, and where Peter breaks his journey north.",
    "zoom": 7
   },
   {
@@ -191,8 +191,8 @@
   {
    "id": "piccadilly",
    "name": "110A Piccadilly",
-   "lat": 51.5068,
-   "lon": -0.143,
+   "lat": 51.5052,
+   "lon": -0.1478,
    "region": "London",
    "names": [
     "Piccadilly"
@@ -224,8 +224,80 @@
    "names": [
     "Cornwall"
    ],
-   "about": "Where a person says they will go home to their own people when the trial is over.",
+   "about": "The far southwestern county that one person in the story calls home.",
    "zoom": 6
+  },
+  {
+   "id": "griders-hole",
+   "name": "Grider’s Hole",
+   "lat": 54.415,
+   "lon": -1.9,
+   "region": "Yorkshire",
+   "names": [
+    "Grider’s Hole"
+   ],
+   "about": "A lonely farm on the edge of the moor, about two and a half miles from the Lodge. An invented place, set roughly.",
+   "zoom": 7
+  },
+  {
+   "id": "gerrard-street",
+   "name": "Gerrard Street, Soho",
+   "lat": 51.5117,
+   "lon": -0.1312,
+   "region": "London",
+   "names": [
+    "Gerrard Street"
+   ],
+   "about": "The Soho street where Miss Tarrant’s club has its orange door.",
+   "zoom": 7
+  },
+  {
+   "id": "staple-inn",
+   "name": "Staple Inn, Holborn",
+   "lat": 51.5178,
+   "lon": -0.111,
+   "region": "London",
+   "names": [
+    "Staple Inn"
+   ],
+   "about": "An old Holborn building of chambers, where Mr. Murbles has his rooms overlooking a garden.",
+   "zoom": 7
+  },
+  {
+   "id": "ormond-street",
+   "name": "Great Ormond Street",
+   "lat": 51.5226,
+   "lon": -0.1188,
+   "region": "London",
+   "names": [
+    "Great Ormond Street"
+   ],
+   "about": "The Bloomsbury street where Parker lives.",
+   "zoom": 7
+  },
+  {
+   "id": "scotland-yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, by the river in Whitehall.",
+   "zoom": 7
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "Further afield",
+   "names": [
+    "New York"
+   ],
+   "about": "The far side of the Atlantic, several days from England by liner.",
+   "zoom": 4
   }
  ],
  "scenes": [
@@ -275,6 +347,11 @@
    "piccadilly"
   ],
   [
+   13,
+   null,
+   "staple-inn"
+  ],
+  [
    14,
    null,
    "york"
@@ -282,7 +359,12 @@
   [
    15,
    null,
-   "riddlesdale"
+   "griders-hole"
+  ],
+  [
+   16,
+   null,
+   "piccadilly"
   ],
   [
    17,
@@ -293,6 +375,11 @@
    18,
    null,
    "westminster"
+  ],
+  [
+   19,
+   "strange little party gathered round Lord Peter’s fire",
+   "piccadilly"
   ],
   [
    20,
@@ -308,11 +395,6 @@
    22,
    null,
    "westminster"
-  ],
-  [
-   19,
-   "strange little party gathered round Lord Peter’s fire",
-   "piccadilly"
   ]
  ],
  "routes": [
@@ -354,6 +436,11 @@
    "northallerton"
   ],
   [
+   7,
+   "known as Grider’s Hole",
+   "griders-hole"
+  ],
+  [
    8,
    "strolling along the Rue de la Paix",
    "rue-paix"
@@ -364,9 +451,36 @@
    "marylebone"
   ],
   [
+   10,
+   "into Gerrard Street",
+   "gerrard-street"
+  ],
+  [
+   10,
+   "To Scotland Yard",
+   "scotland-yard"
+  ],
+  [
+   13,
+   "rooms in Staple Inn",
+   "staple-inn"
+  ],
+  [
+   17,
+   "at Great Ormond Street",
+   "ormond-street"
+  ],
+  [
+   18,
+   "at New York",
+   "new-york"
+  ],
+  [
    22,
    "going back to my own people in Cornwall",
    "cornwall"
   ]
- ]
+ ],
+ "today": "world",
+ "trail": false
 }

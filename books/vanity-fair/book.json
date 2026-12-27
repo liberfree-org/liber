@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1848",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/william-makepeace-thackeray/vanity-fair",
   "cover": "images/cover.jpg",
@@ -434,10 +434,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Thackeray’s own full-page etchings from the first edition, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Regency London, money, the army, India and Brussels in 1815, explained in a line or two.",
+      "about": "Short notes on money, customs, India, Brussels in 1815, and the words of the time.",
       "ai": true,
       "on": false
     },
@@ -453,9 +461,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Chiswick Mall and Brighton to Brussels, Waterloo and Pumpernickel, with India and the colonies in the background. The map button lights up when the story moves or names a place.",
+      "about": "A map from Chiswick to Brussels, Madras, and the Rhine that follows where the story is.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, legal, military, and Anglo-Indian words, explained where they appear.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -487,6 +504,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -515,6 +536,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -526,5 +555,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
