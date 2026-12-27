@@ -1,0 +1,26 @@
+-- World and ancient classics at $0.99 (paid_books rows), batch 1.
+insert into public.paid_books (slug, price_cents) values
+  ('the-brothers-karamazov', 99),
+  ('the-aeneid', 99),
+  ('the-hunchback-of-notre-dame', 99),
+  ('the-idiot', 99),
+  ('madame-bovary', 99),
+  ('candide', 99),
+  ('oedipus-rex', 99),
+  ('antigone', 99),
+  ('oedipus-at-colonus', 99),
+  ('electra', 99),
+  ('a-dolls-house', 99),
+  ('hedda-gabler', 99),
+  ('the-cherry-orchard', 99),
+  ('tartuffe', 99),
+  ('metamorphoses', 99),
+  ('beowulf', 99),
+  ('dead-souls', 99),
+  ('notes-from-underground', 99),
+  ('the-gambler', 99),
+  ('the-decameron', 99),
+  ('dangerous-liaisons', 99),
+  ('eugene-onegin', 99),
+  ('germinal', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

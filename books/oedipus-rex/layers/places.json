@@ -1,0 +1,353 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places in the play",
+ "description": "Thebes, Delphi, Corinth, and the road between them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and disputed places are marked.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "thebes",
+ "author": "Sophocles",
+ "view": {
+  "center": [
+   22.8,
+   38.15
+  ],
+  "zoom": 8,
+  "minZoom": 4,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.323,
+   "lon": 23.318,
+   "region": "Around Thebes",
+   "about": "The chief city of Boeotia, founded in legend by Cadmus. The whole play takes place in front of its royal palace. The river Ismenus, with its temple of Apollo, ran beside it.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0019",
+    "c003-p0031"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cithaeron",
+   "name": "Mount Cithaeron",
+   "lat": 38.185,
+   "lon": 23.25,
+   "region": "Around Thebes",
+   "about": "The mountain range south of Thebes, where herdsmen grazed their flocks in summer.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0105"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Delphi and Phocis",
+   "about": "Apollo’s oracle, on the slopes of Parnassus. The Greeks called it the center of the earth.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0005"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "parnassus",
+   "name": "Mount Parnassus",
+   "lat": 38.535,
+   "lon": 22.622,
+   "region": "Delphi and Phocis",
+   "about": "The high mountain above Delphi.",
+   "named": [
+    "c003-p0123"
+   ],
+   "first": "c003-p0123"
+  },
+  {
+   "id": "crossroads",
+   "name": "Where the three roads meet",
+   "lat": 38.43,
+   "lon": 22.67,
+   "region": "Delphi and Phocis",
+   "about": "A fork in the road in Phocis, where the ways from Delphi and Daulis join. Ancient travelers were shown it in a narrow pass; the exact spot is traditional.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0224"
+   ],
+   "first": "c003-p0224"
+  },
+  {
+   "id": "daulis",
+   "name": "Daulis",
+   "lat": 38.507,
+   "lon": 22.73,
+   "region": "Delphi and Phocis",
+   "about": "A small town in Phocis, east of Parnassus.",
+   "named": [
+    "c003-p0230"
+   ],
+   "first": "c003-p0230"
+  },
+  {
+   "id": "abae",
+   "name": "Abae",
+   "lat": 38.58,
+   "lon": 22.93,
+   "region": "Delphi and Phocis",
+   "about": "Site of an old oracle of Apollo.",
+   "approx": true,
+   "named": [
+    "c003-p0269"
+   ],
+   "first": "c003-p0269"
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.906,
+   "lon": 22.879,
+   "region": "Farther afield",
+   "about": "A rich city on the neck of land between northern and southern Greece, where Oedipus grew up.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0251"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "olympia",
+   "name": "Olympia",
+   "lat": 37.638,
+   "lon": 21.63,
+   "region": "Farther afield",
+   "about": "The sanctuary of Zeus where the Olympic Games were held. It also had an oracle.",
+   "named": [
+    "c003-p0269"
+   ],
+   "first": "c003-p0269"
+  },
+  {
+   "id": "delos",
+   "name": "Delos",
+   "lat": 37.396,
+   "lon": 25.269,
+   "region": "Farther afield",
+   "about": "The small Aegean island where Apollo and Artemis were born.",
+   "named": [
+    "c003-p0038"
+   ],
+   "first": "c003-p0038"
+  },
+  {
+   "id": "cyllene",
+   "name": "Mount Cyllene",
+   "lat": 37.94,
+   "lon": 22.4,
+   "region": "Farther afield",
+   "about": "A mountain in the Peloponnese, birthplace of Hermes.",
+   "named": [
+    "c003-p0377"
+   ],
+   "first": "c003-p0377"
+  },
+  {
+   "id": "helicon",
+   "name": "Mount Helicon",
+   "lat": 38.35,
+   "lon": 22.84,
+   "region": "Farther afield",
+   "about": "A mountain in Boeotia, home of nymphs and the Muses.",
+   "named": [
+    "c003-p0377"
+   ],
+   "first": "c003-p0377"
+  },
+  {
+   "id": "lycia",
+   "name": "Lycia",
+   "lat": 36.4,
+   "lon": 29.6,
+   "region": "Farther afield",
+   "about": "A mountainous land in what is now southwest Turkey, linked with Artemis and Apollo.",
+   "approx": true,
+   "named": [
+    "c003-p0048"
+   ],
+   "first": "c003-p0048"
+  },
+  {
+   "id": "ister",
+   "name": "The Ister (Danube)",
+   "lat": 45.2,
+   "lon": 29.6,
+   "region": "Farther afield",
+   "about": "The Greek name for the Danube; the marker is at its mouths on the Black Sea.",
+   "approx": true,
+   "named": [
+    "c003-p0443"
+   ],
+   "first": "c003-p0443"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "delphi"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "delphi"
+   ],
+   "label": "Creon’s errand to the oracle"
+  },
+  {
+   "at": "c003-p0026",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "delphi"
+   ],
+   "label": "Laius sets out for Delphi"
+  },
+  {
+   "at": "c003-p0038",
+   "kind": "mention",
+   "place": "delos"
+  },
+  {
+   "at": "c003-p0048",
+   "kind": "mention",
+   "place": "lycia"
+  },
+  {
+   "at": "c003-p0123",
+   "kind": "mention",
+   "place": "parnassus"
+  },
+  {
+   "at": "c003-p0230",
+   "kind": "scene",
+   "place": "crossroads"
+  },
+  {
+   "at": "c003-p0251",
+   "kind": "scene",
+   "place": "corinth"
+  },
+  {
+   "at": "c003-p0251",
+   "kind": "route",
+   "route": [
+    "corinth",
+    "delphi"
+   ],
+   "label": "Oedipus goes to ask Apollo"
+  },
+  {
+   "at": "c003-p0251",
+   "kind": "route",
+   "route": [
+    "delphi",
+    "crossroads"
+   ],
+   "label": "Away from Delphi, avoiding Corinth"
+  },
+  {
+   "at": "c003-p0269",
+   "kind": "mention",
+   "place": "abae"
+  },
+  {
+   "at": "c003-p0269",
+   "kind": "mention",
+   "place": "olympia"
+  },
+  {
+   "at": "c003-p0273",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c003-p0337",
+   "kind": "scene",
+   "place": "cithaeron"
+  },
+  {
+   "at": "c003-p0377",
+   "kind": "mention",
+   "place": "cyllene"
+  },
+  {
+   "at": "c003-p0377",
+   "kind": "mention",
+   "place": "helicon"
+  },
+  {
+   "at": "c003-p0443",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c003-p0443",
+   "kind": "mention",
+   "place": "ister"
+  },
+  {
+   "at": "c003-p0486",
+   "kind": "mention",
+   "place": "cithaeron"
+  }
+ ]
+}

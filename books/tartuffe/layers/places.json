@@ -1,0 +1,166 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "The places named in the play and in the story of how it came to be staged.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Molière",
+ "view": {
+  "center": [
+   2.6,
+   49.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.35,
+   "region": "play",
+   "about": "The whole play takes place in Orgon’s house here. The public premiere was here too.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c002-p0025"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "history",
+   "about": "The first three acts were played at the king’s festival here in May 1664.",
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "villers",
+   "name": "Villers-Cotterêts",
+   "lat": 49.254,
+   "lon": 3.09,
+   "region": "history",
+   "about": "The king’s brother had the three acts played here in September 1664.",
+   "named": [
+    "c001-p0003"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "flanders",
+   "name": "Flanders (Lille)",
+   "lat": 50.63,
+   "lon": 3.06,
+   "region": "history",
+   "about": "The king was campaigning here in 1667 when the revised play was banned. Molière’s petition reached him at the siege of Lille.",
+   "approx": true,
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "normandy",
+   "name": "Normandy",
+   "lat": 49.18,
+   "lon": -0.37,
+   "region": "play",
+   "about": "Mr. Loyal’s home province. The marker stands on Caen.",
+   "approx": true,
+   "named": [
+    "c007-p0069"
+   ],
+   "first": "c007-p0069"
+  },
+  {
+   "id": "babylon",
+   "name": "Babylon",
+   "lat": 32.54,
+   "lon": 44.42,
+   "region": "far",
+   "about": "The ancient city on the Euphrates. Madame Pernelle confuses it with the Tower of Babel.",
+   "named": [
+    "c003-p0037"
+   ],
+   "first": "c003-p0037"
+  },
+  {
+   "id": "sweden",
+   "name": "Sweden",
+   "lat": 59.33,
+   "lon": 18.07,
+   "region": "far",
+   "about": "Christina, who had been queen of Sweden, wanted a private performance. She had given up the throne in 1654.",
+   "approx": true,
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "villers"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "sweden"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "flanders"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0037",
+   "kind": "mention",
+   "place": "babylon"
+  },
+  {
+   "at": "c007-p0069",
+   "kind": "mention",
+   "place": "normandy"
+  }
+ ]
+}
