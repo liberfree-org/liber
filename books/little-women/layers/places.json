@@ -1,0 +1,389 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Home, New York, and Amy’s tour of Europe.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the Marches’ home town is placed by inference.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "home",
+ "trail": false,
+ "author": "Alcott",
+ "view": {
+  "center": [
+   -30,
+   45
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "home",
+   "name": "The March home",
+   "lat": 42.46,
+   "lon": -71.349,
+   "region": "America",
+   "about": "The book never names the Marches’ town. It is placed here at Concord, Massachusetts, where the Alcott family lived and where Louisa May Alcott wrote the book.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [],
+   "first": "c003-h"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "about": "Where Jo spends a winter at Mrs. Kirke’s boarding house, teaching and writing.",
+   "major": true,
+   "named": [
+    "c032-p0040",
+    "c035-p0084",
+    "c036-p0002",
+    "c049-p0083"
+   ],
+   "first": "c032-p0040"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.9,
+   "lon": -77.03,
+   "region": "America",
+   "about": "The wartime capital, with its army hospitals.",
+   "named": [
+    "c006-p0056",
+    "c017-p0023",
+    "c018-p0029",
+    "c019-p0002",
+    "c020-p0001",
+    "c023-p0077",
+    "c024-p0036",
+    "c048-p0049"
+   ],
+   "first": "c006-p0056"
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 44.649,
+   "lon": -63.575,
+   "region": "America",
+   "about": "The port in Nova Scotia from which Amy sends a line on the way to Europe.",
+   "named": [
+    "c034-p0005"
+   ],
+   "first": "c034-p0005"
+  },
+  {
+   "id": "queenstown",
+   "name": "Queenstown",
+   "lat": 51.851,
+   "lon": -8.294,
+   "region": "Britain and Ireland",
+   "about": "The Irish port where steamers called; now Cobh.",
+   "named": [
+    "c034-p0008"
+   ],
+   "first": "c034-p0005"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.991,
+   "region": "Britain and Ireland",
+   "about": "Where Amy’s party lands for a few hours.",
+   "named": [
+    "c034-p0012"
+   ],
+   "first": "c034-p0005"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain and Ireland",
+   "about": "Amy’s first great stop: Hyde Park, Westminster Abbey, and a hansom cab.",
+   "major": true,
+   "named": [
+    "c034-p0002",
+    "c038-p0094"
+   ],
+   "first": "c034-p0002"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France and the Riviera",
+   "about": "Sightseeing, the Louvre, and rooms on the Rue de Rivoli.",
+   "major": true,
+   "named": [
+    "c005-p0066",
+    "c012-p0071",
+    "c016-p0098",
+    "c034-p0015",
+    "c035-p0023",
+    "c038-p0099",
+    "c040-p0014",
+    "c044-p0017",
+    "c046-p0038",
+    "c047-p0001"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.696,
+   "lon": 7.266,
+   "region": "France and the Riviera",
+   "about": "The Riviera resort, with its seaside Promenade des Anglais.",
+   "major": true,
+   "named": [
+    "c040-p0001",
+    "c042-p0001",
+    "c044-p0003",
+    "c046-p0075"
+   ],
+   "first": "c040-p0001"
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "lat": 43.738,
+   "lon": 7.425,
+   "region": "France and the Riviera",
+   "about": "A day’s outing along the coast from Nice.",
+   "named": [
+    "c042-p0002"
+   ],
+   "first": "c042-p0002"
+  },
+  {
+   "id": "coblentz",
+   "name": "Coblentz",
+   "lat": 50.357,
+   "lon": 7.589,
+   "region": "Germany",
+   "about": "On the Rhine, where students from Bonn serenade the travelers.",
+   "named": [
+    "c034-p0042"
+   ],
+   "first": "c034-p0042"
+  },
+  {
+   "id": "heidelberg",
+   "name": "Heidelberg",
+   "lat": 49.399,
+   "lon": 8.672,
+   "region": "Germany",
+   "about": "A university town with a ruined castle and a monster wine cask.",
+   "named": [
+    "c005-p0097",
+    "c034-p0039"
+   ],
+   "first": "c005-p0097"
+  },
+  {
+   "id": "badenbaden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Germany",
+   "about": "A spa town famous for its gaming tables.",
+   "named": [
+    "c034-p0044",
+    "c042-p0043"
+   ],
+   "first": "c034-p0044"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Germany",
+   "about": "Professor Bhaer’s city, according to Mrs. Kirke.",
+   "named": [
+    "c036-p0013",
+    "c037-p0040",
+    "c040-p0013"
+   ],
+   "first": "c036-p0013"
+  },
+  {
+   "id": "berne",
+   "name": "Berne",
+   "lat": 46.948,
+   "lon": 7.447,
+   "region": "Switzerland",
+   "about": "The Swiss city famous for its bears.",
+   "named": [
+    "c034-p0041",
+    "c046-p0084"
+   ],
+   "first": "c034-p0041"
+  },
+  {
+   "id": "vevay",
+   "name": "Vevay",
+   "lat": 46.463,
+   "lon": 6.843,
+   "region": "Switzerland",
+   "about": "A town on Lake Geneva, where Laurie once went to school.",
+   "major": true,
+   "named": [
+    "c005-p0065",
+    "c044-p0023"
+   ],
+   "first": "c005-p0065"
+  },
+  {
+   "id": "chillon",
+   "name": "Chillon",
+   "lat": 46.414,
+   "lon": 6.927,
+   "region": "Switzerland",
+   "about": "The lakeside castle where Bonnivard was held prisoner.",
+   "named": [
+    "c044-p0044"
+   ],
+   "first": "c044-p0044"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "home"
+  },
+  {
+   "at": "c017-p0023",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c034-p0005",
+   "kind": "route",
+   "route": [
+    "home",
+    "halifax",
+    "queenstown",
+    "liverpool",
+    "london"
+   ],
+   "label": "Amy’s voyage"
+  },
+  {
+   "at": "c034-p0019",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c034-p0035",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c034-p0041",
+   "kind": "scene",
+   "place": "heidelberg"
+  },
+  {
+   "at": "c034-p0041",
+   "kind": "mention",
+   "place": "berne"
+  },
+  {
+   "at": "c034-p0042",
+   "kind": "route",
+   "route": [
+    "paris",
+    "coblentz",
+    "heidelberg"
+   ],
+   "label": "Up the Rhine"
+  },
+  {
+   "at": "c034-p0042",
+   "kind": "mention",
+   "place": "coblentz"
+  },
+  {
+   "at": "c034-p0044",
+   "kind": "mention",
+   "place": "badenbaden"
+  },
+  {
+   "at": "c036-p0002",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c036-p0013",
+   "kind": "mention",
+   "place": "berlin"
+  },
+  {
+   "at": "c037-p0078",
+   "kind": "scene",
+   "place": "home"
+  },
+  {
+   "at": "c040-p0001",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c042-p0002",
+   "kind": "mention",
+   "place": "monaco"
+  },
+  {
+   "at": "c044-p0023",
+   "kind": "scene",
+   "place": "vevay"
+  },
+  {
+   "at": "c044-p0044",
+   "kind": "mention",
+   "place": "chillon"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "home"
+  }
+ ]
+}

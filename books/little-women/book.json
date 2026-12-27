@@ -324,10 +324,42 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Frank T. Merrill’s drawings of 1880, each beside the passage it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Money and what it buys, Civil War New England, the books the March girls love, and the real Alcott family behind the story.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Home, New York, and Amy’s tour of Europe on a map.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Old, slang, and foreign words. Tap one for its meaning.",
       "ai": true,
       "on": false
     },
@@ -361,8 +393,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -371,6 +411,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     },
     {
       "file": "end-liber.html",
@@ -384,5 +444,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

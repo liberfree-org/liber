@@ -43,7 +43,10 @@ PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phanta
                     "when-the-world-shook",  # adventure shelf, 26 Dec 2026
                     "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
-                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case"}
+                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
+                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck"}
+# Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
+LEAVE_OUT = {"winesburg-ohio": ["introduction"]}   # Irving Howe's introduction (Howe d. 1993, cites his own 1951 book)
 
 
 def now():
@@ -178,6 +181,11 @@ def prep(slugs):
         r = by[slug]
         try:
             d = fetch_epub(r, WORK / slug)
+            for name in LEAVE_OUT.get(slug, []):
+                opf_p = next(d.glob("src/**/content.opf"))
+                t = opf_p.read_text(encoding="utf-8")
+                opf_p.write_text(re.sub(rf'<item(ref)? [^>]*"(text/)?{name}\.xhtml"[^>]*/>', "", t), encoding="utf-8")
+                (opf_p.parent / "text" / f"{name}.xhtml").unlink()
             opf = next(d.glob("src/**/content.opf")).read_text(encoding="utf-8")
             lang = (re.search(r"<dc:language>([^<]+)", opf) or [None, "en-GB"])[1]
             authors = [{"name": a.strip(), "role": "author"} for a in r["author"].split(";")]
