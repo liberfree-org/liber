@@ -166,7 +166,7 @@ def audio_page(b):
     out = [lede("The voice that reads this book to you."),
            dl([("Reader", esc(a.get("reader", ""))),
                ("Recording", f'<a href="{esc(a["page"])}">LibriVox</a>, read by volunteers and given to the public domain' if a.get("page") else ""),
-               ("Length", f"{mmss(total)} over {len(ch)} pages"),
+               ("Length", f"{mmss(total)} over {len(ch)} page{'' if len(ch) == 1 else 's'}"),
                ("In step with the page", "The paragraph being read is highlighted, and the page turns with the reader. The recording is Lighton’s own text only, so on these pages it skips the journal entries.")]),
            "<h2>Pages with the recording</h2>",
            "<ul>" + "".join(f'<li>{b.chap(f)} · {mmss(c.get("duration", 0))}</li>' for f, c in sorted(ch.items())) + "</ul>",
@@ -517,10 +517,14 @@ def generic_audio_page(b):
         rec.append(f'<a href="{esc(a["page"])}">LibriVox</a>, read by volunteers and given to the public domain')
     if a.get("archive"):
         rec.append(f'files at <a href="{esc(a["archive"])}">the Internet Archive</a>')
-    out = [lede("The voice that reads this book to you."),
-           dl([("Reader", esc(a.get("reader", "") or "LibriVox volunteers")),
+    reader, cast = a.get("reader", "") or "LibriVox volunteers", ""
+    if reader.startswith("a full cast"):      # a play: name everyone
+        names = [re.sub(r"\s*\(\d{4}\D\d{4}\)", "", n) for n in a.get("readers", [])]
+        reader, cast = "A" + reader[1:], ": " + ", ".join(names[:-1]) + ", and " + names[-1] if len(names) > 2 else ""
+    out = [lede("The voices that read this book to you." if cast else "The voice that reads this book to you."),
+           dl([("Readers" if cast else "Reader", esc(reader + cast)),
                ("Recording", "; ".join(rec)),
-               ("Length", f"{mmss(total)} over {len(ch)} pages"),
+               ("Length", f"{mmss(total)} over {len(ch)} page{'' if len(ch) == 1 else 's'}"),
                ("In step with the page", "The paragraph being read is highlighted, and the page turns with the reader.")]),
            "<h2>Pages with the recording</h2>",
            "<ul>" + "".join(f'<li>{b.chap(f)} · {mmss(c.get("duration", 0))}</li>'
