@@ -16,7 +16,7 @@
     "Mr. Dombey",
     "Dombey"
    ],
-   "about": "The head of the shipping house of Dombey and Son. Rich, cold and proud, he cares for his firm and for the son who will carry its name.",
+   "about": "The head of the shipping house of Dombey and Son. Rich, cold, and proud, he cares for his firm and for the son who will carry its name.",
    "first": "c003-p0002"
   },
   {
@@ -71,7 +71,7 @@
    "names": [
     "Miss Tox"
    ],
-   "about": "A middle-aged, genteel neighbour and friend of Mrs. Chick, devoted to the Dombey family.",
+   "about": "A middle-aged, genteel neighbor and friend of Mrs. Chick, devoted to the Dombey family.",
    "first": "c004-p0048"
   },
   {
@@ -254,7 +254,7 @@
     "Mr. Toots",
     "Toots"
    ],
-   "about": "The eldest boy at the school, kind-hearted but slow, who falls in love with Florence.",
+   "about": "The eldest boy at the school, kind-hearted but slow, and much given to saying that things are of no consequence.",
    "first": "c014-p0043"
   },
   {
@@ -351,30 +351,30 @@
   {
    "id": "dombey",
    "title": "The Dombeys",
-   "place": "Mr. Dombey’s house in Portland Place, London",
+   "place": "Mr. Dombey’s house, near Portland Place, London",
    "parents": [
     "dombey"
    ],
    "children": [
-    "paul",
     "florence",
-    "susan"
+    "paul"
    ],
-   "note": "The head of the firm, his small son and his neglected daughter.",
-   "also": []
+   "note": "The head of the firm, his small son, and his neglected daughter.",
+   "also": [
+    "susan"
+   ]
   },
   {
    "id": "chick",
-   "title": "The Chicks",
+   "title": "Mrs. Chick’s circle",
    "place": "Near the Dombeys, London",
-   "parents": [
-    "louisa"
-   ],
-   "children": [
+   "parents": [],
+   "children": [],
+   "note": "Mr. Dombey’s sister and her friend Miss Tox.",
+   "also": [
+    "louisa",
     "tox"
-   ],
-   "note": "Mr. Dombey’s sister and her husband, with their friend Miss Tox.",
-   "also": []
+   ]
   },
   {
    "id": "toodle",
@@ -394,49 +394,48 @@
    "id": "midshipman",
    "title": "The Wooden Midshipman",
    "place": "An instrument-maker’s shop in the City",
-   "parents": [
-    "sol"
-   ],
-   "children": [
+   "parents": [],
+   "children": [],
+   "note": "A small shop and the friends who gather round its parlor.",
+   "also": [
+    "sol",
     "walter",
     "cuttle",
     "bunsby",
     "macstinger"
-   ],
-   "note": "A small shop and the friends who gather round its parlour.",
-   "also": []
+   ]
   },
   {
    "id": "firm",
    "title": "Dombey and Son",
    "place": "The counting-house in the City",
-   "parents": [
-    "carker"
-   ],
-   "children": [
+   "parents": [],
+   "children": [],
+   "note": "The people of the merchant house.",
+   "also": [
+    "carker",
     "johnc",
     "harriet",
     "morfin",
     "perch"
-   ],
-   "note": "The people of the merchant house.",
-   "also": []
+   ]
   },
   {
    "id": "school",
-   "title": "Doctor Blimber’s school",
+   "title": "Paul’s Brighton",
    "place": "Brighton",
    "parents": [
     "blimber"
    ],
    "children": [
-    "cornelia",
+    "cornelia"
+   ],
+   "note": "Mrs. Pipchin’s boarding-house and Doctor Blimber’s school.",
+   "also": [
     "toots",
     "feeder",
     "pipchin"
-   ],
-   "note": "The school and boarding-house for boys.",
-   "also": []
+   ]
   },
   {
    "id": "society",
@@ -446,12 +445,13 @@
     "skewton"
    ],
    "children": [
-    "bagstock",
-    "edith",
-    "feenix"
+    "edith"
    ],
    "note": "The people Mr. Dombey meets on his journey.",
-   "also": []
+   "also": [
+    "bagstock",
+    "feenix"
+   ]
   },
   {
    "id": "streets",
@@ -467,5 +467,31 @@
    "also": []
   }
  ],
- "marriages": []
+ "marriages": [
+  {
+   "a": "dombey",
+   "b": "edith",
+   "ch": 34
+  },
+  {
+   "a": "walter",
+   "b": "florence",
+   "ch": 60
+  },
+  {
+   "a": "toots",
+   "b": "susan",
+   "ch": 63
+  },
+  {
+   "a": "feeder",
+   "b": "cornelia",
+   "ch": 63
+  },
+  {
+   "a": "bunsby",
+   "b": "macstinger",
+   "ch": 63
+  }
+ ]
 }

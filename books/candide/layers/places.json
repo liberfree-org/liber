@@ -1,0 +1,728 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Candide’s road around the world, leg by leg.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "westphalia",
+ "author": "Voltaire",
+ "view": {
+  "world": true,
+  "center": [
+   -20,
+   25
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "westphalia",
+   "name": "Thunder-ten-Tronckh (Westphalia)",
+   "lat": 51.95,
+   "lon": 7.9,
+   "region": "Germany",
+   "about": "The Baron’s castle is invented; Westphalia is real. The pin is placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0001",
+    "c010-p0003",
+    "c012-p0001",
+    "c015-p0023",
+    "c018-p0009",
+    "c019-p0022",
+    "c023-p0003",
+    "c028-p0018"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "holland",
+   "name": "Holland",
+   "lat": 52.37,
+   "lon": 4.9,
+   "region": "Netherlands",
+   "about": "Where Candide arrives, hungry, after the war. The book names no town; the pin marks Amsterdam.",
+   "approx": true,
+   "named": [
+    "c004-p0003",
+    "c009-p0006",
+    "c022-p0005"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.712,
+   "lon": -9.139,
+   "region": "Portugal",
+   "about": "Struck by a great earthquake, followed by fire and flood, on November 1, 1755.",
+   "named": [
+    "c005-p0019",
+    "c006-p0001",
+    "c007-p0001",
+    "c009-p0008",
+    "c024-p0013"
+   ],
+   "first": "c005-p0019"
+  },
+  {
+   "id": "badajoz",
+   "name": "Badajos",
+   "lat": 38.879,
+   "lon": -6.971,
+   "region": "Spain",
+   "about": "A Spanish city near the Portuguese border (Badajoz).",
+   "named": [
+    "c011-p0002",
+    "c014-p0009"
+   ],
+   "first": "c010-p0012"
+  },
+  {
+   "id": "avacena",
+   "name": "Avacena",
+   "lat": 37.893,
+   "lon": -6.561,
+   "region": "Spain",
+   "about": "A small town in the Sierra Morena. The pin marks Aracena, which the name seems to mean.",
+   "approx": true,
+   "named": [
+    "c010-p0014"
+   ],
+   "first": "c010-p0012"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "Spain",
+   "about": "Spain’s great port for the Americas.",
+   "named": [
+    "c001-p0002",
+    "c010-p0012",
+    "c011-h",
+    "c014-p0009",
+    "c015-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.6,
+   "lon": -58.38,
+   "region": "South America",
+   "about": "Capital of the Spanish lands on the River Plate.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c014-p0003",
+    "c015-p0033",
+    "c016-p0001",
+    "c017-p0012",
+    "c019-p0040",
+    "c020-p0013",
+    "c023-p0075",
+    "c028-p0010",
+    "c029-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "tucuman",
+   "name": "Tucuman",
+   "lat": -26.81,
+   "lon": -65.22,
+   "region": "South America",
+   "about": "Cacambo’s home province.",
+   "named": [
+    "c015-p0001",
+    "c018-p0017"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "paraguay",
+   "name": "Paraguay (the Jesuit country)",
+   "lat": -27.13,
+   "lon": -55.9,
+   "region": "South America",
+   "about": "The mission towns run by the Jesuits among the Guaraní. The pin is placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-p0002",
+    "c011-p0007",
+    "c015-h",
+    "c016-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "oreillons",
+   "name": "Land of the Oreillons",
+   "lat": -20.5,
+   "lon": -58.5,
+   "region": "South America",
+   "about": "Unmapped country in the story; the pin is a guess.",
+   "approx": true,
+   "named": [
+    "c017-h",
+    "c018-p0001",
+    "c022-p0012"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "eldorado",
+   "name": "El Dorado",
+   "lat": -5.5,
+   "lon": -71.0,
+   "region": "South America",
+   "about": "A legendary land of gold that does not exist. Voltaire puts it among the old lands of the Incas; the pin is only a gesture.",
+   "approx": true,
+   "named": [
+    "c018-h",
+    "c019-h",
+    "c020-p0035",
+    "c021-p0008",
+    "c022-p0006",
+    "c023-p0001",
+    "c025-p0002",
+    "c031-p0032"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "cayenne",
+   "name": "Cayenne",
+   "lat": 4.94,
+   "lon": -52.33,
+   "region": "South America",
+   "about": "The French town the travelers hope to reach.",
+   "named": [
+    "c018-p0003",
+    "c019-p0040"
+   ],
+   "first": "c018-p0003"
+  },
+  {
+   "id": "surinam",
+   "name": "Surinam",
+   "lat": 5.85,
+   "lon": -55.2,
+   "region": "South America",
+   "about": "The Dutch colony of Suriname; the pin marks its town, Paramaribo.",
+   "named": [
+    "c020-h",
+    "c021-p0001",
+    "c024-p0012",
+    "c025-p0002"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.58,
+   "region": "France",
+   "about": "A great French port.",
+   "named": [
+    "c020-p0032",
+    "c021-p0001",
+    "c022-p0019",
+    "c023-p0001",
+    "c025-p0002"
+   ],
+   "first": "c020-p0032"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Fashion, theater, gambling, and swindlers.",
+   "named": [
+    "c022-p0004",
+    "c023-p0002",
+    "c025-p0002"
+   ],
+   "first": "c022-p0004"
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.925,
+   "lon": 1.078,
+   "region": "France",
+   "about": "A Channel port in Normandy.",
+   "named": [
+    "c023-p0089",
+    "c025-p0002"
+   ],
+   "first": "c023-p0089"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.1,
+   "region": "England",
+   "about": "England’s chief naval base.",
+   "named": [
+    "c023-p0096",
+    "c024-p0005",
+    "c025-p0002"
+   ],
+   "first": "c023-p0096"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.434,
+   "lon": 12.338,
+   "region": "Italy",
+   "about": "A republic famous for its carnival, its gondolas, and its foreign visitors.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c020-p0017",
+    "c022-p0006",
+    "c023-p0002",
+    "c024-p0012",
+    "c025-p0001",
+    "c027-p0008",
+    "c028-p0004",
+    "c029-p0004"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.49,
+   "region": "Italy",
+   "about": "Seat of the Pope and of the General of the Jesuits.",
+   "named": [
+    "c012-p0002",
+    "c016-p0001",
+    "c027-p0026",
+    "c029-p0002",
+    "c031-p0001"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "about": "Home of the old woman’s Italian acquaintance.",
+   "named": [
+    "c013-p0002"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "gaeta",
+   "name": "Gaeta",
+   "lat": 41.213,
+   "lon": 13.571,
+   "region": "Italy",
+   "about": "A port where the old woman’s mother had an estate.",
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "morocco",
+   "name": "Morocco",
+   "lat": 34.03,
+   "lon": -6.83,
+   "region": "North Africa",
+   "about": "Torn by war between the sons of Sultan Muley-Ismael. The pin marks the coast near Salé.",
+   "approx": true,
+   "named": [
+    "c012-p0004",
+    "c013-p0006"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.75,
+   "lon": 3.06,
+   "region": "North Africa",
+   "about": "Ruled by a Dey, and a center of the slave trade.",
+   "named": [
+    "c013-p0008"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "smyrna",
+   "name": "Smyrna",
+   "lat": 38.42,
+   "lon": 27.14,
+   "region": "Turkey",
+   "about": "A great trading port, now Izmir.",
+   "named": [
+    "c013-p0011"
+   ],
+   "first": "c013-p0011"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.98,
+   "region": "Turkey",
+   "about": "Capital of the Ottoman Empire, now Istanbul.",
+   "major": true,
+   "named": [
+    "c013-p0011",
+    "c027-p0005",
+    "c028-h",
+    "c029-p0002",
+    "c031-p0002"
+   ],
+   "first": "c013-p0011"
+  },
+  {
+   "id": "azov",
+   "name": "Azof",
+   "lat": 47.11,
+   "lon": 39.42,
+   "region": "Russia",
+   "about": "A fortress near the mouth of the river Don.",
+   "named": [
+    "c013-p0011"
+   ],
+   "first": "c013-p0011"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Russia",
+   "about": "Capital of Russia.",
+   "named": [
+    "c013-p0017"
+   ],
+   "first": "c013-p0011"
+  },
+  {
+   "id": "propontis",
+   "name": "The banks of the Propontis",
+   "lat": 40.97,
+   "lon": 28.3,
+   "region": "Turkey",
+   "about": "The Sea of Marmara. The book does not say where on its shores; the pin is placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-p0005",
+    "c028-p0008",
+    "c030-p0001"
+   ],
+   "first": "c001-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "westphalia"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "westphalia"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "holland"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "route",
+   "route": [
+    "westphalia",
+    "holland"
+   ],
+   "label": "On foot from the war to Holland"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "route",
+   "route": [
+    "holland",
+    "lisbon"
+   ],
+   "label": "By sea with James the Anabaptist"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c010-p0012",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "badajoz",
+    "avacena",
+    "cadiz"
+   ],
+   "label": "On horseback to Cadiz"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "badajoz"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c011-p0007",
+   "kind": "route",
+   "route": [
+    "cadiz",
+    "buenos-aires"
+   ],
+   "label": "Across the Atlantic with the fleet"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "route",
+   "route": [
+    "gaeta",
+    "morocco",
+    "algiers"
+   ],
+   "label": "The old woman: from Italy to Morocco and Algiers"
+  },
+  {
+   "at": "c013-p0008",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c013-p0011",
+   "kind": "route",
+   "route": [
+    "algiers",
+    "smyrna",
+    "constantinople",
+    "azov",
+    "moscow"
+   ],
+   "label": "The old woman: sold east, then on to Russia"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "scene",
+   "place": "buenos-aires"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "route",
+   "route": [
+    "buenos-aires",
+    "paraguay"
+   ],
+   "label": "Candide and Cacambo flee north"
+  },
+  {
+   "at": "c015-p0010",
+   "kind": "scene",
+   "place": "paraguay"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "paraguay",
+    "oreillons"
+   ],
+   "label": "Into unknown country"
+  },
+  {
+   "at": "c017-p0012",
+   "kind": "scene",
+   "place": "oreillons"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "route",
+   "route": [
+    "oreillons",
+    "eldorado"
+   ],
+   "label": "Through forests and down a river"
+  },
+  {
+   "at": "c018-p0008",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c019-p0040",
+   "kind": "mention",
+   "place": "cayenne"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "eldorado",
+    "surinam"
+   ],
+   "label": "A hundred days with the red sheep"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "surinam"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "surinam",
+    "bordeaux"
+   ],
+   "label": "Across the Atlantic with Martin"
+  },
+  {
+   "at": "c022-p0019",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "route",
+   "route": [
+    "bordeaux",
+    "paris"
+   ],
+   "label": "By chaise to Paris"
+  },
+  {
+   "at": "c023-p0003",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c023-p0095",
+   "kind": "scene",
+   "place": "dieppe"
+  },
+  {
+   "at": "c023-p0095",
+   "kind": "route",
+   "route": [
+    "paris",
+    "dieppe"
+   ],
+   "label": "Out of Paris to the Channel"
+  },
+  {
+   "at": "c023-p0096",
+   "kind": "route",
+   "route": [
+    "dieppe",
+    "portsmouth"
+   ],
+   "label": "Across the Channel"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c024-p0013",
+   "kind": "route",
+   "route": [
+    "portsmouth",
+    "lisbon",
+    "venice"
+   ],
+   "label": "By sea through the Straits to Venice"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "route",
+   "route": [
+    "venice",
+    "constantinople"
+   ],
+   "label": "To Constantinople with the Turkish skipper"
+  },
+  {
+   "at": "c028-p0017",
+   "kind": "scene",
+   "place": "constantinople"
+  },
+  {
+   "at": "c028-p0017",
+   "kind": "route",
+   "route": [
+    "constantinople",
+    "propontis"
+   ],
+   "label": "By galley along the Sea of Marmara"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "propontis"
+  }
+ ]
+}

@@ -1,0 +1,548 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris in 1482, from the Court of Miracles to the Bastille, and the distant towns the story names. Switch to Today and zoom in to see the streets.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several medieval sites are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hugo",
+ "start": "palais",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   2.35,
+   48.857
+  ],
+  "zoom": 6.5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "the-cit",
+   "The Cité: the island",
+   [
+    "The Cité"
+   ]
+  ],
+  [
+   "right-bank",
+   "The Town: the right bank",
+   [
+    "Right Bank"
+   ]
+  ],
+  [
+   "left-bank",
+   "The University: the left bank",
+   [
+    "Left Bank"
+   ]
+  ],
+  [
+   "beyond-paris",
+   "Beyond Paris",
+   [
+    "Beyond Paris"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "notredame",
+   "name": "Notre-Dame",
+   "lat": 48.853,
+   "lon": 2.3499,
+   "region": "The Cité",
+   "names": [
+    "Notre-Dame"
+   ],
+   "about": "The cathedral of Paris on the Île de la Cité, at the heart of the story.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "palais",
+   "name": "Palace of Justice",
+   "lat": 48.8555,
+   "lon": 2.345,
+   "region": "The Cité",
+   "names": [
+    "Palais de Justice",
+    "grand hall",
+    "Courts of Justice",
+    "Sainte-Chapelle"
+   ],
+   "about": "The old royal palace turned law courts, with its great hall and the Sainte-Chapelle. The Sainte-Chapelle still stands.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gondelaurier",
+   "name": "The Gondelaurier house",
+   "lat": 48.854,
+   "lon": 2.3487,
+   "region": "The Cité",
+   "names": [
+    "Gondelaurier"
+   ],
+   "about": "A rich widow’s house with a stone balcony facing the cathedral square.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "pontchange",
+   "name": "Pont au Change",
+   "lat": 48.8567,
+   "lon": 2.3468,
+   "region": "The Cité",
+   "names": [
+    "Pont au Change",
+    "Exchange Bridge"
+   ],
+   "about": "The money changers’ bridge, then lined with houses, from the Cité to the right bank.",
+   "zoom": 7
+  },
+  {
+   "id": "pontmichel",
+   "name": "Pont Saint-Michel",
+   "lat": 48.8537,
+   "lon": 2.3447,
+   "region": "The Cité",
+   "names": [
+    "Pont Saint-Michel"
+   ],
+   "about": "The bridge from the Cité to the left bank, also built over with houses.",
+   "zoom": 7
+  },
+  {
+   "id": "greve",
+   "name": "Place de Grève",
+   "lat": 48.8565,
+   "lon": 2.3516,
+   "region": "Right Bank",
+   "names": [
+    "Place de Grève",
+    "the Grève"
+   ],
+   "about": "The square by the Seine where Paris held its festivals and its executions. It is now the square in front of the Hôtel de Ville.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tourroland",
+   "name": "The Tour-Roland",
+   "lat": 48.8561,
+   "lon": 2.3511,
+   "region": "Right Bank",
+   "names": [
+    "Tour-Roland",
+    "Rat-Hole"
+   ],
+   "about": "An old house on the Grève with a walled cell for a recluse.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "chatelet",
+   "name": "The Châtelet",
+   "lat": 48.8575,
+   "lon": 2.347,
+   "region": "Right Bank",
+   "names": [
+    "Châtelet"
+   ],
+   "about": "The fortress that held the provost’s court and prison, at the head of the Pont au Change.",
+   "zoom": 7
+  },
+  {
+   "id": "louvre",
+   "name": "The Louvre",
+   "lat": 48.8602,
+   "lon": 2.338,
+   "region": "Right Bank",
+   "names": [
+    "Louvre"
+   ],
+   "about": "In 1482 a royal castle with towers and a moat, not yet a museum.",
+   "zoom": 7
+  },
+  {
+   "id": "forleveque",
+   "name": "For-l’Évêque",
+   "lat": 48.8589,
+   "lon": 2.343,
+   "region": "Right Bank",
+   "names": [
+    "For-l’Évêque",
+    "Saint-Germain l’Auxerrois",
+    "Saint Germain-l’Auxerrois"
+   ],
+   "about": "The bishop’s court and jail near the church of Saint-Germain-l’Auxerrois.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "miracles",
+   "name": "Court of Miracles",
+   "lat": 48.8678,
+   "lon": 2.3488,
+   "region": "Right Bank",
+   "names": [
+    "Court of Miracles",
+    "Cour des Miracles",
+    "Cour de Miracles"
+   ],
+   "about": "A warren where the beggars and thieves of Paris lived under their own king.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "bastille",
+   "name": "The Bastille",
+   "lat": 48.8533,
+   "lon": 2.3691,
+   "region": "Right Bank",
+   "names": [
+    "Bastille"
+   ],
+   "about": "The fortress at the eastern gate of Paris, used by the king as a lodging, a treasury, and a prison.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montfaucon",
+   "name": "Montfaucon",
+   "lat": 48.879,
+   "lon": 2.371,
+   "region": "Right Bank",
+   "names": [
+    "Montfaucon"
+   ],
+   "about": "The great stone gallows outside the northern walls.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "sorbonne",
+   "name": "The Sorbonne",
+   "lat": 48.8486,
+   "lon": 2.3434,
+   "region": "Left Bank",
+   "names": [
+    "Sorbonne"
+   ],
+   "about": "The college at the heart of the University, the student quarter.",
+   "zoom": 7
+  },
+  {
+   "id": "maubert",
+   "name": "Place Maubert",
+   "lat": 48.8503,
+   "lon": 2.3484,
+   "region": "Left Bank",
+   "names": [
+    "Place Maubert"
+   ],
+   "about": "A busy left bank square near the colleges.",
+   "zoom": 7
+  },
+  {
+   "id": "evesapple",
+   "name": "The Eve’s Apple",
+   "lat": 48.8515,
+   "lon": 2.3437,
+   "region": "Left Bank",
+   "names": [
+    "Eve’s Apple"
+   ],
+   "about": "A tavern in the University, at the corner of the Rue de la Rondelle.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "bernardins",
+   "name": "Rue des Bernardins",
+   "lat": 48.8497,
+   "lon": 2.3513,
+   "region": "Left Bank",
+   "names": [
+    "Rue des Bernardins"
+   ],
+   "about": "A quiet left bank street near the Seine.",
+   "zoom": 7
+  },
+  {
+   "id": "portevictor",
+   "name": "Porte Saint-Victor",
+   "lat": 48.8462,
+   "lon": 2.354,
+   "region": "Left Bank",
+   "names": [
+    "Porte Saint-Victor"
+   ],
+   "about": "A gate in the city wall on the southeast side of the University.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "reims",
+   "name": "Reims",
+   "lat": 49.2538,
+   "lon": 4.034,
+   "region": "Beyond Paris",
+   "names": [
+    "Reims"
+   ],
+   "about": "The cathedral city in Champagne where French kings were crowned.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ghent",
+   "name": "Ghent",
+   "lat": 51.0536,
+   "lon": 3.7251,
+   "region": "Beyond Paris",
+   "names": [
+    "Ghent"
+   ],
+   "about": "The great Flemish city whose envoys come to arrange a royal marriage.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montlhery",
+   "name": "Montlhéry",
+   "lat": 48.6385,
+   "lon": 2.272,
+   "region": "Beyond Paris",
+   "names": [
+    "Montlhéry"
+   ],
+   "about": "A tower south of Paris, the site of a battle in 1465.",
+   "zoom": 7
+  },
+  {
+   "id": "tours",
+   "name": "Tours",
+   "lat": 47.3941,
+   "lon": 0.6848,
+   "region": "Beyond Paris",
+   "names": [
+    "Plessis",
+    "Tourangeau"
+   ],
+   "about": "The city on the Loire. Louis XI often lived at the château of Plessis just outside it.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "palais"
+  ],
+  [
+   10,
+   null,
+   "pontchange"
+  ],
+  [
+   11,
+   null,
+   "greve"
+  ],
+  [
+   13,
+   null,
+   "greve"
+  ],
+  [
+   15,
+   "that redoubtable Cour des Miracles",
+   "miracles"
+  ],
+  [
+   18,
+   null,
+   "notredame"
+  ],
+  [
+   21,
+   null,
+   "notredame"
+  ],
+  [
+   23,
+   null,
+   "notredame"
+  ],
+  [
+   28,
+   null,
+   "notredame"
+  ],
+  [
+   31,
+   null,
+   "chatelet"
+  ],
+  [
+   32,
+   null,
+   "tourroland"
+  ],
+  [
+   34,
+   null,
+   "greve"
+  ],
+  [
+   37,
+   null,
+   "gondelaurier"
+  ],
+  [
+   38,
+   null,
+   "notredame"
+  ],
+  [
+   43,
+   null,
+   "evesapple"
+  ],
+  [
+   46,
+   null,
+   "palais"
+  ],
+  [
+   53,
+   null,
+   "notredame"
+  ],
+  [
+   54,
+   null,
+   "notredame"
+  ],
+  [
+   62,
+   null,
+   "miracles"
+  ],
+  [
+   63,
+   null,
+   "notredame"
+  ],
+  [
+   64,
+   null,
+   "bastille"
+  ],
+  [
+   68,
+   null,
+   "notredame"
+  ],
+  [
+   68,
+   "This is the Grève. This is an extreme point",
+   "greve"
+  ],
+  [
+   69,
+   null,
+   "notredame"
+  ],
+  [
+   71,
+   null,
+   "montfaucon"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   "He had directed his course across the Pont aux Meuniers",
+   [
+    "palais",
+    "pontchange",
+    "greve"
+   ],
+   "Gringoire walks from the Palace to the Grève"
+  ],
+  [
+   51,
+   "A tumbrel drawn by a stout Norman horse",
+   [
+    "palais",
+    "notredame"
+   ],
+   "The tumbrel to Notre-Dame"
+  ],
+  [
+   53,
+   "emerged from the town by the Porte Saint-Victor",
+   [
+    "notredame",
+    "sorbonne",
+    "portevictor"
+   ],
+   "Dom Claude’s flight through the University"
+  ],
+  [
+   62,
+   "which was descending towards the Pont au Change",
+   [
+    "miracles",
+    "pontchange",
+    "notredame"
+   ],
+   "The truands march on Notre-Dame"
+  ],
+  [
+   65,
+   "Gringoire descended the Rue Saint-Antoine",
+   [
+    "bastille",
+    "greve"
+   ],
+   "Gringoire hurries back from the Bastille"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "counsellor and pensioner of the City of Ghent",
+   "ghent"
+  ],
+  [
+   25,
+   "Montlhéry",
+   "montlhery"
+  ],
+  [
+   33,
+   "“Yes,” said the provincial, “at Reims.”",
+   "reims"
+  ],
+  [
+   28,
+   "I am called Gossip Tourangeau",
+   "tours"
+  ]
+ ]
+}

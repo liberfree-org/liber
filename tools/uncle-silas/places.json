@@ -1,0 +1,454 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Le Fanu",
+ "description": "From Knowl to Bartram-Haugh in Derbyshire, with London and the towns beyond.",
+ "start": "knowl",
+ "view": {
+  "center": [
+   -1.8,
+   52.9
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "knowl",
+   "Around Knowl",
+   [
+    "Knowl"
+   ]
+  ],
+  [
+   "derbyshire",
+   "Derbyshire",
+   [
+    "Derbyshire"
+   ]
+  ],
+  [
+   "london",
+   "London and the south",
+   [
+    "London and the south"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "Elsewhere in England"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "knowl",
+   "name": "Knowl",
+   "lat": 53.25,
+   "lon": -2.55,
+   "region": "Knowl",
+   "names": [
+    "Knowl"
+   ],
+   "about": "The Ruthyns’ old house, where Maud has grown up. The book does not name its county, so the spot is a rough guess, some sixty miles from Bartram.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "scarsdale",
+   "name": "Church Scarsdale",
+   "lat": 53.22,
+   "lon": -2.45,
+   "region": "Knowl",
+   "names": [
+    "Church Scarsdale",
+    "Scarsdale"
+   ],
+   "about": "A ruined village and churchyard within an outing’s reach of Knowl. Invented.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "drackleton",
+   "name": "Drackleton station",
+   "lat": 53.3,
+   "lon": -2.45,
+   "region": "Knowl",
+   "names": [
+    "Drackleton"
+   ],
+   "about": "A railway station used by travelers from Knowl. Invented.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "bartram",
+   "name": "Bartram-Haugh",
+   "lat": 53.19,
+   "lon": -1.68,
+   "region": "Derbyshire",
+   "names": [
+    "Bartram-Haugh",
+    "Bartram"
+   ],
+   "about": "Silas Ruthyn’s great, neglected house in Derbyshire. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "feltram",
+   "name": "Feltram",
+   "lat": 53.17,
+   "lon": -1.62,
+   "region": "Derbyshire",
+   "names": [
+    "Feltram"
+   ],
+   "about": "The market town near Bartram-Haugh. Invented.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "elverston",
+   "name": "Elverston",
+   "lat": 53.25,
+   "lon": -1.6,
+   "region": "Derbyshire",
+   "names": [
+    "Elverston"
+   ],
+   "about": "Lady Knollys’s house, about six miles from Bartram-Haugh. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "grange",
+   "name": "The Grange",
+   "lat": 53.21,
+   "lon": -1.72,
+   "region": "Derbyshire",
+   "names": [
+    "The Grange"
+   ],
+   "about": "A house near Bartram, let for a year to Mr. Carysbroke. Invented.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "matlock",
+   "name": "Matlock",
+   "lat": 53.138,
+   "lon": -1.555,
+   "region": "Derbyshire",
+   "names": [
+    "Matlock"
+   ],
+   "about": "A Derbyshire town. Its race meeting comes into the old story of Mr. Charke.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.12,
+   "region": "London and the south",
+   "names": [
+    "London",
+    "Lunnun",
+    "Lunnon"
+   ],
+   "about": "Where lawyers, creditors, and Dr. Bryerly’s practice are found.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kingstreet",
+   "name": "King Street, Covent Garden",
+   "lat": 51.5115,
+   "lon": -0.1245,
+   "region": "London and the south",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "Dr. Bryerly’s London address.",
+   "zoom": 7
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "London and the south",
+   "names": [
+    "Dover"
+   ],
+   "about": "The port for the boat to France.",
+   "zoom": 7
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.96,
+   "lon": -1.08,
+   "region": "Elsewhere in England",
+   "names": [
+    "York"
+   ],
+   "about": "Scene of a trial that Lady Knollys mentions.",
+   "zoom": 7
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "Elsewhere in England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port on the Mersey.",
+   "zoom": 7
+  },
+  {
+   "id": "wigan",
+   "name": "Wigan",
+   "lat": 53.545,
+   "lon": -2.632,
+   "region": "Elsewhere in England",
+   "names": [
+    "Wiggan",
+    "Wigan"
+   ],
+   "about": "A Lancashire town, spelled “Wiggan” in the book.",
+   "zoom": 7
+  },
+  {
+   "id": "wolverhampton",
+   "name": "Wolverhampton",
+   "lat": 52.587,
+   "lon": -2.128,
+   "region": "Elsewhere in England",
+   "names": [
+    "Wolverhampton"
+   ],
+   "about": "A Midland town that Dudley visits.",
+   "zoom": 7
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.9,
+   "region": "Elsewhere in England",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "Another of the towns Dudley frequents.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, from which gossip and fashions reach the family.",
+   "zoom": 7
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Abroad",
+   "names": [
+    "Melbourne",
+    "Australia"
+   ],
+   "about": "A port in the Australian colonies.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "knowl"
+  ],
+  [
+   10,
+   null,
+   "scarsdale"
+  ],
+  [
+   12,
+   null,
+   "knowl"
+  ],
+  [
+   34,
+   null,
+   "bartram"
+  ],
+  [
+   46,
+   null,
+   "elverston"
+  ],
+  [
+   48,
+   null,
+   "bartram"
+  ],
+  [
+   64,
+   "We drove through London, amid the glare",
+   "london"
+  ],
+  [
+   65,
+   "We are at Bartram-Haugh!",
+   "bartram"
+  ],
+  [
+   69,
+   "At length we entered Elverston",
+   "elverston"
+  ]
+ ],
+ "routes": [
+  [
+   33,
+   "All at Knowl was indicative of the breakup",
+   [
+    "knowl",
+    "bartram"
+   ],
+   "The post road to Bartram-Haugh"
+  ],
+  [
+   46,
+   null,
+   [
+    "bartram",
+    "elverston"
+   ],
+   "The visit to Elverston"
+  ],
+  [
+   64,
+   null,
+   [
+    "bartram",
+    "london"
+   ],
+   "By rail to London"
+  ],
+  [
+   65,
+   "We are at Bartram-Haugh!",
+   [
+    "london",
+    "bartram"
+   ],
+   "The night journey"
+  ],
+  [
+   69,
+   "At length we entered Elverston",
+   [
+    "bartram",
+    "elverston"
+   ],
+   "The drive to Elverston"
+  ]
+ ],
+ "mentions": [
+  [
+   42,
+   "17 King Street, Covent Garden",
+   "kingstreet"
+  ],
+  [
+   24,
+   "Did not you read the curious trial",
+   "york"
+  ],
+  [
+   29,
+   "He was at the Matlock races",
+   "matlock"
+  ],
+  [
+   28,
+   "taking the night train from Drackleton",
+   "drackleton"
+  ],
+  [
+   52,
+   "I a’bin to Wolverhampton",
+   "wolverhampton"
+  ],
+  [
+   44,
+   "mostly to Liverpool and Birmingham",
+   "birmingham"
+  ],
+  [
+   32,
+   "quite a nice new Parisian bonnet",
+   "paris"
+  ],
+  [
+   55,
+   "of Wiggan, in this county",
+   "wigan"
+  ],
+  [
+   57,
+   "bound for Melbourne",
+   "melbourne"
+  ],
+  [
+   63,
+   "thence to Dover, and cross by",
+   "dover"
+  ]
+ ]
+}

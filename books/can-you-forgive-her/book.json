@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1864",
-  "edition": "2026-12-15",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/can-you-forgive-her",
   "cover": "images/cover.jpg",
@@ -513,10 +513,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "The twenty pictures by “Phiz” for the first volume, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Marriage settlements and a woman’s own money, Parliament and the cost of an election, fox-hunting, Westmoreland, Baden and Lucerne, explained in a line or two.",
+      "about": "Marriage settlements and a woman’s own money, Parliament and the cost of an election, fox-hunting, Westmoreland, Baden, and Lucerne, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -524,7 +532,24 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the Vavasors, Mrs. Greenow and her suitors, the Pallisers and their circle, and the men of the Chelsea Districts.",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow the story from Queen Anne Street to the Norfolk coast, the Westmoreland fells, and Switzerland.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Carriages, mourning, hunting, law, and slang: tap a word for its meaning.",
       "ai": true,
       "on": false
     },
@@ -558,8 +583,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -578,6 +611,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -589,5 +634,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

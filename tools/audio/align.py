@@ -259,6 +259,9 @@ def main():
 
         for bid, t, _ in ch["times"]:
             items.append({"at": bid, "t": round(max(0.0, to_virtual(t)), 2)})
+        if not segs:            # nothing of this chapter was found in the recording
+            report.append(f"{ch['file']}: not recorded (no stretch of the recording found)")
+            continue
         if items and items[0]["at"].endswith("-h"):
             items[0]["t"] = 0.0
         name = "layers/audio/" + ch["file"].replace(".html", ".json")

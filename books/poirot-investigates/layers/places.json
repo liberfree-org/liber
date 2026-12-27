@@ -1,0 +1,492 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Poirot’s cases from London flats to Devon, the Channel ports, and the Pyramids.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "knightsbridge",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   -0.8,
+   51.6
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "knightsbridge",
+   "name": "Montagu Mansions, Knightsbridge",
+   "lat": 51.5005,
+   "lon": -0.165,
+   "region": "London",
+   "about": "A handsome block of flats just off Knightsbridge. Invented; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Square",
+   "lat": 51.5003,
+   "lon": -0.1908,
+   "region": "London",
+   "about": "An old residential square where Lady Willard lives.",
+   "zoom": 15,
+   "named": [
+    "c006-p0006"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "threadneedle",
+   "name": "Threadneedle Street",
+   "lat": 51.5142,
+   "lon": -0.0865,
+   "region": "London",
+   "about": "Head office of the London and Scottish Bank, a bank Christie invented.",
+   "zoom": 15,
+   "named": [
+    "c005-p0060"
+   ],
+   "first": "c005-p0060"
+  },
+  {
+   "id": "charingcross",
+   "name": "Charing Cross station",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "Terminus for trains to Dover and the Continent.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c008-p0101"
+   ],
+   "first": "c008-p0068"
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.5134,
+   "lon": -0.1223,
+   "region": "London",
+   "about": "Police station and magistrates’ court near Covent Garden.",
+   "zoom": 15,
+   "named": [
+    "c009-p0076"
+   ],
+   "first": "c009-p0076"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Court, St. John’s Wood Road",
+   "lat": 51.527,
+   "lon": -0.1725,
+   "region": "London",
+   "about": "A new block of service flats where Count Foscatini lives. The block is invented; the road is real.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0125",
+    "c010-p0006"
+   ],
+   "first": "c003-p0125"
+  },
+  {
+   "id": "hendon",
+   "name": "Hendon Aerodrome",
+   "lat": 51.599,
+   "lon": -0.24,
+   "region": "London",
+   "about": "An early airfield north of London.",
+   "zoom": 13,
+   "named": [
+    "c008-p0204"
+   ],
+   "first": "c008-p0204"
+  },
+  {
+   "id": "ealing",
+   "name": "Haven Green, Ealing",
+   "lat": 51.5155,
+   "lon": -0.3025,
+   "region": "London",
+   "about": "A green beside Ealing Broadway station, west of London.",
+   "zoom": 14,
+   "named": [
+    "c004-p0092"
+   ],
+   "first": "c004-p0092"
+  },
+  {
+   "id": "marsdon",
+   "name": "Marsdon Manor, Essex",
+   "lat": 51.75,
+   "lon": 0.45,
+   "region": "England",
+   "about": "A country house a mile from Marsdon Leigh station. Invented; placed roughly in Essex.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-h"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "hunters",
+   "name": "Hunter’s Lodge, Derbyshire",
+   "lat": 53.2,
+   "lon": -1.68,
+   "region": "England",
+   "about": "A lonely shooting-box on the moors, five miles from Elmer’s Dale station. Invented; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.406,
+   "lon": -2.996,
+   "region": "England",
+   "about": "The great port where the Atlantic liners docked.",
+   "zoom": 7,
+   "named": [
+    "c002-p0006",
+    "c005-p0020"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The south coast port for Atlantic liners.",
+   "zoom": 7,
+   "named": [
+    "c005-p0114"
+   ],
+   "first": "c005-p0114"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.144,
+   "region": "England",
+   "about": "Seaside resort with the Grand Metropolitan hotel.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0007"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The Channel port for France.",
+   "zoom": 7,
+   "named": [
+    "c008-p0101"
+   ],
+   "first": "c008-p0068"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.376,
+   "lon": -4.143,
+   "region": "England",
+   "about": "The Devon port city.",
+   "zoom": 7,
+   "named": [
+    "c011-p0062"
+   ],
+   "first": "c011-p0062"
+  },
+  {
+   "id": "crabtree",
+   "name": "Crabtree Manor, Devonshire",
+   "lat": 50.7,
+   "lon": -3.8,
+   "region": "England",
+   "about": "Andrew Marsh’s old farmhouse, eight miles from the station. Invented; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-p0005"
+   ],
+   "first": "c011-p0005"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.608,
+   "region": "Abroad",
+   "about": "French Channel port used by the British army in the First World War.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0056"
+   ],
+   "first": "c008-p0056"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "Abroad",
+   "about": "Outside Paris; the meeting place of the Allied Conference.",
+   "zoom": 7,
+   "named": [
+    "c008-p0047"
+   ],
+   "first": "c008-p0047"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "Abroad",
+   "about": "French Mediterranean port for ships to Egypt.",
+   "zoom": 7,
+   "named": [
+    "c006-p0049"
+   ],
+   "first": "c006-p0049"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Abroad",
+   "about": "Egypt’s main Mediterranean port.",
+   "zoom": 7,
+   "named": [
+    "c006-p0049"
+   ],
+   "first": "c006-p0049"
+  },
+  {
+   "id": "giza",
+   "name": "Giza and the excavation",
+   "lat": 29.977,
+   "lon": 31.131,
+   "region": "Abroad",
+   "about": "The Pyramids and the Mena House Hotel, beside Cairo. The tomb of Men-her-Ra is invented.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "Abroad",
+   "about": "Where the Olympia is bound, and home to several people in these cases.",
+   "zoom": 7,
+   "named": [
+    "c003-p0106",
+    "c004-p0028",
+    "c005-p0003",
+    "c006-p0002"
+   ],
+   "first": "c003-p0106"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.036,
+   "region": "Abroad",
+   "about": "The American capital.",
+   "zoom": 7,
+   "named": [
+    "c003-p0106"
+   ],
+   "first": "c003-p0106"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0007",
+   "kind": "scene",
+   "place": "marsdon"
+  },
+  {
+   "at": "c003-p0065",
+   "kind": "scene",
+   "place": "knightsbridge"
+  },
+  {
+   "at": "c003-p0106",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c003-p0106",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c004-p0033",
+   "kind": "scene",
+   "place": "hunters"
+  },
+  {
+   "at": "c004-p0092",
+   "kind": "mention",
+   "place": "ealing"
+  },
+  {
+   "at": "c005-p0060",
+   "kind": "scene",
+   "place": "threadneedle"
+  },
+  {
+   "at": "c005-p0084",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c005-p0114",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c006-p0049",
+   "kind": "scene",
+   "place": "giza"
+  },
+  {
+   "at": "c006-p0049",
+   "kind": "route",
+   "route": [
+    "marseilles",
+    "alexandria",
+    "giza"
+   ],
+   "label": "To Egypt by sea"
+  },
+  {
+   "at": "c007-p0011",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c008-p0047",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c008-p0068",
+   "kind": "route",
+   "route": [
+    "charingcross",
+    "dover",
+    "boulogne"
+   ],
+   "label": "The route to France"
+  },
+  {
+   "at": "c008-p0163",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c008-p0204",
+   "kind": "scene",
+   "place": "hendon"
+  },
+  {
+   "at": "c009-p0076",
+   "kind": "mention",
+   "place": "bowstreet"
+  },
+  {
+   "at": "c010-p0012",
+   "kind": "scene",
+   "place": "regents"
+  },
+  {
+   "at": "c011-p0027",
+   "kind": "scene",
+   "place": "crabtree"
+  },
+  {
+   "at": "c011-p0063",
+   "kind": "mention",
+   "place": "plymouth"
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of Dombey and Son, from the West End to the City and the docks, with Brighton, Leamington, and France.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dombeyhouse",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   -0.11,
+   51.515
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dombeyhouse",
+   "name": "Mr. Dombey’s house",
+   "lat": 51.5185,
+   "lon": -0.15,
+   "region": "London",
+   "about": "A tall, dark corner house in the region between Portland Place and Bryanstone Square. Invented house; its spot is approximate.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "princess",
+   "name": "Princess’s Place",
+   "lat": 51.52,
+   "lon": -0.1475,
+   "region": "London",
+   "about": "Miss Tox’s small, genteel corner of the West End, where the Major lives across the way. Invented; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c010-p0001",
+    "c013-p0001",
+    "c023-p0002",
+    "c032-p0001",
+    "c034-p0008",
+    "c041-p0001",
+    "c054-p0039",
+    "c065-p0013"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "midshipman",
+   "name": "The Wooden Midshipman",
+   "lat": 51.513,
+   "lon": -0.084,
+   "region": "London",
+   "about": "Sol Gills’s shop for ships’ instruments, in the City of London near the Royal Exchange. Invented shop; placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0006",
+    "c009-p0135",
+    "c012-h",
+    "c013-p0093",
+    "c022-p0001",
+    "c025-p0098",
+    "c026-p0042",
+    "c034-p0008",
+    "c035-h",
+    "c042-p0055",
+    "c053-p0001",
+    "c063-p0089",
+    "c065-p0016"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "counting",
+   "name": "Dombey and Son’s offices",
+   "lat": 51.5125,
+   "lon": -0.0875,
+   "region": "London",
+   "about": "The firm’s offices, in a court in the City. Invented; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c016-p0042",
+    "c018-p0003",
+    "c035-p0094",
+    "c049-p0005",
+    "c054-p0011",
+    "c056-p0015"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "staggs",
+   "name": "Staggs’s Gardens",
+   "lat": 51.539,
+   "lon": -0.142,
+   "region": "London",
+   "about": "The Toodles’ home in Camden Town, where the railway is being dug. The street is invented.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c009-p0001",
+    "c018-p0074",
+    "c025-p0111"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "brigplace",
+   "name": "Brig Place",
+   "lat": 51.5105,
+   "lon": -0.023,
+   "region": "London",
+   "about": "Captain Cuttle’s lodgings by a little canal near the India Docks. Invented street; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c012-p0050",
+    "c018-p0006",
+    "c020-p0005",
+    "c026-p0066",
+    "c028-p0029",
+    "c035-p0007",
+    "c042-p0083",
+    "c059-p0142",
+    "c063-p0088"
+   ],
+   "first": "c012-p0050"
+  },
+  {
+   "id": "leadenhall",
+   "name": "Leadenhall Market",
+   "lat": 51.5128,
+   "lon": -0.0835,
+   "region": "London",
+   "about": "The City market for poultry and meat, close to the instrument shop.",
+   "zoom": 15,
+   "named": [
+    "c042-p0055",
+    "c052-p0048",
+    "c059-p0053",
+    "c065-p0017"
+   ],
+   "first": "c042-p0055"
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5128,
+   "lon": -0.149,
+   "region": "London",
+   "about": "A smart street off Grosvenor Square, where Mrs. Skewton takes a borrowed house.",
+   "zoom": 14,
+   "named": [
+    "c033-p0034",
+    "c034-p0007",
+    "c050-p0135",
+    "c064-p0042"
+   ],
+   "first": "c033-p0034"
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.47,
+   "lon": -0.21,
+   "region": "London",
+   "about": "Sir Barnet and Lady Skettles’s villa stands here, on the banks of the Thames. The villa is invented.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c026-p0023",
+    "c027-p0001"
+   ],
+   "first": "c026-p0023"
+  },
+  {
+   "id": "norwood",
+   "name": "Norwood",
+   "lat": 51.418,
+   "lon": -0.095,
+   "region": "London",
+   "about": "Green, wooded country south of London, where Mr. Carker the Manager has his house.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c036-p0002"
+   ],
+   "first": "c036-h"
+  },
+  {
+   "id": "northroad",
+   "name": "The cottage by the north road",
+   "lat": 51.572,
+   "lon": -0.14,
+   "region": "London",
+   "about": "John and Harriet Carker’s poor little house, on the other side of London near the old great north road. Its exact spot is not given.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c036-p0009",
+    "c037-p0102"
+   ],
+   "first": "c036-p0009"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "England",
+   "about": "The Sussex seaside town where Paul is sent for the sea air, and where Mrs. Pipchin keeps her boarding house.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c011-p0062",
+    "c012-p0105",
+    "c013-p0003",
+    "c014-p0021",
+    "c015-p0024",
+    "c017-p0085",
+    "c018-p0055",
+    "c020-p0004",
+    "c031-p0024",
+    "c043-p0032",
+    "c044-p0079",
+    "c047-p0062",
+    "c050-p0125",
+    "c053-p0079",
+    "c059-p0027",
+    "c061-p0072",
+    "c062-p0045"
+   ],
+   "first": "c011-p0062"
+  },
+  {
+   "id": "blimber",
+   "name": "Doctor Blimber’s school",
+   "lat": 50.823,
+   "lon": -0.12,
+   "region": "England",
+   "about": "A school for young gentlemen at Brighton. Invented; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c014-p0032",
+    "c015-p0059",
+    "c017-p0001",
+    "c019-p0010",
+    "c020-p0106",
+    "c031-p0051",
+    "c044-p0013",
+    "c063-p0034"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "leamington",
+   "name": "Leamington",
+   "lat": 52.2852,
+   "lon": -1.531,
+   "region": "England",
+   "about": "A fashionable spa town in Warwickshire, with a Pump Room where people drink the waters.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c023-p0041",
+    "c024-p0063",
+    "c025-p0038",
+    "c027-p0097",
+    "c029-p0003",
+    "c030-p0058",
+    "c033-p0034",
+    "c040-p0047"
+   ],
+   "first": "c023-p0041"
+  },
+  {
+   "id": "warwick",
+   "name": "Warwick Castle",
+   "lat": 52.2797,
+   "lon": -1.5851,
+   "region": "England",
+   "about": "The great castle near Leamington, a favorite drive for visitors.",
+   "zoom": 13,
+   "named": [
+    "c029-p0107",
+    "c030-p0054"
+   ],
+   "first": "c029-p0107"
+  },
+  {
+   "id": "kenilworth",
+   "name": "Kenilworth",
+   "lat": 52.3478,
+   "lon": -1.5926,
+   "region": "England",
+   "about": "The ruins of Kenilworth Castle, north of Warwick.",
+   "zoom": 13,
+   "named": [
+    "c029-p0107",
+    "c030-p0103"
+   ],
+   "first": "c029-p0107"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.899,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The south coast port, named in the shipping news.",
+   "zoom": 11,
+   "named": [
+    "c035-p0074",
+    "c055-p0140"
+   ],
+   "first": "c035-p0074"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4419,
+   "lon": 0.3708,
+   "region": "England",
+   "about": "The town on the Thames where outward-bound ships took on their passengers.",
+   "zoom": 11,
+   "named": [
+    "c026-p0133",
+    "c059-p0086"
+   ],
+   "first": "c026-p0133"
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.61,
+   "region": "Abroad",
+   "about": "A British island colony in the West Indies, where Dombey and Son has an agency.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0023",
+    "c018-p0001",
+    "c022-p0005",
+    "c035-p0076",
+    "c059-p0125"
+   ],
+   "first": "c016-p0023"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital, a fashionable city for English visitors.",
+   "zoom": 7,
+   "named": [
+    "c003-p0003",
+    "c033-p0097",
+    "c034-p0006",
+    "c038-p0017",
+    "c058-p0006"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.0415,
+   "region": "Abroad",
+   "about": "The old capital of Burgundy, in eastern France.",
+   "zoom": 7,
+   "named": [
+    "c056-p0135"
+   ],
+   "first": "c056-p0135"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "staggs"
+  },
+  {
+   "at": "c009-p0135",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "princess"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c011-p0080",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "princess"
+  },
+  {
+   "at": "c013-p0004",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "blimber"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "counting"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "mention",
+   "place": "barbados"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "blimber"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "princess"
+  },
+  {
+   "at": "c023-p0085",
+   "kind": "scene",
+   "place": "leamington"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "leamington"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "counting"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c026-p0123",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "fulham"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "brigplace"
+  },
+  {
+   "at": "c028-p0029",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "leamington"
+  },
+  {
+   "at": "c029-p0107",
+   "kind": "mention",
+   "place": "warwick"
+  },
+  {
+   "at": "c029-p0107",
+   "kind": "mention",
+   "place": "kenilworth"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "leamington"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "fulham"
+  },
+  {
+   "at": "c031-p0062",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "princess"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c035-p0074",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "norwood"
+  },
+  {
+   "at": "c036-p0009",
+   "kind": "scene",
+   "place": "northroad"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c038-p0017",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "princess"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c043-p0106",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "counting"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c051-p0009",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "northroad"
+  },
+  {
+   "at": "c056-p0135",
+   "kind": "mention",
+   "place": "dijon"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "dijon"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c063-p0051",
+   "kind": "scene",
+   "place": "midshipman"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "dombeyhouse"
+  },
+  {
+   "at": "c065-h",
+   "kind": "scene",
+   "place": "midshipman"
+  }
+ ]
+}
