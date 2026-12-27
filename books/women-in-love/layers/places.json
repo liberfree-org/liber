@@ -1,0 +1,405 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the coalfield on the Nottinghamshire border to London and the snows of the Tyrol.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "beldover",
+ "trail": false,
+ "author": "Lawrence",
+ "view": {
+  "world": true,
+  "center": [
+   5.0,
+   50.0
+  ],
+  "zoom": 3.8,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "beldover",
+   "name": "Beldover",
+   "lat": 53.018,
+   "lon": -1.3,
+   "region": "Nottinghamshire",
+   "about": "The colliery town where the Brangwens live. It is invented, and placed here near Lawrence’s home town of Eastwood.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0049",
+    "c008-p0142",
+    "c009-p0051",
+    "c010-p0004",
+    "c014-p0458",
+    "c016-p0110",
+    "c017-p0001",
+    "c019-p0119",
+    "c020-p0001",
+    "c021-p0001",
+    "c024-p0082",
+    "c025-p0001",
+    "c027-p0162",
+    "c030-p0282"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "willey-water",
+   "name": "Willey Water",
+   "lat": 53.04,
+   "lon": -1.285,
+   "region": "Nottinghamshire",
+   "about": "The lake in the woods, with Shortlands, the Criches’ house, beside it. The names are Lawrence’s; the position is rough.",
+   "approx": true,
+   "named": [
+    "c002-h",
+    "c004-p0001",
+    "c010-p0001",
+    "c011-p0001",
+    "c012-p0143",
+    "c014-p0001",
+    "c015-p0076",
+    "c017-p0028",
+    "c018-p0001",
+    "c019-p0007",
+    "c020-p0002",
+    "c021-p0006",
+    "c023-p0059",
+    "c024-p0144",
+    "c027-p0189",
+    "c029-p0335",
+    "c030-p0284"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.15,
+   "region": "Nottinghamshire",
+   "about": "The county town, where Birkin keeps rooms.",
+   "major": true,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "southwell",
+   "name": "Southwell",
+   "lat": 53.076,
+   "lon": -0.956,
+   "region": "Nottinghamshire",
+   "about": "A small town with a great Norman minster.",
+   "named": [
+    "c023-p0142"
+   ],
+   "first": "c023-p0142"
+  },
+  {
+   "id": "sherwood",
+   "name": "Sherwood Forest",
+   "lat": 53.205,
+   "lon": -1.07,
+   "region": "Nottinghamshire",
+   "about": "The old royal forest north of Nottingham, famous from the tales of Robin Hood.",
+   "named": [
+    "c023-p0244"
+   ],
+   "first": "c023-p0244"
+  },
+  {
+   "id": "breadalby",
+   "name": "Breadalby",
+   "lat": 53.105,
+   "lon": -1.58,
+   "region": "Derbyshire",
+   "about": "Hermione’s Georgian house among the softer hills of Derbyshire. The house is invented; the text puts it near Cromford.",
+   "approx": true,
+   "named": [
+    "c003-p0051",
+    "c004-p0074",
+    "c008-h",
+    "c011-p0025"
+   ],
+   "first": "c003-p0051"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The capital, with its studios, cafés, and bohemian sets.",
+   "major": true,
+   "named": [
+    "c001-p0022",
+    "c005-p0001",
+    "c006-p0041",
+    "c008-p0003",
+    "c009-p0051",
+    "c017-p0004",
+    "c018-p0012",
+    "c021-p0001",
+    "c024-p0197",
+    "c028-p0002",
+    "c029-p0003",
+    "c030-p0344"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "London and the south",
+   "about": "The university city.",
+   "named": [
+    "c005-p0001",
+    "c006-p0185",
+    "c008-p0003",
+    "c012-p0067",
+    "c017-p0070"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "London and the south",
+   "about": "The Channel port for boats to the Continent.",
+   "named": [
+    "c017-p0076",
+    "c029-p0003"
+   ],
+   "first": "c017-p0076"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "The Continent",
+   "about": "The French capital, a magnet for artists.",
+   "named": [
+    "c008-p0161",
+    "c017-p0003",
+    "c028-p0002",
+    "c029-p0038",
+    "c030-p0220"
+   ],
+   "first": "c008-p0161"
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.228,
+   "lon": 2.912,
+   "region": "The Continent",
+   "about": "The Belgian port where the boat from Dover lands.",
+   "named": [
+    "c029-p0003"
+   ],
+   "first": "c029-p0003"
+  },
+  {
+   "id": "basle",
+   "name": "Basle",
+   "lat": 47.558,
+   "lon": 7.588,
+   "region": "The Continent",
+   "about": "The Swiss city on the Rhine, a great railway junction.",
+   "named": [
+    "c029-p0018"
+   ],
+   "first": "c029-p0018"
+  },
+  {
+   "id": "zurich",
+   "name": "Zürich",
+   "lat": 47.377,
+   "lon": 8.54,
+   "region": "The Continent",
+   "about": "The largest city in Switzerland, on the line to Austria.",
+   "named": [
+    "c029-p0035"
+   ],
+   "first": "c029-p0035"
+  },
+  {
+   "id": "innsbruck",
+   "name": "Innsbruck",
+   "lat": 47.269,
+   "lon": 11.404,
+   "region": "The Alps and beyond",
+   "about": "The capital of the Austrian Tyrol, the gateway to the high valleys.",
+   "major": true,
+   "named": [
+    "c027-p0268",
+    "c028-p0002",
+    "c029-p0036",
+    "c030-p0307"
+   ],
+   "first": "c027-p0268"
+  },
+  {
+   "id": "inn",
+   "name": "The inn in the snow",
+   "lat": 47.01,
+   "lon": 11.19,
+   "region": "The Alps and beyond",
+   "about": "A guest house high in the Tyrol, at the end of a small mountain railway. Its exact spot here is a guess.",
+   "approx": true,
+   "named": [
+    "c029-p0127"
+   ],
+   "first": "c029-p0127"
+  },
+  {
+   "id": "verona",
+   "name": "Verona",
+   "lat": 45.438,
+   "lon": 10.993,
+   "region": "The Alps and beyond",
+   "about": "The Italian city of Romeo and Juliet.",
+   "named": [
+    "c029-p0571"
+   ],
+   "first": "c029-p0571"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "The Alps and beyond",
+   "about": "The Saxon capital, one of Europe’s great art cities.",
+   "named": [
+    "c021-p0003",
+    "c029-p0515",
+    "c030-p0222",
+    "c031-p0088"
+   ],
+   "first": "c021-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "beldover"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "willey-water"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "nottingham"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "breadalby"
+  },
+  {
+   "at": "c008-p0161",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c017-p0076",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c023-p0142",
+   "kind": "scene",
+   "place": "southwell"
+  },
+  {
+   "at": "c023-p0244",
+   "kind": "scene",
+   "place": "sherwood"
+  },
+  {
+   "at": "c029-p0003",
+   "kind": "scene",
+   "place": "ostend"
+  },
+  {
+   "at": "c029-p0018",
+   "kind": "scene",
+   "place": "basle"
+  },
+  {
+   "at": "c029-p0035",
+   "kind": "scene",
+   "place": "zurich"
+  },
+  {
+   "at": "c029-p0036",
+   "kind": "scene",
+   "place": "innsbruck"
+  },
+  {
+   "at": "c029-p0127",
+   "kind": "scene",
+   "place": "inn"
+  },
+  {
+   "at": "c029-p0515",
+   "kind": "mention",
+   "place": "dresden"
+  },
+  {
+   "at": "c029-p0571",
+   "kind": "mention",
+   "place": "verona"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "Edwardian London, hansom cabs, anarchist bombers and the odd period word, explained in a line or two.",
+   "about": "Short notes on Edwardian London, period words, and the allusions of the story.",
    "ai": true,
    "on": false
   },
@@ -12,7 +12,7 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The seven men of the Council and the others, without giving away who is who.",
+   "about": "Tap a name to see who they are.",
    "ai": true,
    "on": false
   },
@@ -20,9 +20,25 @@
    "id": "places",
    "file": "layers/places.json",
    "title": "Story map",
-   "about": "From Saffron Park and the Thames to Leicester Square, then across the Channel to France. The map button lights up when the story moves or names a place.",
+   "about": "From a London garden suburb to the Thames, the West End, and across the Channel to France.",
    "ai": true,
    "on": true
+  },
+  {
+   "id": "glossary",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "kind": "wiki",
+   "about": "Old words, French phrases, and terms from heraldry and fencing, explained in plain English.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "Zachary Brewster-Geisz’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -37,13 +53,10 @@
   {
    "file": "places.html",
    "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> G. K. Chesterton, <cite>The Man Who Was Thursday</cite>, first published 1908. The transcription comes from <a href=\"https://standardebooks.org/ebooks/g-k-chesterton/the-man-who-was-thursday\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who, timeline and story map were written by Claude, an AI, and are labelled as such (CC BY 4.0). Read to me plays Zachary Brewster-Geisz’s LibriVox recording (public domain), streamed from the Internet Archive. The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

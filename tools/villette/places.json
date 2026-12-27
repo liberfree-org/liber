@@ -1,0 +1,541 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Brontë",
+ "description": "From an English country town by way of London to the city of Villette.",
+ "start": "bretton",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   2.0,
+   51.3
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 8,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "villette",
+   "Villette and Labassecour",
+   [
+    "Labassecour"
+   ]
+  ],
+  [
+   "abroad",
+   "Farther afield",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bretton",
+   "name": "Bretton",
+   "lat": 52.6,
+   "lon": -1.1,
+   "region": "England",
+   "names": [
+    "Bretton"
+   ],
+   "about": "The clean, ancient town where Lucy’s godmother lives. It is invented and the book does not say where it is, so the pin only marks England.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "marchmont",
+   "name": "Miss Marchmont’s house",
+   "lat": 52.2,
+   "lon": -0.75,
+   "region": "England",
+   "names": [],
+   "about": "A country parish in the middle of England, about fifty miles from London. The book does not name it, so the pin is rough.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5136,
+   "lon": -0.0984,
+   "region": "England",
+   "names": [
+    "London",
+    "St. Paul’s"
+   ],
+   "about": "The capital, where Lucy stays in an old City inn under the dome of St. Paul’s.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.389,
+   "lon": 1.386,
+   "region": "England",
+   "names": [
+    "Margate"
+   ],
+   "about": "A seaside town in Kent, passed by ships leaving the Thames.",
+   "zoom": 9
+  },
+  {
+   "id": "boue",
+   "name": "Boue-Marine",
+   "lat": 51.23,
+   "lon": 2.92,
+   "region": "Labassecour",
+   "names": [
+    "Boue-Marine"
+   ],
+   "about": "The invented port where Lucy lands, forty miles from Villette. Placed roughly on the Belgian coast.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "villette",
+   "name": "Villette",
+   "lat": 50.8467,
+   "lon": 4.3525,
+   "region": "Labassecour",
+   "names": [
+    "Villette"
+   ],
+   "about": "The capital of the invented kingdom of Labassecour, modeled on Brussels.",
+   "zoom": 11,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "fossette",
+   "name": "Rue Fossette",
+   "lat": 50.8445,
+   "lon": 4.3622,
+   "region": "Labassecour",
+   "names": [
+    "Rue Fossette"
+   ],
+   "about": "The street of Madame Beck’s school for girls, with its walled garden. Invented; placed near the park in Brussels, where Brontë herself lived and taught.",
+   "zoom": 14,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "terrasse",
+   "name": "La Terrasse",
+   "lat": 50.875,
+   "lon": 4.37,
+   "region": "Labassecour",
+   "names": [
+    "La Terrasse"
+   ],
+   "about": "A small old château a little way outside the city gates. Invented; placed roughly.",
+   "zoom": 11,
+   "approx": true
+  },
+  {
+   "id": "crecy",
+   "name": "Hôtel Crécy",
+   "lat": 50.8405,
+   "lon": 4.368,
+   "region": "Labassecour",
+   "names": [
+    "Hôtel Crécy",
+    "Rue Crécy"
+   ],
+   "about": "A great town house of handsome apartments in the Rue Crécy. Invented; placed roughly.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "mages",
+   "name": "Rue des Mages",
+   "lat": 50.849,
+   "lon": 4.344,
+   "region": "Labassecour",
+   "names": [
+    "Rue des Mages"
+   ],
+   "about": "A quiet, half-deserted square in the old lower town. Invented; placed roughly.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "faubourg",
+   "name": "Faubourg Clotilde",
+   "lat": 50.83,
+   "lon": 4.352,
+   "region": "Labassecour",
+   "names": [
+    "Faubourg Clotilde"
+   ],
+   "about": "A clean, quiet suburb of Villette. Invented; placed roughly.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.7374,
+   "lon": 7.0982,
+   "region": "Abroad",
+   "names": [
+    "Bonn"
+   ],
+   "about": "A German university town on the Rhine, where Ginevra was once at school.",
+   "zoom": 8
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, where several people in the book spend holidays or have studied.",
+   "zoom": 8
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Abroad",
+   "names": [
+    "Rome"
+   ],
+   "about": "The seat of the Pope, a place of pilgrimage for Catholics.",
+   "zoom": 7
+  },
+  {
+   "id": "basseterre",
+   "name": "Basse-Terre, Guadeloupe",
+   "lat": 15.999,
+   "lon": -61.729,
+   "region": "Abroad",
+   "names": [
+    "Guadeloupe"
+   ],
+   "about": "A town on a French island in the West Indies.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "bretton"
+  ],
+  [
+   2,
+   null,
+   "bretton"
+  ],
+  [
+   3,
+   null,
+   "bretton"
+  ],
+  [
+   4,
+   null,
+   "marchmont"
+  ],
+  [
+   5,
+   null,
+   "marchmont"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   7,
+   null,
+   "boue"
+  ],
+  [
+   8,
+   null,
+   "fossette"
+  ],
+  [
+   9,
+   null,
+   "fossette"
+  ],
+  [
+   10,
+   null,
+   "fossette"
+  ],
+  [
+   11,
+   null,
+   "fossette"
+  ],
+  [
+   12,
+   null,
+   "fossette"
+  ],
+  [
+   13,
+   null,
+   "fossette"
+  ],
+  [
+   14,
+   null,
+   "fossette"
+  ],
+  [
+   15,
+   null,
+   "fossette"
+  ],
+  [
+   16,
+   null,
+   "terrasse"
+  ],
+  [
+   17,
+   null,
+   "terrasse"
+  ],
+  [
+   18,
+   null,
+   "terrasse"
+  ],
+  [
+   19,
+   null,
+   "terrasse"
+  ],
+  [
+   20,
+   null,
+   "terrasse"
+  ],
+  [
+   21,
+   null,
+   "fossette"
+  ],
+  [
+   22,
+   null,
+   "fossette"
+  ],
+  [
+   23,
+   null,
+   "fossette"
+  ],
+  [
+   24,
+   null,
+   "fossette"
+  ],
+  [
+   25,
+   null,
+   "terrasse"
+  ],
+  [
+   26,
+   null,
+   "fossette"
+  ],
+  [
+   27,
+   null,
+   "crecy"
+  ],
+  [
+   28,
+   null,
+   "fossette"
+  ],
+  [
+   29,
+   null,
+   "fossette"
+  ],
+  [
+   30,
+   null,
+   "fossette"
+  ],
+  [
+   31,
+   null,
+   "fossette"
+  ],
+  [
+   32,
+   null,
+   "crecy"
+  ],
+  [
+   33,
+   null,
+   "fossette"
+  ],
+  [
+   34,
+   null,
+   "fossette"
+  ],
+  [
+   35,
+   null,
+   "fossette"
+  ],
+  [
+   36,
+   null,
+   "fossette"
+  ],
+  [
+   37,
+   null,
+   "crecy"
+  ],
+  [
+   38,
+   null,
+   "fossette"
+  ],
+  [
+   39,
+   null,
+   "villette"
+  ],
+  [
+   40,
+   null,
+   "fossette"
+  ],
+  [
+   41,
+   null,
+   "fossette"
+  ],
+  [
+   42,
+   null,
+   "faubourg"
+  ],
+  [
+   7,
+   "we gained its suburbs",
+   "villette"
+  ],
+  [
+   7,
+   "Pensionnat de Demoiselles",
+   "fossette"
+  ],
+  [
+   23,
+   "The theatre was full",
+   "villette"
+  ],
+  [
+   23,
+   "The Hôtel Crécy, in the Rue Crécy",
+   "crecy"
+  ],
+  [
+   34,
+   "when I reached that street and house",
+   "mages"
+  ],
+  [
+   41,
+   "We had reached the middle of a clean Faubourg",
+   "faubourg"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   5,
+   "I saw London",
+   "london"
+  ],
+  [
+   6,
+   "long after we passed Margate",
+   "margate"
+  ],
+  [
+   6,
+   "continental port, Boue-Marine",
+   "boue"
+  ],
+  [
+   6,
+   "dear Bonn",
+   "bonn"
+  ],
+  [
+   15,
+   "some went to Paris",
+   "paris"
+  ],
+  [
+   15,
+   "pilgrimage to Rome",
+   "rome"
+  ],
+  [
+   34,
+   "She lives down in the old town",
+   "mages"
+  ],
+  [
+   38,
+   "Basse-Terre in Guadeloupe",
+   "basseterre"
+  ]
+ ]
+}
