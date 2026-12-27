@@ -1,0 +1,388 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Jackson",
+ "description": "Ramona’s Southern California, from the Moreno ranch to Temecula, San Diego, and San Jacinto Mountain.",
+ "start": "ranch",
+ "view": {
+  "center": [
+   -117.9,
+   33.8
+  ],
+  "zoom": 7,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "north",
+   "The ranch and the north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "south",
+   "The southern valleys and coast",
+   [
+    "South"
+   ]
+  ],
+  [
+   "inland",
+   "San Bernardino and San Jacinto",
+   [
+    "Inland"
+   ]
+  ],
+  [
+   "beyond",
+   "Beyond California",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "ranch",
+   "name": "The Moreno ranch",
+   "lat": 34.407,
+   "lon": -118.758,
+   "region": "North",
+   "names": [
+    "Senora Moreno’s house",
+    "Senora Moreno’s"
+   ],
+   "about": "An invented ranch. It is placed at Rancho Camulos, which Jackson visited and which is often named as her model.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "santabarbara",
+   "name": "Santa Barbara",
+   "lat": 34.438,
+   "lon": -119.714,
+   "region": "North",
+   "names": [
+    "Santa Barbara"
+   ],
+   "about": "Its mission is one of the last homes of the Franciscan friars.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ventura",
+   "name": "Ventura",
+   "lat": 34.281,
+   "lon": -119.295,
+   "region": "North",
+   "names": [
+    "Ventura"
+   ],
+   "about": "The nearest town down the river from the ranch.",
+   "zoom": 7
+  },
+  {
+   "id": "monterey",
+   "name": "Monterey",
+   "lat": 36.6,
+   "lon": -121.895,
+   "region": "North",
+   "names": [
+    "Monterey"
+   ],
+   "about": "The old Spanish and Mexican capital on the coast.",
+   "zoom": 7
+  },
+  {
+   "id": "losangeles",
+   "name": "Los Angeles",
+   "lat": 34.056,
+   "lon": -118.24,
+   "region": "North",
+   "names": [
+    "Los Angeles"
+   ],
+   "about": "The chief town of the south.",
+   "zoom": 7
+  },
+  {
+   "id": "sanluisrey",
+   "name": "San Luis Rey",
+   "lat": 33.232,
+   "lon": -117.32,
+   "region": "South",
+   "names": [
+    "San Luis Rey"
+   ],
+   "about": "The mission where Father Peyri taught Alessandro’s father.",
+   "zoom": 7
+  },
+  {
+   "id": "temecula",
+   "name": "Temecula",
+   "lat": 33.493,
+   "lon": -117.148,
+   "region": "South",
+   "names": [
+    "Temecula"
+   ],
+   "about": "Alessandro’s home village in an inland valley.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "pachanga",
+   "name": "Pachanga",
+   "lat": 33.455,
+   "lon": -117.1,
+   "region": "South",
+   "names": [
+    "Pachanga"
+   ],
+   "about": "A dry canyon near Temecula.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "sandiego",
+   "name": "San Diego",
+   "lat": 32.755,
+   "lon": -117.196,
+   "region": "South",
+   "names": [
+    "San Diego"
+   ],
+   "about": "The old town by the harbor, where the first of Serra’s California missions was founded.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sanpasqual",
+   "name": "San Pasquale",
+   "lat": 33.091,
+   "lon": -116.99,
+   "region": "South",
+   "names": [
+    "San Pasquale"
+   ],
+   "about": "An Indian village in a valley walled by hills (today spelled San Pasqual).",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sanbernardino",
+   "name": "San Bernardino",
+   "lat": 34.108,
+   "lon": -117.29,
+   "region": "Inland",
+   "names": [
+    "San Bernardino"
+   ],
+   "about": "A growing town and the seat of the Indian Agency.",
+   "zoom": 7
+  },
+  {
+   "id": "saboba",
+   "name": "Saboba",
+   "lat": 33.787,
+   "lon": -116.92,
+   "region": "Inland",
+   "names": [
+    "Saboba"
+   ],
+   "about": "A village in the San Jacinto Valley, at the foot of the mountain (today spelled Soboba).",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "mountain",
+   "name": "San Jacinto Mountain",
+   "lat": 33.814,
+   "lon": -116.679,
+   "region": "Inland",
+   "names": [
+    "San Jacinto Mountain"
+   ],
+   "about": "The great peak above the valley. The story’s own spots on its slopes are invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "cahuilla",
+   "name": "The Cahuilla village",
+   "lat": 33.74,
+   "lon": -116.72,
+   "region": "Inland",
+   "names": [
+    "Cahuilla village"
+   ],
+   "about": "A small village high on the mountain, placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "capistrano",
+   "name": "San Juan Capistrano",
+   "lat": 33.502,
+   "lon": -117.663,
+   "region": "South",
+   "names": [
+    "San Juan Capistrano"
+   ],
+   "about": "A mission town near the coast.",
+   "zoom": 7
+  },
+  {
+   "id": "mexico",
+   "name": "Mexico City",
+   "lat": 19.433,
+   "lon": -99.133,
+   "region": "Beyond",
+   "names": [
+    "city of Mexico"
+   ],
+   "about": "The capital of Mexico.",
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "ranch"
+  ],
+  [
+   17,
+   "it is Temecula",
+   "temecula"
+  ],
+  [
+   18,
+   "Father Gaspara had been for many years",
+   "sandiego"
+  ],
+  [
+   19,
+   "When they rode down into the valley",
+   "sanpasqual"
+  ],
+  [
+   21,
+   null,
+   "ranch"
+  ],
+  [
+   21,
+   "rode up to the Santa Barbara Mission",
+   "santabarbara"
+  ],
+  [
+   21,
+   "Distraught with grief, Felipe returned",
+   "ranch"
+  ],
+  [
+   22,
+   null,
+   "sanpasqual"
+  ],
+  [
+   22,
+   "they entered the broad valley",
+   "saboba"
+  ],
+  [
+   23,
+   "rim of the refuge valley",
+   "mountain"
+  ],
+  [
+   24,
+   "poverty-stricken little place",
+   "cahuilla"
+  ],
+  [
+   25,
+   null,
+   "monterey"
+  ],
+  [
+   25,
+   "from Mrs. Hartsel, Felipe got",
+   "temecula"
+  ],
+  [
+   25,
+   "been in San Pasquale an hour",
+   "sanpasqual"
+  ],
+  [
+   25,
+   "Felipe set out for San Jacinto",
+   "sanbernardino"
+  ],
+  [
+   25,
+   "reaching the Cahuilla vill",
+   "cahuilla"
+  ],
+  [
+   26,
+   "When they reached the house",
+   "ranch"
+  ],
+  [
+   26,
+   "It was in Monterey",
+   "monterey"
+  ],
+  [
+   26,
+   "warm remembrance in the city of Mexico",
+   "mexico"
+  ]
+ ],
+ "routes": [
+  [
+   18,
+   null,
+   [
+    "temecula",
+    "sandiego"
+   ],
+   "Down toward the coast by night"
+  ],
+  [
+   19,
+   null,
+   [
+    "sandiego",
+    "sanpasqual"
+   ],
+   "Inland to San Pasquale"
+  ],
+  [
+   22,
+   null,
+   [
+    "sanpasqual",
+    "saboba"
+   ],
+   "North to the San Jacinto Valley"
+  ]
+ ]
+}

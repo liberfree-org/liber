@@ -1,0 +1,338 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Oswego River to the Thousand Islands.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "falls",
+ "author": "Cooper",
+ "view": {
+  "center": [
+   -76.8,
+   43.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "New York",
+   "about": "The seaport Cap calls York, his home after a life at sea.",
+   "zoom": 6,
+   "named": [
+    "c003-p0056",
+    "c004-p0007",
+    "c010-p0028",
+    "c012-p0007",
+    "c014-p0140",
+    "c015-p0057",
+    "c016-p0116",
+    "c020-p0037",
+    "c031-p0038"
+   ],
+   "first": "c003-p0056"
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.652,
+   "lon": -73.757,
+   "region": "New York",
+   "about": "The town on the Hudson where journeys into the western wilderness began.",
+   "zoom": 7,
+   "named": [
+    "c002-p0015",
+    "c010-p0041",
+    "c025-p0064",
+    "c028-p0039"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "mohawk",
+   "name": "Mohawk River",
+   "lat": 43.08,
+   "lon": -75.0,
+   "region": "New York",
+   "about": "The river route west from Albany. The point marked is only a rough spot along it.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0023",
+    "c004-p0002",
+    "c006-p0073",
+    "c016-p0018",
+    "c020-p0021",
+    "c021-p0095",
+    "c031-p0038"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "falls",
+   "name": "Oswego River",
+   "lat": 43.32,
+   "lon": -76.42,
+   "region": "New York",
+   "about": "The river of falls and rapids the travelers descend by canoe. Marked near its falls, at today’s Fulton.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0031",
+    "c008-p0036",
+    "c013-p0066"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "oswego",
+   "name": "Fort Oswego",
+   "lat": 43.46,
+   "lon": -76.51,
+   "region": "New York",
+   "about": "A British frontier post at the mouth of the Oswego River.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0064",
+    "c004-p0002",
+    "c005-p0002",
+    "c006-p0022",
+    "c007-p0002",
+    "c008-p0036",
+    "c009-p0003",
+    "c010-p0003",
+    "c011-p0003",
+    "c012-p0002",
+    "c013-p0066",
+    "c015-p0017",
+    "c016-p0120",
+    "c020-p0027",
+    "c021-p0070",
+    "c024-p0071",
+    "c026-p0003",
+    "c027-p0020",
+    "c028-p0003",
+    "c030-p0055",
+    "c031-p0019"
+   ],
+   "first": "c003-p0064"
+  },
+  {
+   "id": "lake",
+   "name": "Lake Ontario",
+   "lat": 43.65,
+   "lon": -77.8,
+   "region": "The lake and the St. Lawrence",
+   "about": "The broad lake where the cutter Scud sails, and where a gale can raise a sea.",
+   "zoom": 6,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0004",
+    "c002-p0032",
+    "c003-p0005",
+    "c004-p0002",
+    "c005-p0049",
+    "c006-p0073",
+    "c007-p0028",
+    "c009-p0026",
+    "c010-p0009",
+    "c013-p0008",
+    "c014-p0013",
+    "c015-p0013",
+    "c017-p0020",
+    "c018-p0019",
+    "c020-p0003",
+    "c026-p0030",
+    "c031-p0038"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara",
+   "lat": 43.263,
+   "lon": -79.063,
+   "region": "New York",
+   "about": "The French fort at the mouth of the Niagara River, with the great falls upstream.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0031",
+    "c017-p0023",
+    "c019-p0009",
+    "c020-p0005",
+    "c029-p0050"
+   ],
+   "first": "c004-p0031"
+  },
+  {
+   "id": "frontenac",
+   "name": "Frontenac",
+   "lat": 44.23,
+   "lon": -76.48,
+   "region": "The lake and the St. Lawrence",
+   "about": "The French fort and harbor at the head of the St. Lawrence, now Kingston, Ontario.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0031",
+    "c013-p0050",
+    "c014-p0078",
+    "c015-p0015",
+    "c016-p0123",
+    "c017-p0061",
+    "c020-p0032",
+    "c021-p0095",
+    "c028-p0003"
+   ],
+   "first": "c009-p0031"
+  },
+  {
+   "id": "islands",
+   "name": "Thousand Islands",
+   "lat": 44.33,
+   "lon": -75.95,
+   "region": "The lake and the St. Lawrence",
+   "about": "A maze of islands in the upper St. Lawrence, hiding the small British station. The station’s island cannot be identified, so the spot is a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0079",
+    "c011-p0055",
+    "c013-p0002",
+    "c016-p0054",
+    "c020-p0051",
+    "c021-p0009"
+   ],
+   "first": "c009-p0079"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "falls"
+  },
+  {
+   "at": "c002-p0015",
+   "kind": "route",
+   "route": [
+    "albany",
+    "mohawk",
+    "falls"
+   ],
+   "label": "Mabel’s journey west"
+  },
+  {
+   "at": "c004-p0031",
+   "kind": "route",
+   "route": [
+    "falls",
+    "oswego"
+   ],
+   "label": "Down the river to the fort"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "oswego"
+  },
+  {
+   "at": "c009-p0031",
+   "kind": "mention",
+   "place": "frontenac"
+  },
+  {
+   "at": "c009-p0079",
+   "kind": "mention",
+   "place": "islands"
+  },
+  {
+   "at": "c014-p0107",
+   "kind": "route",
+   "route": [
+    "oswego",
+    "lake"
+   ],
+   "label": "The Scud puts out"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c017-p0023",
+   "kind": "route",
+   "route": [
+    "lake",
+    "niagara"
+   ],
+   "label": "Driven westward by the gale"
+  },
+  {
+   "at": "c020-p0037",
+   "kind": "route",
+   "route": [
+    "niagara",
+    "oswego",
+    "islands"
+   ],
+   "label": "To the station among the islands"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "islands"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c031-p0038",
+   "kind": "route",
+   "route": [
+    "oswego",
+    "albany",
+    "new-york"
+   ],
+   "label": "Later years"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "James",
+ "description": "From Vevey and Chillon on Lake Geneva to Rome, with a look back to Schenectady.",
+ "start": "vevey",
+ "view": {
+  "center": [
+   7.5,
+   45.5
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "switzerland",
+   "Switzerland",
+   [
+    "Switzerland"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "america",
+   "Back home",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "lat": 46.46,
+   "lon": 6.843,
+   "region": "Switzerland",
+   "names": [
+    "Vevey"
+   ],
+   "about": "A resort town on Lake Geneva, where the story opens at the Trois Couronnes hotel.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chillon",
+   "name": "The Castle of Chillon",
+   "lat": 46.414,
+   "lon": 6.927,
+   "region": "Switzerland",
+   "names": [
+    "Chillon"
+   ],
+   "about": "The island castle at the end of the lake, a favorite excursion by steamer or carriage.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Switzerland",
+   "names": [
+    "Geneva"
+   ],
+   "about": "The strict old city at the other end of the lake, where Winterbourne lives.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.377,
+   "lon": 8.541,
+   "region": "Switzerland",
+   "names": [
+    "Zurich"
+   ],
+   "about": "The city Mrs. Miller prefers to Rome.",
+   "zoom": 7
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.486,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "The winter’s scene: the Via Gregoriana, the Pincian Gardens, St. Peter’s, the Palatine, and the Colosseum.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "schenectady",
+   "name": "Schenectady",
+   "lat": 42.814,
+   "lon": -73.94,
+   "region": "America",
+   "names": [
+    "Schenectady"
+   ],
+   "about": "The Millers’ home town in New York State.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "vevey"
+  ],
+  [
+   1,
+   "Two days afterward he went off with her",
+   "chillon"
+  ],
+  [
+   1,
+   "In the evening Winterbourne mentioned",
+   "vevey"
+  ],
+  [
+   2,
+   null,
+   "rome"
+  ],
+  [
+   2,
+   "the following summer he again met his aunt",
+   "vevey"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "Two days afterward he went off with her",
+   [
+    "vevey",
+    "chillon"
+   ],
+   "By steamer to Chillon"
+  ],
+  [
+   2,
+   null,
+   [
+    "geneva",
+    "rome"
+   ],
+   "Winterbourne goes to Rome"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "My father’s in Schenectady",
+   "schenectady"
+  ],
+  [
+   2,
+   "I think Zurich is lovely",
+   "zurich"
+  ],
+  [
+   1,
+   "Geneva having been for a long time",
+   "geneva"
+  ]
+ ]
+}

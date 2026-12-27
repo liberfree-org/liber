@@ -1,0 +1,502 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Ramona’s Southern California, from the Moreno ranch to Temecula, San Diego, and San Jacinto Mountain.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ranch",
+ "author": "Jackson",
+ "view": {
+  "center": [
+   -117.9,
+   33.8
+  ],
+  "zoom": 7,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ranch",
+   "name": "The Moreno ranch",
+   "lat": 34.407,
+   "lon": -118.758,
+   "region": "North",
+   "about": "An invented ranch. It is placed at Rancho Camulos, which Jackson visited and which is often named as her model.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0002",
+    "c004-p0006",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0036",
+    "c015-p0048",
+    "c017-p0072",
+    "c019-p0018",
+    "c021-p0018",
+    "c026-p0078"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "santabarbara",
+   "name": "Santa Barbara",
+   "lat": 34.438,
+   "lon": -119.714,
+   "region": "North",
+   "about": "Its mission is one of the last homes of the Franciscan friars.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0031",
+    "c002-p0018",
+    "c003-p0005",
+    "c004-p0001",
+    "c006-p0022",
+    "c008-p0041",
+    "c010-p0065",
+    "c013-p0026",
+    "c014-p0032",
+    "c015-p0015",
+    "c018-p0043",
+    "c020-p0034",
+    "c021-p0021",
+    "c025-p0007",
+    "c026-p0085"
+   ],
+   "first": "c001-p0031"
+  },
+  {
+   "id": "ventura",
+   "name": "Ventura",
+   "lat": 34.281,
+   "lon": -119.295,
+   "region": "North",
+   "about": "The nearest town down the river from the ranch.",
+   "zoom": 7,
+   "named": [
+    "c001-p0031",
+    "c006-p0004",
+    "c009-p0031",
+    "c016-p0030",
+    "c021-p0041"
+   ],
+   "first": "c001-p0031"
+  },
+  {
+   "id": "monterey",
+   "name": "Monterey",
+   "lat": 36.6,
+   "lon": -121.895,
+   "region": "North",
+   "about": "The old Spanish and Mexican capital on the coast.",
+   "zoom": 7,
+   "named": [
+    "c002-p0015",
+    "c003-p0003",
+    "c004-p0020",
+    "c008-p0041",
+    "c013-p0006",
+    "c021-p0057",
+    "c025-p0001",
+    "c026-p0096"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "losangeles",
+   "name": "Los Angeles",
+   "lat": 34.056,
+   "lon": -118.24,
+   "region": "North",
+   "about": "The chief town of the south.",
+   "zoom": 7,
+   "named": [
+    "c003-p0012",
+    "c005-p0024",
+    "c006-p0047",
+    "c008-p0041",
+    "c013-p0006",
+    "c014-p0069",
+    "c015-p0049",
+    "c020-p0050",
+    "c022-p0003",
+    "c026-p0086"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "sanluisrey",
+   "name": "San Luis Rey",
+   "lat": 33.232,
+   "lon": -117.32,
+   "region": "South",
+   "about": "The mission where Father Peyri taught Alessandro’s father.",
+   "zoom": 7,
+   "named": [
+    "c002-p0017",
+    "c005-p0011",
+    "c006-p0034",
+    "c007-p0003",
+    "c016-p0034",
+    "c018-p0045",
+    "c019-p0018",
+    "c020-p0003",
+    "c025-p0006"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "temecula",
+   "name": "Temecula",
+   "lat": 33.493,
+   "lon": -117.148,
+   "region": "South",
+   "about": "Alessandro’s home village in an inland valley.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c004-p0044",
+    "c005-p0011",
+    "c006-p0040",
+    "c007-p0009",
+    "c010-p0029",
+    "c012-p0010",
+    "c013-p0020",
+    "c014-p0013",
+    "c015-p0031",
+    "c016-p0005",
+    "c017-p0024",
+    "c018-p0037",
+    "c019-p0011",
+    "c020-p0014",
+    "c021-p0002",
+    "c022-p0009",
+    "c023-p0053",
+    "c025-p0009"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "pachanga",
+   "name": "Pachanga",
+   "lat": 33.455,
+   "lon": -117.1,
+   "region": "South",
+   "about": "A dry canyon near Temecula.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0085",
+    "c015-p0031",
+    "c017-p0047",
+    "c018-p0005",
+    "c019-p0029"
+   ],
+   "first": "c014-p0085"
+  },
+  {
+   "id": "sandiego",
+   "name": "San Diego",
+   "lat": 32.755,
+   "lon": -117.196,
+   "region": "South",
+   "about": "The old town by the harbor, where the first of Serra’s California missions was founded.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0021",
+    "c003-p0003",
+    "c004-p0020",
+    "c005-p0036",
+    "c008-p0065",
+    "c014-p0075",
+    "c015-p0041",
+    "c016-p0034",
+    "c017-p0067",
+    "c018-p0022",
+    "c019-p0005",
+    "c020-p0049",
+    "c022-p0038",
+    "c024-p0017",
+    "c025-p0009",
+    "c026-p0015"
+   ],
+   "first": "c002-p0021"
+  },
+  {
+   "id": "sanpasqual",
+   "name": "San Pasquale",
+   "lat": 33.091,
+   "lon": -116.99,
+   "region": "South",
+   "about": "An Indian village in a valley walled by hills (today spelled San Pasqual).",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0034",
+    "c017-p0092",
+    "c018-p0029",
+    "c019-p0004",
+    "c020-p0001",
+    "c022-p0009",
+    "c023-p0038",
+    "c024-p0001",
+    "c025-p0036",
+    "c026-p0084"
+   ],
+   "first": "c016-p0034"
+  },
+  {
+   "id": "sanbernardino",
+   "name": "San Bernardino",
+   "lat": 34.108,
+   "lon": -117.29,
+   "region": "Inland",
+   "about": "A growing town and the seat of the Indian Agency.",
+   "zoom": 7,
+   "named": [
+    "c018-p0076",
+    "c019-p0048",
+    "c022-p0005",
+    "c023-p0006",
+    "c024-p0007",
+    "c025-p0065",
+    "c026-p0026"
+   ],
+   "first": "c018-p0076"
+  },
+  {
+   "id": "saboba",
+   "name": "Saboba",
+   "lat": 33.787,
+   "lon": -116.92,
+   "region": "Inland",
+   "about": "A village in the San Jacinto Valley, at the foot of the mountain (today spelled Soboba).",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c022-p0009",
+    "c023-p0001",
+    "c024-p0007"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "mountain",
+   "name": "San Jacinto Mountain",
+   "lat": 33.814,
+   "lon": -116.679,
+   "region": "Inland",
+   "about": "The great peak above the valley. The story’s own spots on its slopes are invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c020-p0115",
+    "c022-p0009",
+    "c023-p0050",
+    "c024-p0021"
+   ],
+   "first": "c020-p0115"
+  },
+  {
+   "id": "cahuilla",
+   "name": "The Cahuilla village",
+   "lat": 33.74,
+   "lon": -116.72,
+   "region": "Inland",
+   "about": "A small village high on the mountain, placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c024-p0020",
+    "c025-p0105",
+    "c026-p0015"
+   ],
+   "first": "c024-p0020"
+  },
+  {
+   "id": "capistrano",
+   "name": "San Juan Capistrano",
+   "lat": 33.502,
+   "lon": -117.663,
+   "region": "South",
+   "about": "A mission town near the coast.",
+   "zoom": 7,
+   "named": [
+    "c018-p0037",
+    "c025-p0009"
+   ],
+   "first": "c018-p0037"
+  },
+  {
+   "id": "mexico",
+   "name": "Mexico City",
+   "lat": 19.433,
+   "lon": -99.133,
+   "region": "Beyond",
+   "about": "The capital of Mexico.",
+   "zoom": 5,
+   "named": [
+    "c026-p0109"
+   ],
+   "first": "c026-p0109"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c017-p0030",
+   "kind": "scene",
+   "place": "temecula"
+  },
+  {
+   "at": "c018-h",
+   "kind": "route",
+   "route": [
+    "temecula",
+    "sandiego"
+   ],
+   "label": "Down toward the coast by night"
+  },
+  {
+   "at": "c018-p0057",
+   "kind": "scene",
+   "place": "sandiego"
+  },
+  {
+   "at": "c019-h",
+   "kind": "route",
+   "route": [
+    "sandiego",
+    "sanpasqual"
+   ],
+   "label": "Inland to San Pasquale"
+  },
+  {
+   "at": "c019-p0048",
+   "kind": "scene",
+   "place": "sanpasqual"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "scene",
+   "place": "santabarbara"
+  },
+  {
+   "at": "c021-p0069",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "sanpasqual"
+  },
+  {
+   "at": "c022-h",
+   "kind": "route",
+   "route": [
+    "sanpasqual",
+    "saboba"
+   ],
+   "label": "North to the San Jacinto Valley"
+  },
+  {
+   "at": "c022-p0010",
+   "kind": "scene",
+   "place": "saboba"
+  },
+  {
+   "at": "c023-p0085",
+   "kind": "scene",
+   "place": "mountain"
+  },
+  {
+   "at": "c024-p0021",
+   "kind": "scene",
+   "place": "cahuilla"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "monterey"
+  },
+  {
+   "at": "c025-p0036",
+   "kind": "scene",
+   "place": "temecula"
+  },
+  {
+   "at": "c025-p0045",
+   "kind": "scene",
+   "place": "sanpasqual"
+  },
+  {
+   "at": "c025-p0065",
+   "kind": "scene",
+   "place": "sanbernardino"
+  },
+  {
+   "at": "c025-p0112",
+   "kind": "scene",
+   "place": "cahuilla"
+  },
+  {
+   "at": "c026-p0061",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c026-p0096",
+   "kind": "scene",
+   "place": "monterey"
+  },
+  {
+   "at": "c026-p0109",
+   "kind": "scene",
+   "place": "mexico"
+  }
+ ]
+}

@@ -623,6 +623,8 @@ writeFileSync(join(dist, "paths", "index.html"), page({
 <script defer src="../account.js"></script>
 <script defer src="../progress.js"></script>`,
 }));
+// Plain text with [title](https://...) links, as in a step's sources.
+const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
 for (const p of pathsData.paths) {
   const dir = join(dist, "paths", p.slug);
   mkdirSync(dir, { recursive: true });
@@ -631,7 +633,7 @@ for (const p of pathsData.paths) {
     return `<li class="step${b.status === "live" ? "" : " soon"}">
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n" data-n="${i + 1}">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
-      <p>${esc(s.why)}</p>
+      <p>${esc(s.why)}</p>${s.praise ? `<p class="praise">${esc(s.praise)}</p><p class="praise-src">${s.sources.split("](").length > 2 ? "Sources" : "Source"}: ${linked(s.sources)}</p>` : ""}
       <div class="pg-row">${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}${finishButton(b.slug, "small ")}</div></div>
     </li>`;
   }).join("");
