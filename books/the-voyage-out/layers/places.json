@@ -3,7 +3,7 @@
  "kind": "places",
  "id": "places",
  "title": "Story map",
- "description": "The real places of The Voyage Out: the Thames at Waterloo Bridge, Richmond, Cambridge, Lisbon and the other cities the characters pass through or remember. Santa Marina is fictional and is not shown.",
+ "description": "The real places of The Voyage Out, from the Thames to Lisbon and the cities the characters remember, with the invented port of Santa Marina placed by guesswork.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Santa Marina and its mountain and river are invented and are not placed on the map.",
  "ai": true,
  "licence": "CC-BY-4.0",
@@ -41,6 +41,27 @@
    "first": "c001-h"
   },
   {
+   "id": "santa-marina",
+   "major": true,
+   "name": "Santa Marina",
+   "lat": -1.0,
+   "lon": -48.0,
+   "region": "South America",
+   "about": "The port on the South American coast where the English settle: the villa, the hotel, and the start of the river journey. It is invented, and the text does not say exactly where it is, so its position near the Amazon is a guess.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c001-p0114",
+    "c007-p0006",
+    "c008-p0022",
+    "c009-p0083",
+    "c010-p0050",
+    "c017-p0001",
+    "c020-p0003"
+   ],
+   "first": "c001-p0114"
+  },
+  {
    "id": "richmond",
    "name": "Richmond",
    "lat": 51.4613,
@@ -65,7 +86,7 @@
    "lon": 0.1218,
    "region": "England",
    "zoom": 7,
-   "about": "The university town where Ridley Ambrose, Richard Dalloway and St. John Hirst all studied or taught.",
+   "about": "The university town where Ridley Ambrose was once a don, Terence Hewet spent two terms, and St. John Hirst is now a fellow.",
    "named": [
     "c001-p0078",
     "c003-p0056",
@@ -102,7 +123,7 @@
    "lon": 1.3134,
    "region": "England",
    "zoom": 7,
-   "about": "The Kent port with the white cliffs, remembered as the first sight of England on returning from abroad.",
+   "about": "The Kent port under the white cliffs, the first sight of England for many travelers returning from abroad.",
    "named": [
     "c023-p0025"
    ],
@@ -120,7 +141,7 @@
    "named": [
     "c003-p0002"
    ],
-   "first": "c003-p0002"
+   "first": "c003-h"
   },
   {
    "id": "madrid",
@@ -142,7 +163,7 @@
    "lon": 12.3155,
    "region": "Continent",
    "zoom": 7,
-   "about": "Remembered by a character as the place of a ruined honeymoon.",
+   "about": "Where Mrs. Thornbury spent six weeks of her honeymoon ill with typhoid.",
    "named": [
     "c024-p0020"
    ],
@@ -173,6 +194,11 @@
    "at": "c002-p0007",
    "kind": "mention",
    "place": "richmond"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lisbon"
   },
   {
    "at": "c003-p0002",
@@ -208,9 +234,94 @@
    "place": "cambridge"
   },
   {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
    "at": "c010-p0084",
    "kind": "mention",
    "place": "oxford"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "santa-marina"
   },
   {
    "at": "c023-p0025",
@@ -218,14 +329,34 @@
    "place": "dover"
   },
   {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
    "at": "c024-p0020",
    "kind": "mention",
    "place": "venice"
   },
   {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "santa-marina"
+  },
+  {
    "at": "c026-p0077",
    "kind": "mention",
    "place": "moscow"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "santa-marina"
   }
  ]
 }

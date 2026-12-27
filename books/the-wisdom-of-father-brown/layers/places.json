@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "scarborough",
+ "trail": false,
  "author": "Chesterton",
  "view": {
   "center": [
@@ -24,6 +25,22 @@
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
  },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
  "places": [
   {
    "id": "london",
@@ -31,7 +48,7 @@
    "lat": 51.508,
    "lon": -0.128,
    "region": "England",
-   "about": "The theater in the Adelphi, the Temple Gardens, and the long street where Father Brown watches from a tavern window are all here.",
+   "about": "The theater in the Adelphi, the Temple Gardens, and the tavern window are all here. The unnamed suburb of Colonel Cray’s story is marked here too.",
    "zoom": 7,
    "major": true,
    "named": [
@@ -228,6 +245,32 @@
     "c013-p0001"
    ],
    "first": "c013-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "about": "University city where Boulnois’s theory has a following.",
+   "zoom": 7,
+   "named": [
+    "c012-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "England",
+   "about": "Old seaside resort on the Sussex coast, busy even in winter.",
+   "zoom": 7,
+   "named": [
+    "c010-p0006"
+   ],
+   "first": "c010-p0006"
   }
  ],
  "items": [
@@ -272,6 +315,11 @@
    "place": "wales"
   },
   {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
    "at": "c008-p0016",
    "kind": "scene",
    "place": "devon"
@@ -287,9 +335,19 @@
    "place": "seawood"
   },
   {
+   "at": "c010-p0006",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
    "at": "c010-p0065",
    "kind": "mention",
    "place": "epsom"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "london"
   },
   {
    "at": "c011-p0055",
@@ -305,6 +363,11 @@
    "at": "c012-h",
    "kind": "scene",
    "place": "cumnor"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "mention",
+   "place": "oxford"
   },
   {
    "at": "c013-h",

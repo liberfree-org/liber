@@ -1,0 +1,668 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Barry’s wanderings from Ireland to the German wars, the gaming courts, and London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bradys",
+ "trail": false,
+ "author": "Thackeray",
+ "view": {
+  "center": [
+   2.0,
+   51.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bradys",
+   "name": "Castle Brady",
+   "lat": 52.15,
+   "lon": -9.65,
+   "region": "ireland",
+   "about": "The Bradys’ house. Barry grows up close by, at Barryville in Brady’s Town. All are invented; Barry puts it in County Kerry, so it is placed roughly there.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0004",
+    "c003-p0015",
+    "c004-p0002",
+    "c005-p0016",
+    "c008-p0004",
+    "c014-p0009",
+    "c015-p0004",
+    "c016-p0015"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lyndon",
+   "name": "Castle Lyndon",
+   "lat": 52.2,
+   "lon": -9.35,
+   "region": "ireland",
+   "about": "The Irish seat of the Lyndons, on land Barry says once belonged to his family. Invented, and placed roughly.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c002-p0012",
+    "c014-p0005",
+    "c015-p0028",
+    "c016-p0008",
+    "c017-p0012",
+    "c018-p0029",
+    "c019-p0012",
+    "c020-p0001"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "carlow",
+   "name": "Carlow",
+   "lat": 52.836,
+   "lon": -6.926,
+   "region": "ireland",
+   "about": "A county town with an inn on the road to Dublin.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c004-p0001",
+    "c015-p0002"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "bray",
+   "name": "Bray",
+   "lat": 53.201,
+   "lon": -6.099,
+   "region": "ireland",
+   "about": "A small seaside town just south of Dublin.",
+   "zoom": 10,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c015-p0004",
+    "c016-p0009"
+   ],
+   "first": "c015-p0004"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.267,
+   "region": "ireland",
+   "about": "The Irish capital, with its Castle, its university, and its card tables.",
+   "zoom": 11,
+   "major": true,
+   "approx": false,
+   "named": [
+    "c001-p0005",
+    "c002-p0012",
+    "c003-p0062",
+    "c004-p0001",
+    "c005-p0007",
+    "c006-p0044",
+    "c007-p0002",
+    "c008-p0005",
+    "c015-p0001",
+    "c016-p0004",
+    "c017-p0009",
+    "c018-p0028",
+    "c019-p0020",
+    "c020-p0003"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "cuxhaven",
+   "name": "Cuxhaven",
+   "lat": 53.866,
+   "lon": 8.694,
+   "region": "germany",
+   "about": "A port at the mouth of the Elbe, where British troops landed for the war in Germany.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c005-p0021"
+   ],
+   "first": "c005-p0021"
+  },
+  {
+   "id": "minden",
+   "name": "Minden",
+   "lat": 52.289,
+   "lon": 8.917,
+   "region": "germany",
+   "about": "A town on the Weser, scene of an allied victory over the French in 1759.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c003-p0064",
+    "c005-p0023",
+    "c006-p0001",
+    "c019-p0012"
+   ],
+   "first": "c003-p0064"
+  },
+  {
+   "id": "warburg",
+   "name": "Warburg",
+   "lat": 51.49,
+   "lon": 9.146,
+   "region": "germany",
+   "about": "A hill town in Westphalia, scene of a battle in 1760.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "cassel",
+   "name": "Cassel",
+   "lat": 51.313,
+   "lon": 9.481,
+   "region": "germany",
+   "about": "The chief town of Hesse-Cassel, now spelled Kassel.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c006-p0003"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "fulda",
+   "name": "Fulda",
+   "lat": 50.554,
+   "lon": 9.677,
+   "region": "germany",
+   "about": "A cathedral town ruled by a prince-bishop.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c007-p0017"
+   ],
+   "first": "c007-p0017"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.517,
+   "lon": 13.39,
+   "region": "germany",
+   "about": "The capital of Frederick the Great’s Prussia, full of soldiers and police spies.",
+   "zoom": 10,
+   "major": true,
+   "approx": false,
+   "named": [
+    "c006-p0035",
+    "c007-p0043",
+    "c008-p0003",
+    "c009-p0004",
+    "c010-p0011",
+    "c011-p0002",
+    "c012-p0004",
+    "c014-p0001"
+   ],
+   "first": "c006-p0035"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.74,
+   "region": "germany",
+   "about": "The capital of Saxony, beyond the reach of Prussian officers.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c010-p0020"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "mannheim",
+   "name": "Mannheim",
+   "lat": 49.489,
+   "lon": 8.467,
+   "region": "germany",
+   "about": "A city on the Rhine, then in the Palatinate.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c010-p0052",
+    "c011-p0003"
+   ],
+   "first": "c010-p0052"
+  },
+  {
+   "id": "duchyx",
+   "name": "The Duchy of X———",
+   "lat": 48.9,
+   "lon": 9.19,
+   "region": "germany",
+   "about": "A small German court that Barry refuses to name. It is placed roughly, in the southwest.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c001-p0005",
+    "c011-p0003"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "spa",
+   "name": "Spa",
+   "lat": 50.492,
+   "lon": 5.864,
+   "region": "lowlands",
+   "about": "A fashionable watering place in the hills of what is now Belgium, famous for its waters and its gaming.",
+   "zoom": 9,
+   "major": true,
+   "approx": false,
+   "named": [
+    "c014-p0001",
+    "c016-p0032",
+    "c017-p0051"
+   ],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "lowlands",
+   "about": "A city where gamesters and travelers could live comfortably.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c011-p0009",
+    "c014-p0050",
+    "c016-p0001",
+    "c019-p0047"
+   ],
+   "first": "c011-p0009"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "lowlands",
+   "about": "The French capital, a center of fashion.",
+   "zoom": 9,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c001-p0004",
+    "c009-p0003",
+    "c010-p0025",
+    "c011-p0008",
+    "c012-p0007",
+    "c013-p0002",
+    "c016-p0014",
+    "c018-p0010",
+    "c019-p0015"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "london",
+   "name": "Berkeley Square",
+   "lat": 51.5098,
+   "lon": -0.146,
+   "region": "england",
+   "about": "A grand square in Mayfair, where Lady Lyndon has her London house.",
+   "zoom": 13,
+   "major": true,
+   "approx": false,
+   "named": [
+    "c002-p0015",
+    "c003-p0074",
+    "c006-p0044",
+    "c011-p0005",
+    "c013-p0003",
+    "c014-p0002",
+    "c015-p0006",
+    "c017-p0046",
+    "c018-p0016",
+    "c019-p0004",
+    "c020-p0018"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "hackton",
+   "name": "Hackton Castle",
+   "lat": 50.5,
+   "lon": -3.95,
+   "region": "england",
+   "about": "The Lyndons’ great house in Devonshire. It is invented, and placed roughly near Plymouth.",
+   "zoom": 8,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c018-p0001",
+    "c019-p0012",
+    "c020-p0003"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "england",
+   "about": "A spa town in the west of England, long a resort of fashion.",
+   "zoom": 10,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c002-p0109",
+    "c014-p0006",
+    "c018-p0007",
+    "c020-p0085"
+   ],
+   "first": "c002-p0109"
+  },
+  {
+   "id": "grays",
+   "name": "Gray’s Inn",
+   "lat": 51.5195,
+   "lon": -0.1125,
+   "region": "england",
+   "about": "One of the London Inns of Court, where lawyers have their chambers.",
+   "zoom": 14,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c020-p0053"
+   ],
+   "first": "c020-p0053"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Prison",
+   "lat": 51.5148,
+   "lon": -0.1048,
+   "region": "england",
+   "about": "A London prison that held many debtors.",
+   "zoom": 15,
+   "major": false,
+   "approx": false,
+   "named": [
+    "c020-p0079"
+   ],
+   "first": "c020-p0079"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bradys"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "carlow"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "scene",
+   "place": "cuxhaven"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "route",
+   "route": [
+    "cuxhaven",
+    "minden"
+   ],
+   "label": "Barry’s march to the war"
+  },
+  {
+   "at": "c005-p0024",
+   "kind": "scene",
+   "place": "minden"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "warburg"
+  },
+  {
+   "at": "c006-p0034",
+   "kind": "mention",
+   "place": "cassel"
+  },
+  {
+   "at": "c007-p0017",
+   "kind": "scene",
+   "place": "fulda"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "berlin"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "berlin"
+  },
+  {
+   "at": "c010-p0021",
+   "kind": "scene",
+   "place": "dresden"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "scene",
+   "place": "duchyx"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "mention",
+   "place": "mannheim"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "duchyx"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "duchyx"
+  },
+  {
+   "at": "c013-p0004",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c014-p0004",
+   "kind": "scene",
+   "place": "spa"
+  },
+  {
+   "at": "c014-p0050",
+   "kind": "mention",
+   "place": "brussels"
+  },
+  {
+   "at": "c014-p0053",
+   "kind": "route",
+   "route": [
+    "brussels",
+    "dublin"
+   ],
+   "label": "The return to Ireland"
+  },
+  {
+   "at": "c015-p0021",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "mention",
+   "place": "bray"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c017-p0048",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c017-p0048",
+   "kind": "route",
+   "route": [
+    "dublin",
+    "london"
+   ],
+   "label": "The pursuit to London"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "hackton"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "hackton"
+   ],
+   "label": "The journey to Devonshire"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "hackton"
+  },
+  {
+   "at": "c019-p0046",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c019-p0050",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c019-p0058",
+   "kind": "scene",
+   "place": "lyndon"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "lyndon"
+  },
+  {
+   "at": "c020-p0060",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c020-p0060",
+   "kind": "route",
+   "route": [
+    "lyndon",
+    "london"
+   ],
+   "label": "The last journey to London"
+  },
+  {
+   "at": "c020-p0062",
+   "kind": "scene",
+   "place": "grays"
+  },
+  {
+   "at": "c020-p0079",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c020-p0085",
+   "kind": "mention",
+   "place": "bath"
+  }
+ ]
+}

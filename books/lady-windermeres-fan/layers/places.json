@@ -1,0 +1,254 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Mayfair and St. James’s of the play, and the places abroad its people talk about.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "carlton",
+ "trail": false,
+ "author": "Wilde",
+ "view": {
+  "center": [
+   -0.14,
+   51.508
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "carlton",
+   "name": "Carlton House Terrace",
+   "lat": 51.5064,
+   "lon": -0.1322,
+   "region": "London",
+   "about": "The Windermeres’ town house, overlooking St. James’s Park.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street",
+   "lat": 51.5068,
+   "lon": -0.1487,
+   "region": "London",
+   "about": "The Mayfair street where Mrs. Erlynne has taken a house.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0126"
+   ],
+   "first": "c004-p0126"
+  },
+  {
+   "id": "fo",
+   "name": "The Foreign Office",
+   "lat": 51.5031,
+   "lon": -0.128,
+   "region": "London",
+   "about": "Scene of the previous night’s reception, where Lord Darlington paid his compliments.",
+   "zoom": 15,
+   "named": [
+    "c004-p0023"
+   ],
+   "first": "c004-p0023"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "Where Society drives in the afternoon.",
+   "zoom": 13,
+   "named": [
+    "c004-p0126",
+    "c005-p0090"
+   ],
+   "first": "c004-p0126"
+  },
+  {
+   "id": "grosvenor",
+   "name": "Grosvenor Square",
+   "lat": 51.5116,
+   "lon": -0.1515,
+   "region": "London",
+   "about": "The square the Duchess thinks healthier than Australia.",
+   "zoom": 15,
+   "named": [
+    "c005-p0156"
+   ],
+   "first": "c005-p0156"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Country",
+   "about": "Where the Duchess’s son was at university.",
+   "zoom": 9,
+   "named": [
+    "c004-p0130"
+   ],
+   "first": "c004-p0130"
+  },
+  {
+   "id": "homburg",
+   "name": "Homburg",
+   "lat": 50.227,
+   "lon": 8.618,
+   "region": "Further",
+   "about": "A German spa town where the Duchess advises taking a straying husband.",
+   "zoom": 7,
+   "named": [
+    "c004-p0128",
+    "c005-p0140"
+   ],
+   "first": "c004-p0128"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Further",
+   "about": "Mrs. Erlynne recalls Prince Doria’s terrace there.",
+   "zoom": 7,
+   "named": [
+    "c005-p0086"
+   ],
+   "first": "c005-p0086"
+  },
+  {
+   "id": "wiesbaden",
+   "name": "Wiesbaden",
+   "lat": 50.082,
+   "lon": 8.24,
+   "region": "Further",
+   "about": "A German spa town, scene of a story about Mrs. Erlynne.",
+   "zoom": 7,
+   "named": [
+    "c006-p0084"
+   ],
+   "first": "c006-p0084"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "region": "Further",
+   "about": "Mr. Hopper’s home.",
+   "zoom": 5,
+   "major": true,
+   "named": [
+    "c005-p0021"
+   ],
+   "first": "c005-p0021"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c004-p0023",
+   "kind": "mention",
+   "place": "fo"
+  },
+  {
+   "at": "c004-p0126",
+   "kind": "mention",
+   "place": "curzon"
+  },
+  {
+   "at": "c004-p0126",
+   "kind": "mention",
+   "place": "hydepark"
+  },
+  {
+   "at": "c004-p0128",
+   "kind": "mention",
+   "place": "homburg"
+  },
+  {
+   "at": "c004-p0130",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c005-p0086",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c005-p0156",
+   "kind": "mention",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c006-p0084",
+   "kind": "mention",
+   "place": "wiesbaden"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "carlton"
+  }
+ ]
+}
