@@ -1,0 +1,1539 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Cruise map",
+ "description": "Every anchorage, channel, and leg of the cruise, from Flensburg to the Frisian sands.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and those of sands and channels are approximate (the sands have shifted since 1903). Routes join the stopping places in order and do not follow the actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Childers",
+ "view": {
+  "center": [
+   7.8,
+   53.9
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.134,
+   "region": "England",
+   "about": "Carruthers’s chambers in Pall Mall and his desk at the Foreign Office.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0008",
+    "c005-p0006",
+    "c008-p0017",
+    "c010-p0005",
+    "c011-p0034",
+    "c012-p0020",
+    "c015-p0015",
+    "c022-p0107",
+    "c023-p0025",
+    "c025-p0135",
+    "c026-p0108",
+    "c027-p0009",
+    "c030-p0101"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "Where Davies’s cruise began.",
+   "named": [
+    "c005-p0004",
+    "c006-p0015",
+    "c007-p0016",
+    "c018-p0117"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham",
+   "lat": 51.381,
+   "lon": 0.524,
+   "region": "England",
+   "about": "Royal Navy dockyard in Kent.",
+   "named": [
+    "c024-p0034",
+    "c025-p0025",
+    "c027-p0014",
+    "c030-p0036"
+   ],
+   "first": "c024-p0034"
+  },
+  {
+   "id": "wash",
+   "name": "The Wash",
+   "lat": 52.95,
+   "lon": 0.25,
+   "region": "England",
+   "about": "The broad, shallow bay between Lincolnshire and Norfolk.",
+   "approx": true,
+   "named": [
+    "c015-p0009",
+    "c030-p0038",
+    "c031-p0012"
+   ],
+   "first": "c015-p0009"
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.233,
+   "lon": 2.92,
+   "region": "The Netherlands",
+   "about": "Davies’s first port across the Channel, in Belgium.",
+   "named": [
+    "c006-p0015",
+    "c007-p0016"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "flushing",
+   "name": "Flushing (Vlissingen)",
+   "lat": 51.443,
+   "lon": 3.573,
+   "region": "The Netherlands",
+   "about": "Dutch port for the steamer from England.",
+   "named": [
+    "c003-p0008",
+    "c004-p0001"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.378,
+   "lon": 4.9,
+   "region": "The Netherlands",
+   "about": "Where Davies came out of the Dutch canals.",
+   "named": [
+    "c006-p0021",
+    "c007-p0017",
+    "c021-p0074",
+    "c026-p0037",
+    "c027-p0009"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "terschelling",
+   "name": "Terschelling",
+   "lat": 53.362,
+   "lon": 5.215,
+   "region": "The Netherlands",
+   "about": "Dutch island where Morrison left the yacht.",
+   "named": [
+    "c006-p0049",
+    "c009-p0033"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "rottum",
+   "name": "Rottum",
+   "lat": 53.54,
+   "lon": 6.58,
+   "region": "The Netherlands",
+   "about": "The easternmost Dutch island, a wafer of sand across the Ems.",
+   "named": [
+    "c006-p0053",
+    "c030-p0092"
+   ],
+   "first": "c006-p0053"
+  },
+  {
+   "id": "delfzijl",
+   "name": "Delfzijl",
+   "lat": 53.332,
+   "lon": 6.925,
+   "region": "The Netherlands",
+   "about": "Dutch port on the Ems.",
+   "named": [
+    "c019-p0062",
+    "c025-p0004",
+    "c030-p0092"
+   ],
+   "first": "c019-p0062"
+  },
+  {
+   "id": "oostmahorn",
+   "name": "Oostmahorn",
+   "lat": 53.382,
+   "lon": 6.16,
+   "region": "The Netherlands",
+   "about": "A small harbor hamlet in Dutch Friesland.",
+   "named": [
+    "c030-p0101"
+   ],
+   "first": "c030-p0091"
+  },
+  {
+   "id": "harlingen",
+   "name": "Harlingen",
+   "lat": 53.175,
+   "lon": 5.415,
+   "region": "The Netherlands",
+   "about": "Port with a steamer to London.",
+   "named": [
+    "c030-p0101"
+   ],
+   "first": "c030-p0091"
+  },
+  {
+   "id": "flensburg",
+   "name": "Flensburg",
+   "lat": 54.793,
+   "lon": 9.436,
+   "region": "Baltic coast",
+   "about": "Where Carruthers joins the Dulcibella.",
+   "major": true,
+   "named": [
+    "c003-p0007",
+    "c004-p0002",
+    "c005-p0010",
+    "c006-p0058",
+    "c009-p0020",
+    "c011-p0034",
+    "c012-p0011",
+    "c018-p0101",
+    "c027-p0002"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "ekken",
+   "name": "Ekken Sound (Egernsund)",
+   "lat": 54.908,
+   "lon": 9.608,
+   "region": "Baltic coast",
+   "about": "A narrow strait off Flensburg Fjord.",
+   "named": [
+    "c005-p0016",
+    "c008-p0020"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "sonderburg",
+   "name": "Sonderburg (Sønderborg)",
+   "lat": 54.91,
+   "lon": 9.787,
+   "region": "Baltic coast",
+   "about": "Old town on Als Sound, German in the story and Danish today.",
+   "named": [
+    "c006-p0002",
+    "c007-p0006",
+    "c008-p0007"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "satrup",
+   "name": "Satrup (Sottrup)",
+   "lat": 54.945,
+   "lon": 9.7,
+   "region": "Baltic coast",
+   "about": "A fishing village on the Sound with a hospitable inn.",
+   "approx": true,
+   "named": [
+    "c007-p0020",
+    "c008-p0009"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "augustenburg",
+   "name": "Augustenburg Fjord",
+   "lat": 54.955,
+   "lon": 9.87,
+   "region": "Baltic coast",
+   "about": "An inlet of the island of Als, where Carruthers learns to handle the yacht.",
+   "approx": true,
+   "named": [
+    "c008-p0002"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "schlei",
+   "name": "Schlei Fjord (mouth)",
+   "lat": 54.672,
+   "lon": 10.035,
+   "region": "Baltic coast",
+   "about": "A long inlet with a narrow entrance and a pilot’s house.",
+   "major": true,
+   "named": [
+    "c007-p0021",
+    "c008-h",
+    "c019-p0031",
+    "c020-p0025"
+   ],
+   "first": "c006-p0059"
+  },
+  {
+   "id": "kappeln",
+   "name": "Kappeln",
+   "lat": 54.662,
+   "lon": 9.934,
+   "region": "Baltic coast",
+   "about": "Town up the Schlei.",
+   "named": [
+    "c009-p0008",
+    "c010-p0004"
+   ],
+   "first": "c009-p0008"
+  },
+  {
+   "id": "kiel",
+   "name": "Kiel",
+   "lat": 54.325,
+   "lon": 10.14,
+   "region": "Baltic coast",
+   "about": "German naval port at the head of Kiel Fjord.",
+   "major": true,
+   "named": [
+    "c006-p0059",
+    "c007-p0026",
+    "c009-p0008",
+    "c010-p0004",
+    "c011-p0014",
+    "c012-p0002",
+    "c020-p0025"
+   ],
+   "first": "c006-p0059"
+  },
+  {
+   "id": "holtenau",
+   "name": "Holtenau lock",
+   "lat": 54.368,
+   "lon": 10.146,
+   "region": "Baltic coast",
+   "about": "The Baltic end of the Kiel Canal.",
+   "named": [
+    "c012-p0013"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "brunsbuttel",
+   "name": "Brunsbüttel",
+   "lat": 53.892,
+   "lon": 9.13,
+   "region": "Elbe and the estuaries",
+   "about": "The Elbe end of the Kiel Canal.",
+   "named": [
+    "c009-p0043",
+    "c011-p0036",
+    "c012-p0013",
+    "c013-p0001",
+    "c017-p0025",
+    "c018-p0026",
+    "c019-p0035",
+    "c022-p0077"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.545,
+   "lon": 9.985,
+   "region": "Elbe and the estuaries",
+   "about": "The great port far up the Elbe.",
+   "named": [
+    "c003-p0008",
+    "c004-p0001",
+    "c009-p0008",
+    "c010-p0052",
+    "c011-p0035",
+    "c012-p0023",
+    "c013-p0006",
+    "c015-p0006",
+    "c018-p0082",
+    "c019-p0062",
+    "c021-p0074",
+    "c022-p0058",
+    "c025-p0112",
+    "c026-p0033"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.079,
+   "lon": 8.802,
+   "region": "Elbe and the estuaries",
+   "about": "Port city on the Weser.",
+   "named": [
+    "c010-p0004",
+    "c013-p0016",
+    "c015-p0006",
+    "c018-p0086",
+    "c019-p0065",
+    "c025-p0096",
+    "c026-p0037",
+    "c027-p0009",
+    "c028-p0019"
+   ],
+   "first": "c010-p0004"
+  },
+  {
+   "id": "wilhelmshaven",
+   "name": "Wilhelmshaven",
+   "lat": 53.52,
+   "lon": 8.125,
+   "region": "Elbe and the estuaries",
+   "about": "Germany’s North Sea naval base, on the Jade.",
+   "named": [
+    "c010-p0052",
+    "c013-p0016",
+    "c015-p0006",
+    "c018-p0012",
+    "c019-p0062",
+    "c025-p0029",
+    "c027-p0035"
+   ],
+   "first": "c010-p0052"
+  },
+  {
+   "id": "tonning",
+   "name": "Tönning",
+   "lat": 54.315,
+   "lon": 8.944,
+   "region": "Elbe and the estuaries",
+   "about": "Town near the mouth of the Eider.",
+   "named": [
+    "c010-p0004"
+   ],
+   "first": "c006-p0059"
+  },
+  {
+   "id": "cuxhaven",
+   "name": "Cuxhaven",
+   "lat": 53.872,
+   "lon": 8.706,
+   "region": "Elbe and the estuaries",
+   "about": "Port at the mouth of the Elbe.",
+   "major": true,
+   "named": [
+    "c009-p0043",
+    "c010-p0054",
+    "c011-p0035",
+    "c012-p0005",
+    "c013-p0049",
+    "c018-p0058",
+    "c020-p0009",
+    "c022-p0058"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "neuwerk",
+   "name": "Neuerk (Neuwerk)",
+   "lat": 53.916,
+   "lon": 8.497,
+   "region": "Elbe and the estuaries",
+   "about": "Small island with a lighthouse amid the Elbe sands.",
+   "named": [
+    "c014-p0002",
+    "c019-p0068"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "sticker",
+   "name": "Sticker’s Gat",
+   "lat": 53.905,
+   "lon": 8.6,
+   "region": "Elbe and the estuaries",
+   "about": "A tidal channel west of Cuxhaven, the yacht’s first school in the sands.",
+   "approx": true,
+   "named": [
+    "c013-p0054"
+   ],
+   "first": "c013-p0045"
+  },
+  {
+   "id": "scharhorn",
+   "name": "The Scharhorn",
+   "lat": 53.962,
+   "lon": 8.4,
+   "region": "Elbe and the estuaries",
+   "about": "The spit that ships must round to enter the Elbe from the west.",
+   "approx": true,
+   "named": [
+    "c009-p0049",
+    "c013-p0075",
+    "c018-p0043",
+    "c022-p0060"
+   ],
+   "first": "c009-p0049"
+  },
+  {
+   "id": "telte",
+   "name": "Telte channel",
+   "lat": 53.895,
+   "lon": 8.32,
+   "region": "Elbe and the estuaries",
+   "about": "A short cut through the sands toward Cuxhaven.",
+   "approx": true,
+   "named": [
+    "c009-p0049",
+    "c010-p0008",
+    "c018-p0044"
+   ],
+   "first": "c009-p0048"
+  },
+  {
+   "id": "hohenhorn",
+   "name": "Hohenhörn sands",
+   "lat": 53.875,
+   "lon": 8.385,
+   "region": "Elbe and the estuaries",
+   "about": "The bank that blocks the Telte channel.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0018",
+    "c009-p0049",
+    "c010-p0008",
+    "c012-p0026",
+    "c013-p0075",
+    "c014-p0025",
+    "c018-p0055",
+    "c019-p0057"
+   ],
+   "first": "c007-p0018"
+  },
+  {
+   "id": "knecht",
+   "name": "Knecht Sand",
+   "lat": 53.825,
+   "lon": 8.37,
+   "region": "Elbe and the estuaries",
+   "about": "A great bank between the Elbe and the Weser.",
+   "approx": true,
+   "named": [
+    "c013-p0075",
+    "c015-p0002"
+   ],
+   "first": "c013-p0075"
+  },
+  {
+   "id": "borkum",
+   "name": "Borkum",
+   "lat": 53.588,
+   "lon": 6.67,
+   "region": "East Frisian Islands",
+   "about": "The westernmost German island, at the mouth of the Ems.",
+   "named": [
+    "c006-p0055",
+    "c009-p0030",
+    "c010-p0052",
+    "c016-p0021",
+    "c019-p0062",
+    "c023-p0021",
+    "c025-p0017",
+    "c031-p0012"
+   ],
+   "first": "c006-p0053"
+  },
+  {
+   "id": "memmert",
+   "name": "Memmert",
+   "lat": 53.642,
+   "lon": 6.885,
+   "region": "East Frisian Islands",
+   "about": "A sandbank island with a salvage company’s depot.",
+   "major": true,
+   "named": [
+    "c018-p0010",
+    "c019-p0004",
+    "c020-p0001",
+    "c021-p0008",
+    "c022-p0111",
+    "c023-h",
+    "c024-p0013",
+    "c025-p0003",
+    "c026-p0039",
+    "c027-p0031",
+    "c028-p0007",
+    "c029-p0009",
+    "c030-p0059"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "juist",
+   "name": "Juist",
+   "lat": 53.679,
+   "lon": 6.995,
+   "region": "East Frisian Islands",
+   "about": "A long, thin island between Memmert and Norderney.",
+   "named": [
+    "c016-p0021",
+    "c018-p0010",
+    "c019-p0006",
+    "c023-p0014",
+    "c024-p0042",
+    "c025-p0044",
+    "c028-p0002",
+    "c029-p0017",
+    "c030-p0091"
+   ],
+   "first": "c016-p0021"
+  },
+  {
+   "id": "norderney",
+   "name": "Norderney",
+   "lat": 53.707,
+   "lon": 7.155,
+   "region": "East Frisian Islands",
+   "about": "Seaside resort with the only real harbor on the German islands.",
+   "major": true,
+   "named": [
+    "c006-p0059",
+    "c009-p0027",
+    "c010-p0041",
+    "c011-p0014",
+    "c012-p0005",
+    "c013-p0028",
+    "c016-p0021",
+    "c018-p0010",
+    "c019-p0018",
+    "c020-p0017",
+    "c021-p0003",
+    "c022-p0113",
+    "c023-p0021",
+    "c025-p0013",
+    "c026-p0051",
+    "c027-p0022",
+    "c029-p0013",
+    "c030-p0001",
+    "c031-p0002"
+   ],
+   "first": "c006-p0053"
+  },
+  {
+   "id": "baltrum",
+   "name": "Baltrum",
+   "lat": 53.729,
+   "lon": 7.372,
+   "region": "East Frisian Islands",
+   "about": "The smallest of the German islands.",
+   "named": [
+    "c016-p0021",
+    "c021-p0011",
+    "c028-p0015",
+    "c029-p0017"
+   ],
+   "first": "c016-p0021"
+  },
+  {
+   "id": "langeoog",
+   "name": "Langeoog",
+   "lat": 53.746,
+   "lon": 7.495,
+   "region": "East Frisian Islands",
+   "about": "Island opposite Bensersiel.",
+   "named": [
+    "c017-p0014",
+    "c018-p0006",
+    "c021-p0001",
+    "c028-p0001",
+    "c029-p0003"
+   ],
+   "first": "c017-p0014"
+  },
+  {
+   "id": "spiekeroog",
+   "name": "Spiekeroog",
+   "lat": 53.771,
+   "lon": 7.697,
+   "region": "East Frisian Islands",
+   "about": "Island with an anchorage in its lee.",
+   "named": [
+    "c017-p0006",
+    "c020-p0021"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "wangeroog",
+   "name": "Wangeroog",
+   "lat": 53.79,
+   "lon": 7.9,
+   "region": "East Frisian Islands",
+   "about": "The easternmost German island, with its square lighthouse.",
+   "major": true,
+   "named": [
+    "c009-p0048",
+    "c010-p0052",
+    "c016-p0001",
+    "c017-p0003",
+    "c018-p0009",
+    "c022-p0058",
+    "c027-p0038",
+    "c028-p0009",
+    "c029-p0013",
+    "c031-p0012"
+   ],
+   "first": "c009-p0048"
+  },
+  {
+   "id": "riffgat",
+   "name": "Riff Gat",
+   "lat": 53.697,
+   "lon": 7.162,
+   "region": "Channels of the islands",
+   "about": "The roadstead and channel off Norderney harbor.",
+   "approx": true,
+   "named": [
+    "c009-p0033",
+    "c023-p0001",
+    "c030-p0001"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "seegat",
+   "name": "Norderney See Gat",
+   "lat": 53.708,
+   "lon": 7.11,
+   "region": "Channels of the islands",
+   "about": "The gap between Juist and Norderney.",
+   "approx": true,
+   "named": [
+    "c023-p0050",
+    "c025-p0039",
+    "c027-p0007",
+    "c029-p0024"
+   ],
+   "first": "c023-p0050"
+  },
+  {
+   "id": "busetief",
+   "name": "Buse Tief",
+   "lat": 53.665,
+   "lon": 7.135,
+   "region": "Channels of the islands",
+   "about": "The deep channel from Norderney toward Norddeich.",
+   "approx": true,
+   "named": [
+    "c023-p0079",
+    "c027-p0007",
+    "c029-p0034",
+    "c030-p0092"
+   ],
+   "first": "c023-p0069"
+  },
+  {
+   "id": "memmertbalje",
+   "name": "Memmert Balje",
+   "lat": 53.652,
+   "lon": 6.99,
+   "region": "Channels of the islands",
+   "about": "The channel behind Juist that leads to Memmert.",
+   "approx": true,
+   "named": [
+    "c023-p0050"
+   ],
+   "first": "c023-p0050"
+  },
+  {
+   "id": "wichteree",
+   "name": "Wichter Ee",
+   "lat": 53.728,
+   "lon": 7.3,
+   "region": "Channels of the islands",
+   "about": "The nearly blocked gap between Norderney and Baltrum.",
+   "approx": true,
+   "named": [
+    "c021-p0014"
+   ],
+   "first": "c021-p0014"
+  },
+  {
+   "id": "accumeree",
+   "name": "Accumer Ee",
+   "lat": 53.742,
+   "lon": 7.43,
+   "region": "Channels of the islands",
+   "about": "The gap between Baltrum and Langeoog.",
+   "approx": true,
+   "named": [
+    "c021-p0011",
+    "c029-p0017"
+   ],
+   "first": "c021-p0011"
+  },
+  {
+   "id": "otzumer",
+   "name": "Otzumer Ee",
+   "lat": 53.76,
+   "lon": 7.6,
+   "region": "Channels of the islands",
+   "about": "The gap between Langeoog and Spiekeroog.",
+   "approx": true,
+   "named": [
+    "c017-p0014"
+   ],
+   "first": "c017-p0014"
+  },
+  {
+   "id": "rute",
+   "name": "Rute Flat",
+   "lat": 53.728,
+   "lon": 7.56,
+   "region": "Channels of the islands",
+   "about": "Sand south of the eastern spit of Langeoog.",
+   "approx": true,
+   "named": [
+    "c017-p0014"
+   ],
+   "first": "c017-p0014"
+  },
+  {
+   "id": "schillbalje",
+   "name": "Schill Balje",
+   "lat": 53.757,
+   "lon": 7.66,
+   "region": "Channels of the islands",
+   "about": "An anchorage inside Spiekeroog.",
+   "approx": true,
+   "named": [
+    "c017-p0018"
+   ],
+   "first": "c017-p0018"
+  },
+  {
+   "id": "harle",
+   "name": "The Harle",
+   "lat": 53.778,
+   "lon": 7.805,
+   "region": "Channels of the islands",
+   "about": "The gap between Spiekeroog and Wangeroog.",
+   "approx": true,
+   "named": [
+    "c017-p0006"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "bensersiel",
+   "name": "Bensersiel",
+   "lat": 53.676,
+   "lon": 7.573,
+   "region": "East Friesland and inland Germany",
+   "about": "A tiny sluice harbor on the mainland.",
+   "major": true,
+   "named": [
+    "c016-p0023",
+    "c017-h",
+    "c018-p0006",
+    "c020-p0001",
+    "c021-p0055",
+    "c022-p0035",
+    "c024-p0029",
+    "c025-p0035",
+    "c026-p0049",
+    "c027-p0013",
+    "c028-p0001",
+    "c029-p0001"
+   ],
+   "first": "c016-p0023"
+  },
+  {
+   "id": "neuharlingersiel",
+   "name": "Neuharlingersiel",
+   "lat": 53.7,
+   "lon": 7.704,
+   "region": "East Friesland and inland Germany",
+   "about": "Sluice harbor opposite Spiekeroog.",
+   "named": [
+    "c016-p0027",
+    "c028-p0009"
+   ],
+   "first": "c016-p0027"
+  },
+  {
+   "id": "carolinensiel",
+   "name": "Carolinensiel",
+   "lat": 53.694,
+   "lon": 7.805,
+   "region": "East Friesland and inland Germany",
+   "about": "Sluice harbor opposite Wangeroog.",
+   "named": [
+    "c016-p0023",
+    "c025-p0114",
+    "c028-p0009",
+    "c031-p0013"
+   ],
+   "first": "c016-p0023"
+  },
+  {
+   "id": "dornumersiel",
+   "name": "Dornumersiel",
+   "lat": 53.678,
+   "lon": 7.485,
+   "region": "East Friesland and inland Germany",
+   "about": "Sluice harbor opposite Baltrum.",
+   "named": [
+    "c016-p0027",
+    "c028-p0009"
+   ],
+   "first": "c016-p0027"
+  },
+  {
+   "id": "nessmersiel",
+   "name": "Nessmersiel",
+   "lat": 53.682,
+   "lon": 7.365,
+   "region": "East Friesland and inland Germany",
+   "about": "Small sluice harbor west of Dornumersiel.",
+   "named": [
+    "c028-p0009"
+   ],
+   "first": "c028-p0009"
+  },
+  {
+   "id": "hilgenried",
+   "name": "Hilgenriedersiel",
+   "lat": 53.672,
+   "lon": 7.285,
+   "region": "East Friesland and inland Germany",
+   "about": "The westernmost sluice village on the north coast.",
+   "approx": true,
+   "named": [
+    "c028-p0009",
+    "c031-p0009"
+   ],
+   "first": "c028-p0009"
+  },
+  {
+   "id": "greetsiel",
+   "name": "Greetsiel",
+   "lat": 53.5,
+   "lon": 7.095,
+   "region": "East Friesland and inland Germany",
+   "about": "Sluice harbor on the Ems side of the peninsula.",
+   "named": [
+    "c028-p0009",
+    "c031-p0013"
+   ],
+   "first": "c028-p0009"
+  },
+  {
+   "id": "esens",
+   "name": "Esens",
+   "lat": 53.647,
+   "lon": 7.612,
+   "region": "East Friesland and inland Germany",
+   "about": "Market town four miles inland from Bensersiel.",
+   "major": true,
+   "named": [
+    "c017-p0006",
+    "c018-p0129",
+    "c020-p0001",
+    "c024-p0041",
+    "c025-p0035",
+    "c027-p0011",
+    "c028-p0001",
+    "c029-p0001",
+    "c030-p0061",
+    "c031-p0010"
+   ],
+   "first": "c017-p0006"
+  },
+  {
+   "id": "dornum",
+   "name": "Dornum",
+   "lat": 53.646,
+   "lon": 7.428,
+   "region": "East Friesland and inland Germany",
+   "about": "Village on the coast railway.",
+   "named": [
+    "c027-p0039",
+    "c028-p0003"
+   ],
+   "first": "c027-p0039"
+  },
+  {
+   "id": "nesse",
+   "name": "Nesse",
+   "lat": 53.645,
+   "lon": 7.38,
+   "region": "East Friesland and inland Germany",
+   "about": "Village inland from Nessmersiel.",
+   "named": [
+    "c028-p0012"
+   ],
+   "first": "c028-p0012"
+  },
+  {
+   "id": "hage",
+   "name": "Hage",
+   "lat": 53.603,
+   "lon": 7.285,
+   "region": "East Friesland and inland Germany",
+   "about": "A station just east of Norden.",
+   "named": [
+    "c028-p0012"
+   ],
+   "first": "c028-p0012"
+  },
+  {
+   "id": "norden",
+   "name": "Norden",
+   "lat": 53.596,
+   "lon": 7.205,
+   "region": "East Friesland and inland Germany",
+   "about": "Railway junction with a tidal creek.",
+   "named": [
+    "c022-p0093",
+    "c027-p0010",
+    "c028-p0009",
+    "c029-p0001",
+    "c031-p0009"
+   ],
+   "first": "c022-p0093"
+  },
+  {
+   "id": "norddeich",
+   "name": "Norddeich",
+   "lat": 53.624,
+   "lon": 7.16,
+   "region": "East Friesland and inland Germany",
+   "about": "Mainland landing stage for the Norderney ferry.",
+   "named": [
+    "c022-p0093",
+    "c023-p0001",
+    "c025-p0114",
+    "c027-p0009",
+    "c029-p0029"
+   ],
+   "first": "c022-p0093"
+  },
+  {
+   "id": "emden",
+   "name": "Emden",
+   "lat": 53.367,
+   "lon": 7.206,
+   "region": "East Friesland and inland Germany",
+   "about": "The chief German port on the Ems.",
+   "named": [
+    "c010-p0052",
+    "c013-p0016",
+    "c018-p0086",
+    "c019-p0062",
+    "c025-p0029",
+    "c027-p0009",
+    "c028-p0019",
+    "c031-p0007"
+   ],
+   "first": "c010-p0052"
+  },
+  {
+   "id": "leer",
+   "name": "Leer",
+   "lat": 53.231,
+   "lon": 7.461,
+   "region": "East Friesland and inland Germany",
+   "about": "Junction for the line to Bremen.",
+   "named": [
+    "c025-p0117",
+    "c026-p0037",
+    "c027-p0009"
+   ],
+   "first": "c025-p0117"
+  },
+  {
+   "id": "rheine",
+   "name": "Rheine",
+   "lat": 52.283,
+   "lon": 7.44,
+   "region": "East Friesland and inland Germany",
+   "about": "Junction near the Dutch frontier.",
+   "named": [
+    "c027-p0009"
+   ],
+   "first": "c027-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "flushing",
+    "hamburg",
+    "flensburg"
+   ],
+   "label": "Carruthers: London to Flensburg"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "scene",
+   "place": "flensburg"
+  },
+  {
+   "at": "c005-p0035",
+   "kind": "scene",
+   "place": "ekken"
+  },
+  {
+   "at": "c005-p0035",
+   "kind": "route",
+   "route": [
+    "flensburg",
+    "ekken"
+   ],
+   "label": "Down Flensburg Fjord to Ekken Sound"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "route",
+   "route": [
+    "dover",
+    "ostend",
+    "amsterdam",
+    "terschelling"
+   ],
+   "label": "Davies and Morrison: Dover to Terschelling"
+  },
+  {
+   "at": "c006-p0053",
+   "kind": "route",
+   "route": [
+    "terschelling",
+    "rottum",
+    "borkum",
+    "norderney"
+   ],
+   "label": "Davies alone: along the islands to Norderney"
+  },
+  {
+   "at": "c006-p0059",
+   "kind": "route",
+   "route": [
+    "norderney",
+    "tonning",
+    "kiel",
+    "schlei",
+    "sonderburg",
+    "flensburg"
+   ],
+   "label": "Davies: to the Baltic and Flensburg"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "route",
+   "route": [
+    "ekken",
+    "sonderburg",
+    "satrup"
+   ],
+   "label": "To Sonderburg and up Als Sound"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "scene",
+   "place": "sonderburg"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "route",
+   "route": [
+    "satrup",
+    "augustenburg",
+    "satrup"
+   ],
+   "label": "Sail drill in Augustenburg Fjord"
+  },
+  {
+   "at": "c008-p0007",
+   "kind": "route",
+   "route": [
+    "satrup",
+    "sonderburg",
+    "schlei"
+   ],
+   "label": "South to Schlei Fjord"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "scene",
+   "place": "schlei"
+  },
+  {
+   "at": "c009-p0048",
+   "kind": "route",
+   "route": [
+    "norderney",
+    "wangeroog",
+    "telte",
+    "hohenhorn"
+   ],
+   "label": "With the Medusa: Norderney toward Cuxhaven"
+  },
+  {
+   "at": "c011-p0029",
+   "kind": "route",
+   "route": [
+    "schlei",
+    "kiel"
+   ],
+   "label": "Night sail to Kiel"
+  },
+  {
+   "at": "c011-p0049",
+   "kind": "scene",
+   "place": "kiel"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "route",
+   "route": [
+    "kiel",
+    "holtenau",
+    "brunsbuttel"
+   ],
+   "label": "Through the Kiel Canal"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "brunsbuttel"
+  },
+  {
+   "at": "c013-p0045",
+   "kind": "route",
+   "route": [
+    "brunsbuttel",
+    "cuxhaven",
+    "sticker"
+   ],
+   "label": "Down the Elbe into the sands"
+  },
+  {
+   "at": "c013-p0050",
+   "kind": "scene",
+   "place": "cuxhaven"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "scene",
+   "place": "sticker"
+  },
+  {
+   "at": "c014-p0025",
+   "kind": "route",
+   "route": [
+    "sticker",
+    "neuwerk",
+    "hohenhorn"
+   ],
+   "label": "Over the watershed to the Hohenhörn"
+  },
+  {
+   "at": "c014-p0030",
+   "kind": "scene",
+   "place": "hohenhorn"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "wangeroog"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "route",
+   "route": [
+    "hohenhorn",
+    "knecht",
+    "wangeroog"
+   ],
+   "label": "From the Elbe to the islands"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "route",
+   "route": [
+    "wangeroog",
+    "harle",
+    "spiekeroog"
+   ],
+   "label": "Exploring the Harle"
+  },
+  {
+   "at": "c017-p0014",
+   "kind": "route",
+   "route": [
+    "spiekeroog",
+    "otzumer",
+    "rute"
+   ],
+   "label": "Behind Spiekeroog to the Rute Flat"
+  },
+  {
+   "at": "c017-p0023",
+   "kind": "route",
+   "route": [
+    "rute",
+    "bensersiel"
+   ],
+   "label": "Running for Bensersiel"
+  },
+  {
+   "at": "c017-p0024",
+   "kind": "scene",
+   "place": "bensersiel"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "route",
+   "route": [
+    "bensersiel",
+    "schillbalje",
+    "spiekeroog"
+   ],
+   "label": "Towed out to Spiekeroog"
+  },
+  {
+   "at": "c020-p0030",
+   "kind": "scene",
+   "place": "spiekeroog"
+  },
+  {
+   "at": "c021-p0011",
+   "kind": "route",
+   "route": [
+    "spiekeroog",
+    "langeoog",
+    "accumeree",
+    "baltrum"
+   ],
+   "label": "Outside Langeoog to Baltrum"
+  },
+  {
+   "at": "c022-p0097",
+   "kind": "scene",
+   "place": "norderney"
+  },
+  {
+   "at": "c022-p0097",
+   "kind": "route",
+   "route": [
+    "baltrum",
+    "norderney",
+    "riffgat"
+   ],
+   "label": "Behind Baltrum to Norderney"
+  },
+  {
+   "at": "c023-p0069",
+   "kind": "route",
+   "route": [
+    "riffgat",
+    "seegat",
+    "busetief",
+    "memmertbalje",
+    "memmert"
+   ],
+   "label": "By dinghy through the fog to Memmert"
+  },
+  {
+   "at": "c024-p0019",
+   "kind": "scene",
+   "place": "memmert"
+  },
+  {
+   "at": "c024-p0034",
+   "kind": "mention",
+   "place": "chatham"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "memmert",
+    "juist",
+    "busetief",
+    "norderney"
+   ],
+   "label": "Back to Norderney"
+  },
+  {
+   "at": "c025-p0039",
+   "kind": "scene",
+   "place": "norderney"
+  },
+  {
+   "at": "c027-p0002",
+   "kind": "route",
+   "route": [
+    "norderney",
+    "norddeich",
+    "norden",
+    "emden",
+    "leer",
+    "rheine",
+    "amsterdam"
+   ],
+   "label": "Carruthers: ferry and train to Amsterdam"
+  },
+  {
+   "at": "c027-p0024",
+   "kind": "scene",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c027-p0024",
+   "kind": "route",
+   "route": [
+    "amsterdam",
+    "rheine",
+    "emden",
+    "norden",
+    "esens"
+   ],
+   "label": "Carruthers: back to Esens"
+  },
+  {
+   "at": "c027-p0039",
+   "kind": "scene",
+   "place": "esens"
+  },
+  {
+   "at": "c028-p0013",
+   "kind": "scene",
+   "place": "dornum"
+  },
+  {
+   "at": "c028-p0013",
+   "kind": "route",
+   "route": [
+    "esens",
+    "dornum",
+    "dornumersiel",
+    "nesse",
+    "hage"
+   ],
+   "label": "On foot along the canals"
+  },
+  {
+   "at": "c028-p0024",
+   "kind": "route",
+   "route": [
+    "hage",
+    "esens"
+   ],
+   "label": "By train to Esens"
+  },
+  {
+   "at": "c029-p0002",
+   "kind": "route",
+   "route": [
+    "esens",
+    "bensersiel"
+   ],
+   "label": "On foot to Bensersiel"
+  },
+  {
+   "at": "c029-p0003",
+   "kind": "scene",
+   "place": "bensersiel"
+  },
+  {
+   "at": "c029-p0008",
+   "kind": "route",
+   "route": [
+    "bensersiel",
+    "accumeree",
+    "seegat",
+    "busetief"
+   ],
+   "label": "By tug from Bensersiel"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "norderney"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "route",
+   "route": [
+    "busetief",
+    "riffgat",
+    "norderney"
+   ],
+   "label": "By boat to Norderney"
+  },
+  {
+   "at": "c030-p0091",
+   "kind": "route",
+   "route": [
+    "norderney",
+    "juist",
+    "memmert",
+    "rottum",
+    "oostmahorn",
+    "harlingen",
+    "london"
+   ],
+   "label": "Away to Holland and home"
+  },
+  {
+   "at": "c030-p0101",
+   "kind": "scene",
+   "place": "oostmahorn"
+  }
+ ]
+}
