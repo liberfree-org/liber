@@ -57,7 +57,35 @@ BOOKS = {
         fixes=[("BOOK I. THE OUTLAW", "BOOK I — THE OUTLAW"), ("BOOK II. THE RANGER", "BOOK II — THE RANGER")] * 2,
         titles={"To CAPTAIN JOHN HUGHES and His Texas Rangers": "To Captain John Hughes and His Texas Rangers"}),
     "the-jewel-of-seven-stars": dict(heads=["h2"], start="^Chapter I ", strip=NUM),
+    "kenilworth": dict(heads=["h2"], start="^INTRODUCTION", skip="^KENILWORTH$"),
+    "the-bride-of-lammermoor": dict(heads=["h2"], start="^INTRODUCTION TO"),
+    "the-children-of-the-new-forest": dict(heads=["h3"], start=r"^Chapter One\."),
+    "burning-daylight": dict(heads=["h2", "h3"], start="^PART I$", nth=2, part="^PART I+$"),
+    "south-sea-tales": dict(heads=["h2"], start="^THE HOUSE OF MAPUHI", titles={"The Seed of Mccoy": "The Seed of McCoy"}),
+    "allan-and-the-holy-flower": dict(heads=["h2"], start=r"^CHAPTER I "),
+    "the-brethren": dict(heads=["h2"], start="^DEDICATION",
+        fixes=[("Saladin or Ascalon.*", 'Saladin or Ascalon.<a class="fnanchor">[2]</a>'), ("* The eclipse", "The eclipse"),
+               ("St. Clare at Acre.*", 'St. Clare at Acre.<a class="fnanchor">[3]</a>'), ("* Those who are curious", "Those who are curious")]),
+    "under-the-red-robe": dict(heads=["h2"], text="^Sweep the room", start=r"^CHAPTER I\."),
+    "micah-clarke": dict(heads=["h2"], start=r"^Chapter I\."),
+    "the-rainbow-trail": dict(heads=["h2"], start="^FOREWORD", strip=r"^[IVXLC]+\.\s+"),
+    "the-spirit-of-the-border": dict(heads=["h2", "h3"], start="^A ROMANCE OF", text="^(CRACK|Z\\. G\\.)",
+        drop="^(1906|The Spirit of the Border)$", titles={"A Romance of the Early Settlers in the Ohio Valley": "Introduction"}),
+    "ann-veronica": dict(heads=["h3"], start="^ANN VERONICA TALKS", sub=r"^Part \d+$"),
+    "the-metal-monster": dict(heads=["h2"], text="^Mutely we faced", start="^PROLOGUE"),
+    "bardelys-the-magnificent": dict(heads=["h2"], fixes=[("1The door had", "The door had")], start=r"^CHAPTER I\."),
+    "stalky-and-co": dict(heads=["h2"], start="IN AMBUSH", skip=r"^Part II\.$",
+        fixes=[("SLAVES OF THE LAMP\n", "SLAVES OF THE LAMP, PART I\n"), ("SLAVES OF THE LAMP.\n", "SLAVES OF THE LAMP, PART II\n")]),
+    "the-mad-king": dict(heads=["h2"], start="^PART I$", part="^PART I+$", strip=r"^[IVXLC]+\.\s+"),
 }
+
+
+def cards(m):
+    """A telegram or window card drawn with bars and dashes in plain text -> its words, line by line."""
+    if "|" not in m[0]:
+        return m[0]
+    rows = [re.sub(r"\s+", " ", r.replace("|", " ")).strip() for r in m[1].split("\n")]
+    return '<p class="poem">' + "<br/>".join(r for r in rows if re.search(r"\w", r)) + "</p>"
 
 
 def main(src, out, *slugs):
@@ -69,6 +97,7 @@ def main(src, out, *slugs):
         raw = re.sub(r'<p class="footnote">(.*?)</p>', r'<div class="footnote"><p>\1</p></div>', raw, flags=re.S)
         # The newer PG style: <a href="#linknote-1" ...>[1]</a> in the text, <a id="linknote-1"> at the note.
         raw = re.sub(r"\s*\[[^\[\]]{1,300}—JB\]", "", raw)    # the transcriber's asides, not the author's words
+        raw = re.sub(r"<pre[^>]*>(.*?)</pre>", cards, raw, flags=re.S)
         raw = raw.replace(' class="pginternal"', "")
         raw = re.sub(r'<a (?=[^>]*href="#(?:linknote-|fn-?)[\d.]+")', '<a class="fnanchor" ', raw)
         if 'class="fnanchor"' not in raw and 'class="footnote"' in raw:    # bare [1] or [*] marks

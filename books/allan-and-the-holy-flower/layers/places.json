@@ -1,0 +1,549 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Allan’s journey",
+ "description": "From southern Africa to England and back, then inland from Kilwa to the lands of the Mazitu and the Pongo.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; the inland places are invented and placed roughly, and route lines join the stops without following real tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "durban",
+ "author": "Haggard",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   5
+  ],
+  "zoom": 1.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "england",
+   "about": "Where the orchid auction is held, and where the train leaves from Paddington.",
+   "major": true,
+   "named": [
+    "c002-p0062",
+    "c003-p0060",
+    "c011-p0009"
+   ],
+   "first": "c002-p0054"
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "lat": 51.447,
+   "lon": -0.327,
+   "region": "england",
+   "about": "Stephen’s house and greenhouses, up the Thames from London.",
+   "named": [
+    "c003-p0046"
+   ],
+   "first": "c003-p0046"
+  },
+  {
+   "id": "essex",
+   "name": "Essex",
+   "lat": 51.77,
+   "lon": 0.57,
+   "region": "england",
+   "about": "The home county of Scroope and Margaret Manners.",
+   "named": [
+    "c001-p0003",
+    "c002-p0046"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.367,
+   "lon": -4.143,
+   "region": "england",
+   "about": "Where the mail boat from the Cape lands Allan and Scroope.",
+   "named": [
+    "c002-p0037"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "dartmouth",
+   "name": "Dartmouth",
+   "lat": 50.35,
+   "lon": -3.58,
+   "region": "england",
+   "about": "The Devon port from which the African mail sails.",
+   "named": [
+    "c003-p0091"
+   ],
+   "first": "c003-p0091"
+  },
+  {
+   "id": "ascension",
+   "name": "Ascension Island",
+   "lat": -7.94,
+   "lon": -14.37,
+   "region": "sea",
+   "about": "A bare island in the South Atlantic, famous for its turtles.",
+   "named": [
+    "c002-p0039",
+    "c018-p0027"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "south",
+   "about": "Port of call on the voyage home.",
+   "named": [
+    "c002-p0037",
+    "c005-p0004"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.86,
+   "lon": 31.03,
+   "region": "south",
+   "about": "Allan’s home, then a small port in Natal.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0001",
+    "c003-p0106",
+    "c004-p0001",
+    "c005-p0005",
+    "c006-p0010",
+    "c007-p0071",
+    "c009-p0003",
+    "c011-p0058",
+    "c013-p0057",
+    "c016-p0059",
+    "c019-p0027",
+    "c020-p0043",
+    "c021-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "pinetown",
+   "name": "Pinetown",
+   "lat": -29.82,
+   "lon": 30.86,
+   "region": "south",
+   "about": "A village inland from Durban where Hans once kept a store.",
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "maritzburg",
+   "name": "Maritzburg",
+   "lat": -29.6,
+   "lon": 30.38,
+   "region": "south",
+   "about": "Pietermaritzburg, the capital of Natal.",
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "zululand",
+   "name": "Zululand",
+   "lat": -28.3,
+   "lon": 31.6,
+   "region": "south",
+   "about": "The Zulu kingdom, northeast of Natal. Mavovo’s homeland.",
+   "major": true,
+   "named": [
+    "c001-p0032",
+    "c004-p0001",
+    "c007-p0071",
+    "c009-p0025",
+    "c021-p0023"
+   ],
+   "first": "c001-p0032"
+  },
+  {
+   "id": "limpopo",
+   "name": "Limpopo River",
+   "lat": -23.2,
+   "lon": 31.5,
+   "region": "south",
+   "about": "Allan and Scroope hunt north of it.",
+   "approx": true,
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "delagoa",
+   "name": "Delagoa Bay",
+   "lat": -25.97,
+   "lon": 32.75,
+   "region": "south",
+   "about": "Now Maputo Bay.",
+   "named": [
+    "c001-p0013",
+    "c005-p0037"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.16,
+   "lon": 39.2,
+   "region": "east",
+   "about": "Island trading city off East Africa.",
+   "named": [
+    "c001-p0057",
+    "c005-p0005",
+    "c011-p0068",
+    "c017-p0013"
+   ],
+   "first": "c001-p0057"
+  },
+  {
+   "id": "kilwa",
+   "name": "Kilwa",
+   "lat": -8.96,
+   "lon": 39.51,
+   "region": "east",
+   "about": "Old port on the East African coast, where the march inland begins.",
+   "major": true,
+   "named": [
+    "c001-p0066",
+    "c004-p0010",
+    "c005-p0030",
+    "c006-p0031",
+    "c011-p0064",
+    "c012-p0003",
+    "c021-p0023"
+   ],
+   "first": "c001-p0066"
+  },
+  {
+   "id": "mazitu",
+   "name": "Mazitu country",
+   "lat": -9.0,
+   "lon": 36.2,
+   "region": "interior",
+   "about": "The grassy uplands of the Mazitu, a people invented by Haggard. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c009-p0044",
+    "c012-p0051",
+    "c013-p0012",
+    "c014-p0028",
+    "c015-p0029",
+    "c018-p0075"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "beza",
+   "name": "Beza Town",
+   "lat": -8.6,
+   "lon": 35.3,
+   "region": "interior",
+   "about": "King Bausi’s fortified capital. An invented town, placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0112",
+    "c009-p0001",
+    "c010-p0051",
+    "c011-p0054",
+    "c012-p0031",
+    "c013-p0001",
+    "c014-p0027",
+    "c019-p0004",
+    "c020-p0012"
+   ],
+   "first": "c008-p0112"
+  },
+  {
+   "id": "kirua",
+   "name": "Lake Kirua",
+   "lat": -8.2,
+   "lon": 34.6,
+   "region": "interior",
+   "about": "The reed-fringed lake between the Mazitu and the Pongo. Invented, placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-p0072",
+    "c013-p0024",
+    "c019-p0001"
+   ],
+   "first": "c001-p0072"
+  },
+  {
+   "id": "rica",
+   "name": "Rica Town",
+   "lat": -7.8,
+   "lon": 34.2,
+   "region": "interior",
+   "about": "The town of the Pongo. Invented, placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c013-h",
+    "c014-p0032",
+    "c015-p0007",
+    "c018-p0052",
+    "c019-p0051"
+   ],
+   "first": "c013-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "durban"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "limpopo"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "essex"
+  },
+  {
+   "at": "c001-p0013",
+   "kind": "route",
+   "route": [
+    "limpopo",
+    "delagoa",
+    "durban"
+   ],
+   "label": "Hunting trip and the carry to the coast"
+  },
+  {
+   "at": "c001-p0013",
+   "kind": "mention",
+   "place": "delagoa"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "route",
+   "route": [
+    "durban",
+    "cape-town",
+    "ascension",
+    "plymouth"
+   ],
+   "label": "To England by mail boat"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c002-p0039",
+   "kind": "mention",
+   "place": "ascension"
+  },
+  {
+   "at": "c002-p0054",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0058",
+   "kind": "scene",
+   "place": "twickenham"
+  },
+  {
+   "at": "c003-p0091",
+   "kind": "route",
+   "route": [
+    "london",
+    "dartmouth",
+    "cape-town",
+    "durban"
+   ],
+   "label": "Out to Africa again"
+  },
+  {
+   "at": "c003-p0091",
+   "kind": "mention",
+   "place": "dartmouth"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "durban"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "maritzburg"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "mention",
+   "place": "zululand"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "pinetown"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "zanzibar"
+  },
+  {
+   "at": "c005-p0030",
+   "kind": "route",
+   "route": [
+    "durban",
+    "kilwa"
+   ],
+   "label": "Up the coast in the Maria"
+  },
+  {
+   "at": "c005-p0031",
+   "kind": "scene",
+   "place": "kilwa"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "route",
+   "route": [
+    "kilwa",
+    "mazitu"
+   ],
+   "label": "The slave road inland"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "mention",
+   "place": "mazitu"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "mazitu",
+    "beza"
+   ],
+   "label": "To Beza Town"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "scene",
+   "place": "beza"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "route",
+   "route": [
+    "beza",
+    "kirua",
+    "rica"
+   ],
+   "label": "To Pongo-land"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "mention",
+   "place": "kirua"
+  },
+  {
+   "at": "c014-p0031",
+   "kind": "scene",
+   "place": "rica"
+  },
+  {
+   "at": "c018-p0075",
+   "kind": "route",
+   "route": [
+    "rica",
+    "kirua"
+   ],
+   "label": "Back across the lake"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "kirua"
+  },
+  {
+   "at": "c019-p0014",
+   "kind": "route",
+   "route": [
+    "kirua",
+    "beza"
+   ],
+   "label": "Back to Beza Town"
+  },
+  {
+   "at": "c019-p0025",
+   "kind": "scene",
+   "place": "beza"
+  },
+  {
+   "at": "c021-p0023",
+   "kind": "route",
+   "route": [
+    "beza",
+    "zululand",
+    "durban"
+   ],
+   "label": "Overland home to Durban"
+  },
+  {
+   "at": "c021-p0027",
+   "kind": "scene",
+   "place": "durban"
+  }
+ ]
+}
