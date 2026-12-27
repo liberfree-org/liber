@@ -1,0 +1,27 @@
+-- Nonfiction classics at $0.99 (paid_books rows).
+insert into public.paid_books (slug, price_cents) values
+  ('mont-saint-michel-and-chartres', 99),
+  ('how-we-think', 99),
+  ('the-will-to-believe', 99),
+  ('the-wisdom-of-life', 99),
+  ('groundwork-of-the-metaphysics-of-morals', 99),
+  ('emile', 99),
+  ('the-new-atlantis', 99),
+  ('grace-abounding', 99),
+  ('apologia-pro-vita-sua', 99),
+  ('cape-cod', 99),
+  ('the-maine-woods', 99),
+  ('travels-in-alaska', 99),
+  ('the-story-of-my-boyhood-and-youth', 99),
+  ('the-shame-of-the-cities', 99),
+  ('behind-the-scenes', 99),
+  ('indian-boyhood', 99),
+  ('the-soul-of-the-indian', 99),
+  ('the-life-of-the-spider', 99),
+  ('the-life-of-the-bee', 99),
+  ('the-expression-of-the-emotions', 99),
+  ('the-influence-of-sea-power-upon-history', 99),
+  ('a-diary-from-dixie', 99),
+  ('recollections-and-letters-of-general-robert-e-lee', 99),
+  ('voltaires-philosophical-dictionary', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;
