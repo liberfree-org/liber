@@ -1,0 +1,516 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Israel Potter’s wanderings from the New England hills to Britain, France, and home.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "berkshire",
+ "author": "Melville",
+ "view": {
+  "center": [
+   -25,
+   48
+  ],
+  "zoom": 2.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2.4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "berkshire",
+   "name": "Berkshire hills",
+   "lat": 42.4,
+   "lon": -73.15,
+   "region": "Massachusetts",
+   "about": "The mountain county of western Massachusetts where the story begins.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c004-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "boston",
+   "name": "Boston and Bunker Hill",
+   "lat": 42.376,
+   "lon": -71.061,
+   "region": "Massachusetts",
+   "about": "Where Israel fights in June 1775.",
+   "zoom": 7,
+   "named": [
+    "c001-p0003",
+    "c003-p0014",
+    "c004-h",
+    "c006-p0019",
+    "c007-p0012",
+    "c011-p0020",
+    "c014-p0010",
+    "c015-p0001",
+    "c021-p0122",
+    "c027-p0013"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Spithead",
+   "lat": 50.76,
+   "lon": -1.14,
+   "region": "England",
+   "about": "The naval anchorage off Portsmouth.",
+   "zoom": 7,
+   "named": [
+    "c004-p0009"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.118,
+   "region": "England",
+   "about": "The great city that draws the fugitive.",
+   "zoom": 7,
+   "named": [
+    "c002-p0013",
+    "c004-p0011",
+    "c007-p0034",
+    "c013-p0018",
+    "c014-p0020",
+    "c015-p0001",
+    "c017-p0017",
+    "c020-p0015",
+    "c023-p0014",
+    "c024-p0001",
+    "c025-p0002",
+    "c026-p0002",
+    "c027-p0001"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "brentford",
+   "name": "Brentford",
+   "lat": 51.486,
+   "lon": -0.31,
+   "region": "England",
+   "about": "A town just west of London.",
+   "zoom": 7,
+   "named": [
+    "c005-h",
+    "c007-p0002",
+    "c008-p0050",
+    "c013-p0004",
+    "c014-p0047",
+    "c026-p0005"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "kew",
+   "name": "Kew",
+   "lat": 51.478,
+   "lon": -0.295,
+   "region": "England",
+   "about": "The royal gardens on the Thames.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001",
+    "c014-p0063",
+    "c015-p0085"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "waltham",
+   "name": "White Waltham",
+   "lat": 51.493,
+   "lon": -0.77,
+   "region": "England",
+   "about": "A village in Berkshire, west of London.",
+   "zoom": 7,
+   "named": [
+    "c007-p0015",
+    "c008-p0071"
+   ],
+   "first": "c007-p0015"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.31,
+   "region": "England",
+   "about": "The port for the crossing to France.",
+   "zoom": 7,
+   "named": [
+    "c007-p0034",
+    "c013-p0013",
+    "c014-p0056"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.95,
+   "lon": 1.855,
+   "region": "France",
+   "about": "The French end of the short sea crossing.",
+   "zoom": 7,
+   "named": [
+    "c007-p0034",
+    "c008-p0055",
+    "c013-p0004"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where Franklin lodges in the Latin Quarter.",
+   "zoom": 7,
+   "named": [
+    "c007-p0012",
+    "c008-p0053",
+    "c009-p0006",
+    "c010-p0004",
+    "c012-p0011",
+    "c013-p0020",
+    "c014-p0056",
+    "c015-p0045",
+    "c016-p0003",
+    "c017-p0072",
+    "c018-p0011",
+    "c019-p0042",
+    "c026-p0005"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "France",
+   "about": "The great French naval port.",
+   "zoom": 7,
+   "named": [
+    "c011-p0013",
+    "c016-p0006",
+    "c018-p0095",
+    "c019-p0001"
+   ],
+   "first": "c011-p0013"
+  },
+  {
+   "id": "groix",
+   "name": "Groix",
+   "lat": 47.638,
+   "lon": -3.46,
+   "region": "France",
+   "about": "An island off Brittany, where Jones’s squadron gathers.",
+   "zoom": 7,
+   "named": [
+    "c019-h"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "ailsa",
+   "name": "Ailsa Craig",
+   "lat": 55.252,
+   "lon": -5.108,
+   "region": "Scotland",
+   "about": "A steep rock island in the Firth of Clyde.",
+   "zoom": 7,
+   "named": [
+    "c016-h"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "carrickfergus",
+   "name": "Carrickfergus",
+   "lat": 54.713,
+   "lon": -5.806,
+   "region": "Ireland",
+   "about": "A port on Belfast Lough.",
+   "zoom": 7,
+   "named": [
+    "c017-h",
+    "c018-p0058"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "whitehaven",
+   "name": "Whitehaven",
+   "lat": 54.549,
+   "lon": -3.588,
+   "region": "England",
+   "about": "A coal port in northwestern England, known to Paul Jones from boyhood.",
+   "zoom": 7,
+   "named": [
+    "c012-p0008",
+    "c015-p0065",
+    "c016-p0007",
+    "c017-h",
+    "c018-p0018"
+   ],
+   "first": "c012-p0008"
+  },
+  {
+   "id": "selkirk",
+   "name": "St. Mary’s Isle",
+   "lat": 54.82,
+   "lon": -4.05,
+   "region": "Scotland",
+   "about": "The Earl of Selkirk’s seat near Kirkcudbright.",
+   "zoom": 7,
+   "named": [
+    "c018-p0001"
+   ],
+   "first": "c015-p0088"
+  },
+  {
+   "id": "leith",
+   "name": "Leith",
+   "lat": 55.976,
+   "lon": -3.17,
+   "region": "Scotland",
+   "about": "The port of Edinburgh.",
+   "zoom": 7,
+   "named": [
+    "c019-p0015",
+    "c020-p0008"
+   ],
+   "first": "c019-p0013"
+  },
+  {
+   "id": "kirkcaldy",
+   "name": "Kirkcaldy",
+   "lat": 56.11,
+   "lon": -3.16,
+   "region": "Scotland",
+   "about": "A town on the Fife shore.",
+   "zoom": 7,
+   "named": [
+    "c019-p0031"
+   ],
+   "first": "c019-p0031"
+  },
+  {
+   "id": "flamborough",
+   "name": "Flamborough Head",
+   "lat": 54.116,
+   "lon": -0.082,
+   "region": "England",
+   "about": "The headland off which the great sea fight is fought.",
+   "zoom": 7,
+   "named": [
+    "c020-p0007"
+   ],
+   "first": "c019-p0013"
+  },
+  {
+   "id": "texel",
+   "name": "Texel",
+   "lat": 53.055,
+   "lon": 4.8,
+   "region": "Netherlands",
+   "about": "A Dutch island anchorage.",
+   "zoom": 7,
+   "named": [
+    "c021-p0002"
+   ],
+   "first": "c021-p0002"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.15,
+   "lon": -5.065,
+   "region": "England",
+   "about": "A Cornish port, guarded by Pendennis Castle.",
+   "zoom": 7,
+   "named": [
+    "c021-p0115",
+    "c022-p0001",
+    "c023-p0003"
+   ],
+   "first": "c021-p0115"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "berkshire"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "mention",
+   "place": "boston"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c004-p0008",
+   "kind": "route",
+   "route": [
+    "boston",
+    "portsmouth"
+   ],
+   "label": "Carried to England as a prisoner"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "brentford"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "kew"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "scene",
+   "place": "waltham"
+  },
+  {
+   "at": "c007-p0034",
+   "kind": "route",
+   "route": [
+    "waltham",
+    "dover",
+    "calais",
+    "paris"
+   ],
+   "label": "The courier’s road to Paris"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c013-p0019",
+   "kind": "scene",
+   "place": "brentford"
+  },
+  {
+   "at": "c015-p0088",
+   "kind": "mention",
+   "place": "selkirk"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "ailsa"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "carrickfergus"
+  },
+  {
+   "at": "c017-p0017",
+   "kind": "scene",
+   "place": "whitehaven"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "groix"
+  },
+  {
+   "at": "c019-p0013",
+   "kind": "route",
+   "route": [
+    "groix",
+    "leith",
+    "flamborough"
+   ],
+   "label": "Jones’s cruise around Britain"
+  },
+  {
+   "at": "c019-p0031",
+   "kind": "mention",
+   "place": "kirkcaldy"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "flamborough"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "scene",
+   "place": "texel"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "falmouth"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "route",
+   "route": [
+    "london",
+    "boston"
+   ],
+   "label": "Homeward"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "boston"
+  }
+ ]
+}

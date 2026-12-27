@@ -1,0 +1,232 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Sandburg",
+ "description": "The real places in the last two stories, above all the committee’s train ride from Philadelphia to Medicine Hat. The Rootabaga Country itself is on no map.",
+ "start": "philadelphia",
+ "view": {
+  "center": [
+   -93,
+   45
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "east",
+   "The East",
+   [
+    "East"
+   ]
+  ],
+  [
+   "midwest",
+   "The Middle West",
+   [
+    "Midwest"
+   ]
+  ],
+  [
+   "canada",
+   "Canada",
+   [
+    "Canada"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.952,
+   "lon": -75.165,
+   "region": "East",
+   "names": [
+    "Philadelphia"
+   ],
+   "about": "Where the Committee of Sixty Six asks a policeman the way to the union depot.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "altoona",
+   "name": "Horseshoe Curve, Altoona",
+   "lat": 40.498,
+   "lon": -78.484,
+   "region": "East",
+   "names": [
+    "Horseshoe Curve",
+    "Altoona"
+   ],
+   "about": "The great railroad bend in the Pennsylvania mountains, which this train cuts across.",
+   "zoom": 7
+  },
+  {
+   "id": "massachusetts",
+   "name": "South Hadley and Northampton",
+   "lat": 42.29,
+   "lon": -72.6,
+   "region": "East",
+   "names": [
+    "Northampton",
+    "South Hadley"
+   ],
+   "about": "The old flongboo lived in a horse chestnut tree halfway between these two towns.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Midwest",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The committee gets its picture in the newspapers, upside down.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "minnesota",
+   "name": "Minnesota",
+   "lat": 46.0,
+   "lon": -94.3,
+   "region": "Midwest",
+   "names": [
+    "Minnesota"
+   ],
+   "about": "Where the snow ghosts fill the sky.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "winnipeg",
+   "name": "Winnipeg",
+   "lat": 49.895,
+   "lon": -97.14,
+   "region": "Canada",
+   "names": [
+    "Winnipeg"
+   ],
+   "about": "The center of the wheat country that the story names.",
+   "zoom": 7
+  },
+  {
+   "id": "moosejaw",
+   "name": "Moose Jaw",
+   "lat": 50.393,
+   "lon": -105.535,
+   "region": "Canada",
+   "names": [
+    "Moose Jaw"
+   ],
+   "about": "A prairie town in Saskatchewan. The story’s account of its name is one of several.",
+   "zoom": 7
+  },
+  {
+   "id": "medicinehat",
+   "name": "Medicine Hat",
+   "lat": 50.042,
+   "lon": -110.677,
+   "region": "Canada",
+   "names": [
+    "Medicine Hat"
+   ],
+   "about": "A city in Alberta where, in the story, the Head Spotter of the Weather Makers watches from a high tower.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   26,
+   "So the committee went to Philadelphia",
+   "philadelphia"
+  ],
+  [
+   26,
+   null,
+   "medicinehat"
+  ],
+  [
+   26,
+   "It came to the Horseshoe Curve",
+   "altoona"
+  ],
+  [
+   26,
+   "The train ran into Chicago",
+   "chicago"
+  ],
+  [
+   26,
+   "Crossing Minnesota",
+   "minnesota"
+  ],
+  [
+   26,
+   "Somewhere between Winnipeg and Moose Jaw",
+   "winnipeg"
+  ],
+  [
+   26,
+   "At last they came to Medicine Hat",
+   "medicinehat"
+  ]
+ ],
+ "routes": [
+  [
+   26,
+   "The train ran out of the train shed",
+   [
+    "philadelphia",
+    "altoona",
+    "chicago"
+   ],
+   "West by train to Chicago"
+  ],
+  [
+   26,
+   "At last they came to Medicine Hat",
+   [
+    "chicago",
+    "minnesota",
+    "winnipeg",
+    "moosejaw",
+    "medicinehat"
+   ],
+   "On to Medicine Hat"
+  ]
+ ],
+ "mentions": [
+  [
+   26,
+   "born near Chappaquiddick",
+   "massachusetts"
+  ],
+  [
+   26,
+   "not so far from the town of Moose Jaw",
+   "moosejaw"
+  ],
+  [
+   26,
+   "Far up in North America",
+   "winnipeg"
+  ]
+ ]
+}

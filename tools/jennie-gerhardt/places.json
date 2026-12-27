@@ -1,0 +1,282 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dreiser",
+ "description": "The Ohio cities, Chicago, and the places farther off where the story goes.",
+ "start": "columbus",
+ "view": {
+  "center": [
+   -40,
+   42
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "ohio",
+   "Ohio",
+   [
+    "Ohio"
+   ]
+  ],
+  [
+   "america",
+   "Elsewhere in America",
+   [
+    "America"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "columbus",
+   "name": "Columbus",
+   "lat": 39.961,
+   "lon": -82.999,
+   "region": "Ohio",
+   "names": [
+    "Columbus"
+   ],
+   "about": "Where the Gerhardts live when the story opens.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "lat": 41.499,
+   "lon": -81.694,
+   "region": "Ohio",
+   "names": [
+    "Cleveland"
+   ],
+   "about": "The growing lake city where the family moves to find work.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "lat": 39.103,
+   "lon": -84.512,
+   "region": "Ohio",
+   "names": [
+    "Cincinnati"
+   ],
+   "about": "Home of the Kanes and their business.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "America",
+   "names": [
+    "Chicago",
+    "Hyde Park"
+   ],
+   "about": "Where Lester takes charge of the company’s new branch.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sandwood",
+   "name": "Sandwood (invented)",
+   "lat": 42.45,
+   "lon": -87.82,
+   "region": "America",
+   "names": [
+    "Sandwood"
+   ],
+   "about": "A small lakeside town “this side of Kenosha.”",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "kenosha",
+   "name": "Kenosha",
+   "lat": 42.585,
+   "lon": -87.821,
+   "region": "America",
+   "names": [
+    "Kenosha"
+   ],
+   "about": "A Wisconsin lake town north of Chicago.",
+   "zoom": 7
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "America",
+   "names": [
+    "Washington"
+   ],
+   "about": "Where Senator Brander attends Congress.",
+   "zoom": 7
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "A great city the story visits from time to time.",
+   "zoom": 7
+  },
+  {
+   "id": "westbaden",
+   "name": "West Baden",
+   "lat": 38.567,
+   "lon": -86.618,
+   "region": "America",
+   "names": [
+    "West Baden"
+   ],
+   "about": "An Indiana resort with mineral springs.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.127,
+   "region": "Abroad",
+   "names": [
+    "London"
+   ],
+   "about": "A stop on Lester’s European tour.",
+   "zoom": 7
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Abroad",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Winter in Egypt.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "columbus"
+  ],
+  [
+   13,
+   null,
+   "cleveland"
+  ],
+  [
+   19,
+   null,
+   "cincinnati"
+  ],
+  [
+   21,
+   null,
+   "cleveland"
+  ],
+  [
+   28,
+   null,
+   "chicago"
+  ],
+  [
+   45,
+   null,
+   "london"
+  ],
+  [
+   47,
+   null,
+   "chicago"
+  ],
+  [
+   54,
+   null,
+   "sandwood"
+  ],
+  [
+   60,
+   null,
+   "chicago"
+  ]
+ ],
+ "routes": [
+  [
+   23,
+   "As the train rolled out",
+   [
+    "cleveland",
+    "newyork"
+   ],
+   "A first journey with Lester"
+  ],
+  [
+   46,
+   "toward Karnak and Thebes",
+   [
+    "london",
+    "cairo"
+   ],
+   "The tour to Egypt"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "returned to Washington for three weeks",
+   "washington"
+  ],
+  [
+   10,
+   "go up to Cleveland",
+   "cleveland"
+  ],
+  [
+   53,
+   "that little town of Sandwood",
+   "sandwood"
+  ],
+  [
+   53,
+   "that little town of Sandwood",
+   "kenosha"
+  ],
+  [
+   55,
+   "a few days down at West Baden",
+   "westbaden"
+  ]
+ ]
+}
