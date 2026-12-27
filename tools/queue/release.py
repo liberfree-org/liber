@@ -4,6 +4,7 @@
 Usage:
   python3 tools/queue/release.py new SLUG...       # a new book: liberq finish, glossary, front and end pages, price, pack, check
   python3 tools/queue/release.py upgrade SLUG...   # a live book that gets more layers: adds them beside the ones it has
+  python3 tools/queue/release.py glossary SLUG...  # a live book that only gains a glossary
 
 "upgrade" keeps every layer the live book already has. Sources for the added layers are in tools/<slug>/ as usual;
 tools/<slug>/book.json lists only the added layers and extra pages. Set LIBERQ_DIR for "new".
@@ -55,7 +56,7 @@ def glossary(slug):
     return 0
 
 
-def fix_rights(slug):
+def fix_rights(slug, pictures=True):
     """The Rights Page names every layer made with AI and every picture source."""
     p, book = Path("books") / slug / "rights.html", read(f"books/{slug}/book.json")
     s = p.read_text(encoding="utf-8")
@@ -65,8 +66,8 @@ def fix_rights(slug):
     row = (f"  <p><strong>Made with AI.</strong> These parts were made by Claude, an AI, and are labeled where they appear: the "
            f"{rollout.esc(rollout.serial(ai))}. Nothing made by AI changes the text.</p>")
     s = re.sub(r"  <p><strong>Made with AI\.</strong>.*?</p>", lambda m: row, s, count=1, flags=re.S)
-    s = re.sub(r"\n  <p><strong>Pictures\.</strong>.*?</p>", "", s, flags=re.S)
-    if (Path("tools") / slug / "plates.json").exists():
+    if pictures and (Path("tools") / slug / "plates.json").exists():
+        s = re.sub(r"\n  <p><strong>Pictures\.</strong>.*?</p>", "", s, flags=re.S)
         by = read(f"tools/{slug}/plates.json").get("by", "").strip()
         pics = f"\n  <p><strong>Pictures.</strong> {rollout.esc(by)}{'' if by.endswith('.') else '.'}</p>"
         s = re.sub(r"(  <p><strong>Made with AI\.</strong>.*?</p>)", lambda m: m.group(1) + pics, s, count=1, flags=re.S)
@@ -81,7 +82,7 @@ def pack_and_check(slug):
 
 
 def highlights(e, slug, gl):
-    st = read(f"tools/{slug}/store.json")
+    st = read(f"tools/{slug}/store.json") if Path(f"tools/{slug}/store.json").exists() else {}
     book = Path("books") / slug
     hl = [re.sub(r"\blabelled\b", "labeled", h) for h in e["highlights"]]
     has = lambda w: any(w in h for h in hl)
@@ -128,12 +129,13 @@ def new_book(slug):
     pack_and_check(slug)
 
 
-def upgrade(slug):
+def upgrade(slug, only_glossary=False):
     book, src = Path("books") / slug, Path("tools") / slug
     liberq.run(["node", "tools/media.mjs", "pull", str(book)])
-    liberq.fix_people(src / "people.json")
-    liberq.fix_places(src / "places.json")
-    liberq.run(["python3", "tools/liber-layers.py", str(book), str(src)])
+    if not only_glossary:   # a glossary alone leaves the live layers just as they are
+        liberq.fix_people(src / "people.json")
+        liberq.fix_places(src / "places.json")
+        liberq.run(["python3", "tools/liber-layers.py", str(book), str(src)])
     gl = glossary(slug)
     if (book / "layers/places.json").exists():
         (book / "map").mkdir(exist_ok=True)
@@ -153,7 +155,7 @@ def upgrade(slug):
     cfg["layers"], cfg["extras"] = man["layers"], man["extras"]
     write(src / "book.json", cfg, 1)
     endpages.build(slug)
-    fix_rights(slug)
+    fix_rights(slug, not only_glossary)
     entry(slug, gl, False)
     pack_and_check(slug)
 
@@ -162,7 +164,7 @@ if __name__ == "__main__":
     bad = 0
     for s in sys.argv[2:]:
         try:
-            {"new": new_book, "upgrade": upgrade}[sys.argv[1]](s)
+            {"new": new_book, "upgrade": upgrade, "glossary": lambda x: upgrade(x, True)}[sys.argv[1]](s)
             print(s, "DONE", [x["id"] for x in read(f"books/{s}/book.json")["layers"]], "preview", next(b for b in read(CAT)["books"] if b["slug"] == s).get("preview"))
         except Exception as ex:   # one book failing never stops the rest
             bad += 1

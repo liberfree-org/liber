@@ -1,0 +1,318 @@
+{
+ "id": "places",
+ "title": "Tarzan’s world",
+ "description": "From Dover to the west coast of Africa, and on to Paris and Wisconsin.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; places marked approximate are placed roughly, and route lines only join the stops.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Burroughs",
+ "start": "dover",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   20
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "england"
+   ]
+  ],
+  [
+   "africa",
+   "Africa and its islands",
+   [
+    "africa"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "france"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "america"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "england",
+   "names": [
+    "London"
+   ],
+   "about": "Home of the other Lord Greystoke, and where Clayton joins the Porters."
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "england",
+   "names": [
+    "Dover"
+   ],
+   "about": "English port where the Claytons sail for Africa."
+  },
+  {
+   "id": "freetown",
+   "name": "Freetown",
+   "lat": 8.484,
+   "lon": -13.234,
+   "region": "africa",
+   "names": [
+    "Freetown"
+   ],
+   "about": "Capital of the British colony of Sierra Leone, where the Claytons charter the Fuwalda."
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.95,
+   "lon": -5.72,
+   "region": "africa",
+   "names": [
+    "St. Helena"
+   ],
+   "about": "Island in the South Atlantic where wreckage is found."
+  },
+  {
+   "id": "cape-verde",
+   "name": "Cape Verde Islands",
+   "lat": 16.0,
+   "lon": -24.0,
+   "region": "africa",
+   "names": [
+    "Cape Verde"
+   ],
+   "about": "The island group where the Porters hunt for treasure. The book does not name the island.",
+   "approx": true
+  },
+  {
+   "id": "cabin",
+   "name": "Tarzan’s coast",
+   "lat": -10.0,
+   "lon": 13.4,
+   "region": "africa",
+   "names": [
+    "West Coast of Africa"
+   ],
+   "about": "The harbor and cabin. Jane’s letter puts it at about 10° south; the exact spot is invented.",
+   "approx": true
+  },
+  {
+   "id": "river-port",
+   "name": "The river-mouth town",
+   "lat": -6.0,
+   "lon": 12.4,
+   "region": "africa",
+   "names": [],
+   "about": "An unnamed coast town at the mouth of a wide river. Its position here is a guess.",
+   "approx": true
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "africa",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "Toward which the lost Philander unknowingly steers."
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.836,
+   "region": "france",
+   "names": [
+    "Lyons"
+   ],
+   "about": "French city (Lyon) where Tarzan and D’Arnot stop on the way to Paris."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where D’Arnot takes Tarzan to the police."
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "america",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "The Porters’ home, in Maryland."
+  },
+  {
+   "id": "wisconsin",
+   "name": "Northern Wisconsin",
+   "lat": 45.7,
+   "lon": -89.6,
+   "region": "america",
+   "names": [
+    "Wisconsin"
+   ],
+   "about": "The farm Jane’s mother left her. The book gives no exact place.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "sailed from Dover",
+   "dover"
+  ],
+  [
+   2,
+   "they arrived at Freetown",
+   "freetown"
+  ],
+  [
+   3,
+   "land was sighted by the lookout",
+   "cabin"
+  ],
+  [
+   27,
+   "at the mouth of a wide river",
+   "river-port"
+  ],
+  [
+   27,
+   "D’Arnot took Tarzan to Paris",
+   "paris"
+  ],
+  [
+   28,
+   "upon the outskirts of Baltimore",
+   "baltimore"
+  ],
+  [
+   28,
+   "quickly whirled away through the dense northern woods",
+   "wisconsin"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "sailed from Dover",
+   [
+    "dover",
+    "freetown",
+    "cabin"
+   ],
+   "The Claytons, 1888"
+  ],
+  [
+   19,
+   "sailed from Europe on the ill-fated",
+   [
+    "london",
+    "cape-verde",
+    "cabin"
+   ],
+   "The Porter expedition"
+  ],
+  [
+   26,
+   "they traveled north",
+   [
+    "cabin",
+    "river-port"
+   ],
+   "Tarzan and D’Arnot walk north"
+  ],
+  [
+   27,
+   "bound for Lyons",
+   [
+    "cabin",
+    "lyons",
+    "paris"
+   ],
+   "To France"
+  ],
+  [
+   28,
+   "upon the outskirts of Baltimore",
+   [
+    "paris",
+    "baltimore",
+    "wisconsin"
+   ],
+   "To America"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "upon the shores of St. Helena",
+   "st-helena"
+  ],
+  [
+   10,
+   "in far-off London",
+   "london"
+  ],
+  [
+   14,
+   "direction of Cape Town",
+   "cape-town"
+  ],
+  [
+   19,
+   "one of the Cape Verde group",
+   "cape-verde"
+  ],
+  [
+   19,
+   "West Coast of Africa, About 10",
+   "cabin"
+  ],
+  [
+   27,
+   "bound for Lyons",
+   "lyons"
+  ],
+  [
+   28,
+   "upon the farm in northern Wisconsin",
+   "wisconsin"
+  ]
+ ]
+}

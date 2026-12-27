@@ -1,0 +1,351 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Cornish coast to the London of the future, and the flights over southern England and France.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the places in order and do not follow an exact track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "boscastle",
+ "trail": false,
+ "author": "Wells",
+ "view": {
+  "center": [
+   -1.0,
+   49.0
+  ],
+  "zoom": 4.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "boscastle",
+   "name": "Boscastle",
+   "lat": 50.69,
+   "lon": -4.694,
+   "region": "Cornwall",
+   "about": "The Cornish harbor village where the trance begins.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0002",
+    "c003-p0014",
+    "c004-p0011",
+    "c006-p0020",
+    "c010-p0034"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "newquay",
+   "name": "Newquay",
+   "lat": 50.415,
+   "lon": -5.082,
+   "region": "Cornwall",
+   "about": "Where Graham’s sleepless walk along the coast started.",
+   "named": [
+    "c001-p0013",
+    "c006-p0020"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The roofed city of the future, home of the Council House and the moving ways.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c004-p0014",
+    "c007-p0075",
+    "c008-p0045",
+    "c009-p0008",
+    "c011-p0095",
+    "c012-p0046",
+    "c014-p0003",
+    "c015-p0006",
+    "c016-p0004",
+    "c017-p0019",
+    "c019-p0052",
+    "c020-p0007",
+    "c021-p0018",
+    "c022-p0022",
+    "c023-p0022",
+    "c024-p0020"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "stages",
+   "name": "The flying stages",
+   "lat": 51.43,
+   "lon": -0.17,
+   "region": "London",
+   "about": "Six great landing platforms along the south side of London.",
+   "approx": true,
+   "named": [
+    "c009-p0026",
+    "c012-p0069",
+    "c016-p0002",
+    "c017-p0001",
+    "c020-p0105",
+    "c022-p0059",
+    "c023-p0007",
+    "c024-p0001"
+   ],
+   "first": "c009-p0026"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford Hog’s Back",
+   "lat": 51.226,
+   "lon": -0.66,
+   "region": "Southern England",
+   "about": "A long chalk ridge Graham recognizes from the air.",
+   "named": [
+    "c016-p0020"
+   ],
+   "first": "c016-p0012"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.83,
+   "lon": -1.08,
+   "region": "Southern England",
+   "about": "One of the few towns left, with its landing stage.",
+   "named": [
+    "c014-p0015",
+    "c016-p0020"
+   ],
+   "first": "c014-p0015"
+  },
+  {
+   "id": "wight",
+   "name": "Isle of Wight",
+   "lat": 50.68,
+   "lon": -1.3,
+   "region": "Southern England",
+   "about": "Passed on the way out to France.",
+   "named": [
+    "c016-p0022"
+   ],
+   "first": "c016-p0012"
+  },
+  {
+   "id": "beachy",
+   "name": "Beachy Head",
+   "lat": 50.737,
+   "lon": 0.247,
+   "region": "Southern England",
+   "about": "The chalk headland passed on the way home.",
+   "named": [
+    "c016-p0026"
+   ],
+   "first": "c016-p0026"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Seen from the air, with the Eiffel Tower still standing.",
+   "major": true,
+   "named": [
+    "c011-p0036",
+    "c012-p0072",
+    "c014-p0003",
+    "c016-p0004",
+    "c018-p0076",
+    "c019-p0001",
+    "c020-p0027",
+    "c021-p0020",
+    "c023-p0074",
+    "c024-p0023"
+   ],
+   "first": "c011-p0036"
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "France",
+   "about": "The southern French city over which the fleet is reported.",
+   "named": [
+    "c023-p0049"
+   ],
+   "first": "c023-p0049"
+  },
+  {
+   "id": "vichy",
+   "name": "Vichy",
+   "lat": 46.127,
+   "lon": 3.426,
+   "region": "France",
+   "about": "A report of the fleet in central France.",
+   "named": [
+    "c023-p0065"
+   ],
+   "first": "c023-p0065"
+  },
+  {
+   "id": "orleans",
+   "name": "Orléans",
+   "lat": 47.902,
+   "lon": 1.909,
+   "region": "France",
+   "about": "The fleet on the Loire.",
+   "named": [
+    "c023-p0068"
+   ],
+   "first": "c023-p0068"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "about": "The fleet north of Paris.",
+   "named": [
+    "c023-p0085"
+   ],
+   "first": "c023-p0085"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "about": "The last French port before the Channel.",
+   "named": [
+    "c023-p0096"
+   ],
+   "first": "c023-p0096"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "Elsewhere",
+   "about": "An Italian island, now one of the Pleasure Cities.",
+   "named": [
+    "c011-p0094",
+    "c012-p0072",
+    "c015-p0048",
+    "c017-p0010",
+    "c019-p0014"
+   ],
+   "first": "c011-p0094"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "boscastle"
+  },
+  {
+   "at": "c001-p0013",
+   "kind": "mention",
+   "place": "newquay"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "route",
+   "route": [
+    "boscastle",
+    "london"
+   ],
+   "label": "The Sleeper is moved to London"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0094",
+   "kind": "mention",
+   "place": "capri"
+  },
+  {
+   "at": "c016-p0012",
+   "kind": "route",
+   "route": [
+    "stages",
+    "guildford",
+    "portsmouth",
+    "wight",
+    "paris"
+   ],
+   "label": "The first flight, out to sight of Paris"
+  },
+  {
+   "at": "c016-p0026",
+   "kind": "route",
+   "route": [
+    "paris",
+    "beachy",
+    "stages"
+   ],
+   "label": "Home by way of Beachy Head"
+  },
+  {
+   "at": "c023-p0068",
+   "kind": "route",
+   "route": [
+    "avignon",
+    "vichy",
+    "orleans"
+   ],
+   "label": "The fleet comes north"
+  },
+  {
+   "at": "c023-p0096",
+   "kind": "route",
+   "route": [
+    "orleans",
+    "amiens",
+    "boulogne",
+    "london"
+   ],
+   "label": "The fleet nears London"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "stages"
+  }
+ ]
+}

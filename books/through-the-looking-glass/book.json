@@ -25,6 +25,13 @@
   "rights_check": "WORLD (rights_gate.py, 12 Dec 2026)",
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "John Tenniel’s drawings from the 1871 first edition. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
@@ -37,6 +44,15 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "The kittens, chess pieces, flowers and strange creatures Alice meets. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Old words and the nonsense words of “Jabberwocky”, explained where they first appear on a page.",
       "ai": true,
       "on": false
     },
@@ -70,6 +86,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -88,6 +108,14 @@
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Illustrations"
     },
     {
       "file": "end-liber.html",
@@ -195,5 +223,6 @@
       "title": "Conclusion",
       "words": 108
     }
-  ]
+  ],
+  "layout": "facing"
 }

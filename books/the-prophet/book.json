@@ -182,7 +182,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words, Bible echoes and the trades of Orphalese, explained in a line or two.",
+      "about": "Old words, Bible echoes, and the trades of Orphalese, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -190,7 +190,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Almustafa, Almitra and the people who ask each question.",
+      "about": "Almustafa, Almitra, and the people who ask each question.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Old and poetic words such as raiment, fain, and noontide, explained where they first appear on a page.",
       "ai": true,
       "on": false
     },
@@ -241,11 +250,19 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
     },
     {
       "file": "illustrations.html",
       "title": "Illustrations"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -260,5 +277,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

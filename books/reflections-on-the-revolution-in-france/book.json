@@ -46,7 +46,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The people, events, institutions and money Burke names, from Magna Carta and 1688 to the Assembly’s assignats, explained plainly.",
+      "about": "The people, events, institutions, quotations, and money Burke names, from Magna Carta and 1688 to the Assembly’s assignats, explained plainly.",
       "ai": true,
       "on": false
     },
@@ -54,7 +54,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who the real people Burke names were.",
+      "about": "Tap to see who the real people Burke names were.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Burke’s political, legal, and church vocabulary, from prescription and prejudice to mortmain and assignats, explained where each word appears.",
       "ai": true,
       "on": false
     },
@@ -101,11 +110,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -119,5 +132,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

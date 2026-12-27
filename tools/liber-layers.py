@@ -222,9 +222,9 @@ def name_regex(names):
     return re.compile(r"\b(?:" + "|".join(n.replace(".", r"\.").replace(" ", r"\s+") for n in names) + r")\b")
 
 
-def first_mentions(book, chapters, people):
+def first_mentions(book, chapters, people, start=1):
     first = {}
-    for n in range(1, chapters + 1):
+    for n in range(start, chapters + 1):
         if n not in CACHE:
             CACHE[n] = load_chapter(book, n)
         for pid, plain, _ in CACHE[n]:
@@ -255,7 +255,8 @@ def build_people(book, src, chapters, book_title):
     people = src["people"]
     for p in people:
         p["_re"] = name_regex(p["names"])
-    first = first_mentions(book, chapters, people)
+    # "first_from": 2 in people.json skips a printed list of characters that opens the book
+    first = first_mentions(book, chapters, people, src.get("first_from", 1))
     by_id = {p["id"]: p for p in people}
     for p in people:
         if p["id"] in first:

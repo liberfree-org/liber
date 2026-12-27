@@ -1,0 +1,508 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Thea Kronborg’s road from Moonstone to the great cities.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "moonstone",
+ "author": "Cather",
+ "view": {
+  "center": [
+   -98,
+   38
+  ],
+  "zoom": 3.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "moonstone",
+   "name": "Moonstone",
+   "lat": 38.9,
+   "lon": -104.0,
+   "region": "Colorado",
+   "about": "The Kronborgs’ home, a small railroad town among sand hills. It is invented and placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0007",
+    "c005-p0006",
+    "c006-p0003",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0008",
+    "c011-p0004",
+    "c013-p0020",
+    "c014-p0010",
+    "c015-p0039",
+    "c016-p0003",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0013",
+    "c020-p0003",
+    "c021-p0039",
+    "c024-p0001",
+    "c025-p0008",
+    "c026-p0001",
+    "c028-p0001",
+    "c031-p0005",
+    "c032-p0001",
+    "c033-p0010",
+    "c034-p0023",
+    "c037-p0004",
+    "c039-p0025",
+    "c046-p0004",
+    "c049-p0018",
+    "c050-p0016",
+    "c052-p0001",
+    "c053-p0033",
+    "c054-p0004",
+    "c055-p0004",
+    "c056-p0003",
+    "c058-p0026",
+    "c059-p0047",
+    "c060-p0008",
+    "c061-p0013",
+    "c064-p0048",
+    "c066-p0042",
+    "c068-p0046",
+    "c069-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.739,
+   "lon": -104.99,
+   "region": "Colorado",
+   "about": "The big city of the region, where Moonstone people go for doctors, theaters, and business.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0015",
+    "c006-p0005",
+    "c007-p0009",
+    "c008-p0037",
+    "c009-p0001",
+    "c010-p0014",
+    "c011-p0014",
+    "c013-p0011",
+    "c014-p0007",
+    "c015-p0049",
+    "c016-p0013",
+    "c017-p0022",
+    "c018-p0001",
+    "c020-p0003",
+    "c021-p0005",
+    "c022-p0010",
+    "c024-p0004",
+    "c031-p0001",
+    "c034-p0024",
+    "c052-p0001",
+    "c058-p0001",
+    "c060-p0001",
+    "c063-p0025",
+    "c069-p0005"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "colorado-springs",
+   "name": "Colorado Springs",
+   "lat": 38.834,
+   "lon": -104.821,
+   "region": "Colorado",
+   "about": "A resort town south of Denver.",
+   "zoom": 7,
+   "named": [
+    "c019-p0001",
+    "c059-p0020"
+   ],
+   "first": "c019-p0001"
+  },
+  {
+   "id": "pueblo",
+   "name": "Pueblo",
+   "lat": 38.254,
+   "lon": -104.609,
+   "region": "Colorado",
+   "about": "A railroad and steel town in southern Colorado.",
+   "zoom": 7,
+   "named": [
+    "c008-p0030"
+   ],
+   "first": "c008-p0030"
+  },
+  {
+   "id": "laramie",
+   "name": "Laramie",
+   "lat": 41.311,
+   "lon": -105.591,
+   "region": "Wyoming",
+   "about": "Thea remembers the high plain near here, crossed by old wagon trails.",
+   "zoom": 6,
+   "named": [
+    "c009-p0033",
+    "c028-p0019"
+   ],
+   "first": "c009-p0033"
+  },
+  {
+   "id": "flagstaff",
+   "name": "Flagstaff",
+   "lat": 35.198,
+   "lon": -111.651,
+   "region": "Arizona",
+   "about": "The nearest town to the Ottenburg ranch, among pine forests.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c043-p0001",
+    "c049-p0001",
+    "c050-p0001"
+   ],
+   "first": "c043-h"
+  },
+  {
+   "id": "panther",
+   "name": "Panther Canyon",
+   "lat": 35.17,
+   "lon": -111.51,
+   "region": "Arizona",
+   "about": "A canyon with ancient cliff houses. The name is invented; it is placed near Walnut Canyon, east of Flagstaff.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c041-p0012",
+    "c044-p0002",
+    "c045-p0001",
+    "c046-p0008",
+    "c048-p0001",
+    "c067-p0006"
+   ],
+   "first": "c041-p0012"
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "lat": 35.084,
+   "lon": -106.65,
+   "region": "New Mexico",
+   "about": "A junction where the southern rail line branches off.",
+   "zoom": 6,
+   "named": [
+    "c008-p0037",
+    "c050-p0004"
+   ],
+   "first": "c008-p0037"
+  },
+  {
+   "id": "el-paso",
+   "name": "El Paso",
+   "lat": 31.762,
+   "lon": -106.485,
+   "region": "Texas",
+   "about": "On the border: the way over into Mexico.",
+   "zoom": 6,
+   "named": [
+    "c050-p0004"
+   ],
+   "first": "c050-p0004"
+  },
+  {
+   "id": "mexico-city",
+   "name": "Mexico City",
+   "lat": 19.433,
+   "lon": -99.133,
+   "region": "Mexico",
+   "about": "The capital of Mexico.",
+   "zoom": 5,
+   "named": [
+    "c033-p0027",
+    "c050-p0008",
+    "c052-p0002"
+   ],
+   "first": "c033-p0027"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "about": "Where Thea goes to study, and first hears a great orchestra.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c014-p0046",
+    "c017-p0021",
+    "c020-p0003",
+    "c022-p0007",
+    "c024-p0001",
+    "c025-p0001",
+    "c026-p0010",
+    "c028-p0001",
+    "c029-p0001",
+    "c030-p0003",
+    "c031-p0005",
+    "c032-p0001",
+    "c034-p0025",
+    "c036-p0002",
+    "c037-p0004",
+    "c038-p0006",
+    "c039-p0012",
+    "c041-p0003",
+    "c043-p0004",
+    "c045-p0001",
+    "c046-p0004",
+    "c048-p0017",
+    "c050-p0003",
+    "c052-p0002",
+    "c053-p0025",
+    "c056-p0018",
+    "c064-p0063",
+    "c066-p0055",
+    "c069-p0015"
+   ],
+   "first": "c014-p0046"
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Missouri",
+   "about": "One of the Ottenburg family’s brewing cities.",
+   "zoom": 6,
+   "named": [
+    "c006-p0034",
+    "c036-p0005",
+    "c038-p0004",
+    "c039-p0062",
+    "c050-p0039",
+    "c056-p0002",
+    "c067-p0026"
+   ],
+   "first": "c006-p0034"
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.578,
+   "region": "Missouri",
+   "about": "A great railroad city on the Missouri River.",
+   "zoom": 6,
+   "named": [
+    "c006-p0034",
+    "c050-p0028",
+    "c069-p0005"
+   ],
+   "first": "c006-p0034"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.758,
+   "lon": -73.986,
+   "region": "New York",
+   "about": "The country’s musical capital, home of the Metropolitan Opera.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c029-p0029",
+    "c036-p0025",
+    "c039-p0058",
+    "c050-p0008",
+    "c052-p0002",
+    "c054-p0001",
+    "c055-p0001",
+    "c059-p0018",
+    "c063-p0039",
+    "c065-p0001",
+    "c067-p0040",
+    "c068-p0006",
+    "c069-p0006"
+   ],
+   "first": "c029-p0029"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.051,
+   "lon": 13.737,
+   "region": "Germany",
+   "about": "A German city with a celebrated opera house.",
+   "zoom": 5,
+   "named": [
+    "c059-p0041",
+    "c060-p0008",
+    "c062-p0008",
+    "c063-p0037",
+    "c067-p0014"
+   ],
+   "first": "c059-p0041"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria",
+   "about": "A capital of European music.",
+   "zoom": 5,
+   "named": [
+    "c059-p0024",
+    "c068-p0006"
+   ],
+   "first": "c059-p0024"
+  },
+  {
+   "id": "bayreuth",
+   "name": "Bayreuth",
+   "lat": 49.946,
+   "lon": 11.578,
+   "region": "Germany",
+   "about": "The town of Wagner’s summer festival.",
+   "zoom": 5,
+   "named": [
+    "c038-p0006"
+   ],
+   "first": "c038-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "moonstone"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "moonstone"
+  },
+  {
+   "at": "c022-p0034",
+   "kind": "route",
+   "route": [
+    "moonstone",
+    "chicago"
+   ],
+   "label": "Thea goes to study in Chicago"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "moonstone"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c038-p0006",
+   "kind": "mention",
+   "place": "bayreuth"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "flagstaff"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "panther"
+  },
+  {
+   "at": "c050-p0004",
+   "kind": "route",
+   "route": [
+    "flagstaff",
+    "albuquerque",
+    "el-paso",
+    "mexico-city"
+   ],
+   "label": "The way south from Flagstaff"
+  },
+  {
+   "at": "c050-p0004",
+   "kind": "mention",
+   "place": "el-paso"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "moonstone"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c069-h",
+   "kind": "scene",
+   "place": "moonstone"
+  }
+ ]
+}
