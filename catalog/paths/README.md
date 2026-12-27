@@ -32,6 +32,8 @@ LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py next 4 PA1
 LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Standard Ebooks rows
 ```
 
+`plays` (27 Dec 2026): *King Lear*, the one title missing from Bookstream's list of most important books.
+
 `american` (26 Dec 2026): American fiction and poetry, and children's classics, new to the catalog.
 
 Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write
