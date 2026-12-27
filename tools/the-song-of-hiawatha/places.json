@@ -1,0 +1,253 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places behind the poem, from the Pipestone quarry and the south shore of Lake Superior to the Rocky Mountains.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Longfellow",
+ "start": "pipestone",
+ "trail": false,
+ "view": {
+  "center": [
+   -91,
+   45
+  ],
+  "zoom": 3.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "places": [
+  {
+   "id": "pipestone",
+   "name": "Pipe-stone Quarry",
+   "lat": 44.01,
+   "lon": -96.33,
+   "region": "Minnesota",
+   "names": [
+    "Pipe-stone Quarry",
+    "Mountains of the Prairie"
+   ],
+   "about": "The red stone quarries where Gitche Manito calls the nations together."
+  },
+  {
+   "id": "tawasentha",
+   "name": "Vale of Tawasentha",
+   "lat": 42.62,
+   "lon": -73.8,
+   "region": "New York",
+   "names": [
+    "Tawasentha"
+   ],
+   "about": "Home of the singer Nawadaha, who is said to have sung these songs."
+  },
+  {
+   "id": "superior",
+   "name": "Gitche Gumee (Lake Superior)",
+   "lat": 46.75,
+   "lon": -85.6,
+   "region": "Lake Superior",
+   "names": [
+    "Gitche Gumee",
+    "Big-Sea-Water"
+   ],
+   "about": "The great lake beside which Nokomis’s wigwam stands. The poem sets its village on the southern shore.",
+   "approx": true
+  },
+  {
+   "id": "rockies",
+   "name": "Rocky Mountains",
+   "lat": 44.5,
+   "lon": -110.0,
+   "region": "The West",
+   "names": [
+    "Rocky Mountains"
+   ],
+   "about": "The kingdom of the West-Wind.",
+   "approx": true
+  },
+  {
+   "id": "escanaba",
+   "name": "Esconaba (Escanaba River)",
+   "lat": 45.8,
+   "lon": -87.1,
+   "region": "Michigan",
+   "names": [
+    "Esconaba"
+   ],
+   "about": "A river Hiawatha crosses on his way west."
+  },
+  {
+   "id": "minnehaha",
+   "name": "Falls of Minnehaha",
+   "lat": 44.915,
+   "lon": -93.211,
+   "region": "Minnesota",
+   "names": [
+    "Falls of Minnehaha"
+   ],
+   "about": "The waterfall near the Arrow-maker’s wigwam, now in Minneapolis."
+  },
+  {
+   "id": "pauwating",
+   "name": "Pauwating (Sault Ste. Marie)",
+   "lat": 46.5,
+   "lon": -84.35,
+   "region": "Michigan and Ontario",
+   "names": [
+    "Pauwating"
+   ],
+   "about": "The rapids of the St. Marys River."
+  },
+  {
+   "id": "taquamenaw",
+   "name": "Taquamenaw (Tahquamenon River)",
+   "lat": 46.56,
+   "lon": -85.04,
+   "region": "Michigan",
+   "names": [
+    "Taquamenaw"
+   ],
+   "about": "The river where Hiawatha builds his canoe."
+  },
+  {
+   "id": "dunes",
+   "name": "Nagow Wudjoo (Grand Sable Dunes)",
+   "lat": 46.66,
+   "lon": -86.0,
+   "region": "Michigan",
+   "names": [
+    "Nagow Wudjoo"
+   ],
+   "about": "Great sand dunes on the lake shore, home of Pau-Puk-Keewis."
+  },
+  {
+   "id": "pictured",
+   "name": "Pictured Rocks",
+   "lat": 46.56,
+   "lon": -86.4,
+   "region": "Michigan",
+   "names": [
+    "Pictured Rocks"
+   ],
+   "about": "Sandstone cliffs on the south shore of Lake Superior."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "tawasentha"
+  ],
+  [
+   2,
+   null,
+   "pipestone"
+  ],
+  [
+   4,
+   "By the shores of Gitche Gumee",
+   "superior"
+  ],
+  [
+   5,
+   "Came unto the Rocky Mountains",
+   "rockies"
+  ],
+  [
+   5,
+   "Homeward now went Hiawatha",
+   "superior"
+  ],
+  [
+   5,
+   "Only once his pace he slackened",
+   "minnehaha"
+  ],
+  [
+   5,
+   "All he told to old Nokomis",
+   "superior"
+  ],
+  [
+   8,
+   null,
+   "taquamenaw"
+  ],
+  [
+   9,
+   null,
+   "superior"
+  ],
+  [
+   11,
+   "He was thinking, as he sat there",
+   "minnehaha"
+  ],
+  [
+   11,
+   "Thus it was they journeyed homeward",
+   "superior"
+  ],
+  [
+   18,
+   "To the Pictured Rocks of sandstone",
+   "pictured"
+  ],
+  [
+   19,
+   null,
+   "taquamenaw"
+  ],
+  [
+   20,
+   null,
+   "superior"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "So he journeyed westward, westward",
+   [
+    "superior",
+    "escanaba",
+    "pipestone",
+    "rockies"
+   ],
+   "Hiawatha’s journey to his father"
+  ],
+  [
+   11,
+   "Thus departed Hiawatha",
+   [
+    "superior",
+    "minnehaha"
+   ],
+   "Hiawatha goes to ask for Minnehaha"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "Sheer into the swift Pauwating",
+   "pauwating"
+  ],
+  [
+   12,
+   "Sand Hills of the Nagow Wudjoo",
+   "dunes"
+  ],
+  [
+   17,
+   "Stood the lodge of Pau-Puk-Keewis",
+   "dunes"
+  ]
+ ]
+}
