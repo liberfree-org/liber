@@ -40,7 +40,10 @@ HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-b
 # Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
 PICTURES_IN_TEXT = {"elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
-                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case"}
+                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
+                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck"}
+# Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
+LEAVE_OUT = {"winesburg-ohio": ["introduction"]}   # Irving Howe's introduction (Howe d. 1993, cites his own 1951 book)
 
 
 def now():
@@ -175,13 +178,18 @@ def prep(slugs):
         r = by[slug]
         try:
             d = fetch_epub(r, WORK / slug)
+            for name in LEAVE_OUT.get(slug, []):
+                opf_p = next(d.glob("src/**/content.opf"))
+                t = opf_p.read_text(encoding="utf-8")
+                opf_p.write_text(re.sub(rf'<item(ref)? [^>]*"(text/)?{name}\.xhtml"[^>]*/>', "", t), encoding="utf-8")
+                (opf_p.parent / "text" / f"{name}.xhtml").unlink()
             opf = next(d.glob("src/**/content.opf")).read_text(encoding="utf-8")
             lang = (re.search(r"<dc:language>([^<]+)", opf) or [None, "en-GB"])[1]
             authors = [{"name": a.strip(), "role": "author"} for a in r["author"].split(";")]
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
-            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}[slug]
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": r.get("published", "")})   # not in the seed: the queue row has the year
             if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
                 seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,

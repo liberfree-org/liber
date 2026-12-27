@@ -30,6 +30,8 @@ LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py next 4 PA1
 LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Standard Ebooks rows
 ```
 
+`american` (26 Dec 2026): American fiction and poetry, and children's classics, new to the catalog.
+
 Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write
 `catalog/gutenberg/<slug>.json` and run `tools/bulk/pg_convert.py` instead of `prep`, then
 `liberq.py set <slug> building`. `published` is the hand-checked year of the edition used (wins over
