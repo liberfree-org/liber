@@ -1,0 +1,322 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "From an Eastern port to Bangkok, and back down the Gulf of Siam.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate, and routes are schematic, not the ship’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Conrad",
+ "start": "singapore",
+ "view": {
+  "center": [
+   106,
+   12
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "straits",
+   "Straits",
+   [
+    "Straits"
+   ]
+  ],
+  [
+   "siam",
+   "Siam",
+   [
+    "Siam"
+   ]
+  ],
+  [
+   "gulf",
+   "Gulf of Siam",
+   [
+    "Gulf of Siam"
+   ]
+  ],
+  [
+   "vc",
+   "Vietnam and China",
+   [
+    "Vietnam and China"
+   ]
+  ],
+  [
+   "arch",
+   "Archipelago",
+   [
+    "Archipelago"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.285,
+   "lon": 103.853,
+   "region": "Straits",
+   "names": [
+    "Singapore"
+   ],
+   "about": "The great British port of the region. The book at first calls the port where the story opens only “an Eastern port.”",
+   "major": true
+  },
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "lat": 13.737,
+   "lon": 100.513,
+   "region": "Siam",
+   "names": [
+    "Bangkok"
+   ],
+   "about": "Capital of Siam, on the river the book calls the Mei-nam (the Chao Phraya).",
+   "major": true
+  },
+  {
+   "id": "bar",
+   "name": "The bar of the Mei-nam",
+   "lat": 13.45,
+   "lon": 100.59,
+   "region": "Siam",
+   "names": [
+    "Mei-nam"
+   ],
+   "about": "The shallows at the river mouth, where the ship anchors before putting to sea.",
+   "approx": true
+  },
+  {
+   "id": "liant",
+   "name": "Cape Liant",
+   "lat": 12.58,
+   "lon": 100.96,
+   "region": "Siam",
+   "names": [
+    "Cape Liant",
+    "Liant"
+   ],
+   "about": "The first landmark of the passage south.",
+   "approx": true
+  },
+  {
+   "id": "koh-ring",
+   "name": "Koh-ring",
+   "lat": 11.2,
+   "lon": 102.6,
+   "region": "Gulf of Siam",
+   "names": [
+    "Koh-ring"
+   ],
+   "about": "A black, barren island in the Gulf. Its place on this map is a rough guess on the eastern side of the Gulf.",
+   "approx": true
+  },
+  {
+   "id": "grave",
+   "name": "The late captain’s grave",
+   "lat": 8.333,
+   "lon": 104.0,
+   "region": "Gulf of Siam",
+   "names": [
+    "8° 20′"
+   ],
+   "about": "Latitude 8° 20′ north, at the entrance to the Gulf. The longitude shown is a guess.",
+   "approx": true
+  },
+  {
+   "id": "pulo-condor",
+   "name": "Pulo Condor",
+   "lat": 8.69,
+   "lon": 106.61,
+   "region": "Vietnam and China",
+   "names": [
+    "Pulo Condor"
+   ],
+   "about": "Islands off the south of Vietnam, now Con Dao."
+  },
+  {
+   "id": "haiphong",
+   "name": "Haiphong",
+   "lat": 20.865,
+   "lon": 106.683,
+   "region": "Vietnam and China",
+   "names": [
+    "Haiphong"
+   ],
+   "about": "Port of Tonkin, where the ship lay under the late captain."
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.29,
+   "lon": 114.17,
+   "region": "Vietnam and China",
+   "names": [
+    "Hong Kong"
+   ],
+   "about": "The British port the late captain tried to reach against the monsoon."
+  },
+  {
+   "id": "palawan",
+   "name": "Palawan",
+   "lat": 9.8,
+   "lon": 118.7,
+   "region": "Archipelago",
+   "names": [
+    "Palawan"
+   ],
+   "about": "A long island of the Philippines, among the difficult waters Captain Giles knows."
+  }
+ ],
+ "scenes": [
+  [
+   5,
+   null,
+   "singapore"
+  ],
+  [
+   6,
+   "we crossed the bar, and while the sun",
+   "bangkok"
+  ],
+  [
+   7,
+   null,
+   "bangkok"
+  ],
+  [
+   8,
+   null,
+   "bar"
+  ],
+  [
+   8,
+   "Sighted Cape Liant at daylight",
+   "liant"
+  ],
+  [
+   8,
+   "The island of Koh-ring, a great, black",
+   "koh-ring"
+  ],
+  [
+   10,
+   "sitting wedged up with coils",
+   "singapore"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "leaped into the launch",
+   [
+    "singapore",
+    "liant",
+    "bar",
+    "bangkok"
+   ],
+   "By steamer to Bangkok, three days"
+  ],
+  [
+   7,
+   "I read the service over him at sunset",
+   [
+    "grave",
+    "bar",
+    "bangkok"
+   ],
+   "The mate brings the ship in after the captain’s death"
+  ],
+  [
+   8,
+   "Sighted Cape Liant at daylight",
+   [
+    "bangkok",
+    "bar",
+    "liant"
+   ],
+   "Out of the river"
+  ],
+  [
+   8,
+   "The island of Koh-ring, a great, black",
+   [
+    "liant",
+    "koh-ring"
+   ],
+   "Down the east side of the Gulf"
+  ],
+  [
+   10,
+   "sitting wedged up with coils",
+   [
+    "koh-ring",
+    "grave",
+    "singapore"
+   ],
+   "The run to Singapore"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "why didn’t you make for Singapore",
+   "singapore"
+  ],
+  [
+   6,
+   "from Bangkok to the Indian Ocean",
+   "bangkok"
+  ],
+  [
+   8,
+   "Sighted Cape Liant at daylight",
+   "liant"
+  ],
+  [
+   7,
+   "Out to sea. The sea﻿—which was pure",
+   "bar"
+  ],
+  [
+   8,
+   "The island of Koh-ring, a great, black",
+   "koh-ring"
+  ],
+  [
+   8,
+   "that old man buried in latitude 8° 20′",
+   "grave"
+  ],
+  [
+   7,
+   "I’ve shaped a course for Pulo Condor",
+   "pulo-condor"
+  ],
+  [
+   7,
+   "In Haiphong, when they got there",
+   "haiphong"
+  ],
+  [
+   7,
+   "to take the ship to Hong Kong",
+   "hong-kong"
+  ],
+  [
+   5,
+   "bound on a trip to Palawan",
+   "palawan"
+  ]
+ ]
+}

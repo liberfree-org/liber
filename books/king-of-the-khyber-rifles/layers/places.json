@@ -1,0 +1,438 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "King’s journey",
+ "description": "From Lahore and Delhi to the Khyber Pass and the Hills beyond.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual roads or tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "lahore",
+ "author": "Mundy",
+ "view": {
+  "world": false,
+  "center": [
+   73.5,
+   31.5
+  ],
+  "zoom": 4.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "lahore",
+   "name": "Lahore",
+   "lat": 31.55,
+   "lon": 74.34,
+   "region": "India",
+   "about": "Where the telegram finds King.",
+   "major": true,
+   "named": [
+    "c001-p0025",
+    "c017-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "pindi",
+   "name": "Rawalpindi",
+   "lat": 33.6,
+   "lon": 73.05,
+   "region": "India",
+   "about": "A garrison town and junction on the line between Peshawur and Delhi.",
+   "named": [
+    "c001-p0142"
+   ],
+   "first": "c001-p0108"
+  },
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "lat": 28.66,
+   "lon": 77.23,
+   "region": "India",
+   "about": "The old Mughal capital, where Yasmini has a house.",
+   "major": true,
+   "named": [
+    "c001-p0043",
+    "c002-p0002",
+    "c003-p0064",
+    "c004-p0002",
+    "c005-p0012",
+    "c007-p0039",
+    "c009-p0029",
+    "c011-p0100",
+    "c012-p0090",
+    "c013-p0020",
+    "c014-p0018",
+    "c018-p0157"
+   ],
+   "first": "c001-p0043"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.96,
+   "lon": 72.83,
+   "region": "India",
+   "about": "The great western port, now Mumbai.",
+   "named": [
+    "c001-p0147",
+    "c002-p0013",
+    "c014-p0024"
+   ],
+   "first": "c001-p0147"
+  },
+  {
+   "id": "karachi",
+   "name": "Karachi",
+   "lat": 24.86,
+   "lon": 67.01,
+   "region": "India",
+   "about": "A port for troops bound for the Persian Gulf.",
+   "named": [
+    "c002-p0008",
+    "c003-p0065"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "simla",
+   "name": "Simla",
+   "lat": 31.1,
+   "lon": 77.17,
+   "region": "India",
+   "about": "The government’s summer capital in the Himalayan foothills.",
+   "named": [
+    "c008-p0107",
+    "c011-p0090"
+   ],
+   "first": "c008-p0107"
+  },
+  {
+   "id": "abu",
+   "name": "Mount Abu",
+   "lat": 24.59,
+   "lon": 72.71,
+   "region": "India",
+   "about": "A hill station known for polo.",
+   "named": [
+    "c002-p0029"
+   ],
+   "first": "c002-p0029"
+  },
+  {
+   "id": "peshawar",
+   "name": "Peshawur",
+   "lat": 34.01,
+   "lon": 71.57,
+   "region": "The frontier",
+   "about": "Headquarters on the frontier, where King gets his orders.",
+   "major": true,
+   "named": [
+    "c001-p0023",
+    "c002-p0007",
+    "c003-p0048",
+    "c004-p0026",
+    "c009-p0086",
+    "c011-p0090",
+    "c013-p0117",
+    "c018-p0154"
+   ],
+   "first": "c001-p0023"
+  },
+  {
+   "id": "jamrud",
+   "name": "Jamrud",
+   "lat": 34.0,
+   "lon": 71.38,
+   "region": "The frontier",
+   "about": "The fort at the mouth of the Khyber Pass.",
+   "major": true,
+   "named": [
+    "c001-p0056",
+    "c005-p0005",
+    "c006-p0124",
+    "c007-p0165",
+    "c018-p0106"
+   ],
+   "first": "c001-p0056"
+  },
+  {
+   "id": "alimasjid",
+   "name": "Ali Masjid",
+   "lat": 34.03,
+   "lon": 71.27,
+   "region": "The frontier",
+   "about": "A fort in the narrows of the Khyber, held by the Khyber Rifles.",
+   "named": [
+    "c005-p0031",
+    "c006-p0026",
+    "c007-p0005",
+    "c011-p0077",
+    "c012-p0059",
+    "c013-p0161",
+    "c018-p0100"
+   ],
+   "first": "c005-p0031"
+  },
+  {
+   "id": "landi",
+   "name": "Landi Kotal",
+   "lat": 34.1,
+   "lon": 71.15,
+   "region": "The frontier",
+   "about": "The post near the western head of the Khyber.",
+   "named": [
+    "c006-p0142"
+   ],
+   "first": "c006-p0142"
+  },
+  {
+   "id": "khinjan",
+   "name": "Khinjan",
+   "lat": 34.35,
+   "lon": 70.85,
+   "region": "Beyond the frontier",
+   "about": "The secret caves in the Hills, an outlaws’ refuge. They are the novel’s invention, and their position on the map is only a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0043",
+    "c002-p0067",
+    "c003-p0052",
+    "c005-p0024",
+    "c006-p0071",
+    "c007-p0078",
+    "c008-p0003",
+    "c009-p0034",
+    "c010-p0002",
+    "c011-p0068",
+    "c012-p0002",
+    "c013-p0031",
+    "c014-p0015",
+    "c015-p0007",
+    "c016-p0011",
+    "c017-p0029",
+    "c018-p0002"
+   ],
+   "first": "c001-p0043"
+  },
+  {
+   "id": "kabul",
+   "name": "Kabul",
+   "lat": 34.53,
+   "lon": 69.17,
+   "region": "Beyond the frontier",
+   "about": "The capital of Afghanistan.",
+   "named": [
+    "c008-p0024",
+    "c014-p0026"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "bukhara",
+   "name": "Bukhara",
+   "lat": 39.77,
+   "lon": 64.42,
+   "region": "Beyond the frontier",
+   "about": "A Central Asian city far to the northwest.",
+   "named": [
+    "c005-p0026"
+   ],
+   "first": "c005-p0026"
+  },
+  {
+   "id": "basra",
+   "name": "Basra",
+   "lat": 30.51,
+   "lon": 47.81,
+   "region": "Farther afield",
+   "about": "Port in Ottoman Iraq, where an Indian force may be sent.",
+   "named": [
+    "c002-p0009",
+    "c003-p0065"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "dar",
+   "name": "Dar es Salaam",
+   "lat": -6.8,
+   "lon": 39.28,
+   "region": "Farther afield",
+   "about": "Capital of German East Africa.",
+   "named": [
+    "c014-p0003"
+   ],
+   "first": "c014-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "lahore"
+  },
+  {
+   "at": "c001-p0023",
+   "kind": "mention",
+   "place": "peshawar"
+  },
+  {
+   "at": "c001-p0024",
+   "kind": "route",
+   "route": [
+    "lahore",
+    "peshawar"
+   ],
+   "label": "Summoned to Peshawur"
+  },
+  {
+   "at": "c001-p0025",
+   "kind": "mention",
+   "place": "lahore"
+  },
+  {
+   "at": "c001-p0043",
+   "kind": "mention",
+   "place": "delhi"
+  },
+  {
+   "at": "c001-p0043",
+   "kind": "mention",
+   "place": "khinjan"
+  },
+  {
+   "at": "c001-p0056",
+   "kind": "mention",
+   "place": "jamrud"
+  },
+  {
+   "at": "c001-p0108",
+   "kind": "route",
+   "route": [
+    "peshawar",
+    "pindi",
+    "delhi"
+   ],
+   "label": "By train to Delhi"
+  },
+  {
+   "at": "c001-p0142",
+   "kind": "mention",
+   "place": "pindi"
+  },
+  {
+   "at": "c001-p0147",
+   "kind": "mention",
+   "place": "bombay"
+  },
+  {
+   "at": "c002-p0008",
+   "kind": "mention",
+   "place": "karachi"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "basra"
+  },
+  {
+   "at": "c002-p0029",
+   "kind": "mention",
+   "place": "abu"
+  },
+  {
+   "at": "c004-p0147",
+   "kind": "route",
+   "route": [
+    "delhi",
+    "peshawar",
+    "jamrud"
+   ],
+   "label": "North again, to the frontier"
+  },
+  {
+   "at": "c005-p0026",
+   "kind": "mention",
+   "place": "bukhara"
+  },
+  {
+   "at": "c005-p0031",
+   "kind": "mention",
+   "place": "alimasjid"
+  },
+  {
+   "at": "c006-p0045",
+   "kind": "route",
+   "route": [
+    "jamrud",
+    "alimasjid"
+   ],
+   "label": "Up the Khyber by night"
+  },
+  {
+   "at": "c006-p0142",
+   "kind": "mention",
+   "place": "landi"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "mention",
+   "place": "kabul"
+  },
+  {
+   "at": "c008-p0066",
+   "kind": "route",
+   "route": [
+    "alimasjid",
+    "khinjan"
+   ],
+   "label": "Into the Hills to Khinjan"
+  },
+  {
+   "at": "c008-p0107",
+   "kind": "mention",
+   "place": "simla"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "mention",
+   "place": "dar"
+  },
+  {
+   "at": "c018-p0074",
+   "kind": "route",
+   "route": [
+    "khinjan",
+    "alimasjid",
+    "jamrud"
+   ],
+   "label": "The road back"
+  }
+ ]
+}

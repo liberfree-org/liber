@@ -1,0 +1,413 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The valley, the Han city and the country between them.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; positions of the gangs’ lands are approximate, and routes join stopping places in order rather than following exact tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "wyoming",
+ "author": "Nowlan",
+ "view": {
+  "center": [
+   -75.0,
+   40.8
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "wyoming",
+   "name": "Wyoming Valley",
+   "lat": 41.25,
+   "lon": -75.88,
+   "region": "Pennsylvania",
+   "about": "Home of the Wyoming Gang, and the place of the old mine.",
+   "major": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0018",
+    "c007-p0040",
+    "c008-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "delaware",
+   "name": "Country of the Delawares",
+   "lat": 41.1,
+   "lon": -75.2,
+   "region": "Pennsylvania",
+   "about": "The neighboring gang’s territory to the east. Position approximate.",
+   "approx": true,
+   "named": [
+    "c003-p0020",
+    "c005-p0047"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "susquanna",
+   "name": "Susquanna territory",
+   "lat": 40.9,
+   "lon": -76.1,
+   "region": "Pennsylvania",
+   "about": "A neighboring gang with well-organized works. Position approximate.",
+   "approx": true,
+   "named": [
+    "c005-p0053",
+    "c007-p0039",
+    "c008-p0005"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "badbloods",
+   "name": "Bad Blood territory",
+   "lat": 40.7,
+   "lon": -75.15,
+   "region": "Pennsylvania",
+   "about": "Lands of the outlaw gang. The book does not fix the spot; position approximate.",
+   "approx": true,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "altoona",
+   "name": "Altoona",
+   "lat": 40.52,
+   "lon": -78.39,
+   "region": "Pennsylvania",
+   "about": "Home of a gang some distance to the west.",
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "nuyok",
+   "name": "Nu-yok",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "New York and New Jersey",
+   "about": "The Han city on lower Manhattan.",
+   "major": true,
+   "named": [
+    "c005-p0046",
+    "c006-p0010",
+    "c007-p0039",
+    "c008-p0018",
+    "c009-p0001",
+    "c011-p0001",
+    "c012-p0007",
+    "c013-p0034"
+   ],
+   "first": "c005-p0046"
+  },
+  {
+   "id": "sinsing",
+   "name": "Sinsing country",
+   "lat": 41.16,
+   "lon": -73.87,
+   "region": "New York and New Jersey",
+   "about": "A gang on the wooded banks of the Hudson, north of the city. Position approximate.",
+   "approx": true,
+   "named": [
+    "c011-p0001",
+    "c012-p0003",
+    "c013-p0002"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "beaches",
+   "name": "Jersey Beaches",
+   "lat": 39.9,
+   "lon": -74.12,
+   "region": "New York and New Jersey",
+   "about": "Shore country of the Sand-snipers, under a Han ship route.",
+   "approx": true,
+   "named": [
+    "c008-p0018",
+    "c012-p0042"
+   ],
+   "first": "c008-p0018"
+  },
+  {
+   "id": "atlantic",
+   "name": "Over the Atlantic",
+   "lat": 39.9,
+   "lon": -73.4,
+   "region": "New York and New Jersey",
+   "about": "Where the swoopers swing out to sea. Position approximate.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bahflo",
+   "name": "Bah-flo",
+   "lat": 42.89,
+   "lon": -78.88,
+   "region": "Farther afield",
+   "about": "A Han city on the site of Buffalo.",
+   "named": [
+    "c005-p0046",
+    "c008-p0020",
+    "c009-p0001"
+   ],
+   "first": "c005-p0046"
+  },
+  {
+   "id": "cleelan",
+   "name": "Clee-lan",
+   "lat": 41.5,
+   "lon": -81.69,
+   "region": "Farther afield",
+   "about": "Cleveland, on a Han air route.",
+   "named": [
+    "c006-p0010"
+   ],
+   "first": "c006-p0010"
+  },
+  {
+   "id": "sikaga",
+   "name": "Si-ka-ga",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Farther afield",
+   "about": "Chicago, on a Han air route.",
+   "named": [
+    "c006-p0010"
+   ],
+   "first": "c006-p0010"
+  },
+  {
+   "id": "alana",
+   "name": "A-lan-a",
+   "lat": 33.75,
+   "lon": -84.39,
+   "region": "Farther afield",
+   "about": "Atlanta, at the end of a Han liner service.",
+   "named": [
+    "c008-p0018"
+   ],
+   "first": "c008-p0018"
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "lat": 38.58,
+   "lon": -121.49,
+   "region": "Farther afield",
+   "about": "Home of the Sacramentos gang, on the Pacific side.",
+   "named": [
+    "c008-p0017"
+   ],
+   "first": "c008-p0017"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "wyoming"
+  },
+  {
+   "at": "c001-p0014",
+   "kind": "mention",
+   "place": "wyoming"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "delaware"
+  },
+  {
+   "at": "c005-p0046",
+   "kind": "mention",
+   "place": "bahflo"
+  },
+  {
+   "at": "c005-p0047",
+   "kind": "scene",
+   "place": "delaware"
+  },
+  {
+   "at": "c005-p0047",
+   "kind": "route",
+   "route": [
+    "wyoming",
+    "delaware",
+    "susquanna"
+   ],
+   "label": "Scattering from the raid"
+  },
+  {
+   "at": "c005-p0053",
+   "kind": "mention",
+   "place": "susquanna"
+  },
+  {
+   "at": "c005-p0061",
+   "kind": "scene",
+   "place": "susquanna"
+  },
+  {
+   "at": "c006-p0010",
+   "kind": "mention",
+   "place": "sikaga"
+  },
+  {
+   "at": "c006-p0010",
+   "kind": "mention",
+   "place": "cleelan"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "scene",
+   "place": "wyoming"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "route",
+   "route": [
+    "susquanna",
+    "wyoming"
+   ],
+   "label": "Back to the valley"
+  },
+  {
+   "at": "c008-p0017",
+   "kind": "mention",
+   "place": "sacramento"
+  },
+  {
+   "at": "c008-p0018",
+   "kind": "mention",
+   "place": "alana"
+  },
+  {
+   "at": "c008-p0018",
+   "kind": "mention",
+   "place": "beaches"
+  },
+  {
+   "at": "c009-p0008",
+   "kind": "route",
+   "route": [
+    "wyoming",
+    "atlantic",
+    "nuyok"
+   ],
+   "label": "The swooper to Nu-yok"
+  },
+  {
+   "at": "c009-p0010",
+   "kind": "scene",
+   "place": "atlantic"
+  },
+  {
+   "at": "c009-p0027",
+   "kind": "scene",
+   "place": "nuyok"
+  },
+  {
+   "at": "c009-p0028",
+   "kind": "mention",
+   "place": "nuyok"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "scene",
+   "place": "atlantic"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "route",
+   "route": [
+    "nuyok",
+    "atlantic",
+    "wyoming"
+   ],
+   "label": "The way home"
+  },
+  {
+   "at": "c011-p0022",
+   "kind": "scene",
+   "place": "wyoming"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "altoona"
+  },
+  {
+   "at": "c012-p0033",
+   "kind": "route",
+   "route": [
+    "wyoming",
+    "badbloods",
+    "beaches",
+    "atlantic",
+    "sinsing"
+   ],
+   "label": "The night expedition"
+  },
+  {
+   "at": "c012-p0039",
+   "kind": "scene",
+   "place": "badbloods"
+  },
+  {
+   "at": "c012-p0042",
+   "kind": "scene",
+   "place": "beaches"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "sinsing"
+  }
+ ]
+}
