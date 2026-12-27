@@ -369,10 +369,12 @@
       .then(function () { var x = load(DEV, {}); x.sent = Date.now(); save(DEV, x); }).catch(function () {});
   }
   function list() { return load(LIST, {}); }
-  function setStatus(slug, status) {
+  /* auto: the reader reached the last chapter, rather than pressing "Mark as finished". Kept on this device only: the home
+     page still offers such a book until its last page (open-book.js). */
+  function setStatus(slug, status, auto) {
     if (!signedIn()) return Promise.resolve();
     var l = list(), t = Date.now();
-    l[slug] = { s: status || "none", t: t }; save(LIST, l);
+    l[slug] = { s: status || "none", t: t }; if (auto) l[slug].auto = true; save(LIST, l);
     return rest("reading_list?on_conflict=user_id,book_slug", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal",
       body: { book_slug: slug, status: status || "none", updated_at: new Date(t).toISOString() } }).catch(function () {});
   }
@@ -405,21 +407,32 @@
     if (!document.querySelector('script[src$="liber.js"]')) return;
     var here = location.pathname.replace(/[^\/]*$/, ""), m = /^\/([a-z0-9-]+)\/$/.exec(here);
     if (!m) return;
-    var slug = m[1], pk = "liber:" + here + "place", start = null, touched = false, chapters = 0;
+    var slug = m[1], pk = "liber:" + here + "place", start = null, touched = false, last = null;
     if (/\/ch-\d+\.html$/.test(location.pathname)) { var opened = load(OPENED, {}); opened[slug] = Date.now(); save(OPENED, opened); }
     try { start = localStorage.getItem(pk); } catch (e) {}
-    fetch(here + "book.json").then(function (r) { return r.json(); }).then(function (b) { chapters = (b.chapters || []).length; }).catch(function () {});
+    fetch(here + "book.json").then(function (r) { return r.json(); }).then(function (b) { last = lastChapter(b.chapters || []); }).catch(function () {});
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
       window.addEventListener(ev, function () { touched = true; }, { capture: true, passive: true });
     });
+    /* Finished = the reader reached the last chapter. Notes, appendices and the like after it don't count as one, and
+       when that chapter is most of the book (Mrs Dalloway is a single chapter), it takes its last page. */
+    function lastChapter(all) {
+      var BACK = /^(appendix|appendices|(end|foot)?notes?\b|glossary|bibliograph|index\b|maps?$|plans?$|translator’s note)/i;
+      var ch = all.filter(function (c) { return /^ch-\d+\.html$/.test(c.file) && !c.kind; }), body = ch.filter(function (c) { return !BACK.test(c.title || ""); });
+      var end = (body.length ? body : ch).pop();
+      if (!end) return null;
+      var words = ch.reduce(function (n, c) { return n + (c.words || 0); }, 0);
+      return { n: +/\d+/.exec(end.file)[0], whole: ch.length < 2 || (end.words || 0) > words / 3 };
+    }
+    function finished(p) { return !!(p && last && (p.ch > last.n || (p.ch === last.n && (!last.whole || (p.pages && p.page >= p.pages))))); }
     function check() {
       var now = null; try { now = localStorage.getItem(pk); } catch (e) {}
       if (!touched || now === start || !signedIn()) return;
       start = now; readToday();
       var p = null; try { p = JSON.parse(now); } catch (e) {}
       var cur = list()[slug], s = cur && cur.s;
-      var done = p && chapters && p.ch >= chapters && p.pages && p.page >= p.pages;
-      if (done && s !== "read") setStatus(slug, "read");
+      var done = finished(p);
+      if (done && s !== "read") setStatus(slug, "read", true);
       else if (!done && s !== "reading" && s !== "read") setStatus(slug, "reading");
     }
     setInterval(check, 15000);
