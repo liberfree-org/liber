@@ -749,7 +749,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The correspondents and generals of Gibbs’s war.",
+      "about": "Tap a name to see who the correspondents, commanders, and officers of Gibbs’s war were.",
       "ai": true,
       "on": false
     },
@@ -760,6 +760,15 @@
       "about": "Ypres, Loos, the Somme, Amiens, and the other places of the British front.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Trench, army, and soldiers’ terms (parados, subaltern, casualty clearing station), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -808,7 +817,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -817,6 +826,10 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -830,5 +843,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

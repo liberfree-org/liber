@@ -12,7 +12,7 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The real people Russell meets or names. Tap a name to see who they are.",
+   "about": "The revolutionaries, opponents, and thinkers Russell meets or names, shown when you tap a name.",
    "ai": true,
    "on": false
   },
@@ -20,15 +20,24 @@
    "id": "places",
    "file": "layers/places.json",
    "title": "Story map",
-   "about": "Russell’s route from Petrograd to Moscow and down the Volga in May and June 1920. The map button lights up when the text names a place.",
+   "about": "Russell’s route through Petrograd, Moscow, and the Volga towns in May and June 1920, with a map button that lights up when the text names a place.",
    "ai": true,
    "on": true
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Political terms such as soviet, bourgeoisie, and syndicalism, in the sense Russell gives them; tap to see each one explained.",
+   "ai": true,
+   "on": false
   }
  ],
  "extras": [
   {
    "file": "people.html",
-   "title": "Characters"
+   "title": "Who’s who"
   },
   {
    "file": "timeline.html",
@@ -37,6 +46,10 @@
   {
    "file": "places.html",
    "title": "Places"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [

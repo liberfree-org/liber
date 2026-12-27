@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "seringapatam",
+ "trail": false,
  "author": "Collins",
  "view": {
   "world": true,
@@ -22,7 +23,34 @@
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
  },
  "places": [
   {
@@ -33,7 +61,7 @@
    "lon": 76.684,
    "region": "India",
    "zoom": 6,
-   "about": "The island fortress-capital of Tipu Sultan in Mysore, stormed on 4 May 1799. Today it is Srirangapatna, near Mysore. The Diamond is first taken here.",
+   "about": "The island fortress-capital of Tipu Sultan in Mysore, stormed on 4 May 1799. Today it is Srirangapatna, near Mysore.",
    "named": [
     "c001-h",
     "c007-p0023"
@@ -47,7 +75,7 @@
    "lon": 70.401,
    "region": "India",
    "zoom": 6,
-   "about": "The coastal temple town in Gujarat, sacked in the 11th century in the opening history of the stone. It returns in the final chapter, as a pilgrimage site.",
+   "about": "The coastal temple town in Gujarat, sacked in the 11th century, where the story of the stone begins.",
    "named": [
     "c001-p0009",
     "c056-p0005"
@@ -74,7 +102,7 @@
    "lon": 72.835,
    "region": "India",
    "zoom": 6,
-   "about": "The great port of western India (now Mumbai), where the ship bound from Plymouth lands.",
+   "about": "The great port of western India, now Mumbai, where ships from England put in.",
    "named": [
     "c050-p0072",
     "c054-p0003",
@@ -87,10 +115,10 @@
    "major": true,
    "name": "Lady Verinder’s house",
    "lat": 54.43,
-   "lon": -0.58,
+   "lon": -0.55,
    "region": "Yorkshire",
    "zoom": 6,
-   "about": "The country house “high up on the Yorkshire coast, and close by the sea”. Collins invented it, near Whitby; the position here is approximate.",
+   "about": "The country house “high up on the Yorkshire coast, and close by the sea.” Collins invented it; the position here is approximate.",
    "approx": true,
    "named": [
     "c003-p0005",
@@ -113,11 +141,11 @@
   {
    "id": "frizinghall",
    "name": "Frizinghall",
-   "lat": 54.3,
-   "lon": -0.78,
+   "lat": 54.4,
+   "lon": -0.66,
    "region": "Yorkshire",
    "zoom": 6,
-   "about": "The nearest town, with the bank, the doctor and the police. Fictional; its position is approximate.",
+   "about": "The nearest town, with the bank, the doctor, and the police. Invented by Collins (not the Frizinghall in Bradford); its position is approximate.",
    "approx": true,
    "named": [
     "c008-p0063",
@@ -157,8 +185,8 @@
   {
    "id": "cobbs-hole",
    "name": "Cobb’s Hole",
-   "lat": 54.4,
-   "lon": -0.52,
+   "lat": 54.41,
+   "lon": -0.505,
    "region": "Yorkshire",
    "zoom": 6,
    "about": "A fishing hamlet along the shore. Fictional; the position is approximate.",
@@ -178,11 +206,11 @@
   {
    "id": "shivering-sand",
    "name": "The Shivering Sand",
-   "lat": 54.44,
-   "lon": -0.47,
+   "lat": 54.437,
+   "lon": -0.525,
    "region": "Yorkshire",
    "zoom": 6,
-   "about": "The quicksand off the shore, half a mile out. Fictional; the position is approximate.",
+   "about": "A quicksand between two spits of rock, in a lonely bay near the house. Fictional; the position is approximate.",
    "approx": true,
    "named": [
     "c006-p0020",
@@ -213,7 +241,7 @@
    "lon": -0.128,
    "region": "London and the south",
    "zoom": 6,
-   "about": "Where the Verinders keep a house, Montagu Square, and where the lawyer, the dealer in gems and the Thames wharves all lie.",
+   "about": "Where the Verinders keep a house in Montagu Square, and where lawyers, bankers, and the Thames wharves are found.",
    "named": [
     "c005-p0004",
     "c006-p0014",
@@ -261,7 +289,7 @@
    "lon": -0.178,
    "region": "London and the south",
    "zoom": 6,
-   "about": "A village on the northern heights of London, where the Bruff family live.",
+   "about": "A village on the northern heights of London, where Mr. Bruff, the family lawyer, lives.",
    "named": [
     "c008-p0002",
     "c035-p0091",
@@ -278,7 +306,7 @@
    "lon": -0.137,
    "region": "London and the south",
    "zoom": 6,
-   "about": "The seaside resort on the south coast, where Rachel goes with her relatives.",
+   "about": "The seaside resort on the south coast, an easy railway journey from London.",
    "named": [
     "c033-p0005",
     "c034-p0005",
@@ -293,7 +321,7 @@
    "lon": -0.332,
    "region": "London and the south",
    "zoom": 6,
-   "about": "A Surrey market town, where Sergeant Cuff has retired to grow roses.",
+   "about": "A market town in Surrey, south of London.",
    "named": [
     "c039-p0039",
     "c041-p0088",
@@ -310,7 +338,7 @@
    "lon": -4.142,
    "region": "London and the south",
    "zoom": 6,
-   "about": "The south-western naval port, from which the ship takes on its passengers for India.",
+   "about": "The great naval port of the south-west, where ships for India often called.",
    "named": [
     "c054-p0003",
     "c055-p0002"
@@ -324,7 +352,7 @@
    "lon": 4.48,
    "region": "Elsewhere in Europe",
    "zoom": 6,
-   "about": "The Dutch port where the steamer from London calls, and where Sergeant Cuff’s man follows three travellers.",
+   "about": "The Dutch port, reached by steamer from the Thames.",
    "named": [
     "c049-p0113",
     "c050-p0018",
@@ -339,7 +367,7 @@
    "lon": -2.9,
    "region": "Elsewhere in Europe",
    "zoom": 6,
-   "about": "The region of north-west France where the impoverished Miss Clack lives when she writes her account. The town is not named.",
+   "about": "The region of north-west France where Miss Clack lives when she writes her account. The town is not named.",
    "approx": true,
    "named": [
     "c027-p0004"
@@ -370,13 +398,13 @@
   },
   {
    "at": "c006-p0020",
-   "kind": "scene",
-   "place": "cobbs-hole"
+   "kind": "mention",
+   "place": "shivering-sand"
   },
   {
    "at": "c006-p0020",
    "kind": "mention",
-   "place": "shivering-sand"
+   "place": "cobbs-hole"
   },
   {
    "at": "c008-p0002",
@@ -399,33 +427,73 @@
    "place": "london"
   },
   {
-   "at": "c034-p0005",
+   "at": "c033-p0027",
    "kind": "scene",
    "place": "brighton"
   },
   {
-   "at": "c038-p0001",
+   "at": "c035-h",
    "kind": "scene",
-   "place": "benares"
+   "place": "london"
   },
   {
-   "at": "c041-p0088",
+   "at": "c038-p0035",
+   "kind": "scene",
+   "place": "verinder-house"
+  },
+  {
+   "at": "c043-p0023",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c045-p0040",
    "kind": "scene",
    "place": "dorking"
   },
   {
-   "at": "c054-p0001",
-   "kind": "route",
-   "route": [
-    "london",
-    "rotterdam"
-   ],
-   "label": "The three Indians’ steamer, from the Tower Wharf, 27 June 1849"
+   "at": "c045-p0071",
+   "kind": "scene",
+   "place": "frizinghall"
+  },
+  {
+   "at": "c048-p0136",
+   "kind": "scene",
+   "place": "verinder-house"
+  },
+  {
+   "at": "c049-p0010",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "frizinghall"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "verinder-house"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c054-p0002",
+   "kind": "mention",
+   "place": "rotterdam"
   },
   {
    "at": "c054-p0003",
-   "kind": "scene",
-   "place": "london"
+   "kind": "route",
+   "route": [
+    "london",
+    "plymouth"
+   ],
+   "label": "The three Indians slip back through London to Plymouth, June 1849"
   },
   {
    "at": "c055-p0001",

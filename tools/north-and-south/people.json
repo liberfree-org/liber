@@ -10,81 +10,94 @@
   {
    "id": "hale",
    "title": "The Hales",
-   "place": "Helstone parsonage in Hampshire, then Crampton, Milton",
-   "parents": [],
+   "parents": [
+    "hale",
+    "maria"
+   ],
    "children": [
     "margaret",
-    "maria",
-    "frederick",
+    "frederick"
+   ],
+   "note": "A clergyman’s family from the south of England, with their longtime maid and an old friend.",
+   "also": [
     "dixon",
     "bell"
    ],
-   "note": "A clergyman’s family uprooted from the south of England. Their servant Dixon goes with them.",
-   "also": []
+   "place": "Helstone parsonage in Hampshire, then Crampton, Milton"
   },
   {
    "id": "shaw",
    "title": "The Shaws and Lennoxes",
-   "place": "Harley Street, London",
-   "parents": [],
+   "parents": [
+    "shaw"
+   ],
    "children": [
-    "edith",
+    "edith"
+   ],
+   "note": "Margaret’s aunt and cousin, and the Lennox brothers.",
+   "also": [
     "lennox",
     "henry"
    ],
-   "note": "Margaret’s aunt and her cousin Edith, who is about to marry into the Lennox family.",
-   "also": []
+   "place": "Harley Street, London"
   },
   {
    "id": "thornton",
    "title": "The Thorntons",
-   "place": "Marlborough Mills, Milton",
-   "parents": [],
+   "parents": [
+    "thornton-sr"
+   ],
    "children": [
     "john",
     "fanny"
    ],
    "note": "A widow and her son and daughter, who live beside their cotton mill.",
-   "also": []
+   "also": [],
+   "place": "Marlborough Mills, Milton"
   },
   {
    "id": "higgins",
    "title": "The Higginses",
-   "place": "Crampton, Milton",
-   "parents": [],
+   "parents": [
+    "higgins"
+   ],
    "children": [
     "bessy",
     "mary"
    ],
    "note": "A mill-hand’s household in the poor streets of Milton.",
-   "also": []
+   "also": [],
+   "place": "Frances Street, Milton"
   },
   {
    "id": "masters",
-   "title": "Milton masters and men",
-   "place": "Milton",
+   "title": "Elsewhere",
    "parents": [],
-   "children": [
-    "boucher",
+   "children": [],
+   "note": "Other people in and around the Hales’ lives.",
+   "also": [
     "hamper",
-    "slickson"
+    "slickson",
+    "boucher",
+    "donaldson",
+    "leonards",
+    "dolores"
    ],
-   "note": "Other mill-owners and workers who matter in the strike.",
-   "also": []
-  },
-  {
-   "id": "others",
-   "title": "Others",
-   "parents": [],
-   "children": [
-    "hale",
-    "higgins",
-    "shaw",
-    "thornton-sr"
-   ]
+   "place": "Milton and beyond"
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "edith",
+   "b": "lennox",
+   "ch": 1
+  },
+  {
+   "a": "frederick",
+   "b": "dolores",
+   "ch": 41
+  }
+ ],
  "people": [
   {
    "id": "margaret",
@@ -101,8 +114,7 @@
    "name": "Mr. Hale",
    "family": "hale",
    "names": [
-    "Mr. Hale",
-    "Hale"
+    "Mr. Hale"
    ],
    "about": "Margaret’s father, a gentle, scholarly country clergyman whose conscience leads him to make a sudden decision about his life."
   },
@@ -177,8 +189,7 @@
    "family": "thornton",
    "names": [
     "John Thornton",
-    "Mr. Thornton",
-    "Thornton"
+    "Mr. Thornton"
    ],
    "about": "A self-made cotton manufacturer, the owner of Marlborough Mills. Proud, hard-headed and honest, he takes lessons from Mr. Hale."
   },
@@ -225,8 +236,7 @@
    "name": "Mary Higgins",
    "family": "higgins",
    "names": [
-    "Mary Higgins",
-    "Mary"
+    "Mary Higgins"
    ],
    "about": "Nicholas’s younger daughter, untidy at home and gradually growing up."
   },
@@ -266,6 +276,34 @@
     "Slickson"
    ],
    "about": "Another Milton manufacturer, mentioned alongside Thornton and Hamper."
+  },
+  {
+   "id": "donaldson",
+   "name": "Dr. Donaldson",
+   "family": "masters",
+   "names": [
+    "Dr. Donaldson"
+   ],
+   "about": "A kind, shrewd Milton doctor, recommended to the Hales by the Thorntons."
+  },
+  {
+   "id": "leonards",
+   "name": "Leonards",
+   "family": "masters",
+   "names": [
+    "Leonards"
+   ],
+   "about": "A young man from Southampton whom Dixon knows of old and thinks a scamp."
+  },
+  {
+   "id": "dolores",
+   "name": "Dolores Barbour",
+   "family": "masters",
+   "names": [
+    "Dolores Barbour",
+    "Dolores"
+   ],
+   "about": "A young woman in Cadiz, whose father is a merchant there."
   }
  ]
 }

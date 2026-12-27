@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "marygreen",
+ "trail": false,
  "author": "Hardy",
  "view": {
   "center": [
@@ -23,12 +24,28 @@
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
  },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
  "places": [
   {
    "id": "marygreen",
    "name": "Marygreen (Fawley)",
-   "lat": 51.553,
-   "lon": -1.478,
+   "lat": 51.527,
+   "lon": -1.442,
    "region": "Berkshire Downs",
    "about": "The upland hamlet where Jude grows up with his great-aunt, the baker. Hardy’s Marygreen is the real village of Fawley, on the Berkshire Downs, and the Fawleys’ name echoes it.",
    "zoom": 9,
@@ -109,7 +126,7 @@
    "lat": 51.752,
    "lon": -1.258,
    "region": "Oxfordshire",
-   "about": "The university city that Jude sees from far away as a boy, and to which he and Sue return. Hardy’s Christminster is Oxford, with its colleges renamed.",
+   "about": "The university city that Jude sees from far away as a boy. Hardy’s Christminster is Oxford, with its colleges renamed.",
    "zoom": 9,
    "major": true,
    "named": [
@@ -160,7 +177,7 @@
    "lat": 51.069,
    "lon": -1.795,
    "region": "Wiltshire",
-   "about": "The cathedral city where Sue goes to the Training College and where Jude follows her. Hardy’s Melchester is Salisbury, with its cathedral spire.",
+   "about": "A cathedral city with a training college for schoolteachers. Hardy’s Melchester is Salisbury, with its cathedral spire.",
    "zoom": 9,
    "major": true,
    "named": [
@@ -189,7 +206,7 @@
    "lat": 51.005,
    "lon": -2.195,
    "region": "Dorset",
-   "about": "The hill-top town where Phillotson keeps his school. Hardy’s Shaston is Shaftesbury, on the edge of the Blackmore Vale.",
+   "about": "A hill-top town on the edge of the Blackmore Vale. Hardy’s Shaston is Shaftesbury.",
    "zoom": 9,
    "major": true,
    "named": [
@@ -216,7 +233,7 @@
    "lat": 51.454,
    "lon": -0.978,
    "region": "Berkshire",
-   "about": "The large town where Arabella once worked as a barmaid and where Jude and Sue make a home. Hardy’s Aldbrickham is Reading.",
+   "about": "A large town on the railway. Hardy’s Aldbrickham is Reading.",
    "zoom": 9,
    "major": true,
    "named": [
@@ -240,7 +257,7 @@
    "lat": 51.401,
    "lon": -1.323,
    "region": "Berkshire",
-   "about": "A market town on the river Kennet, where Jude goes to find a musician and where a fair is held. Hardy’s Kennetbridge is Newbury.",
+   "about": "A market town on the river Kennet. Hardy’s Kennetbridge is Newbury.",
    "named": [
     "c032-p0006",
     "c047-p0004",
@@ -268,7 +285,7 @@
    "lat": 51.063,
    "lon": -1.308,
    "region": "Hampshire",
-   "about": "The old cathedral city whose training college Phillotson and Gillingham attended. Hardy’s Wintoncester is Winchester.",
+   "about": "An old cathedral city with a training college. Hardy’s Wintoncester is Winchester.",
    "named": [
     "c037-p0025",
     "c045-p0003"
@@ -281,7 +298,7 @@
    "lat": 51.248,
    "lon": -0.763,
    "region": "Hampshire",
-   "about": "The great army town of the south, where Jude works on a music-hall. Hardy’s Quartershot is Aldershot.",
+   "about": "The great army town of the south. Hardy’s Quartershot is Aldershot.",
    "named": [
     "c045-p0003",
     "c047-p0036"
@@ -294,7 +311,7 @@
    "lat": 50.72,
    "lon": -1.879,
    "region": "Dorset",
-   "about": "A seaside resort of hotels and boarding houses, where Jude’s building work takes him. Hardy’s Sandbourne is Bournemouth.",
+   "about": "A seaside resort of hotels and boarding houses. Hardy’s Sandbourne is Bournemouth.",
    "named": [
     "c026-p0029",
     "c047-p0004"
@@ -307,7 +324,7 @@
    "lat": 50.715,
    "lon": -2.437,
    "region": "Dorset",
-   "about": "The county town of Hardy’s Wessex, where Jude’s building work takes him. Hardy’s Casterbridge is Dorchester.",
+   "about": "The county town of Hardy’s Wessex. Hardy’s Casterbridge is Dorchester.",
    "named": [
     "c047-p0004"
    ],
@@ -319,7 +336,7 @@
    "lat": 50.723,
    "lon": -3.527,
    "region": "Devon",
-   "about": "The Devon city, the farthest west his work takes him. Hardy’s Exonbury is Exeter.",
+   "about": "A cathedral city in Devon. Hardy’s Exonbury is Exeter.",
    "named": [
     "c047-p0004"
    ],
@@ -331,7 +348,7 @@
    "lat": 51.495,
    "lon": -0.118,
    "region": "London",
-   "about": "The London district where a pub is kept. Lambeth is a real place, on the south bank of the Thames.",
+   "about": "A real London district on the south bank of the Thames.",
    "named": [
     "c031-p0089",
     "c042-p0090",
@@ -343,10 +360,10 @@
   {
    "id": "wardour",
    "name": "Wardour Castle",
-   "lat": 51.06,
-   "lon": -2.02,
+   "lat": 51.036,
+   "lon": -2.105,
    "region": "Wiltshire",
-   "about": "A ruined medieval castle in the Nadder valley. A real place, and a destination for a day out from Melchester.",
+   "about": "A classical country house near Tisbury with a picture collection, a short way from the medieval ruin of Old Wardour. A real place, and a destination for a day out from Melchester.",
    "named": [
     "c024-p0003"
    ],
@@ -395,18 +412,28 @@
    "place": "sandbourne"
   },
   {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "christminster"
+  },
+  {
    "at": "c031-p0001",
    "kind": "route",
    "route": [
-    "melchester",
+    "aldbrickham",
     "christminster"
    ],
-   "label": "Jude and Sue travel back to Christminster"
+   "label": "Jude travels back to Christminster"
   },
   {
    "at": "c031-p0089",
    "kind": "mention",
    "place": "lambeth"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "melchester"
   },
   {
    "at": "c032-p0001",
@@ -433,7 +460,7 @@
    "place": "wintoncester"
   },
   {
-   "at": "c043-p0045",
+   "at": "c041-h",
    "kind": "scene",
    "place": "aldbrickham"
   },
@@ -446,6 +473,11 @@
    "at": "c045-p0003",
    "kind": "mention",
    "place": "quartershot"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "aldbrickham"
   },
   {
    "at": "c047-p0004",

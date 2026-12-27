@@ -1,7 +1,7 @@
 {
  "id": "places",
  "title": "Story map",
- "description": "From Hampstead to Cumberland, Hampshire and Central America.",
+ "description": "From London to Cumberland, Hampshire, and farther off.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
@@ -20,29 +20,52 @@
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
  },
  "groups": [
   [
-   "england",
-   "London, Hampshire, Devon and the Cumberland coast",
+   "london",
+   "London",
    [
-    "London",
-    "Limmeridge House",
-    "Blackwater Park",
-    "Welmingham",
-    "Knowlesbury",
-    "Liverpool",
-    "Torquay"
+    "London"
+   ]
+  ],
+  [
+   "hampshire",
+   "Hampshire and the south",
+   [
+    "Hampshire",
+    "Devon"
+   ]
+  ],
+  [
+   "north",
+   "Cumberland and the north",
+   [
+    "Cumberland",
+    "Yorkshire",
+    "Lincolnshire",
+    "England"
    ]
   ],
   [
    "abroad",
-   "Central America, France and Italy",
+   "Abroad",
    [
-    "Central America",
-    "Paris",
-    "Rome"
+    "Honduras",
+    "France",
+    "Italy"
    ]
   ]
  ],
@@ -52,19 +75,19 @@
    "name": "London",
    "lat": 51.507,
    "lon": -0.128,
-   "region": "England",
+   "region": "London",
    "names": [
     "London"
    ],
-   "about": "Walter’s home city, and the place where the story begins and ends. His chambers are in town, the Foscos’ house is in St. John’s Wood, and Walter’s London lodgings and Mr. Kyrle’s offices in Chancery Lane are all here.",
+   "about": "The capital. Walter lives and teaches here, the family lawyers have their office in Chancery Lane, and much of the later story unfolds in its streets and suburbs.",
    "zoom": 9,
    "major": true
   },
   {
    "id": "limmeridge",
    "name": "Limmeridge House",
-   "lat": 54.85,
-   "lon": -3.45,
+   "lat": 54.79,
+   "lon": -3.4,
    "region": "Cumberland",
    "names": [
     "Limmeridge"
@@ -91,27 +114,27 @@
   {
    "id": "welmingham",
    "name": "Welmingham",
-   "lat": 51.04,
-   "lon": -1.28,
+   "lat": 51.02,
+   "lon": -1.48,
    "region": "Hampshire",
    "names": [
     "Welmingham",
     "Old Welmingham"
    ],
-   "about": "The village where Anne’s mother lives and where the old church and its vestry are. Invented; placed roughly in Hampshire.",
+   "about": "A new town in Hampshire, with the old church and half-deserted village of Old Welmingham two miles away. Invented; placed roughly.",
    "zoom": 9,
    "approx": true
   },
   {
    "id": "knowlesbury",
    "name": "Knowlesbury",
-   "lat": 51.12,
-   "lon": -1.0,
+   "lat": 51.09,
+   "lon": -1.27,
    "region": "Hampshire",
    "names": [
     "Knowlesbury"
    ],
-   "about": "A market town near Blackwater Park, with the railway station for the house. Invented; placed roughly.",
+   "about": "A market town with a town hall and lawyers’ offices, within reach of both Blackwater Park and Old Welmingham. Invented; placed roughly.",
    "zoom": 9,
    "approx": true
   },
@@ -125,7 +148,7 @@
     "Central America",
     "Honduras"
    ],
-   "about": "Where Walter goes with an exploring party to dig among ruined cities, to get away from England.",
+   "about": "The region of the ruined cities that an English expedition sets out to explore.",
    "zoom": 5,
    "major": true
   },
@@ -138,7 +161,7 @@
    "names": [
     "Liverpool"
    ],
-   "about": "The port where the expedition sails and where Walter lands again after a shipwreck.",
+   "about": "The great port for ships crossing the Atlantic.",
    "zoom": 9
   },
   {
@@ -150,7 +173,7 @@
    "names": [
     "Torquay"
    ],
-   "about": "A mild seaside town where an invalid might be sent for the winter air.",
+   "about": "A mild seaside town on the Devon coast, much recommended for invalids.",
    "zoom": 9
   },
   {
@@ -162,7 +185,7 @@
    "names": [
     "Paris"
    ],
-   "about": "Where Laura and Sir Percival stay after the wedding and, later, where Walter goes to pursue the Count.",
+   "about": "The French capital, a short journey across the Channel, where several characters spend time.",
    "zoom": 8,
    "major": true
   },
@@ -173,11 +196,97 @@
    "lon": 12.496,
    "region": "Italy",
    "names": [
-    "Rome",
-    "Naples"
+    "Rome"
    ],
-   "about": "On the Italian tour of the honeymoon, Rome and Naples are the stops Laura describes.",
+   "about": "A favorite winter destination for English travelers, with the ancient sights around it.",
    "zoom": 8
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "A village with a wide heath on the hills north of London, where Walter’s mother has her cottage.",
+   "zoom": 12
+  },
+  {
+   "id": "stjohns",
+   "name": "St. John’s Wood",
+   "lat": 51.534,
+   "lon": -0.174,
+   "region": "London",
+   "names": [
+    "St. John’s Wood",
+    "Forest Road"
+   ],
+   "about": "A leafy suburb of villas northwest of central London. Forest Road itself is invented.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.473,
+   "lon": -0.2,
+   "region": "London",
+   "names": [
+    "Fulham"
+   ],
+   "about": "A district by the Thames southwest of central London, then still partly fields and market gardens.",
+   "zoom": 12
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.892,
+   "lon": -2.933,
+   "region": "Cumberland",
+   "names": [
+    "Carlisle"
+   ],
+   "about": "The chief town of Cumberland, where travelers from the south change for the coast line.",
+   "zoom": 10
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "Hampshire",
+   "names": [
+    "Southampton"
+   ],
+   "about": "A busy port in Hampshire, where travelers from the Continent could land.",
+   "zoom": 10
+  },
+  {
+   "id": "polesdean",
+   "name": "Polesdean Lodge",
+   "lat": 54.0,
+   "lon": -1.5,
+   "region": "Yorkshire",
+   "names": [
+    "Polesdean"
+   ],
+   "about": "The Yorkshire home of the Arnolds, old friends of the Fairlies. Invented; placed roughly.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "grimsby",
+   "name": "Grimsby",
+   "lat": 53.567,
+   "lon": -0.08,
+   "region": "Lincolnshire",
+   "names": [
+    "Grimsby"
+   ],
+   "about": "A port town in Lincolnshire where Mrs. Clements’s husband grew up.",
+   "zoom": 10
   }
  ],
  "scenes": [
@@ -197,38 +306,83 @@
    "limmeridge"
   ],
   [
+   19,
+   null,
+   "limmeridge"
+  ],
+  [
+   21,
+   null,
+   "london"
+  ],
+  [
+   22,
+   "Leaving by an early train",
+   "limmeridge"
+  ],
+  [
+   23,
+   null,
+   "limmeridge"
+  ],
+  [
+   23,
+   "Polesdean Lodge, Yorkshire",
+   "polesdean"
+  ],
+  [
+   24,
+   null,
+   "limmeridge"
+  ],
+  [
    26,
    null,
    "blackwater"
   ],
   [
-   38,
-   "genial climate of Torquay",
-   "torquay"
+   36,
+   null,
+   "limmeridge"
+  ],
+  [
+   37,
+   null,
+   "blackwater"
+  ],
+  [
+   39,
+   null,
+   "stjohns"
   ],
   [
    43,
-   "wrecked in the Gulf of Mexico",
-   "central"
+   null,
+   "london"
   ],
   [
    43,
-   "bound for Liverpool",
-   "liverpool"
+   "I departed on my journey",
+   "limmeridge"
   ],
   [
-   46,
+   45,
    null,
    "london"
   ],
   [
    49,
-   "Dawson’s house in the forenoon",
+   null,
    "blackwater"
   ],
   [
-   53,
-   "The vestry of Old Welmingham church",
+   49,
+   "On the morning after my return",
+   "london"
+  ],
+  [
+   52,
+   "The train left me at Welmingham",
    "welmingham"
   ],
   [
@@ -237,14 +391,39 @@
    "knowlesbury"
   ],
   [
+   54,
+   "I was back at Old Welmingham",
+   "welmingham"
+  ],
+  [
    58,
-   "before I reached Fulham",
+   null,
+   "london"
+  ],
+  [
+   65,
+   "On reaching the Limmeridge station",
+   "limmeridge"
+  ],
+  [
+   66,
+   null,
    "london"
   ],
   [
    66,
    "the terrible dead-house of Paris",
    "paris"
+  ],
+  [
+   67,
+   null,
+   "london"
+  ],
+  [
+   67,
+   "I reached Limmeridge House the same afternoon",
+   "limmeridge"
   ]
  ],
  "routes": [],
@@ -293,6 +472,38 @@
    23,
    "sail from Liverpool",
    "liverpool"
+  ],
+  [
+   5,
+   "mother’s cottage at Hampstead",
+   "hampstead"
+  ],
+  [
+   8,
+   "diverge by a branch railway",
+   "carlisle"
+  ],
+  [
+   50,
+   "town of Grimsby in Lincolnshire",
+   "grimsby"
+  ],
+  [
+   46,
+   "suburb of St. John’s Wood",
+   "stjohns"
+  ],
+  [
+   58,
+   "before I reached Fulham",
+   "fulham"
+  ],
+  [
+   26,
+   "land at Southampton",
+   "southampton"
   ]
- ]
+ ],
+ "today": "world",
+ "trail": false
 }

@@ -1,0 +1,519 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Casterbridge and the Wessex around it, with Hardy’s names and the real places behind them.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "weydon",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.3,
+   50.85
+  ],
+  "zoom": 8,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "casterbridge",
+   "name": "Casterbridge",
+   "lat": 50.715,
+   "lon": -2.437,
+   "region": "Casterbridge",
+   "about": "Hardy’s county town, modeled on Dorchester: a square old town with avenues along its walls and farmland right up to its edge.",
+   "approx": true,
+   "major": true,
+   "zoom": 13,
+   "named": [
+    "c002-p0013",
+    "c003-p0033",
+    "c004-p0011",
+    "c005-p0002",
+    "c006-p0028",
+    "c007-p0009",
+    "c008-p0014",
+    "c009-p0001",
+    "c010-p0033",
+    "c011-p0001",
+    "c012-p0034",
+    "c013-p0007",
+    "c014-p0003",
+    "c015-p0001",
+    "c016-p0003",
+    "c017-p0018",
+    "c018-p0009",
+    "c019-p0026",
+    "c020-p0035",
+    "c021-p0009",
+    "c022-p0005",
+    "c023-p0002",
+    "c024-p0045",
+    "c025-p0009",
+    "c026-p0013",
+    "c027-p0009",
+    "c028-p0038",
+    "c029-p0001",
+    "c030-p0044",
+    "c031-p0001",
+    "c032-p0001",
+    "c033-p0001",
+    "c034-p0050",
+    "c035-p0002",
+    "c036-p0013",
+    "c037-p0001",
+    "c038-p0008",
+    "c040-p0010",
+    "c041-p0015",
+    "c042-p0002",
+    "c043-p0001",
+    "c044-p0007",
+    "c045-p0002"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "kingsarms",
+   "name": "The King’s Arms",
+   "lat": 50.7155,
+   "lon": -2.4355,
+   "region": "Casterbridge",
+   "about": "The town’s chief hotel, where the council and leading merchants dine.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c005-p0002",
+    "c006-p0027",
+    "c007-p0013",
+    "c008-p0003",
+    "c009-p0011",
+    "c020-p0041",
+    "c021-p0056",
+    "c031-p0005",
+    "c036-p0026",
+    "c037-p0003",
+    "c041-p0035"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "mariners",
+   "name": "The Three Mariners",
+   "lat": 50.715,
+   "lon": -2.434,
+   "region": "Casterbridge",
+   "about": "A modest old inn with good home-brewed beer and much talk.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c006-p0009",
+    "c007-p0012",
+    "c008-p0013",
+    "c010-p0032",
+    "c013-p0013",
+    "c014-p0028",
+    "c018-p0031",
+    "c020-p0031",
+    "c023-p0008",
+    "c030-p0044",
+    "c033-p0001",
+    "c034-p0014",
+    "c036-p0026",
+    "c037-p0021",
+    "c038-p0013",
+    "c043-p0002"
+   ],
+   "first": "c006-p0009"
+  },
+  {
+   "id": "ring",
+   "name": "The Ring",
+   "lat": 50.7072,
+   "lon": -2.4405,
+   "region": "Casterbridge",
+   "about": "An old Roman amphitheater outside the town, a lonely place for private meetings. Its model is Maumbury Rings.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c010-p0043",
+    "c028-p0038",
+    "c035-p0014",
+    "c042-p0026"
+   ],
+   "first": "c010-p0043"
+  },
+  {
+   "id": "highplace",
+   "name": "High-Place Hall",
+   "lat": 50.7152,
+   "lon": -2.4375,
+   "region": "Casterbridge",
+   "about": "A stone house overlooking the market place.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c020-p0087",
+    "c021-p0001",
+    "c022-p0004",
+    "c023-p0009",
+    "c028-p0002",
+    "c030-p0003"
+   ],
+   "first": "c020-p0087"
+  },
+  {
+   "id": "durnover",
+   "name": "Durnover",
+   "lat": 50.7115,
+   "lon": -2.424,
+   "region": "Casterbridge",
+   "about": "The farming quarter on the eastern edge of town, with its barns and granaries. Based on Fordington.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c005-p0030",
+    "c014-p0031",
+    "c015-p0039",
+    "c017-p0014",
+    "c018-p0018",
+    "c027-p0040",
+    "c031-p0013",
+    "c032-p0001",
+    "c036-p0018",
+    "c040-p0005",
+    "c041-p0057"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "mixen",
+   "name": "Mixen Lane",
+   "lat": 50.7135,
+   "lon": -2.4235,
+   "region": "Casterbridge",
+   "about": "The town’s poorest and roughest quarter, by the water meadows.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c026-p0026",
+    "c036-p0016",
+    "c037-p0042",
+    "c039-p0058"
+   ],
+   "first": "c026-p0026"
+  },
+  {
+   "id": "weydon",
+   "name": "Weydon-Priors",
+   "lat": 51.206,
+   "lon": -1.53,
+   "region": "Wessex",
+   "about": "A village with a yearly fair, in Upper Wessex. Its model is Weyhill in Hampshire.",
+   "approx": true,
+   "major": true,
+   "zoom": 10,
+   "named": [
+    "c001-p0001",
+    "c003-p0001",
+    "c031-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth",
+   "lat": 50.613,
+   "lon": -2.457,
+   "region": "Wessex",
+   "about": "The seaport south of Casterbridge, modeled on Weymouth.",
+   "major": true,
+   "zoom": 10,
+   "named": [
+    "c010-p0043",
+    "c018-p0009",
+    "c020-p0087",
+    "c037-p0037",
+    "c038-p0042",
+    "c039-p0001",
+    "c040-p0002",
+    "c042-p0009",
+    "c043-p0009",
+    "c044-p0027",
+    "c045-p0002"
+   ],
+   "first": "c010-p0043"
+  },
+  {
+   "id": "portbredy",
+   "name": "Port-Bredy",
+   "lat": 50.733,
+   "lon": -2.758,
+   "region": "Wessex",
+   "about": "A small coast town west of Casterbridge, modeled on Bridport.",
+   "zoom": 10,
+   "named": [
+    "c016-p0029",
+    "c028-p0038",
+    "c029-p0001",
+    "c030-p0002"
+   ],
+   "first": "c016-p0029"
+  },
+  {
+   "id": "melchester",
+   "name": "Melchester",
+   "lat": 51.069,
+   "lon": -1.797,
+   "region": "Wessex",
+   "about": "Hardy’s cathedral city, modeled on Salisbury.",
+   "named": [
+    "c044-p0024",
+    "c045-p0009"
+   ],
+   "first": "c044-p0024"
+  },
+  {
+   "id": "shottsford",
+   "name": "Shottsford",
+   "lat": 50.857,
+   "lon": -2.165,
+   "region": "Wessex",
+   "about": "A market town on the road east, modeled on Blandford Forum.",
+   "named": [
+    "c044-p0024"
+   ],
+   "first": "c044-p0024"
+  },
+  {
+   "id": "havenpool",
+   "name": "Havenpool",
+   "lat": 50.715,
+   "lon": -1.987,
+   "region": "Wessex",
+   "about": "A harbor town, modeled on Poole.",
+   "named": [
+    "c041-p0015"
+   ],
+   "first": "c041-p0015"
+  },
+  {
+   "id": "jersey",
+   "name": "Jersey",
+   "lat": 49.19,
+   "lon": -2.11,
+   "region": "Beyond",
+   "about": "The largest of the Channel Islands, where French and English are both spoken.",
+   "major": true,
+   "zoom": 8,
+   "named": [
+    "c012-p0021",
+    "c018-p0003",
+    "c022-p0044",
+    "c025-p0019",
+    "c026-p0033",
+    "c027-p0061",
+    "c034-p0045",
+    "c036-p0004"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "Beyond",
+   "about": "The great western port, on the way to ships for America.",
+   "named": [
+    "c007-p0029",
+    "c008-p0029",
+    "c009-p0011",
+    "c018-p0009"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "lat": 47.56,
+   "lon": -52.71,
+   "region": "Beyond",
+   "about": "The fishing colony across the Atlantic that Newson traded to.",
+   "zoom": 4,
+   "named": [
+    "c004-p0004",
+    "c041-p0023"
+   ],
+   "first": "c004-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "weydon"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "weydon"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "newfoundland"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "kingsarms"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "mariners"
+  },
+  {
+   "at": "c007-p0029",
+   "kind": "mention",
+   "place": "bristol"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c010-p0043",
+   "kind": "mention",
+   "place": "budmouth"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "ring"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "jersey"
+  },
+  {
+   "at": "c014-p0031",
+   "kind": "mention",
+   "place": "durnover"
+  },
+  {
+   "at": "c016-p0029",
+   "kind": "mention",
+   "place": "portbredy"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "highplace"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "mixen"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c041-p0015",
+   "kind": "mention",
+   "place": "havenpool"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "weydon"
+  },
+  {
+   "at": "c044-p0024",
+   "kind": "mention",
+   "place": "shottsford"
+  },
+  {
+   "at": "c044-p0024",
+   "kind": "mention",
+   "place": "melchester"
+  },
+  {
+   "at": "c044-p0033",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  }
+ ]
+}

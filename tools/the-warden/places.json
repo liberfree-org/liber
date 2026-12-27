@@ -1,0 +1,377 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Trollope",
+ "description": "Barchester and its neighbors, and the London of Mr. Harding’s day of escape.",
+ "today": "world",
+ "trail": false,
+ "start": "barchester",
+ "view": {
+  "center": [
+   -0.9,
+   51.25
+  ],
+  "zoom": 8,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 13
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "barsetshire",
+   "Barsetshire",
+   [
+    "Barsetshire"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "barchester",
+   "name": "Barchester",
+   "lat": 51.069,
+   "lon": -1.797,
+   "region": "Barsetshire",
+   "names": [
+    "Barchester"
+   ],
+   "about": "Trollope’s invented cathedral city. He said the idea came to him at Salisbury, so it is placed there.",
+   "approx": true,
+   "major": true,
+   "zoom": 9
+  },
+  {
+   "id": "hospital",
+   "name": "Hiram’s Hospital",
+   "lat": 51.061,
+   "lon": -1.802,
+   "region": "Barsetshire",
+   "names": [
+    "Hiram’s Hospital"
+   ],
+   "about": "The invented almshouse for twelve old men, with the warden’s house beside it, a short walk from the cathedral.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "plumstead",
+   "name": "Plumstead Episcopi",
+   "lat": 51.11,
+   "lon": -1.87,
+   "region": "Barsetshire",
+   "names": [
+    "Plumstead Episcopi"
+   ],
+   "about": "The archdeacon’s rich country rectory, a drive from Barchester. An invented village.",
+   "approx": true
+  },
+  {
+   "id": "crabtree",
+   "name": "Crabtree Parva",
+   "lat": 51.03,
+   "lon": -1.89,
+   "region": "Barsetshire",
+   "names": [
+    "Crabtree Parva"
+   ],
+   "about": "A tiny invented parish whose living belongs to Mr. Harding.",
+   "approx": true
+  },
+  {
+   "id": "stcross",
+   "name": "St. Cross, Winchester",
+   "lat": 51.047,
+   "lon": -1.322,
+   "region": "England",
+   "names": [
+    "St. Cross"
+   ],
+   "about": "A real medieval almshouse whose master’s income was under attack while Trollope wrote."
+  },
+  {
+   "id": "rochester",
+   "name": "Rochester",
+   "lat": 51.389,
+   "lon": 0.504,
+   "region": "England",
+   "names": [
+    "Rochester"
+   ],
+   "about": "Cathedral city where the headmaster Robert Whiston fought the dean and chapter over charity money."
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "The university, and a stronghold of High Church opinion."
+  },
+  {
+   "id": "chapter",
+   "name": "The Chapter Hotel",
+   "lat": 51.5143,
+   "lon": -0.0993,
+   "region": "London",
+   "names": [
+    "Chapter Hotel"
+   ],
+   "about": "An old inn and coffee house in Paternoster Row, beside St. Paul’s, much used by country clergy.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "London",
+   "names": [
+    "St. Paul’s"
+   ],
+   "about": "The City’s great cathedral, next door to the Chapter Hotel.",
+   "zoom": 15
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "region": "London",
+   "names": [
+    "Westminster Abbey"
+   ],
+   "about": "The great abbey church, with daily choral services.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5107,
+   "lon": -0.1206,
+   "region": "London",
+   "names": [
+    "Strand"
+   ],
+   "about": "A busy street of shops, chop houses, and booksellers between Charing Cross and the City.",
+   "zoom": 15
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5126,
+   "lon": -0.1105,
+   "region": "London",
+   "names": [
+    "the Temple"
+   ],
+   "about": "Two of the Inns of Court, where lawyers, and Tom Towers, have their chambers.",
+   "zoom": 15
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5166,
+   "lon": -0.1138,
+   "region": "London",
+   "names": [
+    "Lincoln’s Inn"
+   ],
+   "about": "One of the Inns of Court, a quiet square of lawyers’ chambers off Chancery Lane.",
+   "zoom": 15
+  },
+  {
+   "id": "downing",
+   "name": "Downing Street",
+   "lat": 51.5033,
+   "lon": -0.1276,
+   "region": "London",
+   "names": [
+    "Downing Street"
+   ],
+   "about": "The street of the prime minister’s house and government offices.",
+   "zoom": 15
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "barchester"
+  ],
+  [
+   2,
+   null,
+   "barchester"
+  ],
+  [
+   3,
+   "Bold at once repaired to the hospital",
+   "hospital"
+  ],
+  [
+   4,
+   null,
+   "hospital"
+  ],
+  [
+   5,
+   null,
+   "hospital"
+  ],
+  [
+   6,
+   null,
+   "hospital"
+  ],
+  [
+   7,
+   null,
+   "barchester"
+  ],
+  [
+   8,
+   null,
+   "plumstead"
+  ],
+  [
+   9,
+   null,
+   "barchester"
+  ],
+  [
+   10,
+   null,
+   "hospital"
+  ],
+  [
+   11,
+   null,
+   "barchester"
+  ],
+  [
+   12,
+   "go with John Bold to Plumstead Episcopi",
+   "plumstead"
+  ],
+  [
+   13,
+   null,
+   "hospital"
+  ],
+  [
+   14,
+   null,
+   "temple"
+  ],
+  [
+   15,
+   "“Ah, Bold! how are you?",
+   "temple"
+  ],
+  [
+   16,
+   null,
+   "barchester"
+  ],
+  [
+   16,
+   "On his arrival in town the warden drove",
+   "chapter"
+  ],
+  [
+   16,
+   "He determined to take sanctuary in Westminster Abbey",
+   "abbey"
+  ],
+  [
+   17,
+   null,
+   "lincolns"
+  ],
+  [
+   18,
+   null,
+   "chapter"
+  ],
+  [
+   19,
+   null,
+   "chapter"
+  ],
+  [
+   20,
+   null,
+   "barchester"
+  ],
+  [
+   21,
+   null,
+   "barchester"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   2,
+   "Whiston, at Rochester",
+   "rochester"
+  ],
+  [
+   2,
+   "known at Oxford",
+   "oxford"
+  ],
+  [
+   14,
+   "profanity of the Strand",
+   "strand"
+  ],
+  [
+   15,
+   "the serenity of Downing Street",
+   "downing"
+  ],
+  [
+   2,
+   "Hospital of St. Cross",
+   "stcross"
+  ]
+ ]
+}
