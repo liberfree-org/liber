@@ -273,7 +273,11 @@ class Book:
                 if n == "br":
                     out += "<br>"
                 elif n == "img":
-                    self.r.add("inline-image-dropped")
+                    alt = (c.get("alt") or "").strip()
+                    if re.fullmatch(r"[“\"‘']?[^\W\d_]", alt):   # a decorated initial: the letter belongs to the text
+                        out += escape(sm(alt), quote=False)
+                    else:
+                        self.r.add("inline-image-dropped")
                 elif n in INLINE:
                     inner = self.inline(c, sm, verse)
                     out += f"<{INLINE[n]}>{inner}</{INLINE[n]}>" if norm(re.sub(r"<[^>]+>", "", inner)) else inner

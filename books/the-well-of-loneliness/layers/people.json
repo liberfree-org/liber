@@ -59,7 +59,7 @@
    "names": [
     "Collins"
    ],
-   "about": "Stephen’s nurse as a child, working class and loving.",
+   "about": "The Gordons’ young housemaid when Stephen is a small child.",
    "first": "c005-p0001"
   },
   {
@@ -79,7 +79,7 @@
    "names": [
     "Mrs. Bingham"
    ],
-   "about": "The nursery governess who replaces Collins.",
+   "about": "Stephen’s nurse, strict and jealous of her position in the nursery.",
    "first": "c005-p0008"
   },
   {
@@ -100,7 +100,7 @@
    "names": [
     "Colonel Antrim"
    ],
-   "about": "The Master of the local hunt and a neighbour of the Gordons.",
+   "about": "The Master of the local hunt and a neighbor of the Gordons.",
    "first": "c007-p0019"
   },
   {
@@ -153,7 +153,7 @@
     "Angela Crossby",
     "Angela"
    ],
-   "about": "An American, newly married and living near Morton. She is charming and bored.",
+   "about": "An American, lately come to live near Morton. She is charming and bored.",
    "first": "c020-p0027"
   },
   {
@@ -164,7 +164,7 @@
     "Ralph Crossby",
     "Ralph"
    ],
-   "about": "Angela’s husband, a landowner’s son who tends his roses and keeps his own counsel.",
+   "about": "Angela’s husband, a businessman retired from a Birmingham hardware concern, now settled near Morton.",
    "first": "c020-p0044"
   },
   {
@@ -226,7 +226,7 @@
    "names": [
     "Lady Massey"
    ],
-   "about": "A well-bred English visitor to Paris who is friendly to Stephen and Mary until she isn’t.",
+   "about": "An elderly Englishwoman in France, eager for amusement and fond of knowing celebrated people.",
    "first": "c053-p0015"
   },
   {
@@ -237,48 +237,122 @@
     "Mary Llewellyn",
     "Mary"
    ],
-   "about": "A young orphan and new recruit to the ambulance unit, whom Stephen is told to look after.",
+   "about": "A young orphan who joins the ambulance unit.",
    "first": "c004-p0015"
   },
   {
    "id": "wanda",
    "name": "Wanda",
-   "family": "unit",
+   "family": "circle",
    "names": [
     "Wanda"
    ],
-   "about": "A passionate friend from the Paris night life.",
+   "about": "A Polish painter in Paris, passionate, devout, and too fond of drink.",
    "first": "c051-p0014"
   },
   {
    "id": "pat",
    "name": "Pat",
-   "family": "unit",
+   "family": "circle",
    "names": [
     "Pat"
    ],
-   "about": "Wanda’s companion.",
+   "about": "One of the women of Stephen’s Paris circle, reserved in manner.",
    "first": "c036-p0043"
   },
   {
    "id": "barbara",
    "name": "Barbara",
-   "family": "unit",
+   "family": "circle",
    "names": [
     "Barbara"
    ],
-   "about": "One half of a couple that Stephen and Mary befriend in Paris.",
+   "about": "Jamie’s companion from the same part of the Highlands, young and delicate.",
    "first": "c051-p0023"
   },
   {
    "id": "jamie",
    "name": "Jamie",
-   "family": "unit",
+   "family": "circle",
    "names": [
     "Jamie"
    ],
-   "about": "The other half, a young woman who is frightened and gentle.",
+   "about": "A tall, shortsighted young composer from the Highlands, living in Paris.",
    "first": "c051-p0013"
+  },
+  {
+   "id": "burton",
+   "name": "Burton",
+   "family": "morton",
+   "names": [
+    "Burton"
+   ],
+   "about": "Sir Philip’s chauffeur, who teaches Stephen about motor engines.",
+   "first": "c010-p0006"
+  },
+  {
+   "id": "julie",
+   "name": "Julie Duphot",
+   "family": "governesses",
+   "names": [
+    "Julie"
+   ],
+   "about": "Mademoiselle Duphot’s blind sister.",
+   "first": "c038-p0032"
+  },
+  {
+   "id": "alec",
+   "name": "Alec Peacock",
+   "family": "neighbours",
+   "names": [
+    "Alec Peacock",
+    "Alec"
+   ],
+   "about": "A young barrister of a county family.",
+   "first": "c027-p0002"
+  },
+  {
+   "id": "blanc",
+   "name": "Adolphe Blanc",
+   "family": "circle",
+   "names": [
+    "Adolphe Blanc",
+    "Blanc"
+   ],
+   "about": "A quiet, thoughtful designer and a master of color.",
+   "first": "c037-p0009"
+  },
+  {
+   "id": "margaret",
+   "name": "Margaret Roland",
+   "family": "circle",
+   "names": [
+    "Margaret Roland"
+   ],
+   "about": "A gifted poet, generous with money and with her affections.",
+   "first": "c051-p0018"
+  },
+  {
+   "id": "hortense",
+   "name": "Hortense, Comtesse de Kerguelen",
+   "family": "circle",
+   "names": [
+    "Hortense",
+    "Comtesse de Kerguelen"
+   ],
+   "about": "A dignified great lady and a close friend of Valérie Seymour.",
+   "first": "c051-p0017"
+  },
+  {
+   "id": "dickie",
+   "name": "Dickie West",
+   "family": "circle",
+   "names": [
+    "Dickie West",
+    "Dickie"
+   ],
+   "about": "An American woman who flies airplanes.",
+   "first": "c055-p0016"
   }
  ],
  "families": [
@@ -291,13 +365,15 @@
     "lady-anna"
    ],
    "children": [
-    "stephen",
-    "puddle",
-    "collins",
-    "williams"
+    "stephen"
    ],
    "note": "The Gordon household, its staff and its stables.",
-   "also": []
+   "also": [
+    "puddle",
+    "collins",
+    "williams",
+    "burton"
+   ]
   },
   {
    "id": "governesses",
@@ -306,14 +382,15 @@
    "parents": [],
    "children": [
     "mrs-bingham",
-    "duphot"
+    "duphot",
+    "julie"
    ],
-   "note": "The women who raise Stephen before Puddle.",
+   "note": "The nursery and schoolroom at Morton, and afterward.",
    "also": []
   },
   {
    "id": "neighbours",
-   "title": "The neighbours",
+   "title": "The neighbors",
    "place": "Worcestershire country houses",
    "parents": [
     "col-antrim",
@@ -321,13 +398,15 @@
    ],
    "children": [
     "roger",
-    "violet",
-    "martin",
-    "angela",
-    "ralph"
+    "violet"
    ],
    "note": "The county families and friends round Morton: the hunt, the Grange and visitors from abroad.",
-   "also": []
+   "also": [
+    "martin",
+    "angela",
+    "ralph",
+    "alec"
+   ]
   },
   {
    "id": "london-paris",
@@ -347,19 +426,39 @@
   },
   {
    "id": "unit",
-   "title": "The Unit and after",
+   "title": "The war and after",
    "place": "The ambulance unit in France, then Paris",
    "parents": [],
    "children": [
-    "mary",
+    "mary"
+   ],
+   "note": "The women of the ambulance unit.",
+   "also": []
+  },
+  {
+   "id": "circle",
+   "title": "The Paris circle",
+   "place": "Studios, salons, and cafés of Paris",
+   "parents": [],
+   "children": [
     "wanda",
     "pat",
     "barbara",
-    "jamie"
+    "jamie",
+    "blanc",
+    "margaret",
+    "hortense",
+    "dickie"
    ],
-   "note": "Mary Llewellyn and the people of the war and the Paris night life.",
+   "note": "Artists and friends Stephen comes to know in Paris.",
    "also": []
   }
  ],
- "marriages": []
+ "marriages": [
+  {
+   "a": "violet",
+   "b": "alec",
+   "ch": 33
+  }
+ ]
 }

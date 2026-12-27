@@ -5,16 +5,15 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The gangsters, dancers and police of Burnett’s Chicago, grouped by where they belong. Tap a name to read where that person first appears.",
+ "lede": "The gangsters, dancers, and police of Burnett’s Chicago, grouped by where they belong. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "vettori",
    "title": "The Vettori gang",
    "place": "The Club Palermo, Halsted Street",
-   "parents": [
-    "vettori"
-   ],
+   "parents": [],
    "children": [
+    "vettori",
     "rico",
     "otero",
     "tony",
@@ -45,7 +44,7 @@
   },
   {
    "id": "home",
-   "title": "Home and neighbourhood",
+   "title": "Home and neighborhood",
    "place": "Little Italy",
    "parents": [],
    "children": [
@@ -55,14 +54,15 @@
     "ma",
     "arrigo",
     "sealskin",
-    "blondy"
+    "blondy",
+    "mcconagha"
    ],
-   "note": "Tony’s family, the shopkeepers and the women of the gang.",
+   "note": "Tony’s family, the shopkeepers, and the women of the gang.",
    "also": []
   },
   {
    "id": "law",
-   "title": "Police, press and politics",
+   "title": "Police, press, and politics",
    "place": "Chicago",
    "parents": [],
    "children": [
@@ -77,14 +77,17 @@
   },
   {
    "id": "rivals",
-   "title": "Other gangs",
-   "place": "Chicago’s North Side",
+   "title": "Other gangs and other towns",
+   "place": "Chicago’s North Side, Hammond, and Toledo",
    "parents": [],
    "children": [
     "arnie",
     "peeper",
     "montana",
-    "colonna"
+    "colonna",
+    "sansotta",
+    "chiggi",
+    "red"
    ],
    "note": "Rival leaders and their men.",
    "also": []
@@ -99,7 +102,7 @@
    "names": [
     "Rico"
    ],
-   "about": "Sam Vettori’s lieutenant: small, pale, vain about his hair, and sure that he will be at the top. He drinks no alcohol, ignores women and trusts his gun."
+   "about": "Sam Vettori’s lieutenant: small, pale, vain about his hair, and sure that he will be at the top. He drinks no alcohol, ignores women, and trusts his gun."
   },
   {
    "id": "vettori",
@@ -141,7 +144,7 @@
     "Scabby",
     "Giovanni"
    ],
-   "about": "A gloomy, bald police informer who is secretly one of the gang and passes on inside knowledge."
+   "about": "A sullen, bald member of the gang who poses as a police informer and brings Vettori inside knowledge."
   },
   {
    "id": "carillo",
@@ -173,7 +176,7 @@
     "Ottavio Vettori",
     "Ottavio"
    ],
-   "about": "Sam’s relative and the gang’s joker, fearless and careless."
+   "about": "Sam’s young cousin and the gang’s joker, a cool shot who fears nothing."
   },
   {
    "id": "sansone",
@@ -201,7 +204,7 @@
     "Blackie Avezzano",
     "Blackie"
    ],
-   "about": "A member of the gang who turns up at its parties and funerals."
+   "about": "A small member of the gang who manages Vettori’s garage and speaks little English."
   },
   {
    "id": "joe",
@@ -345,7 +348,7 @@
     "The Big Boy",
     "Big Boy"
    ],
-   "about": "A powerful man, never named, who protects the gangs and keeps his own hands clean."
+   "about": "A powerful political fixer who protects the gangs and keeps his own hands clean."
   },
   {
    "id": "jastrow",
@@ -354,7 +357,7 @@
    "names": [
     "Jastrow"
    ],
-   "about": "A newspaper reporter who has a good reputation among the gangsters."
+   "about": "A well-known Little Italy policeman who has a name among the gangsters for being on the square."
   },
   {
    "id": "arnie",
@@ -394,6 +397,45 @@
     "Colonna"
    ],
    "about": "Montana’s lieutenant, a former prizefighter."
+  },
+  {
+   "id": "mcconagha",
+   "name": "Father McConagha",
+   "family": "home",
+   "names": [
+    "Father McConagha",
+    "McConagha"
+   ],
+   "about": "The big, forceful priest of St. Dominick’s, who knew Tony’s father and keeps an eye on the son."
+  },
+  {
+   "id": "sansotta",
+   "name": "Sansotta",
+   "family": "rivals",
+   "names": [
+    "Sansotta"
+   ],
+   "about": "The keeper of a back-door cabaret in Hammond, Indiana."
+  },
+  {
+   "id": "chiggi",
+   "name": "Chiggi",
+   "family": "rivals",
+   "names": [
+    "Chiggi",
+    "Young Chiggi"
+   ],
+   "about": "The name of two men in Toledo: an old friend who once staked Rico, and his son, who is in the liquor trade."
+  },
+  {
+   "id": "red",
+   "name": "Chicago Red",
+   "family": "rivals",
+   "names": [
+    "Chicago Red",
+    "Bill Hackett"
+   ],
+   "about": "Bill Hackett, a big, rough man from Chicago who works in Toledo."
   }
  ]
 }

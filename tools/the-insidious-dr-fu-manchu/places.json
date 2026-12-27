@@ -20,7 +20,18 @@
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
  },
  "groups": [
   [
@@ -64,7 +75,7 @@
    "names": [
     "London"
    ],
-   "about": "The story’s centre. Petrie’s suburban practice, Scotland Yard, the river and the East End dens are all here. Smith says the Doctor is in the city and hiding in plain sight.",
+   "about": "The story’s center. Petrie’s suburban practice, Scotland Yard, the river and the East End dens are all here. Smith says the Doctor is in the city and hiding in plain sight.",
    "major": true
   },
   {
@@ -121,7 +132,7 @@
    "names": [
     "Shadwell"
    ],
-   "about": "A dockside district of the East End, named as one of the roads the Doctor’s people use."
+   "about": "A dockside district of the East End, where sailors of every nation were a familiar sight."
   },
   {
    "id": "ratcliff",
@@ -180,7 +191,7 @@
    "names": [
     "Crystal Palace"
    ],
-   "about": "The great glass exhibition hall and sports ground in south London. A fast runner’s record is mentioned in passing."
+   "about": "The great glass exhibition hall and sports ground in south London. A swimming championship held there is mentioned in passing."
   },
   {
    "id": "strand",
@@ -205,7 +216,7 @@
    "names": [
     "Waterloo Station"
    ],
-   "about": "The terminus where Smith and Petrie arrive by train after midnight."
+   "about": "The terminus where Smith and Petrie arrive by a late train around midnight."
   },
   {
    "id": "leicester-square",
@@ -239,7 +250,7 @@
     "Windsor Castle",
     "Windsor"
    ],
-   "about": "The royal town on the Thames, with its castle. A country house in the area is one of the Doctor’s hideouts."
+   "about": "The royal town on the Thames, with its castle. It comes into view at a tense moment."
   },
   {
    "id": "thames-marshes",
@@ -464,5 +475,7 @@
    "booked to Shanghai",
    "shanghai"
   ]
- ]
+ ],
+ "today": "world",
+ "trail": false
 }

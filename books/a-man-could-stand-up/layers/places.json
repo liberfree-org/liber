@@ -1,0 +1,395 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Armistice Day London, the front in Flanders, and the England Tietjens thinks of from the trenches.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "lincolns-inn",
+ "trail": false,
+ "author": "Ford",
+ "view": {
+  "center": [
+   0.2,
+   51.2
+  ],
+  "zoom": 5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "lincolns-inn",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5165,
+   "lon": -0.1137,
+   "region": "London",
+   "about": "The old legal quarter where Tietjens’ stripped house stands.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c004-p0022"
+   ],
+   "first": "c004-p0022"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "about": "Where Valentine imagines the Armistice crowds.",
+   "zoom": 14,
+   "named": [
+    "c003-p0082",
+    "c005-p0027"
+   ],
+   "first": "c003-p0082"
+  },
+  {
+   "id": "charing-cross",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "The station from which travel to the Continent would start again.",
+   "zoom": 14,
+   "named": [
+    "c003-p0024",
+    "c004-p0013"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "drury-lane",
+   "name": "Drury Lane Theatre",
+   "lat": 51.5129,
+   "lon": -0.1204,
+   "region": "London",
+   "about": "Home of the Christmas pantomime Tietjens promises his men.",
+   "zoom": 14,
+   "named": [
+    "c008-p0067",
+    "c009-p0069"
+   ],
+   "first": "c008-p0067"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.504,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "The street of government offices that the army in the field grumbles about.",
+   "zoom": 14,
+   "named": [
+    "c007-p0049",
+    "c010-p0006",
+    "c011-p0006"
+   ],
+   "first": "c007-p0049"
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.474,
+   "lon": -0.21,
+   "region": "London",
+   "about": "Where Miss Wanostrocht lives.",
+   "zoom": 12,
+   "named": [
+    "c005-p0015"
+   ],
+   "first": "c005-p0015"
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.513,
+   "lon": -0.305,
+   "region": "London",
+   "about": "Where Valentine once worked as a servant.",
+   "zoom": 12,
+   "named": [
+    "c005-p0133"
+   ],
+   "first": "c005-p0133"
+  },
+  {
+   "id": "bemerton",
+   "name": "Bemerton",
+   "lat": 51.071,
+   "lon": -1.823,
+   "region": "England",
+   "about": "George Herbert’s parish outside Salisbury, Tietjens’ picture of the England worth defending.",
+   "major": true,
+   "zoom": 9,
+   "named": [
+    "c008-p0029",
+    "c009-p0033",
+    "c010-p0067",
+    "c012-p0018"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "udimore",
+   "name": "Udimore",
+   "lat": 50.94,
+   "lon": 0.658,
+   "region": "England",
+   "about": "The Sussex village where Tietjens remembers a drive through the mist.",
+   "named": [
+    "c009-p0117"
+   ],
+   "first": "c009-p0117"
+  },
+  {
+   "id": "groby",
+   "name": "Groby",
+   "lat": 54.45,
+   "lon": -1.15,
+   "region": "England",
+   "about": "The Tietjens family seat in Cleveland, Yorkshire. Invented, and placed roughly.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "zoom": 9,
+   "named": [
+    "c007-p0063",
+    "c012-p0037",
+    "c014-p0072",
+    "c015-p0007"
+   ],
+   "first": "c007-p0063"
+  },
+  {
+   "id": "middlesbrough",
+   "name": "Middlesbrough",
+   "lat": 54.574,
+   "lon": -1.235,
+   "region": "England",
+   "about": "The town near Groby that Lance-Corporal Duckett’s mother comes from.",
+   "named": [
+    "c012-p0038"
+   ],
+   "first": "c012-p0038"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "Near it is an antique shop that Tietjens has heard of.",
+   "named": [
+    "c014-p0047",
+    "c015-p0020"
+   ],
+   "first": "c014-p0047"
+  },
+  {
+   "id": "bailleul",
+   "name": "Bailleul",
+   "lat": 50.739,
+   "lon": 2.735,
+   "region": "France",
+   "about": "The town in French Flanders behind Tietjens’ trenches. The battalion’s own position is not named.",
+   "major": true,
+   "zoom": 9,
+   "named": [
+    "c007-p0120",
+    "c009-p0031",
+    "c010-p0040",
+    "c012-p0057",
+    "c014-p0185"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "France",
+   "about": "Base town with military hospitals and camps.",
+   "named": [
+    "c004-p0102",
+    "c011-p0088",
+    "c014-p0196"
+   ],
+   "first": "c004-p0102"
+  },
+  {
+   "id": "messines",
+   "name": "Messines",
+   "lat": 50.765,
+   "lon": 2.897,
+   "region": "France",
+   "about": "Belgian village under which Tietjens once watched British shells burst.",
+   "named": [
+    "c011-p0056"
+   ],
+   "first": "c011-p0056"
+  },
+  {
+   "id": "albert",
+   "name": "Albert",
+   "lat": 50.002,
+   "lon": 2.652,
+   "region": "France",
+   "about": "Town on the Somme, near the gunners’ post Tietjens remembers.",
+   "named": [
+    "c004-p0087",
+    "c009-p0036"
+   ],
+   "first": "c004-p0087"
+  },
+  {
+   "id": "mametz",
+   "name": "Mametz Wood",
+   "lat": 50.02,
+   "lon": 2.763,
+   "region": "France",
+   "about": "A Somme battlefield of 1916 that Tietjens recalls.",
+   "named": [
+    "c009-p0040",
+    "c010-p0076"
+   ],
+   "first": "c009-p0040"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "France",
+   "about": "Port where Tietjens has been advised to seek a post as vice-consul.",
+   "named": [
+    "c015-p0020"
+   ],
+   "first": "c015-p0020"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0024",
+   "kind": "mention",
+   "place": "charing-cross"
+  },
+  {
+   "at": "c003-p0082",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c004-p0022",
+   "kind": "mention",
+   "place": "lincolns-inn"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "mention",
+   "place": "fulham"
+  },
+  {
+   "at": "c005-p0133",
+   "kind": "mention",
+   "place": "ealing"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bailleul"
+  },
+  {
+   "at": "c007-p0122",
+   "kind": "mention",
+   "place": "bailleul"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "mention",
+   "place": "bemerton"
+  },
+  {
+   "at": "c009-p0054",
+   "kind": "mention",
+   "place": "albert"
+  },
+  {
+   "at": "c009-p0117",
+   "kind": "mention",
+   "place": "udimore"
+  },
+  {
+   "at": "c010-p0076",
+   "kind": "mention",
+   "place": "mametz"
+  },
+  {
+   "at": "c011-p0056",
+   "kind": "mention",
+   "place": "messines"
+  },
+  {
+   "at": "c011-p0088",
+   "kind": "mention",
+   "place": "rouen"
+  },
+  {
+   "at": "c012-p0038",
+   "kind": "mention",
+   "place": "middlesbrough"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "lincolns-inn"
+  },
+  {
+   "at": "c015-p0020",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c015-p0020",
+   "kind": "mention",
+   "place": "toulon"
+  }
+ ]
+}

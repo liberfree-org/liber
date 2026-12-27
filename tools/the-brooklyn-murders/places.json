@@ -1,0 +1,407 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Cole",
+ "description": "The West End of the Brooklyn murders, Walter Brooklyn’s night walk, and the suburbs beyond. Liskeard House, the hotel, and the clubs are invented.",
+ "today": "world",
+ "trail": false,
+ "start": "liskeard",
+ "view": {
+  "center": [
+   -0.135,
+   51.509
+  ],
+  "zoom": 14,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "central-london",
+   "The West End and around",
+   [
+    "Central London"
+   ]
+  ],
+  [
+   "around-london",
+   "The rest of London",
+   [
+    "Around London"
+   ]
+  ],
+  [
+   "farther-out",
+   "Beyond London",
+   [
+    "Farther out"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "liskeard",
+   "name": "Liskeard House and the Piccadilly Theatre",
+   "lat": 51.5077,
+   "lon": -0.142,
+   "region": "Central London",
+   "names": [
+    "Liskeard House",
+    "Piccadilly Theatre"
+   ],
+   "about": "Sir Vernon’s house and theater, facing the Green Park. Both are invented.",
+   "zoom": 15,
+   "major": true,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "cunningham",
+   "name": "The Cunningham Hotel",
+   "lat": 51.507,
+   "lon": -0.1416,
+   "region": "Central London",
+   "names": [
+    "Cunningham Hotel",
+    "Cunningham"
+   ],
+   "about": "The grand hotel across Piccadilly where the George Brooklyns and the Woodmans stay. Invented.",
+   "zoom": 16,
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "greenpark",
+   "name": "The Green Park",
+   "lat": 51.5044,
+   "lon": -0.143,
+   "region": "Central London",
+   "names": [
+    "Green Park"
+   ],
+   "about": "The royal park that Liskeard House looks over.",
+   "zoom": 14
+  },
+  {
+   "id": "vinest",
+   "name": "Vine Street police station",
+   "lat": 51.5099,
+   "lon": -0.137,
+   "region": "Central London",
+   "names": [
+    "Vine Street"
+   ],
+   "about": "The police station off Piccadilly from which Inspector Blaikie comes.",
+   "zoom": 16,
+   "approx": true
+  },
+  {
+   "id": "circus",
+   "name": "Piccadilly Circus",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "Central London",
+   "names": [
+    "Piccadilly Circus"
+   ],
+   "about": "The busy junction at the heart of the West End.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "Central London",
+   "names": [
+    "Leicester Square"
+   ],
+   "about": "A square of theaters and music halls, lively late at night.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge Circus",
+   "lat": 51.513,
+   "lon": -0.1291,
+   "region": "Central London",
+   "names": [
+    "Cambridge Circus"
+   ],
+   "about": "A junction at the top of Charing Cross Road.",
+   "zoom": 16
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar Square",
+   "lat": 51.508,
+   "lon": -0.1281,
+   "region": "Central London",
+   "names": [
+    "Trafalgar Square"
+   ],
+   "about": "The great square around Nelson’s Column, a short walk from Piccadilly.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5065,
+   "lon": -0.1345,
+   "region": "Central London",
+   "names": [
+    "Pall Mall"
+   ],
+   "about": "The street of gentlemen’s clubs, where Walter’s second club, the Sanctum, stands.",
+   "zoom": 15
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5163,
+   "lon": -0.1141,
+   "region": "Central London",
+   "names": [
+    "Lincoln’s Inn"
+   ],
+   "about": "Where Carter Woodman has his law office.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1245,
+   "region": "Central London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, on the Victoria Embankment.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "judd",
+   "name": "Judd Street",
+   "lat": 51.5275,
+   "lon": -0.125,
+   "region": "Central London",
+   "names": [
+    "Judd Street"
+   ],
+   "about": "Inspector Blaikie’s small bachelor flat.",
+   "zoom": 15
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea (Tite Street)",
+   "lat": 51.4853,
+   "lon": -0.16,
+   "region": "Around London",
+   "names": [
+    "Tite Street",
+    "Chelsea"
+   ],
+   "about": "Ellery has rooms here, near the river.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "Around London",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "Harry Lucas’s house, near the Heath.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "millhill",
+   "name": "Mill Hill",
+   "lat": 51.615,
+   "lon": -0.245,
+   "region": "Around London",
+   "names": [
+    "Mill Hill"
+   ],
+   "about": "The far end of one of Ellery’s long walks.",
+   "zoom": 13
+  },
+  {
+   "id": "hammersmith",
+   "name": "Hammersmith",
+   "lat": 51.4927,
+   "lon": -0.224,
+   "region": "Around London",
+   "names": [
+    "Hammersmith"
+   ],
+   "about": "Charis Lang lives here, and Morgan spends the evening of the dinner with friends here.",
+   "zoom": 14
+  },
+  {
+   "id": "brixton",
+   "name": "Brixton Jail",
+   "lat": 51.4515,
+   "lon": -0.1245,
+   "region": "Around London",
+   "names": [
+    "Brixton"
+   ],
+   "about": "The south London prison where men wait for trial.",
+   "zoom": 15
+  },
+  {
+   "id": "clapham",
+   "name": "Clapham Common",
+   "lat": 51.4593,
+   "lon": -0.149,
+   "region": "Around London",
+   "names": [
+    "Clapham Common"
+   ],
+   "about": "Superintendent Wilson’s home faces the Common.",
+   "zoom": 14
+  },
+  {
+   "id": "banstead",
+   "name": "Banstead",
+   "lat": 51.322,
+   "lon": -0.205,
+   "region": "Farther out",
+   "names": [
+    "Banstead"
+   ],
+   "about": "The George Brooklyns live here, south of London.",
+   "zoom": 12
+  },
+  {
+   "id": "esher",
+   "name": "Esher",
+   "lat": 51.3695,
+   "lon": -0.365,
+   "region": "Farther out",
+   "names": [
+    "Esher"
+   ],
+   "about": "Where the Woodmans live.",
+   "zoom": 12
+  },
+  {
+   "id": "fittleworth",
+   "name": "Fittleworth, Sussex",
+   "lat": 50.961,
+   "lon": -0.564,
+   "region": "Farther out",
+   "names": [
+    "Fittleworth"
+   ],
+   "about": "A real village in Sussex, where Sir Vernon’s country house stands. The house is invented.",
+   "zoom": 11,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "maidenhead",
+   "name": "Maidenhead",
+   "lat": 51.522,
+   "lon": -0.721,
+   "region": "Farther out",
+   "names": [
+    "Maidenhead"
+   ],
+   "about": "A town on the Thames west of London.",
+   "zoom": 11
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "in the old house just off Piccadilly",
+   "liskeard"
+  ],
+  [
+   2,
+   "at the famous Cunningham",
+   "cunningham"
+  ],
+  [
+   5,
+   "at once to report to his superiors",
+   "yard"
+  ],
+  [
+   9,
+   "his office in Lincoln’s Inn",
+   "lincolns"
+  ],
+  [
+   12,
+   "back here to Tite Street",
+   "chelsea"
+  ],
+  [
+   16,
+   "he was following the route Walter Brooklyn had taken",
+   "circus"
+  ],
+  [
+   20,
+   "facing Clapham Common",
+   "clapham"
+  ],
+  [
+   21,
+   "the corner of Cockspur Street",
+   "trafalgar"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "Ellery made a map of Walter Brooklyn",
+   [
+    "liskeard",
+    "circus",
+    "leicester",
+    "cambridge",
+    "circus",
+    "liskeard",
+    "pallmall",
+    "trafalgar",
+    "circus",
+    "liskeard"
+   ],
+   "Walter’s account of his walk on Tuesday night"
+  ]
+ ],
+ "mentions": []
+}
