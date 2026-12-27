@@ -1,0 +1,377 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Marseilles and the places the talk reaches: Paris, the Carlist country on the Spanish border, the Riviera, and farther off.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines join the stopping places and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Conrad",
+ "start": "marseilles",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   1.0,
+   45.0
+  ],
+  "zoom": 4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "south",
+   "The south of France",
+   [
+    "south"
+   ]
+  ],
+  [
+   "war",
+   "The Carlist war and its supply lines",
+   [
+    "war"
+   ]
+  ],
+  [
+   "rita",
+   "Paris and Rita’s past",
+   [
+    "rita"
+   ]
+  ],
+  [
+   "far",
+   "Across the Atlantic",
+   [
+    "far"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.374,
+   "region": "south",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "The great Mediterranean port where the story begins and ends: the Cannebière, the Old Port, the Prado, and the street of the Consuls.",
+   "major": true
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "south",
+   "names": [
+    "Avignon"
+   ],
+   "about": "Town on the Rhône whose barracks Blunt mentions as a place for interned Carlists."
+  },
+  {
+   "id": "cette",
+   "name": "Cette (Sète)",
+   "lat": 43.405,
+   "lon": 3.697,
+   "region": "south",
+   "names": [
+    "Cette"
+   ],
+   "about": "A port west of Marseilles."
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.552,
+   "lon": 7.017,
+   "region": "south",
+   "names": [
+    "Cannes"
+   ],
+   "about": "Riviera resort where Mills’ cousin has a villa."
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.71,
+   "lon": 7.262,
+   "region": "south",
+   "names": [
+    "Nice"
+   ],
+   "about": "Riviera city near the Italian border."
+  },
+  {
+   "id": "monte-carlo",
+   "name": "Monte Carlo",
+   "lat": 43.739,
+   "lon": 7.427,
+   "region": "south",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The casino town the journalist visits every year."
+  },
+  {
+   "id": "tolosa",
+   "name": "Tolosa",
+   "lat": 43.134,
+   "lon": -2.078,
+   "region": "war",
+   "names": [
+    "Tolosa"
+   ],
+   "about": "Basque town in Gipuzkoa, a seat of Don Carlos’s court and headquarters.",
+   "major": true
+  },
+  {
+   "id": "pampeluna",
+   "name": "Pamplona",
+   "lat": 42.817,
+   "lon": -1.643,
+   "region": "war",
+   "names": [
+    "Pampeluna"
+   ],
+   "about": "Chief city of Navarre; the district of Therese’s uncle is said to reach beyond it."
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.493,
+   "lon": -1.475,
+   "region": "war",
+   "names": [
+    "Bayonne"
+   ],
+   "about": "French town near the Spanish frontier, full of Carlist agents."
+  },
+  {
+   "id": "ceuta",
+   "name": "Ceuta",
+   "lat": 35.889,
+   "lon": -5.321,
+   "region": "war",
+   "names": [
+    "Ceuta"
+   ],
+   "about": "Spanish city on the African coast, with a penal settlement that awaited captured smugglers."
+  },
+  {
+   "id": "clyde",
+   "name": "The Clyde",
+   "lat": 55.95,
+   "lon": -4.82,
+   "region": "war",
+   "names": [
+    "Clyde"
+   ],
+   "about": "Scottish river and firth where Mills joined a steamer carrying arms."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "rita",
+   "names": [
+    "Paris"
+   ],
+   "about": "Home of Allègre’s Pavilion and of the fashionable rides in the Bois de Boulogne.",
+   "major": true
+  },
+  {
+   "id": "rambouillet",
+   "name": "Rambouillet",
+   "lat": 48.644,
+   "lon": 1.83,
+   "region": "rita",
+   "names": [
+    "Rambouillet"
+   ],
+   "about": "Château and hunting forest southwest of Paris."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.415,
+   "lon": 12.367,
+   "region": "rita",
+   "names": [
+    "Venice",
+    "Lido"
+   ],
+   "about": "Scene of an episode in Rita’s past that Paris gossip remembers."
+  },
+  {
+   "id": "corsica",
+   "name": "Bastia, Corsica",
+   "lat": 42.697,
+   "lon": 9.45,
+   "region": "rita",
+   "names": [
+    "Corsica",
+    "Bastia"
+   ],
+   "about": "Island where Allègre had a house; Dominic finds a vessel there."
+  },
+  {
+   "id": "carolina",
+   "name": "South Carolina",
+   "lat": 33.84,
+   "lon": -80.95,
+   "region": "far",
+   "names": [
+    "South Carolina"
+   ],
+   "about": "The Blunts’ home state before the American Civil War.",
+   "approx": true
+  },
+  {
+   "id": "haiti",
+   "name": "Haiti",
+   "lat": 18.97,
+   "lon": -72.29,
+   "region": "far",
+   "names": [
+    "Haiti"
+   ],
+   "about": "Caribbean republic the narrator visited."
+  },
+  {
+   "id": "mexico",
+   "name": "Gulf of Mexico",
+   "lat": 25.0,
+   "lon": -90.0,
+   "region": "far",
+   "names": [
+    "Gulf of Mexico"
+   ],
+   "about": "Where the narrator had his earlier adventures.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   6,
+   "Certain streets have an atmosphere",
+   "marseilles"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "chartered by a relative of his",
+   [
+    "clyde",
+    "bayonne"
+   ],
+   "The arms steamer Mills joined in the Clyde, run ashore below Bayonne"
+  ],
+  [
+   8,
+   "escort that most loyal and noble lady",
+   [
+    "tolosa",
+    "bayonne"
+   ],
+   "Blunt escorts Rita from Tolosa to the French frontier"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "second West Indies voyage",
+   "mexico"
+  ],
+  [
+   6,
+   "a few days in Haiti",
+   "haiti"
+  ],
+  [
+   6,
+   "is from South Carolina",
+   "carolina"
+  ],
+  [
+   7,
+   "his place in Paris",
+   "paris"
+  ],
+  [
+   7,
+   "way to Corsica",
+   "corsica"
+  ],
+  [
+   7,
+   "near Tolosa",
+   "tolosa"
+  ],
+  [
+   8,
+   "barracks in Avignon",
+   "avignon"
+  ],
+  [
+   8,
+   "on the Lido",
+   "venice"
+  ],
+  [
+   11,
+   "way to Monte Carlo",
+   "monte-carlo"
+  ],
+  [
+   11,
+   "express for Nice",
+   "nice"
+  ],
+  [
+   11,
+   "villa of his at Cannes",
+   "cannes"
+  ],
+  [
+   11,
+   "shoot with the President at Rambouillet",
+   "rambouillet"
+  ],
+  [
+   13,
+   "in Ceuta",
+   "ceuta"
+  ],
+  [
+   13,
+   "Bastia by mail-boat",
+   "corsica"
+  ],
+  [
+   15,
+   "I wrote from Bayonne",
+   "bayonne"
+  ],
+  [
+   20,
+   "even beyond Pampeluna",
+   "pampeluna"
+  ],
+  [
+   30,
+   "from here to Cette",
+   "cette"
+  ]
+ ]
+}

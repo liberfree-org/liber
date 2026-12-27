@@ -1,0 +1,310 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "From an Eastern port to Bangkok, and back down the Gulf of Siam.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate, and routes are schematic, not the ship’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "singapore",
+ "author": "Conrad",
+ "view": {
+  "center": [
+   106,
+   12
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.285,
+   "lon": 103.853,
+   "region": "Straits",
+   "about": "The great British port of the region. The book at first calls the port where the story opens only “an Eastern port.”",
+   "major": true,
+   "named": [
+    "c007-p0078",
+    "c009-p0041"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "bangkok",
+   "name": "Bangkok",
+   "lat": 13.737,
+   "lon": 100.513,
+   "region": "Siam",
+   "about": "Capital of Siam, on the river the book calls the Mei-nam (the Chao Phraya).",
+   "major": true,
+   "named": [
+    "c005-p0189",
+    "c006-p0080",
+    "c010-p0163"
+   ],
+   "first": "c005-p0189"
+  },
+  {
+   "id": "bar",
+   "name": "The bar of the Mei-nam",
+   "lat": 13.45,
+   "lon": 100.59,
+   "region": "Siam",
+   "about": "The shallows at the river mouth, where the ship anchors before putting to sea.",
+   "approx": true,
+   "named": [
+    "c009-p0090"
+   ],
+   "first": "c006-p0091"
+  },
+  {
+   "id": "liant",
+   "name": "Cape Liant",
+   "lat": 12.58,
+   "lon": 100.96,
+   "region": "Siam",
+   "about": "The first landmark of the passage south.",
+   "approx": true,
+   "named": [
+    "c008-p0020"
+   ],
+   "first": "c006-p0091"
+  },
+  {
+   "id": "koh-ring",
+   "name": "Koh-ring",
+   "lat": 11.2,
+   "lon": 102.6,
+   "region": "Gulf of Siam",
+   "about": "A black, barren island in the Gulf. Its place on this map is a rough guess on the eastern side of the Gulf.",
+   "approx": true,
+   "named": [
+    "c008-p0061",
+    "c009-p0037"
+   ],
+   "first": "c008-p0061"
+  },
+  {
+   "id": "grave",
+   "name": "The late captain’s grave",
+   "lat": 8.333,
+   "lon": 104.0,
+   "region": "Gulf of Siam",
+   "about": "Latitude 8° 20′ north, at the entrance to the Gulf. The longitude shown is a guess.",
+   "approx": true,
+   "named": [],
+   "first": "c007-p0076"
+  },
+  {
+   "id": "pulo-condor",
+   "name": "Pulo Condor",
+   "lat": 8.69,
+   "lon": 106.61,
+   "region": "Vietnam and China",
+   "about": "Islands off the south of Vietnam, now Con Dao.",
+   "named": [
+    "c007-p0061"
+   ],
+   "first": "c007-p0061"
+  },
+  {
+   "id": "haiphong",
+   "name": "Haiphong",
+   "lat": 20.865,
+   "lon": 106.683,
+   "region": "Vietnam and China",
+   "about": "Port of Tonkin, where the ship lay under the late captain.",
+   "named": [
+    "c007-p0046",
+    "c009-p0019"
+   ],
+   "first": "c007-p0046"
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.29,
+   "lon": 114.17,
+   "region": "Vietnam and China",
+   "about": "The British port the late captain tried to reach against the monsoon.",
+   "named": [
+    "c007-p0049"
+   ],
+   "first": "c007-p0049"
+  },
+  {
+   "id": "palawan",
+   "name": "Palawan",
+   "lat": 9.8,
+   "lon": 118.7,
+   "region": "Archipelago",
+   "about": "A long island of the Philippines, among the difficult waters Captain Giles knows.",
+   "named": [
+    "c005-p0046"
+   ],
+   "first": "c005-p0046"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "singapore"
+  },
+  {
+   "at": "c005-p0046",
+   "kind": "mention",
+   "place": "palawan"
+  },
+  {
+   "at": "c006-p0080",
+   "kind": "mention",
+   "place": "bangkok"
+  },
+  {
+   "at": "c006-p0091",
+   "kind": "route",
+   "route": [
+    "singapore",
+    "liant",
+    "bar",
+    "bangkok"
+   ],
+   "label": "By steamer to Bangkok, three days"
+  },
+  {
+   "at": "c006-p0107",
+   "kind": "scene",
+   "place": "bangkok"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bangkok"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "mention",
+   "place": "haiphong"
+  },
+  {
+   "at": "c007-p0049",
+   "kind": "mention",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c007-p0061",
+   "kind": "mention",
+   "place": "pulo-condor"
+  },
+  {
+   "at": "c007-p0076",
+   "kind": "route",
+   "route": [
+    "grave",
+    "bar",
+    "bangkok"
+   ],
+   "label": "The mate brings the ship in after the captain’s death"
+  },
+  {
+   "at": "c007-p0078",
+   "kind": "mention",
+   "place": "singapore"
+  },
+  {
+   "at": "c007-p0136",
+   "kind": "mention",
+   "place": "bar"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bar"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "scene",
+   "place": "liant"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "route",
+   "route": [
+    "bangkok",
+    "bar",
+    "liant"
+   ],
+   "label": "Out of the river"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "mention",
+   "place": "liant"
+  },
+  {
+   "at": "c008-p0044",
+   "kind": "mention",
+   "place": "grave"
+  },
+  {
+   "at": "c008-p0061",
+   "kind": "scene",
+   "place": "koh-ring"
+  },
+  {
+   "at": "c008-p0061",
+   "kind": "route",
+   "route": [
+    "liant",
+    "koh-ring"
+   ],
+   "label": "Down the east side of the Gulf"
+  },
+  {
+   "at": "c008-p0061",
+   "kind": "mention",
+   "place": "koh-ring"
+  },
+  {
+   "at": "c010-p0116",
+   "kind": "scene",
+   "place": "singapore"
+  },
+  {
+   "at": "c010-p0116",
+   "kind": "route",
+   "route": [
+    "koh-ring",
+    "grave",
+    "singapore"
+   ],
+   "label": "The run to Singapore"
+  }
+ ]
+}
