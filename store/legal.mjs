@@ -2,7 +2,7 @@
 // Wording changes need Charlie's yes. Change UPDATED with them, and keep both pages true to what the store does:
 // a new thing we store, a new service that sees reader data or a new price belongs here in the same pull request.
 const UPDATED = "December 24, 2026"; // terms
-const PRIVACY_UPDATED = "December 26, 2026";
+const PRIVACY_UPDATED = "December 27, 2026";
 const MAIL = '<a href="mailto:cs@coworkers.global">cs@coworkers.global</a>';
 const ADDRESS = "548 Market Street PMB 72296, San Francisco, CA 94104";
 
@@ -76,7 +76,7 @@ export const privacy = `
 <ul>
 <li>your email address, and your password in a scrambled form that we can't read</li>
 <li>the date you joined, your level, when your Sponsor time ends and how you got it, whether you used the coupon, and whether you came from a gift page</li>
-<li>your library lists, notes, bookmarks and saved quotes</li>
+<li>your library lists (the books you want to read, are reading or have finished, with the date of the last change), and your notes, bookmarks and saved quotes</li>
 <li>the kind of device and browser you sign in with, such as "iPhone, Safari", and when you last used it</li>
 </ul>
 <p>Your notes and quotes are private. If you make a share link for a book's notes, anyone with the link can read them until you turn it off. A signed-in Sponsor also has a cookie that opens the Sponsor books on that device. It lasts up to seven days at a time.</p>
