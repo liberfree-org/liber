@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1853",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/bleak-house",
   "cover": "images/cover.jpg",
@@ -440,10 +440,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "The etchings by “Phiz” from the 1853 first book edition, each beside its moment.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The Court of Chancery, Victorian lawyers, money and London street life explained in a line or two.",
+      "about": "The Court of Chancery, Victorian lawyers, money, and London street life, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -459,9 +467,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Lincoln’s Inn in the fog to Chesney Wold, Bleak House and the road north. The map button lights up when the story moves or names a place.",
+      "about": "From Lincoln’s Inn in the fog to Chesney Wold, Bleak House, and the road north.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Legal terms, old coins, carriages, and Victorian words, as this book uses them.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -493,6 +510,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -521,6 +542,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -532,5 +561,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
