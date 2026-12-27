@@ -399,6 +399,12 @@ writeFileSync(join(dist, "index.html"), page({
     { "@context": "https://schema.org", "@type": "Organization", name: "Bookstream", url: SITE + "/", logo: SITE + "/apple-touch-icon.png" },
   ],
   body: `
+<a class="keep-reading" id="keep-reading" hidden>
+  <img alt="" width="600" height="900">
+  <span class="kr-b"><span class="kicker">Keep reading</span> <strong class="kr-t"></strong> <span class="kr-p"></span></span>
+  <span class="kr-go" aria-hidden="true">›</span>
+</a>
+<script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
@@ -599,13 +605,15 @@ writeFileSync(join(dist, "search", "index.html"), page({
 mkdirSync(join(dist, "paths"), { recursive: true });
 writeFileSync(join(dist, "paths", "index.html"), page({
   title: "Reading paths · Bookstream",
-  desc: "Seven books, in the order to read them, with a line on why each one is there.",
+  desc: "Short lists of books, in the order to read them, with a line on why each one is there.",
   depth: "../", path: "paths/",
   body: `
 <h1>Reading paths</h1>
-<p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
+<p class="lede">Pick a goal. Each path is a short list of books in the order to read them, with a line on why each one comes next.</p>
 <div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>`,
 }));
+// Plain text with [title](https://...) links, as in a step's sources.
+const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
 for (const p of pathsData.paths) {
   const dir = join(dist, "paths", p.slug);
   mkdirSync(dir, { recursive: true });
@@ -614,7 +622,7 @@ for (const p of pathsData.paths) {
     return `<li class="step${b.status === "live" ? "" : " soon"}">
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
-      <p>${esc(s.why)}</p>
+      <p>${esc(s.why)}</p>${s.praise ? `<p class="praise">${esc(s.praise)}</p><p class="praise-src">${s.sources.split("](").length > 2 ? "Sources" : "Source"}: ${linked(s.sources)}</p>` : ""}
       ${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}</div>
     </li>`;
   }).join("");
@@ -628,7 +636,7 @@ for (const p of pathsData.paths) {
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}`,
   }));
 }
 
