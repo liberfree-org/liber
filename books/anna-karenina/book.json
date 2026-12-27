@@ -14,7 +14,7 @@
   ],
   "language": "en-US",
   "published": "1878",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/leo-tolstoy/anna-karenina/constance-garnett",
   "cover": "images/cover.jpg",
@@ -1266,10 +1266,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Thirteen drawings from the Crowell edition of 1886, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Russian names, money, manners, politics and the railway world of the 1870s, explained in a line or two, with a few pointers to what Tolstoy is doing.",
+      "about": "Russian names, money, manners, politics, and the railway world of the 1870s, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Every form of every name: tap one to see whether Stiva, Kostya, or Alexey Alexandrovitch is who you think.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Moscow, Petersburg, the country estates, the German spas, and Italy, with the journeys between them.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Ranks, carriages, dances, church words, and French phrases, in plain English.",
       "ai": true,
       "on": false
     }
@@ -1296,12 +1329,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -1315,5 +1376,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

@@ -1,0 +1,177 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "The novel hardly leaves Petersburg. This small map shows where its people come from and the far places it names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; places the novel does not name are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "petersburg",
+ "trail": false,
+ "author": "Dostoevsky",
+ "view": {
+  "center": [
+   50,
+   57
+  ],
+  "zoom": 2.9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.937,
+   "lon": 30.314,
+   "region": "Capitals",
+   "about": "The imperial capital, built on the delta of the Neva. Almost the whole novel happens here, much of it within a short walk of the Hay Market.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c003-p0006",
+    "c004-p0044",
+    "c005-p0040",
+    "c006-p0004",
+    "c014-p0016",
+    "c015-p0038",
+    "c016-p0049",
+    "c017-p0017",
+    "c019-p0034",
+    "c021-p0125",
+    "c022-p0085",
+    "c026-p0100",
+    "c027-p0032",
+    "c028-p0003",
+    "c030-p0024",
+    "c033-p0006",
+    "c034-p0030",
+    "c035-p0065",
+    "c037-p0045",
+    "c040-p0021",
+    "c041-p0010",
+    "c042-p0008",
+    "c044-p0019",
+    "c046-p0030",
+    "c047-p0006"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.755,
+   "lon": 37.618,
+   "region": "Capitals",
+   "about": "The old capital. It comes up in talk, in the news, and in passing.",
+   "named": [
+    "c001-p0009",
+    "c015-p0075",
+    "c016-p0089",
+    "c024-p0057",
+    "c026-p0069"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "rprovince",
+   "name": "The province of R⁠— (probably Ryazan)",
+   "lat": 54.63,
+   "lon": 39.73,
+   "region": "Ryazan",
+   "approx": true,
+   "about": "Home of Raskolnikov’s mother and sister, and the country where the Svidrigaïlovs have their estate. The novel gives only the initial.",
+   "major": true,
+   "named": [
+    "c005-p0036"
+   ],
+   "first": "c005-p0036"
+  },
+  {
+   "id": "zaraisk",
+   "name": "Zaraïsk",
+   "lat": 54.757,
+   "lon": 38.873,
+   "region": "Ryazan",
+   "about": "A district town of Ryazan province, the home of the house painter Nikolay.",
+   "named": [
+    "c014-p0050",
+    "c016-p0012"
+   ],
+   "first": "c014-p0050"
+  },
+  {
+   "id": "prison-town",
+   "name": "A prison town in Siberia",
+   "lat": 54.99,
+   "lon": 73.37,
+   "region": "Siberia",
+   "approx": true,
+   "about": "A fortress town on a broad river, not named in the book. Omsk on the Irtysh, where Dostoevsky served his own sentence, is the usual model.",
+   "major": true,
+   "named": [
+    "c027-p0038",
+    "c035-p0030",
+    "c036-p0080",
+    "c047-p0011"
+   ],
+   "first": "c027-p0038"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "petersburg"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "route",
+   "route": [
+    "rprovince",
+    "petersburg"
+   ],
+   "label": "A letter from home, and news that his mother and sister are coming"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "mention",
+   "place": "rprovince"
+  },
+  {
+   "at": "c014-p0050",
+   "kind": "mention",
+   "place": "zaraisk"
+  },
+  {
+   "at": "c015-p0075",
+   "kind": "mention",
+   "place": "moscow"
+  },
+  {
+   "at": "c036-p0080",
+   "kind": "mention",
+   "place": "prison-town"
+  },
+  {
+   "at": "c047-p0001",
+   "kind": "scene",
+   "place": "prison-town"
+  },
+  {
+   "at": "c047-p0011",
+   "kind": "route",
+   "route": [
+    "petersburg",
+    "prison-town"
+   ],
+   "label": "The road to Siberia"
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Moscow, Petersburg, the country estates, and the journeys abroad.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented estates are placed roughly, and journey lines are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Tolstoy",
+ "start": "moscow",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   27,
+   52
+  ],
+  "zoom": 3.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "moscow",
+   "Moscow",
+   [
+    "Moscow"
+   ]
+  ],
+  [
+   "petersburg",
+   "Petersburg and around",
+   [
+    "Petersburg"
+   ]
+  ],
+  [
+   "line",
+   "Between the capitals",
+   [
+    "On the line"
+   ]
+  ],
+  [
+   "country",
+   "The country estates",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "germany",
+   "The spas",
+   [
+    "Germany"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "far",
+   "Farther east and south",
+   [
+    "East and south"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.756,
+   "lon": 37.617,
+   "region": "Moscow",
+   "names": [
+    "Moscow"
+   ],
+   "about": "Home of the Oblonskys and Shtcherbatskys, the old capital, more relaxed and family-bound than Petersburg.",
+   "major": true
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoological Gardens",
+   "lat": 55.761,
+   "lon": 37.578,
+   "region": "Moscow",
+   "names": [
+    "Zoological Gardens"
+   ],
+   "about": "Moscow’s zoo, with a pond where fashionable people skated in winter."
+  },
+  {
+   "id": "nizhny",
+   "name": "Nizhigorod station",
+   "lat": 55.754,
+   "lon": 37.669,
+   "region": "Moscow",
+   "names": [
+    "Nizhigorod station"
+   ],
+   "about": "The Moscow terminus of the line to Nizhny Novgorod.",
+   "approx": true
+  },
+  {
+   "id": "obiralovka",
+   "name": "Obiralovka",
+   "lat": 55.75,
+   "lon": 38.015,
+   "region": "Moscow",
+   "names": [
+    "Obiralovka"
+   ],
+   "about": "A small station east of Moscow on the Nizhny line, today part of the town of Zheleznodorozhny."
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.937,
+   "lon": 30.314,
+   "region": "Petersburg",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The imperial capital, home of the Karenins and of Vronsky’s regiment.",
+   "major": true
+  },
+  {
+   "id": "krasnoe",
+   "name": "Krasnoe Selo",
+   "lat": 59.737,
+   "lon": 30.087,
+   "region": "Petersburg",
+   "names": [
+    "Krasnoe Selo"
+   ],
+   "about": "The summer camp of the Guards, where the officers’ races are run."
+  },
+  {
+   "id": "peterhof",
+   "name": "Peterhof",
+   "lat": 59.883,
+   "lon": 29.908,
+   "region": "Petersburg",
+   "names": [
+    "Peterhof"
+   ],
+   "about": "A summer town on the Gulf of Finland, near the imperial palaces; society takes summer villas in the district."
+  },
+  {
+   "id": "tsarskoe",
+   "name": "Tsarskoe Selo",
+   "lat": 59.716,
+   "lon": 30.396,
+   "region": "Petersburg",
+   "names": [
+    "Tsarskoe"
+   ],
+   "about": "An imperial summer town south of Petersburg."
+  },
+  {
+   "id": "bologova",
+   "name": "Bologova",
+   "lat": 57.879,
+   "lon": 34.05,
+   "region": "On the line",
+   "names": [
+    "Bologova"
+   ],
+   "about": "A junction about halfway between Petersburg and Moscow, where the night train stops."
+  },
+  {
+   "id": "tver",
+   "name": "Tver",
+   "lat": 56.859,
+   "lon": 35.912,
+   "region": "On the line",
+   "names": [
+    "Tver"
+   ],
+   "about": "A provincial town on the Volga between Moscow and Petersburg."
+  },
+  {
+   "id": "pokrovskoe",
+   "name": "Pokrovskoe",
+   "lat": 54.35,
+   "lon": 37.3,
+   "region": "Country",
+   "names": [
+    "Pokrovskoe"
+   ],
+   "about": "Levin’s estate. Tolstoy drew on his own home, Yasnaya Polyana, near Tula, so it is placed in that country.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "vozdvizhenskoe",
+   "name": "Vozdvizhenskoe",
+   "lat": 54.85,
+   "lon": 36.5,
+   "region": "Country",
+   "names": [
+    "Vozdvizhenskoe"
+   ],
+   "about": "Vronsky’s country estate, a long drive from the Levins. The novel does not say exactly where it is.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "ergushovo",
+   "name": "Ergushovo",
+   "lat": 54.55,
+   "lon": 37.8,
+   "region": "Country",
+   "names": [
+    "Ergushovo"
+   ],
+   "about": "The Oblonskys’ country place, which came with Dolly, not far from Levin’s.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "kashin",
+   "name": "Kashin",
+   "lat": 54.55,
+   "lon": 36.3,
+   "region": "Country",
+   "names": [
+    "Kashin"
+   ],
+   "about": "The provincial town where the nobles hold their elections. It is not the real Kashin in Tver province.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "kursk",
+   "name": "Kursk station",
+   "lat": 55.757,
+   "lon": 37.659,
+   "region": "Moscow",
+   "names": [
+    "Kursk line"
+   ],
+   "about": "The Moscow station for trains to the south, where the volunteers set out."
+  },
+  {
+   "id": "samara",
+   "name": "Samara",
+   "lat": 53.196,
+   "lon": 50.1,
+   "region": "East and south",
+   "names": [
+    "Samara"
+   ],
+   "about": "A city and province on the Volga, struck by famine in 1873."
+  },
+  {
+   "id": "kiev",
+   "name": "Kiev",
+   "lat": 50.45,
+   "lon": 30.524,
+   "region": "East and south",
+   "names": [
+    "Kiev"
+   ],
+   "about": "The old city on the Dnieper, today Kyiv."
+  },
+  {
+   "id": "tashkent",
+   "name": "Tashkent",
+   "lat": 41.311,
+   "lon": 69.28,
+   "region": "East and south",
+   "names": [
+    "Tashkend"
+   ],
+   "about": "Capital of Russian Turkestan, newly conquered; a post there was a way for an officer to make a career far from home."
+  },
+  {
+   "id": "serbia",
+   "name": "Serbia",
+   "lat": 44.82,
+   "lon": 20.46,
+   "region": "East and south",
+   "names": [
+    "Serbia"
+   ],
+   "about": "At war with the Ottoman Empire in 1876, with volunteers arriving from Russia."
+  },
+  {
+   "id": "soden",
+   "name": "Soden",
+   "lat": 50.144,
+   "lon": 8.5,
+   "region": "Germany",
+   "names": [
+    "Soden"
+   ],
+   "about": "A spa near Frankfurt whose waters the doctor prescribes for Kitty."
+  },
+  {
+   "id": "carlsbad",
+   "name": "Carlsbad",
+   "lat": 50.231,
+   "lon": 12.871,
+   "region": "Germany",
+   "names": [
+    "Carlsbad"
+   ],
+   "about": "The great spa of Bohemia, today Karlovy Vary.",
+   "approx": false
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.762,
+   "lon": 8.241,
+   "region": "Germany",
+   "names": [
+    "Baden"
+   ],
+   "about": "A fashionable German spa, popular with Russians."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.336,
+   "region": "Italy",
+   "names": [
+    "Venice"
+   ],
+   "about": "One of the stops on Anna and Vronsky’s Italian journey."
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.897,
+   "lon": 12.482,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Visited by Anna and Vronsky on their travels."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "The southern end of the usual Italian tour."
+  },
+  {
+   "id": "italian-town",
+   "name": "A small Italian town",
+   "lat": 43.77,
+   "lon": 11.25,
+   "region": "Italy",
+   "names": [
+    "small Italian town"
+   ],
+   "about": "Where Anna and Vronsky rent an old palazzo. Tolstoy does not name the town.",
+   "approx": true
+  }
+ ],
+ "routes": [
+  [
+   30,
+   "all over, and thank God",
+   [
+    "moscow",
+    "bologova",
+    "petersburg"
+   ],
+   "Anna’s night train home"
+  ],
+  [
+   136,
+   "traveling for three months together",
+   [
+    "venice",
+    "rome",
+    "naples",
+    "italian-town"
+   ],
+   "Anna and Vronsky in Italy"
+  ],
+  [
+   226,
+   "low-pitched roof of the Nizhigorod station",
+   [
+    "moscow",
+    "nizhny",
+    "obiralovka"
+   ],
+   "East of Moscow on the Nizhny line"
+  ],
+  [
+   230,
+   "station of the Kursk line",
+   [
+    "moscow",
+    "kursk",
+    "serbia"
+   ],
+   "Volunteers leave for Serbia"
+  ]
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "moscow"
+  ],
+  [
+   10,
+   "Zoological Gardens",
+   "zoo"
+  ],
+  [
+   27,
+   "towards evening he reached home",
+   "pokrovskoe"
+  ],
+  [
+   33,
+   "The first person to meet Anna",
+   "petersburg"
+  ],
+  [
+   35,
+   null,
+   "petersburg"
+  ],
+  [
+   37,
+   null,
+   "moscow"
+  ],
+  [
+   48,
+   null,
+   "pokrovskoe"
+  ],
+  [
+   55,
+   "races at Krasnoe Selo",
+   "krasnoe"
+  ],
+  [
+   66,
+   "little German watering-place",
+   "soden"
+  ],
+  [
+   73,
+   null,
+   "pokrovskoe"
+  ],
+  [
+   86,
+   "As he neared Petersburg",
+   "petersburg"
+  ],
+  [
+   97,
+   null,
+   "pokrovskoe"
+  ],
+  [
+   105,
+   null,
+   "petersburg"
+  ],
+  [
+   112,
+   null,
+   "moscow"
+  ],
+  [
+   123,
+   null,
+   "petersburg"
+  ],
+  [
+   130,
+   null,
+   "moscow"
+  ],
+  [
+   136,
+   null,
+   "italian-town"
+  ],
+  [
+   143,
+   null,
+   "pokrovskoe"
+  ],
+  [
+   146,
+   null,
+   "kashin"
+  ],
+  [
+   150,
+   null,
+   "petersburg"
+  ],
+  [
+   164,
+   null,
+   "pokrovskoe"
+  ],
+  [
+   180,
+   null,
+   "vozdvizhenskoe"
+  ],
+  [
+   189,
+   "In September Levin moved to Moscow",
+   "moscow"
+  ],
+  [
+   190,
+   null,
+   "kashin"
+  ],
+  [
+   195,
+   null,
+   "vozdvizhenskoe"
+  ],
+  [
+   197,
+   null,
+   "moscow"
+  ],
+  [
+   216,
+   null,
+   "petersburg"
+  ],
+  [
+   219,
+   null,
+   "moscow"
+  ],
+  [
+   227,
+   null,
+   "obiralovka"
+  ],
+  [
+   229,
+   null,
+   "moscow"
+  ],
+  [
+   230,
+   null,
+   "kursk"
+  ],
+  [
+   234,
+   null,
+   "pokrovskoe"
+  ]
+ ],
+ "mentions": [
+  [
+   37,
+   "Soden waters",
+   "soden"
+  ],
+  [
+   70,
+   "from Carlsbad to Baden",
+   "carlsbad"
+  ],
+  [
+   32,
+   "got out of the carriage at Bologova",
+   "bologova"
+  ],
+  [
+   124,
+   "departure for Tashkend",
+   "tashkent"
+  ],
+  [
+   50,
+   "sell the forest at Ergushovo",
+   "ergushovo"
+  ],
+  [
+   229,
+   "Samara famine",
+   "samara"
+  ]
+ ]
+}

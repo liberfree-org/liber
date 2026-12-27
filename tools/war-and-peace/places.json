@@ -1,0 +1,744 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Austerlitz to Borodinó, Moscow, and the long retreat.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the estates invented by Tolstoy are placed roughly, and routes are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Tolstoy",
+ "start": "petersburg",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   28.5,
+   54.0
+  ],
+  "zoom": 3.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "capitals",
+   "Petersburg and Moscow",
+   [
+    "Capitals"
+   ]
+  ],
+  [
+   "estates",
+   "The country estates",
+   [
+    "Estates"
+   ]
+  ],
+  [
+   "war05",
+   "The war of 1805",
+   [
+    "War of 1805"
+   ]
+  ],
+  [
+   "war07",
+   "Prussia and the peace",
+   [
+    "War of 1807"
+   ]
+  ],
+  [
+   "advance",
+   "The invasion of 1812",
+   [
+    "Advance"
+   ]
+  ],
+  [
+   "road",
+   "The road to Moscow",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "refuge",
+   "Refuge from the war",
+   [
+    "Refuge"
+   ]
+  ],
+  [
+   "retreat",
+   "The retreat",
+   [
+    "Retreat"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.32,
+   "region": "Capitals",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The capital of the Russian Empire: the court, the ministries, and Anna Pávlovna’s drawing room.",
+   "major": true
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.752,
+   "lon": 37.617,
+   "region": "Capitals",
+   "names": [
+    "Moscow"
+   ],
+   "about": "The old capital, home of the Rostóvs.",
+   "major": true
+  },
+  {
+   "id": "baldhills",
+   "name": "Bald Hills",
+   "lat": 54.85,
+   "lon": 33.9,
+   "region": "Estates",
+   "names": [
+    "Bald Hills"
+   ],
+   "about": "The Bolkónski estate, which the book puts forty miles from Smolénsk. In Russian, Lýsye Góry.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "bogucharovo",
+   "name": "Boguchárovo",
+   "lat": 55.25,
+   "lon": 34.0,
+   "region": "Estates",
+   "names": [
+    "Boguchárovo"
+   ],
+   "about": "Another Bolkónski estate, beyond Bald Hills on the Moscow side.",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "otradnoe",
+   "name": "Otrádnoe",
+   "lat": 54.9,
+   "lon": 38.6,
+   "region": "Estates",
+   "names": [
+    "Otrádnoe"
+   ],
+   "about": "The Rostóvs’ country estate. The name means something like “delight.”",
+   "fictional": true,
+   "approx": true
+  },
+  {
+   "id": "torzhok",
+   "name": "Torzhók",
+   "lat": 57.04,
+   "lon": 34.96,
+   "region": "Capitals",
+   "names": [
+    "Torzhók"
+   ],
+   "about": "A post town on the road between Moscow and Petersburg."
+  },
+  {
+   "id": "braunau",
+   "name": "Braunau",
+   "lat": 48.26,
+   "lon": 13.04,
+   "region": "War of 1805",
+   "names": [
+    "Braunau"
+   ],
+   "about": "The Austrian town where Kutúzov’s army halts in October 1805."
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "War of 1805",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The capital of Russia’s ally, Austria."
+  },
+  {
+   "id": "brunn",
+   "name": "Brünn",
+   "lat": 49.19,
+   "lon": 16.61,
+   "region": "War of 1805",
+   "names": [
+    "Brünn"
+   ],
+   "about": "Now Brno, where the Austrian court takes refuge."
+  },
+  {
+   "id": "schongrabern",
+   "name": "Schön Grabern",
+   "lat": 48.6,
+   "lon": 16.06,
+   "region": "War of 1805",
+   "names": [
+    "Schön Grabern"
+   ],
+   "about": "The village north of Vienna where Bagratión fights his rearguard action."
+  },
+  {
+   "id": "olmutz",
+   "name": "Olmütz",
+   "lat": 49.59,
+   "lon": 17.25,
+   "region": "War of 1805",
+   "names": [
+    "Olmütz"
+   ],
+   "about": "Now Olomouc, where the Russian and Austrian armies gather."
+  },
+  {
+   "id": "austerlitz",
+   "name": "Austerlitz",
+   "lat": 49.15,
+   "lon": 16.88,
+   "region": "War of 1805",
+   "names": [
+    "Austerlitz"
+   ],
+   "about": "Now Slavkov, in the Czech Republic. The great battle of December 1805.",
+   "major": true
+  },
+  {
+   "id": "friedland",
+   "name": "Friedland",
+   "lat": 54.44,
+   "lon": 21.02,
+   "region": "War of 1807",
+   "names": [
+    "Friedland"
+   ],
+   "about": "Scene of Napoleon’s victory in June 1807, now Pravdinsk."
+  },
+  {
+   "id": "tilsit",
+   "name": "Tilsit",
+   "lat": 55.08,
+   "lon": 21.89,
+   "region": "War of 1807",
+   "names": [
+    "Tilsit"
+   ],
+   "about": "The town on the Niemen where the emperors made peace in 1807. Now Sovetsk."
+  },
+  {
+   "id": "erfurt",
+   "name": "Erfurt",
+   "lat": 50.98,
+   "lon": 11.03,
+   "region": "War of 1807",
+   "names": [
+    "Erfurt"
+   ],
+   "about": "Where Alexander and Napoleon met again in 1808."
+  },
+  {
+   "id": "vilna",
+   "name": "Vílna",
+   "lat": 54.69,
+   "lon": 25.28,
+   "region": "Advance",
+   "names": [
+    "Vílna"
+   ],
+   "about": "Now Vilnius, where Alexander’s headquarters is when the invasion starts."
+  },
+  {
+   "id": "niemen",
+   "name": "The Niemen crossing",
+   "lat": 54.9,
+   "lon": 23.9,
+   "region": "Advance",
+   "names": [
+    "Niemen"
+   ],
+   "about": "The river at the Russian frontier. Napoleon’s main army crossed near Kóvno in June 1812.",
+   "approx": true
+  },
+  {
+   "id": "drissa",
+   "name": "Drissa camp",
+   "lat": 55.78,
+   "lon": 27.95,
+   "region": "Advance",
+   "names": [
+    "Drissa"
+   ],
+   "about": "A fortified camp on the Dvina River, built to a theorist’s plan."
+  },
+  {
+   "id": "ostrovna",
+   "name": "Ostróvna",
+   "lat": 55.15,
+   "lon": 29.87,
+   "region": "Advance",
+   "names": [
+    "Ostróvna"
+   ],
+   "about": "A village near Vítebsk, scene of cavalry fighting in July 1812."
+  },
+  {
+   "id": "smolensk",
+   "name": "Smolénsk",
+   "lat": 54.78,
+   "lon": 32.05,
+   "region": "Advance",
+   "names": [
+    "Smolénsk"
+   ],
+   "about": "The great walled city on the road to Moscow.",
+   "major": true
+  },
+  {
+   "id": "vyazma",
+   "name": "Vyázma",
+   "lat": 55.21,
+   "lon": 34.29,
+   "region": "Road",
+   "names": [
+    "Vyázma"
+   ],
+   "about": "A town on the Smolénsk road."
+  },
+  {
+   "id": "tsarevo",
+   "name": "Tsárevo-Zaymíshche",
+   "lat": 55.33,
+   "lon": 34.7,
+   "region": "Road",
+   "names": [
+    "Tsárevo-Zaymíshche",
+    "Tsárevo"
+   ],
+   "about": "Where Kutúzov joins the army in August 1812.",
+   "approx": true
+  },
+  {
+   "id": "mozhaysk",
+   "name": "Mozháysk",
+   "lat": 55.51,
+   "lon": 36.02,
+   "region": "Road",
+   "names": [
+    "Mozháysk"
+   ],
+   "about": "The town nearest the field of Borodinó."
+  },
+  {
+   "id": "borodino",
+   "name": "Borodinó",
+   "lat": 55.53,
+   "lon": 35.82,
+   "region": "Road",
+   "names": [
+    "Borodinó"
+   ],
+   "about": "The village west of Moscow that gives the great battle its name.",
+   "major": true
+  },
+  {
+   "id": "fili",
+   "name": "Filí",
+   "lat": 55.745,
+   "lon": 37.51,
+   "region": "Road",
+   "names": [
+    "Filí"
+   ],
+   "about": "A village just outside Moscow, now part of the city."
+  },
+  {
+   "id": "mytishchi",
+   "name": "Mytíshchi",
+   "lat": 55.92,
+   "lon": 37.73,
+   "region": "Refuge",
+   "names": [
+    "Mytíshchi"
+   ],
+   "about": "A village north of Moscow on the Tróitsa road."
+  },
+  {
+   "id": "troitsa",
+   "name": "Tróitsa monastery",
+   "lat": 56.31,
+   "lon": 38.13,
+   "region": "Refuge",
+   "names": [
+    "Tróitsa"
+   ],
+   "about": "The Trinity monastery of St. Sergius, a great place of pilgrimage."
+  },
+  {
+   "id": "yaroslavl",
+   "name": "Yaroslávl",
+   "lat": 57.63,
+   "lon": 39.87,
+   "region": "Refuge",
+   "names": [
+    "Yaroslávl"
+   ],
+   "about": "A city on the Volga, far enough from the war to shelter refugees."
+  },
+  {
+   "id": "voronezh",
+   "name": "Vorónezh",
+   "lat": 51.67,
+   "lon": 39.2,
+   "region": "Refuge",
+   "names": [
+    "Vorónezh"
+   ],
+   "about": "A southern provincial town."
+  },
+  {
+   "id": "tarutino",
+   "name": "Tarútino",
+   "lat": 55.15,
+   "lon": 36.93,
+   "region": "Retreat",
+   "names": [
+    "Tarútino"
+   ],
+   "about": "Where Kutúzov rebuilds his army south of Moscow."
+  },
+  {
+   "id": "krasnoe",
+   "name": "Krásnoe",
+   "lat": 54.56,
+   "lon": 31.43,
+   "region": "Retreat",
+   "names": [
+    "Krásnoe"
+   ],
+   "about": "West of Smolénsk, where the Russians fall on the retreating French."
+  },
+  {
+   "id": "berezina",
+   "name": "The Berëzina",
+   "lat": 54.33,
+   "lon": 28.35,
+   "region": "Retreat",
+   "names": [
+    "Berëzina"
+   ],
+   "about": "The river the French cross at terrible cost in November 1812."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "petersburg"
+  ],
+  [
+   13,
+   null,
+   "moscow"
+  ],
+  [
+   28,
+   null,
+   "baldhills"
+  ],
+  [
+   33,
+   null,
+   "braunau"
+  ],
+  [
+   42,
+   null,
+   "brunn"
+  ],
+  [
+   47,
+   null,
+   "schongrabern"
+  ],
+  [
+   55,
+   null,
+   "petersburg"
+  ],
+  [
+   57,
+   null,
+   "baldhills"
+  ],
+  [
+   61,
+   null,
+   "olmutz"
+  ],
+  [
+   69,
+   null,
+   "austerlitz"
+  ],
+  [
+   76,
+   null,
+   "moscow"
+  ],
+  [
+   82,
+   null,
+   "baldhills"
+  ],
+  [
+   85,
+   null,
+   "moscow"
+  ],
+  [
+   93,
+   null,
+   "torzhok"
+  ],
+  [
+   95,
+   null,
+   "petersburg"
+  ],
+  [
+   105,
+   null,
+   "baldhills"
+  ],
+  [
+   111,
+   null,
+   "tilsit"
+  ],
+  [
+   116,
+   null,
+   "otradnoe"
+  ],
+  [
+   118,
+   null,
+   "petersburg"
+  ],
+  [
+   125,
+   null,
+   "otradnoe"
+  ],
+  [
+   128,
+   null,
+   "petersburg"
+  ],
+  [
+   143,
+   null,
+   "otradnoe"
+  ],
+  [
+   157,
+   null,
+   "moscow"
+  ],
+  [
+   181,
+   null,
+   "niemen"
+  ],
+  [
+   182,
+   null,
+   "vilna"
+  ],
+  [
+   188,
+   null,
+   "drissa"
+  ],
+  [
+   194,
+   null,
+   "ostrovna"
+  ],
+  [
+   195,
+   null,
+   "moscow"
+  ],
+  [
+   207,
+   null,
+   "baldhills"
+  ],
+  [
+   211,
+   null,
+   "bogucharovo"
+  ],
+  [
+   219,
+   null,
+   "tsarevo"
+  ],
+  [
+   220,
+   null,
+   "petersburg"
+  ],
+  [
+   223,
+   null,
+   "mozhaysk"
+  ],
+  [
+   233,
+   null,
+   "borodino"
+  ],
+  [
+   246,
+   null,
+   "fili"
+  ],
+  [
+   253,
+   null,
+   "moscow"
+  ],
+  [
+   275,
+   null,
+   "mytishchi"
+  ],
+  [
+   276,
+   null,
+   "moscow"
+  ],
+  [
+   280,
+   null,
+   "petersburg"
+  ],
+  [
+   284,
+   null,
+   "voronezh"
+  ],
+  [
+   294,
+   null,
+   "yaroslavl"
+  ],
+  [
+   298,
+   null,
+   "tarutino"
+  ],
+  [
+   304,
+   null,
+   "moscow"
+  ],
+  [
+   342,
+   null,
+   "krasnoe"
+  ],
+  [
+   346,
+   null,
+   "berezina"
+  ],
+  [
+   351,
+   null,
+   "moscow"
+  ],
+  [
+   367,
+   null,
+   "baldhills"
+  ]
+ ],
+ "routes": [
+  [
+   33,
+   null,
+   [
+    "braunau",
+    "vienna",
+    "schongrabern",
+    "olmutz"
+   ],
+   "Kutúzov’s retreat and march, autumn 1805"
+  ],
+  [
+   181,
+   null,
+   [
+    "niemen",
+    "vilna",
+    "drissa",
+    "ostrovna",
+    "smolensk",
+    "vyazma",
+    "mozhaysk",
+    "borodino",
+    "moscow"
+   ],
+   "The French advance, 1812"
+  ],
+  [
+   260,
+   null,
+   [
+    "moscow",
+    "mytishchi",
+    "troitsa",
+    "yaroslavl"
+   ],
+   "The Rostóvs leave Moscow"
+  ],
+  [
+   309,
+   null,
+   [
+    "moscow",
+    "mozhaysk",
+    "vyazma",
+    "smolensk",
+    "krasnoe",
+    "berezina",
+    "vilna"
+   ],
+   "The French retreat, October to December 1812"
+  ]
+ ],
+ "mentions": []
+}
