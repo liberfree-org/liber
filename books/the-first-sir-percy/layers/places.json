@@ -1,0 +1,641 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Veluwe and the country around it in March 1624.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; places marked approximate are placed roughly, and routes join the stops with straight lines.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "molen",
+ "author": "Orczy",
+ "view": {
+  "center": [
+   5.75,
+   52.05
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "amersfoort",
+   "name": "Amersfoort",
+   "lat": 52.156,
+   "lon": 5.387,
+   "region": "town",
+   "about": "Walled town on the Eem, with the burgomaster’s house on the quay.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0004",
+    "c003-p0018",
+    "c004-p0017",
+    "c006-p0001",
+    "c008-p0005",
+    "c009-p0016",
+    "c010-p0097",
+    "c011-p0036",
+    "c012-p0037",
+    "c013-p0015",
+    "c014-p0108",
+    "c015-p0001",
+    "c016-p0002"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "utrecht",
+   "name": "Utrecht",
+   "lat": 52.091,
+   "lon": 5.121,
+   "region": "town",
+   "about": "Where the Stadtholder has his camp.",
+   "named": [
+    "c001-p0006",
+    "c002-p0006",
+    "c003-p0022",
+    "c004-p0008",
+    "c006-p0003",
+    "c007-p0021",
+    "c008-p0039",
+    "c014-p0106",
+    "c015-p0032",
+    "c016-p0009"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "barneveld",
+   "name": "Barneveld",
+   "lat": 52.14,
+   "lon": 5.585,
+   "region": "veluwe",
+   "about": "Small town on the western edge of the upland.",
+   "named": [
+    "c001-p0006",
+    "c004-p0006",
+    "c006-p0052",
+    "c014-p0106",
+    "c015-p0026",
+    "c016-p0002"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "molen",
+   "name": "The molen on the Veluwe",
+   "lat": 52.175,
+   "lon": 5.81,
+   "region": "veluwe",
+   "about": "The disused windmill on the heights, Stoutenburg’s hiding place.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0023",
+    "c014-p0104",
+    "c015-p0024",
+    "c016-p0017",
+    "c017-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "veluwe",
+   "name": "The Veluwe",
+   "lat": 52.15,
+   "lon": 5.78,
+   "region": "veluwe",
+   "about": "Sandy, thinly peopled upland of Gelderland.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-p0074",
+    "c003-p0016",
+    "c004-p0003",
+    "c005-p0001",
+    "c006-p0005",
+    "c008-p0054",
+    "c014-p0104",
+    "c015-h",
+    "c016-p0004",
+    "c017-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "ede",
+   "name": "Ede",
+   "lat": 52.04,
+   "lon": 5.666,
+   "region": "veluwe",
+   "about": "Town on the southwestern side of the Veluwe.",
+   "named": [
+    "c001-p0006",
+    "c002-p0074",
+    "c004-p0028",
+    "c006-p0006",
+    "c008-p0051",
+    "c013-p0018",
+    "c014-p0094",
+    "c015-p0026",
+    "c016-p0004"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "apeldoorn",
+   "name": "Apeldoorn",
+   "lat": 52.211,
+   "lon": 5.969,
+   "region": "veluwe",
+   "about": "Village on the eastern side of the Veluwe.",
+   "named": [
+    "c001-p0006",
+    "c014-p0106",
+    "c016-p0004"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "soeren",
+   "name": "Lang Soeren",
+   "lat": 52.08,
+   "lon": 6.07,
+   "region": "veluwe",
+   "about": "Hamlet on the southeastern edge of the upland.",
+   "approx": true,
+   "named": [
+    "c001-p0196",
+    "c003-p0016",
+    "c004-p0028"
+   ],
+   "first": "c001-p0194"
+  },
+  {
+   "id": "zuyderzee",
+   "name": "Zuyder Zee",
+   "lat": 52.58,
+   "lon": 5.35,
+   "region": "veluwe",
+   "about": "The great inlet of the North Sea, now largely enclosed and reclaimed.",
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c006-p0020",
+    "c014-p0129",
+    "c015-p0025"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "zutphen",
+   "name": "Zutphen",
+   "lat": 52.139,
+   "lon": 6.196,
+   "region": "ijssel",
+   "about": "Fortified town on the Ijssel.",
+   "named": [
+    "c003-p0147",
+    "c004-p0024",
+    "c005-p0001",
+    "c016-p0003"
+   ],
+   "first": "c003-p0147"
+  },
+  {
+   "id": "vorden",
+   "name": "Vorden",
+   "lat": 52.105,
+   "lon": 6.311,
+   "region": "ijssel",
+   "about": "Where Marquet’s troops are camped.",
+   "named": [
+    "c003-p0106",
+    "c004-p0012",
+    "c005-p0001"
+   ],
+   "first": "c003-p0106"
+  },
+  {
+   "id": "brummen",
+   "name": "Brummen",
+   "lat": 52.09,
+   "lon": 6.155,
+   "region": "ijssel",
+   "about": "Village by a ford across the Ijssel.",
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "dieren",
+   "name": "Dieren",
+   "lat": 52.052,
+   "lon": 6.102,
+   "region": "ijssel",
+   "about": "Village on the Ijssel south of Brummen.",
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "doesburg",
+   "name": "Doesburg",
+   "lat": 52.013,
+   "lon": 6.138,
+   "region": "ijssel",
+   "about": "Fortified town on the Ijssel.",
+   "named": [
+    "c001-p0202",
+    "c003-p0067"
+   ],
+   "first": "c001-p0202"
+  },
+  {
+   "id": "arnheim",
+   "name": "Arnheim",
+   "lat": 51.985,
+   "lon": 5.899,
+   "region": "south",
+   "about": "Arnhem, chief city of Gelderland, on the Rhine.",
+   "major": true,
+   "named": [
+    "c001-p0055",
+    "c002-p0108",
+    "c003-p0067",
+    "c004-p0025",
+    "c006-p0005",
+    "c007-p0009",
+    "c013-p0019",
+    "c014-p0063",
+    "c016-p0005"
+   ],
+   "first": "c001-p0055"
+  },
+  {
+   "id": "nijmegen",
+   "name": "Nijmegen",
+   "lat": 51.842,
+   "lon": 5.859,
+   "region": "south",
+   "about": "City on the Waal, the southern branch of the Rhine.",
+   "named": [
+    "c003-p0067",
+    "c004-p0026",
+    "c005-p0011",
+    "c006-p0005",
+    "c013-p0019",
+    "c014-p0063",
+    "c016-p0007"
+   ],
+   "first": "c003-p0067"
+  },
+  {
+   "id": "kleve",
+   "name": "Kleve",
+   "lat": 51.788,
+   "lon": 6.138,
+   "region": "south",
+   "about": "German town near the Dutch border (in English, Cleves).",
+   "named": [
+    "c001-p0055",
+    "c003-p0067",
+    "c006-p0035",
+    "c016-p0007"
+   ],
+   "first": "c001-p0055"
+  },
+  {
+   "id": "wageningen",
+   "name": "Wageningen",
+   "lat": 51.969,
+   "lon": 5.665,
+   "region": "south",
+   "about": "Town by the Rhine where De Keysere’s troops lie.",
+   "named": [
+    "c003-p0104",
+    "c004-p0024",
+    "c005-p0002",
+    "c006-p0037",
+    "c016-p0007"
+   ],
+   "first": "c003-p0104"
+  },
+  {
+   "id": "rhenen",
+   "name": "Rhenen",
+   "lat": 51.959,
+   "lon": 5.568,
+   "region": "south",
+   "about": "Town on the Rhine.",
+   "named": [
+    "c016-p0010"
+   ],
+   "first": "c016-p0004"
+  },
+  {
+   "id": "doorn",
+   "name": "Doorn",
+   "lat": 52.033,
+   "lon": 5.346,
+   "region": "south",
+   "about": "Village southeast of Utrecht.",
+   "named": [
+    "c016-p0010"
+   ],
+   "first": "c016-p0004"
+  },
+  {
+   "id": "haarlem",
+   "name": "Haarlem",
+   "lat": 52.381,
+   "lon": 4.636,
+   "region": "west",
+   "about": "The Beresteyns’ home town and Diogenes’ old haunt.",
+   "named": [
+    "c002-p0019",
+    "c007-p0030",
+    "c009-p0072",
+    "c012-p0022",
+    "c015-p0022"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.373,
+   "lon": 4.893,
+   "region": "west",
+   "about": "The Republic’s great port.",
+   "named": [
+    "c006-p0029",
+    "c009-p0031"
+   ],
+   "first": "c006-p0029"
+  },
+  {
+   "id": "leyden",
+   "name": "Leyden",
+   "lat": 52.16,
+   "lon": 4.494,
+   "region": "west",
+   "about": "Leiden, famous for holding out against a Spanish siege in 1574.",
+   "named": [
+    "c002-p0049",
+    "c007-p0030",
+    "c010-p0096"
+   ],
+   "first": "c002-p0049"
+  },
+  {
+   "id": "ryswick",
+   "name": "Ryswick",
+   "lat": 52.037,
+   "lon": 4.325,
+   "region": "west",
+   "about": "Rijswijk, scene of the plot in The Laughing Cavalier.",
+   "named": [
+    "c003-p0061",
+    "c010-p0076",
+    "c015-p0038"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.922,
+   "lon": 4.479,
+   "region": "west",
+   "about": "Port where Diogenes plans to take ship for England.",
+   "named": [
+    "c002-p0143",
+    "c003-p0033"
+   ],
+   "first": "c002-p0143"
+  },
+  {
+   "id": "sussex",
+   "name": "Sussex",
+   "lat": 50.95,
+   "lon": -0.1,
+   "region": "beyond",
+   "about": "English county where the Blakeneys have their home.",
+   "approx": true,
+   "named": [
+    "c002-p0061"
+   ],
+   "first": "c002-p0061"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.704,
+   "region": "beyond",
+   "about": "Capital of Spain.",
+   "named": [
+    "c001-p0066",
+    "c006-p0033"
+   ],
+   "first": "c001-p0066"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "molen"
+  },
+  {
+   "at": "c001-p0013",
+   "kind": "mention",
+   "place": "amersfoort"
+  },
+  {
+   "at": "c001-p0013",
+   "kind": "mention",
+   "place": "ede"
+  },
+  {
+   "at": "c001-p0066",
+   "kind": "mention",
+   "place": "madrid"
+  },
+  {
+   "at": "c001-p0194",
+   "kind": "route",
+   "route": [
+    "molen",
+    "soeren"
+   ],
+   "label": "Jan leads Pythagoras away from the mill"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "amersfoort"
+  },
+  {
+   "at": "c002-p0061",
+   "kind": "mention",
+   "place": "sussex"
+  },
+  {
+   "at": "c002-p0143",
+   "kind": "mention",
+   "place": "rotterdam"
+  },
+  {
+   "at": "c003-p0016",
+   "kind": "route",
+   "route": [
+    "soeren",
+    "amersfoort"
+   ],
+   "label": "Socrates brings Pythagoras to Amersfoort"
+  },
+  {
+   "at": "c003-p0103",
+   "kind": "mention",
+   "place": "arnheim"
+  },
+  {
+   "at": "c003-p0104",
+   "kind": "mention",
+   "place": "wageningen"
+  },
+  {
+   "at": "c004-p0017",
+   "kind": "scene",
+   "place": "barneveld"
+  },
+  {
+   "at": "c004-p0024",
+   "kind": "route",
+   "route": [
+    "amersfoort",
+    "barneveld",
+    "zutphen",
+    "vorden"
+   ],
+   "label": "Diogenes rides with the Stadtholder’s orders"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "zutphen"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "route",
+   "route": [
+    "vorden",
+    "brummen"
+   ],
+   "label": "South from Vorden toward the Ijssel"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "scene",
+   "place": "brummen"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "amersfoort"
+  },
+  {
+   "at": "c006-p0029",
+   "kind": "mention",
+   "place": "utrecht"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "molen"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "scene",
+   "place": "amersfoort"
+  },
+  {
+   "at": "c009-p0072",
+   "kind": "mention",
+   "place": "haarlem"
+  },
+  {
+   "at": "c015-p0026",
+   "kind": "scene",
+   "place": "barneveld"
+  },
+  {
+   "at": "c015-p0026",
+   "kind": "route",
+   "route": [
+    "amersfoort",
+    "barneveld",
+    "molen"
+   ],
+   "label": "Stoutenburg’s march to the mill"
+  },
+  {
+   "at": "c015-p0028",
+   "kind": "scene",
+   "place": "molen"
+  },
+  {
+   "at": "c016-p0004",
+   "kind": "route",
+   "route": [
+    "brummen",
+    "zutphen",
+    "arnheim",
+    "nijmegen",
+    "wageningen",
+    "rhenen",
+    "doorn",
+    "amersfoort"
+   ],
+   "label": "The Englishman’s week, as told afterward"
+  },
+  {
+   "at": "c016-p0017",
+   "kind": "route",
+   "route": [
+    "amersfoort",
+    "apeldoorn",
+    "molen"
+   ],
+   "label": "Pythagoras’ message and Marquet’s march"
+  }
+ ]
+}

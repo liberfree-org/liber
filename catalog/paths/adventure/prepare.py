@@ -42,6 +42,21 @@ BOOKS = {
     "the-light-that-failed": dict(heads=["h2"], start="^DEDICATION"),
     "king-of-the-khyber-rifles": dict(heads=["h2"], start=r"^Chapter I$"),
     "edisons-conquest-of-mars": dict(heads=["h2"], start=r"^Chapter I\.$", sub="^(?!.The End)"),
+    "marie": dict(heads=["h2"], start="^DEDICATION"),
+    "child-of-storm": dict(heads=["h2"], start="^DEDICATION"),
+    "she-and-allan": dict(heads=["h2"], start="^NOTE BY", skip="^SHE AND ALLAN$"),
+    "the-ivory-child": dict(heads=["h2"], start=r"^CHAPTER I\."),
+    "the-people-of-the-abyss": dict(heads=["h2"], start="^PREFACE", sub="^CHALLENGE"),
+    "john-barleycorn": dict(heads=["h3"], start=r"^CHAPTER I$"),
+    "new-arabian-nights": dict(heads=["h2", "h3"], start="^THE SUICIDE CLUB", strip=NUM,
+        part="^(THE SUICIDE CLUB|THE RAJAH.S DIAMOND|THE PAVILION ON THE LINKS|PROVIDENCE AND THE GUITAR)$",
+        titles={"A Lodging for the Night a Story of Francis Villon": "A Lodging for the Night: A Story of Francis Villon"}),
+    "green-mansions": dict(heads=["h2"], start="^FOREWORD", skip="^GREEN MANSIONS$"),
+    "the-talisman": dict(heads=["h2"], start="^INTRODUCTION TO", skip="^TALES OF THE CRUSADERS", sub="^While warring"),
+    "the-lone-star-ranger": dict(heads=["h1", "h2", "h4"], start="^To CAPTAIN", part="^BOOK I+",
+        fixes=[("BOOK I. THE OUTLAW", "BOOK I — THE OUTLAW"), ("BOOK II. THE RANGER", "BOOK II — THE RANGER")] * 2,
+        titles={"To CAPTAIN JOHN HUGHES and His Texas Rangers": "To Captain John Hughes and His Texas Rangers"}),
+    "the-jewel-of-seven-stars": dict(heads=["h2"], start="^Chapter I ", strip=NUM),
 }
 
 
@@ -53,6 +68,7 @@ def main(src, out, *slugs):
         raw = (src / f"{slug}.html").read_text(encoding="utf-8")
         raw = re.sub(r'<p class="footnote">(.*?)</p>', r'<div class="footnote"><p>\1</p></div>', raw, flags=re.S)
         # The newer PG style: <a href="#linknote-1" ...>[1]</a> in the text, <a id="linknote-1"> at the note.
+        raw = re.sub(r"\s*\[[^\[\]]{1,300}—JB\]", "", raw)    # the transcriber's asides, not the author's words
         raw = raw.replace(' class="pginternal"', "")
         raw = re.sub(r'<a (?=[^>]*href="#(?:linknote-|fn-?)[\d.]+")', '<a class="fnanchor" ', raw)
         if 'class="fnanchor"' not in raw and 'class="footnote"' in raw:    # bare [1] or [*] marks

@@ -1,0 +1,459 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London, Cornwall, and the journeys to Egypt behind the story.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly; route lines join stops and do not follow the actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stoker",
+ "start": "jermyn",
+ "trail": false,
+ "view": {
+  "center": [
+   14,
+   41
+  ],
+  "zoom": 2.9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Around England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "west",
+   "The road to Cornwall",
+   [
+    "West"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "east",
+   "Egypt and beyond",
+   [
+    "East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "jermyn",
+   "name": "Jermyn Street",
+   "lat": 51.5085,
+   "lon": -0.1369,
+   "region": "London",
+   "names": [
+    "Jermyn Street"
+   ],
+   "about": "Ross’s rooms.",
+   "major": true
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Palace Gardens",
+   "lat": 51.5065,
+   "lon": -0.1925,
+   "region": "London",
+   "names": [
+    "Kensington Palace Road",
+    "Kensington Palace Gardens",
+    "Kensington"
+   ],
+   "about": "The avenue where the Trelawnys live.",
+   "major": true
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.4989,
+   "lon": -0.1525,
+   "region": "London",
+   "names": [
+    "Belgrave Square"
+   ],
+   "about": "The ball where Ross first saw Margaret."
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5027,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Police headquarters."
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5165,
+   "lon": -0.1137,
+   "region": "London",
+   "names": [
+    "Lincoln’s Inn"
+   ],
+   "about": "Where Mr. Marvin has his office."
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.1269,
+   "region": "London",
+   "names": [
+    "British Museum"
+   ],
+   "about": "Corbeck once studied there."
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "names": [
+    "Paddington"
+   ],
+   "about": "The London station for the West of England."
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.4839,
+   "lon": -0.6044,
+   "region": "England",
+   "names": [
+    "Windsor"
+   ],
+   "about": "Where Ross keeps his boat."
+  },
+  {
+   "id": "cookham",
+   "name": "Cookham",
+   "lat": 51.561,
+   "lon": -0.707,
+   "region": "England",
+   "names": [
+    "Cookham"
+   ],
+   "about": "The Thames village reached on the river picnic."
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "lat": 52.0567,
+   "lon": 1.1482,
+   "region": "England",
+   "names": [
+    "Ipswich"
+   ],
+   "about": "Doctor Winchester has business there."
+  },
+  {
+   "id": "dawlish",
+   "name": "Dawlish",
+   "lat": 50.5806,
+   "lon": -3.465,
+   "region": "West",
+   "names": [
+    "Dawlish"
+   ],
+   "about": "A seaside stretch of the railway in Devon."
+  },
+  {
+   "id": "teignmouth",
+   "name": "Teignmouth",
+   "lat": 50.547,
+   "lon": -3.496,
+   "region": "West",
+   "names": [
+    "Teignmouth"
+   ],
+   "about": "Coast town on the line west."
+  },
+  {
+   "id": "westerton",
+   "name": "Westerton",
+   "lat": 50.27,
+   "lon": -4.9,
+   "region": "West",
+   "names": [
+    "Westerton"
+   ],
+   "about": "The station for Kyllion. A fictional name, placed here only roughly.",
+   "approx": true
+  },
+  {
+   "id": "kyllion",
+   "name": "Kyllion",
+   "lat": 50.17,
+   "lon": -5.02,
+   "region": "West",
+   "names": [
+    "Kyllion"
+   ],
+   "about": "Trelawny’s house on a sea cliff in Cornwall. Fictional; the position is a rough guess.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "hoorn",
+   "name": "Hoorn",
+   "lat": 52.6425,
+   "lon": 5.0597,
+   "region": "Europe",
+   "names": [
+    "Hoorn"
+   ],
+   "about": "Van Huyn’s home town in the Netherlands."
+  },
+  {
+   "id": "leiden",
+   "name": "Leiden",
+   "lat": 52.1601,
+   "lon": 4.497,
+   "region": "Europe",
+   "names": [
+    "Leyden",
+    "Leiden"
+   ],
+   "about": "Where Corbeck learned Dutch and read Van Huyn."
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.3676,
+   "lon": 4.9041,
+   "region": "Europe",
+   "names": [
+    "Amsterdam"
+   ],
+   "about": "Where Van Huyn’s book was printed."
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "region": "Europe",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "The French port on the planned way home."
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2001,
+   "lon": 29.9187,
+   "region": "East",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Egypt’s great Mediterranean port."
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "East",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Capital of Egypt."
+  },
+  {
+   "id": "aswan",
+   "name": "Aswan",
+   "lat": 24.0889,
+   "lon": 32.8998,
+   "region": "East",
+   "names": [
+    "Aswan"
+   ],
+   "about": "Starting point of the desert journey.",
+   "major": true
+  },
+  {
+   "id": "valley",
+   "name": "Valley of the Sorcerer",
+   "lat": 24.2,
+   "lon": 33.6,
+   "region": "East",
+   "names": [
+    "Valley of the Sorcerer"
+   ],
+   "about": "The hidden valley with the tomb, in the hills east of Aswan. Fictional; the position is a rough guess.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "mosul",
+   "name": "Mosul",
+   "lat": 36.34,
+   "lon": 43.13,
+   "region": "East",
+   "names": [
+    "Mossul",
+    "Mosul"
+   ],
+   "about": "Where Corbeck’s search led him."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "jermyn"
+  ],
+  [
+   1,
+   "stopped opposite a great house",
+   "kensington"
+  ],
+  [
+   16,
+   "We arrived at Westerton",
+   "westerton"
+  ],
+  [
+   16,
+   "sped on to Kyllion",
+   "kyllion"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "We bowled swiftly along Knightsbridge",
+   [
+    "jermyn",
+    "kensington"
+   ],
+   "Ross drives to the house"
+  ],
+  [
+   10,
+   "for several days through the mountains",
+   [
+    "aswan",
+    "valley"
+   ],
+   "Van Huyn’s way to the tomb"
+  ],
+  [
+   11,
+   "in dhahabiyehs to Aswan",
+   [
+    "cairo",
+    "aswan",
+    "valley"
+   ],
+   "Trelawny and Corbeck go up to the valley"
+  ],
+  [
+   12,
+   "We got to Cairo all right",
+   [
+    "valley",
+    "aswan",
+    "cairo",
+    "alexandria"
+   ],
+   "The return with the treasures"
+  ],
+  [
+   12,
+   "London all safe; there seemed",
+   [
+    "alexandria",
+    "marseilles",
+    "kensington"
+   ],
+   "Corbeck brings the collection home"
+  ],
+  [
+   16,
+   "we moved up the road to the gateway",
+   [
+    "kensington",
+    "paddington"
+   ],
+   "To the station"
+  ],
+  [
+   16,
+   "Whilst running between Dawlish and Teignmouth",
+   [
+    "paddington",
+    "dawlish",
+    "teignmouth",
+    "westerton"
+   ],
+   "The night train west"
+  ],
+  [
+   16,
+   "sped on to Kyllion",
+   [
+    "westerton",
+    "kyllion"
+   ],
+   "By carriage to Kyllion"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "at the ball in Belgrave Square",
+   "belgrave"
+  ],
+  [
+   10,
+   "a railway journey to Ipswich",
+   "ipswich"
+  ],
+  [
+   13,
+   "We went from Windsor to Cookham",
+   "windsor"
+  ],
+  [
+   10,
+   "I went straight to Hoorn",
+   "hoorn"
+  ],
+  [
+   12,
+   "by an old dealer in Mossul",
+   "mosul"
+  ]
+ ]
+}
