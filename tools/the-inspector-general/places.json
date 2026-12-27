@@ -1,0 +1,202 @@
+{
+ "id": "places",
+ "title": "Places named",
+ "description": "The places the characters come from, go to, and talk about. The action never leaves a provincial town that the play does not name.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The town where the play takes place is not on the map because the play never names it.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Gogol",
+ "start": "petersburg",
+ "trail": false,
+ "view": {
+  "center": [
+   42,
+   55
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "russia",
+   "Russia and the empire",
+   [
+    "Russian Empire"
+   ]
+  ],
+  [
+   "beyond",
+   "Beyond the empire",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "Russian Empire",
+   "names": [
+    "St. Petersburg",
+    "Petersburg",
+    "St. Pete"
+   ],
+   "about": "The capital of the empire, home of the government, and the place everyone in the town talks about.",
+   "major": true
+  },
+  {
+   "id": "penza",
+   "name": "Penza",
+   "lat": 53.2,
+   "lon": 45.0,
+   "region": "Russian Empire",
+   "names": [
+    "Penza"
+   ],
+   "about": "A provincial capital on the road, where Khlestakov lost at cards."
+  },
+  {
+   "id": "saratov",
+   "name": "Saratov Government",
+   "lat": 51.53,
+   "lon": 46.03,
+   "region": "Russian Empire",
+   "names": [
+    "Saratov"
+   ],
+   "about": "The province on the Volga where Khlestakov’s father has his village. The marker is at the city of Saratov.",
+   "approx": true
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Russian Empire",
+   "names": [
+    "Moscow"
+   ],
+   "about": "The old capital, known here for its newspaper, the Moscow Gazette, and the magazine The Moscow Telegraph."
+  },
+  {
+   "id": "kostroma",
+   "name": "Kostroma",
+   "lat": 57.77,
+   "lon": 40.93,
+   "region": "Russian Empire",
+   "names": [
+    "Kostroma"
+   ],
+   "about": "A town on the Volga whose officials turn up in the letters the postmaster reads."
+  },
+  {
+   "id": "kholmogory",
+   "name": "Kholmogory",
+   "lat": 64.22,
+   "lon": 41.65,
+   "region": "Russian Empire",
+   "names": [
+    "Kholmogory"
+   ],
+   "about": "A small northern town near Archangel. Its merchants supply the town’s beef."
+  },
+  {
+   "id": "siberia",
+   "name": "Siberia",
+   "lat": 57.0,
+   "lon": 75.0,
+   "region": "Russian Empire",
+   "names": [
+    "Siberia"
+   ],
+   "about": "The vast land east of the Urals, where offenders could be exiled.",
+   "approx": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.85,
+   "lon": 2.35,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Khlestakov says his soup comes from here by steamer."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "petersburg"
+  ],
+  [
+   4,
+   "He’s gone through all his cash",
+   "petersburg"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "I’m going to my own village",
+   [
+    "petersburg",
+    "penza",
+    "saratov"
+   ],
+   "Khlestakov’s journey home"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "And with secret instructions, too",
+   "petersburg"
+  ],
+  [
+   3,
+   "plenty about Kostroma and Saratov",
+   "kostroma"
+  ],
+  [
+   3,
+   "Some letters are fascinating",
+   "moscow"
+  ],
+  [
+   3,
+   "why does he stick here if he’s going",
+   "saratov"
+  ],
+  [
+   4,
+   "If I hadn’t dissipated so in Penza",
+   "penza"
+  ],
+  [
+   4,
+   "The Kholmogory merchants bring it",
+   "kholmogory"
+  ],
+  [
+   5,
+   "straight from Paris by steamer",
+   "paris"
+  ],
+  [
+   6,
+   "a man can be sent to Siberia",
+   "siberia"
+  ]
+ ]
+}
