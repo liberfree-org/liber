@@ -57,6 +57,7 @@ INLINE = {"i": "i", "em": "em", "b": "b", "strong": "strong", "cite": "cite", "s
 BOILER_CLASSES = ("pg-boilerplate", "pgheader", "pgfooter")
 SIDENOTE = re.compile(r"^\s*\[Sidenote:\s*(.*?)\]\s*$", re.S)
 ELISION = re.compile(r"(t|tis|twas|twere|twill|twould|gan|em|neath|mid|mongst|gainst|twixt|bout)\b", re.I)
+DATED = re.compile(r"(\d(st|nd|rd|th)?,?|January|February|March|April|May|June|July|August|September|October|November|December|(Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)\s+1\d{3}\W*$")  # "Oct. 26, 1892"
 LINE_NO = re.compile(r"\s{2,}\d{1,4}\s*$")  # "Eftsoons his hand dropt he.      10"
 
 
@@ -322,7 +323,7 @@ class Book:
                 continue
             if self.e.get("line_numbers", "strip") == "strip":
                 raw = LINE_NO.sub("", raw.rstrip())
-                raw = re.sub(r"\s+\d{1,4}\s*$", "", raw) if re.search(r"[A-Za-z,;:.!?’”—-]\s+\d{1,4}\s*$", raw) else raw
+                raw = re.sub(r"\s+\d{1,4}\s*$", "", raw) if not DATED.search(raw) and re.search(r"[A-Za-z,;:.!?’”—-]\s+\d{1,4}\s*$", raw) else raw
             lead = len(raw) - len(raw.lstrip("  "))
             out.append((min(4, lead // 2) if lead > 2 else 0, raw.strip("  ")))
         return out
@@ -373,6 +374,9 @@ class Book:
                 kids = st.find_all(["span", "div", "p"], class_=re.compile(r"^(i\d+|line)"), recursive=True)
                 if st.find_all("p", recursive=False):   # one <p> per line, indented ones classed i2...
                     kids = st.find_all("p", recursive=False)
+                own = [k for k in st.find_all(["span", "div", "p"], recursive=False) if norm(k.get_text())]
+                if kids and len(own) > len(kids) and norm(" ".join(k.get_text(" ") for k in kids)) != norm(st.get_text(" ")):
+                    kids = own   # lines at the margin have no class: "<span>line</span><span class=i2>line</span>"
                 if kids:
                     for k in kids:
                         m = re.search(r"i(\d+)", " ".join(k.get("class") or []))
