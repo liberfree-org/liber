@@ -1,0 +1,781 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "John Ridd’s Exmoor, with his journeys to London and across Somerset.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "farm",
+ "trail": false,
+ "author": "Blackmore",
+ "view": {
+  "center": [
+   -3.65,
+   51.15
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "farm",
+   "name": "Plover’s Barrows farm",
+   "lat": 51.212,
+   "lon": -3.722,
+   "region": "Exmoor",
+   "about": "The Ridds’ farm in the parish of Oare. Its exact spot is uncertain, so it is placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0003",
+    "c012-p0010",
+    "c013-p0038",
+    "c019-p0001",
+    "c023-p0020",
+    "c024-p0003",
+    "c030-p0068",
+    "c031-p0039",
+    "c035-p0020",
+    "c038-p0055",
+    "c040-p0016",
+    "c043-p0031",
+    "c047-p0034",
+    "c048-p0009",
+    "c049-p0045",
+    "c050-p0029",
+    "c057-p0004",
+    "c060-p0016",
+    "c061-p0018",
+    "c062-p0001",
+    "c063-p0014",
+    "c066-p0001",
+    "c068-p0002",
+    "c069-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "oare",
+   "name": "Oare church",
+   "lat": 51.218,
+   "lon": -3.725,
+   "region": "Exmoor",
+   "about": "The little parish church of Oare, where the Ridds worship.",
+   "zoom": 7,
+   "named": [
+    "c016-p0015",
+    "c068-p0024"
+   ],
+   "first": "c016-p0015"
+  },
+  {
+   "id": "doone",
+   "name": "The Doone Valley",
+   "lat": 51.183,
+   "lon": -3.737,
+   "region": "Exmoor",
+   "about": "The hidden stronghold of the Doones. The valley in the book is partly imagined, so the spot is rough.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0007",
+    "c009-p0025",
+    "c013-p0024",
+    "c015-p0037",
+    "c016-p0003",
+    "c017-p0014",
+    "c020-p0021",
+    "c022-p0003",
+    "c023-p0054",
+    "c034-p0002",
+    "c035-p0003",
+    "c036-p0031",
+    "c037-p0004",
+    "c038-p0008",
+    "c039-p0015",
+    "c043-p0003",
+    "c044-p0001",
+    "c046-p0029",
+    "c048-p0019",
+    "c049-p0009",
+    "c052-p0039",
+    "c054-p0036",
+    "c058-p0030",
+    "c059-p0001",
+    "c063-p0017",
+    "c064-p0028",
+    "c067-p0046",
+    "c068-p0020",
+    "c071-p0003",
+    "c072-p0038"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "bagworthy",
+   "name": "Bagworthy water",
+   "lat": 51.2,
+   "lon": -3.728,
+   "region": "Exmoor",
+   "about": "The stream that comes down from the Doone country to join the Lynn.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0042",
+    "c004-p0001",
+    "c007-p0004",
+    "c009-p0006",
+    "c011-p0016",
+    "c014-p0029",
+    "c015-p0042",
+    "c016-p0005",
+    "c026-p0020",
+    "c029-p0014",
+    "c033-p0001",
+    "c038-p0017",
+    "c039-p0014",
+    "c040-p0032",
+    "c048-p0004",
+    "c069-p0029",
+    "c071-p0006",
+    "c072-p0030"
+   ],
+   "first": "c003-p0042"
+  },
+  {
+   "id": "dunkery",
+   "name": "Dunkery Beacon",
+   "lat": 51.163,
+   "lon": -3.587,
+   "region": "Exmoor",
+   "about": "The highest hill on Exmoor, with its beacon.",
+   "zoom": 7,
+   "named": [
+    "c003-p0041",
+    "c041-p0024",
+    "c043-p0050"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "slough",
+   "name": "The Wizard’s Slough",
+   "lat": 51.17,
+   "lon": -3.71,
+   "region": "Exmoor",
+   "about": "A black bog on the moor, shunned by the country people. An invented place, put in roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c031-p0045",
+    "c032-p0006",
+    "c038-p0007",
+    "c057-p0101",
+    "c058-p0001",
+    "c070-p0032",
+    "c074-p0025"
+   ],
+   "first": "c031-p0045"
+  },
+  {
+   "id": "brendon",
+   "name": "Brendon",
+   "lat": 51.224,
+   "lon": -3.769,
+   "region": "Exmoor",
+   "about": "A village on the Lyn, with the smithy and alehouse where news travels.",
+   "zoom": 7,
+   "named": [
+    "c009-p0026",
+    "c012-p0001",
+    "c015-p0003",
+    "c023-p0015",
+    "c029-p0010",
+    "c048-p0004",
+    "c050-p0008",
+    "c062-p0030",
+    "c070-p0001"
+   ],
+   "first": "c009-p0026"
+  },
+  {
+   "id": "lynmouth",
+   "name": "Lynmouth",
+   "lat": 51.23,
+   "lon": -3.829,
+   "region": "Exmoor",
+   "about": "The little harbor where the rivers meet the sea.",
+   "zoom": 7,
+   "named": [
+    "c011-p0019",
+    "c012-p0019",
+    "c015-p0003",
+    "c032-p0002",
+    "c038-p0054",
+    "c039-p0005",
+    "c040-p0014",
+    "c048-p0005",
+    "c050-p0008",
+    "c055-p0009",
+    "c057-p0093",
+    "c062-p0001"
+   ],
+   "first": "c011-p0019"
+  },
+  {
+   "id": "rocks",
+   "name": "Valley of Rocks",
+   "lat": 51.232,
+   "lon": -3.849,
+   "region": "Exmoor",
+   "about": "A rocky coast valley west of Lynton, the winter home of Mother Melldrum.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c017-p0018"
+   ],
+   "first": "c017-p0018"
+  },
+  {
+   "id": "porlock",
+   "name": "Porlock",
+   "lat": 51.209,
+   "lon": -3.596,
+   "region": "Exmoor",
+   "about": "The nearest small town along the coast to the east.",
+   "zoom": 7,
+   "named": [
+    "c004-p0001",
+    "c006-p0013",
+    "c012-p0001",
+    "c016-p0003",
+    "c023-p0001",
+    "c024-p0009",
+    "c037-p0001",
+    "c039-p0019",
+    "c056-p0065",
+    "c062-p0001",
+    "c072-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "leymanor",
+   "name": "Ley Manor",
+   "lat": 51.229,
+   "lon": -3.866,
+   "region": "Exmoor",
+   "about": "The house of Baron de Whichehalse, near Lynton.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0020",
+    "c015-p0003",
+    "c017-p0019",
+    "c026-p0025"
+   ],
+   "first": "c012-p0020"
+  },
+  {
+   "id": "dunster",
+   "name": "Dunster",
+   "lat": 51.183,
+   "lon": -3.444,
+   "region": "Somerset and Devon",
+   "about": "A market town below its castle.",
+   "zoom": 7,
+   "named": [
+    "c024-p0009",
+    "c027-p0001",
+    "c032-p0001",
+    "c056-p0036",
+    "c057-p0093",
+    "c059-p0066"
+   ],
+   "first": "c024-p0009"
+  },
+  {
+   "id": "tiverton",
+   "name": "Tiverton",
+   "lat": 50.903,
+   "lon": -3.488,
+   "region": "Somerset and Devon",
+   "about": "The town of Blundell’s school, where John is a pupil.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0001",
+    "c003-p0001",
+    "c005-p0009",
+    "c006-p0018",
+    "c007-p0004",
+    "c011-p0010",
+    "c012-p0017",
+    "c022-p0005",
+    "c039-p0022",
+    "c040-p0043",
+    "c048-p0032",
+    "c061-p0016",
+    "c068-p0053",
+    "c070-p0006",
+    "c075-p0057"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "dulverton",
+   "name": "Dulverton",
+   "lat": 51.04,
+   "lon": -3.55,
+   "region": "Somerset and Devon",
+   "about": "A small town on the edge of Exmoor, where Uncle Reuben keeps his shop.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c013-p0001",
+    "c014-p0004",
+    "c016-p0003",
+    "c026-p0038",
+    "c031-p0007",
+    "c032-p0001",
+    "c035-p0007",
+    "c039-p0004",
+    "c046-p0033",
+    "c050-p0011",
+    "c051-p0002",
+    "c053-p0004",
+    "c054-p0003",
+    "c056-p0047",
+    "c057-p0044",
+    "c061-p0002",
+    "c063-p0037",
+    "c064-p0001",
+    "c070-p0029",
+    "c071-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "northmolton",
+   "name": "North Molton",
+   "lat": 51.058,
+   "lon": -3.818,
+   "region": "Somerset and Devon",
+   "about": "The village where Tom Faggus had his smithy.",
+   "zoom": 7,
+   "named": [
+    "c002-p0002",
+    "c012-p0002",
+    "c047-p0018"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "bridgwater",
+   "name": "Bridgwater",
+   "lat": 51.128,
+   "lon": -3.003,
+   "region": "Somerset and Devon",
+   "about": "A town in the Somerset lowlands.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c024-p0010",
+    "c032-p0001",
+    "c039-p0004",
+    "c062-p0039",
+    "c064-p0003",
+    "c066-p0003"
+   ],
+   "first": "c024-p0010"
+  },
+  {
+   "id": "zoyland",
+   "name": "Westonzoyland",
+   "lat": 51.107,
+   "lon": -2.927,
+   "region": "Somerset and Devon",
+   "about": "A village on the Somerset marshes near Sedgemoor.",
+   "zoom": 7,
+   "named": [
+    "c064-p0020"
+   ],
+   "first": "c064-p0020"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.513,
+   "lon": -0.1,
+   "region": "London",
+   "about": "The capital, several days’ ride from Exmoor.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0002",
+    "c015-p0026",
+    "c021-p0032",
+    "c023-p0021",
+    "c024-p0001",
+    "c025-p0008",
+    "c026-p0004",
+    "c027-p0001",
+    "c028-p0003",
+    "c029-p0017",
+    "c036-p0002",
+    "c037-p0012",
+    "c038-p0004",
+    "c039-p0026",
+    "c040-p0043",
+    "c042-p0006",
+    "c045-p0014",
+    "c046-p0013",
+    "c047-p0001",
+    "c049-p0042",
+    "c050-p0010",
+    "c053-p0001",
+    "c054-p0019",
+    "c056-p0027",
+    "c058-p0069",
+    "c059-p0059",
+    "c060-p0015",
+    "c061-p0028",
+    "c062-p0018",
+    "c066-p0003",
+    "c067-p0055",
+    "c068-p0016",
+    "c069-p0004",
+    "c070-p0001",
+    "c072-p0032",
+    "c073-p0017",
+    "c074-p0036"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.5,
+   "lon": -0.126,
+   "region": "London",
+   "about": "Seat of the law courts and of the government.",
+   "zoom": 7,
+   "named": [
+    "c023-p0036",
+    "c024-p0016",
+    "c025-p0001",
+    "c062-p0029",
+    "c066-p0008",
+    "c072-p0003"
+   ],
+   "first": "c023-p0036"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.501,
+   "lon": -0.192,
+   "region": "London",
+   "about": "Then a village west of London, with fields between.",
+   "zoom": 7,
+   "named": [
+    "c066-p0027",
+    "c067-p0002"
+   ],
+   "first": "c066-p0027"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "tiverton"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "tiverton"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "northmolton"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "dulverton"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "tiverton",
+    "dulverton",
+    "dunkery",
+    "farm"
+   ],
+   "label": "The ride home from school"
+  },
+  {
+   "at": "c003-p0041",
+   "kind": "scene",
+   "place": "dunkery"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c004-p0029",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c004-p0037",
+   "kind": "mention",
+   "place": "porlock"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "scene",
+   "place": "bagworthy"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c011-p0019",
+   "kind": "mention",
+   "place": "lynmouth"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "leymanor"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "rocks"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c024-p0014",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c024-p0014",
+   "kind": "route",
+   "route": [
+    "farm",
+    "london"
+   ],
+   "label": "To London with Jeremy Stickles"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "dunster"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "dunster",
+    "farm"
+   ],
+   "label": "The walk home"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c043-p0004",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c058-p0001",
+   "kind": "scene",
+   "place": "slough"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c061-p0002",
+   "kind": "scene",
+   "place": "dulverton"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c062-p0030",
+   "kind": "scene",
+   "place": "brendon"
+  },
+  {
+   "at": "c063-p0037",
+   "kind": "scene",
+   "place": "dulverton"
+  },
+  {
+   "at": "c064-p0004",
+   "kind": "scene",
+   "place": "bridgwater"
+  },
+  {
+   "at": "c064-p0004",
+   "kind": "route",
+   "route": [
+    "farm",
+    "dulverton",
+    "bridgwater"
+   ],
+   "label": "Across Somerset in search of Tom Faggus"
+  },
+  {
+   "at": "c064-p0020",
+   "kind": "scene",
+   "place": "zoyland"
+  },
+  {
+   "at": "c066-p0010",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c067-p0002",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c069-p0011",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c071-h",
+   "kind": "scene",
+   "place": "doone"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "farm"
+  },
+  {
+   "at": "c074-p0007",
+   "kind": "scene",
+   "place": "oare"
+  },
+  {
+   "at": "c074-p0025",
+   "kind": "scene",
+   "place": "slough"
+  },
+  {
+   "at": "c075-p0007",
+   "kind": "scene",
+   "place": "farm"
+  }
+ ]
+}

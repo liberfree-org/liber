@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1914",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/james-joyce/dubliners",
   "cover": "images/cover.jpg",
@@ -105,7 +105,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Dublin streets, coins, church customs and the politics of 1900, explained in a line or two.",
+      "about": "Dublin streets, coins, church customs, and the politics of the time, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -113,7 +113,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are, story by story.",
+      "about": "Tap a name to see who they are.",
       "ai": true,
       "on": false
     },
@@ -121,9 +121,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "The streets of Dublin where the stories happen, from Great Britain Street to Usher’s Island, plus the places beyond. The map button lights up when a story names a place.",
+      "about": "The streets of Dublin where the stories happen, and the places beyond that they name.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Irish, Dublin, and church words, with their meanings.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -181,6 +190,10 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
