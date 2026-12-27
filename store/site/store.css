@@ -339,3 +339,11 @@ select { font-size: 16px; }
 @media (max-width: 46rem) { .xmas-cols { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
 .gift-yours { margin: 0 0 1.25rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.75rem; }
 .gift-yours p { margin: 0 0 0.5rem; }
+/* ---------- home: Keep reading (site/keep-reading.js) ---------- */
+.keep-reading { display: flex; align-items: center; gap: 1rem; min-height: 6.4rem; box-sizing: border-box; margin: 0 0 1.75rem; padding: 0.8rem 1.1rem 0.8rem 0.8rem; border: 1.5px solid var(--accent); border-radius: 14px; color: var(--ink); text-decoration: none; }
+.keep-reading[hidden] { display: none; }
+.keep-reading:not([href]) > * { visibility: hidden; }
+.keep-reading:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.keep-reading img { flex: none; width: 3.2rem; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
+.kr-b { flex: 1; min-width: 0; line-height: 1.35; } .kr-t, .kr-p { display: block; } .kr-t { font-size: 1.15rem; } .kr-p { color: var(--muted); }
+.kr-go { color: var(--accent); font-size: 1.8rem; line-height: 1; }
