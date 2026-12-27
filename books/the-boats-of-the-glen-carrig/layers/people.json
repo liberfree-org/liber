@@ -1,0 +1,188 @@
+{
+ "liber-layer": "0.1",
+ "kind": "people",
+ "id": "people",
+ "title": "Who’s who",
+ "description": "Tap a name to see who they are.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "items": [
+  {
+   "id": "narrator",
+   "name": "The narrator",
+   "names": [
+    "the passenger who tells the story"
+   ],
+   "about": "A young passenger from the sunken Glen Carrig, who tells the story. The text never names him; the 1907 title page calls him John Winterstraw.",
+   "family": "boat"
+  },
+  {
+   "id": "bosun",
+   "name": "The bo’sun",
+   "names": [
+    "bo’sun"
+   ],
+   "about": "The big, calm, practical seaman in charge of the lifeboat, and the party’s leader. He is known only by his rank.",
+   "family": "boat",
+   "first": "c001-p0002"
+  },
+  {
+   "id": "bigseaman",
+   "name": "The big seaman",
+   "names": [
+    "the big seaman",
+    "the biggest of the men"
+   ],
+   "about": "A large, steady sailor whom the bo’sun trusts with a cutlass.",
+   "family": "boat",
+   "first": "c007-p0006"
+  },
+  {
+   "id": "job",
+   "name": "Job",
+   "names": [
+    "Job"
+   ],
+   "about": "An ordinary seaman in the bo’sun’s boat.",
+   "family": "boat",
+   "first": "c007-p0002"
+  },
+  {
+   "id": "tompkins",
+   "name": "Tompkins",
+   "names": [
+    "Tompkins"
+   ],
+   "about": "One of the men in the bo’sun’s boat.",
+   "family": "boat",
+   "first": "c014-p0002"
+  },
+  {
+   "id": "jessop",
+   "name": "Jessop",
+   "names": [
+    "Jessop"
+   ],
+   "about": "A sailor in the bo’sun’s boat.",
+   "family": "boat",
+   "first": "c014-p0006"
+  },
+  {
+   "id": "josh",
+   "name": "Josh",
+   "names": [
+    "Josh"
+   ],
+   "about": "The eldest apprentice, who has charge of the second boat.",
+   "family": "other",
+   "first": "c001-p0015"
+  },
+  {
+   "id": "george",
+   "name": "George",
+   "names": [
+    "George"
+   ],
+   "about": "The youngest apprentice, a curious and eager boy.",
+   "family": "boys",
+   "first": "c001-p0012"
+  },
+  {
+   "id": "mary",
+   "name": "Mary Madison",
+   "names": [
+    "Mistress Madison",
+    "Mary Madison"
+   ],
+   "about": "A young woman met later in the voyage.",
+   "family": "later",
+   "first": "c015-p0020"
+  },
+  {
+   "id": "aunt",
+   "name": "The captain’s wife",
+   "names": [
+    "the captain’s wife"
+   ],
+   "about": "A woman met later in the voyage; Mary Madison’s aunt.",
+   "family": "later",
+   "first": "c014-p0022"
+  },
+  {
+   "id": "nurse",
+   "name": "The buxom woman",
+   "names": [
+    "the buxom woman"
+   ],
+   "about": "A warm, outspoken woman met later in the voyage; Mary’s old nurse.",
+   "family": "later",
+   "first": "c015-p0018"
+  },
+  {
+   "id": "mate",
+   "name": "The second mate",
+   "names": [
+    "the second mate"
+   ],
+   "about": "A ship’s officer met later in the voyage.",
+   "family": "later",
+   "first": "c015-p0010"
+  }
+ ],
+ "families": [
+  {
+   "id": "boat",
+   "title": "The bo’sun’s boat",
+   "place": "At sea",
+   "parents": [],
+   "children": [
+    "narrator",
+    "bosun",
+    "bigseaman",
+    "job",
+    "tompkins",
+    "jessop"
+   ],
+   "note": "Survivors in the lifeboat.",
+   "also": []
+  },
+  {
+   "id": "other",
+   "title": "The second boat",
+   "place": "At sea",
+   "parents": [],
+   "children": [
+    "josh"
+   ],
+   "note": "Survivors in the other boat.",
+   "also": []
+  },
+  {
+   "id": "boys",
+   "title": "The apprentices",
+   "place": "At sea",
+   "parents": [],
+   "children": [
+    "george"
+   ],
+   "note": "Boys learning the sea.",
+   "also": []
+  },
+  {
+   "id": "later",
+   "title": "Met later",
+   "place": "At sea",
+   "parents": [],
+   "children": [
+    "mary",
+    "aunt",
+    "nurse",
+    "mate"
+   ],
+   "note": "People who enter the story later.",
+   "also": []
+  }
+ ],
+ "marriages": []
+}
