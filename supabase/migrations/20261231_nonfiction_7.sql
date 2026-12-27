@@ -1,0 +1,25 @@
+-- Nonfiction classics at $0.99 (paid_books rows).
+insert into public.paid_books (slug, price_cents) values
+  ('a-week-on-the-concord-and-merrimack-rivers', 99),
+  ('a-general-view-of-positivism', 99),
+  ('recollections-of-full-years', 99),
+  ('a-book-lovers-holidays-in-the-open', 99),
+  ('the-new-state', 99),
+  ('father-hensons-story-of-his-own-life', 99),
+  ('the-republic', 99),
+  ('symposium', 99),
+  ('the-trial-and-death-of-socrates', 99),
+  ('anabasis', 99),
+  ('the-french-revolution', 99),
+  ('the-golden-bough', 99),
+  ('second-treatise-of-government', 99),
+  ('a-general-introduction-to-psychoanalysis', 99),
+  ('the-confessions-of-jean-jacques-rousseau', 99),
+  ('the-malay-archipelago', 99),
+  ('the-conquest-of-peru', 99),
+  ('a-short-history-of-the-world', 99),
+  ('reminiscences-of-a-stock-operator', 99),
+  ('the-kybalion', 99),
+  ('studies-in-pessimism', 99),
+  ('memoirs-of-general-william-t-sherman', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;
