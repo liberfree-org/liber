@@ -1,0 +1,865 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London’s Parliament and drawing rooms, the Irish town Phineas comes from, and the great houses of England and Scotland.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "killaloe",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -1.5,
+   53.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "killaloe",
+   "name": "Killaloe",
+   "lat": 52.807,
+   "lon": -8.441,
+   "region": "Ireland",
+   "about": "The small town on the Shannon in county Clare where the Finns live.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0023",
+    "c004-p0001",
+    "c012-p0020",
+    "c014-p0038",
+    "c015-p0015",
+    "c016-h",
+    "c017-p0001",
+    "c032-p0004",
+    "c035-p0002",
+    "c037-p0053",
+    "c050-p0069",
+    "c053-p0001",
+    "c058-p0026",
+    "c063-p0038",
+    "c065-h",
+    "c066-p0001",
+    "c067-p0001",
+    "c069-p0008",
+    "c076-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Ireland",
+   "about": "Where Phineas has been living, in a quiet government post, when the story opens.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c001-p0002",
+    "c002-p0022",
+    "c026-p0013",
+    "c031-p0010",
+    "c065-p0031",
+    "c066-p0001",
+    "c069-p0025",
+    "c072-p0040",
+    "c074-p0046",
+    "c076-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "limerick",
+   "name": "Limerick",
+   "lat": 52.664,
+   "lon": -8.627,
+   "region": "Ireland",
+   "about": "The city on the Shannon below Killaloe.",
+   "named": [
+    "c001-p0001",
+    "c065-p0031",
+    "c066-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "loughshane",
+   "name": "Loughshane",
+   "lat": 53.19,
+   "lon": -8.57,
+   "region": "Ireland",
+   "about": "Phineas’s first borough, a small Irish town with a Westminster seat. Invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-p0003",
+    "c004-p0001",
+    "c005-p0006",
+    "c006-p0046",
+    "c007-p0018",
+    "c008-p0001",
+    "c012-p0001",
+    "c016-p0004",
+    "c026-p0031",
+    "c028-p0010",
+    "c031-p0004",
+    "c032-p0005",
+    "c050-p0016",
+    "c051-p0023",
+    "c056-p0004",
+    "c074-p0018",
+    "c075-p0035"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "mayo",
+   "name": "County Mayo",
+   "lat": 53.856,
+   "lon": -9.298,
+   "region": "Ireland",
+   "about": "Laurence Fitzgibbon’s constituency in the west of Ireland.",
+   "approx": true,
+   "named": [
+    "c003-p0017",
+    "c009-p0021",
+    "c012-p0001"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The Houses of Parliament, where the story’s debates and divisions take place.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c003-p0019",
+    "c004-p0023",
+    "c007-p0001",
+    "c008-p0091",
+    "c020-p0001",
+    "c025-p0001",
+    "c026-p0001",
+    "c028-p0022",
+    "c031-p0010",
+    "c068-p0003",
+    "c074-p0020",
+    "c076-p0029"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "marlborough",
+   "name": "Great Marlborough Street",
+   "lat": 51.5143,
+   "lon": -0.139,
+   "region": "London",
+   "about": "Phineas’s lodgings, over the Bunces, just off Oxford Street.",
+   "major": true,
+   "zoom": 15,
+   "named": [
+    "c003-p0028",
+    "c006-p0001",
+    "c007-p0012",
+    "c017-p0012",
+    "c030-p0010",
+    "c031-p0042",
+    "c038-p0018"
+   ],
+   "first": "c003-p0028"
+  },
+  {
+   "id": "portman",
+   "name": "Portman Square",
+   "lat": 51.5159,
+   "lon": -0.1556,
+   "region": "London",
+   "about": "Where the Earl of Brentford has his London house.",
+   "major": true,
+   "zoom": 15,
+   "named": [
+    "c004-p0003",
+    "c006-p0080",
+    "c008-p0001",
+    "c010-p0002",
+    "c011-p0002",
+    "c012-p0003",
+    "c019-p0002",
+    "c025-p0002",
+    "c026-p0002",
+    "c030-p0011",
+    "c031-p0037",
+    "c035-p0002",
+    "c037-p0007",
+    "c038-p0002",
+    "c041-p0004",
+    "c044-p0034",
+    "c045-p0001",
+    "c046-p0001",
+    "c048-p0040",
+    "c059-p0038",
+    "c063-p0030",
+    "c067-p0057",
+    "c069-p0017",
+    "c075-p0097"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford Square",
+   "lat": 51.5187,
+   "lon": -0.1303,
+   "region": "London",
+   "about": "Where Mr. and Mrs. Low live, in Bloomsbury.",
+   "zoom": 15,
+   "named": [
+    "c006-p0001",
+    "c074-p0036"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "grosvenor",
+   "name": "Grosvenor Place",
+   "lat": 51.4989,
+   "lon": -0.1497,
+   "region": "London",
+   "about": "A grand street beside the grounds of Buckingham Palace, where Mr. Kennedy has his London house.",
+   "zoom": 15,
+   "named": [
+    "c017-p0008",
+    "c019-p0058",
+    "c020-p0014",
+    "c022-p0001",
+    "c023-h",
+    "c024-p0027",
+    "c025-p0002",
+    "c030-p0011",
+    "c031-p0015",
+    "c036-p0002",
+    "c039-p0001",
+    "c044-p0034",
+    "c045-p0001",
+    "c056-p0005",
+    "c058-p0027"
+   ],
+   "first": "c017-p0008"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley Square",
+   "lat": 51.5098,
+   "lon": -0.1459,
+   "region": "London",
+   "about": "Where Lady Baldock lives in town, in Mayfair.",
+   "zoom": 15,
+   "named": [
+    "c011-p0037",
+    "c022-p0001",
+    "c025-p0019",
+    "c042-p0001",
+    "c059-p0003"
+   ],
+   "first": "c011-p0037"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5076,
+   "lon": -0.1535,
+   "region": "London",
+   "about": "A fashionable street facing Hyde Park, where Madame Goesler has a small house.",
+   "zoom": 15,
+   "named": [
+    "c041-p0003",
+    "c044-p0046",
+    "c049-p0092",
+    "c053-p0015",
+    "c054-p0005",
+    "c057-p0002",
+    "c060-p0001",
+    "c061-p0020",
+    "c062-p0001",
+    "c067-p0056",
+    "c069-p0055",
+    "c072-p0006"
+   ],
+   "first": "c041-p0003"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5065,
+   "lon": -0.134,
+   "region": "London",
+   "about": "The street of the great clubs, including the Reform.",
+   "zoom": 15,
+   "named": [
+    "c006-p0080",
+    "c007-p0019",
+    "c008-p0001",
+    "c026-p0038",
+    "c029-p0004"
+   ],
+   "first": "c006-p0080"
+  },
+  {
+   "id": "downing",
+   "name": "Downing Street",
+   "lat": 51.5033,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "The home of the Prime Minister, the Treasury, and the Colonial Office.",
+   "zoom": 15,
+   "named": [
+    "c007-p0019",
+    "c018-p0039",
+    "c025-p0041",
+    "c026-p0001",
+    "c029-p0001",
+    "c050-p0001",
+    "c063-p0038",
+    "c070-p0025",
+    "c074-p0020",
+    "c075-p0004",
+    "c076-p0032"
+   ],
+   "first": "c007-p0019"
+  },
+  {
+   "id": "saulsby",
+   "name": "Saulsby",
+   "lat": 52.75,
+   "lon": -1.9,
+   "region": "England",
+   "about": "The Earl of Brentford’s country house. Invented and placed roughly.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c011-p0040",
+    "c012-p0026",
+    "c013-h",
+    "c014-p0002",
+    "c017-p0003",
+    "c019-p0050",
+    "c027-p0023",
+    "c028-p0010",
+    "c031-p0040",
+    "c032-p0017",
+    "c033-p0007",
+    "c034-p0001",
+    "c035-p0001",
+    "c036-p0001",
+    "c037-p0049",
+    "c039-p0037",
+    "c041-p0010",
+    "c042-p0003",
+    "c046-p0027",
+    "c047-p0001",
+    "c048-p0037",
+    "c049-p0005",
+    "c051-p0034",
+    "c052-p0067",
+    "c053-p0014",
+    "c055-h",
+    "c063-p0038",
+    "c068-p0002"
+   ],
+   "first": "c011-p0040"
+  },
+  {
+   "id": "loughton",
+   "name": "Loughton",
+   "lat": 52.72,
+   "lon": -1.96,
+   "region": "England",
+   "about": "A small borough beside Saulsby, much under the Earl’s influence. Invented and placed roughly; not the Loughton in Essex.",
+   "approx": true,
+   "named": [
+    "c027-p0023",
+    "c028-p0010",
+    "c031-h",
+    "c032-p0001",
+    "c033-p0001",
+    "c034-p0001",
+    "c037-p0005",
+    "c038-p0017",
+    "c039-p0021",
+    "c040-p0001",
+    "c043-p0014",
+    "c044-p0065",
+    "c047-p0001",
+    "c049-p0023",
+    "c050-p0008",
+    "c055-p0109",
+    "c059-p0021"
+   ],
+   "first": "c027-p0023"
+  },
+  {
+   "id": "willingford",
+   "name": "Willingford",
+   "lat": 52.585,
+   "lon": -0.33,
+   "region": "England",
+   "about": "Lord Chiltern’s hunting quarters, an inn four miles from Peterborough. Invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c019-p0030",
+    "c022-p0038",
+    "c024-h",
+    "c030-p0011",
+    "c035-p0002",
+    "c049-p0047",
+    "c052-p0067",
+    "c055-p0001",
+    "c059-p0038",
+    "c063-p0038",
+    "c075-p0053"
+   ],
+   "first": "c019-p0030"
+  },
+  {
+   "id": "matching",
+   "name": "Matching Priory",
+   "lat": 53.95,
+   "lon": -1.3,
+   "region": "England",
+   "about": "Plantagenet Palliser’s country house in the north of England. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c040-p0045",
+    "c048-p0001",
+    "c049-p0082",
+    "c050-p0001",
+    "c061-p0013",
+    "c062-p0002"
+   ],
+   "first": "c040-p0045"
+  },
+  {
+   "id": "loughlinter",
+   "name": "Loughlinter",
+   "lat": 56.28,
+   "lon": -4.28,
+   "region": "Scotland",
+   "about": "Mr. Kennedy’s great estate in the hills of Perthshire. Invented and placed roughly.",
+   "approx": true,
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c004-p0020",
+    "c005-p0020",
+    "c006-p0079",
+    "c012-p0017",
+    "c013-p0005",
+    "c014-h",
+    "c015-p0001",
+    "c016-p0001",
+    "c017-p0020",
+    "c018-p0011",
+    "c022-p0019",
+    "c023-p0037",
+    "c030-p0021",
+    "c031-p0002",
+    "c032-p0001",
+    "c033-p0007",
+    "c034-p0024",
+    "c035-p0002",
+    "c036-p0025",
+    "c039-p0002",
+    "c041-p0010",
+    "c051-h",
+    "c052-p0001",
+    "c053-p0030",
+    "c055-p0005",
+    "c056-p0031",
+    "c063-p0038",
+    "c064-p0086",
+    "c069-p0058",
+    "c071-p0059"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.8609,
+   "lon": -4.2514,
+   "region": "Scotland",
+   "about": "The city where the Kennedy fortune was made.",
+   "named": [
+    "c005-p0020",
+    "c014-p0002",
+    "c015-p0047",
+    "c053-p0002"
+   ],
+   "first": "c005-p0020"
+  },
+  {
+   "id": "blankenberg",
+   "name": "Blankenberg",
+   "lat": 51.3131,
+   "lon": 3.1323,
+   "region": "Europe",
+   "about": "A small fishing town and resort on the Belgian coast near Bruges, now Blankenberge.",
+   "zoom": 7,
+   "named": [
+    "c038-p0006",
+    "c040-p0048",
+    "c041-p0001",
+    "c049-p0029",
+    "c053-p0032",
+    "c054-p0033",
+    "c059-p0036",
+    "c068-p0036",
+    "c071-p0086"
+   ],
+   "first": "c038-p0006"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Europe",
+   "about": "The Austrian capital, where Madame Goesler lived much of her life.",
+   "named": [
+    "c006-p0009",
+    "c041-p0003",
+    "c049-p0096",
+    "c057-p0051",
+    "c064-p0009"
+   ],
+   "first": "c006-p0009"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "killaloe"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bedford"
+  },
+  {
+   "at": "c005-p0020",
+   "kind": "mention",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c005-p0020",
+   "kind": "mention",
+   "place": "glasgow"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "saulsby"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "killaloe"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "willingford"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "route",
+   "route": [
+    "marlborough",
+    "willingford"
+   ],
+   "label": "Hunting at Willingford"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "loughton"
+  },
+  {
+   "at": "c034-p0001",
+   "kind": "route",
+   "route": [
+    "westminster",
+    "loughton"
+   ],
+   "label": "Back to Loughton"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "killaloe"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c038-p0006",
+   "kind": "mention",
+   "place": "blankenberg"
+  },
+  {
+   "at": "c038-p0010",
+   "kind": "scene",
+   "place": "blankenberg"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c041-p0003",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "killaloe"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c070-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c072-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c074-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c076-h",
+   "kind": "scene",
+   "place": "killaloe"
+  }
+ ]
+}

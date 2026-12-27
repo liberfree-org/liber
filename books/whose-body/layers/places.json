@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "piccadilly",
+ "trail": false,
  "author": "Sayers",
  "view": {
   "center": [
@@ -35,12 +36,28 @@
   ],
   "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
  },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
  "places": [
   {
    "id": "piccadilly",
    "name": "110 Piccadilly",
-   "lat": 51.5066,
-   "lon": -0.143,
+   "lat": 51.5052,
+   "lon": -0.1478,
    "region": "London",
    "about": "Lord Peter’s flat opposite Green Park, from which he and Bunter set out on every errand.",
    "zoom": 14,
@@ -60,8 +77,8 @@
   {
    "id": "mansions",
    "name": "Queen Caroline Mansions, Battersea",
-   "lat": 51.48,
-   "lon": -0.162,
+   "lat": 51.4757,
+   "lon": -0.16,
    "region": "London",
    "about": "The block of flats where Mr. Thipps lives, looking out on Battersea Park. Invented, placed roughly.",
    "zoom": 14,
@@ -86,8 +103,8 @@
   {
    "id": "stluke",
    "name": "St. Luke’s Hospital, Prince of Wales Road",
-   "lat": 51.479,
-   "lon": -0.164,
+   "lat": 51.4752,
+   "lon": -0.1625,
    "region": "London",
    "about": "A teaching hospital and the houses round it in Battersea. Invented, placed roughly.",
    "zoom": 14,
@@ -108,8 +125,8 @@
   {
    "id": "parklane",
    "name": "Park Lane",
-   "lat": 51.5085,
-   "lon": -0.1585,
+   "lat": 51.508,
+   "lon": -0.153,
    "region": "London",
    "about": "Sir Reuben Levy’s house, in the street of London’s grandest town houses.",
    "zoom": 14,
@@ -155,8 +172,8 @@
   {
    "id": "yard",
    "name": "Scotland Yard",
-   "lat": 51.5058,
-   "lon": -0.1226,
+   "lat": 51.5023,
+   "lon": -0.1244,
    "region": "London",
    "about": "The Metropolitan Police headquarters on the Embankment, where Parker works.",
    "zoom": 14,
