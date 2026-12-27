@@ -518,9 +518,9 @@ def generic_audio_page(b):
     if a.get("archive"):
         rec.append(f'files at <a href="{esc(a["archive"])}">the Internet Archive</a>')
     reader, cast = a.get("reader", "") or "LibriVox volunteers", ""
-    if reader.startswith("a full cast"):      # a play: name everyone
+    if reader.startswith("A full cast"):      # a play: name everyone
         names = [re.sub(r"\s*\(\d{4}\D\d{4}\)", "", n) for n in a.get("readers", [])]
-        reader, cast = "A" + reader[1:], ": " + ", ".join(names[:-1]) + ", and " + names[-1] if len(names) > 2 else ""
+        cast = ": " + ", ".join(names[:-1]) + ", and " + names[-1] if len(names) > 2 else ""
     out = [lede("The voices that read this book to you." if cast else "The voice that reads this book to you."),
            dl([("Readers" if cast else "Reader", esc(reader + cast)),
                ("Recording", "; ".join(rec)),
