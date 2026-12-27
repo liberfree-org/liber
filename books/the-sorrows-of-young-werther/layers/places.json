@@ -1,0 +1,161 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The town, the village of Walheim, and the faraway places the letters name.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The novel hides or changes its local names; the town and Walheim are placed by the usual identification with Wetzlar and Garbenheim. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "town",
+ "trail": false,
+ "author": "Goethe",
+ "view": {
+  "world": true,
+  "center": [
+   14,
+   45
+  ],
+  "zoom": 3.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "town",
+   "name": "The town (Wetzlar)",
+   "lat": 50.561,
+   "lon": 8.502,
+   "region": "Germany",
+   "about": "The book never names Werther’s town. It is usually taken to be Wetzlar, seat of the Holy Roman Empire’s supreme court, where Goethe spent the summer of 1772.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "walheim",
+   "name": "Walheim (Garbenheim)",
+   "lat": 50.567,
+   "lon": 8.535,
+   "region": "Germany",
+   "about": "The village with the lime trees. The name is changed; Garbenheim, just east of Wetzlar, is the usual model.",
+   "approx": true,
+   "named": [
+    "c002-p0036",
+    "c003-p0095",
+    "c004-p0011"
+   ],
+   "first": "c002-p0036"
+  },
+  {
+   "id": "carlsbad",
+   "name": "Carlsbad",
+   "lat": 50.231,
+   "lon": 12.871,
+   "region": "Abroad",
+   "about": "A spa in Bohemia, now Karlovy Vary, where the old vicar means to spend the next summer.",
+   "named": [
+    "c002-p0094"
+   ],
+   "first": "c002-p0094"
+  },
+  {
+   "id": "switzerland",
+   "name": "Switzerland",
+   "lat": 46.95,
+   "lon": 7.45,
+   "region": "Abroad",
+   "about": "Where the Walheim woman’s husband goes to claim money left to him.",
+   "approx": true,
+   "named": [
+    "c002-p0039",
+    "c003-p0085"
+   ],
+   "first": "c002-p0039"
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "lat": 44.494,
+   "lon": 11.343,
+   "region": "Abroad",
+   "about": "The Italian city that gave its name to the glowing “Bonona stone.”",
+   "named": [
+    "c002-p0126"
+   ],
+   "first": "c002-p0126"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.23,
+   "region": "Abroad",
+   "about": "Werther likens first a walk through his childhood village, and later a sick soul’s struggle, to a pilgrimage here.",
+   "named": [
+    "c003-p0063"
+   ],
+   "first": "c003-p0063"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c002-p0036",
+   "kind": "scene",
+   "place": "walheim"
+  },
+  {
+   "at": "c002-p0039",
+   "kind": "mention",
+   "place": "switzerland"
+  },
+  {
+   "at": "c002-p0094",
+   "kind": "mention",
+   "place": "carlsbad"
+  },
+  {
+   "at": "c002-p0126",
+   "kind": "mention",
+   "place": "bologna"
+  },
+  {
+   "at": "c003-p0063",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c003-p0085",
+   "kind": "scene",
+   "place": "walheim"
+  },
+  {
+   "at": "c003-p0168",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "walheim"
+  }
+ ]
+}

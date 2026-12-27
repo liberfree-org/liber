@@ -1,0 +1,662 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Lake Como to Waterloo, Parma, and the Po.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stendhal",
+ "start": "grianta",
+ "view": {
+  "center": [
+   9.5,
+   46.0
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "Milan and Lake Como",
+   [
+    "Lombardy"
+   ]
+  ],
+  [
+   "war",
+   "The road to Waterloo",
+   [
+    "France and Belgium"
+   ]
+  ],
+  [
+   "lakes",
+   "Piedmont, Switzerland, and Austria",
+   [
+    "Piedmont and the lakes",
+    "Switzerland and the Alps"
+   ]
+  ],
+  [
+   "parma",
+   "Parma and the Po",
+   [
+    "Parma and the Po"
+   ]
+  ],
+  [
+   "south",
+   "Farther south and east",
+   [
+    "The Papal States and beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Lombardy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Capital of Lombardy, where the story opens in 1796. La Scala, its opera house, is where society meets.",
+   "major": true
+  },
+  {
+   "id": "grianta",
+   "name": "Grianta",
+   "lat": 46.0,
+   "lon": 9.24,
+   "region": "Lombardy",
+   "names": [
+    "Grianta"
+   ],
+   "about": "The del Dongo castle above Lake Como. Griante is a real village on the western shore; the castle is the novel’s own.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "como",
+   "name": "Como and its lake",
+   "lat": 45.81,
+   "lon": 9.085,
+   "region": "Lombardy",
+   "names": [
+    "Como",
+    "Lake of Como"
+   ],
+   "about": "The town at the southern end of the lake."
+  },
+  {
+   "id": "lugano",
+   "name": "Lugano",
+   "lat": 46.004,
+   "lon": 8.951,
+   "region": "Switzerland and the Alps",
+   "names": [
+    "Lugano"
+   ],
+   "about": "A Swiss town, safely across the frontier."
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Switzerland and the Alps",
+   "names": [
+    "Geneva"
+   ],
+   "about": "Where news from home reaches Fabrizio on his way back from France."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France and Belgium",
+   "names": [
+    "Paris"
+   ],
+   "about": "Fabrizio passes through on his way to the army."
+  },
+  {
+   "id": "b-prison",
+   "name": "B—— (the frontier prison)",
+   "lat": 50.3,
+   "lon": 3.9,
+   "region": "France and Belgium",
+   "names": [
+    "B——"
+   ],
+   "about": "The town, left unnamed, where Fabrizio is jailed as a spy. Its position here is a guess.",
+   "approx": true
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 50.68,
+   "lon": 4.412,
+   "region": "France and Belgium",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The battle of June 18, 1815, south of Brussels.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "charleroi",
+   "name": "Charleroi",
+   "lat": 50.411,
+   "lon": 4.444,
+   "region": "France and Belgium",
+   "names": [
+    "Charleroi"
+   ],
+   "about": "On the road of the retreat."
+  },
+  {
+   "id": "zonders",
+   "name": "Zonders",
+   "lat": 50.33,
+   "lon": 4.3,
+   "region": "France and Belgium",
+   "names": [
+    "Zonders"
+   ],
+   "about": "The village inn where the wounded Fabrizio is nursed. It is placed roughly, near the frontier.",
+   "approx": true
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France and Belgium",
+   "names": [
+    "Amiens"
+   ],
+   "about": "A stop on the way home."
+  },
+  {
+   "id": "romagnano",
+   "name": "Romagnano",
+   "lat": 45.633,
+   "lon": 8.386,
+   "region": "Piedmont and the lakes",
+   "names": [
+    "Romagnano"
+   ],
+   "about": "The Piedmontese village of Fabrizio’s first exile."
+  },
+  {
+   "id": "novara",
+   "name": "Novara",
+   "lat": 45.446,
+   "lon": 8.622,
+   "region": "Piedmont and the lakes",
+   "names": [
+    "Novara"
+   ],
+   "about": "The town near Fabrizio’s place of exile."
+  },
+  {
+   "id": "belgirate",
+   "name": "Belgirate",
+   "lat": 45.839,
+   "lon": 8.572,
+   "region": "Piedmont and the lakes",
+   "names": [
+    "Belgirate"
+   ],
+   "about": "A village on the western shore of Lake Maggiore, then in Piedmont."
+  },
+  {
+   "id": "laveno",
+   "name": "Laveno",
+   "lat": 45.912,
+   "lon": 8.619,
+   "region": "Piedmont and the lakes",
+   "names": [
+    "Laveno"
+   ],
+   "about": "A port on the eastern, Austrian, shore of Lake Maggiore."
+  },
+  {
+   "id": "locarno",
+   "name": "Locarno",
+   "lat": 46.17,
+   "lon": 8.797,
+   "region": "Switzerland and the Alps",
+   "names": [
+    "Locarno"
+   ],
+   "about": "A Swiss town at the head of Lake Maggiore."
+  },
+  {
+   "id": "parma",
+   "name": "Parma",
+   "lat": 44.801,
+   "lon": 10.328,
+   "region": "Parma and the Po",
+   "names": [
+    "Parma"
+   ],
+   "about": "The city of the court. The real duchy’s rulers, citadel, and tower are very different from the novel’s.",
+   "major": true
+  },
+  {
+   "id": "citadel",
+   "name": "The citadel",
+   "lat": 44.797,
+   "lon": 10.32,
+   "region": "Parma and the Po",
+   "names": [
+    "Farnese tower",
+    "Torre Farnese",
+    "citadel"
+   ],
+   "about": "The fortress with the Farnese Tower. A citadel stood at Parma; the great tower is invented.",
+   "approx": true
+  },
+  {
+   "id": "colorno",
+   "name": "Colorno",
+   "lat": 44.93,
+   "lon": 10.376,
+   "region": "Parma and the Po",
+   "names": [
+    "Colorno"
+   ],
+   "about": "The summer palace of the Dukes of Parma."
+  },
+  {
+   "id": "sacca",
+   "name": "Sacca",
+   "lat": 44.962,
+   "lon": 10.405,
+   "region": "Parma and the Po",
+   "names": [
+    "Sacca"
+   ],
+   "about": "The Duchessa’s country house above the Po.",
+   "approx": true
+  },
+  {
+   "id": "sanguigna",
+   "name": "Sanguigna",
+   "lat": 44.94,
+   "lon": 10.345,
+   "region": "Parma and the Po",
+   "names": [
+    "Sanguigna"
+   ],
+   "about": "Where Fabrizio directs a dig for antiquities.",
+   "approx": true
+  },
+  {
+   "id": "casalmaggiore",
+   "name": "Casalmaggiore",
+   "lat": 44.985,
+   "lon": 10.415,
+   "region": "Parma and the Po",
+   "names": [
+    "Casalmaggiore"
+   ],
+   "about": "A town on the far bank of the Po, in Austrian territory."
+  },
+  {
+   "id": "piacenza",
+   "name": "Piacenza",
+   "lat": 45.052,
+   "lon": 9.693,
+   "region": "Parma and the Po",
+   "names": [
+    "Piacenza"
+   ],
+   "about": "Fabrizio and his aunt meet here."
+  },
+  {
+   "id": "velleja",
+   "name": "Velleja",
+   "lat": 44.783,
+   "lon": 9.722,
+   "region": "Parma and the Po",
+   "names": [
+    "Velleja"
+   ],
+   "about": "Hill country with Roman ruins, south of Piacenza."
+  },
+  {
+   "id": "ferrara",
+   "name": "Ferrara",
+   "lat": 44.838,
+   "lon": 11.62,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Ferrara"
+   ],
+   "about": "A city of the Pope’s dominions, down the Po."
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "lat": 44.494,
+   "lon": 11.343,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Bologna"
+   ],
+   "about": "The great city nearest to Parma in the Papal States."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.256,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Florence"
+   ],
+   "about": "Capital of the Grand Duchy of Tuscany."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Naples"
+   ],
+   "about": "Where Fabrizio studies for the Church."
+  },
+  {
+   "id": "miseno",
+   "name": "Miseno",
+   "lat": 40.787,
+   "lon": 14.084,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Miseno"
+   ],
+   "about": "Ancient Misenum, where Fabrizio digs for antiquities."
+  },
+  {
+   "id": "perugia",
+   "name": "Perugia",
+   "lat": 43.111,
+   "lon": 12.389,
+   "region": "The Papal States and beyond",
+   "names": [
+    "Perugia"
+   ],
+   "about": "A hill city in Umbria."
+  },
+  {
+   "id": "spielberg",
+   "name": "The Spielberg",
+   "lat": 49.195,
+   "lon": 16.599,
+   "region": "Switzerland and the Alps",
+   "names": [
+    "Spielberg"
+   ],
+   "about": "The Austrian fortress at Brno for political prisoners, much feared by Italians."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "milan"
+  ],
+  [
+   2,
+   null,
+   "milan"
+  ],
+  [
+   2,
+   "This fear was not altogether groundless",
+   "grianta"
+  ],
+  [
+   3,
+   null,
+   "grianta"
+  ],
+  [
+   3,
+   "before night he had entered Lugano",
+   "lugano"
+  ],
+  [
+   3,
+   "It was the eve of the battle of Waterloo",
+   "waterloo"
+  ],
+  [
+   4,
+   null,
+   "waterloo"
+  ],
+  [
+   5,
+   null,
+   "charleroi"
+  ],
+  [
+   6,
+   null,
+   "zonders"
+  ],
+  [
+   6,
+   "He reached Amiens in great pain",
+   "amiens"
+  ],
+  [
+   6,
+   "Finally, at Geneva, he found a man",
+   "geneva"
+  ],
+  [
+   6,
+   "That evening, at a late hour, Fabrizio entered Milan",
+   "milan"
+  ],
+  [
+   7,
+   null,
+   "milan"
+  ],
+  [
+   7,
+   "the Duchessa Sanseverina-Taxis astonished the court",
+   "parma"
+  ],
+  [
+   8,
+   null,
+   "naples"
+  ],
+  [
+   8,
+   "It was in 1821 that, having satisfactorily passed",
+   "parma"
+  ],
+  [
+   9,
+   null,
+   "parma"
+  ],
+  [
+   9,
+   "Priore Blanès was his true father",
+   "grianta"
+  ],
+  [
+   10,
+   null,
+   "grianta"
+  ],
+  [
+   11,
+   "On his arrival, Fabrizio found the porter",
+   "parma"
+  ],
+  [
+   12,
+   null,
+   "parma"
+  ],
+  [
+   12,
+   "Fabrizio was directing the work of excavation at Sanguigna",
+   "sanguigna"
+  ],
+  [
+   12,
+   "Entering Casalmaggiore, Fabrizio at once turned",
+   "casalmaggiore"
+  ],
+  [
+   13,
+   null,
+   "ferrara"
+  ],
+  [
+   13,
+   "On arriving in Bologna",
+   "bologna"
+  ],
+  [
+   14,
+   null,
+   "bologna"
+  ],
+  [
+   14,
+   "Fabrizio withdrew to Florence",
+   "florence"
+  ],
+  [
+   15,
+   null,
+   "parma"
+  ],
+  [
+   16,
+   null,
+   "citadel"
+  ],
+  [
+   17,
+   null,
+   "parma"
+  ],
+  [
+   19,
+   null,
+   "citadel"
+  ],
+  [
+   23,
+   null,
+   "citadel"
+  ],
+  [
+   23,
+   "It was not until they were ten leagues beyond the Po",
+   "locarno"
+  ],
+  [
+   24,
+   null,
+   "locarno"
+  ],
+  [
+   24,
+   "The Duchessa and her nephew made a very gay journey",
+   "parma"
+  ],
+  [
+   25,
+   null,
+   "parma"
+  ],
+  [
+   26,
+   null,
+   "citadel"
+  ],
+  [
+   27,
+   null,
+   "parma"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "before night he had entered Lugano",
+   [
+    "grianta",
+    "lugano"
+   ],
+   "Fabrizio slips away to join Napoleon"
+  ],
+  [
+   6,
+   "Finally, at Geneva, he found a man",
+   [
+    "zonders",
+    "amiens",
+    "paris",
+    "geneva",
+    "lugano",
+    "grianta"
+   ],
+   "The way home from Waterloo"
+  ],
+  [
+   23,
+   "It was not until they were ten leagues beyond the Po",
+   [
+    "citadel",
+    "belgirate",
+    "locarno"
+   ],
+   "The flight from Parma (route approximate)"
+  ]
+ ],
+ "mentions": [
+  [
+   10,
+   "gaining the shore of Lake Maggiore",
+   "laveno"
+  ],
+  [
+   24,
+   "the Duchessa had taken a house at Belgirate",
+   "belgirate"
+  ],
+  [
+   24,
+   "to take an apartment at the port of Locarno",
+   "locarno"
+  ]
+ ]
+}
