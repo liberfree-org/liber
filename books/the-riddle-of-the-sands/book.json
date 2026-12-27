@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1903",
-  "edition": "2026-12-11",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/erskine-childers/the-riddle-of-the-sands",
   "cover": "images/cover.jpg",
@@ -217,12 +217,51 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Maps and charts",
+      "about": "The two maps, two charts, and sketch of the 1903 book, each where the text first sends you to it. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Sailing and navigation terms, North Sea geography and the Frisian coast, German naval and Edwardian British background, and literary allusions, explained in a line or two, with a few pointers to how Childers builds the mystery.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Cruise map",
+      "about": "Every anchorage and channel, leg by leg, from Flensburg through the Kiel Canal to the Frisian Islands, on a then, today, or satellite map.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Sailing terms and German words (painter, binnacle, Balje, siel), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Gesine’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
     }
   ],
   "extras": [
@@ -247,12 +286,44 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-audio.html",
+      "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Maps and charts"
     },
     {
       "file": "end-liber.html",
@@ -266,5 +337,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

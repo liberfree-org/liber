@@ -1,0 +1,572 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The old man’s journey from Berkeley to Yosemite and back to the bay.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow real roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cliff-house",
+ "author": "London",
+ "view": {
+  "center": [
+   -121.4,
+   37.8
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cliff-house",
+   "name": "Cliff House beach",
+   "lat": 37.775,
+   "lon": -122.514,
+   "region": "San Francisco Bay",
+   "about": "Where the old man tells his story, above the sea on San Francisco’s western shore.",
+   "major": true,
+   "named": [
+    "c001-p0009"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "San Francisco Bay",
+   "about": "A city of four million in the old man’s 2013.",
+   "named": [
+    "c001-p0009",
+    "c002-p0007",
+    "c003-p0021",
+    "c004-p0013",
+    "c005-p0019",
+    "c006-p0002"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "golden-gate",
+   "name": "Golden Gate",
+   "lat": 37.818,
+   "lon": -122.478,
+   "region": "San Francisco Bay",
+   "about": "The strait between San Francisco Bay and the Pacific.",
+   "named": [
+    "c001-p0044"
+   ],
+   "first": "c001-p0044"
+  },
+  {
+   "id": "telegraph-hill",
+   "name": "Telegraph Hill",
+   "lat": 37.802,
+   "lon": -122.406,
+   "region": "San Francisco Bay",
+   "about": "Where the old man keeps books in a dry cave.",
+   "named": [
+    "c006-p0010"
+   ],
+   "first": "c006-p0010"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "lat": 37.872,
+   "lon": -122.259,
+   "region": "San Francisco Bay",
+   "about": "Home of the University of California, where Smith taught.",
+   "major": true,
+   "named": [
+    "c002-p0017",
+    "c003-p0033"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.804,
+   "lon": -122.271,
+   "region": "San Francisco Bay",
+   "about": "The city next to Berkeley.",
+   "named": [
+    "c003-p0021",
+    "c004-p0013",
+    "c005-p0011"
+   ],
+   "first": "c003-p0021"
+  },
+  {
+   "id": "point-richmond",
+   "name": "Point Richmond",
+   "lat": 37.923,
+   "lon": -122.386,
+   "region": "San Francisco Bay",
+   "about": "The northern end of the East Bay city.",
+   "named": [
+    "c002-p0014",
+    "c004-p0013"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "point-pinole",
+   "name": "Point Pinole",
+   "lat": 37.999,
+   "lon": -122.362,
+   "region": "San Francisco Bay",
+   "about": "Site of powder magazines on the bay.",
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "san-leandro",
+   "name": "San Leandro",
+   "lat": 37.725,
+   "lon": -122.156,
+   "region": "San Francisco Bay",
+   "about": "South of Oakland.",
+   "named": [
+    "c002-p0014",
+    "c004-p0013"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "fruitvale",
+   "name": "Fruitvale",
+   "lat": 37.775,
+   "lon": -122.224,
+   "region": "San Francisco Bay",
+   "about": "A residential district of Oakland.",
+   "named": [
+    "c004-p0028"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "haywards",
+   "name": "Haywards",
+   "lat": 37.669,
+   "lon": -122.081,
+   "region": "San Francisco Bay",
+   "about": "The town now spelled Hayward.",
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "niles",
+   "name": "Niles",
+   "lat": 37.577,
+   "lon": -121.977,
+   "region": "San Francisco Bay",
+   "about": "A village at the mouth of Niles Canyon, now part of Fremont.",
+   "major": true,
+   "named": [
+    "c004-p0031"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "temescal",
+   "name": "Lake Temescal",
+   "lat": 37.847,
+   "lon": -122.232,
+   "region": "San Francisco Bay",
+   "about": "A small lake in the Oakland hills.",
+   "major": true,
+   "named": [
+    "c001-p0058",
+    "c005-p0011"
+   ],
+   "first": "c001-p0058"
+  },
+  {
+   "id": "palo-alto",
+   "name": "Palo Alto",
+   "lat": 37.442,
+   "lon": -122.143,
+   "region": "San Francisco Bay",
+   "about": "Town beside Stanford University.",
+   "named": [
+    "c002-p0041"
+   ],
+   "first": "c002-p0041"
+  },
+  {
+   "id": "san-jose",
+   "name": "San José",
+   "lat": 37.338,
+   "lon": -121.886,
+   "region": "San Francisco Bay",
+   "about": "South of the bay.",
+   "named": [
+    "c001-p0018",
+    "c006-p0004"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "livermore",
+   "name": "Livermore Valley",
+   "lat": 37.682,
+   "lon": -121.768,
+   "region": "Inland California",
+   "about": "An inland valley east of the bay.",
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "san-joaquin",
+   "name": "San Joaquin Valley",
+   "lat": 37.6,
+   "lon": -121.05,
+   "region": "Inland California",
+   "about": "The southern half of California’s great Central Valley.",
+   "approx": true,
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "lathrop",
+   "name": "Lathrop",
+   "lat": 37.823,
+   "lon": -121.277,
+   "region": "Inland California",
+   "about": "A railroad town in the San Joaquin Valley.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "yosemite",
+   "name": "Yosemite",
+   "lat": 37.746,
+   "lon": -119.594,
+   "region": "Inland California",
+   "about": "A valley in the Sierra Nevada.",
+   "major": true,
+   "named": [
+    "c005-p0009"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "mount-shasta",
+   "name": "Mount Shasta",
+   "lat": 41.409,
+   "lon": -122.195,
+   "region": "Elsewhere in California",
+   "about": "A great volcano in northern California.",
+   "named": [
+    "c003-p0036"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "port-costa",
+   "name": "Port Costa",
+   "lat": 38.047,
+   "lon": -122.183,
+   "region": "North of the Bay",
+   "about": "A landing on the Carquinez Strait.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "vallejo",
+   "name": "Vallejo",
+   "lat": 38.104,
+   "lon": -122.257,
+   "region": "North of the Bay",
+   "about": "A city on the north side of the strait.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "sonoma-valley",
+   "name": "Sonoma Valley",
+   "lat": 38.29,
+   "lon": -122.46,
+   "region": "North of the Bay",
+   "about": "A valley north of the bay.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "glen-ellen",
+   "name": "Glen Ellen",
+   "lat": 38.364,
+   "lon": -122.524,
+   "region": "North of the Bay",
+   "about": "Where the Santa Rosa tribe was camped.",
+   "major": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "napa",
+   "name": "Napa",
+   "lat": 38.298,
+   "lon": -122.287,
+   "region": "North of the Bay",
+   "about": "A town in the valley next to Sonoma.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "carmel",
+   "name": "Carmel",
+   "lat": 36.555,
+   "lon": -121.923,
+   "region": "Elsewhere in California",
+   "about": "On the coast south of Monterey Bay.",
+   "named": [
+    "c006-p0005"
+   ],
+   "first": "c006-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cliff-house"
+  },
+  {
+   "at": "c001-p0009",
+   "kind": "mention",
+   "place": "cliff-house"
+  },
+  {
+   "at": "c001-p0018",
+   "kind": "mention",
+   "place": "san-jose"
+  },
+  {
+   "at": "c001-p0044",
+   "kind": "mention",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c001-p0044",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c001-p0058",
+   "kind": "mention",
+   "place": "temescal"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "mention",
+   "place": "point-richmond"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "mention",
+   "place": "san-leandro"
+  },
+  {
+   "at": "c002-p0017",
+   "kind": "mention",
+   "place": "berkeley"
+  },
+  {
+   "at": "c002-p0041",
+   "kind": "mention",
+   "place": "palo-alto"
+  },
+  {
+   "at": "c003-p0021",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c003-p0021",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c003-p0036",
+   "kind": "mention",
+   "place": "mount-shasta"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "point-pinole"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "haywards"
+  },
+  {
+   "at": "c004-p0025",
+   "kind": "route",
+   "route": [
+    "berkeley",
+    "fruitvale",
+    "haywards",
+    "niles"
+   ],
+   "label": "Fleeing the city"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "scene",
+   "place": "fruitvale"
+  },
+  {
+   "at": "c004-p0031",
+   "kind": "mention",
+   "place": "niles"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "route",
+   "route": [
+    "niles",
+    "livermore",
+    "lathrop",
+    "yosemite"
+   ],
+   "label": "Alone to Yosemite"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "livermore"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "san-joaquin"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "lathrop"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "scene",
+   "place": "yosemite"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "route",
+   "route": [
+    "yosemite",
+    "san-joaquin",
+    "livermore",
+    "temescal"
+   ],
+   "label": "Back toward the bay"
+  },
+  {
+   "at": "c005-p0011",
+   "kind": "scene",
+   "place": "temescal"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "temescal",
+    "port-costa",
+    "vallejo",
+    "sonoma-valley",
+    "glen-ellen"
+   ],
+   "label": "To the Santa Rosa tribe"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "port-costa"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "vallejo"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "sonoma-valley"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "napa"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "mention",
+   "place": "carmel"
+  },
+  {
+   "at": "c006-p0010",
+   "kind": "mention",
+   "place": "telegraph-hill"
+  },
+  {
+   "at": "c006-p0019",
+   "kind": "scene",
+   "place": "cliff-house"
+  }
+ ]
+}

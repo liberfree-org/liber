@@ -1,0 +1,1292 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The flight of the Albatross around the world.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the places in the order the text names them and do not follow an exact track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "philadelphia",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   10
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "North America",
+   "about": "Home of the Weldon Institute.",
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c003-p0009",
+    "c004-p0074",
+    "c005-p0005",
+    "c006-p0025",
+    "c008-p0048",
+    "c010-p0030",
+    "c014-p0051",
+    "c018-p0044",
+    "c021-p0006",
+    "c022-p0001",
+    "c023-p0010"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara Falls",
+   "lat": 43.08,
+   "lon": -79.07,
+   "region": "North America",
+   "about": "The great falls between the United States and Canada.",
+   "named": [
+    "c001-p0005",
+    "c002-p0021",
+    "c008-p0078",
+    "c021-p0026"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "quebec",
+   "name": "Quebec",
+   "lat": 46.81,
+   "lon": -71.21,
+   "region": "North America",
+   "about": "Old city on the St. Lawrence.",
+   "named": [
+    "c008-p0016",
+    "c021-p0016"
+   ],
+   "first": "c006-p0111"
+  },
+  {
+   "id": "montreal",
+   "name": "Montreal",
+   "lat": 45.5,
+   "lon": -73.57,
+   "region": "North America",
+   "about": "Canadian city with the Victoria Bridge.",
+   "named": [
+    "c008-p0034"
+   ],
+   "first": "c008-p0034"
+  },
+  {
+   "id": "ottawa",
+   "name": "Ottawa",
+   "lat": 45.42,
+   "lon": -75.7,
+   "region": "North America",
+   "about": "Canada’s capital.",
+   "named": [
+    "c008-p0039",
+    "c021-p0016"
+   ],
+   "first": "c008-p0035"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "North America",
+   "about": "The Queen of the West.",
+   "named": [
+    "c002-p0017",
+    "c009-p0006"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "lat": 41.26,
+   "lon": -95.94,
+   "region": "North America",
+   "about": "City on the Pacific Railway beside the Missouri.",
+   "named": [
+    "c009-p0016",
+    "c010-p0012"
+   ],
+   "first": "c009-p0016"
+  },
+  {
+   "id": "yellowstone",
+   "name": "Yellowstone",
+   "lat": 44.46,
+   "lon": -110.37,
+   "region": "North America",
+   "about": "Lake and geysers of the first national park.",
+   "named": [
+    "c010-p0019"
+   ],
+   "first": "c010-p0019"
+  },
+  {
+   "id": "saltlake",
+   "name": "Salt Lake City",
+   "lat": 40.76,
+   "lon": -111.89,
+   "region": "North America",
+   "about": "The Mormon capital.",
+   "named": [
+    "c010-p0027"
+   ],
+   "first": "c010-p0027"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "North America",
+   "about": "California’s great port.",
+   "named": [
+    "c002-p0017",
+    "c003-p0008",
+    "c009-p0016",
+    "c010-p0036",
+    "c021-p0037"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "aleutians",
+   "name": "Aleutian Islands",
+   "lat": 52.5,
+   "lon": -174.0,
+   "region": "North America",
+   "about": "Island chain between the Pacific and the Bering Sea.",
+   "approx": true,
+   "named": [
+    "c011-p0043"
+   ],
+   "first": "c011-p0043"
+  },
+  {
+   "id": "kamchatka",
+   "name": "Petropavlovsk",
+   "lat": 53.02,
+   "lon": 158.65,
+   "region": "Asia",
+   "about": "Port of the Kamchatka peninsula.",
+   "named": [
+    "c011-p0046"
+   ],
+   "first": "c011-p0046"
+  },
+  {
+   "id": "laperouse",
+   "name": "La Pérouse Strait",
+   "lat": 45.7,
+   "lon": 142.0,
+   "region": "Asia",
+   "about": "Strait between Sakhalin and Japan.",
+   "named": [
+    "c011-p0048"
+   ],
+   "first": "c011-p0048"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.76,
+   "region": "Asia",
+   "about": "Capital of Japan.",
+   "major": true,
+   "named": [
+    "c011-p0056"
+   ],
+   "first": "c011-p0056"
+  },
+  {
+   "id": "beijing",
+   "name": "Beijing",
+   "lat": 39.91,
+   "lon": 116.4,
+   "region": "Asia",
+   "about": "Capital of China.",
+   "major": true,
+   "named": [
+    "c011-p0060",
+    "c012-p0010"
+   ],
+   "first": "c011-p0060"
+  },
+  {
+   "id": "everest",
+   "name": "Mount Everest",
+   "lat": 27.99,
+   "lon": 86.93,
+   "region": "Asia",
+   "about": "Highest summit of the Himalayas.",
+   "named": [
+    "c012-p0023"
+   ],
+   "first": "c012-p0023"
+  },
+  {
+   "id": "kashmir",
+   "name": "Srinagar",
+   "lat": 34.08,
+   "lon": 74.8,
+   "region": "Asia",
+   "about": "City of canals and wooden bridges in the Vale of Kashmir.",
+   "named": [
+    "c013-p0003",
+    "c015-p0011"
+   ],
+   "first": "c013-p0003"
+  },
+  {
+   "id": "herat",
+   "name": "Herat",
+   "lat": 34.34,
+   "lon": 62.2,
+   "region": "Asia",
+   "about": "Afghan city coveted by two empires.",
+   "named": [
+    "c013-p0015"
+   ],
+   "first": "c013-p0015"
+  },
+  {
+   "id": "tehran",
+   "name": "Tehran",
+   "lat": 35.69,
+   "lon": 51.39,
+   "region": "Asia",
+   "about": "Capital of Persia.",
+   "named": [
+    "c013-p0019"
+   ],
+   "first": "c013-p0019"
+  },
+  {
+   "id": "ashurada",
+   "name": "Ashurada",
+   "lat": 36.9,
+   "lon": 53.9,
+   "region": "Asia",
+   "about": "Russian station at the southern end of the Caspian.",
+   "approx": true,
+   "named": [
+    "c013-p0023"
+   ],
+   "first": "c013-p0023"
+  },
+  {
+   "id": "astrakhan",
+   "name": "Astrakhan",
+   "lat": 46.35,
+   "lon": 48.03,
+   "region": "Europe",
+   "about": "City at the mouth of the Volga.",
+   "named": [
+    "c013-p0059",
+    "c014-p0008"
+   ],
+   "first": "c013-p0059"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Europe",
+   "about": "Ancient capital of Russia.",
+   "named": [
+    "c013-p0059",
+    "c014-p0010"
+   ],
+   "first": "c013-p0059"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "Europe",
+   "about": "Capital of the Russian Empire, on the Neva.",
+   "named": [
+    "c014-p0011"
+   ],
+   "first": "c014-p0011"
+  },
+  {
+   "id": "rjukan",
+   "name": "Rjukan Falls",
+   "lat": 59.87,
+   "lon": 8.49,
+   "region": "Europe",
+   "about": "Famous waterfall in Telemark, Norway.",
+   "named": [
+    "c014-p0013"
+   ],
+   "first": "c014-p0013"
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.03,
+   "lon": 2.38,
+   "region": "Europe",
+   "about": "French Channel port.",
+   "named": [
+    "c014-p0032"
+   ],
+   "first": "c014-p0032"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "The city of light.",
+   "major": true,
+   "named": [
+    "c001-p0022",
+    "c002-p0017",
+    "c004-p0055",
+    "c007-p0005",
+    "c013-p0005",
+    "c014-p0033",
+    "c018-p0040",
+    "c021-p0019"
+   ],
+   "first": "c001-p0022"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Europe",
+   "about": "The eternal city.",
+   "named": [
+    "c001-p0058",
+    "c008-p0038",
+    "c014-p0043"
+   ],
+   "first": "c001-p0058"
+  },
+  {
+   "id": "naples",
+   "name": "Vesuvius",
+   "lat": 40.82,
+   "lon": 14.43,
+   "region": "Europe",
+   "about": "Volcano over the Bay of Naples.",
+   "named": [
+    "c001-p0033",
+    "c014-p0043"
+   ],
+   "first": "c001-p0033"
+  },
+  {
+   "id": "tunis",
+   "name": "Tunis",
+   "lat": 36.81,
+   "lon": 10.18,
+   "region": "Africa",
+   "about": "North African port, under French protection from 1881.",
+   "named": [
+    "c014-p0043",
+    "c015-p0003"
+   ],
+   "first": "c014-p0043"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.77,
+   "lon": 3.06,
+   "region": "Africa",
+   "about": "Capital of French Algeria.",
+   "named": [
+    "c015-p0005"
+   ],
+   "first": "c015-p0005"
+  },
+  {
+   "id": "ouargla",
+   "name": "Ouargla",
+   "lat": 31.95,
+   "lon": 5.33,
+   "region": "Africa",
+   "about": "Saharan oasis town.",
+   "named": [
+    "c015-p0011"
+   ],
+   "first": "c015-p0011"
+  },
+  {
+   "id": "timbuktu",
+   "name": "Timbuktu",
+   "lat": 16.77,
+   "lon": -3.01,
+   "region": "Africa",
+   "about": "Historic city near the bend of the Niger.",
+   "major": true,
+   "named": [
+    "c015-p0015",
+    "c017-p0002"
+   ],
+   "first": "c015-p0015"
+  },
+  {
+   "id": "abomey",
+   "name": "Abomey",
+   "lat": 7.19,
+   "lon": 1.99,
+   "region": "Africa",
+   "about": "Capital of the kingdom of Dahomey.",
+   "named": [
+    "c015-p0058"
+   ],
+   "first": "c015-p0058"
+  },
+  {
+   "id": "helena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.71,
+   "region": "South Atlantic and Patagonia",
+   "about": "Remote British island in the South Atlantic.",
+   "named": [
+    "c016-p0012"
+   ],
+   "first": "c016-p0012"
+  },
+  {
+   "id": "virgins",
+   "name": "Cape Virgins",
+   "lat": -52.33,
+   "lon": -68.35,
+   "region": "South Atlantic and Patagonia",
+   "about": "Eastern entrance of the Strait of Magellan.",
+   "named": [
+    "c016-p0044"
+   ],
+   "first": "c016-p0044"
+  },
+  {
+   "id": "punta",
+   "name": "Punta Arenas",
+   "lat": -53.16,
+   "lon": -70.91,
+   "region": "South Atlantic and Patagonia",
+   "about": "Chilean settlement on the strait.",
+   "named": [
+    "c016-p0045"
+   ],
+   "first": "c016-p0045"
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "South Atlantic and Patagonia",
+   "about": "Southern tip of South America.",
+   "major": true,
+   "named": [
+    "c016-p0046",
+    "c017-p0015",
+    "c018-p0017",
+    "c019-p0024"
+   ],
+   "first": "c016-p0046"
+  },
+  {
+   "id": "chonos",
+   "name": "Chonos Archipelago",
+   "lat": -45.0,
+   "lon": -74.0,
+   "region": "South Atlantic and Patagonia",
+   "about": "Islands off southern Chile.",
+   "approx": true,
+   "named": [
+    "c017-p0042"
+   ],
+   "first": "c017-p0042"
+  },
+  {
+   "id": "southpole",
+   "name": "South Pole",
+   "lat": -89.5,
+   "lon": 0.0,
+   "region": "Antarctic and Pacific",
+   "about": "Unreached by anyone when Verne wrote.",
+   "named": [
+    "c016-p0040",
+    "c018-p0027"
+   ],
+   "first": "c016-p0040"
+  },
+  {
+   "id": "erebus",
+   "name": "Mount Erebus",
+   "lat": -77.53,
+   "lon": 167.15,
+   "region": "Antarctic and Pacific",
+   "about": "Antarctic volcano named by James Ross’s expedition.",
+   "named": [
+    "c018-p0032"
+   ],
+   "first": "c018-p0032"
+  },
+  {
+   "id": "balleny",
+   "name": "Balleny Islands",
+   "lat": -66.9,
+   "lon": 163.3,
+   "region": "Antarctic and Pacific",
+   "about": "Islands near the Antarctic Circle.",
+   "named": [
+    "c018-p0036"
+   ],
+   "first": "c018-p0036"
+  },
+  {
+   "id": "chatham",
+   "name": "Pitt Island, Chathams",
+   "lat": -44.29,
+   "lon": -176.21,
+   "region": "Antarctic and Pacific",
+   "about": "Remote islands east of New Zealand.",
+   "major": true,
+   "named": [
+    "c019-p0015",
+    "c020-p0002",
+    "c021-p0035"
+   ],
+   "first": "c019-p0015"
+  },
+  {
+   "id": "xisland",
+   "name": "X Island",
+   "lat": 2.0,
+   "lon": -170.0,
+   "region": "Antarctic and Pacific",
+   "about": "An invented island; its position here is only a rough guess from the text, which is not consistent about it.",
+   "approx": true,
+   "named": [
+    "c019-p0018",
+    "c020-p0013",
+    "c023-p0007"
+   ],
+   "first": "c019-p0018"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.85,
+   "lon": 174.76,
+   "region": "Antarctic and Pacific",
+   "about": "Port in New Zealand.",
+   "named": [
+    "c021-p0036"
+   ],
+   "first": "c021-p0036"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Antarctic and Pacific",
+   "about": "Port in Australia.",
+   "named": [
+    "c001-p0036",
+    "c023-p0006"
+   ],
+   "first": "c001-p0036"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "niagara"
+  },
+  {
+   "at": "c002-p0015",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c006-p0079",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c006-p0111",
+   "kind": "route",
+   "route": [
+    "philadelphia",
+    "quebec"
+   ],
+   "label": "From Fairmount Park to Canada"
+  },
+  {
+   "at": "c006-p0111",
+   "kind": "mention",
+   "place": "quebec"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "mention",
+   "place": "quebec"
+  },
+  {
+   "at": "c008-p0035",
+   "kind": "route",
+   "route": [
+    "quebec",
+    "montreal",
+    "ottawa"
+   ],
+   "label": "Up the St. Lawrence"
+  },
+  {
+   "at": "c008-p0035",
+   "kind": "mention",
+   "place": "montreal"
+  },
+  {
+   "at": "c008-p0035",
+   "kind": "mention",
+   "place": "ottawa"
+  },
+  {
+   "at": "c008-p0038",
+   "kind": "mention",
+   "place": "montreal"
+  },
+  {
+   "at": "c008-p0074",
+   "kind": "route",
+   "route": [
+    "ottawa",
+    "niagara"
+   ],
+   "label": "Over Lake Ontario to Niagara"
+  },
+  {
+   "at": "c008-p0074",
+   "kind": "mention",
+   "place": "niagara"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "route",
+   "route": [
+    "niagara",
+    "chicago"
+   ],
+   "label": "The Great Lakes"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "omaha"
+   ],
+   "label": "Across the prairies"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "mention",
+   "place": "omaha"
+  },
+  {
+   "at": "c010-p0019",
+   "kind": "route",
+   "route": [
+    "omaha",
+    "yellowstone"
+   ],
+   "label": "To Yellowstone"
+  },
+  {
+   "at": "c010-p0019",
+   "kind": "mention",
+   "place": "yellowstone"
+  },
+  {
+   "at": "c010-p0033",
+   "kind": "route",
+   "route": [
+    "yellowstone",
+    "saltlake"
+   ],
+   "label": "Through the Rockies"
+  },
+  {
+   "at": "c010-p0033",
+   "kind": "mention",
+   "place": "saltlake"
+  },
+  {
+   "at": "c010-p0038",
+   "kind": "route",
+   "route": [
+    "saltlake",
+    "sanfrancisco"
+   ],
+   "label": "To the Pacific"
+  },
+  {
+   "at": "c010-p0038",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c010-p0038",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c011-p0043",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "aleutians"
+   ],
+   "label": "The North Pacific"
+  },
+  {
+   "at": "c011-p0043",
+   "kind": "mention",
+   "place": "aleutians"
+  },
+  {
+   "at": "c011-p0048",
+   "kind": "route",
+   "route": [
+    "aleutians",
+    "kamchatka"
+   ],
+   "label": "The Bering Sea"
+  },
+  {
+   "at": "c011-p0048",
+   "kind": "route",
+   "route": [
+    "kamchatka",
+    "laperouse"
+   ],
+   "label": "The Sea of Okhotsk"
+  },
+  {
+   "at": "c011-p0048",
+   "kind": "mention",
+   "place": "kamchatka"
+  },
+  {
+   "at": "c011-p0048",
+   "kind": "mention",
+   "place": "laperouse"
+  },
+  {
+   "at": "c011-p0056",
+   "kind": "route",
+   "route": [
+    "laperouse",
+    "tokyo"
+   ],
+   "label": "To Japan"
+  },
+  {
+   "at": "c011-p0056",
+   "kind": "mention",
+   "place": "tokyo"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "route",
+   "route": [
+    "tokyo",
+    "beijing"
+   ],
+   "label": "To China"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "mention",
+   "place": "beijing"
+  },
+  {
+   "at": "c012-p0023",
+   "kind": "route",
+   "route": [
+    "beijing",
+    "everest"
+   ],
+   "label": "Across China and Tibet"
+  },
+  {
+   "at": "c012-p0023",
+   "kind": "mention",
+   "place": "everest"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "route",
+   "route": [
+    "everest",
+    "kashmir"
+   ],
+   "label": "Along the Himalayas"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "mention",
+   "place": "kashmir"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "route",
+   "route": [
+    "kashmir",
+    "herat"
+   ],
+   "label": "To Afghanistan"
+  },
+  {
+   "at": "c013-p0015",
+   "kind": "mention",
+   "place": "herat"
+  },
+  {
+   "at": "c013-p0020",
+   "kind": "route",
+   "route": [
+    "herat",
+    "tehran"
+   ],
+   "label": "To Persia"
+  },
+  {
+   "at": "c013-p0020",
+   "kind": "mention",
+   "place": "tehran"
+  },
+  {
+   "at": "c013-p0023",
+   "kind": "route",
+   "route": [
+    "tehran",
+    "ashurada"
+   ],
+   "label": "To the Caspian"
+  },
+  {
+   "at": "c013-p0023",
+   "kind": "mention",
+   "place": "ashurada"
+  },
+  {
+   "at": "c014-p0008",
+   "kind": "route",
+   "route": [
+    "ashurada",
+    "astrakhan"
+   ],
+   "label": "Across the Caspian"
+  },
+  {
+   "at": "c014-p0008",
+   "kind": "mention",
+   "place": "astrakhan"
+  },
+  {
+   "at": "c014-p0010",
+   "kind": "route",
+   "route": [
+    "astrakhan",
+    "moscow"
+   ],
+   "label": "Up the Volga"
+  },
+  {
+   "at": "c014-p0010",
+   "kind": "mention",
+   "place": "moscow"
+  },
+  {
+   "at": "c014-p0011",
+   "kind": "route",
+   "route": [
+    "moscow",
+    "petersburg"
+   ],
+   "label": "To the Neva"
+  },
+  {
+   "at": "c014-p0011",
+   "kind": "mention",
+   "place": "petersburg"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "route",
+   "route": [
+    "petersburg",
+    "rjukan"
+   ],
+   "label": "Across the Baltic and Scandinavia"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "mention",
+   "place": "rjukan"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "route",
+   "route": [
+    "rjukan",
+    "dunkirk"
+   ],
+   "label": "Over the North Sea"
+  },
+  {
+   "at": "c014-p0032",
+   "kind": "mention",
+   "place": "dunkirk"
+  },
+  {
+   "at": "c014-p0033",
+   "kind": "route",
+   "route": [
+    "dunkirk",
+    "paris"
+   ],
+   "label": "To Paris"
+  },
+  {
+   "at": "c014-p0033",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c014-p0043",
+   "kind": "route",
+   "route": [
+    "paris",
+    "rome"
+   ],
+   "label": "To Italy"
+  },
+  {
+   "at": "c014-p0043",
+   "kind": "route",
+   "route": [
+    "rome",
+    "naples",
+    "tunis"
+   ],
+   "label": "Over the Mediterranean"
+  },
+  {
+   "at": "c014-p0043",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c014-p0043",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c014-p0043",
+   "kind": "mention",
+   "place": "tunis"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "route",
+   "route": [
+    "tunis",
+    "algiers"
+   ],
+   "label": "Along North Africa"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c015-p0011",
+   "kind": "route",
+   "route": [
+    "algiers",
+    "ouargla"
+   ],
+   "label": "Into the Sahara"
+  },
+  {
+   "at": "c015-p0011",
+   "kind": "mention",
+   "place": "ouargla"
+  },
+  {
+   "at": "c015-p0018",
+   "kind": "route",
+   "route": [
+    "ouargla",
+    "timbuktu"
+   ],
+   "label": "Across the desert"
+  },
+  {
+   "at": "c015-p0018",
+   "kind": "mention",
+   "place": "timbuktu"
+  },
+  {
+   "at": "c015-p0060",
+   "kind": "route",
+   "route": [
+    "timbuktu",
+    "abomey"
+   ],
+   "label": "South to Dahomey"
+  },
+  {
+   "at": "c015-p0060",
+   "kind": "mention",
+   "place": "abomey"
+  },
+  {
+   "at": "c016-p0012",
+   "kind": "route",
+   "route": [
+    "abomey",
+    "helena"
+   ],
+   "label": "The South Atlantic"
+  },
+  {
+   "at": "c016-p0012",
+   "kind": "mention",
+   "place": "helena"
+  },
+  {
+   "at": "c016-p0044",
+   "kind": "route",
+   "route": [
+    "helena",
+    "virgins"
+   ],
+   "label": "To South America"
+  },
+  {
+   "at": "c016-p0044",
+   "kind": "mention",
+   "place": "virgins"
+  },
+  {
+   "at": "c016-p0045",
+   "kind": "route",
+   "route": [
+    "virgins",
+    "punta"
+   ],
+   "label": "The Strait of Magellan"
+  },
+  {
+   "at": "c016-p0045",
+   "kind": "mention",
+   "place": "punta"
+  },
+  {
+   "at": "c016-p0051",
+   "kind": "route",
+   "route": [
+    "punta",
+    "horn"
+   ],
+   "label": "Through Tierra del Fuego"
+  },
+  {
+   "at": "c016-p0051",
+   "kind": "mention",
+   "place": "horn"
+  },
+  {
+   "at": "c017-p0042",
+   "kind": "route",
+   "route": [
+    "horn",
+    "chonos"
+   ],
+   "label": "Westward, and a rescue"
+  },
+  {
+   "at": "c017-p0042",
+   "kind": "mention",
+   "place": "chonos"
+  },
+  {
+   "at": "c018-p0027",
+   "kind": "route",
+   "route": [
+    "chonos",
+    "southpole"
+   ],
+   "label": "Driven by the hurricane"
+  },
+  {
+   "at": "c018-p0027",
+   "kind": "mention",
+   "place": "southpole"
+  },
+  {
+   "at": "c018-p0032",
+   "kind": "route",
+   "route": [
+    "southpole",
+    "erebus"
+   ],
+   "label": "Across the Antarctic"
+  },
+  {
+   "at": "c018-p0032",
+   "kind": "mention",
+   "place": "erebus"
+  },
+  {
+   "at": "c018-p0036",
+   "kind": "route",
+   "route": [
+    "erebus",
+    "balleny"
+   ],
+   "label": "Out of the polar night"
+  },
+  {
+   "at": "c018-p0036",
+   "kind": "mention",
+   "place": "balleny"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "route",
+   "route": [
+    "balleny",
+    "chatham"
+   ],
+   "label": "North to the Chathams"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "mention",
+   "place": "chatham"
+  },
+  {
+   "at": "c019-p0023",
+   "kind": "mention",
+   "place": "xisland"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "route",
+   "route": [
+    "chatham",
+    "auckland"
+   ],
+   "label": "By ship to New Zealand"
+  },
+  {
+   "at": "c021-p0036",
+   "kind": "mention",
+   "place": "auckland"
+  },
+  {
+   "at": "c021-p0037",
+   "kind": "route",
+   "route": [
+    "auckland",
+    "sanfrancisco",
+    "philadelphia"
+   ],
+   "label": "Home by steamer and rail"
+  },
+  {
+   "at": "c021-p0037",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c021-p0037",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c023-p0007",
+   "kind": "mention",
+   "place": "xisland"
+  }
+ ]
+}
