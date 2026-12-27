@@ -1,0 +1,469 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Somerset, the sea crossing, and Nantes.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "vertou",
+ "trail": false,
+ "author": "Orczy",
+ "view": {
+  "center": [
+   -2.2,
+   49.3
+  ],
+  "zoom": 5.5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "nantes",
+   "name": "Nantes",
+   "lat": 47.216,
+   "lon": -1.554,
+   "region": "France",
+   "about": "The great port on the Loire, near the Kernogans’ château and, in 1793, under Carrier’s rule.",
+   "major": true,
+   "named": [
+    "c002-h",
+    "c005-p0057",
+    "c009-p0030",
+    "c012-p0033",
+    "c013-h",
+    "c014-p0001",
+    "c015-p0013",
+    "c016-p0034",
+    "c017-p0010",
+    "c018-p0003",
+    "c019-p0002",
+    "c020-p0039",
+    "c021-p0035",
+    "c022-p0017",
+    "c023-p0009"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "vertou",
+   "name": "Vertou",
+   "lat": 47.169,
+   "lon": -1.47,
+   "region": "France",
+   "about": "The village outside Nantes where Jean Adet has his mill.",
+   "named": [
+    "c002-p0015",
+    "c005-p0125",
+    "c012-p0044",
+    "c016-p0082",
+    "c023-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lecroisic",
+   "name": "Le Croisic",
+   "lat": 47.292,
+   "lon": -2.509,
+   "region": "France",
+   "about": "A small harbor on the Breton coast west of the Loire.",
+   "named": [
+    "c005-p0033",
+    "c009-p0030",
+    "c012-p0027",
+    "c015-p0049",
+    "c017-p0079",
+    "c023-p0027"
+   ],
+   "first": "c005-p0033"
+  },
+  {
+   "id": "savenay",
+   "name": "Savenay",
+   "lat": 47.361,
+   "lon": -1.943,
+   "region": "France",
+   "about": "A town between Nantes and the coast, scene of a battle in December 1793.",
+   "named": [
+    "c014-p0002",
+    "c022-p0081"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "cholet",
+   "name": "Cholet",
+   "lat": 47.06,
+   "lon": -0.879,
+   "region": "France",
+   "about": "A town southeast of Nantes where the royalists were beaten in October 1793.",
+   "named": [
+    "c014-p0002"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "France",
+   "about": "The naval port at the western tip of Brittany.",
+   "named": [
+    "c005-p0105",
+    "c006-p0108",
+    "c011-p0038",
+    "c012-p0049"
+   ],
+   "first": "c005-p0105"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Seat of the National Convention and the Committee of Public Safety.",
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c005-p0121",
+    "c006-p0010",
+    "c009-p0036",
+    "c012-p0044",
+    "c014-p0002",
+    "c015-p0009",
+    "c016-p0057",
+    "c017-p0045",
+    "c021-p0084"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The fashionable spa city where the French exiles and the Blakeneys are staying.",
+   "major": true,
+   "named": [
+    "c003-h",
+    "c004-p0011",
+    "c005-p0054",
+    "c006-p0004",
+    "c008-p0013",
+    "c011-p0001",
+    "c022-p0109",
+    "c023-p0013"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "chelwood",
+   "name": "Chelwood",
+   "lat": 51.338,
+   "lon": -2.527,
+   "region": "England",
+   "about": "A Somerset village on the way to the Bottom Inn.",
+   "named": [
+    "c004-p0011",
+    "c005-p0048",
+    "c009-p0020"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "bottominn",
+   "name": "The Bottom Inn",
+   "lat": 51.35,
+   "lon": -2.64,
+   "region": "England",
+   "about": "A lonely smugglers’ inn in the hills southwest of Bristol.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c004-p0015",
+    "c005-h",
+    "c009-p0018",
+    "c015-p0046"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "combwich",
+   "name": "Combwich Hall",
+   "lat": 51.175,
+   "lon": -3.056,
+   "region": "England",
+   "about": "Sir Percy’s country house, near the village of Combwich in Somerset.",
+   "approx": true,
+   "named": [
+    "c006-p0070",
+    "c007-p0002",
+    "c008-p0002",
+    "c011-p0004",
+    "c016-p0032"
+   ],
+   "first": "c006-p0070"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.455,
+   "lon": -2.588,
+   "region": "England",
+   "about": "The port city northwest of Bath.",
+   "named": [
+    "c004-p0002",
+    "c008-p0052",
+    "c011-p0056"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "portishead",
+   "name": "Portishead",
+   "lat": 51.484,
+   "lon": -2.769,
+   "region": "England",
+   "about": "A small harbor on the Bristol Channel.",
+   "named": [
+    "c005-p0040",
+    "c009-p0030",
+    "c011-h"
+   ],
+   "first": "c005-p0040"
+  },
+  {
+   "id": "watchet",
+   "name": "Watchet",
+   "lat": 51.18,
+   "lon": -3.327,
+   "region": "England",
+   "about": "A harbor on the Somerset coast where smugglers land cargo.",
+   "named": [
+    "c004-p0035",
+    "c005-p0146"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "coblentz",
+   "name": "Coblentz",
+   "lat": 50.356,
+   "lon": 7.594,
+   "region": "Abroad",
+   "about": "Koblenz, on the Rhine, a gathering place of the émigrés.",
+   "named": [
+    "c006-p0112",
+    "c008-p0067",
+    "c009-p0012",
+    "c011-p0030",
+    "c014-p0067"
+   ],
+   "first": "c006-p0112"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.37,
+   "lon": 4.895,
+   "region": "Abroad",
+   "about": "The Dutch port given as the Hollandia’s destination.",
+   "named": [
+    "c005-p0040",
+    "c009-p0030"
+   ],
+   "first": "c005-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "vertou"
+  },
+  {
+   "at": "c002-p0121",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "chelwood"
+  },
+  {
+   "at": "c004-h",
+   "kind": "route",
+   "route": [
+    "bath",
+    "chelwood",
+    "bottominn"
+   ],
+   "label": "A cold ride from Bath to the Bottom Inn"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bottominn"
+  },
+  {
+   "at": "c005-p0040",
+   "kind": "mention",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c005-p0105",
+   "kind": "mention",
+   "place": "brest"
+  },
+  {
+   "at": "c005-p0146",
+   "kind": "mention",
+   "place": "watchet"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c007-h",
+   "kind": "route",
+   "route": [
+    "bath",
+    "combwich"
+   ],
+   "label": "From Bath to Combwich Hall"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "combwich"
+  },
+  {
+   "at": "c008-p0040",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "combwich",
+    "bath",
+    "bristol",
+    "portishead"
+   ],
+   "label": "Out of Bath by carriage to Bristol and Portishead"
+  },
+  {
+   "at": "c011-p0030",
+   "kind": "mention",
+   "place": "coblentz"
+  },
+  {
+   "at": "c011-p0057",
+   "kind": "scene",
+   "place": "portishead"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "portishead"
+  },
+  {
+   "at": "c012-h",
+   "kind": "route",
+   "route": [
+    "portishead",
+    "lecroisic"
+   ],
+   "label": "By sea from Portishead to Brittany"
+  },
+  {
+   "at": "c012-p0027",
+   "kind": "scene",
+   "place": "lecroisic"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "nantes"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "mention",
+   "place": "cholet"
+  },
+  {
+   "at": "c015-p0049",
+   "kind": "route",
+   "route": [
+    "lecroisic",
+    "nantes"
+   ],
+   "label": "Overland from Le Croisic to Nantes"
+  },
+  {
+   "at": "c022-p0086",
+   "kind": "mention",
+   "place": "savenay"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "nantes"
+  },
+  {
+   "at": "c023-p0027",
+   "kind": "route",
+   "route": [
+    "nantes",
+    "lecroisic"
+   ],
+   "label": "The road from Nantes to Le Croisic"
+  }
+ ]
+}
