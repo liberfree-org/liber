@@ -1,0 +1,636 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Jacob’s life from Cornwall and Scarborough to Cambridge, London, Paris, and Greece.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "beach",
+ "trail": false,
+ "author": "Woolf",
+ "view": {
+  "center": [
+   8,
+   47
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "beach",
+   "name": "The Cornish beach",
+   "lat": 50.21,
+   "lon": -5.43,
+   "region": "Cornwall",
+   "about": "Where the small Jacob climbs a rock and finds a sheep’s skull. The book does not name the beach; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c004-p0021",
+    "c012-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.152,
+   "lon": -5.066,
+   "region": "Cornwall",
+   "about": "The port from which Timmy Durrant’s little boat sets out.",
+   "zoom": 7,
+   "named": [
+    "c003-p0036",
+    "c004-p0078"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "scilly",
+   "name": "The Scilly Isles",
+   "lat": 49.93,
+   "lon": -6.31,
+   "region": "Cornwall",
+   "about": "Low islands off Land’s End, seen from the boat like mountaintops almost awash.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "gurnard",
+   "name": "Gurnard’s Head",
+   "lat": 50.192,
+   "lon": -5.599,
+   "region": "Cornwall",
+   "about": "A headland west of St. Ives, near Mrs. Pascoe’s cottage.",
+   "zoom": 7,
+   "named": [
+    "c004-p0064"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.283,
+   "lon": -0.4,
+   "region": "North",
+   "about": "The Yorkshire seaside town where Mrs. Flanders lives and Jacob grows up.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0002",
+    "c008-p0003",
+    "c011-p0006"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "dodshill",
+   "name": "Dods Hill",
+   "lat": 54.29,
+   "lon": -0.43,
+   "region": "North",
+   "about": "The hill with a Roman camp above the Flanderses’ village. It is the book’s own name; placed roughly near Scarborough.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0014",
+    "c011-p0002"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "rooms",
+   "name": "Jacob’s rooms",
+   "lat": 51.5215,
+   "lon": -0.1215,
+   "region": "London",
+   "about": "Jacob’s London lodging, under a quarter of a mile from the British Museum. The pin, near Lamb’s Conduit Street, is a guess.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.117,
+   "region": "Cambridge",
+   "about": "Jacob’s university. He has rooms in Neville’s Court, Trinity College.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0083",
+    "c003-p0001",
+    "c005-p0019",
+    "c009-p0048"
+   ],
+   "first": "c002-p0083"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Cathedral",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "London",
+   "about": "The great dome above the City, seen again and again across the book.",
+   "zoom": 14,
+   "named": [
+    "c005-p0004",
+    "c006-p0002",
+    "c008-p0023",
+    "c009-p0070",
+    "c011-p0053",
+    "c012-p0205"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.1269,
+   "region": "London",
+   "about": "Where Jacob reads Marlowe under the dome of the old Reading Room.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0038",
+    "c009-p0031",
+    "c011-p0051",
+    "c013-p0068"
+   ],
+   "first": "c006-p0038"
+  },
+  {
+   "id": "opera",
+   "name": "The Opera House, Covent Garden",
+   "lat": 51.5129,
+   "lon": -0.1222,
+   "region": "London",
+   "about": "London’s great opera house, where Wagner is sung.",
+   "zoom": 15,
+   "named": [
+    "c005-p0010",
+    "c013-p0105"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "lincolns",
+   "name": "New Square, Lincoln’s Inn",
+   "lat": 51.5156,
+   "lon": -0.114,
+   "region": "London",
+   "about": "Bonamy’s rooms among the lawyers’ chambers.",
+   "zoom": 15,
+   "named": [
+    "c009-p0007",
+    "c012-p0025"
+   ],
+   "first": "c009-p0007"
+  },
+  {
+   "id": "haverstock",
+   "name": "Haverstock Hill",
+   "lat": 51.55,
+   "lon": -0.164,
+   "region": "London",
+   "about": "The long road Jacob and Timmy walk down at dawn, talking of the Greeks.",
+   "zoom": 14,
+   "named": [
+    "c006-p0014"
+   ],
+   "first": "c005-p0041"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.134,
+   "region": "London",
+   "about": "Restaurants, street markets, and crowded pavements at night.",
+   "zoom": 15,
+   "named": [
+    "c006-p0048",
+    "c008-p0022"
+   ],
+   "first": "c006-p0048"
+  },
+  {
+   "id": "sloane",
+   "name": "The square behind Sloane Street",
+   "lat": 51.495,
+   "lon": -0.159,
+   "region": "London",
+   "about": "The Durrants’ London house. The book does not name the square; placed roughly.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c012-p0104"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "grosvenor",
+   "name": "Grosvenor Square",
+   "lat": 51.5115,
+   "lon": -0.1513,
+   "region": "London",
+   "about": "A grand square in Mayfair, where Lady Rocksbier gives Jacob lunch.",
+   "zoom": 15,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "The park in the height of the season.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c009-p0032",
+    "c013-p0002"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5045,
+   "lon": -0.1263,
+   "region": "London",
+   "about": "The street of government offices, including the Admiralty.",
+   "zoom": 15,
+   "named": [
+    "c013-p0075"
+   ],
+   "first": "c013-p0075"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "Where Jacob breaks his journey among painters.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c009-p0063",
+    "c010-p0063",
+    "c011-p0004",
+    "c012-p0198"
+   ],
+   "first": "c009-p0063"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "region": "France",
+   "about": "The royal palace and gardens outside Paris.",
+   "zoom": 7,
+   "named": [
+    "c011-p0043"
+   ],
+   "first": "c011-p0043"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "On the railway south; Jacob posts a letter home from here.",
+   "zoom": 6,
+   "named": [
+    "c012-p0002",
+    "c013-p0077"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "patras",
+   "name": "Patras",
+   "lat": 38.246,
+   "lon": 21.735,
+   "region": "Greece",
+   "about": "The port where Jacob arrives in Greece.",
+   "zoom": 7,
+   "named": [
+    "c012-p0010"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "olympia",
+   "name": "Olympia",
+   "lat": 37.638,
+   "lon": 21.63,
+   "region": "Greece",
+   "about": "Site of the ancient games, with its museum and an inn.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c012-p0017"
+   ],
+   "first": "c012-p0017"
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.891,
+   "lon": 22.87,
+   "region": "Greece",
+   "about": "The fortress hill of Acrocorinth stands above the old city.",
+   "zoom": 7,
+   "named": [
+    "c012-p0063"
+   ],
+   "first": "c012-p0017"
+  },
+  {
+   "id": "athens",
+   "name": "The Acropolis, Athens",
+   "lat": 37.9715,
+   "lon": 23.7262,
+   "region": "Greece",
+   "about": "The hill of the Parthenon and the Erechtheum.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0019",
+    "c009-p0054",
+    "c012-p0004",
+    "c013-p0013"
+   ],
+   "first": "c006-p0019"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.008,
+   "lon": 28.978,
+   "region": "Greece",
+   "about": "Today’s Istanbul, where the Williamses travel next.",
+   "zoom": 6,
+   "named": [
+    "c012-p0095",
+    "c013-p0015"
+   ],
+   "first": "c012-p0095"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "beach"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "scarborough"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "scarborough"
+  },
+  {
+   "at": "c002-p0091",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "scilly"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "route",
+   "route": [
+    "falmouth",
+    "scilly",
+    "gurnard"
+   ],
+   "label": "The sail round the Cornish coast"
+  },
+  {
+   "at": "c004-p0086",
+   "kind": "scene",
+   "place": "gurnard"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "rooms"
+  },
+  {
+   "at": "c005-p0004",
+   "kind": "mention",
+   "place": "stpauls"
+  },
+  {
+   "at": "c005-p0041",
+   "kind": "mention",
+   "place": "haverstock"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "haverstock"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "rooms"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "mention",
+   "place": "soho"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c009-p0007",
+   "kind": "scene",
+   "place": "lincolns"
+  },
+  {
+   "at": "c009-p0031",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "rooms"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "scarborough"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c011-p0043",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c011-p0076",
+   "kind": "scene",
+   "place": "scarborough"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "paris",
+    "milan",
+    "patras"
+   ],
+   "label": "South through Italy to Greece"
+  },
+  {
+   "at": "c012-p0010",
+   "kind": "scene",
+   "place": "patras"
+  },
+  {
+   "at": "c012-p0017",
+   "kind": "route",
+   "route": [
+    "patras",
+    "olympia",
+    "corinth",
+    "athens"
+   ],
+   "label": "Across Greece"
+  },
+  {
+   "at": "c012-p0035",
+   "kind": "scene",
+   "place": "olympia"
+  },
+  {
+   "at": "c012-p0067",
+   "kind": "scene",
+   "place": "corinth"
+  },
+  {
+   "at": "c012-p0079",
+   "kind": "scene",
+   "place": "athens"
+  },
+  {
+   "at": "c012-p0139",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c012-p0201",
+   "kind": "route",
+   "route": [
+    "athens",
+    "constantinople"
+   ],
+   "label": "On to Constantinople"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c013-p0075",
+   "kind": "mention",
+   "place": "whitehall"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "rooms"
+  }
+ ]
+}

@@ -11,16 +11,19 @@
    "id": "maypole",
    "title": "The Maypole",
    "place": "The Maypole inn, Chigwell",
-   "parents": [],
+   "parents": [
+    "john"
+   ],
    "children": [
-    "john",
-    "joe",
+    "joe"
+   ],
+   "note": "The landlord, his son, the hostler and the men who sit by the fire.",
+   "also": [
     "solomon",
     "tom",
-    "parkes"
-   ],
-   "note": "The landlord, his son and the men who sit by the fire.",
-   "also": []
+    "parkes",
+    "hugh"
+   ]
   },
   {
    "id": "vardens",
@@ -31,12 +34,13 @@
     "martha"
    ],
    "children": [
-    "dolly",
-    "miggs",
-    "sim"
+    "dolly"
    ],
    "note": "A locksmith’s household: the master and mistress, their daughter, their maid and their apprentice.",
-   "also": []
+   "also": [
+    "miggs",
+    "sim"
+   ]
   },
   {
    "id": "haredales",
@@ -54,9 +58,10 @@
    "id": "chesters",
    "title": "The Chesters",
    "place": "The Temple, London",
-   "parents": [],
+   "parents": [
+    "chester"
+   ],
    "children": [
-    "chester",
     "edward"
    ],
    "note": "A father and son who do not understand each other.",
@@ -70,11 +75,12 @@
     "widow"
    ],
    "children": [
-    "barnaby",
-    "grip"
+    "barnaby"
    ],
    "note": "A widowed mother, her son and his raven.",
-   "also": []
+   "also": [
+    "grip"
+   ]
   },
   {
    "id": "protestant",
@@ -90,22 +96,11 @@
    "also": []
   },
   {
-   "id": "rioters",
-   "title": "The Rioters",
-   "place": "Streets of London",
-   "parents": [],
-   "children": [
-    "hugh",
-    "dennis"
-   ],
-   "also": [],
-   "note": "Two men who find a cause in the crowd."
-  },
-  {
    "id": "others",
    "title": "Others",
    "parents": [],
    "children": [
+    "dennis",
     "fielding",
     "langdale",
     "mansfield"
@@ -326,7 +321,7 @@
   {
    "id": "hugh",
    "name": "Hugh",
-   "family": "rioters",
+   "family": "maypole",
    "names": [
     "Hugh of the Maypole"
    ],
@@ -335,13 +330,13 @@
   {
    "id": "dennis",
    "name": "Ned Dennis",
-   "family": "rioters",
+   "family": "others",
    "names": [
     "Ned Dennis",
     "Mr. Dennis",
     "Dennis"
    ],
-   "about": "The common hangman of London, cheerful about his trade, who joins the rioters with enthusiasm."
+   "about": "The common hangman of London, cheerful about his trade and proud of it."
   },
   {
    "id": "langdale",
@@ -350,7 +345,7 @@
    "names": [
     "Langdale"
    ],
-   "about": "A vintner and distiller of Holborn Hill whose business is caught up in the riots."
+   "about": "A vintner and distiller of Holborn Hill, a hearty, worthy man."
   },
   {
    "id": "mansfield",
@@ -359,7 +354,7 @@
    "names": [
     "Lord Mansfield"
    ],
-   "about": "The real Lord Chief Justice of England, whose house was sacked in the riots."
+   "about": "The real Lord Chief Justice of England, whom many in the crowd believe to favor Catholics."
   },
   {
    "id": "fielding",

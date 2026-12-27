@@ -1,0 +1,659 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "trail": false,
+ "today": "world",
+ "description": "Dickens’s London from the Limehouse waterside to Holloway and the West End, and up the Thames to the locks.",
+ "start": "thames",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "river",
+   "The working river",
+   [
+    "River"
+   ]
+  ],
+  [
+   "city",
+   "The City and the Temple",
+   [
+    "City"
+   ]
+  ],
+  [
+   "north",
+   "North London",
+   [
+    "North"
+   ]
+  ],
+  [
+   "west",
+   "The West End and Westminster",
+   [
+    "West"
+   ]
+  ],
+  [
+   "east",
+   "Downriver",
+   [
+    "East"
+   ]
+  ],
+  [
+   "upriver",
+   "Up the Thames",
+   [
+    "Upriver"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "thames",
+   "name": "The Thames between Southwark and London Bridges",
+   "lat": 51.5085,
+   "lon": -0.0915,
+   "region": "River",
+   "names": [
+    "Southwark Bridge",
+    "London Bridge"
+   ],
+   "about": "Where the story opens, with a boat on the muddy water as evening comes on.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "limehouse",
+   "name": "Limehouse and the waterside",
+   "lat": 51.5095,
+   "lon": -0.036,
+   "region": "River",
+   "names": [
+    "Limehouse Hole",
+    "Limehouse",
+    "Six Jolly Fellowship Porters"
+   ],
+   "about": "The riverside quarter of the Six Jolly Fellowship Porters and the sailors’ shops. Placed roughly.",
+   "approx": true,
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5128,
+   "lon": -0.1108,
+   "region": "City",
+   "names": [
+    "the Temple"
+   ],
+   "about": "Lawyers’ courts off Fleet Street, where Lightwood has his office and Wrayburn shares his chambers.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "mincing",
+   "name": "Mincing Lane",
+   "lat": 51.511,
+   "lon": -0.0818,
+   "region": "City",
+   "names": [
+    "Mincing Lane"
+   ],
+   "about": "The City street where Reginald Wilfer works as a clerk.",
+   "zoom": 15
+  },
+  {
+   "id": "maryaxe",
+   "name": "Saint Mary Axe",
+   "lat": 51.515,
+   "lon": -0.0805,
+   "region": "City",
+   "names": [
+    "Saint Mary Axe"
+   ],
+   "about": "A narrow City street with the office of Pubsey and Co.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell",
+   "lat": 51.5232,
+   "lon": -0.1055,
+   "region": "North",
+   "names": [
+    "Clerkenwell"
+   ],
+   "about": "Mr. Venus has his shop of bones and stuffed creatures in a dim street here.",
+   "zoom": 14
+  },
+  {
+   "id": "bower",
+   "name": "Boffin’s Bower",
+   "lat": 51.545,
+   "lon": -0.1255,
+   "region": "North",
+   "names": [
+    "Boffin’s Bower",
+    "Harmony Jail",
+    "Maiden Lane"
+   ],
+   "about": "The old house among the dust heaps, up Maiden Lane beyond Battle Bridge. Placed roughly.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "holloway",
+   "name": "Holloway",
+   "lat": 51.553,
+   "lon": -0.117,
+   "region": "North",
+   "names": [
+    "Holloway"
+   ],
+   "about": "The northern suburb where the Wilfers live and let rooms.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "cavendish",
+   "name": "The corner house near Cavendish Square",
+   "lat": 51.517,
+   "lon": -0.144,
+   "region": "West",
+   "names": [
+    "Cavendish Square"
+   ],
+   "about": "A great house with a one-legged man’s stall at its corner. Placed roughly.",
+   "approx": true,
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "portman",
+   "name": "Portman Square",
+   "lat": 51.5158,
+   "lon": -0.157,
+   "region": "West",
+   "names": [
+    "Portman Square"
+   ],
+   "about": "The Podsnaps live in a shady corner beside the square.",
+   "zoom": 15
+  },
+  {
+   "id": "stucconia",
+   "name": "Stucconia, the Veneerings’ quarter",
+   "lat": 51.515,
+   "lon": -0.172,
+   "region": "West",
+   "names": [
+    "Stucconia"
+   ],
+   "about": "A new district of stucco houses, where the Veneerings give their dinners. Placed roughly.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 13
+  },
+  {
+   "id": "sackville",
+   "name": "Sackville Street, Piccadilly",
+   "lat": 51.5098,
+   "lon": -0.1385,
+   "region": "West",
+   "names": [
+    "Sackville Street"
+   ],
+   "about": "The Lammles’ fashionable address.",
+   "zoom": 15
+  },
+  {
+   "id": "dukestreet",
+   "name": "Duke Street, Saint James’s",
+   "lat": 51.5077,
+   "lon": -0.1368,
+   "region": "West",
+   "names": [
+    "Duke Street"
+   ],
+   "about": "Twemlow’s lodgings over a livery stable.",
+   "zoom": 15
+  },
+  {
+   "id": "smithsquare",
+   "name": "Church Street, Smith Square",
+   "lat": 51.4962,
+   "lon": -0.1266,
+   "region": "West",
+   "names": [
+    "Smith Square"
+   ],
+   "about": "A small street by the church in Smith Square, near Millbank, where a dolls’ dressmaker lives.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.483,
+   "lon": -0.0075,
+   "region": "East",
+   "names": [
+    "Greenwich"
+   ],
+   "about": "The riverside town below London, known for its fish dinners.",
+   "zoom": 13
+  },
+  {
+   "id": "blackheath",
+   "name": "Blackheath",
+   "lat": 51.47,
+   "lon": 0.0085,
+   "region": "East",
+   "names": [
+    "Blackheath"
+   ],
+   "about": "Open heath and quiet villas south of Greenwich.",
+   "zoom": 13
+  },
+  {
+   "id": "brentford",
+   "name": "Brentford",
+   "lat": 51.4838,
+   "lon": -0.3085,
+   "region": "Upriver",
+   "names": [
+    "Brentford"
+   ],
+   "about": "A muddy riverside town west of London, home of Betty Higden and her mangle.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton",
+   "lat": 51.4128,
+   "lon": -0.3615,
+   "region": "Upriver",
+   "names": [
+    "Hampton"
+   ],
+   "about": "A village on the Thames where two young lawyers once kept a cottage.",
+   "zoom": 13
+  },
+  {
+   "id": "plashwater",
+   "name": "Plashwater Weir Mill Lock",
+   "lat": 51.55,
+   "lon": -0.81,
+   "region": "Upriver",
+   "names": [
+    "Plashwater Weir Mill Lock",
+    "Plashwater"
+   ],
+   "about": "A lock on the upper river. Dickens’s name for it is invented; placed roughly.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "shanklin",
+   "name": "Shanklin, Isle of Wight",
+   "lat": 50.628,
+   "lon": -1.178,
+   "region": "Beyond",
+   "names": [
+    "Shanklin"
+   ],
+   "about": "A seaside village with long sands, a place for wedding trips.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "thames"
+  ],
+  [
+   3,
+   null,
+   "stucconia"
+  ],
+  [
+   4,
+   null,
+   "limehouse"
+  ],
+  [
+   5,
+   null,
+   "holloway"
+  ],
+  [
+   6,
+   null,
+   "cavendish"
+  ],
+  [
+   7,
+   null,
+   "limehouse"
+  ],
+  [
+   8,
+   null,
+   "clerkenwell"
+  ],
+  [
+   9,
+   null,
+   "temple"
+  ],
+  [
+   10,
+   null,
+   "bower"
+  ],
+  [
+   11,
+   null,
+   "stucconia"
+  ],
+  [
+   11,
+   "on the sands at Shanklin",
+   "shanklin"
+  ],
+  [
+   12,
+   null,
+   "portman"
+  ],
+  [
+   13,
+   null,
+   "temple"
+  ],
+  [
+   14,
+   null,
+   "limehouse"
+  ],
+  [
+   15,
+   null,
+   "limehouse"
+  ],
+  [
+   16,
+   null,
+   "bower"
+  ],
+  [
+   17,
+   "lying in such complicated back settlements",
+   "brentford"
+  ],
+  [
+   18,
+   null,
+   "cavendish"
+  ],
+  [
+   20,
+   "a certain little blind square",
+   "smithsquare"
+  ],
+  [
+   21,
+   null,
+   "smithsquare"
+  ],
+  [
+   22,
+   null,
+   "stucconia"
+  ],
+  [
+   22,
+   "driven furiously to Duke Street",
+   "dukestreet"
+  ],
+  [
+   24,
+   null,
+   "sackville"
+  ],
+  [
+   25,
+   null,
+   "temple"
+  ],
+  [
+   26,
+   null,
+   "cavendish"
+  ],
+  [
+   27,
+   null,
+   "cavendish"
+  ],
+  [
+   27,
+   "And be sure you treat this lovely",
+   "greenwich"
+  ],
+  [
+   28,
+   "raised the latch",
+   "brentford"
+  ],
+  [
+   31,
+   null,
+   "limehouse"
+  ],
+  [
+   35,
+   null,
+   "dukestreet"
+  ],
+  [
+   37,
+   null,
+   "maryaxe"
+  ],
+  [
+   39,
+   null,
+   "limehouse"
+  ],
+  [
+   40,
+   null,
+   "holloway"
+  ],
+  [
+   41,
+   null,
+   "cavendish"
+  ],
+  [
+   42,
+   null,
+   "bower"
+  ],
+  [
+   43,
+   null,
+   "bower"
+  ],
+  [
+   44,
+   "In the pleasant towns of Chertsey",
+   "hampton"
+  ],
+  [
+   44,
+   "the lock-house",
+   "plashwater"
+  ],
+  [
+   46,
+   null,
+   "smithsquare"
+  ],
+  [
+   47,
+   null,
+   "temple"
+  ],
+  [
+   50,
+   null,
+   "clerkenwell"
+  ],
+  [
+   51,
+   null,
+   "cavendish"
+  ],
+  [
+   52,
+   null,
+   "mincing"
+  ],
+  [
+   52,
+   "walk to Holloway",
+   "holloway"
+  ],
+  [
+   55,
+   null,
+   "plashwater"
+  ],
+  [
+   56,
+   null,
+   "cavendish"
+  ],
+  [
+   57,
+   null,
+   "bower"
+  ],
+  [
+   58,
+   null,
+   "holloway"
+  ],
+  [
+   58,
+   "dinner in the very room of the very hotel",
+   "greenwich"
+  ],
+  [
+   60,
+   null,
+   "plashwater"
+  ],
+  [
+   61,
+   null,
+   "plashwater"
+  ],
+  [
+   63,
+   null,
+   "maryaxe"
+  ],
+  [
+   65,
+   null,
+   "blackheath"
+  ],
+  [
+   68,
+   null,
+   "bower"
+  ],
+  [
+   69,
+   null,
+   "plashwater"
+  ],
+  [
+   71,
+   null,
+   "stucconia"
+  ]
+ ],
+ "routes": [
+  [
+   27,
+   "And be sure you treat this lovely",
+   [
+    "mincing",
+    "greenwich"
+   ],
+   "Bella and her father slip away to Greenwich"
+  ],
+  [
+   44,
+   "In the pleasant towns of Chertsey",
+   [
+    "brentford",
+    "hampton",
+    "plashwater"
+   ],
+   "Betty Higden’s road up the river"
+  ]
+ ],
+ "mentions": []
+}

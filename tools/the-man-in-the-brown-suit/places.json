@@ -1,0 +1,534 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Christie",
+ "description": "Anne’s way from London to the Cape, and north by train to Rhodesia and the Rand.",
+ "start": "paris",
+ "today": "world",
+ "trail": true,
+ "view": {
+  "center": [
+   14,
+   8
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "europe",
+   "France",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "atlantic",
+   "The voyage out",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "cape",
+   "South Africa",
+   [
+    "South Africa"
+   ]
+  ],
+  [
+   "north",
+   "Rhodesia and beyond",
+   [
+    "Rhodesia and beyond"
+   ]
+  ],
+  [
+   "america",
+   "South America",
+   [
+    "South America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where Anne goes to look for adventure, and finds it on the Underground.",
+   "major": true
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow",
+   "lat": 51.572,
+   "lon": -0.776,
+   "region": "England",
+   "names": [
+    "Marlow"
+   ],
+   "about": "A town on the Thames, where Sir Eustace’s Mill House stands. The house is invented; the town is real."
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port for the mail boats to South Africa."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the Prologue opens, in a dancer’s dressing room.",
+   "major": true
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.553,
+   "lon": 7.017,
+   "region": "Europe",
+   "names": [
+    "Cannes"
+   ],
+   "about": "On the French Riviera, where Sir Eustace likes to spend the winter."
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.649,
+   "lon": -16.908,
+   "region": "Atlantic",
+   "names": [
+    "Madeira"
+   ],
+   "about": "The first port of call on the voyage out."
+  },
+  {
+   "id": "tenerife",
+   "name": "Peak of Tenerife",
+   "lat": 28.272,
+   "lon": -16.643,
+   "region": "Atlantic",
+   "names": [
+    "Tenerife"
+   ],
+   "about": "The great volcano of the Canary Islands, seen from the deck."
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "South Africa",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "Where the voyage ends, under Table Mountain.",
+   "major": true
+  },
+  {
+   "id": "muizenberg",
+   "name": "Muizenberg",
+   "lat": -34.108,
+   "lon": 18.47,
+   "region": "South Africa",
+   "names": [
+    "Muizenberg"
+   ],
+   "about": "A seaside suburb of Cape Town, with surf bathing and villas on the mountainside."
+  },
+  {
+   "id": "hexriver",
+   "name": "Hex River Pass",
+   "lat": -33.47,
+   "lon": 19.65,
+   "region": "South Africa",
+   "names": [
+    "Hex River"
+   ],
+   "about": "Where the line north climbs through the mountains.",
+   "approx": true
+  },
+  {
+   "id": "karoo",
+   "name": "The Karoo",
+   "lat": -32.35,
+   "lon": 22.58,
+   "region": "South Africa",
+   "names": [
+    "Karoo"
+   ],
+   "about": "A dry plateau of stones and scrub.",
+   "approx": true
+  },
+  {
+   "id": "deaar",
+   "name": "De Aar",
+   "lat": -30.65,
+   "lon": 24.012,
+   "region": "South Africa",
+   "names": [
+    "De Aar"
+   ],
+   "about": "A railway junction on the way north."
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.738,
+   "lon": 24.763,
+   "region": "South Africa",
+   "names": [
+    "Kimberley"
+   ],
+   "about": "The diamond town, home of De Beers.",
+   "major": true
+  },
+  {
+   "id": "mafeking",
+   "name": "Mafeking",
+   "lat": -25.865,
+   "lon": 25.644,
+   "region": "South Africa",
+   "names": [
+    "Mafeking"
+   ],
+   "about": "A station on the line to Rhodesia, now Mahikeng."
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.204,
+   "lon": 28.047,
+   "region": "South Africa",
+   "names": [
+    "Johannesburg",
+    "Jo’burg"
+   ],
+   "about": "The gold city of the Rand, on the brink of armed revolt in 1922.",
+   "major": true
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.747,
+   "lon": 28.188,
+   "region": "South Africa",
+   "names": [
+    "Pretoria"
+   ],
+   "about": "The administrative capital, where an official would like Sir Eustace to go."
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.022,
+   "region": "South Africa",
+   "names": [
+    "Durban"
+   ],
+   "about": "A port on the east coast, where the mail boat goes on after Cape Town."
+  },
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "lat": -20.15,
+   "lon": 28.583,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Bulawayo"
+   ],
+   "about": "A railway town in Southern Rhodesia, now Zimbabwe."
+  },
+  {
+   "id": "matopos",
+   "name": "The Matopos",
+   "lat": -20.549,
+   "lon": 28.509,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Matoppos"
+   ],
+   "about": "Granite hills of piled boulders, where Cecil Rhodes is buried."
+  },
+  {
+   "id": "falls",
+   "name": "Victoria Falls",
+   "lat": -17.925,
+   "lon": 25.857,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Victoria Falls",
+    "the falls"
+   ],
+   "about": "The great falls of the Zambesi, with the railway bridge below them and a hotel nearby.",
+   "major": true
+  },
+  {
+   "id": "livingstone",
+   "name": "Livingstone",
+   "lat": -17.851,
+   "lon": 25.854,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Livingstone"
+   ],
+   "about": "A small town on the north bank of the Zambesi, in what is now Zambia."
+  },
+  {
+   "id": "beira",
+   "name": "Beira",
+   "lat": -19.844,
+   "lon": 34.839,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Beira"
+   ],
+   "about": "A port in Portuguese East Africa, now Mozambique, with boats for England."
+  },
+  {
+   "id": "brokenhill",
+   "name": "Broken Hill",
+   "lat": -14.446,
+   "lon": 28.446,
+   "region": "Rhodesia and beyond",
+   "names": [
+    "Broken Hill"
+   ],
+   "about": "The mine where an ancient skull was found, now Kabwe in Zambia."
+  },
+  {
+   "id": "guiana",
+   "name": "British Guiana",
+   "lat": 5.9,
+   "lon": -60.2,
+   "region": "South America",
+   "names": [
+    "British Guiana"
+   ],
+   "about": "Now Guyana. Two young prospectors in Colonel Race’s story searched its jungles for diamonds.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   "It was early in January",
+   "london"
+  ],
+  [
+   8,
+   "A quarter of an hour later",
+   "marlow"
+  ],
+  [
+   9,
+   "It was too late to hand in",
+   "london"
+  ],
+  [
+   10,
+   null,
+   "cannes"
+  ],
+  [
+   10,
+   "Three days later",
+   "london"
+  ],
+  [
+   11,
+   "We reached Madeira about midday",
+   "madeira"
+  ],
+  [
+   11,
+   "You can see the Grand Peak",
+   "tenerife"
+  ],
+  [
+   19,
+   null,
+   "capetown"
+  ],
+  [
+   20,
+   "I caught a fast train to Muizenberg",
+   "muizenberg"
+  ],
+  [
+   22,
+   "I drove to the hotel",
+   "capetown"
+  ],
+  [
+   24,
+   "the beauty of the Hex River Pass",
+   "hexriver"
+  ],
+  [
+   24,
+   "We have just left Kimberley",
+   "kimberley"
+  ],
+  [
+   25,
+   "I sent a long cable from De Aar",
+   "deaar"
+  ],
+  [
+   26,
+   "We arrived at Bulawayo early",
+   "bulawayo"
+  ],
+  [
+   26,
+   "we drove to the Matoppos",
+   "matopos"
+  ],
+  [
+   26,
+   "We walked from the train to the hotel",
+   "falls"
+  ],
+  [
+   29,
+   "That was the way I came into Livingstone",
+   "livingstone"
+  ],
+  [
+   30,
+   "It was the night of our arrival",
+   "falls"
+  ],
+  [
+   31,
+   null,
+   "johannesburg"
+  ],
+  [
+   32,
+   "As soon as I got to Kimberley",
+   "kimberley"
+  ],
+  [
+   33,
+   "Pagett has arrived",
+   "johannesburg"
+  ],
+  [
+   37,
+   "we started for Cape Town",
+   "capetown"
+  ],
+  [
+   37,
+   "the big villa at Muizenberg",
+   "muizenberg"
+  ],
+  [
+   38,
+   "We still live on the island",
+   "falls"
+  ]
+ ],
+ "routes": [
+  [
+   9,
+   "On the 17th from Southampton",
+   [
+    "london",
+    "southampton",
+    "madeira",
+    "capetown"
+   ],
+   "By mail boat to the Cape"
+  ],
+  [
+   25,
+   "I thoroughly enjoyed the journey",
+   [
+    "capetown",
+    "hexriver",
+    "karoo",
+    "deaar",
+    "kimberley",
+    "mafeking",
+    "bulawayo"
+   ],
+   "By train to Rhodesia"
+  ],
+  [
+   26,
+   "Our train went at nine o’clock",
+   [
+    "bulawayo",
+    "falls"
+   ],
+   "On to the Victoria Falls"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Broken Hill Mine in Northern Rhodesia",
+   "brokenhill"
+  ],
+  [
+   15,
+   "British Guiana jungles",
+   "guiana"
+  ]
+ ]
+}

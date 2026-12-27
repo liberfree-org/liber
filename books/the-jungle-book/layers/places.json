@@ -1,0 +1,517 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The jungle, the seal beaches, and the army camps of the seven stories.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "seeonee",
+ "trail": false,
+ "author": "Kipling",
+ "view": {
+  "center": [
+   80,
+   23
+  ],
+  "zoom": 3.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "seeonee",
+   "name": "The Seeonee hills",
+   "lat": 22.09,
+   "lon": 79.55,
+   "region": "Central India",
+   "about": "Home of the wolf pack: the Seoni district, in today’s Madhya Pradesh.",
+   "major": true,
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "waingunga",
+   "name": "Waingunga River",
+   "lat": 21.9,
+   "lon": 79.75,
+   "region": "Central India",
+   "about": "The Wainganga, which rises in the Seoni country. Shere Khan’s hunting ground.",
+   "approx": true,
+   "named": [
+    "c002-p0009",
+    "c004-p0018"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "khanhiwara",
+   "name": "Khanhiwara",
+   "lat": 22.0,
+   "lon": 79.7,
+   "region": "Central India",
+   "about": "The market town near Mowgli’s village. Kanhiwara is a real village near Seoni.",
+   "approx": true,
+   "named": [
+    "c004-p0025"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "oodeypore",
+   "name": "Oodeypore",
+   "lat": 24.58,
+   "lon": 73.68,
+   "region": "Western India",
+   "about": "Udaipur, in Rajasthan. Bagheera was born in the cages of the King’s Palace there.",
+   "named": [
+    "c002-p0088"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "st-paul",
+   "name": "St. Paul Island",
+   "lat": 57.18,
+   "lon": -170.28,
+   "region": "Bering Sea",
+   "about": "One of the Pribilof Islands, off Alaska, where the fur seals breed.",
+   "major": true,
+   "zoom": 6,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "novastoshnah",
+   "name": "Novastoshnah (North East Point)",
+   "lat": 57.25,
+   "lon": -170.12,
+   "region": "Bering Sea",
+   "about": "The great seal beach at the northeast tip of St. Paul.",
+   "approx": true,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "walrus",
+   "name": "Walrus Islet",
+   "lat": 57.18,
+   "lon": -169.94,
+   "region": "Bering Sea",
+   "about": "A low rock off St. Paul where the walruses haul out.",
+   "named": [
+    "c005-p0052"
+   ],
+   "first": "c005-p0052"
+  },
+  {
+   "id": "otter",
+   "name": "Otter Island",
+   "lat": 57.05,
+   "lon": -170.4,
+   "region": "Bering Sea",
+   "about": "A small island just south of St. Paul.",
+   "named": [
+    "c005-p0012"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "copper",
+   "name": "Copper Island",
+   "lat": 54.75,
+   "lon": 167.75,
+   "region": "Far seas",
+   "about": "Medny, one of Russia’s Commander Islands.",
+   "named": [
+    "c005-p0076"
+   ],
+   "first": "c005-p0076"
+  },
+  {
+   "id": "juan",
+   "name": "Juan Fernandez",
+   "lat": -33.65,
+   "lon": -78.85,
+   "region": "Far seas",
+   "about": "Islands in the Pacific off Chile.",
+   "named": [
+    "c005-p0032"
+   ],
+   "first": "c005-p0032"
+  },
+  {
+   "id": "masafuera",
+   "name": "Masafuera",
+   "lat": -33.77,
+   "lon": -80.79,
+   "region": "Far seas",
+   "about": "The outer island of the Juan Fernandez group, once crowded with fur seals.",
+   "named": [
+    "c005-p0072"
+   ],
+   "first": "c005-p0072"
+  },
+  {
+   "id": "galapagos",
+   "name": "Galapagos Islands",
+   "lat": -0.6,
+   "lon": -90.5,
+   "region": "Far seas",
+   "about": "On the Equator, west of South America.",
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "kerguelen",
+   "name": "Kerguelen Island",
+   "lat": -49.3,
+   "lon": 69.5,
+   "region": "Far seas",
+   "about": "A cold, stormy island in the southern Indian Ocean.",
+   "named": [
+    "c005-p0069"
+   ],
+   "first": "c005-p0069"
+  },
+  {
+   "id": "georgia",
+   "name": "South Georgia",
+   "lat": -54.4,
+   "lon": -36.7,
+   "region": "Far seas",
+   "about": "The story’s “Georgia Islands”, in the far South Atlantic.",
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "gough",
+   "name": "Gough Island",
+   "lat": -40.32,
+   "lon": -9.94,
+   "region": "Far seas",
+   "about": "A lonely island in the South Atlantic.",
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "bouvet",
+   "name": "Bouvet Island",
+   "lat": -54.42,
+   "lon": 3.35,
+   "region": "Far seas",
+   "about": "A speck of ice and rock in the far South Atlantic.",
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "crozet",
+   "name": "Crozet Islands",
+   "lat": -46.4,
+   "lon": 51.7,
+   "region": "Far seas",
+   "about": "Islands in the southern Indian Ocean; the story calls them the Crossets.",
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "corrientes",
+   "name": "Cape Corientes",
+   "lat": -38.0,
+   "lon": -57.53,
+   "region": "Far seas",
+   "about": "Probably Cape Corrientes on the coast of Argentina.",
+   "approx": true,
+   "named": [
+    "c005-p0070"
+   ],
+   "first": "c005-p0070"
+  },
+  {
+   "id": "segowlee",
+   "name": "Segowlee",
+   "lat": 26.78,
+   "lon": 84.73,
+   "region": "Northern India",
+   "about": "Sugauli, in Bihar, once a British army station. The home of Rikki-tikki’s bungalow.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "garo",
+   "name": "The Garo hills",
+   "lat": 25.5,
+   "lon": 90.35,
+   "region": "Eastern India",
+   "about": "Forested hills in today’s Meghalaya, where wild elephants were caught.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "dihang",
+   "name": "Dihang River",
+   "lat": 28.0,
+   "lon": 95.3,
+   "region": "Eastern India",
+   "about": "The upper Brahmaputra, in today’s Arunachal Pradesh.",
+   "approx": true,
+   "named": [
+    "c007-p0044"
+   ],
+   "first": "c007-p0044"
+  },
+  {
+   "id": "cawnpore",
+   "name": "Cawnpore",
+   "lat": 26.45,
+   "lon": 80.35,
+   "region": "Northern India",
+   "about": "Kanpur, where the army kept elephant lines.",
+   "named": [
+    "c007-p0010"
+   ],
+   "first": "c007-p0010"
+  },
+  {
+   "id": "moulmein",
+   "name": "Moulmein",
+   "lat": 16.49,
+   "lon": 97.63,
+   "region": "Burma",
+   "about": "Mawlamyine, in Myanmar, a port famous for its teak yards.",
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "magdala",
+   "name": "Magdala",
+   "lat": 11.35,
+   "lon": 39.3,
+   "region": "Ethiopia",
+   "about": "Mountain fortress stormed by a British army in 1868.",
+   "approx": true,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "ali-musjid",
+   "name": "Ali Musjid",
+   "lat": 34.03,
+   "lon": 71.26,
+   "region": "Northwest frontier",
+   "about": "A fort in the Khyber Pass.",
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "pindi",
+   "name": "Rawal Pindi",
+   "lat": 33.6,
+   "lon": 73.05,
+   "region": "Northwest frontier",
+   "about": "Rawalpindi, a great army station, now in Pakistan.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "hapur",
+   "name": "Hapur",
+   "lat": 28.73,
+   "lon": 77.78,
+   "region": "Northern India",
+   "about": "A town east of Delhi, home of the two gun bullocks.",
+   "named": [
+    "c008-p0063"
+   ],
+   "first": "c008-p0063"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "seeonee"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "waingunga"
+  },
+  {
+   "at": "c002-p0088",
+   "kind": "mention",
+   "place": "oodeypore"
+  },
+  {
+   "at": "c004-p0025",
+   "kind": "mention",
+   "place": "khanhiwara"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "novastoshnah"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "otter"
+  },
+  {
+   "at": "c005-p0032",
+   "kind": "mention",
+   "place": "juan"
+  },
+  {
+   "at": "c005-p0034",
+   "kind": "route",
+   "route": [
+    "novastoshnah",
+    "st-paul"
+   ],
+   "label": "The seals’ beaches"
+  },
+  {
+   "at": "c005-p0053",
+   "kind": "mention",
+   "place": "walrus"
+  },
+  {
+   "at": "c005-p0069",
+   "kind": "mention",
+   "place": "kerguelen"
+  },
+  {
+   "at": "c005-p0070",
+   "kind": "route",
+   "route": [
+    "novastoshnah",
+    "galapagos",
+    "georgia",
+    "gough",
+    "bouvet",
+    "crozet"
+   ],
+   "label": "Some of the islands Kotick tries (order approximate)"
+  },
+  {
+   "at": "c005-p0070",
+   "kind": "mention",
+   "place": "corrientes"
+  },
+  {
+   "at": "c005-p0072",
+   "kind": "mention",
+   "place": "masafuera"
+  },
+  {
+   "at": "c005-p0076",
+   "kind": "mention",
+   "place": "copper"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "segowlee"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "garo"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "magdala"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "ali-musjid"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "moulmein"
+  },
+  {
+   "at": "c007-p0010",
+   "kind": "mention",
+   "place": "cawnpore"
+  },
+  {
+   "at": "c007-p0044",
+   "kind": "mention",
+   "place": "dihang"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "pindi"
+  },
+  {
+   "at": "c008-p0063",
+   "kind": "mention",
+   "place": "hapur"
+  }
+ ]
+}

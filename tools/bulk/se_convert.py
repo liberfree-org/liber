@@ -204,7 +204,8 @@ class Book:
                         first.extend(list(ol))
                         break
                 continue
-            if base in SKIP or fname in self.entry.get("skip_files", []):   # skip_files: a page that only held a picture
+            # skip_files: a page that only held a picture. A frontispiece without "images" is the same.
+            if base in SKIP or fname in self.entry.get("skip_files", []) or (base == "frontispiece" and not self.entry.get("images")):
                 continue
             body = ET.parse(self.epub / href).getroot().find(X + "body")
             tops = [c for c in body if tag(c) in ("section", "article")]
@@ -363,9 +364,12 @@ class Book:
             text_td = body[-1] if body else None
             if text_td is None:
                 continue
+            labels = set()
+
             def speech_blocks(el):  # <td><div epub:type="z3998:verse"><p>...</p></div></td> too
                 for c in el:
-                    if tag(c) in ("div", "blockquote"):
+                    if tag(c) in ("div", "blockquote", "header"):  # a header holds a chorus label: "Strophe 1"
+                        labels.update(id(p) for p in c if tag(c) == "header")
                         yield from speech_blocks(c)
                     elif tag(c) in ("p", "table"):
                         yield c
@@ -390,6 +394,8 @@ class Book:
                         self.lines.update({id(c): f"{pid}-l{n:02d}" for n, c in enumerate(spans, 1)})
                     s = self.inner(u, b, True).strip()
                     u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+                    if id(b) in labels:
+                        s = f'<span class="direction">{s}</span>'
                     cls = "speech" if first and persona else "speech cont"
                     out.append(f'<p id="{pid}" class="{cls}">{persona if first else ""}{s}</p>')
                     first = False

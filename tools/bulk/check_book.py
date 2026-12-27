@@ -29,7 +29,7 @@ def source_words(repo):
         for p in root.iter(X + "p"):
             n += len(re.sub(r"↩", "", "".join(p.itertext())).split())
         for td in root.iter(X + "td"):
-            if not td.findall(X + "p"):
+            if td.find(".//" + X + "p") is None:   # paragraphs inside the cell are already counted
                 n += len("".join(td.itertext()).split())
     return n
 

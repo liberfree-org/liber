@@ -1,0 +1,726 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Follow the story across England and beyond as you read.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "audley",
+ "trail": false,
+ "author": "Braddon",
+ "view": {
+  "center": [
+   -1.2,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 2,
+  "maxBounds": [
+   [
+    -20,
+    -50
+   ],
+   [
+    170,
+    66
+   ]
+  ],
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "audley",
+   "name": "Audley Court",
+   "lat": 51.665,
+   "lon": 0.4,
+   "region": "Essex",
+   "about": "Sir Michael’s rambling old house and the village beside it, in Essex.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c001-p0002",
+    "c003-p0001",
+    "c004-p0004",
+    "c007-p0021",
+    "c008-p0001",
+    "c009-p0045",
+    "c013-p0069",
+    "c014-p0028",
+    "c015-p0011",
+    "c016-p0001",
+    "c017-p0005",
+    "c025-p0011",
+    "c026-p0035",
+    "c027-p0057",
+    "c028-p0015",
+    "c030-p0077",
+    "c031-p0001",
+    "c032-p0058",
+    "c033-p0034",
+    "c034-p0069",
+    "c035-p0112",
+    "c037-p0003",
+    "c038-p0004",
+    "c039-p0079",
+    "c041-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "mountstanning",
+   "name": "Mount Stanning",
+   "lat": 51.66,
+   "lon": 0.37,
+   "region": "Essex",
+   "about": "A lonely village on a hilltop, with a small inn called the Castle.",
+   "zoom": 7,
+   "fictional": true,
+   "named": [
+    "c015-p0004",
+    "c016-p0068",
+    "c017-p0060",
+    "c018-p0071",
+    "c019-p0011",
+    "c028-p0037",
+    "c029-p0118",
+    "c030-p0023",
+    "c031-p0031",
+    "c032-p0015",
+    "c033-p0005",
+    "c034-p0006",
+    "c035-p0078",
+    "c038-p0029"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "brentwood",
+   "name": "Brentwood",
+   "lat": 51.62,
+   "lon": 0.305,
+   "region": "Essex",
+   "about": "An Essex market town on the railway to London.",
+   "zoom": 7,
+   "named": [
+    "c017-p0061",
+    "c018-p0071",
+    "c032-p0130",
+    "c033-p0030",
+    "c035-p0101",
+    "c038-p0032",
+    "c039-p0071"
+   ],
+   "first": "c017-p0061"
+  },
+  {
+   "id": "chelmsford",
+   "name": "Chelmsford",
+   "lat": 51.736,
+   "lon": 0.469,
+   "region": "Essex",
+   "about": "The county town of Essex.",
+   "zoom": 7,
+   "named": [
+    "c007-p0023",
+    "c008-p0032",
+    "c009-p0002",
+    "c017-p0061",
+    "c028-p0010",
+    "c029-p0058",
+    "c030-p0008",
+    "c031-p0082",
+    "c033-p0034",
+    "c038-p0070",
+    "c039-p0052"
+   ],
+   "first": "c007-p0023"
+  },
+  {
+   "id": "temple",
+   "name": "Figtree Court, Temple",
+   "lat": 51.512,
+   "lon": -0.11,
+   "region": "London",
+   "about": "Robert Audley’s chambers, among the lawyers of the Temple.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0017",
+    "c007-p0001",
+    "c008-p0007",
+    "c011-p0025",
+    "c012-p0001",
+    "c013-p0029",
+    "c015-p0033",
+    "c016-p0003",
+    "c017-p0005",
+    "c018-p0004",
+    "c019-p0019",
+    "c024-p0004",
+    "c025-p0001",
+    "c027-p0006",
+    "c030-p0071",
+    "c033-p0007",
+    "c035-p0098",
+    "c038-p0012",
+    "c040-p0010"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "westminster",
+   "name": "Bridge Street, Westminster",
+   "lat": 51.501,
+   "lon": -0.125,
+   "region": "London",
+   "about": "A coffeehouse near the Houses of Parliament.",
+   "zoom": 13,
+   "named": []
+  },
+  {
+   "id": "shoreditch",
+   "name": "Shoreditch station",
+   "lat": 51.523,
+   "lon": -0.077,
+   "region": "London",
+   "about": "The London end of the line into Essex.",
+   "zoom": 13,
+   "named": [
+    "c019-p0001",
+    "c026-p0001",
+    "c037-p0005",
+    "c038-p0032"
+   ],
+   "first": "c019-p0001"
+  },
+  {
+   "id": "brompton",
+   "name": "West Brompton",
+   "lat": 51.488,
+   "lon": -0.192,
+   "region": "London",
+   "about": "A western suburb of London, where Mrs. Vincent kept a school.",
+   "zoom": 13,
+   "named": [
+    "c001-p0010",
+    "c007-p0084",
+    "c025-p0073",
+    "c026-p0001",
+    "c027-p0099"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham Grove",
+   "lat": 51.476,
+   "lon": -0.082,
+   "region": "London",
+   "about": "A quiet road in a suburb south of the Thames.",
+   "zoom": 13,
+   "named": [
+    "c026-p0031"
+   ],
+   "first": "c026-p0031"
+  },
+  {
+   "id": "teddington",
+   "name": "Teddington",
+   "lat": 51.428,
+   "lon": -0.325,
+   "region": "London",
+   "about": "A village on the upper Thames, with green lawns running down to the water.",
+   "zoom": 12,
+   "named": [
+    "c041-p0001"
+   ],
+   "first": "c041-h"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.902,
+   "lon": -1.404,
+   "region": "South",
+   "about": "A busy port on the south coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0017",
+    "c007-p0005",
+    "c008-p0008",
+    "c011-p0028",
+    "c012-p0003",
+    "c013-p0001",
+    "c015-p0057",
+    "c019-p0090",
+    "c020-p0003",
+    "c021-p0014",
+    "c022-p0014",
+    "c023-p0036",
+    "c024-p0001",
+    "c025-p0004",
+    "c028-p0008",
+    "c029-p0064",
+    "c034-p0062"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.093,
+   "region": "South",
+   "about": "The naval port where travelers cross to the Isle of Wight.",
+   "zoom": 7,
+   "named": [
+    "c005-p0032",
+    "c006-p0035",
+    "c034-p0029"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "ventnor",
+   "name": "Ventnor",
+   "lat": 50.595,
+   "lon": -1.206,
+   "region": "South",
+   "about": "A seaside town on the Isle of Wight.",
+   "zoom": 7,
+   "named": [
+    "c004-p0029",
+    "c005-h",
+    "c007-p0007",
+    "c008-p0040",
+    "c011-p0026",
+    "c012-p0013",
+    "c013-p0007",
+    "c019-p0089",
+    "c020-p0014",
+    "c021-p0053",
+    "c027-p0004",
+    "c028-p0008",
+    "c029-p0063",
+    "c031-p0100",
+    "c034-p0076",
+    "c036-p0033",
+    "c037-p0059"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "grangeheath",
+   "name": "Grange Heath",
+   "lat": 50.68,
+   "lon": -2.16,
+   "region": "Dorset",
+   "about": "Harcourt Talboys’s square redbrick mansion, near a small Dorset village.",
+   "zoom": 7,
+   "fictional": true,
+   "named": [
+    "c022-p0001",
+    "c024-p0019",
+    "c033-p0025",
+    "c040-p0016"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "wareham",
+   "name": "Wareham",
+   "lat": 50.687,
+   "lon": -2.11,
+   "region": "Dorset",
+   "about": "A small Dorset town with a railway station.",
+   "zoom": 7,
+   "named": [
+    "c022-p0014",
+    "c024-p0001"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.995,
+   "region": "North",
+   "about": "The great port for emigrant ships.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c004-p0017",
+    "c006-p0024",
+    "c012-p0027",
+    "c013-p0005",
+    "c015-p0057",
+    "c018-p0035",
+    "c023-p0051",
+    "c024-p0024",
+    "c029-p0058",
+    "c034-p0064",
+    "c039-p0076",
+    "c040-p0040"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "wildernsea",
+   "name": "Wildernsea",
+   "lat": 53.73,
+   "lon": 0.03,
+   "region": "North",
+   "about": "A bleak little seaport on the Yorkshire coast.",
+   "zoom": 9,
+   "fictional": true,
+   "named": [
+    "c027-p0014",
+    "c028-p0001",
+    "c029-p0071",
+    "c031-p0100",
+    "c034-p0021"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "North",
+   "about": "A Yorkshire spa town, spelled Harrowgate in the book.",
+   "zoom": 7,
+   "named": [
+    "c027-p0011"
+   ],
+   "first": "c027-p0011"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.934,
+   "lon": 30.335,
+   "region": "Abroad",
+   "about": "The capital of Russia.",
+   "zoom": 5,
+   "named": [
+    "c006-p0045",
+    "c007-p0005",
+    "c029-p0002"
+   ],
+   "first": "c006-p0045"
+  },
+  {
+   "id": "villebrumeuse",
+   "name": "Villebrumeuse",
+   "lat": 50.6,
+   "lon": 4.2,
+   "region": "Abroad",
+   "about": "An old, quiet town in Belgium, reached by road from Brussels.",
+   "zoom": 8,
+   "fictional": true,
+   "named": [
+    "c036-p0084",
+    "c037-p0005",
+    "c038-p0001",
+    "c039-p0107",
+    "c041-p0004"
+   ],
+   "first": "c036-p0084"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Abroad",
+   "about": "The Australian port from which the Argus sailed.",
+   "zoom": 4,
+   "named": [
+    "c002-p0005",
+    "c006-p0041",
+    "c012-p0063",
+    "c018-p0041",
+    "c029-p0058",
+    "c040-p0002"
+   ],
+   "first": "c002-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c002-h",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "liverpool"
+   ],
+   "label": "The Argus sails for England"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "ventnor"
+  },
+  {
+   "at": "c005-h",
+   "kind": "route",
+   "route": [
+    "temple",
+    "portsmouth",
+    "ventnor"
+   ],
+   "label": "To the Isle of Wight"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "ventnor"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c007-p0031",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c012-p0010",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c013-p0030",
+   "kind": "route",
+   "route": [
+    "temple",
+    "liverpool"
+   ],
+   "label": "Robert follows George’s trail"
+  },
+  {
+   "at": "c013-p0035",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "mountstanning"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "mountstanning"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c020-p0007",
+   "kind": "route",
+   "route": [
+    "temple",
+    "southampton"
+   ],
+   "label": "To Southampton"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "grangeheath"
+  },
+  {
+   "at": "c022-h",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "wareham",
+    "grangeheath"
+   ],
+   "label": "To Dorsetshire"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c025-p0011",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "brompton"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "wildernsea"
+  },
+  {
+   "at": "c027-h",
+   "kind": "route",
+   "route": [
+    "temple",
+    "wildernsea"
+   ],
+   "label": "North to Yorkshire"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "mountstanning"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "villebrumeuse"
+  },
+  {
+   "at": "c037-h",
+   "kind": "route",
+   "route": [
+    "audley",
+    "villebrumeuse"
+   ],
+   "label": "To Belgium"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "mountstanning"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "grangeheath"
+  },
+  {
+   "at": "c040-p0040",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "teddington"
+  }
+ ]
+}
