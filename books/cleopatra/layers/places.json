@@ -1,0 +1,543 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Harmachis’s journeys along the Nile and around the eastern sea.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines are drawn between stops by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "abouthis",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   29,
+   32
+  ],
+  "zoom": 4.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "abouthis",
+   "name": "Abouthis (Abydos)",
+   "lat": 26.185,
+   "lon": 31.919,
+   "region": "Upper Egypt",
+   "about": "Harmachis’s home, holy to Osiris, with the Temple of Sethi.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c005-p0001",
+    "c006-p0007",
+    "c008-p0001",
+    "c009-h",
+    "c010-p0052",
+    "c011-p0001",
+    "c013-p0002",
+    "c016-p0020",
+    "c018-p0045",
+    "c019-p0052",
+    "c020-p0025",
+    "c021-p0003",
+    "c022-p0036",
+    "c025-p0027",
+    "c030-h",
+    "c031-p0020",
+    "c037-p0005",
+    "c038-h",
+    "c039-p0004"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "tape",
+   "name": "Tápé (Thebes)",
+   "lat": 25.74,
+   "lon": 32.602,
+   "region": "Upper Egypt",
+   "about": "The ancient capital. Across the river lies the Valley of the Kings.",
+   "named": [
+    "c032-h",
+    "c033-p0001",
+    "c035-p0003",
+    "c038-p0040"
+   ],
+   "first": "c032-h"
+  },
+  {
+   "id": "philae",
+   "name": "Philae",
+   "lat": 24.025,
+   "lon": 32.884,
+   "region": "Upper Egypt",
+   "about": "Island sanctuary of Isis at the southern frontier.",
+   "named": [
+    "c005-p0012",
+    "c006-p0019"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 29.849,
+   "lon": 31.255,
+   "region": "Lower Egypt",
+   "about": "The old capital of the White Wall, city of the god Ptah.",
+   "named": [
+    "c007-p0019",
+    "c008-p0001",
+    "c011-p0010",
+    "c013-p0017",
+    "c032-p0005",
+    "c035-h"
+   ],
+   "first": "c007-p0019"
+  },
+  {
+   "id": "pyramid",
+   "name": "The pyramid of Her",
+   "lat": 29.972,
+   "lon": 31.128,
+   "region": "Lower Egypt",
+   "about": "The third pyramid of Giza, built by Menkau-ra, near the Sphinx.",
+   "named": [
+    "c008-p0005",
+    "c022-p0018",
+    "c024-p0004",
+    "c037-p0008"
+   ],
+   "first": "c008-p0005"
+  },
+  {
+   "id": "babylon",
+   "name": "Babylon",
+   "lat": 30.006,
+   "lon": 31.23,
+   "region": "Lower Egypt",
+   "about": "A fortress on the Nile where Old Cairo now stands.",
+   "named": [
+    "c022-p0018"
+   ],
+   "first": "c022-p0018"
+  },
+  {
+   "id": "annu",
+   "name": "Annu (Heliopolis)",
+   "lat": 30.129,
+   "lon": 31.307,
+   "region": "Lower Egypt",
+   "about": "City of the sun god and of learned priests.",
+   "major": true,
+   "named": [
+    "c007-p0019",
+    "c008-h",
+    "c009-p0001",
+    "c011-p0006",
+    "c013-p0003",
+    "c015-p0001",
+    "c018-p0056"
+   ],
+   "first": "c007-p0019"
+  },
+  {
+   "id": "sais",
+   "name": "Sais",
+   "lat": 30.965,
+   "lon": 30.768,
+   "region": "Lower Egypt",
+   "about": "An ancient city of the western Delta.",
+   "named": [
+    "c022-p0018",
+    "c028-p0029"
+   ],
+   "first": "c022-p0018"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.918,
+   "region": "Lower Egypt",
+   "about": "The Ptolemies’ capital on the sea, with the palace, the Museum, and the Pharos.",
+   "major": true,
+   "named": [
+    "c005-p0013",
+    "c006-p0001",
+    "c007-p0015",
+    "c008-p0022",
+    "c009-p0002",
+    "c011-p0031",
+    "c013-h",
+    "c014-p0021",
+    "c015-p0063",
+    "c016-p0002",
+    "c017-p0012",
+    "c018-p0020",
+    "c021-p0025",
+    "c024-p0006",
+    "c027-p0034",
+    "c028-p0007",
+    "c030-p0003",
+    "c032-h",
+    "c033-p0001",
+    "c034-p0015",
+    "c035-p0001",
+    "c037-p0005",
+    "c038-p0027"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "joppa",
+   "name": "Joppa",
+   "lat": 32.054,
+   "lon": 34.752,
+   "region": "The eastern sea",
+   "about": "Ancient port, now part of Tel Aviv.",
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "caesarea",
+   "name": "Caesarea",
+   "lat": 32.5,
+   "lon": 34.892,
+   "region": "The eastern sea",
+   "about": "A harbor on the coast of Judea, named Caesarea only some years after the time of the story.",
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "ptolemais",
+   "name": "Ptolemais",
+   "lat": 32.922,
+   "lon": 35.07,
+   "region": "The eastern sea",
+   "about": "Now Acre.",
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyrus (Tyre)",
+   "lat": 33.271,
+   "lon": 35.196,
+   "region": "The eastern sea",
+   "about": "The old Phoenician port.",
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "berytus",
+   "name": "Berytus",
+   "lat": 33.897,
+   "lon": 35.502,
+   "region": "The eastern sea",
+   "about": "Now Beirut.",
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "heraclea",
+   "name": "Heraclea",
+   "lat": 35.585,
+   "lon": 35.745,
+   "region": "The eastern sea",
+   "about": "A small port on the Syrian coast.",
+   "approx": true,
+   "named": [
+    "c026-p0037"
+   ],
+   "first": "c026-p0037"
+  },
+  {
+   "id": "tarsus",
+   "name": "Tarsus",
+   "lat": 36.918,
+   "lon": 34.893,
+   "region": "Cilicia and Cyprus",
+   "about": "City on the river Cydnus where Antony held court.",
+   "major": true,
+   "named": [
+    "c024-p0019",
+    "c026-p0045",
+    "c030-h",
+    "c033-p0016",
+    "c036-p0042",
+    "c037-p0001"
+   ],
+   "first": "c024-p0019"
+  },
+  {
+   "id": "dinaretum",
+   "name": "Cape Dinaretum",
+   "lat": 35.69,
+   "lon": 34.585,
+   "region": "Cilicia and Cyprus",
+   "about": "The long northeastern tip of Cyprus.",
+   "named": [
+    "c030-p0011"
+   ],
+   "first": "c030-p0011"
+  },
+  {
+   "id": "salamis",
+   "name": "Salamis",
+   "lat": 35.183,
+   "lon": 33.903,
+   "region": "Cilicia and Cyprus",
+   "about": "A port on the east coast of Cyprus.",
+   "named": [
+    "c030-p0025"
+   ],
+   "first": "c030-p0025"
+  },
+  {
+   "id": "actium",
+   "name": "Actium",
+   "lat": 38.953,
+   "lon": 20.734,
+   "region": "Greece and Rome",
+   "about": "The headland in western Greece off which the fleets met.",
+   "named": [
+    "c002-p0001",
+    "c032-p0032",
+    "c033-p0022",
+    "c037-p0016"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "Greece and Rome",
+   "about": "The city whose quarrels decide Egypt’s fate.",
+   "named": [
+    "c006-p0018",
+    "c008-p0014",
+    "c015-p0030",
+    "c018-p0038",
+    "c021-p0003",
+    "c022-p0004",
+    "c025-p0025",
+    "c027-p0058",
+    "c032-p0022",
+    "c034-p0039",
+    "c035-p0034",
+    "c036-p0048",
+    "c037-p0035",
+    "c038-p0055"
+   ],
+   "first": "c006-p0018"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "abouthis"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "route",
+   "route": [
+    "abouthis",
+    "memphis",
+    "annu"
+   ],
+   "label": "Down the Nile to Annu"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "annu"
+  },
+  {
+   "at": "c011-p0042",
+   "kind": "scene",
+   "place": "abouthis"
+  },
+  {
+   "at": "c013-h",
+   "kind": "route",
+   "route": [
+    "abouthis",
+    "alexandria"
+   ],
+   "label": "From Abouthis to Alexandria"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c022-p0018",
+   "kind": "route",
+   "route": [
+    "alexandria",
+    "sais",
+    "babylon",
+    "pyramid"
+   ],
+   "label": "Up the river to the pyramid of Her"
+  },
+  {
+   "at": "c022-p0019",
+   "kind": "scene",
+   "place": "pyramid"
+  },
+  {
+   "at": "c024-p0006",
+   "kind": "route",
+   "route": [
+    "pyramid",
+    "alexandria"
+   ],
+   "label": "Back to Alexandria"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c026-p0037",
+   "kind": "scene",
+   "place": "tarsus"
+  },
+  {
+   "at": "c026-p0037",
+   "kind": "route",
+   "route": [
+    "alexandria",
+    "joppa",
+    "caesarea",
+    "ptolemais",
+    "tyre",
+    "berytus",
+    "heraclea",
+    "tarsus"
+   ],
+   "label": "The fleet sails to meet Antony"
+  },
+  {
+   "at": "c026-p0037",
+   "kind": "mention",
+   "place": "joppa"
+  },
+  {
+   "at": "c030-p0011",
+   "kind": "scene",
+   "place": "dinaretum"
+  },
+  {
+   "at": "c030-p0011",
+   "kind": "route",
+   "route": [
+    "tarsus",
+    "dinaretum"
+   ],
+   "label": "Storm to Cyprus"
+  },
+  {
+   "at": "c030-p0025",
+   "kind": "scene",
+   "place": "salamis"
+  },
+  {
+   "at": "c030-p0025",
+   "kind": "route",
+   "route": [
+    "dinaretum",
+    "salamis",
+    "alexandria",
+    "abouthis"
+   ],
+   "label": "Home by way of Salamis"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "route",
+   "route": [
+    "abouthis",
+    "tape"
+   ],
+   "label": "Up the Nile to Tápé"
+  },
+  {
+   "at": "c032-p0003",
+   "kind": "scene",
+   "place": "tape"
+  },
+  {
+   "at": "c032-p0032",
+   "kind": "mention",
+   "place": "actium"
+  },
+  {
+   "at": "c032-p0042",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c032-p0042",
+   "kind": "route",
+   "route": [
+    "tape",
+    "alexandria"
+   ],
+   "label": "Down to Alexandria"
+  },
+  {
+   "at": "c038-p0027",
+   "kind": "scene",
+   "place": "abouthis"
+  },
+  {
+   "at": "c038-p0027",
+   "kind": "route",
+   "route": [
+    "alexandria",
+    "abouthis"
+   ],
+   "label": "The last journey to Abouthis"
+  }
+ ]
+}

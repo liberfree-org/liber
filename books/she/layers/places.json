@@ -1,0 +1,573 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "The way to Kôr",
+ "description": "From Cambridge to Africa and home again, with the places in the family’s long history.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The book’s invented places are put roughly, and route lines are drawn by hand between stops.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cambridge",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   25,
+   15
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "britain",
+   "about": "Holly’s university, where the story starts.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0002",
+    "c004-p0005",
+    "c005-p0002",
+    "c006-p0039",
+    "c008-p0031",
+    "c010-p0033",
+    "c014-p0009",
+    "c023-p0023"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.754,
+   "lon": -1.254,
+   "region": "britain",
+   "about": "Where a scholar of Exeter College translated the sherd in 1495.",
+   "named": [
+    "c005-p0124"
+   ],
+   "first": "c005-p0124"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "britain",
+   "about": "Where the iron chest waits in a bank.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0001",
+    "c011-p0018",
+    "c013-p0026",
+    "c018-p0007",
+    "c027-p0009"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.971,
+   "region": "britain",
+   "about": "Where the travelers’ whaleboat was built.",
+   "named": [
+    "c006-p0015"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.905,
+   "lon": -1.404,
+   "region": "britain",
+   "about": "An English port for steamers from the Cape.",
+   "named": [
+    "c030-p0026"
+   ],
+   "first": "c030-p0026"
+  },
+  {
+   "id": "brittany",
+   "name": "Brittany",
+   "lat": 48.2,
+   "lon": -2.9,
+   "region": "europe",
+   "about": "Where the family settled after Lombardy.",
+   "named": [
+    "c003-p0020",
+    "c005-p0108"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "lombardy",
+   "name": "Lombardy",
+   "lat": 45.5,
+   "lon": 9.8,
+   "region": "europe",
+   "about": "Home of the family when Charlemagne invaded.",
+   "named": [
+    "c003-p0020",
+    "c005-p0108"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "europe",
+   "about": "Where the family moved from Athens and took the name Vindex.",
+   "named": [
+    "c003-p0020",
+    "c005-p0067",
+    "c019-p0011",
+    "c024-p0035"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.984,
+   "lon": 23.728,
+   "region": "europe",
+   "about": "Where Amenartas at last brought her son.",
+   "named": [
+    "c003-p0020",
+    "c005-p0036",
+    "c019-p0002"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.0,
+   "lon": 31.2,
+   "region": "east",
+   "about": "The land of the Pharaohs, from which Kallikrates and Amenartas fled.",
+   "major": true,
+   "named": [
+    "c003-p0020",
+    "c005-p0036",
+    "c015-p0010",
+    "c019-p0011",
+    "c027-p0025"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "east",
+   "about": "A city Ayesha asks Holly about.",
+   "named": [
+    "c015-p0015"
+   ],
+   "first": "c015-p0015"
+  },
+  {
+   "id": "yaman",
+   "name": "Yaman (Yemen)",
+   "lat": 15.354,
+   "lon": 44.207,
+   "region": "east",
+   "about": "The land in southern Arabia that Ayesha names as her birthplace.",
+   "named": [
+    "c015-p0009",
+    "c019-p0002",
+    "c022-p0047"
+   ],
+   "first": "c015-p0009"
+  },
+  {
+   "id": "tibet",
+   "name": "Tibet",
+   "lat": 31.0,
+   "lon": 88.0,
+   "region": "east",
+   "about": "Named in the Introduction as the place Holly and Leo have gone.",
+   "named": [
+    "c002-p0014"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 45.03,
+   "region": "africa",
+   "about": "The port where an English ship landed Leo’s father.",
+   "named": [
+    "c005-p0027"
+   ],
+   "first": "c005-p0027"
+  },
+  {
+   "id": "madagascar",
+   "name": "Madagascar",
+   "lat": -19.0,
+   "lon": 46.7,
+   "region": "africa",
+   "about": "The island on whose coast Leo’s father was once wrecked.",
+   "named": [
+    "c005-p0027"
+   ],
+   "first": "c005-p0027"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.165,
+   "lon": 39.2,
+   "region": "africa",
+   "about": "The island port for which the travelers sail.",
+   "major": true,
+   "named": [
+    "c005-p0153",
+    "c008-p0004",
+    "c013-p0028"
+   ],
+   "first": "c005-p0153"
+  },
+  {
+   "id": "kilwa",
+   "name": "Kilwa",
+   "lat": -8.96,
+   "lon": 39.52,
+   "region": "africa",
+   "about": "An old trading port on the coast, mentioned for its ruins.",
+   "named": [
+    "c007-p0026"
+   ],
+   "first": "c007-p0026"
+  },
+  {
+   "id": "headland",
+   "name": "The head-shaped rock",
+   "lat": -17.0,
+   "lon": 38.9,
+   "region": "africa",
+   "about": "The landmark of the sherd, north of the Zambesi. Its position is invented and only roughly placed.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "kor",
+   "name": "Kôr",
+   "lat": -16.2,
+   "lon": 36.2,
+   "region": "africa",
+   "about": "The ruined city and its mountain. An invented place, set here only roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0010",
+    "c009-p0022",
+    "c011-p0032",
+    "c013-h",
+    "c014-p0026",
+    "c018-h",
+    "c019-p0013",
+    "c020-p0016",
+    "c021-p0001",
+    "c022-p0056",
+    "c023-p0004",
+    "c024-p0007",
+    "c025-p0007",
+    "c026-p0006",
+    "c027-p0015",
+    "c030-p0011"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "parting",
+   "name": "Where Billali turns back",
+   "lat": -15.4,
+   "lon": 35.6,
+   "region": "africa",
+   "about": "Open country beyond the marshes, placed roughly from the distance to the river.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "zambesi",
+   "name": "Zambesi River",
+   "lat": -17.8,
+   "lon": 35.4,
+   "region": "africa",
+   "about": "The great river (now usually spelled Zambezi) that the travelers make for.",
+   "approx": true,
+   "named": [
+    "c005-p0026",
+    "c009-p0024",
+    "c030-p0023"
+   ],
+   "first": "c005-p0026"
+  },
+  {
+   "id": "delagoa",
+   "name": "Delagoa Bay",
+   "lat": -25.97,
+   "lon": 32.75,
+   "region": "africa",
+   "about": "The bay in Mozambique where Maputo (formerly Lourenço Marques) stands.",
+   "named": [
+    "c003-p0020",
+    "c005-p0122",
+    "c030-p0026"
+   ],
+   "first": "c003-p0020"
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "africa",
+   "about": "The southern tip of the sea route home.",
+   "named": [
+    "c002-p0005",
+    "c030-p0026"
+   ],
+   "first": "c002-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "delagoa"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "lombardy"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c005-p0027",
+   "kind": "mention",
+   "place": "madagascar"
+  },
+  {
+   "at": "c005-p0153",
+   "kind": "route",
+   "route": [
+    "london",
+    "aden",
+    "zanzibar"
+   ],
+   "label": "By sea to Zanzibar (course assumed)"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "headland"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "zanzibar",
+    "headland"
+   ],
+   "label": "South by dhow along the coast"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "mention",
+   "place": "dundee"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "headland"
+  },
+  {
+   "at": "c007-p0015",
+   "kind": "route",
+   "route": [
+    "headland",
+    "kor"
+   ],
+   "label": "Up the river and through the marshes (line approximate)"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "kor"
+  },
+  {
+   "at": "c015-p0009",
+   "kind": "mention",
+   "place": "yaman"
+  },
+  {
+   "at": "c030-p0020",
+   "kind": "route",
+   "route": [
+    "kor",
+    "parting"
+   ],
+   "label": "Out through the marshes with Billali"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "route",
+   "route": [
+    "parting",
+    "zambesi"
+   ],
+   "label": "South to the Zambesi"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "route",
+   "route": [
+    "zambesi",
+    "delagoa"
+   ],
+   "label": "Overland to Delagoa Bay"
+  },
+  {
+   "at": "c030-p0026",
+   "kind": "route",
+   "route": [
+    "delagoa",
+    "cape",
+    "southampton"
+   ],
+   "label": "By steamer round the Cape to England"
+  }
+ ]
+}

@@ -81,7 +81,7 @@ def main():
     sections = []
     for i, s in enumerate(b["sections"], first):
         src = (s.get("listen_url") or "").replace("http://", "https://").replace("www.archive.org", "archive.org")
-        sections.append({"n": i, "title": s["title"].strip(), "src": src, "duration": int(s.get("playtime") or 0)})
+        sections.append({"n": i, "title": (s["title"] or f"Section {i}").strip(), "src": src, "duration": int(s.get("playtime") or 0)})
     rec = {
         "reader": credit,
         "readers": readers,

@@ -5,23 +5,23 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of Villette, grouped by where they belong. Tap a name to read where that person first appears.",
+ "lede": "The people of Villette, grouped by where Lucy meets them.",
  "families": [
   {
    "id": "lucy",
    "title": "Lucy",
-   "place": "Wherever work takes her",
+   "place": "England, then Villette",
    "parents": [],
    "children": [
     "lucy"
    ],
-   "note": "Lucy has no family left and makes her own way.",
+   "note": "The narrator, who makes her own way.",
    "also": []
   },
   {
    "id": "bretton",
    "title": "The Brettons",
-   "place": "Bretton, then Villette",
+   "place": "Bretton",
    "parents": [
     "mrs-bretton"
    ],
@@ -34,7 +34,7 @@
   {
    "id": "home",
    "title": "The Homes",
-   "place": "Bretton, then the Hôtel Crécy, Villette",
+   "place": "Bretton",
    "parents": [
     "mr-home"
    ],
@@ -45,6 +45,17 @@
    "also": []
   },
   {
+   "id": "england",
+   "title": "In England",
+   "place": "The English countryside",
+   "parents": [],
+   "children": [],
+   "note": "Lucy’s life before she leaves.",
+   "also": [
+    "marchmont"
+   ]
+  },
+  {
    "id": "beck",
    "title": "Madame Beck’s school",
    "place": "Rue Fossette, Villette",
@@ -53,13 +64,18 @@
    ],
    "children": [
     "desiree",
+    "fifine",
+    "georgette"
+   ],
+   "note": "The head, her three children, and the people who work there.",
+   "also": [
     "paul",
     "st-pierre",
     "rosine",
+    "goton",
+    "dr-john",
     "pillule"
-   ],
-   "note": "The head, her family and staff, and the doctor she relies on.",
-   "also": []
+   ]
   },
   {
    "id": "fanshawe",
@@ -69,38 +85,53 @@
     "capt-fanshawe"
    ],
    "children": [
-    "ginevra",
+    "ginevra"
+   ],
+   "note": "Ginevra and her father.",
+   "also": [
+    "mrs-cholmondeley",
     "de-hamal"
-   ],
-   "note": "Ginevra, her father and her admirer.",
-   "also": []
+   ]
   },
   {
-   "id": "marchmont",
-   "title": "Miss Marchmont",
-   "place": "Near Bretton, in England",
-   "parents": [],
-   "children": [
-    "marchmont"
-   ],
-   "note": "Lucy’s first employer.",
-   "also": []
-  },
-  {
-   "id": "walravens",
-   "title": "Faubourg Clotilde",
-   "place": "Faubourg Clotilde, Villette",
+   "id": "bass",
+   "title": "The de Bassompierres",
+   "place": "Rue Crécy, Villette",
    "parents": [
-    "walravens"
+    "bassompierre"
    ],
    "children": [
-    "silas"
+    "miss-bass"
    ],
-   "note": "An old lady and her priest.",
+   "note": "Ginevra’s uncle and her cousin.",
    "also": []
+  },
+  {
+   "id": "town",
+   "title": "Around Villette",
+   "place": "Villette",
+   "parents": [],
+   "children": [],
+   "note": "Others Lucy meets in the city.",
+   "also": [
+    "josef",
+    "silas",
+    "walravens"
+   ]
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "paulina",
+   "b": "graham",
+   "ch": 37
+  },
+  {
+   "a": "ginevra",
+   "b": "de-hamal",
+   "ch": 40
+  }
+ ],
  "people": [
   {
    "id": "lucy",
@@ -111,29 +142,26 @@
     "Lucy",
     "Miss Snowe"
    ],
-   "about": "The narrator. A quiet, watchful young Englishwoman with no family and little money, who goes abroad to earn her living and tells her story with a good deal held back."
+   "about": "The narrator. A quiet, watchful young Englishwoman with little money, who goes abroad to earn her living and tells her story with a good deal held back."
   },
   {
    "id": "mrs-bretton",
    "name": "Mrs. Bretton",
    "family": "bretton",
    "names": [
-    "Mrs. Bretton",
-    "my godmother"
+    "Mrs. Bretton"
    ],
-   "about": "Lucy’s godmother, a warm, sensible widow who shows her kindness at the start of the book and again years later."
+   "about": "Lucy’s godmother, a warm, brisk, sensible widow who is very fond of her son."
   },
   {
    "id": "graham",
-   "name": "Dr. John Graham Bretton",
+   "name": "Graham Bretton",
    "family": "bretton",
    "names": [
     "Graham",
-    "Dr. John",
-    "Dr. Bretton",
     "John Graham Bretton"
    ],
-   "about": "Mrs. Bretton’s handsome, good-humoured son, a young doctor. Lucy first knows him as a boy, and later in Villette under another name."
+   "about": "Mrs. Bretton’s son, sixteen when the book opens: handsome, lively, and a little spoiled."
   },
   {
    "id": "paulina",
@@ -141,32 +169,63 @@
    "family": "home",
    "names": [
     "Paulina",
-    "Polly",
-    "Missy",
-    "Miss de Bassompierre"
+    "Polly"
    ],
-   "about": "A tiny, intense, motherless child when she first comes to Bretton, devoted to her father. She grows into a delicate, spirited young woman."
+   "about": "A tiny, intense little girl who comes to stay at Bretton after her mother’s death, devoted to her father."
   },
   {
    "id": "mr-home",
    "name": "Mr. Home",
    "family": "home",
    "names": [
-    "Mr. Home",
-    "Count de Bassompierre",
-    "M. de Bassompierre"
+    "Mr. Home"
    ],
-   "about": "Paulina’s father, a reserved gentleman who later turns out to hold a continental title."
+   "about": "Paulina’s father, a reserved, warm-hearted man of Scottish and French descent with a taste for science."
+  },
+  {
+   "id": "marchmont",
+   "name": "Miss Marchmont",
+   "family": "england",
+   "names": [
+    "Miss Marchmont"
+   ],
+   "about": "An elderly lady disabled by rheumatism, who asks Lucy to be her companion and nurse."
   },
   {
    "id": "mme-beck",
    "name": "Madame Beck",
    "family": "beck",
    "names": [
-    "Madame Beck",
-    "Madame"
+    "Madame Beck"
    ],
-   "about": "The head of the pensionnat in the Rue Fossette. Calm, efficient and secretive, she runs her school by watching and listening."
+   "about": "The head of the pensionnat in the Rue Fossette. Calm, efficient, and secretive, she runs her school by watching and listening."
+  },
+  {
+   "id": "desiree",
+   "name": "Désirée Beck",
+   "family": "beck",
+   "names": [
+    "Désirée"
+   ],
+   "about": "Madame Beck’s eldest daughter, sly and troublesome."
+  },
+  {
+   "id": "fifine",
+   "name": "Fifine Beck",
+   "family": "beck",
+   "names": [
+    "Fifine"
+   ],
+   "about": "Madame Beck’s second daughter, honest, cheerful, and accident-prone."
+  },
+  {
+   "id": "georgette",
+   "name": "Georgette Beck",
+   "family": "beck",
+   "names": [
+    "Georgette"
+   ],
+   "about": "Madame Beck’s youngest child, delicate and affectionate, who becomes fond of Lucy."
   },
   {
    "id": "paul",
@@ -178,17 +237,16 @@
     "Paul Emanuel",
     "Monsieur Paul"
    ],
-   "about": "The school’s professor of literature: small, dark, fiery and quick to take offence. A relation of Madame Beck, he quarrels with Lucy at every turn."
+   "about": "The school’s professor of literature: small, dark, fiery, and quick to take offense. He is a relation of Madame Beck."
   },
   {
    "id": "st-pierre",
    "name": "Mademoiselle St. Pierre",
    "family": "beck",
    "names": [
-    "Mademoiselle St. Pierre",
-    "Zélie St. Pierre"
+    "St. Pierre"
    ],
-   "about": "One of Madame Beck’s teachers. Smooth, capable and sharp-eyed."
+   "about": "The senior teacher, a Parisian, cold and self-seeking but very good at keeping order."
   },
   {
    "id": "rosine",
@@ -197,16 +255,25 @@
    "names": [
     "Rosine"
    ],
-   "about": "The school’s portress, who keeps the door and carries messages."
+   "about": "The school’s portress, pert and pretty, who keeps the door and carries messages."
   },
   {
-   "id": "desiree",
-   "name": "Désirée Beck",
+   "id": "goton",
+   "name": "Goton",
    "family": "beck",
    "names": [
-    "Désirée"
+    "Goton"
    ],
-   "about": "Madame Beck’s young daughter."
+   "about": "The school’s cook, good-natured and friendly to Lucy."
+  },
+  {
+   "id": "dr-john",
+   "name": "Dr. John",
+   "family": "beck",
+   "names": [
+    "Dr. John"
+   ],
+   "about": "The name the school gives to a young English doctor who is called in to attend Madame Beck’s children."
   },
   {
    "id": "pillule",
@@ -215,7 +282,7 @@
    "names": [
     "Dr. Pillule"
    ],
-   "about": "A doctor of the old school, whom Madame Beck calls in when someone is ill at the school."
+   "about": "The family doctor whom Madame Beck usually calls in."
   },
   {
    "id": "ginevra",
@@ -226,7 +293,7 @@
     "Ginevra",
     "Miss Fanshawe"
    ],
-   "about": "A pretty, vain, careless young Englishwoman whom Lucy meets on the crossing. She is sent to Madame Beck’s school and has many admirers."
+   "about": "A pretty, vain, careless young Englishwoman whom Lucy meets on the crossing. She is on her way to Madame Beck’s school."
   },
   {
    "id": "capt-fanshawe",
@@ -235,43 +302,73 @@
    "names": [
     "Captain Fanshawe"
    ],
-   "about": "Ginevra’s father, a half-pay army officer."
+   "about": "Ginevra’s father, a half-pay army officer with a large family."
+  },
+  {
+   "id": "mrs-cholmondeley",
+   "name": "Mrs. Cholmondeley",
+   "family": "fanshawe",
+   "names": [
+    "Mrs. Cholmondeley"
+   ],
+   "about": "A fashionable Englishwoman in Villette who chaperones Ginevra."
   },
   {
    "id": "de-hamal",
-   "name": "Alfred de Hamal",
+   "name": "Colonel de Hamal",
    "family": "fanshawe",
    "names": [
-    "Colonel de Hamal"
+    "Colonel de Hamal",
+    "de Hamal"
    ],
-   "about": "A dashing, rather vain military man who admires Ginevra."
+   "about": "A neat, pretty, well-connected young officer who admires Ginevra."
   },
   {
-   "id": "marchmont",
-   "name": "Miss Marchmont",
-   "family": "marchmont",
+   "id": "bassompierre",
+   "name": "M. de Bassompierre",
+   "family": "bass",
    "names": [
-    "Miss Marchmont"
+    "M. de Bassompierre",
+    "Count de Bassompierre"
    ],
-   "about": "An elderly, crippled lady for whom Lucy works as nurse and companion before leaving England."
+   "about": "Ginevra’s uncle and godfather, who pays her school bills."
   },
   {
-   "id": "walravens",
-   "name": "Madame Walravens",
-   "family": "walravens",
+   "id": "miss-bass",
+   "name": "Miss de Bassompierre",
+   "family": "bass",
    "names": [
-    "Madame Walravens"
+    "Miss de Bassompierre"
    ],
-   "about": "An old, bent, powerful lady living in the Faubourg Clotilde."
+   "about": "The only daughter of M. de Bassompierre and Ginevra’s cousin."
+  },
+  {
+   "id": "josef",
+   "name": "M. Josef Emanuel",
+   "family": "town",
+   "names": [
+    "Josef Emanuel",
+    "M. Josef"
+   ],
+   "about": "A music teacher, M. Paul’s gentle half-brother."
   },
   {
    "id": "silas",
    "name": "Père Silas",
-   "family": "walravens",
+   "family": "town",
    "names": [
     "Père Silas"
    ],
-   "about": "An elderly Catholic priest, gentle in manner, who takes an interest in Lucy."
+   "about": "An elderly French priest in Villette, gentle in manner and devoted to his Church."
+  },
+  {
+   "id": "walravens",
+   "name": "Madame Walravens",
+   "family": "town",
+   "names": [
+    "Madame Walravens"
+   ],
+   "about": "A very old, hunchbacked, sharp-tongued woman living in the old part of the city."
   }
  ]
 }

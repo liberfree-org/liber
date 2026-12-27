@@ -119,8 +119,17 @@
     {
       "id": "people",
       "file": "layers/people.json",
-      "title": "People",
-      "about": "The statesmen, business leaders, and thinkers Wilson discusses. Tap a name to see who they are.",
+      "title": "Who’s who",
+      "about": "The statesmen, business leaders, and thinkers Wilson discusses; tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Words of business, tariffs, and reform politics, such as trusts, schedules, and the direct primary, explained where they first appear on a page.",
       "ai": true,
       "on": false
     },
@@ -167,7 +176,15 @@
     },
     {
       "file": "people.html",
-      "title": "People"
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -181,5 +198,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

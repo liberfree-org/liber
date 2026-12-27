@@ -1,0 +1,806 @@
+{
+ "id": "places",
+ "title": "Map of the ancient world",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "description": "The cities and battlefields of the Lives, from Spain to Babylon.",
+ "author": "Plutarch",
+ "start": "athens",
+ "trail": false,
+ "view": {
+  "center": [
+   22,
+   38
+  ],
+  "zoom": 4,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "greece",
+   "Greece",
+   [
+    "Greece"
+   ]
+  ],
+  [
+   "macedon",
+   "Macedon and the North",
+   [
+    "Macedon and the North"
+   ]
+  ],
+  [
+   "sicily",
+   "Sicily and Africa",
+   [
+    "Sicily and Africa"
+   ]
+  ],
+  [
+   "asia",
+   "Asia Minor",
+   [
+    "Asia Minor"
+   ]
+  ],
+  [
+   "egypt",
+   "Egypt and the East",
+   [
+    "Egypt and the East"
+   ]
+  ],
+  [
+   "gaul",
+   "Gaul and Spain",
+   [
+    "Gaul and Spain"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.49,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "The city of Romulus and of half the Lives.",
+   "major": true
+  },
+  {
+   "id": "veii",
+   "name": "Veii",
+   "lat": 42.02,
+   "lon": 12.39,
+   "region": "Italy",
+   "names": [
+    "Veii"
+   ],
+   "about": "Etruscan city taken by Camillus."
+  },
+  {
+   "id": "cannae",
+   "name": "Cannae",
+   "lat": 41.3,
+   "lon": 16.15,
+   "region": "Italy",
+   "names": [
+    "Cannae"
+   ],
+   "about": "Where Hannibal destroyed a Roman army in 216 BC."
+  },
+  {
+   "id": "capua",
+   "name": "Capua",
+   "lat": 41.08,
+   "lon": 14.25,
+   "region": "Italy",
+   "names": [
+    "Capua"
+   ],
+   "about": "The great city of Campania, where the revolt of Spartacus began."
+  },
+  {
+   "id": "tarentum",
+   "name": "Tarentum",
+   "lat": 40.47,
+   "lon": 17.24,
+   "region": "Italy",
+   "names": [
+    "Tarentum"
+   ],
+   "about": "Greek city that called Pyrrhus to Italy."
+  },
+  {
+   "id": "cremona",
+   "name": "Cremona",
+   "lat": 45.13,
+   "lon": 10.03,
+   "region": "Italy",
+   "names": [
+    "Cremona"
+   ],
+   "about": "Near Bedriacum, where Otho’s army was beaten."
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 37.07,
+   "lon": 15.29,
+   "region": "Sicily and Africa",
+   "names": [
+    "Syracuse"
+   ],
+   "about": "The greatest city of Sicily: scene of the Athenian disaster, of Dion, Timoleon, and Archimedes.",
+   "major": true
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.85,
+   "lon": 10.32,
+   "region": "Sicily and Africa",
+   "names": [
+    "Carthage"
+   ],
+   "about": "Rome’s great rival, destroyed in 146 BC.",
+   "major": true
+  },
+  {
+   "id": "utica",
+   "name": "Utica",
+   "lat": 37.06,
+   "lon": 10.06,
+   "region": "Sicily and Africa",
+   "names": [
+    "Utica"
+   ],
+   "about": "Where Cato the Younger died."
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Egypt and the East",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Alexander’s city, capital of Cleopatra.",
+   "major": true
+  },
+  {
+   "id": "jerusalem",
+   "name": "Judaea",
+   "lat": 31.78,
+   "lon": 35.23,
+   "region": "Egypt and the East",
+   "names": [
+    "Judaea"
+   ],
+   "about": "Entered by Pompey in his eastern campaigns."
+  },
+  {
+   "id": "babylon",
+   "name": "Babylon",
+   "lat": 32.54,
+   "lon": 44.42,
+   "region": "Egypt and the East",
+   "names": [
+    "Babylon"
+   ],
+   "about": "Where Alexander died."
+  },
+  {
+   "id": "susa",
+   "name": "Susa",
+   "lat": 32.19,
+   "lon": 48.25,
+   "region": "Egypt and the East",
+   "names": [
+    "Susa"
+   ],
+   "about": "A capital of the Persian kings."
+  },
+  {
+   "id": "carrhae",
+   "name": "Carrhae",
+   "lat": 36.87,
+   "lon": 39.03,
+   "region": "Egypt and the East",
+   "names": [
+    "Carrhae",
+    "Carrae"
+   ],
+   "about": "Where Crassus’s army was lost to the Parthians."
+  },
+  {
+   "id": "sardis",
+   "name": "Sardis",
+   "lat": 38.49,
+   "lon": 28.04,
+   "region": "Asia Minor",
+   "names": [
+    "Sardis"
+   ],
+   "about": "Capital of Croesus and later a Persian seat."
+  },
+  {
+   "id": "ephesus",
+   "name": "Ephesus",
+   "lat": 37.94,
+   "lon": 27.34,
+   "region": "Asia Minor",
+   "names": [
+    "Ephesus"
+   ],
+   "about": "Great port of Ionia, Lysander’s base."
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.44,
+   "lon": 28.22,
+   "region": "Asia Minor",
+   "names": [
+    "Rhodes",
+    "Rhodians"
+   ],
+   "about": "Island state besieged by Demetrius."
+  },
+  {
+   "id": "byzantium",
+   "name": "Byzantium",
+   "lat": 41.01,
+   "lon": 28.98,
+   "region": "Asia Minor",
+   "names": [
+    "Byzantium"
+   ],
+   "about": "The city on the Bosporus."
+  },
+  {
+   "id": "sinope",
+   "name": "Sinope",
+   "lat": 42.03,
+   "lon": 35.15,
+   "region": "Asia Minor",
+   "names": [
+    "Sinope"
+   ],
+   "about": "Black Sea city of Diogenes and Mithridates."
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.97,
+   "lon": 23.73,
+   "region": "Greece",
+   "names": [
+    "Athens"
+   ],
+   "about": "Home of Theseus, Solon, Pericles, and Demosthenes.",
+   "major": true
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta",
+   "lat": 37.08,
+   "lon": 22.43,
+   "region": "Greece",
+   "names": [
+    "Sparta",
+    "Lacedaemon"
+   ],
+   "about": "Also called Lacedaemon; the city of Lycurgus.",
+   "major": true
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.32,
+   "lon": 23.32,
+   "region": "Greece",
+   "names": [
+    "Thebes"
+   ],
+   "about": "Chief city of Boeotia, supreme for a time under Epaminondas and Pelopidas."
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.91,
+   "lon": 22.88,
+   "region": "Greece",
+   "names": [
+    "Corinth"
+   ],
+   "about": "Mother city of Syracuse and home of Timoleon."
+  },
+  {
+   "id": "sicyon",
+   "name": "Sicyon",
+   "lat": 37.98,
+   "lon": 22.71,
+   "region": "Greece",
+   "names": [
+    "Sicyon"
+   ],
+   "about": "Aratus’s city."
+  },
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.63,
+   "lon": 22.72,
+   "region": "Greece",
+   "names": [
+    "Argos"
+   ],
+   "about": "Where Pyrrhus was killed."
+  },
+  {
+   "id": "megalopolis",
+   "name": "Megalopolis",
+   "lat": 37.4,
+   "lon": 22.14,
+   "region": "Greece",
+   "names": [
+    "Megalopolis"
+   ],
+   "about": "Philopoemen’s city in Arcadia."
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.48,
+   "lon": 22.5,
+   "region": "Greece",
+   "names": [
+    "Delphi"
+   ],
+   "about": "Seat of Apollo’s oracle, where Plutarch served as a priest."
+  },
+  {
+   "id": "chaeronea",
+   "name": "Chaeronea",
+   "lat": 38.49,
+   "lon": 22.84,
+   "region": "Greece",
+   "names": [
+    "Chaeronea"
+   ],
+   "about": "Plutarch’s home town, and a famous battlefield."
+  },
+  {
+   "id": "marathon",
+   "name": "Marathon",
+   "lat": 38.15,
+   "lon": 23.96,
+   "region": "Greece",
+   "names": [
+    "Marathon"
+   ],
+   "about": "Where the Athenians beat the Persians in 490 BC."
+  },
+  {
+   "id": "salamis",
+   "name": "Salamis",
+   "lat": 37.96,
+   "lon": 23.5,
+   "region": "Greece",
+   "names": [
+    "Salamis"
+   ],
+   "about": "Island off Athens and site of the sea battle of 480 BC."
+  },
+  {
+   "id": "pharsalus",
+   "name": "Pharsalus",
+   "lat": 39.29,
+   "lon": 22.39,
+   "region": "Macedon and the North",
+   "names": [
+    "Pharsalus",
+    "Pharsalia"
+   ],
+   "about": "Where Caesar defeated Pompey."
+  },
+  {
+   "id": "pella",
+   "name": "Pella",
+   "lat": 40.76,
+   "lon": 22.52,
+   "region": "Macedon and the North",
+   "names": [
+    "Pella"
+   ],
+   "about": "Capital of Macedon."
+  },
+  {
+   "id": "pydna",
+   "name": "Pydna",
+   "lat": 40.37,
+   "lon": 22.6,
+   "region": "Macedon and the North",
+   "names": [
+    "Pydna"
+   ],
+   "about": "Where Macedon fell in 168 BC."
+  },
+  {
+   "id": "philippi",
+   "name": "Philippi",
+   "lat": 41.01,
+   "lon": 24.29,
+   "region": "Macedon and the North",
+   "names": [
+    "Philippi"
+   ],
+   "about": "Where Brutus and Cassius were defeated."
+  },
+  {
+   "id": "actium",
+   "name": "Actium",
+   "lat": 38.95,
+   "lon": 20.73,
+   "region": "Macedon and the North",
+   "names": [
+    "Actium"
+   ],
+   "about": "Scene of Antony’s defeat at sea."
+  },
+  {
+   "id": "dodona",
+   "name": "Dodona",
+   "lat": 39.55,
+   "lon": 20.79,
+   "region": "Macedon and the North",
+   "names": [
+    "Dodona"
+   ],
+   "about": "Oracle of Zeus in Epirus, Pyrrhus’s kingdom."
+  },
+  {
+   "id": "numantia",
+   "name": "Numantia",
+   "lat": 41.81,
+   "lon": -2.44,
+   "region": "Gaul and Spain",
+   "names": [
+    "Numantia"
+   ],
+   "about": "Spanish town that long defied Rome."
+  },
+  {
+   "id": "alps",
+   "name": "The Alps",
+   "lat": 46.0,
+   "lon": 8.0,
+   "region": "Gaul and Spain",
+   "names": [
+    "Alps"
+   ],
+   "about": "Crossed by Hannibal and by invaders from the north."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "athens"
+  ],
+  [
+   2,
+   null,
+   "rome"
+  ],
+  [
+   4,
+   null,
+   "sparta"
+  ],
+  [
+   5,
+   null,
+   "rome"
+  ],
+  [
+   7,
+   null,
+   "athens"
+  ],
+  [
+   8,
+   null,
+   "rome"
+  ],
+  [
+   10,
+   null,
+   "athens"
+  ],
+  [
+   11,
+   null,
+   "rome"
+  ],
+  [
+   12,
+   null,
+   "athens"
+  ],
+  [
+   13,
+   null,
+   "rome"
+  ],
+  [
+   15,
+   null,
+   "athens"
+  ],
+  [
+   16,
+   null,
+   "rome"
+  ],
+  [
+   18,
+   null,
+   "syracuse"
+  ],
+  [
+   19,
+   null,
+   "pydna"
+  ],
+  [
+   21,
+   null,
+   "thebes"
+  ],
+  [
+   22,
+   null,
+   "syracuse"
+  ],
+  [
+   24,
+   null,
+   "athens"
+  ],
+  [
+   25,
+   null,
+   "rome"
+  ],
+  [
+   27,
+   null,
+   "megalopolis"
+  ],
+  [
+   28,
+   null,
+   "corinth"
+  ],
+  [
+   30,
+   null,
+   "tarentum"
+  ],
+  [
+   31,
+   null,
+   "rome"
+  ],
+  [
+   32,
+   null,
+   "sparta"
+  ],
+  [
+   33,
+   null,
+   "rome"
+  ],
+  [
+   35,
+   null,
+   "athens"
+  ],
+  [
+   36,
+   null,
+   "rome"
+  ],
+  [
+   38,
+   null,
+   "athens"
+  ],
+  [
+   39,
+   null,
+   "rome"
+  ],
+  [
+   44,
+   null,
+   "sparta"
+  ],
+  [
+   45,
+   null,
+   "rome"
+  ],
+  [
+   47,
+   null,
+   "pella"
+  ],
+  [
+   48,
+   null,
+   "rome"
+  ],
+  [
+   49,
+   null,
+   "athens"
+  ],
+  [
+   50,
+   null,
+   "rome"
+  ],
+  [
+   51,
+   null,
+   "sparta"
+  ],
+  [
+   52,
+   null,
+   "sparta"
+  ],
+  [
+   53,
+   null,
+   "rome"
+  ],
+  [
+   54,
+   null,
+   "rome"
+  ],
+  [
+   56,
+   null,
+   "athens"
+  ],
+  [
+   57,
+   null,
+   "rome"
+  ],
+  [
+   59,
+   null,
+   "athens"
+  ],
+  [
+   60,
+   null,
+   "rome"
+  ],
+  [
+   62,
+   null,
+   "syracuse"
+  ],
+  [
+   63,
+   null,
+   "rome"
+  ],
+  [
+   65,
+   null,
+   "sicyon"
+  ],
+  [
+   66,
+   null,
+   "babylon"
+  ],
+  [
+   67,
+   null,
+   "rome"
+  ],
+  [
+   68,
+   null,
+   "rome"
+  ]
+ ],
+ "mentions": [
+  [
+   10,
+   "island of Salamis",
+   "salamis"
+  ],
+  [
+   11,
+   "siege of Veii",
+   "veii"
+  ],
+  [
+   21,
+   "prelude to Leuctra",
+   "thebes"
+  ],
+  [
+   24,
+   "landed at Marathon",
+   "marathon"
+  ],
+  [
+   28,
+   "Isthmian games",
+   "corinth"
+  ],
+  [
+   39,
+   "war of Spartacus",
+   "capua"
+  ],
+  [
+   45,
+   "plain of Pharsalia",
+   "pharsalus"
+  ],
+  [
+   50,
+   "inhabitants of Utica",
+   "utica"
+  ],
+  [
+   53,
+   "returned to Numantia",
+   "numantia"
+  ],
+  [
+   60,
+   "Antony lay with his fleet near Actium",
+   "actium"
+  ],
+  [
+   68,
+   "Otho came to Bedriacum",
+   "cremona"
+  ]
+ ]
+}

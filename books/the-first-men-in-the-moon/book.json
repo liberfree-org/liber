@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1900",
-  "edition": "2026-12-11",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/h-g-wells/the-first-men-in-the-moon",
   "cover": "images/cover.jpg",
@@ -194,6 +194,13 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Claude Shepperson’s twelve illustrations from the 1901 British edition, each beside the passage it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
@@ -206,6 +213,15 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "Bedford, Cavor, their workmen and the people of the moon. Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Words of 1900, of science, and of the moon (besom, operculum, kopje, stridulation), explained where they first appear.",
       "ai": true,
       "on": false
     },
@@ -239,6 +255,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -259,6 +279,14 @@
       "title": "Timeline"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -270,5 +298,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

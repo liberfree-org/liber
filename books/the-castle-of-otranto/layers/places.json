@@ -1,0 +1,201 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Otranto, and the far places that the castle’s history reaches: Vicenza, Sicily, Algiers, and the Holy Land.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the castle of the story is invented.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "otranto",
+ "trail": false,
+ "author": "Walpole",
+ "view": {
+  "world": true,
+  "center": [
+   18.0,
+   39.0
+  ],
+  "zoom": 3.8,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "otranto",
+   "name": "Otranto",
+   "lat": 40.146,
+   "lon": 18.491,
+   "region": "Italy",
+   "about": "A port on the heel of Italy, with a real castle. Walpole’s castle and principality are his own invention.",
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c004-p0007",
+    "c005-p0001",
+    "c006-p0099",
+    "c007-p0014",
+    "c008-p0069",
+    "c009-p0055"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "Italy",
+   "about": "Where the Preface pretends the story was printed in 1529.",
+   "named": [
+    "c004-p0001",
+    "c008-p0036"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "vicenza",
+   "name": "Vicenza",
+   "lat": 45.547,
+   "lon": 11.546,
+   "region": "Italy",
+   "about": "A city in northeastern Italy, the seat of the Marquis Frederic.",
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c007-p0021"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "Italy",
+   "about": "The seat of the Pope, whose court could annul a marriage.",
+   "named": [
+    "c009-p0003"
+   ],
+   "first": "c009-p0003"
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.6,
+   "lon": 14.015,
+   "region": "Across the sea",
+   "about": "The great island off the toe of Italy. The marker stands for the island as a whole.",
+   "approx": true,
+   "named": [
+    "c006-p0150",
+    "c008-p0033",
+    "c009-p0116"
+   ],
+   "first": "c006-p0150"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.754,
+   "lon": 3.059,
+   "region": "Across the sea",
+   "about": "A North African port, long a base for corsairs.",
+   "named": [
+    "c008-p0033"
+   ],
+   "first": "c008-p0033"
+  },
+  {
+   "id": "joppa",
+   "name": "Joppa",
+   "lat": 32.054,
+   "lon": 34.752,
+   "region": "Across the sea",
+   "about": "The old name of Jaffa, the port of the Holy Land.",
+   "named": [
+    "c008-p0003",
+    "c009-p0064"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "jerusalem",
+   "name": "The Holy Land",
+   "lat": 31.778,
+   "lon": 35.225,
+   "region": "Across the sea",
+   "about": "The goal of the Crusades. The marker stands at Jerusalem.",
+   "approx": true,
+   "named": [
+    "c007-p0024",
+    "c008-p0003",
+    "c009-p0097"
+   ],
+   "first": "c007-p0024"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "otranto"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "vicenza"
+  },
+  {
+   "at": "c006-p0150",
+   "kind": "mention",
+   "place": "sicily"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "mention",
+   "place": "joppa"
+  },
+  {
+   "at": "c008-p0033",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c009-p0003",
+   "kind": "mention",
+   "place": "rome"
+  }
+ ]
+}
