@@ -411,7 +411,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "The Mexican War, ranks and units, politics of the 1840s and 1860s, and the places Grant fought, explained in a line or two.",
+      "about": "The Mexican War, ranks and armies, the politics of the 1840s and 1860s, and the places where Grant fought are explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -419,7 +419,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: Union and Confederate generals, presidents and family.",
+      "about": "Tap a name to see who they are, from Grant’s family to Union and Confederate generals, presidents, and cabinet members.",
       "ai": true,
       "on": false
     },
@@ -427,9 +427,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Point Pleasant and West Point to Mexico City, Vicksburg, the Wilderness and Appomattox. The map button lights up when the story moves or names a place.",
+      "about": "The map follows Grant from Point Pleasant and West Point to Mexico City, Vicksburg, the Wilderness, and Appomattox, and the map button lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Military words of Grant’s day, such as brigade, caisson, parole, and intrenchment, are explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     }
   ],
   "extras": [
@@ -467,7 +476,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -476,6 +485,10 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -489,5 +502,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }
