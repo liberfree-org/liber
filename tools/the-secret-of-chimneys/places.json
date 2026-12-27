@@ -1,0 +1,473 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Christie",
+ "today": "world",
+ "trail": false,
+ "description": "From Bulawayo to London, Chimneys, and Dover, with the Balkans in the background.",
+ "start": "bulawayo",
+ "view": {
+  "center": [
+   -0.4,
+   51.5
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "lat": -20.15,
+   "lon": 28.58,
+   "region": "Abroad",
+   "names": [
+    "Bulawayo"
+   ],
+   "about": "A city in what was then Southern Rhodesia, where Anthony is working as a tour courier when the story opens.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "matopos",
+   "name": "The Matoppos",
+   "lat": -20.5,
+   "lon": 28.51,
+   "region": "Abroad",
+   "names": [
+    "Matoppos"
+   ],
+   "about": "Rocky hills south of Bulawayo, where tourists go to see Cecil Rhodes’s grave.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Count Stylptitch lived in exile and where Jimmy once rescued him.",
+   "zoom": 7
+  },
+  {
+   "id": "dinard",
+   "name": "Dinard",
+   "lat": 48.632,
+   "lon": -2.061,
+   "region": "Abroad",
+   "names": [
+    "Dinard"
+   ],
+   "about": "A seaside town in Brittany, home of the Comtesse de Breteuil.",
+   "zoom": 7
+  },
+  {
+   "id": "herzo",
+   "name": "Herzoslovakia (Ekarest)",
+   "lat": 43.6,
+   "lon": 21.3,
+   "region": "Abroad",
+   "names": [
+    "Herzoslovakia",
+    "Ekarest"
+   ],
+   "about": "An invented Balkan kingdom turned republic; its capital is Ekarest. Placed roughly in the Balkans.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port where the liners from South Africa dock.",
+   "zoom": 9
+  },
+  {
+   "id": "chimneys",
+   "name": "Chimneys",
+   "lat": 51.85,
+   "lon": -0.85,
+   "region": "England",
+   "names": [
+    "Chimneys"
+   ],
+   "about": "Lord Caterham’s great country house, famous for its weekend parties. Invented; placed roughly, northwest of London.",
+   "zoom": 10,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "datchet",
+   "name": "Datchet",
+   "lat": 51.483,
+   "lon": -0.578,
+   "region": "England",
+   "names": [
+    "Datchet"
+   ],
+   "about": "A village on the Thames near Windsor, where Virginia has a riverside cottage.",
+   "zoom": 12
+  },
+  {
+   "id": "staines",
+   "name": "The Staines road",
+   "lat": 51.447,
+   "lon": -0.45,
+   "region": "England",
+   "names": [
+    "Staines"
+   ],
+   "about": "The long, busy road between Hounslow and Staines, west of London.",
+   "zoom": 12
+  },
+  {
+   "id": "beeches",
+   "name": "Burnham Beeches",
+   "lat": 51.557,
+   "lon": -0.636,
+   "region": "England",
+   "names": [
+    "Burnham Beeches"
+   ],
+   "about": "An old woodland in Buckinghamshire, known for its huge beech trees.",
+   "zoom": 12
+  },
+  {
+   "id": "dover",
+   "name": "Langly Road, Dover",
+   "lat": 51.128,
+   "lon": 1.31,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "A port on the Channel coast. The house on Langly Road is invented; placed roughly.",
+   "zoom": 12,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "blitz",
+   "name": "The Blitz Hotel",
+   "lat": 51.507,
+   "lon": -0.142,
+   "region": "London",
+   "names": [
+    "Blitz Hotel",
+    "Blitz"
+   ],
+   "about": "Anthony’s first lodging in London. An invented hotel; placed roughly in Piccadilly.",
+   "zoom": 15,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5032,
+   "lon": -0.1128,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The London terminus for boat trains from Southampton.",
+   "zoom": 15
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5045,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "Whitehall"
+   ],
+   "about": "The street of government offices where George Lomax works.",
+   "zoom": 15
+  },
+  {
+   "id": "pont",
+   "name": "487 Pont Street",
+   "lat": 51.4975,
+   "lon": -0.1605,
+   "region": "London",
+   "names": [
+    "Pont Street"
+   ],
+   "about": "Virginia Revel’s house, on a smart street near Sloane Street.",
+   "zoom": 15,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Club",
+   "lat": 51.474,
+   "lon": -0.234,
+   "region": "London",
+   "names": [
+    "Ranelagh"
+   ],
+   "about": "A fashionable sports club at Barnes, where Virginia plays tennis.",
+   "zoom": 14
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5167,
+   "lon": -0.1773,
+   "region": "London",
+   "names": [
+    "Paddington"
+   ],
+   "about": "A main line station with cloak rooms for luggage.",
+   "zoom": 15
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "names": [
+    "Victoria Station"
+   ],
+   "about": "The London station for trains to Dover.",
+   "zoom": 15
+  },
+  {
+   "id": "harridges",
+   "name": "Harridge’s Hotel",
+   "lat": 51.4995,
+   "lon": -0.1633,
+   "region": "London",
+   "names": [
+    "Harridge’s Hotel",
+    "Harridge’s"
+   ],
+   "about": "A London hotel. An invented name that recalls Harrods; placed roughly in Knightsbridge.",
+   "zoom": 15,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "bulawayo"
+  ],
+  [
+   4,
+   null,
+   "whitehall"
+  ],
+  [
+   5,
+   null,
+   "whitehall"
+  ],
+  [
+   5,
+   "a taxi deposited him at 487, Pont Street",
+   "pont"
+  ],
+  [
+   6,
+   "stepped out of the boat train",
+   "waterloo"
+  ],
+  [
+   6,
+   "He arrived at the hotel",
+   "blitz"
+  ],
+  [
+   7,
+   null,
+   "pont"
+  ],
+  [
+   8,
+   null,
+   "blitz"
+  ],
+  [
+   9,
+   null,
+   "pont"
+  ],
+  [
+   10,
+   null,
+   "pont"
+  ],
+  [
+   10,
+   "drop the Cloak Room ticket",
+   "paddington"
+  ],
+  [
+   10,
+   "midway between Hounslow and Staines",
+   "staines"
+  ],
+  [
+   10,
+   "by way of Burnham Beeches",
+   "beeches"
+  ],
+  [
+   10,
+   "road adjoining the park of Chimneys",
+   "chimneys"
+  ],
+  [
+   11,
+   null,
+   "chimneys"
+  ],
+  [
+   23,
+   null,
+   "chimneys"
+  ],
+  [
+   25,
+   "asked to be directed to Hurstmere",
+   "dover"
+  ],
+  [
+   26,
+   null,
+   "chimneys"
+  ],
+  [
+   27,
+   null,
+   "harridges"
+  ],
+  [
+   28,
+   null,
+   "chimneys"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "stepped out of the boat train",
+   [
+    "southampton",
+    "waterloo",
+    "blitz"
+   ],
+   "Anthony arrives in London"
+  ],
+  [
+   10,
+   "His objective now was out of London",
+   [
+    "paddington",
+    "staines",
+    "beeches",
+    "paddington",
+    "chimneys"
+   ],
+   "Anthony’s night drive"
+  ],
+  [
+   18,
+   "took an unostentatious departure",
+   [
+    "chimneys",
+    "dinard"
+   ],
+   "Anthony’s trip to Dinard"
+  ],
+  [
+   25,
+   "Victoria Station,” he said to the driver",
+   [
+    "chimneys",
+    "victoria",
+    "dover"
+   ],
+   "To Dover by way of London"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "I was in Paris",
+   "paris"
+  ],
+  [
+   2,
+   "I suppose you know all about Herzoslovakia",
+   "herzo"
+  ],
+  [
+   17,
+   "Château de Breteuil, Dinard",
+   "dinard"
+  ],
+  [
+   9,
+   "the cottage, as your telegram said",
+   "datchet"
+  ]
+ ]
+}

@@ -1,0 +1,432 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Christie",
+ "today": "world",
+ "trail": false,
+ "description": "The London of the story, from Jermyn Street to Scotland Yard and Seven Dials, and its country houses, which are invented and placed only roughly.",
+ "start": "chimneys",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "country",
+   "The country houses",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "west",
+   "Mayfair, St. James’s, and Knightsbridge",
+   [
+    "West"
+   ]
+  ],
+  [
+   "whitehall",
+   "Whitehall",
+   [
+    "Whitehall"
+   ]
+  ],
+  [
+   "dials",
+   "Around Seven Dials",
+   [
+    "Dials"
+   ]
+  ],
+  [
+   "city",
+   "The City",
+   [
+    "City"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "jermyn",
+   "name": "103 Jermyn Street",
+   "lat": 51.5085,
+   "lon": -0.1375,
+   "region": "West",
+   "names": [
+    "Jermyn Street"
+   ],
+   "about": "Jimmy Thesiger’s rooms, where his valet Stevens presides.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Square",
+   "lat": 51.5074,
+   "lon": -0.1347,
+   "region": "West",
+   "names": [
+    "St. James’s Square"
+   ],
+   "about": "A quiet square near Jermyn Street, handy for leaving a car.",
+   "zoom": 15
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5128,
+   "lon": -0.1478,
+   "region": "West",
+   "names": [
+    "Brook Street"
+   ],
+   "about": "The Caterhams’ London house, in Mayfair.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5093,
+   "lon": -0.1391,
+   "region": "West",
+   "names": [
+    "the Albany"
+   ],
+   "about": "Bachelor chambers off Piccadilly, Ronny Devereux’s London address.",
+   "zoom": 15
+  },
+  {
+   "id": "harrods",
+   "name": "Harrods",
+   "lat": 51.4995,
+   "lon": -0.1633,
+   "region": "West",
+   "names": [
+    "Harrods"
+   ],
+   "about": "The great department store in Knightsbridge.",
+   "zoom": 15
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5023,
+   "lon": -0.1246,
+   "region": "Whitehall",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, then on the Victoria Embankment, where Superintendent Battle has his room.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "fo",
+   "name": "The Foreign Office",
+   "lat": 51.503,
+   "lon": -0.128,
+   "region": "Whitehall",
+   "names": [
+    "Foreign Office"
+   ],
+   "about": "In Whitehall, where several of the young men are supposed to be at work.",
+   "zoom": 15
+  },
+  {
+   "id": "sevendials",
+   "name": "Seven Dials",
+   "lat": 51.5138,
+   "lon": -0.127,
+   "region": "Dials",
+   "names": [
+    "Seven Dials"
+   ],
+   "about": "The junction of seven streets near Covent Garden, once a notorious slum.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "club",
+   "name": "The Seven Dials Club",
+   "lat": 51.5167,
+   "lon": -0.1305,
+   "region": "Dials",
+   "names": [
+    "14 Hunstanton Street",
+    "Hunstanton Street"
+   ],
+   "about": "A night club at 14 Hunstanton Street, a street invented for the story, so its position here is a guess from Bill’s “round about Tottenham Court Road way.”",
+   "zoom": 15,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "tcr",
+   "name": "Tottenham Court Road",
+   "lat": 51.5188,
+   "lon": -0.1315,
+   "region": "Dials",
+   "names": [
+    "Tottenham Court Road"
+   ],
+   "about": "The long shopping street north of Seven Dials.",
+   "zoom": 15
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon Street",
+   "lat": 51.5113,
+   "lon": -0.0904,
+   "region": "City",
+   "names": [
+    "Cannon Street"
+   ],
+   "about": "A City station with a hotel where companies held their meetings.",
+   "zoom": 14
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool Street",
+   "lat": 51.5177,
+   "lon": -0.0818,
+   "region": "City",
+   "names": [
+    "Liverpool Street"
+   ],
+   "about": "Another City station with a meeting-room hotel.",
+   "zoom": 14
+  },
+  {
+   "id": "chimneys",
+   "name": "Chimneys",
+   "lat": 51.85,
+   "lon": -0.85,
+   "region": "Country",
+   "names": [
+    "Chimneys"
+   ],
+   "about": "The Caterhams’ great country house, let for the time being to the Cootes. Invented; placed roughly.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "abbey",
+   "name": "Wyvern Abbey",
+   "lat": 51.89,
+   "lon": -0.78,
+   "region": "Country",
+   "names": [
+    "Wyvern Abbey"
+   ],
+   "about": "George Lomax’s country house. Invented; placed roughly, a few miles from Chimneys.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "letherbury",
+   "name": "Letherbury",
+   "lat": 51.76,
+   "lon": -0.72,
+   "region": "Country",
+   "names": [
+    "Letherbury"
+   ],
+   "about": "A country house taken over from the Duke of Alton. Invented; placed roughly, not very far from Chimneys.",
+   "zoom": 10,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "chimneys"
+  ],
+  [
+   7,
+   null,
+   "brook"
+  ],
+  [
+   7,
+   "She took a taxi to 103 Jermyn Street",
+   "jermyn"
+  ],
+  [
+   8,
+   "go back to some twenty minutes earlier",
+   "jermyn"
+  ],
+  [
+   10,
+   "she drove to Scotland Yard",
+   "yard"
+  ],
+  [
+   11,
+   "It was a tall house in a narrow street",
+   "club"
+  ],
+  [
+   12,
+   null,
+   "chimneys"
+  ],
+  [
+   12,
+   "Presently Bundle was driving back to Brook Street",
+   "brook"
+  ],
+  [
+   13,
+   "Bundle reached 14 Hunstanton Street",
+   "club"
+  ],
+  [
+   15,
+   "drew up before the Brook Street house",
+   "brook"
+  ],
+  [
+   16,
+   null,
+   "abbey"
+  ],
+  [
+   26,
+   null,
+   "chimneys"
+  ],
+  [
+   27,
+   null,
+   "letherbury"
+  ],
+  [
+   29,
+   null,
+   "chimneys"
+  ],
+  [
+   29,
+   "proceeded to park his car",
+   "stjames"
+  ],
+  [
+   30,
+   null,
+   "chimneys"
+  ],
+  [
+   30,
+   "The door was opened to them by Alfred",
+   "club"
+  ],
+  [
+   31,
+   null,
+   "club"
+  ],
+  [
+   34,
+   null,
+   "chimneys"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "she drove to Scotland Yard",
+   [
+    "jermyn",
+    "yard"
+   ],
+   "Bundle drives from Jimmy’s rooms to Scotland Yard"
+  ],
+  [
+   13,
+   "Bundle reached 14 Hunstanton Street",
+   [
+    "brook",
+    "club"
+   ],
+   "Bundle goes to the club in her maid’s clothes"
+  ],
+  [
+   29,
+   "proceeded to park his car",
+   [
+    "stjames",
+    "jermyn"
+   ],
+   "Bill hurries to Jimmy’s rooms"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "an address in the Albany",
+   "albany"
+  ],
+  [
+   4,
+   "Some rather slummy district of London",
+   "sevendials"
+  ],
+  [
+   11,
+   "round about Tottenham Court Road way",
+   "tcr"
+  ],
+  [
+   12,
+   "Cannon Street or Liverpool Street",
+   "cannon"
+  ],
+  [
+   1,
+   "jolly old Foreign Office",
+   "fo"
+  ],
+  [
+   10,
+   "no such place as Seven Dials nowadays",
+   "sevendials"
+  ],
+  [
+   20,
+   "bought it the day before at Harrods",
+   "harrods"
+  ]
+ ]
+}

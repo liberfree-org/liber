@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1862",
-  "edition": "2026-12-14",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/orley-farm",
   "cover": "images/cover.jpg",
@@ -507,10 +507,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Millais’s 40 illustrations, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Wills and codicils, barristers and attorneys, the assizes, commercial travellers and the money and words of the 1860s, in a line or two.",
+      "about": "Wills and codicils, barristers and attorneys, the assizes, commercial travelers, and the money and allusions of the 1860s, in a line or two.",
       "ai": true,
       "on": false
     },
@@ -519,6 +527,23 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow the story from Orley Farm to legal London, Leeds, Birmingham, and the assize town of Alston.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Legal, carriage, money, and old-fashioned words as Trollope uses them here.",
       "ai": true,
       "on": false
     },
@@ -552,8 +577,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -572,6 +605,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -583,5 +628,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

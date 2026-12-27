@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1874",
-  "edition": "2026-12-15",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/phineas-redux",
   "cover": "images/cover.jpg",
@@ -507,10 +507,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Frank Holl’s illustrations from the first edition, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Elections and bribery petitions, the Church disestablishment fight, London clubs, fox-hunting, money, and the Old Bailey with its barristers and serjeants, explained in a line or two.",
+      "about": "Short notes on elections and bribery, the fight over the Church, the clubs, the hunting field, and the Old Bailey.",
       "ai": true,
       "on": false
     },
@@ -518,7 +526,24 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: Phineas’s friends and enemies, the Pallisers and Standishes, both front benches and the lawyers, with a line on those who come from earlier novels.",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow the story from Westminster and Mayfair to Tankerville, the hunting country, Loughlinter, and Dresden.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "The political, legal, hunting, and old-fashioned words in this book, explained in plain English.",
       "ai": true,
       "on": false
     },
@@ -552,8 +577,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -572,6 +605,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -583,5 +628,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

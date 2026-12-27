@@ -132,7 +132,7 @@
     "Dean Arabin",
     "Mr. Arabin"
    ],
-   "about": "The Dean of Barchester, a scholar and Mr. Crawley’s old friend from Oxford, who gave him the living of Hogglestock. He is travelling abroad, on his way to the Holy Land.",
+   "about": "The Dean of Barchester, a scholar and Mr. Crawley’s old friend from Oxford, who gave him the living of Hogglestock. He is traveling abroad, on his way to the Holy Land.",
    "first": "c001-p0045"
   },
   {
@@ -342,7 +342,7 @@
     "Bernard Dale",
     "Bernard"
    ],
-   "about": "The squire’s nephew and heir, Lily’s cousin, lately an officer, who spends much of his time in London with Mrs. Thorne’s circle and her niece Emily Dunstable.",
+   "about": "The squire’s nephew and heir, Lily’s cousin, known as Captain Dale, who spends much of his time in London with Mrs. Thorne’s circle and her niece Emily Dunstable.",
    "first": "c009-p0053"
   },
   {
@@ -375,7 +375,7 @@
    "names": [
     "Dr. Thorne"
    ],
-   "about": "The country doctor of Greshamsbury, hero of Doctor Thorne.",
+   "about": "Long a country doctor, the hero of Doctor Thorne, and now a country gentleman at Chaldicotes.",
    "first": "c002-p0061"
   },
   {
@@ -386,7 +386,7 @@
     "Mrs. Thorne",
     "Miss Dunstable"
    ],
-   "about": "Once Miss Dunstable, heiress to the Oil of Lebanon fortune; outspoken, funny and generous, and fond of arranging other people’s marriages.",
+   "about": "Once Miss Dunstable, heiress to the Ointment of Lebanon fortune; outspoken, funny and generous, and fond of arranging other people’s marriages.",
    "first": "c002-p0056"
   },
   {
@@ -447,7 +447,7 @@
    "names": [
     "Musselboro"
    ],
-   "about": "Augustus Musselboro, Dobbs Broughton’s partner in Hook Court, and Mrs. Van Siever’s favourite.",
+   "about": "Augustus Musselboro, Dobbs Broughton’s partner in Hook Court, and Mrs. Van Siever’s favorite.",
    "first": "c024-p0011"
   },
   {
@@ -535,17 +535,18 @@
    "title": "The Hardings and Grantlys",
    "place": "Plumstead Episcopi, Cosby Lodge and the Close, Barchester",
    "parents": [
-    "harding"
+    "grantly",
+    "mrs-grantly"
    ],
    "children": [
-    "grantly",
-    "mrs-grantly",
     "major",
-    "griselda",
-    "edith"
+    "griselda"
    ],
-   "note": "Mr. Harding’s elder daughter married the archdeacon; their son is the widowed Major Grantly.",
-   "also": []
+   "note": "Mr. Harding’s elder daughter married the archdeacon; their son is the widowed Major Grantly, and Edith is his little girl.",
+   "also": [
+    "harding",
+    "edith"
+   ]
   },
   {
    "id": "deanery",
@@ -567,12 +568,12 @@
     "proudie",
     "mrs-proudie"
    ],
-   "children": [
+   "children": [],
+   "note": "The bishop, his wife, and the men who carry out their orders.",
+   "also": [
     "thumble",
     "chadwick"
-   ],
-   "note": "The bishop, his wife, and the men who carry out their orders.",
-   "also": []
+   ]
   },
   {
    "id": "silverbridge",
@@ -582,47 +583,50 @@
     "walker"
    ],
    "children": [
-    "mary-walker",
+    "mary-walker"
+   ],
+   "note": "The market town where the case begins.",
+   "also": [
     "prettyman",
     "anne-prettyman",
     "tempest",
     "soames"
-   ],
-   "note": "The market town where the case begins.",
-   "also": []
+   ]
   },
   {
    "id": "framley",
    "title": "Framley",
    "place": "Framley Court and Framley Parsonage",
    "parents": [
-    "lady-lufton",
-    "lord-lufton"
+    "lady-lufton"
    ],
    "children": [
+    "lord-lufton"
+   ],
+   "note": "The Luftons and their parson, Mark Robarts, with his wife, from Framley Parsonage.",
+   "also": [
     "young-lady-lufton",
     "robarts",
     "mrs-robarts"
-   ],
-   "note": "The Luftons and their parson, the Robartses, from Framley Parsonage.",
-   "also": []
+   ]
   },
   {
    "id": "allington",
    "title": "Allington and Guestwick",
    "place": "The Small House, Allington, and Guestwick",
    "parents": [
-    "mrs-dale",
-    "squire-dale"
+    "mrs-dale"
    ],
    "children": [
-    "lily",
+    "lily"
+   ],
+   "note": "The Dales and their friends, from The Small House at Allington.",
+   "also": [
+    "squire-dale",
     "bernard",
     "eames",
     "lady-julia"
-   ],
-   "note": "The Dales and their friends, from The Small House at Allington.",
-   "also": []
+   ]
   },
   {
    "id": "thornes",
@@ -632,18 +636,20 @@
     "dr-thorne",
     "mrs-thorne"
    ],
-   "children": [
-    "emily-dunstable"
-   ],
+   "children": [],
    "note": "Dr. Thorne married the heiress Miss Dunstable in Framley Parsonage.",
-   "also": []
+   "also": [
+    "emily-dunstable"
+   ]
   },
   {
    "id": "london",
    "title": "London",
    "place": "Bayswater, the City and the West End",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "Lawyers, painters, City men and the ladies of Bayswater.",
+   "also": [
     "toogood",
     "dalrymple",
     "mrs-broughton",
@@ -654,20 +660,18 @@
     "demolines",
     "crosbie",
     "raffle"
-   ],
-   "note": "Lawyers, painters, City men and the ladies of Bayswater.",
-   "also": []
+   ]
   },
   {
    "id": "hogglestock",
    "title": "Hogglestock people",
    "place": "Hoggle End",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "Mr. Crawley’s parishioners, mostly brickmakers and laborers.",
+   "also": [
     "hoggett"
-   ],
-   "note": "Mr. Crawley’s parishioners, mostly brickmakers and labourers.",
-   "also": []
+   ]
   }
  ],
  "marriages": [

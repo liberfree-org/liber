@@ -1,0 +1,638 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Trollope",
+ "trail": false,
+ "description": "Parliament’s London, the country houses of the hunting set, a Durham coal town, the Highlands, and Dresden.",
+ "start": "dublin",
+ "view": {
+  "center": [
+   -1.5,
+   53.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "ireland",
+   "Ireland",
+   [
+    "Ireland"
+   ]
+  ],
+  [
+   "europe",
+   "Across the Channel",
+   [
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Ireland",
+   "names": [
+    "Dublin"
+   ],
+   "about": "Where Phineas has been living, in a quiet government post, when the story opens.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "names": [
+    "Westminster"
+   ],
+   "about": "The Houses of Parliament, where governments stand or fall.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "marlborough",
+   "name": "Great Marlborough Street",
+   "lat": 51.5143,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "Great Marlborough Street",
+    "Marlborough Street"
+   ],
+   "about": "The Bunces’ house, where Phineas lodges.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "portman",
+   "name": "Portman Square",
+   "lat": 51.5159,
+   "lon": -0.1556,
+   "region": "London",
+   "names": [
+    "Portman Square"
+   ],
+   "about": "Lord Brentford’s London house.",
+   "zoom": 15
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5076,
+   "lon": -0.1535,
+   "region": "London",
+   "names": [
+    "Park Lane"
+   ],
+   "about": "Madame Goesler’s house.",
+   "zoom": 15
+  },
+  {
+   "id": "judd",
+   "name": "Judd Street",
+   "lat": 51.527,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "Judd Street",
+    "Macpherson’s"
+   ],
+   "about": "Macpherson’s Hotel, near the northern railway stations.",
+   "zoom": 15
+  },
+  {
+   "id": "mayfair",
+   "name": "Bolton Row, May Fair",
+   "lat": 51.5075,
+   "lon": -0.1455,
+   "region": "London",
+   "names": [
+    "Bolton Row",
+    "May Fair"
+   ],
+   "about": "Fashionable streets and narrow passages near Berkeley Square.",
+   "zoom": 15
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.5133,
+   "lon": -0.1222,
+   "region": "London",
+   "names": [
+    "Bow Street"
+   ],
+   "about": "London’s chief police court.",
+   "zoom": 15
+  },
+  {
+   "id": "oldbailey",
+   "name": "The Old Bailey and Newgate",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "names": [
+    "Old Bailey",
+    "Newgate"
+   ],
+   "about": "The Central Criminal Court and the prison beside it.",
+   "zoom": 15
+  },
+  {
+   "id": "tankerville",
+   "name": "Tankerville",
+   "lat": 54.86,
+   "lon": -1.55,
+   "region": "England",
+   "names": [
+    "Tankerville"
+   ],
+   "about": "A grimy coal borough with a taste for bribes. Invented; placed roughly in County Durham.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.7761,
+   "lon": -1.5733,
+   "region": "England",
+   "names": [
+    "Durham"
+   ],
+   "about": "The county town, where the assize judges sit.",
+   "zoom": 7
+  },
+  {
+   "id": "harrington",
+   "name": "Harrington Hall",
+   "lat": 52.35,
+   "lon": -1.0,
+   "region": "England",
+   "names": [
+    "Harrington Hall",
+    "Harrington"
+   ],
+   "about": "The Chilterns’ house in the Brake hunting country. Invented; Trollope gives no county, so the position is only a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "matching",
+   "name": "Matching Priory",
+   "lat": 53.95,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Matching Priory",
+    "Matching"
+   ],
+   "about": "The Pallisers’ country house. Invented; placed roughly in Yorkshire, where the earlier novels put it.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "saulsby",
+   "name": "Saulsby",
+   "lat": 52.75,
+   "lon": -1.9,
+   "region": "England",
+   "names": [
+    "Saulsby"
+   ],
+   "about": "Lord Brentford’s country seat. Invented; the position is only a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "maule",
+   "name": "Maule Abbey",
+   "lat": 52.1,
+   "lon": -2.75,
+   "region": "England",
+   "names": [
+    "Maule Abbey"
+   ],
+   "about": "The Maules’ half-ruined family house in Herefordshire. Invented; placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "loughlinter",
+   "name": "Loughlinter",
+   "lat": 56.28,
+   "lon": -4.28,
+   "region": "Scotland",
+   "names": [
+    "Loughlinter"
+   ],
+   "about": "Mr. Kennedy’s great house, a drive from Callender. Invented; placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "portray",
+   "name": "Portray Castle",
+   "lat": 55.45,
+   "lon": -4.75,
+   "region": "Scotland",
+   "names": [
+    "Portray Castle",
+    "Portray"
+   ],
+   "about": "Lady Eustace’s house in Scotland. Invented; placed roughly on the Ayrshire coast.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.0504,
+   "lon": 13.7373,
+   "region": "Europe",
+   "names": [
+    "Dresden"
+   ],
+   "about": "The capital of Saxony, where Lady Laura lives with her father.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "konigstein",
+   "name": "Königstein",
+   "lat": 50.9189,
+   "lon": 14.0571,
+   "region": "Europe",
+   "names": [
+    "Königstein"
+   ],
+   "about": "A hilltop fortress above the Elbe, an excursion from Dresden.",
+   "zoom": 7
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.7264,
+   "lon": 1.6147,
+   "region": "Europe",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "A cheap French refuge for English people short of money.",
+   "zoom": 7
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "lat": 50.0875,
+   "lon": 14.4213,
+   "region": "Europe",
+   "names": [
+    "Prague"
+   ],
+   "about": "The chief city of Bohemia, where Mr. Bonteen went to look into an earlier marriage.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "dublin"
+  ],
+  [
+   2,
+   null,
+   "westminster"
+  ],
+  [
+   2,
+   "She had the baby with her",
+   "harrington"
+  ],
+  [
+   3,
+   null,
+   "harrington"
+  ],
+  [
+   4,
+   null,
+   "tankerville"
+  ],
+  [
+   6,
+   null,
+   "marlborough"
+  ],
+  [
+   7,
+   null,
+   "harrington"
+  ],
+  [
+   8,
+   null,
+   "westminster"
+  ],
+  [
+   10,
+   "driven up to the door of Loughlinter",
+   "loughlinter"
+  ],
+  [
+   11,
+   null,
+   "marlborough"
+  ],
+  [
+   12,
+   null,
+   "dresden"
+  ],
+  [
+   12,
+   "to the fortress of Königstein",
+   "konigstein"
+  ],
+  [
+   13,
+   null,
+   "westminster"
+  ],
+  [
+   14,
+   null,
+   "harrington"
+  ],
+  [
+   21,
+   null,
+   "westminster"
+  ],
+  [
+   23,
+   null,
+   "judd"
+  ],
+  [
+   25,
+   null,
+   "matching"
+  ],
+  [
+   27,
+   null,
+   "westminster"
+  ],
+  [
+   29,
+   null,
+   "harrington"
+  ],
+  [
+   30,
+   null,
+   "matching"
+  ],
+  [
+   31,
+   null,
+   "westminster"
+  ],
+  [
+   38,
+   null,
+   "portman"
+  ],
+  [
+   39,
+   null,
+   "westminster"
+  ],
+  [
+   41,
+   null,
+   "harrington"
+  ],
+  [
+   44,
+   null,
+   "westminster"
+  ],
+  [
+   47,
+   null,
+   "mayfair"
+  ],
+  [
+   49,
+   "go with them to Bow Street",
+   "bowstreet"
+  ],
+  [
+   50,
+   null,
+   "westminster"
+  ],
+  [
+   51,
+   null,
+   "portman"
+  ],
+  [
+   52,
+   null,
+   "loughlinter"
+  ],
+  [
+   53,
+   null,
+   "harrington"
+  ],
+  [
+   55,
+   null,
+   "oldbailey"
+  ],
+  [
+   58,
+   null,
+   "westminster"
+  ],
+  [
+   61,
+   null,
+   "oldbailey"
+  ],
+  [
+   68,
+   null,
+   "marlborough"
+  ],
+  [
+   70,
+   null,
+   "portman"
+  ],
+  [
+   71,
+   null,
+   "tankerville"
+  ],
+  [
+   73,
+   null,
+   "westminster"
+  ],
+  [
+   74,
+   null,
+   "matching"
+  ],
+  [
+   76,
+   null,
+   "harrington"
+  ],
+  [
+   77,
+   null,
+   "matching"
+  ],
+  [
+   78,
+   null,
+   "saulsby"
+  ],
+  [
+   79,
+   null,
+   "westminster"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "He arrived on the 10th of August",
+   [
+    "dublin",
+    "westminster"
+   ],
+   "Dublin to London"
+  ],
+  [
+   4,
+   "came over to Tankerville for the purpose",
+   [
+    "westminster",
+    "tankerville"
+   ],
+   "North to Tankerville"
+  ],
+  [
+   10,
+   "driven up to the door of Loughlinter",
+   [
+    "westminster",
+    "loughlinter"
+   ],
+   "To Loughlinter"
+  ],
+  [
+   11,
+   "he started for Dresden",
+   [
+    "marlborough",
+    "dresden"
+   ],
+   "London to Dresden"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Saulsby was the country seat",
+   "saulsby"
+  ],
+  [
+   18,
+   "Maule Abbey, the family seat in Herefordshire",
+   "maule"
+  ],
+  [
+   42,
+   "go and live at Boulogne",
+   "boulogne"
+  ],
+  [
+   44,
+   "the Durham Spring Assizes",
+   "durham"
+  ],
+  [
+   45,
+   "Portray Castle in Scotland",
+   "portray"
+  ],
+  [
+   45,
+   "When at Prague",
+   "prague"
+  ]
+ ]
+}
