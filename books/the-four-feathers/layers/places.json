@@ -1,0 +1,829 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Surrey and Donegal to the Red Sea and the Nile.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; route lines join stopping places and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "broad-place",
+ "trail": false,
+ "view": {
+  "center": [
+   14,
+   36
+  ],
+  "zoom": 2.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "broad-place",
+   "name": "Broad Place",
+   "lat": 51.14,
+   "lon": -0.36,
+   "region": "england",
+   "about": "The Fevershams’ house in the Surrey hills, looking south to the Downs. Invented; placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c008-p0018",
+    "c010-p0049",
+    "c017-p0032",
+    "c027-p0028",
+    "c028-p0012",
+    "c031-p0055",
+    "c032-p0066",
+    "c036-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.502,
+   "lon": -0.134,
+   "region": "england",
+   "about": "Harry’s flat above St. James’s Park, the clubs, and Hill Street.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0014",
+    "c004-p0001",
+    "c008-p0002",
+    "c009-p0027",
+    "c010-p0001",
+    "c013-p0001",
+    "c014-p0098",
+    "c015-p0001",
+    "c016-p0003",
+    "c018-p0095",
+    "c023-p0020",
+    "c025-p0038",
+    "c027-p0039",
+    "c028-p0002",
+    "c030-p0031",
+    "c032-p0065",
+    "c034-p0053",
+    "c035-p0034"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.321,
+   "region": "england",
+   "about": "The pier for the Channel boat.",
+   "named": [
+    "c005-p0039",
+    "c009-p0052",
+    "c010-p0015",
+    "c027-p0027",
+    "c035-p0017"
+   ],
+   "first": "c005-p0039"
+  },
+  {
+   "id": "southpool",
+   "name": "Southpool",
+   "lat": 50.249,
+   "lon": -3.718,
+   "region": "england",
+   "about": "Durrance’s home in Devon, on a creek of the Salcombe estuary.",
+   "named": [
+    "c005-p0023",
+    "c022-p0022"
+   ],
+   "first": "c005-p0023"
+  },
+  {
+   "id": "kingsbridge",
+   "name": "Kingsbridge",
+   "lat": 50.284,
+   "lon": -3.776,
+   "region": "england",
+   "about": "The market town at the head of the estuary.",
+   "named": [
+    "c016-p0043",
+    "c018-p0050",
+    "c021-p0041",
+    "c024-p0003"
+   ],
+   "first": "c016-p0043"
+  },
+  {
+   "id": "hampshire",
+   "name": "Sutch’s house",
+   "lat": 51.0,
+   "lon": -1.1,
+   "region": "england",
+   "about": "Lieutenant Sutch’s cottage in the Hampshire downs; the exact spot is not given.",
+   "approx": true,
+   "named": [
+    "c027-p0001",
+    "c028-p0015"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.349,
+   "lon": -6.26,
+   "region": "ireland",
+   "about": "Where Harry courted Ethne.",
+   "named": [
+    "c004-p0007",
+    "c005-p0028",
+    "c006-p0001",
+    "c016-p0079",
+    "c024-p0035",
+    "c029-p0033"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "ramelton",
+   "name": "Ramelton",
+   "lat": 55.036,
+   "lon": -7.646,
+   "region": "ireland",
+   "about": "A small Donegal town on the Lennon River, near Lennon House.",
+   "major": true,
+   "named": [
+    "c006-h",
+    "c007-p0001",
+    "c008-p0001",
+    "c010-p0011",
+    "c011-p0013",
+    "c016-p0034",
+    "c017-p0030",
+    "c019-p0002",
+    "c020-p0016",
+    "c021-p0029",
+    "c023-p0004",
+    "c024-p0054",
+    "c027-p0048",
+    "c028-p0012",
+    "c030-p0035",
+    "c032-p0061",
+    "c033-h",
+    "c034-p0028",
+    "c035-p0001",
+    "c036-p0011"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "rathmullen",
+   "name": "Rathmullen",
+   "lat": 55.095,
+   "lon": -7.537,
+   "region": "ireland",
+   "about": "Village on Lough Swilly, with a ferry.",
+   "named": [
+    "c008-p0001",
+    "c010-p0037",
+    "c011-p0012",
+    "c032-p0062",
+    "c033-p0006",
+    "c035-p0041"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "glenalla",
+   "name": "Glenalla",
+   "lat": 55.072,
+   "lon": -7.6,
+   "region": "ireland",
+   "about": "A mountain village between Ramelton and Rathmullen.",
+   "approx": true,
+   "named": [
+    "c010-p0037",
+    "c011-h",
+    "c013-p0016",
+    "c014-p0098",
+    "c016-p0034",
+    "c020-p0005",
+    "c023-p0029",
+    "c025-p0006",
+    "c033-p0004",
+    "c034-h"
+   ],
+   "first": "c010-p0037"
+  },
+  {
+   "id": "wiesbaden",
+   "name": "Wiesbaden",
+   "lat": 50.082,
+   "lon": 8.24,
+   "region": "europe",
+   "about": "German spa town, home of the oculist.",
+   "named": [
+    "c015-p0065",
+    "c023-p0022",
+    "c025-p0004",
+    "c027-p0091",
+    "c028-p0002",
+    "c034-p0022",
+    "c035-p0026"
+   ],
+   "first": "c015-p0065"
+  },
+  {
+   "id": "port-said",
+   "name": "Port Said",
+   "lat": 31.262,
+   "lon": 32.306,
+   "region": "egypt",
+   "about": "Where ships enter the Suez Canal from the Mediterranean.",
+   "named": [
+    "c022-p0006",
+    "c036-p0044"
+   ],
+   "first": "c022-p0006"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "egypt",
+   "about": "Capital of Egypt.",
+   "named": [
+    "c009-p0043",
+    "c014-p0066",
+    "c015-p0045",
+    "c020-p0043",
+    "c022-p0024",
+    "c026-p0013",
+    "c032-p0054"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "assouan",
+   "name": "Assouan",
+   "lat": 24.089,
+   "lon": 32.899,
+   "region": "egypt",
+   "about": "Aswan, at the First Cataract of the Nile.",
+   "named": [
+    "c020-p0045",
+    "c021-p0038",
+    "c022-p0024",
+    "c023-p0009",
+    "c026-p0001",
+    "c027-p0001",
+    "c029-p0011",
+    "c031-p0011",
+    "c032-p0041"
+   ],
+   "first": "c020-p0045"
+  },
+  {
+   "id": "korosko",
+   "name": "Korosko",
+   "lat": 22.63,
+   "lon": 32.33,
+   "region": "egypt",
+   "about": "Nile village where the desert road from Abu Hamed came out; now under Lake Nasser.",
+   "approx": true,
+   "named": [
+    "c026-p0001",
+    "c027-p0082"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "wadi-halfa",
+   "name": "Wadi Halfa",
+   "lat": 21.8,
+   "lon": 31.35,
+   "region": "egypt",
+   "about": "The frontier garrison on the Nile, with the little town of Tewfikieh beside it.",
+   "major": true,
+   "named": [
+    "c011-p0020",
+    "c012-p0001",
+    "c013-p0002",
+    "c014-p0001",
+    "c015-p0016",
+    "c018-p0072",
+    "c019-p0033",
+    "c020-p0008",
+    "c021-p0023",
+    "c022-p0009",
+    "c023-p0009",
+    "c024-p0023",
+    "c025-p0028",
+    "c026-p0001",
+    "c028-p0033",
+    "c029-p0061",
+    "c030-p0009",
+    "c031-p0017",
+    "c032-p0041",
+    "c034-p0022",
+    "c035-p0011"
+   ],
+   "first": "c011-p0020"
+  },
+  {
+   "id": "suakin",
+   "name": "Suakin",
+   "lat": 19.105,
+   "lon": 37.333,
+   "region": "sudan",
+   "about": "The old coral-built port on the Red Sea, held by Egypt and Britain.",
+   "major": true,
+   "named": [
+    "c005-p0004",
+    "c009-p0004",
+    "c012-p0001",
+    "c013-p0034",
+    "c014-p0011",
+    "c016-p0066",
+    "c017-p0002",
+    "c018-p0005",
+    "c019-p0007",
+    "c021-p0038",
+    "c022-p0004",
+    "c023-p0009",
+    "c024-p0010",
+    "c027-p0049",
+    "c028-p0033",
+    "c029-p0011",
+    "c030-p0033",
+    "c031-p0046",
+    "c032-p0066",
+    "c034-p0006",
+    "c036-p0002"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "sinkat",
+   "name": "Sinkat",
+   "lat": 18.83,
+   "lon": 36.83,
+   "region": "sudan",
+   "about": "A plateau and ruined fort in the hills southwest of Suakin.",
+   "approx": true,
+   "named": [
+    "c009-p0004",
+    "c013-p0036",
+    "c024-p0016",
+    "c036-p0044"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "obak",
+   "name": "Wells of Obak",
+   "lat": 18.2,
+   "lon": 34.85,
+   "region": "sudan",
+   "about": "Desert wells on the track between Berber and Suakin.",
+   "approx": true,
+   "named": [
+    "c012-h",
+    "c017-p0010",
+    "c019-p0007",
+    "c029-p0057",
+    "c030-p0035",
+    "c031-p0019"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "berber",
+   "name": "Berber",
+   "lat": 18.02,
+   "lon": 33.99,
+   "region": "sudan",
+   "about": "Nile town taken by the Mahdists in 1884.",
+   "major": true,
+   "named": [
+    "c009-p0043",
+    "c012-p0001",
+    "c013-p0039",
+    "c014-p0064",
+    "c017-p0009",
+    "c019-p0007",
+    "c022-p0012",
+    "c024-p0016",
+    "c026-p0042",
+    "c027-p0082",
+    "c028-p0033",
+    "c029-p0057",
+    "c030-p0035",
+    "c031-p0019",
+    "c032-p0026"
+   ],
+   "first": "c009-p0043"
+  },
+  {
+   "id": "abu-hamed",
+   "name": "Abu Hamed",
+   "lat": 19.53,
+   "lon": 33.32,
+   "region": "sudan",
+   "about": "Where the Nile bends and the road strikes north across the Nubian Desert.",
+   "named": [
+    "c032-p0036"
+   ],
+   "first": "c032-p0036"
+  },
+  {
+   "id": "shof-el-ain",
+   "name": "Shof-el-Ain",
+   "lat": 21.7,
+   "lon": 32.95,
+   "region": "sudan",
+   "about": "A tiny well in the northern desert.",
+   "approx": true,
+   "named": [
+    "c032-p0040"
+   ],
+   "first": "c032-p0040"
+  },
+  {
+   "id": "dongola",
+   "name": "Dongola",
+   "lat": 19.17,
+   "lon": 30.48,
+   "region": "sudan",
+   "about": "Mahdist garrison town on the Nile.",
+   "named": [
+    "c022-p0009",
+    "c026-p0040",
+    "c029-p0061",
+    "c030-p0003",
+    "c034-p0042"
+   ],
+   "first": "c022-p0009"
+  },
+  {
+   "id": "abu-klea",
+   "name": "Abu Klea",
+   "lat": 17.0,
+   "lon": 33.05,
+   "region": "sudan",
+   "about": "Desert wells west of the Nile, scene of an 1885 battle.",
+   "approx": true,
+   "named": [
+    "c032-p0025"
+   ],
+   "first": "c032-p0025"
+  },
+  {
+   "id": "omdurman",
+   "name": "Omdurman",
+   "lat": 15.645,
+   "lon": 32.48,
+   "region": "sudan",
+   "about": "The Khalifa’s capital, across the Nile from the ruins of Khartum.",
+   "major": true,
+   "named": [
+    "c018-p0040",
+    "c020-p0056",
+    "c021-p0008",
+    "c022-p0011",
+    "c023-p0005",
+    "c026-p0042",
+    "c027-p0075",
+    "c028-p0033",
+    "c029-p0001",
+    "c030-p0002",
+    "c031-p0017",
+    "c032-p0004",
+    "c033-p0034",
+    "c034-p0020"
+   ],
+   "first": "c018-p0040"
+  },
+  {
+   "id": "khartum",
+   "name": "Khartum",
+   "lat": 15.6,
+   "lon": 32.53,
+   "region": "sudan",
+   "about": "Khartoum, where Gordon was besieged and killed.",
+   "named": [
+    "c009-p0039",
+    "c013-p0042",
+    "c017-p0009",
+    "c024-p0023",
+    "c029-p0003",
+    "c030-p0038",
+    "c031-p0019"
+   ],
+   "first": "c009-p0039"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "broad-place"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "ramelton"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "dublin",
+    "ramelton"
+   ],
+   "label": "Harry goes to Donegal"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "ramelton"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "sinkat"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "glenalla"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "obak"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "route",
+   "route": [
+    "suakin",
+    "obak",
+    "berber"
+   ],
+   "label": "Across the desert to Berber"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "wadi-halfa"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c017-p0027",
+   "kind": "route",
+   "route": [
+    "berber",
+    "obak",
+    "suakin"
+   ],
+   "label": "Back to Suakin with the letters"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c022-p0009",
+   "kind": "scene",
+   "place": "dongola"
+  },
+  {
+   "at": "c022-p0009",
+   "kind": "route",
+   "route": [
+    "wadi-halfa",
+    "dongola"
+   ],
+   "label": "South from Halfa to captivity"
+  },
+  {
+   "at": "c022-p0033",
+   "kind": "route",
+   "route": [
+    "dongola",
+    "omdurman"
+   ],
+   "label": "Sent on to Omdurman"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "southpool"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "korosko"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "hampshire"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "hampshire"
+  },
+  {
+   "at": "c028-p0015",
+   "kind": "scene",
+   "place": "broad-place"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "omdurman"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "omdurman"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "omdurman"
+  },
+  {
+   "at": "c032-p0025",
+   "kind": "route",
+   "route": [
+    "omdurman",
+    "abu-klea"
+   ],
+   "label": "Flight by camel from Omdurman"
+  },
+  {
+   "at": "c032-p0037",
+   "kind": "route",
+   "route": [
+    "abu-klea",
+    "berber",
+    "abu-hamed"
+   ],
+   "label": "Over the Nile to Abu Hamed"
+  },
+  {
+   "at": "c032-p0040",
+   "kind": "route",
+   "route": [
+    "abu-hamed",
+    "shof-el-ain"
+   ],
+   "label": "Across the Nubian Desert"
+  },
+  {
+   "at": "c032-p0059",
+   "kind": "route",
+   "route": [
+    "shof-el-ain",
+    "wadi-halfa"
+   ],
+   "label": "West to Wadi Halfa"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "ramelton"
+  },
+  {
+   "at": "c033-p0002",
+   "kind": "route",
+   "route": [
+    "wadi-halfa",
+    "cairo",
+    "dublin",
+    "ramelton"
+   ],
+   "label": "Home by Egypt and the Continent"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "glenalla"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "glenalla"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "broad-place"
+  },
+  {
+   "at": "c036-p0044",
+   "kind": "scene",
+   "place": "port-said"
+  }
+ ]
+}

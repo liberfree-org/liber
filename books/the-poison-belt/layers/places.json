@@ -1,0 +1,383 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From London to Rotherfield, and the drive back.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual roads or railway. The Briars and the Gazette office are invented and placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "rotherfield",
+ "author": "Doyle",
+ "view": {
+  "world": false,
+  "center": [
+   0.05,
+   51.2
+  ],
+  "zoom": 7,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "streatham",
+   "name": "Streatham",
+   "lat": 51.428,
+   "lon": -0.131,
+   "region": "London",
+   "about": "South London suburb where Malone lodges.",
+   "named": [
+    "c001-p0033",
+    "c004-p0001"
+   ],
+   "first": "c001-p0033"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.514,
+   "lon": -0.109,
+   "region": "London",
+   "about": "The newspaper street, taken here as the home of the Daily Gazette.",
+   "approx": true,
+   "named": [
+    "c003-p0014"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford Street",
+   "lat": 51.515,
+   "lon": -0.142,
+   "region": "London",
+   "about": "Where Malone goes to buy oxygen.",
+   "named": [
+    "c001-p0035"
+   ],
+   "first": "c001-p0035"
+  },
+  {
+   "id": "mall",
+   "name": "The Mall",
+   "lat": 51.505,
+   "lon": -0.135,
+   "region": "London",
+   "about": "The avenue beside St. James’s Park.",
+   "named": [
+    "c001-p0046"
+   ],
+   "first": "c001-p0035"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.495,
+   "lon": -0.144,
+   "region": "London",
+   "about": "London terminus for trains to Sussex.",
+   "major": true,
+   "named": [
+    "c001-p0035",
+    "c003-p0054",
+    "c006-p0055"
+   ],
+   "first": "c001-p0035"
+  },
+  {
+   "id": "jarvis",
+   "name": "Jarvis Brook",
+   "lat": 51.05,
+   "lon": 0.188,
+   "region": "Sussex and Kent",
+   "about": "The station that serves Rotherfield.",
+   "named": [
+    "c001-p0084"
+   ],
+   "first": "c001-p0084"
+  },
+  {
+   "id": "rotherfield",
+   "name": "Rotherfield",
+   "lat": 51.046,
+   "lon": 0.219,
+   "region": "Sussex and Kent",
+   "about": "Hill village where Challenger lives, at a house called The Briars.",
+   "major": true,
+   "named": [
+    "c001-p0009",
+    "c002-p0004",
+    "c005-p0063",
+    "c006-p0075"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "crowborough",
+   "name": "Crowborough",
+   "lat": 51.06,
+   "lon": 0.162,
+   "region": "Sussex and Kent",
+   "about": "Hill town with the golf links below Challenger’s windows. Doyle himself lived there.",
+   "named": [
+    "c002-p0007",
+    "c003-p0050"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.012,
+   "region": "Sussex and Kent",
+   "about": "County town of East Sussex, in a gap in the South Downs.",
+   "named": [
+    "c002-p0007",
+    "c003-p0098"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.823,
+   "lon": -0.137,
+   "region": "Sussex and Kent",
+   "about": "Seaside town beyond the Downs.",
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c003-p0099",
+    "c004-p0029",
+    "c005-p0059",
+    "c006-p0080"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.132,
+   "lon": 0.263,
+   "region": "Sussex and Kent",
+   "about": "Spa town on the road north.",
+   "named": [
+    "c005-p0058"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "southborough",
+   "name": "Southborough",
+   "lat": 51.162,
+   "lon": 0.26,
+   "region": "Sussex and Kent",
+   "about": "Village between Tunbridge Wells and Tonbridge.",
+   "named": [
+    "c005-p0059"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "tonbridge",
+   "name": "Tonbridge",
+   "lat": 51.196,
+   "lon": 0.276,
+   "region": "Sussex and Kent",
+   "about": "Market town on the Medway.",
+   "named": [
+    "c005-p0058"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "sevenoaks",
+   "name": "Sevenoaks",
+   "lat": 51.272,
+   "lon": 0.19,
+   "region": "Sussex and Kent",
+   "about": "Kentish town on the London road.",
+   "named": [
+    "c005-p0060"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "lewisham",
+   "name": "Lewisham",
+   "lat": 51.462,
+   "lon": -0.012,
+   "region": "London",
+   "about": "Southeast London district on the road in from Kent.",
+   "named": [
+    "c005-p0063"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "kent-road",
+   "name": "Old Kent Road",
+   "lat": 51.49,
+   "lon": -0.077,
+   "region": "London",
+   "about": "The long road into London from the southeast.",
+   "named": [
+    "c005-p0063"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "bridge",
+   "name": "London Bridge",
+   "lat": 51.508,
+   "lon": -0.088,
+   "region": "London",
+   "about": "The crossing of the Thames into the City.",
+   "major": true,
+   "named": [
+    "c005-p0071"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "king-william",
+   "name": "King William Street",
+   "lat": 51.511,
+   "lon": -0.087,
+   "region": "London",
+   "about": "City street running north from London Bridge.",
+   "named": [
+    "c005-p0076"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "News from abroad",
+   "about": "Source of telegrams to Challenger.",
+   "named": [
+    "c002-p0061"
+   ],
+   "first": "c002-p0061"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "News from abroad",
+   "about": "French Mediterranean port.",
+   "named": [
+    "c002-p0063"
+   ],
+   "first": "c002-p0063"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.852,
+   "region": "News from abroad",
+   "about": "British port from which cables about Sumatra arrive.",
+   "named": [
+    "c001-p0032",
+    "c002-p0060"
+   ],
+   "first": "c001-p0032"
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "lat": -0.6,
+   "lon": 101.3,
+   "region": "News from abroad",
+   "about": "Large island of the East Indies, then under Dutch rule.",
+   "approx": true,
+   "named": [
+    "c001-p0026",
+    "c002-p0055"
+   ],
+   "first": "c001-p0026"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c001-p0035",
+   "kind": "route",
+   "route": [
+    "fleet",
+    "oxford",
+    "mall",
+    "victoria"
+   ],
+   "label": "Across London to Victoria"
+  },
+  {
+   "at": "c001-p0084",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "jarvis",
+    "rotherfield"
+   ],
+   "label": "Down to Rotherfield"
+  },
+  {
+   "at": "c005-p0055",
+   "kind": "route",
+   "route": [
+    "rotherfield",
+    "tunbridge",
+    "southborough",
+    "tonbridge",
+    "sevenoaks",
+    "lewisham",
+    "kent-road",
+    "bridge",
+    "king-william"
+   ],
+   "label": "The drive to London"
+  },
+  {
+   "at": "c005-p0087",
+   "kind": "route",
+   "route": [
+    "king-william",
+    "bridge",
+    "rotherfield"
+   ],
+   "label": "South again"
+  }
+ ]
+}

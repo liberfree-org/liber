@@ -1,0 +1,613 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Pym’s course from Nantucket to the far south.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from the book and general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow an actual track. The southern islands are invented.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "nantucket",
+ "author": "Poe",
+ "view": {
+  "world": true,
+  "center": [
+   -20,
+   -25
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.283,
+   "lon": -70.099,
+   "region": "United States",
+   "about": "The whaling island where Pym was born.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0012",
+    "c005-p0001",
+    "c007-p0007",
+    "c012-p0006",
+    "c014-p0010"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "new-bedford",
+   "name": "New Bedford",
+   "lat": 41.636,
+   "lon": -70.927,
+   "region": "United States",
+   "about": "Mainland whaling port where Pym went to school and has relations.",
+   "named": [
+    "c002-p0001",
+    "c003-p0003"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "edgartown",
+   "name": "Edgartown",
+   "lat": 41.389,
+   "lon": -70.513,
+   "region": "United States",
+   "about": "Town on Martha’s Vineyard, spelled “Edgarton” in the book.",
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.541,
+   "lon": -77.436,
+   "region": "United States",
+   "about": "Virginia city where Poe edited the Southern Literary Messenger.",
+   "named": [
+    "c001-p0001",
+    "c007-p0004"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "bermuda",
+   "name": "Bermuda",
+   "lat": 32.3,
+   "lon": -64.78,
+   "region": "Atlantic",
+   "about": "Islands in the western Atlantic.",
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "off-bermuda",
+   "name": "Northeast of Bermuda",
+   "lat": 35.5,
+   "lon": -61.333,
+   "region": "Atlantic",
+   "about": "The position Augustus gives for events aboard the Grampus, 35° 30′ N, 61° 20′ W.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "sal",
+   "name": "Sal, Cape Verde",
+   "lat": 16.75,
+   "lon": -22.93,
+   "region": "Atlantic",
+   "about": "Island where the Jane Guy takes in salt.",
+   "named": [
+    "c015-p0003"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "st-roque",
+   "name": "Off Cape St. Roque",
+   "lat": -5.5,
+   "lon": -31.0,
+   "region": "Atlantic",
+   "about": "The open sea off the shoulder of Brazil, at 31° W; the latitude is estimated.",
+   "approx": true,
+   "named": [
+    "c015-p0003"
+   ],
+   "first": "c014-p0003"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "Britain",
+   "about": "Home port of the Jane Guy.",
+   "named": [
+    "c003-p0002",
+    "c007-p0010",
+    "c014-p0022",
+    "c015-p0003"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "good-hope",
+   "name": "Off the Cape of Good Hope",
+   "lat": -35.0,
+   "lon": 15.0,
+   "region": "Southern Ocean",
+   "about": "Stormy water west of Africa’s southern tip.",
+   "approx": true,
+   "named": [
+    "c015-p0003",
+    "c016-p0007"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "prince-edward",
+   "name": "Prince Edward Island",
+   "lat": -46.63,
+   "lon": 37.95,
+   "region": "Southern Ocean",
+   "about": "Sub-Antarctic island southeast of Africa.",
+   "named": [
+    "c015-p0007",
+    "c016-p0001"
+   ],
+   "first": "c015-p0007"
+  },
+  {
+   "id": "crozet",
+   "name": "Crozet Islands",
+   "lat": -46.42,
+   "lon": 51.75,
+   "region": "Southern Ocean",
+   "about": "Island group in the southern Indian Ocean.",
+   "named": [
+    "c015-p0007",
+    "c016-p0001"
+   ],
+   "first": "c015-p0007"
+  },
+  {
+   "id": "kerguelen",
+   "name": "Christmas Harbour, Kerguelen",
+   "lat": -48.68,
+   "lon": 69.03,
+   "region": "Southern Ocean",
+   "about": "Anchorage on the bleak island group the sealers called Desolation.",
+   "major": true,
+   "named": [
+    "c015-p0003",
+    "c016-p0001",
+    "c017-p0006"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "tristan",
+   "name": "Tristan da Cunha",
+   "lat": -37.11,
+   "lon": -12.28,
+   "region": "Southern Ocean",
+   "about": "Volcanic island with a small settlement, far out in the South Atlantic.",
+   "major": true,
+   "named": [
+    "c016-p0001",
+    "c017-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "auroras",
+   "name": "The Aurora Islands",
+   "lat": -53.25,
+   "lon": -47.96,
+   "region": "Southern Ocean",
+   "about": "Islands reported by several ships that do not in fact exist; this is where they were said to be.",
+   "approx": true,
+   "named": [
+    "c016-p0007",
+    "c017-p0001"
+   ],
+   "first": "c016-p0007"
+  },
+  {
+   "id": "south-georgia",
+   "name": "South Georgia",
+   "lat": -54.4,
+   "lon": -36.6,
+   "region": "Southern Ocean",
+   "about": "Mountainous sub-Antarctic island.",
+   "named": [
+    "c016-p0010",
+    "c017-p0004"
+   ],
+   "first": "c016-p0010"
+  },
+  {
+   "id": "glass-islands",
+   "name": "Glass’s reported islands",
+   "lat": -60.0,
+   "lon": -41.333,
+   "region": "Antarctic waters",
+   "about": "Small islands said to lie here, which the Jane looks for.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "circle",
+   "name": "Across the Antarctic Circle",
+   "lat": -69.17,
+   "lon": -42.33,
+   "region": "Antarctic waters",
+   "about": "The Jane’s position on January 2, 1828.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "ice",
+   "name": "Among the ice",
+   "lat": -78.5,
+   "lon": -40.25,
+   "region": "Antarctic waters",
+   "about": "The Jane’s position on January 10. In reality this latitude here is covered by ice shelf.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bennet",
+   "name": "Bennet’s Islet",
+   "lat": -82.833,
+   "lon": -42.333,
+   "region": "Antarctic waters",
+   "about": "A small rocky islet named by Captain Guy. It does not exist.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c018-p0011",
+    "c026-p0003"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "tsalal",
+   "name": "Tsalal",
+   "lat": -83.333,
+   "lon": -43.083,
+   "region": "Antarctic waters",
+   "about": "A wooded island in a warm sea, Poe’s invention.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c026-p0005",
+    "c027-p0004"
+   ],
+   "first": "c019-p0002"
+  },
+  {
+   "id": "far-south",
+   "name": "The far south",
+   "lat": -84.9,
+   "lon": -43.0,
+   "region": "Antarctic waters",
+   "about": "Open water beyond the islands. The position is only a guess.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h"
+   ],
+   "first": "c001-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "nantucket"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "route",
+   "route": [
+    "nantucket",
+    "new-bedford",
+    "nantucket"
+   ],
+   "label": "Between Nantucket and New Bedford"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "nantucket",
+    "off-bermuda"
+   ],
+   "label": "The Grampus heads southeast"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "route",
+   "route": [
+    "off-bermuda",
+    "st-roque"
+   ],
+   "label": "The wreck drifts south"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "sal",
+    "st-roque"
+   ],
+   "label": "The Jane Guy’s passage out"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "route",
+   "route": [
+    "st-roque",
+    "good-hope"
+   ],
+   "label": "Southeast toward the Cape"
+  },
+  {
+   "at": "c015-p0007",
+   "kind": "route",
+   "route": [
+    "good-hope",
+    "prince-edward",
+    "crozet",
+    "kerguelen"
+   ],
+   "label": "East to Kerguelen"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "kerguelen",
+    "crozet",
+    "prince-edward",
+    "tristan"
+   ],
+   "label": "West to Tristan da Cunha"
+  },
+  {
+   "at": "c016-p0010",
+   "kind": "route",
+   "route": [
+    "tristan",
+    "auroras"
+   ],
+   "label": "In search of the Auroras"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "auroras",
+    "south-georgia",
+    "glass-islands"
+   ],
+   "label": "To the reported islands"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "glass-islands",
+    "circle"
+   ],
+   "label": "Into the ice"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "route",
+   "route": [
+    "circle",
+    "ice"
+   ],
+   "label": "South through the floes"
+  },
+  {
+   "at": "c018-p0010",
+   "kind": "route",
+   "route": [
+    "ice",
+    "bennet"
+   ],
+   "label": "Open sea"
+  },
+  {
+   "at": "c019-p0002",
+   "kind": "route",
+   "route": [
+    "bennet",
+    "tsalal"
+   ],
+   "label": "To Tsalal"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "route",
+   "route": [
+    "tsalal",
+    "far-south"
+   ],
+   "label": "Southward by canoe"
+  }
+ ]
+}

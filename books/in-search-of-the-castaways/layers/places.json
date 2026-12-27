@@ -1,0 +1,1141 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Round the world along the 37th parallel south, leg by leg.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines are drawn by hand between stops and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "glasgow",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   150,
+   -25
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.862,
+   "lon": -4.252,
+   "region": "scot",
+   "about": "The Britannia’s home port, and the Duncan’s.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0029",
+    "c005-p0002",
+    "c006-p0057",
+    "c024-p0033",
+    "c031-p0040",
+    "c057-p0053",
+    "c059-p0037"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "malcolm",
+   "name": "Malcolm Castle",
+   "lat": 56.09,
+   "lon": -4.62,
+   "region": "scot",
+   "about": "The Glenarvans’ home above Loch Lomond. Verne’s invention, placed approximately.",
+   "approx": true,
+   "named": [
+    "c002-p0057",
+    "c003-p0002",
+    "c004-p0009",
+    "c005-p0005",
+    "c006-p0030",
+    "c024-p0075",
+    "c026-p0022",
+    "c038-p0058",
+    "c043-p0046",
+    "c052-p0092",
+    "c058-p0046",
+    "c060-p0004"
+   ],
+   "first": "c002-p0057"
+  },
+  {
+   "id": "dumbarton",
+   "name": "Dumbarton",
+   "lat": 55.944,
+   "lon": -4.57,
+   "region": "scot",
+   "about": "Town and rock castle on the Clyde, near the Glenarvans’ estate.",
+   "named": [
+    "c002-p0057",
+    "c003-p0002",
+    "c005-p0006",
+    "c006-p0030",
+    "c007-p0025",
+    "c060-p0004"
+   ],
+   "first": "c002-p0057"
+  },
+  {
+   "id": "dundee",
+   "name": "Dundee",
+   "lat": 56.462,
+   "lon": -2.971,
+   "region": "scot",
+   "about": "The Grants’ home town.",
+   "named": [
+    "c004-p0002",
+    "c058-p0045"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "scot",
+   "about": "Where Glenarvan goes to ask the government for a search.",
+   "named": [
+    "c002-p0057",
+    "c003-p0012",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0084",
+    "c036-p0007",
+    "c038-p0030"
+   ],
+   "first": "c002-p0057"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.75,
+   "lon": -16.95,
+   "region": "atl",
+   "about": "Portuguese island off Africa, proposed as Paganel’s first way home.",
+   "named": [
+    "c007-p0037",
+    "c008-p0001"
+   ],
+   "first": "c007-p0037"
+  },
+  {
+   "id": "tenerife",
+   "name": "Peak of Teneriffe",
+   "lat": 28.272,
+   "lon": -16.642,
+   "region": "atl",
+   "about": "The volcano of Tenerife, in the Canary Islands.",
+   "named": [
+    "c008-p0006",
+    "c028-p0014"
+   ],
+   "first": "c008-p0006"
+  },
+  {
+   "id": "praia",
+   "name": "Villa-Praïa",
+   "lat": 14.93,
+   "lon": -23.51,
+   "region": "atl",
+   "about": "Praia, in the Cape Verde Islands, where the Duncan takes on coal.",
+   "named": [
+    "c008-p0029"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "portfamine",
+   "name": "Port Famine",
+   "lat": -53.61,
+   "lon": -70.93,
+   "region": "atl",
+   "about": "Site of a failed Spanish colony in the Strait of Magellan.",
+   "named": [
+    "c008-p0066",
+    "c009-p0009"
+   ],
+   "first": "c008-p0066"
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "atl",
+   "about": "The southern tip of South America’s islands.",
+   "named": [
+    "c006-p0007",
+    "c008-p0051",
+    "c009-p0006",
+    "c027-p0029",
+    "c056-p0037",
+    "c060-p0002"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "talcahuano",
+   "name": "Talcahuana",
+   "lat": -36.72,
+   "lon": -73.12,
+   "region": "chile",
+   "about": "Talcahuano, the port of Concepción, where the Duncan puts the land party ashore.",
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c027-p0067",
+    "c056-p0037",
+    "c060-p0001"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "concepcion",
+   "name": "Concepcion",
+   "lat": -36.83,
+   "lon": -73.05,
+   "region": "chile",
+   "about": "City in central Chile, much damaged by war and earthquake.",
+   "named": [
+    "c007-p0035",
+    "c008-p0049",
+    "c009-p0004",
+    "c010-p0006"
+   ],
+   "first": "c007-p0035"
+  },
+  {
+   "id": "arauco",
+   "name": "Arauco",
+   "lat": -37.25,
+   "lon": -73.32,
+   "region": "chile",
+   "about": "The starting point of the march east.",
+   "named": [
+    "c011-p0011"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "antuco",
+   "name": "Pass of Antuco",
+   "lat": -37.41,
+   "lon": -71.35,
+   "region": "chile",
+   "about": "A pass over the Andes beside the Antuco volcano.",
+   "named": [
+    "c012-p0010",
+    "c013-p0015"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "colorado",
+   "name": "Rio Colorado",
+   "lat": -37.7,
+   "lon": -68.2,
+   "region": "arg",
+   "about": "A river flowing from the Andes to the Atlantic. The point marked is approximate.",
+   "approx": true,
+   "named": [
+    "c008-p0059",
+    "c010-p0037",
+    "c013-p0014",
+    "c016-p0089",
+    "c021-p0054",
+    "c022-p0059"
+   ],
+   "first": "c008-p0059"
+  },
+  {
+   "id": "salinas",
+   "name": "Lake Salinas",
+   "lat": -37.2,
+   "lon": -63.0,
+   "region": "arg",
+   "about": "A salt lake of the Pampas, placed approximately.",
+   "approx": true,
+   "named": [
+    "c017-p0014",
+    "c018-p0001"
+   ],
+   "first": "c017-p0014"
+  },
+  {
+   "id": "guamini",
+   "name": "Guamini River",
+   "lat": -37.02,
+   "lon": -62.42,
+   "region": "arg",
+   "about": "A stream of the western part of Buenos Aires province.",
+   "named": [
+    "c018-p0001",
+    "c019-p0001",
+    "c020-p0001"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "tandil",
+   "name": "Tandil",
+   "lat": -37.32,
+   "lon": -59.13,
+   "region": "arg",
+   "about": "A frontier village among low hills, guarded by Fort Independence.",
+   "major": true,
+   "named": [
+    "c020-p0030",
+    "c021-p0001",
+    "c022-p0001"
+   ],
+   "first": "c020-p0030"
+  },
+  {
+   "id": "medano",
+   "name": "Cape Medano",
+   "lat": -36.88,
+   "lon": -56.68,
+   "region": "arg",
+   "about": "The Atlantic rendezvous with the Duncan.",
+   "named": [
+    "c021-p0061"
+   ],
+   "first": "c021-p0061"
+  },
+  {
+   "id": "tristan",
+   "name": "Tristan d’Acunha",
+   "lat": -37.11,
+   "lon": -12.28,
+   "region": "ocean",
+   "about": "Tristan da Cunha, a volcanic island in the South Atlantic.",
+   "major": true,
+   "named": [
+    "c023-p0089",
+    "c027-p0070",
+    "c028-h"
+   ],
+   "first": "c023-p0089"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "ocean",
+   "about": "Where the captain can take on coal.",
+   "named": [
+    "c027-p0067"
+   ],
+   "first": "c027-p0067"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Isle of Amsterdam",
+   "lat": -37.83,
+   "lon": 77.55,
+   "region": "ocean",
+   "about": "A small island in the southern Indian Ocean.",
+   "named": [
+    "c028-h"
+   ],
+   "first": "c028-h"
+  },
+  {
+   "id": "catastrophe",
+   "name": "Cape Catastrophe",
+   "lat": -34.99,
+   "lon": 136.0,
+   "region": "aus",
+   "about": "Headland in South Australia.",
+   "named": [
+    "c030-p0005"
+   ],
+   "first": "c029-p0001"
+  },
+  {
+   "id": "bernouilli",
+   "name": "Cape Bernouilli",
+   "lat": -37.25,
+   "lon": 139.75,
+   "region": "aus",
+   "about": "Where the 37th parallel meets South Australia’s coast (today near Cape Jaffa).",
+   "major": true,
+   "named": [
+    "c029-p0001",
+    "c030-p0005",
+    "c044-p0065"
+   ],
+   "first": "c029-p0001"
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide",
+   "lat": -34.93,
+   "lon": 138.6,
+   "region": "aus",
+   "about": "Capital of South Australia.",
+   "named": [
+    "c030-p0041",
+    "c034-p0008"
+   ],
+   "first": "c030-p0041"
+  },
+  {
+   "id": "wimmera",
+   "name": "Wimerra River",
+   "lat": -36.9,
+   "lon": 142.3,
+   "region": "aus",
+   "about": "The Wimmera River in Victoria. The crossing point is approximate.",
+   "approx": true,
+   "named": [
+    "c033-p0017",
+    "c035-p0001",
+    "c040-p0017",
+    "c041-p0014"
+   ],
+   "first": "c033-h"
+  },
+  {
+   "id": "carisbrook",
+   "name": "Carlsbrook",
+   "lat": -37.05,
+   "lon": 143.82,
+   "region": "aus",
+   "about": "Carisbrook, a town in Victoria.",
+   "named": [
+    "c035-p0012"
+   ],
+   "first": "c035-p0012"
+  },
+  {
+   "id": "camden",
+   "name": "Camden Bridge",
+   "lat": -37.07,
+   "lon": 144.15,
+   "region": "aus",
+   "about": "A railway drawbridge near Castlemaine, in the story; placed approximately.",
+   "approx": true,
+   "named": [
+    "c035-p0015",
+    "c037-p0002",
+    "c038-p0044",
+    "c057-p0057"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "seymour",
+   "name": "Seymour",
+   "lat": -37.03,
+   "lon": 145.13,
+   "region": "aus",
+   "about": "Town on the Goulburn River.",
+   "named": [
+    "c037-p0020",
+    "c041-p0012"
+   ],
+   "first": "c037-h"
+  },
+  {
+   "id": "hottam",
+   "name": "Hottam Station",
+   "lat": -36.98,
+   "lon": 147.13,
+   "region": "aus",
+   "about": "The Pattersons’ station under Mount Hotham, placed approximately.",
+   "approx": true,
+   "named": [
+    "c038-p0017"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "snowy",
+   "name": "Snowy River",
+   "lat": -37.2,
+   "lon": 148.5,
+   "region": "aus",
+   "about": "River of eastern Victoria and New South Wales. The camp is approximate.",
+   "approx": true,
+   "named": [
+    "c039-p0045",
+    "c040-p0061",
+    "c041-p0010",
+    "c042-p0066",
+    "c043-p0001",
+    "c044-p0066",
+    "c055-p0016",
+    "c057-p0057"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "delegate",
+   "name": "Delegate",
+   "lat": -37.04,
+   "lon": 148.94,
+   "region": "aus",
+   "about": "The first town in New South Wales on the way to the coast.",
+   "named": [
+    "c040-p0050",
+    "c042-p0053",
+    "c043-p0017"
+   ],
+   "first": "c040-p0050"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "aus",
+   "about": "Capital of Victoria and its great port.",
+   "major": true,
+   "named": [
+    "c030-p0007",
+    "c031-p0072",
+    "c032-p0011",
+    "c034-p0005",
+    "c035-p0020",
+    "c036-p0002",
+    "c037-p0040",
+    "c039-p0025",
+    "c040-p0045",
+    "c041-p0057",
+    "c042-p0004",
+    "c043-p0016",
+    "c044-p0006",
+    "c055-p0019",
+    "c057-p0057"
+   ],
+   "first": "c030-p0007"
+  },
+  {
+   "id": "eden",
+   "name": "Eden",
+   "lat": -37.06,
+   "lon": 149.9,
+   "region": "aus",
+   "about": "Port on Twofold Bay, New South Wales.",
+   "major": true,
+   "named": [
+    "c031-p0045",
+    "c037-p0001",
+    "c039-p0028",
+    "c040-p0043",
+    "c041-p0043",
+    "c042-p0005",
+    "c043-p0001",
+    "c044-p0006",
+    "c045-p0002",
+    "c046-p0026",
+    "c055-p0034",
+    "c056-p0036",
+    "c057-p0057"
+   ],
+   "first": "c031-p0045"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "aus",
+   "about": "Capital of New South Wales.",
+   "named": [
+    "c037-p0040",
+    "c044-p0006"
+   ],
+   "first": "c037-p0040"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.85,
+   "lon": 174.76,
+   "region": "nz",
+   "about": "Then New Zealand’s capital.",
+   "major": true,
+   "named": [
+    "c044-p0008",
+    "c045-p0002",
+    "c046-p0011",
+    "c047-p0007",
+    "c048-p0011",
+    "c053-p0043",
+    "c057-p0103"
+   ],
+   "first": "c044-p0008"
+  },
+  {
+   "id": "aotea",
+   "name": "Aotea Bay",
+   "lat": -38.0,
+   "lon": 174.84,
+   "region": "nz",
+   "about": "Aotea Harbour, on the west coast of the North Island.",
+   "named": [
+    "c046-p0026"
+   ],
+   "first": "c045-h"
+  },
+  {
+   "id": "junction",
+   "name": "Waipa junction",
+   "lat": -37.67,
+   "lon": 175.15,
+   "region": "nz",
+   "about": "Where the Waipā joins the Waikato, at Ngāruawāhia.",
+   "named": [
+    "c047-p0066",
+    "c048-p0002"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "taupo",
+   "name": "Lake Taupo",
+   "lat": -38.8,
+   "lon": 175.9,
+   "region": "nz",
+   "about": "The great lake at the center of the North Island.",
+   "major": true,
+   "named": [
+    "c048-p0037",
+    "c049-p0002",
+    "c051-p0001",
+    "c052-p0004",
+    "c053-p0002",
+    "c054-p0001"
+   ],
+   "first": "c048-h"
+  },
+  {
+   "id": "maunganamu",
+   "name": "Maunganamu",
+   "lat": -38.82,
+   "lon": 176.1,
+   "region": "nz",
+   "about": "The sacred mountain of the story, placed approximately near the lake.",
+   "approx": true,
+   "named": [
+    "c050-p0048",
+    "c052-p0017",
+    "c053-p0001",
+    "c054-p0011"
+   ],
+   "first": "c050-p0048"
+  },
+  {
+   "id": "hikurangi",
+   "name": "Mount Ikirangi",
+   "lat": -37.92,
+   "lon": 178.07,
+   "region": "nz",
+   "about": "Mount Hikurangi, near the East Cape.",
+   "named": [
+    "c054-p0011"
+   ],
+   "first": "c054-p0011"
+  },
+  {
+   "id": "lottin",
+   "name": "Lottin Point",
+   "lat": -37.55,
+   "lon": 178.17,
+   "region": "nz",
+   "about": "A point on the East Cape coast.",
+   "named": [
+    "c054-p0013"
+   ],
+   "first": "c054-h"
+  },
+  {
+   "id": "maria",
+   "name": "Maria Theresa (Tabor)",
+   "lat": -37.0,
+   "lon": -153.0,
+   "region": "pac",
+   "about": "A reef reported on old charts that does not exist, placed where the story puts it.",
+   "approx": true,
+   "named": [
+    "c058-p0002",
+    "c059-p0011",
+    "c060-p0001"
+   ],
+   "first": "c058-h"
+  },
+  {
+   "id": "clear",
+   "name": "Cape Clear",
+   "lat": 51.43,
+   "lon": -9.49,
+   "region": "scot",
+   "about": "Island off southwestern Ireland, a first landfall for ships coming home.",
+   "named": [
+    "c060-p0004"
+   ],
+   "first": "c060-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "malcolm"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "praia"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "tenerife",
+    "praia"
+   ],
+   "label": "The Duncan from the Clyde to the Cape Verde Islands"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "portfamine"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "route",
+   "route": [
+    "praia",
+    "portfamine"
+   ],
+   "label": "South to the Strait of Magellan"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "talcahuano"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "portfamine",
+    "talcahuano"
+   ],
+   "label": "Up the Pacific coast to Chile"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "arauco"
+  },
+  {
+   "at": "c011-p0011",
+   "kind": "route",
+   "route": [
+    "talcahuano",
+    "arauco"
+   ],
+   "label": "The first day’s march"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "antuco"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "route",
+   "route": [
+    "arauco",
+    "antuco"
+   ],
+   "label": "Up to the pass of Antuco"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "colorado"
+  },
+  {
+   "at": "c016-p0089",
+   "kind": "route",
+   "route": [
+    "antuco",
+    "colorado"
+   ],
+   "label": "Down from the Andes on horseback"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "guamini"
+  },
+  {
+   "at": "c018-p0049",
+   "kind": "route",
+   "route": [
+    "colorado",
+    "salinas",
+    "guamini"
+   ],
+   "label": "Across the dry Pampas"
+  },
+  {
+   "at": "c020-p0044",
+   "kind": "route",
+   "route": [
+    "guamini",
+    "tandil"
+   ],
+   "label": "East to Fort Independence"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "tandil"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "medano"
+  },
+  {
+   "at": "c026-p0013",
+   "kind": "route",
+   "route": [
+    "tandil",
+    "medano"
+   ],
+   "label": "Through flood and storm to the Atlantic"
+  },
+  {
+   "at": "c027-p0028",
+   "kind": "route",
+   "route": [
+    "talcahuano",
+    "horn",
+    "medano"
+   ],
+   "label": "The Duncan round Cape Horn to the rendezvous"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "tristan"
+  },
+  {
+   "at": "c028-p0011",
+   "kind": "route",
+   "route": [
+    "medano",
+    "tristan"
+   ],
+   "label": "East across the South Atlantic"
+  },
+  {
+   "at": "c028-p0014",
+   "kind": "route",
+   "route": [
+    "tristan",
+    "amsterdam"
+   ],
+   "label": "Across to the Indian Ocean"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "route",
+   "route": [
+    "amsterdam",
+    "catastrophe"
+   ],
+   "label": "Driven by storm to Australia"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "bernouilli"
+  },
+  {
+   "at": "c030-p0009",
+   "kind": "route",
+   "route": [
+    "catastrophe",
+    "bernouilli"
+   ],
+   "label": "Back to the 37th parallel"
+  },
+  {
+   "at": "c032-p0013",
+   "kind": "route",
+   "route": [
+    "bernouilli",
+    "melbourne"
+   ],
+   "label": "The Duncan goes to Melbourne for repairs"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "wimmera"
+  },
+  {
+   "at": "c033-p0017",
+   "kind": "route",
+   "route": [
+    "bernouilli",
+    "wimmera"
+   ],
+   "label": "By oxcart to the Wimmera"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c035-p0012",
+   "kind": "route",
+   "route": [
+    "wimmera",
+    "carisbrook",
+    "camden"
+   ],
+   "label": "To the railway at Camden Bridge"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "seymour"
+  },
+  {
+   "at": "c037-p0019",
+   "kind": "route",
+   "route": [
+    "camden",
+    "seymour"
+   ],
+   "label": "Through the eucalyptus forest"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "hottam"
+  },
+  {
+   "at": "c038-p0033",
+   "kind": "route",
+   "route": [
+    "seymour",
+    "hottam"
+   ],
+   "label": "To Hottam Station"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "snowy"
+  },
+  {
+   "at": "c039-p0045",
+   "kind": "route",
+   "route": [
+    "hottam",
+    "snowy"
+   ],
+   "label": "Over the Australian Alps"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "delegate"
+  },
+  {
+   "at": "c043-p0040",
+   "kind": "route",
+   "route": [
+    "snowy",
+    "delegate",
+    "eden"
+   ],
+   "label": "On foot and by coach to Twofold Bay"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "eden"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "aotea"
+  },
+  {
+   "at": "c046-p0026",
+   "kind": "route",
+   "route": [
+    "eden",
+    "aotea"
+   ],
+   "label": "The Macquarie across the Tasman Sea"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "junction"
+  },
+  {
+   "at": "c047-p0086",
+   "kind": "route",
+   "route": [
+    "aotea",
+    "junction"
+   ],
+   "label": "On foot toward the Auckland road"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "taupo"
+  },
+  {
+   "at": "c048-p0038",
+   "kind": "route",
+   "route": [
+    "junction",
+    "taupo"
+   ],
+   "label": "Up the Waikato by canoe"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "taupo"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "maunganamu"
+  },
+  {
+   "at": "c052-p0017",
+   "kind": "route",
+   "route": [
+    "taupo",
+    "maunganamu"
+   ],
+   "label": "Flight to the mountain"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "lottin"
+  },
+  {
+   "at": "c054-p0013",
+   "kind": "route",
+   "route": [
+    "maunganamu",
+    "hikurangi",
+    "lottin"
+   ],
+   "label": "Across the volcanic country to the sea"
+  },
+  {
+   "at": "c055-p0020",
+   "kind": "route",
+   "route": [
+    "melbourne",
+    "lottin"
+   ],
+   "label": "The Duncan from Melbourne to New Zealand"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "maria"
+  },
+  {
+   "at": "c058-p0003",
+   "kind": "route",
+   "route": [
+    "lottin",
+    "maria"
+   ],
+   "label": "East on the 37th parallel"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "talcahuano"
+  },
+  {
+   "at": "c060-p0001",
+   "kind": "route",
+   "route": [
+    "maria",
+    "talcahuano"
+   ],
+   "label": "Back to Chile: round the world"
+  },
+  {
+   "at": "c060-p0004",
+   "kind": "route",
+   "route": [
+    "talcahuano",
+    "horn",
+    "clear",
+    "dumbarton"
+   ],
+   "label": "Home by Cape Horn and the Atlantic"
+  }
+ ]
+}

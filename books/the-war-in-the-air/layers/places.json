@@ -1,0 +1,668 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Bert’s journey",
+ "description": "From Bun Hill by balloon, airship, flying machine, bicycle, ship and on foot.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and route lines join stops without following the actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bunhill",
+ "author": "Bert",
+ "view": {
+  "world": true,
+  "center": [
+   -37,
+   47
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bunhill",
+   "name": "Bun Hill",
+   "lat": 51.405,
+   "lon": -0.03,
+   "region": "England",
+   "about": "The Smallways’ home, an invented suburb six miles from the Crystal Palace.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c003-p0001",
+    "c005-p0002",
+    "c007-p0073",
+    "c008-p0034",
+    "c010-p0015",
+    "c011-p0057",
+    "c012-p0030",
+    "c013-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal Palace",
+   "lat": 51.4225,
+   "lon": -0.0755,
+   "region": "England",
+   "about": "The great glass hall at Sydenham, a starting point for balloons.",
+   "named": [
+    "c002-p0013",
+    "c004-p0037",
+    "c013-p0001"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "England",
+   "about": "The seaside town at the end of the road and monorail from London.",
+   "named": [
+    "c002-p0027",
+    "c003-p0001",
+    "c013-p0019"
+   ],
+   "first": "c002-p0027"
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.522,
+   "region": "England",
+   "about": "The county town of Kent; the holiday picnic is nearby.",
+   "named": [
+    "c003-p0027"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "wrotham",
+   "name": "Wrotham Downs",
+   "lat": 51.317,
+   "lon": 0.31,
+   "region": "England",
+   "about": "Chalk hills in Kent on the road home.",
+   "named": [
+    "c003-p0039"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "aldershot",
+   "name": "Aldershot",
+   "lat": 51.248,
+   "lon": -0.76,
+   "region": "England",
+   "about": "The British Army town where balloons and aircraft were tried out.",
+   "named": [
+    "c002-p0067"
+   ],
+   "first": "c002-p0067"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.25,
+   "region": "England",
+   "about": "The far point of Butteridge’s famous flight.",
+   "named": [
+    "c002-p0086"
+   ],
+   "first": "c002-p0086"
+  },
+  {
+   "id": "dymchurch",
+   "name": "Dymchurch",
+   "lat": 51.026,
+   "lon": 0.995,
+   "region": "England",
+   "about": "A quiet beach on the coast of Kent.",
+   "major": true,
+   "named": [
+    "c003-p0157",
+    "c005-p0134",
+    "c010-p0017",
+    "c011-p0101"
+   ],
+   "first": "c003-p0157"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.48,
+   "lon": -2.242,
+   "region": "England",
+   "about": "Seen from the air fleet on its way west.",
+   "named": [
+    "c002-p0094",
+    "c005-p0244",
+    "c012-p0010"
+   ],
+   "first": "c002-p0094"
+  },
+  {
+   "id": "wildbad",
+   "name": "Wildbad",
+   "lat": 48.751,
+   "lon": 8.551,
+   "region": "Continent",
+   "about": "A spa town in the Black Forest.",
+   "named": [
+    "c004-p0082"
+   ],
+   "first": "c003-p0191"
+  },
+  {
+   "id": "franconia",
+   "name": "Franconian air park",
+   "lat": 49.45,
+   "lon": 10.6,
+   "region": "Continent",
+   "about": "The secret German airship base at Dornhof, placed only roughly here.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0102",
+    "c005-p0154",
+    "c006-p0013",
+    "c008-p0079",
+    "c009-p0001",
+    "c011-p0087",
+    "c012-p0011"
+   ],
+   "first": "c003-p0191"
+  },
+  {
+   "id": "battle",
+   "name": "Mid-Atlantic",
+   "lat": 30.75,
+   "lon": -35.0,
+   "region": "Ocean",
+   "about": "Where the German and American fleets meet; the latitude is Kurt’s, the point is approximate.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c005-p0071"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.712,
+   "lon": -74.006,
+   "region": "North America",
+   "about": "The first target of the German air fleet.",
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c004-p0108",
+    "c006-p0011",
+    "c007-h",
+    "c008-p0001",
+    "c009-p0002",
+    "c010-p0152",
+    "c011-p0017",
+    "c012-p0010"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "labrador",
+   "name": "Labrador",
+   "lat": 54.5,
+   "lon": -63.5,
+   "region": "North America",
+   "about": "A cold, empty country in eastern Canada; the exact spot is not given.",
+   "approx": true,
+   "named": [
+    "c008-p0081",
+    "c009-p0004",
+    "c011-p0087"
+   ],
+   "first": "c008-p0055"
+  },
+  {
+   "id": "niagara",
+   "name": "Niagara Falls",
+   "lat": 43.08,
+   "lon": -79.071,
+   "region": "North America",
+   "about": "The falls, with Goat Island between the American and Canadian cataracts.",
+   "major": true,
+   "named": [
+    "c007-p0049",
+    "c008-p0093",
+    "c009-p0016",
+    "c010-h",
+    "c011-p0001"
+   ],
+   "first": "c007-p0049"
+  },
+  {
+   "id": "tanooda",
+   "name": "Tanooda",
+   "lat": 42.95,
+   "lon": -78.55,
+   "region": "North America",
+   "about": "An invented village somewhere beyond Buffalo.",
+   "approx": true,
+   "named": [
+    "c011-p0049"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "albany",
+   "name": "Albany",
+   "lat": 42.653,
+   "lon": -73.757,
+   "region": "North America",
+   "about": "The capital of New York State.",
+   "named": [
+    "c007-p0007",
+    "c011-p0130"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "pinkerville",
+   "name": "Pinkerville",
+   "lat": 42.3,
+   "lon": -73.78,
+   "region": "North America",
+   "about": "An invented place on the Hudson.",
+   "approx": true,
+   "named": [
+    "c011-p0160",
+    "c012-p0016"
+   ],
+   "first": "c011-p0142"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "Voyage home",
+   "about": "A port from which ships still sail.",
+   "named": [
+    "c012-p0021"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "teneriffe",
+   "name": "Tenerife",
+   "lat": 28.467,
+   "lon": -16.25,
+   "region": "Voyage home",
+   "about": "One of the Canary Islands, off Africa.",
+   "named": [
+    "c012-p0021"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "mogador",
+   "name": "Mogador",
+   "lat": 31.513,
+   "lon": -9.77,
+   "region": "Voyage home",
+   "about": "A Moroccan port, now called Essaouira.",
+   "named": [
+    "c012-p0022"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.481,
+   "lon": -3.18,
+   "region": "Voyage home",
+   "about": "The Welsh coal port.",
+   "named": [
+    "c012-p0022"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.486,
+   "lon": -1.89,
+   "region": "Voyage home",
+   "about": "Site of a British aeronautic park.",
+   "named": [
+    "c002-p0089",
+    "c012-p0029"
+   ],
+   "first": "c002-p0089"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Voyage home",
+   "about": "The university city, with Boar Hill just outside.",
+   "named": [
+    "c002-p0094",
+    "c003-p0050",
+    "c005-p0107",
+    "c012-p0027"
+   ],
+   "first": "c002-p0094"
+  },
+  {
+   "id": "horsham",
+   "name": "Horsham",
+   "lat": 51.063,
+   "lon": -0.326,
+   "region": "Voyage home",
+   "about": "A market town in Sussex, amid brickfields.",
+   "named": [
+    "c012-p0033"
+   ],
+   "first": "c012-p0029"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bunhill"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "crystal"
+  },
+  {
+   "at": "c002-p0027",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
+   "at": "c002-p0067",
+   "kind": "mention",
+   "place": "aldershot"
+  },
+  {
+   "at": "c002-p0091",
+   "kind": "mention",
+   "place": "glasgow"
+  },
+  {
+   "at": "c003-p0034",
+   "kind": "mention",
+   "place": "maidstone"
+  },
+  {
+   "at": "c003-p0039",
+   "kind": "mention",
+   "place": "wrotham"
+  },
+  {
+   "at": "c003-p0157",
+   "kind": "scene",
+   "place": "dymchurch"
+  },
+  {
+   "at": "c003-p0157",
+   "kind": "mention",
+   "place": "dymchurch"
+  },
+  {
+   "at": "c003-p0191",
+   "kind": "route",
+   "route": [
+    "dymchurch",
+    "wildbad",
+    "franconia"
+   ],
+   "label": "By balloon across the Channel to Germany"
+  },
+  {
+   "at": "c004-p0069",
+   "kind": "scene",
+   "place": "wildbad"
+  },
+  {
+   "at": "c004-p0082",
+   "kind": "mention",
+   "place": "wildbad"
+  },
+  {
+   "at": "c004-p0102",
+   "kind": "mention",
+   "place": "franconia"
+  },
+  {
+   "at": "c005-p0023",
+   "kind": "scene",
+   "place": "franconia"
+  },
+  {
+   "at": "c005-p0071",
+   "kind": "route",
+   "route": [
+    "franconia",
+    "manchester",
+    "battle",
+    "newyork"
+   ],
+   "label": "With the air fleet to America"
+  },
+  {
+   "at": "c005-p0244",
+   "kind": "mention",
+   "place": "manchester"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "battle"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "battle"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c008-p0055",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "labrador"
+   ],
+   "label": "Blown north, disabled"
+  },
+  {
+   "at": "c008-p0078",
+   "kind": "scene",
+   "place": "labrador"
+  },
+  {
+   "at": "c008-p0081",
+   "kind": "mention",
+   "place": "labrador"
+  },
+  {
+   "at": "c009-p0028",
+   "kind": "scene",
+   "place": "niagara"
+  },
+  {
+   "at": "c009-p0028",
+   "kind": "route",
+   "route": [
+    "labrador",
+    "niagara"
+   ],
+   "label": "South to Niagara"
+  },
+  {
+   "at": "c009-p0028",
+   "kind": "mention",
+   "place": "niagara"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "niagara"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "route",
+   "route": [
+    "niagara",
+    "tanooda"
+   ],
+   "label": "By flying machine"
+  },
+  {
+   "at": "c011-p0049",
+   "kind": "scene",
+   "place": "tanooda"
+  },
+  {
+   "at": "c011-p0049",
+   "kind": "mention",
+   "place": "tanooda"
+  },
+  {
+   "at": "c011-p0142",
+   "kind": "route",
+   "route": [
+    "tanooda",
+    "albany",
+    "pinkerville"
+   ],
+   "label": "By bicycle across New York State"
+  },
+  {
+   "at": "c011-p0142",
+   "kind": "mention",
+   "place": "albany"
+  },
+  {
+   "at": "c011-p0160",
+   "kind": "mention",
+   "place": "pinkerville"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "route",
+   "route": [
+    "pinkerville",
+    "boston",
+    "teneriffe",
+    "mogador",
+    "cardiff"
+   ],
+   "label": "The long sea voyage home"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "boston"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "mention",
+   "place": "teneriffe"
+  },
+  {
+   "at": "c012-p0022",
+   "kind": "scene",
+   "place": "cardiff"
+  },
+  {
+   "at": "c012-p0022",
+   "kind": "mention",
+   "place": "mogador"
+  },
+  {
+   "at": "c012-p0023",
+   "kind": "mention",
+   "place": "cardiff"
+  },
+  {
+   "at": "c012-p0029",
+   "kind": "route",
+   "route": [
+    "cardiff",
+    "birmingham",
+    "oxford",
+    "bunhill",
+    "horsham"
+   ],
+   "label": "Across plague-stricken England"
+  },
+  {
+   "at": "c012-p0029",
+   "kind": "mention",
+   "place": "birmingham"
+  },
+  {
+   "at": "c012-p0029",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c012-p0033",
+   "kind": "mention",
+   "place": "horsham"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "bunhill"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "crystal"
+  }
+ ]
+}
