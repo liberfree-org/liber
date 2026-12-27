@@ -1,0 +1,490 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of Blunt’s Brilliant Detectives, with trips to Sunningdale and Torquay.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "agency",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "agency",
+   "name": "The International Detective Agency",
+   "lat": 51.5215,
+   "lon": -0.1257,
+   "region": "London",
+   "about": "The Beresfords’ offices, on an invented street in Bloomsbury.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0084",
+    "c004-p0124"
+   ],
+   "first": "c001-p0084"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5023,
+   "lon": -0.1244,
+   "region": "London",
+   "about": "Headquarters of the London police, where Inspector Marriot works.",
+   "zoom": 14,
+   "named": [
+    "c001-p0088",
+    "c002-p0047",
+    "c003-p0014",
+    "c004-p0088",
+    "c006-p0037",
+    "c007-p0002",
+    "c010-p0009",
+    "c012-p0003",
+    "c016-p0014"
+   ],
+   "first": "c001-p0088"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford Street",
+   "lat": 51.5152,
+   "lon": -0.142,
+   "region": "London",
+   "about": "Where two passengers slip out of the car in a traffic block.",
+   "zoom": 14,
+   "named": [
+    "c004-p0123"
+   ],
+   "first": "c004-p0123"
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5128,
+   "lon": -0.1488,
+   "region": "London",
+   "about": "The Mayfair street of Madame Violette’s hat shop.",
+   "zoom": 15,
+   "named": [
+    "c002-p0096"
+   ],
+   "first": "c002-p0096"
+  },
+  {
+   "id": "chelsea",
+   "name": "The Ace of Spades, Chelsea",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "London",
+   "about": "An invented underground supper den, popular after fancy dress balls.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c005-p0028",
+    "c006-p0046"
+   ],
+   "first": "c005-p0028"
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon",
+   "lat": 51.4214,
+   "lon": -0.2064,
+   "region": "London",
+   "about": "A comfortable suburb, home of the Kingston Bruces at The Laurels.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0025"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "The northern suburb beside the Heath, where Dr. Bower gives his address as The Larches.",
+   "zoom": 13,
+   "named": [
+    "c004-p0035"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5165,
+   "lon": -0.065,
+   "region": "London",
+   "about": "A crowded district of the East End.",
+   "zoom": 14,
+   "named": [
+    "c010-p0127"
+   ],
+   "first": "c010-p0127"
+  },
+  {
+   "id": "blitz",
+   "name": "The Blitz",
+   "lat": 51.507,
+   "lon": -0.1415,
+   "region": "London",
+   "about": "The book’s invented grand hotel, placed here near Green Park, where the Ritz stands.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0033",
+    "c017-p0071"
+   ],
+   "first": "c008-p0033"
+  },
+  {
+   "id": "greenpark",
+   "name": "The Green Park",
+   "lat": 51.504,
+   "lon": -0.143,
+   "region": "London",
+   "about": "The royal park beside Piccadilly.",
+   "zoom": 15,
+   "named": [
+    "c017-p0173"
+   ],
+   "first": "c017-p0173"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.512,
+   "lon": -0.145,
+   "region": "London",
+   "about": "A street of expensive shops in Mayfair.",
+   "zoom": 15,
+   "named": [
+    "c016-p0161"
+   ],
+   "first": "c016-p0161"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.517,
+   "lon": -0.1773,
+   "region": "London",
+   "about": "The London terminus for trains to Devon.",
+   "zoom": 15,
+   "named": [
+    "c013-p0086"
+   ],
+   "first": "c013-p0086"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5102,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "A fashionable hotel and restaurant on the Strand.",
+   "zoom": 15,
+   "named": [
+    "c013-p0060"
+   ],
+   "first": "c013-p0060"
+  },
+  {
+   "id": "sunningdale",
+   "name": "Sunningdale",
+   "lat": 51.396,
+   "lon": -0.635,
+   "region": "England",
+   "about": "A village in Berkshire with a well-known golf course.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c011-h"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "woking",
+   "name": "Woking",
+   "lat": 51.319,
+   "lon": -0.56,
+   "region": "England",
+   "about": "A town a few miles south of Sunningdale, with trains to London.",
+   "zoom": 12,
+   "named": [
+    "c011-p0110"
+   ],
+   "first": "c011-p0110"
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.462,
+   "lon": -3.525,
+   "region": "England",
+   "about": "A seaside resort in Devon, about two hundred miles from London.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c007-p0062",
+    "c013-p0060"
+   ],
+   "first": "c007-p0062"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The great south coast port where the explorer lands.",
+   "zoom": 11,
+   "named": [
+    "c007-p0024"
+   ],
+   "first": "c007-p0024"
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.7396,
+   "lon": 7.427,
+   "region": "Abroad",
+   "about": "The gambling resort in Monaco, on the Riviera.",
+   "zoom": 7,
+   "named": [
+    "c007-p0029"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "region": "Abroad",
+   "about": "Headquarters of the agents Mr. Carter is hunting.",
+   "zoom": 5,
+   "named": [
+    "c017-p0002"
+   ],
+   "first": "c017-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c002-p0047",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c002-p0096",
+   "kind": "mention",
+   "place": "brook"
+  },
+  {
+   "at": "c003-p0025",
+   "kind": "mention",
+   "place": "wimbledon"
+  },
+  {
+   "at": "c003-p0062",
+   "kind": "scene",
+   "place": "wimbledon"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c004-p0123",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c005-p0057",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c007-p0029",
+   "kind": "mention",
+   "place": "monte"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c008-p0036",
+   "kind": "scene",
+   "place": "blitz"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c010-p0134",
+   "kind": "mention",
+   "place": "whitechapel"
+  },
+  {
+   "at": "c010-p0139",
+   "kind": "scene",
+   "place": "whitechapel"
+  },
+  {
+   "at": "c011-p0043",
+   "kind": "mention",
+   "place": "sunningdale"
+  },
+  {
+   "at": "c011-p0110",
+   "kind": "mention",
+   "place": "woking"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c013-p0060",
+   "kind": "mention",
+   "place": "savoy"
+  },
+  {
+   "at": "c013-p0127",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c013-p0127",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "torquay"
+   ],
+   "label": "By the midday train to Torquay"
+  },
+  {
+   "at": "c013-p0139",
+   "kind": "scene",
+   "place": "torquay"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c016-p0189",
+   "kind": "scene",
+   "place": "bond"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "moscow"
+  },
+  {
+   "at": "c017-p0023",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c017-p0083",
+   "kind": "scene",
+   "place": "blitz"
+  },
+  {
+   "at": "c017-p0173",
+   "kind": "scene",
+   "place": "greenpark"
+  },
+  {
+   "at": "c017-p0197",
+   "kind": "scene",
+   "place": "blitz"
+  }
+ ]
+}

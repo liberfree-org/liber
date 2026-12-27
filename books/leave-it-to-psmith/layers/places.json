@@ -1,0 +1,488 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the clubs and streets of London to Blandings Castle in Shropshire.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "blandings",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -1.3,
+   52.1
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 9,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "blandings",
+   "name": "Blandings Castle",
+   "lat": 52.62,
+   "lon": -2.4,
+   "region": "Shropshire",
+   "about": "Lord Emsworth’s ancient house above the Vale of Blandings. An invented place, put here roughly near the Severn.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-p0050",
+    "c006-p0079",
+    "c008-p0044",
+    "c009-p0025",
+    "c011-p0098",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "market",
+   "name": "Market Blandings",
+   "lat": 52.6,
+   "lon": -2.44,
+   "region": "Shropshire",
+   "about": "The sleepy country town two miles from the castle, with the railway station. Invented, and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c006-p0079",
+    "c007-p0126",
+    "c008-p0010",
+    "c009-p0087",
+    "c010-p0051",
+    "c013-p0016"
+   ],
+   "first": "c006-p0079"
+  },
+  {
+   "id": "bridgeford",
+   "name": "Bridgeford",
+   "lat": 52.55,
+   "lon": -2.55,
+   "region": "Shropshire",
+   "about": "A neighboring town where a memorial is unveiled. Invented, and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c009-p0025"
+   ],
+   "first": "c009-p0025"
+  },
+  {
+   "id": "shifley",
+   "name": "Shifley",
+   "lat": 52.67,
+   "lon": -2.5,
+   "region": "Shropshire",
+   "about": "Where the County Ball is held. Invented, and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c009-p0025",
+    "c010-p0188",
+    "c013-p0001"
+   ],
+   "first": "c009-p0025"
+  },
+  {
+   "id": "shrewsbury",
+   "name": "Shrewsbury",
+   "lat": 52.708,
+   "lon": -2.754,
+   "region": "Shropshire",
+   "about": "The county town of Shropshire, where Lord Emsworth thinks there is an excellent dentist.",
+   "zoom": 9,
+   "named": [
+    "c001-p0283",
+    "c014-p0129"
+   ],
+   "first": "c001-p0283"
+  },
+  {
+   "id": "wallingford",
+   "name": "Wallingford Street",
+   "lat": 51.494,
+   "lon": -0.212,
+   "region": "London",
+   "about": "The drab West Kensington street where Phyllis and Mike live. The street is invented and placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "drones",
+   "name": "The Drones Club, Dover Street",
+   "lat": 51.5085,
+   "lon": -0.1422,
+   "region": "London",
+   "about": "Psmith’s livelier club, opposite a shop with a useful awning. The club is invented; the street is real.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-h",
+    "c005-p0027",
+    "c008-p0245",
+    "c010-p0254"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "agency",
+   "name": "Miss Clarkson’s bureau",
+   "lat": 51.514,
+   "lon": -0.129,
+   "region": "London",
+   "about": "The Ada Clarkson Employment Bureau, at the top of Shaftesbury Avenue.",
+   "zoom": 15,
+   "named": [
+    "c002-p0038",
+    "c003-p0013",
+    "c004-p0027"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "hotel",
+   "name": "Piccadilly Palace Hotel",
+   "lat": 51.5099,
+   "lon": -0.136,
+   "region": "London",
+   "about": "A crowded lobby, chosen for a meeting with a chrysanthemum. Placed roughly near Piccadilly Circus.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c006-p0008",
+    "c007-p0052"
+   ],
+   "first": "c006-p0008"
+  },
+  {
+   "id": "conservative",
+   "name": "Senior Conservative Club",
+   "lat": 51.5097,
+   "lon": -0.1225,
+   "region": "London",
+   "about": "A solidly respectable club where Lord Emsworth and Psmith both belong. Invented, and placed roughly near the Strand.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0127",
+    "c007-p0082",
+    "c008-p0236",
+    "c010-p0006",
+    "c014-p0093"
+   ],
+   "first": "c006-p0127"
+  },
+  {
+   "id": "cadogan",
+   "name": "Cadogan Hotel",
+   "lat": 51.4968,
+   "lon": -0.159,
+   "region": "London",
+   "about": "The Sloane Street hotel where Cynthia is staying.",
+   "zoom": 15,
+   "named": [
+    "c002-p0141",
+    "c003-p0029"
+   ],
+   "first": "c002-p0141"
+  },
+  {
+   "id": "billingsgate",
+   "name": "Billingsgate Market",
+   "lat": 51.5093,
+   "lon": -0.0838,
+   "region": "London",
+   "about": "The fish market by London Bridge, where Psmith has been working.",
+   "zoom": 15,
+   "named": [
+    "c002-p0035",
+    "c005-p0098",
+    "c006-p0124",
+    "c013-p0193"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5166,
+   "lon": -0.1763,
+   "region": "London",
+   "about": "The London station for trains to Market Blandings.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c006-p0093",
+    "c007-p0001",
+    "c008-p0010",
+    "c009-p0051"
+   ],
+   "first": "c001-p0051"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "Beyond",
+   "about": "The seaside town where Miss Clarkson sends Cynthia for the air.",
+   "zoom": 9,
+   "named": [
+    "c003-p0027"
+   ],
+   "first": "c003-p0027"
+  },
+  {
+   "id": "lincolnshire",
+   "name": "Lincolnshire",
+   "lat": 53.22,
+   "lon": -0.45,
+   "region": "Beyond",
+   "about": "The county of the farm that Phyllis and Mike hope to buy.",
+   "zoom": 8,
+   "named": [
+    "c001-p0124",
+    "c002-p0165",
+    "c010-p0106",
+    "c014-p0002"
+   ],
+   "first": "c001-p0124"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Beyond",
+   "about": "The French capital.",
+   "zoom": 6,
+   "named": [
+    "c002-p0059",
+    "c009-p0078",
+    "c010-p0229"
+   ],
+   "first": "c002-p0059"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c001-p0051",
+   "kind": "mention",
+   "place": "paddington"
+  },
+  {
+   "at": "c001-p0124",
+   "kind": "mention",
+   "place": "lincolnshire"
+  },
+  {
+   "at": "c001-p0283",
+   "kind": "mention",
+   "place": "shrewsbury"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "wallingford"
+  },
+  {
+   "at": "c002-p0035",
+   "kind": "mention",
+   "place": "billingsgate"
+  },
+  {
+   "at": "c002-p0141",
+   "kind": "mention",
+   "place": "cadogan"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "drones"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c003-p0027",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "drones"
+  },
+  {
+   "at": "c004-p0029",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "agency"
+  },
+  {
+   "at": "c006-p0016",
+   "kind": "scene",
+   "place": "hotel"
+  },
+  {
+   "at": "c006-p0127",
+   "kind": "scene",
+   "place": "conservative"
+  },
+  {
+   "at": "c006-p0239",
+   "kind": "route",
+   "route": [
+    "conservative",
+    "paddington",
+    "market"
+   ],
+   "label": "The five o’clock to Market Blandings"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c007-p0126",
+   "kind": "scene",
+   "place": "market"
+  },
+  {
+   "at": "c007-p0126",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c008-p0112",
+   "kind": "scene",
+   "place": "market"
+  },
+  {
+   "at": "c008-p0158",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c009-p0025",
+   "kind": "mention",
+   "place": "bridgeford"
+  },
+  {
+   "at": "c009-p0078",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c010-p0139",
+   "kind": "scene",
+   "place": "market"
+  },
+  {
+   "at": "c010-p0188",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "blandings"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "shifley"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "blandings"
+  }
+ ]
+}

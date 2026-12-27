@@ -1,0 +1,359 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Sally’s travels: New York and its suburbs, a French resort, Detroit and Chicago, and England.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wodehouse",
+ "start": "newyork",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "ny",
+   "New York and around",
+   [
+    "New York",
+    "New Jersey"
+   ]
+  ],
+  [
+   "west",
+   "Farther west",
+   [
+    "Michigan",
+    "Illinois",
+    "Pennsylvania"
+   ]
+  ],
+  [
+   "fr",
+   "France",
+   [
+    "France",
+    "Monaco"
+   ]
+  ],
+  [
+   "en",
+   "England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.758,
+   "lon": -73.985,
+   "region": "New York",
+   "names": [
+    "New York",
+    "Broadway"
+   ],
+   "about": "Mrs. Meecher’s boardinghouse, the Flower Garden, Fillmore’s office, and Sally’s apartment.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "whiteplains",
+   "name": "White Plains",
+   "lat": 41.034,
+   "lon": -73.763,
+   "region": "New York",
+   "names": [
+    "White Plains"
+   ],
+   "about": "A town north of the city, where boxers set up training camps.",
+   "zoom": 7
+  },
+  {
+   "id": "longisland",
+   "name": "Long Island, south shore",
+   "lat": 40.766,
+   "lon": -73.015,
+   "region": "New York",
+   "names": [
+    "Long Island",
+    "Patchogue"
+   ],
+   "about": "The south shore of Long Island, near Patchogue: dog-breeding country. The exact spot is invented.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "rockaway",
+   "name": "Far Rockaway",
+   "lat": 40.605,
+   "lon": -73.755,
+   "region": "New York",
+   "names": [
+    "Far Rockaway"
+   ],
+   "about": "A seaside neighborhood at the edge of the city, where Mr. Abrahams lives.",
+   "zoom": 7
+  },
+  {
+   "id": "jerseycity",
+   "name": "Jersey City",
+   "lat": 40.728,
+   "lon": -74.078,
+   "region": "New Jersey",
+   "names": [
+    "Jersey City"
+   ],
+   "about": "Across the Hudson from Manhattan, where the big fight is held.",
+   "zoom": 7
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Michigan",
+   "names": [
+    "Detroit"
+   ],
+   "about": "Where The Primrose Way is tried out before New York.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "A big theater city, and a tryout town of its own.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "Pennsylvania",
+   "names": [
+    "Pittsburg"
+   ],
+   "about": "The steel city of western Pennsylvania (the book uses the old spelling, “Pittsburg”).",
+   "zoom": 7
+  },
+  {
+   "id": "roville",
+   "name": "Roville-sur-Mer",
+   "lat": 49.37,
+   "lon": 0.08,
+   "region": "France",
+   "names": [
+    "Roville"
+   ],
+   "about": "An invented seaside resort, placed roughly on the Normandy coast.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Sally’s train from Roville goes here on the way to the boat.",
+   "zoom": 7
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.64,
+   "lon": -1.622,
+   "region": "France",
+   "names": [
+    "Cherbourg"
+   ],
+   "about": "The French port where Atlantic liners called.",
+   "zoom": 7
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "Monaco",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The most famous casino town in Europe.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.509,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Piccadilly",
+    "Strand",
+    "Regent Street"
+   ],
+   "about": "Ginger’s club, the Family, and the shops of the West End.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "moncks",
+   "name": "Monk’s Crofton",
+   "lat": 52.55,
+   "lon": -2.55,
+   "region": "England",
+   "names": [
+    "Monk’s Crofton",
+    "Much Middleford"
+   ],
+   "about": "A country house in Shropshire. Both the house and the village of Much Middleford are invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "cirencester",
+   "name": "Near Cirencester",
+   "lat": 51.718,
+   "lon": -1.968,
+   "region": "England",
+   "names": [
+    "Cirencester"
+   ],
+   "about": "The Gloucestershire countryside of Mr. Faucitt’s childhood.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "newyork"
+  ],
+  [
+   2,
+   null,
+   "roville"
+  ],
+  [
+   3,
+   "She found herself facing Ginger’s cousin",
+   "paris"
+  ],
+  [
+   4,
+   null,
+   "london"
+  ],
+  [
+   5,
+   null,
+   "newyork"
+  ],
+  [
+   6,
+   "She arrived on the Saturday morning",
+   "detroit"
+  ],
+  [
+   8,
+   "Sally got off the train at the Grand Central",
+   "newyork"
+  ],
+  [
+   12,
+   null,
+   "london"
+  ],
+  [
+   12,
+   "Monk’s Crofton, (whatever that means)",
+   "moncks"
+  ],
+  [
+   13,
+   null,
+   "newyork"
+  ],
+  [
+   13,
+   "Fillmore heaved a sigh of relief",
+   "whiteplains"
+  ],
+  [
+   14,
+   null,
+   "newyork"
+  ],
+  [
+   14,
+   "at his residence at Far Rockaway",
+   "rockaway"
+  ],
+  [
+   15,
+   null,
+   "london"
+  ],
+  [
+   16,
+   null,
+   "newyork"
+  ],
+  [
+   18,
+   null,
+   "longisland"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "It had been Sally’s intention",
+   [
+    "cherbourg",
+    "newyork"
+   ],
+   "Home to New York"
+  ],
+  [
+   11,
+   "she sailed on the Mauretania",
+   [
+    "newyork",
+    "london"
+   ],
+   "Sailing to England"
+  ]
+ ],
+ "mentions": []
+}

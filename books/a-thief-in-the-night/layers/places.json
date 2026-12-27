@@ -1,0 +1,428 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Raffles’s London, from the Albany to Ham Common, with his outings into the country.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "caferoyal",
+ "trail": false,
+ "author": "Hornung",
+ "view": {
+  "center": [
+   -0.15,
+   51.49
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 13,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5095,
+   "lon": -0.1385,
+   "region": "West End",
+   "about": "Raffles’s bachelor chambers, just off Piccadilly.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0001",
+    "c003-p0002",
+    "c004-p0004",
+    "c006-p0085",
+    "c007-p0013",
+    "c008-p0004",
+    "c009-p0001"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "caferoyal",
+   "name": "Café Royal",
+   "lat": 51.5103,
+   "lon": -0.137,
+   "region": "West End",
+   "about": "The restaurant where Raffles and Bunny dine after a century at Lord’s.",
+   "zoom": 13,
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "mountst",
+   "name": "Mount Street",
+   "lat": 51.5103,
+   "lon": -0.1515,
+   "region": "West End",
+   "about": "Bunny’s flat in Mayfair.",
+   "zoom": 13,
+   "named": [
+    "c001-p0111",
+    "c002-p0082",
+    "c003-p0001"
+   ],
+   "first": "c001-p0111"
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half-moon Street",
+   "lat": 51.5065,
+   "lon": -0.1462,
+   "region": "West End",
+   "about": "Where the American prizefighter Barney Maguire has taken a house.",
+   "zoom": 13,
+   "named": [
+    "c007-p0016"
+   ],
+   "first": "c007-p0016"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5071,
+   "lon": -0.153,
+   "region": "West End",
+   "about": "The Earl of Thornaby’s town house, home of one Criminologists’ dinner. The house is invented.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "yard",
+   "name": "New Scotland Yard",
+   "lat": 51.5019,
+   "lon": -0.1248,
+   "region": "West End",
+   "about": "Headquarters of the Metropolitan Police, with its Black Museum.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0105",
+    "c003-p0016",
+    "c007-p0134",
+    "c009-p0001"
+   ],
+   "first": "c002-p0105"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Avenue",
+   "lat": 51.5071,
+   "lon": -0.1258,
+   "region": "West End",
+   "about": "Home of Bunny’s favorite Turkish bath.",
+   "zoom": 13,
+   "named": [
+    "c002-p0056",
+    "c008-p0142"
+   ],
+   "first": "c002-p0056"
+  },
+  {
+   "id": "euston",
+   "name": "Euston Station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "region": "West End",
+   "about": "The terminus for trains to the north.",
+   "zoom": 13,
+   "named": [
+    "c002-p0032",
+    "c003-p0020",
+    "c006-p0005"
+   ],
+   "first": "c002-p0032"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s",
+   "lat": 51.5298,
+   "lon": -0.1729,
+   "region": "North London",
+   "about": "The headquarters of English cricket.",
+   "zoom": 13,
+   "named": [
+    "c001-p0003",
+    "c009-p0098",
+    "c010-p0007"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "palacegardens",
+   "name": "Palace Gardens",
+   "lat": 51.5065,
+   "lon": -0.1925,
+   "region": "Kensington",
+   "about": "A private road of great houses beside Kensington Palace.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c010-p0007"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "campden",
+   "name": "Campden Hill",
+   "lat": 51.505,
+   "lon": -0.199,
+   "region": "Kensington",
+   "about": "A leafy quarter of Kensington, with quiet streets and Holland Walk alongside the park.",
+   "zoom": 13,
+   "named": [
+    "c003-p0007"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "sloane",
+   "name": "Sloane Street",
+   "lat": 51.4975,
+   "lon": -0.1588,
+   "region": "West End",
+   "about": "The branch of the City and Suburban Bank where Bunny leaves a chest. The bank is invented.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c002-p0060"
+   ],
+   "first": "c002-p0046"
+  },
+  {
+   "id": "eastmolesey",
+   "name": "East Molesey",
+   "lat": 51.4,
+   "lon": -0.355,
+   "region": "Surrey",
+   "about": "A riverside suburb on the Mole, reached from Esher station.",
+   "zoom": 13,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.3925,
+   "lon": -0.304,
+   "region": "Surrey",
+   "about": "A suburban station with a very early train to town.",
+   "zoom": 13,
+   "named": [
+    "c006-p0074"
+   ],
+   "first": "c006-p0074"
+  },
+  {
+   "id": "ham",
+   "name": "Ham Common",
+   "lat": 51.434,
+   "lon": -0.307,
+   "region": "Surrey",
+   "about": "A quiet village green near Richmond, far from Piccadilly.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "manchester",
+   "name": "Old Trafford, Manchester",
+   "lat": 53.4565,
+   "lon": -2.2874,
+   "region": "North of England",
+   "about": "The Test cricket ground in Manchester.",
+   "zoom": 13,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "crewe",
+   "name": "Crewe",
+   "lat": 53.089,
+   "lon": -2.432,
+   "region": "North of England",
+   "about": "The great railway junction on the line north.",
+   "zoom": 13,
+   "named": [
+    "c002-p0047"
+   ],
+   "first": "c002-p0047"
+  },
+  {
+   "id": "horsham",
+   "name": "St. Leonard’s Forest",
+   "lat": 51.07,
+   "lon": -0.28,
+   "region": "Sussex",
+   "about": "Woodland near Horsham, close to Bunny’s old home.",
+   "zoom": 13,
+   "named": [
+    "c008-p0112",
+    "c009-p0060"
+   ],
+   "first": "c008-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "caferoyal"
+  },
+  {
+   "at": "c001-p0039",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c001-p0047",
+   "kind": "scene",
+   "place": "palacegardens"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c002-p0046",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c002-p0082",
+   "kind": "scene",
+   "place": "mountst"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "scene",
+   "place": "campden"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "euston"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "scene",
+   "place": "eastmolesey"
+  },
+  {
+   "at": "c006-p0074",
+   "kind": "scene",
+   "place": "surbiton"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "mountst"
+  },
+  {
+   "at": "c007-p0027",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c007-p0147",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c008-p0040",
+   "kind": "scene",
+   "place": "horsham"
+  },
+  {
+   "at": "c008-p0121",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c009-p0029",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c009-p0088",
+   "kind": "scene",
+   "place": "ham"
+  }
+ ]
+}

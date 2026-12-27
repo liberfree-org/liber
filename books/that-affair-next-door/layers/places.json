@@ -1,0 +1,373 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The New York of the Van Burnam case, from Gramercy Park downtown, with a few places out of town.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gramercy",
+ "trail": false,
+ "author": "Green",
+ "view": {
+  "center": [
+   -73.6,
+   40.85
+  ],
+  "zoom": 6.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gramercy",
+   "name": "Gramercy Park",
+   "lat": 40.7377,
+   "lon": -73.986,
+   "region": "Manhattan",
+   "about": "A quiet, well-to-do square with a private garden. Miss Butterworth and the Van Burnams live side by side here.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c009-p0003",
+    "c013-p0003",
+    "c014-p0032",
+    "c028-p0044",
+    "c030-p0002",
+    "c033-p0042",
+    "c034-p0042",
+    "c036-p0066",
+    "c037-p0005",
+    "c045-p0069",
+    "c046-p0004"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "duane",
+   "name": "Duane Street",
+   "lat": 40.7158,
+   "lon": -74.007,
+   "region": "Manhattan",
+   "about": "A downtown business street where the Van Burnam firm has its office.",
+   "zoom": 7,
+   "named": [
+    "c015-p0096",
+    "c032-p0023",
+    "c033-p0042",
+    "c034-p0012",
+    "c045-p0095"
+   ],
+   "first": "c015-p0096"
+  },
+  {
+   "id": "deystreet",
+   "name": "Dey Street",
+   "lat": 40.7108,
+   "lon": -74.0105,
+   "region": "Manhattan",
+   "about": "A short downtown street where Mr. Van Burnam’s agent keeps a key to the house.",
+   "zoom": 7,
+   "named": [
+    "c010-p0031"
+   ],
+   "first": "c010-p0031"
+  },
+  {
+   "id": "liberty",
+   "name": "Liberty Street",
+   "lat": 40.7093,
+   "lon": -74.0095,
+   "region": "Manhattan",
+   "about": "The downtown address of Miss Butterworth’s lawyer.",
+   "zoom": 7,
+   "named": [
+    "c023-p0005"
+   ],
+   "first": "c023-p0005"
+  },
+  {
+   "id": "hq",
+   "name": "Police Headquarters",
+   "lat": 40.7251,
+   "lon": -73.9945,
+   "region": "Manhattan",
+   "about": "The Police Department’s main building, then at 300 Mulberry Street.",
+   "zoom": 7,
+   "named": [
+    "c002-p0042",
+    "c010-p0012",
+    "c029-p0009",
+    "c035-p0028",
+    "c040-p0016",
+    "c043-p0032"
+   ],
+   "first": "c002-p0042"
+  },
+  {
+   "id": "ninth",
+   "name": "West Ninth Street",
+   "lat": 40.734,
+   "lon": -73.9975,
+   "region": "Manhattan",
+   "about": "A street of boarding houses in Greenwich Village.",
+   "zoom": 7,
+   "named": [
+    "c024-p0013",
+    "c042-p0020"
+   ],
+   "first": "c024-p0013"
+  },
+  {
+   "id": "altman",
+   "name": "Altman’s",
+   "lat": 40.74,
+   "lon": -73.9945,
+   "region": "Manhattan",
+   "about": "B. Altman’s department store, then on Sixth Avenue.",
+   "zoom": 7,
+   "named": [
+    "c002-p0072",
+    "c012-p0026",
+    "c013-p0129",
+    "c015-p0039",
+    "c027-p0023",
+    "c034-p0034",
+    "c035-p0008",
+    "c036-p0064"
+   ],
+   "first": "c002-p0072"
+  },
+  {
+   "id": "arnold",
+   "name": "Arnold’s",
+   "lat": 40.7385,
+   "lon": -73.9898,
+   "region": "Manhattan",
+   "about": "Arnold Constable’s store on Broadway, where Miss Butterworth always shops.",
+   "zoom": 7,
+   "named": [
+    "c042-p0031"
+   ],
+   "first": "c042-p0031"
+  },
+  {
+   "id": "twentyfirst",
+   "name": "Twenty-first Street",
+   "lat": 40.7404,
+   "lon": -73.988,
+   "region": "Manhattan",
+   "about": "Miss Althorpe’s street. The book gives no house number; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c016-p0007",
+    "c035-p0034"
+   ],
+   "first": "c016-p0007"
+  },
+  {
+   "id": "third",
+   "name": "Third Avenue",
+   "lat": 40.7415,
+   "lon": -73.9815,
+   "region": "Manhattan",
+   "about": "A busy avenue of shops and streetcars, with an elevated railroad overhead.",
+   "zoom": 7,
+   "named": [
+    "c015-p0047",
+    "c016-p0011",
+    "c023-p0023",
+    "c029-p0012"
+   ],
+   "first": "c015-p0047"
+  },
+  {
+   "id": "morgue",
+   "name": "The Morgue",
+   "lat": 40.7385,
+   "lon": -73.9748,
+   "region": "Manhattan",
+   "about": "The city morgue at Bellevue Hospital, by the East River.",
+   "zoom": 7,
+   "named": [
+    "c007-p0038",
+    "c009-p0069",
+    "c015-p0007",
+    "c022-p0011",
+    "c034-p0055"
+   ],
+   "first": "c007-p0038"
+  },
+  {
+   "id": "plaza",
+   "name": "The Plaza Hotel",
+   "lat": 40.7645,
+   "lon": -73.9744,
+   "region": "Manhattan",
+   "about": "A grand hotel at Fifth Avenue and 59th Street.",
+   "zoom": 7,
+   "named": [
+    "c009-p0044"
+   ],
+   "first": "c009-p0044"
+  },
+  {
+   "id": "woodlawn",
+   "name": "Woodlawn",
+   "lat": 40.889,
+   "lon": -73.874,
+   "region": "Around New York",
+   "about": "A large cemetery in the Bronx.",
+   "zoom": 7,
+   "named": [
+    "c025-p0070"
+   ],
+   "first": "c025-p0070"
+  },
+  {
+   "id": "coney",
+   "name": "Coney Island",
+   "lat": 40.5749,
+   "lon": -73.98,
+   "region": "Around New York",
+   "about": "The seaside resort in Brooklyn.",
+   "zoom": 7,
+   "named": [
+    "c014-p0077",
+    "c034-p0055"
+   ],
+   "first": "c014-p0077"
+  },
+  {
+   "id": "fireisland",
+   "name": "Fire Island",
+   "lat": 40.6322,
+   "lon": -73.2185,
+   "region": "Around New York",
+   "about": "A barrier island off Long Island, where incoming ships were sighted and reported to the city.",
+   "zoom": 7,
+   "named": [
+    "c014-p0058",
+    "c034-p0032"
+   ],
+   "first": "c014-p0058"
+  },
+  {
+   "id": "longbranch",
+   "name": "Long Branch",
+   "lat": 40.3043,
+   "lon": -73.9924,
+   "region": "Farther off",
+   "about": "A fashionable summer resort on the New Jersey shore.",
+   "zoom": 7,
+   "named": [
+    "c003-p0029",
+    "c004-p0098",
+    "c013-p0067"
+   ],
+   "first": "c003-p0029"
+  },
+  {
+   "id": "haddam",
+   "name": "Haddam",
+   "lat": 41.4773,
+   "lon": -72.512,
+   "region": "Farther off",
+   "about": "A small town on the Connecticut River.",
+   "zoom": 7,
+   "named": [
+    "c006-p0049",
+    "c007-p0034",
+    "c009-p0011",
+    "c011-p0031",
+    "c013-p0106",
+    "c014-p0034",
+    "c024-p0064",
+    "c035-p0008"
+   ],
+   "first": "c006-p0049"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "gramercy"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "mention",
+   "place": "longbranch"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "gramercy"
+  },
+  {
+   "at": "c009-p0044",
+   "kind": "mention",
+   "place": "plaza"
+  },
+  {
+   "at": "c010-p0031",
+   "kind": "mention",
+   "place": "deystreet"
+  },
+  {
+   "at": "c014-p0058",
+   "kind": "mention",
+   "place": "fireisland"
+  },
+  {
+   "at": "c014-p0077",
+   "kind": "mention",
+   "place": "coney"
+  },
+  {
+   "at": "c016-p0007",
+   "kind": "scene",
+   "place": "twentyfirst"
+  },
+  {
+   "at": "c024-p0013",
+   "kind": "scene",
+   "place": "ninth"
+  },
+  {
+   "at": "c025-p0070",
+   "kind": "mention",
+   "place": "woodlawn"
+  },
+  {
+   "at": "c042-p0031",
+   "kind": "scene",
+   "place": "arnold"
+  }
+ ]
+}

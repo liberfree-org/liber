@@ -5,23 +5,32 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of a long, muddled day in New York, by where they belong. Tap a name to read where that person first appears.",
+ "lede": "The people of a muddled few weeks in New York, by where they belong. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "waddington",
    "title": "The Waddingtons",
-   "place": "The Waddington house, East Seventy-Ninth Street",
+   "place": "East Seventy-Ninth Street",
    "parents": [
     "sigsbee",
     "mrs-w"
    ],
    "children": [
-    "molly",
-    "ferris",
-    "hunstanton",
-    "cabot"
+    "molly"
    ],
-   "note": "The household, its butler and its guests.",
+   "note": "Molly, her father, and her stepmother.",
+   "also": []
+  },
+  {
+   "id": "household",
+   "title": "About the House",
+   "place": "East Seventy-Ninth Street and Hempstead",
+   "parents": [],
+   "children": [
+    "ferris",
+    "hunstanton"
+   ],
+   "note": "The butler and a frequent guest.",
    "also": []
   },
   {
@@ -37,7 +46,7 @@
     "eulalie",
     "stubbs"
    ],
-   "note": "George’s friends and helpers, on and around the roof.",
+   "note": "People with ties to George, the roof, or George’s past.",
    "also": []
   },
   {
@@ -50,7 +59,7 @@
     "biffen",
     "voules"
    ],
-   "note": "Crooks, newspapermen and a clergyman.",
+   "note": "A young woman with quick fingers, a newspaperman, and a clergyman.",
    "also": []
   }
  ],
@@ -58,7 +67,7 @@
   {
    "id": "george",
    "name": "George Finch",
-   "family": "finch",
+   "family": "sheridan",
    "names": [
     "George Finch",
     "George",
@@ -75,7 +84,7 @@
     "Molly",
     "Miss Waddington"
    ],
-   "about": "The Waddingtons’ daughter. She loves George, and is more practical than anyone around her."
+   "about": "Sigsbee Waddington’s daughter by his first marriage. She loves George, and is more practical than anyone around her."
   },
   {
    "id": "sigsbee",
@@ -87,7 +96,7 @@
     "Mr. Waddington",
     "Sigsbee Horatio"
    ],
-   "about": "Molly’s father, a retired businessman who pretends to be a cowboy. He is afraid of his wife and in some trouble he would rather not explain."
+   "about": "Molly’s father, who has spent nearly all his life in New York State and talks like a cowboy. He is under his wife’s thumb and in some trouble he would rather not explain."
   },
   {
    "id": "mrs-w",
@@ -97,12 +106,12 @@
     "Mrs. Sigsbee H. Waddington",
     "Mrs. Waddington"
    ],
-   "about": "Molly’s mother, a rich widow of the Cheese King before she married again. She rules the house and has views on who her daughter should marry."
+   "about": "Molly’s stepmother, once the widow of a rich cheese manufacturer. She rules the house, holds the money, and has views on whom Molly should marry."
   },
   {
    "id": "ferris",
    "name": "Ferris",
-   "family": "waddington",
+   "family": "household",
    "names": [
     "Ferris",
     "the butler"
@@ -112,11 +121,11 @@
   {
    "id": "hunstanton",
    "name": "Lord Hunstanton",
-   "family": "waddington",
+   "family": "household",
    "names": [
     "Lord Hunstanton"
    ],
-   "about": "An amiable English peer, always at the house and always thirsty. Mrs. Waddington hopes he will marry her daughter."
+   "about": "An English peer who coaches Mr. Waddington in etiquette and likes a good dinner. Mrs. Waddington hopes he will marry her stepdaughter."
   },
   {
    "id": "beamish",
@@ -170,7 +179,7 @@
     "Fanny Welch",
     "Fanny"
    ],
-   "about": "A quick-fingered young woman who is, as she puts it, in business for herself."
+   "about": "A quick-fingered young woman, Mullett’s sweetheart, who is meant to be giving up her old line of work."
   },
   {
    "id": "biffen",
@@ -184,15 +193,6 @@
    "about": "Editor of Town Gossip, which pays well for society scandal."
   },
   {
-   "id": "cabot",
-   "name": "Delancy Cabot",
-   "family": "waddington",
-   "names": [
-    "Delancy Cabot"
-   ],
-   "about": "A caller at the Waddingtons’ door."
-  },
-  {
    "id": "voules",
    "name": "Reverend Gideon Voules",
    "family": "underworld",
@@ -201,7 +201,7 @@
     "Rev. Gideon",
     "Gideon Voules"
    ],
-   "about": "The clergyman engaged to marry George and Molly. He has an odd history with weddings."
+   "about": "A solemn, unfestive clergyman who comes to conduct George and Molly’s wedding."
   },
   {
    "id": "stubbs",
@@ -214,5 +214,11 @@
    "about": "A girl from George’s home town in Idaho, whose name worries him a good deal."
   }
  ],
- "marriages": []
+ "marriages": [
+  {
+   "a": "mullett",
+   "b": "fanny",
+   "ch": 9
+  }
+ ]
 }

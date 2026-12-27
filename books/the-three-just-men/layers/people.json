@@ -52,7 +52,7 @@
     "Detective-Inspector Meadows",
     "Inspector Meadows"
    ],
-   "about": "A Scotland Yard detective who is allowed into the friends’ confidence. He is sceptical, stubborn and honest.",
+   "about": "A Scotland Yard detective who is allowed into the friends’ confidence. He is skeptical, stubborn and honest.",
    "first": "c005-p0021"
   },
   {
@@ -84,7 +84,7 @@
     "Johnson Lee",
     "Mr. Lee"
    ],
-   "about": "A blind man with sharp wits and many friends. He is a correspondent of the dead man Barberton.",
+   "about": "A tall, courteous man in dark glasses who calls at Heavytree Farm. He says that he was a friend of Barberton’s for many years.",
    "first": "c005-p0055"
   },
   {
@@ -144,7 +144,7 @@
    "names": [
     "Gurther"
    ],
-   "about": "Oberzohn’s servant and bodyguard. A pale, stiff, military man who lived in Germany and obeys every order. He is good at disguise.",
+   "about": "A man who lives in Dr. Oberzohn’s villa and serves him. Pale, stiff, and military in his manner, he answers every order with ‘Ja, Herr Doktor.’",
    "first": "c005-p0009"
   },
   {
@@ -165,27 +165,27 @@
     "Cuccini",
     "Lew Cuccini"
    ],
-   "about": "A gunman in Oberzohn’s pay and a leader of the ‘Old Guard’, the band of toughs that does the rough work.",
+   "about": "A gunman in Oberzohn’s pay, one of the toughs who do the rough work.",
    "first": "c008-p0048"
   },
   {
    "id": "villa",
    "name": "Villa",
-   "family": "oberzohn",
+   "family": "africa",
    "names": [
     "Villa"
    ],
-   "about": "An agent of the firm in Angola, of mixed Portuguese and African descent, who watches the claims for Oberzohn.",
+   "about": "An agent of the firm on the Angolan coast, of mixed Portuguese and African descent. Barberton has good reason to hate him.",
    "first": "c002-p0017"
   },
   {
    "id": "benton",
    "name": "Benton",
-   "family": "oberzohn",
+   "family": "newton",
    "names": [
     "Benton"
    ],
-   "about": "One of the men who keep watch at Oberzohn’s parties and carry out his orders.",
+   "about": "An associate of Monty Newton’s, told to look after Joan at the Arts Ball.",
    "first": "c006-p0081"
   },
   {
@@ -232,13 +232,13 @@
     "Samuel Barberton",
     "Barberton"
    ],
-   "about": "A trader who arrives in London from Africa with a secret that is worth a great deal and which he will not share. He asks the Three Just Men for help.",
+   "about": "A thickset, rough-spoken man just landed from Africa, with a secret that is worth a great deal and which he will not share. He asks the Three Just Men for help.",
    "first": "c002-p0009"
   },
   {
    "id": "adolph",
    "name": "Adolph Oberzohn",
-   "family": "africa",
+   "family": "oberzohn",
    "names": [
     "Adolph Oberzohn",
     "Adolph"
@@ -280,11 +280,10 @@
    "id": "farm",
    "title": "Heavytree Farm",
    "place": "Heavytree Farm, Daynham, Gloucestershire",
-   "parents": [
-    "alma"
-   ],
+   "parents": [],
    "children": [
-    "mirabelle"
+    "mirabelle",
+    "alma"
    ],
    "note": "Mirabelle and her aunt keep a small, poor farm.",
    "also": []
@@ -293,17 +292,15 @@
    "id": "oberzohn",
    "title": "Oberzohn & Smitts",
    "place": "City Road and a villa among the railway arches of south London",
-   "parents": [
-    "oberzohn"
-   ],
+   "parents": [],
    "children": [
+    "oberzohn",
+    "adolph",
     "gurther",
     "pfeiffer",
-    "cuccini",
-    "villa",
-    "benton"
+    "cuccini"
    ],
-   "note": "A trading firm that is not what it seems, and the men who work for its chief.",
+   "note": "A doctor who runs a trading firm, his late brother, and the men who serve him.",
    "also": []
   },
   {
@@ -314,7 +311,8 @@
    "children": [
     "monty",
     "joan",
-    "fred"
+    "fred",
+    "benton"
    ],
    "note": "A rich, smooth gambler, and the people of his household.",
    "also": []
@@ -322,13 +320,13 @@
   {
    "id": "africa",
    "title": "The Africa side",
-   "place": "Angola and Portugal",
+   "place": "Angola",
    "parents": [],
    "children": [
     "barberton",
-    "adolph"
+    "villa"
    ],
-   "note": "Two men whose business runs back to Africa.",
+   "note": "Two men with business in Angola.",
    "also": []
   }
  ],
