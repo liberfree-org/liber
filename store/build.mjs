@@ -599,11 +599,11 @@ writeFileSync(join(dist, "search", "index.html"), page({
 mkdirSync(join(dist, "paths"), { recursive: true });
 writeFileSync(join(dist, "paths", "index.html"), page({
   title: "Reading paths · Bookstream",
-  desc: "Seven books, in the order to read them, with a line on why each one is there.",
+  desc: "Short lists of books, in the order to read them, with a line on why each one is there.",
   depth: "../", path: "paths/",
   body: `
 <h1>Reading paths</h1>
-<p class="lede">Pick a goal. Each path is seven books in the order to read them, with a line on why each one comes next.</p>
+<p class="lede">Pick a goal. Each path is a short list of books in the order to read them, with a line on why each one comes next.</p>
 <div class="paths-grid">${pathsData.paths.map((p) => pathCard(p, "../")).join("")}</div>`,
 }));
 for (const p of pathsData.paths) {
@@ -628,7 +628,7 @@ for (const p of pathsData.paths) {
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <ol class="steps">${steps}</ol>
-${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}`,
+${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p>' : ""}${p.note ? `<p class="small path-note">${esc(p.note)}</p>` : ""}`,
   }));
 }
 
