@@ -1,0 +1,743 @@
+{
+ "id": "places",
+ "title": "Buck’s trail",
+ "description": "From California to the Klondike and beyond.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and several are approximate; routes join the stopping places in order and do not follow the actual trail.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "London",
+ "start": "miller",
+ "view": {
+  "center": [
+   -134,
+   52
+  ],
+  "zoom": 2.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "california",
+   "California",
+   [
+    "California"
+   ]
+  ],
+  [
+   "sea",
+   "The way north",
+   [
+    "Washington",
+    "British Columbia"
+   ]
+  ],
+  [
+   "coast",
+   "The coast and the passes",
+   [
+    "Alaska",
+    "Alaska–Canada border"
+   ]
+  ],
+  [
+   "upper",
+   "Lakes and upper river",
+   [
+    "Upper Yukon"
+   ]
+  ],
+  [
+   "river",
+   "Down the Yukon to Dawson",
+   [
+    "Yukon River",
+    "Klondike"
+   ]
+  ],
+  [
+   "down",
+   "Below Dawson and interior Alaska",
+   [
+    "Downriver",
+    "Interior Alaska"
+   ]
+  ],
+  [
+   "eastward",
+   "Toward the East",
+   [
+    "Toward the East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "miller",
+   "name": "Judge Miller’s place",
+   "lat": 37.35,
+   "lon": -121.97,
+   "region": "California",
+   "names": [
+    "Santa Clara Valley",
+    "Judge Miller’s place"
+   ],
+   "about": "Buck’s first home. The estate is invented; the valley is real.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "collegepark",
+   "name": "College Park",
+   "lat": 37.342,
+   "lon": -121.915,
+   "region": "California",
+   "names": [
+    "College Park"
+   ],
+   "about": "A small railroad flag station in San Jose."
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.8,
+   "lon": -122.4,
+   "region": "California",
+   "names": [
+    "San Francisco",
+    "’Frisco"
+   ],
+   "about": "Buck passes a night in a shed behind a waterfront saloon."
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "lat": 47.603,
+   "lon": -122.338,
+   "region": "Washington",
+   "names": [
+    "Seattle"
+   ],
+   "about": "The great port of the gold rush, where Buck is broken in.",
+   "major": true
+  },
+  {
+   "id": "qcsound",
+   "name": "Queen Charlotte Sound",
+   "lat": 51.3,
+   "lon": -128.3,
+   "region": "British Columbia",
+   "names": [
+    "Queen Charlotte Sound"
+   ],
+   "about": "An open stretch of the sea route north, where the Narwhal rolls.",
+   "approx": true
+  },
+  {
+   "id": "dyea",
+   "name": "Dyea",
+   "lat": 59.505,
+   "lon": -135.357,
+   "region": "Alaska",
+   "names": [
+    "Dyea"
+   ],
+   "about": "Landing beach at the foot of the Chilkoot Trail.",
+   "major": true
+  },
+  {
+   "id": "sheepcamp",
+   "name": "Sheep Camp",
+   "lat": 59.65,
+   "lon": -135.28,
+   "region": "Alaska",
+   "names": [
+    "Sheep Camp"
+   ],
+   "about": "A tent camp below the pass.",
+   "approx": true
+  },
+  {
+   "id": "chilkoot",
+   "name": "Chilkoot Pass",
+   "lat": 59.701,
+   "lon": -135.234,
+   "region": "Alaska–Canada border",
+   "names": [
+    "Chilcoot"
+   ],
+   "about": "The steep divide between the coast and the Yukon’s headwaters.",
+   "major": true
+  },
+  {
+   "id": "bennett",
+   "name": "Lake Bennett",
+   "lat": 59.85,
+   "lon": -135.0,
+   "region": "Upper Yukon",
+   "names": [
+    "Lake Bennett",
+    "Bennett"
+   ],
+   "about": "Head of navigation, where stampeders built boats."
+  },
+  {
+   "id": "whitepass",
+   "name": "White Pass",
+   "lat": 59.621,
+   "lon": -135.135,
+   "region": "Alaska–Canada border",
+   "names": [
+    "White Pass"
+   ],
+   "about": "The pass above Skaguay."
+  },
+  {
+   "id": "skaguay",
+   "name": "Skaguay",
+   "lat": 59.458,
+   "lon": -135.314,
+   "region": "Alaska",
+   "names": [
+    "Skaguay"
+   ],
+   "about": "The port town at the coast end of the mail run, now spelled Skagway.",
+   "major": true
+  },
+  {
+   "id": "tagish",
+   "name": "Tagish Lake",
+   "lat": 60.17,
+   "lon": -134.33,
+   "region": "Upper Yukon",
+   "names": [
+    "Tagish"
+   ],
+   "about": "One of the chain of lakes.",
+   "approx": true
+  },
+  {
+   "id": "marsh",
+   "name": "Marsh Lake",
+   "lat": 60.45,
+   "lon": -134.32,
+   "region": "Upper Yukon",
+   "names": [
+    "Marsh"
+   ],
+   "about": "One of the chain of lakes.",
+   "approx": true
+  },
+  {
+   "id": "whitehorse",
+   "name": "White Horse Rapids",
+   "lat": 60.71,
+   "lon": -135.06,
+   "region": "Upper Yukon",
+   "names": [
+    "White Horse Rapids"
+   ],
+   "about": "Dangerous rapids, near today’s city of Whitehorse.",
+   "approx": true
+  },
+  {
+   "id": "tahkeena",
+   "name": "Mouth of the Tahkeena",
+   "lat": 60.86,
+   "lon": -135.19,
+   "region": "Upper Yukon",
+   "names": [
+    "Tahkeena"
+   ],
+   "about": "Where the Takhini River joins the Yukon."
+  },
+  {
+   "id": "laberge",
+   "name": "Lake Le Barge",
+   "lat": 61.2,
+   "lon": -135.2,
+   "region": "Upper Yukon",
+   "names": [
+    "Lake Le Barge"
+   ],
+   "about": "A long, windy lake, now spelled Lake Laberge."
+  },
+  {
+   "id": "hootalinqua",
+   "name": "Hootalinqua",
+   "lat": 61.58,
+   "lon": -134.9,
+   "region": "Upper Yukon",
+   "names": [
+    "Hootalinqua"
+   ],
+   "about": "At the end of the Thirty Mile River, where the Teslin River joins."
+  },
+  {
+   "id": "cassiar",
+   "name": "Cassiar Bar",
+   "lat": 61.8,
+   "lon": -134.97,
+   "region": "Upper Yukon",
+   "names": [
+    "Cassiar Bar"
+   ],
+   "about": "A gravel bar on the Yukon.",
+   "approx": true
+  },
+  {
+   "id": "bigsalmon",
+   "name": "Big Salmon",
+   "lat": 61.88,
+   "lon": -134.92,
+   "region": "Upper Yukon",
+   "names": [
+    "Big Salmon"
+   ],
+   "about": "A river mouth and stopping place."
+  },
+  {
+   "id": "littlesalmon",
+   "name": "Little Salmon",
+   "lat": 62.05,
+   "lon": -135.72,
+   "region": "Upper Yukon",
+   "names": [
+    "Little Salmon"
+   ],
+   "about": "A river mouth and stopping place."
+  },
+  {
+   "id": "fivefingers",
+   "name": "Five Fingers",
+   "lat": 62.27,
+   "lon": -136.36,
+   "region": "Yukon River",
+   "names": [
+    "Five Fingers"
+   ],
+   "about": "Rock pillars that split the Yukon into channels."
+  },
+  {
+   "id": "rink",
+   "name": "Rink Rapids",
+   "lat": 62.33,
+   "lon": -136.36,
+   "region": "Yukon River",
+   "names": [
+    "Rink Rapids"
+   ],
+   "about": "Rapids just below Five Fingers.",
+   "approx": true
+  },
+  {
+   "id": "pelly",
+   "name": "The Pelly",
+   "lat": 62.79,
+   "lon": -137.38,
+   "region": "Yukon River",
+   "names": [
+    "Pelly"
+   ],
+   "about": "The mouth of the Pelly River."
+  },
+  {
+   "id": "whiteriver",
+   "name": "White River",
+   "lat": 63.19,
+   "lon": -139.6,
+   "region": "Yukon River",
+   "names": [
+    "White River"
+   ],
+   "about": "John Thornton’s camp is at the river’s mouth."
+  },
+  {
+   "id": "sixtymile",
+   "name": "Sixty Mile",
+   "lat": 63.57,
+   "lon": -139.77,
+   "region": "Yukon River",
+   "names": [
+    "Sixty Mile"
+   ],
+   "about": "A river and post upstream of Dawson."
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "lat": 64.06,
+   "lon": -139.432,
+   "region": "Klondike",
+   "names": [
+    "Dawson"
+   ],
+   "about": "Capital of the Klondike gold rush.",
+   "major": true
+  },
+  {
+   "id": "fortymile",
+   "name": "Forty-Mile Creek",
+   "lat": 64.43,
+   "lon": -140.53,
+   "region": "Downriver",
+   "names": [
+    "Forty-Mile Creek"
+   ],
+   "about": "A stream with rough rapids that joins the Yukon below Dawson."
+  },
+  {
+   "id": "circle",
+   "name": "Circle City",
+   "lat": 65.826,
+   "lon": -144.06,
+   "region": "Downriver",
+   "names": [
+    "Circle City"
+   ],
+   "about": "A mining town on the Yukon in Alaska."
+  },
+  {
+   "id": "tanana",
+   "name": "Headwaters of the Tanana",
+   "lat": 63.0,
+   "lon": -141.8,
+   "region": "Interior Alaska",
+   "names": [
+    "Tanana"
+   ],
+   "about": "Where the Tanana River rises.",
+   "approx": true
+  },
+  {
+   "id": "stewart",
+   "name": "Stewart River",
+   "lat": 63.3,
+   "lon": -139.42,
+   "region": "Toward the East",
+   "names": [
+    "Stewart River"
+   ],
+   "about": "The partners turn up this river from the Yukon."
+  },
+  {
+   "id": "mcquestion",
+   "name": "McQuestion",
+   "lat": 63.55,
+   "lon": -137.42,
+   "region": "Toward the East",
+   "names": [
+    "McQuestion"
+   ],
+   "about": "A tributary of the Stewart.",
+   "approx": true
+  },
+  {
+   "id": "mayo",
+   "name": "Mayo",
+   "lat": 63.59,
+   "lon": -135.9,
+   "region": "Toward the East",
+   "names": [
+    "Mayo"
+   ],
+   "about": "A tributary of the Stewart."
+  },
+  {
+   "id": "east",
+   "name": "The unknown East",
+   "lat": 63.6,
+   "lon": -131.5,
+   "region": "Toward the East",
+   "names": [
+    "Lost Cabin"
+   ],
+   "about": "The country of the lost mine and the partners’ camp. The book gives no exact spot.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "miller"
+  ],
+  [
+   2,
+   "they bundled him off the train at Seattle",
+   "seattle"
+  ],
+  [
+   3,
+   null,
+   "dyea"
+  ],
+  [
+   4,
+   "on the shore of Lake Le Barge",
+   "laberge"
+  ],
+  [
+   4,
+   "they pulled into Dawson one dreary afternoon",
+   "dawson"
+  ],
+  [
+   5,
+   null,
+   "tahkeena"
+  ],
+  [
+   5,
+   "with the lights of Skaguay",
+   "skaguay"
+  ],
+  [
+   6,
+   null,
+   "skaguay"
+  ],
+  [
+   6,
+   "they staggered into John Thornton’s camp",
+   "whiteriver"
+  ],
+  [
+   7,
+   null,
+   "whiteriver"
+  ],
+  [
+   7,
+   "It was at Circle City",
+   "circle"
+  ],
+  [
+   7,
+   "That winter, at Dawson",
+   "dawson"
+  ],
+  [
+   8,
+   null,
+   "dawson"
+  ],
+  [
+   8,
+   "at the end of all their wandering",
+   "east"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "No one saw him and Buck go off",
+   [
+    "miller",
+    "collegepark",
+    "sf"
+   ],
+   "Sold: to San Francisco"
+  ],
+  [
+   2,
+   "this express car was dragged along",
+   [
+    "sf",
+    "seattle"
+   ],
+   "By express car to Seattle"
+  ],
+  [
+   2,
+   "looked at receding Seattle from the deck",
+   [
+    "seattle",
+    "qcsound",
+    "dyea"
+   ],
+   "North by sea on the Narwhal"
+  ],
+  [
+   3,
+   "over the great Chilcoot Divide",
+   [
+    "dyea",
+    "sheepcamp",
+    "chilkoot",
+    "bennett"
+   ],
+   "Over the Chilkoot to Lake Bennett"
+  ],
+  [
+   4,
+   "a bleak and miserable camp on the shore",
+   [
+    "bennett",
+    "tagish",
+    "marsh",
+    "whitehorse",
+    "tahkeena",
+    "laberge"
+   ],
+   "Down the lakes"
+  ],
+  [
+   4,
+   "By the time they made the Hootalinqua",
+   [
+    "laberge",
+    "hootalinqua",
+    "bigsalmon",
+    "littlesalmon",
+    "fivefingers",
+    "pelly",
+    "dawson"
+   ],
+   "Down the Yukon to Dawson"
+  ],
+  [
+   4,
+   "they dropped down the steep bank by the Barracks",
+   [
+    "dawson",
+    "sixtymile",
+    "pelly",
+    "tahkeena"
+   ],
+   "Back toward the coast"
+  ],
+  [
+   5,
+   "they covered in one day going out",
+   [
+    "tahkeena",
+    "whitehorse",
+    "marsh",
+    "tagish",
+    "bennett",
+    "whitepass",
+    "skaguay"
+   ],
+   "The record run to Skaguay"
+  ],
+  [
+   5,
+   "he started back over the weary trail to Dawson",
+   [
+    "skaguay",
+    "whitepass",
+    "bennett",
+    "tagish",
+    "marsh",
+    "whitehorse",
+    "laberge",
+    "fivefingers",
+    "pelly",
+    "dawson"
+   ],
+   "With the mail to Dawson"
+  ],
+  [
+   5,
+   "loaded with letters for the outside",
+   [
+    "dawson",
+    "pelly",
+    "fivefingers",
+    "cassiar"
+   ],
+   "Out again with the mail"
+  ],
+  [
+   6,
+   "arrived at Skaguay. They were in a wretched",
+   [
+    "cassiar",
+    "laberge",
+    "whitehorse",
+    "bennett",
+    "whitepass",
+    "skaguay"
+   ],
+   "The mail reaches Skaguay"
+  ],
+  [
+   6,
+   "Late next morning Buck led the long team",
+   [
+    "skaguay",
+    "whitepass",
+    "bennett",
+    "laberge",
+    "fivefingers",
+    "whiteriver"
+   ],
+   "Toward Dawson with the newcomers"
+  ],
+  [
+   7,
+   "carry them down to Dawson",
+   [
+    "whiteriver",
+    "dawson"
+   ],
+   "By raft to Dawson"
+  ],
+  [
+   7,
+   "left Dawson for the headwaters of the Tanana",
+   [
+    "dawson",
+    "tanana"
+   ],
+   "To the head of the Tanana"
+  ],
+  [
+   7,
+   "It was at Circle City",
+   [
+    "tanana",
+    "circle"
+   ],
+   "To Circle City"
+  ],
+  [
+   7,
+   "down a bad stretch of rapids on the Forty-Mile",
+   [
+    "circle",
+    "fortymile"
+   ],
+   "On the Forty-Mile Creek"
+  ],
+  [
+   7,
+   "That winter, at Dawson",
+   [
+    "fortymile",
+    "dawson"
+   ],
+   "Wintering at Dawson"
+  ],
+  [
+   8,
+   "They sledded seventy miles up the Yukon",
+   [
+    "dawson",
+    "stewart",
+    "mcquestion",
+    "mayo",
+    "east"
+   ],
+   "Up the Stewart into the East"
+  ]
+ ]
+}

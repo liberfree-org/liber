@@ -1,0 +1,979 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "David’s journey from Essendean round Scotland by sea and back through the Highlands.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate, and routes join the stopping places in order without following the exact track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stevenson",
+ "start": "essendean",
+ "view": {
+  "center": [
+   -4.6,
+   57.1
+  ],
+  "zoom": 5.4,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "lowlands",
+   "The Lowlands",
+   [
+    "Lowlands"
+   ]
+  ],
+  [
+   "sea",
+   "The voyage of the Covenant",
+   [
+    "By sea"
+   ]
+  ],
+  [
+   "mull",
+   "Earraid, Mull, and Morven",
+   [
+    "Mull and Morven"
+   ]
+  ],
+  [
+   "heather",
+   "Appin and the heather",
+   [
+    "Appin and the heather"
+   ]
+  ],
+  [
+   "back",
+   "Down to the Forth and home",
+   [
+    "The way back"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "essendean",
+   "name": "Essendean",
+   "lat": 55.47,
+   "lon": -3.02,
+   "region": "Lowlands",
+   "names": [
+    "Essendean"
+   ],
+   "about": "David’s home parish in the Forest of Ettrick. Stevenson’s village is treated here as invented, so the dot is only a guide.",
+   "fictional": true,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.949,
+   "lon": -3.19,
+   "region": "Lowlands",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "The capital, first seen “smoking like a kiln.”",
+   "major": true
+  },
+  {
+   "id": "colinton",
+   "name": "Colinton",
+   "lat": 55.907,
+   "lon": -3.257,
+   "region": "Lowlands",
+   "names": [
+    "Colinton"
+   ],
+   "about": "A village David passes on his way round the west of the city."
+  },
+  {
+   "id": "cramond",
+   "name": "Cramond",
+   "lat": 55.977,
+   "lon": -3.298,
+   "region": "Lowlands",
+   "names": [
+    "Cramond"
+   ],
+   "about": "The parish where David asks for the house of Shaws."
+  },
+  {
+   "id": "shaws",
+   "name": "House of Shaws",
+   "lat": 55.955,
+   "lon": -3.345,
+   "region": "Lowlands",
+   "names": [
+    "house of Shaws",
+    "the Shaws"
+   ],
+   "about": "The Balfours’ half-finished house, invented by Stevenson and placed roughly near Cramond.",
+   "fictional": true,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "queensferry",
+   "name": "Queensferry",
+   "lat": 55.99,
+   "lon": -3.397,
+   "region": "Lowlands",
+   "names": [
+    "Queensferry",
+    "Queen’s Ferry"
+   ],
+   "about": "The town at the narrows of the Forth, with the Hawes Inn by the ferry pier.",
+   "major": true
+  },
+  {
+   "id": "dysart",
+   "name": "Dysart",
+   "lat": 56.127,
+   "lon": -3.115,
+   "region": "By sea",
+   "names": [
+    "Dysart"
+   ],
+   "about": "The port on the Fife coast where the Covenant was built."
+  },
+  {
+   "id": "isle-of-may",
+   "name": "Isle of May",
+   "lat": 56.186,
+   "lon": -2.556,
+   "region": "By sea",
+   "names": [
+    "Isle of May"
+   ],
+   "about": "An island light at the mouth of the Firth of Forth."
+  },
+  {
+   "id": "north-sea",
+   "name": "North Sea",
+   "lat": 58.6,
+   "lon": -1.5,
+   "region": "By sea",
+   "names": [
+    "North Sea"
+   ],
+   "about": "The brig’s way north, up the east coast.",
+   "approx": true
+  },
+  {
+   "id": "northabout",
+   "name": "Between Orkney and Shetland",
+   "lat": 59.6,
+   "lon": -2.4,
+   "region": "By sea",
+   "names": [
+    "Orkney"
+   ],
+   "about": "The brig goes “north-about” round Scotland to avoid the Pentland Firth.",
+   "approx": true
+  },
+  {
+   "id": "cape-wrath",
+   "name": "Cape Wrath",
+   "lat": 58.72,
+   "lon": -5.15,
+   "region": "By sea",
+   "names": [
+    "Cape Wrath"
+   ],
+   "about": "The northwest corner of the Scottish mainland."
+  },
+  {
+   "id": "little-minch",
+   "name": "Little Minch",
+   "lat": 57.55,
+   "lon": -6.95,
+   "region": "By sea",
+   "names": [
+    "Little Minch"
+   ],
+   "about": "The channel between Skye and the Outer Hebrides.",
+   "approx": true
+  },
+  {
+   "id": "canna",
+   "name": "Off Canna",
+   "lat": 57.06,
+   "lon": -6.75,
+   "region": "By sea",
+   "names": [
+    "Canna"
+   ],
+   "about": "Where the brig lies becalmed one dawn.",
+   "approx": true
+  },
+  {
+   "id": "tiree",
+   "name": "Tiree",
+   "lat": 56.5,
+   "lon": -7.08,
+   "region": "By sea",
+   "names": [
+    "Tiree"
+   ],
+   "about": "A low island; the brig passes west of it.",
+   "approx": true
+  },
+  {
+   "id": "torran",
+   "name": "Torran Rocks",
+   "lat": 56.255,
+   "lon": -6.43,
+   "region": "By sea",
+   "names": [
+    "Torran Rocks",
+    "Torran rocks"
+   ],
+   "about": "Miles of reefs off the southwest of Mull."
+  },
+  {
+   "id": "earraid",
+   "name": "Earraid",
+   "lat": 56.295,
+   "lon": -6.374,
+   "region": "Mull and Morven",
+   "names": [
+    "Earraid"
+   ],
+   "about": "A small tidal island off the Ross of Mull.",
+   "major": true
+  },
+  {
+   "id": "iona",
+   "name": "Iona",
+   "lat": 56.333,
+   "lon": -6.405,
+   "region": "Mull and Morven",
+   "names": [
+    "Iona"
+   ],
+   "about": "The island of the ancient church, in sight across the water."
+  },
+  {
+   "id": "ross",
+   "name": "Ross of Mull",
+   "lat": 56.315,
+   "lon": -6.19,
+   "region": "Mull and Morven",
+   "names": [
+    "Ross of Mull",
+    "the Ross"
+   ],
+   "about": "The granite peninsula at the southwest of Mull."
+  },
+  {
+   "id": "ben-more",
+   "name": "Ben More",
+   "lat": 56.425,
+   "lon": -6.014,
+   "region": "Mull and Morven",
+   "names": [
+    "Ben More"
+   ],
+   "about": "The highest hill on Mull, David’s only landmark."
+  },
+  {
+   "id": "torosay",
+   "name": "Torosay",
+   "lat": 56.457,
+   "lon": -5.7,
+   "region": "Mull and Morven",
+   "names": [
+    "Torosay"
+   ],
+   "about": "The ferry place on the Sound of Mull.",
+   "approx": true
+  },
+  {
+   "id": "kinlochaline",
+   "name": "Kinlochaline",
+   "lat": 56.548,
+   "lon": -5.772,
+   "region": "Mull and Morven",
+   "names": [
+    "Kinlochaline"
+   ],
+   "about": "The ferry’s landing at the head of Loch Aline."
+  },
+  {
+   "id": "kingairloch",
+   "name": "Kingairloch",
+   "lat": 56.605,
+   "lon": -5.53,
+   "region": "Mull and Morven",
+   "names": [
+    "Kingairloch"
+   ],
+   "about": "On the shore of the Linnhe Loch, near Mr. Henderland’s house."
+  },
+  {
+   "id": "lettermore",
+   "name": "Wood of Lettermore",
+   "lat": 56.685,
+   "lon": -5.18,
+   "region": "Appin and the heather",
+   "names": [
+    "Lettermore"
+   ],
+   "about": "A birch wood above Loch Leven in Appin.",
+   "major": true
+  },
+  {
+   "id": "ballachulish",
+   "name": "Ballachulish",
+   "lat": 56.682,
+   "lon": -5.13,
+   "region": "Appin and the heather",
+   "names": [
+    "Balachulish"
+   ],
+   "about": "The ferry on Loch Leven, spelled “Balachulish” in the book."
+  },
+  {
+   "id": "aucharn",
+   "name": "Aucharn",
+   "lat": 56.64,
+   "lon": -5.27,
+   "region": "Appin and the heather",
+   "names": [
+    "Aucharn",
+    "Duror"
+   ],
+   "about": "James of the Glens’ house in Duror of Appin.",
+   "approx": true
+  },
+  {
+   "id": "fort-william",
+   "name": "Fort William",
+   "lat": 56.818,
+   "lon": -5.108,
+   "region": "Appin and the heather",
+   "names": [
+    "Fort William"
+   ],
+   "about": "The government’s fort at the head of the Linnhe Loch."
+  },
+  {
+   "id": "inveraray",
+   "name": "Inveraray",
+   "lat": 56.232,
+   "lon": -5.073,
+   "region": "Appin and the heather",
+   "names": [
+    "Inverara"
+   ],
+   "about": "The Campbells’ chief town, seat of the court (“Inverara” in the book)."
+  },
+  {
+   "id": "glencoe",
+   "name": "Glencoe",
+   "lat": 56.665,
+   "lon": -4.98,
+   "region": "Appin and the heather",
+   "names": [
+    "Glencoe"
+   ],
+   "about": "The great valley David thinks may be where daylight caught them.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "koalisnacoan",
+   "name": "Koalisnacoan",
+   "lat": 56.69,
+   "lon": -5.01,
+   "region": "Appin and the heather",
+   "names": [
+    "Koalisnacoan"
+   ],
+   "about": "A hamlet on Loch Leven (Caolasnacon).",
+   "approx": true
+  },
+  {
+   "id": "corrynakiegh",
+   "name": "Heugh of Corrynakiegh",
+   "lat": 56.672,
+   "lon": -5.035,
+   "region": "Appin and the heather",
+   "names": [
+    "Corrynakiegh"
+   ],
+   "about": "A wooded cleft looking down on Loch Leven; its exact spot is a guess.",
+   "approx": true
+  },
+  {
+   "id": "moor",
+   "name": "The moor",
+   "lat": 56.65,
+   "lon": -4.72,
+   "region": "Appin and the heather",
+   "names": [
+    "muirs"
+   ],
+   "about": "The open waste between Appin and Ben Alder, today’s Rannoch Moor and its surroundings.",
+   "approx": true
+  },
+  {
+   "id": "ben-alder",
+   "name": "Ben Alder",
+   "lat": 56.814,
+   "lon": -4.463,
+   "region": "Appin and the heather",
+   "names": [
+    "Ben Alder"
+   ],
+   "about": "The mountain that hides Cluny’s Cage.",
+   "major": true
+  },
+  {
+   "id": "loch-ericht",
+   "name": "Loch Ericht",
+   "lat": 56.815,
+   "lon": -4.4,
+   "region": "Appin and the heather",
+   "names": [
+    "Loch Errocht"
+   ],
+   "about": "The long loch below Ben Alder (“Errocht” in the book)."
+  },
+  {
+   "id": "loch-rannoch",
+   "name": "Loch Rannoch",
+   "lat": 56.69,
+   "lon": -4.38,
+   "region": "Appin and the heather",
+   "names": [
+    "Loch Rannoch"
+   ],
+   "about": "Where the gillie puts them across."
+  },
+  {
+   "id": "glens",
+   "name": "Heads of Glen Lyon and Glen Dochart",
+   "lat": 56.52,
+   "lon": -4.62,
+   "region": "Appin and the heather",
+   "names": [
+    "Glen Lyon",
+    "Glen Dochart"
+   ],
+   "about": "High country of the Campbells, crossed in rain and mist.",
+   "approx": true
+  },
+  {
+   "id": "balquhidder",
+   "name": "Balquhidder",
+   "lat": 56.357,
+   "lon": -4.37,
+   "region": "Appin and the heather",
+   "names": [
+    "Balquhidder",
+    "Balwhidder"
+   ],
+   "about": "A glen of small clans and MacGregors.",
+   "major": true
+  },
+  {
+   "id": "strathyre",
+   "name": "Strathyre",
+   "lat": 56.325,
+   "lon": -4.33,
+   "region": "The way back",
+   "names": [
+    "Strathire"
+   ],
+   "about": "The first stage on the way south (“Strathire” in the book)."
+  },
+  {
+   "id": "uam-var",
+   "name": "Uam Var",
+   "lat": 56.28,
+   "lon": -4.14,
+   "region": "The way back",
+   "names": [
+    "Uam Var"
+   ],
+   "about": "A hill moor north of the Forth.",
+   "approx": true
+  },
+  {
+   "id": "allan-water",
+   "name": "Allan Water",
+   "lat": 56.16,
+   "lon": -3.955,
+   "region": "The way back",
+   "names": [
+    "Allan Water"
+   ],
+   "about": "The stream they follow down toward Stirling.",
+   "approx": true
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "lat": 56.129,
+   "lon": -3.937,
+   "region": "The way back",
+   "names": [
+    "Stirling"
+   ],
+   "about": "The bridge under the castle, the main crossing of the Forth.",
+   "major": true
+  },
+  {
+   "id": "alloa",
+   "name": "Alloa",
+   "lat": 56.115,
+   "lon": -3.79,
+   "region": "The way back",
+   "names": [
+    "Alloa"
+   ],
+   "about": "Passed by night along the north side of the Forth."
+  },
+  {
+   "id": "culross",
+   "name": "Culross",
+   "lat": 56.056,
+   "lon": -3.63,
+   "region": "The way back",
+   "names": [
+    "Culross"
+   ],
+   "about": "A burgh on the shore of the firth."
+  },
+  {
+   "id": "limekilns",
+   "name": "Limekilns",
+   "lat": 56.035,
+   "lon": -3.48,
+   "region": "The way back",
+   "names": [
+    "Limekilns"
+   ],
+   "about": "A hamlet on the Fife shore, looking across to Queensferry."
+  },
+  {
+   "id": "carriden",
+   "name": "Carriden",
+   "lat": 56.008,
+   "lon": -3.567,
+   "region": "The way back",
+   "names": [
+    "Carriden"
+   ],
+   "about": "On the Lothian shore of the Forth."
+  },
+  {
+   "id": "corstorphine",
+   "name": "Rest-and-be-Thankful",
+   "lat": 55.944,
+   "lon": -3.285,
+   "region": "The way back",
+   "names": [
+    "Corstorphine"
+   ],
+   "about": "The spot on Corstorphine Hill that looks over to Edinburgh.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "essendean"
+  ],
+  [
+   3,
+   "came by a house where a shepherd lived",
+   "cramond"
+  ],
+  [
+   3,
+   "I set forward by a little faint track",
+   "shaws"
+  ],
+  [
+   6,
+   "we came to the top of the hill, and looked down",
+   "queensferry"
+  ],
+  [
+   8,
+   "We were then passing, it appeared",
+   "dysart"
+  ],
+  [
+   9,
+   "we were going north-about round Scotland",
+   "northabout"
+  ],
+  [
+   10,
+   "within sight of Cape Wrath",
+   "cape-wrath"
+  ],
+  [
+   10,
+   "We had run down a boat in the fog",
+   "little-minch"
+  ],
+  [
+   11,
+   "I saw the great stone hills of Skye",
+   "canna"
+  ],
+  [
+   14,
+   "the next moment struck the reef",
+   "torran"
+  ],
+  [
+   15,
+   null,
+   "earraid"
+  ],
+  [
+   16,
+   null,
+   "ross"
+  ],
+  [
+   16,
+   "At Torosay, on the Sound of Mull",
+   "torosay"
+  ],
+  [
+   17,
+   "At Kinlochaline I got Neil Roy",
+   "kinlochaline"
+  ],
+  [
+   17,
+   "our ways lying together as far as to Kingairloch",
+   "kingairloch"
+  ],
+  [
+   18,
+   "was set on shore at last under the wood",
+   "lettermore"
+  ],
+  [
+   20,
+   "we came to the top of a brae, and saw lights",
+   "aucharn"
+  ],
+  [
+   21,
+   "It found us in a prodigious valley",
+   "glencoe"
+  ],
+  [
+   22,
+   null,
+   "corrynakiegh"
+  ],
+  [
+   23,
+   "In front of us there lay a piece of low",
+   "moor"
+  ],
+  [
+   24,
+   null,
+   "ben-alder"
+  ],
+  [
+   25,
+   "put across Loch Errocht",
+   "loch-ericht"
+  ],
+  [
+   25,
+   "put us across Loch Rannoch",
+   "loch-rannoch"
+  ],
+  [
+   25,
+   "travelled on eerie mountains",
+   "glens"
+  ],
+  [
+   26,
+   null,
+   "balquhidder"
+  ],
+  [
+   27,
+   "saw the whole Carse of Stirling",
+   "stirling"
+  ],
+  [
+   27,
+   "came to the little clachan of Limekilns",
+   "limekilns"
+  ],
+  [
+   27,
+   "set us on the Lothian shore",
+   "carriden"
+  ],
+  [
+   28,
+   "I was in the long street of Queensferry",
+   "queensferry"
+  ],
+  [
+   29,
+   "we came in view of the house of Shaws",
+   "shaws"
+  ],
+  [
+   31,
+   "We came the byway over the hill of Corstorphine",
+   "corstorphine"
+  ],
+  [
+   31,
+   "passed in by the West Kirk",
+   "edinburgh"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "set out over the ford and up the hill",
+   [
+    "essendean",
+    "colinton",
+    "cramond",
+    "shaws"
+   ],
+   "Essendean to the house of Shaws, two days on foot"
+  ],
+  [
+   6,
+   "locked the door, and set forth upon our walk",
+   [
+    "shaws",
+    "queensferry"
+   ],
+   "On foot to the Queen’s Ferry"
+  ],
+  [
+   8,
+   "We were then passing, it appeared",
+   [
+    "queensferry",
+    "dysart",
+    "isle-of-may"
+   ],
+   "The Covenant puts to sea"
+  ],
+  [
+   9,
+   "we were going north-about round Scotland",
+   [
+    "isle-of-may",
+    "north-sea",
+    "northabout",
+    "cape-wrath"
+   ],
+   "North about round Scotland"
+  ],
+  [
+   10,
+   "we had made a fair wind of a foul one",
+   [
+    "cape-wrath",
+    "little-minch"
+   ],
+   "Running south through the Little Minch"
+  ],
+  [
+   13,
+   "he preferred to go by west of Tiree",
+   [
+    "little-minch",
+    "canna",
+    "tiree",
+    "torran"
+   ],
+   "Round the outer side of the isles"
+  ],
+  [
+   14,
+   "we had got round Iona",
+   [
+    "torran",
+    "earraid"
+   ],
+   "Wrecked off Earraid"
+  ],
+  [
+   16,
+   "The Ross of Mull, which I had now got upon",
+   [
+    "earraid",
+    "ross",
+    "ben-more",
+    "torosay"
+   ],
+   "Across Mull, following Alan’s word"
+  ],
+  [
+   17,
+   "There is a regular ferry from Torosay",
+   [
+    "torosay",
+    "kinlochaline",
+    "kingairloch"
+   ],
+   "By ferry and on foot across Morven"
+  ],
+  [
+   18,
+   "The next day Mr. Henderland found for me",
+   [
+    "kingairloch",
+    "lettermore"
+   ],
+   "Across the Linnhe Loch to Appin"
+  ],
+  [
+   20,
+   "Night fell as we were walking",
+   [
+    "lettermore",
+    "aucharn"
+   ],
+   "To Aucharn"
+  ],
+  [
+   20,
+   "Thereupon we said farewell, and set out again",
+   [
+    "aucharn",
+    "glencoe",
+    "corrynakiegh"
+   ],
+   "The flight in the heather begins"
+  ],
+  [
+   23,
+   "Some seven hours’ incessant, hard travelling",
+   [
+    "corrynakiegh",
+    "moor",
+    "ben-alder"
+   ],
+   "Over the moor to Ben Alder"
+  ],
+  [
+   25,
+   "put across Loch Errocht under cloud of night",
+   [
+    "ben-alder",
+    "loch-ericht",
+    "loch-rannoch",
+    "glens",
+    "balquhidder"
+   ],
+   "South from Cluny’s Cage"
+  ],
+  [
+   27,
+   "The first night, accordingly, we pushed",
+   [
+    "balquhidder",
+    "strathyre",
+    "uam-var",
+    "allan-water",
+    "stirling"
+   ],
+   "Down to the Forth"
+  ],
+  [
+   27,
+   "struck along a road that led to the eastward",
+   [
+    "stirling",
+    "alloa",
+    "culross",
+    "limekilns"
+   ],
+   "East along the north shore"
+  ],
+  [
+   27,
+   "and was out again at sea and rowing for Limekilns",
+   [
+    "limekilns",
+    "carriden",
+    "queensferry"
+   ],
+   "Across the firth and back to Queensferry"
+  ],
+  [
+   29,
+   "Towards the time I had appointed with Alan",
+   [
+    "queensferry",
+    "shaws"
+   ],
+   "To the house of Shaws by night"
+  ],
+  [
+   31,
+   "turned our faces for the city of Edinburgh",
+   [
+    "shaws",
+    "corstorphine",
+    "edinburgh"
+   ],
+   "The road to Edinburgh"
+  ]
+ ],
+ "mentions": [
+  [
+   15,
+   "catch a sight of the great, ancient church",
+   "iona"
+  ],
+  [
+   19,
+   "it’ll be tried in Inverara",
+   "inveraray"
+  ],
+  [
+   18,
+   "some of the red soldiers coming from Fort William",
+   "fort-william"
+  ],
+  [
+   22,
+   "there is a little clachan",
+   "koalisnacoan"
+  ],
+  [
+   17,
+   "and another at Balachulish",
+   "ballachulish"
+  ]
+ ]
+}

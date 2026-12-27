@@ -1,0 +1,339 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Mackenzie River to the Yukon and south to California.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are only rough guesses, and routes join stopping places in order without following the actual rivers or sea lanes.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "mcgurry",
+ "author": "London",
+ "view": {
+  "world": true,
+  "center": [
+   -132,
+   52
+  ],
+  "zoom": 2.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mcgurry",
+   "name": "Fort McGurry",
+   "lat": 64.9,
+   "lon": -125.6,
+   "region": "Mackenzie country",
+   "about": "The trading post Henry and Bill are struggling to reach. The book does not say where it is.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c002-p0053",
+    "c003-p0016",
+    "c004-p0022"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "mackenzie",
+   "name": "Mackenzie River",
+   "lat": 65.28,
+   "lon": -126.83,
+   "region": "Mackenzie country",
+   "about": "The great river of the Canadian northwest. The lair and Grey Beaver’s village are near it; the book does not say exactly where.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0012",
+    "c007-p0003",
+    "c012-p0028",
+    "c013-p0017",
+    "c015-p0012",
+    "c016-p0001",
+    "c017-p0017",
+    "c019-p0011",
+    "c020-p0011",
+    "c021-p0012",
+    "c024-p0034"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "greatslave",
+   "name": "Great Slave Lake",
+   "lat": 61.5,
+   "lon": -114.0,
+   "region": "Mackenzie country",
+   "about": "A large lake at the head of the Mackenzie, with villages Grey Beaver visits.",
+   "named": [
+    "c013-p0017",
+    "c016-p0018"
+   ],
+   "first": "c013-p0017"
+  },
+  {
+   "id": "rockies",
+   "name": "The Rockies",
+   "lat": 67.7,
+   "lon": -136.3,
+   "region": "Mackenzie country",
+   "about": "The mountain divide between the Mackenzie and the Yukon. The marked crossing point is a guess.",
+   "approx": true,
+   "named": [
+    "c019-p0011"
+   ],
+   "first": "c019-p0011"
+  },
+  {
+   "id": "porcupine",
+   "name": "Porcupine River",
+   "lat": 67.57,
+   "lon": -139.83,
+   "region": "Yukon and Alaska",
+   "about": "A tributary of the Yukon; Grey Beaver paddles down it after the ice breaks up.",
+   "named": [
+    "c019-p0011",
+    "c020-p0030"
+   ],
+   "first": "c019-p0011"
+  },
+  {
+   "id": "fortyukon",
+   "name": "Fort Yukon",
+   "lat": 66.565,
+   "lon": -145.27,
+   "region": "Yukon and Alaska",
+   "about": "An old Hudson’s Bay Company post where the Porcupine joins the Yukon, just under the Arctic Circle.",
+   "major": true,
+   "named": [
+    "c019-p0015",
+    "c020-p0001"
+   ],
+   "first": "c019-p0011"
+  },
+  {
+   "id": "circle",
+   "name": "Circle City",
+   "lat": 65.826,
+   "lon": -144.061,
+   "region": "Yukon and Alaska",
+   "about": "A gold-mining town on the Yukon River in Alaska.",
+   "named": [
+    "c024-p0039"
+   ],
+   "first": "c021-p0007"
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "lat": 64.06,
+   "lon": -139.43,
+   "region": "Yukon and Alaska",
+   "about": "The boom town of the Klondike gold rush, below Moosehide Mountain.",
+   "major": true,
+   "named": [
+    "c019-p0015",
+    "c021-p0007",
+    "c022-p0073"
+   ],
+   "first": "c019-p0015"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "California",
+   "about": "The port where the steamer from the north lands White Fang.",
+   "major": true,
+   "named": [
+    "c027-p0001",
+    "c030-p0002"
+   ],
+   "first": "c026-p0043"
+  },
+  {
+   "id": "sanquentin",
+   "name": "San Quentin",
+   "lat": 37.939,
+   "lon": -122.488,
+   "region": "California",
+   "about": "The California state prison on San Francisco Bay.",
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "sierravista",
+   "name": "Sierra Vista",
+   "lat": 37.27,
+   "lon": -121.96,
+   "region": "California",
+   "about": "Judge Scott’s country place in the Santa Clara Valley. London gives no exact spot.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c028-p0001",
+    "c029-p0037",
+    "c030-p0009"
+   ],
+   "first": "c027-p0003"
+  },
+  {
+   "id": "sanjose",
+   "name": "San Jose",
+   "lat": 37.338,
+   "lon": -121.886,
+   "region": "California",
+   "about": "The town near Sierra Vista.",
+   "named": [
+    "c028-p0033"
+   ],
+   "first": "c028-p0033"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "mcgurry"
+  },
+  {
+   "at": "c006-p0012",
+   "kind": "scene",
+   "place": "mackenzie"
+  },
+  {
+   "at": "c013-p0017",
+   "kind": "mention",
+   "place": "greatslave"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "mackenzie",
+    "greatslave"
+   ],
+   "label": "Up the Mackenzie by sled"
+  },
+  {
+   "at": "c016-p0018",
+   "kind": "scene",
+   "place": "greatslave"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "mackenzie"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "greatslave",
+    "mackenzie"
+   ],
+   "label": "Home to the village"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "route",
+   "route": [
+    "mackenzie",
+    "rockies",
+    "porcupine",
+    "fortyukon"
+   ],
+   "label": "Over the Rockies and down the Porcupine"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "scene",
+   "place": "fortyukon"
+  },
+  {
+   "at": "c021-p0007",
+   "kind": "route",
+   "route": [
+    "fortyukon",
+    "circle",
+    "dawson"
+   ],
+   "label": "By steamboat up the Yukon to Dawson"
+  },
+  {
+   "at": "c021-p0010",
+   "kind": "scene",
+   "place": "dawson"
+  },
+  {
+   "at": "c024-p0039",
+   "kind": "mention",
+   "place": "circle"
+  },
+  {
+   "at": "c026-p0043",
+   "kind": "route",
+   "route": [
+    "dawson",
+    "sanfrancisco"
+   ],
+   "label": "To the Outside (the book does not give the route)"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c027-p0003",
+   "kind": "route",
+   "route": [
+    "sanfrancisco",
+    "sierravista"
+   ],
+   "label": "By train and carriage to Sierra Vista"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "scene",
+   "place": "sierravista"
+  },
+  {
+   "at": "c028-p0033",
+   "kind": "mention",
+   "place": "sanjose"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "sanquentin"
+  }
+ ]
+}
