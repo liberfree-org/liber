@@ -1,0 +1,508 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The coalfield round Wragby, on the Nottinghamshire and Derbyshire border, and the road to Venice and back.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "wragby",
+ "trail": false,
+ "author": "Lawrence",
+ "view": {
+  "center": [
+   -1.3,
+   53.1
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "wragby",
+   "name": "Wragby Hall",
+   "lat": 53.146,
+   "lon": -1.292,
+   "region": "Midlands",
+   "about": "The Chatterleys’ long brown stone house above the pit village. Invented; placed near the real village of Teversal.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0001",
+    "c003-p0008",
+    "c004-p0003",
+    "c005-p0034",
+    "c006-p0102",
+    "c007-p0014",
+    "c008-p0014",
+    "c010-p0001",
+    "c011-p0001",
+    "c013-p0007",
+    "c014-p0288",
+    "c015-p0001",
+    "c016-p0167",
+    "c017-p0021",
+    "c018-p0001",
+    "c019-p0001"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "tevershall",
+   "name": "Tevershall",
+   "lat": 53.152,
+   "lon": -1.281,
+   "region": "Midlands",
+   "about": "The mining village that runs from the park gates. Invented, though Teversal is a real place in this district.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c005-p0093",
+    "c007-p0060",
+    "c009-p0022",
+    "c010-p0109",
+    "c011-p0014",
+    "c013-p0030",
+    "c014-p0104",
+    "c015-p0067",
+    "c016-p0230",
+    "c017-p0071",
+    "c018-p0170",
+    "c019-p0162"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "stacks",
+   "name": "Stacks Gate",
+   "lat": 53.175,
+   "lon": -1.315,
+   "region": "Midlands",
+   "about": "A new colliery with chemical works and model dwellings. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0009",
+    "c009-p0057",
+    "c010-p0109",
+    "c011-p0078",
+    "c014-p0105",
+    "c017-p0071"
+   ],
+   "first": "c005-p0009"
+  },
+  {
+   "id": "uthwaite",
+   "name": "Uthwaite",
+   "lat": 53.215,
+   "lon": -1.375,
+   "region": "Midlands",
+   "about": "The old market town with a twisted church spire, much like Chesterfield’s. Invented name.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c007-p0112",
+    "c008-p0001",
+    "c010-p0239",
+    "c011-p0074",
+    "c012-p0012"
+   ],
+   "first": "c007-p0112"
+  },
+  {
+   "id": "chadwick",
+   "name": "Chadwick Hall",
+   "lat": 53.169,
+   "lon": -1.309,
+   "region": "Midlands",
+   "about": "The great Elizabethan house seen from the road, modeled on Hardwick Hall.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0088"
+   ],
+   "first": "c011-p0088"
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.381,
+   "lon": -1.47,
+   "region": "Midlands",
+   "about": "The steel city, where Tevershall goes to shop, dance, and work.",
+   "zoom": 7,
+   "named": [
+    "c003-p0034",
+    "c007-p0111",
+    "c009-p0044",
+    "c010-p0242",
+    "c011-p0079",
+    "c014-p0103",
+    "c019-p0009"
+   ],
+   "first": "c003-p0034"
+  },
+  {
+   "id": "chesterfield",
+   "name": "Chesterfield",
+   "lat": 53.235,
+   "lon": -1.421,
+   "region": "Midlands",
+   "about": "The town where one of Mrs. Bolton’s daughters teaches school.",
+   "zoom": 7,
+   "named": [
+    "c007-p0111"
+   ],
+   "first": "c007-p0111"
+  },
+  {
+   "id": "mansfield",
+   "name": "Mansfield",
+   "lat": 53.144,
+   "lon": -1.196,
+   "region": "Midlands",
+   "about": "A colliery town a short drive from Wragby.",
+   "zoom": 7,
+   "named": [
+    "c005-p0005",
+    "c011-p0082",
+    "c015-p0202",
+    "c016-p0153"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "bolsover",
+   "name": "Bolsover",
+   "lat": 53.231,
+   "lon": -1.291,
+   "region": "Midlands",
+   "about": "A hill town on the road back from Mansfield.",
+   "zoom": 7,
+   "named": [
+    "c016-p0187"
+   ],
+   "first": "c016-p0187"
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.15,
+   "region": "Midlands",
+   "about": "The county town, on the way south.",
+   "zoom": 7,
+   "named": [
+    "c009-p0049",
+    "c011-p0082",
+    "c015-p0200"
+   ],
+   "first": "c009-p0049"
+  },
+  {
+   "id": "heanor",
+   "name": "Old Heanor",
+   "lat": 53.015,
+   "lon": -1.354,
+   "region": "Midlands",
+   "about": "In Derbyshire, near Lawrence’s own home town of Eastwood; the address at the head of a letter.",
+   "zoom": 7,
+   "named": [
+    "c019-p0158"
+   ],
+   "first": "c019-p0158"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where the Reid sisters have a family house in Kensington, and where the smart literary world is.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0024",
+    "c002-p0001",
+    "c003-p0006",
+    "c006-p0110",
+    "c007-p0030",
+    "c009-p0054",
+    "c015-p0001",
+    "c016-p0171",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0047"
+   ],
+   "first": "c001-p0024"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "A stop on the road to Italy.",
+   "zoom": 6,
+   "named": [
+    "c001-p0009",
+    "c017-p0017",
+    "c018-p0003"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "Europe",
+   "about": "Where Hilda and Connie studied music as girls.",
+   "zoom": 6,
+   "named": [
+    "c001-p0011",
+    "c015-p0096"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.737,
+   "lon": 7.098,
+   "region": "Europe",
+   "about": "Where Clifford was studying the technicalities of coal mining before the war.",
+   "zoom": 6,
+   "named": [
+    "c001-p0025"
+   ],
+   "first": "c001-p0025"
+  },
+  {
+   "id": "brenner",
+   "name": "The Brenner Pass",
+   "lat": 47.002,
+   "lon": 11.507,
+   "region": "Europe",
+   "about": "The Alpine crossing into Italy.",
+   "zoom": 6,
+   "named": [
+    "c017-p0019"
+   ],
+   "first": "c017-p0019"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.434,
+   "lon": 12.339,
+   "region": "Europe",
+   "about": "The sisters’ summer holiday, at the Villa Esmeralda on the edge of the lagoon.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c011-p0048",
+    "c012-p0055",
+    "c013-p0221",
+    "c015-p0080",
+    "c016-p0077",
+    "c017-p0019",
+    "c018-p0001",
+    "c019-p0001"
+   ],
+   "first": "c011-p0048"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0005",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "mention",
+   "place": "dresden"
+  },
+  {
+   "at": "c001-p0025",
+   "kind": "mention",
+   "place": "bonn"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c007-p0091",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c007-p0096",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c011-p0074",
+   "kind": "route",
+   "route": [
+    "wragby",
+    "tevershall",
+    "stacks",
+    "uthwaite"
+   ],
+   "label": "Connie’s drive to Uthwaite"
+  },
+  {
+   "at": "c011-p0076",
+   "kind": "scene",
+   "place": "tevershall"
+  },
+  {
+   "at": "c011-p0082",
+   "kind": "scene",
+   "place": "stacks"
+  },
+  {
+   "at": "c011-p0082",
+   "kind": "mention",
+   "place": "nottingham"
+  },
+  {
+   "at": "c011-p0088",
+   "kind": "mention",
+   "place": "chadwick"
+  },
+  {
+   "at": "c011-p0090",
+   "kind": "scene",
+   "place": "uthwaite"
+  },
+  {
+   "at": "c011-p0121",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c016-p0168",
+   "kind": "route",
+   "route": [
+    "wragby",
+    "mansfield"
+   ],
+   "label": "Hilda and Connie drive to Mansfield"
+  },
+  {
+   "at": "c016-p0173",
+   "kind": "scene",
+   "place": "mansfield"
+  },
+  {
+   "at": "c016-p0187",
+   "kind": "route",
+   "route": [
+    "mansfield",
+    "bolsover",
+    "wragby"
+   ],
+   "label": "Back by way of Bolsover"
+  },
+  {
+   "at": "c016-p0281",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c017-p0017",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c017-p0019",
+   "kind": "route",
+   "route": [
+    "london",
+    "paris",
+    "brenner",
+    "venice"
+   ],
+   "label": "The drive to Venice"
+  },
+  {
+   "at": "c017-p0026",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "route",
+   "route": [
+    "venice",
+    "paris",
+    "london"
+   ],
+   "label": "Home by the Orient Express"
+  },
+  {
+   "at": "c019-p0057",
+   "kind": "scene",
+   "place": "wragby"
+  },
+  {
+   "at": "c019-p0158",
+   "kind": "mention",
+   "place": "heanor"
+  }
+ ]
+}

@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1844",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/martin-chuzzlewit",
   "cover": "images/cover.jpg",
@@ -318,10 +318,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "The original etchings by “Phiz,” each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Coaches, shillings, undertakers and the American frontier, explained in a line or two.",
+      "about": "Coaches, shillings, undertakers, and the American frontier, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -337,9 +345,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From a Wiltshire village and London to New York and the invented settlement of Eden. The map button lights up when the story moves or names a place.",
+      "about": "From a Wiltshire village and London to New York and the invented settlement of Eden.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old words, legal terms, American slang, and the speech of Mrs. Gamp.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -371,6 +388,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -399,6 +420,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -410,5 +439,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

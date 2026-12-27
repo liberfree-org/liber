@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1841",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/barnaby-rudge",
   "cover": "images/cover.jpg",
@@ -442,10 +442,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Forty-five wood engravings after George Cattermole and Phiz, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Eighteenth-century London, its prisons and punishments, the Gordon Riots and the words of the time, explained in a line or two.",
+      "about": "Eighteenth-century London, its prisons and punishments, the Gordon Riots, and the words of the time, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -453,7 +461,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are, from the Maypole’s landlord to the hangman.",
+      "about": "Tap a name to see who they are.",
       "ai": true,
       "on": false
     },
@@ -461,9 +469,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From the Maypole at Chigwell to Newgate and Westminster, and the places of London’s riot week. The map button lights up when the story moves or names a place.",
+      "about": "From the Maypole at Chigwell to Newgate and Westminster, and the places of London’s riot week.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, legal, and period words, from cockade to turnkey, explained in plain English.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -495,6 +512,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -523,6 +544,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -534,5 +563,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

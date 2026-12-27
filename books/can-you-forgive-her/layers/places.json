@@ -1,0 +1,1075 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London, Norfolk, the Fens, the Westmoreland fells, and Switzerland.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "queenanne",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   0.5,
+   51.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "queenanne",
+   "name": "Queen Anne Street",
+   "lat": 51.5188,
+   "lon": -0.148,
+   "region": "London",
+   "about": "Alice lives here with her father.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0001",
+    "c003-p0017",
+    "c004-p0009",
+    "c005-p0076",
+    "c006-p0018",
+    "c007-p0001",
+    "c010-p0009",
+    "c012-p0007",
+    "c014-p0040",
+    "c018-p0004",
+    "c021-p0001",
+    "c022-p0061",
+    "c023-p0116",
+    "c027-p0037",
+    "c029-p0002",
+    "c034-p0003",
+    "c035-p0039",
+    "c036-p0048",
+    "c037-p0010",
+    "c038-p0006",
+    "c041-p0070",
+    "c044-p0023",
+    "c045-p0022",
+    "c048-p0030",
+    "c051-p0001",
+    "c054-p0006",
+    "c056-p0090",
+    "c060-p0002",
+    "c061-p0016",
+    "c062-p0001",
+    "c063-h",
+    "c070-p0039",
+    "c077-p0025"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.508,
+   "lon": -0.153,
+   "region": "London",
+   "about": "The Pallisers’ London house.",
+   "zoom": 14,
+   "named": [
+    "c042-p0008",
+    "c043-p0097",
+    "c049-p0032",
+    "c050-p0036",
+    "c058-p0001",
+    "c059-p0018",
+    "c062-p0001",
+    "c063-p0001",
+    "c066-p0004",
+    "c067-p0001",
+    "c068-p0001",
+    "c077-p0019"
+   ],
+   "first": "c042-p0008"
+  },
+  {
+   "id": "chancery",
+   "name": "Chancery Lane",
+   "lat": 51.516,
+   "lon": -0.112,
+   "region": "London",
+   "about": "Mr. Vavasor’s dingy office, where he signs accounts.",
+   "zoom": 14,
+   "named": [
+    "c001-p0002",
+    "c014-p0039",
+    "c034-p0048",
+    "c036-p0027",
+    "c055-p0040",
+    "c057-p0011",
+    "c061-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.1687,
+   "region": "London",
+   "about": "George’s hopes of Parliament rest on the Chelsea Districts.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c004-p0007",
+    "c012-p0013",
+    "c013-p0001",
+    "c014-p0040",
+    "c016-p0010",
+    "c032-p0029",
+    "c034-p0055",
+    "c035-p0030",
+    "c041-p0065",
+    "c044-h",
+    "c045-p0012",
+    "c046-p0001",
+    "c060-p0055",
+    "c071-p0002",
+    "c072-p0002"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The Houses of Parliament.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c011-p0006",
+    "c018-p0009",
+    "c023-p0022",
+    "c042-p0003",
+    "c044-p0007",
+    "c045-p0001",
+    "c052-p0041",
+    "c057-p0037",
+    "c058-p0011",
+    "c059-p0056",
+    "c060-p0063",
+    "c068-p0012",
+    "c069-p0016",
+    "c070-p0001",
+    "c073-p0013",
+    "c074-p0009",
+    "c080-p0021"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "cheltenham",
+   "name": "Cheltenham",
+   "lat": 51.8994,
+   "lon": -2.0783,
+   "region": "England",
+   "about": "Lady Macleod’s home.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0008",
+    "c003-p0020",
+    "c010-p0015",
+    "c011-p0055",
+    "c014-p0014",
+    "c015-p0001",
+    "c018-p0011",
+    "c021-p0006",
+    "c036-p0002",
+    "c070-p0038",
+    "c077-p0025"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Great Yarmouth",
+   "lat": 52.6083,
+   "lon": 1.7305,
+   "region": "Norfolk",
+   "about": "The seaside town where Mrs. Greenow takes Kate.",
+   "major": true,
+   "named": [
+    "c006-p0015",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0024",
+    "c010-p0001",
+    "c014-p0003",
+    "c019-p0001",
+    "c020-p0001",
+    "c040-p0083",
+    "c047-p0001",
+    "c064-p0059",
+    "c065-p0059",
+    "c078-p0002"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.6309,
+   "lon": 1.2974,
+   "region": "Norfolk",
+   "about": "The county city, near Mr. Cheesacre’s farm.",
+   "major": true,
+   "named": [
+    "c008-p0044",
+    "c009-p0060",
+    "c014-p0013",
+    "c019-p0001",
+    "c020-p0060",
+    "c031-p0029",
+    "c039-p0001",
+    "c040-p0002",
+    "c047-p0001",
+    "c054-p0029",
+    "c055-p0010",
+    "c064-p0060",
+    "c065-p0017",
+    "c078-p0002"
+   ],
+   "first": "c008-p0044"
+  },
+  {
+   "id": "ely",
+   "name": "The Isle of Ely",
+   "lat": 52.3995,
+   "lon": 0.2624,
+   "region": "England",
+   "about": "John Grey’s house, Nethercoats, lies in this flat fen country.",
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c036-p0023",
+    "c037-p0010",
+    "c051-p0007"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "kendal",
+   "name": "Kendal",
+   "lat": 54.328,
+   "lon": -2.7463,
+   "region": "North",
+   "about": "The market town near Vavasor Hall.",
+   "named": [
+    "c038-p0105",
+    "c054-p0029"
+   ],
+   "first": "c038-p0105"
+  },
+  {
+   "id": "shap",
+   "name": "Shap",
+   "lat": 54.5312,
+   "lon": -2.6776,
+   "region": "North",
+   "about": "The station for Vavasor Hall.",
+   "major": true,
+   "named": [
+    "c032-p0004",
+    "c038-h",
+    "c053-p0024",
+    "c054-p0029",
+    "c057-p0012",
+    "c064-p0024",
+    "c065-p0001"
+   ],
+   "first": "c032-p0004"
+  },
+  {
+   "id": "hawes",
+   "name": "Hawes Water",
+   "lat": 54.5167,
+   "lon": -2.8167,
+   "region": "North",
+   "about": "The lake below Swindale Fell.",
+   "major": true,
+   "named": [
+    "c031-p0015",
+    "c056-p0002",
+    "c057-p0034",
+    "c064-p0026"
+   ],
+   "first": "c031-p0015"
+  },
+  {
+   "id": "penrith",
+   "name": "Penrith",
+   "lat": 54.6641,
+   "lon": -2.7527,
+   "region": "North",
+   "about": "A town north of Shap.",
+   "named": [
+    "c032-p0031",
+    "c053-p0006",
+    "c055-p0028",
+    "c057-p0001",
+    "c065-p0060",
+    "c078-p0007"
+   ],
+   "first": "c032-p0031"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.7264,
+   "lon": 1.6147,
+   "region": "Abroad",
+   "about": "A Channel port for travelers to France.",
+   "named": [
+    "c066-p0002",
+    "c068-p0005"
+   ],
+   "first": "c066-p0002"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "A stop on the way to and from the Continent.",
+   "named": [
+    "c010-p0011",
+    "c062-p0016",
+    "c067-p0001",
+    "c068-p0001"
+   ],
+   "first": "c010-p0011"
+  },
+  {
+   "id": "basel",
+   "name": "Basel",
+   "lat": 47.5596,
+   "lon": 7.5886,
+   "region": "Abroad",
+   "about": "The hotel balcony over the Rhine.",
+   "major": true,
+   "named": [
+    "c005-h",
+    "c006-p0002",
+    "c010-p0007",
+    "c012-p0005",
+    "c014-p0015",
+    "c021-p0026",
+    "c030-p0009",
+    "c062-p0016",
+    "c064-p0040",
+    "c069-p0007",
+    "c073-p0067",
+    "c075-p0019"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.3769,
+   "lon": 8.5417,
+   "region": "Abroad",
+   "about": "On the way to Lucerne.",
+   "named": [
+    "c069-p0007"
+   ],
+   "first": "c069-p0007"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.0502,
+   "lon": 8.3093,
+   "region": "Abroad",
+   "about": "A Swiss lake town below Mount Pilatus.",
+   "major": true,
+   "named": [
+    "c062-p0016",
+    "c069-h",
+    "c070-h",
+    "c071-p0001",
+    "c072-p0041",
+    "c073-p0001",
+    "c074-p0011",
+    "c075-p0017"
+   ],
+   "first": "c062-p0016"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.7606,
+   "lon": 8.2396,
+   "region": "Abroad",
+   "about": "A German spa famous for its gaming tables.",
+   "major": true,
+   "named": [
+    "c059-p0056",
+    "c062-p0016",
+    "c063-p0023",
+    "c068-h",
+    "c069-h",
+    "c073-p0067",
+    "c075-p0021",
+    "c076-p0034",
+    "c077-p0001"
+   ],
+   "first": "c059-p0056"
+  },
+  {
+   "id": "cecil",
+   "name": "Cecil Street",
+   "lat": 51.5105,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "George Vavasor’s lodgings, off the Strand.",
+   "zoom": 15,
+   "named": [
+    "c012-p0001",
+    "c014-p0040",
+    "c029-p0001",
+    "c032-p0064",
+    "c044-p0028",
+    "c052-p0041",
+    "c071-p0006",
+    "c072-p0039"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "matching",
+   "name": "Matching Priory",
+   "lat": 54.05,
+   "lon": -1.35,
+   "region": "North",
+   "about": "The Pallisers’ country house in Yorkshire, with its ruins.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c018-p0029",
+    "c021-p0001",
+    "c022-p0001",
+    "c023-h",
+    "c024-p0007",
+    "c025-p0001",
+    "c026-p0001",
+    "c027-p0006",
+    "c028-p0101",
+    "c033-p0001",
+    "c037-p0037",
+    "c042-p0008",
+    "c043-p0016",
+    "c048-p0035",
+    "c049-p0027",
+    "c062-p0080",
+    "c067-p0001",
+    "c068-p0019",
+    "c069-p0023",
+    "c073-p0013",
+    "c074-p0002",
+    "c075-p0016",
+    "c077-p0019",
+    "c078-p0073",
+    "c079-p0001",
+    "c080-p0001"
+   ],
+   "first": "c018-p0029"
+  },
+  {
+   "id": "vavasorhall",
+   "name": "Vavasor Hall",
+   "lat": 54.52,
+   "lon": -2.74,
+   "region": "North",
+   "about": "The old Squire’s house among the fells, a few miles from Shap.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c007-p0002",
+    "c010-p0015",
+    "c014-p0062",
+    "c016-p0021",
+    "c025-p0001",
+    "c030-p0019",
+    "c031-p0001",
+    "c034-p0001",
+    "c038-p0005",
+    "c053-p0006",
+    "c054-p0002",
+    "c055-p0049",
+    "c062-p0078",
+    "c064-p0025",
+    "c065-p0015",
+    "c069-p0013",
+    "c078-p0002"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "nethercoats",
+   "name": "Nethercoats",
+   "lat": 52.38,
+   "lon": 0.22,
+   "region": "England",
+   "about": "John Grey’s house and garden in the Isle of Ely.",
+   "approx": true,
+   "named": [
+    "c003-p0001",
+    "c005-p0055",
+    "c010-h",
+    "c011-p0008",
+    "c014-p0009",
+    "c015-p0024",
+    "c018-p0020",
+    "c030-p0009",
+    "c034-p0061",
+    "c036-p0003",
+    "c051-p0031",
+    "c052-p0047",
+    "c061-p0003",
+    "c063-p0019",
+    "c074-p0009",
+    "c075-p0016"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "oileymead",
+   "name": "Oileymead",
+   "lat": 52.66,
+   "lon": 1.36,
+   "region": "Norfolk",
+   "about": "Mr. Cheesacre’s farm near Norwich.",
+   "approx": true,
+   "named": [
+    "c009-p0060",
+    "c014-p0013",
+    "c019-h",
+    "c020-p0001",
+    "c031-p0032",
+    "c039-p0001",
+    "c040-p0021",
+    "c047-p0013",
+    "c064-p0074",
+    "c065-p0002",
+    "c077-p0026",
+    "c078-p0002"
+   ],
+   "first": "c009-p0060"
+  },
+  {
+   "id": "roebury",
+   "name": "Roebury",
+   "lat": 51.85,
+   "lon": -1.45,
+   "region": "England",
+   "about": "George’s hunting quarters in Oxfordshire.",
+   "approx": true,
+   "named": [
+    "c012-p0003",
+    "c016-h",
+    "c017-p0003",
+    "c044-p0003",
+    "c072-p0002"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "monkshade",
+   "name": "Monkshade",
+   "lat": 52.2,
+   "lon": -1.6,
+   "region": "England",
+   "about": "Sir Cosmo and Lady Monk’s country house. Invented; the book does not say where it is, so the position is only a guess.",
+   "approx": true,
+   "named": [
+    "c027-p0061",
+    "c028-p0065",
+    "c029-p0073",
+    "c033-h",
+    "c037-p0037",
+    "c042-p0008",
+    "c043-p0050",
+    "c048-p0003",
+    "c049-p0034",
+    "c050-p0012",
+    "c058-p0056",
+    "c066-p0021"
+   ],
+   "first": "c027-p0061"
+  },
+  {
+   "id": "suffolk",
+   "name": "Suffolk Street",
+   "lat": 51.5082,
+   "lon": -0.1304,
+   "region": "London",
+   "about": "John Grey’s lodgings in London, off Pall Mall East.",
+   "zoom": 15,
+   "named": [
+    "c051-p0031",
+    "c052-h",
+    "c061-p0002",
+    "c063-p0036",
+    "c072-p0004",
+    "c073-p0001"
+   ],
+   "first": "c051-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "basel"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "basel"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "nethercoats"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "cheltenham"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "roebury"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "roebury"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "norwich"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "norwich"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "monkshade"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "chancery"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "shap"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "oileymead"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "norwich"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "norwich"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "suffolk"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "chancery"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c065-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c067-h",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c069-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c070-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c071-h",
+   "kind": "scene",
+   "place": "suffolk"
+  },
+  {
+   "at": "c072-h",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c074-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c075-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c075-p0021",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c076-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c077-h",
+   "kind": "scene",
+   "place": "queenanne"
+  },
+  {
+   "at": "c078-h",
+   "kind": "scene",
+   "place": "vavasorhall"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c080-h",
+   "kind": "scene",
+   "place": "matching"
+  }
+ ]
+}

@@ -1,0 +1,566 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Young Adventurers’ London, with their dashes to Bournemouth, Yorkshire, Wales, and Kent.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dover",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   -0.14,
+   51.51
+  ],
+  "zoom": 12.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dover",
+   "name": "Dover Street Tube station",
+   "lat": 51.507,
+   "lon": -0.1423,
+   "region": "London",
+   "about": "On Piccadilly, where two old friends run into each other. The station is now Green Park.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.134,
+   "region": "London",
+   "about": "The park Tuppence crosses on her way back to her hostel.",
+   "zoom": 14,
+   "named": [
+    "c003-p0116"
+   ],
+   "first": "c003-p0116"
+  },
+  {
+   "id": "gallery",
+   "name": "The National Gallery",
+   "lat": 51.5089,
+   "lon": -0.1283,
+   "region": "London",
+   "about": "The meeting place for opening the answers to an advertisement.",
+   "zoom": 15,
+   "named": [
+    "c006-p0003"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "carshalton",
+   "name": "Carshalton Terrace",
+   "lat": 51.4945,
+   "lon": -0.183,
+   "region": "London",
+   "about": "An invented address off Gloucester Road, where Mr. Carter borrows his cousin’s house.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c006-p0023",
+    "c007-p0022"
+   ],
+   "first": "c006-p0023"
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz",
+   "lat": 51.5071,
+   "lon": -0.1416,
+   "region": "London",
+   "about": "The great hotel on Piccadilly that becomes the Young Adventurers’ headquarters.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0068",
+    "c005-p0011",
+    "c006-p0025",
+    "c008-p0005",
+    "c009-p0024",
+    "c011-p0050",
+    "c012-p0015",
+    "c013-p0001",
+    "c014-p0087",
+    "c016-p0008",
+    "c017-p0102",
+    "c018-p0001",
+    "c019-p0020",
+    "c020-p0040",
+    "c023-p0044",
+    "c024-p0009",
+    "c030-p0001"
+   ],
+   "first": "c003-p0068"
+  },
+  {
+   "id": "audley",
+   "name": "South Audley Mansions",
+   "lat": 51.5095,
+   "lon": -0.1512,
+   "region": "London",
+   "about": "An invented block of flats just off Park Lane.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0082",
+    "c009-p0024",
+    "c011-p0054",
+    "c014-p0092",
+    "c016-p0024",
+    "c025-p0001"
+   ],
+   "first": "c008-p0082"
+  },
+  {
+   "id": "bondst",
+   "name": "Bond Street station",
+   "lat": 51.5142,
+   "lon": -0.1494,
+   "region": "London",
+   "about": "On Oxford Street, near a big Lyons’ teashop.",
+   "zoom": 15,
+   "named": [
+    "c009-p0005"
+   ],
+   "first": "c009-p0005"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo station",
+   "lat": 51.5032,
+   "lon": -0.1123,
+   "region": "London",
+   "about": "The London terminus for trains to Bournemouth.",
+   "zoom": 14,
+   "named": [
+    "c009-p0020",
+    "c013-p0012"
+   ],
+   "first": "c009-p0020"
+  },
+  {
+   "id": "soho",
+   "name": "The house in Soho",
+   "lat": 51.5137,
+   "lon": -0.133,
+   "region": "London",
+   "about": "A dilapidated house in a dead-end square. The story does not name the street.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c009-h",
+    "c018-p0002",
+    "c019-p0141",
+    "c024-p0010",
+    "c027-p0082",
+    "c028-p0009",
+    "c029-p0024"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "carlton",
+   "name": "Carlton House Terrace",
+   "lat": 51.5064,
+   "lon": -0.1318,
+   "region": "London",
+   "about": "A grand terrace above the Mall, where Sir James Peel Edgerton lives.",
+   "zoom": 15,
+   "named": [
+    "c014-p0006",
+    "c027-p0036"
+   ],
+   "first": "c014-p0006"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross station",
+   "lat": 51.5081,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "The terminus for many trains to Kent.",
+   "zoom": 14,
+   "named": [
+    "c020-p0047",
+    "c024-p0056",
+    "c025-p0013",
+    "c027-p0028"
+   ],
+   "first": "c020-p0047"
+  },
+  {
+   "id": "kingsx",
+   "name": "King’s Cross station",
+   "lat": 51.5308,
+   "lon": -0.1233,
+   "region": "London",
+   "about": "The terminus for trains to the north.",
+   "zoom": 14,
+   "named": [
+    "c020-p0112",
+    "c027-p0032"
+   ],
+   "first": "c020-p0112"
+  },
+  {
+   "id": "downing",
+   "name": "Downing Street",
+   "lat": 51.5034,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "The Prime Minister’s office and home.",
+   "zoom": 14,
+   "named": [
+    "c024-h"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5104,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "A famous hotel and restaurant on the Strand.",
+   "zoom": 14,
+   "named": [
+    "c003-p0033",
+    "c005-p0009",
+    "c029-h",
+    "c030-p0014"
+   ],
+   "first": "c003-p0033"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5313,
+   "lon": -0.157,
+   "region": "London",
+   "about": "A large park in north London, a long way round from the Savoy to the Ritz.",
+   "zoom": 14,
+   "named": [
+    "c030-p0015"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "claridge",
+   "name": "Claridge’s",
+   "lat": 51.5127,
+   "lon": -0.1474,
+   "region": "London",
+   "about": "A luxury hotel in Mayfair.",
+   "zoom": 15,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "bournemouth",
+   "name": "Bournemouth",
+   "lat": 50.7192,
+   "lon": -1.8808,
+   "region": "Country",
+   "about": "A seaside town on the south coast, with pine woods and cliffs.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0023",
+    "c013-p0024",
+    "c015-p0083",
+    "c016-p0018",
+    "c020-p0020",
+    "c023-p0059",
+    "c027-p0091"
+   ],
+   "first": "c009-p0023"
+  },
+  {
+   "id": "ebury",
+   "name": "The Moat House, Ebury",
+   "lat": 54.35,
+   "lon": -0.55,
+   "region": "Country",
+   "about": "An invented village in Yorkshire, near the sea. Its position here is a rough guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c020-p0101",
+    "c023-p0035"
+   ],
+   "first": "c020-p0101"
+  },
+  {
+   "id": "manchester",
+   "name": "Midland Hotel, Manchester",
+   "lat": 53.4775,
+   "lon": -2.2446,
+   "region": "Country",
+   "about": "The big railway hotel in the middle of Manchester.",
+   "zoom": 7,
+   "named": [
+    "c020-p0183",
+    "c021-p0033",
+    "c024-p0007",
+    "c027-p0122"
+   ],
+   "first": "c020-p0183"
+  },
+  {
+   "id": "holyhead",
+   "name": "Holyhead",
+   "lat": 53.309,
+   "lon": -4.633,
+   "region": "Country",
+   "about": "The Welsh port where boats from Ireland land.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c021-p0127",
+    "c022-p0001",
+    "c023-p0016",
+    "c025-p0060",
+    "c027-p0066"
+   ],
+   "first": "c021-p0127"
+  },
+  {
+   "id": "treaddur",
+   "name": "Treaddur Bay",
+   "lat": 53.278,
+   "lon": -4.62,
+   "region": "Country",
+   "about": "A bay on the coast just south of Holyhead, with cliff paths and gorse.",
+   "zoom": 7,
+   "named": [
+    "c022-p0043"
+   ],
+   "first": "c022-p0043"
+  },
+  {
+   "id": "gatehouse",
+   "name": "Gatehouse, Kent",
+   "lat": 51.2,
+   "lon": 0.45,
+   "region": "Country",
+   "about": "An invented village in Kent, about an hour and a half’s run from London. Its position here is a rough guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c024-p0053",
+    "c025-p0015",
+    "c026-p0070",
+    "c029-p0023"
+   ],
+   "first": "c024-p0053"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "scene",
+   "place": "gallery"
+  },
+  {
+   "at": "c006-p0036",
+   "kind": "scene",
+   "place": "carshalton"
+  },
+  {
+   "at": "c007-p0043",
+   "kind": "scene",
+   "place": "ritz"
+  },
+  {
+   "at": "c008-p0094",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "scene",
+   "place": "bondst"
+  },
+  {
+   "at": "c009-p0020",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c009-p0042",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "soho"
+   ],
+   "label": "Tommy trails Boris into Soho"
+  },
+  {
+   "at": "c009-p0043",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "audley"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "scene",
+   "place": "bournemouth"
+  },
+  {
+   "at": "c014-p0006",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c020-p0124",
+   "kind": "scene",
+   "place": "ebury"
+  },
+  {
+   "at": "c020-p0124",
+   "kind": "route",
+   "route": [
+    "kingsx",
+    "ebury"
+   ],
+   "label": "The train to Yorkshire"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c022-p0018",
+   "kind": "route",
+   "route": [
+    "manchester",
+    "holyhead"
+   ],
+   "label": "The hunt for the packet"
+  },
+  {
+   "at": "c022-p0042",
+   "kind": "scene",
+   "place": "holyhead"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c025-p0015",
+   "kind": "scene",
+   "place": "gatehouse"
+  },
+  {
+   "at": "c026-p0089",
+   "kind": "route",
+   "route": [
+    "claridge",
+    "gatehouse"
+   ],
+   "label": "The run down to Kent"
+  },
+  {
+   "at": "c027-p0036",
+   "kind": "scene",
+   "place": "carlton"
+  },
+  {
+   "at": "c028-p0023",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c029-p0026",
+   "kind": "scene",
+   "place": "savoy"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "route",
+   "route": [
+    "savoy",
+    "regents",
+    "ritz"
+   ],
+   "label": "The long way home"
+  },
+  {
+   "at": "c030-p0065",
+   "kind": "scene",
+   "place": "regents"
+  }
+ ]
+}

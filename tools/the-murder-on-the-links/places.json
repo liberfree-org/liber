@@ -1,0 +1,369 @@
+{
+ "id": "places",
+ "title": "Places",
+ "description": "The towns and ports of the story, on a map.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Christie",
+ "trail": false,
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "view": {
+  "center": [
+   0.8,
+   50.4
+  ],
+  "zoom": 5.3,
+  "placeZoom": 7
+ },
+ "groups": [
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "britain",
+   "England",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Farther afield",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "merlinville",
+   "name": "Merlinville-sur-Mer",
+   "lat": 50.85,
+   "lon": 1.6,
+   "region": "France",
+   "names": [
+    "Merlinville"
+   ],
+   "about": "A quiet, newly fashionable seaside town between Boulogne and Calais, home of the Villa Geneviève and the Villa Marguerite.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port for the short crossing to Dover.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "names": [
+    "Boulogne",
+    "Bolougne"
+   ],
+   "about": "A Channel port south of Calais.",
+   "zoom": 7
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "names": [
+    "Amiens"
+   ],
+   "about": "A cathedral city on the line from Paris to Calais, near the wartime battlefields.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, a few hours by train from Merlinville.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "saint-omer",
+   "name": "Saint-Omer",
+   "lat": 50.75,
+   "lon": 2.252,
+   "region": "France",
+   "names": [
+    "Saint-Omer"
+   ],
+   "about": "A town inland from Calais where the magistrate has his office.",
+   "zoom": 7
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.639,
+   "lon": -1.616,
+   "region": "France",
+   "names": [
+    "Cherbourg"
+   ],
+   "about": "A port in Normandy where liners for South America called.",
+   "zoom": 7
+  },
+  {
+   "id": "lyon",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.836,
+   "region": "France",
+   "names": [
+    "Lyons"
+   ],
+   "about": "A great city of east-central France, spelled Lyon today.",
+   "zoom": 6
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "names": [
+    "London",
+    "Victoria"
+   ],
+   "about": "Where Poirot and Hastings share rooms; trains for the Continent leave from Victoria.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "Britain",
+   "names": [
+    "Dover"
+   ],
+   "about": "The English port facing Calais.",
+   "zoom": 7
+  },
+  {
+   "id": "coventry",
+   "name": "Coventry",
+   "lat": 52.408,
+   "lon": -1.511,
+   "region": "Britain",
+   "names": [
+    "Coventry"
+   ],
+   "about": "A city in the English Midlands.",
+   "zoom": 7
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.23,
+   "lon": 2.92,
+   "region": "Elsewhere",
+   "names": [
+    "Ostend"
+   ],
+   "about": "A Belgian port where M. Bex last saw Poirot, in 1909.",
+   "zoom": 7
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.604,
+   "lon": -58.382,
+   "region": "Elsewhere",
+   "names": [
+    "Buenos Aires"
+   ],
+   "about": "The capital of Argentina.",
+   "zoom": 4
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "lat": -33.449,
+   "lon": -70.669,
+   "region": "Elsewhere",
+   "names": [
+    "Santiago"
+   ],
+   "about": "The capital of Chile, where M. Renauld says he spent several years.",
+   "zoom": 4
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "It was a day in early June",
+   "paris"
+  ],
+  [
+   2,
+   "We passed through Amiens",
+   "amiens"
+  ],
+  [
+   2,
+   "the train drew into Calais station",
+   "calais"
+  ],
+  [
+   3,
+   "our joint sitting-room for breakfast",
+   "london"
+  ],
+  [
+   3,
+   "coming into the little town of Merlinville",
+   "merlinville"
+  ],
+  [
+   17,
+   "arrived in Paris accompanied",
+   "paris"
+  ],
+  [
+   18,
+   "I have set down the Beroldy case",
+   "merlinville"
+  ],
+  [
+   23,
+   "our journey to London was uneventful",
+   "london"
+  ],
+  [
+   23,
+   "we started for Coventry",
+   "coventry"
+  ],
+  [
+   25,
+   "saw us in Saint-Omer",
+   "saint-omer"
+  ],
+  [
+   25,
+   "saw us at the Villa Marguerite",
+   "merlinville"
+  ],
+  [
+   26,
+   "We were present the following morning",
+   "saint-omer"
+  ],
+  [
+   28,
+   "The run took just over forty minutes",
+   "merlinville"
+  ],
+  [
+   29,
+   "Shortly after we got back to London",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "saw our departure from Victoria",
+   [
+    "london",
+    "dover",
+    "calais",
+    "merlinville"
+   ],
+   "Poirot and Hastings cross to France"
+  ],
+  [
+   23,
+   "our journey to London was uneventful",
+   [
+    "merlinville",
+    "calais",
+    "dover",
+    "london"
+   ],
+   "Back to England"
+  ],
+  [
+   25,
+   "We crossed from England by the evening boat",
+   [
+    "london",
+    "dover",
+    "calais",
+    "saint-omer"
+   ],
+   "Return to France"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "returning by the morning service to London",
+   "london"
+  ],
+  [
+   3,
+   "go out to Santiago",
+   "santiago"
+  ],
+  [
+   4,
+   "that time in Ostend",
+   "ostend"
+  ],
+  [
+   6,
+   "a boat leaving Cherbourg for Buenos Aires",
+   "cherbourg"
+  ],
+  [
+   6,
+   "a boat leaving Cherbourg for Buenos Aires",
+   "buenos-aires"
+  ],
+  [
+   14,
+   "The train to Paris leaves at 2:25",
+   "paris"
+  ],
+  [
+   17,
+   "a native of Lyons",
+   "lyon"
+  ]
+ ],
+ "start": "paris"
+}

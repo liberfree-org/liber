@@ -1,0 +1,699 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The England of No Name, from a Somerset country house to York, London, and the east coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "combe",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   -1.5,
+   52.7
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "combe",
+   "name": "Combe-Raven",
+   "lat": 51.1,
+   "lon": -3.2,
+   "region": "West",
+   "about": "The Vanstones’ country house in West Somerset, where the story opens. The house is invented, so the pin is rough.",
+   "approx": true,
+   "major": true,
+   "zoom": 8,
+   "named": [
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0005",
+    "c006-p0003",
+    "c007-p0004",
+    "c009-p0003",
+    "c010-p0001",
+    "c011-p0003",
+    "c013-p0005",
+    "c014-p0002",
+    "c017-p0001",
+    "c018-p0003",
+    "c019-p0011",
+    "c023-p0006",
+    "c024-p0045",
+    "c025-p0009",
+    "c030-p0008",
+    "c031-p0003",
+    "c036-p0043",
+    "c046-p0003",
+    "c048-p0005",
+    "c054-p0028",
+    "c056-p0069",
+    "c058-p0003",
+    "c064-p0013",
+    "c066-p0013",
+    "c067-p0004",
+    "c081-p0036",
+    "c082-p0002",
+    "c087-p0003",
+    "c092-p0004",
+    "c098-p0041",
+    "c100-p0003",
+    "c113-p0015",
+    "c114-p0019",
+    "c115-p0043"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "clifton",
+   "name": "Clifton",
+   "lat": 51.455,
+   "lon": -2.62,
+   "region": "West",
+   "about": "The suburb of Bristol where an amateur play is being got up.",
+   "named": [
+    "c003-p0009",
+    "c006-p0030",
+    "c007-p0014",
+    "c019-p0009"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "kensington",
+   "name": "Westmoreland House, Kensington",
+   "lat": 51.501,
+   "lon": -0.192,
+   "region": "London",
+   "about": "A school in Kensington run by Miss Garth’s sister.",
+   "zoom": 13,
+   "named": [
+    "c018-p0002",
+    "c019-p0002",
+    "c041-p0003",
+    "c042-p0002",
+    "c083-p0007",
+    "c085-p0003",
+    "c087-p0004",
+    "c094-p0002",
+    "c104-p0002"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.516,
+   "lon": -0.114,
+   "region": "London",
+   "about": "The lawyers’ quarter, where the family’s solicitor has his office.",
+   "zoom": 14,
+   "named": [
+    "c012-p0033",
+    "c023-p0013",
+    "c068-p0002",
+    "c070-p0004",
+    "c083-p0007",
+    "c084-p0002",
+    "c086-p0002",
+    "c088-p0002",
+    "c090-p0002",
+    "c093-p0006",
+    "c107-p0002",
+    "c109-p0002",
+    "c111-p0002"
+   ],
+   "first": "c012-p0033"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Walk, Lambeth",
+   "lat": 51.489,
+   "lon": -0.119,
+   "region": "London",
+   "about": "A shabby street south of the Thames, with one of Michael Vanstone’s old houses in it.",
+   "zoom": 14,
+   "named": [
+    "c034-p0004",
+    "c035-p0001",
+    "c036-p0028",
+    "c038-p0041",
+    "c045-p0004",
+    "c049-p0002",
+    "c052-p0054",
+    "c054-p0006",
+    "c055-p0006",
+    "c056-p0016",
+    "c057-p0019",
+    "c058-p0076",
+    "c060-p0003",
+    "c061-p0049",
+    "c062-p0015",
+    "c065-p0042",
+    "c080-p0084",
+    "c081-p0011"
+   ],
+   "first": "c034-p0004"
+  },
+  {
+   "id": "johnswood",
+   "name": "St. John’s Wood",
+   "lat": 51.533,
+   "lon": -0.174,
+   "region": "London",
+   "about": "A quiet suburb in the north of London, full of villas and lodgings.",
+   "zoom": 13,
+   "named": [
+    "c083-p0002",
+    "c092-p0001",
+    "c110-p0002"
+   ],
+   "first": "c083-h"
+  },
+  {
+   "id": "eastindia",
+   "name": "East India Dock",
+   "lat": 51.509,
+   "lon": 0.0,
+   "region": "London",
+   "about": "A dock on the Thames for ships in the long-distance trade.",
+   "zoom": 13,
+   "named": [
+    "c112-p0002"
+   ],
+   "first": "c112-p0002"
+  },
+  {
+   "id": "aarons",
+   "name": "Aaron’s Buildings",
+   "lat": 51.533,
+   "lon": -0.138,
+   "region": "London",
+   "about": "An invented row of poor houses near Camden Town.",
+   "approx": true,
+   "zoom": 14,
+   "named": [
+    "c112-p0001",
+    "c113-p0013",
+    "c115-p0030"
+   ],
+   "first": "c112-h"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.957,
+   "lon": -1.084,
+   "region": "North",
+   "about": "A walled cathedral city; Captain Wragge lodges in Skeldergate, by the river.",
+   "major": true,
+   "zoom": 8,
+   "named": [
+    "c023-p0001",
+    "c024-p0001",
+    "c025-p0031",
+    "c026-p0003",
+    "c030-p0006",
+    "c042-p0005",
+    "c052-p0051",
+    "c057-p0032",
+    "c058-p0045",
+    "c065-p0037",
+    "c075-p0015",
+    "c085-p0020"
+   ],
+   "first": "c023-h"
+  },
+  {
+   "id": "ruswarp",
+   "name": "Ruswarp, near Whitby",
+   "lat": 54.47,
+   "lon": -0.63,
+   "region": "North",
+   "about": "A quiet village on the Yorkshire Esk, a convenient place to stay out of sight.",
+   "named": [
+    "c026-p0003"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "derby",
+   "name": "Derby",
+   "lat": 52.922,
+   "lon": -1.476,
+   "region": "North",
+   "about": "A Midland railway town, one of the stops on Captain Wragge’s tour.",
+   "named": [
+    "c027-p0003",
+    "c028-p0003",
+    "c029-p0005",
+    "c030-p0004",
+    "c042-p0005"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "allonby",
+   "name": "Allonby",
+   "lat": 54.77,
+   "lon": -3.43,
+   "region": "North",
+   "about": "A little seaside village on the Cumberland shore of the Solway Firth.",
+   "named": [
+    "c069-p0004",
+    "c075-p0009",
+    "c076-p0003",
+    "c077-p0003",
+    "c078-p0006",
+    "c079-p0003"
+   ],
+   "first": "c069-p0004"
+  },
+  {
+   "id": "dumfries",
+   "name": "Dumfries",
+   "lat": 55.07,
+   "lon": -3.61,
+   "region": "North",
+   "about": "A town in the south of Scotland, across the Solway from England.",
+   "named": [
+    "c078-p0004",
+    "c079-p0003",
+    "c080-p0001",
+    "c081-p0010",
+    "c082-p0027",
+    "c083-p0006"
+   ],
+   "first": "c078-p0004"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.137,
+   "region": "East",
+   "about": "The fashionable seaside town on the Sussex coast.",
+   "named": [
+    "c030-p0010",
+    "c033-p0013",
+    "c034-p0004",
+    "c052-p0056",
+    "c056-p0016"
+   ],
+   "first": "c030-p0010"
+  },
+  {
+   "id": "ventnor",
+   "name": "Ventnor, Isle of Wight",
+   "lat": 50.595,
+   "lon": -1.206,
+   "region": "East",
+   "about": "A mild seaside town on the south coast of the Isle of Wight.",
+   "named": [
+    "c114-p0005"
+   ],
+   "first": "c114-p0005"
+  },
+  {
+   "id": "aldborough",
+   "name": "Aldborough",
+   "lat": 52.155,
+   "lon": 1.601,
+   "region": "East",
+   "about": "A small Suffolk seaside town, now spelled Aldeburgh, losing ground to the sea.",
+   "major": true,
+   "zoom": 8,
+   "named": [
+    "c050-p0002",
+    "c051-p0001",
+    "c052-p0001",
+    "c053-p0001",
+    "c054-p0001",
+    "c055-p0004",
+    "c056-p0033",
+    "c057-p0019",
+    "c058-p0073",
+    "c059-p0055",
+    "c060-p0002",
+    "c061-p0004",
+    "c062-p0015",
+    "c063-p0012",
+    "c064-p0001",
+    "c065-p0031",
+    "c066-p0004",
+    "c067-p0003",
+    "c070-p0004",
+    "c071-p0005",
+    "c075-p0005",
+    "c080-p0058",
+    "c081-p0003",
+    "c082-p0002",
+    "c085-p0007",
+    "c092-p0004",
+    "c112-p0079",
+    "c113-p0013",
+    "c114-p0009"
+   ],
+   "first": "c050-p0002"
+  },
+  {
+   "id": "dunwich",
+   "name": "Dunwich",
+   "lat": 52.277,
+   "lon": 1.631,
+   "region": "East",
+   "about": "Once a great port, now mostly under the sea; an outing from Aldborough.",
+   "named": [
+    "c056-p0033",
+    "c057-p0045",
+    "c058-p0053"
+   ],
+   "first": "c056-p0033"
+  },
+  {
+   "id": "stcrux",
+   "name": "St. Crux-in-the-Marsh",
+   "lat": 51.74,
+   "lon": 0.9,
+   "region": "East",
+   "about": "Admiral Bartram’s rambling house among the Essex marshes, near the invented village of Ossory.",
+   "approx": true,
+   "zoom": 8,
+   "named": [
+    "c060-p0060",
+    "c061-p0004",
+    "c062-p0008",
+    "c063-p0001",
+    "c065-p0028",
+    "c066-p0002",
+    "c070-p0002",
+    "c080-p0065",
+    "c081-p0071",
+    "c082-p0059",
+    "c093-p0008",
+    "c096-h",
+    "c097-p0003",
+    "c098-p0001",
+    "c099-p0001",
+    "c100-p0005",
+    "c101-p0001",
+    "c102-p0003",
+    "c103-p0009",
+    "c105-p0002",
+    "c106-p0002",
+    "c107-p0004",
+    "c108-p0002",
+    "c109-p0003",
+    "c114-p0008",
+    "c115-p0005"
+   ],
+   "first": "c060-p0060"
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.374,
+   "lon": 8.541,
+   "region": "Abroad",
+   "about": "The Swiss city where Michael Vanstone has been living, and Mrs. Lecount’s own country.",
+   "named": [
+    "c017-p0001",
+    "c033-p0013",
+    "c036-p0061",
+    "c037-p0015",
+    "c056-p0006",
+    "c057-p0027",
+    "c058-p0072",
+    "c059-p0055",
+    "c060-p0009",
+    "c061-p0061",
+    "c062-p0005",
+    "c063-p0015",
+    "c065-p0060",
+    "c066-p0007",
+    "c080-p0055",
+    "c081-p0012",
+    "c099-p0005"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "Abroad",
+   "about": "The American port from which a troubling letter comes.",
+   "named": [
+    "c003-p0051",
+    "c005-p0017"
+   ],
+   "first": "c003-p0051"
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "lat": 31.23,
+   "lon": 121.47,
+   "region": "Abroad",
+   "about": "The Chinese port where British merchants trade in tea and silk.",
+   "named": [
+    "c043-p0002"
+   ],
+   "first": "c043-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "combe"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "combe"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "clifton"
+  },
+  {
+   "at": "c003-p0051",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "combe"
+  },
+  {
+   "at": "c012-p0033",
+   "kind": "mention",
+   "place": "lincolns"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "zurich"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "mention",
+   "place": "kensington"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "york"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "route",
+   "route": [
+    "kensington",
+    "york"
+   ],
+   "label": "Magdalen’s flight north"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "mention",
+   "place": "york"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "ruswarp"
+  },
+  {
+   "at": "c026-p0003",
+   "kind": "mention",
+   "place": "ruswarp"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "derby"
+  },
+  {
+   "at": "c027-p0003",
+   "kind": "mention",
+   "place": "derby"
+  },
+  {
+   "at": "c030-p0010",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
+   "at": "c034-p0004",
+   "kind": "mention",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c043-p0002",
+   "kind": "mention",
+   "place": "shanghai"
+  },
+  {
+   "at": "c050-p0002",
+   "kind": "mention",
+   "place": "aldborough"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "aldborough"
+  },
+  {
+   "at": "c052-p0001",
+   "kind": "route",
+   "route": [
+    "vauxhall",
+    "aldborough"
+   ],
+   "label": "From Lambeth to the Suffolk coast"
+  },
+  {
+   "at": "c056-p0033",
+   "kind": "mention",
+   "place": "dunwich"
+  },
+  {
+   "at": "c060-p0064",
+   "kind": "mention",
+   "place": "stcrux"
+  },
+  {
+   "at": "c069-p0004",
+   "kind": "mention",
+   "place": "allonby"
+  },
+  {
+   "at": "c078-p0004",
+   "kind": "mention",
+   "place": "dumfries"
+  },
+  {
+   "at": "c080-h",
+   "kind": "scene",
+   "place": "dumfries"
+  },
+  {
+   "at": "c083-h",
+   "kind": "scene",
+   "place": "johnswood"
+  },
+  {
+   "at": "c083-p0002",
+   "kind": "mention",
+   "place": "johnswood"
+  },
+  {
+   "at": "c098-h",
+   "kind": "scene",
+   "place": "stcrux"
+  },
+  {
+   "at": "c098-p0004",
+   "kind": "route",
+   "route": [
+    "johnswood",
+    "stcrux"
+   ],
+   "label": "To St. Crux"
+  },
+  {
+   "at": "c112-h",
+   "kind": "scene",
+   "place": "aarons"
+  },
+  {
+   "at": "c112-p0002",
+   "kind": "mention",
+   "place": "eastindia"
+  },
+  {
+   "at": "c112-p0007",
+   "kind": "mention",
+   "place": "aarons"
+  },
+  {
+   "at": "c114-p0005",
+   "kind": "mention",
+   "place": "ventnor"
+  }
+ ]
+}

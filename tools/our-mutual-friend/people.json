@@ -34,42 +34,55 @@
     "lavinia"
    ],
    "note": "A family held together by proud poverty.",
-   "also": []
+   "also": [
+    "sampson"
+   ]
   },
   {
    "id": "boffin",
-   "title": "The Boffins and the Harmon fortune",
+   "title": "The Boffins’ household",
    "place": "The Bower, later a grand house",
    "parents": [
     "boffin",
     "mrsboffin"
    ],
-   "children": [
-    "rokesmith",
+   "children": [],
+   "note": "Old Harmon’s former servants and the people around them.",
+   "also": [
+    "rokesmith"
+   ]
+  },
+  {
+   "id": "harmon",
+   "parents": [],
+   "children": [],
+   "also": [
     "harmon"
    ],
-   "note": "The old servants who inherit, and the two young men tied to the will.",
-   "also": []
+   "title": "The Harmon will",
+   "note": "A dust contractor’s fortune, and the heir it was meant for.",
+   "place": "London"
   },
   {
    "id": "veneer",
    "title": "The Veneerings’ table",
    "place": "The Veneering house",
-   "parents": [
-    "veneering"
-   ],
-   "children": [
-    "twemlow"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A new house where society comes to eat.",
-   "also": []
+   "also": [
+    "veneering",
+    "twemlow",
+    "tippins"
+   ]
   },
   {
    "id": "podsnap",
    "title": "The Podsnaps",
    "place": "A large house in the West End",
    "parents": [
-    "podsnap"
+    "podsnap",
+    "mrspodsnap"
    ],
    "children": [
     "georgiana"
@@ -81,52 +94,49 @@
    "id": "lammle",
    "title": "The Lammles",
    "place": "Sackville Street, Piccadilly",
-   "parents": [
+   "parents": [],
+   "children": [],
+   "note": "A couple who move in the Veneerings’ circle.",
+   "also": [
     "lammle",
     "sophronia"
-   ],
-   "children": [],
-   "note": "Two adventurers who have married each other.",
-   "also": []
+   ]
   },
   {
    "id": "pubsey",
    "title": "Pubsey and Co.",
    "place": "Saint Mary Axe",
-   "parents": [
-    "fledgeby"
-   ],
-   "children": [
-    "riah"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A money-lending business in the City.",
-   "also": []
+   "also": [
+    "fledgeby",
+    "riah"
+   ]
   },
   {
    "id": "temple",
    "title": "The Temple chambers",
    "place": "The Temple",
-   "parents": [
-    "lightwood"
-   ],
-   "children": [
-    "wrayburn"
-   ],
+   "parents": [],
+   "children": [],
    "note": "Two friends who share dull lodgings and a bored air.",
-   "also": []
+   "also": [
+    "lightwood",
+    "wrayburn"
+   ]
   },
   {
    "id": "school",
    "title": "The schools",
    "place": "A school near the river",
-   "parents": [
-    "headstone"
-   ],
-   "children": [
-    "peecher"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A master of a boys’ school and a mistress of a girls’ school.",
-   "also": []
+   "also": [
+    "headstone",
+    "peecher"
+   ]
   },
   {
    "id": "river",
@@ -136,50 +146,56 @@
     "riderhood"
    ],
    "children": [
-    "abbey"
+    "pleasant"
    ],
    "note": "People who work or drink by the Thames.",
-   "also": []
+   "also": [
+    "abbey"
+   ]
   },
   {
    "id": "wren",
    "title": "Jenny Wren",
    "place": "Her small house near Lizzie’s",
-   "parents": [
-    "jenny"
-   ],
+   "parents": [],
    "children": [],
    "note": "A doll’s dressmaker who keeps her own counsel.",
-   "also": []
+   "also": [
+    "jenny"
+   ]
   },
   {
    "id": "higden",
    "title": "Betty and her charges",
    "place": "A poor home with a mangle",
-   "parents": [
-    "betty"
-   ],
-   "children": [
-    "sloppy"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A woman who takes in orphans.",
-   "also": []
+   "also": [
+    "betty",
+    "sloppy"
+   ]
   },
   {
    "id": "bower",
    "title": "The Bower and the shop",
    "place": "Boffin’s Bower and Clerkenwell",
-   "parents": [
-    "wegg"
-   ],
-   "children": [
-    "venus"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A street-stall man and a bone-dealer.",
-   "also": []
+   "also": [
+    "wegg",
+    "venus"
+   ]
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "lammle",
+   "b": "sophronia",
+   "ch": 11
+  }
+ ],
  "people": [
   {
    "id": "gaffer",
@@ -211,7 +227,7 @@
     "Charley Hexam",
     "Charley"
    ],
-   "about": "Lizzie’s younger brother, a bright boy set on rising in the world and ashamed of his family."
+   "about": "Lizzie’s younger brother, a bright boy set on rising in the world."
   },
   {
    "id": "rw",
@@ -263,7 +279,7 @@
     "Mr. Boffin",
     "Boffin"
    ],
-   "about": "The Harmons’ old servant, called the Golden Dustman. Kind and simple at first, he is lost in his new wealth."
+   "about": "Old Harmon’s former servant, a plain, hearty, warm-natured man with more shrewdness than schooling."
   },
   {
    "id": "mrsboffin",
@@ -273,7 +289,7 @@
     "Mrs. Boffin",
     "Henerietty Boffin"
    ],
-   "about": "Boffin’s warm-hearted wife, who has never lost her sense of what matters."
+   "about": "Boffin’s warm-hearted wife, who is open and generous and has a taste for being fashionable."
   },
   {
    "id": "rokesmith",
@@ -284,17 +300,17 @@
     "Mr. Rokesmith",
     "Rokesmith"
    ],
-   "about": "A quiet, capable young man who becomes Boffin’s secretary and says little about his own past."
+   "about": "A quiet, capable young man who lodges with the Wilfers and offers himself as Boffin’s secretary. He says little about his past."
   },
   {
    "id": "harmon",
    "name": "John Harmon",
-   "family": "boffin",
+   "family": "harmon",
    "names": [
     "John Harmon",
     "Harmon"
    ],
-   "about": "The missing heir of old Harmon’s fortune, whose fate is the question on which the whole story turns."
+   "about": "The heir to old Harmon’s fortune, who has lived abroad for years. His return is awaited as the story opens."
   },
   {
    "id": "veneering",
@@ -324,7 +340,7 @@
     "Mr. Podsnap",
     "Podsnap"
    ],
-   "about": "A pompous merchant who thinks England and himself the best in the world, and who dismisses anything unpleasant."
+   "about": "A pompous man who has prospered in marine insurance, thinks England and himself the best in the world, and dismisses anything unpleasant."
   },
   {
    "id": "georgiana",
@@ -346,7 +362,7 @@
     "Mr. Lammle",
     "Lammle"
    ],
-   "about": "A showy man about town who marries for money and finds he has been fooled in turn."
+   "about": "A showy man about town with large whiskers and no visible occupation."
   },
   {
    "id": "sophronia",
@@ -357,7 +373,7 @@
     "Mrs. Lammle",
     "Sophronia"
    ],
-   "about": "Alfred’s wife, who is as hard up as he is and as clever. She has the more feeling."
+   "about": "A “mature young lady” of the Veneerings’ circle, clever and watchful."
   },
   {
    "id": "fledgeby",
@@ -367,7 +383,7 @@
     "Fascination Fledgeby",
     "Fledgeby"
    ],
-   "about": "A young man about town who looks idle and secretly owns a money-lending business."
+   "about": "An awkward, close-fisted young man about town with dealings in the City."
   },
   {
    "id": "riah",
@@ -377,7 +393,7 @@
     "Mr. Riah",
     "Riah"
    ],
-   "about": "An old man who works in Fledgeby’s office and takes the blame for his harsh dealing."
+   "about": "A gentle, dignified old Jewish man who works for Pubsey and Co."
   },
   {
    "id": "lightwood",
@@ -388,7 +404,7 @@
     "Lightwood",
     "Mortimer"
    ],
-   "about": "A barrister and solicitor whose practice is dull, and who is the lawyer for the Harmon estate."
+   "about": "A solicitor with little to do, who is the lawyer for the Harmon estate."
   },
   {
    "id": "wrayburn",
@@ -448,7 +464,7 @@
     "Jenny Wren",
     "Fanny Cleaver"
    ],
-   "about": "A crippled girl who makes dolls’ clothes, sharp-witted and with a wonderful imagination."
+   "about": "A young dolls’ dressmaker with a bad back and lame legs, sharp-witted and with a vivid imagination."
   },
   {
    "id": "betty",
@@ -467,7 +483,7 @@
    "names": [
     "Sloppy"
    ],
-   "about": "Betty’s foster-son, a big, awkward, good-natured boy who is very good at making people laugh."
+   "about": "A big, awkward, good-natured young man in Betty’s care, who turns her mangle and reads the police news aloud with great spirit."
   },
   {
    "id": "wegg",
@@ -489,6 +505,46 @@
     "Venus"
    ],
    "about": "A gloomy dealer in bones and stuffed animals, in a small shop in Clerkenwell."
+  },
+  {
+   "id": "tippins",
+   "name": "Lady Tippins",
+   "family": "veneer",
+   "names": [
+    "Lady Tippins",
+    "Tippins"
+   ],
+   "about": "An elderly society lady, heavily painted and forever chattering about her admirers."
+  },
+  {
+   "id": "mrspodsnap",
+   "name": "Mrs. Podsnap",
+   "family": "podsnap",
+   "names": [
+    "Mrs. Podsnap"
+   ],
+   "about": "Mr. Podsnap’s wife, a fine, bony woman who suits his idea of a household."
+  },
+  {
+   "id": "sampson",
+   "name": "George Sampson",
+   "family": "wilfer",
+   "names": [
+    "George Sampson",
+    "Mr. Sampson"
+   ],
+   "about": "A young man who hangs about the Wilfers’ parlor and puts up with a great deal."
+  },
+  {
+   "id": "pleasant",
+   "name": "Pleasant Riderhood",
+   "family": "river",
+   "names": [
+    "Pleasant Riderhood",
+    "Miss Riderhood",
+    "Miss Pleasant"
+   ],
+   "about": "Riderhood’s daughter, who keeps a small pawnshop for sailors in Limehouse Hole."
   }
  ]
 }

@@ -5,6 +5,8 @@ Usage:
   python3 tools/queue/upgrade.py start  <slug>...   sources for the writer in tools/<slug>/ (the live notes come back as notes.json)
   python3 tools/queue/upgrade.py finish <slug>...   build the layers, pages, Rights Page and store entry, then check the book
 
+  python3 tools/queue/upgrade.py release <slug>...  a newly converted title: everything above plus title page, front pages, price and preview (needs LIBERQ_DIR)
+
 The writer adds people.json, timeline.json, places.json, glossary.json, plates.json (WRITER.md) and upgrade.json:
   {"abouts": {"notes": "...", "people": "...", "places": "...", "glossary": "...", "plates": "..."},
    "notes_line": "Notes on ...", "map_line": "from X to Y", "pictures_line": "...", "rights_pictures": "..."}
@@ -20,6 +22,7 @@ liberq = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(liberq)
 run = liberq.run
 
+CHECKOUT = "https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05"     # the shared $0.99 payment link
 ORDER = ["plates", "notes", "money", "first-edition", "analysis", "people", "timeline", "places", "glossary"]
 TITLES = {"plates": ("Pictures", None, False, True), "notes": ("Notes", None, True, False),
           "people": ("Who’s who", None, True, False), "places": ("Story map", None, True, True),
@@ -159,13 +162,56 @@ def finish(slug):
     print(slug, "READY", counts)
 
 
+def release(slug):
+    """A newly converted title, all the way: config, liberq finish, front and end pages, upgrade finish, price and preview.
+    Run with LIBERQ_DIR set to the queue that holds the book."""
+    book, src = Path("books") / slug, Path("tools") / slug
+    up = load(src / "upgrade.json")
+    man = load(book / "book.json")
+    man["edition"] = datetime.date.today().isoformat()
+    row = {r["slug"]: r for r in liberq.rows()}[slug]
+    died = re.search(r"author died (\d{4})", man.get("rights_check", ""))
+    if row["rights"] == "US-ONLY" and died:      # the reader-facing line
+        man["rightsNote"] = (f"US public domain: first published {man['published']}, more than 95 years ago. The author died in {died[1]}, "
+                             f"so it is still in copyright in countries with a life+70 term until 1 January {int(died[1]) + 71}.")
+    save(book / "book.json", man, 2)
+    if not (book / "rights.html").exists():
+        layers = []
+        for i, (t, kind, ai, on) in TITLES.items():
+            if (src / f"{i}.json").exists():
+                layers.append({"id": i, "file": f"layers/{i}.json", "title": t, **({"kind": kind} if kind else {}),
+                               "about": up["abouts"].get(i) or "Tap a name to see who they are.", "ai": ai, "on": on})
+        save(src / "book.json", {"layers": layers, "extras": [{"file": f, "title": t} for f, t in PAGES]})
+        with open("/tmp/liber-queue/liberq.lock", "w") as lock:       # liberq writes shared files (state, catalog)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            liberq.finish([slug])
+        assert liberq.load_state()[slug]["status"] == "ready", liberq.load_state()[slug].get("reason")
+        run(["python3", "tools/end-pages/rollout.py", slug])
+    finish(slug)
+    man = load(book / "book.json")
+    words = [(c["file"], c.get("words", 0)) for c in man["chapters"]]
+    total, got, preview = sum(w for _, w in words), 0, []
+    for f, w in words[:5]:                       # the first chapters, about a tenth of the book
+        if got + w > total * 0.12 and got:
+            break
+        preview.append(f)
+        got += w
+    with open("/tmp/liber-queue/catalog.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        cat = load("store/catalog.json")
+        e = next(b for b in cat["books"] if b["slug"] == slug)
+        e.update(price=99, checkoutUrl=CHECKOUT, preview=preview)
+        save("store/catalog.json", cat, 2)
+    print(slug, "RELEASED preview", preview, f"{got * 100 // total}%")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("start", "finish"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("start", "finish", "release"):
         sys.exit(__doc__)
     bad = 0
     for s in sys.argv[2:]:
         try:
-            {"start": start, "finish": finish}[sys.argv[1]](s)
+            {"start": start, "finish": finish, "release": release}[sys.argv[1]](s)
         except Exception as e:
             bad = 1
             print(s, "FAILED", str(e)[-600:])

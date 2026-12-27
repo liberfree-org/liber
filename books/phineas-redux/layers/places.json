@@ -1,0 +1,858 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Parliament’s London, the country houses of the hunting set, a Durham coal town, the Highlands, and Dresden.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dublin",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -1.5,
+   53.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Ireland",
+   "about": "Where Phineas has been living, in a quiet government post, when the story opens.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0018",
+    "c002-p0061",
+    "c006-p0002",
+    "c012-p0027",
+    "c036-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The Houses of Parliament, where governments stand or fall.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0017",
+    "c016-p0030",
+    "c021-p0002",
+    "c024-p0001",
+    "c027-p0004",
+    "c033-p0001",
+    "c044-p0006",
+    "c073-p0007"
+   ],
+   "first": "c001-p0017"
+  },
+  {
+   "id": "marlborough",
+   "name": "Great Marlborough Street",
+   "lat": 51.5143,
+   "lon": -0.139,
+   "region": "London",
+   "about": "The Bunces’ house, where Phineas lodges.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0002",
+    "c022-p0003",
+    "c034-p0026",
+    "c036-p0002",
+    "c047-p0008",
+    "c049-p0001",
+    "c067-p0020",
+    "c070-p0023"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "portman",
+   "name": "Portman Square",
+   "lat": 51.5159,
+   "lon": -0.1556,
+   "region": "London",
+   "about": "Lord Brentford’s London house.",
+   "zoom": 15,
+   "named": [
+    "c003-p0044",
+    "c011-p0014",
+    "c012-p0031",
+    "c028-p0006",
+    "c032-p0007",
+    "c038-h",
+    "c040-p0045",
+    "c044-p0035",
+    "c051-p0001",
+    "c052-p0008",
+    "c055-p0017",
+    "c061-p0025",
+    "c068-p0001",
+    "c069-p0009",
+    "c070-p0001",
+    "c073-p0016",
+    "c074-p0015"
+   ],
+   "first": "c003-p0044"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.5076,
+   "lon": -0.1535,
+   "region": "London",
+   "about": "Madame Goesler’s house.",
+   "zoom": 15,
+   "named": [
+    "c014-p0017",
+    "c015-p0032",
+    "c017-p0041",
+    "c024-p0001",
+    "c030-p0009",
+    "c031-p0033",
+    "c032-p0026",
+    "c037-p0012",
+    "c048-p0023",
+    "c068-p0003",
+    "c069-p0050",
+    "c074-p0001",
+    "c079-p0052",
+    "c080-p0009"
+   ],
+   "first": "c014-p0017"
+  },
+  {
+   "id": "judd",
+   "name": "Judd Street",
+   "lat": 51.527,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "Macpherson’s Hotel, near the northern railway stations.",
+   "zoom": 15,
+   "named": [
+    "c022-p0069",
+    "c023-h",
+    "c027-p0001",
+    "c028-p0007",
+    "c032-p0001",
+    "c037-p0012",
+    "c043-p0001",
+    "c052-p0001",
+    "c071-p0020"
+   ],
+   "first": "c022-p0069"
+  },
+  {
+   "id": "mayfair",
+   "name": "Bolton Row, May Fair",
+   "lat": 51.5075,
+   "lon": -0.1455,
+   "region": "London",
+   "about": "Fashionable streets and narrow passages near Berkeley Square.",
+   "zoom": 15,
+   "named": [
+    "c047-p0001",
+    "c048-p0022",
+    "c062-p0003",
+    "c067-p0031",
+    "c074-p0001",
+    "c080-p0001"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.5133,
+   "lon": -0.1222,
+   "region": "London",
+   "about": "London’s chief police court.",
+   "zoom": 15,
+   "named": [
+    "c047-p0017",
+    "c049-p0035",
+    "c054-p0001",
+    "c055-p0001",
+    "c062-p0020"
+   ],
+   "first": "c047-p0017"
+  },
+  {
+   "id": "oldbailey",
+   "name": "The Old Bailey and Newgate",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "The Central Criminal Court and the prison beside it.",
+   "zoom": 15,
+   "named": [
+    "c035-p0023",
+    "c048-p0002",
+    "c049-p0039",
+    "c051-p0046",
+    "c054-p0002",
+    "c055-p0004",
+    "c057-p0041",
+    "c061-p0001",
+    "c062-p0003",
+    "c064-p0005",
+    "c068-p0048",
+    "c070-p0025",
+    "c071-p0002",
+    "c074-p0001"
+   ],
+   "first": "c035-p0023"
+  },
+  {
+   "id": "tankerville",
+   "name": "Tankerville",
+   "lat": 54.86,
+   "lon": -1.55,
+   "region": "England",
+   "about": "A grimy coal borough with a taste for bribes. Invented; placed roughly in County Durham.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0023",
+    "c002-p0004",
+    "c003-p0018",
+    "c004-h",
+    "c005-p0007",
+    "c006-p0001",
+    "c010-p0001",
+    "c012-p0027",
+    "c013-p0019",
+    "c016-p0030",
+    "c019-p0033",
+    "c020-p0032",
+    "c027-p0002",
+    "c028-p0018",
+    "c032-p0001",
+    "c034-p0014",
+    "c036-p0002",
+    "c043-p0010",
+    "c044-p0001",
+    "c050-p0003",
+    "c051-p0030",
+    "c052-p0015",
+    "c057-p0042",
+    "c061-p0005",
+    "c064-p0013",
+    "c068-p0014",
+    "c070-p0034",
+    "c071-p0001",
+    "c073-p0001",
+    "c077-p0041",
+    "c080-p0006"
+   ],
+   "first": "c001-p0023"
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.7761,
+   "lon": -1.5733,
+   "region": "England",
+   "about": "The county town, where the assize judges sit.",
+   "zoom": 7,
+   "named": [
+    "c001-p0023",
+    "c044-p0001"
+   ],
+   "first": "c001-p0023"
+  },
+  {
+   "id": "harrington",
+   "name": "Harrington Hall",
+   "lat": 52.35,
+   "lon": -1.0,
+   "region": "England",
+   "about": "The Chilterns’ house in the Brake hunting country. Invented; Trollope gives no county, so the position is only a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-h",
+    "c003-p0018",
+    "c006-p0029",
+    "c007-p0050",
+    "c014-p0030",
+    "c015-p0016",
+    "c017-p0009",
+    "c018-p0004",
+    "c019-p0055",
+    "c020-p0005",
+    "c024-p0001",
+    "c028-p0013",
+    "c029-p0002",
+    "c030-p0026",
+    "c041-p0001",
+    "c042-p0001",
+    "c052-p0016",
+    "c053-p0001",
+    "c055-p0004",
+    "c065-p0011",
+    "c067-p0020",
+    "c068-p0057",
+    "c069-p0001",
+    "c075-p0028",
+    "c076-p0001",
+    "c077-p0026",
+    "c080-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "matching",
+   "name": "Matching Priory",
+   "lat": 53.95,
+   "lon": -1.3,
+   "region": "England",
+   "about": "The Pallisers’ country house. Invented; placed roughly in Yorkshire, where the earlier novels put it.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c014-p0003",
+    "c017-p0012",
+    "c024-p0001",
+    "c025-p0042",
+    "c026-p0002",
+    "c027-p0001",
+    "c028-p0013",
+    "c030-p0001",
+    "c031-p0001",
+    "c037-p0046",
+    "c040-p0003",
+    "c061-p0012",
+    "c066-p0033",
+    "c068-p0001",
+    "c069-p0017",
+    "c070-p0031",
+    "c074-h",
+    "c075-p0001",
+    "c076-p0006",
+    "c077-p0001",
+    "c078-p0007",
+    "c079-p0001",
+    "c080-p0004"
+   ],
+   "first": "c014-p0003"
+  },
+  {
+   "id": "saulsby",
+   "name": "Saulsby",
+   "lat": 52.75,
+   "lon": -1.9,
+   "region": "England",
+   "about": "Lord Brentford’s country seat. Invented; the position is only a guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0042",
+    "c006-p0032",
+    "c011-p0004",
+    "c012-p0031",
+    "c032-p0007",
+    "c038-p0005",
+    "c052-p0019",
+    "c068-p0057",
+    "c070-p0008",
+    "c077-p0030",
+    "c078-h",
+    "c080-p0010"
+   ],
+   "first": "c003-p0042"
+  },
+  {
+   "id": "maule",
+   "name": "Maule Abbey",
+   "lat": 52.1,
+   "lon": -2.75,
+   "region": "England",
+   "about": "The Maules’ half-ruined family house in Herefordshire. Invented; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0004",
+    "c021-p0001",
+    "c029-p0001",
+    "c030-p0013",
+    "c041-p0001",
+    "c042-p0001",
+    "c080-p0004"
+   ],
+   "first": "c018-p0004"
+  },
+  {
+   "id": "loughlinter",
+   "name": "Loughlinter",
+   "lat": 56.28,
+   "lon": -4.28,
+   "region": "Scotland",
+   "about": "Mr. Kennedy’s great house, a drive from Callender. Invented; placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c006-p0034",
+    "c010-p0004",
+    "c011-p0001",
+    "c012-p0012",
+    "c020-p0007",
+    "c022-p0023",
+    "c023-p0001",
+    "c027-p0001",
+    "c028-p0007",
+    "c032-p0007",
+    "c043-p0002",
+    "c052-p0002",
+    "c053-p0001",
+    "c055-p0026",
+    "c066-p0027",
+    "c068-p0055",
+    "c070-h",
+    "c077-p0036",
+    "c078-p0043",
+    "c079-p0022"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "portray",
+   "name": "Portray Castle",
+   "lat": 55.45,
+   "lon": -4.75,
+   "region": "Scotland",
+   "about": "Lady Eustace’s house in Scotland. Invented; placed roughly on the Ayrshire coast.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c045-p0002"
+   ],
+   "first": "c045-p0002"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.0504,
+   "lon": 13.7373,
+   "region": "Europe",
+   "about": "The capital of Saxony, where Lady Laura lives with her father.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0044",
+    "c006-p0027",
+    "c010-p0002",
+    "c011-p0001",
+    "c012-p0028",
+    "c013-p0004",
+    "c020-p0003",
+    "c022-p0059",
+    "c032-p0001",
+    "c038-p0001",
+    "c051-p0030",
+    "c052-p0020",
+    "c055-p0017",
+    "c065-p0001",
+    "c068-p0060",
+    "c069-p0009",
+    "c070-p0004",
+    "c078-p0009"
+   ],
+   "first": "c003-p0044"
+  },
+  {
+   "id": "konigstein",
+   "name": "Königstein",
+   "lat": 50.9189,
+   "lon": 14.0571,
+   "region": "Europe",
+   "about": "A hilltop fortress above the Elbe, an excursion from Dresden.",
+   "zoom": 7,
+   "named": [
+    "c012-h",
+    "c020-p0011",
+    "c070-p0006"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.7264,
+   "lon": 1.6147,
+   "region": "Europe",
+   "about": "A cheap French refuge for English people short of money.",
+   "zoom": 7,
+   "named": [
+    "c042-h",
+    "c053-p0061",
+    "c069-p0001",
+    "c076-p0066"
+   ],
+   "first": "c042-h"
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "lat": 50.0875,
+   "lon": 14.4213,
+   "region": "Europe",
+   "about": "The chief city of Bohemia, where Mr. Bonteen went to look into an earlier marriage.",
+   "zoom": 7,
+   "named": [
+    "c012-p0065",
+    "c045-p0004",
+    "c056-p0004",
+    "c057-p0003",
+    "c059-p0040",
+    "c064-p0004",
+    "c065-p0002",
+    "c066-p0001",
+    "c067-p0006",
+    "c068-p0005",
+    "c069-p0010",
+    "c071-p0002",
+    "c072-p0004",
+    "c074-p0004",
+    "c077-p0026",
+    "c079-p0048"
+   ],
+   "first": "c012-p0065"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "route",
+   "route": [
+    "dublin",
+    "westminster"
+   ],
+   "label": "Dublin to London"
+  },
+  {
+   "at": "c002-p0028",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c003-p0043",
+   "kind": "mention",
+   "place": "saulsby"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "tankerville"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "westminster",
+    "tankerville"
+   ],
+   "label": "North to Tankerville"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "scene",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "route",
+   "route": [
+    "westminster",
+    "loughlinter"
+   ],
+   "label": "To Loughlinter"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "marlborough",
+    "dresden"
+   ],
+   "label": "London to Dresden"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "dresden"
+  },
+  {
+   "at": "c012-p0027",
+   "kind": "scene",
+   "place": "konigstein"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "mention",
+   "place": "maule"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "judd"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c042-p0031",
+   "kind": "mention",
+   "place": "boulogne"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c044-p0001",
+   "kind": "mention",
+   "place": "durham"
+  },
+  {
+   "at": "c045-p0002",
+   "kind": "mention",
+   "place": "portray"
+  },
+  {
+   "at": "c045-p0004",
+   "kind": "mention",
+   "place": "prague"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "mayfair"
+  },
+  {
+   "at": "c049-p0035",
+   "kind": "scene",
+   "place": "bowstreet"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "loughlinter"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c070-h",
+   "kind": "scene",
+   "place": "portman"
+  },
+  {
+   "at": "c071-h",
+   "kind": "scene",
+   "place": "tankerville"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c074-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c076-h",
+   "kind": "scene",
+   "place": "harrington"
+  },
+  {
+   "at": "c077-h",
+   "kind": "scene",
+   "place": "matching"
+  },
+  {
+   "at": "c078-h",
+   "kind": "scene",
+   "place": "saulsby"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "westminster"
+  }
+ ]
+}

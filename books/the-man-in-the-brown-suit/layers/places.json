@@ -1,0 +1,634 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Anne’s way from London to the Cape, and north by train to Rhodesia and the Rand.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Christie",
+ "view": {
+  "center": [
+   14,
+   8
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where Anne goes to look for adventure, and finds it on the Underground.",
+   "major": true,
+   "named": [
+    "c002-p0016",
+    "c004-p0016",
+    "c005-p0003",
+    "c006-p0002",
+    "c016-p0074",
+    "c022-p0011",
+    "c025-p0028",
+    "c028-p0024",
+    "c031-p0069",
+    "c037-p0029"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "marlow",
+   "name": "Marlow",
+   "lat": 51.572,
+   "lon": -0.776,
+   "region": "England",
+   "about": "A town on the Thames, where Sir Eustace’s Mill House stands. The house is invented; the town is real.",
+   "named": [
+    "c005-p0027",
+    "c006-p0005",
+    "c007-p0031",
+    "c008-p0013",
+    "c010-p0017",
+    "c016-p0078",
+    "c017-p0039",
+    "c018-p0049",
+    "c023-p0007",
+    "c025-p0027",
+    "c028-p0025",
+    "c029-p0004",
+    "c032-p0043",
+    "c033-p0068",
+    "c034-p0045",
+    "c035-p0043"
+   ],
+   "first": "c005-p0027"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "about": "The port for the mail boats to South Africa.",
+   "named": [
+    "c002-p0059",
+    "c009-p0023",
+    "c011-p0117"
+   ],
+   "first": "c002-p0059"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "Where the Prologue opens, in a dancer’s dressing room.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c011-p0022",
+    "c016-p0074",
+    "c025-p0027",
+    "c029-p0012",
+    "c032-p0033",
+    "c034-p0120",
+    "c035-p0060",
+    "c037-p0029",
+    "c038-p0004"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.553,
+   "lon": 7.017,
+   "region": "Europe",
+   "about": "On the French Riviera, where Sir Eustace likes to spend the winter.",
+   "named": [
+    "c008-p0039",
+    "c010-p0037",
+    "c013-p0024",
+    "c028-p0026",
+    "c034-p0045",
+    "c035-p0056"
+   ],
+   "first": "c008-p0039"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.649,
+   "lon": -16.908,
+   "region": "Atlantic",
+   "about": "The first port of call on the voyage out.",
+   "named": [
+    "c011-p0014",
+    "c014-p0005"
+   ],
+   "first": "c009-p0023"
+  },
+  {
+   "id": "tenerife",
+   "name": "Peak of Tenerife",
+   "lat": 28.272,
+   "lon": -16.643,
+   "region": "Atlantic",
+   "about": "The great volcano of the Canary Islands, seen from the deck.",
+   "named": [
+    "c011-p0044"
+   ],
+   "first": "c011-p0044"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "South Africa",
+   "about": "Where the voyage ends, under Table Mountain.",
+   "major": true,
+   "named": [
+    "c009-p0023",
+    "c018-p0020",
+    "c019-p0002",
+    "c020-p0052",
+    "c021-p0006",
+    "c022-p0011",
+    "c023-p0003",
+    "c025-p0005",
+    "c026-p0003",
+    "c028-p0022",
+    "c029-p0004",
+    "c030-p0036",
+    "c031-p0003",
+    "c032-p0018",
+    "c034-p0019",
+    "c037-p0028"
+   ],
+   "first": "c009-p0023"
+  },
+  {
+   "id": "muizenberg",
+   "name": "Muizenberg",
+   "lat": -34.108,
+   "lon": 18.47,
+   "region": "South Africa",
+   "about": "A seaside suburb of Cape Town, with surf bathing and villas on the mountainside.",
+   "named": [
+    "c020-p0051",
+    "c021-p0075",
+    "c022-p0011",
+    "c023-p0002",
+    "c029-p0041",
+    "c037-p0028"
+   ],
+   "first": "c020-p0051"
+  },
+  {
+   "id": "hexriver",
+   "name": "Hex River Pass",
+   "lat": -33.47,
+   "lon": 19.65,
+   "region": "South Africa",
+   "about": "Where the line north climbs through the mountains.",
+   "approx": true,
+   "named": [
+    "c024-p0003",
+    "c025-p0003"
+   ],
+   "first": "c024-p0003"
+  },
+  {
+   "id": "karoo",
+   "name": "The Karoo",
+   "lat": -32.35,
+   "lon": 22.58,
+   "region": "South Africa",
+   "about": "A dry plateau of stones and scrub.",
+   "approx": true,
+   "named": [
+    "c022-p0112",
+    "c024-p0013",
+    "c025-p0003"
+   ],
+   "first": "c022-p0112"
+  },
+  {
+   "id": "deaar",
+   "name": "De Aar",
+   "lat": -30.65,
+   "lon": 24.012,
+   "region": "South Africa",
+   "about": "A railway junction on the way north.",
+   "named": [
+    "c024-p0033",
+    "c025-p0029"
+   ],
+   "first": "c024-p0033"
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.738,
+   "lon": 24.763,
+   "region": "South Africa",
+   "about": "The diamond town, home of De Beers.",
+   "major": true,
+   "named": [
+    "c002-p0038",
+    "c005-p0027",
+    "c015-p0028",
+    "c024-p0032",
+    "c028-p0007",
+    "c029-p0011",
+    "c031-p0023",
+    "c032-p0002",
+    "c033-p0089",
+    "c034-p0125",
+    "c035-p0037",
+    "c037-p0017"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "mafeking",
+   "name": "Mafeking",
+   "lat": -25.865,
+   "lon": 25.644,
+   "region": "South Africa",
+   "about": "A station on the line to Rhodesia, now Mahikeng.",
+   "named": [
+    "c029-p0004"
+   ],
+   "first": "c025-p0002"
+  },
+  {
+   "id": "johannesburg",
+   "name": "Johannesburg",
+   "lat": -26.204,
+   "lon": 28.047,
+   "region": "South Africa",
+   "about": "The gold city of the Rand, on the brink of armed revolt in 1922.",
+   "major": true,
+   "named": [
+    "c024-p0021",
+    "c029-p0004",
+    "c030-p0031",
+    "c031-p0001",
+    "c032-p0018",
+    "c033-p0002",
+    "c034-p0003",
+    "c035-p0060",
+    "c036-p0001"
+   ],
+   "first": "c024-p0021"
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.747,
+   "lon": 28.188,
+   "region": "South Africa",
+   "about": "The administrative capital, where an official would like Sir Eustace to go.",
+   "named": [
+    "c031-p0006",
+    "c033-p0003"
+   ],
+   "first": "c031-p0006"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.022,
+   "region": "South Africa",
+   "about": "A port on the east coast, where the mail boat goes on after Cape Town.",
+   "named": [
+    "c018-p0059",
+    "c020-p0036",
+    "c021-p0074",
+    "c022-p0011",
+    "c023-p0034",
+    "c024-p0004",
+    "c031-p0040"
+   ],
+   "first": "c018-p0059"
+  },
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "lat": -20.15,
+   "lon": 28.583,
+   "region": "Rhodesia and beyond",
+   "about": "A railway town in Southern Rhodesia, now Zimbabwe.",
+   "named": [
+    "c025-p0030",
+    "c026-p0001",
+    "c029-p0030",
+    "c030-p0002",
+    "c031-p0052"
+   ],
+   "first": "c025-p0002"
+  },
+  {
+   "id": "matopos",
+   "name": "The Matopos",
+   "lat": -20.549,
+   "lon": 28.509,
+   "region": "Rhodesia and beyond",
+   "about": "Granite hills of piled boulders, where Cecil Rhodes is buried.",
+   "named": [
+    "c026-p0003",
+    "c029-p0008",
+    "c036-p0010"
+   ],
+   "first": "c026-p0003"
+  },
+  {
+   "id": "falls",
+   "name": "Victoria Falls",
+   "lat": -17.925,
+   "lon": 25.857,
+   "region": "Rhodesia and beyond",
+   "about": "The great falls of the Zambesi, with the railway bridge below them and a hotel nearby.",
+   "major": true,
+   "named": [
+    "c024-p0017",
+    "c026-p0091",
+    "c027-p0019",
+    "c028-p0020",
+    "c030-p0004",
+    "c031-p0069",
+    "c032-p0015",
+    "c034-p0052",
+    "c035-p0003",
+    "c037-p0046"
+   ],
+   "first": "c024-p0017"
+  },
+  {
+   "id": "livingstone",
+   "name": "Livingstone",
+   "lat": -17.851,
+   "lon": 25.854,
+   "region": "Rhodesia and beyond",
+   "about": "A small town on the north bank of the Zambesi, in what is now Zambia.",
+   "named": [
+    "c029-p0030"
+   ],
+   "first": "c029-p0030"
+  },
+  {
+   "id": "beira",
+   "name": "Beira",
+   "lat": -19.844,
+   "lon": 34.839,
+   "region": "Rhodesia and beyond",
+   "about": "A port in Portuguese East Africa, now Mozambique, with boats for England.",
+   "named": [
+    "c027-p0088",
+    "c029-p0030",
+    "c031-p0050"
+   ],
+   "first": "c027-p0088"
+  },
+  {
+   "id": "brokenhill",
+   "name": "Broken Hill",
+   "lat": -14.446,
+   "lon": 28.446,
+   "region": "Rhodesia and beyond",
+   "about": "The mine where an ancient skull was found, now Kabwe in Zambia.",
+   "named": [
+    "c003-p0011",
+    "c013-p0008"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "guiana",
+   "name": "British Guiana",
+   "lat": 5.9,
+   "lon": -60.2,
+   "region": "South America",
+   "about": "Now Guyana. Two young prospectors in Colonel Race’s story searched its jungles for diamonds.",
+   "approx": true,
+   "named": [
+    "c015-p0038",
+    "c028-p0007"
+   ],
+   "first": "c015-p0038"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0011",
+   "kind": "mention",
+   "place": "brokenhill"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c008-p0025",
+   "kind": "scene",
+   "place": "marlow"
+  },
+  {
+   "at": "c009-p0012",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c009-p0023",
+   "kind": "route",
+   "route": [
+    "london",
+    "southampton",
+    "madeira",
+    "capetown"
+   ],
+   "label": "By mail boat to the Cape"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "cannes"
+  },
+  {
+   "at": "c010-p0036",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0024",
+   "kind": "scene",
+   "place": "madeira"
+  },
+  {
+   "at": "c011-p0044",
+   "kind": "scene",
+   "place": "tenerife"
+  },
+  {
+   "at": "c015-p0038",
+   "kind": "mention",
+   "place": "guiana"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c020-p0053",
+   "kind": "scene",
+   "place": "muizenberg"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c024-p0003",
+   "kind": "scene",
+   "place": "hexriver"
+  },
+  {
+   "at": "c024-p0032",
+   "kind": "scene",
+   "place": "kimberley"
+  },
+  {
+   "at": "c025-p0002",
+   "kind": "route",
+   "route": [
+    "capetown",
+    "hexriver",
+    "karoo",
+    "deaar",
+    "kimberley",
+    "mafeking",
+    "bulawayo"
+   ],
+   "label": "By train to Rhodesia"
+  },
+  {
+   "at": "c025-p0029",
+   "kind": "scene",
+   "place": "deaar"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "bulawayo"
+  },
+  {
+   "at": "c026-p0006",
+   "kind": "scene",
+   "place": "matopos"
+  },
+  {
+   "at": "c026-p0092",
+   "kind": "route",
+   "route": [
+    "bulawayo",
+    "falls"
+   ],
+   "label": "On to the Victoria Falls"
+  },
+  {
+   "at": "c026-p0097",
+   "kind": "scene",
+   "place": "falls"
+  },
+  {
+   "at": "c029-p0075",
+   "kind": "scene",
+   "place": "livingstone"
+  },
+  {
+   "at": "c030-p0004",
+   "kind": "scene",
+   "place": "falls"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "johannesburg"
+  },
+  {
+   "at": "c032-p0002",
+   "kind": "scene",
+   "place": "kimberley"
+  },
+  {
+   "at": "c033-p0003",
+   "kind": "scene",
+   "place": "johannesburg"
+  },
+  {
+   "at": "c037-p0028",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c037-p0028",
+   "kind": "scene",
+   "place": "muizenberg"
+  },
+  {
+   "at": "c038-p0001",
+   "kind": "scene",
+   "place": "falls"
+  }
+ ]
+}
