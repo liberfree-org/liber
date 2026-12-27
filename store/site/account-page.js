@@ -7,7 +7,7 @@
   function fmtDate(d) { return new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); }
 
   /* ---------- Account: the reader page ----------
-     One page for everything a reader has here: books (Reading, Want to read, Read), notes, quotes,
+     One page for everything a reader has here: books (Reading, Want to read, Finished), notes, quotes,
      shares, membership, devices and sync, bookplate, and their data. All of that is for Members and Sponsors;
      without an account (Anon) the page shows the books bought on this device and how to join. No reading-time estimates, ever. */
   function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -22,10 +22,10 @@
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
 
-  var cat = null, catP = null, ren = {};
+  var cat = null, catP = null, ren = {}, paths = null;
   function catalog() {
     if (!catP) catP = fetch("/catalog.json").then(function (r) { return r.json(); }).then(function (c) {
-      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); ren = c.renamed || {}; return cat;
+      cat = {}; (c.books || []).forEach(function (b) { cat[b.s] = b; }); ren = c.renamed || {}; paths = c.paths || []; return cat;
     }).catch(function () { cat = {}; return cat; });
     return catP;
   }
@@ -161,18 +161,25 @@
     document.getElementById("me-sub").innerHTML = '<span class="me-badge ' + t.cls + '">' + esc(t.name) + "</span> " +
       (plateName() && A.email() ? esc(A.email()) : "Signed in");
     /* Always a plain button here, so readers can find how to sign out without scrolling. */
-    document.getElementById("me-act").innerHTML = '<button class="btn small" id="me-out" type="button">Sign out</button>';
+    document.getElementById("me-act").innerHTML = '<a class="btn small primary" href="/journey/">My reading journey</a> <button class="btn small" id="me-out" type="button">Sign out</button>';
     var out = document.getElementById("me-out");
     out.addEventListener("click", function () { out.disabled = true; A.signOut().then(render, render); });
     var d = books(), days = A.days(), notesN = notesList().reduce(function (n, b) { return n + b.items.length; }, 0);
-    var tiles = [[d.reading.length, "Reading"], [d.read.length, "Read"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
-      [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"]];
+    var tiles = [[d.reading.length, "Reading"], [d.read.length, "Finished"], [d.want.length, "Want to read"], [notesN, notesN === 1 ? "Note" : "Notes"],
+      [state.quotes ? state.quotes.length : "–", "Quotes"], [A.shares().length, "Shares"], [streak(days), "Day streak"], [days.length, "Days read"], [pathsDone(d.read), "Paths completed", "/journey/"]];
     document.getElementById("me-stats").innerHTML = tiles.map(function (x) {
-      return '<div class="me-stat"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>";
+      var t = x[2] ? "a" : "div";
+      return "<" + t + ' class="me-stat"' + (x[2] ? ' href="' + x[2] + '"' : "") + "><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></" + t + ">";
     }).join("");
   }
 
   /* ---------- books ---------- */
+  /* Reading paths with every book finished. "–" until the catalog is here. */
+  function pathsDone(read) {
+    if (!paths) return "–";
+    var done = {}; read.forEach(function (b) { done[b.slug] = 1; });
+    return paths.filter(function (p) { return p.b.length && p.b.every(function (s) { return done[s]; }); }).length;
+  }
   function books() {
     var L = localData(), list = fold(A.list()), out = { reading: [], want: [], read: [] }, seen = {};
     var other = {};
@@ -198,7 +205,7 @@
     out.reading.sort(function (a, b) { return b.t - a.t; }); out.want.sort(function (a, b) { return b.t - a.t; }); out.read.sort(function (a, b) { return b.t - a.t; });
     return out;
   }
-  var TABS = [["reading", "Reading"], ["want", "Want to read"], ["read", "Read"]];
+  var TABS = [["reading", "Reading"], ["want", "Want to read"], ["read", "Finished"]];
   function drawBooks() {
     var d = books(), tabs = document.getElementById("me-tabs");
     if (!tabs) return;
@@ -222,7 +229,7 @@
         (b.place && b.place.ch && b.s === "reading" ? '<div class="me-bar" aria-hidden="true"><i data-bar style="width:0"></i></div>' : "") +
         '<div class="me-row"><a class="btn small primary" href="' + esc(href) + '">' + (b.s === "read" ? "Read again" : b.place ? "Continue" : "Start") + "</a>" +
         '<label class="me-move"><span class="sr">Move ' + esc(b.title) + '</span><select data-move>' +
-          '<option value="">Move to…</option><option value="reading">Reading</option><option value="want">Want to read</option><option value="read">Read</option><option value="none">Remove from my books</option>' +
+          '<option value="">Move to…</option><option value="reading">Reading</option><option value="want">Want to read</option><option value="read">Finished</option><option value="none">Remove from my books</option>' +
         "</select></label></div></div></li>";
     }).join("") + "</ul>";
     el.querySelectorAll("[data-move]").forEach(function (s) {

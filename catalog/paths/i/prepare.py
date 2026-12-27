@@ -9,6 +9,7 @@ Printed contents, title pages, page numbers, and transcribers' notes are left ou
 MIT licence. Needs beautifulsoup4.
 """
 import copy
+import json
 import re
 import sys
 from pathlib import Path
@@ -1187,7 +1188,7 @@ def cap(t):
     return re.sub(r"(?<=[—(])[a-z]", lambda m: m[0].upper(), t)
 
 
-NAMES = "SALOMON CENTURY SOLOMON GUINEA AFRICA INDIANS KANAGRA CALIFORNIAN PHRYGIA EGYPT BABYLON WAHAI".split()
+NAMES = "DAY SALOMON CENTURY SOLOMON GUINEA AFRICA INDIANS KANAGRA CALIFORNIAN PHRYGIA EGYPT BABYLON WAHAI".split()
 
 
 def openings(d):
@@ -2347,6 +2348,10 @@ def natural_religion(d):
 def concentration(d):
     d.before(d.head("INTRODUCTORY"))
     d.set(d.head("INTRODUCTORY"), "Introductory")
+    for t in list(d.s.body.find_all(string=re.compile(r"(as they had it,|\D)\[\d\]"))):  # stray markers without a note of their own
+        if not t.find_parent(class_="footnote"):
+            print("  stray:", norm(str(t))[-90:])
+            t.replace_with(NavigableString(re.sub(r"(?<=\D)\[\d\]", "", str(t))))
     for h in d.heads()[1:]:
         m = re.match(r"LESSON ([IVXL]+)\. (.*)", norm(h.get_text(" ")))
         d.set(h, f"Lesson {m[1]}. {titled(m[2])}")
@@ -2437,6 +2442,554 @@ def houdini(d):
     d.notes(pairs)
 
 
+PICTURES = {}
+
+
+def pictures(d, skip=r"cover|deco|dropcap|appleton|title\.jpg|logo|acorn|i_003|p0s", names=None):
+    """Take the pictures out of the text and remember each with its caption and the paragraph it stands by.
+
+    names: captions by file name, for pictures that have none. The list goes into <slug>.pictures.json next to the text.
+    """
+    rows = []
+    for im in d.s.find_all("img"):
+        box = im.find_parent(class_=re.compile(r"^(fig|figcenter|img)$")) or im.find_parent("p") or im.find_parent("div") or im
+        src = im["src"]
+        if re.search(skip, src):
+            (im if box.get_text(strip=True) else box).extract()
+            continue
+        for x in box.select(".totoi, .pageno"):
+            x.extract()
+        ps = [norm(p.get_text(" ")) for p in box.find_all("p") if norm(p.get_text())]
+        if not ps and box.name != "p" and norm(box.get_text()):
+            ps = [norm(box.get_text(" "))]
+        if not ps:
+            ps = [norm(im.get("alt"))]
+        big = im.find_parent("a")
+        f = src.split("/")[-1]
+        near = next((p for p in box.find_all_next("p") if p not in box.find_all("p") and len(norm(p.get_text())) > 60 and not p.find("img")), None)
+        prev = next((p for p in box.find_all_previous("p") if len(norm(p.get_text())) > 60 and not p.find("img")), None)
+        h = box.find_next(HEADS)
+        if near is None or (h is not None and h in near.find_all_previous(HEADS)):  # a heading stands between: the paragraph above
+            near = prev
+        rows.append({"file": f, "big": big["href"] if big is not None and big.get("href", "").startswith("images/") else src,
+                     "caption": (names or {}).get(f) or " ".join(ps), "near": near})
+        box.extract()
+    PICTURES[id(d)] = rows
+
+
+HEAD_WORDS = {"Fighting on": "Fighting On", "I was Born": "I Was Born", "CIVIL Laws": "Civil Laws", "Ile De France": "Île de France", "Chanson De": "Chanson de",
+              "De La Mer Del Peril": "de la Mer del Peril", "Miracles De Notre": "Miracles de Notre", "Free-will": "Free-Will", "Self-esteem": "Self-Esteem",
+              "Twelfth-century": "Twelfth-Century", "Death-bed": "Death-Bed", "1862-3": "1862–3", "1863-4": "1863–4", "Black-bellied": "Black-Bellied",
+              "Lime-snare": "Lime-Snare", "Telegraph-wire": "Telegraph-Wire", "Climbing-instinct": "Climbing-Instinct", "Border-land": "Border-Land",
+              "; And Some": "; and Some", "Rivalry Between": "Rivalry between", "Meditation-ill-temper": "Meditation—Ill-Temper", "Disgust-guilt": "Disgust—Guilt",
+              "Pride, Etc—He": "Pride, etc.—He", "Self-attention": "Self-Attention"}
+
+
+def tidy_heads(d):
+    """A capital after a colon, and the words that titled() leaves alone."""
+    for h in d.s.body.find_all(["h2", "h3"]):
+        t = h.get_text()
+        n = re.sub(r"(: )([a-z])", lambda m: m[1] + m[2].upper(), t)
+        for a, b in HEAD_WORDS.items():
+            n = n.replace(a, b)
+        if n != t:
+            h.string = n
+
+
+def joined(d, dash):
+    """A hyphen that the transcriber left at a line's end: "hard- headed" (dash "-"), or a dash typed as one: "only- if" ("—")."""
+    for t in list(d.s.body.find_all(string=re.compile(r"\w-\s+\w"))):
+        t.replace_with(NavigableString(re.sub(r"(?<=\w)-\s+(?!(?:and|or|to)\b)(?=\w)" if dash == "-" else r"(?<=\w)-\s+(?=\w)", dash, str(t))))
+
+
+def under_notes(d, note, mark):
+    """Notes that stand in a paragraph of their own under the text: note finds one (group 1 its number or "*", group 2 its
+    words), mark(label) is the pattern of its marker, looked for in the text above, nearest first."""
+    pairs = []
+    for p in list(d.s.body.find_all(["p", "pre"])):
+        t = norm(p.get_text(" "))
+        m = re.match(note, t, re.S)
+        if not m:
+            continue
+        rx = re.compile(mark(m[1]))
+        p.name, hit = "p", None
+        for x in p.find_all_previous(string=rx, limit=1):
+            hit = x
+        a = d.s.new_tag("a")
+        if hit is None or len(norm(hit.get_text())) == 0:
+            print("  no marker for the note:", t[:70])
+            next(q for q in p.find_all_previous("p") if norm(q.get_text())).append(a)
+        else:
+            k = list(rx.finditer(str(hit)))[-1]
+            hit.replace_with(NavigableString(str(hit)[:k.start()].rstrip()), a, NavigableString(str(hit)[k.end():]))
+        box = d.s.new_tag("div")
+        p.insert_before(box)
+        box.append(p.extract())
+        first = next(x for x in p.find_all(string=True) if x.strip())
+        first.replace_with(NavigableString(re.sub(r"^\s*(\{Footnote:? \d+: ?|\*\s*)", "", str(first))))
+        last = [x for x in p.find_all(string=True) if x.strip()][-1]
+        last.replace_with(NavigableString(re.sub(r"\}\s*$", "", str(last))))
+        box.extract()
+        pairs.append((a, box))
+    order = {id(x): i for i, x in enumerate(d.s.find_all("a"))}
+    return sorted(pairs, key=lambda x: order[id(x[0])])
+
+
+def mont_saint_michel(d):
+    joined(d, "-")
+    d.before(d.head("PREFACE"))
+    d.after(d.head("THE END"))
+    d.set(d.head("PREFACE"), "Preface")
+    d.head("I. SAINT MICHIEL").extract()
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if t.startswith("CHAPTER"):
+            q = h.find_next("h5")
+            d.set(h, f"{t.split()[1]}. {titled(q.get_text(' ')).replace('Ile de', 'Île de').replace('Miracles de', 'Miracles de')}")
+            q.extract()
+        elif h.name == "h5":
+            d.set(h, "Cantico del Sole", "h3")
+
+
+def how_we_think(d):
+    pairs = ref_notes(d, "a.fnanchor")
+    for x in d.s.select(".sidenote, img"):
+        x.decompose()
+    d.before(d.head("PREFACE"))
+    d.set(d.head("PREFACE"), "Preface")
+    cut(d, d.head("CONTENTS"), d.head("HOW WE THINK"))
+    d.head("HOW WE THINK").extract()
+    d.after(d.head("INDEX"))
+    part, n = "", 0
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if t.startswith("PART"):
+            part = titled(t)
+            h.extract()
+        elif t.startswith("CHAPTER"):
+            n += 1
+            q = h.find_next("h4")
+            d.set(h, f"{n}. {titled(q.get_text(' '))}")
+            q.extract()
+    for p in d.s.find_all("p"):
+        m = re.fullmatch(r"§ ?(\d+)\. (.{3,90})", norm(p.get_text(" ")))
+        if m and p.find("i"):
+            d.set(p, f"{m[1]}. {m[2]}", "h3")
+    d.notes(pairs)
+
+
+def will_to_believe(d):
+    pairs = []
+    for a in d.s.select("a[href^='#ch']"):
+        if not re.search(r"fn\d+$", a["href"]) or not re.fullmatch(r"\d+", norm(a.get_text())):
+            continue
+        t = d.s.find(id=a["href"][1:])
+        if t is None:
+            print("  no note for", a["href"])
+            continue
+        ps = []
+        for q in t.find_all_next(["p", "h1", "h2", "h3", "h4", "a"]):
+            if q.name != "p" and not (q.name == "a" and re.search(r"fn\d+$", q.get("id", ""))):
+                if q.name == "a":
+                    continue
+                break
+            if q.name == "a" or "footnote" not in q.get("class", []):
+                break
+            ps.append(q)
+        pairs.append((a, ps))
+    out = []
+    for a, ps in pairs:
+        box = d.s.new_tag("div")
+        for i, p in enumerate(ps):
+            if i == 0:
+                strip_label(p, r"^\s*\[?\d*\]?\s*")
+                t = p.find(string=lambda x: x.strip())
+                t.replace_with(NavigableString(re.sub(r"^\s*\[?\d*\]\s*", "", str(t))))
+            box.append(p.extract())
+        for side, rx in ((a.previous_sibling, r"\s*\[$"), (a.next_sibling, r"^\]")):
+            if isinstance(side, NavigableString):
+                side.replace_with(NavigableString(re.sub(rx, "", str(side))))
+        h = a.find_parent(HEADS)
+        if h is not None:
+            next(p for p in h.find_all_next("p") if len(norm(p.get_text())) > 60).append(a.extract())
+        out.append((a, box))
+    d.before(d.head("PREFACE"))
+    d.set(d.head("PREFACE"), "Preface")
+    cut(d, d.head("CONTENTS"), d.head("THE WILL TO BELIEVE.", 0) if norm(d.head("THE WILL TO BELIEVE.").get_text(" ")).count("[") else [h for h in d.heads() if norm(h.get_text(" ")).startswith("THE WILL TO BELIEVE")][-1])
+    d.after([h for h in d.heads() if norm(h.get_text()).startswith("INDEX")][-1])
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if re.fullmatch(r"[IVX]+\.?", t):
+            d.set(h, t.rstrip("."), "h3")
+        elif t.startswith("MEMBERS OF"):
+            h.string = "Members of the Ministers’ Institute:"
+            h.name = "p"
+            h.attrs = {}
+        else:
+            d.set(h, titled(t.replace("[", "").replace("]", "")))
+    for t in list(d.s.body.find_all(string=re.compile(r"\*(\s*\*){3,}"))):
+        t.replace_with(NavigableString(re.sub(r"\*(\s*\*){3,}", "", str(t))))
+    order = {id(x): i for i, x in enumerate(d.s.find_all("a"))}
+    d.notes(sorted(out, key=lambda x: order[id(x[0])]))
+
+
+def wisdom_of_life(d):
+    for x in d.s.find_all("pre"):
+        for i in x.find_all("i"):
+            i.unwrap()
+    pairs = under_notes(d, r"\{Footnote:? (\d+):(.*)", lambda n: rf"\{{{n}\}}")
+    for t in list(d.s.body.find_all(string=re.compile(r"\{Greek:"))):
+        t.replace_with(NavigableString(re.sub(r"\{Greek:\s*([^{}]*)\}", r"\1", str(t))))
+    d.before(d.head("INTRODUCTION"))
+    d.set(d.head("INTRODUCTION"), "Introduction")
+    d.head("THE WISDOM OF LIFE").extract()
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        m = re.match(r"CHAPTER ([IV]+)\. — (.*)", t)
+        if m:
+            d.set(h, f"{m[1]}. {titled(m[2])}")
+        else:
+            m = re.match(r"Section (\d)\.— ?(\w+)", t)
+            d.set(h, f"{m[1]}. {m[2]}", "h3")
+    d.notes(pairs)
+
+
+def groundwork(d):
+    pairs = under_notes(d, r"(\*) ?(.*)", lambda n: r"(?<=\S)\s*\*")
+    joined(d, "—")
+    d.before(d.head("PREFACE"))
+    d.after(d.head("THE END"))
+    d.set(d.head("PREFACE"), "Preface")
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if "SECTION—" in t:
+            a, b = t.split("—", 1)
+            d.set(h, f"{a.title()}: {titled(b)}")
+        elif t.startswith("CONCLUDING"):
+            d.set(h, "Concluding Remark", "h3")
+        else:
+            d.set(h, titled(t), "h3")
+    d.notes(pairs)
+
+
+def emile(d):
+    pairs = bracket_notes(d)
+    d.before(d.head("Author’s Preface"))
+    d.set(d.head("Author’s Preface"), "Author’s Preface")
+    d.after(d.head("THE END"))
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if t.startswith("BOOK"):
+            d.set(h, "Book " + t.split()[1])
+        elif t == "A FABLE":
+            h.extract()
+        else:
+            d.set(h, titled(t), "h3")
+    d.notes(pairs)
+
+
+def new_atlantis(d):
+    d.before(d.head("INTRODUCTORY NOTE"))
+    d.set(d.head("INTRODUCTORY NOTE"), "Introductory Note")
+    d.set(d.head("THE NEW ATLANTIS"), "The New Atlantis")
+
+
+def grace_abounding(d):
+    pictures(d)
+    pairs = ref_notes(d, "a.citation")
+    for mark, _ in [x for x in pairs if "Project Gutenberg" in x[1].get_text()]:  # the transcriber's own note
+        mark.extract()
+    pairs = [x for x in pairs if "Project Gutenberg" not in x[1].get_text()]
+    d.head("FOOTNOTES").extract()
+    for h in d.heads():
+        for x in h.select(".pagenum"):
+            x.extract()
+    d.before(d.head("PREFATORY"))
+    d.set(d.head("PREFATORY"), "Prefatory Note")
+    cut(d, d.head("CONTENTS"), d.head("A PREFACE"))
+    names = {"A PREFACE": "A Preface", "GRACE ABOUNDING": "Grace Abounding to the Chief of Sinners", "A Relation": "A Relation of My Imprisonment",
+             "A Continuation": "A Continuation of Mr. Bunyan’s Life", "A brief Character": "A Brief Character of Mr. John Bunyan", "POSTSCRIPT": "Postscript"}
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if h.name == "h3":
+            d.set(h, titled(t), "h3")
+        else:
+            d.set(h, next(v for k, v in names.items() if t.startswith(k)))
+    d.notes(pairs)
+
+
+def apologia(d):
+    pairs = ref_notes(d, "a.fnanchor")
+    for _, box in pairs:
+        t = box.find(string=lambda x: x.strip())
+        t.replace_with(NavigableString(re.sub(r"^\s*\[\d+\]\s*", "", str(t))))
+    d.before(d.head("Part I"))
+    for h in d.heads():
+        if h.parent is None:
+            continue
+        t = norm(h.get_text(" "))
+        if t.startswith("Footnote"):
+            h.extract()
+        elif re.match(r"Part [IVX]+$|Appendix$", t):
+            q = h.find_next("h3")
+            name = norm(q.get_text(" ")).rstrip(".").replace("'", "’").replace("General answer", "General Answer")
+            q.extract()
+            d.set(h, f"{t}: {name}")
+        elif h.name == "h3":
+            d.set(h, "Postscriptum")
+        else:
+            d.set(h, "Protest" if t == "PROTEST" else t.rstrip(".").replace("'", "’"), "h3")
+    d.notes(pairs)
+
+
+def star_rows(d):
+    """A row of stars between two passages, as a break in the page."""
+    for p in d.s.body.find_all("p"):
+        if re.fullmatch(r"\*( ?\*)+", norm(p.get_text(" "))):
+            p.replace_with(d.s.new_tag("hr"))
+
+
+def cape_cod(d):
+    star_rows(d)
+    pictures(d, names={"clamdigger.jpg": "The Clam-Digger", "thoreau.jpg": "Henry David Thoreau"})
+    pairs = ref_notes(d, "a[id^='linknoteref']")
+    d.before(d.head("INTRODUCTION"))
+    d.set(d.head("INTRODUCTION"), "Introduction")
+    for h in d.heads()[1:]:
+        a, b = norm(h.get_text(" ")).split(" ", 1)
+        d.set(h, f"{a}. {titled(b)}")
+    d.notes(pairs)
+
+
+def maine_woods(d):
+    pictures(d, skip=r"title\.jpg|antimony|cover")
+    pairs = ref_notes(d, "a.fnanchor")
+    d.before(d.head("INTRODUCTORY NOTE"))
+    d.set(d.head("INTRODUCTORY NOTE"), "Introductory Note")
+    d.head("THE MAINE WOODS").extract()
+    d.after(d.head("INDEX"))
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        d.set(h, titled(t), h.name)
+    for s in d.s.select("span.b15"):
+        s.unwrap()
+    d.notes(pairs)
+
+
+def travels_in_alaska(d):
+    pictures(d)
+    pairs = ref_notes(d, "a[id^='linknoteref']")
+    d.before(d.head("Preface"))
+    d.head("Travels in Alaska").extract()
+    for h in d.heads()[1:]:
+        t = norm(h.get_text(" "))
+        if t.startswith("Part "):
+            h.extract()
+            continue
+        m = re.match(r"Chapter ([IVXL]+) (.*)", t)
+        d.set(h, f"{m[1]}. {m[2].replace(' found ', ' Found ')}" if m else t)
+    d.notes(pairs)
+
+
+def boyhood_and_youth(d):
+    pictures(d)
+    d.before(d.head("I", 0) if False else next(h for h in d.heads() if norm(h.get_text()) == "I"))
+    d.after(d.head("THE END"))
+    numbered(d)
+
+
+def shame_of_the_cities(d):
+    pictures(d)
+    pairs = ref_notes(d, "a[href^='#f']")
+    d.before(d.head("INTRODUCTION"))
+    d.after(d.head("TRANSCRIBER"))
+    for h in d.heads():
+        d.set(h, titled(h.get_text(" ")).replace("; and Some", "; and Some"))
+    d.notes(pairs)
+
+
+def keckley(d):
+    for x in d.s.select("img"):
+        x.decompose()
+    pairs = ref_notes(d, "a.fnanchor")
+    d.before(d.head("PREFACE"))
+    d.set(d.head("PREFACE"), "Preface")
+    for h in d.heads()[1:]:
+        if h.parent is None:
+            continue
+        t = norm(h.get_text(" "))
+        q = h.find_next("h2")
+        if t.startswith("CHAPTER") or t == "APPENDIX":
+            name = titled(q.get_text(" "))
+            q.extract()
+            d.set(h, f"{t.split()[1]}. {name}" if t != "APPENDIX" else "Appendix: Letters from Mrs. Lincoln to Mrs. Keckley")
+    d.notes(pairs)
+
+
+def indian_boyhood(d):
+    d.before(d.head("I. EARLIEST"))
+    openings(d)
+    top = ("EARLIEST", "AN INDIAN BOY", "MY PLAYS", "FAMILY TRAD", "EVENING IN", "THE END OF", "THE MAIDENS", "MORE LEGENDS", "INDIAN LIFE", "Hakadah’s First", "The Laughing", "FIRST IMPR")
+    for h in d.heads():
+        m = re.match(r"([IVX]+)[.:] (.*)", norm(h.get_text(" ")))
+        chapter = m[2].startswith(top)
+        d.set(h, f"{m[1]}. {titled(m[2]) if m[2].isupper() or '’' in m[2] else m[2]}", "h2" if chapter else "h3")
+
+
+def soul_of_the_indian(d):
+    d.before(d.head("FOREWORD"))
+    d.set(d.head("FOREWORD"), "Foreword")
+    cut(d, d.head("Contents"), d.head("I. THE GREAT"))
+    for h in d.heads()[1:]:
+        a, b = norm(h.get_text(" ")).split(" ", 1)
+        d.set(h, f"{a} {titled(b)}")
+
+
+def life_of_the_spider(d):
+    pairs = ref_notes(d, "a[href^='#footnote']")
+    d.head("FOOTNOTES").extract()
+    d.before(d.head("CHAPTER I"))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        m = re.match(r"CHAPTER ([IVXL]+): (.*)", t)
+        d.set(h, f"{m[1]}. {titled(m[2])}" if m else "Appendix: The Geometry of the Epeira’s Web")
+    d.notes(pairs)
+
+
+def life_of_the_bee(d):
+    pairs = under_notes(d, r"(\*) ?(.*)", lambda n: r"(?<=\S)\s*\*")
+    d.before(d.head("I — "))
+    for h in d.heads():
+        t = norm(h.get_text(" "))
+        m = re.match(r"([IVX]+) — (.*)", t)
+        if re.fullmatch(r"\{ ?\d+ ?\}", t):
+            d.set(h, t.strip("{} "), "h3")
+        else:
+            d.set(h, f"{m[1]}. {titled(m[2])}" if m else titled(t))
+    for p in d.s.find_all("p"):
+        t = norm(p.get_text(" "))
+        if re.fullmatch(r"\{ ?\d+ ?\}", t):
+            d.set(p, t.strip("{} "), "h3")
+    d.notes(pairs)
+
+
+def expression_of_the_emotions(d):
+    names = {}
+    for p in d.s.find_all("p"):
+        t = norm(p.get_text(" "))
+        if t.startswith("{illust. caption"):
+            im = p.find_previous("img")
+            c = re.sub(r"^\{illust\. caption ?=? ?(for making a rush or )?", "", t).rstrip("}")
+            names[im["src"].split("/")[-1]] = c
+            p.extract()
+    pictures(d, names=names)
+    for p in d.s.select("p.foot"):  # the link's target stands in an empty paragraph above the note
+        t = p.find_previous("a", id=re.compile(r"^linknote-\d"))
+        if t is not None and not norm(t.get_text()):
+            box = d.s.new_tag("div", attrs={"class": "footnote", "id": t["id"]})
+            t.extract()
+            p.insert_before(box)
+            box.append(p.extract())
+    pairs = ref_notes(d, "a[id^='linknoteref']")
+    for a, box in pairs:
+        p = box.find("p")
+        if not norm(box.get_text()):
+            print("  empty note:", a.get("href"))
+            continue
+        for x in p.find_all("br"):
+            x.replace_with(NavigableString(" "))
+        box.smooth()
+        for t in [t for t in p.find_all(string=True) if t.strip()][:1]:
+            t.replace_with(NavigableString(re.sub(r"^\s*\d*\s*\(?\s*(return)?\)?\s*(\[\s*)?", "", str(t))))
+        last = [t for t in box.find_all(string=True) if t.strip()][-1]
+        last.replace_with(NavigableString(re.sub(r"\]\s*$", "", str(last))))
+    d.head("FOOTNOTES").extract()
+    d.before(d.head("INTRODUCTION"))
+    d.set(d.head("INTRODUCTION"), "Introduction")
+    for h in d.heads()[1:]:
+        m = re.match(r"CHAPTER ([IVXL]+)\. (.*?)(— ?(continued|concluded) ?\.?)?$", norm(h.get_text(" ")))
+        t = titled(m[2]) + (f", {m[4]}" if m[4] else "")
+        d.set(h, f"{m[1]}. " + re.sub(r", (Continued|Concluded)", lambda x: x[0].lower(), t).replace(", Etc.", ", etc."))
+    d.notes(pairs)
+
+
+SEA_POWER = """Elements of Sea Power
+Second Anglo-Dutch War, 1665–1667
+War of England and France against the United Provinces, 1672–1674
+English Revolution and War of the League of Augsburg, 1688–1697
+War of the Spanish Succession, 1702–1713
+Regency in France and War of the Austrian Succession, 1715–1748
+Seven Years’ War, 1756–1763
+From the Peace of Paris to 1778
+Maritime War Consequent upon the American Revolution, 1778
+Maritime War in North America and the West Indies, 1778–1781
+Maritime War in Europe, 1779–1782
+Events in the East Indies, 1778–1781, and Suffren’s Campaigns, 1782–1783
+Events in the West Indies after the Surrender of Yorktown
+Critical Discussion of the Maritime War of 1778""".split("\n")
+
+
+def sea_power(d):
+    pictures(d)
+    for x in d.s.select(".totoc, .totoi"):
+        x.extract()
+    pairs = ref_notes(d, "a.fnanchor")
+    for h in d.heads():
+        if norm(h.get_text(" ")).startswith("FOOTNOTES"):
+            h.extract()
+    d.before(d.head("PREFACE"))
+    d.set(d.head("PREFACE"), "Preface")
+    cut(d, d.head("CONTENTS"), d.head("INTRODUCTORY"))
+    d.set(d.head("INTRODUCTORY"), "Introductory")
+    for t in list(d.s.body.find_all(string=re.compile(r"(as they had it,|\D)\[\d\]"))):  # stray markers without a note of their own
+        if not t.find_parent(class_="footnote"):
+            print("  stray:", norm(str(t))[-90:])
+            t.replace_with(NavigableString(re.sub(r"(?<=\D)\[\d\]", "", str(t))))
+    d.after(d.head("INDEX"))
+    n = 0
+    for h in d.heads()[2:]:
+        t = norm(h.get_text(" "))
+        m = re.match(r"CHAPTER ([IVXL]+)", t)
+        d.set(h, f"{m[1]}. {SEA_POWER[n]}")
+        n += 1
+    d.notes(pairs)
+
+
+def diary_from_dixie(d):
+    pictures(d)
+    pairs = ref_notes(d, "a.fnanchor")
+    d.before(d.head("INTRODUCTION"))
+    d.after(d.head("FOOTNOTES"))
+    d.set(d.head("INTRODUCTION"), "Introduction: The Author and Her Book")
+    for h in d.heads()[1:]:
+        m = re.match(r"([IVX]+) (.*?) ([A-Z][a-z]+ \d+, \d+) ?- ?(\w+ \d+, \d+)", norm(h.get_text(" ")))
+        place = titled(m[2].replace("S. C.", "S.C.").replace("N. C.", "N.C."))
+        place = re.sub(r", (S\.C|N\.C|Va|Ala)$", r", \1.", re.sub(r"(?i), (s\.c|n\.c)$", lambda x: x[0].upper(), place)).replace("S.C.", "S. C.").replace("N.C.", "N. C.")
+        d.set(h, f"{m[1]}. {place}, {m[3]}–{m[4]}")
+    d.notes(pairs)
+
+
+def general_lee(d):
+    d.before([h for h in d.heads() if norm(h.get_text(" ")).startswith("Chapter I —")][-1])
+    for h in d.heads():
+        m = re.match(r"Chapter ([IVXL]+) — (.*)", norm(h.get_text(" ")))
+        d.set(h, f"{m[1]}. {m[2]}")
+
+
+def voltaire_dictionary(d):
+    pairs = ref_notes(d, "a.fnanchor")
+    d.before(d.head("PREFACE"))
+    cut(d, d.head("CONTENTS"), d.head("ADULTERY"))
+    for h in d.heads():
+        t = norm(h.get_text(" ")).replace(" ,", ",")
+        t = re.sub(r"\s*\[\d+\]$", "", t)
+        t = titled(t) if t.isupper() else t.replace("'", "’")
+        t = re.sub(r"Section ([IVX]+)", r"Section \1", t).replace("Publishers Note", "Publisher’s Note")
+        d.set(h, t, "h2" if h.name == "h2" else "h3")
+    d.notes(pairs)
+
+
+TIDY = """mont-saint-michel-and-chartres how-we-think the-will-to-believe the-wisdom-of-life groundwork-of-the-metaphysics-of-morals emile the-new-atlantis grace-abounding apologia-pro-vita-sua cape-cod the-maine-woods travels-in-alaska the-story-of-my-boyhood-and-youth the-shame-of-the-cities behind-the-scenes indian-boyhood the-soul-of-the-indian the-life-of-the-spider the-life-of-the-bee the-expression-of-the-emotions the-influence-of-sea-power-upon-history a-diary-from-dixie recollections-and-letters-of-general-robert-e-lee voltaires-philosophical-dictionary""".split()
 BOOKS = {"common-sense": (147, common_sense), "utopia": (2130, utopia), "the-confessions-of-saint-augustine": (3296, augustine),
          "poetics": (6763, poetics), "utilitarianism": (11224, utilitarianism), "pensees": (18269, pensees),
          "the-interpretation-of-dreams": (66048, dreams), "as-a-man-thinketh": (4507, thinketh),
@@ -2472,7 +3025,31 @@ BOOKS = {"common-sense": (147, common_sense), "utopia": (2130, utopia), "the-con
          "ecce-homo": (52190, ecce_homo), "the-birth-of-tragedy": (51356, tragedy), "the-twilight-of-the-idols": (52263, twilight),
          "dialogues-concerning-natural-religion": (4583, natural_religion), "the-power-of-concentration": (1570, concentration),
          "talks-to-teachers": (16287, talks_to_teachers), "essays-francis-bacon": (575, bacon),
-         "random-reminiscences-of-men-and-events": (17090, rockefeller), "miracle-mongers-and-their-methods": (435, houdini)}
+         "random-reminiscences-of-men-and-events": (17090, rockefeller), "miracle-mongers-and-their-methods": (435, houdini),
+         "mont-saint-michel-and-chartres": (4584, mont_saint_michel),
+         "how-we-think": (37423, how_we_think),
+         "the-will-to-believe": (26659, will_to_believe),
+         "the-wisdom-of-life": (10741, wisdom_of_life),
+         "groundwork-of-the-metaphysics-of-morals": (5682, groundwork),
+         "emile": (5427, emile),
+         "the-new-atlantis": (2434, new_atlantis),
+         "grace-abounding": (654, grace_abounding),
+         "apologia-pro-vita-sua": (19690, apologia),
+         "cape-cod": (34392, cape_cod),
+         "the-maine-woods": (42500, maine_woods),
+         "travels-in-alaska": (7345, travels_in_alaska),
+         "the-story-of-my-boyhood-and-youth": (18359, boyhood_and_youth),
+         "the-shame-of-the-cities": (54710, shame_of_the_cities),
+         "behind-the-scenes": (24968, keckley),
+         "indian-boyhood": (337, indian_boyhood),
+         "the-soul-of-the-indian": (340, soul_of_the_indian),
+         "the-life-of-the-spider": (1887, life_of_the_spider),
+         "the-life-of-the-bee": (4511, life_of_the_bee),
+         "the-expression-of-the-emotions": (1227, expression_of_the_emotions),
+         "the-influence-of-sea-power-upon-history": (13529, sea_power),
+         "a-diary-from-dixie": (60908, diary_from_dixie),
+         "recollections-and-letters-of-general-robert-e-lee": (2323, general_lee),
+         "voltaires-philosophical-dictionary": (18569, voltaire_dictionary)}
 
 if __name__ == "__main__":
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
@@ -2482,6 +3059,12 @@ if __name__ == "__main__":
         d = Doc(src / f"pg{pg}.html")
         n0 = len(d.s.get_text(" ").split())
         f(d)
+        if slug in TIDY:
+            tidy_heads(d)
+        lead = next((p for p in d.s.body.find_all("p") if len(norm(p.get_text())) > 60), None)  # for a picture in front of the text
+        rows = [{**r, "near": norm((r["near"] if d.s.body in getattr(r["near"], "parents", ()) else lead).get_text())} for r in PICTURES.get(id(d), [])]
+        if rows:
+            (out / f"{slug}.pictures.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         (out / f"{slug}.html").write_text("<!DOCTYPE html>\n<html><body>" + d.s.body.decode_contents() + "</body></html>\n", encoding="utf-8")
         hs = [norm(h.get_text(" ")) for h in d.s.body.find_all("h2")]
         print(f"{slug}: {n0} -> {len(d.s.get_text(' ').split())} words; {len(hs)} h2: " + " | ".join(x[:48] for x in hs[:60]))
