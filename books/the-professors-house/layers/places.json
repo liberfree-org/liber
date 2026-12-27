@@ -1,0 +1,418 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "A lake town, the Blue Mesa country of the Southwest, Washington, and the Europe the family sails to.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hamilton",
+ "author": "Cather",
+ "view": {
+  "center": [
+   -97,
+   39
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hamilton",
+   "name": "Hamilton",
+   "lat": 43.0,
+   "lon": -87.9,
+   "region": "Lakes",
+   "about": "The university town on Lake Michigan where the Professor lives. Cather’s invention; its position here is only a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0007",
+    "c005-p0011",
+    "c006-p0025",
+    "c009-p0016",
+    "c011-p0025",
+    "c013-p0001",
+    "c016-p0032",
+    "c017-p0009",
+    "c018-p0001",
+    "c020-p0017",
+    "c030-p0008"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Lakes",
+   "about": "The big city a train ride away, for lectures, opera, and shopping.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0019",
+    "c007-p0034",
+    "c009-p0005",
+    "c011-p0001",
+    "c017-p0001",
+    "c020-p0019",
+    "c022-p0028",
+    "c034-p0022"
+   ],
+   "first": "c005-p0019"
+  },
+  {
+   "id": "kansas",
+   "name": "Solomon Valley, Kansas",
+   "lat": 39.3,
+   "lon": -97.8,
+   "region": "Lakes",
+   "about": "Where St. Peter lived from the age of eight.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0045",
+    "c012-p0012",
+    "c013-p0037",
+    "c018-p0027",
+    "c031-p0003"
+   ],
+   "first": "c004-p0045"
+  },
+  {
+   "id": "washington",
+   "name": "Washington, D.C.",
+   "lat": 38.89,
+   "lon": -77.02,
+   "region": "Lakes",
+   "about": "Where Tom goes to report his discovery.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0002",
+    "c020-p0006",
+    "c026-p0003",
+    "c027-p0003",
+    "c030-p0007"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "pardee",
+   "name": "Pardee, New Mexico",
+   "lat": 35.1,
+   "lon": -108.0,
+   "region": "Southwest",
+   "about": "The railroad town of Tom’s boyhood. Invented; placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c022-p0001",
+    "c026-p0001",
+    "c027-p0070",
+    "c028-p0009"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "tarpin",
+   "name": "Tarpin, New Mexico",
+   "lat": 36.9,
+   "lon": -107.9,
+   "region": "Southwest",
+   "about": "The railroad town nearest the winter camp. Invented; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c013-p0036",
+    "c024-p0001",
+    "c025-p0009",
+    "c026-p0001",
+    "c027-p0025",
+    "c028-p0001"
+   ],
+   "first": "c013-p0036"
+  },
+  {
+   "id": "mesa",
+   "name": "The Blue Mesa",
+   "lat": 36.6,
+   "lon": -108.4,
+   "region": "Southwest",
+   "about": "The great mesa above the Cruzados river. Cather’s invention, drawing on Mesa Verde in Colorado; placed roughly in New Mexico.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c020-p0002",
+    "c022-p0026",
+    "c024-p0014",
+    "c025-p0001",
+    "c026-p0001",
+    "c028-p0003",
+    "c030-p0007"
+   ],
+   "first": "c020-p0002"
+  },
+  {
+   "id": "acoma",
+   "name": "Acoma Pueblo",
+   "lat": 34.9,
+   "lon": -107.58,
+   "region": "Southwest",
+   "about": "An ancient pueblo town on its own high mesa.",
+   "zoom": 7,
+   "named": [
+    "c024-p0015",
+    "c026-p0006"
+   ],
+   "first": "c024-p0015"
+  },
+  {
+   "id": "winslow",
+   "name": "Winslow, Arizona",
+   "lat": 35.02,
+   "lon": -110.7,
+   "region": "Southwest",
+   "about": "A railroad town on the Santa Fe line.",
+   "zoom": 7,
+   "named": [
+    "c028-p0001"
+   ],
+   "first": "c028-p0001"
+  },
+  {
+   "id": "mexico",
+   "name": "Mexico City",
+   "lat": 19.43,
+   "lon": -99.13,
+   "region": "Southwest",
+   "about": "The Mexican capital, a roundabout way to bring goods home without paying duty.",
+   "zoom": 7,
+   "named": [
+    "c004-p0037",
+    "c012-p0001",
+    "c014-p0022",
+    "c018-p0010",
+    "c022-p0024",
+    "c027-p0033",
+    "c030-p0008"
+   ],
+   "first": "c004-p0037"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "Where St. Peter spent his student days.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0017",
+    "c006-p0025",
+    "c011-p0008",
+    "c012-p0025",
+    "c018-p0001",
+    "c027-p0022",
+    "c030-p0008",
+    "c032-p0017"
+   ],
+   "first": "c005-p0017"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8,
+   "lon": 2.13,
+   "region": "Europe",
+   "about": "Where he lived with the Thieraults.",
+   "zoom": 7,
+   "named": [
+    "c004-p0002",
+    "c012-p0025"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "spain",
+   "name": "Spain",
+   "lat": 40.2,
+   "lon": -3.7,
+   "region": "Europe",
+   "about": "Where St. Peter searched the archives for his history.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0003",
+    "c005-p0030",
+    "c006-p0010",
+    "c011-p0022",
+    "c012-p0001",
+    "c030-p0006"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "biarritz",
+   "name": "Biarritz",
+   "lat": 43.48,
+   "lon": -1.56,
+   "region": "Europe",
+   "about": "A fashionable resort on the Bay of Biscay.",
+   "zoom": 7,
+   "named": [
+    "c018-p0003"
+   ],
+   "first": "c018-p0003"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.3,
+   "lon": 5.37,
+   "region": "Europe",
+   "about": "The great French Mediterranean port.",
+   "zoom": 7,
+   "named": [
+    "c012-p0031",
+    "c018-p0003"
+   ],
+   "first": "c012-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "hamilton"
+  },
+  {
+   "at": "c004-p0037",
+   "kind": "mention",
+   "place": "spain"
+  },
+  {
+   "at": "c004-p0045",
+   "kind": "mention",
+   "place": "kansas"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "hamilton"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hamilton"
+  },
+  {
+   "at": "c012-p0025",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c017-p0004",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c017-p0010",
+   "kind": "scene",
+   "place": "hamilton"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "mention",
+   "place": "biarritz"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "pardee"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "mesa"
+  },
+  {
+   "at": "c024-p0015",
+   "kind": "mention",
+   "place": "acoma"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "route",
+   "route": [
+    "pardee",
+    "washington"
+   ],
+   "label": "Tom’s journey to Washington"
+  },
+  {
+   "at": "c027-p0025",
+   "kind": "scene",
+   "place": "tarpin"
+  },
+  {
+   "at": "c027-p0036",
+   "kind": "scene",
+   "place": "mesa"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "mesa"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "mention",
+   "place": "winslow"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "hamilton"
+  }
+ ]
+}

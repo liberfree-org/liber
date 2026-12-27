@@ -1,0 +1,559 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Fifth Avenue to Newport, Boston, St. Augustine, and Europe.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented Skuytercliff is placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "trail": false,
+ "author": "Wharton",
+ "view": {
+  "center": [
+   -40,
+   42
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.735,
+   "lon": -73.99,
+   "region": "New York",
+   "about": "The city of the story. In the 1870s fashionable New York was a small district along lower and middle Fifth Avenue, and the streets near Central Park still felt remote.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0002",
+    "c004-p0003",
+    "c005-p0001",
+    "c006-p0004",
+    "c007-p0003",
+    "c008-p0032",
+    "c009-p0001",
+    "c010-p0014",
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0001",
+    "c014-p0008",
+    "c015-p0023",
+    "c016-p0049",
+    "c017-p0010",
+    "c018-p0049",
+    "c019-p0010",
+    "c021-p0003",
+    "c022-p0002",
+    "c023-p0006",
+    "c025-p0003",
+    "c026-p0002",
+    "c027-p0004",
+    "c028-p0001",
+    "c029-p0002",
+    "c030-p0003",
+    "c031-p0002",
+    "c032-p0012",
+    "c033-p0004",
+    "c034-p0003",
+    "c035-p0002",
+    "c036-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "skuytercliff",
+   "name": "Skuytercliff",
+   "lat": 42.0,
+   "lon": -73.92,
+   "region": "New York",
+   "about": "The van der Luydens’ country estate on the Hudson. It is invented, and placed here roughly, near Rhinebeck.",
+   "approx": true,
+   "named": [
+    "c007-p0021",
+    "c008-p0023",
+    "c011-p0007",
+    "c012-p0030",
+    "c013-p0014",
+    "c015-p0028",
+    "c016-p0002",
+    "c017-p0018",
+    "c021-p0046",
+    "c028-p0034",
+    "c034-p0002",
+    "c035-p0007"
+   ],
+   "first": "c007-p0021"
+  },
+  {
+   "id": "rhinebeck",
+   "name": "Rhinebeck",
+   "lat": 41.927,
+   "lon": -73.913,
+   "region": "New York",
+   "about": "A village on the east bank of the Hudson, about ninety miles north of the city, with many old family estates.",
+   "named": [
+    "c016-p0033",
+    "c021-p0036"
+   ],
+   "first": "c016-p0033"
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "lat": 41.49,
+   "lon": -71.31,
+   "region": "New England",
+   "about": "The Rhode Island seaside resort where wealthy New Yorkers spent the summer.",
+   "major": true,
+   "named": [
+    "c017-p0049",
+    "c023-p0005",
+    "c024-p0007",
+    "c036-p0024"
+   ],
+   "first": "c017-p0049"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 41.6,
+   "lon": -71.25,
+   "region": "New England",
+   "about": "A farming town at the north end of the island on which Newport stands.",
+   "named": [
+    "c023-p0016",
+    "c024-p0021",
+    "c025-p0003"
+   ],
+   "first": "c023-p0016"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.356,
+   "lon": -71.065,
+   "region": "New England",
+   "about": "Capital of Massachusetts. Its park, the Common, lies beside Beacon Street.",
+   "major": true,
+   "named": [
+    "c024-p0007",
+    "c025-p0001",
+    "c026-p0050",
+    "c027-p0014",
+    "c028-p0011",
+    "c031-p0023"
+   ],
+   "first": "c024-p0007"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "South",
+   "about": "The national capital, with a diplomatic society of its own.",
+   "named": [
+    "c021-p0021",
+    "c023-p0038",
+    "c026-p0002",
+    "c028-p0039",
+    "c029-p0003",
+    "c030-p0017",
+    "c031-p0010",
+    "c032-p0036",
+    "c033-p0001",
+    "c034-p0071",
+    "c035-p0028"
+   ],
+   "first": "c021-p0021"
+  },
+  {
+   "id": "staugustine",
+   "name": "St. Augustine",
+   "lat": 29.892,
+   "lon": -81.313,
+   "region": "South",
+   "about": "An old Spanish city in Florida, a winter resort for Northerners.",
+   "major": true,
+   "named": [
+    "c014-p0019",
+    "c015-p0026",
+    "c016-p0062",
+    "c017-p0001",
+    "c018-p0011",
+    "c019-p0123",
+    "c021-p0039",
+    "c033-p0108"
+   ],
+   "first": "c014-p0019"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.14,
+   "region": "Europe",
+   "about": "The capital of England, where the New Yorkers buy clothes and books and pay calls.",
+   "major": true,
+   "named": [
+    "c010-p0071",
+    "c011-p0065",
+    "c013-p0037",
+    "c014-p0005",
+    "c015-p0033",
+    "c016-p0059",
+    "c021-p0035",
+    "c022-p0002",
+    "c023-p0017",
+    "c027-p0005"
+   ],
+   "first": "c010-p0071"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.33,
+   "region": "Europe",
+   "about": "For old New York, the source of dresses, novels, and doubtful morals.",
+   "major": true,
+   "named": [
+    "c002-p0009",
+    "c005-p0002",
+    "c009-p0006",
+    "c010-p0071",
+    "c011-p0062",
+    "c013-p0013",
+    "c014-p0005",
+    "c015-p0031",
+    "c022-p0009",
+    "c023-p0008",
+    "c024-p0008",
+    "c028-p0009",
+    "c035-p0026",
+    "c036-p0024"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "etretat",
+   "name": "Étretat",
+   "lat": 49.707,
+   "lon": 0.205,
+   "region": "Europe",
+   "about": "A small seaside town on the coast of Normandy, known for its chalk cliffs.",
+   "named": [
+    "c022-p0021"
+   ],
+   "first": "c022-p0021"
+  },
+  {
+   "id": "interlaken",
+   "name": "Interlaken",
+   "lat": 46.686,
+   "lon": 7.863,
+   "region": "Europe",
+   "about": "A Swiss resort between two lakes, the gateway to Grindelwald and the high Alps.",
+   "named": [
+    "c022-p0021"
+   ],
+   "first": "c022-p0021"
+  },
+  {
+   "id": "bolzano",
+   "name": "Botzen (Bolzano)",
+   "lat": 46.5,
+   "lon": 11.35,
+   "region": "Europe",
+   "about": "A town in the Tyrol, then Austrian and now in Italy.",
+   "named": [
+    "c022-p0003"
+   ],
+   "first": "c022-p0003"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7,
+   "lon": 7.27,
+   "region": "Europe",
+   "about": "A fashionable winter resort on the French Riviera.",
+   "named": [
+    "c003-p0013",
+    "c009-p0017",
+    "c018-p0079"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.335,
+   "region": "Europe",
+   "about": "The Italian city of canals.",
+   "named": [
+    "c003-p0017"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.52,
+   "lon": 6.63,
+   "region": "Europe",
+   "about": "A Swiss city on Lake Geneva, which is also called Lake Leman.",
+   "named": [
+    "c006-p0053"
+   ],
+   "first": "c006-p0053"
+  },
+  {
+   "id": "granada",
+   "name": "Granada",
+   "lat": 37.177,
+   "lon": -3.59,
+   "region": "Europe",
+   "about": "A city in southern Spain, home of the Alhambra palace.",
+   "named": [
+    "c017-p0027"
+   ],
+   "first": "c017-p0027"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Farther afield",
+   "about": "The great city on Lake Michigan.",
+   "named": [
+    "c036-p0017"
+   ],
+   "first": "c036-p0017"
+  },
+  {
+   "id": "buenosaires",
+   "name": "Buenos Aires",
+   "lat": -34.6,
+   "lon": -58.38,
+   "region": "Farther afield",
+   "about": "The capital of Argentina.",
+   "named": [
+    "c036-p0029"
+   ],
+   "first": "c036-p0029"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c003-p0017",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c006-p0053",
+   "kind": "mention",
+   "place": "lausanne"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "skuytercliff"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "skuytercliff"
+   ],
+   "label": "To the Hudson for the weekend"
+  },
+  {
+   "at": "c016-p0049",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c016-p0062",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "staugustine"
+   ],
+   "label": "By boat to Florida"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "staugustine"
+  },
+  {
+   "at": "c017-p0027",
+   "kind": "mention",
+   "place": "granada"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c018-p0011",
+   "kind": "route",
+   "route": [
+    "staugustine",
+    "newyork"
+   ],
+   "label": "Home from Florida"
+  },
+  {
+   "at": "c021-p0038",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "rhinebeck"
+   ],
+   "label": "Up the Hudson by train"
+  },
+  {
+   "at": "c021-p0045",
+   "kind": "scene",
+   "place": "rhinebeck"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c022-p0003",
+   "kind": "mention",
+   "place": "bolzano"
+  },
+  {
+   "at": "c022-p0005",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "london"
+   ],
+   "label": "The wedding tour"
+  },
+  {
+   "at": "c022-p0021",
+   "kind": "mention",
+   "place": "interlaken"
+  },
+  {
+   "at": "c022-p0021",
+   "kind": "mention",
+   "place": "etretat"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "newport"
+  },
+  {
+   "at": "c024-p0021",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "newport",
+    "boston"
+   ],
+   "label": "By way of Fall River"
+  },
+  {
+   "at": "c027-p0004",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c027-p0004",
+   "kind": "route",
+   "route": [
+    "boston",
+    "newyork"
+   ],
+   "label": "The train home"
+  },
+  {
+   "at": "c028-p0039",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c036-p0017",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c036-p0029",
+   "kind": "mention",
+   "place": "buenosaires"
+  },
+  {
+   "at": "c036-p0031",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c036-p0031",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "paris"
+   ],
+   "label": "Across the Atlantic"
+  }
+ ]
+}

@@ -1,0 +1,590 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real seas, rivers, and lands of Just So Stories.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "atlantic",
+ "trail": false,
+ "author": "Kipling",
+ "view": {
+  "world": true,
+  "center": [
+   40,
+   10
+  ],
+  "zoom": 1,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "atlantic",
+   "name": "50° North, 40° West",
+   "lat": 50,
+   "lon": -40,
+   "region": "Seas",
+   "about": "Open Atlantic, where the Whale finds the Mariner on his raft.",
+   "major": true,
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "region": "Seas",
+   "about": "The port at the head of the Red Sea and the southern end of the Suez Canal, named in the Rhinoceros story’s verses.",
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "island",
+   "name": "The Parsee’s island",
+   "lat": 15.5,
+   "lon": 41.5,
+   "region": "Seas",
+   "about": "The island in the Red Sea where the Parsee bakes his cake. The verses afterward put it off Cape Gardafui, near Socotra.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "gardafui",
+   "name": "Cape Gardafui",
+   "lat": 11.83,
+   "lon": 51.29,
+   "region": "Seas",
+   "about": "The tip of the Horn of Africa, in Somalia.",
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "socotra",
+   "name": "Socotra",
+   "lat": 12.5,
+   "lon": 53.9,
+   "region": "Seas",
+   "about": "An island of Yemen in the Indian Ocean, off the Horn of Africa.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "veldt",
+   "name": "The High Veldt",
+   "lat": -27,
+   "lon": 28,
+   "region": "Africa",
+   "about": "The high, open grassland of South Africa, the Leopard’s first home.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "graham",
+   "name": "Graham’s Town",
+   "lat": -33.31,
+   "lon": 26.53,
+   "region": "Africa",
+   "about": "A town in the Eastern Cape of South Africa, now called Makhanda.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.74,
+   "lon": 24.77,
+   "region": "Africa",
+   "about": "A South African city famous for its diamond mines.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "khama",
+   "name": "Khama’s Country",
+   "lat": -22.5,
+   "lon": 26.5,
+   "region": "Africa",
+   "about": "The land of the chief Khama III, now part of Botswana.",
+   "approx": true,
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "limpopo",
+   "name": "The Limpopo River",
+   "lat": -23.2,
+   "lon": 27.6,
+   "region": "Africa",
+   "about": "The great river along South Africa’s northern border, where the Elephant’s Child looks for the Crocodile.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "australia",
+   "name": "The middle of Australia",
+   "lat": -24.5,
+   "lon": 133.5,
+   "region": "Australia",
+   "about": "Where Old Man Kangaroo dances and the great chase begins.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "darling",
+   "name": "The Darling Downs",
+   "lat": -27.6,
+   "lon": 151.5,
+   "region": "Australia",
+   "about": "Rolling farmland in southern Queensland.",
+   "named": [
+    "c006-p0029"
+   ],
+   "first": "c006-p0029"
+  },
+  {
+   "id": "adelaide",
+   "name": "Adelaide",
+   "lat": -34.93,
+   "lon": 138.6,
+   "region": "Australia",
+   "about": "The capital of South Australia.",
+   "named": [
+    "c006-p0048"
+   ],
+   "first": "c006-p0048"
+  },
+  {
+   "id": "torres",
+   "name": "Torres Strait",
+   "lat": -10.0,
+   "lon": 142.3,
+   "region": "Australia",
+   "about": "The strait between Australia and New Guinea.",
+   "named": [
+    "c006-p0047"
+   ],
+   "first": "c006-p0047"
+  },
+  {
+   "id": "leeuwin",
+   "name": "Cape Leeuwin",
+   "lat": -34.37,
+   "lon": 115.14,
+   "region": "Australia",
+   "about": "The southwestern tip of Australia.",
+   "named": [
+    "c006-p0047"
+   ],
+   "first": "c006-p0047"
+  },
+  {
+   "id": "amazon",
+   "name": "The Amazon",
+   "lat": -3.3,
+   "lon": -60.2,
+   "region": "Americas",
+   "about": "The great river of South America, home of Stickly-Prickly, Slow-Solid, and Painted Jaguar.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.91,
+   "lon": -43.17,
+   "region": "Americas",
+   "about": "The Brazilian port the poet longs to roll down to.",
+   "named": [
+    "c007-p0073"
+   ],
+   "first": "c007-p0073"
+  },
+  {
+   "id": "everglades",
+   "name": "The Everglades",
+   "lat": 25.9,
+   "lon": -80.9,
+   "region": "Americas",
+   "about": "The great wetlands of southern Florida, made from the Beaver’s dams.",
+   "named": [
+    "c010-p0012"
+   ],
+   "first": "c010-p0012"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9,
+   "lon": -1.4,
+   "region": "England",
+   "about": "The English port from which the Royal Mail steamers sailed for Brazil.",
+   "named": [
+    "c007-p0073"
+   ],
+   "first": "c007-p0073"
+  },
+  {
+   "id": "merrow",
+   "name": "Merrow Down",
+   "lat": 51.234,
+   "lon": -0.525,
+   "region": "England",
+   "about": "Open chalk land outside Guildford, in Surrey, where the verses place Taffy’s home.",
+   "major": true,
+   "named": [
+    "c008-p0056",
+    "c009-p0108"
+   ],
+   "first": "c008-p0056"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.236,
+   "lon": -0.571,
+   "region": "England",
+   "about": "The county town of Surrey, on the River Wey.",
+   "named": [
+    "c008-p0056"
+   ],
+   "first": "c008-p0056"
+  },
+  {
+   "id": "bramley",
+   "name": "Bramley",
+   "lat": 51.194,
+   "lon": -0.559,
+   "region": "England",
+   "about": "A Surrey village south of Guildford, where the beavers’ swamp is said to have been.",
+   "named": [
+    "c008-p0060"
+   ],
+   "first": "c008-p0060"
+  },
+  {
+   "id": "shere",
+   "name": "Shere",
+   "lat": 51.218,
+   "lon": -0.463,
+   "region": "England",
+   "about": "A village east of Guildford, from which the bears came.",
+   "named": [
+    "c008-p0060"
+   ],
+   "first": "c008-p0060"
+  },
+  {
+   "id": "perak",
+   "name": "The Perak River",
+   "lat": 4.0,
+   "lon": 100.8,
+   "region": "Malaya",
+   "about": "A large river of the Malay Peninsula, where the Man has his house.",
+   "major": true,
+   "named": [
+    "c010-p0016"
+   ],
+   "first": "c010-p0016"
+  },
+  {
+   "id": "selangor",
+   "name": "Selangor",
+   "lat": 3.1,
+   "lon": 101.4,
+   "region": "Malaya",
+   "about": "A state on the west coast of the Malay Peninsula.",
+   "named": [
+    "c010-p0024"
+   ],
+   "first": "c010-p0024"
+  },
+  {
+   "id": "malacca",
+   "name": "Malacca",
+   "lat": 2.19,
+   "lon": 102.25,
+   "region": "Malaya",
+   "about": "An old trading port on the strait that bears its name.",
+   "named": [
+    "c010-p0024"
+   ],
+   "first": "c010-p0024"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "region": "Malaya",
+   "about": "The island port at the tip of the Malay Peninsula.",
+   "named": [
+    "c010-p0024"
+   ],
+   "first": "c010-p0024"
+  },
+  {
+   "id": "bintan",
+   "name": "Bintan",
+   "lat": 1.05,
+   "lon": 104.5,
+   "region": "Malaya",
+   "about": "An island just southeast of Singapore, spelled Bingtang or Bintang in the story.",
+   "named": [
+    "c010-p0024"
+   ],
+   "first": "c010-p0024"
+  },
+  {
+   "id": "pahang",
+   "name": "Pahang",
+   "lat": 3.5,
+   "lon": 103.4,
+   "region": "Malaya",
+   "about": "A state on the east coast of the peninsula.",
+   "named": [
+    "c010-p0041"
+   ],
+   "first": "c010-p0041"
+  },
+  {
+   "id": "sarawak",
+   "name": "Sarawak",
+   "lat": 2.3,
+   "lon": 111.8,
+   "region": "Malaya",
+   "about": "A land on the north coast of Borneo, now part of Malaysia.",
+   "named": [
+    "c010-p0041"
+   ],
+   "first": "c010-p0041"
+  },
+  {
+   "id": "penang",
+   "name": "Penang",
+   "lat": 5.41,
+   "lon": 100.33,
+   "region": "Malaya",
+   "about": "An island port off the northwest coast of the peninsula.",
+   "named": [
+    "c010-p0075"
+   ],
+   "first": "c010-p0075"
+  },
+  {
+   "id": "borneo",
+   "name": "Borneo",
+   "lat": 0.5,
+   "lon": 114.5,
+   "region": "Malaya",
+   "about": "One of the islands made from the sand the Turtle threw up.",
+   "named": [
+    "c010-p0015"
+   ],
+   "first": "c010-p0015"
+  },
+  {
+   "id": "sumatra",
+   "name": "Sumatra",
+   "lat": -0.5,
+   "lon": 101.5,
+   "region": "Malaya",
+   "about": "A large Indonesian island across the strait from Malaya.",
+   "named": [
+    "c010-p0015"
+   ],
+   "first": "c010-p0015"
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "lat": -7.3,
+   "lon": 110,
+   "region": "Malaya",
+   "about": "The most populous of the Indonesian islands.",
+   "named": [
+    "c010-p0015"
+   ],
+   "first": "c010-p0015"
+  },
+  {
+   "id": "himalaya",
+   "name": "The Himalayan Mountains",
+   "lat": 28.5,
+   "lon": 84,
+   "region": "Far",
+   "about": "Made, in the story, from the rocks the Elephant dug up.",
+   "approx": true,
+   "named": [
+    "c010-p0006"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "sahara",
+   "name": "The Sahara",
+   "lat": 23,
+   "lon": 10,
+   "region": "Far",
+   "about": "The great desert of North Africa, made where the Cow sat down.",
+   "approx": true,
+   "named": [
+    "c010-p0009"
+   ],
+   "first": "c010-p0009"
+  },
+  {
+   "id": "sheba",
+   "name": "Sheba",
+   "lat": 15.4,
+   "lon": 45.4,
+   "region": "Far",
+   "about": "The ancient kingdom of Queen Balkis, usually placed in today’s Yemen.",
+   "approx": true,
+   "named": [
+    "c012-p0030"
+   ],
+   "first": "c012-p0030"
+  },
+  {
+   "id": "zimbabwe",
+   "name": "The Towers of Zimbabwe",
+   "lat": -20.27,
+   "lon": 30.93,
+   "region": "Far",
+   "about": "The stone ruins of Great Zimbabwe, which some people in Kipling’s day wrongly linked with the Queen of Sheba.",
+   "named": [
+    "c012-p0052"
+   ],
+   "first": "c012-p0052"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0005",
+   "kind": "scene",
+   "place": "atlantic"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "veldt"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "graham"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "limpopo"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "route",
+   "route": [
+    "graham",
+    "kimberley",
+    "khama",
+    "limpopo"
+   ],
+   "label": "The Elephant’s Child’s journey to the Limpopo"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "australia"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "amazon"
+  },
+  {
+   "at": "c008-p0056",
+   "kind": "scene",
+   "place": "merrow"
+  },
+  {
+   "at": "c010-p0016",
+   "kind": "scene",
+   "place": "perak"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "route",
+   "route": [
+    "perak",
+    "selangor",
+    "malacca",
+    "singapore",
+    "bintan"
+   ],
+   "label": "The canoe is drawn out to sea"
+  }
+ ]
+}
