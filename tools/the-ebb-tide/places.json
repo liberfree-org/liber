@@ -1,0 +1,363 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Farallone’s course from Tahiti through the Tuamotus.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; the island of the second part is invented and placed roughly, and routes join stopping places in order, not a ship’s actual track.",
+ "author": "Stevenson",
+ "start": "papeete",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   -10
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "tahiti",
+   "Tahiti",
+   [
+    "tahiti"
+   ]
+  ],
+  [
+   "tuamotus",
+   "The voyage east",
+   [
+    "tuamotus"
+   ]
+  ],
+  [
+   "far",
+   "Farther off",
+   [
+    "far"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "papeete",
+   "name": "Papeete",
+   "lat": -17.54,
+   "lon": -149.57,
+   "region": "tahiti",
+   "names": [
+    "Papeete",
+    "Tahiti"
+   ],
+   "about": "The chief town of Tahiti, where the story opens.",
+   "major": true
+  },
+  {
+   "id": "eimeo",
+   "name": "Eimeo (Moorea)",
+   "lat": -17.53,
+   "lon": -149.83,
+   "region": "tahiti",
+   "names": [
+    "Eimeo"
+   ],
+   "about": "The mountainous island across from Papeete, now called Moorea."
+  },
+  {
+   "id": "fakarava",
+   "name": "Fakarava",
+   "lat": -16.3,
+   "lon": -145.6,
+   "region": "tuamotus",
+   "names": [
+    "Fakarava"
+   ],
+   "about": "A large atoll of the Tuamotus that the captain means to clear."
+  },
+  {
+   "id": "raraka",
+   "name": "Raraka and Katiu",
+   "lat": -16.3,
+   "lon": -144.65,
+   "region": "tuamotus",
+   "names": [
+    "Ranaka",
+    "Ratiu"
+   ],
+   "about": "Atolls the schooner passes between; the text calls them Ranaka and Ratiu."
+  },
+  {
+   "id": "puka",
+   "name": "Honden (Puka-Puka)",
+   "lat": -14.82,
+   "lon": -138.81,
+   "region": "tuamotus",
+   "names": [
+    "Honden"
+   ],
+   "about": "An outlying atoll of the Tuamotus, passed unseen."
+  },
+  {
+   "id": "calm",
+   "name": "The calm",
+   "lat": -14.0,
+   "lon": -134.5,
+   "region": "tuamotus",
+   "names": [
+    "135 degrees West"
+   ],
+   "about": "Where the schooner lay becalmed for three days, about 14° south.",
+   "approx": true
+  },
+  {
+   "id": "island",
+   "name": "The unlisted island",
+   "lat": -12.82,
+   "lon": -133.1,
+   "region": "tuamotus",
+   "names": [
+    "New Island"
+   ],
+   "about": "The island of the second part. It is invented; its position is put roughly from the figures the story quotes.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "anaa",
+   "name": "Anaa",
+   "lat": -17.35,
+   "lon": -145.5,
+   "region": "tuamotus",
+   "names": [
+    "Anaa"
+   ],
+   "about": "An atoll whose lagoon reflects in the sky, as Uncle Ned remembers."
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.79,
+   "lon": -122.4,
+   "region": "far",
+   "names": [
+    "San Francisco",
+    "‘Frisco"
+   ],
+   "about": "Where the Farallone loaded her cargo, and Herrick took ship."
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "region": "far",
+   "names": [
+    "Sydney"
+   ],
+   "about": "The Farallone’s declared destination."
+  },
+  {
+   "id": "noumea",
+   "name": "Nouméa",
+   "lat": -22.27,
+   "lon": 166.45,
+   "region": "far",
+   "names": [
+    "Noumea"
+   ],
+   "about": "The French penal settlement in New Caledonia."
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa (Apia)",
+   "lat": -13.83,
+   "lon": -171.76,
+   "region": "far",
+   "names": [
+    "Samoa"
+   ],
+   "about": "Where the captain thinks of finding an American consul."
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.05,
+   "lon": -77.14,
+   "region": "far",
+   "names": [
+    "Callao"
+   ],
+   "about": "The port of Lima, Peru."
+  },
+  {
+   "id": "portland",
+   "name": "Portland, Maine",
+   "lat": 43.66,
+   "lon": -70.25,
+   "region": "far",
+   "names": [
+    "Portland"
+   ],
+   "about": "The captain’s home port."
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "far",
+   "names": [
+    "New York"
+   ],
+   "about": "Where Herrick first tried life as a clerk."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5,
+   "lon": -0.12,
+   "region": "far",
+   "names": [
+    "London"
+   ],
+   "about": "Home, for Herrick and Huish."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "papeete"
+  ],
+  [
+   5,
+   null,
+   "eimeo"
+  ],
+  [
+   8,
+   null,
+   "island"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "turned suddenly upon the streets of San Francisco",
+   [
+    "sf",
+    "papeete"
+   ],
+   "Herrick’s passage to Tahiti"
+  ],
+  [
+   3,
+   "That schooner we saw this morning",
+   [
+    "sf",
+    "papeete"
+   ],
+   "The Farallone’s passage, out of San Francisco for Sydney"
+  ],
+  [
+   5,
+   "The ship’s head was laid to clear Eimeo",
+   [
+    "papeete",
+    "eimeo",
+    "fakarava"
+   ],
+   "Out of Papeete"
+  ],
+  [
+   5,
+   "They weathered Fakarava with one board",
+   [
+    "fakarava",
+    "raraka",
+    "puka",
+    "calm"
+   ],
+   "Through the Dangerous Archipelago"
+  ],
+  [
+   8,
+   "About four in the morning",
+   [
+    "calm",
+    "island"
+   ],
+   "To the island"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "At the far end of the town of Papeete",
+   "papeete"
+  ],
+  [
+   1,
+   "the mountains of Eimeo",
+   "eimeo"
+  ],
+  [
+   1,
+   "clerkship in New York",
+   "newyork"
+  ],
+  [
+   1,
+   "turned suddenly upon the streets of San Francisco",
+   "sf"
+  ],
+  [
+   2,
+   "finest barque that ever sailed from Portland",
+   "portland"
+  ],
+  [
+   3,
+   "at Noumea",
+   "noumea"
+  ],
+  [
+   3,
+   "for Sydney, in California champagne",
+   "sydney"
+  ],
+  [
+   5,
+   "They weathered Fakarava with one board",
+   "fakarava"
+  ],
+  [
+   6,
+   "beach of Callao",
+   "callao"
+  ],
+  [
+   6,
+   "My idea is that Samoa",
+   "samoa"
+  ],
+  [
+   6,
+   "I see Anaa all-e-same",
+   "anaa"
+  ],
+  [
+   8,
+   "The isle—the undiscovered",
+   "island"
+  ]
+ ],
+ "ai": true,
+ "licence": "CC-BY-4.0"
+}
