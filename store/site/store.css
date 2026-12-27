@@ -64,6 +64,7 @@ section { margin: 0 0 2.75rem; }
 .cv { display: block; width: 100%; aspect-ratio: 2 / 3; height: auto; border-radius: 3px; box-shadow: 0 6px 20px rgba(0,0,0,0.16); }
 .cv.ph { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 12% 10%; text-align: center; background: hsl(var(--h) 30% 92%); color: hsl(var(--h) 35% 22%); border: 1px solid hsl(var(--h) 25% 80%); font-family: "Iowan Old Style", Palatino, Georgia, serif; overflow: hidden; container-type: inline-size; }
 .cv.ph b { font-weight: normal; font-size: clamp(0.8rem, 11cqi, 1.6rem); line-height: 1.15; } .cv.ph i { font-style: normal; font-size: clamp(0.6rem, 7cqi, 0.95rem); letter-spacing: 0.08em; text-transform: uppercase; }
+.step .cv.ph, .book .cv.ph { padding-left: 3%; padding-right: 3%; } .step .cv.ph i { font-size: 0.48rem; letter-spacing: 0; } /* long surnames stay on one line */
 @media (prefers-color-scheme: dark) { .cv.ph { background: hsl(var(--h) 20% 20%); color: hsl(var(--h) 30% 86%); border-color: hsl(var(--h) 20% 30%); } }
 .card.soon .p { color: var(--muted); font-weight: 500; }
 .card img.cv { aspect-ratio: auto; }
