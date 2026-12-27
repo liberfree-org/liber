@@ -1,0 +1,385 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the cafés of Paris to the Basque mountains, Pamplona, and Madrid.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "Hemingway",
+ "view": {
+  "center": [
+   0,
+   45
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "France",
+   "about": "Where Jake works and lives, and where the story begins.",
+   "major": true,
+   "named": [
+    "c004-p0005",
+    "c005-p0008",
+    "c006-p0010",
+    "c007-p0046",
+    "c009-p0001",
+    "c010-p0011",
+    "c012-p0003",
+    "c013-p0002",
+    "c014-p0046",
+    "c022-p0172",
+    "c024-p0006"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "senlis",
+   "name": "Senlis",
+   "lat": 49.21,
+   "lon": 2.59,
+   "region": "France",
+   "about": "An old town north of Paris that Jake suggests for a walk.",
+   "named": [
+    "c004-p0016"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.58,
+   "region": "France",
+   "about": "A half-hour stop on the train south.",
+   "named": [
+    "c013-p0140"
+   ],
+   "first": "c013-p0140"
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.49,
+   "lon": -1.47,
+   "region": "France",
+   "about": "A Basque town on the French side, the jumping-off point for Spain.",
+   "major": true,
+   "named": [
+    "c013-p0002",
+    "c014-p0001",
+    "c019-p0030",
+    "c024-p0011"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "biarritz",
+   "name": "Biarritz",
+   "lat": 43.48,
+   "lon": -1.56,
+   "region": "France",
+   "about": "A fashionable seaside resort.",
+   "named": [
+    "c007-p0103",
+    "c013-p0098",
+    "c020-p0152",
+    "c021-p0008",
+    "c022-p0001",
+    "c024-p0018"
+   ],
+   "first": "c007-p0103"
+  },
+  {
+   "id": "stjean",
+   "name": "Saint-Jean-de-Luz",
+   "lat": 43.39,
+   "lon": -1.66,
+   "region": "France",
+   "about": "A fishing port and resort on the Basque coast.",
+   "named": [
+    "c024-p0010"
+   ],
+   "first": "c024-p0010"
+  },
+  {
+   "id": "hendaye",
+   "name": "Hendaye",
+   "lat": 43.36,
+   "lon": -1.77,
+   "region": "France",
+   "about": "A beach town on the Spanish border.",
+   "named": [
+    "c013-p0001",
+    "c024-p0050"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "sjpp",
+   "name": "Saint-Jean-Pied-de-Port",
+   "lat": 43.16,
+   "lon": -1.24,
+   "region": "France",
+   "about": "A mountain town from which Harris walked over to Burguete.",
+   "named": [
+    "c016-p0207"
+   ],
+   "first": "c016-p0207"
+  },
+  {
+   "id": "sansebastian",
+   "name": "San Sebastián",
+   "lat": 43.32,
+   "lon": -1.98,
+   "region": "Spain",
+   "about": "A Spanish seaside resort with a curving bay, the Concha.",
+   "major": true,
+   "named": [
+    "c010-p0067",
+    "c012-p0001",
+    "c013-p0051",
+    "c014-p0021",
+    "c017-p0003",
+    "c020-p0024",
+    "c021-p0129",
+    "c022-p0001",
+    "c024-p0007"
+   ],
+   "first": "c010-p0067"
+  },
+  {
+   "id": "pamplona",
+   "name": "Pamplona",
+   "lat": 42.82,
+   "lon": -1.64,
+   "region": "Spain",
+   "about": "The capital of Navarre, home of the fiesta of San Fermín.",
+   "major": true,
+   "named": [
+    "c012-p0003",
+    "c013-p0002",
+    "c014-p0003",
+    "c015-p0038",
+    "c017-p0003",
+    "c018-p0009",
+    "c021-p0174",
+    "c024-p0014"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "tafalla",
+   "name": "Tafalla",
+   "lat": 42.53,
+   "lon": -1.67,
+   "region": "Spain",
+   "about": "A small town in Navarre.",
+   "named": [
+    "c021-p0174"
+   ],
+   "first": "c021-p0174"
+  },
+  {
+   "id": "burguete",
+   "name": "Burguete",
+   "lat": 42.99,
+   "lon": -1.34,
+   "region": "Spain",
+   "about": "A mountain village near the French border, the base for fishing.",
+   "major": true,
+   "named": [
+    "c013-p0078",
+    "c014-p0071",
+    "c015-p0001",
+    "c016-p0070",
+    "c017-p0015"
+   ],
+   "first": "c013-p0078"
+  },
+  {
+   "id": "roncesvalles",
+   "name": "Roncesvalles",
+   "lat": 43.01,
+   "lon": -1.32,
+   "region": "Spain",
+   "about": "A monastery just below the pass over the Pyrenees.",
+   "named": [
+    "c015-p0047",
+    "c017-p0038"
+   ],
+   "first": "c015-p0047"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.42,
+   "lon": -3.7,
+   "region": "Spain",
+   "about": "The Spanish capital.",
+   "major": true,
+   "named": [
+    "c018-p0012",
+    "c020-p0051",
+    "c024-p0102"
+   ],
+   "first": "c018-p0012"
+  },
+  {
+   "id": "ronda",
+   "name": "Ronda",
+   "lat": 36.74,
+   "lon": -5.17,
+   "region": "Spain",
+   "about": "A hill town in Andalusia, famous in the history of bullfighting.",
+   "named": [
+    "c020-p0054"
+   ],
+   "first": "c020-p0054"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "mention",
+   "place": "senlis"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "hendaye"
+  },
+  {
+   "at": "c013-p0140",
+   "kind": "scene",
+   "place": "bayonne"
+  },
+  {
+   "at": "c013-p0140",
+   "kind": "route",
+   "route": [
+    "paris",
+    "bordeaux",
+    "bayonne"
+   ],
+   "label": "The train south"
+  },
+  {
+   "at": "c014-p0019",
+   "kind": "scene",
+   "place": "pamplona"
+  },
+  {
+   "at": "c014-p0019",
+   "kind": "route",
+   "route": [
+    "bayonne",
+    "pamplona"
+   ],
+   "label": "Over the Pyrenees by car"
+  },
+  {
+   "at": "c015-p0059",
+   "kind": "scene",
+   "place": "burguete"
+  },
+  {
+   "at": "c015-p0059",
+   "kind": "route",
+   "route": [
+    "pamplona",
+    "burguete"
+   ],
+   "label": "The bus to Burguete"
+  },
+  {
+   "at": "c016-p0207",
+   "kind": "mention",
+   "place": "sjpp"
+  },
+  {
+   "at": "c017-p0038",
+   "kind": "mention",
+   "place": "roncesvalles"
+  },
+  {
+   "at": "c017-p0082",
+   "kind": "scene",
+   "place": "pamplona"
+  },
+  {
+   "at": "c020-p0054",
+   "kind": "mention",
+   "place": "ronda"
+  },
+  {
+   "at": "c021-p0174",
+   "kind": "mention",
+   "place": "tafalla"
+  },
+  {
+   "at": "c024-p0010",
+   "kind": "mention",
+   "place": "stjean"
+  },
+  {
+   "at": "c024-p0061",
+   "kind": "scene",
+   "place": "bayonne"
+  },
+  {
+   "at": "c024-p0083",
+   "kind": "scene",
+   "place": "sansebastian"
+  },
+  {
+   "at": "c024-p0121",
+   "kind": "scene",
+   "place": "madrid"
+  },
+  {
+   "at": "c024-p0121",
+   "kind": "route",
+   "route": [
+    "sansebastian",
+    "madrid"
+   ],
+   "label": "The night express"
+  }
+ ]
+}

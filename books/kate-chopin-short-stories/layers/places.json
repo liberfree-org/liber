@@ -1,0 +1,611 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the stories happen, mostly in Louisiana, with each place keyed to the paragraphs where it comes in.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "neworleans",
+ "trail": false,
+ "author": "Chopin",
+ "view": {
+  "center": [
+   -91.5,
+   31.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.958,
+   "lon": -90.064,
+   "region": "City",
+   "about": "The great Creole city, with its French Quarter, French Market, and American side across Canal Street.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0018",
+    "c003-p0063",
+    "c006-p0077",
+    "c018-p0009",
+    "c023-p0005",
+    "c024-p0011",
+    "c027-p0002",
+    "c031-p0044",
+    "c034-p0002",
+    "c040-p0001",
+    "c047-p0099",
+    "c049-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "bayoustjohn",
+   "name": "Bayou St. John",
+   "lat": 29.978,
+   "lon": -90.085,
+   "region": "City",
+   "about": "A short bayou in New Orleans, where Madame Delisle has her old house.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c029-h",
+    "c030-p0001",
+    "c049-p0006"
+   ],
+   "first": "c029-h"
+  },
+  {
+   "id": "natchitoches",
+   "name": "Natchitoches",
+   "lat": 31.761,
+   "lon": -93.086,
+   "region": "CaneRiver",
+   "about": "The old town and parish of northwest Louisiana, home ground for many of the stories.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0031",
+    "c006-p0005",
+    "c008-p0002",
+    "c012-p0001",
+    "c017-p0002",
+    "c018-p0009",
+    "c019-p0007",
+    "c023-p0005",
+    "c024-h",
+    "c026-p0024",
+    "c033-p0002",
+    "c045-p0001",
+    "c048-p0008"
+   ],
+   "first": "c002-p0031"
+  },
+  {
+   "id": "cloutierville",
+   "name": "Cloutierville",
+   "lat": 31.546,
+   "lon": -92.918,
+   "region": "CaneRiver",
+   "about": "A village on Cane River where Chopin once lived.",
+   "zoom": 7,
+   "named": [
+    "c003-p0002",
+    "c023-p0005",
+    "c025-p0015",
+    "c033-p0055",
+    "c042-p0004"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.311,
+   "lon": -92.445,
+   "region": "CaneRiver",
+   "about": "A town on Red River in central Louisiana.",
+   "zoom": 7,
+   "named": [
+    "c025-p0028",
+    "c026-p0007",
+    "c047-p0014",
+    "c048-p0029"
+   ],
+   "first": "c025-p0028"
+  },
+  {
+   "id": "shreveport",
+   "name": "Shreveport",
+   "lat": 32.525,
+   "lon": -93.75,
+   "region": "CaneRiver",
+   "about": "The chief town of northwest Louisiana, a steamboat port on Red River.",
+   "zoom": 7,
+   "named": [
+    "c002-p0008",
+    "c023-p0005",
+    "c024-p0042",
+    "c046-p0051",
+    "c047-p0108"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "sabine",
+   "name": "Sabine Parish",
+   "lat": 31.57,
+   "lon": -93.5,
+   "region": "CaneRiver",
+   "about": "Lonely piney-woods country on the Texas border.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c033-h"
+   ],
+   "first": "c033-h"
+  },
+  {
+   "id": "marksville",
+   "name": "Marksville and Avoyelles",
+   "lat": 31.128,
+   "lon": -92.066,
+   "region": "Prairie",
+   "about": "The seat of Avoyelles Parish, in central Louisiana.",
+   "zoom": 7,
+   "named": [
+    "c019-h",
+    "c025-p0025",
+    "c048-p0001"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "grandcoteau",
+   "name": "Grand Coteau",
+   "lat": 30.418,
+   "lon": -92.047,
+   "region": "Prairie",
+   "about": "Home of a Jesuit college for boys and a convent school for girls.",
+   "zoom": 7,
+   "named": [
+    "c002-p0031",
+    "c005-p0003"
+   ],
+   "first": "c002-p0031"
+  },
+  {
+   "id": "teche",
+   "name": "Bayou Teche",
+   "lat": 30.0,
+   "lon": -91.82,
+   "region": "Prairie",
+   "about": "A slow bayou through the Acadian sugar country.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c032-h"
+   ],
+   "first": "c032-h"
+  },
+  {
+   "id": "lafourche",
+   "name": "Bayou Lafourche",
+   "lat": 29.8,
+   "lon": -90.82,
+   "region": "Coast",
+   "about": "A long bayou through the sugar country west of New Orleans.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "grandisle",
+   "name": "Grand Isle",
+   "lat": 29.236,
+   "lon": -89.987,
+   "region": "Coast",
+   "about": "A Gulf island and summer resort for New Orleans families.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c031-p0007"
+   ],
+   "first": "c031-p0007"
+  },
+  {
+   "id": "caminada",
+   "name": "Chênière Caminada",
+   "lat": 29.215,
+   "lon": -90.04,
+   "region": "Coast",
+   "about": "A fishing village facing Grand Isle.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c031-h"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "stphilippe",
+   "name": "Saint Phillippe",
+   "lat": 38.22,
+   "lon": -90.17,
+   "region": "Illinois",
+   "about": "A French village in the Illinois country, on the Mississippi near Fort Chartres.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c004-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "stlouis",
+   "name": "Saint Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "Illinois",
+   "about": "The new trading post across the river, founded in 1764.",
+   "zoom": 6,
+   "named": [
+    "c004-p0013",
+    "c042-p0002",
+    "c047-p0108"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "batonrouge",
+   "name": "Baton Rouge",
+   "lat": 30.451,
+   "lon": -91.187,
+   "region": "Prairie",
+   "about": "A river town above New Orleans, then also home of the state penitentiary.",
+   "zoom": 7,
+   "named": [
+    "c028-p0050"
+   ],
+   "first": "c028-p0050"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c002-p0008",
+   "kind": "mention",
+   "place": "shreveport"
+  },
+  {
+   "at": "c002-p0031",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c002-p0031",
+   "kind": "mention",
+   "place": "grandcoteau"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cloutierville"
+  },
+  {
+   "at": "c003-p0063",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "stphilippe"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "mention",
+   "place": "grandcoteau"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c006-p0077",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "mention",
+   "place": "lafourche"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c018-p0009",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c018-p0009",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "marksville"
+  },
+  {
+   "at": "c019-p0007",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "mention",
+   "place": "cloutierville"
+  },
+  {
+   "at": "c023-p0005",
+   "kind": "mention",
+   "place": "shreveport"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c024-p0011",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c024-p0042",
+   "kind": "mention",
+   "place": "shreveport"
+  },
+  {
+   "at": "c025-p0015",
+   "kind": "mention",
+   "place": "cloutierville"
+  },
+  {
+   "at": "c025-p0025",
+   "kind": "mention",
+   "place": "marksville"
+  },
+  {
+   "at": "c025-p0028",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c026-p0007",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c028-p0050",
+   "kind": "mention",
+   "place": "batonrouge"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "bayoustjohn"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "bayoustjohn"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "caminada"
+  },
+  {
+   "at": "c031-p0007",
+   "kind": "mention",
+   "place": "grandisle"
+  },
+  {
+   "at": "c031-p0044",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "teche"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "sabine"
+  },
+  {
+   "at": "c033-p0002",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c033-p0055",
+   "kind": "mention",
+   "place": "cloutierville"
+  },
+  {
+   "at": "c034-p0002",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c042-p0002",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c042-p0004",
+   "kind": "mention",
+   "place": "cloutierville"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c045-p0001",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c046-p0051",
+   "kind": "mention",
+   "place": "shreveport"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c047-p0014",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c047-p0099",
+   "kind": "mention",
+   "place": "neworleans"
+  },
+  {
+   "at": "c047-p0108",
+   "kind": "mention",
+   "place": "shreveport"
+  },
+  {
+   "at": "c047-p0108",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c048-p0001",
+   "kind": "mention",
+   "place": "marksville"
+  },
+  {
+   "at": "c048-p0008",
+   "kind": "mention",
+   "place": "natchitoches"
+  },
+  {
+   "at": "c048-p0029",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c049-p0006",
+   "kind": "mention",
+   "place": "bayoustjohn"
+  }
+ ]
+}

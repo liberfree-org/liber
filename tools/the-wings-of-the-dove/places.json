@@ -1,0 +1,495 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London, a Swiss pass, and Venice, with the American towns the travelers come from.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "James",
+ "start": "lancaster",
+ "today": "world",
+ "view": {
+  "center": [
+   -0.15,
+   51.51
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "europe",
+   "Switzerland and Venice",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "lancaster",
+   "name": "Lancaster Gate",
+   "lat": 51.5118,
+   "lon": -0.1755,
+   "region": "London",
+   "names": [
+    "Lancaster Gate"
+   ],
+   "about": "Mrs. Lowder’s tall house, facing Hyde Park.",
+   "major": true,
+   "zoom": 13
+  },
+  {
+   "id": "chirk",
+   "name": "Chirk Street, Lionel Croy’s lodging",
+   "lat": 51.502,
+   "lon": -0.2,
+   "region": "London",
+   "names": [
+    "Chirk Street"
+   ],
+   "about": "Lionel Croy’s shabby rooms. James does not place the street; the position is a guess.",
+   "approx": true
+  },
+  {
+   "id": "lexham",
+   "name": "Lexham Gardens",
+   "lat": 51.4952,
+   "lon": -0.1935,
+   "region": "London",
+   "names": [
+    "Lexham Gardens"
+   ],
+   "about": "The Croys’ former family home.",
+   "zoom": 13
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.168,
+   "region": "London",
+   "names": [
+    "Chelsea"
+   ],
+   "about": "Where Marian Condrip lives with her children.",
+   "zoom": 12
+  },
+  {
+   "id": "kensingtongdns",
+   "name": "Kensington Gardens",
+   "lat": 51.507,
+   "lon": -0.1795,
+   "region": "London",
+   "names": [
+    "Kensington Gardens"
+   ],
+   "about": "Where Kate and Densher walk and sit.",
+   "zoom": 13
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5313,
+   "lon": -0.157,
+   "region": "London",
+   "names": [
+    "Regent’s Park"
+   ],
+   "about": "Where Milly, and later Densher, walk after a long ramble.",
+   "zoom": 13
+  },
+  {
+   "id": "gallery",
+   "name": "National Gallery",
+   "lat": 51.5089,
+   "lon": -0.1283,
+   "region": "London",
+   "names": [
+    "National Gallery"
+   ],
+   "about": "The great picture collection in Trafalgar Square.",
+   "zoom": 14
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5125,
+   "lon": -0.1475,
+   "region": "London",
+   "names": [
+    "Brook Street"
+   ],
+   "about": "Milly’s London hotel, in Mayfair.",
+   "zoom": 14
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.514,
+   "lon": -0.108,
+   "region": "London",
+   "names": [
+    "Fleet Street"
+   ],
+   "about": "The newspaper district, where Densher works.",
+   "zoom": 13
+  },
+  {
+   "id": "oratory",
+   "name": "Brompton Oratory",
+   "lat": 51.497,
+   "lon": -0.17,
+   "region": "London",
+   "names": [
+    "Oratory"
+   ],
+   "about": "A large Roman Catholic church on the Brompton Road.",
+   "zoom": 14
+  },
+  {
+   "id": "brunig",
+   "name": "The Brünig Pass",
+   "lat": 46.756,
+   "lon": 8.137,
+   "region": "Europe",
+   "names": [
+    "Brünig"
+   ],
+   "about": "A mountain road in central Switzerland.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "lat": 46.463,
+   "lon": 6.843,
+   "region": "Europe",
+   "names": [
+    "Vevey"
+   ],
+   "about": "The town on Lake Geneva where Susan and Maud were at school.",
+   "zoom": 7
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4375,
+   "lon": 12.3358,
+   "region": "Europe",
+   "names": [
+    "Venice"
+   ],
+   "about": "The city on the lagoon where much of the later story takes place.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "leporelli",
+   "name": "Palazzo Leporelli",
+   "lat": 45.4382,
+   "lon": 12.3336,
+   "region": "Europe",
+   "names": [
+    "Palazzo Leporelli"
+   ],
+   "about": "Milly’s palace on the Grand Canal. The palace is invented; the position is a guess.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "sanmarco",
+   "name": "Piazza San Marco",
+   "lat": 45.4341,
+   "lon": 12.3388,
+   "region": "Europe",
+   "names": [
+    "Piazza San Marco"
+   ],
+   "about": "St. Mark’s Square.",
+   "zoom": 7
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.98,
+   "region": "America",
+   "names": [
+    "New York"
+   ],
+   "about": "Milly’s home city.",
+   "major": true,
+   "zoom": 5
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "America",
+   "names": [
+    "Boston"
+   ],
+   "about": "Where Susan Stringham has been living among literary friends.",
+   "zoom": 5
+  },
+  {
+   "id": "burlington",
+   "name": "Burlington, Vermont",
+   "lat": 44.476,
+   "lon": -73.212,
+   "region": "America",
+   "names": [
+    "Burlington"
+   ],
+   "about": "Susan Stringham’s home town.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "chirk"
+  ],
+  [
+   4,
+   null,
+   "lancaster"
+  ],
+  [
+   6,
+   null,
+   "kensingtongdns"
+  ],
+  [
+   7,
+   null,
+   "kensingtongdns"
+  ],
+  [
+   9,
+   null,
+   "brunig"
+  ],
+  [
+   10,
+   null,
+   "brunig"
+  ],
+  [
+   12,
+   null,
+   "lancaster"
+  ],
+  [
+   13,
+   null,
+   "lancaster"
+  ],
+  [
+   14,
+   null,
+   "brook"
+  ],
+  [
+   18,
+   null,
+   "brook"
+  ],
+  [
+   19,
+   null,
+   "regents"
+  ],
+  [
+   20,
+   null,
+   "brook"
+  ],
+  [
+   22,
+   null,
+   "gallery"
+  ],
+  [
+   24,
+   null,
+   "regents"
+  ],
+  [
+   25,
+   null,
+   "lancaster"
+  ],
+  [
+   28,
+   null,
+   "brook"
+  ],
+  [
+   30,
+   null,
+   "brook"
+  ],
+  [
+   31,
+   null,
+   "brook"
+  ],
+  [
+   32,
+   null,
+   "leporelli"
+  ],
+  [
+   33,
+   null,
+   "leporelli"
+  ],
+  [
+   35,
+   null,
+   "venice"
+  ],
+  [
+   36,
+   null,
+   "sanmarco"
+  ],
+  [
+   37,
+   null,
+   "leporelli"
+  ],
+  [
+   39,
+   null,
+   "venice"
+  ],
+  [
+   40,
+   null,
+   "sanmarco"
+  ],
+  [
+   41,
+   null,
+   "venice"
+  ],
+  [
+   42,
+   null,
+   "venice"
+  ],
+  [
+   44,
+   null,
+   "lancaster"
+  ],
+  [
+   45,
+   null,
+   "kensingtongdns"
+  ],
+  [
+   46,
+   null,
+   "lancaster"
+  ],
+  [
+   47,
+   null,
+   "chelsea"
+  ],
+  [
+   48,
+   null,
+   "chelsea"
+  ]
+ ],
+ "routes": [
+  [
+   32,
+   "The great Eugenio, recommended",
+   [
+    "newyork",
+    "brunig",
+    "brook",
+    "leporelli"
+   ],
+   "Milly’s road: New York to Venice by way of Switzerland and London"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "the blighted home in Lexham Gardens",
+   "lexham"
+  ],
+  [
+   39,
+   "with all you have to do",
+   "fleet"
+  ],
+  [
+   9,
+   "continuous school at Vevey",
+   "vevey"
+  ],
+  [
+   9,
+   "was from Burlington, Vermont",
+   "burlington"
+  ],
+  [
+   9,
+   "Milly Theale had Boston friends",
+   "boston"
+  ],
+  [
+   28,
+   "his three visits in New York",
+   "newyork"
+  ],
+  [
+   46,
+   "that the Oratory was at hand",
+   "oratory"
+  ]
+ ]
+}
