@@ -1,0 +1,507 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Opera, Paris, Brittany, Sweden, and the road to Persia.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Leroux",
+ "start": "opera",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   18,
+   47
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "paris",
+   "Paris and nearby",
+   [
+    "Paris",
+    "Around Paris"
+   ]
+  ],
+  [
+   "france",
+   "Brittany and Normandy",
+   [
+    "Brittany",
+    "France"
+   ]
+  ],
+  [
+   "north",
+   "Sweden and the north",
+   [
+    "Sweden",
+    "Northern Europe"
+   ]
+  ],
+  [
+   "east",
+   "Russia, Persia, and beyond",
+   [
+    "Russia",
+    "Persia",
+    "Central Asia",
+    "Turkey and beyond",
+    "East Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "opera",
+   "name": "The Paris Opera",
+   "lat": 48.872,
+   "lon": 2.332,
+   "region": "Paris",
+   "names": [
+    "Opera"
+   ],
+   "about": "Charles Garnier’s opera house, opened in 1875: the stage, the boxes, the roof, and five levels of cellars.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "scribe",
+   "name": "Rue Scribe",
+   "lat": 48.8722,
+   "lon": 2.3305,
+   "region": "Paris",
+   "names": [
+    "Rue Scribe",
+    "Rue-Scribe"
+   ],
+   "about": "The street along one side of the Opera."
+  },
+  {
+   "id": "notre-dame",
+   "name": "Rue Notre-Dame-des-Victoires",
+   "lat": 48.8675,
+   "lon": 2.3415,
+   "region": "Paris",
+   "names": [
+    "Rue Notre-Dame-des-Victoires"
+   ],
+   "about": "Mamma Valérius’s small flat, near the Bourse."
+  },
+  {
+   "id": "rivoli",
+   "name": "Rue de Rivoli",
+   "lat": 48.8635,
+   "lon": 2.33,
+   "region": "Paris",
+   "names": [
+    "Rue de Rivoli",
+    "Tuileries"
+   ],
+   "about": "Where the Persian lives, facing the Tuileries gardens."
+  },
+  {
+   "id": "faubourg",
+   "name": "Faubourg Saint-Germain",
+   "lat": 48.855,
+   "lon": 2.322,
+   "region": "Paris",
+   "names": [
+    "Faubourg Saint-Germain"
+   ],
+   "about": "The district of the old aristocracy on the Left Bank."
+  },
+  {
+   "id": "longchamp",
+   "name": "Longchamp",
+   "lat": 48.857,
+   "lon": 2.233,
+   "region": "Paris",
+   "names": [
+    "Longchamp"
+   ],
+   "about": "The racecourse in the Bois de Boulogne."
+  },
+  {
+   "id": "montparnasse",
+   "name": "Gare Montparnasse",
+   "lat": 48.841,
+   "lon": 2.32,
+   "region": "Paris",
+   "names": [
+    "Gare Montparnasse"
+   ],
+   "about": "The Paris station for trains to Brittany."
+  },
+  {
+   "id": "gare-du-nord",
+   "name": "Gare du Nord",
+   "lat": 48.881,
+   "lon": 2.355,
+   "region": "Paris",
+   "names": [
+    "northern railway station of the world"
+   ],
+   "about": "“The northern railway station of the world”: the usual Paris station for the north of Europe.",
+   "approx": true
+  },
+  {
+   "id": "louveciennes",
+   "name": "Louveciennes",
+   "lat": 48.861,
+   "lon": 2.115,
+   "region": "Around Paris",
+   "names": [
+    "Louveciennes"
+   ],
+   "about": "A village west of Paris, where one of the company retires."
+  },
+  {
+   "id": "rouen",
+   "name": "Near Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "France",
+   "names": [
+    "Rouen"
+   ],
+   "about": "A small town not far from this Norman city is named in the epilogue.",
+   "approx": true
+  },
+  {
+   "id": "lannion",
+   "name": "Lannion",
+   "lat": 48.732,
+   "lon": -3.459,
+   "region": "Brittany",
+   "names": [
+    "Lannion"
+   ],
+   "about": "The nearest station to Perros. Raoul’s aunt stayed here."
+  },
+  {
+   "id": "perros",
+   "name": "Perros-Guirec",
+   "lat": 48.815,
+   "lon": -3.443,
+   "region": "Brittany",
+   "names": [
+    "Perros-Guirec",
+    "Perros"
+   ],
+   "about": "A fishing village on the north coast, where Christine and Raoul played as children and where her father is buried.",
+   "major": true,
+   "zoom": 7
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "Brittany",
+   "names": [
+    "Brest"
+   ],
+   "about": "The great French naval port, where Raoul’s aunt gave him a taste for the sea."
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Northern Europe",
+   "names": [
+    "Brussels"
+   ],
+   "about": "The road to Brussels leads north out of Paris."
+  },
+  {
+   "id": "uppsala",
+   "name": "Uppsala",
+   "lat": 59.858,
+   "lon": 17.639,
+   "region": "Sweden",
+   "names": [
+    "Upsala"
+   ],
+   "about": "The university city near which Christine was born. The book spells it Upsala."
+  },
+  {
+   "id": "ljungby",
+   "name": "Ljungby (“Ljimby”)",
+   "lat": 56.833,
+   "lon": 13.94,
+   "region": "Sweden",
+   "names": [
+    "Ljimby"
+   ],
+   "about": "The fair where Professor Valérius hears the Daaés play.",
+   "approx": true
+  },
+  {
+   "id": "gothenburg",
+   "name": "Gothenburg",
+   "lat": 57.707,
+   "lon": 11.967,
+   "region": "Sweden",
+   "names": [
+    "Gothenburg"
+   ],
+   "about": "The port where the Daaés are given a home and an education."
+  },
+  {
+   "id": "konigsberg",
+   "name": "Königsberg",
+   "lat": 54.71,
+   "lon": 20.51,
+   "region": "Northern Europe",
+   "names": [
+    "Königsberg"
+   ],
+   "about": "Old capital of East Prussia, now Kaliningrad, named for its wine cellars."
+  },
+  {
+   "id": "nizhny",
+   "name": "Nizhny Novgorod",
+   "lat": 56.327,
+   "lon": 44.006,
+   "region": "Russia",
+   "names": [
+    "Nijni-Novgorod"
+   ],
+   "about": "Home of the largest trade fair in Russia."
+  },
+  {
+   "id": "samarkand",
+   "name": "Samarkand",
+   "lat": 39.654,
+   "lon": 66.976,
+   "region": "Central Asia",
+   "names": [
+    "Samarkand"
+   ],
+   "about": "An old trading city on the caravan road."
+  },
+  {
+   "id": "mazandaran",
+   "name": "Mazandaran",
+   "lat": 36.56,
+   "lon": 53.06,
+   "region": "Persia",
+   "names": [
+    "Mazenderan"
+   ],
+   "about": "A Persian province on the Caspian Sea, spelled Mazenderan in the book. The story puts a royal palace there.",
+   "major": true,
+   "approx": true,
+   "zoom": 6
+  },
+  {
+   "id": "caspian",
+   "name": "Caspian Sea",
+   "lat": 37.6,
+   "lon": 50.8,
+   "region": "Persia",
+   "names": [
+    "Caspian Sea"
+   ],
+   "about": "The great inland sea north of Persia.",
+   "approx": true
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.009,
+   "lon": 28.98,
+   "region": "Turkey and beyond",
+   "names": [
+    "Constantinople"
+   ],
+   "about": "Capital of the Ottoman sultans, now Istanbul."
+  },
+  {
+   "id": "afghanistan",
+   "name": "Afghanistan",
+   "lat": 34.5,
+   "lon": 66.0,
+   "region": "Central Asia",
+   "names": [
+    "Afghanistan"
+   ],
+   "about": "Persia’s eastern neighbor, whose emir was then at war with it, according to the book.",
+   "approx": true
+  },
+  {
+   "id": "tonkin",
+   "name": "Tonkin",
+   "lat": 21.03,
+   "lon": 105.85,
+   "region": "East Asia",
+   "names": [
+    "Tonkin"
+   ],
+   "about": "Northern Vietnam, then under French rule.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "opera"
+  ],
+  [
+   6,
+   "jumped into a cab which brought him to the Gare Montparnasse",
+   "montparnasse"
+  ],
+  [
+   6,
+   "Day was breaking when he alighted at Lannion",
+   "lannion"
+  ],
+  [
+   6,
+   "Raoul walked into the smoky sitting-room",
+   "perros"
+  ],
+  [
+   7,
+   null,
+   "opera"
+  ],
+  [
+   9,
+   "He trembled as he rang at a little flat",
+   "notre-dame"
+  ],
+  [
+   9,
+   "behind the Longchamp racecourse",
+   "longchamp"
+  ],
+  [
+   10,
+   null,
+   "opera"
+  ],
+  [
+   11,
+   "called to inquire at Mamma Valérius",
+   "notre-dame"
+  ],
+  [
+   12,
+   null,
+   "opera"
+  ],
+  [
+   27,
+   "When I went to see him",
+   "rivoli"
+  ],
+  [
+   28,
+   null,
+   "opera"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "There was once, in a little market-town",
+   [
+    "uppsala",
+    "ljungby",
+    "gothenburg"
+   ],
+   "The Daaés’ wanderings in Sweden"
+  ],
+  [
+   6,
+   "Three years later, Raoul and Christine met again",
+   [
+    "opera",
+    "montparnasse",
+    "lannion",
+    "perros"
+   ],
+   "Paris to Perros by night train and coach"
+  ],
+  [
+   28,
+   "He brought him to Persia",
+   [
+    "nizhny",
+    "samarkand",
+    "mazandaran"
+   ],
+   "The story travels from the fair to the Persian court"
+  ],
+  [
+   28,
+   "went to Asia Minor and thence to Constantinople",
+   [
+    "mazandaran",
+    "constantinople"
+   ],
+   "From Persia to the Sultan"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "who lived at Brest",
+   "brest"
+  ],
+  [
+   6,
+   "was once, in a little market-town not far from Upsala",
+   "uppsala"
+  ],
+  [
+   13,
+   "Königsberg",
+   "konigsberg"
+  ],
+  [
+   19,
+   "by the Brussels road",
+   "brussels"
+  ],
+  [
+   22,
+   "Tonkin pirates",
+   "tonkin"
+  ],
+  [
+   28,
+   "born in a small town not far from Rouen",
+   "rouen"
+  ],
+  [
+   28,
+   "shore of the Caspian Sea",
+   "caspian"
+  ],
+  [
+   28,
+   "Emir of Afghanistan",
+   "afghanistan"
+  ],
+  [
+   28,
+   "living in retirement at Louveciennes",
+   "louveciennes"
+  ]
+ ]
+}
