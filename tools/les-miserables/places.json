@@ -1,0 +1,541 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The France of Les Misérables, from Digne and Toulon to Paris and the field of Waterloo.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hugo",
+ "start": "digne",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   3.2,
+   47.4
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "south",
+   "The south",
+   [
+    "South"
+   ]
+  ],
+  [
+   "north",
+   "The north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "belgium",
+   "Waterloo",
+   [
+    "Belgium"
+   ]
+  ],
+  [
+   "around",
+   "Around Paris",
+   [
+    "Around Paris"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Far away",
+   [
+    "Far away"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "digne",
+   "name": "Digne",
+   "lat": 44.092,
+   "lon": 6.236,
+   "region": "South",
+   "names": [
+    "Digne"
+   ],
+   "about": "A small cathedral town in the Alps of Provence, where Bishop Myriel lives.",
+   "major": true
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.124,
+   "lon": 5.928,
+   "region": "South",
+   "names": [
+    "Toulon"
+   ],
+   "about": "The great naval port on the Mediterranean, with its galleys for convicts.",
+   "major": true
+  },
+  {
+   "id": "pontarlier",
+   "name": "Pontarlier",
+   "lat": 46.903,
+   "lon": 6.355,
+   "region": "South",
+   "names": [
+    "Pontarlier"
+   ],
+   "about": "A town near the Swiss border, where a freed convict has been ordered to go."
+  },
+  {
+   "id": "faverolles",
+   "name": "Faverolles",
+   "lat": 49.222,
+   "lon": 3.184,
+   "region": "North",
+   "names": [
+    "Faverolles"
+   ],
+   "about": "Jean Valjean’s village, where he worked as a tree pruner. The book puts his family in Brie; the spot shown is a Faverolles northeast of Paris.",
+   "approx": true
+  },
+  {
+   "id": "montreuil",
+   "name": "Montreuil-sur-Mer",
+   "lat": 50.464,
+   "lon": 1.763,
+   "region": "North",
+   "names": [
+    "Montreuil-sur-Mer"
+   ],
+   "about": "A small fortified town in the far north of France, not on the sea despite its name.",
+   "major": true
+  },
+  {
+   "id": "arras",
+   "name": "Arras",
+   "lat": 50.291,
+   "lon": 2.777,
+   "region": "North",
+   "names": [
+    "Arras"
+   ],
+   "about": "The chief town of the Pas-de-Calais, where the court of assizes sits.",
+   "major": true
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 50.68,
+   "lon": 4.412,
+   "region": "Belgium",
+   "names": [
+    "Waterloo",
+    "Mont-Saint-Jean"
+   ],
+   "about": "South of Brussels, where Napoleon was finally defeated on June 18, 1815.",
+   "major": true
+  },
+  {
+   "id": "hougomont",
+   "name": "Hougomont",
+   "lat": 50.67,
+   "lon": 4.394,
+   "region": "Belgium",
+   "names": [
+    "Hougomont"
+   ],
+   "about": "A walled farm on the battlefield, held by Wellington’s troops."
+  },
+  {
+   "id": "nivelles",
+   "name": "Nivelles",
+   "lat": 50.598,
+   "lon": 4.328,
+   "region": "Belgium",
+   "names": [
+    "Nivelles"
+   ],
+   "about": "The town from which the narrator walks to the battlefield."
+  },
+  {
+   "id": "montfermeil",
+   "name": "Montfermeil",
+   "lat": 48.899,
+   "lon": 2.567,
+   "region": "Around Paris",
+   "names": [
+    "Montfermeil"
+   ],
+   "about": "A village east of Paris, on high ground short of water. The Thénardiers keep an inn there.",
+   "major": true
+  },
+  {
+   "id": "vernon",
+   "name": "Vernon",
+   "lat": 49.093,
+   "lon": 1.486,
+   "region": "Around Paris",
+   "names": [
+    "Vernon"
+   ],
+   "about": "A town on the Seine in Normandy, where Colonel Pontmercy lives."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Paris",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where most of the story happens.",
+   "major": true
+  },
+  {
+   "id": "gorbeau",
+   "name": "The Gorbeau house",
+   "lat": 48.836,
+   "lon": 2.361,
+   "region": "Paris",
+   "names": [
+    "Gorbeau house",
+    "Gorbeau hovel"
+   ],
+   "about": "A shabby tenement on the Boulevard de l’Hôpital, then on the ragged edge of the city.",
+   "approx": true
+  },
+  {
+   "id": "picpus",
+   "name": "The Petit-Picpus convent",
+   "lat": 48.846,
+   "lon": 2.398,
+   "region": "Paris",
+   "names": [
+    "Petit-Picpus"
+   ],
+   "about": "A walled convent in the east of Paris. Hugo invented it, and the streets around it.",
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "luxembourg",
+   "name": "The Luxembourg Garden",
+   "lat": 48.846,
+   "lon": 2.337,
+   "region": "Paris",
+   "names": [
+    "Luxembourg"
+   ],
+   "about": "A public garden on the Left Bank, with a long walk where Marius strolls."
+  },
+  {
+   "id": "plumet",
+   "name": "The Rue Plumet",
+   "lat": 48.849,
+   "lon": 2.316,
+   "region": "Paris",
+   "names": [
+    "Rue Plumet"
+   ],
+   "about": "A quiet street near the Invalides, now the Rue Oudinot, with a house in an overgrown garden.",
+   "approx": true
+  },
+  {
+   "id": "bastille",
+   "name": "Place de la Bastille",
+   "lat": 48.853,
+   "lon": 2.369,
+   "region": "Paris",
+   "names": [
+    "Bastille"
+   ],
+   "about": "The square where the old prison stood. In the story a huge plaster elephant still stands there."
+  },
+  {
+   "id": "chanvrerie",
+   "name": "The Rue de la Chanvrerie",
+   "lat": 48.862,
+   "lon": 2.349,
+   "region": "Paris",
+   "names": [
+    "Rue de la Chanvrerie"
+   ],
+   "about": "A crooked street near the central markets, later swept away, where the Corinthe wine shop stands.",
+   "approx": true
+  },
+  {
+   "id": "homme-arme",
+   "name": "The Rue de l’Homme Armé",
+   "lat": 48.859,
+   "lon": 2.356,
+   "region": "Paris",
+   "names": [
+    "Rue de l’Homme Armé"
+   ],
+   "about": "A short, quiet street in the Marais.",
+   "approx": true
+  },
+  {
+   "id": "calvaire",
+   "name": "The Rue des Filles-du-Calvaire",
+   "lat": 48.863,
+   "lon": 2.366,
+   "region": "Paris",
+   "names": [
+    "Filles-du-Calvaire"
+   ],
+   "about": "The street in the Marais where M. Gillenormand lives, at No. 6."
+  },
+  {
+   "id": "lachaise",
+   "name": "Père-Lachaise",
+   "lat": 48.861,
+   "lon": 2.394,
+   "region": "Paris",
+   "names": [
+    "Père-Lachaise"
+   ],
+   "about": "The great cemetery on the east side of Paris."
+  },
+  {
+   "id": "st-helena",
+   "name": "Saint Helena",
+   "lat": -15.95,
+   "lon": -5.72,
+   "region": "Far away",
+   "names": [
+    "Saint Helena",
+    "Sainte-Hélène",
+    "Saint-Helena"
+   ],
+   "about": "The island in the South Atlantic where the British held Napoleon until his death."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "digne"
+  ],
+  [
+   19,
+   null,
+   "digne"
+  ],
+  [
+   33,
+   null,
+   "paris"
+  ],
+  [
+   43,
+   null,
+   "montfermeil"
+  ],
+  [
+   47,
+   null,
+   "montreuil"
+  ],
+  [
+   68,
+   null,
+   "montreuil"
+  ],
+  [
+   70,
+   null,
+   "arras"
+  ],
+  [
+   76,
+   null,
+   "montreuil"
+  ],
+  [
+   83,
+   null,
+   "nivelles"
+  ],
+  [
+   84,
+   null,
+   "hougomont"
+  ],
+  [
+   85,
+   null,
+   "waterloo"
+  ],
+  [
+   103,
+   null,
+   "montreuil"
+  ],
+  [
+   105,
+   null,
+   "toulon"
+  ],
+  [
+   107,
+   null,
+   "montfermeil"
+  ],
+  [
+   119,
+   null,
+   "gorbeau"
+  ],
+  [
+   136,
+   null,
+   "picpus"
+  ],
+  [
+   167,
+   null,
+   "paris"
+  ],
+  [
+   182,
+   null,
+   "paris"
+  ],
+  [
+   197,
+   "kneeling upon the grass on a grave",
+   "vernon"
+  ],
+  [
+   200,
+   null,
+   "paris"
+  ],
+  [
+   211,
+   null,
+   "luxembourg"
+  ],
+  [
+   228,
+   null,
+   "gorbeau"
+  ],
+  [
+   265,
+   null,
+   "plumet"
+  ],
+  [
+   285,
+   "It was an elephant forty feet high",
+   "bastille"
+  ],
+  [
+   318,
+   null,
+   "chanvrerie"
+  ],
+  [
+   339,
+   null,
+   "homme-arme"
+  ],
+  [
+   344,
+   null,
+   "chanvrerie"
+  ],
+  [
+   369,
+   null,
+   "paris"
+  ],
+  [
+   391,
+   null,
+   "calvaire"
+  ],
+  [
+   409,
+   null,
+   "calvaire"
+  ],
+  [
+   413,
+   null,
+   "homme-arme"
+  ],
+  [
+   419,
+   null,
+   "lachaise"
+  ]
+ ],
+ "routes": [
+  [
+   19,
+   "man who was travelling on foot",
+   [
+    "toulon",
+    "digne"
+   ],
+   "The freed convict’s walk north from Toulon"
+  ],
+  [
+   68,
+   null,
+   [
+    "montreuil",
+    "arras"
+   ],
+   "By cabriolet through the night to Arras"
+  ],
+  [
+   116,
+   "He took Cosette by his left hand",
+   [
+    "montfermeil",
+    "paris"
+   ],
+   "From the inn to Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   21,
+   "on my way to Pontarlier",
+   "pontarlier"
+  ],
+  [
+   24,
+   "tree-pruner at Faverolles",
+   "faverolles"
+  ],
+  [
+   93,
+   "it was Saint Helena",
+   "st-helena"
+  ]
+ ]
+}

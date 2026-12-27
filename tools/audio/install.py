@@ -19,6 +19,8 @@ def main():
         book = Path("books") / slug
         layer = json.loads((book / "layers" / "audio.json").read_text(encoding="utf-8"))
         reader, many = layer["reader"], len(layer.get("readers", [])) > 1 or len(layer.get("recordings", [])) > 1
+        if reader.startswith("A full cast"):     # a play; mid-sentence here, on its own in the player
+            reader = "a" + reader[1:]
         # Left out = LibriVox when the page or archive is LibriVox's, else none ("" = none, say the author reading)
         source = layer.get("source", "LibriVox" if "librivox" in (layer.get("page", "") + layer.get("archive", "")).lower() else "")
         if source.lower() != "librivox":
