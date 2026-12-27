@@ -41,10 +41,12 @@ def tokens(text):
 
 
 class Blocks(HTMLParser):
-    """Outermost elements with a paragraph or heading ID, with their text. Notes marks are skipped."""
+    """Outermost elements with a paragraph or heading ID, with their text. Notes marks are skipped.
+    names=False also skips the speaker's name at the head of a speech: a full cast doesn't read it out."""
 
-    def __init__(self):
+    def __init__(self, names=True):
         super().__init__(convert_charrefs=True)
+        self.names = names
         self.blocks, self.depth, self.skip = [], 0, 0
 
     VOID = {"br", "img", "hr", "wbr", "input", "meta", "link", "source", "col", "area", "embed", "track"}
@@ -57,10 +59,14 @@ class Blocks(HTMLParser):
             self.depth += 1
         elif BLOCK_ID.match(a.get("id") or ""):
             self.blocks.append([a["id"], ""])
+            self.speech = "speech" in (a.get("class") or "").split()
             self.depth = 1
         if self.skip:
             self.skip += 1
         elif self.depth and tag == "a" and ("noteref" in (a.get("class") or "") or a.get("epub:type") == "noteref"):
+            self.skip = 1
+        elif (self.depth and not self.names and tag == "b" and "persona" in (a.get("class") or "").split()
+              and not self.blocks[-1][1].strip() and self.speech):
             self.skip = 1
 
     def handle_endtag(self, tag):
@@ -77,8 +83,8 @@ class Blocks(HTMLParser):
             self.blocks[-1][1] += data + " "
 
 
-def chapter_blocks(path):
-    p = Blocks()
+def chapter_blocks(path, names=True):
+    p = Blocks(names)
     p.feed(path.read_text(encoding="utf-8"))
     return [(bid, tokens(text)) for bid, text in p.blocks]
 
@@ -132,7 +138,7 @@ def main():
     # The book as one stream.
     chapters, book = [], []
     for ch in manifest["chapters"]:
-        bl = chapter_blocks(book_dir / ch["file"])
+        bl = chapter_blocks(book_dir / ch["file"], rec.get("speaker_names", True))
         start = len(book)
         starts = []
         for bid, tk in bl:
