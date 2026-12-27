@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1862",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/ivan-turgenev/fathers-and-children/constance-garnett",
   "cover": "images/cover.jpg",
@@ -171,10 +171,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Russian paintings of the 1870s beside the moments they suit.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words and foreign phrases, serfdom and the coming emancipation, the “nihilist” and the thinkers the characters name-drop, and provincial Russian life, explained in a line or two, with a few pointers to what Turgenev is doing.",
+      "about": "Old words and foreign phrases, serfdom and its end, the “nihilist” and the thinkers the characters name, and provincial Russian life, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Every name, patronymic, and pet name: tap one to see which Kirsanov, Bazarov, or neighbor you are reading about.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "The cities the characters come from, remember, or go to, from Petersburg to Dresden.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Carriages, drinks, dances, doctors’ terms, and other old or foreign words, in plain English.",
       "ai": true,
       "on": false
     }
@@ -201,12 +234,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -220,5 +281,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
