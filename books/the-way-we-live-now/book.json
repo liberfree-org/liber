@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1875",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anthony-trollope/the-way-we-live-now",
   "cover": "images/cover.jpg",
@@ -627,10 +627,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Lionel Grimston Fawkes’s forty illustrations for the first edition, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "London clubs, the City, Parliament, railway speculation and Victorian money, explained in a line or two.",
+      "about": "London clubs, the City, Parliament, railway speculation, and Victorian money, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -646,9 +654,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Grosvenor Square and the Suffolk lanes to Melmotte’s European past and the railway he promises to build in America. The map button lights up when a page names a place.",
+      "about": "London, Suffolk, and Liverpool, with the far places the talk of money and railways reaches. The map button lights up when a page names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Money, law, card-table, and Suffolk words as Trollope uses them.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -680,6 +697,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -708,6 +729,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -719,5 +748,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

@@ -1,0 +1,437 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "The towns and ports of the story, on a map.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "trail": false,
+ "author": "Christie",
+ "view": {
+  "center": [
+   0.8,
+   50.4
+  ],
+  "zoom": 5.3,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "merlinville",
+   "name": "Merlinville-sur-Mer",
+   "lat": 50.85,
+   "lon": 1.6,
+   "region": "France",
+   "about": "A quiet, newly fashionable seaside town between Boulogne and Calais, home of the Villa Geneviève and the Villa Marguerite.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0040",
+    "c004-p0054",
+    "c006-p0077",
+    "c008-p0052",
+    "c009-p0106",
+    "c012-p0122",
+    "c013-p0024",
+    "c014-p0059",
+    "c016-p0002",
+    "c018-p0053",
+    "c020-p0016",
+    "c021-p0009",
+    "c022-p0005",
+    "c023-p0005",
+    "c026-p0003",
+    "c027-p0005",
+    "c028-p0002",
+    "c029-p0050"
+   ],
+   "first": "c003-p0040"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "about": "The French port for the short crossing to Dover.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c003-p0006",
+    "c004-p0141",
+    "c020-p0019",
+    "c022-p0034",
+    "c023-p0005",
+    "c027-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "France",
+   "about": "A Channel port south of Calais.",
+   "zoom": 7,
+   "named": [
+    "c003-p0076"
+   ],
+   "first": "c003-p0076"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "about": "A cathedral city on the line from Paris to Calais, near the wartime battlefields.",
+   "zoom": 7,
+   "named": [
+    "c002-p0037"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The French capital, a few hours by train from Merlinville.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c004-p0035",
+    "c006-p0103",
+    "c007-p0036",
+    "c009-p0012",
+    "c010-p0019",
+    "c012-p0035",
+    "c014-p0008",
+    "c016-p0004",
+    "c017-p0001",
+    "c021-p0033",
+    "c023-p0020",
+    "c026-p0035",
+    "c027-p0005",
+    "c029-p0060"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "saint-omer",
+   "name": "Saint-Omer",
+   "lat": 50.75,
+   "lon": 2.252,
+   "region": "France",
+   "about": "A town inland from Calais where the magistrate has his office.",
+   "zoom": 7,
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.639,
+   "lon": -1.616,
+   "region": "France",
+   "about": "A port in Normandy where liners for South America called.",
+   "zoom": 7,
+   "named": [
+    "c006-p0103",
+    "c012-p0004",
+    "c016-p0013",
+    "c018-p0070",
+    "c020-p0016",
+    "c026-p0005",
+    "c028-p0015"
+   ],
+   "first": "c006-p0103"
+  },
+  {
+   "id": "lyon",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.836,
+   "region": "France",
+   "about": "A great city of east-central France, spelled Lyon today.",
+   "zoom": 6,
+   "named": [
+    "c017-p0001"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "Where Poirot and Hastings share rooms; trains for the Continent leave from Victoria.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c003-p0052",
+    "c004-p0015",
+    "c023-p0008",
+    "c025-p0071",
+    "c027-p0012",
+    "c029-p0068"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.313,
+   "region": "Britain",
+   "about": "The English port facing Calais.",
+   "zoom": 7,
+   "named": [
+    "c003-p0006",
+    "c023-p0008"
+   ],
+   "first": "c003-p0006"
+  },
+  {
+   "id": "coventry",
+   "name": "Coventry",
+   "lat": 52.408,
+   "lon": -1.511,
+   "region": "Britain",
+   "about": "A city in the English Midlands.",
+   "zoom": 7,
+   "named": [
+    "c023-p0025",
+    "c024-p0004",
+    "c027-p0026"
+   ],
+   "first": "c023-p0025"
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.23,
+   "lon": 2.92,
+   "region": "Elsewhere",
+   "about": "A Belgian port where M. Bex last saw Poirot, in 1909.",
+   "zoom": 7,
+   "named": [
+    "c003-p0010",
+    "c004-p0014"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.604,
+   "lon": -58.382,
+   "region": "Elsewhere",
+   "about": "The capital of Argentina.",
+   "zoom": 4,
+   "named": [
+    "c003-p0087",
+    "c006-p0101",
+    "c012-p0011",
+    "c021-p0037",
+    "c022-p0007",
+    "c023-p0005"
+   ],
+   "first": "c003-p0087"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "lat": -33.449,
+   "lon": -70.669,
+   "region": "Elsewhere",
+   "about": "The capital of Chile, where M. Renauld says he spent several years.",
+   "zoom": 4,
+   "named": [
+    "c003-p0042",
+    "c005-p0024",
+    "c006-p0105",
+    "c008-p0092",
+    "c010-p0012",
+    "c011-p0019",
+    "c012-p0011",
+    "c013-p0039",
+    "c021-p0072"
+   ],
+   "first": "c003-p0042"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c002-p0052",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0042",
+   "kind": "mention",
+   "place": "santiago"
+  },
+  {
+   "at": "c003-p0083",
+   "kind": "route",
+   "route": [
+    "london",
+    "dover",
+    "calais",
+    "merlinville"
+   ],
+   "label": "Poirot and Hastings cross to France"
+  },
+  {
+   "at": "c003-p0121",
+   "kind": "scene",
+   "place": "merlinville"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "mention",
+   "place": "ostend"
+  },
+  {
+   "at": "c006-p0103",
+   "kind": "mention",
+   "place": "cherbourg"
+  },
+  {
+   "at": "c006-p0103",
+   "kind": "mention",
+   "place": "buenos-aires"
+  },
+  {
+   "at": "c014-p0035",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "mention",
+   "place": "lyon"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "merlinville"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "route",
+   "route": [
+    "merlinville",
+    "calais",
+    "dover",
+    "london"
+   ],
+   "label": "Back to England"
+  },
+  {
+   "at": "c023-p0026",
+   "kind": "scene",
+   "place": "coventry"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "saint-omer"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "dover",
+    "calais",
+    "saint-omer"
+   ],
+   "label": "Return to France"
+  },
+  {
+   "at": "c025-p0094",
+   "kind": "scene",
+   "place": "merlinville"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "saint-omer"
+  },
+  {
+   "at": "c028-p0026",
+   "kind": "scene",
+   "place": "merlinville"
+  },
+  {
+   "at": "c029-p0068",
+   "kind": "scene",
+   "place": "london"
+  }
+ ]
+}

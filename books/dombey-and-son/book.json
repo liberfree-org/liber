@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1848",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/dombey-and-son",
   "cover": "images/cover.jpg",
@@ -414,10 +414,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Phiz’s etchings for the first edition, each beside the moment it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Money, ships’ instruments, the City of London, the new railways and the words of the 1840s, explained in a line or two.",
+      "about": "Money, carriages, ships, the City, the new railways, and Dickens’s allusions, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -425,7 +433,24 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The Dombeys, the Wooden Midshipman, the firm and the school. Tap a name to see who they are.",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "London from the West End to the docks, with Brighton, Leamington, and the road abroad.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, nautical, and legal words; tap an underlined word for its meaning.",
       "ai": true,
       "on": false
     },
@@ -459,8 +484,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -479,6 +512,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -490,5 +535,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

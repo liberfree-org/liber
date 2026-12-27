@@ -1,0 +1,601 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Trollope",
+ "today": "world",
+ "trail": false,
+ "description": "Allington and Guestwick, Courcy Castle and Barchester, and the London of clerks and clubs.",
+ "start": "allington",
+ "view": {
+  "center": [
+   -0.9,
+   51.3
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 9,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "allington",
+   "Allington and Guestwick",
+   [
+    "Allington"
+   ]
+  ],
+  [
+   "barsetshire",
+   "Barsetshire",
+   [
+    "Barsetshire"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "allington",
+   "name": "Allington",
+   "lat": 51.25,
+   "lon": -2.15,
+   "region": "Allington",
+   "names": [
+    "Allington"
+   ],
+   "about": "The Dales’ village, with its Great House and Small House. Invented; placed roughly in the county next to Barsetshire.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "guestwick",
+   "name": "Guestwick",
+   "lat": 51.23,
+   "lon": -2.19,
+   "region": "Allington",
+   "names": [
+    "Guestwick"
+   ],
+   "about": "The market town near Allington, with the railway station and Mrs. Eames’s house. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "manor",
+   "name": "Guestwick Manor",
+   "lat": 51.215,
+   "lon": -2.165,
+   "region": "Allington",
+   "names": [
+    "Guestwick Manor"
+   ],
+   "about": "Lord De Guest’s house, park, and woods. Invented; placed roughly.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "courcy",
+   "name": "Courcy Castle",
+   "lat": 51.13,
+   "lon": -1.9,
+   "region": "Barsetshire",
+   "names": [
+    "Courcy Castle"
+   ],
+   "about": "The seat of the De Courcys, in the county next to Allington’s. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "barchester",
+   "name": "Barchester",
+   "lat": 51.07,
+   "lon": -1.8,
+   "region": "Barsetshire",
+   "names": [
+    "Barchester"
+   ],
+   "about": "Trollope’s cathedral city. Invented; placed roughly where Salisbury stands.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "burton",
+   "name": "Burton Crescent",
+   "lat": 51.5268,
+   "lon": -0.1263,
+   "region": "London",
+   "names": [
+    "Burton Crescent"
+   ],
+   "about": "Mrs. Roper’s boardinghouse stands here, in Bloomsbury. The street is now Cartwright Gardens.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "somerset",
+   "name": "Somerset House",
+   "lat": 51.5111,
+   "lon": -0.1171,
+   "region": "London",
+   "names": [
+    "Somerset House"
+   ],
+   "about": "The great public building on the Strand where Johnny Eames’s tax office is.",
+   "zoom": 15
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5045,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "Whitehall"
+   ],
+   "about": "The street of government offices, where Crosbie’s General Committee Office is.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "mount",
+   "name": "Mount Street",
+   "lat": 51.5101,
+   "lon": -0.1505,
+   "region": "London",
+   "names": [
+    "Mount Street"
+   ],
+   "about": "A smart Mayfair address, where Crosbie has his lodgings.",
+   "zoom": 15
+  },
+  {
+   "id": "jermyn",
+   "name": "Jermyn Street",
+   "lat": 51.5087,
+   "lon": -0.1367,
+   "region": "London",
+   "names": [
+    "Jermyn Street",
+    "Pawkins’s"
+   ],
+   "about": "A street of gentlemen’s hotels off Piccadilly. Pawkins’s hotel is invented.",
+   "zoom": 15
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5166,
+   "lon": -0.1769,
+   "region": "London",
+   "names": [
+    "Paddington",
+    "Great Western"
+   ],
+   "about": "The London end of the Great Western Railway, the line to Guestwick.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "stjohns",
+   "name": "Hamilton Terrace, St. John’s Wood",
+   "lat": 51.531,
+   "lon": -0.179,
+   "region": "London",
+   "names": [
+    "Hamilton Terrace",
+    "St. John’s Wood"
+   ],
+   "about": "A district of comfortable villas, where the Gazebees live.",
+   "zoom": 14
+  },
+  {
+   "id": "portman",
+   "name": "Portman Square",
+   "lat": 51.5162,
+   "lon": -0.1567,
+   "region": "London",
+   "names": [
+    "Portman Square"
+   ],
+   "about": "The De Courcys’ London house is here, north of Oxford Street.",
+   "zoom": 15
+  },
+  {
+   "id": "crescent",
+   "name": "Princess Royal Crescent",
+   "lat": 51.5135,
+   "lon": -0.18,
+   "region": "London",
+   "names": [
+    "Princess Royal Crescent"
+   ],
+   "about": "A new and showy street near Hyde Park. Invented; placed roughly in Bayswater.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5092,
+   "lon": -0.1388,
+   "region": "London",
+   "names": [
+    "Albany"
+   ],
+   "about": "Gentlemen’s chambers off Piccadilly, where Mr. Palliser lives.",
+   "zoom": 15
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.169,
+   "region": "Beyond",
+   "names": [
+    "Folkestone"
+   ],
+   "about": "A port and seaside town on the Kent coast.",
+   "zoom": 10
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.4619,
+   "lon": -3.5253,
+   "region": "Beyond",
+   "names": [
+    "Torquay"
+   ],
+   "about": "A mild Devon resort, where Colonel Dale and Lady Fanny live.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "allington"
+  ],
+  [
+   4,
+   null,
+   "burton"
+  ],
+  [
+   5,
+   null,
+   "burton"
+  ],
+  [
+   5,
+   "On the very first day of his arrival",
+   "allington"
+  ],
+  [
+   10,
+   null,
+   "burton"
+  ],
+  [
+   12,
+   null,
+   "allington"
+  ],
+  [
+   13,
+   null,
+   "guestwick"
+  ],
+  [
+   14,
+   null,
+   "manor"
+  ],
+  [
+   15,
+   null,
+   "allington"
+  ],
+  [
+   16,
+   null,
+   "guestwick"
+  ],
+  [
+   17,
+   null,
+   "courcy"
+  ],
+  [
+   19,
+   null,
+   "allington"
+  ],
+  [
+   20,
+   null,
+   "allington"
+  ],
+  [
+   20,
+   "summoned to the Manor House",
+   "manor"
+  ],
+  [
+   22,
+   null,
+   "manor"
+  ],
+  [
+   23,
+   null,
+   "courcy"
+  ],
+  [
+   25,
+   null,
+   "mount"
+  ],
+  [
+   26,
+   null,
+   "allington"
+  ],
+  [
+   26,
+   "The squire at last decided that he would go",
+   "courcy"
+  ],
+  [
+   27,
+   null,
+   "courcy"
+  ],
+  [
+   28,
+   null,
+   "whitehall"
+  ],
+  [
+   29,
+   null,
+   "burton"
+  ],
+  [
+   30,
+   null,
+   "allington"
+  ],
+  [
+   32,
+   null,
+   "jermyn"
+  ],
+  [
+   33,
+   null,
+   "allington"
+  ],
+  [
+   34,
+   null,
+   "manor"
+  ],
+  [
+   34,
+   "He got into the train at Guestwick",
+   "guestwick"
+  ],
+  [
+   34,
+   "when the carriages reached Paddington",
+   "paddington"
+  ],
+  [
+   35,
+   null,
+   "whitehall"
+  ],
+  [
+   36,
+   null,
+   "somerset"
+  ],
+  [
+   37,
+   null,
+   "allington"
+  ],
+  [
+   40,
+   null,
+   "stjohns"
+  ],
+  [
+   41,
+   null,
+   "burton"
+  ],
+  [
+   42,
+   null,
+   "allington"
+  ],
+  [
+   44,
+   null,
+   "allington"
+  ],
+  [
+   45,
+   null,
+   "portman"
+  ],
+  [
+   46,
+   null,
+   "somerset"
+  ],
+  [
+   47,
+   null,
+   "somerset"
+  ],
+  [
+   48,
+   null,
+   "crescent"
+  ],
+  [
+   49,
+   null,
+   "allington"
+  ],
+  [
+   51,
+   null,
+   "somerset"
+  ],
+  [
+   52,
+   null,
+   "manor"
+  ],
+  [
+   53,
+   null,
+   "allington"
+  ],
+  [
+   55,
+   null,
+   "portman"
+  ],
+  [
+   56,
+   null,
+   "portman"
+  ],
+  [
+   57,
+   null,
+   "allington"
+  ],
+  [
+   59,
+   null,
+   "paddington"
+  ],
+  [
+   60,
+   null,
+   "allington"
+  ],
+  [
+   16,
+   "full service at the cathedral",
+   "barchester"
+  ],
+  [
+   21,
+   "loud bellowing of a bull",
+   "manor"
+  ],
+  [
+   43,
+   null,
+   "albany"
+  ],
+  [
+   50,
+   null,
+   "allington"
+  ],
+  [
+   54,
+   null,
+   "manor"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "Crosbie’s way from Guestwick lay",
+   [
+    "guestwick",
+    "barchester",
+    "courcy"
+   ],
+   "Crosbie’s journey to Courcy"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "were still living at Torquay",
+   "torquay"
+  ],
+  [
+   2,
+   "His lodgings in Mount Street",
+   "mount"
+  ],
+  [
+   2,
+   "his dingy room in Somerset House",
+   "somerset"
+  ],
+  [
+   5,
+   "Great Western station at Paddington",
+   "paddington"
+  ],
+  [
+   25,
+   "Albert Villa, you know",
+   "stjohns"
+  ],
+  [
+   45,
+   "carried away to the Folkestone railway station",
+   "folkestone"
+  ]
+ ]
+}
