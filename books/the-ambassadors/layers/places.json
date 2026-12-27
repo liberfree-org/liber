@@ -1,0 +1,408 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Strether’s road from Chester to Paris, his days out, and the American towns behind him.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chester",
+ "author": "James",
+ "view": {
+  "center": [
+   -1,
+   49
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "England",
+   "about": "Where Strether’s ship lands him.",
+   "named": [
+    "c003-p0001",
+    "c005-p0006",
+    "c041-p0079"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "chester",
+   "name": "Chester",
+   "lat": 53.19,
+   "lon": -2.89,
+   "region": "England",
+   "about": "An old walled city, where the story opens and Strether meets Maria Gostrey.",
+   "major": true,
+   "named": [
+    "c001-p0011",
+    "c003-p0001",
+    "c004-p0004",
+    "c005-p0016",
+    "c008-p0001",
+    "c011-p0043",
+    "c026-p0084",
+    "c037-p0002",
+    "c041-p0164"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "England",
+   "about": "A short stay on the way to Paris.",
+   "named": [
+    "c001-p0013",
+    "c003-p0002",
+    "c004-p0040",
+    "c005-p0014",
+    "c007-p0001",
+    "c008-p0001",
+    "c010-p0011",
+    "c024-p0012",
+    "c041-p0164",
+    "c048-p0002",
+    "c049-p0001"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "France",
+   "about": "Where Chad Newsome has settled, and where most of the novel takes place.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c003-p0014",
+    "c007-p0022",
+    "c008-p0001",
+    "c010-p0002",
+    "c011-p0026",
+    "c013-p0004",
+    "c014-p0030",
+    "c016-p0004",
+    "c018-p0017",
+    "c020-p0002",
+    "c025-p0001",
+    "c026-p0075",
+    "c028-p0005",
+    "c029-p0005",
+    "c030-p0002",
+    "c032-p0041",
+    "c033-p0035",
+    "c034-p0001",
+    "c036-p0002",
+    "c037-p0002",
+    "c040-p0002",
+    "c041-p0034",
+    "c042-p0002",
+    "c043-p0003",
+    "c045-p0002",
+    "c047-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.11,
+   "region": "France",
+   "about": "A French port on the English Channel, where steamers from New York call.",
+   "named": [
+    "c028-p0006"
+   ],
+   "first": "c028-p0006"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.45,
+   "lon": 1.49,
+   "region": "France",
+   "about": "A cathedral town, one of Strether’s days out.",
+   "named": [
+    "c028-p0003"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.4,
+   "lon": 2.7,
+   "region": "France",
+   "about": "A palace and forest south of Paris.",
+   "named": [
+    "c028-p0003"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.44,
+   "lon": 1.1,
+   "region": "France",
+   "about": "The old capital of Normandy, where Strether takes an overnight trip.",
+   "named": [
+    "c028-p0003"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.55,
+   "lon": 7.02,
+   "region": "France",
+   "about": "A resort on the south coast, where Chad is when Strether first calls.",
+   "named": [
+    "c010-p0003",
+    "c011-p0040"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "mentone",
+   "name": "Menton",
+   "lat": 43.78,
+   "lon": 7.5,
+   "region": "France",
+   "about": "A winter resort on the south coast of France, by the Italian border.",
+   "named": [
+    "c024-p0002",
+    "c047-p0025"
+   ],
+   "first": "c024-p0002"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2,
+   "lon": 6.15,
+   "region": "Switzerland",
+   "about": "A Swiss city, part of Maria Gostrey’s past.",
+   "named": [
+    "c018-p0015"
+   ],
+   "first": "c018-p0015"
+  },
+  {
+   "id": "woollett",
+   "name": "Woollett",
+   "lat": 42.3,
+   "lon": -71.8,
+   "region": "America",
+   "about": "The Newsomes’ manufacturing town in Massachusetts. James invented it; the spot on the map is arbitrary.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c003-p0020",
+    "c004-p0009",
+    "c005-p0015",
+    "c007-p0003",
+    "c008-p0002",
+    "c010-p0073",
+    "c011-p0046",
+    "c013-p0003",
+    "c014-p0004",
+    "c016-p0002",
+    "c017-p0007",
+    "c021-p0003",
+    "c024-p0005",
+    "c025-p0009",
+    "c026-p0001",
+    "c028-p0003",
+    "c029-p0003",
+    "c030-p0010",
+    "c032-p0037",
+    "c033-p0008",
+    "c034-p0001",
+    "c036-p0009",
+    "c037-p0002",
+    "c038-p0023",
+    "c040-p0068",
+    "c042-p0003",
+    "c043-p0006",
+    "c045-p0003",
+    "c047-p0003",
+    "c049-p0012"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "milrose",
+   "name": "Milrose",
+   "lat": 41.6,
+   "lon": -72.7,
+   "region": "America",
+   "about": "Waymarsh’s town in Connecticut, invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0001",
+    "c007-p0001",
+    "c025-p0002",
+    "c028-p0001",
+    "c033-p0008",
+    "c037-p0025"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "America",
+   "about": "Where Strether once saw a landscape he could not afford to buy.",
+   "named": [
+    "c007-p0002",
+    "c010-p0023",
+    "c016-p0069",
+    "c042-p0001"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "America",
+   "about": "A great American port, with steamers to France.",
+   "named": [
+    "c016-p0004",
+    "c028-p0006"
+   ],
+   "first": "c016-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "chester"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "chester"
+   ],
+   "label": "Landing to the meeting place"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "milrose"
+  },
+  {
+   "at": "c003-p0020",
+   "kind": "mention",
+   "place": "woollett"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "chester",
+    "london",
+    "paris"
+   ],
+   "label": "Chester to Paris by way of London"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "cannes"
+  },
+  {
+   "at": "c018-p0015",
+   "kind": "mention",
+   "place": "geneva"
+  },
+  {
+   "at": "c024-p0002",
+   "kind": "mention",
+   "place": "mentone"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "chartres"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "fontainebleau"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "rouen"
+  },
+  {
+   "at": "c028-p0006",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "havre",
+    "paris"
+   ],
+   "label": "The Pococks’ crossing"
+  },
+  {
+   "at": "c042-p0001",
+   "kind": "mention",
+   "place": "boston"
+  }
+ ]
+}
