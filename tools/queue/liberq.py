@@ -287,6 +287,12 @@ def about(slug, man, src, layers):
                 + (f", translated by {' and '.join(t)}" if t else "") + f". Text from <a href=\"{man['source']}\">Project Gutenberg</a>. "
                 "Only the public-domain text was used: the transcribers’ header, licence and added matter are left out."
                 + (f" {extra}" if extra else ""))
+    elif "standardebooks.org" not in man.get("source", "") and (pg := Path("catalog/gutenberg") / f"{slug}.json").exists():
+        # read from library scans or another transcription: the config's own words say where the text comes from
+        host = "the Internet Archive" if "archive.org" in man["source"] else "the source"
+        text = (f"<strong>Text.</strong> {' and '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
+                + (f", translated by {' and '.join(t)}" if t else "")
+                + f". {json.loads(pg.read_text(encoding='utf-8')).get('about', '')} <a href=\"{man['source']}\">See it at {host}</a>.").replace("  ", " ")
     st = Path("tools") / slug / "store.json"          # "text_note": a word on the edition (a split, a joined volume)
     if st.exists() and (note := json.loads(st.read_text(encoding="utf-8")).get("text_note")):
         text += f" {note}"
