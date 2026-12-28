@@ -10,6 +10,7 @@ import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
 import { isOutside, problems } from "./outside.mjs";
+import { COUNT, MAP_CODE, mapTemplate, streamBook } from "./stream.mjs";
 import { AWARD, WINNERS, monthName } from "../tools/site/award.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -60,9 +61,6 @@ const BOOKS_ON_R2 = process.env.BOOKS_ON_R2 === "1";
 // Pictures, covers and map tiles are not in git: fetch them from R2 by fingerprint (tools/media.mjs).
 // Store covers always; every book's pictures only when this build makes the books.
 await pull(BOOKS_ON_R2 ? [join(here, "site", "covers")] : mediaFolders().map((f) => join(here, "..", f)));
-const SYNC = '<script defer src="/shelf/sync.js"></script>';
-// Bookstream's free account (quotes, notes backup and sharing): Bookstream pages only, never in book sources or .liber files.
-const ACCOUNT = '<script defer src="/account.js"></script>';
 // Framed (the Bookstream connector in Claude, whose sandbox blocks new tabs and Stripe refuses frames): same-site
 // "new tab" links open in place; other sites and checkout go to the parent (store/worker/mcp.js), which asks
 // Claude to open them in the browser (ui/open-link). Unframed pages are unchanged.
@@ -72,12 +70,6 @@ const FRAMED = `<script>(function(){if(top===self)return;function out(u){parent.
   `addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form.buy"))return;e.preventDefault();` +
   `out(location.origin+"/api/checkout?book="+encodeURIComponent(f.elements.book.value))},true)})()</script>`;
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
-// Adds one to the book's daily total (store/worker/count.js): a book page opened, its /books/ page opened, or a shared line
-// opened (the reader fires liber:shared-open). Sends the book and the kind, nothing about the reader. Automated browsers
-// (navigator.webdriver: our own site tests) aren't counted. Bookstream pages only, never in book sources or .liber files.
-const COUNT = '<script>(function(){if(navigator.webdriver)return;var p=location.pathname.split("/"),s=p[1]==="books";' +
-  'function c(k){try{navigator.sendBeacon("/api/count",JSON.stringify({slug:s?p[2]:p[1],kind:k}))}catch(e){}}c(s?"store":"read");' +
-  'document.addEventListener("liber:shared-open",function(e){c(e.detail&&e.detail.kind==="quote"?"share_quote":"share_paragraph")})})()</script>';
 // The same for a reading path's page: adds one to the path's daily total. Which path, nothing about the reader.
 const pathCount = (slug) => `<script>if(!navigator.webdriver)try{navigator.sendBeacon("/api/count",'${JSON.stringify({ slug, kind: "path" })}')}catch(e){}</script>`;
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
@@ -138,53 +130,8 @@ if (!BOOKS_ON_R2) {
   if (noCover.length) { console.error(`covers: not publishing. No cover for ${noCover.join(", ")}. Run: node tools/covers/make-covers.mjs <slug>`); process.exit(1); }
 }
 
-// The map code every book's map/ folder should carry (the queue copies the same template into new books).
-const MAP_TEMPLATE = join(booksDir, "around-the-world-in-eighty-days", "map");
-const MAP_CODE = ["liber-map.js", "basemap.json"];
-// ---------- Home Screen ----------
-// "Add to Home Screen" saves the page that is open, and every chapter is its own page. Without a manifest, iOS
-// keeps the app to that one address: turning to the next chapter drops into a browser sheet with Safari's
-// toolbar along the bottom. Each book's manifest opens the book's contents page and claims the whole site
-// (scope "/"), so chapters, other books and the store all stay full screen; the contents page then goes
-// straight on to where the reader stopped (the place liber.js keeps under "liber:/<slug>/place").
-const appManifest = (b) => ({
-  name: `${b.title} · Bookstream`,
-  short_name: b.title,
-  id: `/${b.slug}/`,
-  start_url: `/${b.slug}/?app=1`,
-  scope: "/",
-  display: "standalone",
-  background_color: "#fbf8f2",
-  theme_color: "#fbf8f2",
-  icons: [{ src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-});
-const RESUME = `<script>(function(){try{if(!/[?&]app=1/.test(location.search))return;` +
-  `var p=JSON.parse(localStorage.getItem("liber:"+location.pathname.replace(/[^/]*$/,"")+"place")||"null");` +
-  `if(p&&/^ch-[0-9]+\\.html$/.test(p.file))location.replace(p.file);}catch(e){}})();</script>`;
-const homeScreen = (b, f) => [
-  '<link rel="manifest" href="manifest.json">',
-  '<meta name="apple-mobile-web-app-capable" content="yes">',
-  '<meta name="mobile-web-app-capable" content="yes">',
-  `<meta name="apple-mobile-web-app-title" content="${esc(appManifest(b).short_name)}">`,
-  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-  ...(f === "index.html" ? [RESUME] : []),
-].join("\n");
-
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
-for (const b of BOOKS_ON_R2 ? [] : ourBooks) {
-  cpSync(join(booksDir, b.slug), join(dist, b.slug), { recursive: true });
-  // Every story map runs the newest map code and style, even in a book copied before a map fix landed.
-  for (const f of MAP_CODE) if (existsSync(join(dist, b.slug, "map", f))) cpSync(join(MAP_TEMPLATE, f), join(dist, b.slug, "map", f));
-  // A book saved to the Home Screen opens as an app (see homeScreen above).
-  writeFileSync(join(dist, b.slug, "manifest.json"), JSON.stringify(appManifest(b), null, 2) + "\n");
-  // Daily totals (COUNT) and sync on the streamed pages only; book sources and .liber files stay script-free.
-  for (const f of readdirSync(join(dist, b.slug))) {
-    if (!f.endsWith(".html")) continue;
-    const p = join(dist, b.slug, f);
-    // Sync across devices (only does anything once the reader has paired this device; see books/read/sync.js).
-    writeFileSync(p, readFileSync(p, "utf8").replace("</head>", COUNT + "\n" + SYNC + "\n" + ACCOUNT + "\n" + homeScreen(b, f) + "\n</head>"));
-  }
-}
+for (const b of BOOKS_ON_R2 ? [] : ourBooks) streamBook(b, booksDir, dist);
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
 // preview link can show a book before it is in the catalog. Production never serves them from here.
 if (process.env.VERCEL_ENV === "preview") {
@@ -217,7 +164,7 @@ cpSync(join(booksDir, "extensions"), join(dist, "extensions"), { recursive: true
 // Browsers keep each site's storage apart, so this is a second shelf; each offers the other.
 // (Restored: PR 43 dropped it by accident.)
 cpSync(join(booksDir, "read"), join(dist, "shelf"), { recursive: true });
-for (const f of MAP_CODE) cpSync(join(MAP_TEMPLATE, f), join(dist, "shelf", "map", f)); // kept books get the newest map code (see shelf sw.js)
+for (const f of MAP_CODE) cpSync(join(mapTemplate(booksDir), f), join(dist, "shelf", "map", f)); // kept books get the newest map code (see shelf sw.js)
 { // Same app as liberfree.org/read; here it is Bookstream's shelf, so the tab says so.
   const f = join(dist, "shelf", "index.html");
   writeFileSync(f, readFileSync(f, "utf8").replace(/<title>[^<]*<\/title>/, "<title>Your shelf · Bookstream</title>").replace("<h1>LIBER</h1>", "<h1>BOOKSTREAM</h1>")
