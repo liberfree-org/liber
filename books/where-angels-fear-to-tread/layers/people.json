@@ -15,7 +15,7 @@
    "names": [
     "Mrs. Herriton"
    ],
-   "about": "The widowed head of the Herriton household at Sawston. She is capable, calm and relentless about her family’s name, and governs everyone around her by tact.",
+   "about": "The widowed head of the Herriton household at Sawston. She is capable, calm, and relentless about her family’s name, and governs everyone around her by tact.",
    "first": "c001-p0001"
   },
   {
@@ -35,7 +35,7 @@
    "names": [
     "Harriet"
    ],
-   "about": "Philip’s unmarried sister. She is pious, patriotic and suspicious of foreigners, and has never been to Italy.",
+   "about": "Philip’s unmarried sister. She is pious, patriotic, and suspicious of foreigners.",
    "first": "c001-p0001"
   },
   {
@@ -66,7 +66,7 @@
     "Lilia",
     "Mrs. Charles"
    ],
-   "about": "Charles’s widow, pretty, lively and not clever. She has chafed under her in-laws for ten years and sets off for Italy for a change of scene.",
+   "about": "Charles’s widow, pretty, lively, and not clever. She has chafed under her in-laws for ten years and sets off for Italy for a change of scene.",
    "first": "c001-p0001"
   },
   {
@@ -110,7 +110,7 @@
    "names": [
     "Mr. Abbott"
    ],
-   "about": "Miss Abbott’s father, who lives a few streets from the Herritons. He is a fussy neighbour.",
+   "about": "Miss Abbott’s father, who lives a few streets from the Herritons. He is a fussy neighbor.",
    "first": "c001-p0085"
   },
   {
@@ -122,7 +122,7 @@
     "Signor Carella",
     "Carella"
    ],
-   "about": "A young man of Monteriano, the son of the local dentist. He is handsome, vain and warm-hearted, and lives by the customs of his town.",
+   "about": "A young man of Monteriano. He is handsome, vain, and warm-hearted, and lives by the customs of his town.",
    "first": "c002-p0024"
   },
   {
@@ -142,7 +142,7 @@
    "names": [
     "Spiridione"
    ],
-   "about": "A customs officer at Monteriano, and one of Gino’s friends. He is full of grand talk and sly practical advice.",
+   "about": "A customs officer stationed at Chiasso, on the Swiss border, and a very dear friend of Gino’s. He is full of grand talk and worldly advice.",
    "first": "c003-p0057"
   }
  ],
@@ -155,12 +155,14 @@
     "mrs-herriton"
    ],
    "children": [
+    "charles",
     "philip",
-    "harriet",
-    "irma"
+    "harriet"
    ],
-   "note": "A respectable family in a small English town, with Charles and his widow Lilia attached to it.",
-   "also": []
+   "note": "A respectable family in a small English town. Irma is Charles and Lilia’s daughter.",
+   "also": [
+    "irma"
+   ]
   },
   {
    "id": "theobald",
@@ -170,11 +172,12 @@
     "mrs-theobald"
    ],
    "children": [
-    "lilia",
-    "kingcroft"
+    "lilia"
    ],
    "note": "Lilia’s mother in the north of England and the suitor she left behind.",
-   "also": []
+   "also": [
+    "kingcroft"
+   ]
   },
   {
    "id": "abbott",
@@ -186,7 +189,7 @@
    "children": [
     "abbott"
    ],
-   "note": "Neighbours of the Herritons.",
+   "note": "Neighbors of the Herritons.",
    "also": []
   },
   {
@@ -201,15 +204,18 @@
    ],
    "note": "The townspeople of the hill town where most of the story takes place.",
    "also": []
-  },
-  {
-   "id": "others",
-   "title": "Others",
-   "parents": [],
-   "children": [
-    "charles"
-   ]
   }
  ],
- "marriages": []
+ "marriages": [
+  {
+   "a": "charles",
+   "b": "lilia",
+   "ch": 1
+  },
+  {
+   "a": "gino",
+   "b": "lilia",
+   "ch": 2
+  }
+ ]
 }

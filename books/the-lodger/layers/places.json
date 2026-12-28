@@ -8,21 +8,49 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "marylebone",
+ "trail": false,
  "author": "Lowndes",
  "view": {
   "center": [
-   -0.14,
-   51.52
+   -0.155,
+   51.515
   ],
-  "zoom": 9,
+  "zoom": 12,
   "minZoom": 2,
   "maxBounds": null,
-  "placeZoom": 7,
-  "overviewZoom": 9
+  "placeZoom": 13,
+  "overviewZoom": 11
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
  },
  "places": [
   {
@@ -55,7 +83,7 @@
    "lat": 51.5309,
    "lon": -0.1233,
    "region": "London",
-   "about": "The railway district north of the centre, where the killings are discovered and where an inquest is held. About a mile and a half from the Buntings’ door.",
+   "about": "The railway district north of the center, scene of some of the killings and of an inquest. About a mile and a half from the Buntings’ door.",
    "zoom": 14,
    "named": [
     "c002-p0024",
@@ -168,7 +196,7 @@
    "lat": 51.5126,
    "lon": -0.305,
    "region": "Suburbs",
-   "about": "A growing suburb to the west, some miles out of the centre.",
+   "about": "A growing suburb to the west, some miles out of the center.",
    "zoom": 12,
    "named": [
     "c018-p0075",

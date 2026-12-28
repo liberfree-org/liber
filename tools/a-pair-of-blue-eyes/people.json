@@ -5,20 +5,19 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of Endelstow and its neighbours, by where they belong. Tap a name to read where that person first appears. Nothing here tells you how the story ends.",
+ "lede": "The people of the story, by household and place; tap a name to see who they are.",
  "families": [
   {
    "id": "swancourt",
    "title": "The Swancourts",
-   "place": "Endelstow Vicarage; later The Crags, Endelstow",
+   "place": "Endelstow Vicarage",
    "parents": [
-    "rev-swancourt",
-    "charlotte"
+    "rev-swancourt"
    ],
    "children": [
     "elfride"
    ],
-   "note": "A widowed vicar and his daughter on the Cornish coast, joined by a new Mrs. Swancourt.",
+   "note": "The vicar of a remote Cornish parish and his only daughter.",
    "also": []
   },
   {
@@ -26,25 +25,36 @@
    "title": "The Swancourt household",
    "place": "Endelstow Vicarage",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "The servants who keep the vicarage running, and who see much of what goes on.",
+   "also": [
     "unity",
     "worm"
-   ],
-   "note": "The servants who keep the vicarage running, and who see most of what goes on.",
-   "also": []
+   ]
+  },
+  {
+   "id": "london",
+   "title": "From London",
+   "place": "London",
+   "parents": [],
+   "children": [],
+   "note": "People whose working lives are in London, and whose business or friendships reach down to Cornwall.",
+   "also": [
+    "stephen",
+    "knight",
+    "hewby"
+   ]
   },
   {
    "id": "smith",
-   "title": "The Smiths",
+   "title": "John and Jane Smith",
    "place": "A cottage by the river under the park wall, East Endelstow",
    "parents": [
     "john",
     "jane"
    ],
-   "children": [
-    "stephen"
-   ],
-   "note": "A mason’s family of the parish. Their only son has gone up in the world.",
+   "children": [],
+   "note": "A master-mason of the parish and his wife.",
    "also": []
   },
   {
@@ -59,34 +69,23 @@
     "mary",
     "kate"
    ],
-   "note": "The lord of the manor and his young family, in the big house of the neighbourhood.",
-   "also": []
-  },
-  {
-   "id": "knight",
-   "title": "Henry Knight",
-   "place": "Bede’s Inn, London",
-   "parents": [],
-   "children": [
-    "knight"
-   ],
-   "note": "A London writer who has not yet been to Endelstow.",
+   "note": "The lord of the manor and his young family, in the great house of the neighborhood.",
    "also": []
   },
   {
    "id": "parish",
-   "title": "The parish and the church",
+   "title": "Neighbors and parishioners",
    "place": "Endelstow and Castle Boterel",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "People of the district who come and go around the church, the carrier’s road, and the manor house next door.",
+   "also": [
+    "charlotte",
     "jethway",
     "martin",
     "lickpan",
-    "hewby",
     "glim"
-   ],
-   "note": "The people who come and go around the church, the carrier’s road and the building works.",
-   "also": []
+   ]
   }
  ],
  "marriages": [
@@ -129,18 +128,18 @@
     "the vicar",
     "Parson Swancourt"
    ],
-   "about": "Vicar of Endelstow and a widower. He is hearty, a little deaf, subject to gout, and very conscious of old family and good connections."
+   "about": "Vicar of Endelstow and a widower. He is hearty, a little deaf, troubled by gout, and very conscious of old family and good connections."
   },
   {
    "id": "charlotte",
    "name": "Charlotte Troyton",
-   "family": "swancourt",
+   "family": "parish",
    "names": [
     "Mrs. Troyton",
     "Charlotte Troyton",
     "Mrs. Swancourt"
    ],
-   "about": "A wealthy widow who lives in London and owns land in the district. She has views on how young people should be managed."
+   "about": "A rich widow who has lately inherited the old manor house next to the vicarage, and who also has a house in London."
   },
   {
    "id": "unity",
@@ -159,18 +158,19 @@
     "William Worm",
     "Worm"
    ],
-   "about": "The vicar’s dazed odd-job man and gardener, who has a countryman’s voice and a habit of laughing at his own remarks."
+   "about": "The vicar’s odd-job man, who complains of a noise in his head like fish frying and calls himself a poor wambling man."
   },
   {
    "id": "stephen",
    "name": "Stephen Smith",
-   "family": "smith",
+   "family": "london",
    "names": [
     "Stephen Smith",
     "Stephen",
-    "Smith"
+    "Smith",
+    "Mr. Smith"
    ],
-   "about": "A young architect’s assistant sent from London to survey the church. Fair-haired, gentle and anxious to get on, with a past he is not quick to explain."
+   "about": "A young architect’s assistant sent from London to survey the church. Fair-haired, gentle, and anxious to get on, with a past he is not quick to explain."
   },
   {
    "id": "john",
@@ -178,11 +178,10 @@
    "family": "smith",
    "names": [
     "John Smith",
-    "Mr. Smith",
     "Master Smith",
     "Jack Smith"
    ],
-   "about": "Lord Luxellian’s master-mason, a skilled and independent craftsman who has built much of the neighbourhood."
+   "about": "Lord Luxellian’s master-mason, a skilled and independent craftsman who has built much of the neighborhood."
   },
   {
    "id": "jane",
@@ -192,12 +191,12 @@
     "Jane Smith",
     "Mrs. Smith"
    ],
-   "about": "The master-mason’s wife, who is proud of her son and a little in awe of the gentry."
+   "about": "John Smith’s wife, sharp-tongued, practical, and full of views on who is good enough for whom."
   },
   {
    "id": "knight",
    "name": "Henry Knight",
-   "family": "knight",
+   "family": "london",
    "names": [
     "Henry Knight",
     "Mr. Knight",
@@ -215,7 +214,7 @@
     "Luxellian",
     "Spenser Hugo Luxellian"
    ],
-   "about": "The peer of Endelstow House, who is away on business much of the time."
+   "about": "The peer of Endelstow House and patron of the vicar’s living, a good-looking man with a pleasant laugh."
   },
   {
    "id": "lady-lux",
@@ -224,7 +223,7 @@
    "names": [
     "Lady Luxellian"
    ],
-   "about": "Lord Luxellian’s wife, who lives mostly out of sight in the house."
+   "about": "Lord Luxellian’s wife, a quiet and listless woman who leaves her children much to other people."
   },
   {
    "id": "mary",
@@ -232,7 +231,8 @@
    "family": "luxellian",
    "names": [
     "the Honourable Mary",
-    "Mary"
+    "Mary",
+    "Polly"
    ],
    "about": "One of Lord Luxellian’s two small daughters, much watched over by their governess."
   },
@@ -242,7 +242,8 @@
    "family": "luxellian",
    "names": [
     "the Honourable Kate",
-    "Kate"
+    "Kate",
+    "Katie"
    ],
    "about": "The other small daughter of the house."
   },
@@ -265,7 +266,7 @@
     "Martin Cannister",
     "Cannister"
    ],
-   "about": "The parish sexton, who digs the graves and keeps the church’s memory. A favourite of Elfride’s for his stories."
+   "about": "The parish sexton, who digs the graves and keeps the church’s memory. A favorite of Elfride’s for his stories."
   },
   {
    "id": "lickpan",
@@ -280,7 +281,7 @@
   {
    "id": "hewby",
    "name": "Mr. Hewby",
-   "family": "parish",
+   "family": "london",
    "names": [
     "Mr. Hewby",
     "Hewby"

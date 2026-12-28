@@ -1,0 +1,346 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris to London, the Riviera, and a lonely house in Staffordshire.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Skene and Venning are invented, so their positions are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Maugham",
+ "start": "paris",
+ "view": {
+  "world": true,
+  "center": [
+   2,
+   49
+  ],
+  "zoom": 4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "france",
+   "France, Italy, and the Riviera",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "africa",
+   "Africa",
+   [
+    "Africa"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where the book begins: the Luxembourg Gardens, the studios of Montparnasse, the Chien Noir, and Dr. Porhoët’s rooms on the Île Saint Louis.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Harley Street"
+   ],
+   "about": "Arthur’s city, where he is a surgeon at St. Luke’s and is making ready a house in Harley Street.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Where Haddo and Frank Hurrell were undergraduates.",
+   "zoom": 6
+  },
+  {
+   "id": "skene",
+   "name": "Skene",
+   "lat": 52.74,
+   "lon": -2.05,
+   "region": "England",
+   "names": [
+    "Skene",
+    "Staffordshire"
+   ],
+   "about": "Haddo’s old family house in Staffordshire, among lonely heath and woods.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "venning",
+   "name": "Venning",
+   "lat": 52.77,
+   "lon": -2.0,
+   "region": "England",
+   "names": [
+    "Venning"
+   ],
+   "about": "The village about three miles from Skene, with a small inn and a country doctor.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "A great port in the northwest of England.",
+   "zoom": 6
+  },
+  {
+   "id": "hampshire",
+   "name": "Hampshire coast",
+   "lat": 50.75,
+   "lon": -1.55,
+   "region": "England",
+   "names": [
+    "Hampshire"
+   ],
+   "about": "Cottage country on the Solent, looking across to the Isle of Wight.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.489,
+   "region": "Europe",
+   "names": [
+    "Chartres"
+   ],
+   "about": "A quiet cathedral town southwest of Paris.",
+   "zoom": 6
+  },
+  {
+   "id": "brittany",
+   "name": "Brittany",
+   "lat": 48.2,
+   "lon": -2.9,
+   "region": "Europe",
+   "names": [
+    "Brittany",
+    "Brest"
+   ],
+   "about": "Dr. Porhoët’s native country, of green woods and stormy coasts.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "Europe",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The casino town on the Riviera, where Susie goes one winter.",
+   "zoom": 6
+  },
+  {
+   "id": "tuscany",
+   "name": "Tuscany",
+   "lat": 43.4,
+   "lon": 11.1,
+   "region": "Europe",
+   "names": [
+    "Tuscany",
+    "Umbria"
+   ],
+   "about": "Hill country Susie passes through slowly on her winter travels, with Umbria next door.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.903,
+   "lon": 12.496,
+   "region": "Europe",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where Susie settles for some weeks in Italy.",
+   "zoom": 6
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Africa",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "Where Arthur was born and Dr. Porhoët practiced for many years.",
+   "zoom": 5
+  },
+  {
+   "id": "mombasa",
+   "name": "Mombasa",
+   "lat": -4.043,
+   "lon": 39.668,
+   "region": "Africa",
+   "names": [
+    "Mombasa"
+   ],
+   "about": "The East African port where the explorer Burkhardt met Haddo.",
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "paris"
+  ],
+  [
+   11,
+   "Arthur went back to London next day.",
+   "london"
+  ],
+  [
+   11,
+   "Susie travelled slowly through Tuscany and Umbria",
+   "tuscany"
+  ],
+  [
+   11,
+   "pass some weeks in Rome",
+   "rome"
+  ],
+  [
+   11,
+   "go to Monte Carlo instead of to Beaulieu",
+   "montecarlo"
+  ],
+  [
+   11,
+   "Susie dressed herself for Covent Garden",
+   "london"
+  ],
+  [
+   12,
+   null,
+   "london"
+  ],
+  [
+   12,
+   "Arthur hired a little cottage in Hampshire",
+   "hampshire"
+  ],
+  [
+   13,
+   null,
+   "paris"
+  ],
+  [
+   13,
+   "Next day Susie took him to Chartres",
+   "chartres"
+  ],
+  [
+   13,
+   "They returned to Paris.",
+   "paris"
+  ],
+  [
+   14,
+   null,
+   "london"
+  ],
+  [
+   14,
+   "they reached Venning",
+   "venning"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   1,
+   "coasts of his native Brittany",
+   "brittany"
+  ],
+  [
+   1,
+   "your childhood in Alexandria",
+   "alexandria"
+  ],
+  [
+   3,
+   "my place in Staffordshire",
+   "skene"
+  ],
+  [
+   6,
+   "never seen in Oxford again",
+   "oxford"
+  ],
+  [
+   6,
+   "by chance at Mombasa",
+   "mombasa"
+  ],
+  [
+   12,
+   "Liverpool or Manchester",
+   "liverpool"
+  ],
+  [
+   13,
+   "the village of Venning",
+   "venning"
+  ]
+ ]
+}

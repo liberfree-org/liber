@@ -1,0 +1,381 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Masterman",
+ "description": "From a London square to a country house in Devon, with the roads and stations between.",
+ "today": "world",
+ "trail": false,
+ "start": "yard",
+ "view": {
+  "center": [
+   -2.0,
+   51.3
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "west",
+   "The West Country",
+   [
+    "West"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Farther off",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.503,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, where Superintendent Sinclair works.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "leveson",
+   "name": "Leveson Square",
+   "lat": 51.511,
+   "lon": -0.147,
+   "region": "London",
+   "names": [
+    "Leveson Square"
+   ],
+   "about": "The Home Secretary’s London house. The square is the novel’s own.",
+   "zoom": 7,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "bridgest",
+   "name": "Westminster Bridge Post Office",
+   "lat": 51.5012,
+   "lon": -0.1253,
+   "region": "London",
+   "names": [
+    "Westminster Bridge",
+    "Bridge Street"
+   ],
+   "about": "A post office by the Houses of Parliament, whose postmark matters early on.",
+   "zoom": 7
+  },
+  {
+   "id": "vine",
+   "name": "Vine Street police station",
+   "lat": 51.5096,
+   "lon": -0.1368,
+   "region": "London",
+   "names": [
+    "Vine Street"
+   ],
+   "about": "A busy police station just off Piccadilly.",
+   "zoom": 7
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "names": [
+    "Piccadilly Circus"
+   ],
+   "about": "The crossroads of the West End, with its public telephones.",
+   "zoom": 7
+  },
+  {
+   "id": "forestgate",
+   "name": "Forest Gate",
+   "lat": 51.5494,
+   "lon": 0.0243,
+   "region": "London",
+   "names": [
+    "Forest Gate"
+   ],
+   "about": "The East London district where Mrs. Simmons’s sister lives.",
+   "zoom": 7
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "names": [
+    "Paddington"
+   ],
+   "about": "The London terminus for trains from the West Country.",
+   "zoom": 7
+  },
+  {
+   "id": "vale",
+   "name": "The Vale",
+   "lat": 51.17,
+   "lon": -3.8,
+   "region": "West",
+   "names": [
+    "The Vale"
+   ],
+   "about": "Sir James’s half-timbered country house in a North Devon valley.",
+   "zoom": 7,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "wilton",
+   "name": "Wilton-on-Sea",
+   "lat": 51.222,
+   "lon": -3.82,
+   "region": "West",
+   "names": [
+    "Wilton-on-Sea",
+    "Wilton"
+   ],
+   "about": "The seaside town with the nearest station to The Vale.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar Gorge",
+   "lat": 51.2825,
+   "lon": -2.765,
+   "region": "West",
+   "names": [
+    "Cheddar"
+   ],
+   "about": "The limestone gorge and caves in Somerset, visited on an outing.",
+   "zoom": 7
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor",
+   "lat": 50.5495,
+   "lon": -3.9963,
+   "region": "West",
+   "names": [
+    "Dartmoor"
+   ],
+   "about": "The moor in south Devon, home of a well-known prison.",
+   "zoom": 7
+  },
+  {
+   "id": "broadmoor",
+   "name": "Broadmoor",
+   "lat": 51.3697,
+   "lon": -0.7797,
+   "region": "Elsewhere",
+   "names": [
+    "Broadmoor"
+   ],
+   "about": "The asylum in Berkshire for offenders judged insane.",
+   "zoom": 7
+  },
+  {
+   "id": "montevideo",
+   "name": "Montevideo",
+   "lat": -34.9011,
+   "lon": -56.1645,
+   "region": "Elsewhere",
+   "names": [
+    "Monte Video"
+   ],
+   "about": "The capital of Uruguay, where Sir James sent his son.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "The telephone bell rang on the table",
+   "yard"
+  ],
+  [
+   2,
+   "On arriving at the door",
+   "leveson"
+  ],
+  [
+   2,
+   "Mr. Boyce was a flabby man",
+   "yard"
+  ],
+  [
+   4,
+   "The Vale was situated in one",
+   "vale"
+  ],
+  [
+   5,
+   "Sinclair was sitting at his desk",
+   "yard"
+  ],
+  [
+   7,
+   "The blinds were drawn at the house",
+   "leveson"
+  ],
+  [
+   8,
+   "punctual to the minute at Paddington",
+   "paddington"
+  ],
+  [
+   10,
+   "Sinclair and Boyce were sitting",
+   "yard"
+  ],
+  [
+   11,
+   "A surprise awaited Collins",
+   "wilton"
+  ],
+  [
+   11,
+   "On their arrival Mabel met them",
+   "vale"
+  ],
+  [
+   12,
+   "Far in the depths of",
+   "cheddar"
+  ],
+  [
+   12,
+   "When they had got back",
+   "vale"
+  ],
+  [
+   15,
+   "Boyce was smoking an excellent cigar",
+   "yard"
+  ],
+  [
+   16,
+   "Beyond Wilton-on-Sea, there is a bare hill",
+   "wilton"
+  ],
+  [
+   16,
+   "Old John came to the door",
+   "vale"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "I am off to Devonshire",
+   [
+    "leveson",
+    "vale"
+   ],
+   "Collins takes the night train to Devon"
+  ],
+  [
+   9,
+   "A sad cortege started from Leveson Square",
+   [
+    "leveson",
+    "paddington",
+    "wilton",
+    "vale"
+   ],
+   "Sir James is taken home"
+  ],
+  [
+   11,
+   "They drove to the Vale",
+   [
+    "wilton",
+    "vale"
+   ],
+   "Collins drives from the station"
+  ],
+  [
+   12,
+   "An excursion had been arranged",
+   [
+    "vale",
+    "cheddar"
+   ],
+   "An outing to the caves"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "put into the pillar-box",
+   "leveson"
+  ],
+  [
+   2,
+   "my sister’s house at Forest Gate",
+   "forestgate"
+  ],
+  [
+   4,
+   "old friend in Monte Video",
+   "montevideo"
+  ],
+  [
+   6,
+   "posted at Bridge Street",
+   "bridgest"
+  ],
+  [
+   10,
+   "came into the Vine Street police station",
+   "vine"
+  ],
+  [
+   11,
+   "confined to Broadmoor for life",
+   "broadmoor"
+  ],
+  [
+   12,
+   "make his way from Dartmoor here",
+   "dartmoor"
+  ]
+ ]
+}
