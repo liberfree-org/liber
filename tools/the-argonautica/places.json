@@ -1,0 +1,1124 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Argo’s road from Iolcus to Colchis and home again, stop by stop.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The return voyage follows rivers and seas that do not connect as the poem says; its places are put where ancient tradition put them, and uncertain ones are marked. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Apollonius",
+ "start": "iolcus",
+ "view": {
+  "center": [
+   23,
+   39.5
+  ],
+  "zoom": 4,
+  "minZoom": 2.5,
+  "maxBounds": [
+   [
+    -15,
+    22
+   ],
+   [
+    60,
+    54
+   ]
+  ],
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "greece",
+   "Greece",
+   [
+    "Greece"
+   ]
+  ],
+  [
+   "aegean",
+   "The Aegean and the straits",
+   [
+    "Aegean and straits"
+   ]
+  ],
+  [
+   "black",
+   "The Black Sea and Colchis",
+   [
+    "Black Sea",
+    "Colchis"
+   ]
+  ],
+  [
+   "west",
+   "The way home: rivers and western seas",
+   [
+    "Western seas"
+   ]
+  ],
+  [
+   "libya",
+   "Libya and the last leg",
+   [
+    "Libya and home"
+   ]
+  ],
+  [
+   "epilogue",
+   "The poet’s world",
+   [
+    "Egypt and Rhodes"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "iolcus",
+   "name": "Iolcus and Pagasae",
+   "lat": 39.33,
+   "lon": 22.92,
+   "region": "Greece",
+   "names": [
+    "Iolkos",
+    "Pagasae",
+    "Pagasaean"
+   ],
+   "about": "Jason’s city and its harbor in Thessaly, near modern Volos. The voyage starts and ends here.",
+   "major": true
+  },
+  {
+   "id": "pelion",
+   "name": "Mount Pelion",
+   "lat": 39.44,
+   "lon": 23.05,
+   "region": "Greece",
+   "names": [
+    "Pelion"
+   ],
+   "about": "The wooded mountain above the harbor, home of the centaur Cheiron."
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi (Pytho)",
+   "lat": 38.48,
+   "lon": 22.5,
+   "region": "Greece",
+   "names": [
+    "Pytho"
+   ],
+   "about": "Apollo’s oracle, which Jason consulted before sailing."
+  },
+  {
+   "id": "orchomenus",
+   "name": "Orchomenus",
+   "lat": 38.49,
+   "lon": 22.98,
+   "region": "Greece",
+   "names": [
+    "Orchomenus"
+   ],
+   "about": "The Boeotian city of the Minyans, home of Phrixus’ family."
+  },
+  {
+   "id": "dodona",
+   "name": "Dodona",
+   "lat": 39.55,
+   "lon": 20.79,
+   "region": "Greece",
+   "names": [
+    "Dodona",
+    "Dodonaean"
+   ],
+   "about": "The oracle of Zeus whose sacred oak gave the Argo its speaking beam."
+  },
+  {
+   "id": "olympus",
+   "name": "Mount Olympus",
+   "lat": 40.09,
+   "lon": 22.35,
+   "region": "Greece",
+   "names": [
+    "Olympus"
+   ],
+   "about": "The highest mountain in Greece, home of the gods."
+  },
+  {
+   "id": "aphetae",
+   "name": "Aphetae",
+   "lat": 39.14,
+   "lon": 23.17,
+   "region": "Aegean and straits",
+   "names": [
+    "Aphetai"
+   ],
+   "about": "“The Launching,” where the Argo put out again after waiting out a head wind. The exact spot is uncertain.",
+   "approx": true
+  },
+  {
+   "id": "athos",
+   "name": "Mount Athos",
+   "lat": 40.16,
+   "lon": 24.33,
+   "region": "Aegean and straits",
+   "names": [
+    "Athos"
+   ],
+   "about": "The peak whose shadow was said to reach Lemnos."
+  },
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.87,
+   "lon": 25.06,
+   "region": "Aegean and straits",
+   "names": [
+    "Lemnos",
+    "Lemnian",
+    "Myrinê"
+   ],
+   "about": "A north Aegean island; its town of Myrina is Hypsipylê’s city.",
+   "major": true
+  },
+  {
+   "id": "samothrace",
+   "name": "Samothrace",
+   "lat": 40.47,
+   "lon": 25.53,
+   "region": "Aegean and straits",
+   "names": [
+    "Elektra"
+   ],
+   "about": "The island of Electra, home of secret rites that protected sailors."
+  },
+  {
+   "id": "hellespont",
+   "name": "The Hellespont",
+   "lat": 40.2,
+   "lon": 26.4,
+   "region": "Aegean and straits",
+   "names": [
+    "Hellespont"
+   ],
+   "about": "Today’s Dardanelles, the first of the two straits on the way to the Black Sea."
+  },
+  {
+   "id": "cyzicus",
+   "name": "Cyzicus",
+   "lat": 40.39,
+   "lon": 27.87,
+   "region": "Aegean and straits",
+   "names": [
+    "Kyzikus",
+    "Dindymus"
+   ],
+   "about": "The city of King Cyzicus and the Dolians, with Mount Dindymum, on a peninsula in the Sea of Marmara.",
+   "major": true
+  },
+  {
+   "id": "cius",
+   "name": "Cius, in Mysia",
+   "lat": 40.43,
+   "lon": 29.15,
+   "region": "Aegean and straits",
+   "names": [
+    "Kios",
+    "Mysian"
+   ],
+   "about": "Where Hylas went to draw water, near modern Gemlik."
+  },
+  {
+   "id": "bebrycia",
+   "name": "Land of the Bebrycians",
+   "lat": 41.02,
+   "lon": 29.1,
+   "region": "Aegean and straits",
+   "names": [
+    "Bebrykian",
+    "Bebrykia"
+   ],
+   "about": "King Amykus’ country in Bithynia, by the Bosporus. The position is approximate.",
+   "approx": true
+  },
+  {
+   "id": "phineus",
+   "name": "Home of Phineus",
+   "lat": 41.18,
+   "lon": 29.04,
+   "region": "Aegean and straits",
+   "names": [
+    "Phineus"
+   ],
+   "about": "The seer’s house on the Thracian shore of the Bosporus. The position is approximate.",
+   "approx": true
+  },
+  {
+   "id": "rocks",
+   "name": "The Clashing Rocks",
+   "lat": 41.23,
+   "lon": 29.12,
+   "region": "Aegean and straits",
+   "names": [
+    "Clashing Rocks",
+    "Crags Dark-blue",
+    "Rocks Kyanean"
+   ],
+   "about": "Placed by the ancients at the Black Sea mouth of the Bosporus.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "thynias",
+   "name": "Thynias, Apollo’s isle",
+   "lat": 41.22,
+   "lon": 30.26,
+   "region": "Black Sea",
+   "names": [
+    "Thynian island"
+   ],
+   "about": "A small island off the Bithynian coast, today Kefken Adası."
+  },
+  {
+   "id": "acherusia",
+   "name": "Acherusian headland",
+   "lat": 41.29,
+   "lon": 31.42,
+   "region": "Black Sea",
+   "names": [
+    "Acherusian"
+   ],
+   "about": "The cape by the later city of Heraclea, with a cave said to lead to Hades.",
+   "major": true
+  },
+  {
+   "id": "carambis",
+   "name": "Cape Carambis",
+   "lat": 42.02,
+   "lon": 33.34,
+   "region": "Black Sea",
+   "names": [
+    "Karambis"
+   ],
+   "about": "A great headland midway along the south coast of the Black Sea, today Kerembe."
+  },
+  {
+   "id": "sinope",
+   "name": "Sinope",
+   "lat": 42.03,
+   "lon": 35.15,
+   "region": "Black Sea",
+   "names": [
+    "Sinopê"
+   ],
+   "about": "Named for a nymph who outwitted Zeus; later a great Greek port."
+  },
+  {
+   "id": "halys",
+   "name": "The river Halys",
+   "lat": 41.73,
+   "lon": 35.96,
+   "region": "Black Sea",
+   "names": [
+    "Halys"
+   ],
+   "about": "The longest river of Asia Minor, today the Kızılırmak."
+  },
+  {
+   "id": "thermodon",
+   "name": "River Thermodon",
+   "lat": 41.25,
+   "lon": 37.0,
+   "region": "Black Sea",
+   "names": [
+    "Thermodon"
+   ],
+   "about": "The river of the Amazons, today the Terme."
+  },
+  {
+   "id": "chalybes",
+   "name": "Land of the Chalybes",
+   "lat": 41.08,
+   "lon": 37.6,
+   "region": "Black Sea",
+   "names": [
+    "Chalybes",
+    "Chalyban"
+   ],
+   "about": "A people famous for working iron. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "ares-isle",
+   "name": "The Isle of Ares",
+   "lat": 40.93,
+   "lon": 38.43,
+   "region": "Black Sea",
+   "names": [
+    "Isle of Arês",
+    "Island of Arês",
+    "War-god’s Isle"
+   ],
+   "about": "Usually identified with Giresun Island, off northern Turkey.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "caucasus",
+   "name": "The Caucasus",
+   "lat": 42.7,
+   "lon": 43.5,
+   "region": "Colchis",
+   "names": [
+    "Caucasus",
+    "Caucasian"
+   ],
+   "about": "The mountain wall at the end of the Black Sea, where Prometheus was chained.",
+   "approx": true
+  },
+  {
+   "id": "phasis",
+   "name": "Mouth of the Phasis",
+   "lat": 42.15,
+   "lon": 41.66,
+   "region": "Colchis",
+   "names": [
+    "Phasis"
+   ],
+   "about": "The river of Colchis, today the Rioni in Georgia, reaching the sea near Poti.",
+   "major": true
+  },
+  {
+   "id": "aia",
+   "name": "Aia, city of Aiêtes",
+   "lat": 42.2,
+   "lon": 42.2,
+   "region": "Colchis",
+   "names": [
+    "Aia",
+    "Aian"
+   ],
+   "about": "The capital of Colchis. Its site is not known; it is shown here up the Rioni.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "ister",
+   "name": "Mouths of the Ister",
+   "lat": 45.2,
+   "lon": 29.7,
+   "region": "Western seas",
+   "names": [
+    "Ister",
+    "Peukê"
+   ],
+   "about": "The Danube delta."
+  },
+  {
+   "id": "brygean",
+   "name": "Brygean Isles",
+   "lat": 44.75,
+   "lon": 14.45,
+   "region": "Western seas",
+   "names": [
+    "Brygêïan",
+    "Brygians"
+   ],
+   "about": "Islands of Artemis in the northern Adriatic. Often placed in the Kvarner Gulf of Croatia.",
+   "approx": true
+  },
+  {
+   "id": "hylleans",
+   "name": "Land of the Hylleans",
+   "lat": 43.55,
+   "lon": 16.1,
+   "region": "Western seas",
+   "names": [
+    "Hyllaian"
+   ],
+   "about": "A people of the Dalmatian coast. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "eridanus",
+   "name": "River Eridanus",
+   "lat": 44.95,
+   "lon": 12.4,
+   "region": "Western seas",
+   "names": [
+    "Eridanus"
+   ],
+   "about": "The river where Phaëthon fell, identified by later writers with the Po.",
+   "approx": true
+  },
+  {
+   "id": "rhone",
+   "name": "River Rhodanus",
+   "lat": 43.45,
+   "lon": 4.8,
+   "region": "Western seas",
+   "names": [
+    "Rhodanus"
+   ],
+   "about": "The Rhône, shown at its mouth."
+  },
+  {
+   "id": "stoechades",
+   "name": "The “Long Row” Isles",
+   "lat": 43.01,
+   "lon": 6.38,
+   "region": "Western seas",
+   "names": [
+    "Long Row"
+   ],
+   "about": "The Stoechades, today the Îles d’Hyères off the south coast of France."
+  },
+  {
+   "id": "elba",
+   "name": "Aithalia (Elba)",
+   "lat": 42.77,
+   "lon": 10.28,
+   "region": "Western seas",
+   "names": [
+    "Aithalia"
+   ],
+   "about": "The island of Elba, where the heroes exercised."
+  },
+  {
+   "id": "aeaea",
+   "name": "Circe’s island, Aiaia",
+   "lat": 41.23,
+   "lon": 13.07,
+   "region": "Western seas",
+   "names": [
+    "Aiaia"
+   ],
+   "about": "Traditionally Monte Circeo, a headland south of Rome that looks like an island from the sea.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "sirens",
+   "name": "Isle of the Sirens",
+   "lat": 40.58,
+   "lon": 14.43,
+   "region": "Western seas",
+   "names": [
+    "Siren",
+    "Sirens"
+   ],
+   "about": "Often identified with the Li Galli islets off the Amalfi coast.",
+   "approx": true
+  },
+  {
+   "id": "scylla",
+   "name": "Scylla and Charybdis",
+   "lat": 38.25,
+   "lon": 15.68,
+   "region": "Western seas",
+   "names": [
+    "Scylla",
+    "Charybdis"
+   ],
+   "about": "The Strait of Messina between Italy and Sicily.",
+   "approx": true
+  },
+  {
+   "id": "wandering",
+   "name": "The Wandering Rocks",
+   "lat": 38.5,
+   "lon": 14.95,
+   "region": "Western seas",
+   "names": [
+    "Wandering Rocks"
+   ],
+   "about": "Mythical moving rocks, often connected with the volcanic Lipari Islands.",
+   "approx": true
+  },
+  {
+   "id": "thrinacia",
+   "name": "Thrinacia (Sicily)",
+   "lat": 37.55,
+   "lon": 14.3,
+   "region": "Western seas",
+   "names": [
+    "Thrinakria",
+    "Sicily’s"
+   ],
+   "about": "The island of the Sun god’s cattle, identified with Sicily.",
+   "approx": true
+  },
+  {
+   "id": "corfu",
+   "name": "Phaeacia (Corfu)",
+   "lat": 39.62,
+   "lon": 19.92,
+   "region": "Western seas",
+   "names": [
+    "Phaeacia",
+    "Phaeacian",
+    "Drepanê",
+    "Kerkyra"
+   ],
+   "about": "The island of Alkinoüs and Arêtê, identified in antiquity with Corfu.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "ambracia",
+   "name": "Ambracian Gulf",
+   "lat": 38.98,
+   "lon": 20.95,
+   "region": "Libya and home",
+   "names": [
+    "Ambracian"
+   ],
+   "about": "On the west coast of Greece, nearly home when the north wind strikes."
+  },
+  {
+   "id": "syrtis",
+   "name": "The Syrtis",
+   "lat": 30.9,
+   "lon": 19.0,
+   "region": "Libya and home",
+   "names": [
+    "Syrtis"
+   ],
+   "about": "The shallow gulf of the Libyan coast, today the Gulf of Sirte.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "tritonis",
+   "name": "Lake Tritonis",
+   "lat": 32.13,
+   "lon": 20.1,
+   "region": "Libya and home",
+   "names": [
+    "Trito’s mere",
+    "Tritônis’ mere",
+    "Hesperides"
+   ],
+   "about": "A legendary lake, placed by some ancient writers near Benghazi, with the garden of the Hesperides close by.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "carpathos",
+   "name": "Carpathos",
+   "lat": 35.55,
+   "lon": 27.15,
+   "region": "Libya and home",
+   "names": [
+    "Karpathos"
+   ],
+   "about": "A rugged island between Rhodes and Crete."
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.2,
+   "lon": 25.0,
+   "region": "Libya and home",
+   "names": [
+    "Crete"
+   ],
+   "about": "The great island guarded by Talos."
+  },
+  {
+   "id": "anaphe",
+   "name": "Anaphe",
+   "lat": 36.36,
+   "lon": 25.78,
+   "region": "Libya and home",
+   "names": [
+    "Anaphê"
+   ],
+   "about": "The “Isle of Revealing,” a small Cycladic island."
+  },
+  {
+   "id": "thera",
+   "name": "Thera (Santorini)",
+   "lat": 36.41,
+   "lon": 25.43,
+   "region": "Libya and home",
+   "names": [
+    "Kallistê",
+    "Thôra"
+   ],
+   "about": "The island said to have grown from a clod of Libyan earth."
+  },
+  {
+   "id": "aegina",
+   "name": "Aegina",
+   "lat": 37.75,
+   "lon": 23.45,
+   "region": "Libya and home",
+   "names": [
+    "Aigina",
+    "Aegina"
+   ],
+   "about": "An island near Athens, the last stop before home."
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Egypt and Rhodes",
+   "names": [
+    "Alexandria",
+    "Alexandrian"
+   ],
+   "about": "The Greek capital of Egypt, where Apollonius worked in the Museum and Library."
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.44,
+   "lon": 28.22,
+   "region": "Egypt and Rhodes",
+   "names": [
+    "Rhodes"
+   ],
+   "about": "The island where, the story goes, Apollonius revised his poem and took his surname."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "iolcus"
+  ],
+  [
+   1,
+   "So to Lemnos the craggy",
+   "lemnos"
+  ],
+  [
+   1,
+   "On the isle of Elektra",
+   "samothrace"
+  ],
+  [
+   1,
+   "Now within the Propontis an island",
+   "cyzicus"
+  ],
+  [
+   1,
+   "Then came they to where in the land Kianian",
+   "cius"
+  ],
+  [
+   2,
+   null,
+   "bebrycia"
+  ],
+  [
+   2,
+   "There hard by the sea had Phineus",
+   "phineus"
+  ],
+  [
+   2,
+   "Even then Euphêmus uprose",
+   "rocks"
+  ],
+  [
+   2,
+   "Into a desolate Thynian island’s haven",
+   "thynias"
+  ],
+  [
+   2,
+   "Gladly the haven they won of the Acherusian",
+   "acherusia"
+  ],
+  [
+   2,
+   "On the shore of Assyria they landed",
+   "sinope"
+  ],
+  [
+   2,
+   "In the harbour that beareth her name",
+   "thermodon"
+  ],
+  [
+   2,
+   "Of the Isle of Arês they cleft",
+   "ares-isle"
+  ],
+  [
+   2,
+   "Of Phasis, and there was the uttermost",
+   "phasis"
+  ],
+  [
+   3,
+   null,
+   "phasis"
+  ],
+  [
+   3,
+   "At the entrance they stood",
+   "aia"
+  ],
+  [
+   4,
+   null,
+   "aia"
+  ],
+  [
+   4,
+   "To the Paphlagons’ strand",
+   "halys"
+  ],
+  [
+   4,
+   "Then forth to the Kronian Sea",
+   "ister"
+  ],
+  [
+   4,
+   "Where islands twain, the Brygêïan",
+   "brygean"
+  ],
+  [
+   4,
+   "To the strand Hyllaian",
+   "hylleans"
+  ],
+  [
+   4,
+   "On under canvas, and on",
+   "eridanus"
+  ],
+  [
+   4,
+   "Thence into Rhodanus ran they",
+   "rhone"
+  ],
+  [
+   4,
+   "on the “Long Row Isles” did they land",
+   "stoechades"
+  ],
+  [
+   4,
+   "And they came to Aiaia’s haven",
+   "aeaea"
+  ],
+  [
+   4,
+   "A fair isle flower-bestarred",
+   "sirens"
+  ],
+  [
+   4,
+   "For on this side Scylla’s smooth",
+   "scylla"
+  ],
+  [
+   4,
+   "to the land Phaeacian. With welcoming",
+   "corfu"
+  ],
+  [
+   4,
+   "Into the Syrtis afar",
+   "syrtis"
+  ],
+  [
+   4,
+   "Till afar mid the ripples of Trito’s mere",
+   "tritonis"
+  ],
+  [
+   4,
+   "Welcomed them: thence did they shape",
+   "carpathos"
+  ],
+  [
+   4,
+   "There Talos, the man of brass",
+   "crete"
+  ],
+  [
+   4,
+   "Till they stayed on Aigina’s beach",
+   "aegina"
+  ],
+  [
+   4,
+   "on Pagasae’s strand ye set your feet",
+   "iolcus"
+  ],
+  [
+   5,
+   null,
+   "alexandria"
+  ],
+  [
+   5,
+   "he sailed thence to Rhodes",
+   "rhodes"
+  ],
+  [
+   4,
+   "Isle of Revealing",
+   "anaphe"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "Men call it “The Launching of Argo”",
+   [
+    "iolcus",
+    "aphetae"
+   ],
+   "Out past Pelion to the Launching"
+  ],
+  [
+   1,
+   "And before them at dawn on-speeding",
+   [
+    "aphetae",
+    "athos",
+    "lemnos"
+   ],
+   "Across the north Aegean to Lemnos"
+  ],
+  [
+   1,
+   "And from thence o’er the Black Sea’s depths",
+   [
+    "lemnos",
+    "samothrace",
+    "hellespont",
+    "cyzicus"
+   ],
+   "By Samothrace and up the Hellespont"
+  ],
+  [
+   1,
+   "Stilled were the winds, and with oars",
+   [
+    "cyzicus",
+    "cius"
+   ],
+   "Along the Mysian shore"
+  ],
+  [
+   2,
+   "And before the breeze up swirling",
+   [
+    "cius",
+    "bebrycia",
+    "phineus"
+   ],
+   "Up the Bosporus"
+  ],
+  [
+   2,
+   "Forward through yawning gulfs she plunged",
+   [
+    "phineus",
+    "rocks",
+    "thynias"
+   ],
+   "Through the Clashing Rocks"
+  ],
+  [
+   2,
+   "And now when the dawn of the third day",
+   [
+    "thynias",
+    "acherusia"
+   ],
+   "Along Bithynia"
+  ],
+  [
+   2,
+   "So then on the twelfth day",
+   [
+    "acherusia",
+    "carambis",
+    "sinope"
+   ],
+   "Along Paphlagonia"
+  ],
+  [
+   2,
+   "And Halys the river they left",
+   [
+    "sinope",
+    "halys",
+    "thermodon",
+    "chalybes",
+    "ares-isle"
+   ],
+   "Past the Amazons and the iron workers"
+  ],
+  [
+   2,
+   "And away from the War-god’s Island",
+   [
+    "ares-isle",
+    "phasis"
+   ],
+   "To the river of Colchis"
+  ],
+  [
+   4,
+   "To the end that Aiaian Medea",
+   [
+    "aia",
+    "phasis",
+    "halys"
+   ],
+   "Flight from Colchis"
+  ],
+  [
+   4,
+   "And there glad-hearted they left",
+   [
+    "halys",
+    "ister"
+   ],
+   "Across the Black Sea to the Danube"
+  ],
+  [
+   4,
+   "So Argo, descending behind them",
+   [
+    "ister",
+    "brygean"
+   ],
+   "Up the Ister and down to the Adriatic, as the poem imagines it"
+  ],
+  [
+   4,
+   "But they sped, when the land Hyllaian",
+   [
+    "hylleans",
+    "corfu",
+    "eridanus"
+   ],
+   "South, then driven back north to the Eridanus"
+  ],
+  [
+   4,
+   "Thence into Rhodanus ran they",
+   [
+    "eridanus",
+    "rhone",
+    "stoechades"
+   ],
+   "By the western rivers, a route no real ship could take"
+  ],
+  [
+   4,
+   "So the “Long Row” left they",
+   [
+    "stoechades",
+    "elba",
+    "aeaea"
+   ],
+   "Down the coast of Italy to Circe"
+  ],
+  [
+   4,
+   "Onward the fresh breeze wafted",
+   [
+    "aeaea",
+    "sirens",
+    "scylla",
+    "wandering",
+    "thrinacia",
+    "corfu"
+   ],
+   "Past the Sirens and the rocks"
+  ],
+  [
+   4,
+   "Even then were they snatched away",
+   [
+    "corfu",
+    "ambracia",
+    "syrtis"
+   ],
+   "Blown to Libya"
+  ],
+  [
+   4,
+   "Bare high over earth your galley",
+   [
+    "syrtis",
+    "tritonis"
+   ],
+   "Overland, carrying the ship"
+  ],
+  [
+   4,
+   "At the dawning again before the West-wind",
+   [
+    "tritonis",
+    "carpathos",
+    "crete"
+   ],
+   "To Crete"
+  ],
+  [
+   4,
+   "Before all else they might pass",
+   [
+    "crete",
+    "anaphe",
+    "thera",
+    "aegina"
+   ],
+   "Up through the islands"
+  ],
+  [
+   4,
+   "over a peaceful sea",
+   [
+    "aegina",
+    "iolcus"
+   ],
+   "Home along Euboea"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "What time unto Pytho he fared",
+   "delphi"
+  ],
+  [
+   1,
+   "past Mount Pelion’s cliffs",
+   "pelion"
+  ],
+  [
+   1,
+   "For within her a beam divine",
+   "dodona"
+  ],
+  [
+   2,
+   "sons of Phrixus unto Orchomenus",
+   "orchomenus"
+  ],
+  [
+   2,
+   "the Caucasian mountains’ precipice-wall",
+   "caucasus"
+  ]
+ ]
+}

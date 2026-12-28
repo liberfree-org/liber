@@ -1,0 +1,315 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Cambridge and Boston across the desert to Meroe and the hidden city.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cambridge",
+ "trail": false,
+ "author": "Hopkins",
+ "view": {
+  "center": [
+   -20,
+   30
+  ],
+  "zoom": 2.0,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 42.374,
+   "lon": -71.116,
+   "region": "Massachusetts",
+   "about": "Home of Harvard, where Briggs studies and lodges.",
+   "major": true,
+   "named": [
+    "c007-p0013"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.356,
+   "lon": -71.062,
+   "region": "Massachusetts",
+   "about": "Site of Tremont Temple, where the singers perform.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0004",
+    "c005-p0016",
+    "c006-p0064"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "mtauburn",
+   "name": "Mount Auburn",
+   "lat": 42.371,
+   "lon": -71.145,
+   "region": "Massachusetts",
+   "about": "The cemetery district where the Vance house stands. The house itself is fictional.",
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "barharbor",
+   "name": "Bar Harbor",
+   "lat": 44.388,
+   "lon": -68.204,
+   "region": "Maine",
+   "about": "A summer resort on the coast of Maine.",
+   "named": [
+    "c008-p0024",
+    "c009-p0002"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "New York",
+   "about": "The port from which the travelers sail.",
+   "named": [
+    "c002-p0012",
+    "c008-p0010",
+    "c017-p0019"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "maryland",
+   "name": "Livingston Hall",
+   "lat": 39.0,
+   "lon": -76.6,
+   "region": "Maryland",
+   "about": "The Livingstons’ old family home. It is fictional, and its spot in Maryland is a guess.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c020-p0012"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "England",
+   "about": "The English port where travelers from New York landed.",
+   "named": [
+    "c008-p0022"
+   ],
+   "first": "c008-p0022"
+  },
+  {
+   "id": "tripoli",
+   "name": "Tripoli",
+   "lat": 32.887,
+   "lon": 13.191,
+   "region": "Libya",
+   "about": "Where the expedition lands in Africa and hires its camels.",
+   "major": true,
+   "named": [
+    "c010-p0002"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "meroe",
+   "name": "Meroe",
+   "lat": 16.938,
+   "lon": 33.749,
+   "region": "Sudan",
+   "about": "The ancient capital of Kush, with its field of pyramids.",
+   "major": true,
+   "named": [
+    "c007-p0045",
+    "c010-p0017",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0009",
+    "c014-p0005",
+    "c015-p0037",
+    "c018-p0001",
+    "c020-p0023"
+   ],
+   "first": "c007-p0045"
+  },
+  {
+   "id": "telassar",
+   "name": "Telassar",
+   "lat": 15.6,
+   "lon": 36.4,
+   "region": "Hidden city",
+   "about": "The hidden city of the story, said to lie four days’ journey from Meroe toward Arabia. It is invented.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c014-p0027",
+    "c015-p0002",
+    "c024-p0025"
+   ],
+   "first": "c014-p0027"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Egypt",
+   "about": "Egypt’s great port.",
+   "named": [
+    "c019-p0028"
+   ],
+   "first": "c019-p0028"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "mtauburn"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "mtauburn"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c008-p0022",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "liverpool"
+   ],
+   "label": "Briggs and Vance sail for England"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "mtauburn"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "tripoli"
+  },
+  {
+   "at": "c010-h",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "tripoli"
+   ],
+   "label": "By sea to Africa"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "meroe"
+  },
+  {
+   "at": "c012-h",
+   "kind": "route",
+   "route": [
+    "tripoli",
+    "meroe"
+   ],
+   "label": "Across the desert by camel"
+  },
+  {
+   "at": "c014-p0027",
+   "kind": "scene",
+   "place": "telassar"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "meroe"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "telassar"
+  },
+  {
+   "at": "c019-p0028",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c019-p0028",
+   "kind": "route",
+   "route": [
+    "meroe",
+    "alexandria"
+   ],
+   "label": "Down the Nile toward home"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "maryland"
+  }
+ ]
+}

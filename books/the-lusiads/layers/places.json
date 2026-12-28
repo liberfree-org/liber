@@ -1,0 +1,840 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "Gama’s route from Lisbon around the Cape to Calicut and home, with the places the poem names.",
+ "by": "Places, positions, sea lanes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes are drawn by hand and are approximate. The poem says little about the way home; that line follows the Cape route.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "lisbon",
+ "author": "Camões",
+ "view": {
+  "world": true,
+  "center": [
+   35,
+   10
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.71,
+   "lon": -9.14,
+   "region": "Portugal",
+   "about": "Portugal’s capital on the Tagus, where the fleet starts and ends its voyage.",
+   "major": true,
+   "named": [
+    "c007-p0115",
+    "c009-p0001",
+    "c010-p0015",
+    "c012-p0011",
+    "c013-p0033",
+    "c014-p0001"
+   ],
+   "first": "c007-p0115"
+  },
+  {
+   "id": "belem",
+   "name": "Belém (Restelo)",
+   "lat": 38.69,
+   "lon": -9.21,
+   "region": "Portugal",
+   "about": "The beach and chapel just down the river from Lisbon, where the crews took leave in July 1497.",
+   "named": [
+    "c008-p0001",
+    "c014-p0025"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "guimaraes",
+   "name": "Guimarães",
+   "lat": 41.44,
+   "lon": -8.29,
+   "region": "Portugal",
+   "about": "The northern town linked with the first king and his early battles.",
+   "named": [
+    "c007-p0071"
+   ],
+   "first": "c007-p0071"
+  },
+  {
+   "id": "ourique",
+   "name": "Ourique",
+   "lat": 37.65,
+   "lon": -8.22,
+   "region": "Portugal",
+   "about": "Traditional site of the battle of 1139. Where it was really fought is debated.",
+   "approx": true,
+   "named": [],
+   "first": "c007-p0085"
+  },
+  {
+   "id": "santarem",
+   "name": "Santarém",
+   "lat": 39.24,
+   "lon": -8.68,
+   "region": "Portugal",
+   "about": "A strong town on the Tagus, taken from the Moors by the first king.",
+   "named": [
+    "c007-p0149"
+   ],
+   "first": "c007-p0149"
+  },
+  {
+   "id": "coimbra",
+   "name": "Coimbra",
+   "lat": 40.21,
+   "lon": -8.43,
+   "region": "Portugal",
+   "about": "An old royal city where King Diniz founded Portugal’s university.",
+   "named": [
+    "c007-p0195"
+   ],
+   "first": "c007-p0195"
+  },
+  {
+   "id": "aljubarrota",
+   "name": "Aljubarrota",
+   "lat": 39.55,
+   "lon": -8.94,
+   "region": "Portugal",
+   "about": "Where João I and Nuno Álvares beat the army of Castile in 1385.",
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "silves",
+   "name": "Silves",
+   "lat": 37.19,
+   "lon": -8.44,
+   "region": "Portugal",
+   "about": "The old Moorish capital of the Algarve.",
+   "named": [
+    "c007-p0173",
+    "c012-p0053"
+   ],
+   "first": "c007-p0173"
+  },
+  {
+   "id": "ceuta",
+   "name": "Ceuta",
+   "lat": 35.89,
+   "lon": -5.32,
+   "region": "North Africa",
+   "about": "A port on the strait of Gibraltar, taken by Portugal in 1415.",
+   "named": [
+    "c008-p0069",
+    "c012-p0075"
+   ],
+   "first": "c008-p0069"
+  },
+  {
+   "id": "tangier",
+   "name": "Tangier",
+   "lat": 35.78,
+   "lon": -5.81,
+   "region": "North Africa",
+   "about": "A Moroccan port that the Portuguese fought for and later held.",
+   "named": [
+    "c007-p0155",
+    "c008-p0111"
+   ],
+   "first": "c007-p0155"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.75,
+   "lon": -16.96,
+   "region": "Atlantic",
+   "about": "The wooded island settled by the Portuguese in the 1400s.",
+   "named": [
+    "c009-p0011"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "canaries",
+   "name": "Canary Islands",
+   "lat": 28.3,
+   "lon": -16.0,
+   "region": "Atlantic",
+   "about": "The Fortunate Isles of the old writers.",
+   "named": [
+    "c009-p0017"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago, Cape Verde",
+   "lat": 14.92,
+   "lon": -23.51,
+   "region": "Atlantic",
+   "about": "The island where the fleet stops to take on supplies.",
+   "named": [
+    "c009-p0019"
+   ],
+   "first": "c009-p0011"
+  },
+  {
+   "id": "gambia",
+   "name": "The Gambia River",
+   "lat": 13.45,
+   "lon": -16.6,
+   "region": "West Africa",
+   "about": "One of the great rivers passed on the way south.",
+   "named": [
+    "c009-p0021"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "palmas",
+   "name": "Cape Palmas",
+   "lat": 4.3,
+   "lon": -7.8,
+   "region": "West Africa",
+   "about": "The palm-fringed cape where the coast turns east into the Gulf of Guinea.",
+   "named": [
+    "c009-p0025"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "saotome",
+   "name": "São Tomé",
+   "lat": 0.33,
+   "lon": 6.73,
+   "region": "West Africa",
+   "about": "The island in the Gulf of Guinea named for Saint Thomas.",
+   "named": [
+    "c009-p0025"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "congo",
+   "name": "The Congo River",
+   "lat": -6.07,
+   "lon": 12.45,
+   "region": "West Africa",
+   "about": "The mouth of the great river the Portuguese called the Zaire.",
+   "named": [
+    "c009-p0027"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "atlantic",
+   "name": "The open South Atlantic",
+   "lat": -22,
+   "lon": 2,
+   "region": "Southern Africa",
+   "about": "Weeks out of sight of land, under southern stars. The point marks the open sea, not a landfall.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "helena",
+   "name": "St. Helena Bay",
+   "lat": -32.73,
+   "lon": 18.03,
+   "region": "Southern Africa",
+   "about": "The long bay where the crews land and Veloso has his adventure. The poem does not name it; history does.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "Southern Africa",
+   "about": "The southern turning point of Africa, guarded in the poem by the giant Adamastor.",
+   "major": true,
+   "named": [
+    "c009-p0001"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "mossel",
+   "name": "Mossel Bay",
+   "lat": -34.18,
+   "lon": 22.15,
+   "region": "Southern Africa",
+   "about": "The bay where herdsmen trade with the sailors. The poem does not name it; history does.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cruz",
+   "name": "Santa Cruz islet",
+   "lat": -33.85,
+   "lon": 26.3,
+   "region": "Southern Africa",
+   "about": "A small island in Algoa Bay, the mark reached by the first fleet to round the Cape, under Bartolomeu Dias.",
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "current",
+   "name": "The strong current",
+   "lat": -31.8,
+   "lon": 31.8,
+   "region": "Southeast Africa",
+   "about": "Off this coast the sea runs hard to the southwest, against ships heading north.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "corrientes",
+   "name": "Cape Corrientes",
+   "lat": -24.2,
+   "lon": 35.8,
+   "region": "Southeast Africa",
+   "about": "A headland named for its currents.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "natal",
+   "name": "River of the Kings",
+   "lat": -25.2,
+   "lon": 33.5,
+   "region": "Southeast Africa",
+   "about": "A river reached about Epiphany, early in January 1498. The place is approximate.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "quelimane",
+   "name": "River of Good Signs",
+   "lat": -17.9,
+   "lon": 36.9,
+   "region": "Southeast Africa",
+   "about": "Where the sailors hear of ships like theirs farther north, and where scurvy strikes. Near Quelimane.",
+   "approx": true,
+   "named": [
+    "c009-p0157"
+   ],
+   "first": "c009-p0123"
+  },
+  {
+   "id": "sofala",
+   "name": "Sofala",
+   "lat": -20.15,
+   "lon": 34.73,
+   "region": "Southeast Africa",
+   "about": "An Arab trading port famous for gold.",
+   "named": [
+    "c005-p0109",
+    "c009-p0147"
+   ],
+   "first": "c005-p0109"
+  },
+  {
+   "id": "mozambique",
+   "name": "Mozambique Island",
+   "lat": -15.03,
+   "lon": 40.74,
+   "region": "East Africa",
+   "about": "A small island port where Gama first meets the people of the East African coast.",
+   "named": [
+    "c005-p0001",
+    "c015-p0011"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "kilwa",
+   "name": "Kilwa (Quiloa)",
+   "lat": -8.96,
+   "lon": 39.51,
+   "region": "East Africa",
+   "about": "A rich island city that the fleet passes by.",
+   "named": [
+    "c005-p0001",
+    "c014-p0053"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "mombasa",
+   "name": "Mombasa",
+   "lat": -4.06,
+   "lon": 39.67,
+   "region": "East Africa",
+   "about": "A great island port where a trap is laid for the ships.",
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0001",
+    "c009-p0091",
+    "c014-p0055"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "malindi",
+   "name": "Malindi (Melinde)",
+   "lat": -3.22,
+   "lon": 40.12,
+   "region": "East Africa",
+   "about": "The friendly port where Gama tells his story and gets a pilot.",
+   "major": true,
+   "named": [
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c014-p0079"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "calicut",
+   "name": "Calicut",
+   "lat": 11.25,
+   "lon": 75.77,
+   "region": "India",
+   "about": "The great pepper port of the Malabar coast, now Kozhikode. The goal of the voyage.",
+   "major": true,
+   "named": [
+    "c006-p0105",
+    "c010-p0001",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0029"
+   ],
+   "first": "c006-p0105"
+  },
+  {
+   "id": "cochin",
+   "name": "Cochin",
+   "lat": 9.97,
+   "lon": 76.24,
+   "region": "India",
+   "about": "A port south of Calicut that became Portugal’s ally.",
+   "named": [
+    "c011-p0071",
+    "c014-p0027"
+   ],
+   "first": "c011-p0071"
+  },
+  {
+   "id": "cananor",
+   "name": "Cannanore",
+   "lat": 11.87,
+   "lon": 75.37,
+   "region": "India",
+   "about": "A port north of Calicut, now Kannur.",
+   "named": [
+    "c006-p0105",
+    "c011-p0071",
+    "c014-p0029"
+   ],
+   "first": "c006-p0105"
+  },
+  {
+   "id": "goa",
+   "name": "Goa",
+   "lat": 15.5,
+   "lon": 73.91,
+   "region": "India",
+   "about": "Taken by Albuquerque in 1510, it became the capital of Portuguese Asia.",
+   "named": [
+    "c006-p0103"
+   ],
+   "first": "c006-p0103"
+  },
+  {
+   "id": "diu",
+   "name": "Diu",
+   "lat": 20.71,
+   "lon": 70.99,
+   "region": "India",
+   "about": "An island fortress off Gujarat, twice besieged.",
+   "named": [
+    "c014-p0122"
+   ],
+   "first": "c014-p0122"
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon (Sri Lanka)",
+   "lat": 7.3,
+   "lon": 80.6,
+   "region": "India",
+   "about": "The island of cinnamon, also called by its old name Taprobane.",
+   "named": [
+    "c005-p0003",
+    "c013-p0029",
+    "c014-p0216"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "hormuz",
+   "name": "Hormuz",
+   "lat": 27.07,
+   "lon": 56.46,
+   "region": "Arabia and Persia",
+   "about": "A rich island market at the mouth of the Persian Gulf.",
+   "named": [
+    "c014-p0208"
+   ],
+   "first": "c014-p0208"
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 45.03,
+   "region": "Arabia and Persia",
+   "about": "The fortified port near the entrance to the Red Sea.",
+   "named": [
+    "c014-p0200"
+   ],
+   "first": "c014-p0200"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "region": "Arabia and Persia",
+   "about": "The head of the Red Sea, where fleets hostile to Portugal could be built.",
+   "named": [
+    "c013-p0005",
+    "c014-p0198"
+   ],
+   "first": "c013-p0005"
+  },
+  {
+   "id": "malacca",
+   "name": "Malacca",
+   "lat": 2.19,
+   "lon": 102.25,
+   "region": "Farther east",
+   "about": "The trading city that commanded the strait to the China seas.",
+   "named": [
+    "c014-p0090"
+   ],
+   "first": "c014-p0090"
+  },
+  {
+   "id": "ternate",
+   "name": "Ternate and Tidore",
+   "lat": 0.79,
+   "lon": 127.37,
+   "region": "Farther east",
+   "about": "Two small clove islands in the Moluccas.",
+   "named": [
+    "c014-p0266"
+   ],
+   "first": "c014-p0266"
+  },
+  {
+   "id": "mekong",
+   "name": "The Mekong",
+   "lat": 10.3,
+   "lon": 106.8,
+   "region": "Farther east",
+   "about": "The river of Cambodia where Camões says his poem was saved from a shipwreck.",
+   "named": [
+    "c014-p0256"
+   ],
+   "first": "c014-p0256"
+  },
+  {
+   "id": "isle",
+   "name": "The Isle of Love",
+   "lat": -6,
+   "lon": 66,
+   "region": "The poem’s invention",
+   "about": "Venus’s island of rest for the returning sailors. It is on no map; this spot is only a marker on the homeward road.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h"
+   ],
+   "first": "c001-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "mozambique"
+  },
+  {
+   "at": "c005-p0207",
+   "kind": "scene",
+   "place": "mombasa"
+  },
+  {
+   "at": "c006-p0147",
+   "kind": "scene",
+   "place": "malindi"
+  },
+  {
+   "at": "c007-p0085",
+   "kind": "mention",
+   "place": "ourique"
+  },
+  {
+   "at": "c008-p0175",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "belem"
+   ],
+   "label": "From the chapel to the ships"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "route",
+   "route": [
+    "belem",
+    "madeira",
+    "canaries",
+    "santiago"
+   ],
+   "label": "South to the Cape Verde islands"
+  },
+  {
+   "at": "c009-p0021",
+   "kind": "route",
+   "route": [
+    "santiago",
+    "palmas",
+    "saotome",
+    "congo",
+    "atlantic",
+    "helena"
+   ],
+   "label": "Down the west coast of Africa and far out to sea"
+  },
+  {
+   "at": "c009-p0123",
+   "kind": "route",
+   "route": [
+    "helena",
+    "cape",
+    "mossel",
+    "cruz",
+    "current",
+    "natal",
+    "corrientes",
+    "sofala",
+    "quelimane"
+   ],
+   "label": "Around the Cape and up the east coast"
+  },
+  {
+   "at": "c009-p0169",
+   "kind": "route",
+   "route": [
+    "quelimane",
+    "mozambique",
+    "mombasa",
+    "malindi"
+   ],
+   "label": "To Mozambique, Mombasa, and Malindi"
+  },
+  {
+   "at": "c010-p0011",
+   "kind": "route",
+   "route": [
+    "malindi",
+    "calicut"
+   ],
+   "label": "Across the Indian Ocean with the monsoon"
+  },
+  {
+   "at": "c010-p0185",
+   "kind": "scene",
+   "place": "calicut"
+  },
+  {
+   "at": "c013-p0027",
+   "kind": "route",
+   "route": [
+    "calicut",
+    "isle"
+   ],
+   "label": "Homeward from India"
+  },
+  {
+   "at": "c013-p0039",
+   "kind": "scene",
+   "place": "isle"
+  },
+  {
+   "at": "c014-p0290",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c014-p0290",
+   "kind": "route",
+   "route": [
+    "isle",
+    "mozambique",
+    "corrientes",
+    "current",
+    "cruz",
+    "cape",
+    "santiago",
+    "lisbon"
+   ],
+   "label": "Home by the Cape (the poem passes over this stretch)"
+  }
+ ]
+}

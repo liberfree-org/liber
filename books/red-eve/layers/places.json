@@ -1,0 +1,599 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Suffolk marshes to Crécy, Venice, and Avignon.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the travelers’ actual track, on land or sea.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dunwich",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   4,
+   48.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dunwich",
+   "name": "Dunwich",
+   "lat": 52.278,
+   "lon": 1.632,
+   "region": "Suffolk",
+   "about": "The port town of the de Cressis, with its Preceptory; most of the medieval town is now under the sea.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0012",
+    "c005-p0001",
+    "c006-p0008",
+    "c007-p0011",
+    "c008-p0001",
+    "c009-p0014",
+    "c010-p0001",
+    "c011-p0118",
+    "c012-p0005",
+    "c013-p0014",
+    "c015-p0008",
+    "c019-p0008",
+    "c021-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "blythburgh",
+   "name": "Blythburgh",
+   "lat": 52.322,
+   "lon": 1.595,
+   "region": "Suffolk",
+   "about": "The Claverings’ manor, the great marsh, and the river Blyth.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0069",
+    "c005-p0033",
+    "c006-p0006",
+    "c007-p0021",
+    "c008-p0018",
+    "c009-p0001",
+    "c010-p0007",
+    "c017-p0065",
+    "c019-p0014",
+    "c021-p0039"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "walberswick",
+   "name": "Walberswick",
+   "lat": 52.313,
+   "lon": 1.661,
+   "region": "Suffolk",
+   "about": "Hamlet and ferry at the mouth of the Blyth.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "southwold",
+   "name": "Southwold",
+   "lat": 52.327,
+   "lon": 1.68,
+   "region": "Suffolk",
+   "about": "The harbor where the Blyth reaches the sea.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "westleton",
+   "name": "Westleton Heath",
+   "lat": 52.262,
+   "lon": 1.58,
+   "region": "Suffolk",
+   "about": "Lonely heath on the London road.",
+   "named": [
+    "c006-p0058"
+   ],
+   "first": "c006-p0058"
+  },
+  {
+   "id": "kessland",
+   "name": "Kessland",
+   "lat": 52.417,
+   "lon": 1.72,
+   "region": "Suffolk",
+   "about": "Coast village, now Kessingland, passed on the road.",
+   "named": [
+    "c003-p0057",
+    "c004-p0019",
+    "c007-p0048",
+    "c009-p0062",
+    "c021-p0010"
+   ],
+   "first": "c003-p0057"
+  },
+  {
+   "id": "lowestoft",
+   "name": "Lowestoft",
+   "lat": 52.481,
+   "lon": 1.753,
+   "region": "Suffolk",
+   "about": "Fishing port and old rival of Dunwich.",
+   "named": [
+    "c021-p0004"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth",
+   "lat": 52.607,
+   "lon": 1.73,
+   "region": "East of England",
+   "about": "Great seaport of Norfolk.",
+   "named": [
+    "c009-p0074",
+    "c021-p0001"
+   ],
+   "first": "c009-p0074"
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.628,
+   "lon": 1.297,
+   "region": "East of England",
+   "about": "Chief city of East Anglia.",
+   "named": [
+    "c006-p0042",
+    "c010-p0014",
+    "c011-p0077"
+   ],
+   "first": "c006-p0042"
+  },
+  {
+   "id": "lynn",
+   "name": "King’s Lynn",
+   "lat": 52.754,
+   "lon": 0.395,
+   "region": "East of England",
+   "about": "Port with a short passage to Flanders.",
+   "named": [
+    "c009-p0083",
+    "c010-p0060"
+   ],
+   "first": "c009-p0083"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.5,
+   "lon": -0.126,
+   "region": "London and Windsor",
+   "about": "Royal palace beside London.",
+   "major": true,
+   "named": [
+    "c005-p0048",
+    "c006-p0021",
+    "c007-p0001",
+    "c008-p0001",
+    "c009-p0056",
+    "c010-p0011",
+    "c012-p0042",
+    "c017-p0045"
+   ],
+   "first": "c005-p0048"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.484,
+   "lon": -0.604,
+   "region": "London and Windsor",
+   "about": "The king’s castle and forest.",
+   "major": true,
+   "named": [
+    "c006-p0092",
+    "c007-p0001",
+    "c010-p0002",
+    "c011-p0005",
+    "c013-p0019"
+   ],
+   "first": "c006-p0092"
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.183,
+   "lon": -0.371,
+   "region": "France",
+   "about": "Norman city sacked by the English in July 1346.",
+   "named": [
+    "c011-p0003",
+    "c013-p0070"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The English army turned back from near the French capital.",
+   "named": [
+    "c009-p0071",
+    "c011-p0001"
+   ],
+   "first": "c009-p0071"
+  },
+  {
+   "id": "blanchetaque",
+   "name": "Blanchetaque ford",
+   "lat": 50.155,
+   "lon": 1.72,
+   "region": "France",
+   "about": "Where the English forced their way across the Somme.",
+   "approx": true,
+   "named": [
+    "c011-p0028"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "crecy",
+   "name": "Crécy",
+   "lat": 50.252,
+   "lon": 1.888,
+   "region": "France",
+   "about": "The field of the great battle of August 1346.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c011-h",
+    "c012-p0039",
+    "c013-p0019",
+    "c014-p0004",
+    "c015-p0034",
+    "c017-p0031",
+    "c020-p0070",
+    "c021-p0087"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "abbeville",
+   "name": "Abbeville",
+   "lat": 50.105,
+   "lon": 1.836,
+   "region": "France",
+   "about": "Where the French king slept before the battle.",
+   "named": [
+    "c011-p0035"
+   ],
+   "first": "c011-p0035"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "about": "Besieged for nearly a year and taken in 1347.",
+   "major": true,
+   "named": [
+    "c004-p0005",
+    "c012-p0012",
+    "c013-p0020",
+    "c015-p0038"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.408,
+   "lon": 8.934,
+   "region": "Italy",
+   "about": "Great port city, where the travelers land.",
+   "major": true,
+   "named": [
+    "c012-p0043"
+   ],
+   "first": "c012-p0043"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.437,
+   "lon": 12.335,
+   "region": "Italy",
+   "about": "City of canals, ruled by the Doge.",
+   "major": true,
+   "named": [
+    "c003-p0019",
+    "c012-p0039",
+    "c013-p0007",
+    "c014-p0008",
+    "c015-p0043",
+    "c016-p0008",
+    "c017-p0012",
+    "c018-p0107",
+    "c019-p0042",
+    "c020-p0089",
+    "c021-p0081"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.95,
+   "lon": 4.807,
+   "region": "Provence",
+   "about": "Seat of the popes, on the Rhône.",
+   "major": true,
+   "named": [
+    "c010-p0075",
+    "c012-p0022",
+    "c013-p0089",
+    "c014-p0002",
+    "c017-p0081",
+    "c018-h",
+    "c019-p0001",
+    "c020-p0003",
+    "c021-p0021"
+   ],
+   "first": "c010-p0075"
+  },
+  {
+   "id": "peking",
+   "name": "Kambaluc (Peking)",
+   "lat": 39.9,
+   "lon": 116.4,
+   "region": "The East",
+   "about": "Capital of the Mongol emperors of China, visited by Sir Andrew in his youth.",
+   "named": [
+    "c005-p0066"
+   ],
+   "first": "c005-p0066"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "blythburgh"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "southwold"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "walberswick"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "dunwich"
+  },
+  {
+   "at": "c005-p0066",
+   "kind": "mention",
+   "place": "peking"
+  },
+  {
+   "at": "c006-p0058",
+   "kind": "route",
+   "route": [
+    "dunwich",
+    "westleton",
+    "westminster"
+   ],
+   "label": "Hugh rides to London"
+  },
+  {
+   "at": "c006-p0058",
+   "kind": "mention",
+   "place": "westleton"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "windsor"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "route",
+   "route": [
+    "westminster",
+    "windsor"
+   ],
+   "label": "On to Windsor"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "dunwich"
+  },
+  {
+   "at": "c008-p0026",
+   "kind": "scene",
+   "place": "blythburgh"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "blythburgh"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "dunwich"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "route",
+   "route": [
+    "windsor",
+    "dunwich"
+   ],
+   "label": "Back to Dunwich"
+  },
+  {
+   "at": "c010-p0014",
+   "kind": "mention",
+   "place": "norwich"
+  },
+  {
+   "at": "c010-p0017",
+   "kind": "route",
+   "route": [
+    "dunwich",
+    "blythburgh"
+   ],
+   "label": "To Blythburgh Manor"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "scene",
+   "place": "blythburgh"
+  },
+  {
+   "at": "c010-p0060",
+   "kind": "mention",
+   "place": "lynn"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "crecy"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "caen",
+    "paris",
+    "blanchetaque",
+    "crecy"
+   ],
+   "label": "The English army’s march to Crécy"
+  },
+  {
+   "at": "c011-p0035",
+   "kind": "mention",
+   "place": "abbeville"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "route",
+   "route": [
+    "crecy",
+    "calais"
+   ],
+   "label": "The army moves on to Calais"
+  },
+  {
+   "at": "c012-p0043",
+   "kind": "route",
+   "route": [
+    "calais",
+    "genoa"
+   ],
+   "label": "By sea to Genoa (course not drawn)"
+  },
+  {
+   "at": "c012-p0054",
+   "kind": "route",
+   "route": [
+    "genoa",
+    "venice"
+   ],
+   "label": "Overland to Venice"
+  },
+  {
+   "at": "c012-p0055",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "avignon"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "venice",
+    "avignon"
+   ],
+   "label": "Through plague lands to Avignon"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "dunwich"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "avignon",
+    "yarmouth",
+    "lowestoft",
+    "kessland",
+    "dunwich"
+   ],
+   "label": "Home to Suffolk"
+  },
+  {
+   "at": "c021-p0047",
+   "kind": "scene",
+   "place": "blythburgh"
+  }
+ ]
+}

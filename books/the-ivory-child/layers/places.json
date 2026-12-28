@@ -1,0 +1,519 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From an English country house to Egypt, Natal, and the hidden land of the Kendah.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed only roughly, and route lines join stops without following the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ragnall",
+ "author": "Haggard",
+ "view": {
+  "world": true,
+  "center": [
+   25,
+   10
+  ],
+  "zoom": 2.0,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ragnall",
+   "name": "Ragnall Castle",
+   "lat": 51.85,
+   "lon": 0.6,
+   "region": "England",
+   "about": "Lord Ragnall’s seat, with brick gateway towers, in a county Allan calls Essex to disguise it.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0012",
+    "c002-p0001",
+    "c007-p0014",
+    "c013-p0044",
+    "c015-p0009",
+    "c017-p0041",
+    "c021-p0034"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "The capital, where Allan has his orchid drawing and specimen.",
+   "named": [
+    "c003-p0049",
+    "c004-p0095",
+    "c005-p0050",
+    "c006-p0002"
+   ],
+   "first": "c003-p0049"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.507,
+   "lon": -0.18,
+   "region": "England",
+   "about": "The London park where Miss Holmes played as a child.",
+   "named": [
+    "c003-p0050"
+   ],
+   "first": "c003-p0050"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Egypt",
+   "about": "Egypt’s Mediterranean port.",
+   "named": [
+    "c021-p0058"
+   ],
+   "first": "c021-p0058"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Egypt",
+   "about": "Port at the head of the Red Sea.",
+   "named": [
+    "c021-p0058"
+   ],
+   "first": "c021-p0058"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Egypt",
+   "about": "Where Lord Ragnall’s hired Nile boat waited.",
+   "major": true,
+   "named": [
+    "c007-p0046"
+   ],
+   "first": "c007-p0046"
+  },
+  {
+   "id": "philae",
+   "name": "Philae",
+   "lat": 24.025,
+   "lon": 32.884,
+   "region": "Egypt",
+   "about": "Temple island above the First Cataract of the Nile.",
+   "named": [
+    "c007-p0046"
+   ],
+   "first": "c007-p0046"
+  },
+  {
+   "id": "abu-simbel",
+   "name": "Abu Simbel",
+   "lat": 22.337,
+   "lon": 31.626,
+   "region": "Egypt",
+   "about": "The great rock temple of Ramesses II beside the Nile.",
+   "major": true,
+   "named": [
+    "c007-p0046",
+    "c009-p0072"
+   ],
+   "first": "c007-p0046"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "Southern Africa",
+   "about": "Chief city of the Cape Colony.",
+   "named": [
+    "c006-p0013"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.022,
+   "region": "Southern Africa",
+   "about": "Port of Natal and Allan’s home.",
+   "major": true,
+   "named": [
+    "c003-p0068",
+    "c005-p0057",
+    "c006-p0001",
+    "c008-p0049",
+    "c009-p0034",
+    "c018-p0051"
+   ],
+   "first": "c003-p0068"
+  },
+  {
+   "id": "utrecht",
+   "name": "Utrecht",
+   "lat": -27.657,
+   "lon": 30.323,
+   "region": "Southern Africa",
+   "about": "A small town near the Zulu border, where Hans’s hat was bought.",
+   "named": [
+    "c006-p0041"
+   ],
+   "first": "c006-p0041"
+  },
+  {
+   "id": "zululand",
+   "name": "Zululand",
+   "lat": -28.3,
+   "lon": 31.4,
+   "region": "Southern Africa",
+   "about": "The Zulu kingdom, north of Natal.",
+   "named": [
+    "c003-p0009",
+    "c006-p0008",
+    "c007-p0003",
+    "c008-p0038",
+    "c009-p0001",
+    "c016-p0072"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "kilwa",
+   "name": "Kilwa",
+   "lat": -8.96,
+   "lon": 39.51,
+   "region": "East Africa",
+   "about": "Old port on the East African coast, a possible starting point inland.",
+   "named": [
+    "c006-p0091",
+    "c008-p0038"
+   ],
+   "first": "c006-p0091"
+  },
+  {
+   "id": "beza",
+   "name": "Beza-Town",
+   "lat": -10.0,
+   "lon": 34.8,
+   "region": "East Africa",
+   "about": "Capital of the Mazitu.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c006-p0057",
+    "c007-p0003",
+    "c008-p0043",
+    "c009-p0015",
+    "c016-p0066"
+   ],
+   "first": "c006-p0057"
+  },
+  {
+   "id": "oasis",
+   "name": "The oasis camp",
+   "lat": 0.0,
+   "lon": 34.5,
+   "region": "East Africa",
+   "about": "A spring at the edge of the desert, north of the great lake.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c009-p0045"
+   ],
+   "first": "c009-p0042"
+  },
+  {
+   "id": "simba-town",
+   "name": "Simba Town",
+   "lat": 5.0,
+   "lon": 34.0,
+   "region": "Kendahland",
+   "about": "Capital of the Black Kendah, in a forest clearing south of the Tava.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c010-p0064",
+    "c011-p0015",
+    "c012-p0054",
+    "c014-p0011",
+    "c021-p0044"
+   ],
+   "first": "c010-p0064"
+  },
+  {
+   "id": "tava",
+   "name": "River Tava",
+   "lat": 5.6,
+   "lon": 34.3,
+   "region": "Kendahland",
+   "about": "The boundary between the Black and White Kendah.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c010-p0054",
+    "c013-p0016",
+    "c014-p0021",
+    "c016-p0016",
+    "c018-p0014"
+   ],
+   "first": "c010-p0054"
+  },
+  {
+   "id": "holy-mount",
+   "name": "The Holy Mount",
+   "lat": 6.3,
+   "lon": 34.6,
+   "region": "Kendahland",
+   "about": "A forest-covered hill above the Town of the Child, home of the White Kendah’s god.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0056",
+    "c014-p0055",
+    "c015-p0006",
+    "c017-p0018",
+    "c018-p0027",
+    "c019-p0007",
+    "c021-p0013"
+   ],
+   "first": "c010-p0033"
+  },
+  {
+   "id": "red-sea",
+   "name": "Red Sea port",
+   "lat": 19.5,
+   "lon": 37.3,
+   "region": "Homeward",
+   "about": "A small, very hot port whose name Allan forgets.",
+   "approx": true,
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "aden",
+   "name": "Aden",
+   "lat": 12.79,
+   "lon": 45.03,
+   "region": "Homeward",
+   "about": "Coaling port at the southern end of the Red Sea.",
+   "named": [
+    "c021-p0058"
+   ],
+   "first": "c021-p0058"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "ragnall"
+  },
+  {
+   "at": "c003-p0049",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0050",
+   "kind": "mention",
+   "place": "kensington"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "durban"
+  },
+  {
+   "at": "c006-p0013",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c006-p0041",
+   "kind": "mention",
+   "place": "utrecht"
+  },
+  {
+   "at": "c006-p0091",
+   "kind": "mention",
+   "place": "kilwa"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "route",
+   "route": [
+    "cairo",
+    "philae",
+    "abu-simbel"
+   ],
+   "label": "Lord Ragnall’s voyage up the Nile"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "mention",
+   "place": "abu-simbel"
+  },
+  {
+   "at": "c007-p0083",
+   "kind": "route",
+   "route": [
+    "ragnall",
+    "london",
+    "durban"
+   ],
+   "label": "England to Durban"
+  },
+  {
+   "at": "c008-p0049",
+   "kind": "route",
+   "route": [
+    "durban",
+    "zululand"
+   ],
+   "label": "Trekking from Durban to Zululand"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "zululand"
+  },
+  {
+   "at": "c009-p0003",
+   "kind": "route",
+   "route": [
+    "zululand",
+    "beza"
+   ],
+   "label": "North to Beza-Town"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "scene",
+   "place": "beza"
+  },
+  {
+   "at": "c009-p0042",
+   "kind": "route",
+   "route": [
+    "beza",
+    "oasis"
+   ],
+   "label": "Past the great lake to the desert"
+  },
+  {
+   "at": "c009-p0045",
+   "kind": "scene",
+   "place": "oasis"
+  },
+  {
+   "at": "c010-p0033",
+   "kind": "route",
+   "route": [
+    "oasis",
+    "holy-mount"
+   ],
+   "label": "By camel across the desert"
+  },
+  {
+   "at": "c010-p0054",
+   "kind": "mention",
+   "place": "tava"
+  },
+  {
+   "at": "c011-p0062",
+   "kind": "scene",
+   "place": "simba-town"
+  },
+  {
+   "at": "c014-p0027",
+   "kind": "route",
+   "route": [
+    "simba-town",
+    "tava",
+    "holy-mount"
+   ],
+   "label": "From Simba Town to the Holy Mount"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "scene",
+   "place": "holy-mount"
+  },
+  {
+   "at": "c021-p0053",
+   "kind": "route",
+   "route": [
+    "holy-mount",
+    "red-sea"
+   ],
+   "label": "North across the desert to the Red Sea"
+  },
+  {
+   "at": "c021-p0058",
+   "kind": "scene",
+   "place": "red-sea"
+  },
+  {
+   "at": "c021-p0058",
+   "kind": "route",
+   "route": [
+    "red-sea",
+    "aden",
+    "durban"
+   ],
+   "label": "Allan’s voyage home"
+  },
+  {
+   "at": "c021-p0058",
+   "kind": "route",
+   "route": [
+    "red-sea",
+    "suez",
+    "alexandria"
+   ],
+   "label": "The Ragnalls’ way home"
+  }
+ ]
+}

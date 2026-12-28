@@ -1,0 +1,269 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Cather",
+ "description": "From a small Nebraska railroad town to Denver, the mountains, and farther off.",
+ "start": "sweetwater",
+ "view": {
+  "center": [
+   -101,
+   40
+  ],
+  "zoom": 4.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "plains",
+   "The plains",
+   [
+    "Nebraska",
+    "Missouri",
+    "South Dakota"
+   ]
+  ],
+  [
+   "mountains",
+   "Colorado and Wyoming",
+   [
+    "Colorado",
+    "Wyoming"
+   ]
+  ],
+  [
+   "far",
+   "Farther off",
+   [
+    "East",
+    "West",
+    "South America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "sweetwater",
+   "name": "Sweet Water",
+   "lat": 41.1,
+   "lon": -101.0,
+   "region": "Nebraska",
+   "names": [
+    "Sweet Water"
+   ],
+   "about": "The Forresters’ town on the Burlington line. It is invented and placed only roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "lat": 41.257,
+   "lon": -95.938,
+   "region": "Nebraska",
+   "names": [
+    "Omaha"
+   ],
+   "about": "Nebraska’s big city on the Missouri River.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "lat": 40.813,
+   "lon": -96.702,
+   "region": "Nebraska",
+   "names": [
+    "Lincoln banker"
+   ],
+   "about": "The state capital.",
+   "zoom": 7
+  },
+  {
+   "id": "kansascity",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.578,
+   "region": "Missouri",
+   "names": [
+    "Kansas City"
+   ],
+   "about": "A great railroad and cattle town.",
+   "zoom": 7
+  },
+  {
+   "id": "blackhills",
+   "name": "Black Hills",
+   "lat": 44.0,
+   "lon": -103.8,
+   "region": "South Dakota",
+   "names": [
+    "Black Hills"
+   ],
+   "about": "Mountains where the Captain built railroad.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.739,
+   "lon": -104.99,
+   "region": "Colorado",
+   "names": [
+    "Denver"
+   ],
+   "about": "The nearest great city of the West.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "springs",
+   "name": "Colorado Springs",
+   "lat": 38.834,
+   "lon": -104.821,
+   "region": "Colorado",
+   "names": [
+    "Colorado Springs"
+   ],
+   "about": "A resort town where the Forresters used to winter.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "glenwood",
+   "name": "Glenwood Springs",
+   "lat": 39.55,
+   "lon": -107.325,
+   "region": "Colorado",
+   "names": [
+    "Glenwood Springs"
+   ],
+   "about": "A mountain spa town.",
+   "zoom": 7
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "East",
+   "names": [
+    "Boston"
+   ],
+   "about": "Where Niel goes to study architecture.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "East",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The great city of the middle West.",
+   "zoom": 7
+  },
+  {
+   "id": "california",
+   "name": "California",
+   "lat": 37.3,
+   "lon": -120.0,
+   "region": "West",
+   "names": [
+    "California"
+   ],
+   "about": "Where the Captain married Mrs. Forrester, before bringing her to Sweet Water.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "West",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "The chief city of California.",
+   "zoom": 7
+  },
+  {
+   "id": "buenosaires",
+   "name": "Buenos Aires",
+   "lat": -34.604,
+   "lon": -58.382,
+   "region": "South America",
+   "names": [
+    "Buenos Ayres"
+   ],
+   "about": "The capital of Argentina.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "sweetwater"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "that carried supplies across the plains from Nebraska City",
+   [
+    "omaha",
+    "denver"
+   ],
+   "The Captain’s freighting days, from the Missouri to Denver"
+  ],
+  [
+   10,
+   "In August Niel was to go to Boston",
+   [
+    "sweetwater",
+    "boston"
+   ],
+   "Niel goes East to study"
+  ]
+ ],
+ "mentions": [
+  [
+   19,
+   "down in Buenos Ayres",
+   "buenosaires"
+  ],
+  [
+   12,
+   "Glenwood Springs, Colorado",
+   "glenwood"
+  ],
+  [
+   7,
+   "Two from Denver and one from California",
+   "california"
+  ],
+  [
+   18,
+   "got up from San Francisco",
+   "sanfrancisco"
+  ]
+ ]
+}

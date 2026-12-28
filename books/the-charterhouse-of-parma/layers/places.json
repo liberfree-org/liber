@@ -1,0 +1,830 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Lake Como to Waterloo, Parma, and the Po.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "grianta",
+ "author": "Stendhal",
+ "view": {
+  "center": [
+   9.5,
+   46.0
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Lombardy",
+   "about": "Capital of Lombardy, where the story opens in 1796. La Scala, its opera house, is where society meets.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0008",
+    "c005-p0039",
+    "c006-p0022",
+    "c007-p0003",
+    "c009-p0014",
+    "c011-p0002",
+    "c013-p0009",
+    "c015-p0006",
+    "c017-p0006",
+    "c022-p0029",
+    "c023-p0051",
+    "c024-p0008",
+    "c027-p0018",
+    "c029-p0006"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "grianta",
+   "name": "Grianta",
+   "lat": 46.0,
+   "lon": 9.24,
+   "region": "Lombardy",
+   "about": "The del Dongo castle above Lake Como. Griante is a real village on the western shore; the castle is the novel’s own.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0014",
+    "c003-p0003",
+    "c005-p0021",
+    "c006-p0026",
+    "c007-p0022",
+    "c009-p0020",
+    "c010-p0015",
+    "c011-p0004",
+    "c017-p0011"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "como",
+   "name": "Como and its lake",
+   "lat": 45.81,
+   "lon": 9.085,
+   "region": "Lombardy",
+   "about": "The town at the southern end of the lake.",
+   "named": [
+    "c002-p0014",
+    "c003-p0006",
+    "c006-p0021",
+    "c007-p0029",
+    "c009-p0015",
+    "c010-p0007",
+    "c011-p0002",
+    "c012-p0003",
+    "c014-p0028",
+    "c016-p0017",
+    "c019-p0016"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "lugano",
+   "name": "Lugano",
+   "lat": 46.004,
+   "lon": 8.951,
+   "region": "Switzerland and the Alps",
+   "about": "A Swiss town, safely across the frontier.",
+   "named": [
+    "c003-p0044",
+    "c006-p0021"
+   ],
+   "first": "c003-p0044"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Switzerland and the Alps",
+   "about": "Where news from home reaches Fabrizio on his way back from France.",
+   "named": [
+    "c003-p0022",
+    "c006-p0021",
+    "c013-p0023",
+    "c017-p0011"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France and Belgium",
+   "about": "Fabrizio passes through on his way to the army.",
+   "named": [
+    "c001-p0001",
+    "c002-p0023",
+    "c003-p0009",
+    "c004-p0077",
+    "c005-p0060",
+    "c006-p0020",
+    "c007-p0015",
+    "c013-p0009",
+    "c014-p0004",
+    "c015-p0093",
+    "c017-p0009",
+    "c019-p0002",
+    "c024-p0060",
+    "c026-p0038",
+    "c029-p0067",
+    "c030-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "b-prison",
+   "name": "B—— (the frontier prison)",
+   "lat": 50.3,
+   "lon": 3.9,
+   "region": "France and Belgium",
+   "about": "The town, left unnamed, where Fabrizio is jailed as a spy. Its position here is a guess.",
+   "approx": true,
+   "named": []
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 50.68,
+   "lon": 4.412,
+   "region": "France and Belgium",
+   "about": "The battle of June 18, 1815, south of Brussels.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0061",
+    "c006-p0020",
+    "c007-p0010",
+    "c008-p0047",
+    "c009-p0041",
+    "c010-p0006",
+    "c017-p0029"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "charleroi",
+   "name": "Charleroi",
+   "lat": 50.411,
+   "lon": 4.444,
+   "region": "France and Belgium",
+   "about": "On the road of the retreat.",
+   "named": [
+    "c005-p0030"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "zonders",
+   "name": "Zonders",
+   "lat": 50.33,
+   "lon": 4.3,
+   "region": "France and Belgium",
+   "about": "The village inn where the wounded Fabrizio is nursed. It is placed roughly, near the frontier.",
+   "approx": true,
+   "named": [
+    "c006-p0009",
+    "c014-p0019"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France and Belgium",
+   "about": "A stop on the way home.",
+   "named": [
+    "c006-p0020",
+    "c030-p0004"
+   ],
+   "first": "c006-p0020"
+  },
+  {
+   "id": "romagnano",
+   "name": "Romagnano",
+   "lat": 45.633,
+   "lon": 8.386,
+   "region": "Piedmont and the lakes",
+   "about": "The Piedmontese village of Fabrizio’s first exile.",
+   "named": [
+    "c006-p0089",
+    "c007-p0065"
+   ],
+   "first": "c006-p0089"
+  },
+  {
+   "id": "novara",
+   "name": "Novara",
+   "lat": 45.446,
+   "lon": 8.622,
+   "region": "Piedmont and the lakes",
+   "about": "The town near Fabrizio’s place of exile.",
+   "named": [
+    "c006-p0089",
+    "c007-p0034",
+    "c008-p0002",
+    "c009-p0027",
+    "c014-p0016",
+    "c019-p0031"
+   ],
+   "first": "c006-p0089"
+  },
+  {
+   "id": "belgirate",
+   "name": "Belgirate",
+   "lat": 45.839,
+   "lon": 8.572,
+   "region": "Piedmont and the lakes",
+   "about": "A village on the western shore of Lake Maggiore, then in Piedmont.",
+   "named": [
+    "c007-p0095",
+    "c008-p0050",
+    "c009-p0013",
+    "c011-p0004",
+    "c012-p0006",
+    "c021-p0048",
+    "c023-p0041",
+    "c024-p0006"
+   ],
+   "first": "c007-p0095"
+  },
+  {
+   "id": "laveno",
+   "name": "Laveno",
+   "lat": 45.912,
+   "lon": 8.619,
+   "region": "Piedmont and the lakes",
+   "about": "A port on the eastern, Austrian, shore of Lake Maggiore.",
+   "named": [
+    "c009-p0017"
+   ],
+   "first": "c009-p0017"
+  },
+  {
+   "id": "locarno",
+   "name": "Locarno",
+   "lat": 46.17,
+   "lon": 8.797,
+   "region": "Switzerland and the Alps",
+   "about": "A Swiss town at the head of Lake Maggiore.",
+   "named": [
+    "c023-p0051",
+    "c024-p0006"
+   ],
+   "first": "c023-p0015"
+  },
+  {
+   "id": "parma",
+   "name": "Parma",
+   "lat": 44.801,
+   "lon": 10.328,
+   "region": "Parma and the Po",
+   "about": "The city of the court. The real duchy’s rulers, citadel, and tower are very different from the novel’s.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0029",
+    "c006-p0055",
+    "c007-p0004",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0004",
+    "c011-p0004",
+    "c012-p0002",
+    "c013-p0009",
+    "c014-p0007",
+    "c015-p0001",
+    "c016-p0001",
+    "c017-p0002",
+    "c018-p0001",
+    "c019-p0002",
+    "c020-p0003",
+    "c021-p0017",
+    "c022-p0009",
+    "c023-p0014",
+    "c024-p0002",
+    "c025-p0011",
+    "c026-p0039",
+    "c027-p0002",
+    "c028-p0013",
+    "c029-p0001",
+    "c030-p0001"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "citadel",
+   "name": "The citadel",
+   "lat": 44.797,
+   "lon": 10.32,
+   "region": "Parma and the Po",
+   "about": "The fortress with the Farnese Tower. A citadel stood at Parma; the great tower is invented.",
+   "approx": true,
+   "named": [
+    "c007-p0016",
+    "c008-p0005",
+    "c014-p0028",
+    "c015-p0091",
+    "c016-p0001",
+    "c017-p0002",
+    "c018-p0033",
+    "c019-p0001",
+    "c020-p0005",
+    "c021-p0001",
+    "c022-p0051",
+    "c023-p0001",
+    "c024-p0008",
+    "c025-p0099",
+    "c026-p0006",
+    "c027-p0001",
+    "c028-p0031",
+    "c029-p0013",
+    "c030-p0005"
+   ],
+   "first": "c007-p0016"
+  },
+  {
+   "id": "colorno",
+   "name": "Colorno",
+   "lat": 44.93,
+   "lon": 10.376,
+   "region": "Parma and the Po",
+   "about": "The summer palace of the Dukes of Parma.",
+   "named": [
+    "c012-p0022",
+    "c022-p0001"
+   ],
+   "first": "c012-p0022"
+  },
+  {
+   "id": "sacca",
+   "name": "Sacca",
+   "lat": 44.962,
+   "lon": 10.405,
+   "region": "Parma and the Po",
+   "about": "The Duchessa’s country house above the Po.",
+   "approx": true,
+   "named": [
+    "c007-p0040",
+    "c008-p0001",
+    "c012-p0084",
+    "c014-p0028",
+    "c015-p0077",
+    "c022-p0001",
+    "c023-p0009",
+    "c024-p0003",
+    "c025-p0099",
+    "c029-p0078",
+    "c030-p0005"
+   ],
+   "first": "c007-p0040"
+  },
+  {
+   "id": "sanguigna",
+   "name": "Sanguigna",
+   "lat": 44.94,
+   "lon": 10.345,
+   "region": "Parma and the Po",
+   "about": "Where Fabrizio directs a dig for antiquities.",
+   "approx": true,
+   "named": [
+    "c012-p0004",
+    "c013-p0039",
+    "c021-p0099"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "casalmaggiore",
+   "name": "Casalmaggiore",
+   "lat": 44.985,
+   "lon": 10.415,
+   "region": "Parma and the Po",
+   "about": "A town on the far bank of the Po, in Austrian territory.",
+   "named": [
+    "c012-p0022",
+    "c013-p0005",
+    "c014-p0028",
+    "c023-p0018",
+    "c024-p0009",
+    "c029-p0079"
+   ],
+   "first": "c012-p0022"
+  },
+  {
+   "id": "piacenza",
+   "name": "Piacenza",
+   "lat": 45.052,
+   "lon": 9.693,
+   "region": "Parma and the Po",
+   "about": "Fabrizio and his aunt meet here.",
+   "named": [
+    "c002-p0008",
+    "c007-p0081",
+    "c012-p0021",
+    "c022-p0011",
+    "c030-p0005"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "velleja",
+   "name": "Velleja",
+   "lat": 44.783,
+   "lon": 9.722,
+   "region": "Parma and the Po",
+   "about": "Hill country with Roman ruins, south of Piacenza.",
+   "named": [
+    "c012-p0084",
+    "c015-p0052",
+    "c018-p0033",
+    "c027-p0016"
+   ],
+   "first": "c012-p0084"
+  },
+  {
+   "id": "ferrara",
+   "name": "Ferrara",
+   "lat": 44.838,
+   "lon": 11.62,
+   "region": "The Papal States and beyond",
+   "about": "A city of the Pope’s dominions, down the Po.",
+   "named": [
+    "c012-p0060",
+    "c013-p0003",
+    "c021-p0001"
+   ],
+   "first": "c012-p0060"
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "lat": 44.494,
+   "lon": 11.343,
+   "region": "The Papal States and beyond",
+   "about": "The great city nearest to Parma in the Papal States.",
+   "named": [
+    "c007-p0015",
+    "c009-p0007",
+    "c013-p0003",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0060",
+    "c017-p0021",
+    "c018-p0002",
+    "c021-p0019",
+    "c023-p0011",
+    "c024-p0054",
+    "c028-p0022"
+   ],
+   "first": "c007-p0015"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.256,
+   "region": "The Papal States and beyond",
+   "about": "Capital of the Grand Duchy of Tuscany.",
+   "named": [
+    "c007-p0039",
+    "c013-p0003",
+    "c014-p0071",
+    "c015-p0004",
+    "c021-p0019",
+    "c024-p0008",
+    "c030-p0007"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "The Papal States and beyond",
+   "about": "Where Fabrizio studies for the Church.",
+   "named": [
+    "c003-p0022",
+    "c007-p0039",
+    "c008-p0001",
+    "c009-p0022",
+    "c010-p0004",
+    "c013-p0009",
+    "c014-p0016",
+    "c015-p0006",
+    "c018-p0001",
+    "c019-p0031",
+    "c020-p0007",
+    "c021-p0037",
+    "c024-p0006",
+    "c025-p0113",
+    "c028-p0005",
+    "c030-p0007"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "miseno",
+   "name": "Miseno",
+   "lat": 40.787,
+   "lon": 14.084,
+   "region": "The Papal States and beyond",
+   "about": "Ancient Misenum, where Fabrizio digs for antiquities.",
+   "named": [
+    "c008-p0001",
+    "c010-p0004"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "perugia",
+   "name": "Perugia",
+   "lat": 43.111,
+   "lon": 12.389,
+   "region": "The Papal States and beyond",
+   "about": "A hill city in Umbria.",
+   "named": [
+    "c017-p0013",
+    "c018-p0062",
+    "c028-p0024"
+   ],
+   "first": "c017-p0013"
+  },
+  {
+   "id": "spielberg",
+   "name": "The Spielberg",
+   "lat": 49.195,
+   "lon": 16.599,
+   "region": "Switzerland and the Alps",
+   "about": "The Austrian fortress at Brno for political prisoners, much feared by Italians.",
+   "named": [
+    "c009-p0044",
+    "c010-p0008",
+    "c011-p0015",
+    "c012-p0061",
+    "c013-p0005"
+   ],
+   "first": "c009-p0044"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c002-p0021",
+   "kind": "scene",
+   "place": "grianta"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "grianta"
+  },
+  {
+   "at": "c003-p0044",
+   "kind": "scene",
+   "place": "lugano"
+  },
+  {
+   "at": "c003-p0044",
+   "kind": "route",
+   "route": [
+    "grianta",
+    "lugano"
+   ],
+   "label": "Fabrizio slips away to join Napoleon"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "charleroi"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "zonders"
+  },
+  {
+   "at": "c006-p0020",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c006-p0022",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c006-p0022",
+   "kind": "route",
+   "route": [
+    "zonders",
+    "amiens",
+    "paris",
+    "geneva",
+    "lugano",
+    "grianta"
+   ],
+   "label": "The way home from Waterloo"
+  },
+  {
+   "at": "c006-p0077",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c007-p0046",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c009-p0031",
+   "kind": "scene",
+   "place": "grianta"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "grianta"
+  },
+  {
+   "at": "c010-p0017",
+   "kind": "mention",
+   "place": "laveno"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c012-p0022",
+   "kind": "scene",
+   "place": "sanguigna"
+  },
+  {
+   "at": "c012-p0083",
+   "kind": "scene",
+   "place": "casalmaggiore"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "ferrara"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "scene",
+   "place": "bologna"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "bologna"
+  },
+  {
+   "at": "c014-p0089",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "citadel"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "citadel"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "citadel"
+  },
+  {
+   "at": "c023-p0015",
+   "kind": "scene",
+   "place": "locarno"
+  },
+  {
+   "at": "c023-p0015",
+   "kind": "route",
+   "route": [
+    "citadel",
+    "belgirate",
+    "locarno"
+   ],
+   "label": "The flight from Parma (route approximate)"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "locarno"
+  },
+  {
+   "at": "c024-p0018",
+   "kind": "mention",
+   "place": "belgirate"
+  },
+  {
+   "at": "c024-p0021",
+   "kind": "mention",
+   "place": "locarno"
+  },
+  {
+   "at": "c024-p0057",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "parma"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "citadel"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "parma"
+  }
+ ]
+}

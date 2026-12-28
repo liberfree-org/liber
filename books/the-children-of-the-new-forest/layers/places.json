@@ -1,0 +1,656 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The places of the story, from the New Forest to Paris and home again.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; imagined places are placed roughly, and routes join stopping places in order and do not follow real roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "arnwood",
+ "trail": false,
+ "author": "Marryat",
+ "view": {
+  "center": [
+   -0.6,
+   51.4
+  ],
+  "zoom": 5.2,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-forest",
+   "name": "New Forest",
+   "lat": 50.87,
+   "lon": -1.6,
+   "region": "The New Forest",
+   "about": "The royal hunting forest in Hampshire where most of the story happens.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0050",
+    "c004-p0034",
+    "c005-p0025",
+    "c008-p0001",
+    "c017-p0086",
+    "c021-p0061",
+    "c023-p0035",
+    "c025-p0068",
+    "c027-p0065"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "arnwood",
+   "name": "Arnwood",
+   "lat": 50.755,
+   "lon": -1.61,
+   "region": "The New Forest",
+   "about": "The Beverleys’ house. Its spot on the map is a rough guess from the story.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0006",
+    "c006-p0065",
+    "c007-p0039",
+    "c008-p0058",
+    "c009-p0002",
+    "c011-p0002",
+    "c012-p0109",
+    "c014-p0067",
+    "c015-p0037",
+    "c016-p0119",
+    "c017-p0061",
+    "c018-p0039",
+    "c019-p0008",
+    "c022-p0052",
+    "c023-p0012",
+    "c024-p0039",
+    "c025-p0029",
+    "c026-p0001",
+    "c027-p0049"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "cottage",
+   "name": "Jacob’s cottage",
+   "lat": 50.775,
+   "lon": -1.62,
+   "region": "The New Forest",
+   "about": "Hidden in the woods about a mile and a half from Arnwood. An imagined place, placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-p0005",
+    "c003-p0080"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "keeper",
+   "name": "Keeper’s house",
+   "lat": 50.875,
+   "lon": -1.575,
+   "region": "The New Forest",
+   "about": "On the far side of the forest, where the Intendant lives. Placed roughly.",
+   "approx": true,
+   "named": [
+    "c008-p0001",
+    "c009-p0069"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "lymington",
+   "name": "Lymington",
+   "lat": 50.758,
+   "lon": -1.541,
+   "region": "The New Forest",
+   "about": "The market town where the family buys and sells.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0021",
+    "c003-p0002",
+    "c004-p0033",
+    "c005-p0001",
+    "c006-p0011",
+    "c007-p0029",
+    "c010-p0028",
+    "c011-p0001",
+    "c012-p0008",
+    "c013-p0070",
+    "c014-p0041",
+    "c015-p0004",
+    "c016-p0033",
+    "c017-p0044",
+    "c018-p0026",
+    "c019-p0005",
+    "c021-p0001",
+    "c024-p0001",
+    "c025-p0068",
+    "c026-p0019"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "The New Forest",
+   "about": "A port east of the forest.",
+   "named": [
+    "c001-p0002",
+    "c026-p0015"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "titchfield",
+   "name": "Titchfield",
+   "lat": 50.849,
+   "lon": -1.232,
+   "region": "England",
+   "about": "The Earl of Southampton’s house, where the king paused in 1647.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "carisbrooke",
+   "name": "Carisbrooke Castle",
+   "lat": 50.688,
+   "lon": -1.313,
+   "region": "England",
+   "about": "The castle on the Isle of Wight where Charles I was held.",
+   "named": [
+    "c001-p0002",
+    "c005-p0030"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "hurst",
+   "name": "Hurst Castle",
+   "lat": 50.706,
+   "lon": -1.551,
+   "region": "England",
+   "about": "A fort at the western mouth of the Solent.",
+   "named": [
+    "c008-p0092"
+   ],
+   "first": "c008-p0092"
+  },
+  {
+   "id": "hampton-court",
+   "name": "Hampton Court",
+   "lat": 51.403,
+   "lon": -0.338,
+   "region": "England",
+   "about": "A royal palace beside the Thames.",
+   "named": [
+    "c001-p0001",
+    "c002-p0010",
+    "c023-p0057",
+    "c027-p0092"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "naseby",
+   "name": "Naseby",
+   "lat": 52.397,
+   "lon": -0.987,
+   "region": "England",
+   "about": "The great battle of 1645.",
+   "named": [
+    "c001-p0003",
+    "c004-p0036",
+    "c022-p0043"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "The capital.",
+   "major": true,
+   "named": [
+    "c003-p0026",
+    "c010-p0041",
+    "c011-p0046",
+    "c012-p0085",
+    "c014-p0062",
+    "c016-p0070",
+    "c017-p0101",
+    "c018-p0022",
+    "c020-p0028",
+    "c021-p0014",
+    "c022-p0001",
+    "c023-p0020",
+    "c025-p0027",
+    "c027-p0022"
+   ],
+   "first": "c003-p0026"
+  },
+  {
+   "id": "barnet",
+   "name": "Barnet",
+   "lat": 51.653,
+   "lon": -0.2,
+   "region": "England",
+   "about": "A town on the road north out of London.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "bolton",
+   "name": "Bolton",
+   "lat": 53.578,
+   "lon": -2.429,
+   "region": "England",
+   "about": "In Lancashire. Portlake, the Conynghames’ house, stands nearby in the story.",
+   "named": [
+    "c021-p0090",
+    "c022-p0035",
+    "c023-p0001",
+    "c024-p0040",
+    "c025-p0001"
+   ],
+   "first": "c021-p0090"
+  },
+  {
+   "id": "warrington",
+   "name": "Warrington",
+   "lat": 53.39,
+   "lon": -2.597,
+   "region": "England",
+   "about": "A crossing of the River Mersey.",
+   "named": [
+    "c023-p0018"
+   ],
+   "first": "c023-p0018"
+  },
+  {
+   "id": "worcester",
+   "name": "Worcester",
+   "lat": 52.192,
+   "lon": -2.222,
+   "region": "England",
+   "about": "A city on the River Severn.",
+   "major": true,
+   "named": [
+    "c023-p0021",
+    "c024-p0039",
+    "c026-p0015",
+    "c027-p0006"
+   ],
+   "first": "c023-p0018"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The port where Charles II landed in 1660.",
+   "named": [
+    "c027-p0022"
+   ],
+   "first": "c027-p0022"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "Capital of France.",
+   "major": true,
+   "named": [
+    "c014-p0101",
+    "c027-p0001"
+   ],
+   "first": "c014-p0101"
+  },
+  {
+   "id": "blenau",
+   "name": "Bléneau",
+   "lat": 47.7,
+   "lon": 2.945,
+   "region": "Abroad",
+   "about": "Where Condé won a fight in April 1652. The book spells it “Blenan.”",
+   "named": [
+    "c027-p0014"
+   ],
+   "first": "c027-p0014"
+  },
+  {
+   "id": "champagne",
+   "name": "Champagne",
+   "lat": 49.25,
+   "lon": 4.03,
+   "region": "Abroad",
+   "about": "A region of northeast France.",
+   "approx": true,
+   "named": [
+    "c027-p0015"
+   ],
+   "first": "c027-p0015"
+  },
+  {
+   "id": "netherlands",
+   "name": "The Netherlands",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Abroad",
+   "about": "Here, mostly the Spanish-ruled lands that are now Belgium.",
+   "approx": true,
+   "named": [
+    "c015-p0022",
+    "c027-p0017"
+   ],
+   "first": "c015-p0022"
+  },
+  {
+   "id": "scheveningen",
+   "name": "Scheveningen",
+   "lat": 52.108,
+   "lon": 4.275,
+   "region": "Abroad",
+   "about": "The harbor by The Hague. The book spells it “Scheveling.”",
+   "named": [
+    "c027-p0022"
+   ],
+   "first": "c027-p0022"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "new-forest"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "route",
+   "route": [
+    "hampton-court",
+    "titchfield",
+    "carisbrooke"
+   ],
+   "label": "King Charles’s flight, 1647"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "hampton-court"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "titchfield"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "carisbrooke"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "scene",
+   "place": "arnwood"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "naseby"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "lymington"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "keeper"
+  },
+  {
+   "at": "c008-p0092",
+   "kind": "mention",
+   "place": "hurst"
+  },
+  {
+   "at": "c009-p0026",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "scene",
+   "place": "lymington"
+  },
+  {
+   "at": "c011-p0060",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c012-p0065",
+   "kind": "scene",
+   "place": "keeper"
+  },
+  {
+   "at": "c013-p0022",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c019-p0027",
+   "kind": "scene",
+   "place": "keeper"
+  },
+  {
+   "at": "c021-p0060",
+   "kind": "route",
+   "route": [
+    "keeper",
+    "london"
+   ],
+   "label": "Edward rides to London"
+  },
+  {
+   "at": "c021-p0062",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "barnet",
+    "bolton"
+   ],
+   "label": "North to Lancashire"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "barnet"
+  },
+  {
+   "at": "c022-p0054",
+   "kind": "mention",
+   "place": "bolton"
+  },
+  {
+   "at": "c022-p0056",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c023-p0018",
+   "kind": "route",
+   "route": [
+    "bolton",
+    "warrington",
+    "worcester"
+   ],
+   "label": "With the king’s army to Worcester"
+  },
+  {
+   "at": "c023-p0021",
+   "kind": "scene",
+   "place": "worcester"
+  },
+  {
+   "at": "c023-p0021",
+   "kind": "mention",
+   "place": "warrington"
+  },
+  {
+   "at": "c023-p0051",
+   "kind": "scene",
+   "place": "new-forest"
+  },
+  {
+   "at": "c023-p0051",
+   "kind": "route",
+   "route": [
+    "worcester",
+    "new-forest"
+   ],
+   "label": "Flight from Worcester, four days"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c024-p0071",
+   "kind": "scene",
+   "place": "keeper"
+  },
+  {
+   "at": "c026-p0015",
+   "kind": "route",
+   "route": [
+    "cottage",
+    "southampton",
+    "paris"
+   ],
+   "label": "To France"
+  },
+  {
+   "at": "c026-p0060",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c027-p0014",
+   "kind": "route",
+   "route": [
+    "paris",
+    "blenau",
+    "paris"
+   ],
+   "label": "Condé’s campaign of 1652"
+  },
+  {
+   "at": "c027-p0014",
+   "kind": "mention",
+   "place": "blenau"
+  },
+  {
+   "at": "c027-p0015",
+   "kind": "route",
+   "route": [
+    "paris",
+    "champagne",
+    "netherlands"
+   ],
+   "label": "With Condé to the Netherlands"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "mention",
+   "place": "netherlands"
+  },
+  {
+   "at": "c027-p0022",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c027-p0022",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c027-p0022",
+   "kind": "route",
+   "route": [
+    "scheveningen",
+    "dover",
+    "london"
+   ],
+   "label": "The king comes home, 1660"
+  },
+  {
+   "at": "c027-p0022",
+   "kind": "mention",
+   "place": "scheveningen"
+  }
+ ]
+}

@@ -1,0 +1,704 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The capitals that bid for the Arctic, and the places the story reaches.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "baltimore",
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   -20,
+   30
+  ],
+  "zoom": 1.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "United States",
+   "about": "Home of the Gun Club, and the scene of the auction.",
+   "major": true,
+   "named": [
+    "c001-p0029",
+    "c002-p0001",
+    "c003-p0005",
+    "c004-p0001",
+    "c006-p0005",
+    "c007-p0001",
+    "c009-p0003",
+    "c010-p0006",
+    "c011-p0009",
+    "c012-p0003",
+    "c013-p0002",
+    "c016-p0006",
+    "c017-p0022",
+    "c018-p0002",
+    "c019-p0012"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.895,
+   "lon": -77.036,
+   "region": "United States",
+   "about": "Seat of the federal government.",
+   "named": [
+    "c003-p0007",
+    "c006-p0026",
+    "c010-p0006",
+    "c012-p0034",
+    "c013-p0005",
+    "c014-p0004",
+    "c015-p0001",
+    "c016-p0006"
+   ],
+   "first": "c001-p0027"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "about": "The great port and newspaper city.",
+   "named": [
+    "c001-p0058",
+    "c003-p0007",
+    "c004-p0009",
+    "c005-p0009",
+    "c007-p0036",
+    "c008-p0002",
+    "c015-p0024",
+    "c016-p0006",
+    "c017-p0004",
+    "c019-p0058"
+   ],
+   "first": "c001-p0058"
+  },
+  {
+   "id": "florida",
+   "name": "Florida (the Columbiad)",
+   "lat": 27.95,
+   "lon": -82.45,
+   "region": "United States",
+   "about": "Where the Gun Club’s Columbiad fired at the moon in Verne’s earlier story. Placed roughly, near Tampa.",
+   "approx": true,
+   "named": [
+    "c012-p0001",
+    "c019-p0037"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "longspeak",
+   "name": "Long’s Peak",
+   "lat": 40.255,
+   "lon": -105.616,
+   "region": "United States",
+   "about": "The Rocky Mountain summit where Maston watched the moon voyage through a giant telescope.",
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "United States",
+   "about": "Scene of an earlier sale of an island.",
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Europe",
+   "about": "Capital of the British Empire.",
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c010-p0004",
+    "c015-p0024",
+    "c019-p0005"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "Capital of France.",
+   "major": true,
+   "named": [
+    "c001-p0054",
+    "c002-p0019",
+    "c011-p0008",
+    "c015-p0013",
+    "c016-p0001",
+    "c018-p0002",
+    "c019-p0003"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "thehague",
+   "name": "The Hague",
+   "lat": 52.078,
+   "lon": 4.3,
+   "region": "Europe",
+   "about": "Seat of the Dutch government.",
+   "named": [
+    "c002-p0009"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "lat": 55.676,
+   "lon": 12.568,
+   "region": "Europe",
+   "about": "Capital of Denmark.",
+   "named": [
+    "c001-p0056",
+    "c002-p0009"
+   ],
+   "first": "c001-p0056"
+  },
+  {
+   "id": "christiania",
+   "name": "Christiania (Oslo)",
+   "lat": 59.913,
+   "lon": 10.752,
+   "region": "Europe",
+   "about": "Home of Professor Jan Harald.",
+   "named": [
+    "c002-p0014"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.329,
+   "lon": 18.069,
+   "region": "Europe",
+   "about": "Capital of Sweden.",
+   "named": [
+    "c002-p0009",
+    "c015-p0024"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "stpetersburg",
+   "name": "St. Petersburg",
+   "lat": 59.934,
+   "lon": 30.335,
+   "region": "Europe",
+   "about": "Capital of Russia.",
+   "named": [
+    "c002-p0009",
+    "c011-p0008",
+    "c015-p0029",
+    "c019-p0004"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "lehavre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Europe",
+   "about": "French port for the Atlantic liners.",
+   "named": [
+    "c019-p0058"
+   ],
+   "first": "c019-p0058"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "Europe",
+   "about": "French port on the Mediterranean.",
+   "named": [
+    "c019-p0058"
+   ],
+   "first": "c019-p0058"
+  },
+  {
+   "id": "northpole",
+   "name": "North Pole",
+   "lat": 90,
+   "lon": 0,
+   "region": "The Arctic",
+   "about": "The heart of the region put up for sale.",
+   "major": true,
+   "named": [
+    "c001-p0026",
+    "c002-p0002",
+    "c003-p0009",
+    "c004-p0013",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0002",
+    "c008-p0001",
+    "c010-p0005",
+    "c011-p0008",
+    "c015-p0015",
+    "c017-p0004",
+    "c019-p0048",
+    "c020-p0031"
+   ],
+   "first": "c001-p0026"
+  },
+  {
+   "id": "spitsbergen",
+   "name": "Spitsbergen",
+   "lat": 78.5,
+   "lon": 16.0,
+   "region": "The Arctic",
+   "about": "Arctic islands north of Norway.",
+   "approx": true,
+   "named": [
+    "c001-p0038",
+    "c002-p0002"
+   ],
+   "first": "c001-p0038"
+  },
+  {
+   "id": "disko",
+   "name": "Disko Island",
+   "lat": 69.8,
+   "lon": -53.5,
+   "region": "The Arctic",
+   "about": "An island off western Greenland.",
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "fortconger",
+   "name": "Fort Conger",
+   "lat": 81.73,
+   "lon": -64.73,
+   "region": "The Arctic",
+   "about": "Base of the Greely expedition on Ellesmere Island.",
+   "named": [
+    "c001-p0065",
+    "c005-p0009"
+   ],
+   "first": "c001-p0065"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape of Good Hope",
+   "lat": -34.357,
+   "lon": 18.473,
+   "region": "Africa",
+   "about": "The southern tip of the sea route round Africa.",
+   "named": [
+    "c015-p0020",
+    "c017-p0004"
+   ],
+   "first": "c015-p0020"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Africa",
+   "about": "Southern end of the Suez Canal.",
+   "named": [
+    "c016-p0003",
+    "c019-p0058"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.163,
+   "lon": 39.189,
+   "region": "Africa",
+   "about": "Island port off East Africa, with an American consul.",
+   "major": true,
+   "named": [
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0005",
+    "c017-p0001",
+    "c019-p0032"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "mombasa",
+   "name": "Mombasa",
+   "lat": -4.043,
+   "lon": 39.668,
+   "region": "Africa",
+   "about": "Port on the East African coast, spelled “Mombas” here.",
+   "named": [
+    "c017-p0004"
+   ],
+   "first": "c017-p0004"
+  },
+  {
+   "id": "kisongo",
+   "name": "Kisongo",
+   "lat": -3.4,
+   "lon": 36.6,
+   "region": "Africa",
+   "about": "The Sultan’s residence in the story. Its position is approximate.",
+   "approx": true,
+   "named": [
+    "c017-p0003",
+    "c018-p0005"
+   ],
+   "first": "c017-p0003"
+  },
+  {
+   "id": "kilimanjaro",
+   "name": "Kilimanjaro",
+   "lat": -3.076,
+   "lon": 37.353,
+   "region": "Africa",
+   "about": "The great mountain of East Africa, a little south of the equator.",
+   "major": true,
+   "named": [
+    "c014-p0004",
+    "c015-p0001",
+    "c017-h",
+    "c018-p0001",
+    "c019-p0001",
+    "c020-p0007",
+    "c021-p0001"
+   ],
+   "first": "c014-p0004"
+  },
+  {
+   "id": "bermuda",
+   "name": "Bermuda",
+   "lat": 32.307,
+   "lon": -64.75,
+   "region": "Atlantic",
+   "about": "Islands in the western Atlantic.",
+   "named": [
+    "c015-p0024"
+   ],
+   "first": "c015-p0024"
+  },
+  {
+   "id": "yakutsk",
+   "name": "Yakutsk",
+   "lat": 62.035,
+   "lon": 129.675,
+   "region": "Asia",
+   "about": "City in eastern Siberia.",
+   "named": [
+    "c015-p0028"
+   ],
+   "first": "c015-p0028"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c001-p0027",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c001-p0038",
+   "kind": "mention",
+   "place": "spitsbergen"
+  },
+  {
+   "at": "c001-p0058",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c001-p0065",
+   "kind": "mention",
+   "place": "fortconger"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "disko"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "route",
+   "route": [
+    "london",
+    "baltimore"
+   ],
+   "label": "The delegates cross to Baltimore"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "thehague"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "stockholm"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "copenhagen"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "mention",
+   "place": "stpetersburg"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "mention",
+   "place": "christiania"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "longspeak"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "mention",
+   "place": "northpole"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "florida"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "zanzibar"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c015-p0024",
+   "kind": "mention",
+   "place": "bermuda"
+  },
+  {
+   "at": "c015-p0028",
+   "kind": "mention",
+   "place": "yakutsk"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "kilimanjaro"
+  },
+  {
+   "at": "c017-p0003",
+   "kind": "mention",
+   "place": "kisongo"
+  },
+  {
+   "at": "c017-p0004",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "capetown",
+    "zanzibar",
+    "mombasa",
+    "kisongo",
+    "kilimanjaro"
+   ],
+   "label": "New York to Kilimanjaro"
+  },
+  {
+   "at": "c017-p0004",
+   "kind": "mention",
+   "place": "capetown"
+  },
+  {
+   "at": "c017-p0004",
+   "kind": "mention",
+   "place": "mombasa"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "kilimanjaro"
+  },
+  {
+   "at": "c019-p0058",
+   "kind": "route",
+   "route": [
+    "kilimanjaro",
+    "zanzibar",
+    "suez",
+    "marseilles",
+    "paris",
+    "lehavre",
+    "newyork"
+   ],
+   "label": "The way home"
+  },
+  {
+   "at": "c019-p0058",
+   "kind": "mention",
+   "place": "suez"
+  },
+  {
+   "at": "c019-p0058",
+   "kind": "mention",
+   "place": "marseilles"
+  },
+  {
+   "at": "c019-p0058",
+   "kind": "mention",
+   "place": "lehavre"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "baltimore"
+  }
+ ]
+}

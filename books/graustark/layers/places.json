@@ -1,0 +1,322 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Lorry’s journey",
+ "description": "From Denver to Washington and on to Paris. Graustark is an invented country, so it is not placed on the map.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places and do not follow the actual railroad or sea tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "denver",
+ "author": "McCutcheon",
+ "view": {
+  "world": true,
+  "center": [
+   -45,
+   42
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.753,
+   "lon": -105.0,
+   "region": "west",
+   "about": "Where Lorry boards the eastbound express.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0077",
+    "c003-p0124",
+    "c004-p0034"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "abilene",
+   "name": "Abilene",
+   "lat": 38.917,
+   "lon": -97.214,
+   "region": "west",
+   "about": "A Kansas railroad town where Lorry buys the Kansas City papers.",
+   "named": [
+    "c001-p0038"
+   ],
+   "first": "c001-p0038"
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.628,
+   "lon": -90.208,
+   "region": "west",
+   "about": "Where Lorry changes his ticket to go by way of Washington.",
+   "named": [
+    "c001-p0017"
+   ],
+   "first": "c001-p0017"
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "lat": 39.103,
+   "lon": -84.512,
+   "region": "east",
+   "about": "On the travelers’ route from St. Louis to Washington.",
+   "named": [
+    "c001-p0017"
+   ],
+   "first": "c001-p0017"
+  },
+  {
+   "id": "bellaire",
+   "name": "Bellaire",
+   "lat": 40.014,
+   "lon": -80.742,
+   "region": "east",
+   "about": "An Ohio River town where the line crosses into West Virginia.",
+   "named": [
+    "c001-p0054"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "grafton",
+   "name": "Grafton",
+   "lat": 39.341,
+   "lon": -80.019,
+   "region": "east",
+   "about": "A West Virginia railroad town at the foot of the mountain grades.",
+   "named": [
+    "c001-p0054"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.897,
+   "lon": -77.006,
+   "region": "east",
+   "about": "Lorry’s home city.",
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c002-p0051",
+    "c003-p0099",
+    "c004-p0001",
+    "c005-p0013",
+    "c023-p0004",
+    "c028-p0024"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.707,
+   "lon": -74.011,
+   "region": "east",
+   "about": "The port from which the liners sail to Europe.",
+   "major": true,
+   "named": [
+    "c001-p0011",
+    "c003-p0100",
+    "c004-p0009",
+    "c005-p0006",
+    "c008-p0015",
+    "c011-p0051"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "europe",
+   "about": "Where Lorry lands on Harry Anguish.",
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c006-p0001",
+    "c007-p0068",
+    "c008-p0015",
+    "c012-p0044",
+    "c015-p0001",
+    "c021-p0050"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.374,
+   "region": "europe",
+   "about": "The Austrian capital.",
+   "named": [
+    "c001-p0008",
+    "c006-p0002",
+    "c007-p0050",
+    "c008-p0036",
+    "c009-p0022",
+    "c013-p0057",
+    "c021-p0050",
+    "c028-p0022"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "lat": 42.698,
+   "lon": 23.322,
+   "region": "europe",
+   "about": "The capital of Bulgaria, where a treaty important to the story was signed.",
+   "named": [
+    "c012-p0031"
+   ],
+   "first": "c012-p0031"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.984,
+   "lon": 23.728,
+   "region": "europe",
+   "about": "A way out of this part of Europe toward home.",
+   "named": [
+    "c023-p0039"
+   ],
+   "first": "c023-p0039"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "mention",
+   "place": "cincinnati"
+  },
+  {
+   "at": "c001-p0038",
+   "kind": "scene",
+   "place": "abilene"
+  },
+  {
+   "at": "c001-p0050",
+   "kind": "scene",
+   "place": "st-louis"
+  },
+  {
+   "at": "c001-p0050",
+   "kind": "route",
+   "route": [
+    "denver",
+    "abilene",
+    "st-louis"
+   ],
+   "label": "East from Denver"
+  },
+  {
+   "at": "c001-p0054",
+   "kind": "scene",
+   "place": "grafton"
+  },
+  {
+   "at": "c001-p0054",
+   "kind": "route",
+   "route": [
+    "st-louis",
+    "cincinnati",
+    "bellaire",
+    "grafton",
+    "washington"
+   ],
+   "label": "By way of Cincinnati to Washington"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "route",
+   "route": [
+    "washington",
+    "new-york"
+   ],
+   "label": "A dash to New York"
+  },
+  {
+   "at": "c005-p0046",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "paris"
+   ],
+   "label": "By sea to Europe"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c012-p0031",
+   "kind": "mention",
+   "place": "sofia"
+  },
+  {
+   "at": "c023-p0039",
+   "kind": "mention",
+   "place": "athens"
+  }
+ ]
+}

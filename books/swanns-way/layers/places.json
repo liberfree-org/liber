@@ -1,0 +1,503 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Combray, Balbec, Paris, and the cities the narrator and Swann dream of.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Combray and Balbec are invented; they are marked at Illiers and Cabourg, approximately. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "combray",
+ "author": "Proust",
+ "view": {
+  "world": true,
+  "center": [
+   2.0,
+   48.7
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "combray",
+   "name": "Combray (Illiers)",
+   "lat": 48.3,
+   "lon": 1.245,
+   "region": "Combray",
+   "about": "An invented village. Proust built it on Illiers, near Chartres, where he spent childhood holidays, so it is marked there, approximately. The town is now called Illiers-Combray.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c002-h",
+    "c003-p0088",
+    "c004-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.488,
+   "region": "Combray",
+   "about": "The cathedral city nearest to Illiers, famous for its stained glass. Its windows are one measure of the church at Combray.",
+   "zoom": 7,
+   "named": [
+    "c001-p0103",
+    "c002-p0049",
+    "c003-p0376"
+   ],
+   "first": "c001-p0103"
+  },
+  {
+   "id": "champs",
+   "name": "Champs-Élysées",
+   "lat": 48.8673,
+   "lon": 2.3124,
+   "region": "Paris",
+   "about": "The gardens along the lower end of the great avenue, where children played among stalls, wooden horses, and puppet shows.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0268",
+    "c004-p0002"
+   ],
+   "first": "c002-p0268"
+  },
+  {
+   "id": "bois",
+   "name": "Bois de Boulogne",
+   "lat": 48.8624,
+   "lon": 2.2493,
+   "region": "Paris",
+   "about": "The large park on the western edge of Paris, with lakes, restaurants, and drives where fashionable people showed themselves.",
+   "zoom": 7,
+   "named": [
+    "c003-p0516",
+    "c004-p0053"
+   ],
+   "first": "c003-p0516"
+  },
+  {
+   "id": "laperouse",
+   "name": "Rue La Pérouse",
+   "lat": 48.8722,
+   "lon": 2.293,
+   "region": "Paris",
+   "about": "Odette’s little house is in this street behind the Arc de Triomphe.",
+   "zoom": 7,
+   "named": [
+    "c003-p0126"
+   ],
+   "first": "c003-p0126"
+  },
+  {
+   "id": "orleans",
+   "name": "Quai d’Orléans",
+   "lat": 48.8526,
+   "lon": 2.3553,
+   "region": "Paris",
+   "about": "Swann’s old house stands here, on the Île Saint-Louis in the middle of the Seine.",
+   "zoom": 7,
+   "named": [
+    "c001-p0019",
+    "c003-p0182"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "verdurins",
+   "name": "The Verdurins’ house",
+   "lat": 48.8722,
+   "lon": 2.3185,
+   "region": "Paris",
+   "about": "The home of the “little clan.” This volume gives no street, so the spot is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "chatou",
+   "name": "Chatou",
+   "lat": 48.89,
+   "lon": 2.157,
+   "region": "Around Paris",
+   "about": "A village on the Seine west of Paris, popular for boating and lunch by the river.",
+   "zoom": 7,
+   "named": [
+    "c003-p0312"
+   ],
+   "first": "c003-p0312"
+  },
+  {
+   "id": "compiegne",
+   "name": "Compiègne",
+   "lat": 49.417,
+   "lon": 2.826,
+   "region": "Around Paris",
+   "about": "A town north of Paris with a château and a great forest.",
+   "zoom": 7,
+   "named": [
+    "c003-p0343"
+   ],
+   "first": "c003-p0343"
+  },
+  {
+   "id": "pierrefonds",
+   "name": "Pierrefonds",
+   "lat": 49.346,
+   "lon": 2.98,
+   "region": "Around Paris",
+   "about": "A medieval castle near Compiègne, rebuilt in the 19th century by Viollet-le-Duc.",
+   "zoom": 7,
+   "named": [
+    "c003-p0343"
+   ],
+   "first": "c003-p0343"
+  },
+  {
+   "id": "dreux",
+   "name": "Dreux",
+   "lat": 48.737,
+   "lon": 1.366,
+   "region": "Around Paris",
+   "about": "A town west of Paris. Its royal chapel holds the tombs of the Orléans family.",
+   "zoom": 7,
+   "named": [
+    "c003-p0343"
+   ],
+   "first": "c003-p0343"
+  },
+  {
+   "id": "balbec",
+   "name": "Balbec (Cabourg)",
+   "lat": 49.291,
+   "lon": -0.113,
+   "region": "Normandy and Brittany",
+   "about": "An invented resort on the Channel coast. Proust drew much of it from Cabourg, so it is marked there, approximately.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0010",
+    "c002-p0056",
+    "c004-p0001"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "bayeux",
+   "name": "Bayeux",
+   "lat": 49.276,
+   "lon": -0.703,
+   "region": "Normandy and Brittany",
+   "about": "A Norman town with an old cathedral, one of the stops the boy recites from the timetable.",
+   "zoom": 7,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "coutances",
+   "name": "Coutances",
+   "lat": 49.047,
+   "lon": -1.445,
+   "region": "Normandy and Brittany",
+   "about": "A town in western Normandy, crowned by its cathedral.",
+   "zoom": 7,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "lamballe",
+   "name": "Lamballe",
+   "lat": 48.47,
+   "lon": -2.515,
+   "region": "Normandy and Brittany",
+   "about": "A small town in Brittany on the dreamed-of railway line.",
+   "zoom": 7,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "pontaven",
+   "name": "Pont-Aven",
+   "lat": 47.855,
+   "lon": -3.747,
+   "region": "Normandy and Brittany",
+   "about": "A Breton village on a river, much loved by painters.",
+   "zoom": 7,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.703,
+   "lon": 7.266,
+   "region": "Farther off",
+   "about": "A winter resort on the Mediterranean, where Odette once lived.",
+   "zoom": 7,
+   "named": [
+    "c003-p0129"
+   ],
+   "first": "c003-p0129"
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.406,
+   "lon": 11.877,
+   "region": "Farther off",
+   "about": "The Italian city whose Arena Chapel holds Giotto’s Virtues and Vices.",
+   "zoom": 7,
+   "named": [
+    "c002-p0094",
+    "c003-p0403"
+   ],
+   "first": "c002-p0094"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.437,
+   "lon": 12.335,
+   "region": "Farther off",
+   "about": "The city of canals that the narrator longs to see.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0010",
+    "c003-p0537",
+    "c004-p0004"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.771,
+   "lon": 11.254,
+   "region": "Farther off",
+   "about": "The city of Giotto and Botticelli, which the boy imagines as a city of flowers.",
+   "zoom": 7,
+   "named": [
+    "c003-p0378",
+    "c004-p0004"
+   ],
+   "first": "c003-p0378"
+  },
+  {
+   "id": "parma",
+   "name": "Parma",
+   "lat": 44.801,
+   "lon": 10.328,
+   "region": "Farther off",
+   "about": "A north Italian city the boy knows from Stendhal’s novel The Charterhouse of Parma.",
+   "zoom": 7,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "hague",
+   "name": "The Hague",
+   "lat": 52.08,
+   "lon": 4.314,
+   "region": "Farther off",
+   "about": "Home of the Mauritshuis gallery, which Swann wants to visit for his essay on Vermeer.",
+   "zoom": 7,
+   "named": [
+    "c003-p0492"
+   ],
+   "first": "c003-p0492"
+  },
+  {
+   "id": "bayreuth",
+   "name": "Bayreuth",
+   "lat": 49.946,
+   "lon": 11.578,
+   "region": "Farther off",
+   "about": "The Bavarian town of Wagner’s festival.",
+   "zoom": 7,
+   "named": [
+    "c003-p0356"
+   ],
+   "first": "c003-p0356"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "combray"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "balbec"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "combray"
+  },
+  {
+   "at": "c002-p0049",
+   "kind": "mention",
+   "place": "chartres"
+  },
+  {
+   "at": "c002-p0094",
+   "kind": "mention",
+   "place": "padua"
+  },
+  {
+   "at": "c002-p0243",
+   "kind": "mention",
+   "place": "balbec"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "verdurins"
+  },
+  {
+   "at": "c003-p0126",
+   "kind": "scene",
+   "place": "laperouse"
+  },
+  {
+   "at": "c003-p0129",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c003-p0182",
+   "kind": "mention",
+   "place": "orleans"
+  },
+  {
+   "at": "c003-p0312",
+   "kind": "scene",
+   "place": "chatou"
+  },
+  {
+   "at": "c003-p0343",
+   "kind": "mention",
+   "place": "dreux"
+  },
+  {
+   "at": "c003-p0343",
+   "kind": "mention",
+   "place": "pierrefonds"
+  },
+  {
+   "at": "c003-p0346",
+   "kind": "mention",
+   "place": "compiegne"
+  },
+  {
+   "at": "c003-p0356",
+   "kind": "mention",
+   "place": "bayreuth"
+  },
+  {
+   "at": "c003-p0492",
+   "kind": "mention",
+   "place": "hague"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "champs"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "bayeux"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "coutances"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "lamballe"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "pontaven"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "parma"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "florence"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "route",
+   "route": [
+    "champs",
+    "florence",
+    "venice"
+   ],
+   "label": "The Easter journey planned from Paris to Florence and Venice"
+  },
+  {
+   "at": "c004-p0053",
+   "kind": "scene",
+   "place": "bois"
+  }
+ ]
+}

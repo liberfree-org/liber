@@ -1,0 +1,229 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Hawthorne",
+ "description": "Where some of the tales and sketches take place, from Concord and Salem to Padua.",
+ "start": "concord",
+ "view": {
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 2.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2.2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "mass",
+   "Massachusetts",
+   [
+    "Massachusetts"
+   ]
+  ],
+  [
+   "north",
+   "Northern New England",
+   [
+    "New Hampshire",
+    "Maine"
+   ]
+  ],
+  [
+   "york",
+   "New York",
+   [
+    "New York"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "England",
+    "Italy"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "concord",
+   "name": "The Old Manse, Concord",
+   "lat": 42.4695,
+   "lon": -71.3497,
+   "region": "Massachusetts",
+   "names": [
+    "Concord",
+    "Old Manse"
+   ],
+   "about": "Hawthorne’s home from 1842 to 1845, beside the river and the old battleground.",
+   "zoom": 7
+  },
+  {
+   "id": "salem",
+   "name": "Salem village (Danvers)",
+   "lat": 42.564,
+   "lon": -70.932,
+   "region": "Massachusetts",
+   "names": [
+    "Salem village"
+   ],
+   "about": "The setting of “Young Goodman Brown.”",
+   "zoom": 7
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Massachusetts",
+   "names": [
+    "Boston"
+   ],
+   "about": "Where Drowne carves.",
+   "zoom": 7
+  },
+  {
+   "id": "fryeburg",
+   "name": "Lovewell’s Pond",
+   "lat": 44.0,
+   "lon": -70.95,
+   "region": "Maine",
+   "names": [
+    "Lovell’s Fight"
+   ],
+   "about": "Near the fight from which “Roger Malvin’s Burial” begins.",
+   "zoom": 7
+  },
+  {
+   "id": "notch",
+   "name": "Crawford Notch",
+   "lat": 44.2,
+   "lon": -71.4,
+   "region": "New Hampshire",
+   "names": [
+    "Notch"
+   ],
+   "about": "The great pass of the White Mountains, in “Sketches from Memory.”",
+   "zoom": 7
+  },
+  {
+   "id": "utica",
+   "name": "Utica",
+   "lat": 43.1,
+   "lon": -75.23,
+   "region": "New York",
+   "names": [
+    "Utica"
+   ],
+   "about": "A canal city.",
+   "zoom": 7
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 43.05,
+   "lon": -76.15,
+   "region": "New York",
+   "names": [
+    "Syracuse"
+   ],
+   "about": "At the far end of the canal’s long level.",
+   "zoom": 7
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.407,
+   "lon": 11.877,
+   "region": "Italy",
+   "names": [
+    "Padua"
+   ],
+   "about": "The university town of “Rappaccini’s Daughter.”",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.118,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The imagined London of “P.’s Correspondence.”",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "concord"
+  ],
+  [
+   4,
+   null,
+   "salem"
+  ],
+  [
+   5,
+   null,
+   "padua"
+  ],
+  [
+   17,
+   null,
+   "boston"
+  ],
+  [
+   19,
+   null,
+   "fryeburg"
+  ],
+  [
+   20,
+   null,
+   "london"
+  ],
+  [
+   23,
+   null,
+   "notch"
+  ],
+  [
+   23,
+   "thirty miles below Utica",
+   "utica"
+  ]
+ ],
+ "routes": [
+  [
+   23,
+   "a dead flat between Utica and Syracuse",
+   [
+    "utica",
+    "syracuse"
+   ],
+   "The canal’s long level"
+  ]
+ ],
+ "mentions": [
+  [
+   23,
+   "salt from Syracuse",
+   "syracuse"
+  ]
+ ]
+}

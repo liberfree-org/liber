@@ -1,0 +1,577 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, the roads to western France, Normandy, and North Africa.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "prefecture",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "world": true,
+  "center": [
+   1.5,
+   47.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "prefecture",
+   "name": "Prefecture of Police",
+   "lat": 48.8545,
+   "lon": 2.347,
+   "region": "Paris",
+   "about": "The headquarters of the Paris police, on the Île de la Cité.",
+   "zoom": 7,
+   "major": true,
+   "named": [],
+   "first": "c001-h"
+  },
+  {
+   "id": "pontneuf",
+   "name": "The Pont-Neuf",
+   "lat": 48.8569,
+   "lon": 2.3413,
+   "region": "Paris",
+   "about": "The old bridge across the tip of the Île de la Cité. A café takes its name from it.",
+   "zoom": 7,
+   "named": [
+    "c001-p0088",
+    "c002-p0036",
+    "c004-p0274",
+    "c005-p0053",
+    "c010-p0126",
+    "c011-p0021",
+    "c014-p0096"
+   ],
+   "first": "c001-p0088"
+  },
+  {
+   "id": "suchet",
+   "name": "Boulevard Suchet",
+   "lat": 48.856,
+   "lon": 2.264,
+   "region": "Paris",
+   "about": "A boulevard on the western edge of Paris, then beside the city’s old fortifications.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0127",
+    "c003-p0214",
+    "c004-p0031",
+    "c005-p0035",
+    "c006-p0077",
+    "c007-p0035",
+    "c008-p0002",
+    "c010-p0049",
+    "c011-p0036",
+    "c012-p0012",
+    "c013-p0008",
+    "c015-p0009",
+    "c017-p0087"
+   ],
+   "first": "c002-p0127"
+  },
+  {
+   "id": "palaisbourbon",
+   "name": "Place du Palais-Bourbon",
+   "lat": 48.8606,
+   "lon": 2.3187,
+   "region": "Paris",
+   "about": "A small square behind the Chamber of Deputies, where Don Luis has his house.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0250",
+    "c005-p0036",
+    "c006-p0138",
+    "c007-p0001",
+    "c008-p0005",
+    "c009-p0126",
+    "c011-p0128",
+    "c021-p0031"
+   ],
+   "first": "c003-p0250"
+  },
+  {
+   "id": "neuilly",
+   "name": "Boulevard Richard-Wallace",
+   "lat": 48.877,
+   "lon": 2.245,
+   "region": "Paris",
+   "about": "A boulevard in Neuilly, just west of Paris, beside the Bois de Boulogne.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0116",
+    "c006-p0001",
+    "c007-p0187",
+    "c009-p0146",
+    "c010-p0118",
+    "c012-p0008",
+    "c014-p0096"
+   ],
+   "first": "c005-p0116"
+  },
+  {
+   "id": "stlazare",
+   "name": "Saint-Lazare prison",
+   "lat": 48.8765,
+   "lon": 2.3545,
+   "region": "Paris",
+   "about": "The Paris prison for women, since closed and largely demolished.",
+   "zoom": 7,
+   "named": [
+    "c004-p0380"
+   ],
+   "first": "c004-p0380"
+  },
+  {
+   "id": "trocadero",
+   "name": "The Trocadéro",
+   "lat": 48.862,
+   "lon": 2.288,
+   "region": "Paris",
+   "about": "The hill facing the Eiffel Tower across the Seine.",
+   "zoom": 7,
+   "named": [
+    "c007-p0199",
+    "c017-p0042",
+    "c018-p0106"
+   ],
+   "first": "c007-p0199"
+  },
+  {
+   "id": "ternes",
+   "name": "Avenue des Ternes",
+   "lat": 48.8785,
+   "lon": 2.2935,
+   "region": "Paris",
+   "about": "An avenue in the northwest of Paris.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c015-p0073",
+    "c016-p0095",
+    "c021-p0035"
+   ],
+   "first": "c015-p0073"
+  },
+  {
+   "id": "stlouis",
+   "name": "Île Saint-Louis",
+   "lat": 48.8517,
+   "lon": 2.3567,
+   "region": "Paris",
+   "about": "The quiet island in the Seine behind Notre-Dame.",
+   "zoom": 7,
+   "named": [
+    "c016-p0157",
+    "c021-p0036"
+   ],
+   "first": "c016-p0157"
+  },
+  {
+   "id": "issy",
+   "name": "Issy-les-Moulineaux",
+   "lat": 48.834,
+   "lon": 2.273,
+   "region": "Around Paris",
+   "about": "A suburb southwest of Paris with one of the first airfields.",
+   "zoom": 7,
+   "named": [
+    "c018-p0107"
+   ],
+   "first": "c018-p0107"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "region": "Around Paris",
+   "about": "The royal town west of Paris.",
+   "zoom": 7,
+   "named": [
+    "c008-p0096",
+    "c009-p0088",
+    "c016-p0119",
+    "c017-p0054",
+    "c018-p0004",
+    "c019-p0005",
+    "c021-p0035"
+   ],
+   "first": "c008-p0096"
+  },
+  {
+   "id": "stetienne",
+   "name": "Saint-Étienne",
+   "lat": 45.4397,
+   "lon": 4.3872,
+   "region": "France",
+   "about": "An industrial city in the southeast, home of the Roussel family.",
+   "zoom": 7,
+   "named": [
+    "c001-p0130",
+    "c002-p0151",
+    "c004-p0156",
+    "c015-p0181"
+   ],
+   "first": "c001-p0130"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.489,
+   "region": "France",
+   "about": "A cathedral town southwest of Paris, on the line to Le Mans.",
+   "zoom": 7,
+   "named": [
+    "c009-p0050",
+    "c018-p0129"
+   ],
+   "first": "c009-p0050"
+  },
+  {
+   "id": "lemans",
+   "name": "Le Mans",
+   "lat": 48.0061,
+   "lon": 0.1996,
+   "region": "France",
+   "about": "A large town in the west of France.",
+   "zoom": 7,
+   "named": [
+    "c009-p0018",
+    "c010-p0156",
+    "c018-p0132",
+    "c019-p0049",
+    "c021-p0007"
+   ],
+   "first": "c009-p0014"
+  },
+  {
+   "id": "alencon",
+   "name": "Alençon and Damigny",
+   "lat": 48.4329,
+   "lon": 0.091,
+   "region": "France",
+   "about": "A town in southern Normandy, with the village of Damigny next to it.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0084",
+    "c009-p0010",
+    "c010-p0072",
+    "c011-p0039",
+    "c019-p0050",
+    "c020-p0135",
+    "c021-p0021"
+   ],
+   "first": "c008-p0084"
+  },
+  {
+   "id": "angers",
+   "name": "Angers",
+   "lat": 47.4784,
+   "lon": -0.5632,
+   "region": "France",
+   "about": "The old capital of Anjou, on the road toward Nantes.",
+   "zoom": 7,
+   "named": [
+    "c018-p0113",
+    "c019-p0049",
+    "c021-p0006"
+   ],
+   "first": "c018-p0113"
+  },
+  {
+   "id": "nantes",
+   "name": "Nantes",
+   "lat": 47.2184,
+   "lon": -1.5536,
+   "region": "France",
+   "about": "A port on the lower Loire.",
+   "zoom": 7,
+   "named": [
+    "c017-p0054",
+    "c018-p0004",
+    "c019-p0009"
+   ],
+   "first": "c017-p0054"
+  },
+  {
+   "id": "tancarville",
+   "name": "Tancarville",
+   "lat": 49.479,
+   "lon": 0.463,
+   "region": "France",
+   "about": "A village in Normandy with a castle above the lower Seine.",
+   "zoom": 7,
+   "named": [
+    "c020-p0107"
+   ],
+   "first": "c020-p0107"
+  },
+  {
+   "id": "saintmaclou",
+   "name": "Saint-Maclou",
+   "lat": 49.15,
+   "lon": 2.05,
+   "region": "France",
+   "about": "A village among the valleys that run down to the Oise. Its position here is only approximate.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c021-p0088"
+   ],
+   "first": "c021-p0088"
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "lat": 38.1157,
+   "lon": 13.3615,
+   "region": "Elsewhere",
+   "about": "The capital of Sicily.",
+   "zoom": 7,
+   "named": [
+    "c010-p0070",
+    "c021-p0062"
+   ],
+   "first": "c010-p0070"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.55,
+   "lon": 14.242,
+   "region": "Elsewhere",
+   "about": "A rocky island off Naples.",
+   "zoom": 7,
+   "named": [
+    "c005-p0011",
+    "c018-p0038"
+   ],
+   "first": "c005-p0011"
+  },
+  {
+   "id": "sidi",
+   "name": "Sidi-bel-Abbès",
+   "lat": 35.1899,
+   "lon": -0.6309,
+   "region": "Africa",
+   "about": "The town in Algeria where the Foreign Legion had its headquarters.",
+   "zoom": 7,
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "fez",
+   "name": "Fez",
+   "lat": 34.0331,
+   "lon": -5.0003,
+   "region": "Africa",
+   "about": "One of the great cities of Morocco, then the Sultan’s seat.",
+   "zoom": 7,
+   "named": [
+    "c005-p0030"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "atlas",
+   "name": "The Atlas Range",
+   "lat": 31.8,
+   "lon": -6.5,
+   "region": "Africa",
+   "about": "The mountains that run across Morocco.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c017-p0149",
+    "c018-p0042"
+   ],
+   "first": "c017-p0149"
+  },
+  {
+   "id": "draa",
+   "name": "Mouth of the Draa",
+   "lat": 28.67,
+   "lon": -11.13,
+   "region": "Africa",
+   "about": "A river mouth on the Atlantic coast in the south of Morocco.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0040"
+   ],
+   "first": "c018-p0040"
+  },
+  {
+   "id": "buenosaires",
+   "name": "Buenos Aires",
+   "lat": -34.6037,
+   "lon": -58.3816,
+   "region": "Elsewhere",
+   "about": "The capital of Argentina.",
+   "zoom": 7,
+   "named": [
+    "c010-p0078",
+    "c016-p0044"
+   ],
+   "first": "c010-p0078"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "prefecture"
+  },
+  {
+   "at": "c003-p0214",
+   "kind": "scene",
+   "place": "suchet"
+  },
+  {
+   "at": "c004-p0380",
+   "kind": "scene",
+   "place": "stlazare"
+  },
+  {
+   "at": "c005-p0036",
+   "kind": "scene",
+   "place": "palaisbourbon"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "neuilly"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "palaisbourbon"
+  },
+  {
+   "at": "c008-p0084",
+   "kind": "scene",
+   "place": "alencon"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "route",
+   "route": [
+    "lemans",
+    "alencon"
+   ],
+   "label": "On to Alençon"
+  },
+  {
+   "at": "c009-p0018",
+   "kind": "scene",
+   "place": "lemans"
+  },
+  {
+   "at": "c009-p0050",
+   "kind": "scene",
+   "place": "chartres"
+  },
+  {
+   "at": "c009-p0050",
+   "kind": "route",
+   "route": [
+    "versailles",
+    "chartres",
+    "lemans"
+   ],
+   "label": "The chase westward"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "palaisbourbon"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "suchet"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "palaisbourbon"
+  },
+  {
+   "at": "c016-p0165",
+   "kind": "scene",
+   "place": "stlouis"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "prefecture"
+  },
+  {
+   "at": "c018-p0108",
+   "kind": "scene",
+   "place": "issy"
+  },
+  {
+   "at": "c018-p0113",
+   "kind": "route",
+   "route": [
+    "issy",
+    "chartres",
+    "lemans",
+    "angers"
+   ],
+   "label": "The road to the west"
+  },
+  {
+   "at": "c020-p0107",
+   "kind": "scene",
+   "place": "tancarville"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "palaisbourbon"
+  },
+  {
+   "at": "c021-p0088",
+   "kind": "scene",
+   "place": "saintmaclou"
+  }
+ ]
+}

@@ -170,10 +170,8 @@ def release(slug):
     man = load(book / "book.json")
     man["edition"] = datetime.date.today().isoformat()
     row = {r["slug"]: r for r in liberq.rows()}[slug]
-    died = re.search(r"author died (\d{4})", man.get("rights_check", ""))
-    if row["rights"] == "US-ONLY" and died:      # the reader-facing line
-        man["rightsNote"] = (f"US public domain: first published {man['published']}, more than 95 years ago. The author died in {died[1]}, "
-                             f"so it is still in copyright in countries with a life+70 term until 1 January {int(died[1]) + 71}.")
+    if row["rights"] == "US-ONLY" and "rightsNote" not in man:      # the reader-facing line
+        man["rightsNote"] = liberq.us_only_note(man["published"], row)
     save(book / "book.json", man, 2)
     if not (book / "rights.html").exists():
         layers = []
