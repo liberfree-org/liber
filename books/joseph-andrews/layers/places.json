@@ -1,0 +1,473 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Joseph’s road from London home to Somerset, and the other places the book names.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Fielding",
+ "view": {
+  "center": [
+   -1.4,
+   51.35
+  ],
+  "zoom": 6.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.509,
+   "lon": -0.118,
+   "region": "London",
+   "about": "The town, where the Boobys spend the season and where young men go to be ruined or made.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c004-p0008",
+    "c005-p0001",
+    "c007-p0006",
+    "c012-p0003",
+    "c015-p0006",
+    "c016-p0007",
+    "c017-p0026",
+    "c021-p0002",
+    "c024-p0010",
+    "c027-p0002",
+    "c028-p0006",
+    "c029-p0005",
+    "c035-p0010",
+    "c036-p0002",
+    "c039-p0005",
+    "c041-p0007",
+    "c043-p0003",
+    "c050-p0002",
+    "c055-p0004",
+    "c058-p0002",
+    "c065-p0023"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "hyde-park",
+   "name": "Hyde Park",
+   "lat": 51.507,
+   "lon": -0.165,
+   "region": "London",
+   "about": "The great park where people of fashion walk to be seen.",
+   "zoom": 12,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "st-james",
+   "name": "St. James’s",
+   "lat": 51.506,
+   "lon": -0.137,
+   "region": "London",
+   "about": "The fashionable quarter near the royal palace, with its coffeehouses.",
+   "zoom": 13,
+   "named": [
+    "c035-p0002",
+    "c039-p0025"
+   ],
+   "first": "c035-p0002"
+  },
+  {
+   "id": "covent-garden",
+   "name": "Covent Garden",
+   "lat": 51.512,
+   "lon": -0.123,
+   "region": "London",
+   "about": "The district of theaters, taverns, and worse.",
+   "zoom": 13,
+   "named": [
+    "c007-p0004",
+    "c036-p0002",
+    "c039-p0020"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.513,
+   "lon": -0.11,
+   "region": "London",
+   "about": "The lawyers’ quarter by the Thames.",
+   "zoom": 13,
+   "named": [
+    "c039-p0025"
+   ],
+   "first": "c039-p0025"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.516,
+   "lon": -0.102,
+   "region": "London",
+   "about": "London’s notorious prison.",
+   "zoom": 13,
+   "named": [
+    "c039-p0025"
+   ],
+   "first": "c039-p0025"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.5,
+   "lon": -0.126,
+   "region": "London",
+   "about": "Home of Parliament and the law courts.",
+   "zoom": 13,
+   "named": [
+    "c010-p0013",
+    "c021-p0006"
+   ],
+   "first": "c010-p0013"
+  },
+  {
+   "id": "road",
+   "name": "The western road",
+   "lat": 51.27,
+   "lon": -1.09,
+   "region": "West",
+   "about": "The inns and highways between London and home. The book does not say where the Dragon stands, so this spot is only a marker.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h",
+    "c045-h",
+    "c046-h",
+    "c047-h",
+    "c048-h",
+    "c049-h",
+    "c050-h",
+    "c051-h",
+    "c052-h",
+    "c053-h",
+    "c054-h",
+    "c055-h",
+    "c056-h",
+    "c057-h",
+    "c058-h",
+    "c059-h",
+    "c060-h",
+    "c061-h",
+    "c062-h",
+    "c063-h",
+    "c064-h",
+    "c065-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "downs",
+   "name": "The downs",
+   "lat": 51.15,
+   "lon": -1.9,
+   "region": "West",
+   "about": "Open chalk upland that Adams admires. The spot shown is approximate.",
+   "zoom": 8,
+   "approx": true,
+   "named": [
+    "c028-p0003",
+    "c038-p0014",
+    "c049-p0002"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "West",
+   "about": "The cathedral city, with a jail for those awaiting trial.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c065-p0009"
+   ],
+   "first": "c065-p0009"
+  },
+  {
+   "id": "parish",
+   "name": "Booby-Hall and the parish",
+   "lat": 51.11,
+   "lon": -2.6,
+   "region": "West",
+   "about": "Lady Booby’s country seat and Adams’s parish, in Somerset. The book gives no exact place.",
+   "zoom": 8,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c041-p0009",
+    "c048-p0014",
+    "c050-p0001",
+    "c061-p0002",
+    "c062-p0006"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "frome",
+   "name": "Frome",
+   "lat": 51.228,
+   "lon": -2.32,
+   "region": "West",
+   "about": "A Somerset clothing town.",
+   "zoom": 9,
+   "named": [
+    "c061-p0002"
+   ],
+   "first": "c061-p0002"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "West",
+   "about": "The great western port.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c061-p0002"
+   ],
+   "first": "c061-p0002"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "West",
+   "about": "The spa city where Ralph Allen lived.",
+   "zoom": 9,
+   "named": [
+    "c042-p0002"
+   ],
+   "first": "c042-p0002"
+  },
+  {
+   "id": "ross",
+   "name": "Ross-on-Wye",
+   "lat": 51.914,
+   "lon": -2.585,
+   "region": "Further",
+   "about": "Home of John Kyrle, the charitable Man of Ross.",
+   "zoom": 9,
+   "named": [
+    "c042-p0002"
+   ],
+   "first": "c042-p0002"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "Further",
+   "about": "The university town.",
+   "zoom": 9,
+   "named": [
+    "c036-p0002"
+   ],
+   "first": "c036-p0002"
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.153,
+   "lon": -5.067,
+   "region": "Further",
+   "about": "A Cornish port.",
+   "zoom": 9,
+   "named": [
+    "c036-p0002"
+   ],
+   "first": "c036-p0002"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Further",
+   "about": "The British fortress at the mouth of the Mediterranean.",
+   "zoom": 8,
+   "named": [
+    "c064-p0005"
+   ],
+   "first": "c064-p0005"
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "lat": 10.391,
+   "lon": -75.479,
+   "region": "Further",
+   "about": "Spanish American port that Britain attacked in 1741.",
+   "zoom": 6,
+   "named": [
+    "c026-p0010"
+   ],
+   "first": "c026-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "parish"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "route",
+   "route": [
+    "london",
+    "road"
+   ],
+   "label": "Joseph leaves London on foot and on a borrowed horse"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "road"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "scene",
+   "place": "downs"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "route",
+   "route": [
+    "road",
+    "downs"
+   ],
+   "label": "West across the downs"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "road"
+  },
+  {
+   "at": "c039-p0005",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "parish"
+  },
+  {
+   "at": "c050-h",
+   "kind": "route",
+   "route": [
+    "downs",
+    "parish"
+   ],
+   "label": "Home to the parish"
+  },
+  {
+   "at": "c065-p0009",
+   "kind": "mention",
+   "place": "salisbury"
+  }
+ ]
+}

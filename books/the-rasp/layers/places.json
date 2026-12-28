@@ -1,0 +1,424 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London streets and the road into Surrey",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "marling",
+ "trail": false,
+ "author": "MacDonald",
+ "view": {
+  "center": [
+   -0.4,
+   51.35
+  ],
+  "zoom": 8,
+  "minZoom": 6,
+  "maxBounds": null,
+  "placeZoom": 11,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.5141,
+   "lon": -0.1089,
+   "region": "london",
+   "about": "The street of London’s newspapers, where The Owl has its offices.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c007-p0041",
+    "c010-p0007",
+    "c015-p0101",
+    "c016-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "cock",
+   "name": "The Cock Tavern",
+   "lat": 51.5139,
+   "lon": -0.1113,
+   "region": "london",
+   "about": "An old tavern in Fleet Street.",
+   "zoom": 15,
+   "named": [
+    "c010-p0005"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "chancery",
+   "name": "Chancery Lane",
+   "lat": 51.5161,
+   "lon": -0.1118,
+   "region": "london",
+   "about": "A legal quarter street that runs north from Fleet Street.",
+   "zoom": 15,
+   "named": [
+    "c015-p0105"
+   ],
+   "first": "c015-p0105"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1246,
+   "region": "london",
+   "about": "Headquarters of London’s police, on the Embankment.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0029",
+    "c005-p0064",
+    "c008-p0070",
+    "c009-p0023",
+    "c010-p0048",
+    "c012-p0067",
+    "c013-p0037",
+    "c019-p0016"
+   ],
+   "first": "c003-p0029"
+  },
+  {
+   "id": "knights",
+   "name": "Knightsbridge",
+   "lat": 51.5015,
+   "lon": -0.1607,
+   "region": "london",
+   "about": "A wealthy district of London.",
+   "zoom": 13,
+   "named": [
+    "c004-p0015"
+   ],
+   "first": "c004-p0015"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.499,
+   "lon": -0.192,
+   "region": "london",
+   "about": "The district where Hastings has his flat.",
+   "zoom": 13,
+   "named": [
+    "c011-p0107",
+    "c012-p0003",
+    "c015-p0041"
+   ],
+   "first": "c011-p0082"
+  },
+  {
+   "id": "browns",
+   "name": "Brown’s Hotel",
+   "lat": 51.5092,
+   "lon": -0.1423,
+   "region": "london",
+   "about": "A long-established hotel in Albemarle Street, Mayfair.",
+   "zoom": 15,
+   "named": [
+    "c011-p0106"
+   ],
+   "first": "c011-p0082"
+  },
+  {
+   "id": "nw5",
+   "name": "Forest Road, N.W. 5",
+   "lat": 51.5505,
+   "lon": -0.142,
+   "region": "london",
+   "about": "James Masterson’s address, in the north London postal district around Kentish Town. The spot is approximate.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c009-p0085",
+    "c010-p0008"
+   ],
+   "first": "c009-p0085"
+  },
+  {
+   "id": "limehouse",
+   "name": "Limehouse",
+   "lat": 51.5123,
+   "lon": -0.034,
+   "region": "london",
+   "about": "A dockside district in the East End.",
+   "zoom": 13,
+   "named": [
+    "c006-p0055"
+   ],
+   "first": "c006-p0055"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "surrey",
+   "about": "The university city where Gethryn studied.",
+   "zoom": 12,
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 51.4103,
+   "lon": -0.3006,
+   "region": "surrey",
+   "about": "Kingston upon Thames, on the road out of London.",
+   "zoom": 12,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.2362,
+   "lon": -0.5704,
+   "region": "surrey",
+   "about": "The county town of Surrey.",
+   "zoom": 12,
+   "named": [
+    "c011-p0090"
+   ],
+   "first": "c011-p0082"
+  },
+  {
+   "id": "haslemere",
+   "name": "Haslemere",
+   "lat": 51.0901,
+   "lon": -0.712,
+   "region": "surrey",
+   "about": "A Surrey town near the southern edge of the county.",
+   "zoom": 12,
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "marling",
+   "name": "Marling",
+   "lat": 51.085,
+   "lon": -0.755,
+   "region": "surrey",
+   "about": "The story’s own Surrey village on the little river Marle. Its place on the map is approximate.",
+   "zoom": 11,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0016",
+    "c005-p0002",
+    "c006-p0148",
+    "c007-p0020",
+    "c008-p0013",
+    "c010-p0127",
+    "c011-p0012",
+    "c012-p0003",
+    "c013-p0076",
+    "c015-p0041",
+    "c016-p0023",
+    "c018-p0002",
+    "c019-p0003"
+   ],
+   "first": "c003-p0016"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "fleet"
+  },
+  {
+   "at": "c003-p0029",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c004-p0015",
+   "kind": "mention",
+   "place": "knights"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "fleet",
+    "kingston",
+    "haslemere",
+    "marling"
+   ],
+   "label": "Gethryn drives down to Marling"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "kingston"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "haslemere"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "marling"
+  },
+  {
+   "at": "c006-p0055",
+   "kind": "mention",
+   "place": "limehouse"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "mention",
+   "place": "cock"
+  },
+  {
+   "at": "c010-p0012",
+   "kind": "scene",
+   "place": "nw5"
+  },
+  {
+   "at": "c010-p0085",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c011-p0082",
+   "kind": "route",
+   "route": [
+    "marling",
+    "guildford",
+    "browns",
+    "kensington"
+   ],
+   "label": "Gethryn drives Lucia to London"
+  },
+  {
+   "at": "c011-p0090",
+   "kind": "mention",
+   "place": "guildford"
+  },
+  {
+   "at": "c011-p0106",
+   "kind": "mention",
+   "place": "browns"
+  },
+  {
+   "at": "c011-p0108",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c015-p0041",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c015-p0105",
+   "kind": "mention",
+   "place": "chancery"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c016-p0028",
+   "kind": "scene",
+   "place": "marling"
+  },
+  {
+   "at": "c017-p0052",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "marling"
+  }
+ ]
+}

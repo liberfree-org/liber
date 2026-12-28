@@ -1,0 +1,500 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and its western suburbs, the banks of the Rhone, and farther afield.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bank",
+ "trail": false,
+ "author": "Gaboriau",
+ "view": {
+  "world": true,
+  "center": [
+   2.3,
+   48.86
+  ],
+  "zoom": 6.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bank",
+   "name": "Fauvel bank, Rue de Provence",
+   "lat": 48.8741,
+   "lon": 2.336,
+   "region": "paris",
+   "about": "The banker’s offices and home.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0001",
+    "c003-p0231",
+    "c009-p0085",
+    "c011-p0014",
+    "c016-p0225",
+    "c018-p0180",
+    "c025-p0022"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "chaptal",
+   "name": "Rue Chaptal",
+   "lat": 48.8808,
+   "lon": 2.3335,
+   "region": "paris",
+   "about": "Where Nina Gypsy lives.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0241",
+    "c004-p0095",
+    "c005-p0133",
+    "c007-p0021",
+    "c008-p0166"
+   ],
+   "first": "c003-p0241"
+  },
+  {
+   "id": "archangel",
+   "name": "The Archangel, Quai Saint Michel",
+   "lat": 48.8535,
+   "lon": 2.3448,
+   "region": "paris",
+   "about": "Mme. Alexandre’s small hotel.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0430",
+    "c004-p0001",
+    "c006-p0001",
+    "c007-p0194",
+    "c008-p0165",
+    "c009-p0008",
+    "c010-p0165",
+    "c011-p0176",
+    "c022-p0002",
+    "c023-p0111"
+   ],
+   "first": "c003-p0430"
+  },
+  {
+   "id": "prefecture",
+   "name": "Prefecture of Police",
+   "lat": 48.8553,
+   "lon": 2.345,
+   "region": "paris",
+   "about": "Police headquarters and its cells.",
+   "zoom": 7,
+   "approx": true,
+   "named": []
+  },
+  {
+   "id": "montmartre",
+   "name": "Rue Montmartre",
+   "lat": 48.8665,
+   "lon": 2.3432,
+   "region": "paris",
+   "about": "Where M. Lecoq has his home.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0016",
+    "c006-p0163"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "louvre",
+   "name": "Hotel du Louvre",
+   "lat": 48.8625,
+   "lon": 2.3362,
+   "region": "paris",
+   "about": "A grand hotel near the palace.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0049",
+    "c010-p0146",
+    "c016-p0155",
+    "c019-p0017",
+    "c022-p0185",
+    "c024-p0018"
+   ],
+   "first": "c006-p0049"
+  },
+  {
+   "id": "lazare",
+   "name": "Rue St. Lazare",
+   "lat": 48.8763,
+   "lon": 2.3305,
+   "region": "paris",
+   "about": "The mansions of the Jandidier brothers.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "lorette",
+   "name": "Notre Dame de Lorette",
+   "lat": 48.8761,
+   "lon": 2.3384,
+   "region": "paris",
+   "about": "A parish church below Montmartre.",
+   "zoom": 7,
+   "named": [
+    "c003-p0240",
+    "c011-p0157",
+    "c025-p0021"
+   ],
+   "first": "c003-p0240"
+  },
+  {
+   "id": "vesinet",
+   "name": "Le Vésinet",
+   "lat": 48.8925,
+   "lon": 2.133,
+   "region": "around",
+   "about": "Where Raoul keeps a house in a large garden.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0126",
+    "c009-p0098",
+    "c010-p0001",
+    "c011-p0181",
+    "c017-p0034",
+    "c018-p0331",
+    "c019-p0011",
+    "c021-p0147",
+    "c023-p0103",
+    "c024-p0002"
+   ],
+   "first": "c005-p0126"
+  },
+  {
+   "id": "stgermain",
+   "name": "Saint-Germain-en-Laye",
+   "lat": 48.8983,
+   "lon": 2.094,
+   "region": "around",
+   "about": "Near the Fauvels’ country villa.",
+   "zoom": 7,
+   "named": [
+    "c009-p0113",
+    "c015-p0057",
+    "c017-p0034"
+   ],
+   "first": "c009-p0113"
+  },
+  {
+   "id": "tarascon",
+   "name": "Tarascon",
+   "lat": 43.806,
+   "lon": 4.66,
+   "region": "south",
+   "about": "A town on the Rhone, near the two châteaux.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0036",
+    "c011-p0268",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0044",
+    "c015-p0043",
+    "c016-p0091",
+    "c022-p0003"
+   ],
+   "first": "c009-p0036"
+  },
+  {
+   "id": "beaucaire",
+   "name": "Beaucaire",
+   "lat": 43.808,
+   "lon": 4.644,
+   "region": "south",
+   "about": "The town facing Tarascon across the river.",
+   "zoom": 7,
+   "named": [
+    "c004-p0097",
+    "c007-p0042",
+    "c011-p0230",
+    "c012-p0019",
+    "c013-p0001",
+    "c014-p0199",
+    "c015-p0157",
+    "c018-p0040",
+    "c022-p0029"
+   ],
+   "first": "c004-p0097"
+  },
+  {
+   "id": "stremy",
+   "name": "Saint-Rémy-de-Provence",
+   "lat": 43.789,
+   "lon": 4.831,
+   "region": "south",
+   "about": "A Provençal town with Roman ruins.",
+   "zoom": 7,
+   "named": [
+    "c009-p0016",
+    "c016-p0318",
+    "c017-p0008",
+    "c023-p0088"
+   ],
+   "first": "c009-p0016"
+  },
+  {
+   "id": "oloron",
+   "name": "Oloron",
+   "lat": 43.194,
+   "lon": -0.606,
+   "region": "south",
+   "about": "A town at the foot of the Pyrenees, with an ironworks nearby.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0022",
+    "c017-p0216",
+    "c018-p0061",
+    "c019-p0001",
+    "c022-p0035",
+    "c024-p0187"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "region": "south",
+   "about": "The great port of the south.",
+   "zoom": 7,
+   "named": [
+    "c013-p0106",
+    "c015-p0043",
+    "c018-p0005"
+   ],
+   "first": "c013-p0106"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "region": "abroad",
+   "about": "Refuge for those leaving France.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0195",
+    "c012-p0179",
+    "c014-p0149",
+    "c015-p0090",
+    "c016-p0089",
+    "c017-p0222",
+    "c018-p0289",
+    "c024-p0132"
+   ],
+   "first": "c005-p0195"
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.9068,
+   "lon": -43.1729,
+   "region": "abroad",
+   "about": "The great port and capital of Brazil.",
+   "zoom": 7,
+   "named": [
+    "c018-p0035"
+   ],
+   "first": "c018-p0035"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c003-p0241",
+   "kind": "scene",
+   "place": "chaptal"
+  },
+  {
+   "at": "c003-p0253",
+   "kind": "mention",
+   "place": "chaptal"
+  },
+  {
+   "at": "c003-p0430",
+   "kind": "mention",
+   "place": "archangel"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "mention",
+   "place": "montmartre"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "archangel"
+  },
+  {
+   "at": "c006-p0163",
+   "kind": "scene",
+   "place": "montmartre"
+  },
+  {
+   "at": "c008-p0032",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "vesinet"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "lazare"
+  },
+  {
+   "at": "c011-p0157",
+   "kind": "route",
+   "route": [
+    "lazare",
+    "montmartre"
+   ],
+   "label": "The clown walks home"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "tarascon"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "beaucaire"
+  },
+  {
+   "at": "c013-p0106",
+   "kind": "route",
+   "route": [
+    "tarascon",
+    "marseilles"
+   ],
+   "label": "Gaston’s escape"
+  },
+  {
+   "at": "c015-p0099",
+   "kind": "scene",
+   "place": "tarascon"
+  },
+  {
+   "at": "c015-p0222",
+   "kind": "route",
+   "route": [
+    "tarascon",
+    "london"
+   ],
+   "label": "Louis leaves for England"
+  },
+  {
+   "at": "c016-p0159",
+   "kind": "scene",
+   "place": "louvre"
+  },
+  {
+   "at": "c016-p0318",
+   "kind": "mention",
+   "place": "stremy"
+  },
+  {
+   "at": "c017-p0216",
+   "kind": "mention",
+   "place": "oloron"
+  },
+  {
+   "at": "c018-p0036",
+   "kind": "route",
+   "route": [
+    "marseilles",
+    "rio"
+   ],
+   "label": "Gaston abroad"
+  },
+  {
+   "at": "c018-p0061",
+   "kind": "scene",
+   "place": "oloron"
+  },
+  {
+   "at": "c019-p0029",
+   "kind": "scene",
+   "place": "louvre"
+  },
+  {
+   "at": "c020-p0070",
+   "kind": "mention",
+   "place": "bank"
+  },
+  {
+   "at": "c021-p0147",
+   "kind": "scene",
+   "place": "vesinet"
+  },
+  {
+   "at": "c022-p0002",
+   "kind": "scene",
+   "place": "archangel"
+  },
+  {
+   "at": "c024-p0041",
+   "kind": "scene",
+   "place": "vesinet"
+  },
+  {
+   "at": "c025-p0021",
+   "kind": "scene",
+   "place": "lorette"
+  }
+ ]
+}
