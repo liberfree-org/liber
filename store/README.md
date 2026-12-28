@@ -65,7 +65,13 @@ These books are under copyright and this repository is public, so their files ne
 the private repository, which also writes `published-outside.json` (`{ "books": ["slug"] }`) to R2: until a book is on that
 list it shows as "Coming soon". Here goes only `outside/<slug>.json`, a copy of its `book.json`, and its store covers.
 
-To put the first one on sale: in Stripe, a Payment Link for the book with tax code `txcd_10302000`, automatic tax, card only,
+`publish-outside.mjs` makes the files to upload. The private repository's workflow runs it from a fresh checkout of this one, so
+both kinds of book get the same reader, libercheck gate and page extras (`stream.mjs`). It publishes only the books named in
+that repository's `publish.json`, and it stops if a book has the name of one of ours, if a file would be open to anyone who
+knows its address (a document, a text file, a page outside the paywall, or a paid paragraph repeated in a free file), if the
+book brings a script nobody has read, or if the Cloudflare block on `files.bookstream.cloud` isn't answering 403.
+
+To put the first one on sale, first publish its files from the private repository. Then: in Stripe, a Payment Link for the book with tax code `txcd_10302000`, automatic tax, card only,
 and the same after-payment address as the $0.99 link; a `paid_books` row with that link's `plink_` id; then a pull request
 with the catalog entry and both dates in `outside.json`. `taxReady` is the day sales tax was confirmed ready for these books.
 `termsEffective` is the day the book goes on sale: the build then swaps in the wording Charlie approved on 28 Dec 2026
