@@ -19,6 +19,8 @@ html:not(.lx-scroll) .lx-end-nav{display:none}
 .lx-mynote-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--rule,#ccc);background:transparent;color:inherit}
 .lx-plate-form button{font:600 .9rem var(--sans,system-ui,sans-serif);padding:.45rem 1.1rem;border-radius:999px;border:0;background:var(--accent,#7a2e2a);color:#fff;cursor:pointer}
 .lx-mynote-form .lx-actions{margin-top:.6rem}
+/* A store that keeps the shelf for its members (hides() in 14-settings.js). */
+.lx-no-shelf .lx-to-shelf{display:none!important}
 /* Bookmarks: a small ribbon in the margin by the paragraph's first line (drawn outside the text, so nothing moves). */
 .lx-bm{position:relative}
 .lx-bm::before{content:"";position:absolute;left:-.8rem;top:.15em;width:.5rem;height:1.15em;background:var(--accent,#7a2e2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none}
