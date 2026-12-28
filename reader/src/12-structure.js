@@ -177,7 +177,7 @@
   }
   /* Feedback lives in the Share window: one tap, about the passage on screen. */
   var FEEDBACK_BTN = '<button data-act="feedback"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send feedback</button>';
-  var MYNOTE_BTN = '<button data-act="mynote">Note</button>';
+  function noteBtn() { return hides("notes") ? "" : '<button data-act="mynote">Note</button>'; }
   function onFeedback(s, block, passage) {
     var b = s.querySelector('[data-act="feedback"]');
     if (!b) return;
@@ -209,8 +209,8 @@
         (quote ? "" : '<div class="lx-step"><button data-step="-1" aria-label="Previous paragraph">‹</button>' +
           "<span>" + (hasFigs ? "" : "Paragraph ") + (idx + 1) + " of " + list.length + '</span><button data-step="1" aria-label="Next paragraph">›</button></div>') +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + MYNOTE_BTN + (quote ? "" : bmBtn(p.id)) +
-        (window.LiberAccount ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" +
+        (quote ? '<button data-act="image">' + (native ? "Share picture" : "Save picture") + "</button>" : "") + noteBtn() + (quote ? "" : bmBtn(p.id)) +
+        (window.LiberAccount && !hides("quotes") ? '<button data-act="keep">Save to my quotes</button>' : "") + FEEDBACK_BTN + "</div>" + joinLine() +
         (quote ? "" : '<p class="lx-hint">Tip: select a few words to share them as a quote or a picture.</p>') +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this paragraph">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
@@ -224,7 +224,8 @@
       if (quote) s.querySelector('[data-act="image"]').addEventListener("click", function () { shareImage(shown, url); });
       onFeedback(s, p, quote ? norm(quote).trim() : p.textContent);
       onBookmark(s, p);
-      s.querySelector('[data-act="mynote"]').addEventListener("click", function () { myNoteSheet(p, quote); });
+      var note = s.querySelector('[data-act="mynote"]');
+      if (note) note.addEventListener("click", function () { myNoteSheet(p, quote); });
       var keep = s.querySelector('[data-act="keep"]');
       if (keep) keep.addEventListener("click", function () {
         keep.disabled = true;
@@ -249,7 +250,7 @@
         '<div class="lx-step"><button data-step="-1" aria-label="Previous">‹</button><span>' + (idx + 1) + " of " + list.length +
         '</span><button data-step="1" aria-label="Next">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
-        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + bmBtn(f.id) + FEEDBACK_BTN + "</div>" +
+        '<a download href="' + esc(img.getAttribute("src")) + '">Save picture</a>' + bmBtn(f.id) + FEEDBACK_BTN + "</div>" + joinLine() +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to this picture">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(list.length - 1, idx + +b.dataset.step)); render(); });
@@ -337,7 +338,7 @@
         "<span>Line " + (idx + 1) + (n > 1 ? "–" + (idx + n) : "") + " of " + lines.length + '</span><button data-step="1" aria-label="Next line">›</button></div>' +
         '<div class="lx-actions">' + targets + '<button data-act="copy">Copy link</button>' +
         (idx + n < lines.length && n < 12 ? '<button data-more="1">+ Next line</button>' : "") +
-        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + bmBtn(run[0].id) + FEEDBACK_BTN + "</div>" +
+        (n > 1 ? '<button data-more="-1">− Last line</button>' : "") + bmBtn(run[0].id) + FEEDBACK_BTN + "</div>" + joinLine() +
         '<input class="lx-url" readonly value="' + esc(url) + '" aria-label="Link to ' + (n > 1 ? "these lines" : "this line") + '">', "lx-share");
       s.querySelectorAll("[data-step]").forEach(function (b) {
         b.addEventListener("click", function () { idx = Math.max(0, Math.min(lines.length - n, idx + +b.dataset.step)); render(); });

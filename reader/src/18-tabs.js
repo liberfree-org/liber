@@ -62,7 +62,7 @@
     if (wks.length) out.push({ id: "wiki", key: "glossary", layer: wks[0], layers: wks, label: "Glossary", onlyWhenOn: true });
     if (layerInfo("timeline")) out.push({ id: "timeline", key: "timeline", label: layerInfo("timeline").clock ? "Days" : "Timeline" });
     if (layerInfo("money")) out.push({ id: "money", key: "money", label: "Money" });
-    if (myNotes().length) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
+    if (myNotes().length && !hides("notes")) out.push({ id: "mynotes", key: "mynotes", label: "My notes" });
     return out;
   }
   function tabsStyle() {
@@ -95,8 +95,9 @@
   function syncLayerTabs() {
     if (!tabsBar) return;
     tabList.forEach(function (t) {
-      if (!t.onlyWhenOn) return;
-      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = (t.layers || [t.layer]).some(isOn);
+      var mine = t.id === "mynotes";
+      if (!t.onlyWhenOn && !mine) return;
+      var b = tabsBar.querySelector('[data-tab="' + t.id + '"]'), on = mine ? !hides("notes") : (t.layers || [t.layer]).some(isOn);
       if (b) b.style.display = on ? "" : "none";
       if (!on && tabNow === t.id) openTab(tabText);
     });
