@@ -1,10 +1,11 @@
 # epubcheck: every book's EPUB classic edition must pass the W3C's EPUBCheck with no errors or warnings.
 # Bookstream makes these EPUBs at build time (tools/epub), so a book change can break them.
-# Same check on your computer: node tools/epub/cli.mjs books/<slug> -o /tmp/x.epub && java -jar epubcheck.jar /tmp/x.epub
+# Same check on your computer: node tools/release-check/check.mjs <slug> --only pictures,epub
 #
 # Speed: pull requests and pushes check only the books whose EPUB inputs changed. Reader-only files
 # (liber.js, style.css, packed .liber files) never go into the EPUB, so a reader update that touches
-# every book checks none of them. A change to tools/epub, tools/media.mjs or this file checks every book,
+# every book checks none of them. A change to tools/epub, tools/media.mjs, this file or the two scripts it runs in
+# tools/release-check checks every book,
 # and so do the nightly run and "Run workflow" (Actions > epubcheck > Run workflow).
 name: epubcheck
 on:
@@ -13,10 +14,12 @@ on:
       - "books/**"
       - "tools/epub/**"
       - "tools/media.mjs"
+      - "tools/release-check/books.mjs"
+      - "tools/release-check/epubcheck.mjs"
       - ".github/workflows/epubcheck.yml"
   push:
     branches: [main]
-    paths: ["books/**", "tools/epub/**", "tools/media.mjs"]
+    paths: ["books/**", "tools/epub/**", "tools/media.mjs", "tools/release-check/books.mjs", "tools/release-check/epubcheck.mjs"]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -29,11 +32,11 @@ permissions:
 jobs:
   epubcheck:
     runs-on: ubuntu-latest
-    env:
-      EPUBCHECK: "5.2.1"
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - name: Pick the books to check
         id: pick
         env:
@@ -41,37 +44,18 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           ONLY: ${{ github.event.inputs.books }}
         run: |
-          # Files that never reach the EPUB: a change to only these needs no check.
-          reader_only='(^|/)(liber\.js|style\.css|sw\.js|[^/]*\.liber)$'
-          full=0
-          if [ "$EVENT" = schedule ]; then full=1
-          elif [ "$EVENT" = workflow_dispatch ]; then
-            if [ -n "$ONLY" ]; then printf '%s\n' $ONLY > /tmp/slugs; else full=1; fi
-          elif [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then full=1
-          else
-            git diff --name-only "$BASE" HEAD > /tmp/changed
-            if grep -qE '^(tools/epub/|tools/media\.mjs$|\.github/workflows/epubcheck\.yml$)' /tmp/changed; then full=1
-            else
-              grep -E '^books/[^/]+/' /tmp/changed | grep -vE "$reader_only" | cut -d/ -f2 | sort -u > /tmp/slugs || true
-            fi
-          fi
-          if [ $full = 1 ]; then ls books > /tmp/slugs; fi
-          : > /tmp/dirs
-          while read -r s; do [ -n "$s" ] && [ -f "books/$s/book.json" ] && echo "books/$s" >> /tmp/dirs; done < /tmp/slugs
+          # The rule for what counts is in tools/release-check/books.mjs. An unknown base means every book.
+          if [ "$EVENT" = schedule ]; then set -- --all
+          elif [ "$EVENT" = workflow_dispatch ]; then if [ -n "$ONLY" ]; then set -- $ONLY; else set -- --all; fi
+          else set -- --base "${BASE:-none}"; fi
+          node tools/release-check/books.mjs --epub "$@" > /tmp/dirs
           n=$(wc -l < /tmp/dirs)
           echo "count=$n" >> "$GITHUB_OUTPUT"
-          if [ $full = 1 ]; then echo "Full run: $n books"; else echo "Books with EPUB changes: $n"; cat /tmp/dirs; fi
+          echo "Books to check: $n"; head -200 /tmp/dirs
           [ "$n" -gt 0 ] || echo "::notice::No book's EPUB inputs changed (reader-only files are skipped). Nothing to check."
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
       - uses: actions/setup-java@v4
         if: steps.pick.outputs.count != '0'
         with: { distribution: temurin, java-version: "21" }
-      - name: Get EPUBCheck
-        if: steps.pick.outputs.count != '0'
-        run: |
-          curl -sSfL -o /tmp/ec.zip "https://github.com/w3c/epubcheck/releases/download/v$EPUBCHECK/epubcheck-$EPUBCHECK.zip"
-          unzip -q /tmp/ec.zip -d /tmp
       - name: Pictures from R2 (cached by fingerprint)
         if: steps.pick.outputs.count != '0'
         uses: actions/cache@v4
@@ -94,8 +78,4 @@ jobs:
         run: xargs node tools/epub/cli.mjs --out /tmp/epubs < /tmp/dirs
       - name: Check them
         if: steps.pick.outputs.count != '0'
-        run: |
-          # One EPUBCheck per file, several at a time; a failing file is named in the log.
-          ls /tmp/epubs/*.epub | xargs -P "$(nproc)" -I{} sh -c '
-            if java -jar /tmp/epubcheck-$EPUBCHECK/epubcheck.jar --failonwarnings -q "{}" > "{}.log" 2>&1; then echo "pass: $(basename "{}")"
-            else cat "{}.log"; echo "::error::EPUBCheck failed for $(basename "{}")"; exit 1; fi'
+        run: node tools/release-check/epubcheck.mjs /tmp/epubs

@@ -17,7 +17,7 @@ Welcome. Liber is meant to belong to many people, and contributions are welcome 
 2. Fork the repo, make your change on a branch, and open a pull request.
 3. Keep pull requests small and focused. Explain what changed and why.
 4. If your change needs the pictures, fetch them first (see [Getting the pictures](#getting-the-pictures)).
-5. If you changed a book or an extension, run **libercheck** before you push: `node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids`. GitHub runs the same check on every pull request; a book that fails can't merge. See [tools/libercheck](tools/libercheck/README.md).
+5. If you changed a book or an extension, run **libercheck** before you push: `node tools/libercheck/cli.mjs --all books --ids-dir catalog/ids`. GitHub runs the same check on every pull request; a book that fails can't merge. See [tools/libercheck](tools/libercheck/README.md). To run every pre-release test on one book: `node tools/release-check/check.mjs <slug>` ([what it covers](tools/release-check/README.md)).
 6. New or heavily changed books also get a human-judgment review (sample reading, notes, rights, phone test). The checklist is the [liber-book-review skill](skills/liber-book-review/SKILL.md); you can run it with your own Claude or follow it by hand.
 
 ## Getting the pictures
