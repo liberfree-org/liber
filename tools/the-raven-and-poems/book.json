@@ -1,10 +1,36 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "Gustave Doré’s 23 engravings for The Raven and Edmund Dulac’s 28 paintings for the other poems, each beside the lines it shows.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "Words, allusions and classical references in the poems, explained in a line or two.",
+   "about": "Words, allusions, and classical references in the poems, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "first-edition",
+   "file": "layers/first-edition.json",
+   "title": "First drafts",
+   "kind": "notes",
+   "about": "Poe kept rewriting his poems. Earlier titles, first printings, and lines he cut, beside the versions you are reading.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How the poems work: meter, sound, symbols, and turns, at the lines where they happen. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -29,43 +55,11 @@
    "id": "audio",
    "file": "layers/audio.json",
    "title": "Read to me",
-   "about": "Chris Goringe’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "about": "Read by Chris Goringe and Shurtagal, in step with the page. Your device’s voice where there is none.",
    "kind": "audio"
   }
  ],
  "extras": [
-  {
-   "file": "rights.html",
-   "title": "Rights Page"
-  },
-  {
-   "file": "contents.html",
-   "title": "Contents"
-  },
-  {
-   "file": "end-authors.html",
-   "title": "About the Author"
-  },
-  {
-   "file": "end-colophon.html",
-   "title": "Colophon"
-  },
-  {
-   "file": "media-text.html",
-   "title": "Text"
-  },
-  {
-   "file": "media-audio.html",
-   "title": "Audio"
-  },
-  {
-   "file": "media-bookmarks.html",
-   "title": "Bookmarks"
-  },
-  {
-   "file": "media-mynotes.html",
-   "title": "My Notes"
-  },
   {
    "file": "people.html",
    "title": "Characters"
@@ -75,27 +69,12 @@
    "title": "Timeline"
   },
   {
-   "file": "end-liber.html",
-   "title": "Liber"
-  },
-  {
-   "file": "end-sideways.html",
-   "title": "Sideways"
-  },
-  {
-   "file": "end-bookstream.html",
-   "title": "Bookstream"
-  },
-  {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Edgar Allan Poe, <cite>Poetry</cite>, first published 1845. The transcription comes from <a href=\"https://standardebooks.org/ebooks/edgar-allan-poe/poetry\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who and timeline were written by Claude, an AI, and are labelled as such (CC BY 4.0). Read to me plays Chris Goringe’s LibriVox recording (public domain), streamed from the Internet Archive.",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }
