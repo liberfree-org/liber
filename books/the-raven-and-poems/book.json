@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1845",
-  "edition": "2026-12-11",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/edgar-allan-poe/poetry",
   "cover": "images/cover.jpg",
@@ -300,10 +300,36 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Gustave Doré’s 23 engravings for The Raven and Edmund Dulac’s 28 paintings for the other poems, each beside the lines it shows.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Words, allusions and classical references in the poems, explained in a line or two.",
+      "about": "Words, allusions, and classical references in the poems, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "first-edition",
+      "file": "layers/first-edition.json",
+      "title": "First drafts",
+      "kind": "notes",
+      "about": "Poe kept rewriting his poems. Earlier titles, first printings, and lines he cut, beside the versions you are reading.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How the poems work: meter, sound, symbols, and turns, at the lines where they happen. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -328,7 +354,7 @@
       "id": "audio",
       "file": "layers/audio.json",
       "title": "Read to me",
-      "about": "Chris Goringe’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "about": "Read by Chris Goringe and Shurtagal, in step with the page. Your device’s voice where there is none.",
       "kind": "audio"
     }
   ],
@@ -352,6 +378,10 @@
     {
       "file": "media-text.html",
       "title": "Text"
+    },
+    {
+      "file": "media-pictures.html",
+      "title": "Pictures"
     },
     {
       "file": "media-audio.html",
@@ -378,6 +408,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -389,5 +423,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }
