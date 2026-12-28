@@ -1,0 +1,807 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The places of the six stories, from Chile to Moscow and Naples.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines join the stops and do not follow actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "valparaiso",
+ "trail": false,
+ "view": {
+  "world": true,
+  "center": [
+   0,
+   25
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "biobio",
+   "name": "Biobío River",
+   "lat": -37.1,
+   "lon": -72.8,
+   "region": "ruiz",
+   "about": "Scene of the battle before the story opens.",
+   "approx": true,
+   "named": [
+    "c002-p0006"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaíso",
+   "lat": -33.046,
+   "lon": -71.62,
+   "region": "ruiz",
+   "about": "Chile’s chief port, with the fort where the prisoners are held.",
+   "major": true,
+   "named": [
+    "c002-p0008"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago",
+   "lat": -33.449,
+   "lon": -70.669,
+   "region": "ruiz",
+   "about": "Capital of Chile.",
+   "major": true,
+   "named": [
+    "c002-p0201"
+   ],
+   "first": "c002-p0201"
+  },
+  {
+   "id": "linares",
+   "name": "Linares",
+   "lat": -35.847,
+   "lon": -71.593,
+   "region": "ruiz",
+   "about": "A southern town with a Spanish store of war material.",
+   "named": [
+    "c002-p0212"
+   ],
+   "first": "c002-p0212"
+  },
+  {
+   "id": "arauco",
+   "name": "Arauco country",
+   "lat": -37.6,
+   "lon": -73.0,
+   "region": "ruiz",
+   "about": "Mapuche territory in southern Chile.",
+   "approx": true,
+   "named": [
+    "c002-p0226"
+   ],
+   "first": "c002-p0226"
+  },
+  {
+   "id": "chiloe",
+   "name": "Chiloé",
+   "lat": -42.5,
+   "lon": -73.9,
+   "region": "ruiz",
+   "about": "Island still held by Spain.",
+   "named": [
+    "c002-p0229"
+   ],
+   "first": "c002-p0229"
+  },
+  {
+   "id": "mendoza",
+   "name": "Mendoza",
+   "lat": -32.889,
+   "lon": -68.845,
+   "region": "ruiz",
+   "about": "Across the Andes in what is now Argentina.",
+   "named": [
+    "c002-p0243"
+   ],
+   "first": "c002-p0243"
+  },
+  {
+   "id": "pequena",
+   "name": "Pequeña Pass",
+   "lat": -34.2,
+   "lon": -69.8,
+   "region": "ruiz",
+   "about": "A mountain pass and frontier fort on the way to Mendoza.",
+   "approx": true,
+   "named": [
+    "c002-p0243"
+   ],
+   "first": "c002-p0243"
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.056,
+   "lon": -77.118,
+   "region": "ruiz",
+   "about": "Port of Lima, scene of Cochrane’s exploits.",
+   "named": [
+    "c002-p0038"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "sea",
+   "about": "Home port of the Apse ships, and the city of The Informer.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c003-p0049",
+    "c004-p0096"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "port-victoria",
+   "name": "Port Victoria",
+   "lat": 51.437,
+   "lon": 0.71,
+   "region": "sea",
+   "about": "A pier on the Isle of Grain used by royal yachts.",
+   "named": [
+    "c004-p0010"
+   ],
+   "first": "c004-p0010"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.444,
+   "lon": 0.369,
+   "region": "sea",
+   "about": "Where ships bound up or down the Thames take on pilots.",
+   "named": [
+    "c004-p0050"
+   ],
+   "first": "c004-p0050"
+  },
+  {
+   "id": "dungeness",
+   "name": "Dungeness",
+   "lat": 50.913,
+   "lon": 0.978,
+   "region": "sea",
+   "about": "A headland in Kent where homeward ships picked up tugs.",
+   "named": [
+    "c004-p0077"
+   ],
+   "first": "c004-p0077"
+  },
+  {
+   "id": "herne-bay",
+   "name": "Herne Bay",
+   "lat": 51.373,
+   "lon": 1.128,
+   "region": "sea",
+   "about": "Seaside town in Kent.",
+   "named": [
+    "c004-p0123"
+   ],
+   "first": "c004-p0123"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.868,
+   "lon": 151.209,
+   "region": "sea",
+   "about": "Port of call in Australia.",
+   "major": true,
+   "named": [
+    "c004-p0064"
+   ],
+   "first": "c004-p0064"
+  },
+  {
+   "id": "adelaide",
+   "name": "Port Adelaide",
+   "lat": -34.846,
+   "lon": 138.503,
+   "region": "sea",
+   "about": "Harbor of Adelaide, on the Gulf St. Vincent.",
+   "named": [
+    "c004-p0108"
+   ],
+   "first": "c004-p0108"
+  },
+  {
+   "id": "cape",
+   "name": "The Cape",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "sea",
+   "about": "Cape Town, at the foot of Africa.",
+   "named": [
+    "c004-p0108"
+   ],
+   "first": "c004-p0108"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.352,
+   "region": "anarchist",
+   "about": "Where Mr. X says the anarchists’ center was.",
+   "named": [
+    "c003-p0049"
+   ],
+   "first": "c003-p0049"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "anarchist",
+   "about": "Home of the mechanic in An Anarchist, and capital of The Duel.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c005-p0054",
+    "c006-p0260"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "cayenne",
+   "name": "Cayenne",
+   "lat": 4.933,
+   "lon": -52.33,
+   "region": "anarchist",
+   "about": "Capital of French Guiana, a penal colony.",
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "salut",
+   "name": "Salvation Islands",
+   "lat": 5.29,
+   "lon": -52.59,
+   "region": "anarchist",
+   "about": "Prison islands off French Guiana.",
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.256,
+   "region": "anarchist",
+   "about": "Italian city named at the end of The Informer.",
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "lat": 48.573,
+   "lon": 7.752,
+   "region": "duel",
+   "about": "Garrison city on the Rhine.",
+   "major": true,
+   "named": [
+    "c006-p0005"
+   ],
+   "first": "c006-p0005"
+  },
+  {
+   "id": "austerlitz",
+   "name": "Austerlitz",
+   "lat": 49.128,
+   "lon": 16.762,
+   "region": "duel",
+   "about": "Battle of 1805, now Slavkov in the Czech Republic.",
+   "named": [
+    "c006-p0232"
+   ],
+   "first": "c006-p0232"
+  },
+  {
+   "id": "silesia",
+   "name": "Silesia",
+   "lat": 51.0,
+   "lon": 17.0,
+   "region": "duel",
+   "about": "A region now mostly in Poland.",
+   "approx": true,
+   "named": [
+    "c006-p0233"
+   ],
+   "first": "c006-p0233"
+  },
+  {
+   "id": "lubeck",
+   "name": "Lübeck",
+   "lat": 53.866,
+   "lon": 10.687,
+   "region": "duel",
+   "about": "Baltic port taken by the French in 1806.",
+   "named": [
+    "c006-p0234"
+   ],
+   "first": "c006-p0234"
+  },
+  {
+   "id": "eylau",
+   "name": "Eylau",
+   "lat": 54.39,
+   "lon": 20.64,
+   "region": "duel",
+   "about": "Battle of February 1807.",
+   "named": [
+    "c006-p0245"
+   ],
+   "first": "c006-p0245"
+  },
+  {
+   "id": "friedland",
+   "name": "Friedland",
+   "lat": 54.45,
+   "lon": 21.01,
+   "region": "duel",
+   "about": "Battle of June 1807.",
+   "named": [
+    "c006-p0245"
+   ],
+   "first": "c006-p0245"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.756,
+   "lon": 37.617,
+   "region": "duel",
+   "about": "The retreat of 1812 began here.",
+   "major": true,
+   "named": [
+    "c006-p0248"
+   ],
+   "first": "c006-p0248"
+  },
+  {
+   "id": "lutzen",
+   "name": "Lützen",
+   "lat": 51.257,
+   "lon": 12.141,
+   "region": "duel",
+   "about": "Battle of 1813.",
+   "named": [
+    "c006-p0258"
+   ],
+   "first": "c006-p0258"
+  },
+  {
+   "id": "bautzen",
+   "name": "Bautzen",
+   "lat": 51.181,
+   "lon": 14.424,
+   "region": "duel",
+   "about": "Battle of 1813.",
+   "named": [
+    "c006-p0258"
+   ],
+   "first": "c006-p0258"
+  },
+  {
+   "id": "leipzig",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lon": 12.375,
+   "region": "duel",
+   "about": "The great defeat of 1813.",
+   "named": [
+    "c006-p0258"
+   ],
+   "first": "c006-p0258"
+  },
+  {
+   "id": "magdeburg",
+   "name": "Magdeburg",
+   "lat": 52.121,
+   "lon": 11.628,
+   "region": "duel",
+   "about": "Fortress city on the Elbe.",
+   "named": [
+    "c006-p0259"
+   ],
+   "first": "c006-p0259"
+  },
+  {
+   "id": "laon",
+   "name": "Laon",
+   "lat": 49.564,
+   "lon": 3.624,
+   "region": "duel",
+   "about": "Battle of March 1814.",
+   "named": [
+    "c006-p0269"
+   ],
+   "first": "c006-p0269"
+  },
+  {
+   "id": "provence",
+   "name": "Provence",
+   "lat": 43.7,
+   "lon": 5.8,
+   "region": "duel",
+   "about": "Where D’Hubert’s sister lives.",
+   "approx": true,
+   "named": [
+    "c006-p0269"
+   ],
+   "first": "c006-p0269"
+  },
+  {
+   "id": "elba",
+   "name": "Elba",
+   "lat": 42.78,
+   "lon": 10.28,
+   "region": "duel",
+   "about": "Napoleon’s first place of exile.",
+   "named": [
+    "c006-p0271"
+   ],
+   "first": "c006-p0271"
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.96,
+   "lon": -5.71,
+   "region": "duel",
+   "about": "Napoleon’s last place of exile, in the South Atlantic.",
+   "named": [
+    "c006-p0277"
+   ],
+   "first": "c006-p0277"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "conde",
+   "about": "The city of Il Conde.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c007-p0002"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "sorrento",
+   "name": "Sorrento",
+   "lat": 40.626,
+   "lon": 14.376,
+   "region": "conde",
+   "about": "Resort across the bay from Naples.",
+   "named": [
+    "c007-p0009"
+   ],
+   "first": "c007-p0009"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "conde",
+   "about": "Island at the mouth of the bay.",
+   "named": [
+    "c007-p0007"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "taormina",
+   "name": "Taormina",
+   "lat": 37.852,
+   "lon": 15.288,
+   "region": "conde",
+   "about": "Hill town in Sicily.",
+   "named": [
+    "c007-p0012"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "bari",
+   "name": "Bari",
+   "lat": 41.117,
+   "lon": 16.872,
+   "region": "conde",
+   "about": "Port on the Adriatic.",
+   "named": [
+    "c007-p0084"
+   ],
+   "first": "c007-p0084"
+  },
+  {
+   "id": "trieste",
+   "name": "Trieste",
+   "lat": 45.65,
+   "lon": 13.777,
+   "region": "conde",
+   "about": "Adriatic port, then Austrian.",
+   "named": [
+    "c007-p0093"
+   ],
+   "first": "c007-p0093"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "conde",
+   "about": "Capital of Austria.",
+   "named": [
+    "c006-p0233",
+    "c007-p0093"
+   ],
+   "first": "c006-p0233"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0008",
+   "kind": "scene",
+   "place": "valparaiso"
+  },
+  {
+   "at": "c002-p0038",
+   "kind": "mention",
+   "place": "callao"
+  },
+  {
+   "at": "c002-p0201",
+   "kind": "scene",
+   "place": "santiago"
+  },
+  {
+   "at": "c002-p0212",
+   "kind": "scene",
+   "place": "linares"
+  },
+  {
+   "at": "c002-p0212",
+   "kind": "route",
+   "route": [
+    "santiago",
+    "linares"
+   ],
+   "label": "Ruiz’s raid on Linares"
+  },
+  {
+   "at": "c002-p0229",
+   "kind": "mention",
+   "place": "chiloe"
+  },
+  {
+   "at": "c002-p0243",
+   "kind": "mention",
+   "place": "mendoza"
+  },
+  {
+   "at": "c002-p0260",
+   "kind": "scene",
+   "place": "pequena"
+  },
+  {
+   "at": "c003-p0031",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0049",
+   "kind": "mention",
+   "place": "brussels"
+  },
+  {
+   "at": "c003-p0119",
+   "kind": "mention",
+   "place": "florence"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "mention",
+   "place": "port-victoria"
+  },
+  {
+   "at": "c004-p0064",
+   "kind": "scene",
+   "place": "sydney"
+  },
+  {
+   "at": "c004-p0077",
+   "kind": "scene",
+   "place": "dungeness"
+  },
+  {
+   "at": "c004-p0077",
+   "kind": "route",
+   "route": [
+    "dungeness",
+    "gravesend",
+    "london"
+   ],
+   "label": "Up the Thames under tow"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "scene",
+   "place": "gravesend"
+  },
+  {
+   "at": "c004-p0108",
+   "kind": "scene",
+   "place": "adelaide"
+  },
+  {
+   "at": "c004-p0108",
+   "kind": "route",
+   "route": [
+    "adelaide",
+    "cape"
+   ],
+   "label": "Bound from Port Adelaide for the Cape"
+  },
+  {
+   "at": "c004-p0123",
+   "kind": "mention",
+   "place": "herne-bay"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "cayenne"
+  },
+  {
+   "at": "c005-p0057",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0093",
+   "kind": "scene",
+   "place": "salut"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "scene",
+   "place": "strasbourg"
+  },
+  {
+   "at": "c006-p0232",
+   "kind": "mention",
+   "place": "austerlitz"
+  },
+  {
+   "at": "c006-p0233",
+   "kind": "scene",
+   "place": "silesia"
+  },
+  {
+   "at": "c006-p0234",
+   "kind": "scene",
+   "place": "lubeck"
+  },
+  {
+   "at": "c006-p0245",
+   "kind": "mention",
+   "place": "eylau"
+  },
+  {
+   "at": "c006-p0248",
+   "kind": "scene",
+   "place": "moscow"
+  },
+  {
+   "at": "c006-p0258",
+   "kind": "route",
+   "route": [
+    "lutzen",
+    "bautzen",
+    "leipzig"
+   ],
+   "label": "The campaign of 1813"
+  },
+  {
+   "at": "c006-p0269",
+   "kind": "scene",
+   "place": "laon"
+  },
+  {
+   "at": "c006-p0271",
+   "kind": "mention",
+   "place": "elba"
+  },
+  {
+   "at": "c006-p0273",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c006-p0277",
+   "kind": "mention",
+   "place": "st-helena"
+  },
+  {
+   "at": "c006-p0341",
+   "kind": "scene",
+   "place": "provence"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c007-p0012",
+   "kind": "mention",
+   "place": "taormina"
+  },
+  {
+   "at": "c007-p0093",
+   "kind": "route",
+   "route": [
+    "naples",
+    "trieste",
+    "vienna"
+   ],
+   "label": "The way home by sleeping car"
+  }
+ ]
+}

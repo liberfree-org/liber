@@ -29,7 +29,10 @@ APOS = {
     "the-power-house": r"\d\d|" + DIALECT, "wildfire": "dobe|pears?|peared|cept|scuse|deed|pon|most",
     "the-man-of-the-forest": "cept|cause|way|most|round|peared|ern|shamed", "to-the-last-man": "way|seventies|pears|n",
     "to-have-and-to-hold": "prentices", "tales-of-space-and-time": DIALECT + "|is|stead",
-    "the-country-of-the-blind": r"\d\d|sixties|at|as|" + DIALECT}
+    "the-country-of-the-blind": r"\d\d|sixties|at|as|" + DIALECT,
+    "the-cruise-of-the-dazzler": "ere|n|most|low|Frisco", "the-castle-inn": "ods|ud|sdeath|slife", "the-tavern-knight": "neath|fore|slife|pon|swounds|sdeath|slid|sblood",
+    "mistress-wilding": DIALECT + "|usband|appen|neath|slife|pon|sdeath|ad|as|t", "the-desert-of-wheat": "phoned?|way|most|n", "the-call-of-the-canyon": "flu|phoned?|way",
+    "tales-of-unrest": "ad", "graustark": "bout|er|cause|way|high|at|rah", "finished": r"\d\d", "the-game": "bout|way|cause"}
 BOOKS = {
     "twenty-thousand-leagues-under-the-sea": dict(heads=["h2"], start="^PART ONE", part="^PART (ONE|TWO)"),
     "heart-of-darkness": dict(heads=["h2"], start="^I$", word="Part"),
@@ -165,10 +168,48 @@ BOOKS = {
         retag=[(r"H\. G\. WELLS\.|A PANTOUM", "h5")],
         subs=[(r"<p>\s*\[\s*(No European is known.*?H\.G\.W\.)\]\s*</p>", r'<div class="footnote"><p>\1</p></div>'), (r"<p>\s*\[[ABC]\s+(\S.*?)\]\s*</p>", r'<div class="footnote"><p>\1</p></div>'), (r"myself\.\[\*\]", 'myself.<a class="fnanchor">[*]</a>'),
               (r"(Pawkins\.|“Rejoinder”|\"Rejoinder\"|retort,)\[[ABC]\]", r'\1<a class="fnanchor">[*]</a>')]),
+    "the-secret-sharer": dict(heads=["h2"], start="^I$", word="Part"),
+    "the-game": dict(heads=["h2"], start="^CHAPTER I$"),
+    "the-cruise-of-the-dazzler": dict(heads=["h2", "h3"], start="^PART I$", part="^PART I+$",
+        subs=[(r"<p[^>]*>\s*<img [^>]*>.*?</p>", ""), (r'<p class="chapter-head"[^>]*>(.*?)</p>', r"<h2>\1</h2>"), (r'<p class="chapter-sub"[^>]*>(.*?)</p>', r"<h3>\1</h3>")]),
+    "the-castle-inn": dict(heads=["h2", "h3"], start="^CHAPTER I$",
+        subs=[(r"<p>(?:(?!</p>).)*since he seemed\s+to\s+instant, just one(?:(?!</p>).)*</p>", ""),    # a page set twice, run together
+            (r"<blockquote><div>'<i>(Dissimulare.*?)</i>\?'</div></blockquote>", r"<blockquote><div><i>‘\1?’</i></div></blockquote>")]),
+    "the-house-of-the-wolf": dict(heads=["h3"], start="^INTRODUCTION",
+        subs=[(r"<p>\s*NOTE\.—THE CHARACTER.*?</p>", lambda m: NOTE), (r"(?<=<p>\n).*?(?=</p>)", lambda m: re.sub(CAPS_RE, capitals, m[0] + "</p>")[:-4]),
+            (r"(who sent me, sirrah!.)\s*</p>\s*<p>\s*(I thundered)", r"\1 \2")]),
+    "finished": dict(heads=["h2"], start="^INTRODUCTION"),
+    "the-tavern-knight": dict(heads=["h2"], start=r"^CHAPTER I\.", subs=[(r"(he smiled darkly\.) (?=“Is there no other)", r"\1</p><p>")]),
+    "mistress-wilding": dict(heads=["h2"], start=r"^CHAPTER I\.", subs=[(r"(safely to me, Tony,” he growled\.) (?=“But there is)", r"\1</p><p>")]),
+    "the-desert-of-wheat": dict(heads=["h2"], start="^CHAPTER I$"),
+    "the-call-of-the-canyon": dict(heads=["h2"], start="^CHAPTER I$"),
+    "lysbeth": dict(heads=["h2"], start="^DEDICATION", skip="^LYSBETH A TALE", part="^BOOK THE"),
+    "morning-star": dict(heads=["h2", "h3"], start="^DEDICATION$", skip="^(MORNING STAR|by H)", text="^My dear Budge"),
+    "tales-of-unrest": dict(heads=["h2"], start="^AUTHOR.S NOTE"),
+    "graustark": dict(heads=["h2"], start=r"^I\. ", strip=r"^[IVXLC]+\.\s+", drop="^THE END",
+        fixes=[("AND IT'S RESULT", "AND ITS RESULT")]),
+    "a-set-of-six": dict(heads=["h2"], start="^AUTHOR.S NOTE", sub="^AN? ", subs=[(r"(the nature of \. \. \.\s*\?”) (?=“Call it a youth)", r"\1</p><p>")]),
 }
 
 
 ORD = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth".split()
+
+
+# The House of the Wolf: the file sets the book's italics in capitals.
+CAPS = {"ROUE": "roué", "VIVE LA MESSE": "Vive la Messe", "WAS": "was", "YOU": "you", "VIVE LE ROI": "Vive le Roi", "PAPEGOT": "Papegot",
+        "AVE": "Ave", "PAUME": "paume", "HIS": "his", "SHE": "She", "IS": "is", "HE": "he", "VA CHASSER L'IDOLE": "Va chasser l’idole",
+        "KNEW": "knew", "A BAS COLIGNY": "À bas Coligny", "A BAS LES HUGUENOTS": "À bas les Huguenots", "CHEVAUX DE FRISE": "chevaux de frise",
+        "A MORT LES HUGUENOTS": "À mort les Huguenots", "VIVE LORRAINE": "Vive Lorraine", "TUES": "Tues", "CA": "Ça", "SA": "sa",
+        "CHATELET": "Chatelet", "THAT": "that", "DEATH": "Death", "AFTER GIVING HER NOTICE": "after giving her notice", "VOILA": "Voilà",
+        "CANAILLE": "canaille", "JONGLEURS": "jongleurs", "CORPOS": "corpos"}
+
+
+def capitals(m):
+    return "<i>" + CAPS[re.sub(r"\s+", " ", m[0])] + "</i>"
+
+
+CAPS_RE = "(?<![\\w'’>-])(?:" + "|".join(re.escape(k).replace(r"\ ", r"\s+") for k in sorted(CAPS, key=len, reverse=True)) + ")(?![\\w'’-])(?=[^<>]*</p>)"
+NOTE = """<p><i>Note.—The character and conduct of the Vidame de Bezers, as they appear in the above Memoir, find a parallel in an account given by De Thou of one of the most remarkable incidents in the Massacre of St. Bartholomew: “Amid such examples,” he writes, “of the ferocity of the city, a thing happened worthy to be related, and which may perhaps in some degree weigh against these atrocities. There was a deadly hatred, which up to this time the intervention of their friends and neighbours had failed to appease, between two men—Vezins, the lieutenant of Honoratus of Savoy, Marshal Villars, a man notable among the nobility of the province for his valour, but obnoxious to many owing to his brutal disposition</i> (ferina natura)<i>, and Regnier, a young man of like rank and vigour, but of milder character. When Regnier then, in the middle of that great uproar, death meeting his eye everywhere, was making up his mind to the worst, his door was suddenly burst open, and Vezins, with two other men, stood before him sword in hand. Upon this Regnier, assured of death, knelt down and asked mercy of heaven: but Vezins in a harsh voice bid him rise from his prayers and mount a palfrey already standing ready in the street for him. So he led Regnier—uncertain for the time whither he was being taken—out of the city, and put him on his honour to go with him without trying to escape. And together, without pausing on their journey, the two travelled all the way to Guienne. During this time Vezins honoured Regnier with very little conversation; but so far cared for him that food was prepared for him at the inns by his servants: and so they came to Quercy and the castle of Regnier. There Vezins turned to him, and said, ‘You know how I have for a long time back sought to avenge myself on you, and how easily I might now have done it to the full, had I been willing to use this opportunity. But shame would not suffer it; and besides, your courage seemed worthy to be set against mine on even terms. Take therefore the life which you owe to my kindness.’” With much more which the curious will find in the 2nd (folio) volume of De Thou.</i></p>"""
 
 
 def ordinal(m):
