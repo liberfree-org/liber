@@ -61,6 +61,20 @@ def save_state(s):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def us_only_note(published, r):
+    """The reader-facing line of a US-ONLY book. It names whoever's life+70 term still runs: the author, else the translator.
+    Never the author's own term once it has ended (a Verne book said "in copyright until 1 January 1976")."""
+    note = f"US public domain: first published {published}, more than 95 years ago."
+    for who, col in (("author", "died"), ("translator", "t_died")):
+        years = [int(y) for y in re.findall(r"\d{4}", r.get(col) or "")]
+        if years and max(years) + 71 > datetime.date.today().year:
+            return (f"{note} The {who} died in {max(years)}, so it is still in copyright in countries with a life+70 term"
+                    f" until 1 January {max(years) + 71}.")
+    if (r.get("translator") or "").strip() and not (r.get("t_died") or "").strip():
+        return f"{note} The translator’s dates are not known, so the translation may still be in copyright in other countries."
+    return f"{note} It may still be in copyright in other countries: check before you download it there."
+
+
 def rows():
     return list(csv.DictReader(open(Q / "queue.csv", encoding="utf-8")))
 
@@ -212,10 +226,7 @@ def prep(slugs):
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
             elif r["rights"] == "US-ONLY":   # US public domain by date, but the author's life+70 term still runs elsewhere
                 cfg["rightsRegion"] = "US"
-                died = r.get("died", "").strip()
-                cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
-                                     + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
-                                        f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+                cfg["rightsNote"] = us_only_note(pub or cfg["published"], r)
             opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
             if opts.exists():
                 cfg.update(json.loads(opts.read_text(encoding="utf-8")))
