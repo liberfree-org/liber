@@ -1,0 +1,378 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Bow and the East End, with the London of the police and the courts.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "glover",
+ "trail": false,
+ "author": "Zangwill",
+ "view": {
+  "center": [
+   -0.06,
+   51.52
+  ],
+  "zoom": 11,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 13,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glover",
+   "name": "11 Glover Street, Bow",
+   "lat": 51.528,
+   "lon": -0.021,
+   "region": "East End",
+   "about": "Mrs. Drabdump’s lodging house, where the mystery begins. The street is invented, so its spot in Bow is approximate.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0007",
+    "c005-p0024",
+    "c006-p0002",
+    "c007-p0052",
+    "c008-p0134",
+    "c012-p0082",
+    "c014-p0044"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "dunstan",
+   "name": "St. Dunstan’s, Stepney",
+   "lat": 51.5167,
+   "lon": -0.0416,
+   "region": "East End",
+   "about": "The old parish church of Stepney, whose bells Mrs. Drabdump hears chiming.",
+   "zoom": 14,
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End Road",
+   "lat": 51.5225,
+   "lon": -0.043,
+   "region": "East End",
+   "about": "The broad East End road where Peter Crowl keeps his cobbler’s shop.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c007-p0029",
+    "c008-p0002",
+    "c009-p0027",
+    "c010-p0044"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "bethnal",
+   "name": "Bethnal Green",
+   "lat": 51.527,
+   "lon": -0.0555,
+   "region": "East End",
+   "about": "A poor district where Arthur Constant first had rooms, at Oxford House.",
+   "zoom": 14,
+   "named": [
+    "c004-p0007",
+    "c008-p0003"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "stepney",
+   "name": "Stepney Green",
+   "lat": 51.5215,
+   "lon": -0.0465,
+   "region": "East End",
+   "about": "A street and district near Mile End, where Jessie Dymond lodged and worked.",
+   "zoom": 14,
+   "named": [
+    "c008-p0043",
+    "c012-p0111"
+   ],
+   "first": "c008-p0043"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Park",
+   "lat": 51.5363,
+   "lon": -0.0397,
+   "region": "East End",
+   "about": "The East End’s great park, famous for its Sunday open-air speakers.",
+   "zoom": 14,
+   "named": [
+    "c007-p0004",
+    "c009-p0027",
+    "c011-p0006"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel Road",
+   "lat": 51.5185,
+   "lon": -0.0635,
+   "region": "East End",
+   "about": "The busy market street leading from the City toward Mile End and Bow.",
+   "zoom": 14,
+   "named": [
+    "c010-p0043"
+   ],
+   "first": "c010-p0043"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate Prison",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "Central and West London",
+   "about": "London’s grim central prison, beside the Old Bailey courts.",
+   "zoom": 14,
+   "named": [
+    "c004-p0001",
+    "c014-p0053"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1244,
+   "region": "Central and West London",
+   "about": "Headquarters of the Metropolitan Police and its detectives.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0021",
+    "c006-p0004",
+    "c008-p0018",
+    "c010-p0045",
+    "c012-p0005"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross",
+   "lat": 51.5309,
+   "lon": -0.1233,
+   "region": "Central and West London",
+   "about": "The railway district where Edward Wimp lives.",
+   "zoom": 14,
+   "named": [
+    "c008-p0020",
+    "c009-p0001"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "euston",
+   "name": "Euston Station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "region": "Central and West London",
+   "about": "The terminus for trains to Liverpool and the north-west.",
+   "zoom": 14,
+   "named": [
+    "c004-p0002",
+    "c012-p0005"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "jameshall",
+   "name": "St. James’s Hall",
+   "lat": 51.5097,
+   "lon": -0.1368,
+   "region": "Central and West London",
+   "about": "A large concert and meeting hall off Piccadilly.",
+   "zoom": 14,
+   "named": [
+    "c004-p0005",
+    "c006-p0022"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "kensal",
+   "name": "Kensal Green Cemetery",
+   "lat": 51.5285,
+   "lon": -0.2245,
+   "region": "Central and West London",
+   "about": "A large Victorian cemetery in north-west London.",
+   "zoom": 13,
+   "named": [
+    "c009-p0072"
+   ],
+   "first": "c009-p0072"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.996,
+   "region": "Beyond London",
+   "about": "The great port of the north-west, with ships to the whole world.",
+   "zoom": 7,
+   "named": [
+    "c004-p0002",
+    "c012-p0005"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "devonport",
+   "name": "Devonport",
+   "lat": 50.3705,
+   "lon": -4.175,
+   "region": "Beyond London",
+   "about": "A naval dockyard town next to Plymouth, far down in the south-west.",
+   "zoom": 7,
+   "named": [
+    "c003-p0007",
+    "c012-p0014",
+    "c014-p0042"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "whitehall",
+   "name": "The Home Secretary’s study, Whitehall",
+   "lat": 51.5027,
+   "lon": -0.1262,
+   "region": "Central and West London",
+   "about": "The room where the Home Secretary works. The book does not say which building; it is placed here at the Home Office.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c014-p0001"
+   ],
+   "first": "c014-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "glover"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "dunstan"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "mention",
+   "place": "devonport"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "newgate"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "euston"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "liverpool"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "jameshall"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "mention",
+   "place": "bethnal"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c007-p0029",
+   "kind": "mention",
+   "place": "mileend"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "mention",
+   "place": "kingscross"
+  },
+  {
+   "at": "c008-p0043",
+   "kind": "mention",
+   "place": "stepney"
+  },
+  {
+   "at": "c009-p0072",
+   "kind": "mention",
+   "place": "kensal"
+  },
+  {
+   "at": "c010-p0043",
+   "kind": "scene",
+   "place": "whitechapel"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "whitehall"
+  }
+ ]
+}

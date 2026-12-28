@@ -31,7 +31,7 @@
    "lat": 51.5069,
    "lon": -0.1427,
    "region": "London",
-   "about": "Where the General dies, and where much of the book takes place. The club is invented, but sits among the real clubs of Piccadilly, near Wimsey’s own flat at 110A.",
+   "about": "Where the General is found dead, and where much of the book takes place. The club is invented, but sits among the real clubs of Piccadilly, near Wimsey’s own flat at 110A.",
    "zoom": 7,
    "major": true,
    "approx": true,
@@ -62,7 +62,7 @@
    "lat": 51.5081,
    "lon": -0.141,
    "region": "London",
-   "about": "The General’s flat in Mayfair, where Major Fentiman now lives and where the General set out on his last morning.",
+   "about": "General Fentiman’s small flat in Mayfair.",
    "zoom": 7,
    "named": [
     "c003-p0010",
@@ -79,7 +79,7 @@
    "lat": 51.516,
    "lon": -0.1585,
    "region": "London",
-   "about": "Lady Dormer’s big house, where the General called on his sister for the first time in many years.",
+   "about": "Lady Dormer’s big house.",
    "zoom": 7,
    "major": true,
    "named": [
@@ -97,7 +97,7 @@
    "lat": 51.5205,
    "lon": -0.1488,
    "region": "London",
-   "about": "The street of private doctors. Dr. Penberthy has his practice here, and the General was nearby on his last day.",
+   "about": "The street of private doctors. Dr. Penberthy has a practice here.",
    "zoom": 7,
    "named": [
     "c005-p0065",
@@ -127,8 +127,8 @@
   {
    "id": "yard",
    "name": "New Scotland Yard",
-   "lat": 51.5011,
-   "lon": -0.1226,
+   "lat": 51.5022,
+   "lon": -0.1246,
    "region": "London",
    "about": "The headquarters of the Metropolitan Police, where Parker works.",
    "zoom": 7,
@@ -147,7 +147,7 @@
    "lat": 51.5034,
    "lon": -0.1268,
    "region": "London",
-   "about": "The war memorial in Whitehall, the centre of Armistice Day.",
+   "about": "The war memorial in Whitehall, the center of Armistice Day.",
    "zoom": 7,
    "named": [
     "c002-p0013",
@@ -206,7 +206,7 @@
    "lat": 51.5642,
    "lon": -0.1065,
    "region": "London",
-   "about": "A north London suburb. George Fentiman says a man followed him on the bus from here.",
+   "about": "A district of north London, where George and Sheila Fentiman lodge.",
    "zoom": 7,
    "named": [
     "c008-p0033",
@@ -220,7 +220,7 @@
    "lat": 51.508,
    "lon": -0.1247,
    "region": "London",
-   "about": "The railway terminus for the boat trains to the Continent, watched for a man to appear.",
+   "about": "A railway terminus for the boat trains to the Continent, with an Underground station.",
    "zoom": 7,
    "named": [
     "c009-p0046",
@@ -237,7 +237,7 @@
    "lat": 51.5031,
    "lon": -0.1132,
    "region": "London",
-   "about": "The terminus for Southampton and the south-west, where a pursuit begins.",
+   "about": "The London terminus for Southampton and the south-west.",
    "zoom": 7,
    "named": [
     "c012-p0002",
@@ -251,7 +251,7 @@
    "lat": 50.9097,
    "lon": -1.4044,
    "region": "England",
-   "about": "The great port on the south coast, which a pursuit by train brings the story to.",
+   "about": "The great port on the south coast, where boats leave for France.",
    "zoom": 6,
    "named": [
     "c012-p0002",
@@ -265,7 +265,7 @@
    "lat": 48.8566,
    "lon": 2.3522,
    "region": "France",
-   "about": "Where a hotel message sends Wimsey and where the chase seems to lead.",
+   "about": "The French capital, a day’s journey by boat train.",
    "zoom": 6,
    "major": true,
    "named": [
@@ -281,13 +281,60 @@
    "lat": 45.4408,
    "lon": 12.3155,
    "region": "Italy",
-   "about": "A distant false trail, mentioned only as a place to send a man.",
+   "about": "An Italian city named as a traveler’s destination.",
    "zoom": 5,
    "named": [
     "c012-p0002",
     "c014-p0040"
    ],
    "first": "c012-p0002"
+  },
+  {
+   "id": "staple",
+   "name": "Staple Inn",
+   "lat": 51.5175,
+   "lon": -0.1112,
+   "region": "London",
+   "about": "An old Inn of Chancery on Holborn, where Mr. Murbles has his chambers.",
+   "zoom": 7,
+   "named": [
+    "c008-p0002",
+    "c009-p0113",
+    "c014-p0019",
+    "c015-p0001"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "gattis",
+   "name": "Gatti’s",
+   "lat": 51.5097,
+   "lon": -0.1233,
+   "region": "London",
+   "about": "A restaurant in the Strand.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c007-p0040",
+    "c009-p0064",
+    "c010-p0052",
+    "c011-p0031",
+    "c012-p0021",
+    "c013-p0005",
+    "c015-p0013"
+   ],
+   "first": "c007-p0040"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5104,
+   "lon": -0.1208,
+   "region": "London",
+   "about": "The grand hotel and restaurant off the Strand.",
+   "zoom": 7,
+   "named": [],
+   "first": "c022-p0004"
   }
  ],
  "items": [
@@ -342,9 +389,19 @@
    "place": "dover"
   },
   {
-   "at": "c008-p0004",
+   "at": "c008-h",
    "kind": "scene",
-   "place": "harley"
+   "place": "piccadilly"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "scene",
+   "place": "finsbury"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "portman"
   },
   {
    "at": "c009-p0046",
@@ -362,9 +419,19 @@
    "place": "yard"
   },
   {
-   "at": "c010-p0068",
+   "at": "c009-p0113",
    "kind": "scene",
-   "place": "finsbury"
+   "place": "staple"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c010-p0057",
+   "kind": "scene",
+   "place": "gattis"
   },
   {
    "at": "c011-p0076",
@@ -405,6 +472,11 @@
    "label": "The boat train, and then Paris"
   },
   {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "staple"
+  },
+  {
    "at": "c016-p0085",
    "kind": "scene",
    "place": "fleet"
@@ -413,6 +485,16 @@
    "at": "c018-p0048",
    "kind": "scene",
    "place": "portman"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "scene",
+   "place": "savoy"
   },
   {
    "at": "c023-p0039",

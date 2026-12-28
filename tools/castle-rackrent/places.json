@@ -1,12 +1,12 @@
 {
  "id": "places",
  "title": "Story map",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Castle Rackrent and Mount Juliet’s Town are invented and are not shown.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Castle Rackrent is invented, so its marker is only a placeholder somewhere in Ireland.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Edgeworth",
- "description": "The real places the Rackrents’ story reaches: Dublin, Bath, the Curragh, Cork, London and the Scottish border.",
- "start": "dublin",
+ "description": "Castle Rackrent and the real places the family’s story reaches, from Dublin and Cork to Bath and Scotland.",
+ "start": "castle",
  "view": {
   "center": [
    -5.0,
@@ -47,6 +47,20 @@
  ],
  "places": [
   {
+   "id": "castle",
+   "name": "Castle Rackrent",
+   "lat": 53.35,
+   "lon": -7.75,
+   "region": "Ireland",
+   "names": [
+    "Castle Rackrent"
+   ],
+   "about": "The family seat. It is invented, and the text does not say which county it is in, so the marker is only a placeholder.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
    "id": "dublin",
    "name": "Dublin",
    "lat": 53.3498,
@@ -55,7 +69,7 @@
    "names": [
     "Dublin"
    ],
-   "about": "Ireland’s capital, home of its parliament before the Union. Sir Condy sits there as a member, and household goods go there by cart.",
+   "about": "Ireland’s capital, home of the Irish parliament until the Union.",
    "zoom": 7,
    "major": true
   },
@@ -68,7 +82,7 @@
    "names": [
     "Bath"
    ],
-   "about": "The fashionable English spa town where Sir Kit gambles and meets his bride.",
+   "about": "The fashionable English spa town, known for company and gaming.",
    "zoom": 7,
    "major": true
   },
@@ -81,7 +95,7 @@
    "names": [
     "Curragh"
    ],
-   "about": "The great plain of Kildare, centre of Irish racing, where Sir Kit’s horses were known.",
+   "about": "The great plain of County Kildare, the center of Irish horse racing.",
    "zoom": 7
   },
   {
@@ -105,7 +119,7 @@
    "names": [
     "Scotland"
    ],
-   "about": "Where runaway couples married without leave. Sir Condy and Isabella go there; the point is only the Scottish border country.",
+   "about": "Where couples could marry without a parent’s consent. The marker shows only the Scottish border country.",
    "zoom": 7,
    "major": true,
    "approx": true

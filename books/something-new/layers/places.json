@@ -1,0 +1,321 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a London rooming house off Leicester Square to Blandings Castle.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "arundell",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -1.1,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "arundell",
+   "name": "Number Seven, Arundell Street",
+   "lat": 51.5106,
+   "lon": -0.1309,
+   "region": "London",
+   "about": "Ashe’s rooming house in a small court off Leicester Square. Placed roughly.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0002",
+    "c004-p0007",
+    "c005-p0017",
+    "c006-p0126",
+    "c011-p0314"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "guelph",
+   "name": "The Hotel Guelph, Piccadilly",
+   "lat": 51.509,
+   "lon": -0.136,
+   "region": "London",
+   "about": "The hotel where Freddie stays in London. Invented; placed on Piccadilly.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "jones",
+   "name": "R. Jones’s office, off the Strand",
+   "lat": 51.5095,
+   "lon": -0.1228,
+   "region": "London",
+   "about": "Up a flight of stairs in one of the steep streets between the Strand and the river. Placed roughly.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c002-p0043"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "club",
+   "name": "The Senior Conservative Club",
+   "lat": 51.5065,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "Lord Emsworth’s London club. Invented; placed among the real clubs of St. James’s.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "simpsons",
+   "name": "Simpson’s in the Strand",
+   "lat": 51.5105,
+   "lon": -0.1207,
+   "region": "London",
+   "about": "The restaurant famous for its roast joints.",
+   "zoom": 16,
+   "named": [
+    "c003-p0140"
+   ],
+   "first": "c003-p0140"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "London",
+   "about": "Where the train for Market Blandings starts.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0092",
+    "c005-p0001"
+   ],
+   "first": "c004-p0092"
+  },
+  {
+   "id": "market",
+   "name": "Market Blandings",
+   "lat": 52.66,
+   "lon": -2.6,
+   "region": "Country",
+   "about": "A sleepy country town with a railway station and the Emsworth Arms. Invented; this book names no county, so it is placed roughly, in Shropshire, where later stories put it.",
+   "zoom": 8,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0084",
+    "c007-p0054",
+    "c008-p0054",
+    "c009-p0212",
+    "c011-p0112"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "castle",
+   "name": "Blandings Castle",
+   "lat": 52.68,
+   "lon": -2.56,
+   "region": "Country",
+   "about": "Lord Emsworth’s seat, with its museum, its long hall, and its servants’ quarters. Invented and placed roughly.",
+   "zoom": 8,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0025",
+    "c003-p0111",
+    "c005-p0124",
+    "c006-p0007",
+    "c007-p0001",
+    "c008-p0046",
+    "c009-p0002",
+    "c011-p0001"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "droitwich",
+   "name": "Droitwich",
+   "lat": 52.267,
+   "lon": -2.153,
+   "region": "Elsewhere in England",
+   "about": "A spa town with salt baths, good for gout.",
+   "zoom": 9,
+   "named": [
+    "c005-p0347"
+   ],
+   "first": "c005-p0347"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Elsewhere in England",
+   "about": "Where both Ashe and Freddie have been undergraduates.",
+   "zoom": 9,
+   "named": [
+    "c001-p0008",
+    "c002-p0024",
+    "c003-p0141",
+    "c005-p0055"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.4839,
+   "lon": -0.6044,
+   "region": "Elsewhere in England",
+   "about": "The town beside Eton College.",
+   "zoom": 9,
+   "named": [
+    "c002-p0024"
+   ],
+   "first": "c002-p0024"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "arundell"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "guelph"
+  },
+  {
+   "at": "c002-p0024",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c002-p0043",
+   "kind": "scene",
+   "place": "jones"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "club"
+  },
+  {
+   "at": "c003-p0140",
+   "kind": "scene",
+   "place": "simpsons"
+  },
+  {
+   "at": "c003-p0245",
+   "kind": "scene",
+   "place": "castle"
+  },
+  {
+   "at": "c003-p0385",
+   "kind": "scene",
+   "place": "arundell"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "arundell"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "market",
+    "castle"
+   ],
+   "label": "The four-fifteen to Market Blandings"
+  },
+  {
+   "at": "c005-p0084",
+   "kind": "scene",
+   "place": "market"
+  },
+  {
+   "at": "c005-p0347",
+   "kind": "mention",
+   "place": "droitwich"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "castle"
+  },
+  {
+   "at": "c007-p0063",
+   "kind": "scene",
+   "place": "market"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "castle"
+  }
+ ]
+}

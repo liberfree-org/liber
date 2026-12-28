@@ -1,8 +1,8 @@
 {
  "id": "places",
  "title": "Story map",
- "description": "From the Cornish cliffs to London, Ireland and Bombay.",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s invented names are mapped only to the real places they are generally taken to stand for, as each note says.",
+ "description": "From the Cornish cliffs to London, Ireland, and Bombay.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s invented names are mapped only to the real places they are generally taken to stand for, as each note says.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Hardy",
@@ -32,16 +32,17 @@
   ],
   [
    "west",
-   "Plymouth and Bristol",
+   "Devon and Bristol",
    [
-    "South-west England"
+    "Southwest England"
    ]
   ],
   [
    "south",
-   "London and the south",
+   "London, the south, and the Midlands",
    [
-    "London and the south"
+    "London and the south",
+    "The Midlands"
    ]
   ],
   [
@@ -84,7 +85,7 @@
    "names": [
     "Castle Boterel"
    ],
-   "about": "The little harbour below Endelstow, where visitors land and the road to the house begins. Hardy’s Castle Boterel is Boscastle, a narrow harbour inlet on the north Cornish coast."
+   "about": "The little harbor below Endelstow, where visitors land and the road to the house begins. Hardy’s Castle Boterel is Boscastle, a narrow harbor inlet on the north Cornish coast."
   },
   {
    "id": "launceston",
@@ -105,12 +106,12 @@
    "name": "Plymouth",
    "lat": 50.371,
    "lon": -4.143,
-   "region": "South-west England",
+   "region": "Southwest England",
    "zoom": 7,
    "names": [
     "Plymouth"
    ],
-   "about": "The great naval port and railway junction of the south-west, with the Hoe, the Sound and the Breakwater, and the main line to London."
+   "about": "The great naval port and railway junction of the southwest, with the Hoe, the Sound, and the Breakwater, and the main line to London."
   },
   {
    "id": "bristol",
@@ -118,7 +119,7 @@
    "name": "Bristol",
    "lat": 51.454,
    "lon": -2.588,
-   "region": "South-west England",
+   "region": "Southwest England",
    "zoom": 7,
    "names": [
     "Bristol"
@@ -139,7 +140,7 @@
     "Kensington",
     "Hyde Park"
    ],
-   "about": "Paddington station, Bede’s Inn, the Kensington house and Hyde Park in the Season: the story’s London."
+   "about": "Paddington station, Bede’s Inn, the Kensington house, and Hyde Park in the Season: the story’s London."
   },
   {
    "id": "oxford",
@@ -152,7 +153,7 @@
    "names": [
     "Oxford"
    ],
-   "about": "The university city where one of the characters took his degree and still has friends."
+   "about": "The university city where Henry Knight studied, and where he has business one summer."
   },
   {
    "id": "st-leonards",
@@ -178,7 +179,7 @@
    "names": [
     "Southampton"
    ],
-   "about": "The port on the south coast, passed by the steamer on its way from London to Plymouth."
+   "about": "The port on the south coast where the steamer from London calls on its way to Plymouth."
   },
   {
    "id": "liverpool",
@@ -217,7 +218,7 @@
    "names": [
     "Killarney"
    ],
-   "about": "The lakeland of Kerry in south-west Ireland, a great tourist sight of the age."
+   "about": "The lakeland of Kerry in southwest Ireland, a great tourist sight of the age."
   },
   {
    "id": "bombay",
@@ -245,6 +246,71 @@
     "Poona"
    ],
    "about": "An inland city of western India, with a large British army station."
+  },
+  {
+   "id": "camelford",
+   "major": false,
+   "name": "Camelton (Camelford)",
+   "lat": 50.621,
+   "lon": -4.68,
+   "region": "North Cornwall",
+   "zoom": 7,
+   "names": [
+    "Camelton"
+   ],
+   "about": "A small town a few miles from Endelstow, to which the railway is extended during the story. Camelton is generally taken to be Camelford."
+  },
+  {
+   "id": "bude",
+   "major": false,
+   "name": "Stratleigh (Bude)",
+   "lat": 50.827,
+   "lon": -4.545,
+   "region": "North Cornwall",
+   "zoom": 7,
+   "names": [
+    "Stratleigh"
+   ],
+   "about": "A small watering place north of Endelstow. Stratleigh is generally taken to stand for Bude and its neighbor Stratton."
+  },
+  {
+   "id": "exeter",
+   "major": false,
+   "name": "Exonbury (Exeter)",
+   "lat": 50.722,
+   "lon": -3.53,
+   "region": "Southwest England",
+   "zoom": 7,
+   "names": [
+    "Exonbury"
+   ],
+   "about": "The cathedral city of Devon. Exonbury is Hardy’s name for Exeter."
+  },
+  {
+   "id": "birmingham",
+   "major": false,
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.9,
+   "region": "The Midlands",
+   "zoom": 7,
+   "names": [
+    "Birmingham"
+   ],
+   "about": "The great metalworking town of the Midlands, where Stephen goes on business for his work in India."
+  },
+  {
+   "id": "dublin",
+   "major": false,
+   "name": "Dublin",
+   "lat": 53.349,
+   "lon": -6.26,
+   "region": "Ireland and the Irish Sea",
+   "zoom": 7,
+   "names": [
+    "Dublin"
+   ],
+   "about": "The Irish capital, the farthest point of Knight’s tour."
   }
  ],
  "scenes": [
@@ -264,6 +330,21 @@
    "plymouth"
   ],
   [
+   15,
+   "Is this London",
+   "london"
+  ],
+  [
+   15,
+   "in view of the platform at St. Launce’s",
+   "launceston"
+  ],
+  [
+   15,
+   "She saw the rocks and sea",
+   "endelstow"
+  ],
+  [
    16,
    null,
    "london"
@@ -274,14 +355,19 @@
    "bombay"
   ],
   [
+   17,
+   "The new house at Kensington was ready",
+   "london"
+  ],
+  [
    19,
    null,
    "endelstow"
   ],
   [
-   20,
-   "Knight having arrived over the hills to Castle Boterel",
-   "castle-boterel"
+   23,
+   "crossed over to Cork",
+   "cork"
   ],
   [
    23,
@@ -289,14 +375,74 @@
    "killarney"
   ],
   [
+   23,
+   "brought him as far as Dublin",
+   "dublin"
+  ],
+  [
+   23,
+   "We flit forward to Elfride",
+   "endelstow"
+  ],
+  [
    26,
    "stepped out upon the quay at Castle Boterel",
    "castle-boterel"
   ],
   [
+   26,
+   "ascended the hills towards East Endelstow",
+   "endelstow"
+  ],
+  [
    32,
-   "The visit to their friends at",
-   "st-leonards"
+   null,
+   "london"
+  ],
+  [
+   32,
+   "When they were nearing Southampton",
+   "southampton"
+  ],
+  [
+   32,
+   "Plymouth arose into view",
+   "plymouth"
+  ],
+  [
+   33,
+   null,
+   "endelstow"
+  ],
+  [
+   38,
+   null,
+   "london"
+  ],
+  [
+   39,
+   null,
+   "launceston"
+  ],
+  [
+   40,
+   "gravel walks leading across Hyde Park",
+   "london"
+  ],
+  [
+   42,
+   "At Plymouth Smith partook",
+   "plymouth"
+  ],
+  [
+   42,
+   "now drawing near to Camelton",
+   "camelford"
+  ],
+  [
+   43,
+   "They had reached a point at which the road",
+   "endelstow"
   ]
  ],
  "routes": [
@@ -340,6 +486,16 @@
  ],
  "mentions": [
   [
+   11,
+   "a blacksmith, near Exonbury",
+   "exeter"
+  ],
+  [
+   14,
+   "a small watering-place sixteen miles north",
+   "bude"
+  ],
+  [
    16,
    "good opening in Bombay",
    "bombay"
@@ -355,9 +511,14 @@
    "liverpool"
   ],
   [
+   27,
+   "He started for Birmingham",
+   "birmingham"
+  ],
+  [
    32,
-   "When they were nearing Southampton",
-   "southampton"
+   "The visit to their friends at",
+   "st-leonards"
   ],
   [
    41,

@@ -45,21 +45,19 @@
    "children": [
     "myra"
    ],
-   "note": "The fashionable centre of the circle.",
+   "note": "The fashionable center of the circle.",
    "also": []
   },
   {
    "id": "shearwater",
-   "title": "The Shearwaters",
-   "place": "Bloxam Gardens, Maida Vale",
-   "parents": [
-    "shearwater",
-    "rosie"
-   ],
+   "title": "The laboratory",
+   "place": "A physiological laboratory in London",
+   "parents": [],
    "children": [
+    "shearwater",
     "lancing"
    ],
-   "note": "A scientist and his wife, with a young colleague from the laboratory.",
+   "note": "A scientist and his young colleague.",
    "also": []
   },
   {
@@ -104,12 +102,18 @@
    "children": [
     "emily",
     "lady-capricorn",
-    "molly",
-    "porteous"
+    "porteous",
+    "rosie"
    ]
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "shearwater",
+   "b": "rosie",
+   "ch": 10
+  }
+ ],
  "people": [
   {
    "id": "gumbril",
@@ -122,15 +126,14 @@
     "Gumbril Junior",
     "Theodore"
    ],
-   "about": "A young Oxford graduate teaching at a boys’ school and bored of it. He believes he has an idea that will make his fortune, and in time he grows a beard to match."
+   "about": "A young Oxford graduate teaching at a boys’ school and bored of it. He believes he has an idea that will make his fortune, and in time he tries on a new personality with the help of a false beard."
   },
   {
    "id": "gumbril-sr",
    "name": "Gumbril Senior",
    "family": "gumbrils",
    "names": [
-    "Gumbril Senior",
-    "Mr. Gumbril"
+    "Gumbril Senior"
    ],
    "about": "Theodore’s father, an architect who builds model cities in his workroom and holds firm views on Wren, Rome and clergymen."
   },
@@ -164,7 +167,7 @@
     "Mr. Mercaptan",
     "Mercaptan"
    ],
-   "about": "A sleek young man of letters and critic who delights in being civilised, French and amusing. He lives in an elaborate room in Sloane Street."
+   "about": "A sleek young man of letters and critic who delights in being civilized, French and amusing. He lives in an elaborate room in Sloane Street."
   },
   {
    "id": "albemarle",
@@ -227,7 +230,7 @@
   {
    "id": "rosie",
    "name": "Rosie",
-   "family": "shearwater",
+   "family": "others",
    "names": [
     "Rosie",
     "Mrs. Shearwater"
@@ -248,10 +251,9 @@
    "name": "Coleman",
    "family": "pimlico",
    "names": [
-    "Coleman",
-    "Toto"
+    "Coleman"
    ],
-   "about": "A talkative cynic and self-declared devil’s disciple, who delights in shocking people. His friends also call him Toto."
+   "about": "A talkative cynic and self-declared devil’s disciple, who delights in shocking people."
   },
   {
    "id": "zoe",
@@ -301,16 +303,7 @@
    "names": [
     "Emily"
    ],
-   "about": "A cheerful young woman Gumbril meets in London. She is quieter, and surer of herself, than she seems."
-  },
-  {
-   "id": "molly",
-   "name": "Molly",
-   "family": "others",
-   "names": [
-    "Molly"
-   ],
-   "about": "Emily’s friend and companion, who lets slip more than she is meant to."
+   "about": "A shy, serious, childlike young woman whom Gumbril meets in London."
   },
   {
    "id": "porteous",
@@ -329,7 +322,7 @@
    "names": [
     "Lady Capricorn"
    ],
-   "about": "A society hostess of whom Gumbril hears. Her parties are known more for their company than their conversation."
+   "about": "A society woman of ample charms who comes up in talk and in Gumbril’s thoughts."
   }
  ]
 }

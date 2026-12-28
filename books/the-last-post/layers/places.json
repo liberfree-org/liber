@@ -1,0 +1,420 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Sussex orchard to London, the Yorkshire moors, and France, as the family remembers them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cottage",
+ "trail": false,
+ "author": "Ford",
+ "view": {
+  "center": [
+   -0.8,
+   52.4
+  ],
+  "zoom": 5.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 9,
+  "overviewZoom": 5.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cottage",
+   "name": "Tietjens’s",
+   "lat": 50.975,
+   "lon": -0.57,
+   "region": "Sussex",
+   "about": "The stone cottage, orchard, and hut on a slope in West Sussex where the story takes place. It is invented; placed roughly, near Petworth.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c006-p0024",
+    "c012-p0017",
+    "c013-p0093"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.009,
+   "region": "Sussex",
+   "about": "The county town where the Sussex prison stood, threatened in a quarrel over a sow.",
+   "named": [
+    "c006-p0025"
+   ],
+   "first": "c006-p0025"
+  },
+  {
+   "id": "grays",
+   "name": "Gray’s Inn Road",
+   "lat": 51.524,
+   "lon": -0.116,
+   "region": "London",
+   "about": "Marie Léonie’s home for many years, where Mark visited her on set days of the week.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0031",
+    "c007-p0063"
+   ],
+   "first": "c004-p0031"
+  },
+  {
+   "id": "edgware",
+   "name": "Edgware Road",
+   "lat": 51.519,
+   "lon": -0.168,
+   "region": "London",
+   "about": "Where Marie Léonie lodged as a young dancer and where Mark stopped her in the street.",
+   "zoom": 14,
+   "named": [
+    "c004-p0047",
+    "c005-p0015",
+    "c007-p0062",
+    "c015-p0028"
+   ],
+   "first": "c004-p0047"
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.513,
+   "lon": -0.122,
+   "region": "London",
+   "about": "The opera house where Mark first saw Marie Léonie in the ballet.",
+   "zoom": 14,
+   "named": [
+    "c007-p0061",
+    "c015-p0030"
+   ],
+   "first": "c007-p0061"
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.504,
+   "lon": -0.126,
+   "region": "London",
+   "about": "The street of government offices, where Mark worked at his ministry.",
+   "zoom": 14,
+   "named": [
+    "c005-p0032"
+   ],
+   "first": "c005-p0032"
+  },
+  {
+   "id": "lambeth",
+   "name": "Lambeth Palace",
+   "lat": 51.496,
+   "lon": -0.12,
+   "region": "London",
+   "about": "The Archbishop of Canterbury’s London house, where a special license to marry could be had.",
+   "zoom": 14,
+   "named": [
+    "c005-p0039",
+    "c008-p0069"
+   ],
+   "first": "c005-p0039"
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar Square",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "about": "Packed with crowds on the night of the Armistice.",
+   "zoom": 14,
+   "named": [
+    "c010-p0059"
+   ],
+   "first": "c010-p0059"
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lat": 51.443,
+   "lon": -0.153,
+   "region": "London",
+   "about": "A south London suburb, the end of a long cab ride on Armistice night.",
+   "zoom": 12,
+   "named": [
+    "c010-p0059"
+   ],
+   "first": "c010-p0059"
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.513,
+   "lon": -0.305,
+   "region": "London",
+   "about": "The west London suburb where Christopher was posted to an army salvage depot.",
+   "zoom": 12,
+   "named": [
+    "c008-p0036",
+    "c009-p0039"
+   ],
+   "first": "c008-p0036"
+  },
+  {
+   "id": "newbury",
+   "name": "Newbury",
+   "lat": 51.398,
+   "lon": -1.307,
+   "region": "England",
+   "about": "A Berkshire racecourse that Mark followed.",
+   "named": [
+    "c004-p0041"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket",
+   "lat": 52.238,
+   "lon": 0.375,
+   "region": "England",
+   "about": "The home of English horse racing; Mark remembers its heath and a wet spring meeting.",
+   "named": [
+    "c005-p0030",
+    "c015-p0009"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.944,
+   "lon": 1.283,
+   "region": "England",
+   "about": "The Essex port from which army transport crossed to the Continent.",
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "groby",
+   "name": "Groby",
+   "lat": 54.49,
+   "lon": -1.12,
+   "region": "North",
+   "about": "The great house of the Tietjens family among the Cleveland moors, with its famous tree. It is invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c004-p0035",
+    "c005-p0026",
+    "c006-p0031",
+    "c007-p0013",
+    "c008-p0002",
+    "c009-p0001",
+    "c012-p0042",
+    "c013-p0002",
+    "c014-p0014",
+    "c015-p0008"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "redcar",
+   "name": "Redcar",
+   "lat": 54.618,
+   "lon": -1.069,
+   "region": "North",
+   "about": "A town on the Yorkshire coast with long sands, where Mark shot seabirds as a boy.",
+   "named": [
+    "c007-p0034",
+    "c015-p0008"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.283,
+   "lon": -0.4,
+   "region": "North",
+   "about": "A Yorkshire seaside town, a drive over the moors from Groby.",
+   "named": [
+    "c007-p0034"
+   ],
+   "first": "c007-p0034"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.96,
+   "lon": -1.081,
+   "region": "North",
+   "about": "Where Sylvia says Christopher has flown.",
+   "named": [
+    "c002-p0007",
+    "c006-p0005",
+    "c013-p0021",
+    "c014-p0031",
+    "c015-p0008"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "North",
+   "about": "A Yorkshire spa where Mark spent a month every summer.",
+   "named": [
+    "c005-p0033"
+   ],
+   "first": "c005-p0033"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.978,
+   "lon": -1.614,
+   "region": "North",
+   "about": "The race meeting Mark had meant to attend this year.",
+   "named": [
+    "c004-p0041"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.183,
+   "lon": -0.371,
+   "region": "Abroad",
+   "about": "The chief town of lower Normandy, which Marie Léonie holds up against everything English.",
+   "named": [
+    "c005-p0015",
+    "c010-p0004"
+   ],
+   "first": "c005-p0015"
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.041,
+   "region": "Abroad",
+   "about": "The French city where the Tietjens family lived before Mark’s father came into Groby.",
+   "named": [
+    "c004-p0035",
+    "c009-p0016"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "gemmenich",
+   "name": "Gemmenich",
+   "lat": 50.747,
+   "lon": 5.999,
+   "region": "Abroad",
+   "about": "A Belgian frontier village, remembered as the place where the invasion began in 1914.",
+   "named": [
+    "c010-p0040",
+    "c013-p0085"
+   ],
+   "first": "c010-p0040"
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "Abroad",
+   "about": "The city in the south of France where Ford wrote, and where his dedication imagines Tietjens.",
+   "named": [
+    "c002-p0006"
+   ],
+   "first": "c002-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0006",
+   "kind": "mention",
+   "place": "avignon"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c004-p0031",
+   "kind": "mention",
+   "place": "grays"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "mention",
+   "place": "dijon"
+  },
+  {
+   "at": "c004-p0047",
+   "kind": "mention",
+   "place": "edgware"
+  },
+  {
+   "at": "c007-p0061",
+   "kind": "mention",
+   "place": "covent"
+  },
+  {
+   "at": "c010-p0060",
+   "kind": "mention",
+   "place": "trafalgar"
+  },
+  {
+   "at": "c013-p0021",
+   "kind": "route",
+   "route": [
+    "cottage",
+    "york",
+    "groby"
+   ],
+   "label": "Christopher flies north"
+  }
+ ]
+}

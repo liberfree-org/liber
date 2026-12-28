@@ -1,0 +1,379 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Scotland Yard and the Sussex countryside to the ports of a chase around the world.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Wallace",
+ "trail": false,
+ "start": "yard",
+ "view": {
+  "center": [
+   -0.3,
+   51.2
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "sussex",
+   "Sussex and Surrey",
+   [
+    "Sussex",
+    "Surrey"
+   ]
+  ],
+  [
+   "abroad",
+   "Ports and cities abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, then on the Victoria Embankment. Dick is on his last day here when the story begins."
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.5163,
+   "lon": -0.1167,
+   "region": "London",
+   "names": [
+    "Lincoln’s Inn Fields"
+   ],
+   "about": "The lawyers’ square where Mr. Havelock has his office."
+  },
+  {
+   "id": "coram",
+   "name": "107 Coram Street",
+   "lat": 51.5238,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "Coram Street"
+   ],
+   "about": "The Bloomsbury house where Sybil and her mother live in a small flat.",
+   "approx": true
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford Square",
+   "lat": 51.5187,
+   "lon": -0.1303,
+   "region": "London",
+   "names": [
+    "Bedford Square"
+   ],
+   "about": "A square near the British Museum."
+  },
+  {
+   "id": "stjohns",
+   "name": "Acacia Road, St. John’s Wood",
+   "lat": 51.534,
+   "lon": -0.17,
+   "region": "London",
+   "names": [
+    "Acacia Road",
+    "St. John’s Wood",
+    "St. Johns Wood"
+   ],
+   "about": "Mr. Havelock’s home, a large house in its own garden."
+  },
+  {
+   "id": "gallows",
+   "name": "Gallows Cottage",
+   "lat": 51.065,
+   "lon": -0.2,
+   "region": "Sussex",
+   "names": [
+    "Gallows Cottage",
+    "Gallows Hill"
+   ],
+   "about": "Dr. Stalletti’s decaying house, on the London road to Brighton. An invented place, placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "weald",
+   "name": "Weald House",
+   "lat": 51.056,
+   "lon": -0.215,
+   "region": "Sussex",
+   "names": [
+    "Weald House"
+   ],
+   "about": "Mr. Cody’s house, about a mile from Gallows Cottage. An invented place, placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "selford",
+   "name": "Selford Manor",
+   "lat": 51.045,
+   "lon": -0.24,
+   "region": "Sussex",
+   "names": [
+    "Selford Manor",
+    "Selford Park"
+   ],
+   "about": "The neglected seat of the Selford family, with the family tombs on a hill in its park. An invented place, placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "chichester",
+   "name": "Chichester",
+   "lat": 50.8367,
+   "lon": -0.7792,
+   "region": "Sussex",
+   "names": [
+    "Chichester"
+   ],
+   "about": "A cathedral town in West Sussex."
+  },
+  {
+   "id": "horsham",
+   "name": "Horsham",
+   "lat": 51.0629,
+   "lon": -0.3259,
+   "region": "Sussex",
+   "names": [
+    "Horsham"
+   ],
+   "about": "A market town in West Sussex."
+  },
+  {
+   "id": "dorking",
+   "name": "Dorking",
+   "lat": 51.233,
+   "lon": -0.33,
+   "region": "Surrey",
+   "names": [
+    "Dorking"
+   ],
+   "about": "A town in the Surrey hills, on the way from London into Sussex."
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "Abroad",
+   "names": [
+    "Madeira"
+   ],
+   "about": "A Portuguese island in the Atlantic, a winter resort and a port of call."
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.918,
+   "lon": 18.423,
+   "region": "Abroad",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "South Africa’s chief port."
+  },
+  {
+   "id": "beira",
+   "name": "Beira",
+   "lat": -19.84,
+   "lon": 34.84,
+   "region": "Abroad",
+   "names": [
+    "Beira"
+   ],
+   "about": "A port in Portuguese East Africa, now Mozambique."
+  },
+  {
+   "id": "buenos",
+   "name": "Buenos Aires",
+   "lat": -34.6037,
+   "lon": -58.3816,
+   "region": "Abroad",
+   "names": [
+    "Buenos Aires"
+   ],
+   "about": "The capital of Argentina."
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "Abroad",
+   "names": [
+    "Cairo"
+   ],
+   "about": "The capital of Egypt."
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.5138,
+   "lon": 36.2765,
+   "region": "Abroad",
+   "names": [
+    "Damascus"
+   ],
+   "about": "An ancient city, in the 1920s under French rule."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "yard"
+  ],
+  [
+   4,
+   null,
+   "gallows"
+  ],
+  [
+   7,
+   null,
+   "madeira"
+  ],
+  [
+   8,
+   null,
+   "lincolns"
+  ],
+  [
+   9,
+   null,
+   "weald"
+  ],
+  [
+   10,
+   null,
+   "gallows"
+  ],
+  [
+   12,
+   null,
+   "lincolns"
+  ],
+  [
+   13,
+   null,
+   "coram"
+  ],
+  [
+   14,
+   null,
+   "bedford"
+  ],
+  [
+   14,
+   "arrived on the Embankment",
+   "yard"
+  ],
+  [
+   15,
+   null,
+   "selford"
+  ],
+  [
+   17,
+   null,
+   "gallows"
+  ],
+  [
+   18,
+   null,
+   "lincolns"
+  ],
+  [
+   19,
+   null,
+   "weald"
+  ],
+  [
+   23,
+   null,
+   "weald"
+  ],
+  [
+   26,
+   null,
+   "selford"
+  ],
+  [
+   28,
+   null,
+   "gallows"
+  ],
+  [
+   29,
+   null,
+   "selford"
+  ],
+  [
+   34,
+   null,
+   "coram"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "From Cape Town to Madeira",
+   [
+    "capetown",
+    "madeira"
+   ],
+   "The voyage home"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "the Royal Arms, Chichester",
+   "chichester"
+  ],
+  [
+   5,
+   "907, Acacia Road",
+   "stjohns"
+  ]
+ ]
+}

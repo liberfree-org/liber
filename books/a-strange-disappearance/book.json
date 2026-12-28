@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1879",
-  "edition": "2026-12-25",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anna-katharine-green/a-strange-disappearance",
   "cover": "images/cover.jpg",
@@ -157,7 +157,24 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: detectives, the household on Second Avenue, and more.",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow the case from Second Avenue and the East River to the hills of Vermont.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old slang, legal and police terms, clothing words, and bits of French, in plain English.",
       "ai": true,
       "on": false
     },
@@ -195,6 +212,10 @@
       "title": "Audio"
     },
     {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
@@ -209,6 +230,14 @@
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",

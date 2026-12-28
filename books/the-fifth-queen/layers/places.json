@@ -1,0 +1,440 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of Henry VIII’s court, the palaces up and down the Thames, and the places abroad that its plots reach.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "austinfriars",
+ "trail": false,
+ "author": "Ford",
+ "view": {
+  "center": [
+   -0.12,
+   51.48
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "austinfriars",
+   "name": "Austin Friars",
+   "lat": 51.5156,
+   "lon": -0.0845,
+   "region": "London",
+   "about": "The old friary quarter of the City, where Cromwell built his great house and the printer Badge lives behind its wall.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c010-p0004",
+    "c011-p0001",
+    "c012-p0008",
+    "c015-p0001",
+    "c020-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich Palace",
+   "lat": 51.4827,
+   "lon": -0.0076,
+   "region": "London",
+   "about": "The riverside palace called Placentia, where the court waits for Anne of Cleves.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0001",
+    "c005-p0003",
+    "c011-p0001",
+    "c015-p0001",
+    "c016-p0181",
+    "c021-p0002"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.4036,
+   "lon": -0.3378,
+   "region": "London",
+   "about": "The palace upriver where the court moves late in January.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c021-p0002",
+    "c022-p0016"
+   ],
+   "first": "c021-p0002"
+  },
+  {
+   "id": "isleworth",
+   "name": "Isleworth",
+   "lat": 51.4706,
+   "lon": -0.3228,
+   "region": "London",
+   "about": "The old manor house where the Lady Mary is lodged, downriver from Hampton. Placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c021-p0002",
+    "c022-p0020"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "winchester",
+   "name": "The Bishop of Winchester’s palace",
+   "lat": 51.5071,
+   "lon": -0.0905,
+   "region": "London",
+   "about": "Where Gardiner gives his revels. Placed at Winchester House in Southwark, which the story does not name.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c013-p0070",
+    "c014-p0061",
+    "c016-p0001"
+   ],
+   "first": "c013-p0070"
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.5081,
+   "lon": -0.0759,
+   "region": "London",
+   "about": "The landing place for the Queen’s procession into the City.",
+   "zoom": 14,
+   "named": [
+    "c011-p0001",
+    "c012-p0038",
+    "c015-p0014",
+    "c020-p0004"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "cheapside",
+   "name": "Cheapside",
+   "lat": 51.5141,
+   "lon": -0.0935,
+   "region": "London",
+   "about": "London’s chief market street, where Udal buys a silver medal.",
+   "zoom": 15,
+   "named": [
+    "c002-p0010"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "paulscross",
+   "name": "Paul’s Cross",
+   "lat": 51.5141,
+   "lon": -0.0975,
+   "region": "London",
+   "about": "The open-air pulpit beside St. Paul’s.",
+   "zoom": 15,
+   "named": [
+    "c021-p0003",
+    "c022-p0024"
+   ],
+   "first": "c021-p0003"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4999,
+   "lon": -0.1262,
+   "region": "London",
+   "about": "Seat of the law courts in Westminster Hall.",
+   "zoom": 14,
+   "named": [
+    "c002-p0013",
+    "c020-p0004"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "rochester",
+   "name": "Rochester",
+   "lat": 51.388,
+   "lon": 0.505,
+   "region": "England",
+   "about": "Where Anne of Cleves rests on her way from the coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c003-p0001",
+    "c010-p0002"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The port for France.",
+   "zoom": 7,
+   "named": [
+    "c006-p0013",
+    "c012-p0124"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "lincolnshire",
+   "name": "Lincolnshire",
+   "lat": 53.1,
+   "lon": -0.2,
+   "region": "England",
+   "about": "Katharine’s home country. Placed at the middle of the county.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0063",
+    "c011-p0062",
+    "c012-p0012",
+    "c014-p0062",
+    "c016-p0060",
+    "c021-p0007",
+    "c022-p0001"
+   ],
+   "first": "c006-p0063"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.857,
+   "region": "Abroad",
+   "about": "A French port then held by England.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0038",
+    "c003-p0025",
+    "c006-p0031",
+    "c007-p0018",
+    "c010-p0070",
+    "c011-p0051",
+    "c020-p0045",
+    "c021-p0010",
+    "c022-p0075",
+    "c023-p0190"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "Where the French king holds his court.",
+   "zoom": 7,
+   "named": [
+    "c003-p0032",
+    "c005-p0015",
+    "c012-p0061",
+    "c013-p0007",
+    "c015-p0001",
+    "c016-p0108",
+    "c018-p0015",
+    "c021-p0003"
+   ],
+   "first": "c003-p0032"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "austinfriars"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "mention",
+   "place": "cheapside"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "westminster"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "route",
+   "route": [
+    "rochester",
+    "greenwich"
+   ],
+   "label": "Cromwell’s barge to court"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c006-p0013",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c006-p0063",
+   "kind": "route",
+   "route": [
+    "lincolnshire",
+    "greenwich"
+   ],
+   "label": "Katharine’s journey south"
+  },
+  {
+   "at": "c007-p0018",
+   "kind": "mention",
+   "place": "calais"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "austinfriars"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "tower",
+    "austinfriars"
+   ],
+   "label": "The Queen’s way to the feast"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "austinfriars"
+  },
+  {
+   "at": "c012-p0041",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c012-p0071",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "winchester"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "greenwich"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "austinfriars"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "isleworth"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "route",
+   "route": [
+    "greenwich",
+    "hampton"
+   ],
+   "label": "The court moves upriver"
+  },
+  {
+   "at": "c021-p0003",
+   "kind": "mention",
+   "place": "paulscross"
+  },
+  {
+   "at": "c021-p0005",
+   "kind": "scene",
+   "place": "hampton"
+  },
+  {
+   "at": "c021-p0034",
+   "kind": "scene",
+   "place": "isleworth"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "isleworth"
+  },
+  {
+   "at": "c022-p0021",
+   "kind": "scene",
+   "place": "hampton"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "hampton"
+  }
+ ]
+}
