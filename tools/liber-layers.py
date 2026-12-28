@@ -229,6 +229,8 @@ def first_mentions(book, chapters, people, start=1):
             CACHE[n] = load_chapter(book, n)
         for pid, plain, _ in CACHE[n]:
             for p in people:
+                if p.get("in") and f"ch-{n:03d}.html" not in p["in"]:     # a collection: this person's own story only
+                    continue
                 if p["id"] not in first and p["_re"].search(plain):
                     first[p["id"]] = (n, pid)
     return first

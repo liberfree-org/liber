@@ -1,0 +1,349 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Collins",
+ "today": "world",
+ "trail": false,
+ "description": "From a lonely house on the Cornish coast to the Midlands and London.",
+ "start": "porthgenna",
+ "view": {
+  "center": [
+   -2.8,
+   51.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "cornwall",
+   "Cornwall",
+   [
+    "Cornwall"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "porthgenna",
+   "name": "Porthgenna Tower",
+   "lat": 50.215,
+   "lon": -5.42,
+   "region": "Cornwall",
+   "names": [
+    "Porthgenna Tower",
+    "Porthgenna"
+   ],
+   "about": "The old house of the Trevertons on the west coast of Cornwall. Invented; placed roughly.",
+   "approx": true,
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "posttown",
+   "name": "The post-town of Porthgenna",
+   "lat": 50.21,
+   "lon": -5.3,
+   "region": "Cornwall",
+   "names": [
+    "post-town"
+   ],
+   "about": "The nearest town with an inn and a post office, a walk across the moor. Unnamed in the book; placed roughly.",
+   "approx": true,
+   "zoom": 7
+  },
+  {
+   "id": "truro",
+   "name": "Truro",
+   "lat": 50.2632,
+   "lon": -5.051,
+   "region": "Cornwall",
+   "names": [
+    "Truro"
+   ],
+   "about": "The Cornish town where Mr. Buschmann keeps his shop.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "liskeard",
+   "name": "Liskeard",
+   "lat": 50.4548,
+   "lon": -4.4652,
+   "region": "Cornwall",
+   "names": [
+    "Liskeard"
+   ],
+   "about": "A market town in east Cornwall, and a night’s stop on the road to London.",
+   "zoom": 7
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.7236,
+   "lon": -3.5339,
+   "region": "England",
+   "names": [
+    "Exeter"
+   ],
+   "about": "The cathedral city of Devon, where the London railway met the coaches for Cornwall.",
+   "zoom": 7
+  },
+  {
+   "id": "westwinston",
+   "name": "West Winston",
+   "lat": 51.0,
+   "lon": -2.6,
+   "region": "England",
+   "names": [
+    "West Winston"
+   ],
+   "about": "A small railway town where the Franklands’ journey is interrupted. Invented; its position is a guess.",
+   "approx": true,
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.7989,
+   "lon": -1.0912,
+   "region": "England",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The great naval port, where Mrs. Norbury once knew the young Captain Treverton.",
+   "zoom": 7
+  },
+  {
+   "id": "beckley",
+   "name": "Long Beckley",
+   "lat": 52.4,
+   "lon": -1.3,
+   "region": "England",
+   "names": [
+    "Long Beckley"
+   ],
+   "about": "A farming village in the Midlands, home of Doctor Chennery. Invented; placed roughly.",
+   "approx": true,
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The great city, a place to be lost in.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.183,
+   "region": "London",
+   "names": [
+    "Bayswater"
+   ],
+   "about": "A district west of central London, where Andrew Treverton has his cottage.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "porthgenna"
+  ],
+  [
+   6,
+   null,
+   "beckley"
+  ],
+  [
+   10,
+   null,
+   "bayswater"
+  ],
+  [
+   11,
+   null,
+   "porthgenna"
+  ],
+  [
+   12,
+   null,
+   "westwinston"
+  ],
+  [
+   17,
+   null,
+   "truro"
+  ],
+  [
+   18,
+   null,
+   "posttown"
+  ],
+  [
+   18,
+   "this is Porthgenna Moor",
+   "porthgenna"
+  ],
+  [
+   21,
+   "They ordered beds at the inn",
+   "posttown"
+  ],
+  [
+   21,
+   "They were barely in time",
+   "truro"
+  ],
+  [
+   23,
+   null,
+   "porthgenna"
+  ],
+  [
+   24,
+   null,
+   "bayswater"
+  ],
+  [
+   25,
+   null,
+   "porthgenna"
+  ],
+  [
+   31,
+   "between six and seven o’clock",
+   "london"
+  ],
+  [
+   34,
+   "go to Bayswater the same evening",
+   "london"
+  ],
+  [
+   35,
+   null,
+   "porthgenna"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   "the unexpected stoppage",
+   [
+    "london",
+    "westwinston"
+   ],
+   "The Franklands set out for Cornwall"
+  ],
+  [
+   15,
+   "coaches met the rail at Exeter",
+   [
+    "westwinston",
+    "exeter",
+    "truro"
+   ],
+   "Mrs. Jazeph goes west"
+  ],
+  [
+   18,
+   "a coach would pass through Truro",
+   [
+    "truro",
+    "posttown",
+    "porthgenna"
+   ],
+   "Sarah and Uncle Joseph make for Porthgenna"
+  ],
+  [
+   25,
+   "they arrived toward the evening at Porthgenna",
+   [
+    "westwinston",
+    "exeter",
+    "porthgenna"
+   ],
+   "The Franklands reach Porthgenna"
+  ],
+  [
+   31,
+   "remained for the night at Liskeard",
+   [
+    "porthgenna",
+    "liskeard",
+    "exeter",
+    "london"
+   ],
+   "The Franklands travel to London"
+  ]
+ ],
+ "mentions": [
+  [
+   10,
+   "in the neighborhood of Bayswater",
+   "bayswater"
+  ],
+  [
+   12,
+   "when he was a young man, at Portsmouth",
+   "portsmouth"
+  ],
+  [
+   21,
+   "lost in the great world of London",
+   "london"
+  ],
+  [
+   2,
+   "west coast of Cornwall",
+   "porthgenna"
+  ]
+ ]
+}

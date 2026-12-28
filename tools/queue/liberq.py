@@ -38,17 +38,22 @@ HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-b
 
 
 # Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
-PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
+PICTURES_IN_TEXT = {"the-hollow-needle", "erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
                     "the-narrative-of-arthur-gordon-pym-of-nantucket", "the-wheels-of-chance", "tono-bungay", "topsy-turvy",
                     "when-the-world-shook",  # adventure shelf, 26 Dec 2026
                     "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
                     "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
                     "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck",
+                    "lord-peter-views-the-body", "melmoth-the-wanderer", "sinister-street",
+                    "beauvallet", "mystery-at-lynden-sands", "the-footsteps-at-the-lock",
+                    "lost-mans-lane", "monsieur-lecoq", "erewhon-revisited",
+                    "the-bishop-murder-case", "the-scarab-murder-case", "the-french-powder-mystery", "as-a-thief-in-the-night",
                     "ben-hur", "cimarron", "jibby-jones", "the-sound-and-the-fury",
                     "as-i-lay-dying", "smoky-the-cowhorse"}
 # Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
-LEAVE_OUT = {"winesburg-ohio": ["introduction"]}   # Irving Howe's introduction (Howe d. 1993, cites his own 1951 book)
+LEAVE_OUT = {"winesburg-ohio": ["introduction"],   # Irving Howe’s introduction (Howe d. 1993, cites his own 1951 book)
+             "jeeves-stories": ["editors-preface"]}   # the Standard Ebooks editor’s own preface (2019), not Wodehouse
 
 
 def now():
@@ -311,7 +316,9 @@ def store_entry(slug, man, st, r, counts):
     hl = []
     feats = []
     if counts.get("plates"):
-        hl.append(f"{counts['plates']} illustrations by {st.get('illustrator') or 'the first illustrators'}, beside the moments they show")
+        who = re.sub(r"^made\b:? ?(\d+ )?(by )?", "", st.get("illustrator") or "the first illustrators").strip()   # a whole "made: 12 engravings by X" can land here
+        sep = " by" if who[:1].isupper() or who.startswith("the ") else ":" if who else ""
+        hl.append(f"{counts['plates']} illustrations{sep}{' ' + who if who else ''}, beside the moments they show")
         feats.append("pictures")
     hl.append("Send any line as a link that opens at that exact sentence, or as a picture")
     if counts.get("notes"):

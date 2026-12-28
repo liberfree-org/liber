@@ -1,0 +1,584 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Bertie and Jeeves between Mayfair, the English country house, France, and New York.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "flat",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -1.2,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "flat",
+   "name": "Bertie’s flat, Berkeley Street",
+   "lat": 51.5085,
+   "lon": -0.1445,
+   "region": "London",
+   "about": "Number 6A, Crichton Mansions, the London home of Bertie and Jeeves. The building is invented, the street is real.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0065",
+    "c011-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5074,
+   "lon": -0.142,
+   "region": "London",
+   "about": "The heart of Bertie’s London.",
+   "zoom": 14,
+   "named": [
+    "c006-p0132",
+    "c008-p0048",
+    "c012-p0005",
+    "c013-p0001",
+    "c017-p0056",
+    "c019-p0022",
+    "c023-p0125"
+   ],
+   "first": "c006-p0132"
+  },
+  {
+   "id": "marblearch",
+   "name": "Marble Arch",
+   "lat": 51.5131,
+   "lon": -0.1589,
+   "region": "London",
+   "about": "The corner of Hyde Park where speakers address the Sunday crowds.",
+   "zoom": 15,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.1486,
+   "region": "London",
+   "about": "The street of fashionable doctors, where Sir Roderick Glossop lives.",
+   "zoom": 15,
+   "named": [
+    "c018-p0083"
+   ],
+   "first": "c018-p0083"
+  },
+  {
+   "id": "wembley",
+   "name": "Wembley",
+   "lat": 51.556,
+   "lon": -0.2796,
+   "region": "London",
+   "about": "Site of the British Empire Exhibition, where Bertie takes a party.",
+   "zoom": 13,
+   "named": [
+    "c018-p0204"
+   ],
+   "first": "c018-p0204"
+  },
+  {
+   "id": "easeby",
+   "name": "Easeby",
+   "lat": 52.6,
+   "lon": -2.75,
+   "region": "Country",
+   "about": "Uncle Willoughby’s house in Shropshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "ditteredge",
+   "name": "Ditteredge",
+   "lat": 51.05,
+   "lon": -1.25,
+   "region": "Country",
+   "about": "The Glossops’ country house in Hampshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c009-p0013",
+    "c010-p0028",
+    "c017-p0272"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "twing",
+   "name": "Twing",
+   "lat": 51.9,
+   "lon": -1.95,
+   "region": "Country",
+   "about": "Lord Wickhammersley’s house and village in Gloucestershire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c013-p0011",
+    "c014-p0001",
+    "c015-p0002"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "woollam",
+   "name": "Woollam Chersey",
+   "lat": 51.82,
+   "lon": -0.2,
+   "region": "Country",
+   "about": "Aunt Agatha’s place in Hertfordshire. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c024-p0001"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "marvis",
+   "name": "Marvis Bay",
+   "lat": 50.68,
+   "lon": -2.3,
+   "region": "Country",
+   "about": "A quiet seaside spot in Dorset. Invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c020-p0020"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "Country",
+   "about": "The seaside town near which Jeeves’s tale of a girls’ school takes place.",
+   "zoom": 11,
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood",
+   "lat": 50.877,
+   "lon": -0.75,
+   "region": "Country",
+   "about": "The Sussex racecourse.",
+   "zoom": 11,
+   "named": [
+    "c011-p0024",
+    "c012-p0017",
+    "c013-p0001",
+    "c023-p0214"
+   ],
+   "first": "c011-p0024"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "Country",
+   "about": "A Yorkshire spa where people go to recover from good living.",
+   "zoom": 11,
+   "named": [
+    "c016-p0167",
+    "c021-p0091"
+   ],
+   "first": "c016-p0167"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1218,
+   "region": "Country",
+   "about": "The university town, where Bertie finds himself dining with a professor’s family.",
+   "zoom": 11,
+   "named": [
+    "c019-p0015"
+   ],
+   "first": "c019-p0015"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Where Bertie runs into old Biffy.",
+   "zoom": 10,
+   "named": [
+    "c018-p0003"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "roville",
+   "name": "Roville-sur-mer",
+   "lat": 49.35,
+   "lon": 0.1,
+   "region": "Abroad",
+   "about": "A French seaside resort where Aunt Agatha is staying. Invented and placed roughly on the Normandy coast.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c008-p0011",
+    "c009-p0002"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "timessq",
+   "name": "Times Square",
+   "lat": 40.758,
+   "lon": -73.9855,
+   "region": "America",
+   "about": "The theater district, where Bertie first goes looking for Gussie.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c001-p0066",
+    "c003-p0104"
+   ],
+   "first": "c001-p0050"
+  },
+  {
+   "id": "washsq",
+   "name": "Washington Square",
+   "lat": 40.7308,
+   "lon": -73.9973,
+   "region": "America",
+   "about": "The Greenwich Village square around which artistic New Yorkers gather.",
+   "zoom": 14,
+   "named": [
+    "c002-p0019",
+    "c005-p0133",
+    "c006-p0018"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "grant",
+   "name": "Grant’s Tomb",
+   "lat": 40.8134,
+   "lon": -73.9632,
+   "region": "America",
+   "about": "A sight to show a visiting duke.",
+   "zoom": 14,
+   "named": [
+    "c006-p0099"
+   ],
+   "first": "c006-p0099"
+  },
+  {
+   "id": "longisland",
+   "name": "Long Island",
+   "lat": 40.8,
+   "lon": -73.1,
+   "region": "America",
+   "about": "Where Rocky Todd lives his quiet life. The exact spot is not said.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c003-p0005",
+    "c005-p0156"
+   ],
+   "first": "c003-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c001-p0050",
+   "kind": "route",
+   "route": [
+    "flat",
+    "timessq"
+   ],
+   "label": "Bertie sails for New York"
+  },
+  {
+   "at": "c001-p0066",
+   "kind": "scene",
+   "place": "timessq"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "washsq"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "washsq"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "timessq"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "longisland"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "easeby"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "timessq"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "timessq"
+  },
+  {
+   "at": "c006-p0099",
+   "kind": "mention",
+   "place": "grant"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "roville"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "route",
+   "route": [
+    "flat",
+    "roville"
+   ],
+   "label": "Summoned to France"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "ditteredge"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c010-p0043",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c010-p0065",
+   "kind": "mention",
+   "place": "flat"
+  },
+  {
+   "at": "c010-p0181",
+   "kind": "route",
+   "route": [
+    "flat",
+    "timessq"
+   ],
+   "label": "A strategic withdrawal to America"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "timessq"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "marblearch"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "marblearch"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "twing"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "goodwood"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "twing"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "twing"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c016-p0167",
+   "kind": "mention",
+   "place": "harrogate"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "route",
+   "route": [
+    "flat",
+    "paris"
+   ],
+   "label": "A week in Paris"
+  },
+  {
+   "at": "c018-p0083",
+   "kind": "mention",
+   "place": "harley"
+  },
+  {
+   "at": "c018-p0204",
+   "kind": "mention",
+   "place": "wembley"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c019-p0112",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "marvis"
+  },
+  {
+   "at": "c020-p0020",
+   "kind": "route",
+   "route": [
+    "flat",
+    "marvis"
+   ],
+   "label": "To the seaside"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "woollam"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "flat"
+  }
+ ]
+}

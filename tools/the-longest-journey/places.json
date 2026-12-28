@@ -1,0 +1,462 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Forster",
+ "trail": false,
+ "description": "From Cambridge to the suburb of Sawston and the chalk downs of Wiltshire.",
+ "start": "cambridge",
+ "view": {
+  "center": [
+   -0.9,
+   51.6
+  ],
+  "zoom": 6.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "cambridge",
+   "Cambridge",
+   [
+    "Cambridge"
+   ]
+  ],
+  [
+   "sawston",
+   "Sawston",
+   [
+    "Sawston"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "wiltshire",
+   "Wiltshire",
+   [
+    "Wiltshire"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Cambridge",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "The university town where Rickie is a student.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "madingley",
+   "name": "Madingley",
+   "lat": 52.227,
+   "lon": 0.042,
+   "region": "Cambridge",
+   "names": [
+    "Madingley"
+   ],
+   "about": "A village west of Cambridge, with a church and an old hall.",
+   "zoom": 14
+  },
+  {
+   "id": "dell",
+   "name": "The dell",
+   "lat": 52.217,
+   "lon": 0.072,
+   "region": "Cambridge",
+   "names": [
+    "dell"
+   ],
+   "about": "A disused chalk pit planted with firs, on the road to Madingley. Placed roughly.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "sawston",
+   "name": "Sawston",
+   "lat": 51.41,
+   "lon": 0.07,
+   "region": "Sawston",
+   "names": [
+    "Sawston"
+   ],
+   "about": "An invented suburb near London with a public school; not the village of Sawston near Cambridge. Placed roughly.",
+   "zoom": 11,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5136,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Soho"
+   ],
+   "about": "The London district of cheap foreign restaurants.",
+   "zoom": 15
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "names": [
+    "British Museum"
+   ],
+   "about": "Its round reading room is a haunt of scholars.",
+   "zoom": 16
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 51.5032,
+   "lon": -0.1132,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The London terminus for trains from Wiltshire.",
+   "zoom": 15
+  },
+  {
+   "id": "cadover",
+   "name": "Cadover",
+   "lat": 51.097,
+   "lon": -1.73,
+   "region": "Wiltshire",
+   "names": [
+    "Cadover"
+   ],
+   "about": "Mrs. Failing’s house, above the village of Cadford. Invented; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "rings",
+   "name": "Cadbury Rings",
+   "lat": 51.106,
+   "lon": -1.74,
+   "region": "Wiltshire",
+   "names": [
+    "Cadbury Rings",
+    "Cadsbury Rings",
+    "the Rings"
+   ],
+   "about": "A double ring of ancient earthworks with a tree in the middle. Invented name; placed roughly.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Wiltshire",
+   "names": [
+    "Salisbury"
+   ],
+   "about": "The cathedral city, with its tall spire and market.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "sarum",
+   "name": "Old Sarum",
+   "lat": 51.093,
+   "lon": -1.806,
+   "region": "Wiltshire",
+   "names": [
+    "Old Sarum"
+   ],
+   "about": "The huge earthwork site of the first city, just north of Salisbury.",
+   "zoom": 14
+  },
+  {
+   "id": "amesbury",
+   "name": "Amesbury",
+   "lat": 51.173,
+   "lon": -1.78,
+   "region": "Wiltshire",
+   "names": [
+    "Amesbury"
+   ],
+   "about": "A small town on the Avon, north of Salisbury.",
+   "zoom": 13
+  },
+  {
+   "id": "stonehenge",
+   "name": "Stonehenge",
+   "lat": 51.1789,
+   "lon": -1.8262,
+   "region": "Wiltshire",
+   "names": [
+    "Stonehenge",
+    "Stone Henge"
+   ],
+   "about": "The prehistoric stone circle on Salisbury Plain.",
+   "zoom": 14
+  },
+  {
+   "id": "andover",
+   "name": "Andover",
+   "lat": 51.208,
+   "lon": -1.48,
+   "region": "Elsewhere",
+   "names": [
+    "Andover"
+   ],
+   "about": "A market town east of Salisbury Plain.",
+   "zoom": 12
+  },
+  {
+   "id": "ilfracombe",
+   "name": "Ilfracombe",
+   "lat": 51.208,
+   "lon": -4.114,
+   "region": "Elsewhere",
+   "names": [
+    "Ilfracombe"
+   ],
+   "about": "A seaside resort on the north Devon coast.",
+   "zoom": 12
+  },
+  {
+   "id": "morthoe",
+   "name": "Morthoe",
+   "lat": 51.186,
+   "lon": -4.205,
+   "region": "Elsewhere",
+   "names": [
+    "Morthoe"
+   ],
+   "about": "A village on a rocky headland near Ilfracombe, spelled Mortehoe today.",
+   "zoom": 13
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.329,
+   "lon": 18.069,
+   "region": "Elsewhere",
+   "names": [
+    "Stockholm"
+   ],
+   "about": "The Swedish capital, seen in a photograph on Rickie’s wall.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "cambridge"
+  ],
+  [
+   2,
+   "On the blessed Monday that the Pembrokes left",
+   "dell"
+  ],
+  [
+   3,
+   "The Pembrokes lived in an adjacent suburb",
+   "sawston"
+  ],
+  [
+   6,
+   "The journey thither was now familiar",
+   "cambridge"
+  ],
+  [
+   7,
+   "inside the pretty little church",
+   "madingley"
+  ],
+  [
+   7,
+   "Inside the dell it was neither June",
+   "dell"
+  ],
+  [
+   8,
+   null,
+   "cambridge"
+  ],
+  [
+   10,
+   null,
+   "cadover"
+  ],
+  [
+   12,
+   "Old Sarum was passed",
+   "salisbury"
+  ],
+  [
+   13,
+   "The Rings were curious rather than impressive",
+   "rings"
+  ],
+  [
+   14,
+   "Leighton brought out some tea",
+   "cadover"
+  ],
+  [
+   15,
+   "they had met in a London restaurant",
+   "soho"
+  ],
+  [
+   16,
+   null,
+   "sawston"
+  ],
+  [
+   19,
+   "They spent three weeks",
+   "ilfracombe"
+  ],
+  [
+   19,
+   "He resumed his duties",
+   "sawston"
+  ],
+  [
+   20,
+   null,
+   "museum"
+  ],
+  [
+   21,
+   null,
+   "sawston"
+  ],
+  [
+   29,
+   null,
+   "cadover"
+  ],
+  [
+   31,
+   null,
+   "sawston"
+  ],
+  [
+   33,
+   "But we’ll wait for you to pass",
+   "cadover"
+  ],
+  [
+   34,
+   null,
+   "cadover"
+  ],
+  [
+   35,
+   null,
+   "cadover"
+  ]
+ ],
+ "routes": [
+  [
+   12,
+   "They were not out of the drive",
+   [
+    "cadover",
+    "sarum",
+    "salisbury"
+   ],
+   "The ride toward Salisbury"
+  ],
+  [
+   33,
+   "They had advanced into Salisbury",
+   [
+    "salisbury",
+    "cadover"
+   ],
+   "Driving to Cadover"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "knew to be Stockholm",
+   "stockholm"
+  ],
+  [
+   9,
+   "You might have to go to Stone Henge",
+   "stonehenge"
+  ],
+  [
+   12,
+   "the valley of the Avon below Amesbury",
+   "amesbury"
+  ],
+  [
+   24,
+   "And when he met her at Waterloo",
+   "waterloo"
+  ],
+  [
+   26,
+   "who gave me a lift towards Andover",
+   "andover"
+  ],
+  [
+   19,
+   "escaped from Ilfracombe to Morthoe",
+   "morthoe"
+  ],
+  [
+   29,
+   "Mr. Failing had a letter from Stockholm",
+   "stockholm"
+  ]
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Oxford and the Dorset coast to the Bay of Naples.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "oxford",
+ "trail": false,
+ "author": "Falkner",
+ "view": {
+  "center": [
+   4.0,
+   47.0
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 11,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.754,
+   "lon": -1.254,
+   "region": "england",
+   "about": "The university city, where John is a student at Magdalen Hall.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c004-p0001",
+    "c006-p0001",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0008",
+    "c011-p0004",
+    "c012-p0008",
+    "c013-p0002",
+    "c015-p0014",
+    "c016-p0001",
+    "c019-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "worth",
+   "name": "Worth Maltravers",
+   "lat": 50.597,
+   "lon": -2.037,
+   "region": "england",
+   "about": "The Maltravers home, near the chalk and limestone coast of Dorset. The village is real; the family is invented.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c006-p0001",
+    "c007-p0021",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0016",
+    "c011-p0001",
+    "c012-p0008",
+    "c013-p0001",
+    "c015-p0004",
+    "c016-p0001",
+    "c018-p0001",
+    "c019-p0010"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "royston",
+   "name": "Royston",
+   "lat": 53.0,
+   "lon": -1.65,
+   "region": "england",
+   "about": "The Temples’ house in Derbyshire is the novel’s own. This spot, not far from Derby, is approximate.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0001",
+    "c008-p0001",
+    "c011-p0002",
+    "c012-p0002",
+    "c013-p0001",
+    "c014-p0002",
+    "c015-p0001",
+    "c018-p0010",
+    "c019-p0005"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "derby",
+   "name": "Derby",
+   "lat": 52.922,
+   "lon": -1.477,
+   "region": "england",
+   "about": "The county town near Royston.",
+   "zoom": 11,
+   "named": [
+    "c011-p0028",
+    "c015-p0002"
+   ],
+   "first": "c011-p0028"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.511,
+   "lon": -0.141,
+   "region": "england",
+   "about": "Where the violin dealer has his shop, in Bond Street, and where the great doctors are.",
+   "zoom": 11,
+   "named": [
+    "c007-p0021",
+    "c009-p0001",
+    "c010-p0009",
+    "c012-p0012",
+    "c015-p0002",
+    "c018-p0007",
+    "c019-p0032"
+   ],
+   "first": "c007-p0021"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "england",
+   "about": "The spa city from which Sophia writes to her nephew.",
+   "zoom": 12,
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.05,
+   "lon": 8.309,
+   "region": "europe",
+   "about": "A Swiss lake town on the road to Italy.",
+   "zoom": 10,
+   "named": [
+    "c013-p0006"
+   ],
+   "first": "c013-p0006"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.496,
+   "region": "europe",
+   "about": "A great stop for travelers, where Gaskell spends an Easter.",
+   "zoom": 10,
+   "named": [
+    "c004-p0007",
+    "c013-p0006",
+    "c015-p0018",
+    "c019-p0016"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "cremona",
+   "name": "Cremona",
+   "lat": 45.133,
+   "lon": 10.022,
+   "region": "europe",
+   "about": "The north Italian city of the great violin makers.",
+   "zoom": 10,
+   "named": [
+    "c019-p0008"
+   ],
+   "first": "c019-p0008"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.405,
+   "lon": 8.946,
+   "region": "europe",
+   "about": "A port on the coast road between France and southern Italy.",
+   "zoom": 10,
+   "named": [
+    "c015-p0017",
+    "c018-p0006"
+   ],
+   "first": "c015-p0016"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.852,
+   "lon": 14.268,
+   "region": "naples",
+   "about": "The great city of southern Italy, on its bay below Vesuvius.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c004-p0008",
+    "c011-p0031",
+    "c013-p0006",
+    "c015-p0006",
+    "c016-p0002",
+    "c017-p0001",
+    "c018-p0006",
+    "c019-p0009"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "posilipo",
+   "name": "Posilipo",
+   "lat": 40.804,
+   "lon": 14.196,
+   "region": "naples",
+   "about": "A headland west of Naples lined with villas and Roman ruins, where the Villa de Angelis stands. The villa is invented.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c013-p0024",
+    "c015-p0018",
+    "c016-p0005",
+    "c017-p0001",
+    "c018-p0005"
+   ],
+   "first": "c013-p0024"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "worth"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c010-p0009",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "royston"
+  },
+  {
+   "at": "c012-p0009",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "royston"
+  },
+  {
+   "at": "c013-p0006",
+   "kind": "route",
+   "route": [
+    "lucerne",
+    "rome",
+    "naples"
+   ],
+   "label": "The honeymoon"
+  },
+  {
+   "at": "c013-p0010",
+   "kind": "scene",
+   "place": "worth"
+  },
+  {
+   "at": "c014-p0002",
+   "kind": "scene",
+   "place": "royston"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "scene",
+   "place": "worth"
+  },
+  {
+   "at": "c015-p0016",
+   "kind": "route",
+   "route": [
+    "worth",
+    "london",
+    "genoa",
+    "rome",
+    "naples"
+   ],
+   "label": "Sophia goes to Naples"
+  },
+  {
+   "at": "c015-p0019",
+   "kind": "scene",
+   "place": "posilipo"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "route",
+   "route": [
+    "naples",
+    "genoa",
+    "london",
+    "worth"
+   ],
+   "label": "Home again"
+  },
+  {
+   "at": "c018-p0007",
+   "kind": "scene",
+   "place": "worth"
+  },
+  {
+   "at": "c019-p0008",
+   "kind": "mention",
+   "place": "cremona"
+  }
+ ]
+}

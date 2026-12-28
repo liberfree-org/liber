@@ -1,0 +1,473 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are marked and placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Tolstoy",
+ "description": "From the courts and prisons of Moscow to the road into Siberia.",
+ "start": "moscow",
+ "view": {
+  "center": [
+   62,
+   55
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "russia",
+   "European Russia",
+   [
+    "Russia"
+   ]
+  ],
+  [
+   "road",
+   "The road east",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "siberia",
+   "Siberia",
+   [
+    "Siberia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.755,
+   "lon": 37.62,
+   "region": "Russia",
+   "names": [
+    "Moscow"
+   ],
+   "about": "Where Máslova is held and tried, and where Nekhlúdoff has his house. The book does not name the city at once, but its prisons and court are here.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.32,
+   "region": "Russia",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "The capital, seat of the Senate, the ministries, and the Court. Nekhlúdoff goes there to plead for Máslova and others.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "fortress",
+   "name": "Peter and Paul Fortress",
+   "lat": 59.95,
+   "lon": 30.317,
+   "region": "Russia",
+   "names": [
+    "Fortress",
+    "fortress"
+   ],
+   "about": "The fortress on the Nevá that served as a prison for political offenders.",
+   "zoom": 7
+  },
+  {
+   "id": "kousminski",
+   "name": "Kousmínski",
+   "lat": 52.9,
+   "lon": 37.6,
+   "region": "Russia",
+   "names": [
+    "Kousmínski"
+   ],
+   "about": "Nekhlúdoff’s large estate in the black earth country. The book does not say exactly where it is, so its place here is a guess.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "panovo",
+   "name": "Panóvo",
+   "lat": 54.0,
+   "lon": 37.2,
+   "region": "Russia",
+   "names": [
+    "Panóvo"
+   ],
+   "about": "The village of the aunts’ estate, where Nekhlúdoff first knew Katúsha. Placed here by guesswork in the country south of Moscow.",
+   "zoom": 6,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "tula",
+   "name": "Tula",
+   "lat": 54.2,
+   "lon": 37.62,
+   "region": "Russia",
+   "names": [
+    "Toúla"
+   ],
+   "about": "The provincial town south of Moscow. One of the accused comes from a village in Tula Government.",
+   "zoom": 6
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa",
+   "lat": 46.48,
+   "lon": 30.73,
+   "region": "Russia",
+   "names": [
+    "Odessa"
+   ],
+   "about": "The Black Sea port where the young officer was to meet Schönbock.",
+   "zoom": 5
+  },
+  {
+   "id": "caucasus",
+   "name": "The Caucasus",
+   "lat": 42.6,
+   "lon": 44.0,
+   "region": "Russia",
+   "names": [
+    "Caucasus"
+   ],
+   "about": "The mountain borderland where religious dissenters were banished.",
+   "zoom": 4,
+   "approx": true
+  },
+  {
+   "id": "nizhny",
+   "name": "Níjni Nóvgorod",
+   "lat": 56.33,
+   "lon": 44.0,
+   "region": "Road",
+   "names": [
+    "Níjni"
+   ],
+   "about": "End of the convoy’s first railway journey from Moscow. Prisoners go on from here by barge down the Volga and up the Kama.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "kazan",
+   "name": "Kazán",
+   "lat": 55.8,
+   "lon": 49.1,
+   "region": "Road",
+   "names": [
+    "Kazán"
+   ],
+   "about": "City on the Volga, on the barge route.",
+   "zoom": 6
+  },
+  {
+   "id": "perm",
+   "name": "Perm",
+   "lat": 58.01,
+   "lon": 56.25,
+   "region": "Road",
+   "names": [
+    "Perm"
+   ],
+   "about": "Where the river journey ends and Máslova is allowed to join the political prisoners.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "ekaterinburg",
+   "name": "Ekaterinburg",
+   "lat": 56.84,
+   "lon": 60.6,
+   "region": "Road",
+   "names": [
+    "Ekáterinburg"
+   ],
+   "about": "City in the Urals, with a large prison where Nekhlúdoff first gets to know the political prisoners.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "tyumen",
+   "name": "Tyumen",
+   "lat": 57.15,
+   "lon": 65.53,
+   "region": "Siberia",
+   "names": [
+    "Tumén"
+   ],
+   "about": "The gateway to Siberia, with a great transit prison.",
+   "zoom": 6
+  },
+  {
+   "id": "kurgan",
+   "name": "Kurgan",
+   "lat": 55.45,
+   "lon": 65.34,
+   "region": "Siberia",
+   "names": [
+    "Kourgán"
+   ],
+   "about": "Home town of the merchant whose death starts the case.",
+   "zoom": 6
+  },
+  {
+   "id": "tomsk",
+   "name": "Tomsk",
+   "lat": 56.49,
+   "lon": 84.95,
+   "region": "Siberia",
+   "names": [
+    "Tomsk"
+   ],
+   "about": "Siberian city with a transit prison, on the convoy’s road.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "town",
+   "name": "The Siberian town",
+   "lat": 56.01,
+   "lon": 92.87,
+   "region": "Siberia",
+   "names": [
+    "Siberian town"
+   ],
+   "about": "The town with a General, a prison, and a mitigation waiting at the end of the story. Tolstoy does not name it; its place on the map is only a guess, east of Tomsk.",
+   "zoom": 5,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "yakutsk",
+   "name": "Yakutsk",
+   "lat": 62.03,
+   "lon": 129.73,
+   "region": "Siberia",
+   "names": [
+    "Yakoútsk"
+   ],
+   "about": "Remote northern district to which political exiles were sent.",
+   "zoom": 4
+  },
+  {
+   "id": "kara",
+   "name": "The Kará mines",
+   "lat": 53.0,
+   "lon": 118.8,
+   "region": "Siberia",
+   "names": [
+    "Kára"
+   ],
+   "about": "Convict gold mines east of Lake Baikal, with a prison for political offenders.",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "sakhalin",
+   "name": "Sakhalin",
+   "lat": 50.5,
+   "lon": 143.0,
+   "region": "Siberia",
+   "names": [
+    "Sakhalín"
+   ],
+   "about": "The penal island off the Pacific coast.",
+   "zoom": 4
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "moscow"
+  ],
+  [
+   15,
+   "Nekhlúdoff first saw Katúsha",
+   "panovo"
+  ],
+  [
+   22,
+   null,
+   "moscow"
+  ],
+  [
+   64,
+   "Kousmínski, a large estate",
+   "kousminski"
+  ],
+  [
+   66,
+   "went to the estate he had inherited from his aunts",
+   "panovo"
+  ],
+  [
+   73,
+   "He came back in the evening",
+   "moscow"
+  ],
+  [
+   77,
+   "four matters to attend to in Petersburg",
+   "petersburg"
+  ],
+  [
+   92,
+   "On his return to Moscow",
+   "moscow"
+  ],
+  [
+   111,
+   "Until they left Perm",
+   "perm"
+  ],
+  [
+   111,
+   "first in Ekáterinburg",
+   "ekaterinburg"
+  ],
+  [
+   128,
+   "The town was like all such towns",
+   "town"
+  ]
+ ],
+ "routes": [
+  [
+   64,
+   "Kousmínski, a large estate",
+   [
+    "moscow",
+    "kousminski"
+   ],
+   "To the first estate"
+  ],
+  [
+   66,
+   "went to the estate he had inherited from his aunts",
+   [
+    "kousminski",
+    "panovo"
+   ],
+   "On to Panóvo"
+  ],
+  [
+   73,
+   "He came back in the evening",
+   [
+    "panovo",
+    "moscow"
+   ],
+   "Back to town"
+  ],
+  [
+   77,
+   "four matters to attend to in Petersburg",
+   [
+    "moscow",
+    "petersburg"
+   ],
+   "To the capital"
+  ],
+  [
+   104,
+   "carriage in which Nekhlúdoff had taken his place",
+   [
+    "moscow",
+    "nizhny"
+   ],
+   "The convoy leaves by rail"
+  ],
+  [
+   107,
+   "by rail and by steamboats as far as the town of Perm",
+   [
+    "nizhny",
+    "kazan",
+    "perm"
+   ],
+   "By barge and steamer"
+  ],
+  [
+   111,
+   "first in Ekáterinburg",
+   [
+    "perm",
+    "ekaterinburg",
+    "tyumen",
+    "tomsk"
+   ],
+   "Into Siberia"
+  ],
+  [
+   128,
+   "The town was like all such towns",
+   [
+    "tomsk",
+    "town"
+   ],
+   "On foot eastward"
+  ]
+ ],
+ "mentions": [
+  [
+   12,
+   "Krapívinskia district",
+   "tula"
+  ],
+  [
+   13,
+   "of Kourgán",
+   "kurgan"
+  ],
+  [
+   17,
+   "was to have joined in Odessa",
+   "odessa"
+  ],
+  [
+   40,
+   "go to the island of Sakhalín",
+   "sakhalin"
+  ],
+  [
+   77,
+   "exiled to the Caucasus because they read",
+   "caucasus"
+  ],
+  [
+   93,
+   "from the Peter and Paul Fortress",
+   "fortress"
+  ],
+  [
+   108,
+   "all the way from Tomsk",
+   "tomsk"
+  ],
+  [
+   118,
+   "exiled to the Yakoútsk Government",
+   "yakutsk"
+  ],
+  [
+   124,
+   "long since reached the Kára",
+   "kara"
+  ]
+ ]
+}

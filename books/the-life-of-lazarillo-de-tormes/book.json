@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1554",
-  "edition": "2026-12-11",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/anonymous/the-life-of-lazarillo-de-tormes/clements-markham",
   "cover": "images/cover.jpg",
@@ -100,10 +100,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Maurice Leloir’s drawings and etchings of 1886, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words and coins, Spanish places and Church customs, the Mendoza family and the book’s history, explained in a line or two, with a few pointers to how the anonymous author builds the satire.",
+      "about": "Old words and coins, Spanish places and Church customs, sayings, and the book’s history, in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Lazaro’s family, his masters in order, and the people around them.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "The road from Salamanca to Toledo by Almorox, Escalona, Torrijos, and Maqueda, with the other places the story names.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Coins, clothes, Church terms, and old words, explained in plain English.",
       "ai": true,
       "on": false
     }
@@ -126,12 +159,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -145,5 +206,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

@@ -1,0 +1,660 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Normandy, Paris, and the valley of the Creuse.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ambrumesy",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "world": true,
+  "center": [
+   0.6,
+   48.7
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ambrumesy",
+   "name": "Château d’Ambrumésy",
+   "lat": 49.895,
+   "lon": 0.95,
+   "region": "Caux",
+   "about": "The Comte de Gesvres’s house, once a priory, beside the ruins of an abbey. Invented, between Sainte-Marguerite and Varengeville.",
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0064",
+    "c002-p0037",
+    "c003-p0023",
+    "c004-p0002",
+    "c005-p0069",
+    "c008-p0029"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.925,
+   "lon": 1.077,
+   "region": "Caux",
+   "about": "The nearest town to Ambrumésy, a Channel port with a ferry to England.",
+   "major": true,
+   "named": [
+    "c001-p0062",
+    "c002-p0042",
+    "c003-p0001",
+    "c004-p0005",
+    "c008-p0017",
+    "c010-p0209"
+   ],
+   "first": "c001-p0062"
+  },
+  {
+   "id": "ouville",
+   "name": "Ouville-la-Rivière",
+   "lat": 49.865,
+   "lon": 0.965,
+   "region": "Caux",
+   "about": "Where the local gendarmes are stationed.",
+   "named": [
+    "c001-p0062",
+    "c003-p0022",
+    "c004-p0180"
+   ],
+   "first": "c001-p0062"
+  },
+  {
+   "id": "varengeville",
+   "name": "Varengeville",
+   "lat": 49.911,
+   "lon": 0.99,
+   "region": "Caux",
+   "about": "A village on the cliffs, with its church and cemetery above the sea.",
+   "named": [
+    "c001-p0064",
+    "c003-p0034"
+   ],
+   "first": "c001-p0064"
+  },
+  {
+   "id": "veules",
+   "name": "Veules-les-Roses",
+   "lat": 49.875,
+   "lon": 0.8,
+   "region": "Caux",
+   "about": "A small seaside village west of Dieppe.",
+   "named": [
+    "c001-p0265",
+    "c002-p0053",
+    "c010-p0206"
+   ],
+   "first": "c001-p0265"
+  },
+  {
+   "id": "envermeu",
+   "name": "Envermeu",
+   "lat": 49.897,
+   "lon": 1.267,
+   "region": "Caux",
+   "about": "A market town inland from Dieppe.",
+   "named": [
+    "c003-p0188",
+    "c004-p0194"
+   ],
+   "first": "c003-p0188"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "Seine",
+   "about": "The capital of Normandy, on the Seine.",
+   "major": true,
+   "named": [
+    "c001-p0063",
+    "c002-p0221",
+    "c008-p0015"
+   ],
+   "first": "c001-p0063"
+  },
+  {
+   "id": "mailleraye",
+   "name": "La Mailleraye",
+   "lat": 49.485,
+   "lon": 0.775,
+   "region": "Seine",
+   "about": "A riverside town with a ferry across the Seine.",
+   "named": [
+    "c003-p0052",
+    "c008-p0037"
+   ],
+   "first": "c003-p0050"
+  },
+  {
+   "id": "caudebec",
+   "name": "Caudebec-en-Caux",
+   "lat": 49.525,
+   "lon": 0.727,
+   "region": "Seine",
+   "about": "An old town on the Seine with a ferry crossing.",
+   "named": [
+    "c002-p0229",
+    "c003-p0050",
+    "c008-p0037"
+   ],
+   "first": "c002-p0229"
+  },
+  {
+   "id": "yvetot",
+   "name": "Yvetot",
+   "lat": 49.617,
+   "lon": 0.755,
+   "region": "Caux",
+   "about": "A town in the middle of the Caux plateau.",
+   "named": [
+    "c002-p0229",
+    "c003-p0065",
+    "c010-p0114"
+   ],
+   "first": "c002-p0229"
+  },
+  {
+   "id": "duclair",
+   "name": "Duclair",
+   "lat": 49.486,
+   "lon": 0.877,
+   "region": "Seine",
+   "about": "A small port on a bend of the Seine.",
+   "named": [
+    "c008-p0034"
+   ],
+   "first": "c008-p0034"
+  },
+  {
+   "id": "honfleur",
+   "name": "Honfleur",
+   "lat": 49.419,
+   "lon": 0.233,
+   "region": "Seine",
+   "about": "An old port on the south side of the Seine estuary.",
+   "named": [
+    "c006-p0194",
+    "c008-p0043"
+   ],
+   "first": "c006-p0194"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Seine",
+   "about": "The great port at the mouth of the Seine.",
+   "major": true,
+   "named": [
+    "c006-p0194",
+    "c008-p0017",
+    "c009-p0008",
+    "c010-p0160"
+   ],
+   "first": "c006-p0194"
+  },
+  {
+   "id": "saintjouin",
+   "name": "Saint-Jouin",
+   "lat": 49.653,
+   "lon": 0.163,
+   "region": "Caux",
+   "about": "A village on the cliffs north of Le Havre.",
+   "named": [
+    "c008-p0095"
+   ],
+   "first": "c008-p0095"
+  },
+  {
+   "id": "etretat",
+   "name": "Étretat",
+   "lat": 49.707,
+   "lon": 0.204,
+   "region": "Caux",
+   "about": "A fishing village and resort between chalk cliffs with natural arches.",
+   "major": true,
+   "named": [
+    "c008-p0111",
+    "c009-p0001",
+    "c010-p0114"
+   ],
+   "first": "c008-p0111"
+  },
+  {
+   "id": "yport",
+   "name": "Yport",
+   "lat": 49.738,
+   "lon": 0.314,
+   "region": "Caux",
+   "about": "A fishing village a few miles along the coast from Étretat.",
+   "named": [
+    "c009-p0109"
+   ],
+   "first": "c009-p0109"
+  },
+  {
+   "id": "fecamp",
+   "name": "Fécamp",
+   "lat": 49.758,
+   "lon": 0.374,
+   "region": "Caux",
+   "about": "A fishing port on the Channel.",
+   "named": [
+    "c010-p0206"
+   ],
+   "first": "c010-p0206"
+  },
+  {
+   "id": "saintvalery",
+   "name": "Saint-Valéry-en-Caux",
+   "lat": 49.87,
+   "lon": 0.71,
+   "region": "Caux",
+   "about": "A small harbor town between high cliffs.",
+   "named": [
+    "c010-p0206"
+   ],
+   "first": "c010-p0206"
+  },
+  {
+   "id": "portlupin",
+   "name": "Port-Lupin",
+   "lat": 49.985,
+   "lon": 1.265,
+   "region": "Caux",
+   "about": "A hidden creek at the gorge of Parfonval, below Biville.",
+   "approx": true,
+   "named": [
+    "c010-p0197"
+   ],
+   "first": "c010-p0197"
+  },
+  {
+   "id": "gaillon",
+   "name": "Gaillon",
+   "lat": 49.162,
+   "lon": 1.33,
+   "region": "Seine",
+   "about": "A small town on the road from Rouen to Paris.",
+   "named": [
+    "c006-p0160",
+    "c007-p0056",
+    "c008-p0020"
+   ],
+   "first": "c006-p0160"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.639,
+   "lon": -1.616,
+   "region": "West",
+   "about": "A naval port at the tip of the Cotentin peninsula.",
+   "major": true,
+   "named": [
+    "c004-p0139",
+    "c005-p0001"
+   ],
+   "first": "c004-p0139"
+  },
+  {
+   "id": "rennes",
+   "name": "Rennes",
+   "lat": 48.114,
+   "lon": -1.678,
+   "region": "West",
+   "about": "The chief city of Brittany.",
+   "named": [
+    "c007-p0071"
+   ],
+   "first": "c007-p0071"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Paris",
+   "about": "Home of the Lycée Janson-de-Sailly, the police, and the narrator’s flat.",
+   "major": true,
+   "named": [
+    "c001-p0063",
+    "c002-p0040",
+    "c003-p0170",
+    "c005-p0002",
+    "c006-p0018",
+    "c007-p0058",
+    "c008-p0008",
+    "c009-p0006",
+    "c010-p0114"
+   ],
+   "first": "c001-p0063"
+  },
+  {
+   "id": "chateauroux",
+   "name": "Châteauroux",
+   "lat": 46.811,
+   "lon": 1.691,
+   "region": "Centre",
+   "about": "The chief town of the Indre.",
+   "named": [
+    "c005-p0106"
+   ],
+   "first": "c005-p0106"
+  },
+  {
+   "id": "cuzion",
+   "name": "Cuzion",
+   "lat": 46.469,
+   "lon": 1.606,
+   "region": "Centre",
+   "about": "A small village in the south of the Indre.",
+   "named": [
+    "c005-p0143",
+    "c006-p0002"
+   ],
+   "first": "c005-p0143"
+  },
+  {
+   "id": "eguzon",
+   "name": "Éguzon",
+   "lat": 46.444,
+   "lon": 1.582,
+   "region": "Centre",
+   "about": "The largest place near Cuzion.",
+   "named": [
+    "c005-p0145",
+    "c006-p0002"
+   ],
+   "first": "c005-p0145"
+  },
+  {
+   "id": "fresselines",
+   "name": "Fresselines",
+   "lat": 46.387,
+   "lon": 1.674,
+   "region": "Centre",
+   "about": "A town with a Friday market, where two branches of the Creuse meet.",
+   "named": [
+    "c005-p0167"
+   ],
+   "first": "c005-p0167"
+  },
+  {
+   "id": "crozant",
+   "name": "Crozant",
+   "lat": 46.39,
+   "lon": 1.62,
+   "region": "Centre",
+   "about": "A village in the Creuse valley, known for its great ruined castle.",
+   "major": true,
+   "named": [
+    "c005-p0170",
+    "c006-p0049",
+    "c010-p0003"
+   ],
+   "first": "c005-p0170"
+  },
+  {
+   "id": "aiguille",
+   "name": "Château de l’Aiguille",
+   "lat": 46.4,
+   "lon": 1.6,
+   "region": "Centre",
+   "about": "A turreted castle in a walled park above the Creuse. Placed roughly.",
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c005-p0187",
+    "c006-p0004",
+    "c008-p0021",
+    "c010-p0003"
+   ],
+   "first": "c005-p0187"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.71,
+   "lon": 7.262,
+   "region": "Beyond",
+   "about": "A winter resort on the Mediterranean.",
+   "named": [
+    "c005-p0130",
+    "c006-p0135"
+   ],
+   "first": "c005-p0130"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Beyond",
+   "about": "Where Herlock Sholmes lives and works.",
+   "named": [
+    "c003-p0267",
+    "c004-p0008",
+    "c010-p0114"
+   ],
+   "first": "c003-p0267"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "ambrumesy"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0049",
+   "kind": "scene",
+   "place": "ambrumesy"
+  },
+  {
+   "at": "c002-p0248",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "ambrumesy"
+  },
+  {
+   "at": "c003-p0050",
+   "kind": "route",
+   "route": [
+    "ambrumesy",
+    "yvetot",
+    "mailleraye"
+   ],
+   "label": "Tracing the pictures to the Seine"
+  },
+  {
+   "at": "c003-p0053",
+   "kind": "scene",
+   "place": "mailleraye"
+  },
+  {
+   "at": "c003-p0074",
+   "kind": "scene",
+   "place": "varengeville"
+  },
+  {
+   "at": "c003-p0188",
+   "kind": "scene",
+   "place": "dieppe"
+  },
+  {
+   "at": "c003-p0188",
+   "kind": "scene",
+   "place": "envermeu"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "scene",
+   "place": "cherbourg"
+  },
+  {
+   "at": "c005-p0110",
+   "kind": "route",
+   "route": [
+    "cherbourg",
+    "paris",
+    "chateauroux"
+   ],
+   "label": "Cherbourg to Châteauroux"
+  },
+  {
+   "at": "c005-p0120",
+   "kind": "scene",
+   "place": "chateauroux"
+  },
+  {
+   "at": "c005-p0146",
+   "kind": "scene",
+   "place": "cuzion"
+  },
+  {
+   "at": "c005-p0169",
+   "kind": "scene",
+   "place": "fresselines"
+  },
+  {
+   "at": "c005-p0174",
+   "kind": "scene",
+   "place": "crozant"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "eguzon"
+  },
+  {
+   "at": "c006-p0049",
+   "kind": "scene",
+   "place": "crozant"
+  },
+  {
+   "at": "c006-p0052",
+   "kind": "scene",
+   "place": "aiguille"
+  },
+  {
+   "at": "c006-p0135",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c006-p0136",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c007-p0079",
+   "kind": "scene",
+   "place": "rennes"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "scene",
+   "place": "rouen"
+  },
+  {
+   "at": "c008-p0034",
+   "kind": "route",
+   "route": [
+    "rouen",
+    "duclair",
+    "caudebec"
+   ],
+   "label": "On foot down the Seine"
+  },
+  {
+   "at": "c008-p0043",
+   "kind": "scene",
+   "place": "honfleur"
+  },
+  {
+   "at": "c008-p0095",
+   "kind": "scene",
+   "place": "saintjouin"
+  },
+  {
+   "at": "c009-p0018",
+   "kind": "scene",
+   "place": "etretat"
+  },
+  {
+   "at": "c010-p0206",
+   "kind": "route",
+   "route": [
+    "etretat",
+    "fecamp",
+    "saintvalery",
+    "dieppe",
+    "portlupin"
+   ],
+   "label": "Along the coast"
+  },
+  {
+   "at": "c010-p0209",
+   "kind": "scene",
+   "place": "portlupin"
+  }
+ ]
+}

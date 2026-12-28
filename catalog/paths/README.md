@@ -34,6 +34,8 @@ LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Sta
 
 `plays` (27 Dec 2026): *King Lear*, the one title missing from Bookstream's list of most important books.
 
+`homer` (27 Dec 2026; Charlie yes): a second *Odyssey*, in Samuel Butler's prose, to match the LibriVox reading by Peter Dann.
+
 `american` (26 Dec 2026): American fiction and poetry, and children's classics, new to the catalog.
 
 Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write

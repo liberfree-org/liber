@@ -1,0 +1,573 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The invented town of Vezza on the Tuscan coast, the drive to Rome and back, and Chelifer’s England.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "vezza",
+ "trail": false,
+ "author": "Huxley",
+ "view": {
+  "center": [
+   11.3,
+   43.0
+  ],
+  "zoom": 6.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "vezza",
+   "name": "Vezza and the palace",
+   "lat": 43.996,
+   "lon": 10.229,
+   "region": "Coast",
+   "about": "The invented hill town and palace of the Cybo Malaspina, placed here where the Apuan valleys meet, near Seravezza.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0002",
+    "c012-p0012",
+    "c018-p0010",
+    "c024-p0003",
+    "c029-p0002",
+    "c034-p0002",
+    "c037-p0002",
+    "c040-p0003",
+    "c047-p0004"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "marina",
+   "name": "Marina di Vezza",
+   "lat": 43.961,
+   "lon": 10.168,
+   "region": "Coast",
+   "about": "The invented bathing place below Vezza, placed roughly near Forte dei Marmi.",
+   "approx": true,
+   "named": [
+    "c002-p0013",
+    "c012-p0012",
+    "c029-p0002",
+    "c040-p0003"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "massa",
+   "name": "Massa and Carrara",
+   "lat": 44.058,
+   "lon": 10.12,
+   "region": "Coast",
+   "about": "Marble country, once ruled by the Cybo Malaspina.",
+   "named": [
+    "c002-p0002",
+    "c003-p0027",
+    "c004-p0004",
+    "c018-p0003",
+    "c028-p0014",
+    "c030-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "viareggio",
+   "name": "Viareggio",
+   "lat": 43.867,
+   "lon": 10.25,
+   "region": "Coast",
+   "about": "The seaside town near which Shelley’s body was burned.",
+   "named": [
+    "c012-p0013",
+    "c025-p0022",
+    "c034-p0019"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "massaciuccoli",
+   "name": "Lake Massaciuccoli",
+   "lat": 43.832,
+   "lon": 10.33,
+   "region": "Coast",
+   "about": "The shallow lake and marshes where Cardan goes looking for a statue.",
+   "major": true,
+   "named": [
+    "c024-p0048",
+    "c025-p0001",
+    "c027-p0044"
+   ],
+   "first": "c024-p0048"
+  },
+  {
+   "id": "pisa",
+   "name": "Pisa",
+   "lat": 43.723,
+   "lon": 10.396,
+   "region": "Road",
+   "about": "Passed on the drive south, Leaning Tower and all.",
+   "named": [
+    "c012-p0013",
+    "c041-p0002"
+   ],
+   "first": "c012-p0013"
+  },
+  {
+   "id": "volterra",
+   "name": "Volterra",
+   "lat": 43.401,
+   "lon": 10.861,
+   "region": "Road",
+   "about": "A walled town on a crumbling height.",
+   "named": [
+    "c034-p0021"
+   ],
+   "first": "c034-p0019"
+  },
+  {
+   "id": "siena",
+   "name": "Siena",
+   "lat": 43.318,
+   "lon": 11.331,
+   "region": "Road",
+   "about": "Lunch stop on the drive to Rome.",
+   "named": [
+    "c026-p0085",
+    "c027-p0045",
+    "c034-p0026",
+    "c041-p0001"
+   ],
+   "first": "c026-p0085"
+  },
+  {
+   "id": "pienza",
+   "name": "Pienza",
+   "lat": 43.077,
+   "lon": 11.679,
+   "region": "Road",
+   "about": "The little Renaissance model town.",
+   "named": [
+    "c034-p0033"
+   ],
+   "first": "c034-p0033"
+  },
+  {
+   "id": "montepulciano",
+   "name": "Montepulciano",
+   "lat": 43.092,
+   "lon": 11.781,
+   "region": "Road",
+   "about": "A steep town of palaces and churches.",
+   "named": [
+    "c034-p0033"
+   ],
+   "first": "c034-p0033"
+  },
+  {
+   "id": "trasimene",
+   "name": "Lake Trasimene",
+   "lat": 43.135,
+   "lon": 12.1,
+   "region": "Road",
+   "about": "The lake Hovenden drives around, and around.",
+   "major": true,
+   "named": [
+    "c034-p0034"
+   ],
+   "first": "c034-p0033"
+  },
+  {
+   "id": "perugia",
+   "name": "Perugia",
+   "lat": 43.112,
+   "lon": 12.389,
+   "region": "Road",
+   "about": "Where the travelers spend the night.",
+   "named": [
+    "c027-p0045",
+    "c034-p0030",
+    "c035-p0002"
+   ],
+   "first": "c027-p0045"
+  },
+  {
+   "id": "assisi",
+   "name": "Assisi",
+   "lat": 43.071,
+   "lon": 12.615,
+   "region": "Road",
+   "about": "The town of St. Francis and St. Clare.",
+   "named": [
+    "c035-p0003"
+   ],
+   "first": "c035-p0003"
+  },
+  {
+   "id": "spoleto",
+   "name": "Spoleto",
+   "lat": 42.735,
+   "lon": 12.737,
+   "region": "Road",
+   "about": "Lunch and Filippo Lippi’s frescoes.",
+   "named": [
+    "c035-p0012"
+   ],
+   "first": "c035-p0010"
+  },
+  {
+   "id": "narni",
+   "name": "Narni",
+   "lat": 42.52,
+   "lon": 12.515,
+   "region": "Road",
+   "about": "A town hanging over its valley on the way into the Sabine hills.",
+   "named": [
+    "c035-p0015"
+   ],
+   "first": "c035-p0010"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "Rome",
+   "about": "The goal of the journey and of Mr. Falx’s conference.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c008-p0025",
+    "c017-p0005",
+    "c025-p0042",
+    "c027-p0060",
+    "c029-p0002",
+    "c034-p0004",
+    "c035-p0001",
+    "c036-p0002",
+    "c037-p0001",
+    "c038-p0010",
+    "c040-p0024",
+    "c041-p0002",
+    "c047-p0023"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "tarquinia",
+   "name": "Tarquinia (Corneto)",
+   "lat": 42.249,
+   "lon": 11.77,
+   "region": "Rome",
+   "about": "The painted Etruscan tombs.",
+   "named": [
+    "c038-p0014"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "montefiascone",
+   "name": "Montefiascone",
+   "lat": 42.54,
+   "lon": 12.037,
+   "region": "Rome",
+   "about": "A hill town above Lake Bolsena, famous for its wine.",
+   "major": true,
+   "named": [
+    "c039-p0001",
+    "c040-p0024",
+    "c045-p0001"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "about": "Where Chelifer grew up.",
+   "major": true,
+   "named": [
+    "c004-p0006",
+    "c013-p0023",
+    "c014-p0058",
+    "c016-p0040",
+    "c029-p0016"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "snowdon",
+   "name": "Snowdon",
+   "lat": 53.068,
+   "lon": -4.076,
+   "region": "England",
+   "about": "The Welsh mountain of a childhood Easter.",
+   "named": [
+    "c015-p0005"
+   ],
+   "first": "c015-p0005"
+  },
+  {
+   "id": "gogs",
+   "name": "Gog’s Court, Fetter Lane",
+   "lat": 51.515,
+   "lon": -0.109,
+   "region": "England",
+   "about": "The office of the Rabbit Fanciers’ Gazette. The court is invented; Fetter Lane is real.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-p0027",
+    "c013-p0001",
+    "c014-p0021",
+    "c017-p0001",
+    "c018-p0037",
+    "c040-p0017",
+    "c047-p0098"
+   ],
+   "first": "c012-p0027"
+  },
+  {
+   "id": "chelsea",
+   "name": "Miss Carruthers’s, Chelsea",
+   "lat": 51.487,
+   "lon": -0.169,
+   "region": "England",
+   "about": "The boardinghouse, placed roughly.",
+   "approx": true,
+   "named": [
+    "c002-p0014",
+    "c014-p0022",
+    "c016-p0108"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "cecil",
+   "name": "Hotel Cecil, the Strand",
+   "lat": 51.51,
+   "lon": -0.121,
+   "region": "England",
+   "about": "Wartime home of the Air Board.",
+   "named": [
+    "c016-p0054"
+   ],
+   "first": "c016-p0054"
+  },
+  {
+   "id": "regent",
+   "name": "Regent Square, Bloomsbury",
+   "lat": 51.527,
+   "lon": -0.123,
+   "region": "England",
+   "about": "Where Barbara had her flat.",
+   "named": [
+    "c016-p0113"
+   ],
+   "first": "c016-p0113"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "vezza"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "massa"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "marina"
+  },
+  {
+   "at": "c012-p0013",
+   "kind": "mention",
+   "place": "viareggio"
+  },
+  {
+   "at": "c013-p0006",
+   "kind": "scene",
+   "place": "gogs"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c015-p0005",
+   "kind": "scene",
+   "place": "snowdon"
+  },
+  {
+   "at": "c016-p0040",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c016-p0054",
+   "kind": "scene",
+   "place": "cecil"
+  },
+  {
+   "at": "c016-p0113",
+   "kind": "scene",
+   "place": "regent"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "marina"
+  },
+  {
+   "at": "c018-p0013",
+   "kind": "scene",
+   "place": "vezza"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "massaciuccoli"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "vezza"
+  },
+  {
+   "at": "c034-p0019",
+   "kind": "scene",
+   "place": "viareggio"
+  },
+  {
+   "at": "c034-p0019",
+   "kind": "route",
+   "route": [
+    "vezza",
+    "viareggio",
+    "pisa",
+    "volterra",
+    "siena"
+   ],
+   "label": "Hovenden races south to Siena"
+  },
+  {
+   "at": "c034-p0033",
+   "kind": "route",
+   "route": [
+    "siena",
+    "pienza",
+    "montepulciano",
+    "trasimene",
+    "perugia"
+   ],
+   "label": "On to Perugia, by way of the lake"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "perugia"
+  },
+  {
+   "at": "c035-p0004",
+   "kind": "mention",
+   "place": "assisi"
+  },
+  {
+   "at": "c035-p0010",
+   "kind": "route",
+   "route": [
+    "perugia",
+    "assisi",
+    "spoleto",
+    "narni",
+    "rome"
+   ],
+   "label": "Through Umbria to Rome"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "tarquinia"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "montefiascone"
+  },
+  {
+   "at": "c041-p0008",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c041-p0008",
+   "kind": "route",
+   "route": [
+    "montefiascone",
+    "rome"
+   ],
+   "label": "A dawn run for a doctor"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "montefiascone"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "vezza"
+  }
+ ]
+}

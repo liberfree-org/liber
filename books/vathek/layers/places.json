@@ -1,0 +1,330 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Caliph’s road from Iraq into Persia, with the far places the tale names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "samarah",
+ "trail": false,
+ "author": "Beckford",
+ "view": {
+  "center": [
+   48.5,
+   31.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted extract: the world (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "samarah",
+   "name": "Samarah",
+   "lat": 34.198,
+   "lon": 43.874,
+   "region": "Road",
+   "about": "The Caliph’s capital on the Tigris, today Samarra in Iraq.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "catoul",
+   "name": "Plain of Catoul",
+   "lat": 34.1,
+   "lon": 43.98,
+   "region": "Road",
+   "about": "The plain outside Samarah, placed by the old Qatul canal.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c002-p0092"
+   ],
+   "first": "c002-p0092"
+  },
+  {
+   "id": "gulchissar",
+   "name": "Gulchissar",
+   "lat": 33.7,
+   "lon": 45.5,
+   "region": "Road",
+   "about": "A large town on the way. Its position here is a guess along the road to Persia.",
+   "zoom": 6,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c002-p0198"
+   ],
+   "first": "c002-p0196"
+  },
+  {
+   "id": "valley",
+   "name": "Valley of Fakreddin",
+   "lat": 31.6,
+   "lon": 50.2,
+   "region": "Road",
+   "about": "The emir’s valley in the mountains. It is imaginary and placed roughly in the ranges of western Persia.",
+   "zoom": 6,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0222"
+   ],
+   "first": "c002-p0196"
+  },
+  {
+   "id": "rocnabad",
+   "name": "Rocnabad",
+   "lat": 29.66,
+   "lon": 52.55,
+   "region": "Road",
+   "about": "A stream and valley near Shiraz, praised by the Persian poets.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0168"
+   ],
+   "first": "c002-p0168"
+  },
+  {
+   "id": "shiraz",
+   "name": "Shiraz",
+   "lat": 29.592,
+   "lon": 52.584,
+   "region": "Road",
+   "about": "The city of southern Persia known for its wine and gardens.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0187"
+   ],
+   "first": "c002-p0187"
+  },
+  {
+   "id": "istakar",
+   "name": "Istakar",
+   "lat": 29.981,
+   "lon": 52.908,
+   "region": "Road",
+   "about": "Istakhr, beside the ruins of Persepolis, where the tale sets the palace of fire.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0162"
+   ],
+   "first": "c002-p0162"
+  },
+  {
+   "id": "mecca",
+   "name": "Mecca",
+   "lat": 21.423,
+   "lon": 39.826,
+   "region": "Beyond",
+   "about": "The holiest city of Islam, from which the sacred besom is brought.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0173"
+   ],
+   "first": "c002-p0173"
+  },
+  {
+   "id": "masulipatan",
+   "name": "Masulipatan",
+   "lat": 16.175,
+   "lon": 81.135,
+   "region": "Beyond",
+   "about": "A port in India famous for chintz; today Machilipatnam.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0170"
+   ],
+   "first": "c002-p0170"
+  },
+  {
+   "id": "serendib",
+   "name": "Serendib",
+   "lat": 7.87,
+   "lon": 80.77,
+   "region": "Beyond",
+   "about": "The old name of Sri Lanka.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0258"
+   ],
+   "first": "c002-p0258"
+  },
+  {
+   "id": "aracan",
+   "name": "Aracan",
+   "lat": 20.15,
+   "lon": 92.9,
+   "region": "Beyond",
+   "about": "Arakan, on the coast of Burma.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0313"
+   ],
+   "first": "c002-p0313"
+  },
+  {
+   "id": "pegu",
+   "name": "Pegu",
+   "lat": 17.336,
+   "lon": 96.48,
+   "region": "Beyond",
+   "about": "An old kingdom and city of Burma, today Bago.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0263"
+   ],
+   "first": "c002-p0263"
+  },
+  {
+   "id": "cachmere",
+   "name": "Cachmere",
+   "lat": 34.09,
+   "lon": 74.8,
+   "region": "Beyond",
+   "about": "Kashmir, famous for its beauty.",
+   "zoom": 6,
+   "major": false,
+   "named": [
+    "c002-p0269"
+   ],
+   "first": "c002-p0269"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "samarah"
+  },
+  {
+   "at": "c002-p0092",
+   "kind": "scene",
+   "place": "catoul"
+  },
+  {
+   "at": "c002-p0170",
+   "kind": "mention",
+   "place": "masulipatan"
+  },
+  {
+   "at": "c002-p0173",
+   "kind": "mention",
+   "place": "mecca"
+  },
+  {
+   "at": "c002-p0196",
+   "kind": "scene",
+   "place": "samarah"
+  },
+  {
+   "at": "c002-p0196",
+   "kind": "route",
+   "route": [
+    "samarah",
+    "catoul",
+    "gulchissar",
+    "valley"
+   ],
+   "label": "Out from Samarah"
+  },
+  {
+   "at": "c002-p0198",
+   "kind": "scene",
+   "place": "gulchissar"
+  },
+  {
+   "at": "c002-p0231",
+   "kind": "scene",
+   "place": "valley"
+  },
+  {
+   "at": "c002-p0258",
+   "kind": "mention",
+   "place": "serendib"
+  },
+  {
+   "at": "c002-p0263",
+   "kind": "mention",
+   "place": "pegu"
+  },
+  {
+   "at": "c002-p0269",
+   "kind": "mention",
+   "place": "cachmere"
+  },
+  {
+   "at": "c002-p0313",
+   "kind": "mention",
+   "place": "aracan"
+  },
+  {
+   "at": "c002-p0363",
+   "kind": "scene",
+   "place": "samarah"
+  },
+  {
+   "at": "c002-p0413",
+   "kind": "scene",
+   "place": "rocnabad"
+  },
+  {
+   "at": "c002-p0413",
+   "kind": "route",
+   "route": [
+    "valley",
+    "rocnabad",
+    "istakar"
+   ],
+   "label": "On to Istakar"
+  },
+  {
+   "at": "c002-p0420",
+   "kind": "scene",
+   "place": "shiraz"
+  },
+  {
+   "at": "c002-p0436",
+   "kind": "scene",
+   "place": "istakar"
+  }
+ ]
+}

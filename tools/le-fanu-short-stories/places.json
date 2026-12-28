@@ -1,0 +1,537 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Le Fanu",
+ "description": "The real settings of the stories, in Ireland, England, and on the Continent.",
+ "start": "limerick",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   0,
+   50.5
+  ],
+  "zoom": 3.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3.8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "The north of Ireland",
+   [
+    "North"
+   ]
+  ],
+  [
+   "east",
+   "Dublin and around",
+   [
+    "East"
+   ]
+  ],
+  [
+   "south",
+   "Munster",
+   [
+    "South"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "continent",
+   "The Continent",
+   [
+    "Continent"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.267,
+   "region": "East",
+   "names": [
+    "Dublin"
+   ],
+   "about": "Capital of Ireland, the setting of several stories."
+  },
+  {
+   "id": "chapelizod",
+   "name": "Chapelizod",
+   "lat": 53.348,
+   "lon": -6.343,
+   "region": "East",
+   "names": [
+    "Chapelizod"
+   ],
+   "about": "A village on the Liffey just west of Dublin."
+  },
+  {
+   "id": "tyrone",
+   "name": "County Tyrone",
+   "lat": 54.6,
+   "lon": -7.3,
+   "region": "North",
+   "names": [
+    "Tyrone"
+   ],
+   "about": "A county in the north of Ireland."
+  },
+  {
+   "id": "limerick",
+   "name": "Limerick",
+   "lat": 52.664,
+   "lon": -8.626,
+   "region": "South",
+   "names": [
+    "Limerick"
+   ],
+   "about": "City on the Shannon, in Munster."
+  },
+  {
+   "id": "slievefelim",
+   "name": "Slieve Felim hills",
+   "lat": 52.69,
+   "lon": -8.33,
+   "region": "South",
+   "names": [
+    "Slieveelim",
+    "Slieve-Felim"
+   ],
+   "about": "Upland where Limerick and Tipperary meet."
+  },
+  {
+   "id": "murroa",
+   "name": "Murroe",
+   "lat": 52.652,
+   "lon": -8.398,
+   "region": "South",
+   "names": [
+    "Murroa"
+   ],
+   "about": "A village below the Slieve Felim hills."
+  },
+  {
+   "id": "loughgur",
+   "name": "Lough Gur",
+   "lat": 52.52,
+   "lon": -8.53,
+   "region": "South",
+   "names": [
+    "Lough Guir"
+   ],
+   "about": "A lake in County Limerick rich in legend; the book spells it Lough Guir."
+  },
+  {
+   "id": "keeper",
+   "name": "Keeper Hill",
+   "lat": 52.752,
+   "lon": -8.262,
+   "region": "South",
+   "names": [
+    "Keeper Mountain"
+   ],
+   "about": "A prominent mountain in County Tipperary."
+  },
+  {
+   "id": "killaloe",
+   "name": "Killaloe",
+   "lat": 52.807,
+   "lon": -8.441,
+   "region": "South",
+   "names": [
+    "Killaloe"
+   ],
+   "about": "A town on the Shannon below Lough Derg."
+  },
+  {
+   "id": "emly",
+   "name": "Emly",
+   "lat": 52.466,
+   "lon": -8.346,
+   "region": "South",
+   "names": [
+    "Emly"
+   ],
+   "about": "An old church town in County Tipperary."
+  },
+  {
+   "id": "clonmel",
+   "name": "Clonmel",
+   "lat": 52.355,
+   "lon": -7.704,
+   "region": "South",
+   "names": [
+    "Clonmel"
+   ],
+   "about": "A town on the River Suir in Tipperary."
+  },
+  {
+   "id": "brompton",
+   "name": "Old Brompton",
+   "lat": 51.493,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Old Brompton"
+   ],
+   "about": "Then a quiet district on the western edge of London."
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.497,
+   "lon": -0.133,
+   "region": "London",
+   "names": [
+    "Westminster"
+   ],
+   "about": "The part of London around Parliament and the law courts."
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.459,
+   "lon": -0.303,
+   "region": "London",
+   "names": [
+    "Richmond"
+   ],
+   "about": "A town on the Thames, now part of London."
+  },
+  {
+   "id": "shrewsbury",
+   "name": "Shrewsbury",
+   "lat": 52.708,
+   "lon": -2.754,
+   "region": "England",
+   "names": [
+    "Shrewsbury"
+   ],
+   "about": "County town of Shropshire."
+  },
+  {
+   "id": "pendle",
+   "name": "Pendle Forest",
+   "lat": 53.869,
+   "lon": -2.299,
+   "region": "England",
+   "names": [
+    "Pendle"
+   ],
+   "about": "Hill country in Lancashire, known for its witch trials of 1612."
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.922,
+   "lon": 4.479,
+   "region": "Continent",
+   "names": [
+    "Rotterdam"
+   ],
+   "about": "A Dutch port city."
+  },
+  {
+   "id": "leiden",
+   "name": "Leiden",
+   "lat": 52.16,
+   "lon": 4.497,
+   "region": "Continent",
+   "names": [
+    "Leiden"
+   ],
+   "about": "A Dutch university town where Gerard Douw worked."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.434,
+   "lon": 12.339,
+   "region": "Continent",
+   "names": [
+    "Venice"
+   ],
+   "about": "Capital of the old Venetian republic."
+  },
+  {
+   "id": "celano",
+   "name": "Celano",
+   "lat": 42.083,
+   "lon": 13.547,
+   "region": "Continent",
+   "names": [
+    "Celano"
+   ],
+   "about": "A town in the Apennines east of Rome."
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Continent",
+   "names": [
+    "Milan"
+   ],
+   "about": "Chief city of Lombardy."
+  },
+  {
+   "id": "graz",
+   "name": "Graz",
+   "lat": 47.07,
+   "lon": 15.439,
+   "region": "Continent",
+   "names": [
+    "Gratz"
+   ],
+   "about": "Chief city of Styria in Austria; the book spells it Gratz."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "limerick"
+  ],
+  [
+   6,
+   null,
+   "limerick"
+  ],
+  [
+   7,
+   null,
+   "leiden"
+  ],
+  [
+   10,
+   null,
+   "tyrone"
+  ],
+  [
+   11,
+   null,
+   "dublin"
+  ],
+  [
+   12,
+   null,
+   "emly"
+  ],
+  [
+   13,
+   null,
+   "venice"
+  ],
+  [
+   15,
+   null,
+   "brompton"
+  ],
+  [
+   17,
+   null,
+   "chapelizod"
+  ],
+  [
+   18,
+   null,
+   "chapelizod"
+  ],
+  [
+   19,
+   null,
+   "dublin"
+  ],
+  [
+   20,
+   null,
+   "slievefelim"
+  ],
+  [
+   21,
+   null,
+   "milan"
+  ],
+  [
+   27,
+   null,
+   "slievefelim"
+  ],
+  [
+   28,
+   null,
+   "keeper"
+  ],
+  [
+   29,
+   null,
+   "loughgur"
+  ],
+  [
+   32,
+   null,
+   "graz"
+  ],
+  [
+   34,
+   null,
+   "westminster"
+  ],
+  [
+   35,
+   null,
+   "dublin"
+  ],
+  [
+   36,
+   null,
+   "murroa"
+  ],
+  [
+   38,
+   null,
+   "pendle"
+  ],
+  [
+   39,
+   null,
+   "dublin"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   11,
+   "I came up in disguise to Dublin",
+   "dublin"
+  ],
+  [
+   17,
+   "Chapelizod once held a considerable",
+   "chapelizod"
+  ],
+  [
+   10,
+   "some distinction in the county of Tyrone",
+   "tyrone"
+  ],
+  [
+   2,
+   "borders of the county of Limerick",
+   "limerick"
+  ],
+  [
+   20,
+   "range of the Slieve-Felim hills",
+   "slievefelim"
+  ],
+  [
+   20,
+   "little village of Murroa",
+   "murroa"
+  ],
+  [
+   29,
+   "Lough Guir, in the county of Limerick",
+   "loughgur"
+  ],
+  [
+   28,
+   "as Keeper Mountain rises high in view",
+   "keeper"
+  ],
+  [
+   28,
+   "from the fair of Killaloe",
+   "killaloe"
+  ],
+  [
+   12,
+   "town of Emly",
+   "emly"
+  ],
+  [
+   24,
+   "he was quartered in Ireland, at Clonmel",
+   "clonmel"
+  ],
+  [
+   15,
+   "not very far from Old Brompton",
+   "brompton"
+  ],
+  [
+   34,
+   "in a dark street in Westminster",
+   "westminster"
+  ],
+  [
+   34,
+   "a prisoner in Shrewsbury jail",
+   "shrewsbury"
+  ],
+  [
+   38,
+   "the famous forest of Pendle",
+   "pendle"
+  ],
+  [
+   7,
+   "of Rotterdam, desires to speak",
+   "rotterdam"
+  ],
+  [
+   13,
+   "not far from Celano",
+   "celano"
+  ],
+  [
+   21,
+   "famous plague of Milan",
+   "milan"
+  ],
+  [
+   32,
+   "arrived from Gratz",
+   "graz"
+  ]
+ ]
+}

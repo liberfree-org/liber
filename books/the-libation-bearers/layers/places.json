@@ -1,0 +1,250 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Exile and return",
+ "description": "Argos, the Phocis where Orestes grew up, and the other places the play names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Some positions are approximate; the lines between places are drawn for clarity. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "argos",
+ "trail": false,
+ "author": "Aeschylus",
+ "view": {
+  "center": [
+   24.0,
+   38.3
+  ],
+  "zoom": 5.7,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.637,
+   "lon": 22.729,
+   "region": "Argos",
+   "about": "The city where the whole play takes place, at Agamemnon’s grave and then at the palace. Aeschylus puts the palace here; Homer puts it at Mycenae.",
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c003-p0057"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "inachus",
+   "name": "River Inachos",
+   "lat": 37.62,
+   "lon": 22.71,
+   "region": "Argos",
+   "about": "The river of Argos, to which Orestes dedicates a lock of hair.",
+   "approx": true,
+   "named": [],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "phocis",
+   "name": "Phocis",
+   "lat": 38.56,
+   "lon": 22.45,
+   "region": "Phocis and Delphi",
+   "about": "The district around Mount Parnassus where Orestes grew up in the house of Strophius.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0010",
+    "c003-p0002"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi (Pytho)",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Phocis and Delphi",
+   "about": "Apollo’s oracle. Pytho is its old name.",
+   "named": [
+    "c003-p0249"
+   ],
+   "first": "c003-p0249"
+  },
+  {
+   "id": "daulis",
+   "name": "Daulis",
+   "lat": 38.51,
+   "lon": 22.73,
+   "region": "Phocis and Delphi",
+   "about": "A town in Phocis, which the disguised Orestes claims as his people’s.",
+   "named": [
+    "c003-p0192"
+   ],
+   "first": "c003-p0192"
+  },
+  {
+   "id": "parnassus",
+   "name": "Mount Parnassus",
+   "lat": 38.535,
+   "lon": 22.62,
+   "region": "Phocis and Delphi",
+   "about": "The mountain above Delphi.",
+   "named": [
+    "c003-p0168"
+   ],
+   "first": "c003-p0168"
+  },
+  {
+   "id": "troy",
+   "name": "Troy (Ilion)",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "Troy and beyond",
+   "about": "Priam’s city, which Agamemnon took after ten years of war.",
+   "major": true,
+   "named": [
+    "c003-p0079"
+   ],
+   "first": "c003-p0079"
+  },
+  {
+   "id": "lycia",
+   "name": "Lycia",
+   "lat": 36.5,
+   "lon": 29.6,
+   "region": "Troy and beyond",
+   "about": "A land in the southwest of Asia Minor, whose men fought for Troy.",
+   "approx": true,
+   "named": [
+    "c003-p0089"
+   ],
+   "first": "c003-p0089"
+  },
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.92,
+   "lon": 25.24,
+   "region": "Islands",
+   "about": "An Aegean island, remembered in the Chorus’s song for an old and terrible crime.",
+   "named": [
+    "c003-p0179"
+   ],
+   "first": "c003-p0179"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.2,
+   "lon": 24.9,
+   "region": "Islands",
+   "about": "The island ruled by Minos, whose golden rings the song mentions.",
+   "named": [
+    "c003-p0177"
+   ],
+   "first": "c003-p0177"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "argos"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "route",
+   "route": [
+    "phocis",
+    "argos"
+   ],
+   "label": "Orestes comes home from Phocis"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "phocis"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "inachus"
+  },
+  {
+   "at": "c003-p0079",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c003-p0089",
+   "kind": "mention",
+   "place": "lycia"
+  },
+  {
+   "at": "c003-p0168",
+   "kind": "mention",
+   "place": "parnassus"
+  },
+  {
+   "at": "c003-p0177",
+   "kind": "mention",
+   "place": "crete"
+  },
+  {
+   "at": "c003-p0179",
+   "kind": "mention",
+   "place": "lemnos"
+  },
+  {
+   "at": "c003-p0192",
+   "kind": "mention",
+   "place": "daulis"
+  },
+  {
+   "at": "c003-p0249",
+   "kind": "mention",
+   "place": "delphi"
+  },
+  {
+   "at": "c003-p0290",
+   "kind": "route",
+   "route": [
+    "argos",
+    "delphi"
+   ],
+   "label": "The road to Apollo’s shrine"
+  }
+ ]
+}

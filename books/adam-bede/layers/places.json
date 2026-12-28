@@ -1,0 +1,713 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The invented counties of Loamshire and Stonyshire in the English Midlands, and the roads out of them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hayslope",
+ "trail": false,
+ "author": "Eliot",
+ "view": {
+  "center": [
+   -1.6,
+   52.7
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hayslope",
+   "name": "Hayslope",
+   "lat": 53.0,
+   "lon": -1.828,
+   "region": "Loamshire",
+   "about": "The village in rich, leafy Loamshire where Adam lives. Invented; often identified with Ellastone in Staffordshire.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c005-p0002",
+    "c008-p0010",
+    "c009-p0002",
+    "c012-p0003",
+    "c015-p0003",
+    "c016-p0005",
+    "c017-p0003",
+    "c018-p0055",
+    "c019-p0002",
+    "c022-p0001",
+    "c027-p0001",
+    "c036-p0011",
+    "c037-p0002",
+    "c038-p0002",
+    "c039-p0031",
+    "c040-p0035",
+    "c043-p0002",
+    "c044-p0002",
+    "c045-p0003",
+    "c048-p0024",
+    "c050-p0020",
+    "c051-p0025",
+    "c053-p0010",
+    "c055-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "hallfarm",
+   "name": "The Hall Farm",
+   "lat": 52.992,
+   "lon": -1.815,
+   "region": "Loamshire",
+   "about": "The Poysers’ farm, once a manor house. Invented; placed by Hayslope.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0011",
+    "c003-p0001",
+    "c005-p0025",
+    "c006-h",
+    "c009-p0003",
+    "c010-p0026",
+    "c011-p0007",
+    "c012-p0025",
+    "c014-p0010",
+    "c018-p0086",
+    "c019-p0007",
+    "c020-h",
+    "c021-p0001",
+    "c026-p0042",
+    "c027-p0004",
+    "c030-p0052",
+    "c032-p0008",
+    "c033-p0010",
+    "c034-p0011",
+    "c038-p0001",
+    "c039-p0047",
+    "c040-p0010",
+    "c041-p0026",
+    "c045-p0036",
+    "c046-p0013",
+    "c048-p0003",
+    "c049-h",
+    "c050-p0002",
+    "c051-p0001",
+    "c052-p0036",
+    "c053-p0001",
+    "c056-p0029"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "chase",
+   "name": "Donnithorne Chase",
+   "lat": 52.99,
+   "lon": -1.845,
+   "region": "Loamshire",
+   "about": "The squire’s house, park, and woods. Invented; placed by Hayslope.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0013",
+    "c005-p0056",
+    "c007-p0019",
+    "c009-p0002",
+    "c012-p0018",
+    "c013-p0003",
+    "c014-p0025",
+    "c015-p0003",
+    "c020-p0054",
+    "c022-p0001",
+    "c026-p0041",
+    "c027-p0002",
+    "c028-p0006",
+    "c029-p0011",
+    "c030-p0005",
+    "c031-p0034",
+    "c032-p0001",
+    "c033-p0001",
+    "c037-p0004",
+    "c038-p0032",
+    "c040-p0004",
+    "c044-p0002",
+    "c048-p0001",
+    "c055-p0002"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "broxton",
+   "name": "Broxton",
+   "lat": 53.008,
+   "lon": -1.808,
+   "region": "Loamshire",
+   "about": "The next village, where the Irwines live at the parsonage. Invented; placed roughly.",
+   "approx": true,
+   "named": [
+    "c004-p0061",
+    "c005-p0001",
+    "c009-p0002",
+    "c013-p0020",
+    "c016-p0005",
+    "c017-p0001",
+    "c022-p0001",
+    "c026-p0020",
+    "c027-p0001",
+    "c031-p0013",
+    "c037-p0004",
+    "c039-p0001",
+    "c040-p0035",
+    "c041-p0005"
+   ],
+   "first": "c004-p0061"
+  },
+  {
+   "id": "treddleston",
+   "name": "Treddleston",
+   "lat": 52.975,
+   "lon": -1.86,
+   "region": "Loamshire",
+   "about": "The nearest market town. Invented; placed roughly.",
+   "approx": true,
+   "named": [
+    "c002-p0009",
+    "c004-p0006",
+    "c005-p0025",
+    "c006-p0007",
+    "c010-p0012",
+    "c011-p0014",
+    "c015-p0002",
+    "c016-p0025",
+    "c017-p0013",
+    "c018-p0050",
+    "c020-p0054",
+    "c021-p0001",
+    "c022-p0021",
+    "c027-p0004",
+    "c030-p0032",
+    "c031-p0013",
+    "c032-p0002",
+    "c035-p0003",
+    "c038-p0033",
+    "c040-p0026",
+    "c044-p0008",
+    "c049-p0006",
+    "c051-p0024"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "rosseter",
+   "name": "Rosseter",
+   "lat": 52.952,
+   "lon": -1.865,
+   "region": "Loamshire",
+   "about": "A larger town, with shops and tradesmen. Invented; placed roughly.",
+   "approx": true,
+   "named": [
+    "c002-p0006",
+    "c006-p0038",
+    "c011-p0011",
+    "c020-p0085",
+    "c021-p0040",
+    "c022-p0003",
+    "c025-p0001",
+    "c026-p0041",
+    "c036-p0011",
+    "c044-p0008"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "oakbourne",
+   "name": "Oakbourne",
+   "lat": 53.017,
+   "lon": -1.732,
+   "region": "Stonyshire",
+   "about": "A town within sight of the hills, on the way to Snowfield. Invented; often identified with Ashbourne.",
+   "approx": true,
+   "named": [
+    "c011-p0014",
+    "c036-p0002",
+    "c038-p0009",
+    "c053-p0003",
+    "c054-p0006"
+   ],
+   "first": "c011-p0014"
+  },
+  {
+   "id": "snowfield",
+   "name": "Snowfield",
+   "lat": 53.082,
+   "lon": -1.574,
+   "region": "Stonyshire",
+   "about": "Dinah’s bleak mill town in stony hill country. Invented; often identified with Wirksworth.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c008-p0003",
+    "c010-p0037",
+    "c011-p0014",
+    "c014-p0012",
+    "c015-p0017",
+    "c030-p0053",
+    "c035-p0001",
+    "c037-p0005",
+    "c038-p0001",
+    "c039-p0009",
+    "c049-p0007",
+    "c052-p0008",
+    "c053-p0003",
+    "c054-p0005"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "stoniton",
+   "name": "Stoniton",
+   "lat": 52.922,
+   "lon": -1.478,
+   "region": "Stonyshire",
+   "about": "The county town of Stonyshire, where coaches stop. Invented; often identified with Derby.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0062",
+    "c006-p0022",
+    "c022-p0013",
+    "c035-p0010",
+    "c036-p0002",
+    "c038-p0033",
+    "c039-p0009",
+    "c040-p0001",
+    "c041-p0001",
+    "c043-p0005",
+    "c044-p0021",
+    "c045-p0001",
+    "c046-p0001",
+    "c047-p0002",
+    "c048-p0003"
+   ],
+   "first": "c004-p0062"
+  },
+  {
+   "id": "eagledale",
+   "name": "Eagledale",
+   "lat": 53.06,
+   "lon": -1.783,
+   "region": "Stonyshire",
+   "about": "A valley of rocks and caves where there is fishing. Invented; often identified with Dovedale.",
+   "approx": true,
+   "named": [
+    "c012-p0002",
+    "c016-p0038",
+    "c018-p0085",
+    "c020-p0045"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "cromford",
+   "name": "Cromford",
+   "lat": 53.108,
+   "lon": -1.561,
+   "region": "Stonyshire",
+   "about": "The Derbyshire village of Arkwright’s cotton mills.",
+   "named": [
+    "c001-p0040"
+   ],
+   "first": "c001-p0040"
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.8,
+   "lon": -1.549,
+   "region": "Farther off",
+   "about": "A big Yorkshire town where Dinah has Methodist friends.",
+   "named": [
+    "c008-p0024",
+    "c030-p0053",
+    "c038-p0020",
+    "c040-p0024",
+    "c045-p0008"
+   ],
+   "first": "c008-p0024"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester",
+   "lat": 52.635,
+   "lon": -1.133,
+   "region": "The road south",
+   "about": "A county town on the road south.",
+   "named": [
+    "c035-p0017",
+    "c036-p0019"
+   ],
+   "first": "c035-p0017"
+  },
+  {
+   "id": "hinckley",
+   "name": "Hinckley",
+   "lat": 52.541,
+   "lon": -1.374,
+   "region": "The road south",
+   "about": "A small town near the Warwickshire border.",
+   "named": [
+    "c036-p0020"
+   ],
+   "first": "c036-p0002"
+  },
+  {
+   "id": "stratford",
+   "name": "Stratford-on-Avon",
+   "lat": 52.192,
+   "lon": -1.707,
+   "region": "The road south",
+   "about": "Shakespeare’s town, on the Avon in Warwickshire.",
+   "named": [
+    "c036-p0020",
+    "c037-p0026"
+   ],
+   "first": "c036-p0002"
+  },
+  {
+   "id": "stonystratford",
+   "name": "Stony Stratford",
+   "lat": 52.056,
+   "lon": -0.855,
+   "region": "The road south",
+   "about": "A coaching town on the London road in Buckinghamshire.",
+   "named": [
+    "c036-p0020"
+   ],
+   "first": "c036-p0002"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.481,
+   "lon": -0.608,
+   "region": "The road south",
+   "about": "The town below the royal castle, west of London.",
+   "major": true,
+   "named": [
+    "c012-p0018",
+    "c035-p0010",
+    "c036-p0007",
+    "c037-p0002",
+    "c038-p0034",
+    "c044-p0006",
+    "c045-p0059"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.406,
+   "lon": -2.991,
+   "region": "Farther off",
+   "about": "The great port where boats from Ireland come in.",
+   "named": [
+    "c040-p0003",
+    "c044-p0001"
+   ],
+   "first": "c040-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c001-p0040",
+   "kind": "mention",
+   "place": "cromford"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "broxton"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c008-p0024",
+   "kind": "mention",
+   "place": "leeds"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "chase"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "broxton"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c020-p0045",
+   "kind": "mention",
+   "place": "eagledale"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "chase"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "chase"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c030-p0053",
+   "kind": "mention",
+   "place": "leeds"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c035-p0010",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c036-p0002",
+   "kind": "scene",
+   "place": "stoniton"
+  },
+  {
+   "at": "c036-p0002",
+   "kind": "route",
+   "route": [
+    "treddleston",
+    "oakbourne",
+    "stoniton",
+    "leicester",
+    "hinckley",
+    "stratford",
+    "stonystratford",
+    "windsor"
+   ],
+   "label": "Hetty’s journey south"
+  },
+  {
+   "at": "c036-p0020",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c036-p0020",
+   "kind": "scene",
+   "place": "windsor"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "windsor"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c038-p0010",
+   "kind": "route",
+   "route": [
+    "hayslope",
+    "oakbourne",
+    "snowfield",
+    "oakbourne",
+    "stoniton"
+   ],
+   "label": "Adam’s search"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "broxton"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "broxton"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "stoniton"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c044-p0009",
+   "kind": "route",
+   "route": [
+    "liverpool",
+    "chase"
+   ],
+   "label": "Arthur comes home"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "stoniton"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "chase"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "hallfarm"
+  },
+  {
+   "at": "c054-p0005",
+   "kind": "route",
+   "route": [
+    "hayslope",
+    "oakbourne",
+    "snowfield"
+   ],
+   "label": "Adam rides to Snowfield"
+  },
+  {
+   "at": "c054-p0010",
+   "kind": "scene",
+   "place": "snowfield"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "hayslope"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "hayslope"
+  }
+ ]
+}
