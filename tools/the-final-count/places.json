@@ -1,0 +1,489 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "author": "McNeile",
+ "description": "From a Kensington laboratory and the streets of Mayfair to the cliffs of west Cornwall.",
+ "start": "princes",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -2.6,
+   51.1
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "country",
+   "South and north",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "cornwall",
+   "West Cornwall",
+   [
+    "Cornwall"
+   ]
+  ],
+  [
+   "abroad",
+   "Farther off",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "princes",
+   "name": "Prince’s, Piccadilly",
+   "lat": 51.5089,
+   "lon": -0.1365,
+   "region": "London",
+   "names": [
+    "Prince’s"
+   ],
+   "about": "The restaurant where Stockton dines with Gaunt.",
+   "zoom": 14
+  },
+  {
+   "id": "clarges",
+   "name": "Clarges Street",
+   "lat": 51.5068,
+   "lon": -0.1442,
+   "region": "London",
+   "names": [
+    "Clarges Street"
+   ],
+   "about": "Where Stockton and Sinclair have their rooms.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "kensington",
+   "name": "Gaunt’s rooms, Kensington",
+   "lat": 51.4995,
+   "lon": -0.1925,
+   "region": "London",
+   "names": [
+    "Kensington"
+   ],
+   "about": "Robin Gaunt’s sitting room and laboratory.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "waroffice",
+   "name": "The War Office",
+   "lat": 51.506,
+   "lon": -0.1262,
+   "region": "London",
+   "names": [
+    "War Office"
+   ],
+   "about": "Army headquarters in Whitehall.",
+   "zoom": 15
+  },
+  {
+   "id": "brook",
+   "name": "Drummond’s house, Brook Street",
+   "lat": 51.5128,
+   "lon": -0.1478,
+   "region": "London",
+   "names": [
+    "Brook Street"
+   ],
+   "about": "Drummond’s house in Mayfair.",
+   "zoom": 15,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "peckham",
+   "name": "The Three Cows, Peckham",
+   "lat": 51.474,
+   "lon": -0.069,
+   "region": "London",
+   "names": [
+    "Peckham"
+   ],
+   "about": "A crowded public house south of the river.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "ashworth",
+   "name": "Ashworth Gardens",
+   "lat": 51.5285,
+   "lon": -0.1345,
+   "region": "London",
+   "names": [
+    "Ashworth Gardens"
+   ],
+   "about": "A dingy street up Euston way (invented).",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "eaton",
+   "name": "Eaton Square",
+   "lat": 51.4965,
+   "lon": -0.153,
+   "region": "London",
+   "names": [
+    "Eaton Square"
+   ],
+   "about": "Sir John Dallas’s house and laboratory.",
+   "zoom": 15
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.896,
+   "lon": -1.404,
+   "region": "Country",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port where the Hermione calls.",
+   "zoom": 7
+  },
+  {
+   "id": "paignton",
+   "name": "Goodrington Sands, Paignton",
+   "lat": 50.424,
+   "lon": -3.561,
+   "region": "Country",
+   "names": [
+    "Paignton",
+    "Goodrington Sands"
+   ],
+   "about": "A beach on the Devon coast.",
+   "zoom": 7
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.723,
+   "lon": -3.53,
+   "region": "Country",
+   "names": [
+    "Exeter"
+   ],
+   "about": "A night’s halt on the drive west.",
+   "zoom": 7
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.995,
+   "region": "Country",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The port from which the Megalithic sails.",
+   "zoom": 7
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "Cornwall",
+   "names": [
+    "Penzance"
+   ],
+   "about": "The base for searching the far west.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "stives",
+   "name": "St. Ives",
+   "lat": 50.211,
+   "lon": -5.48,
+   "region": "Cornwall",
+   "names": [
+    "St. Ives"
+   ],
+   "about": "One end of the line the friends draw across Cornwall.",
+   "zoom": 7
+  },
+  {
+   "id": "gurnard",
+   "name": "Gurnard’s Head",
+   "lat": 50.1925,
+   "lon": -5.599,
+   "region": "Cornwall",
+   "names": [
+    "Gurnard’s Head"
+   ],
+   "about": "A headland on the north coast.",
+   "zoom": 7
+  },
+  {
+   "id": "blackmine",
+   "name": "Black Mine",
+   "lat": 50.17,
+   "lon": -5.622,
+   "region": "Cornwall",
+   "names": [
+    "Black Mine"
+   ],
+   "about": "A tin mine on the cliffs, lately reopened (invented).",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "landsend",
+   "name": "Land’s End",
+   "lat": 50.066,
+   "lon": -5.714,
+   "region": "Cornwall",
+   "names": [
+    "Land’s End"
+   ],
+   "about": "The western tip of England.",
+   "zoom": 7
+  },
+  {
+   "id": "gallipoli",
+   "name": "Gallipoli",
+   "lat": 40.24,
+   "lon": 26.29,
+   "region": "Abroad",
+   "names": [
+    "Gallipoli"
+   ],
+   "about": "The Turkish peninsula where Ganton’s sons died.",
+   "zoom": 5
+  },
+  {
+   "id": "azores",
+   "name": "The Azores",
+   "lat": 38.5,
+   "lon": -28.0,
+   "region": "Abroad",
+   "names": [
+    "Azores"
+   ],
+   "about": "Portuguese islands in the Atlantic.",
+   "zoom": 5
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "I was dining at Prince’s",
+   "princes"
+  ],
+  [
+   2,
+   "We were hurtling West in a taxi",
+   "kensington"
+  ],
+  [
+   2,
+   "The car pulled up at the door of my rooms",
+   "clarges"
+  ],
+  [
+   3,
+   "I accordingly went, there to find",
+   "waroffice"
+  ],
+  [
+   3,
+   "I found him in his rooms consuming",
+   "clarges"
+  ],
+  [
+   3,
+   "as we sat in Drummond’s study",
+   "brook"
+  ],
+  [
+   4,
+   null,
+   "peckham"
+  ],
+  [
+   4,
+   "at the corner of Ashworth Gardens a figure",
+   "ashworth"
+  ],
+  [
+   4,
+   "The car pulled up in front of his house",
+   "brook"
+  ],
+  [
+   6,
+   "Number 13 was typical",
+   "ashworth"
+  ],
+  [
+   7,
+   null,
+   "ashworth"
+  ],
+  [
+   8,
+   null,
+   "eaton"
+  ],
+  [
+   8,
+   "A fisherman named Daniel Coblen",
+   "paignton"
+  ],
+  [
+   8,
+   "steamed into Southampton Water",
+   "southampton"
+  ],
+  [
+   9,
+   "asking me to go round to his house",
+   "brook"
+  ],
+  [
+   9,
+   "spent the night in Exeter",
+   "exeter"
+  ],
+  [
+   9,
+   "arrived at Penzance and took rooms",
+   "penzance"
+  ],
+  [
+   9,
+   "We had reached the top of the tor",
+   "blackmine"
+  ],
+  [
+   9,
+   "when I returned to the hotel about teatime",
+   "penzance"
+  ],
+  [
+   9,
+   "It was ten o’clock when we reached a spot",
+   "blackmine"
+  ],
+  [
+   10,
+   null,
+   "blackmine"
+  ],
+  [
+   13,
+   "And so we returned to the hotel",
+   "penzance"
+  ],
+  [
+   13,
+   "It was half-past five when we arrived",
+   "brook"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "We were hurtling West in a taxi",
+   [
+    "clarges",
+    "kensington"
+   ],
+   "The dash to Gaunt’s rooms"
+  ],
+  [
+   4,
+   "Victoria Station, mate",
+   [
+    "peckham",
+    "ashworth"
+   ],
+   "By taxi from Peckham"
+  ],
+  [
+   9,
+   "We went in the Hispano",
+   [
+    "brook",
+    "exeter",
+    "penzance"
+   ],
+   "The drive to Cornwall"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "sons in Gallipoli",
+   "gallipoli"
+  ],
+  [
+   8,
+   "failed to arrive at the Azores",
+   "azores"
+  ],
+  [
+   9,
+   "the bit about Land’s End",
+   "landsend"
+  ],
+  [
+   9,
+   "to Mount’s Bay",
+   "stives"
+  ],
+  [
+   9,
+   "stretch of coast on each side of Gurnard’s Head",
+   "gurnard"
+  ],
+  [
+   13,
+   "sails today from Liverpool",
+   "liverpool"
+  ]
+ ],
+ "ai": true,
+ "licence": "CC-BY-4.0"
+}
