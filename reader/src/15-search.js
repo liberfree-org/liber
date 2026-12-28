@@ -256,7 +256,7 @@
     }
     var home = shelfHref();
     if (home) {
-      var sh = el("a", "lx-shelf", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+      var sh = el("a", "lx-shelf lx-to-shelf", '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v15M9 4v15M13.5 5.2l3.8 13.6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
       sh.href = home; sh.setAttribute("aria-label", "Your shelf"); sh.title = "Your shelf";
       sh.style.cssText = "display:inline-flex;align-items:center;padding:0.55rem 0.5rem;border-radius:0.5rem;color:var(--accent)";
       nav.appendChild(sh);
