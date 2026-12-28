@@ -1,0 +1,423 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of burglars and stockbrokers, with journeys to Epsom and Huntingdon.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hatton",
+ "trail": false,
+ "author": "Wallace",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hatton",
+   "name": "Hatton Garden",
+   "lat": 51.52,
+   "lon": -0.1083,
+   "region": "London",
+   "about": "London’s diamond quarter.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c007-p0022",
+    "c009-p0138",
+    "c011-p0098",
+    "c012-p0002"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "holborn",
+   "name": "Holborn",
+   "lat": 51.5176,
+   "lon": -0.1185,
+   "region": "London",
+   "about": "A busy street and district between the West End and the City.",
+   "zoom": 15,
+   "named": [
+    "c001-p0003"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "portland",
+   "name": "Portland Square",
+   "lat": 51.5215,
+   "lon": -0.146,
+   "region": "London",
+   "about": "Where the Cathcarts live. The square is placed roughly, in the Portland Place district.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c003-p0004",
+    "c009-p0053"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "stjohns",
+   "name": "St. John’s Wood",
+   "lat": 51.532,
+   "lon": -0.174,
+   "region": "London",
+   "about": "A leafy district northwest of the center, where Gilbert has his house.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0066",
+    "c004-p0072",
+    "c005-p0088",
+    "c008-p0054",
+    "c010-p0005",
+    "c016-p0001"
+   ],
+   "first": "c002-p0066"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Street",
+   "lat": 51.5067,
+   "lon": -0.139,
+   "region": "London",
+   "about": "A West End street known for its clubs.",
+   "zoom": 15,
+   "named": [
+    "c002-p0095"
+   ],
+   "first": "c002-p0095"
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross",
+   "lat": 51.5308,
+   "lon": -0.1238,
+   "region": "London",
+   "about": "The terminus for trains to Yorkshire and the north.",
+   "zoom": 15,
+   "named": [
+    "c004-p0070"
+   ],
+   "first": "c004-p0070"
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross Station",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "A main railway station in the heart of London.",
+   "zoom": 15,
+   "named": [
+    "c005-p0047"
+   ],
+   "first": "c005-p0047"
+  },
+  {
+   "id": "charingrd",
+   "name": "Charing Cross Road",
+   "lat": 51.5133,
+   "lon": -0.129,
+   "region": "London",
+   "about": "Wallis lives in a small street off it.",
+   "zoom": 15,
+   "named": [
+    "c007-p0082",
+    "c011-p0001"
+   ],
+   "first": "c007-p0082"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5027,
+   "lon": -0.1245,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police.",
+   "zoom": 15,
+   "named": [
+    "c007-p0052",
+    "c011-p0002"
+   ],
+   "first": "c007-p0052"
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.532,
+   "lon": -0.08,
+   "region": "London",
+   "about": "An East End district where the musicians live.",
+   "zoom": 14,
+   "named": [
+    "c009-p0028"
+   ],
+   "first": "c009-p0028"
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lat": 51.443,
+   "lon": -0.152,
+   "region": "London",
+   "about": "A south London suburb.",
+   "zoom": 13,
+   "named": [
+    "c002-p0074",
+    "c006-p0016"
+   ],
+   "first": "c002-p0062"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A hilly district of north London.",
+   "zoom": 13,
+   "named": [
+    "c011-p0042"
+   ],
+   "first": "c011-p0042"
+  },
+  {
+   "id": "chalkfarm",
+   "name": "Chalk Farm Station",
+   "lat": 51.5441,
+   "lon": -0.1538,
+   "region": "London",
+   "about": "An Underground station in north London.",
+   "zoom": 15,
+   "named": [
+    "c011-p0043"
+   ],
+   "first": "c011-p0043"
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom Downs",
+   "lat": 51.313,
+   "lon": -0.256,
+   "region": "England",
+   "about": "The racecourse where the Derby is run.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0026",
+    "c007-p0018",
+    "c009-p0022"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "sutton",
+   "name": "Sutton",
+   "lat": 51.3618,
+   "lon": -0.1945,
+   "region": "England",
+   "about": "A town on the road from Epsom to London.",
+   "zoom": 12,
+   "named": [
+    "c002-p0062"
+   ],
+   "first": "c002-p0062"
+  },
+  {
+   "id": "doncaster",
+   "name": "Doncaster",
+   "lat": 53.5228,
+   "lon": -1.1285,
+   "region": "England",
+   "about": "A Yorkshire railway and racing town.",
+   "zoom": 9,
+   "named": [
+    "c009-p0039"
+   ],
+   "first": "c009-p0039"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.9921,
+   "lon": -1.5418,
+   "region": "England",
+   "about": "A Yorkshire spa town.",
+   "zoom": 9,
+   "named": [
+    "c004-p0070"
+   ],
+   "first": "c004-p0070"
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.8008,
+   "lon": -1.5491,
+   "region": "England",
+   "about": "The great city of the West Riding of Yorkshire.",
+   "zoom": 9,
+   "named": [
+    "c003-p0052",
+    "c004-p0054",
+    "c015-p0057"
+   ],
+   "first": "c003-p0052"
+  },
+  {
+   "id": "huntingdon",
+   "name": "Huntingdon",
+   "lat": 52.331,
+   "lon": -0.186,
+   "region": "England",
+   "about": "A county town north of Cambridge. Sir John’s house is nearby.",
+   "zoom": 10,
+   "named": [
+    "c013-p0025",
+    "c014-p0001"
+   ],
+   "first": "c013-p0025"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "hatton"
+  },
+  {
+   "at": "c002-p0012",
+   "kind": "scene",
+   "place": "epsom"
+  },
+  {
+   "at": "c002-p0062",
+   "kind": "route",
+   "route": [
+    "epsom",
+    "sutton",
+    "balham"
+   ],
+   "label": "The drive back from the Derby"
+  },
+  {
+   "at": "c002-p0095",
+   "kind": "mention",
+   "place": "stjames"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c003-p0052",
+   "kind": "mention",
+   "place": "leeds"
+  },
+  {
+   "at": "c004-p0070",
+   "kind": "scene",
+   "place": "kingscross"
+  },
+  {
+   "at": "c004-p0070",
+   "kind": "mention",
+   "place": "harrogate"
+  },
+  {
+   "at": "c005-p0048",
+   "kind": "scene",
+   "place": "charingx"
+  },
+  {
+   "at": "c007-p0082",
+   "kind": "scene",
+   "place": "charingrd"
+  },
+  {
+   "at": "c009-p0057",
+   "kind": "mention",
+   "place": "doncaster"
+  },
+  {
+   "at": "c009-p0087",
+   "kind": "scene",
+   "place": "hoxton"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c011-p0042",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c013-p0025",
+   "kind": "scene",
+   "place": "huntingdon"
+  },
+  {
+   "at": "c013-p0025",
+   "kind": "route",
+   "route": [
+    "kingscross",
+    "huntingdon"
+   ],
+   "label": "Jack’s journey to Sir John"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "stjohns"
+  }
+ ]
+}

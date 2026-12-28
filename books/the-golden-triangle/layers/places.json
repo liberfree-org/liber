@@ -1,0 +1,379 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Wartime Paris, the Seine toward Normandy, and the Salonica of Coralie’s youth.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "raynouard",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "center": [
+   2.0,
+   48.9
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "raynouard",
+   "name": "Rue Raynouard, Passy",
+   "lat": 48.855,
+   "lon": 2.281,
+   "region": "Paris",
+   "about": "The Essarès house and its terraced garden running down to the Seine.",
+   "major": true,
+   "named": [
+    "c003-p0014",
+    "c005-p0095",
+    "c006-p0013",
+    "c007-p0001",
+    "c008-p0101",
+    "c009-p0002",
+    "c010-p0016",
+    "c011-p0012",
+    "c014-p0170",
+    "c015-p0116",
+    "c016-p0029",
+    "c018-p0060",
+    "c019-p0001"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "guimard",
+   "name": "Rue Guimard, Passy",
+   "lat": 48.856,
+   "lon": 2.278,
+   "region": "Paris",
+   "about": "A small street in Passy.",
+   "approx": true,
+   "named": [
+    "c016-p0025",
+    "c017-p0190",
+    "c019-p0020"
+   ],
+   "first": "c016-p0025"
+  },
+  {
+   "id": "montmorency",
+   "name": "Boulevard de Montmorency",
+   "lat": 48.852,
+   "lon": 2.261,
+   "region": "Paris",
+   "about": "A boulevard at Auteuil, on the western side of Paris.",
+   "approx": true,
+   "named": [
+    "c017-p0211",
+    "c018-p0160",
+    "c019-p0020"
+   ],
+   "first": "c017-p0211"
+  },
+  {
+   "id": "elysees",
+   "name": "Hospital, Avenue des Champs-Élysées",
+   "lat": 48.871,
+   "lon": 2.303,
+   "region": "Paris",
+   "about": "The hospital where Coralie nurses, a short walk from the square by the Musée Galliéra.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0003",
+    "c003-p0003",
+    "c006-p0077",
+    "c008-p0025",
+    "c009-p0002",
+    "c019-p0154"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "neuilly",
+   "name": "Convalescent home, Neuilly",
+   "lat": 48.878,
+   "lon": 2.27,
+   "region": "Paris",
+   "about": "The home for convalescent patients on the Boulevard Maillot, facing the Bois de Boulogne.",
+   "approx": true,
+   "named": [
+    "c001-p0072",
+    "c002-p0118",
+    "c008-p0101",
+    "c015-p0019"
+   ],
+   "first": "c001-p0072"
+  },
+  {
+   "id": "stlazare",
+   "name": "Gare Saint-Lazare",
+   "lat": 48.876,
+   "lon": 2.325,
+   "region": "Paris",
+   "about": "The Paris station for trains toward Normandy.",
+   "named": [
+    "c014-p0194",
+    "c015-p0149"
+   ],
+   "first": "c014-p0194"
+  },
+  {
+   "id": "mantes",
+   "name": "Mantes",
+   "lat": 48.99,
+   "lon": 1.717,
+   "region": "Seine",
+   "about": "A town on the Seine west of Paris.",
+   "major": true,
+   "named": [
+    "c014-p0192",
+    "c015-p0001",
+    "c017-p0062"
+   ],
+   "first": "c014-p0192"
+  },
+  {
+   "id": "rosny",
+   "name": "Rosny",
+   "lat": 48.999,
+   "lon": 1.632,
+   "region": "Seine",
+   "about": "A village below a steep hill, where the road meets the river.",
+   "named": [
+    "c015-p0062"
+   ],
+   "first": "c015-p0062"
+  },
+  {
+   "id": "bonnieres",
+   "name": "Bonnières",
+   "lat": 49.036,
+   "lon": 1.577,
+   "region": "Seine",
+   "about": "Where the road rejoins the river after the long loop by La Roche-Guyon.",
+   "named": [
+    "c015-p0062"
+   ],
+   "first": "c015-p0062"
+  },
+  {
+   "id": "vernon",
+   "name": "Vernon",
+   "lat": 49.093,
+   "lon": 1.485,
+   "region": "Seine",
+   "about": "A town farther down the Seine.",
+   "named": [
+    "c015-p0054"
+   ],
+   "first": "c015-p0054"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "Seine",
+   "about": "The great river port of Normandy.",
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "lehavre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "Seine",
+   "about": "The seaport at the mouth of the Seine.",
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Abroad",
+   "about": "Where Patrice goes to a French boarding school as a boy.",
+   "named": [
+    "c003-p0001",
+    "c010-p0030"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "salonica",
+   "name": "Salonica",
+   "lat": 40.64,
+   "lon": 22.944,
+   "region": "Abroad",
+   "about": "The port where Coralie grew up.",
+   "major": true,
+   "named": [
+    "c009-p0017",
+    "c016-p0131"
+   ],
+   "first": "c009-p0017"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "Abroad",
+   "about": "The island from whose cliffs, people say, Arsène Lupin once leapt into the sea.",
+   "named": [
+    "c019-p0206"
+   ],
+   "first": "c019-p0206"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "elysees"
+  },
+  {
+   "at": "c002-p0118",
+   "kind": "scene",
+   "place": "neuilly"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c003-p0048",
+   "kind": "scene",
+   "place": "raynouard"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "neuilly"
+  },
+  {
+   "at": "c006-p0077",
+   "kind": "scene",
+   "place": "elysees"
+  },
+  {
+   "at": "c006-p0095",
+   "kind": "scene",
+   "place": "raynouard"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "mention",
+   "place": "salonica"
+  },
+  {
+   "at": "c014-p0194",
+   "kind": "scene",
+   "place": "stlazare"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "rouen"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "lehavre"
+  },
+  {
+   "at": "c015-p0020",
+   "kind": "route",
+   "route": [
+    "raynouard",
+    "mantes"
+   ],
+   "label": "By car to Mantes"
+  },
+  {
+   "at": "c015-p0030",
+   "kind": "scene",
+   "place": "mantes"
+  },
+  {
+   "at": "c015-p0062",
+   "kind": "scene",
+   "place": "rosny"
+  },
+  {
+   "at": "c015-p0063",
+   "kind": "scene",
+   "place": "bonnieres"
+  },
+  {
+   "at": "c015-p0169",
+   "kind": "scene",
+   "place": "raynouard"
+  },
+  {
+   "at": "c016-p0029",
+   "kind": "scene",
+   "place": "guimard"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "raynouard"
+  },
+  {
+   "at": "c017-p0190",
+   "kind": "scene",
+   "place": "guimard"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "montmorency"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "raynouard"
+  },
+  {
+   "at": "c019-p0206",
+   "kind": "mention",
+   "place": "capri"
+  }
+ ]
+}

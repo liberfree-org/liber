@@ -1,0 +1,440 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Macaulay",
+ "description": "From London and Surrey to the coast of Cornwall and on to Italy. St. Mary’s Bay, where Mrs. Hilary lives, is left off because the book does not say clearly where it is.",
+ "start": "windover",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -1.6,
+   51.0
+  ],
+  "zoom": 5.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "surrey",
+   "Surrey",
+   [
+    "Surrey"
+   ]
+  ],
+  [
+   "cornwall",
+   "Cornwall",
+   [
+    "Cornwall"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "windover",
+   "name": "Windover",
+   "lat": 51.242,
+   "lon": -0.53,
+   "region": "Surrey",
+   "names": [
+    "Windover"
+   ],
+   "about": "The Bendishes’ country house near Merrow. The house is invented and placed roughly.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newlands",
+   "name": "Newlands Corner",
+   "lat": 51.232,
+   "lon": -0.492,
+   "region": "Surrey",
+   "names": [
+    "Newlands Corner",
+    "Merrow Downs"
+   ],
+   "about": "A viewpoint on the North Downs above Guildford.",
+   "zoom": 7
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.236,
+   "lon": -0.57,
+   "region": "Surrey",
+   "names": [
+    "Guildford"
+   ],
+   "about": "The county town near Windover.",
+   "zoom": 7
+  },
+  {
+   "id": "haslemere",
+   "name": "Haslemere",
+   "lat": 51.09,
+   "lon": -0.71,
+   "region": "Surrey",
+   "names": [
+    "Haslemere"
+   ],
+   "about": "A town in southwest Surrey where a summer school is held.",
+   "zoom": 7
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.531,
+   "lon": -0.08,
+   "region": "London",
+   "names": [
+    "Hoxton"
+   ],
+   "about": "The East End district where Pamela lives and works.",
+   "zoom": 12
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.486,
+   "lon": -0.17,
+   "region": "London",
+   "names": [
+    "Chelsea",
+    "Oakley Street"
+   ],
+   "about": "Nan has rooms here, then a favorite district of writers and artists.",
+   "zoom": 12
+  },
+  {
+   "id": "campden",
+   "name": "Campden Hill Square",
+   "lat": 51.506,
+   "lon": -0.205,
+   "region": "London",
+   "names": [
+    "Campden Hill Square"
+   ],
+   "about": "A square in Kensington where Gilbert and Rosalind live.",
+   "zoom": 13
+  },
+  {
+   "id": "highstreet",
+   "name": "Kensington High Street",
+   "lat": 51.501,
+   "lon": -0.192,
+   "region": "London",
+   "names": [
+    "High Street",
+    "Barker’s"
+   ],
+   "about": "Where Mrs. Hilary goes to the sales.",
+   "zoom": 13
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.519,
+   "lon": -0.148,
+   "region": "London",
+   "names": [
+    "Harley Street"
+   ],
+   "about": "The doctors’ street, where Jim lives and works.",
+   "zoom": 13
+  },
+  {
+   "id": "bouverie",
+   "name": "Magpie Alley, off Bouverie Street",
+   "lat": 51.514,
+   "lon": -0.108,
+   "region": "London",
+   "names": [
+    "Magpie Alley",
+    "Bouverie Street",
+    "Red House"
+   ],
+   "about": "The Red House hotel, just south of Fleet Street.",
+   "zoom": 14
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Elsewhere",
+   "names": [
+    "Cambridge"
+   ],
+   "about": "Where Kay is a student.",
+   "zoom": 7
+  },
+  {
+   "id": "marazion",
+   "name": "Marazion",
+   "lat": 50.124,
+   "lon": -5.475,
+   "region": "Cornwall",
+   "names": [
+    "Marazion"
+   ],
+   "about": "A small town facing St. Michael’s Mount, where Nan stays.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "mount",
+   "name": "St. Michael’s Mount",
+   "lat": 50.117,
+   "lon": -5.478,
+   "region": "Cornwall",
+   "names": [
+    "St. Michael’s Mount"
+   ],
+   "about": "A rocky island with a castle, reached by a causeway at low tide.",
+   "zoom": 7
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "Cornwall",
+   "names": [
+    "Penzance"
+   ],
+   "about": "The railway town across the bay from Marazion.",
+   "zoom": 7
+  },
+  {
+   "id": "newlyn",
+   "name": "Newlyn",
+   "lat": 50.106,
+   "lon": -5.551,
+   "region": "Cornwall",
+   "names": [
+    "Newlyn"
+   ],
+   "about": "A fishing port with a well-known colony of painters.",
+   "zoom": 7
+  },
+  {
+   "id": "landsend",
+   "name": "Land’s End",
+   "lat": 50.066,
+   "lon": -5.714,
+   "region": "Cornwall",
+   "names": [
+    "Land’s End",
+    "Sennen",
+    "Sennan Cove"
+   ],
+   "about": "The western tip of England, with Sennen Cove just to the north.",
+   "zoom": 7
+  },
+  {
+   "id": "cadgwith",
+   "name": "Cadgwith",
+   "lat": 49.987,
+   "lon": -5.179,
+   "region": "Cornwall",
+   "names": [
+    "Cadgwith"
+   ],
+   "about": "A fishing cove on the Lizard peninsula.",
+   "zoom": 7
+  },
+  {
+   "id": "helford",
+   "name": "Helford",
+   "lat": 50.093,
+   "lon": -5.134,
+   "region": "Cornwall",
+   "names": [
+    "Helford"
+   ],
+   "about": "A thatched village with a ferry over the Helford River.",
+   "zoom": 7
+  },
+  {
+   "id": "polperro",
+   "name": "Polperro",
+   "lat": 50.331,
+   "lon": -4.519,
+   "region": "Cornwall",
+   "names": [
+    "Polperro"
+   ],
+   "about": "A steep, narrow fishing village on the south coast.",
+   "zoom": 7
+  },
+  {
+   "id": "talland",
+   "name": "Talland Bay",
+   "lat": 50.338,
+   "lon": -4.494,
+   "region": "Cornwall",
+   "names": [
+    "Talland Bay",
+    "Talland"
+   ],
+   "about": "The bay just east of Polperro.",
+   "zoom": 7
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.899,
+   "lon": 12.47,
+   "region": "Italy",
+   "names": [
+    "Rome",
+    "Borgo"
+   ],
+   "about": "The Italian capital; the Borgo is its old quarter beside the Vatican.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.243,
+   "region": "Italy",
+   "names": [
+    "Capri"
+   ],
+   "about": "The island in the Bay of Naples.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "Neville, at five o’clock",
+   "windover"
+  ],
+  [
+   6,
+   "It was a Monday evening",
+   "hoxton"
+  ],
+  [
+   7,
+   "At four o’clock on Thursday",
+   "campden"
+  ],
+  [
+   9,
+   "Today after lunch Barry said",
+   "windover"
+  ],
+  [
+   10,
+   "Nan at Marazion bathed",
+   "marazion"
+  ],
+  [
+   11,
+   "The coast road to Land’s End",
+   "landsend"
+  ],
+  [
+   11,
+   "They had spent an afternoon",
+   "polperro"
+  ],
+  [
+   15,
+   "When they got to Rome",
+   "rome"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "Nan met them at Penzance station",
+   [
+    "penzance",
+    "marazion"
+   ],
+   "From the station to Marazion"
+  ],
+  [
+   11,
+   "The coast road to Land’s End",
+   [
+    "marazion",
+    "newlyn",
+    "landsend"
+   ],
+   "A day’s ride to Land’s End"
+  ],
+  [
+   11,
+   "Next morning they took the road eastward",
+   [
+    "marazion",
+    "cadgwith",
+    "helford",
+    "polperro",
+    "talland"
+   ],
+   "The ride east along the coast"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "Nan was thirty-three and a half",
+   "chelsea"
+  ],
+  [
+   9,
+   "Red House, in Magpie Alley",
+   "bouverie"
+  ]
+ ]
+}

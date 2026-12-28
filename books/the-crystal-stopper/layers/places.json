@@ -1,0 +1,495 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the lake at Enghien through Paris to a cliff in the north, the Riviera, and Italy.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "enghien",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "center": [
+   3.0,
+   47.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "enghien",
+   "name": "Enghien-les-Bains",
+   "lat": 48.97,
+   "lon": 2.306,
+   "region": "Near",
+   "about": "A lakeside spa town north of Paris, where Daubrecq has a villa.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0010",
+    "c003-p0125",
+    "c004-p0013",
+    "c005-p0090",
+    "c006-p0078",
+    "c009-p0100",
+    "c013-p0270"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "lamartine",
+   "name": "Square Lamartine",
+   "lat": 48.866,
+   "lon": 2.277,
+   "region": "Paris",
+   "about": "Where Daubrecq has his house in Paris.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0022",
+    "c003-p0136",
+    "c004-p0016",
+    "c005-p0105",
+    "c006-p0200",
+    "c008-p0076",
+    "c009-p0018",
+    "c011-p0196",
+    "c013-p0269"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "matignon",
+   "name": "Rue Matignon",
+   "lat": 48.871,
+   "lon": 2.313,
+   "region": "Paris",
+   "about": "One of Lupin’s flats.",
+   "zoom": 7,
+   "named": [
+    "c001-p0218",
+    "c002-p0012",
+    "c004-p0083",
+    "c005-p0127"
+   ],
+   "first": "c001-p0218"
+  },
+  {
+   "id": "chateaubriand",
+   "name": "Rue Chateaubriand",
+   "lat": 48.874,
+   "lon": 2.301,
+   "region": "Paris",
+   "about": "Another of Lupin’s flats, near the Arc de Triomphe.",
+   "zoom": 7,
+   "named": [
+    "c002-p0128",
+    "c003-p0127",
+    "c004-p0083",
+    "c005-p0192",
+    "c006-p0073"
+   ],
+   "first": "c002-p0128"
+  },
+  {
+   "id": "clichy",
+   "name": "Place de Clichy",
+   "lat": 48.883,
+   "lon": 2.327,
+   "region": "Paris",
+   "about": "A later home of Lupin’s.",
+   "zoom": 7,
+   "named": [
+    "c006-p0236",
+    "c007-p0054",
+    "c011-p0071",
+    "c012-p0010",
+    "c013-p0048"
+   ],
+   "first": "c006-p0236"
+  },
+  {
+   "id": "prefecture",
+   "name": "Prefecture of Police",
+   "lat": 48.855,
+   "lon": 2.346,
+   "region": "Paris",
+   "about": "The headquarters of the Paris police, where Prasville works.",
+   "zoom": 7,
+   "named": [
+    "c002-p0096"
+   ],
+   "first": "c002-p0096"
+  },
+  {
+   "id": "sante",
+   "name": "The Santé Prison",
+   "lat": 48.834,
+   "lon": 2.34,
+   "region": "Paris",
+   "about": "The prison where the two accused are held.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0016",
+    "c005-p0013",
+    "c009-p0119",
+    "c012-p0022"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "stgermain",
+   "name": "Saint-Germain",
+   "lat": 48.898,
+   "lon": 2.094,
+   "region": "Near",
+   "about": "A town and forest west of Paris.",
+   "zoom": 7,
+   "named": [
+    "c005-p0191",
+    "c006-p0032",
+    "c007-p0092"
+   ],
+   "first": "c005-p0191"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "Near",
+   "about": "The city Lupin makes his headquarters for work in the countryside.",
+   "zoom": 7,
+   "named": [
+    "c007-p0097",
+    "c009-p0001",
+    "c013-p0252"
+   ],
+   "first": "c007-p0097"
+  },
+  {
+   "id": "aumale",
+   "name": "Aumale",
+   "lat": 49.77,
+   "lon": 1.751,
+   "region": "Near",
+   "about": "The station for the Château de Montmaur.",
+   "zoom": 7,
+   "named": [
+    "c007-p0077",
+    "c008-p0080",
+    "c009-p0068"
+   ],
+   "first": "c007-p0077"
+  },
+  {
+   "id": "mortepierre",
+   "name": "Mortepierre",
+   "lat": 49.8,
+   "lon": 1.82,
+   "region": "Near",
+   "about": "A ruined fortress on a cliff above the river Ligier.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c007-p0098",
+    "c009-p0003"
+   ],
+   "first": "c007-p0098"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.703,
+   "lon": 7.266,
+   "region": "South",
+   "about": "A city on the Riviera, where Daubrecq has a villa.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0126",
+    "c005-p0033",
+    "c008-p0121",
+    "c010-p0001",
+    "c011-p0013",
+    "c012-p0002",
+    "c013-p0208"
+   ],
+   "first": "c002-p0126"
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "South",
+   "about": "The resort in Monaco.",
+   "zoom": 7,
+   "named": [
+    "c009-p0220",
+    "c010-p0074",
+    "c011-p0029"
+   ],
+   "first": "c009-p0220"
+  },
+  {
+   "id": "sanremo",
+   "name": "San Remo",
+   "lat": 43.816,
+   "lon": 7.777,
+   "region": "South",
+   "about": "A resort on the Italian coast.",
+   "zoom": 7,
+   "named": [
+    "c009-p0238",
+    "c010-p0076",
+    "c011-p0048"
+   ],
+   "first": "c009-p0222"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.933,
+   "region": "South",
+   "about": "The great Italian port.",
+   "zoom": 7,
+   "named": [
+    "c009-p0251",
+    "c010-p0077"
+   ],
+   "first": "c009-p0251"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.297,
+   "lon": 5.381,
+   "region": "South",
+   "about": "The chief city of Daubrecq’s part of France.",
+   "zoom": 7,
+   "named": [
+    "c006-p0203",
+    "c009-p0209"
+   ],
+   "first": "c006-p0203"
+  },
+  {
+   "id": "stourbridge",
+   "name": "Stourbridge",
+   "lat": 52.456,
+   "lon": -2.149,
+   "region": "Far",
+   "about": "A glass-making town in the English Midlands.",
+   "zoom": 7,
+   "named": [
+    "c005-p0102"
+   ],
+   "first": "c005-p0102"
+  },
+  {
+   "id": "brittany",
+   "name": "Brittany",
+   "lat": 48.3,
+   "lon": -3.3,
+   "region": "Far",
+   "about": "A quiet seaside place in the far west of France.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0195",
+    "c007-p0064"
+   ],
+   "first": "c006-p0195"
+  },
+  {
+   "id": "re",
+   "name": "Île de Ré",
+   "lat": 46.19,
+   "lon": -1.4,
+   "region": "Far",
+   "about": "An Atlantic island where convicts waited to be shipped abroad.",
+   "zoom": 7,
+   "named": [
+    "c013-p0276"
+   ],
+   "first": "c013-p0276"
+  },
+  {
+   "id": "algeria",
+   "name": "Algeria",
+   "lat": 36.4,
+   "lon": 3.0,
+   "region": "Far",
+   "about": "Then ruled by France.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c013-p0280"
+   ],
+   "first": "c013-p0280"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "enghien"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c003-p0127",
+   "kind": "scene",
+   "place": "chateaubriand"
+  },
+  {
+   "at": "c005-p0033",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c005-p0102",
+   "kind": "mention",
+   "place": "stourbridge"
+  },
+  {
+   "at": "c005-p0191",
+   "kind": "scene",
+   "place": "stgermain"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c006-p0195",
+   "kind": "mention",
+   "place": "brittany"
+  },
+  {
+   "at": "c006-p0203",
+   "kind": "mention",
+   "place": "marseilles"
+  },
+  {
+   "at": "c006-p0236",
+   "kind": "scene",
+   "place": "clichy"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c007-p0097",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c007-p0098",
+   "kind": "scene",
+   "place": "mortepierre"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c009-p0128",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c009-p0222",
+   "kind": "route",
+   "route": [
+    "lamartine",
+    "monte",
+    "sanremo"
+   ],
+   "label": "The pursuit to the Riviera and Italy"
+  },
+  {
+   "at": "c009-p0230",
+   "kind": "scene",
+   "place": "monte"
+  },
+  {
+   "at": "c009-p0243",
+   "kind": "scene",
+   "place": "sanremo"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c011-p0070",
+   "kind": "scene",
+   "place": "clichy"
+  },
+  {
+   "at": "c012-p0044",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "prefecture"
+  },
+  {
+   "at": "c013-p0276",
+   "kind": "mention",
+   "place": "re"
+  },
+  {
+   "at": "c013-p0280",
+   "kind": "mention",
+   "place": "algeria"
+  }
+ ]
+}

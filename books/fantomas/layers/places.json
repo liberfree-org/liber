@@ -1,0 +1,552 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and the southwest of France.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "beaulieu",
+ "trail": false,
+ "author": "Souvestre and Allain",
+ "view": {
+  "center": [
+   2.0,
+   47.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "beaulieu",
+   "name": "Château de Beaulieu",
+   "lat": 45.08,
+   "lon": 1.68,
+   "region": "Southwest",
+   "about": "The Marquise de Langrune’s château. The story’s château and its station are placed roughly, between Brive and the Dordogne.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0012",
+    "c002-p0003",
+    "c003-p0001",
+    "c004-p0052",
+    "c005-p0011",
+    "c006-p0076",
+    "c008-p0001",
+    "c009-p0006",
+    "c010-p0001",
+    "c013-p0018",
+    "c014-p0046",
+    "c020-p0003",
+    "c022-p0024",
+    "c027-p0032",
+    "c029-p0006"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "brive",
+   "name": "Brives",
+   "lat": 45.159,
+   "lon": 1.533,
+   "region": "Southwest",
+   "about": "The town now spelled Brive-la-Gaillarde, seat of the local court.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0013",
+    "c002-p0019",
+    "c003-p0001",
+    "c004-p0032",
+    "c005-p0001",
+    "c006-p0001",
+    "c008-p0025",
+    "c022-p0024"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "souillac",
+   "name": "Souillac",
+   "lat": 44.894,
+   "lon": 1.477,
+   "region": "Southwest",
+   "about": "A small town and railway junction near the Dordogne.",
+   "zoom": 7,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "dordogne",
+   "name": "The Dordogne",
+   "lat": 44.9,
+   "lon": 1.63,
+   "region": "Southwest",
+   "about": "The river, near the road between Martel and Montvalent.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c001-p0012",
+    "c005-p0001",
+    "c008-p0032",
+    "c009-p0022"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "cahors",
+   "name": "Cahors",
+   "lat": 44.447,
+   "lon": 1.441,
+   "region": "Southwest",
+   "about": "Chief town of the department of Lot.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0083",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0026",
+    "c022-p0024",
+    "c023-p0051"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "limoges",
+   "name": "Limoges",
+   "lat": 45.834,
+   "lon": 1.261,
+   "region": "Southwest",
+   "about": "A city on the line from Paris to the south.",
+   "zoom": 7,
+   "named": [
+    "c018-p0052",
+    "c029-p0013"
+   ],
+   "first": "c018-p0052"
+  },
+  {
+   "id": "vierzon",
+   "name": "Vierzon",
+   "lat": 47.222,
+   "lon": 2.069,
+   "region": "Southwest",
+   "about": "A railway town in central France.",
+   "zoom": 7,
+   "named": [
+    "c018-p0060",
+    "c029-p0013"
+   ],
+   "first": "c018-p0060"
+  },
+  {
+   "id": "orsay",
+   "name": "Gare d’Orsay",
+   "lat": 48.86,
+   "lon": 2.327,
+   "region": "Paris",
+   "about": "The riverside station for trains to the southwest.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c029-p0013"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lever",
+   "name": "Rue Lévert",
+   "lat": 48.872,
+   "lon": 2.397,
+   "region": "Paris",
+   "about": "A street in the Belleville quarter.",
+   "zoom": 7,
+   "named": [
+    "c007-p0002",
+    "c011-p0017",
+    "c021-p0067",
+    "c022-p0001",
+    "c023-p0019"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "bonaparte",
+   "name": "Rue Bonaparte",
+   "lat": 48.854,
+   "lon": 2.334,
+   "region": "Paris",
+   "about": "A left-bank street, where Juve lives.",
+   "zoom": 7,
+   "named": [
+    "c008-p0053"
+   ],
+   "first": "c008-p0053"
+  },
+  {
+   "id": "palais",
+   "name": "Law Courts",
+   "lat": 48.855,
+   "lon": 2.345,
+   "region": "Paris",
+   "about": "The Palais de Justice on the Île de la Cité.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0032",
+    "c009-p0001",
+    "c018-p0012",
+    "c023-p0037",
+    "c024-p0026",
+    "c026-p0001",
+    "c027-p0029"
+   ],
+   "first": "c004-p0032"
+  },
+  {
+   "id": "hotel",
+   "name": "Royal Palace Hotel",
+   "lat": 48.873,
+   "lon": 2.298,
+   "region": "Paris",
+   "about": "A grand hotel near the Arc de Triomphe. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c010-p0003",
+    "c011-p0037",
+    "c012-p0001",
+    "c014-p0001",
+    "c027-p0044",
+    "c029-p0024"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "pereire",
+   "name": "Place Pereire",
+   "lat": 48.885,
+   "lon": 2.298,
+   "region": "Paris",
+   "about": "Where Etienne Rambert buys a house.",
+   "zoom": 7,
+   "named": [
+    "c013-p0001",
+    "c014-p0003"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "passy",
+   "name": "Passy",
+   "lat": 48.858,
+   "lon": 2.278,
+   "region": "Paris",
+   "about": "The district of Dr. Biron’s asylum.",
+   "zoom": 7,
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "montmartre",
+   "name": "Rue Clignancourt",
+   "lat": 48.888,
+   "lon": 2.347,
+   "region": "Paris",
+   "about": "A street of wine shops below Montmartre.",
+   "zoom": 7,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "halles",
+   "name": "Les Halles",
+   "lat": 48.863,
+   "lon": 2.345,
+   "region": "Paris",
+   "about": "The central food markets of Paris.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c016-p0025",
+    "c017-p0079"
+   ],
+   "first": "c016-p0025"
+  },
+  {
+   "id": "neuilly",
+   "name": "Neuilly",
+   "lat": 48.884,
+   "lon": 2.268,
+   "region": "Paris",
+   "about": "The suburb where the Belthams have their house.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0036",
+    "c020-p0004",
+    "c028-p0006",
+    "c030-p0016",
+    "c031-p0017"
+   ],
+   "first": "c001-p0036"
+  },
+  {
+   "id": "sante",
+   "name": "Santé prison",
+   "lat": 48.834,
+   "lon": 2.34,
+   "region": "Paris",
+   "about": "The prison beside the boulevard Arago.",
+   "zoom": 7,
+   "named": [
+    "c024-p0001",
+    "c029-p0033",
+    "c030-p0096",
+    "c031-p0091",
+    "c032-p0005"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "juvisy",
+   "name": "Juvisy",
+   "lat": 48.689,
+   "lon": 2.377,
+   "region": "Around Paris",
+   "about": "A railway junction on the Seine, south of Paris.",
+   "zoom": 7,
+   "named": [
+    "c002-p0019",
+    "c026-p0031"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "bretigny",
+   "name": "Brétigny",
+   "lat": 48.611,
+   "lon": 2.306,
+   "region": "Around Paris",
+   "about": "A station on the Orléans line.",
+   "zoom": 7,
+   "named": [
+    "c026-p0042",
+    "c027-p0080"
+   ],
+   "first": "c026-p0042"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Abroad",
+   "about": "The English capital.",
+   "zoom": 7,
+   "named": [
+    "c001-p0036",
+    "c007-p0135",
+    "c021-p0065"
+   ],
+   "first": "c001-p0036"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "Abroad",
+   "about": "An English port for ocean liners.",
+   "zoom": 7,
+   "named": [
+    "c020-p0052",
+    "c023-p0006"
+   ],
+   "first": "c020-p0052"
+  },
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.746,
+   "lon": 28.188,
+   "region": "Abroad",
+   "about": "The capital of the Transvaal.",
+   "zoom": 7,
+   "named": [
+    "c007-p0087"
+   ],
+   "first": "c007-p0087"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "beaulieu"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "orsay"
+  },
+  {
+   "at": "c002-p0049",
+   "kind": "scene",
+   "place": "beaulieu"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "lever"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "beaulieu"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "dordogne"
+  },
+  {
+   "at": "c008-p0053",
+   "kind": "scene",
+   "place": "bonaparte"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "cahors"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hotel"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hotel"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "pereire"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "passy"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "montmartre"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "halles"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "bonaparte"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "neuilly"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "lever"
+  },
+  {
+   "at": "c023-p0040",
+   "kind": "scene",
+   "place": "beaulieu"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "beaulieu"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c027-p0029",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "palais"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "sante"
+  }
+ ]
+}
