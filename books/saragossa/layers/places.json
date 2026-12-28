@@ -1,0 +1,594 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The besieged city, with its gates, convents, and streets. Choose Today on the map to see the modern streets.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; all are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "sancho",
+ "trail": false,
+ "author": "Pérez Galdós",
+ "view": {
+  "center": [
+   -0.8805,
+   41.6535
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 15,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "pilar",
+   "name": "Church of the Pilar",
+   "lat": 41.6566,
+   "lon": -0.8785,
+   "region": "Center",
+   "about": "The great riverside church of the city’s patron, the Virgin of the Pillar.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0050",
+    "c007-p0014",
+    "c008-p0017",
+    "c011-p0009",
+    "c012-p0010",
+    "c015-p0001",
+    "c028-p0006"
+   ],
+   "first": "c006-p0050"
+  },
+  {
+   "id": "seo",
+   "name": "La Seo",
+   "lat": 41.6548,
+   "lon": -0.8757,
+   "region": "Center",
+   "about": "The old cathedral and its square, where crowds gather for news.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0025",
+    "c005-p0005",
+    "c007-p0014",
+    "c012-p0006",
+    "c015-p0001"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "torre-nueva",
+   "name": "Torre Nueva",
+   "lat": 41.6542,
+   "lon": -0.8808,
+   "region": "Center",
+   "about": "The leaning clock tower in the Plaza de San Felipe, pulled down in the 1890s. Lookouts on it warn of bombs.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0025",
+    "c006-p0010",
+    "c007-p0009",
+    "c015-p0003",
+    "c030-p0021",
+    "c031-p0016"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "coso",
+   "name": "The Coso",
+   "lat": 41.6524,
+   "lon": -0.8805,
+   "region": "Center",
+   "about": "The broad main street curving around the old town.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c003-p0025",
+    "c007-p0014",
+    "c014-p0001",
+    "c015-p0002",
+    "c017-p0032",
+    "c019-p0013",
+    "c021-p0001",
+    "c025-p0016",
+    "c026-p0045",
+    "c027-p0008",
+    "c028-p0004",
+    "c029-p0001",
+    "c030-p0003",
+    "c031-p0009",
+    "c032-p0014"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "seminary",
+   "name": "The Seminary",
+   "lat": 41.6528,
+   "lon": -0.8747,
+   "region": "Center",
+   "about": "Where Augustine studied for the church.",
+   "approx": true,
+   "named": [
+    "c002-p0004",
+    "c005-p0018",
+    "c006-p0007",
+    "c013-p0006",
+    "c024-p0001",
+    "c025-p0011",
+    "c027-p0004"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "audiencia",
+   "name": "The Audiencia",
+   "lat": 41.6539,
+   "lon": -0.8828,
+   "region": "Center",
+   "about": "The high court of Aragón, on the Coso.",
+   "approx": true,
+   "named": [
+    "c020-p0001"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "san-francisco",
+   "name": "Convent of San Francisco",
+   "lat": 41.6512,
+   "lon": -0.8808,
+   "region": "Center",
+   "about": "A vast convent on the Coso. The provincial government’s palace stands on the site.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0025",
+    "c026-p0002",
+    "c027-p0005",
+    "c028-p0008",
+    "c029-p0001",
+    "c030-p0007"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "engracia",
+   "name": "Santa Engracia",
+   "lat": 41.6486,
+   "lon": -0.8834,
+   "region": "Center",
+   "about": "The monastery blown up in August 1808. Gabriel spends his first night in its ruins.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c003-p0021",
+    "c005-p0015",
+    "c007-p0014",
+    "c009-p0022",
+    "c011-p0004",
+    "c014-p0001",
+    "c017-p0032",
+    "c019-p0001",
+    "c022-p0023",
+    "c027-p0001",
+    "c028-p0029"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Convent of Jerusalem",
+   "lat": 41.6494,
+   "lon": -0.8826,
+   "region": "Center",
+   "about": "A convent between Santa Engracia and the hospital.",
+   "approx": true,
+   "named": [
+    "c027-p0001"
+   ],
+   "first": "c027-p0001"
+  },
+  {
+   "id": "antron",
+   "name": "Calle de Antón Trillo",
+   "lat": 41.6537,
+   "lon": -0.88,
+   "region": "Center",
+   "about": "A narrow street near the Torre Nueva where the Candiolas live. Its position here is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0018",
+    "c013-p0026",
+    "c016-p0003",
+    "c019-p0032",
+    "c020-p0001",
+    "c027-p0057",
+    "c032-p0004"
+   ],
+   "first": "c006-p0018"
+  },
+  {
+   "id": "sancho",
+   "name": "Puerta de Sancho",
+   "lat": 41.659,
+   "lon": -0.8912,
+   "region": "Walls and gates",
+   "about": "The western gate by the river, where Gabriel enters the city.",
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c004-p0013",
+    "c009-p0013"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "portillo",
+   "name": "Puerta del Portillo",
+   "lat": 41.6557,
+   "lon": -0.8907,
+   "region": "Walls and gates",
+   "about": "The western gate made famous in the first siege by Agustina of Aragón.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0023",
+    "c004-p0013",
+    "c009-p0009",
+    "c011-p0004",
+    "c017-p0032",
+    "c032-p0024"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "aljaferia",
+   "name": "The Aljafería",
+   "lat": 41.6565,
+   "lon": -0.8969,
+   "region": "Walls and gates",
+   "about": "The old Moorish palace outside the walls, used as a fort.",
+   "approx": true,
+   "named": [
+    "c003-p0023",
+    "c009-p0022",
+    "c011-p0004"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "carmen",
+   "name": "Puerta del Carmen",
+   "lat": 41.6486,
+   "lon": -0.8898,
+   "region": "Walls and gates",
+   "about": "A southwestern gate. Its scarred arch still stands.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0015",
+    "c009-p0017",
+    "c013-p0001"
+   ],
+   "first": "c005-p0015"
+  },
+  {
+   "id": "quemada",
+   "name": "Puerta Quemada",
+   "lat": 41.6491,
+   "lon": -0.8727,
+   "region": "Walls and gates",
+   "about": "The “Burnt Gate” on the southeast side.",
+   "approx": true,
+   "named": [
+    "c007-p0004",
+    "c014-p0006",
+    "c019-p0003",
+    "c022-p0002",
+    "c023-p0015",
+    "c024-p0001",
+    "c025-p0001",
+    "c027-p0002"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "pabostre",
+   "name": "Calle de Pabostre",
+   "lat": 41.6518,
+   "lon": -0.8722,
+   "region": "East side",
+   "about": "A street near Las Mónicas that is fought over house by house.",
+   "approx": true,
+   "named": [
+    "c014-p0007",
+    "c015-p0002",
+    "c018-p0002",
+    "c019-p0002",
+    "c022-p0002",
+    "c023-p0015",
+    "c024-p0001",
+    "c025-p0001",
+    "c027-p0004"
+   ],
+   "first": "c014-p0007"
+  },
+  {
+   "id": "tenerias",
+   "name": "Las Tenerías",
+   "lat": 41.6524,
+   "lon": -0.8697,
+   "region": "East side",
+   "about": "The tanneries quarter at the eastern edge, the weak point of the defense.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c009-p0010",
+    "c014-p0005",
+    "c015-p0025",
+    "c017-p0021",
+    "c019-p0003",
+    "c020-p0022",
+    "c024-p0001",
+    "c025-p0017",
+    "c027-p0001",
+    "c030-p0003"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "monicas",
+   "name": "Las Mónicas",
+   "lat": 41.6515,
+   "lon": -0.8713,
+   "region": "East side",
+   "about": "A convent turned into a fortress.",
+   "approx": true,
+   "named": [
+    "c014-p0011",
+    "c018-p0001",
+    "c019-p0014",
+    "c021-p0010",
+    "c022-p0002",
+    "c023-p0013",
+    "c024-p0001"
+   ],
+   "first": "c014-p0011"
+  },
+  {
+   "id": "agustin",
+   "name": "San Augustine",
+   "lat": 41.6506,
+   "lon": -0.8716,
+   "region": "East side",
+   "about": "A convent next to Las Mónicas, also used as a strongpoint.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c014-p0011",
+    "c018-p0010",
+    "c022-p0025",
+    "c023-p0004",
+    "c024-p0001",
+    "c025-p0014"
+   ],
+   "first": "c014-p0011"
+  },
+  {
+   "id": "magdalena",
+   "name": "Plaza de la Magdalena",
+   "lat": 41.6524,
+   "lon": -0.8742,
+   "region": "East side",
+   "about": "A square and parish at the east end of the Coso.",
+   "approx": true,
+   "named": [
+    "c003-p0037",
+    "c024-p0001",
+    "c025-p0001",
+    "c026-p0038",
+    "c027-p0004"
+   ],
+   "first": "c003-p0037"
+  },
+  {
+   "id": "san-jose",
+   "name": "Convent of San José",
+   "lat": 41.6468,
+   "lon": -0.8703,
+   "region": "Beyond the walls",
+   "about": "A fortified convent across the little Huerva River.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0003",
+    "c009-p0006",
+    "c010-p0001",
+    "c011-p0009",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0005",
+    "c018-p0006"
+   ],
+   "first": "c007-p0003"
+  },
+  {
+   "id": "arrabal",
+   "name": "The Arrabal",
+   "lat": 41.6625,
+   "lon": -0.8745,
+   "region": "Beyond the walls",
+   "about": "The suburb on the left bank of the Ebro, across the stone bridge.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "torrero",
+   "name": "Monte Torrero",
+   "lat": 41.629,
+   "lon": -0.88,
+   "region": "Beyond the walls",
+   "about": "High ground south of the city, above the canal.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0014",
+    "c006-p0046",
+    "c007-p0001",
+    "c009-p0009",
+    "c011-p0017"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "muela",
+   "name": "La Muela",
+   "lat": 41.581,
+   "lon": -1.117,
+   "region": "Beyond the walls",
+   "about": "A village on the road west of the city.",
+   "approx": true,
+   "named": [
+    "c004-p0001",
+    "c009-p0009",
+    "c032-p0025"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "veruela",
+   "name": "Monastery of Veruela",
+   "lat": 41.8095,
+   "lon": -1.693,
+   "region": "Beyond the walls",
+   "about": "A Cistercian abbey at the foot of Moncayo.",
+   "approx": true,
+   "named": [
+    "c032-p0023"
+   ],
+   "first": "c032-p0023"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "sancho"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "scene",
+   "place": "torre-nueva"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "engracia"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "muela"
+  },
+  {
+   "at": "c006-p0014",
+   "kind": "scene",
+   "place": "torre-nueva"
+  },
+  {
+   "at": "c006-p0018",
+   "kind": "scene",
+   "place": "antron"
+  },
+  {
+   "at": "c007-p0016",
+   "kind": "scene",
+   "place": "pilar"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "scene",
+   "place": "carmen"
+  },
+  {
+   "at": "c011-p0014",
+   "kind": "scene",
+   "place": "san-jose"
+  },
+  {
+   "at": "c012-p0006",
+   "kind": "scene",
+   "place": "seo"
+  },
+  {
+   "at": "c014-p0006",
+   "kind": "scene",
+   "place": "tenerias"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "pabostre"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "scene",
+   "place": "audiencia"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "magdalena"
+  },
+  {
+   "at": "c027-p0005",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c031-p0007",
+   "kind": "scene",
+   "place": "coso"
+  },
+  {
+   "at": "c032-p0024",
+   "kind": "scene",
+   "place": "portillo"
+  }
+ ]
+}
