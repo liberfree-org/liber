@@ -1,10 +1,27 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "16 pictures: Montaigne, the rulers of his time, and the people and animals of his stories, each beside its passage.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
    "about": "The ancient world, the Wars of Religion, coins, customs, and Montaigne’s life, in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How Montaigne writes: the jokes, the swerves, the homely pictures, and the changes of mind from the first book to the last. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -17,6 +34,14 @@
    "on": false
   },
   {
+   "id": "places",
+   "file": "layers/places.json",
+   "title": "Story map",
+   "about": "Montaigne’s France and his journey to Rome; the map follows as you read.",
+   "ai": true,
+   "on": true
+  },
+  {
    "id": "glossary",
    "kind": "wiki",
    "file": "layers/glossary.json",
@@ -24,27 +49,37 @@
    "about": "Cotton’s old words, school names, and medical terms (peradventure, complexion, physic), explained where they first appear on a page.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "comparison",
+   "file": "layers/comparison.json",
+   "title": "Montaigne’s own words",
+   "kind": "notes",
+   "about": "14 famous lines in Montaigne’s French, beside Charles Cotton’s English. The old spelling uses u for v and i for j, so “ie” is “je.”",
+   "ai": true,
+   "on": false
   }
  ],
  "extras": [
   {
    "file": "people.html",
-   "title": "Who’s who"
+   "title": "Characters"
   },
   {
    "file": "timeline.html",
    "title": "Timeline"
   },
   {
+   "file": "places.html",
+   "title": "Places"
+  },
+  {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Michel de Montaigne, <cite>Essays</cite>, first published 1877, translated by Charles Cotton. Text from <a href=\"https://www.gutenberg.org/ebooks/3600\">Project Gutenberg</a>. Only the public-domain text was used: the transcribers’ header, licence and added matter are left out. Charles Cotton’s translation of 1685–86, as revised and annotated by William Carew Hazlitt in 1877: all 107 essays of the three books, with Montaigne’s address to the reader. Hazlitt’s notes stand in the text in square brackets, and the Latin and other verses Montaigne quotes are followed by their English in brackets. Hazlitt’s preface, his life of Montaigne and the appendix of Montaigne’s letters are left out, and so are later notes added by the digital transcriber. Cotton did not print the twenty-nine sonnets of La Boétie, so Book I, Chapter XXVIII has only Montaigne’s dedication.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who and timeline were written by Claude, an AI, and are labelled as such (CC BY 4.0).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }
