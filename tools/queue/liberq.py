@@ -38,7 +38,7 @@ HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-b
 
 
 # Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
-PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
+PICTURES_IN_TEXT = {"the-hollow-needle", "erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
                     "the-narrative-of-arthur-gordon-pym-of-nantucket", "the-wheels-of-chance", "tono-bungay", "topsy-turvy",
                     "when-the-world-shook",  # adventure shelf, 26 Dec 2026
                     "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
