@@ -32,6 +32,7 @@ APOS = {
     "the-country-of-the-blind": r"\d\d|sixties|at|as|" + DIALECT,
     "the-cruise-of-the-dazzler": "ere|n|most|low|Frisco", "the-castle-inn": "ods|ud|sdeath|slife", "the-tavern-knight": "neath|fore|slife|pon|swounds|sdeath|slid|sblood",
     "mistress-wilding": DIALECT + "|usband|appen|neath|slife|pon|sdeath|ad|as|t", "the-desert-of-wheat": "phoned?|way|most|n", "the-call-of-the-canyon": "flu|phoned?|way",
+    "peter-simple": r"cause|t?tocking|Change|badian|mergency|cute|\d\d|pon|gitimate|zeckative|sociate|tators|preciate|elp|pose|tep",
     "tales-of-unrest": "ad", "graustark": "bout|er|cause|way|high|at|rah", "finished": r"\d\d", "the-game": "bout|way|cause"}
 BOOKS = {
     "twenty-thousand-leagues-under-the-sea": dict(heads=["h2"], start="^PART ONE", part="^PART (ONE|TWO)"),
@@ -130,7 +131,7 @@ BOOKS = {
     "redgauntlet": dict(brackets=dict(pat=r"\[(?!\d+\])", skip="the Chevalier|To carry on"), heads=["h2"], start="^INTRODUCTION", sub="."),
     "woodstock": dict(heads=["h2"], start="^INTRODUCTION", titles={"Introduction—(1832.)": "Introduction (1832)"}, skip=r"^WOODSTOCK\.$", ords=True, sub=".", retag=[("THE PREFACE TO THE", "h5")]),
     "moonfleet": dict(heads=["h2", "h5"], start="^CHAPTER 1$", text=r"^(SACRED|G\.|HOLDERNESSE)", label=r"(CHAPTER\s+)(\d+)"),
-    "peter-simple": dict(heads=["h3"], start=r"^Chapter One\.", sub="."),
+    "peter-simple": dict(heads=["h3"], start=r"^Chapter One\.", sub="."),    # from peter_simple.py
     "masterman-ready": dict(heads=["h3"], start=r"^Chapter One\.", sub="."),
     "desert-gold": dict(heads=["h3"], start="^PROLOGUE", sub="."),
     "the-border-legion": dict(heads=["h2"], start="^1$", label=r"(\d+)"),

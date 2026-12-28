@@ -15,6 +15,7 @@ for slug in sys.argv[1:] or [p.stem for p in sorted((HERE / "fixes").glob("*.txt
     done = missed = 0
     for line in (HERE / "fixes" / f"{slug}.txt").read_text(encoding="utf-8").splitlines():
         where, bad, good = re.split(r" ?\| ?", line) if not line.startswith("*") else line.split(" | ")
+        good = good.replace("\\n", "\n")    # "\\n" in a correction starts a new paragraph
         if line.startswith("*") or where.endswith("*"):
             hits = 0
             for p in pages:
