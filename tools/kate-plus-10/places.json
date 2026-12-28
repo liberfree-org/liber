@@ -1,0 +1,432 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "description": "London and the south of England as the story uses them.",
+ "today": "world",
+ "author": "Wallace",
+ "trail": false,
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "view": {
+  "center": [
+   -0.12,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "start": "yard",
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "south",
+   "The south of England",
+   [
+    "South of England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5027,
+   "lon": -0.1245,
+   "region": "London",
+   "names": [
+    "Scotland Yard",
+    "Scotland House",
+    "the Yard"
+   ],
+   "about": "Headquarters of London’s Metropolitan Police, where Michael works.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "crime",
+   "name": "Amberscombe Gardens (Crime Street)",
+   "lat": 51.561,
+   "lon": -0.172,
+   "region": "London",
+   "names": [
+    "Crime Street",
+    "Amberscombe Gardens"
+   ],
+   "about": "An invented street near Hampstead Heath, nicknamed by the police for its residents.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5136,
+   "lon": -0.134,
+   "region": "London",
+   "names": [
+    "Soho"
+   ],
+   "about": "A crowded quarter of the West End known for its small foreign restaurants.",
+   "zoom": 15
+  },
+  {
+   "id": "baker",
+   "name": "Baker Street",
+   "lat": 51.5205,
+   "lon": -0.1567,
+   "region": "London",
+   "names": [
+    "Baker Street"
+   ],
+   "about": "Michael’s flat is in a big block near here.",
+   "zoom": 15
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5085,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "A grand West End street, where Reggie Boltover has his flat.",
+   "zoom": 15
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.507,
+   "lon": -0.1525,
+   "region": "London",
+   "names": [
+    "Park Lane"
+   ],
+   "about": "A street of great houses facing Hyde Park, where Sir Ralph lives.",
+   "zoom": 15
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half Moon Street",
+   "lat": 51.5066,
+   "lon": -0.147,
+   "region": "London",
+   "names": [
+    "Half Moon Street"
+   ],
+   "about": "A Mayfair street of furnished rooms off Piccadilly.",
+   "zoom": 16
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "London",
+   "names": [
+    "Leicester Square"
+   ],
+   "about": "A West End square of theaters and galleries.",
+   "zoom": 16
+  },
+  {
+   "id": "park",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1345,
+   "region": "London",
+   "names": [
+    "the Park",
+    "the lake"
+   ],
+   "about": "A royal park with a lake, close to Scotland Yard.",
+   "zoom": 15
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon Street Station",
+   "lat": 51.5113,
+   "lon": -0.0904,
+   "region": "London",
+   "names": [
+    "Cannon Street"
+   ],
+   "about": "A City terminus for trains to Kent and the south.",
+   "zoom": 16
+  },
+  {
+   "id": "moorgate",
+   "name": "Moorgate Street",
+   "lat": 51.517,
+   "lon": -0.0888,
+   "region": "London",
+   "names": [
+    "Moorgate Street"
+   ],
+   "about": "A street of company offices in the City of London.",
+   "zoom": 16
+  },
+  {
+   "id": "bart",
+   "name": "Bartholomew Close",
+   "lat": 51.5183,
+   "lon": -0.099,
+   "region": "London",
+   "names": [
+    "Bartholomew Close"
+   ],
+   "about": "A quiet close in the City, near St. Bartholomew’s Hospital.",
+   "zoom": 16
+  },
+  {
+   "id": "thread",
+   "name": "Threadneedle Street",
+   "lat": 51.5142,
+   "lon": -0.0873,
+   "region": "London",
+   "names": [
+    "Threadneedle Street"
+   ],
+   "about": "The City street of the Bank of England and merchants’ offices.",
+   "zoom": 16
+  },
+  {
+   "id": "catford",
+   "name": "Catford Bridge",
+   "lat": 51.4447,
+   "lon": -0.0247,
+   "region": "London",
+   "names": [
+    "Catford Bridge"
+   ],
+   "about": "A station on the southern edge of London. The story’s railway line through it is invented.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "oldbailey",
+   "name": "The Old Bailey",
+   "lat": 51.5156,
+   "lon": -0.1019,
+   "region": "London",
+   "names": [
+    "Old Bailey"
+   ],
+   "about": "London’s Central Criminal Court.",
+   "zoom": 16
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.529,
+   "region": "South of England",
+   "names": [
+    "Maidstone"
+   ],
+   "about": "The county town of Kent, a starting point for country drives.",
+   "zoom": 11
+  },
+  {
+   "id": "seahampton",
+   "name": "Seahampton",
+   "lat": 50.9,
+   "lon": -1.39,
+   "region": "South of England",
+   "names": [
+    "Seahampton"
+   ],
+   "about": "An invented south-coast port with new docks, placed here roughly.",
+   "zoom": 10,
+   "approx": true,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.063,
+   "lon": -1.313,
+   "region": "South of England",
+   "names": [
+    "Winchester"
+   ],
+   "about": "A cathedral city with a famous school and an assize court.",
+   "zoom": 12
+  },
+  {
+   "id": "aylesbury",
+   "name": "Aylesbury",
+   "lat": 51.817,
+   "lon": -0.81,
+   "region": "South of England",
+   "names": [
+    "Aylesbury"
+   ],
+   "about": "A Buckinghamshire town with a women’s prison.",
+   "zoom": 11
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor Prison",
+   "lat": 50.549,
+   "lon": -3.994,
+   "region": "South of England",
+   "names": [
+    "Dartmoor"
+   ],
+   "about": "The convict prison high on the moor in Devon.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "They found a little restaurant in Soho",
+   "soho"
+  ],
+  [
+   3,
+   "was back at the Yard in time",
+   "yard"
+  ],
+  [
+   3,
+   "spent his evening making",
+   "crime"
+  ],
+  [
+   6,
+   "Michael lived in a big block of flats",
+   "baker"
+  ],
+  [
+   7,
+   "He reached the door of his imposing residence",
+   "parklane"
+  ],
+  [
+   8,
+   "She had driven to",
+   "leicester"
+  ],
+  [
+   9,
+   "She looked around the room",
+   "crime"
+  ],
+  [
+   10,
+   "Sir Ralph Sapson had never before called",
+   "yard"
+  ],
+  [
+   11,
+   "The guard was closing the doors",
+   "cannon"
+  ],
+  [
+   11,
+   "He sat on one of the garden seats",
+   "park"
+  ],
+  [
+   11,
+   "heard the first of the two explosions",
+   "moorgate"
+  ],
+  [
+   13,
+   "came to her moorings",
+   "seahampton"
+  ],
+  [
+   13,
+   "was on the platform of",
+   "catford"
+  ],
+  [
+   14,
+   "when he came out into",
+   "thread"
+  ]
+ ],
+ "routes": [
+  [
+   11,
+   "I thought we would go to",
+   [
+    "cannon",
+    "maidstone"
+   ],
+   "Moya and Fonso’s day in the country"
+  ],
+  [
+   13,
+   "it ran straight to the market town",
+   [
+    "seahampton",
+    "catford"
+   ],
+   "The road of the gold train"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "I am staying in a little furnished flat",
+   "halfmoon"
+  ],
+  [
+   11,
+   "it was possible for the constable",
+   "bart"
+  ],
+  [
+   11,
+   "that horrible drab life",
+   "aylesbury"
+  ],
+  [
+   17,
+   "I am going back to",
+   "dartmoor"
+  ],
+  [
+   17,
+   "it is a very pretty assize court",
+   "winchester"
+  ],
+  [
+   17,
+   "standing in the dock of the",
+   "oldbailey"
+  ]
+ ]
+}

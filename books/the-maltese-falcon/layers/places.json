@@ -1,0 +1,595 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Spade’s San Francisco, block by block, and the far places the talk reaches.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "office",
+ "trail": false,
+ "author": "Hammett",
+ "view": {
+  "center": [
+   -122.408,
+   37.787
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 1
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "office",
+   "name": "Spade’s office",
+   "lat": 37.7899,
+   "lon": -122.403,
+   "region": "City",
+   "about": "The office of Spade & Archer. The book places it near Sutter Street; the exact building is not named.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0003",
+    "c011-p0103",
+    "c013-p0104"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "burritt",
+   "name": "Burritt Street",
+   "lat": 37.7903,
+   "lon": -122.4071,
+   "region": "City",
+   "about": "A short alley off Bush Street, above the Stockton Street tunnel.",
+   "zoom": 7,
+   "named": [
+    "c003-p0053"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "spadeflat",
+   "name": "Spade’s apartment",
+   "lat": 37.7876,
+   "lon": -122.414,
+   "region": "City",
+   "about": "Spade’s rooms on Post Street.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0008",
+    "c010-p0041"
+   ],
+   "first": "c003-p0050"
+  },
+  {
+   "id": "thursbyhotel",
+   "name": "Thursby’s hotel",
+   "lat": 37.7866,
+   "lon": -122.4143,
+   "region": "City",
+   "about": "On Geary Street near Leavenworth.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0111"
+   ],
+   "first": "c003-p0111"
+  },
+  {
+   "id": "coronet",
+   "name": "The Coronet",
+   "lat": 37.7915,
+   "lon": -122.4125,
+   "region": "City",
+   "about": "An apartment building on California Street.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0097",
+    "c005-p0001",
+    "c007-p0023",
+    "c011-p0002",
+    "c013-p0097",
+    "c015-p0040",
+    "c020-p0053",
+    "c021-p0045"
+   ],
+   "first": "c004-p0097"
+  },
+  {
+   "id": "geary",
+   "name": "The Geary Theatre",
+   "lat": 37.7867,
+   "lon": -122.4104,
+   "region": "City",
+   "about": "A theater on Geary Street.",
+   "zoom": 7,
+   "named": [
+    "c006-p0014",
+    "c007-p0006"
+   ],
+   "first": "c006-p0014"
+  },
+  {
+   "id": "alexandria",
+   "name": "The Alexandria Hotel",
+   "lat": 37.787,
+   "lon": -122.409,
+   "region": "City",
+   "about": "Gutman’s hotel, with windows over Geary Street. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0040",
+    "c013-p0107",
+    "c015-p0041",
+    "c017-p0001",
+    "c018-p0002",
+    "c021-p0003"
+   ],
+   "first": "c012-p0040"
+  },
+  {
+   "id": "herberts",
+   "name": "Herbert’s Grill",
+   "lat": 37.7872,
+   "lon": -122.4083,
+   "region": "City",
+   "about": "Where Spade eats dinner, on Powell Street.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c007-p0004"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "remedial",
+   "name": "Mission and Fifth",
+   "lat": 37.7825,
+   "lon": -122.4066,
+   "region": "City",
+   "about": "Where Spade says to pawn jewelry.",
+   "zoom": 7,
+   "named": [
+    "c005-p0105"
+   ],
+   "first": "c005-p0105"
+  },
+  {
+   "id": "palace",
+   "name": "The Palace Hotel",
+   "lat": 37.7881,
+   "lon": -122.4016,
+   "region": "City",
+   "about": "A great old hotel on Market Street, where Spade eats.",
+   "zoom": 7,
+   "named": [
+    "c013-p0002",
+    "c015-p0039"
+   ],
+   "first": "c013-p0002"
+  },
+  {
+   "id": "johns",
+   "name": "John’s Grill",
+   "lat": 37.7856,
+   "lon": -122.4076,
+   "region": "City",
+   "about": "A restaurant on Ellis Street.",
+   "zoom": 7,
+   "named": [
+    "c018-p0041"
+   ],
+   "first": "c018-p0041"
+  },
+  {
+   "id": "stage",
+   "name": "Pickwick Stage terminal",
+   "lat": 37.7825,
+   "lon": -122.4075,
+   "region": "City",
+   "about": "A bus terminal on Fifth Street, with a parcel room.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0002",
+    "c020-p0141"
+   ],
+   "first": "c018-p0002"
+  },
+  {
+   "id": "ferry",
+   "name": "The Ferry Building",
+   "lat": 37.7955,
+   "lon": -122.3937,
+   "region": "City",
+   "about": "The terminal for the ferries across the bay.",
+   "zoom": 7,
+   "named": [
+    "c013-p0075",
+    "c017-p0059"
+   ],
+   "first": "c013-p0075"
+  },
+  {
+   "id": "paloma",
+   "name": "La Paloma’s pier",
+   "lat": 37.798,
+   "lon": -122.3965,
+   "region": "City",
+   "about": "The waterfront berth of a ship in from Hong Kong, a few piers from the Ferry Building.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c015-h",
+    "c017-p0056"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "ninth",
+   "name": "Effie Perine’s home",
+   "lat": 37.778,
+   "lon": -122.466,
+   "region": "City",
+   "about": "A brick house on Ninth Avenue.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0087"
+   ],
+   "first": "c018-p0087"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley",
+   "lat": 37.8719,
+   "lon": -122.2585,
+   "region": "Bay",
+   "about": "Across the bay, home of the University of California.",
+   "zoom": 7,
+   "named": [
+    "c015-p0037"
+   ],
+   "first": "c015-p0037"
+  },
+  {
+   "id": "burlingame",
+   "name": "Burlingame",
+   "lat": 37.5779,
+   "lon": -122.348,
+   "region": "Bay",
+   "about": "A town south of San Francisco, down the peninsula.",
+   "zoom": 7,
+   "named": [
+    "c018-p0026",
+    "c019-p0014"
+   ],
+   "first": "c018-p0026"
+  },
+  {
+   "id": "tacoma",
+   "name": "Tacoma",
+   "lat": 47.2529,
+   "lon": -122.4443,
+   "region": "West",
+   "about": "A city in Washington, where Spade’s story of Flitcraft begins.",
+   "zoom": 7,
+   "named": [
+    "c008-p0004"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "spokane",
+   "name": "Spokane",
+   "lat": 47.6588,
+   "lon": -117.426,
+   "region": "West",
+   "about": "A city in eastern Washington.",
+   "zoom": 7,
+   "named": [
+    "c008-p0010"
+   ],
+   "first": "c008-p0010"
+  },
+  {
+   "id": "hongkong",
+   "name": "Hong Kong",
+   "lat": 22.3,
+   "lon": 114.17,
+   "region": "East",
+   "about": "The British port in south China.",
+   "zoom": 7,
+   "named": [
+    "c005-p0062",
+    "c015-p0081",
+    "c020-p0040",
+    "c021-p0017"
+   ],
+   "first": "c005-p0062"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.01,
+   "lon": 28.98,
+   "region": "Old",
+   "about": "Now Istanbul, beside the Sea of Marmara.",
+   "zoom": 7,
+   "named": [
+    "c008-p0079",
+    "c010-p0077",
+    "c014-p0036",
+    "c015-p0064",
+    "c019-p0035",
+    "c020-p0160",
+    "c021-p0006"
+   ],
+   "first": "c008-p0079"
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.44,
+   "lon": 28.22,
+   "region": "Old",
+   "about": "The Greek island once held by the Knights.",
+   "zoom": 7,
+   "named": [
+    "c014-p0013"
+   ],
+   "first": "c014-p0013"
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.9,
+   "lon": 14.51,
+   "region": "Old",
+   "about": "The Mediterranean island given to the Knights in 1530.",
+   "zoom": 7,
+   "named": [
+    "c014-p0017"
+   ],
+   "first": "c014-p0017"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.75,
+   "lon": 3.06,
+   "region": "Old",
+   "about": "A base of the Barbary corsairs.",
+   "zoom": 7,
+   "named": [
+    "c014-p0028"
+   ],
+   "first": "c014-p0028"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Old",
+   "about": "Where the bird’s history leads in the nineteenth century.",
+   "zoom": 7,
+   "named": [
+    "c014-p0030",
+    "c015-p0032"
+   ],
+   "first": "c014-p0030"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "scene",
+   "place": "burritt"
+  },
+  {
+   "at": "c003-p0050",
+   "kind": "scene",
+   "place": "spadeflat"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "coronet"
+  },
+  {
+   "at": "c005-p0062",
+   "kind": "mention",
+   "place": "hongkong"
+  },
+  {
+   "at": "c005-p0105",
+   "kind": "mention",
+   "place": "remedial"
+  },
+  {
+   "at": "c005-p0118",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "scene",
+   "place": "geary"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "scene",
+   "place": "coronet"
+  },
+  {
+   "at": "c007-p0088",
+   "kind": "scene",
+   "place": "spadeflat"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "mention",
+   "place": "tacoma"
+  },
+  {
+   "at": "c008-p0010",
+   "kind": "mention",
+   "place": "spokane"
+  },
+  {
+   "at": "c010-p0077",
+   "kind": "mention",
+   "place": "constantinople"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "coronet"
+  },
+  {
+   "at": "c011-p0089",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c012-p0040",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c013-p0002",
+   "kind": "scene",
+   "place": "palace"
+  },
+  {
+   "at": "c013-p0048",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c013-p0075",
+   "kind": "mention",
+   "place": "ferry"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c014-p0015",
+   "kind": "mention",
+   "place": "rhodes"
+  },
+  {
+   "at": "c014-p0019",
+   "kind": "mention",
+   "place": "malta"
+  },
+  {
+   "at": "c014-p0028",
+   "kind": "mention",
+   "place": "algiers"
+  },
+  {
+   "at": "c014-p0030",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c015-p0037",
+   "kind": "mention",
+   "place": "berkeley"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "scene",
+   "place": "office"
+  },
+  {
+   "at": "c017-p0059",
+   "kind": "mention",
+   "place": "paloma"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "stage"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c018-p0041",
+   "kind": "mention",
+   "place": "johns"
+  },
+  {
+   "at": "c018-p0055",
+   "kind": "scene",
+   "place": "burlingame"
+  },
+  {
+   "at": "c018-p0087",
+   "kind": "scene",
+   "place": "ninth"
+  },
+  {
+   "at": "c018-p0111",
+   "kind": "scene",
+   "place": "spadeflat"
+  },
+  {
+   "at": "c021-p0099",
+   "kind": "scene",
+   "place": "office"
+  }
+ ]
+}

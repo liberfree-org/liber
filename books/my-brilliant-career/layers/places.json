@@ -1,0 +1,644 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Sybylla’s New South Wales, from Possum Gully to Caddagat and Barney’s Gap. The invented places are placed roughly.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bruggabrong",
+ "trail": false,
+ "author": "Franklin",
+ "view": {
+  "center": [
+   148.6,
+   -35.0
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bruggabrong",
+   "name": "Bruggabrong",
+   "lat": -35.62,
+   "lon": 148.55,
+   "region": "Goulburn",
+   "about": "The mountain station in the Timlinbilly Ranges where Sybylla spends her early childhood.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c003-p0008",
+    "c004-p0001",
+    "c005-p0008",
+    "c006-p0008",
+    "c010-p0010",
+    "c035-p0007"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "possumgully",
+   "name": "Possum Gully",
+   "lat": -34.72,
+   "lon": 149.45,
+   "region": "Goulburn",
+   "about": "The small farm near Goulburn that becomes the family’s home.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c004-h",
+    "c005-p0001",
+    "c006-p0010",
+    "c009-p0008",
+    "c010-h",
+    "c011-p0015",
+    "c014-p0046",
+    "c016-p0005",
+    "c031-p0042",
+    "c035-h",
+    "c036-p0054",
+    "c038-p0001",
+    "c039-p0023",
+    "c040-p0003"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "goulburn",
+   "name": "Goulburn",
+   "lat": -34.7547,
+   "lon": 149.7186,
+   "region": "Goulburn",
+   "about": "The city seventeen miles from Possum Gully, with its saleyards and railway station.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c004-p0004",
+    "c005-p0019",
+    "c006-p0004",
+    "c008-p0026",
+    "c010-p0001",
+    "c013-p0076",
+    "c016-p0004",
+    "c024-p0045",
+    "c034-p0010"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "region": "Away",
+   "about": "The capital of New South Wales, which Sybylla longs to see.",
+   "zoom": 6,
+   "named": [
+    "c001-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c012-p0001",
+    "c013-p0011",
+    "c014-p0007",
+    "c016-p0014",
+    "c017-p0010",
+    "c027-p0001",
+    "c028-p0006",
+    "c032-p0012",
+    "c039-p0024"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "region": "Away",
+   "about": "The great southern city, at the end of the mail-train line from Goulburn.",
+   "zoom": 6,
+   "named": [
+    "c010-p0002",
+    "c011-p0020",
+    "c016-p0016",
+    "c017-p0004",
+    "c021-p0054",
+    "c027-p0001",
+    "c039-p0024"
+   ],
+   "first": "c010-p0002"
+  },
+  {
+   "id": "goolgool",
+   "name": "Gool-Gool",
+   "lat": -35.32,
+   "lon": 148.23,
+   "region": "Country",
+   "about": "The nearest town to Caddagat, reached by coach.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c010-p0006",
+    "c011-p0019",
+    "c012-p0002",
+    "c014-p0007",
+    "c015-p0023",
+    "c019-p0002",
+    "c024-p0002",
+    "c028-p0003",
+    "c036-p0025"
+   ],
+   "first": "c010-p0002"
+  },
+  {
+   "id": "caddagat",
+   "name": "Caddagat",
+   "lat": -35.56,
+   "lon": 148.3,
+   "region": "Country",
+   "about": "Grandmother Bossier’s house beside its creek and orchard, where Sybylla was born.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c009-p0012",
+    "c010-p0001",
+    "c011-p0010",
+    "c012-p0001",
+    "c013-p0038",
+    "c014-p0046",
+    "c015-p0007",
+    "c016-p0002",
+    "c017-p0004",
+    "c018-p0052",
+    "c019-p0001",
+    "c021-p0001",
+    "c022-p0029",
+    "c023-p0001",
+    "c024-p0002",
+    "c025-p0001",
+    "c026-p0005",
+    "c027-p0002",
+    "c028-p0001",
+    "c030-p0007",
+    "c031-p0004",
+    "c033-p0004",
+    "c035-p0007",
+    "c036-p0007"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "fivebob",
+   "name": "Five-Bob Downs",
+   "lat": -35.45,
+   "lon": 148.22,
+   "region": "Country",
+   "about": "The Beechams’ rich station, twelve miles from Caddagat.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0032",
+    "c011-p0020",
+    "c015-p0009",
+    "c016-p0006",
+    "c017-p0008",
+    "c018-p0002",
+    "c019-p0002",
+    "c021-p0008",
+    "c022-p0001",
+    "c024-p0046",
+    "c026-p0009",
+    "c027-p0001",
+    "c028-p0001",
+    "c036-p0007",
+    "c037-p0022",
+    "c039-p0020"
+   ],
+   "first": "c010-p0032"
+  },
+  {
+   "id": "yarnung",
+   "name": "Yarnung",
+   "lat": -35.05,
+   "lon": 147.62,
+   "region": "Country",
+   "about": "The railway stop where Mr. M’Swat meets his new governess.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c028-p0021",
+    "c029-p0011",
+    "c030-p0002"
+   ],
+   "first": "c028-p0021"
+  },
+  {
+   "id": "barneys",
+   "name": "Barney’s Gap",
+   "lat": -34.98,
+   "lon": 148.05,
+   "region": "Country",
+   "about": "The M’Swats’ house in a bare, stony gully near the Murrumbidgee.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c030-p0002",
+    "c031-p0001",
+    "c032-p0005",
+    "c033-p0001",
+    "c034-h",
+    "c035-p0003"
+   ],
+   "first": "c030-p0002"
+  },
+  {
+   "id": "wagga",
+   "name": "Wagga Wagga",
+   "lat": -35.1082,
+   "lon": 147.3598,
+   "region": "Country",
+   "about": "A Riverina town on the Murrumbidgee, one of many places where Uncle Julius is well known.",
+   "zoom": 7,
+   "named": [
+    "c012-p0023"
+   ],
+   "first": "c012-p0023"
+  },
+  {
+   "id": "bourke",
+   "name": "Bourke",
+   "lat": -30.0915,
+   "lon": 145.9378,
+   "region": "Away",
+   "about": "A town far out in the dry northwest of New South Wales.",
+   "zoom": 6,
+   "named": [
+    "c006-p0003",
+    "c012-p0023",
+    "c024-p0006"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "cootamundra",
+   "name": "Cootamundra",
+   "lat": -34.641,
+   "lon": 148.024,
+   "region": "Country",
+   "about": "A country town, home of one of the guests at Five-Bob.",
+   "zoom": 7,
+   "named": [
+    "c022-p0003"
+   ],
+   "first": "c022-p0003"
+  },
+  {
+   "id": "brisbane",
+   "name": "Brisbane",
+   "lat": -27.4698,
+   "lon": 153.0251,
+   "region": "Away",
+   "about": "The capital of Queensland.",
+   "zoom": 5,
+   "named": [
+    "c016-p0016"
+   ],
+   "first": "c016-p0016"
+  },
+  {
+   "id": "perth",
+   "name": "Western Australia",
+   "lat": -31.9523,
+   "lon": 115.8613,
+   "region": "Away",
+   "about": "The far western colony, known for its gold rushes in the 1890s.",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c033-p0024"
+   ],
+   "first": "c033-p0024"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "bruggabrong"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "mention",
+   "place": "goulburn"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "bourke"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "scene",
+   "place": "goulburn"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "route",
+   "route": [
+    "goulburn",
+    "goolgool",
+    "caddagat"
+   ],
+   "label": "By train and coach up the country"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "scene",
+   "place": "goolgool"
+  },
+  {
+   "at": "c010-p0034",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c012-p0023",
+   "kind": "mention",
+   "place": "wagga"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c016-p0016",
+   "kind": "mention",
+   "place": "brisbane"
+  },
+  {
+   "at": "c016-p0016",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c017-p0011",
+   "kind": "scene",
+   "place": "fivebob"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "fivebob"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c021-p0073",
+   "kind": "scene",
+   "place": "fivebob"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "fivebob"
+  },
+  {
+   "at": "c022-p0003",
+   "kind": "mention",
+   "place": "cootamundra"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "mention",
+   "place": "melbourne"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "caddagat"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "goolgool"
+  },
+  {
+   "at": "c029-p0011",
+   "kind": "scene",
+   "place": "yarnung"
+  },
+  {
+   "at": "c029-p0011",
+   "kind": "route",
+   "route": [
+    "caddagat",
+    "goolgool",
+    "yarnung"
+   ],
+   "label": "By buggy, coach, and train to Yarnung"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "route",
+   "route": [
+    "yarnung",
+    "barneys"
+   ],
+   "label": "By wagonette to Barney’s Gap"
+  },
+  {
+   "at": "c030-p0006",
+   "kind": "scene",
+   "place": "barneys"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "barneys"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "barneys"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "barneys"
+  },
+  {
+   "at": "c033-p0024",
+   "kind": "mention",
+   "place": "perth"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "barneys"
+  },
+  {
+   "at": "c035-p0001",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c035-p0001",
+   "kind": "route",
+   "route": [
+    "barneys",
+    "possumgully"
+   ],
+   "label": "Home to Possum Gully"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "possumgully"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "possumgully"
+  }
+ ]
+}

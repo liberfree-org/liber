@@ -1,0 +1,423 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Sterne",
+ "description": "Yorick’s road from London by Calais, Paris, and the Bourbonnais to Lyons and into Savoy.",
+ "start": "calais",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   2.6,
+   48.5
+  ],
+  "zoom": 4.8,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "road",
+   "The road to Paris",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "paris",
+   "Paris and Versailles",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "south",
+   "South to Savoy",
+   [
+    "South"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where Yorick’s argument about France begins.",
+   "zoom": 5
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.126,
+   "lon": 1.313,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The English port for the crossing to France.",
+   "zoom": 6
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "Road",
+   "names": [
+    "Calais"
+   ],
+   "about": "Where Yorick lands, lodges with Monsieur Dessein, and meets the monk and the lady.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montreuil",
+   "name": "Montreuil",
+   "lat": 50.464,
+   "lon": 1.763,
+   "region": "Road",
+   "names": [
+    "Montreuil"
+   ],
+   "about": "A walled hill town on the Paris road, where La Fleur is hired.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nampont",
+   "name": "Nampont",
+   "lat": 50.351,
+   "lon": 1.75,
+   "region": "Road",
+   "names": [
+    "Nampont"
+   ],
+   "about": "A post town where an old man mourns his donkey.",
+   "zoom": 7
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "Road",
+   "names": [
+    "Amiens"
+   ],
+   "about": "The chief city of Picardy, where the lady and her brother are bound.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.347,
+   "region": "Paris",
+   "names": [
+    "Paris",
+    "Pont Neuf",
+    "Quai de Conti",
+    "Opéra Comique"
+   ],
+   "about": "Hotel, shops, opera, and salons.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.804,
+   "lon": 2.12,
+   "region": "Paris",
+   "names": [
+    "Versailles"
+   ],
+   "about": "The royal court, where Yorick goes to beg a passport.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rennes",
+   "name": "Rennes",
+   "lat": 48.113,
+   "lon": -1.68,
+   "region": "Elsewhere",
+   "names": [
+    "Rennes"
+   ],
+   "about": "Capital of Brittany, where Yorick saw a marquis reclaim his sword.",
+   "zoom": 6
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "Elsewhere",
+   "names": [
+    "Brussels"
+   ],
+   "about": "The lady’s home city.",
+   "zoom": 6
+  },
+  {
+   "id": "moulins",
+   "name": "Moulins",
+   "lat": 46.566,
+   "lon": 3.333,
+   "region": "South",
+   "names": [
+    "Moulines"
+   ],
+   "about": "Chief town of the Bourbonnais, near which Maria lives.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tarare",
+   "name": "Mount Tarare",
+   "lat": 45.896,
+   "lon": 4.433,
+   "region": "South",
+   "names": [
+    "mount Taurira",
+    "Mount Taurira"
+   ],
+   "about": "The long climb before Lyons; Sterne’s “Taurira.”",
+   "zoom": 7
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.76,
+   "lon": 4.836,
+   "region": "South",
+   "names": [
+    "Lyons"
+   ],
+   "about": "The great city of the Rhône, where the road turns toward the Alps.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "modane",
+   "name": "Modane",
+   "lat": 45.2,
+   "lon": 6.67,
+   "region": "South",
+   "names": [
+    "Madane",
+    "St. Michael"
+   ],
+   "about": "In the mountains of Savoy, between St. Michel and Modane, a fallen rock delays the carriage.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.687,
+   "region": "Italy",
+   "names": [
+    "Turin"
+   ],
+   "about": "The first Italian city on Yorick’s way.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   1,
+   "got sat down to my dinner",
+   "calais"
+  ],
+  [
+   19,
+   null,
+   "montreuil"
+  ],
+  [
+   26,
+   null,
+   "nampont"
+  ],
+  [
+   27,
+   "was Amiens",
+   "amiens"
+  ],
+  [
+   31,
+   null,
+   "paris"
+  ],
+  [
+   44,
+   null,
+   "versailles"
+  ],
+  [
+   46,
+   null,
+   "rennes"
+  ],
+  [
+   47,
+   null,
+   "versailles"
+  ],
+  [
+   52,
+   null,
+   "paris"
+  ],
+  [
+   64,
+   "half a league of Moulines",
+   "moulins"
+  ],
+  [
+   68,
+   null,
+   "tarare"
+  ],
+  [
+   70,
+   "run presently down to Lyons",
+   "lyons"
+  ],
+  [
+   70,
+   "between St. Michael and Madane",
+   "modane"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "took a place in the Dover stage",
+   [
+    "london",
+    "dover",
+    "calais"
+   ],
+   "Stage to Dover and the packet to Calais"
+  ],
+  [
+   25,
+   null,
+   [
+    "calais",
+    "montreuil",
+    "nampont"
+   ],
+   "Post horses toward Paris"
+  ],
+  [
+   31,
+   null,
+   [
+    "nampont",
+    "amiens",
+    "paris"
+   ],
+   "On to Paris"
+  ],
+  [
+   43,
+   "best of his way to Versailles",
+   [
+    "paris",
+    "versailles"
+   ],
+   "To Versailles for a passport"
+  ],
+  [
+   64,
+   null,
+   [
+    "paris",
+    "moulins"
+   ],
+   "South through the Bourbonnais"
+  ],
+  [
+   68,
+   null,
+   [
+    "moulins",
+    "tarare",
+    "lyons"
+   ],
+   "Over Mount Tarare to Lyons"
+  ],
+  [
+   70,
+   "convoy me in my own chaise",
+   [
+    "lyons",
+    "modane",
+    "turin"
+   ],
+   "By mule carriage through Savoy toward Turin"
+  ]
+ ],
+ "mentions": [
+  [
+   14,
+   "she was of Brussels",
+   "brussels"
+  ],
+  [
+   28,
+   "ever lay through Brussels",
+   "brussels"
+  ],
+  [
+   70,
+   "safe to Turin",
+   "turin"
+  ]
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Freeman",
+ "trail": false,
+ "description": "The north and east of London where the story moves: Highgate, Hornsey, Bloomsbury, Hoxton, Clerkenwell, and the Temple.",
+ "start": "wood",
+ "view": {
+  "center": [
+   -0.11,
+   51.548
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "Highgate and Hornsey",
+   [
+    "North"
+   ]
+  ],
+  [
+   "central",
+   "Bloomsbury, the Temple, and the West End",
+   [
+    "Central"
+   ]
+  ],
+  [
+   "east",
+   "Clerkenwell, Hoxton, and beyond",
+   [
+    "East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "wood",
+   "name": "Churchyard Bottom Wood",
+   "lat": 51.5815,
+   "lon": -0.144,
+   "region": "North",
+   "names": [
+    "Churchyard Bottom Wood",
+    "the wood"
+   ],
+   "about": "A wood below Highgate, now called Queen’s Wood, with a path through it to Hornsey.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "grove",
+   "name": "North Grove, Highgate",
+   "lat": 51.5737,
+   "lon": -0.1497,
+   "region": "North",
+   "names": [
+    "North Grove",
+    "Ivy Cottage"
+   ],
+   "about": "The D’Arblays’ home, Ivy Cottage, stands here.",
+   "zoom": 15,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "southwood",
+   "name": "Southwood Lane",
+   "lat": 51.5748,
+   "lon": -0.1462,
+   "region": "North",
+   "names": [
+    "Southwood Lane"
+   ],
+   "about": "A long, steep lane down from Highgate village.",
+   "zoom": 15
+  },
+  {
+   "id": "muswell",
+   "name": "Muswell Hill Road",
+   "lat": 51.5815,
+   "lon": -0.1475,
+   "region": "North",
+   "names": [
+    "Muswell Hill Road"
+   ],
+   "about": "The road beyond the Archway Road, beside the woods.",
+   "zoom": 15
+  },
+  {
+   "id": "studio",
+   "name": "The studio, Abbey Road, Hornsey",
+   "lat": 51.58,
+   "lon": -0.118,
+   "region": "North",
+   "names": [
+    "Abbey Road"
+   ],
+   "about": "Julius D’Arblay’s studio. The story’s Abbey Road is placed only roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "crouch",
+   "name": "Crouch End Station",
+   "lat": 51.5745,
+   "lon": -0.1232,
+   "region": "North",
+   "names": [
+    "Crouch End Station"
+   ],
+   "about": "The station Gray uses on his first visit to the studio.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "highst",
+   "name": "Highgate High Street",
+   "lat": 51.5712,
+   "lon": -0.1466,
+   "region": "North",
+   "names": [
+    "High Street"
+   ],
+   "about": "The main street of the old village.",
+   "zoom": 15
+  },
+  {
+   "id": "dartmouth",
+   "name": "Dartmouth Park Hill",
+   "lat": 51.5668,
+   "lon": -0.142,
+   "region": "North",
+   "names": [
+    "Dartmouth Park Hill"
+   ],
+   "about": "A narrow lane running down toward Kentish Town.",
+   "zoom": 15
+  },
+  {
+   "id": "camden",
+   "name": "Camden Square",
+   "lat": 51.5446,
+   "lon": -0.1308,
+   "region": "North",
+   "names": [
+    "Camden Square"
+   ],
+   "about": "Gray’s lodgings after his locum work ends.",
+   "zoom": 15
+  },
+  {
+   "id": "meck",
+   "name": "Mecklenburgh Square",
+   "lat": 51.5254,
+   "lon": -0.1183,
+   "region": "Central",
+   "names": [
+    "Mecklenburgh Square"
+   ],
+   "about": "Dr. Cornish’s practice, where Gray stands in.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "temple",
+   "name": "King’s Bench Walk",
+   "lat": 51.5128,
+   "lon": -0.1087,
+   "region": "Central",
+   "names": [
+    "King’s Bench Walk",
+    "the Temple"
+   ],
+   "about": "Thorndyke’s chambers at number 5a, in the Inner Temple.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "Central",
+   "names": [
+    "British Museum",
+    "the Museum"
+   ],
+   "about": "Its Department of Coins and Medals answers Thorndyke’s question.",
+   "zoom": 15
+  },
+  {
+   "id": "foundling",
+   "name": "Foundling Hospital",
+   "lat": 51.5245,
+   "lon": -0.1197,
+   "region": "Central",
+   "names": [
+    "Foundling Hospital"
+   ],
+   "about": "The old children’s home near Mecklenburgh Square.",
+   "zoom": 15
+  },
+  {
+   "id": "somerset",
+   "name": "Somerset House",
+   "lat": 51.511,
+   "lon": -0.117,
+   "region": "Central",
+   "names": [
+    "Somerset House"
+   ],
+   "about": "Where wills and death records could be searched.",
+   "zoom": 15
+  },
+  {
+   "id": "gallery",
+   "name": "National Gallery",
+   "lat": 51.5089,
+   "lon": -0.1283,
+   "region": "Central",
+   "names": [
+    "National Gallery"
+   ],
+   "about": "Gray, Marion, and Miss Boler pass an uneasy afternoon here.",
+   "zoom": 15
+  },
+  {
+   "id": "hoxton",
+   "name": "Market Street, Hoxton",
+   "lat": 51.5335,
+   "lon": -0.094,
+   "region": "East",
+   "names": [
+    "Market Street",
+    "Hoxton"
+   ],
+   "about": "A drab market street ending at the canal. The story’s street is placed only roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "shepherdess",
+   "name": "Shepherdess Walk",
+   "lat": 51.5305,
+   "lon": -0.0937,
+   "region": "East",
+   "names": [
+    "Shepherdess Walk"
+   ],
+   "about": "Where Gray leaves the omnibus for Hoxton.",
+   "zoom": 15
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell",
+   "lat": 51.5238,
+   "lon": -0.1055,
+   "region": "East",
+   "names": [
+    "Clerkenwell"
+   ],
+   "about": "The district where Dr. Usher has his surgery.",
+   "zoom": 14
+  },
+  {
+   "id": "kingsland",
+   "name": "Kingsland Road",
+   "lat": 51.542,
+   "lon": -0.0765,
+   "region": "East",
+   "names": [
+    "Kingsland Road"
+   ],
+   "about": "Where Thorndyke and Gray leave the carriage.",
+   "zoom": 14
+  },
+  {
+   "id": "ilford",
+   "name": "Ilford crematorium",
+   "lat": 51.559,
+   "lon": 0.056,
+   "region": "East",
+   "names": [
+    "Ilford Crematorium"
+   ],
+   "about": "The crematorium east of London.",
+   "zoom": 13,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "wood"
+  ],
+  [
+   2,
+   "King’s Bench Walk",
+   "temple"
+  ],
+  [
+   3,
+   "number 61 Mecklenburgh Square",
+   "meck"
+  ],
+  [
+   4,
+   "Shepherdess Walk",
+   "shepherdess"
+  ],
+  [
+   5,
+   "familiar neighbourhood of Clerkenwell",
+   "clerkenwell"
+  ],
+  [
+   6,
+   "pushed open the gate of Ivy Cottage",
+   "grove"
+  ],
+  [
+   7,
+   "The department of coins and medals",
+   "museum"
+  ],
+  [
+   8,
+   "a big Dutch sloop",
+   "hoxton"
+  ],
+  [
+   10,
+   "Abbey Road, Hornsey",
+   "studio"
+  ],
+  [
+   11,
+   "Inner Temple Gate",
+   "temple"
+  ],
+  [
+   13,
+   "Our course led us",
+   "clerkenwell"
+  ],
+  [
+   14,
+   "nearing the bottom of the High Street",
+   "highst"
+  ],
+  [
+   16,
+   "near to Dalston Junction",
+   "kingsland"
+  ],
+  [
+   18,
+   "came in sight of the studio",
+   "studio"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "I simply flew down the hill",
+   [
+    "southwood",
+    "muswell",
+    "wood"
+   ],
+   "Marion’s runaway ride"
+  ],
+  [
+   14,
+   "Dartmouth Park Hill",
+   [
+    "grove",
+    "highst",
+    "dartmouth"
+   ],
+   "The night walk from Highgate"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Mecklenburgh Square",
+   "meck"
+  ],
+  [
+   7,
+   "Foundling Hospital",
+   "foundling"
+  ],
+  [
+   10,
+   "Crouch End Station",
+   "crouch"
+  ],
+  [
+   13,
+   "lodgings in Camden Square",
+   "camden"
+  ],
+  [
+   15,
+   "at Somerset House looking up",
+   "somerset"
+  ],
+  [
+   15,
+   "Ilford Crematorium",
+   "ilford"
+  ],
+  [
+   18,
+   "visit to the National Gallery",
+   "gallery"
+  ]
+ ]
+}

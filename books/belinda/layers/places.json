@@ -1,0 +1,337 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Belinda’s London, with Bath, Harrogate, Windsor, the New Forest, and the road to the West Indies.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "berkeley",
+ "trail": false,
+ "author": "Edgeworth",
+ "view": {
+  "center": [
+   -0.14,
+   51.51
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "berkeley",
+   "name": "Berkeley Square",
+   "lat": 51.5099,
+   "lon": -0.1459,
+   "region": "London",
+   "about": "Where the Delacours have their town house, in Mayfair.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0071",
+    "c003-p0030",
+    "c011-p0001",
+    "c021-p0028",
+    "c029-p0007"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "grosvenor",
+   "name": "Upper Grosvenor Street",
+   "lat": 51.5115,
+   "lon": -0.1545,
+   "region": "London",
+   "about": "The Percivals’ address in town.",
+   "zoom": 15,
+   "named": [
+    "c007-p0064"
+   ],
+   "first": "c007-p0064"
+  },
+  {
+   "id": "pantheon",
+   "name": "The Pantheon",
+   "lat": 51.5156,
+   "lon": -0.1383,
+   "region": "London",
+   "about": "The assembly rooms in Oxford Street where masquerades were held.",
+   "zoom": 15,
+   "named": [
+    "c002-p0069",
+    "c004-p0014"
+   ],
+   "first": "c002-p0069"
+  },
+  {
+   "id": "serpentine",
+   "name": "The Serpentine",
+   "lat": 51.505,
+   "lon": -0.167,
+   "region": "London",
+   "about": "The long lake in Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c007-p0018",
+    "c009-p0062",
+    "c018-p0026"
+   ],
+   "first": "c007-p0018"
+  },
+  {
+   "id": "holborn",
+   "name": "High Holborn",
+   "lat": 51.5175,
+   "lon": -0.118,
+   "region": "London",
+   "about": "A busy street with a bird-fancier’s shop.",
+   "zoom": 15,
+   "named": [
+    "c012-p0071"
+   ],
+   "first": "c012-p0071"
+  },
+  {
+   "id": "newman",
+   "name": "Newman Street",
+   "lat": 51.5178,
+   "lon": -0.1366,
+   "region": "London",
+   "about": "A street north of Oxford Street where painters had studios.",
+   "zoom": 15,
+   "named": [
+    "c027-p0102"
+   ],
+   "first": "c027-p0102"
+  },
+  {
+   "id": "twickenham",
+   "name": "Twickenham",
+   "lat": 51.447,
+   "lon": -0.33,
+   "region": "London",
+   "about": "A riverside village west of London, full of villas.",
+   "zoom": 13,
+   "named": [
+    "c021-p0054",
+    "c022-p0001",
+    "c024-p0022",
+    "c025-p0004",
+    "c027-p0002",
+    "c028-p0032",
+    "c029-p0007",
+    "c030-p0080",
+    "c031-p0118"
+   ],
+   "first": "c021-p0054"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.484,
+   "lon": -0.604,
+   "region": "England",
+   "about": "The royal town, with Frogmore beside it.",
+   "zoom": 7,
+   "named": [
+    "c005-p0013",
+    "c011-p0033",
+    "c018-p0068",
+    "c026-p0036",
+    "c027-p0002",
+    "c030-p0049"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The spa town where Mrs. Stanhope lives.",
+   "zoom": 7,
+   "named": [
+    "c001-p0004",
+    "c002-p0037",
+    "c006-p0020",
+    "c010-p0039",
+    "c015-p0001"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "newforest",
+   "name": "The New Forest",
+   "lat": 50.87,
+   "lon": -1.6,
+   "region": "England",
+   "about": "An old royal forest in Hampshire.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c026-p0004",
+    "c027-p0036",
+    "c031-p0049"
+   ],
+   "first": "c026-p0004"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "England",
+   "about": "The naval port where ships gathered in convoy for the West Indies.",
+   "zoom": 7,
+   "named": [
+    "c027-p0014"
+   ],
+   "first": "c027-p0014"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "England",
+   "about": "A northern spa town with mineral waters.",
+   "zoom": 7,
+   "named": [
+    "c009-p0083",
+    "c012-p0002",
+    "c013-p0007",
+    "c016-p0021",
+    "c017-p0004",
+    "c018-p0028",
+    "c019-p0082",
+    "c020-p0118",
+    "c021-p0071",
+    "c022-p0059",
+    "c024-p0047",
+    "c025-p0004",
+    "c028-p0016"
+   ],
+   "first": "c009-p0083"
+  },
+  {
+   "id": "jamaica",
+   "name": "Jamaica",
+   "lat": 18.11,
+   "lon": -77.3,
+   "region": "West Indies",
+   "about": "The island Mr. Vincent comes from.",
+   "zoom": 5,
+   "named": [
+    "c016-p0031",
+    "c019-p0060",
+    "c027-p0117",
+    "c029-p0017",
+    "c031-p0131"
+   ],
+   "first": "c016-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0004",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c001-p0014",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c002-p0069",
+   "kind": "scene",
+   "place": "pantheon"
+  },
+  {
+   "at": "c007-p0018",
+   "kind": "scene",
+   "place": "serpentine"
+  },
+  {
+   "at": "c008-p0007",
+   "kind": "scene",
+   "place": "grosvenor"
+  },
+  {
+   "at": "c009-p0083",
+   "kind": "mention",
+   "place": "harrogate"
+  },
+  {
+   "at": "c011-p0036",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c011-p0046",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c012-p0071",
+   "kind": "mention",
+   "place": "holborn"
+  },
+  {
+   "at": "c016-p0031",
+   "kind": "mention",
+   "place": "jamaica"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "scene",
+   "place": "newforest"
+  },
+  {
+   "at": "c027-p0014",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c027-p0102",
+   "kind": "mention",
+   "place": "newman"
+  }
+ ]
+}

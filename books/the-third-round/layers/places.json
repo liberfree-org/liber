@@ -1,0 +1,477 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Lake of Geneva to London, the Solent, and back.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "montreux",
+ "trail": false,
+ "author": "McNeile",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "montreux",
+   "name": "Montreux",
+   "lat": 46.433,
+   "lon": 6.911,
+   "region": "Europe",
+   "about": "A resort on the Lake of Geneva in Switzerland.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c002-p0129",
+    "c003-p0003",
+    "c004-p0115",
+    "c005-p0001",
+    "c007-p0118",
+    "c011-p0128",
+    "c012-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5128,
+   "lon": -0.1475,
+   "region": "London",
+   "about": "A Mayfair street where Drummond lives.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0018",
+    "c003-p0001",
+    "c004-p0035",
+    "c005-p0068",
+    "c006-p0006",
+    "c013-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Square",
+   "lat": 51.5073,
+   "lon": -0.1348,
+   "region": "London",
+   "about": "A square of London clubs.",
+   "zoom": 14,
+   "named": [
+    "c002-p0077",
+    "c003-p0078",
+    "c007-p0020"
+   ],
+   "first": "c002-p0077"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.5556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A leafy district of north London where the Goodmans live. The house is invented.",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0024",
+    "c007-p0010",
+    "c011-p0090"
+   ],
+   "first": "c003-p0088"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury",
+   "lat": 51.5222,
+   "lon": -0.127,
+   "region": "London",
+   "about": "A district of quiet squares.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c004-p0098"
+   ],
+   "first": "c004-p0098"
+  },
+  {
+   "id": "austin",
+   "name": "Austin Friars",
+   "lat": 51.5157,
+   "lon": -0.0853,
+   "region": "London",
+   "about": "A narrow street in the City of London with lawyers’ and merchants’ offices.",
+   "zoom": 15,
+   "named": [
+    "c005-p0087",
+    "c006-p0052",
+    "c007-p0056"
+   ],
+   "first": "c005-p0087"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s",
+   "lat": 51.5298,
+   "lon": -0.1722,
+   "region": "London",
+   "about": "The cricket ground in St. John’s Wood.",
+   "zoom": 14,
+   "named": [
+    "c006-p0077"
+   ],
+   "first": "c006-p0077"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.188,
+   "region": "London",
+   "about": "A district of hotels and terraces north of Hyde Park.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c005-p0117",
+    "c006-p0069"
+   ],
+   "first": "c005-p0117"
+  },
+  {
+   "id": "forest",
+   "name": "New Forest",
+   "lat": 50.876,
+   "lon": -1.63,
+   "region": "England",
+   "about": "Heath and woodland in Hampshire. The house there is invented.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0124",
+    "c005-p0112",
+    "c007-p0141",
+    "c008-p0001"
+   ],
+   "first": "c004-p0124"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton Water",
+   "lat": 50.87,
+   "lon": -1.36,
+   "region": "England",
+   "about": "The inlet leading from Southampton docks to the sea.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c009-p0112",
+    "c010-p0095",
+    "c011-p0005"
+   ],
+   "first": "c009-p0112"
+  },
+  {
+   "id": "cowes",
+   "name": "Cowes",
+   "lat": 50.763,
+   "lon": -1.298,
+   "region": "England",
+   "about": "A yachting town on the Isle of Wight.",
+   "zoom": 12,
+   "named": [
+    "c010-p0096",
+    "c011-p0031"
+   ],
+   "first": "c010-p0096"
+  },
+  {
+   "id": "needles",
+   "name": "The Needles",
+   "lat": 50.662,
+   "lon": -1.59,
+   "region": "England",
+   "about": "Chalk stacks at the western tip of the Isle of Wight.",
+   "zoom": 12,
+   "named": [
+    "c011-p0030",
+    "c012-p0004"
+   ],
+   "first": "c011-p0030"
+  },
+  {
+   "id": "lymington",
+   "name": "Lymington",
+   "lat": 50.758,
+   "lon": -1.542,
+   "region": "England",
+   "about": "A port across the Solent from the Isle of Wight.",
+   "zoom": 12,
+   "named": [
+    "c011-p0115"
+   ],
+   "first": "c011-p0115"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "The French capital.",
+   "zoom": 10,
+   "named": [
+    "c003-p0002",
+    "c011-p0020",
+    "c013-p0009"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Europe",
+   "about": "A Swiss city at the western end of the lake.",
+   "zoom": 10,
+   "named": [
+    "c001-p0177",
+    "c002-p0186"
+   ],
+   "first": "c001-p0177"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "Europe",
+   "about": "A city in eastern Germany.",
+   "zoom": 10,
+   "named": [
+    "c003-p0087",
+    "c006-p0156"
+   ],
+   "first": "c003-p0087"
+  },
+  {
+   "id": "evian",
+   "name": "Évian-les-Bains",
+   "lat": 46.401,
+   "lon": 6.588,
+   "region": "Europe",
+   "about": "A French spa town on the south shore of the Lake of Geneva.",
+   "zoom": 12,
+   "named": [
+    "c012-p0146"
+   ],
+   "first": "c012-p0146"
+  },
+  {
+   "id": "interlaken",
+   "name": "Interlaken",
+   "lat": 46.686,
+   "lon": 7.863,
+   "region": "Europe",
+   "about": "A Swiss resort between two lakes.",
+   "zoom": 11,
+   "named": [
+    "c012-p0163"
+   ],
+   "first": "c012-p0163"
+  },
+  {
+   "id": "grindelwald",
+   "name": "Grindelwald",
+   "lat": 46.624,
+   "lon": 8.041,
+   "region": "Europe",
+   "about": "An Alpine village with glaciers close by.",
+   "zoom": 12,
+   "named": [
+    "c012-p0124"
+   ],
+   "first": "c012-p0124"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.496,
+   "region": "Europe",
+   "about": "The Italian capital.",
+   "zoom": 9,
+   "named": [
+    "c005-p0118",
+    "c013-p0015"
+   ],
+   "first": "c005-p0118"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "montreux"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c002-p0077",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c002-p0186",
+   "kind": "mention",
+   "place": "geneva"
+  },
+  {
+   "at": "c003-p0088",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c004-p0098",
+   "kind": "mention",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c004-p0127",
+   "kind": "scene",
+   "place": "forest"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "forest"
+  },
+  {
+   "at": "c005-p0118",
+   "kind": "scene",
+   "place": "bayswater"
+  },
+  {
+   "at": "c005-p0118",
+   "kind": "route",
+   "route": [
+    "bayswater",
+    "dresden"
+   ],
+   "label": "Freyder flies to Germany"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c006-p0074",
+   "kind": "scene",
+   "place": "austin"
+  },
+  {
+   "at": "c006-p0077",
+   "kind": "mention",
+   "place": "lords"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "brook"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "forest"
+  },
+  {
+   "at": "c010-p0095",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c012-p0005",
+   "kind": "scene",
+   "place": "montreux"
+  },
+  {
+   "at": "c012-p0146",
+   "kind": "mention",
+   "place": "evian"
+  },
+  {
+   "at": "c012-p0163",
+   "kind": "route",
+   "route": [
+    "montreux",
+    "interlaken",
+    "grindelwald"
+   ],
+   "label": "Drummond’s planned drive to the mountains"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "brook"
+  }
+ ]
+}
