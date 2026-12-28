@@ -1,0 +1,570 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and Enghien, Picardy, the Riviera, and a few places farther off.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "enghien",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "world": true,
+  "center": [
+   2.8,
+   47.3
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "enghien",
+   "name": "Enghien",
+   "lat": 48.97,
+   "lon": 2.308,
+   "region": "Around Paris",
+   "about": "A spa town north of Paris with a lake and a casino.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0010",
+    "c003-p0125",
+    "c004-p0013",
+    "c005-p0090",
+    "c006-p0078",
+    "c009-p0100",
+    "c013-p0270"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "neuilly",
+   "name": "Neuilly",
+   "lat": 48.885,
+   "lon": 2.269,
+   "region": "Around Paris",
+   "about": "A suburb just west of Paris, where Lupin stores goods.",
+   "zoom": 7,
+   "named": [
+    "c001-p0218",
+    "c006-p0120",
+    "c007-p0092"
+   ],
+   "first": "c001-p0218"
+  },
+  {
+   "id": "saintgermain",
+   "name": "Saint-Germain",
+   "lat": 48.898,
+   "lon": 2.094,
+   "region": "Around Paris",
+   "about": "A town west of Paris, at the edge of a great forest.",
+   "zoom": 7,
+   "named": [
+    "c005-p0191",
+    "c006-p0032",
+    "c007-p0092"
+   ],
+   "first": "c005-p0191"
+  },
+  {
+   "id": "lamartine",
+   "name": "Square Lamartine",
+   "lat": 48.866,
+   "lon": 2.275,
+   "region": "Paris",
+   "about": "Daubrecq’s house in Paris.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0022",
+    "c003-p0136",
+    "c004-p0016",
+    "c005-p0105",
+    "c006-p0200",
+    "c008-p0076",
+    "c009-p0018",
+    "c011-p0196",
+    "c013-p0269"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "chateaubriand",
+   "name": "Rue Chateaubriand",
+   "lat": 48.873,
+   "lon": 2.299,
+   "region": "Paris",
+   "about": "One of Lupin’s flats, near the Arc de l’Étoile.",
+   "zoom": 7,
+   "named": [
+    "c002-p0128",
+    "c003-p0127",
+    "c004-p0083",
+    "c005-p0192",
+    "c006-p0073"
+   ],
+   "first": "c002-p0128"
+  },
+  {
+   "id": "matignon",
+   "name": "Rue Matignon",
+   "lat": 48.871,
+   "lon": 2.314,
+   "region": "Paris",
+   "about": "A flat of Lupin’s that very few people know.",
+   "zoom": 7,
+   "named": [
+    "c001-p0218",
+    "c002-p0012",
+    "c004-p0083",
+    "c005-p0127"
+   ],
+   "first": "c001-p0218"
+  },
+  {
+   "id": "vaudeville",
+   "name": "Théâtre du Vaudeville",
+   "lat": 48.871,
+   "lon": 2.332,
+   "region": "Paris",
+   "about": "A theater on the Boulevard des Capucines.",
+   "zoom": 7,
+   "named": [
+    "c003-p0144",
+    "c004-p0016",
+    "c005-p0151",
+    "c006-p0078"
+   ],
+   "first": "c003-p0144"
+  },
+  {
+   "id": "clichy",
+   "name": "Place de Clichy",
+   "lat": 48.883,
+   "lon": 2.327,
+   "region": "Paris",
+   "about": "A busy square below Montmartre.",
+   "zoom": 7,
+   "named": [
+    "c006-p0236",
+    "c007-p0054",
+    "c011-p0071",
+    "c012-p0010",
+    "c013-p0048"
+   ],
+   "first": "c006-p0236"
+  },
+  {
+   "id": "prefecture",
+   "name": "Prefecture of Police",
+   "lat": 48.855,
+   "lon": 2.347,
+   "region": "Paris",
+   "about": "Police headquarters, on the Île de la Cité.",
+   "zoom": 7,
+   "named": [
+    "c002-p0056",
+    "c003-p0189",
+    "c005-p0105",
+    "c007-p0056",
+    "c009-p0165",
+    "c012-p0002",
+    "c013-p0139"
+   ],
+   "first": "c002-p0056"
+  },
+  {
+   "id": "sante",
+   "name": "Santé Prison",
+   "lat": 48.833,
+   "lon": 2.34,
+   "region": "Paris",
+   "about": "The prison on the Left Bank, on the Boulevard Arago.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0016",
+    "c005-p0013",
+    "c009-p0119",
+    "c012-p0022"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "lyon",
+   "name": "Gare de Lyon",
+   "lat": 48.844,
+   "lon": 2.374,
+   "region": "Paris",
+   "about": "The station for the south.",
+   "zoom": 7,
+   "named": [
+    "c009-p0207",
+    "c010-p0071"
+   ],
+   "first": "c009-p0207"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "about": "The chief city of Picardy.",
+   "zoom": 7,
+   "named": [
+    "c007-p0097",
+    "c009-p0001",
+    "c013-p0252"
+   ],
+   "first": "c007-p0097"
+  },
+  {
+   "id": "aumale",
+   "name": "Aumale",
+   "lat": 49.77,
+   "lon": 1.75,
+   "region": "France",
+   "about": "A small town with the station for Montmaur.",
+   "zoom": 7,
+   "named": [
+    "c007-p0077",
+    "c008-p0080",
+    "c009-p0068"
+   ],
+   "first": "c007-p0077"
+  },
+  {
+   "id": "mortepierre",
+   "name": "Mortepierre",
+   "lat": 49.76,
+   "lon": 1.85,
+   "region": "France",
+   "about": "A ruined fortress on a cliff above a river. It is invented, and its spot here is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c007-p0098",
+    "c009-p0003"
+   ],
+   "first": "c007-p0098"
+  },
+  {
+   "id": "brittany",
+   "name": "Brittany",
+   "lat": 48.55,
+   "lon": -2.75,
+   "region": "France",
+   "about": "The peninsula in the northwest. The seaside place is not named.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0195",
+    "c007-p0064"
+   ],
+   "first": "c006-p0195"
+  },
+  {
+   "id": "iledere",
+   "name": "Île de Ré",
+   "lat": 46.2,
+   "lon": -1.4,
+   "region": "France",
+   "about": "An island off La Rochelle, where convicts waited for transport.",
+   "zoom": 7,
+   "named": [
+    "c013-p0276"
+   ],
+   "first": "c013-p0276"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7,
+   "lon": 7.265,
+   "region": "Riviera and Italy",
+   "about": "The great resort of the Riviera.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0126",
+    "c005-p0033",
+    "c008-p0121",
+    "c010-p0001",
+    "c011-p0013",
+    "c012-p0002",
+    "c013-p0208"
+   ],
+   "first": "c002-p0126"
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "Riviera and Italy",
+   "about": "The casino resort in the principality of Monaco.",
+   "zoom": 7,
+   "named": [
+    "c009-p0220",
+    "c010-p0074",
+    "c011-p0029"
+   ],
+   "first": "c009-p0220"
+  },
+  {
+   "id": "sanremo",
+   "name": "San Remo",
+   "lat": 43.816,
+   "lon": 7.777,
+   "region": "Riviera and Italy",
+   "about": "An Italian resort near the French frontier.",
+   "zoom": 7,
+   "named": [
+    "c009-p0238",
+    "c010-p0076",
+    "c011-p0048"
+   ],
+   "first": "c009-p0238"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.934,
+   "region": "Riviera and Italy",
+   "about": "Italy’s great northern port.",
+   "zoom": 7,
+   "named": [
+    "c009-p0251",
+    "c010-p0077"
+   ],
+   "first": "c009-p0243"
+  },
+  {
+   "id": "stourbridge",
+   "name": "Stourbridge",
+   "lat": 52.456,
+   "lon": -2.146,
+   "region": "Beyond",
+   "about": "An English glassmaking town.",
+   "zoom": 7,
+   "named": [
+    "c005-p0102"
+   ],
+   "first": "c005-p0102"
+  },
+  {
+   "id": "lehavre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "France",
+   "about": "A port at the mouth of the Seine.",
+   "zoom": 7,
+   "named": [
+    "c011-p0064"
+   ],
+   "first": "c011-p0064"
+  },
+  {
+   "id": "algeria",
+   "name": "Algeria",
+   "lat": 36.2,
+   "lon": 2.8,
+   "region": "Beyond",
+   "about": "Across the Mediterranean, then ruled by France. The exact place is not given.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c013-p0280"
+   ],
+   "first": "c013-p0280"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "enghien"
+  },
+  {
+   "at": "c001-p0218",
+   "kind": "scene",
+   "place": "matignon"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c002-p0128",
+   "kind": "scene",
+   "place": "chateaubriand"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c003-p0144",
+   "kind": "scene",
+   "place": "vaudeville"
+  },
+  {
+   "at": "c004-p0124",
+   "kind": "scene",
+   "place": "chateaubriand"
+  },
+  {
+   "at": "c005-p0200",
+   "kind": "scene",
+   "place": "saintgermain"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c006-p0120",
+   "kind": "scene",
+   "place": "neuilly"
+  },
+  {
+   "at": "c006-p0236",
+   "kind": "scene",
+   "place": "clichy"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "lamartine"
+  },
+  {
+   "at": "c007-p0097",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c007-p0099",
+   "kind": "scene",
+   "place": "mortepierre"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "mortepierre"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c009-p0209",
+   "kind": "scene",
+   "place": "lyon"
+  },
+  {
+   "at": "c009-p0230",
+   "kind": "scene",
+   "place": "montecarlo"
+  },
+  {
+   "at": "c009-p0230",
+   "kind": "route",
+   "route": [
+    "lyon",
+    "montecarlo"
+   ],
+   "label": "South by the night train"
+  },
+  {
+   "at": "c009-p0243",
+   "kind": "scene",
+   "place": "sanremo"
+  },
+  {
+   "at": "c009-p0243",
+   "kind": "route",
+   "route": [
+    "montecarlo",
+    "sanremo",
+    "genoa"
+   ],
+   "label": "Into Italy"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c011-p0070",
+   "kind": "scene",
+   "place": "clichy"
+  },
+  {
+   "at": "c011-p0070",
+   "kind": "route",
+   "route": [
+    "nice",
+    "clichy"
+   ],
+   "label": "Back to Paris"
+  },
+  {
+   "at": "c011-p0105",
+   "kind": "scene",
+   "place": "prefecture"
+  },
+  {
+   "at": "c012-p0044",
+   "kind": "scene",
+   "place": "sante"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "prefecture"
+  },
+  {
+   "at": "c013-p0276",
+   "kind": "scene",
+   "place": "iledere"
+  }
+ ]
+}
