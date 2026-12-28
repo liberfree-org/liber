@@ -87,7 +87,11 @@ const CHECKS = {
     await p.waitForFunction(() => /paragraph 6/.test(window.spoken.join(" ")));
   },
   async share(p) {
-    await p.evaluate(() => { const t = document.querySelector("#p1").firstChild, r = document.createRange(); r.setStart(t, 24); r.setEnd(t, 36); getSelection().removeAllRanges(); getSelection().addRange(r); });
+    await p.locator("#p1 .lx-name").waitFor();   /* the names layer splits this paragraph's text when its file loads, so wait, then find the words */
+    await p.evaluate(() => {
+      const words = "movable type", t = [...document.querySelector("#p1").childNodes].find((n) => n.nodeType === 3 && n.data.includes(words)), r = document.createRange(), at = t.data.indexOf(words);
+      r.setStart(t, at); r.setEnd(t, at + words.length); getSelection().removeAllRanges(); getSelection().addRange(r);
+    });
     await p.locator(".lc-pill").click();
     must((await p.locator(".lc-card blockquote").innerText()).trim() === "movable type", "the card has the wrong words");
     must((await p.locator(".lc-url").inputValue()).endsWith("#p1:~:text=movable%20type"), "wrong link: " + await p.locator(".lc-url").inputValue());

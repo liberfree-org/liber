@@ -638,3 +638,6 @@ p.caption { font-style: italic; text-align: center; text-indent: 0; }
 /* Marginal glosses (Coleridge's Ancient Mariner): the poet's own prose summary beside the verse */
 .chapter h1 + p.gloss::first-line { font-variant: normal; letter-spacing: 0; }
 .poem p.gloss, p.gloss { font-style: italic; font-size: 0.85em; line-height: 1.45; text-indent: 0; padding-left: 0; margin: 0.2em 0 0.7em; }
+
+/* ---- This book only ---- */
+.chapter img.inline-art { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }
