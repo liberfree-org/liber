@@ -4,12 +4,14 @@
 // "Publish books" ends by writing published.json (the books its smoke test passed with) to R2, then the store
 // deploys again. This script reads that list and moves every catalog book missing from it into upcoming.json, in
 // the workflow's own checkout only: the pages, the checkout and the paywall all read those two files, so they agree.
-//   node ready.mjs [url or file]
+//   node ready.mjs [url or file] [url or file of the other authors' list]
 // If the list can't be read, or would hold back an unlikely number of books, it fails and the live store stays as it is.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const LIST = "https://files.bookstream.cloud/published.json";
+// Books by other authors (outside.mjs) are uploaded from the private repository, which keeps its own list, same shape.
+const OUTSIDE_LIST = "https://files.bookstream.cloud/published-outside.json";
 const MAX_HELD = 0.25; // more than this share of the catalog missing means a bad list, not a big release
 
 export function hold(catalog, upcoming, published) {
@@ -45,12 +47,13 @@ async function load(from) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = (f) => fileURLToPath(new URL(f, import.meta.url));
   const read = (f) => JSON.parse(readFileSync(file(f), "utf8"));
-  const published = await load(process.argv[2] || LIST);
+  const catalog = read("catalog.json"), published = await load(process.argv[2] || LIST);
+  if (published && catalog.books.some((b) => b.outside)) published.books = [...published.books.filter((s) => !catalog.books.some((b) => b.outside && b.slug === s)), ...((await load(process.argv[3] || OUTSIDE_LIST))?.books || [])];
   if (!published) {
     // Only before "Publish books" has written its first list.
     console.log("::warning::No published.json on R2 yet, so no book is held back.");
   } else {
-    const r = hold(read("catalog.json"), read("upcoming.json"), published);
+    const r = hold(catalog, read("upcoming.json"), published);
     if (r.held.length) {
       writeFileSync(file("catalog.json"), JSON.stringify(r.catalog, null, 2) + "\n");
       writeFileSync(file("upcoming.json"), JSON.stringify(r.upcoming, null, 2) + "\n");

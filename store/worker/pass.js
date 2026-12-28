@@ -4,6 +4,7 @@
 import catalog from "../catalog.json";
 import renamed from "../renamed.json";
 import rightsData from "../rights.json";
+import { isOutside, soldIn } from "../outside.mjs";
 
 const YEAR = 365 * 24 * 3600;
 const enc = new TextEncoder();
@@ -108,6 +109,9 @@ export function allowedIn(slug, country, missingOk) {
 }
 // Can this request buy the book? Local runs (no STORE_ENV) can.
 export const canSellHere = (request, env, slug) => allowedIn(slug, ipCountry(request), !deployed(env));
+// Books by other authors can also be held back by place, such as one US state (outside.mjs). That stops a sale only,
+// so it isn't part of canSellHere, which also decides whether a bought copy or a gift opens.
+export const heldBack = (request, env, b) => isOutside(b) && !soldIn(b, ipCountry(request), String((request.cf && request.cf.regionCode) || "").toUpperCase(), deployed(env));
 // Of what the edge function says the reader owns, which may go on this device's pass?
 // data.purchases: [{ slug, country }] (billing country per purchase); older replies have slugs only.
 export function deliverable(request, env, data) {
