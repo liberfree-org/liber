@@ -22,6 +22,7 @@
 import qrcode from "./qrcode.js";
 import { passCookies, paid } from "./pass.js";
 import { makeGift, gaveCookie } from "./gift.js";
+import { isOutside } from "../outside.mjs";
 
 const STRIKE = "https://api.strike.me/v1";
 const EXPIRY = 600; // seconds the sats price holds (the plan's 10-minute lock)
@@ -63,7 +64,7 @@ async function btcUsd(env) {
 export const lightningOn = (env) => !!(env.STRIKE_API_KEY && env.PASS_SECRET && env.PASS_KEY && env.PURCHASES_URL);
 
 // Lightning has no billing address, so books with a rights limit (US-ONLY) are not sold this way (the plan, step 6).
-export const lightningBook = (slug) => { const b = paid(slug); return b && !b.rights ? b : null; };
+export const lightningBook = (slug) => { const b = paid(slug); return b && !b.rights && !isOutside(b) ? b : null; }; // books by other authors: card only
 
 // AES-GCM with a key derived from PASS_SECRET: the token is sealed (the email inside stays private if the link is
 // shared) and tamper-proof (nobody can swap the book or the receive request).

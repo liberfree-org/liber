@@ -1,6 +1,8 @@
 // The HTML pages the Worker writes itself: the branded 404, the "not in your country" page (451) and the paywall (402).
 // Ported unchanged from the Vercel middleware (store/middleware.js).
 
+import { isOutside } from "../outside.mjs";
+
 export const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const money = (c) => "$" + (c / 100).toFixed(2);
 
@@ -54,7 +56,7 @@ export function paywall(b, path, mine) {
 <form class="buy" method="post" action="/api/checkout"><input type="hidden" name="book" value="${b.slug}"><button class="btn primary">Buy · ${money(b.price)}</button></form>
 <a class="btn" href="/books/${b.slug}/">About this edition</a>
 </div>
-${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>Sponsors read every $0.99 book free. <a href="/membership/">See membership ›</a></p>`}
+${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${isOutside(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="/membership/">See membership ›</a></p>`}
 </article>
 </main>
 <script src="/account.js"></script>
