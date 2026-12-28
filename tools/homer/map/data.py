@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The words and lines of the map of Homer's world: voyage, stops, kingdoms, seas, towns.
-Usage: data.py <the-odyssey|the-iliad>   writes books/<slug>/map/homer-map.json
+Usage: data.py <the-odyssey|the-odyssey-butler|the-iliad>   writes books/<slug>/map/homer-map.json
 Positions come from tools/<slug>/places.json; ancient names checked against Pleiades (CC BY)."""
 import json, math, sys
 from pathlib import Path
@@ -210,6 +210,19 @@ if __name__ == "__main__":
             s["area"] = rings(blob(s["lon"], s["lat"], *s["r"]), s["lon"], s["lat"])
         s["alt"] = [dict(lon=a, lat=b, name=n, area=rings(blob(a, b, r), a, b)) for a, b, r, n in s.get("alt", [])]
         s.pop("r", None)
+    if slug == "the-odyssey-butler":   # the stops as Butler spells them, each at the paragraph of its scene in his text
+        layer = json.loads((ROOT / "books" / slug / "layers/places.json").read_text(encoding="utf-8"))
+        scene = {}
+        for it in layer["items"]:
+            if it["kind"] == "scene":
+                scene.setdefault(it["place"], []).append(it["at"])
+        for s in STOPS:
+            ch = s["at"][:4]
+            s["at"] = next((a for a in scene.get(s["id"], scene["ismarus"]) if a.startswith(ch)), None) or sys.exit(f"no scene for {s['id']}")
+            for k in ("name", "sub", "say"):
+                if k in s:
+                    for a, b in (("Circè", "Circe"), ("Nausicaä", "Nausicaa"), ("Ciconians", "Cicons"), ("Trinacria", "Thrinacia")):
+                        s[k] = s[k].replace(a, b)
     data = dict(title="The World of Homer", stops=STOPS,
                 legs=[dict(a=a, b=b, line=smooth(w), sure=sure) for a, b, w, sure in LEGS],
                 side=[dict(a=a, b=b, line=smooth(w), name=n) for a, b, w, n in SIDE], telemachus=TELEM, menelaus=MENEL,

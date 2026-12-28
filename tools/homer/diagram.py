@@ -37,19 +37,22 @@ main { max-width: 82rem; }
 """
 
 
+BUTLER = ("the-iliad", "the-odyssey-butler")   # Samuel Butler's translations: each Book opens with an argument
+
+
 class Book:
     def __init__(self, slug):
         self.dir = ROOT / "books" / slug
         man = json.loads((self.dir / "book.json").read_text(encoding="utf-8"))
         self.title, self.slug = man["title"], slug
-        front = {c["file"] for c in man["chapters"] if c["title"] in ("Preface", "Introduction")}
+        front = {c["file"] for c in man["chapters"] if c["title"] in ("Preface", "Prefaces", "Introduction")}
         self.paras = []
         for f in sorted(self.dir.glob("ch-*.html")):
             if f.name in front:   # link into the poem, not a translator's preface
                 continue
             for m in re.finditer(r'<p([^>]*)\bid="(c\d+-p\d+)"([^>]*)>(.*?)</p>', f.read_text(encoding="utf-8"), re.S):
                 # A book's argument names people before they come in.
-                if "bridgehead" in m[1] + m[3] or (slug == "the-iliad" and m[2].endswith("-p0001")):
+                if "bridgehead" in m[1] + m[3] or (slug in BUTLER and m[2].endswith("-p0001")):
                     continue
                 t = html.unescape(re.sub(r"<[^>]+>", " ", m[4])).replace("\u2060", "")
                 self.paras.append((f.name, m[2], re.sub(r"\s+", " ", t)))
@@ -57,10 +60,10 @@ class Book:
         lines = ROOT / "tools" / slug / "greek-lines.json"
         self.lines = json.loads(lines.read_text(encoding="utf-8")) if lines.exists() else {}
         gods = json.loads((HERE / "gods-diagram.json").read_text(encoding="utf-8"))["gods"]
-        self.swap = {v[1]: v[0] for v in gods.values() if v[0] != v[1]} if slug == "the-iliad" else {}
+        self.swap = {v[1]: v[0] for v in gods.values() if v[0] != v[1]} if slug in BUTLER else {}
 
     def say(self, text):
-        """Bryant's names for the gods, turned into Butler's in the Iliad."""
+        """Bryant's names for the gods, turned into Butler's in his translations."""
         if not text or not self.swap:
             return text or ""
         return re.sub(r"\b(" + "|".join(map(re.escape, self.swap)) + r")\b", lambda m: self.swap[m[1]], text)
