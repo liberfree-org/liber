@@ -1,0 +1,537 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The arcade and its streets, the Seine from the Morgue to Saint-Ouen, and Vernon.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; streets are marked at a single point.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "passage",
+ "author": "Zola",
+ "view": {
+  "center": [
+   2.342,
+   48.855
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "passage",
+   "name": "Passage du Pont-Neuf",
+   "lat": 48.8548,
+   "lon": 2.3377,
+   "region": "Quarter",
+   "about": "The covered alley where the shop stands. Demolished about 1912; the Rue Jacques-Callot runs about here.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c004-p0009",
+    "c005-p0002",
+    "c007-p0002",
+    "c008-p0003",
+    "c010-p0006",
+    "c013-p0009",
+    "c015-p0001",
+    "c018-p0010",
+    "c025-p0032",
+    "c031-p0009"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "guenegaud",
+   "name": "Rue Guénégaud",
+   "lat": 48.8552,
+   "lon": 2.3389,
+   "region": "Quarter",
+   "about": "The short street leading from the quays to the arcade.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0001",
+    "c004-p0021",
+    "c031-p0022",
+    "c032-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "mazarine",
+   "name": "Rue Mazarine",
+   "lat": 48.8542,
+   "lon": 2.3378,
+   "region": "Quarter",
+   "about": "The street at one end of the arcade.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0001",
+    "c005-p0005",
+    "c013-p0029",
+    "c026-p0010",
+    "c031-p0022",
+    "c032-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "seine-st",
+   "name": "Rue de Seine",
+   "lat": 48.8537,
+   "lon": 2.3369,
+   "region": "Quarter",
+   "about": "The street at the other end, where old Michaud lives.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0001",
+    "c005-p0002",
+    "c013-p0001",
+    "c032-p0002"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "institut",
+   "name": "The Institut",
+   "lat": 48.8572,
+   "lon": 2.337,
+   "region": "Quarter",
+   "about": "The domed home of the French academies, on the quay near the arcade.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0021",
+    "c026-p0014"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "louvre",
+   "name": "The Louvre",
+   "lat": 48.8606,
+   "lon": 2.3376,
+   "region": "City",
+   "about": "The great art museum on the Right Bank.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c026-p0012"
+   ],
+   "first": "c026-p0012"
+  },
+  {
+   "id": "notre-dame",
+   "name": "Notre-Dame",
+   "lat": 48.853,
+   "lon": 2.3499,
+   "region": "City",
+   "about": "The cathedral, under repair at the time of the story.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0021"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "morgue",
+   "name": "The Morgue",
+   "lat": 48.854,
+   "lon": 2.3453,
+   "region": "City",
+   "about": "Where unknown bodies were shown to the public. This marks the old building on the Quai du Marché-Neuf; in 1864 it moved to a new one behind Notre-Dame.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0009",
+    "c014-p0006",
+    "c017-p0014",
+    "c018-p0023",
+    "c022-p0027",
+    "c025-p0011",
+    "c026-p0044"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "prefecture",
+   "name": "Préfecture of Police",
+   "lat": 48.8552,
+   "lon": 2.3459,
+   "region": "City",
+   "about": "Police headquarters on the Île de la Cité, where Olivier works.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c005-p0003",
+    "c013-p0023"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "saint-victor",
+   "name": "Rue Saint-Victor",
+   "lat": 48.8485,
+   "lon": 2.3525,
+   "region": "East",
+   "about": "Where Laurent rents a garret.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c007-p0001",
+    "c011-p0004",
+    "c013-p0035",
+    "c017-p0018",
+    "c018-p0002",
+    "c022-p0006"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "port",
+   "name": "Port aux Vins",
+   "lat": 48.8495,
+   "lon": 2.357,
+   "region": "East",
+   "about": "The riverside wine port and market.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0021",
+    "c007-p0001",
+    "c010-p0009"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "jardin",
+   "name": "Jardin des Plantes",
+   "lat": 48.844,
+   "lon": 2.359,
+   "region": "East",
+   "about": "The botanical garden, with its bear pit.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0021"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "station",
+   "name": "Orleans Railway station",
+   "lat": 48.8422,
+   "lon": 2.3655,
+   "region": "East",
+   "about": "Offices and terminus of the company that employs Camille, Grivet, and Laurent; now the Gare d’Austerlitz.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0020",
+    "c005-p0004",
+    "c006-p0006",
+    "c014-p0004",
+    "c021-p0007"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "saint-michel",
+   "name": "Old Place Saint-Michel",
+   "lat": 48.8476,
+   "lon": 2.3413,
+   "region": "South",
+   "about": "A square that once stood at the top of the Rue de la Harpe.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c032-p0006"
+   ],
+   "first": "c032-p0004"
+  },
+  {
+   "id": "champs",
+   "name": "Champs-Élysées",
+   "lat": 48.87,
+   "lon": 2.307,
+   "region": "City",
+   "about": "The avenue for a Sunday walk.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "belleville",
+   "name": "Belleville",
+   "lat": 48.872,
+   "lon": 2.385,
+   "region": "Outer",
+   "about": "A hill district of cheap restaurants.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c021-p0009"
+   ],
+   "first": "c021-p0009"
+  },
+  {
+   "id": "batignolles",
+   "name": "Batignolles",
+   "lat": 48.887,
+   "lon": 2.319,
+   "region": "Outer",
+   "about": "A district in the northwest of the city.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c010-p0008"
+   ],
+   "first": "c010-p0008"
+  },
+  {
+   "id": "clichy",
+   "name": "Clichy gate",
+   "lat": 48.8945,
+   "lon": 2.3135,
+   "region": "Outer",
+   "about": "A gate in the old city wall.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "saint-ouen",
+   "name": "Saint-Ouen",
+   "lat": 48.914,
+   "lon": 2.32,
+   "region": "Outer",
+   "about": "A riverside village with wooded islands and Sunday taverns.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c012-p0006",
+    "c013-p0017",
+    "c020-p0008",
+    "c029-p0008"
+   ],
+   "first": "c012-p0006"
+  },
+  {
+   "id": "asnieres",
+   "name": "Asnières",
+   "lat": 48.911,
+   "lon": 2.286,
+   "region": "Outer",
+   "about": "Another Sunday resort on the Seine.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c012-p0006"
+   ],
+   "first": "c012-p0006"
+  },
+  {
+   "id": "vernon",
+   "name": "Vernon",
+   "lat": 49.093,
+   "lon": 1.485,
+   "region": "Seine",
+   "about": "A town on the Seine in Normandy, where Thérèse and Camille grow up.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0013",
+    "c008-p0016",
+    "c011-p0016",
+    "c012-p0006",
+    "c025-p0003"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "jeufosse",
+   "name": "Jeufosse",
+   "lat": 49.047,
+   "lon": 1.544,
+   "region": "Seine",
+   "about": "A village just up the river from Vernon, home of Laurent’s father.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c006-p0004",
+    "c010-p0052",
+    "c019-p0019",
+    "c020-p0055"
+   ],
+   "first": "c006-p0004"
+  },
+  {
+   "id": "oran",
+   "name": "Oran",
+   "lat": 35.697,
+   "lon": -0.633,
+   "region": "Far",
+   "about": "The Algerian port where Thérèse was born.",
+   "zoom": 5,
+   "major": false,
+   "named": [
+    "c003-p0007"
+   ],
+   "first": "c003-p0007"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "vernon"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "oran"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c004-p0021",
+   "kind": "route",
+   "route": [
+    "passage",
+    "guenegaud",
+    "institut",
+    "notre-dame",
+    "port",
+    "jardin",
+    "station"
+   ],
+   "label": "Camille’s walk to the office"
+  },
+  {
+   "at": "c006-p0004",
+   "kind": "mention",
+   "place": "jeufosse"
+  },
+  {
+   "at": "c010-p0009",
+   "kind": "scene",
+   "place": "saint-victor"
+  },
+  {
+   "at": "c010-p0059",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c012-p0010",
+   "kind": "route",
+   "route": [
+    "passage",
+    "saint-ouen"
+   ],
+   "label": "The Sunday outing"
+  },
+  {
+   "at": "c012-p0011",
+   "kind": "scene",
+   "place": "saint-ouen"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c014-p0007",
+   "kind": "scene",
+   "place": "morgue"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c021-p0009",
+   "kind": "scene",
+   "place": "belleville"
+  },
+  {
+   "at": "c021-p0021",
+   "kind": "scene",
+   "place": "passage"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "route",
+   "route": [
+    "passage",
+    "mazarine",
+    "saint-michel"
+   ],
+   "label": "Thérèse followed"
+  },
+  {
+   "at": "c032-p0006",
+   "kind": "scene",
+   "place": "saint-michel"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "passage"
+  }
+ ]
+}

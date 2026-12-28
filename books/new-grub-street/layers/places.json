@@ -1,0 +1,571 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of the writing trade, from the British Museum to Islington, with a few places farther off.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "museum",
+ "trail": false,
+ "author": "Gissing",
+ "view": {
+  "center": [
+   -0.13,
+   51.52
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "museum",
+   "name": "British Museum Reading Room",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The domed library where Marian, Yule, Jasper, and many hungry writers work.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0118",
+    "c002-p0003",
+    "c003-p0082",
+    "c005-p0007",
+    "c006-p0025",
+    "c007-p0001",
+    "c008-p0001",
+    "c012-p0003",
+    "c013-p0089",
+    "c014-p0152",
+    "c021-p0013",
+    "c022-p0072",
+    "c023-p0026",
+    "c026-p0106",
+    "c029-p0023",
+    "c030-p0169",
+    "c034-p0001",
+    "c035-p0041",
+    "c036-p0136",
+    "c037-p0077"
+   ],
+   "first": "c001-p0118"
+  },
+  {
+   "id": "camden",
+   "name": "St. Paul’s Crescent, Camden Town",
+   "lat": 51.544,
+   "lon": -0.13,
+   "region": "London",
+   "about": "The Alfred Yules’ small house.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c007-p0038",
+    "c013-p0013",
+    "c014-p0131",
+    "c021-p0011",
+    "c024-p0191",
+    "c029-p0081",
+    "c034-p0079"
+   ],
+   "first": "c007-p0038"
+  },
+  {
+   "id": "mornington",
+   "name": "Mornington Road",
+   "lat": 51.5355,
+   "lon": -0.1425,
+   "region": "London",
+   "about": "Jasper’s lodgings, near Regent’s Park. The road is now Mornington Terrace.",
+   "zoom": 15,
+   "named": [
+    "c008-p0034",
+    "c012-p0066",
+    "c014-p0001",
+    "c022-p0144"
+   ],
+   "first": "c008-p0034"
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester Gate",
+   "lat": 51.5348,
+   "lon": -0.1466,
+   "region": "London",
+   "about": "An entrance to Regent’s Park by the canal, where Jasper and Marian arrange to meet.",
+   "zoom": 15,
+   "named": [
+    "c034-p0008",
+    "c036-p0004"
+   ],
+   "first": "c034-p0008"
+  },
+  {
+   "id": "flat",
+   "name": "The Reardons’ flat",
+   "lat": 51.5262,
+   "lon": -0.1632,
+   "region": "London",
+   "about": "Eight flights up, looking toward Regent’s Park. The exact building is not named.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c010-p0119",
+    "c014-p0001",
+    "c027-p0015",
+    "c034-p0010",
+    "c036-p0003"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "westbourne",
+   "name": "Westbourne Park",
+   "lat": 51.5205,
+   "lon": -0.201,
+   "region": "London",
+   "about": "Mrs. Edmund Yule’s house.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0042",
+    "c017-p0002",
+    "c019-p0065",
+    "c020-p0028",
+    "c025-p0002",
+    "c035-p0006",
+    "c036-p0013"
+   ],
+   "first": "c005-p0042"
+  },
+  {
+   "id": "clipstone",
+   "name": "Clipstone Street",
+   "lat": 51.5212,
+   "lon": -0.1418,
+   "region": "London",
+   "about": "Biffen’s garret.",
+   "zoom": 16,
+   "named": [
+    "c016-p0005",
+    "c025-p0036",
+    "c027-p0006",
+    "c031-p0009"
+   ],
+   "first": "c016-p0005"
+  },
+  {
+   "id": "goodge",
+   "name": "Goodge Street",
+   "lat": 51.5199,
+   "lon": -0.1356,
+   "region": "London",
+   "about": "Biffen’s later lodging, above a baker’s shop.",
+   "zoom": 16,
+   "named": [
+    "c035-p0019",
+    "c036-p0008"
+   ],
+   "first": "c035-p0019"
+  },
+  {
+   "id": "albany",
+   "name": "Albany Street",
+   "lat": 51.5305,
+   "lon": -0.1442,
+   "region": "London",
+   "about": "Whelpdale’s rooms, on the top story.",
+   "zoom": 15,
+   "named": [
+    "c016-p0062",
+    "c037-p0011"
+   ],
+   "first": "c016-p0062"
+  },
+  {
+   "id": "islington",
+   "name": "Manville Street, Islington",
+   "lat": 51.5355,
+   "lon": -0.1055,
+   "region": "London",
+   "about": "Reardon’s single room off Upper Street. No such street appears on the map, so it is placed roughly.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c017-p0076",
+    "c018-p0056",
+    "c019-p0001",
+    "c020-p0001",
+    "c025-p0020",
+    "c026-p0112",
+    "c027-p0084",
+    "c031-p0069",
+    "c032-p0140",
+    "c035-p0004"
+   ],
+   "first": "c017-p0076"
+  },
+  {
+   "id": "cityroad",
+   "name": "City Road",
+   "lat": 51.529,
+   "lon": -0.095,
+   "region": "London",
+   "about": "The new outpatient branch of Carter’s hospital.",
+   "zoom": 15,
+   "named": [
+    "c017-p0036",
+    "c019-p0116",
+    "c020-p0042",
+    "c025-p0025",
+    "c027-p0048",
+    "c031-p0133"
+   ],
+   "first": "c017-p0036"
+  },
+  {
+   "id": "putney",
+   "name": "Putney Heath",
+   "lat": 51.448,
+   "lon": -0.228,
+   "region": "London",
+   "about": "Reached from town by way of Fulham and Putney Bridge.",
+   "zoom": 13,
+   "named": [
+    "c035-p0043",
+    "c036-p0008"
+   ],
+   "first": "c035-p0043"
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "lat": 51.3727,
+   "lon": -0.099,
+   "region": "England",
+   "about": "A home for destitute boys here offers a secretary’s post.",
+   "zoom": 12,
+   "named": [
+    "c024-p0028",
+    "c025-p0044",
+    "c027-p0005",
+    "c031-p0088"
+   ],
+   "first": "c024-p0028"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "England",
+   "about": "The seaside resort, reached by train from London Bridge.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c031-p0112",
+    "c032-p0001",
+    "c035-p0004"
+   ],
+   "first": "c031-p0112"
+  },
+  {
+   "id": "hereford",
+   "name": "Hereford",
+   "lat": 52.0565,
+   "lon": -2.716,
+   "region": "England",
+   "about": "Where Reardon grew up.",
+   "zoom": 9,
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.4084,
+   "lon": -2.9916,
+   "region": "England",
+   "about": "Where Biffen’s brother works.",
+   "zoom": 9,
+   "named": [
+    "c012-p0087",
+    "c031-p0084",
+    "c035-p0041"
+   ],
+   "first": "c012-p0087"
+  },
+  {
+   "id": "sark",
+   "name": "Sark",
+   "lat": 49.433,
+   "lon": -2.36,
+   "region": "Abroad",
+   "about": "The small Channel Island where Jasper and Dora take a summer holiday.",
+   "zoom": 9,
+   "named": [
+    "c034-p0131",
+    "c036-p0147"
+   ],
+   "first": "c034-p0131"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.9717,
+   "lon": 23.7196,
+   "region": "Abroad",
+   "about": "Reardon’s memory of a sunset seen from the Pnyx, and his dream of going back.",
+   "zoom": 7,
+   "named": [
+    "c027-p0037"
+   ],
+   "first": "c027-p0037"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "region": "Abroad",
+   "about": "Scene of Whelpdale’s lean months in America.",
+   "zoom": 7,
+   "named": [
+    "c028-p0069"
+   ],
+   "first": "c028-p0069"
+  },
+  {
+   "id": "troy",
+   "name": "Troy, New York",
+   "lat": 42.7284,
+   "lon": -73.6918,
+   "region": "Abroad",
+   "about": "Where Whelpdale lived on peanuts.",
+   "zoom": 7,
+   "named": [
+    "c028-p0066"
+   ],
+   "first": "c028-p0066"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "flat"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "mention",
+   "place": "hereford"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c007-p0038",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c011-p0009",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "mornington"
+  },
+  {
+   "at": "c018-p0012",
+   "kind": "scene",
+   "place": "westbourne"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "flat"
+  },
+  {
+   "at": "c019-p0097",
+   "kind": "scene",
+   "place": "islington"
+  },
+  {
+   "at": "c019-p0097",
+   "kind": "route",
+   "route": [
+    "flat",
+    "islington"
+   ],
+   "label": "Reardon moves to Islington"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c025-p0044",
+   "kind": "mention",
+   "place": "croydon"
+  },
+  {
+   "at": "c025-p0072",
+   "kind": "scene",
+   "place": "westbourne"
+  },
+  {
+   "at": "c027-p0037",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c028-p0066",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c028-p0073",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c029-p0081",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "clipstone"
+  },
+  {
+   "at": "c031-p0069",
+   "kind": "scene",
+   "place": "islington"
+  },
+  {
+   "at": "c031-p0128",
+   "kind": "route",
+   "route": [
+    "islington",
+    "brighton"
+   ],
+   "label": "Through the snow to Brighton"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "mornington"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c034-p0010",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c034-p0131",
+   "kind": "mention",
+   "place": "sark"
+  },
+  {
+   "at": "c035-p0019",
+   "kind": "scene",
+   "place": "goodge"
+  },
+  {
+   "at": "c035-p0043",
+   "kind": "route",
+   "route": [
+    "goodge",
+    "putney"
+   ],
+   "label": "Biffen’s last walk"
+  },
+  {
+   "at": "c035-p0044",
+   "kind": "scene",
+   "place": "putney"
+  },
+  {
+   "at": "c036-p0013",
+   "kind": "scene",
+   "place": "westbourne"
+  },
+  {
+   "at": "c036-p0061",
+   "kind": "scene",
+   "place": "gloucester"
+  }
+ ]
+}

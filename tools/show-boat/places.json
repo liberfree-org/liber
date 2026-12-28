@@ -1,0 +1,317 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Ferber",
+ "description": "The rivers of the show boat and the cities where the story comes ashore.",
+ "start": "thebes",
+ "view": {
+  "center": [
+   -86,
+   35
+  ],
+  "zoom": 3.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "north",
+   "Illinois and the North",
+   [
+    "Illinois",
+    "Indiana",
+    "Kentucky",
+    "Missouri"
+   ]
+  ],
+  [
+   "south",
+   "The lower river and the South",
+   [
+    "Louisiana",
+    "Mississippi",
+    "Tennessee",
+    "North Carolina",
+    "Arkansas"
+   ]
+  ],
+  [
+   "east",
+   "The East",
+   [
+    "New York",
+    "Massachusetts"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 37.22,
+   "lon": -89.46,
+   "region": "Illinois",
+   "names": [
+    "Thebes"
+   ],
+   "about": "A small village on the Mississippi in southern Illinois, where the Hawkses have their cottage.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 37.0,
+   "lon": -89.18,
+   "region": "Illinois",
+   "names": [
+    "Cairo"
+   ],
+   "about": "The town where the Ohio joins the Mississippi.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "capegirardeau",
+   "name": "Cape Girardeau",
+   "lat": 37.31,
+   "lon": -89.52,
+   "region": "Missouri",
+   "names": [
+    "Cape Girardeau"
+   ],
+   "about": "A Mississippi River town just upstream from Thebes.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "paducah",
+   "name": "Paducah",
+   "lat": 37.08,
+   "lon": -88.6,
+   "region": "Kentucky",
+   "names": [
+    "Paducah"
+   ],
+   "about": "A river port where the Tennessee joins the Ohio.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.63,
+   "lon": -90.19,
+   "region": "Missouri",
+   "names": [
+    "St. Louis"
+   ],
+   "about": "The great river port, with the shipyards where boats are built.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 35.15,
+   "lon": -90.05,
+   "region": "Tennessee",
+   "names": [
+    "Memphis"
+   ],
+   "about": "A large river city in Tennessee.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "natchez",
+   "name": "Natchez",
+   "lat": 31.56,
+   "lon": -91.4,
+   "region": "Mississippi",
+   "names": [
+    "Natchez"
+   ],
+   "about": "An old river town on the lower Mississippi.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "Louisiana",
+   "names": [
+    "New Orleans"
+   ],
+   "about": "The great port near the mouth of the Mississippi.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lemoyne",
+   "name": "Lemoyne",
+   "lat": 33.4,
+   "lon": -91.1,
+   "region": "Mississippi",
+   "names": [
+    "Lemoyne"
+   ],
+   "about": "A river town where the Cotton Blossom plays. Its position here is only a guess.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "coldspring",
+   "name": "Cold Spring",
+   "lat": 35.3,
+   "lon": -88.2,
+   "region": "Tennessee",
+   "names": [
+    "Cold Spring"
+   ],
+   "about": "A little Tennessee town far from the railroad. Placed roughly.",
+   "zoom": 6,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "Illinois",
+   "names": [
+    "Chicago"
+   ],
+   "about": "The roaring city of hotels, gambling houses, and theaters where the Ravenals live.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "New York",
+   "names": [
+    "New York"
+   ],
+   "about": "The center of the American theater.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "cairo"
+  ],
+  [
+   4,
+   null,
+   "thebes"
+  ],
+  [
+   5,
+   null,
+   "thebes"
+  ],
+  [
+   6,
+   null,
+   "thebes"
+  ],
+  [
+   9,
+   null,
+   "lemoyne"
+  ],
+  [
+   11,
+   null,
+   "neworleans"
+  ],
+  [
+   13,
+   null,
+   "cairo"
+  ],
+  [
+   13,
+   "That winter she lived the life",
+   "chicago"
+  ],
+  [
+   15,
+   null,
+   "chicago"
+  ],
+  [
+   19,
+   null,
+   "chicago"
+  ],
+  [
+   20,
+   null,
+   "newyork"
+  ],
+  [
+   20,
+   "Mile after mile the years had receded",
+   "coldspring"
+  ],
+  [
+   21,
+   null,
+   "coldspring"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   3,
+   "for it was literally by a breath",
+   "cairo"
+  ],
+  [
+   4,
+   "They put him off at Memphis",
+   "memphis"
+  ],
+  [
+   5,
+   "view up the river toward Cape Girardeau",
+   "capegirardeau"
+  ],
+  [
+   9,
+   "was due to play Lemoyne",
+   "lemoyne"
+  ],
+  [
+   10,
+   "since they played Paducah",
+   "paducah"
+  ],
+  [
+   11,
+   "the Chief of Police of New Orleans",
+   "neworleans"
+  ]
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Crafts’ road from Georgia to Philadelphia, Boston, Halifax, and England.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual tracks or sea lanes.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Craft",
+ "start": "macon",
+ "trail": false,
+ "view": {
+  "center": [
+   -45,
+   42
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "south",
+   "The slave states",
+   [
+    "Georgia",
+    "Louisiana",
+    "South Carolina",
+    "North Carolina",
+    "Virginia",
+    "Washington, D.C.",
+    "Maryland"
+   ]
+  ],
+  [
+   "north",
+   "The free states",
+   [
+    "Pennsylvania",
+    "Massachusetts",
+    "Maine"
+   ]
+  ],
+  [
+   "canada",
+   "Canada",
+   [
+    "New Brunswick",
+    "Nova Scotia"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "macon",
+   "name": "Macon",
+   "lat": 32.84,
+   "lon": -83.63,
+   "region": "Georgia",
+   "names": [
+    "Macon"
+   ],
+   "about": "Where William and Ellen were held in slavery, and where the journey starts.",
+   "major": true
+  },
+  {
+   "id": "gordon",
+   "name": "Gordon",
+   "lat": 32.88,
+   "lon": -83.33,
+   "region": "Georgia",
+   "names": [
+    "Gordon"
+   ],
+   "about": "The station for Milledgeville, then the state capital."
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "lat": 32.08,
+   "lon": -81.09,
+   "region": "Georgia",
+   "names": [
+    "Savannah"
+   ],
+   "about": "End of the first train ride, about two hundred miles from Macon.",
+   "major": true
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "Louisiana",
+   "names": [
+    "New Orleans"
+   ],
+   "about": "Where the story of Salome Muller takes place."
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston",
+   "lat": 32.78,
+   "lon": -79.93,
+   "region": "South Carolina",
+   "names": [
+    "Charleston"
+   ],
+   "about": "Steamer port where travelers with slaves were closely checked.",
+   "major": true
+  },
+  {
+   "id": "wilmington",
+   "name": "Wilmington",
+   "lat": 34.24,
+   "lon": -77.95,
+   "region": "North Carolina",
+   "names": [
+    "Wilmington"
+   ],
+   "about": "The Crafts change from steamer to train here.",
+   "major": true
+  },
+  {
+   "id": "petersburg",
+   "name": "Petersburg",
+   "lat": 37.23,
+   "lon": -77.4,
+   "region": "Virginia",
+   "names": [
+    "Petersburg"
+   ],
+   "about": "A stop on the railroad north."
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.54,
+   "lon": -77.44,
+   "region": "Virginia",
+   "names": [
+    "Richmond"
+   ],
+   "about": "Capital of Virginia.",
+   "major": true
+  },
+  {
+   "id": "aquia",
+   "name": "Potomac landing",
+   "lat": 38.39,
+   "lon": -77.32,
+   "region": "Virginia",
+   "names": [
+    "Fredericksburg"
+   ],
+   "about": "The steamer landing a little beyond Fredericksburg, probably Aquia Creek.",
+   "approx": true
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.89,
+   "lon": -77.03,
+   "region": "Washington, D.C.",
+   "names": [
+    "Washington"
+   ],
+   "about": "The national capital, where slavery was still legal in 1848."
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.61,
+   "region": "Maryland",
+   "names": [
+    "Baltimore"
+   ],
+   "about": "The last slave port on the way north.",
+   "major": true
+  },
+  {
+   "id": "havre",
+   "name": "Havre de Grace",
+   "lat": 39.55,
+   "lon": -76.09,
+   "region": "Maryland",
+   "names": [
+    "Havre de Grace"
+   ],
+   "about": "Where passengers crossed the Susquehanna by ferry."
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.16,
+   "region": "Pennsylvania",
+   "names": [
+    "Philadelphia"
+   ],
+   "about": "The first city in a free state on the Crafts’ road.",
+   "major": true
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Massachusetts",
+   "names": [
+    "Boston"
+   ],
+   "about": "A center of the antislavery movement, where the Crafts settle.",
+   "major": true
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "lat": 43.66,
+   "lon": -70.26,
+   "region": "Maine",
+   "names": [
+    "Portland"
+   ],
+   "about": "Port on the way to Canada."
+  },
+  {
+   "id": "saintjohn",
+   "name": "Saint John",
+   "lat": 45.27,
+   "lon": -66.06,
+   "region": "New Brunswick",
+   "names": [
+    "St. John’s"
+   ],
+   "about": "The book calls it St. John’s."
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 44.99,
+   "lon": -64.14,
+   "region": "Nova Scotia",
+   "names": [
+    "Windsor"
+   ],
+   "about": "Where the Crafts take the coach for Halifax."
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "lat": 44.65,
+   "lon": -63.57,
+   "region": "Nova Scotia",
+   "names": [
+    "Halifax"
+   ],
+   "about": "Where the Cunard steamers from Boston called on the way to England.",
+   "major": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.99,
+   "region": "England",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "Where the Crafts land in Britain.",
+   "major": true
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.45,
+   "lon": -2.59,
+   "region": "England",
+   "names": [
+    "Bristol"
+   ],
+   "about": "Dr. Estlin’s home."
+  },
+  {
+   "id": "london",
+   "name": "Hammersmith, London",
+   "lat": 51.49,
+   "lon": -0.22,
+   "region": "England",
+   "names": [
+    "Hammersmith"
+   ],
+   "about": "Where William Craft was living when he wrote the preface."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "macon"
+  ],
+  [
+   3,
+   "We arrived at Savannah",
+   "savannah"
+  ],
+  [
+   3,
+   "near Charleston; my master thanked",
+   "charleston"
+  ],
+  [
+   3,
+   "We reached Wilmington the next morning",
+   "wilmington"
+  ],
+  [
+   3,
+   "until they reached Richmond",
+   "richmond"
+  ],
+  [
+   3,
+   "we were landed at Washington",
+   "washington"
+  ],
+  [
+   3,
+   "arrived at Baltimore, Saturday evening",
+   "baltimore"
+  ],
+  [
+   3,
+   "we are at Philadelphia!",
+   "philadelphia"
+  ],
+  [
+   4,
+   "settled at Boston, where we remained",
+   "boston"
+  ],
+  [
+   4,
+   "On arriving at Portland",
+   "portland"
+  ],
+  [
+   4,
+   "We finally got off",
+   "saintjohn"
+  ],
+  [
+   4,
+   "which took us to Windsor",
+   "windsor"
+  ],
+  [
+   4,
+   "paddled through the deep mud",
+   "halifax"
+  ],
+  [
+   4,
+   "we stepped upon the shore at Liverpool",
+   "liverpool"
+  ],
+  [
+   4,
+   "to his house at Bristol",
+   "bristol"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "We shook hands, said farewell",
+   [
+    "macon",
+    "gordon",
+    "savannah"
+   ],
+   "By train: Macon to Savannah"
+  ],
+  [
+   3,
+   "took us in due time to the steamer",
+   [
+    "savannah",
+    "charleston"
+   ],
+   "By steamer to Charleston"
+  ],
+  [
+   3,
+   "take a steamer for Wilmington",
+   [
+    "charleston",
+    "wilmington"
+   ],
+   "By steamer to Wilmington"
+  ],
+  [
+   3,
+   "took the train for Richmond",
+   [
+    "wilmington",
+    "petersburg",
+    "richmond"
+   ],
+   "By train to Richmond"
+  ],
+  [
+   3,
+   "took a steamer to Washington",
+   [
+    "richmond",
+    "aquia",
+    "washington"
+   ],
+   "By train and steamer to Washington"
+  ],
+  [
+   3,
+   "off to the train for Baltimore",
+   [
+    "washington",
+    "baltimore"
+   ],
+   "By train to Baltimore"
+  ],
+  [
+   3,
+   "We left Baltimore about eight",
+   [
+    "baltimore",
+    "havre",
+    "philadelphia"
+   ],
+   "By train and ferry to Philadelphia"
+  ],
+  [
+   4,
+   "settled at Boston, where we remained",
+   [
+    "philadelphia",
+    "boston"
+   ],
+   "To Boston"
+  ],
+  [
+   4,
+   "On arriving at Portland",
+   [
+    "boston",
+    "portland"
+   ],
+   "Flight from Boston to Portland"
+  ],
+  [
+   4,
+   "We finally got off",
+   [
+    "portland",
+    "saintjohn"
+   ],
+   "To Saint John, New Brunswick"
+  ],
+  [
+   4,
+   "which took us to Windsor",
+   [
+    "saintjohn",
+    "windsor"
+   ],
+   "By steamer to Windsor"
+  ],
+  [
+   4,
+   "where we found a coach bound for Halifax",
+   [
+    "windsor",
+    "halifax"
+   ],
+   "By coach to Halifax"
+  ],
+  [
+   4,
+   "we stepped upon the shore at Liverpool",
+   [
+    "halifax",
+    "liverpool"
+   ],
+   "Across the Atlantic on the Cambria"
+  ],
+  [
+   4,
+   "to his house at Bristol",
+   [
+    "liverpool",
+    "bristol"
+   ],
+   "To Bristol"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "arrived at New Orleans, bringing",
+   "neworleans"
+  ],
+  [
+   3,
+   "left the carriage at Gordon",
+   "gordon"
+  ]
+ ]
+}

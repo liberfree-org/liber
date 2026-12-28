@@ -14,7 +14,7 @@
   ],
   "language": "en-US",
   "published": "1910",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/gaston-leroux/the-phantom-of-the-opera/alexander-teixeira-de-mattos",
   "cover": "images/cover.jpg",
@@ -203,10 +203,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "André Castaigne’s 1911 paintings, with old engravings of the Opera and its stage machinery.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Backstage Paris Opera, old money and stage superstitions, and the real history behind the legend.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Singers, dancers, managers, and mysteries: tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "The Opera and Paris, the coast of Brittany, Sweden, and the road to Persia.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Theater and opera words, old things, and foreign terms, in plain English.",
       "ai": true,
       "on": false
     },
@@ -240,8 +273,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -250,6 +291,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -263,5 +324,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

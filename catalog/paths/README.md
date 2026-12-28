@@ -19,6 +19,11 @@ queues so parallel sessions never edit the same state file:
 - `g/` Public Domain Day 2027 (Sideways, 22 Dec 2026; Charlie yes): the 1931 class. The Waves and Shadows on the Rock
   (WORLD), The Good Earth, The Glass Key and Sanctuary (US-ONLY, authors died after 1956). All held until 1 Jan 2027:
   sources (Standard Ebooks, Gutenberg) appear that day. One release a day from 2 Jan, worldwide titles first.
+- `h/` Alexandre Dumas (Sideways, 25 Dec 2026; Charlie: "Publish all the Dumas books next"): every Dumas père work with a
+  clean public-domain English text, except The Three Musketeers (already live). The Vicomte de Bragelonne ships as three
+  books that don't overlap, split where Standard Ebooks splits its edition into parts. Dumas fils is not included.
+- `i/` Nonfiction classics (Sideways, 26 Dec 2026; Charlie: "Do some non-fiction classics"): philosophy, science,
+  politics, memoir, and essays, best known first, released in small batches at $0.99.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 
@@ -26,6 +31,10 @@ Same tools as the production queue (`tools/queue/README.md`), pointed at a worke
 LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py next 4 PA1
 LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Standard Ebooks rows
 ```
+
+`plays` (27 Dec 2026): *King Lear*, the one title missing from Bookstream's list of most important books.
+
+`american` (26 Dec 2026): American fiction and poetry, and children's classics, new to the catalog.
 
 Rows with a `pg` number and no `se_repo` come from Project Gutenberg: write
 `catalog/gutenberg/<slug>.json` and run `tools/bulk/pg_convert.py` instead of `prep`, then

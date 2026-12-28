@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, SIZES } from "../reader/lib.mjs";
 
 const books = fileURLToPath(new URL("../../books/", import.meta.url)), shots = process.argv[2];
-const PAGES = ["", "authors/", "badge/", "check/", "components/", "extensions/", "plugin/", "spec/", "stores/", "write/", "write/guide/", "read/",
+const PAGES = ["", "authors/", "award/", "award/rules/", "award/enter/", "award/winners/", "award/judges/", "badge/", "check/", "components/", "extensions/", "plugin/", "spec/", "stores/", "write/", "write/guide/", "read/",
   "help/", "help/basics/", "help/iphone/", "help/android/", "help/computer/", "help/e-readers/"];
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const MOVED = JSON.parse(readFileSync(join(books, "vercel.json"), "utf8")).redirects.map((r) => r.source.replace(/\/?(:.*)?$/, "/"));

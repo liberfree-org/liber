@@ -1,0 +1,561 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From London and Ireland across the Continent to Venice.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   6,
+   48
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "about": "Where Doctor Wybrow practices and Agnes has her lodgings.",
+   "named": [
+    "c003-p0001",
+    "c004-p0013",
+    "c005-p0029",
+    "c006-p0001",
+    "c008-p0001",
+    "c009-p0038",
+    "c010-p0001",
+    "c011-p0033",
+    "c012-p0017",
+    "c015-p0023",
+    "c017-p0004",
+    "c019-p0009",
+    "c021-p0003",
+    "c023-p0005",
+    "c026-p0015",
+    "c028-p0023",
+    "c031-p0039",
+    "c034-p0002"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "spanish",
+   "name": "Spanish Place",
+   "lat": 51.5177,
+   "lon": -0.1525,
+   "region": "London",
+   "about": "The Roman Catholic chapel where Montbarry’s wedding takes place.",
+   "named": [
+    "c005-p0024"
+   ],
+   "first": "c005-p0024"
+  },
+  {
+   "id": "golden",
+   "name": "Golden Square",
+   "lat": 51.5115,
+   "lon": -0.137,
+   "region": "London",
+   "about": "The couriers’ office in Soho.",
+   "named": [
+    "c008-p0009",
+    "c011-p0037"
+   ],
+   "first": "c008-p0009"
+  },
+  {
+   "id": "ireland",
+   "name": "The Westwicks’ house in Ireland",
+   "lat": 53.23,
+   "lon": -7.6,
+   "region": "Britain",
+   "about": "A country house in Ireland. The title is ‘of Montbarry, King’s County,’ but the story gives no exact spot.",
+   "approx": true,
+   "named": [
+    "c005-p0006",
+    "c008-p0005",
+    "c009-p0040",
+    "c012-p0009",
+    "c015-p0023",
+    "c017-p0048",
+    "c018-p0003",
+    "c019-p0004"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "region": "Britain",
+   "about": "Where travelers from the Irish house take the boat to England.",
+   "named": [
+    "c019-p0018"
+   ],
+   "first": "c019-p0018"
+  },
+  {
+   "id": "scotland",
+   "name": "Scottish Highlands",
+   "lat": 57.1,
+   "lon": -4.7,
+   "region": "Britain",
+   "about": "The honeymoon destination.",
+   "approx": true,
+   "named": [
+    "c005-p0029",
+    "c006-p0054",
+    "c008-p0001"
+   ],
+   "first": "c005-p0029"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Europe",
+   "about": "A first stop on the way to Italy.",
+   "named": [
+    "c004-p0013",
+    "c005-p0003",
+    "c008-p0003",
+    "c019-p0009",
+    "c021-p0001",
+    "c023-p0008",
+    "c027-p0008"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.4944,
+   "lon": 0.1079,
+   "region": "Europe",
+   "about": "A French port for ships crossing the Atlantic.",
+   "named": [
+    "c024-p0014"
+   ],
+   "first": "c024-p0014"
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.9375,
+   "lon": 6.9603,
+   "region": "Europe",
+   "about": "A stop on a wedding tour.",
+   "named": [
+    "c019-p0010"
+   ],
+   "first": "c019-p0010"
+  },
+  {
+   "id": "homburg",
+   "name": "Homburg",
+   "lat": 50.2268,
+   "lon": 8.6182,
+   "region": "Europe",
+   "about": "A German spa known for its gaming tables.",
+   "named": [
+    "c005-p0005",
+    "c031-p0009"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "frankfurt",
+   "name": "Frankfurt",
+   "lat": 50.1109,
+   "lon": 8.6821,
+   "region": "Europe",
+   "about": "A banking city, spelled Frankfort in the book.",
+   "named": [
+    "c031-p0013",
+    "c033-p0022"
+   ],
+   "first": "c031-p0013"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Europe",
+   "about": "One of the cities where gossip follows the Countess.",
+   "named": [
+    "c004-p0013",
+    "c005-p0003"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "lat": 46.0748,
+   "lon": 11.1217,
+   "region": "Italy",
+   "about": "A stop on the road south to Venice.",
+   "named": [
+    "c025-p0065"
+   ],
+   "first": "c025-p0065"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "Home of La Scala, where Francis goes looking for a dancer.",
+   "named": [
+    "c005-p0003",
+    "c021-p0003",
+    "c022-p0015",
+    "c023-p0001",
+    "c025-p0045",
+    "c026-p0013",
+    "c028-p0016"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.4056,
+   "lon": 8.9463,
+   "region": "Italy",
+   "about": "A port on the Montbarrys’ route.",
+   "named": [
+    "c008-p0027"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Italy",
+   "about": "On the travelers’ routes through Italy.",
+   "named": [
+    "c008-p0027",
+    "c021-p0003"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Italy",
+   "about": "Where the Baron joins the Montbarrys.",
+   "named": [
+    "c008-p0004"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.4064,
+   "lon": 11.8768,
+   "region": "Italy",
+   "about": "A university city a short train ride from Venice.",
+   "named": [
+    "c011-p0030",
+    "c022-p0015"
+   ],
+   "first": "c011-p0030"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.4343,
+   "lon": 12.3388,
+   "region": "Italy",
+   "about": "The city of canals, where the travelers’ roads meet.",
+   "named": [
+    "c008-p0011",
+    "c009-p0015",
+    "c010-p0001",
+    "c011-p0004",
+    "c012-p0007",
+    "c014-p0004",
+    "c015-p0039",
+    "c017-p0001",
+    "c018-p0003",
+    "c019-p0006",
+    "c021-p0003",
+    "c022-p0002",
+    "c023-p0001",
+    "c024-p0014",
+    "c025-p0002",
+    "c026-p0003",
+    "c027-p0003",
+    "c028-p0010",
+    "c029-p0036",
+    "c030-p0018",
+    "c031-p0029",
+    "c032-p0007",
+    "c033-p0036",
+    "c034-p0012"
+   ],
+   "first": "c008-p0011"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "America",
+   "about": "An American port with steamers to Europe.",
+   "named": [
+    "c024-p0014"
+   ],
+   "first": "c024-p0014"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "homburg"
+  },
+  {
+   "at": "c005-p0025",
+   "kind": "scene",
+   "place": "spanish"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "mention",
+   "place": "scotland"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "route",
+   "route": [
+    "london",
+    "paris"
+   ],
+   "label": "The Montbarrys leave for Italy"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "route",
+   "route": [
+    "london",
+    "ireland"
+   ],
+   "label": "Agnes visits Ireland"
+  },
+  {
+   "at": "c008-p0009",
+   "kind": "mention",
+   "place": "golden"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c011-p0030",
+   "kind": "mention",
+   "place": "padua"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "ireland"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c018-p0003",
+   "kind": "scene",
+   "place": "ireland"
+  },
+  {
+   "at": "c019-p0009",
+   "kind": "route",
+   "route": [
+    "ireland",
+    "london",
+    "paris"
+   ],
+   "label": "The wedding party sets out"
+  },
+  {
+   "at": "c019-p0010",
+   "kind": "mention",
+   "place": "cologne"
+  },
+  {
+   "at": "c019-p0018",
+   "kind": "route",
+   "route": [
+    "ireland",
+    "dublin",
+    "london",
+    "paris"
+   ],
+   "label": "Agnes and the children follow"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c021-p0003",
+   "kind": "route",
+   "route": [
+    "paris",
+    "milan",
+    "florence"
+   ],
+   "label": "Francis goes looking for a dancer"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c022-p0015",
+   "kind": "route",
+   "route": [
+    "venice",
+    "padua"
+   ],
+   "label": "Henry leaves the hotel"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c024-p0014",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "havre",
+    "venice"
+   ],
+   "label": "The Countess returns to Europe"
+  },
+  {
+   "at": "c025-p0065",
+   "kind": "mention",
+   "place": "trent"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c031-p0009",
+   "kind": "mention",
+   "place": "homburg"
+  },
+  {
+   "at": "c031-p0013",
+   "kind": "mention",
+   "place": "frankfurt"
+  },
+  {
+   "at": "c034-p0001",
+   "kind": "scene",
+   "place": "london"
+  }
+ ]
+}

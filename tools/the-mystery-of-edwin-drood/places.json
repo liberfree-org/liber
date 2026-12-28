@@ -1,0 +1,538 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dickens",
+ "today": "world",
+ "trail": false,
+ "description": "Cloisterham, modeled on Rochester in Kent, and the London of the Inns, the docks, and the river.",
+ "start": "den",
+ "view": {
+  "center": [
+   0.19,
+   51.45
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "cloisterham",
+   "Cloisterham (Rochester)",
+   [
+    "Cloisterham"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "cloisterham",
+   "name": "Cloisterham",
+   "lat": 51.389,
+   "lon": 0.5033,
+   "region": "Cloisterham",
+   "names": [
+    "Cloisterham",
+    "Cathedral",
+    "High Street"
+   ],
+   "about": "Dickens’s invented cathedral town, usually identified with Rochester in Kent.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "gatehouse",
+   "name": "The Gate-house",
+   "lat": 51.3893,
+   "lon": 0.5046,
+   "region": "Cloisterham",
+   "names": [
+    "Gate House",
+    "gatehouse"
+   ],
+   "about": "Jasper’s rooms over an archway by the Close, placed by one of Rochester’s old gates.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "nuns",
+   "name": "The Nuns’ House",
+   "lat": 51.3884,
+   "lon": 0.5063,
+   "region": "Cloisterham",
+   "names": [
+    "Nuns’ House"
+   ],
+   "about": "Miss Twinkleton’s school for young ladies, often identified with Eastgate House in Rochester.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "corner",
+   "name": "Minor Canon Corner",
+   "lat": 51.388,
+   "lon": 0.5028,
+   "region": "Cloisterham",
+   "names": [
+    "Minor Canon Corner"
+   ],
+   "about": "The quiet nook where the Crisparkles live, like Minor Canon Row in Rochester.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "weir",
+   "name": "Cloisterham Weir",
+   "lat": 51.37,
+   "lon": 0.475,
+   "region": "Cloisterham",
+   "names": [
+    "Cloisterham Weir",
+    "the Weir"
+   ],
+   "about": "Two miles upriver, where Mr. Crisparkle takes his cold plunges. Its position here is a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "den",
+   "name": "The opium den",
+   "lat": 51.511,
+   "lon": -0.056,
+   "region": "London",
+   "names": [
+    "Docks"
+   ],
+   "about": "A miserable court in east London, near the docks. The exact spot is not given.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "staple",
+   "name": "Staple Inn",
+   "lat": 51.5182,
+   "lon": -0.1112,
+   "region": "London",
+   "names": [
+    "Staple Inn",
+    "Staple"
+   ],
+   "about": "An old Inn of Chancery on Holborn, where Mr. Grewgious has his chambers.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "furnival",
+   "name": "Furnival’s Inn",
+   "lat": 51.5184,
+   "lon": -0.109,
+   "region": "London",
+   "names": [
+    "Furnival’s"
+   ],
+   "about": "A former Inn across Holborn with a hotel, where Mr. Grewgious dines.",
+   "zoom": 15
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Southampton Street, Bloomsbury",
+   "lat": 51.5181,
+   "lon": -0.1214,
+   "region": "London",
+   "names": [
+    "Southampton Street",
+    "Bloomsbury Square"
+   ],
+   "about": "Mrs. Billickin lets furnished rooms here. The street is now Southampton Place.",
+   "zoom": 15
+  },
+  {
+   "id": "aldersgate",
+   "name": "Aldersgate Street",
+   "lat": 51.518,
+   "lon": -0.0972,
+   "region": "London",
+   "names": [
+    "Aldersgate Street"
+   ],
+   "about": "A small hotel behind this street, near the General Post Office.",
+   "zoom": 15
+  },
+  {
+   "id": "temple",
+   "name": "Temple Stairs",
+   "lat": 51.5107,
+   "lon": -0.1115,
+   "region": "London",
+   "names": [
+    "Temple Stairs"
+   ],
+   "about": "Steps down to the Thames, where Mr. Tartar keeps a boat.",
+   "zoom": 15
+  },
+  {
+   "id": "haven",
+   "name": "The Haven of Philanthropy",
+   "lat": 51.514,
+   "lon": -0.1,
+   "region": "London",
+   "names": [
+    "Haven of Philanthropy"
+   ],
+   "about": "The London offices of Mr. Honeythunder’s society. The book gives no address, so the spot here is a guess.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "greenhithe",
+   "name": "Greenhithe",
+   "lat": 51.4505,
+   "lon": 0.28,
+   "region": "England",
+   "names": [
+    "Greenhithe"
+   ],
+   "about": "A riverside village in Kent, near where Mr. Tartar’s yacht lies.",
+   "zoom": 7
+  },
+  {
+   "id": "wells",
+   "name": "Tunbridge Wells",
+   "lat": 51.1324,
+   "lon": 0.2637,
+   "region": "England",
+   "names": [
+    "Tunbridge Wells",
+    "The Wells"
+   ],
+   "about": "A spa town, scene of Miss Twinkleton’s remembered season.",
+   "zoom": 7
+  },
+  {
+   "id": "norwich",
+   "name": "Norwich",
+   "lat": 52.6309,
+   "lon": 1.2974,
+   "region": "England",
+   "names": [
+    "Norwich",
+    "Norfolk"
+   ],
+   "about": "Near the farm that sends Mr. Grewgious his Christmas turkey.",
+   "zoom": 7
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon",
+   "lat": 7.29,
+   "lon": 80.63,
+   "region": "Abroad",
+   "names": [
+    "Ceylon"
+   ],
+   "about": "Now Sri Lanka, where Neville and Helena Landless grew up.",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.04,
+   "lon": 31.24,
+   "region": "Abroad",
+   "names": [
+    "Egypt"
+   ],
+   "about": "Where Edwin expects to go as an engineer.",
+   "zoom": 5,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "den"
+  ],
+  [
+   1,
+   "That same afternoon, the massive",
+   "cloisterham"
+  ],
+  [
+   2,
+   null,
+   "cloisterham"
+  ],
+  [
+   2,
+   "Sorry to hear from Tope",
+   "gatehouse"
+  ],
+  [
+   3,
+   "In the midst of Cloisterham stands",
+   "nuns"
+  ],
+  [
+   4,
+   null,
+   "cloisterham"
+  ],
+  [
+   5,
+   "returns by another way to his gatehouse",
+   "gatehouse"
+  ],
+  [
+   6,
+   null,
+   "corner"
+  ],
+  [
+   7,
+   "The boarders had retired",
+   "nuns"
+  ],
+  [
+   8,
+   "they all go up to his rooms",
+   "gatehouse"
+  ],
+  [
+   9,
+   null,
+   "nuns"
+  ],
+  [
+   10,
+   null,
+   "corner"
+  ],
+  [
+   11,
+   null,
+   "staple"
+  ],
+  [
+   12,
+   null,
+   "cloisterham"
+  ],
+  [
+   13,
+   null,
+   "nuns"
+  ],
+  [
+   14,
+   null,
+   "cloisterham"
+  ],
+  [
+   14,
+   "John Jasper passes a more agreeable",
+   "gatehouse"
+  ],
+  [
+   15,
+   null,
+   "cloisterham"
+  ],
+  [
+   16,
+   "He walked to Cloisterham Weir",
+   "weir"
+  ],
+  [
+   16,
+   "With these discoveries he returned",
+   "cloisterham"
+  ],
+  [
+   17,
+   null,
+   "haven"
+  ],
+  [
+   17,
+   "He took himself to Staple Inn",
+   "staple"
+  ],
+  [
+   18,
+   null,
+   "cloisterham"
+  ],
+  [
+   19,
+   null,
+   "nuns"
+  ],
+  [
+   20,
+   null,
+   "nuns"
+  ],
+  [
+   20,
+   "Her jingling conveyance stopped",
+   "staple"
+  ],
+  [
+   20,
+   "he confided her to the Unlimited",
+   "furnival"
+  ],
+  [
+   21,
+   null,
+   "furnival"
+  ],
+  [
+   22,
+   null,
+   "staple"
+  ],
+  [
+   22,
+   "who lived in Southampton Street",
+   "bloomsbury"
+  ],
+  [
+   22,
+   "we might go up the river",
+   "temple"
+  ],
+  [
+   22,
+   "Miss Twinkleton duly came",
+   "bloomsbury"
+  ],
+  [
+   23,
+   null,
+   "cloisterham"
+  ],
+  [
+   23,
+   "to a hybrid hotel in a little square",
+   "aldersgate"
+  ],
+  [
+   23,
+   "a miserable court, specially miserable",
+   "den"
+  ],
+  [
+   23,
+   "the poor soul stands in Cloisterham High Street",
+   "cloisterham"
+  ],
+  [
+   24,
+   null,
+   "cloisterham"
+  ]
+ ],
+ "routes": [
+  [
+   20,
+   "she was on her road to the railway",
+   [
+    "nuns",
+    "staple"
+   ],
+   "Rosa flees to London"
+  ],
+  [
+   23,
+   "sets his face towards London",
+   [
+    "gatehouse",
+    "aldersgate",
+    "den"
+   ],
+   "Jasper goes up to London"
+  ],
+  [
+   23,
+   "the poor soul stands in Cloisterham High Street",
+   [
+    "den",
+    "cloisterham"
+   ],
+   "The woman goes down to Cloisterham"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "carried off to Egypt",
+   "egypt"
+  ],
+  [
+   3,
+   "a certain season at Tunbridge Wells",
+   "wells"
+  ],
+  [
+   7,
+   "that we come (my sister and I) from Ceylon",
+   "ceylon"
+  ],
+  [
+   9,
+   "from the neighbourhood of Norwich",
+   "norwich"
+  ],
+  [
+   22,
+   "somewhere down by Greenhithe",
+   "greenhithe"
+  ]
+ ]
+}

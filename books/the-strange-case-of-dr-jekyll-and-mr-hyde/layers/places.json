@@ -1,0 +1,367 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Stevenson’s London, from Cavendish Square to Soho. Several addresses in the story are unnamed or invented and are placed only roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; unnamed and invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bystreet",
+ "trail": false,
+ "author": "Stevenson",
+ "view": {
+  "center": [
+   -0.138,
+   51.515
+  ],
+  "zoom": 13,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 14,
+  "overviewZoom": 13
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bystreet",
+   "name": "The door in the bystreet",
+   "lat": 51.5128,
+   "lon": -0.1385,
+   "region": "West",
+   "about": "A neglected door with neither bell nor knocker, which Enfield points out on a Sunday walk. The book never names the street, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0014",
+    "c007-p0001",
+    "c008-p0075"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "square",
+   "name": "Dr. Jekyll’s house",
+   "lat": 51.5124,
+   "lon": -0.1372,
+   "region": "West",
+   "about": "A handsome house in a square of old houses that have come down in the world. The book does not name the square, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c002-p0038"
+  },
+  {
+   "id": "gaunt",
+   "name": "Utterson’s house, Gaunt Street",
+   "lat": 51.5105,
+   "lon": -0.147,
+   "region": "West",
+   "about": "The lawyer’s bachelor home, near a church whose clock he can hear. The book’s Gaunt Street cannot be matched to a real address, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "named": [
+    "c002-p0020"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "cavendish",
+   "name": "Cavendish Square",
+   "lat": 51.517,
+   "lon": -0.1443,
+   "region": "West",
+   "about": "“That citadel of medicine,” where Dr. Lanyon lives and sees his patients.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c009-p0005"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.5137,
+   "lon": -0.133,
+   "region": "West",
+   "about": "A crowded, shabby quarter in the 1880s, where Mr. Hyde has rooms.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0026",
+    "c004-p0010",
+    "c006-p0001",
+    "c010-p0009"
+   ],
+   "first": "c002-p0026"
+  },
+  {
+   "id": "portland",
+   "name": "The hotel in Portland Street",
+   "lat": 51.5205,
+   "lon": -0.1432,
+   "region": "West",
+   "about": "Now Great Portland Street. A hotel here is remembered in the last chapter; the book does not name it.",
+   "approx": true,
+   "zoom": 15,
+   "named": [
+    "c010-p0024"
+   ],
+   "first": "c010-p0024"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.53,
+   "lon": -0.1545,
+   "region": "West",
+   "about": "A large public park north of the West End, where someone sits on a bench one January day.",
+   "zoom": 14,
+   "named": [
+    "c010-p0022"
+   ],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5062,
+   "lon": -0.1265,
+   "region": "East",
+   "about": "Headquarters of the Metropolitan Police, off Whitehall.",
+   "zoom": 15,
+   "named": [
+    "c004-p0013"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "coutts",
+   "name": "Coutts’s bank, the Strand",
+   "lat": 51.5095,
+   "lon": -0.1243,
+   "region": "East",
+   "about": "An old and distinguished private bank, on which a surprising check is drawn.",
+   "zoom": 15,
+   "named": [
+    "c001-p0008"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "lane",
+   "name": "The lane near the river",
+   "lat": 51.494,
+   "lon": -0.128,
+   "region": "East",
+   "about": "A maid’s window here overlooks a moonlit lane. The book gives no address, so the spot is only a guess.",
+   "approx": true,
+   "zoom": 15,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bystreet"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "coutts"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "gaunt"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "route",
+   "route": [
+    "gaunt",
+    "cavendish"
+   ],
+   "label": "Utterson goes to see Lanyon"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "cavendish"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "scene",
+   "place": "bystreet"
+  },
+  {
+   "at": "c002-p0026",
+   "kind": "mention",
+   "place": "soho"
+  },
+  {
+   "at": "c002-p0038",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "lane"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c004-p0013",
+   "kind": "mention",
+   "place": "yard"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c005-p0022",
+   "kind": "scene",
+   "place": "gaunt"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "cavendish"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "scene",
+   "place": "gaunt"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bystreet"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "gaunt"
+  },
+  {
+   "at": "c008-p0014",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c008-p0014",
+   "kind": "route",
+   "route": [
+    "gaunt",
+    "square"
+   ],
+   "label": "Utterson and Poole hurry to the house"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "cavendish"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c009-p0011",
+   "kind": "route",
+   "route": [
+    "cavendish",
+    "square",
+    "cavendish"
+   ],
+   "label": "Lanyon fetches the drawer"
+  },
+  {
+   "at": "c009-p0012",
+   "kind": "scene",
+   "place": "cavendish"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "scene",
+   "place": "regents"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "route",
+   "route": [
+    "regents",
+    "portland"
+   ],
+   "label": "From the park to the hotel"
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Nesbit",
+ "description": "Arden on the south coast, the coach road from London, and the London of James I.",
+ "start": "arden",
+ "view": {
+  "center": [
+   0.1,
+   51.15
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "sussex",
+   "Arden and the south coast",
+   [
+    "Sussex",
+    "Kent"
+   ]
+  ],
+  [
+   "road",
+   "The coach road",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "far",
+   "Farther off",
+   [
+    "Far"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "arden",
+   "name": "Arden Castle",
+   "lat": 50.79,
+   "lon": 0.15,
+   "region": "Sussex",
+   "names": [
+    "Arden Castle"
+   ],
+   "about": "The ruined home of the Ardens, on a cliff by the sea. An invented castle, placed roughly on the Sussex coast.",
+   "approx": true
+  },
+  {
+   "id": "cliffville",
+   "name": "Cliff House, Cliffville",
+   "lat": 50.77,
+   "lon": 0.29,
+   "region": "Sussex",
+   "names": [
+    "Cliffville",
+    "Cliff House"
+   ],
+   "about": "Aunt Edith’s lodging house in a seaside town. Invented, and placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.012,
+   "region": "Sussex",
+   "names": [
+    "Lewis"
+   ],
+   "about": "The county town of Sussex, spelled here as it sounds."
+  },
+  {
+   "id": "lymchurch",
+   "name": "Lymchurch Bay",
+   "lat": 51.026,
+   "lon": 0.996,
+   "region": "Kent",
+   "names": [
+    "Lymchurch Bay"
+   ],
+   "about": "Where the French are said to be landing. Nesbit’s name, evidently for the coast at Dymchurch.",
+   "approx": true
+  },
+  {
+   "id": "tonbridge",
+   "name": "Tonbridge",
+   "lat": 51.196,
+   "lon": 0.273,
+   "region": "Road",
+   "names": [
+    "Tonbridge"
+   ],
+   "about": "A Kent town where coaches stopped for the night, at the Bull."
+  },
+  {
+   "id": "lewisham",
+   "name": "Lewisham",
+   "lat": 51.462,
+   "lon": -0.01,
+   "region": "Road",
+   "names": [
+    "Lewisham"
+   ],
+   "about": "Then a village on the road out of London."
+  },
+  {
+   "id": "newcross",
+   "name": "New Cross",
+   "lat": 51.476,
+   "lon": -0.037,
+   "region": "London",
+   "names": [
+    "New Cross"
+   ],
+   "about": "A district of southeast London."
+  },
+  {
+   "id": "soho",
+   "name": "Arden House, Soho",
+   "lat": 51.513,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Soho",
+    "Arden House"
+   ],
+   "about": "The Ardens’ town house. The house is invented; Soho is real.",
+   "approx": true
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.504,
+   "lon": -0.126,
+   "region": "London",
+   "names": [
+    "Whitehall"
+   ],
+   "about": "The royal palace beside the Thames."
+  },
+  {
+   "id": "parliament",
+   "name": "Houses of Parliament",
+   "lat": 51.4995,
+   "lon": -0.125,
+   "region": "London",
+   "names": [
+    "Houses of Parliament",
+    "Parliament House"
+   ],
+   "about": "At Westminster, the target of the Gunpowder Plot."
+  },
+  {
+   "id": "tower",
+   "name": "Tower of London",
+   "lat": 51.508,
+   "lon": -0.076,
+   "region": "London",
+   "names": [
+    "Tower of London",
+    "White Tower"
+   ],
+   "about": "Fortress and state prison on the Thames."
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.483,
+   "lon": -0.006,
+   "region": "London",
+   "names": [
+    "Greenwich"
+   ],
+   "about": "Site of a favorite palace of Henry VIII."
+  },
+  {
+   "id": "devon",
+   "name": "Devon",
+   "lat": 50.6,
+   "lon": -3.8,
+   "region": "Far",
+   "names": [
+    "Devon",
+    "Devonshire"
+   ],
+   "about": "The county in southwest England where Raleigh grew up.",
+   "approx": true
+  },
+  {
+   "id": "samerica",
+   "name": "South America",
+   "lat": -12.0,
+   "lon": -70.0,
+   "region": "Far",
+   "names": [
+    "South America"
+   ],
+   "about": "Where the children’s father and Uncle Jim went to make their fortunes.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "cliffville"
+  ],
+  [
+   1,
+   "So it was from the train",
+   "arden"
+  ],
+  [
+   2,
+   "The two children turned towards the lights",
+   "cliffville"
+  ],
+  [
+   2,
+   "the children went in the carrier’s cart",
+   "arden"
+  ],
+  [
+   5,
+   "the door opened, not on the quiet corridor",
+   "soho"
+  ],
+  [
+   5,
+   "By the time the carriage got to Lewisham",
+   "lewisham"
+  ],
+  [
+   5,
+   "drew up in front of the “Bull”",
+   "tonbridge"
+  ],
+  [
+   5,
+   "at the top of Arden Hill",
+   "arden"
+  ],
+  [
+   8,
+   "This is Lord Arden’s town house",
+   "soho"
+  ],
+  [
+   8,
+   "charged with high treason",
+   "tower"
+  ],
+  [
+   9,
+   "So they came to Arden House",
+   "soho"
+  ],
+  [
+   10,
+   "outside the window of a tower in Arden Castle",
+   "arden"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "the children went in the carrier’s cart",
+   [
+    "cliffville",
+    "arden"
+   ],
+   "By carrier’s cart to Arden"
+  ],
+  [
+   5,
+   "By the time the carriage got to Lewisham",
+   [
+    "soho",
+    "lewisham",
+    "tonbridge",
+    "arden"
+   ],
+   "Cousin Bet’s coach, 1707 (road shown roughly)"
+  ],
+  [
+   9,
+   "a great coach was lumbering",
+   [
+    "tower",
+    "soho"
+   ],
+   "Home from the Tower"
+  ],
+  [
+   10,
+   "So across the darkened counties",
+   [
+    "soho",
+    "arden"
+   ],
+   "By snow carriage"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "apprentice from Lewis",
+   "lewes"
+  ],
+  [
+   1,
+   "coming home from South America,",
+   "samerica"
+  ],
+  [
+   3,
+   "land in Lymchurch Bay",
+   "lymchurch"
+  ],
+  [
+   8,
+   "Houses of Parliament.",
+   "parliament"
+  ],
+  [
+   9,
+   "go to Devonshire",
+   "devon"
+  ],
+  [
+   10,
+   "New Cross, London",
+   "newcross"
+  ],
+  [
+   13,
+   "other May-day at Greenwich",
+   "greenwich"
+  ],
+  [
+   8,
+   "masque at Whitehall",
+   "whitehall"
+  ]
+ ]
+}

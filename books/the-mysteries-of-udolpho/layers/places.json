@@ -1,0 +1,698 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Gascony over the Pyrenees and the Alps to Venice, the Apennines, and back to the coast of Languedoc.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "lavallee",
+ "trail": false,
+ "author": "Radcliffe",
+ "view": {
+  "center": [
+   5.5,
+   44.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "lavallee",
+   "name": "La Vallée",
+   "lat": 43.45,
+   "lon": 1.2,
+   "region": "Gascony",
+   "about": "The St. Aubert home, a modest château above the Garonne, with woods, a terrace, and a fishing house.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0040",
+    "c003-p0009",
+    "c007-p0004",
+    "c008-p0019",
+    "c009-p0009",
+    "c010-p0003",
+    "c011-p0023",
+    "c012-p0006",
+    "c013-p0003",
+    "c017-p0039",
+    "c018-p0003",
+    "c032-p0141",
+    "c033-p0015",
+    "c035-p0007",
+    "c038-p0041",
+    "c047-p0003",
+    "c048-p0051",
+    "c049-p0004",
+    "c050-p0003",
+    "c051-p0003",
+    "c052-p0052",
+    "c053-p0011",
+    "c054-p0003",
+    "c056-p0023",
+    "c057-p0004",
+    "c058-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.6,
+   "lon": 1.44,
+   "region": "Gascony",
+   "about": "The great city of the upper Garonne, near which Emily’s aunt has her mansion.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0011",
+    "c009-p0025",
+    "c010-p0003",
+    "c011-p0014",
+    "c012-p0003",
+    "c013-p0003",
+    "c014-p0010",
+    "c015-p0006",
+    "c017-p0044",
+    "c021-p0093",
+    "c022-p0003",
+    "c023-p0008",
+    "c047-p0003",
+    "c048-p0052",
+    "c049-p0003",
+    "c050-p0003",
+    "c052-p0050",
+    "c053-p0044",
+    "c058-p0008"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "beaujeu",
+   "name": "Beaujeu",
+   "lat": 42.7,
+   "lon": 1.9,
+   "region": "Pyrenees",
+   "about": "A small town in the mountains on the way to Rousillon.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "arles",
+   "name": "Arles",
+   "lat": 42.46,
+   "lon": 2.63,
+   "region": "Pyrenees",
+   "about": "A town in the plains below the mountains of Rousillon, where the travelers propose to rest.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c006-p0024"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "collioure",
+   "name": "Colioure",
+   "lat": 42.53,
+   "lon": 3.08,
+   "region": "Coast",
+   "about": "A port on the Mediterranean, today spelled Collioure.",
+   "zoom": 7,
+   "named": [
+    "c007-p0011"
+   ],
+   "first": "c007-p0011"
+  },
+  {
+   "id": "perpignan",
+   "name": "Perpignan",
+   "lat": 42.7,
+   "lon": 2.9,
+   "region": "Coast",
+   "about": "The chief town of Rousillon.",
+   "zoom": 7,
+   "named": [
+    "c007-p0012"
+   ],
+   "first": "c007-p0011"
+  },
+  {
+   "id": "leucate",
+   "name": "Leucate",
+   "lat": 42.91,
+   "lon": 3.03,
+   "region": "Coast",
+   "about": "A town on the Languedoc coast, with its lake.",
+   "zoom": 7,
+   "named": [
+    "c007-p0014"
+   ],
+   "first": "c007-p0011"
+  },
+  {
+   "id": "blanc",
+   "name": "Château-le-Blanc",
+   "lat": 43.05,
+   "lon": 3.06,
+   "region": "Coast",
+   "about": "An old château above the sea in Languedoc, among deep woods.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c036-p0003",
+    "c037-p0037",
+    "c038-p0039",
+    "c039-p0003",
+    "c046-p0028",
+    "c049-p0051",
+    "c051-p0003",
+    "c052-p0052",
+    "c053-p0011",
+    "c054-p0004",
+    "c055-p0010",
+    "c056-p0022",
+    "c057-p0034",
+    "c058-p0003"
+   ],
+   "first": "c007-p0011"
+  },
+  {
+   "id": "stclaire",
+   "name": "Convent of St. Claire",
+   "lat": 43.07,
+   "lon": 3.03,
+   "region": "Coast",
+   "about": "A monastery near Château-le-Blanc, with cloisters looking out to sea.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c007-p0084",
+    "c009-p0023",
+    "c036-p0003",
+    "c037-p0041",
+    "c038-p0004",
+    "c048-p0035",
+    "c054-p0006",
+    "c056-p0021"
+   ],
+   "first": "c007-p0084"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.3,
+   "lon": 5.37,
+   "region": "Coast",
+   "about": "The great French port on the Mediterranean.",
+   "zoom": 7,
+   "named": [
+    "c035-p0086",
+    "c037-p0054"
+   ],
+   "first": "c035-p0086"
+  },
+  {
+   "id": "narbonne",
+   "name": "Narbonne",
+   "lat": 43.18,
+   "lon": 3.0,
+   "region": "Coast",
+   "about": "An old city of Languedoc.",
+   "zoom": 7,
+   "named": [
+    "c035-p0086",
+    "c038-p0042"
+   ],
+   "first": "c035-p0086"
+  },
+  {
+   "id": "montcenis",
+   "name": "Mont Cenis",
+   "lat": 45.24,
+   "lon": 6.9,
+   "region": "Alps",
+   "about": "The high pass over the Alps between Savoy and Piedmont.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c015-p0015"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "susa",
+   "name": "Susa",
+   "lat": 45.14,
+   "lon": 7.05,
+   "region": "Alps",
+   "about": "A small, ancient town at the Italian foot of the pass.",
+   "zoom": 7,
+   "named": [
+    "c015-p0028"
+   ],
+   "first": "c015-p0015"
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.69,
+   "region": "North Italy",
+   "about": "The capital of Piedmont.",
+   "zoom": 7,
+   "named": [
+    "c015-p0020",
+    "c016-p0003"
+   ],
+   "first": "c015-p0015"
+  },
+  {
+   "id": "verona",
+   "name": "Verona",
+   "lat": 45.44,
+   "lon": 10.99,
+   "region": "North Italy",
+   "about": "A city on the road east toward Venice.",
+   "zoom": 7,
+   "named": [
+    "c016-p0013"
+   ],
+   "first": "c016-p0013"
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.41,
+   "lon": 11.88,
+   "region": "North Italy",
+   "about": "A university city, where travelers take to the water for Venice.",
+   "zoom": 7,
+   "named": [
+    "c016-p0014",
+    "c029-p0007",
+    "c032-p0100"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.33,
+   "region": "North Italy",
+   "about": "The city on the lagoon, capital of a powerful republic.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0052",
+    "c003-p0023",
+    "c014-p0011",
+    "c015-p0024",
+    "c016-p0005",
+    "c017-p0005",
+    "c018-p0008",
+    "c019-p0008",
+    "c020-p0042",
+    "c021-p0003",
+    "c022-p0012",
+    "c023-p0017",
+    "c024-p0006",
+    "c026-p0011",
+    "c028-p0015",
+    "c029-p0007",
+    "c031-p0025",
+    "c032-p0030",
+    "c034-p0003",
+    "c035-p0084",
+    "c042-p0003",
+    "c047-p0003",
+    "c056-p0008"
+   ],
+   "first": "c002-p0052"
+  },
+  {
+   "id": "udolpho",
+   "name": "The Castle of Udolpho",
+   "lat": 44.2,
+   "lon": 10.8,
+   "region": "Apennines",
+   "about": "A vast, ancient fortress in the Apennines.",
+   "zoom": 7,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c017-p0038",
+    "c019-p0026",
+    "c020-p0021",
+    "c021-p0005",
+    "c025-p0038",
+    "c026-p0014",
+    "c028-p0017",
+    "c029-p0030",
+    "c031-p0053",
+    "c032-p0030",
+    "c033-p0005",
+    "c034-p0007",
+    "c035-p0052",
+    "c038-p0009",
+    "c039-p0003",
+    "c042-p0003",
+    "c043-p0016",
+    "c044-p0005",
+    "c053-p0015",
+    "c055-p0029",
+    "c056-p0007",
+    "c058-p0009"
+   ],
+   "first": "c017-p0038"
+  },
+  {
+   "id": "cottage",
+   "name": "A cottage in Tuscany",
+   "lat": 43.95,
+   "lon": 10.35,
+   "region": "Tuscany",
+   "about": "A quiet cottage among the hills, within sight of the sea.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c032-p0089"
+   ],
+   "first": "c032-p0089"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.26,
+   "region": "Tuscany",
+   "about": "The Tuscan city Emily had been taught to honor for its learning and art.",
+   "zoom": 7,
+   "named": [
+    "c033-p0037",
+    "c035-p0062"
+   ],
+   "first": "c033-p0037"
+  },
+  {
+   "id": "pisa",
+   "name": "Pisa",
+   "lat": 43.72,
+   "lon": 10.4,
+   "region": "Tuscany",
+   "about": "An old city on the Arno.",
+   "zoom": 7,
+   "named": [
+    "c035-p0084"
+   ],
+   "first": "c035-p0084"
+  },
+  {
+   "id": "leghorn",
+   "name": "Leghorn",
+   "lat": 43.55,
+   "lon": 10.31,
+   "region": "Tuscany",
+   "about": "The chief port of Tuscany, called Livorno in Italian.",
+   "zoom": 7,
+   "named": [
+    "c035-p0061",
+    "c037-p0054",
+    "c056-p0015"
+   ],
+   "first": "c035-p0061"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Paris",
+   "about": "The capital, with its court, its pleasures, and its temptations.",
+   "zoom": 7,
+   "named": [
+    "c002-p0040",
+    "c005-p0009",
+    "c007-p0014",
+    "c008-p0024",
+    "c013-p0048",
+    "c022-p0004",
+    "c023-p0003",
+    "c036-p0005",
+    "c037-p0035",
+    "c039-p0042",
+    "c040-p0029",
+    "c043-p0012",
+    "c044-p0006",
+    "c049-p0015",
+    "c050-p0035",
+    "c051-p0006",
+    "c052-p0019",
+    "c055-p0007"
+   ],
+   "first": "c002-p0040"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "lavallee"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "route",
+   "route": [
+    "lavallee",
+    "beaujeu",
+    "arles"
+   ],
+   "label": "Over the Pyrenees"
+  },
+  {
+   "at": "c005-p0015",
+   "kind": "scene",
+   "place": "beaujeu"
+  },
+  {
+   "at": "c006-p0024",
+   "kind": "scene",
+   "place": "arles"
+  },
+  {
+   "at": "c007-p0011",
+   "kind": "route",
+   "route": [
+    "arles",
+    "collioure",
+    "perpignan",
+    "leucate",
+    "blanc"
+   ],
+   "label": "Along the coast toward Languedoc"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "scene",
+   "place": "perpignan"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "stclaire"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "lavallee"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "toulouse"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "montcenis"
+  },
+  {
+   "at": "c015-p0015",
+   "kind": "route",
+   "route": [
+    "toulouse",
+    "montcenis",
+    "susa",
+    "turin"
+   ],
+   "label": "Over the Alps into Italy"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "padua"
+  },
+  {
+   "at": "c016-p0014",
+   "kind": "route",
+   "route": [
+    "turin",
+    "verona",
+    "padua",
+    "venice"
+   ],
+   "label": "Across northern Italy to Venice"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c019-p0010",
+   "kind": "route",
+   "route": [
+    "venice",
+    "udolpho"
+   ],
+   "label": "From Venice to the mountains"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "udolpho"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c033-p0037",
+   "kind": "mention",
+   "place": "florence"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "udolpho"
+  },
+  {
+   "at": "c035-p0086",
+   "kind": "route",
+   "route": [
+    "udolpho",
+    "pisa",
+    "leghorn",
+    "marseilles"
+   ],
+   "label": "Flight from Udolpho"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "blanc"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "stclaire"
+  },
+  {
+   "at": "c038-p0042",
+   "kind": "mention",
+   "place": "narbonne"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "blanc"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "toulouse"
+  },
+  {
+   "at": "c049-p0003",
+   "kind": "route",
+   "route": [
+    "blanc",
+    "toulouse"
+   ],
+   "label": "Back toward Gascony"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "lavallee"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "blanc"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "lavallee"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "blanc"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "blanc"
+  },
+  {
+   "at": "c058-p0005",
+   "kind": "mention",
+   "place": "lavallee"
+  }
+ ]
+}

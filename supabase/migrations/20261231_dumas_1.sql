@@ -1,0 +1,26 @@
+-- Alexandre Dumas, father and son, group 1: 99 cents each, like every book.
+insert into public.paid_books (slug, price_cents) values
+  ('the-hero-of-the-people', 99),
+  ('the-royal-life-guard', 99),
+  ('the-chevalier-de-maison-rouge', 99),
+  ('the-conspirators', 99),
+  ('the-regents-daughter', 99),
+  ('ascanio', 99),
+  ('the-war-of-women', 99),
+  ('captain-paul', 99),
+  ('the-sicilian-bandit', 99),
+  ('the-companions-of-jehu', 99),
+  ('the-whites-and-the-blues', 99),
+  ('the-last-vendee', 99),
+  ('the-prussian-terror', 99),
+  ('love-and-liberty', 99),
+  ('my-memoirs-1', 99),
+  ('my-memoirs-2', 99),
+  ('my-memoirs-3', 99),
+  ('my-memoirs-4', 99),
+  ('my-memoirs-5', 99),
+  ('my-memoirs-6', 99),
+  ('camille', 99),
+  ('the-son-of-clemenceau', 99),
+  ('the-princess-of-bagdad', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

@@ -1,12 +1,12 @@
 {
  "id": "places",
  "title": "Story map",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Dickens",
- "description": "From a Marseilles cell to the Marshalsea, Bleeding Heart Yard and the Dorrits’ road over the Alps to Venice and Rome.",
- "start": "marshalsea",
+ "description": "From a Marseilles cell to the Marshalsea, Bleeding Heart Yard, and over the Alps to Venice and Rome.",
+ "start": "marseilles",
  "view": {
   "center": [
    6.5,
@@ -69,7 +69,7 @@
    "names": [
     "Marseilles"
    ],
-   "about": "The French port where the story begins in a hot, bright prison cell, and where English travellers sit out quarantine.",
+   "about": "The French port where the story begins in a hot, bright prison cell, and where English travelers sit out quarantine.",
    "zoom": 6,
    "major": true
   },
@@ -82,7 +82,7 @@
    "names": [
     "Genoa"
    ],
-   "about": "The Italian port on the coast road from Marseilles, where the smuggler Cavalletto’s ship was bound.",
+   "about": "An Italian port east of Marseilles along the coast road, one of the places Cavalletto traces out on the cell floor.",
    "zoom": 6
   },
   {
@@ -94,7 +94,7 @@
    "names": [
     "Paris"
    ],
-   "about": "Named for its Foundling institution, and as the place the villain Rigaud sets out for.",
+   "about": "Named for its Foundling institution, and as the place Rigaud sets out for.",
    "zoom": 6
   },
   {
@@ -129,8 +129,7 @@
    "lon": -0.087,
    "region": "London",
    "names": [
-    "Clennam’s house",
-    "Clennam’s"
+    "Clennam’s house"
    ],
    "about": "The tall, dark, crooked old house where Mrs Clennam keeps her business. Invented; placed roughly in the old City near the river.",
    "zoom": 7,
@@ -170,7 +169,7 @@
    "names": [
     "Harley Street"
    ],
-   "about": "A fashionable street in Marylebone, where the Merdles and then Fanny Dorrit and her husband live.",
+   "about": "A fashionable street in Marylebone, where the Merdles give their great dinners.",
    "zoom": 7
   },
   {
@@ -207,7 +206,7 @@
    "names": [
     "Hampton Court"
    ],
-   "about": "The old royal palace upriver, where Bohemian hangers-on and old ladies hold their grace-and-favour rooms.",
+   "about": "The old royal palace upriver, where Bohemian hangers-on and old ladies hold their grace-and-favor rooms.",
    "zoom": 7
   },
   {
@@ -219,7 +218,7 @@
    "names": [
     "Martigny"
    ],
-   "about": "The Swiss town in the Rhône valley where the Dorrit carriages gather before the climb over the Alps.",
+   "about": "A Swiss town in the Rhône valley, at the foot of the road up to the Great Saint Bernard.",
    "zoom": 7
   },
   {
@@ -232,7 +231,7 @@
     "Great Saint Bernard",
     "Saint Bernard"
    ],
-   "about": "The high pass and hospice above Martigny, where the Dorrits’ journey begins in the autumn mist.",
+   "about": "The high pass and hospice above Martigny, where travelers spend the night with the monks.",
    "zoom": 7
   },
   {
@@ -244,7 +243,7 @@
    "names": [
     "Venice"
    ],
-   "about": "Where the Dorrits take a palace for the winter and go about in their own gondolas.",
+   "about": "The city of canals, palaces, and gondolas, a favorite winter stay for English visitors.",
    "zoom": 7,
    "major": true
   },
@@ -257,9 +256,21 @@
    "names": [
     "Rome"
    ],
-   "about": "The last stop on the Dorrits’ Italian tour, where Fanny marries and the family’s fortunes turn.",
+   "about": "The great city of ruins and churches, high on every English traveler’s list.",
    "zoom": 6,
    "major": true
+  },
+  {
+   "id": "chalon",
+   "name": "Chalon-sur-Saône",
+   "lat": 46.781,
+   "lon": 4.854,
+   "region": "France",
+   "names": [
+    "Chalons"
+   ],
+   "about": "A river town on the Saône, where travelers heading for Paris stop at an inn called the Break of Day.",
+   "zoom": 7
   }
  ],
  "scenes": [
@@ -309,6 +320,11 @@
    "marshalsea"
   ],
   [
+   13,
+   null,
+   "chalon"
+  ],
+  [
    14,
    null,
    "bleeding"
@@ -322,6 +338,11 @@
    16,
    null,
    "marshalsea"
+  ],
+  [
+   17,
+   null,
+   "clennam-house"
   ],
   [
    18,
@@ -339,9 +360,24 @@
    "marshalsea"
   ],
   [
+   21,
+   null,
+   "marshalsea"
+  ],
+  [
+   22,
+   null,
+   "harley"
+  ],
+  [
    23,
    null,
    "harley"
+  ],
+  [
+   24,
+   null,
+   "marshalsea"
   ],
   [
    25,
@@ -349,9 +385,54 @@
    "bleeding"
   ],
   [
+   26,
+   null,
+   "marshalsea"
+  ],
+  [
    27,
    null,
    "pentonville"
+  ],
+  [
+   28,
+   null,
+   "twickenham"
+  ],
+  [
+   30,
+   null,
+   "twickenham"
+  ],
+  [
+   31,
+   null,
+   "clennam-house"
+  ],
+  [
+   32,
+   null,
+   "clennam-house"
+  ],
+  [
+   33,
+   null,
+   "marshalsea"
+  ],
+  [
+   35,
+   null,
+   "harley"
+  ],
+  [
+   36,
+   null,
+   "twickenham"
+  ],
+  [
+   38,
+   null,
+   "marshalsea"
   ],
   [
    40,
@@ -361,7 +442,17 @@
   [
    42,
    null,
+   "stbernard"
+  ],
+  [
+   42,
+   "These equipages adorned the yard of the hotel at Martigny",
    "martigny"
+  ],
+  [
+   42,
+   "family procession moved on to Venice",
+   "venice"
   ],
   [
    43,
@@ -374,9 +465,49 @@
    "venice"
   ],
   [
-   47,
+   45,
    null,
    "venice"
+  ],
+  [
+   46,
+   null,
+   "venice"
+  ],
+  [
+   46,
+   "with their retinue, to Rome",
+   "rome"
+  ],
+  [
+   47,
+   null,
+   "bleeding"
+  ],
+  [
+   47,
+   "One wintry Saturday when Clennam was at the cottage",
+   "twickenham"
+  ],
+  [
+   50,
+   null,
+   "rome"
+  ],
+  [
+   51,
+   null,
+   "harley"
+  ],
+  [
+   52,
+   null,
+   "bleeding"
+  ],
+  [
+   53,
+   null,
+   "rome"
   ],
   [
    54,
@@ -389,6 +520,16 @@
    "harley"
   ],
   [
+   56,
+   null,
+   "clennam-house"
+  ],
+  [
+   57,
+   "Another day’s sun saw him at Calais",
+   "calais"
+  ],
+  [
    58,
    null,
    "rome"
@@ -399,7 +540,42 @@
    "calais"
   ],
   [
+   61,
+   null,
+   "bleeding"
+  ],
+  [
+   62,
+   null,
+   "clennam-house"
+  ],
+  [
+   63,
+   null,
+   "harley"
+  ],
+  [
+   65,
+   null,
+   "bleeding"
+  ],
+  [
    66,
+   null,
+   "marshalsea"
+  ],
+  [
+   67,
+   null,
+   "marshalsea"
+  ],
+  [
+   68,
+   null,
+   "marshalsea"
+  ],
+  [
+   69,
    null,
    "marshalsea"
   ],
@@ -407,6 +583,16 @@
    70,
    null,
    "clennam-house"
+  ],
+  [
+   71,
+   null,
+   "marshalsea"
+  ],
+  [
+   72,
+   null,
+   "marshalsea"
   ],
   [
    73,

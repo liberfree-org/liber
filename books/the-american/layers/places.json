@@ -1,0 +1,419 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Newman’s Paris, his summer tour of Europe, the château country near Poitiers, and the places he goes to afterward.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "author": "James",
+ "view": {
+  "center": [
+   4,
+   48
+  ],
+  "zoom": 4.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.342,
+   "region": "France",
+   "about": "The Louvre, the Palais Royal, the Faubourg Saint-Germain, and Newman’s gilded rooms.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0023",
+    "c003-p0004",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0027",
+    "c010-p0002",
+    "c011-p0001",
+    "c012-p0107",
+    "c013-p0022",
+    "c016-p0001",
+    "c017-p0049",
+    "c018-p0099",
+    "c019-p0002",
+    "c020-p0003",
+    "c021-p0016",
+    "c022-p0066",
+    "c023-p0001",
+    "c024-p0001",
+    "c025-p0001",
+    "c026-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "poitiers",
+   "name": "Poitiers",
+   "lat": 46.58,
+   "lon": 0.34,
+   "region": "France",
+   "about": "An old hill town, the station for the Bellegardes’ country house.",
+   "zoom": 7,
+   "named": [
+    "c017-p0049",
+    "c018-p0093",
+    "c020-p0003",
+    "c021-p0001",
+    "c022-p0066",
+    "c023-p0001"
+   ],
+   "first": "c017-p0049"
+  },
+  {
+   "id": "fleurieres",
+   "name": "Fleurières",
+   "lat": 46.42,
+   "lon": 0.55,
+   "region": "France",
+   "about": "The Bellegardes’ château. The place is invented and put roughly near Poitiers.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c018-p0011",
+    "c019-p0027",
+    "c020-p0001",
+    "c021-p0001",
+    "c022-p0066",
+    "c023-p0002",
+    "c026-p0025"
+   ],
+   "first": "c018-p0011"
+  },
+  {
+   "id": "brussels",
+   "name": "Belgium",
+   "lat": 50.846,
+   "lon": 4.352,
+   "region": "Tour",
+   "about": "Part of Newman’s summer ramble.",
+   "zoom": 7,
+   "named": [
+    "c005-p0002",
+    "c011-p0052"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Holland",
+   "lat": 52.373,
+   "lon": 4.893,
+   "region": "Tour",
+   "about": "Where Newman falls in with a traveling companion.",
+   "zoom": 7,
+   "named": [
+    "c002-p0129",
+    "c005-p0002",
+    "c011-p0052"
+   ],
+   "first": "c002-p0129"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Tour",
+   "about": "A Swiss city on the lake, reached from Paris by night express.",
+   "zoom": 7,
+   "named": [
+    "c011-p0052",
+    "c017-p0124",
+    "c018-p0109",
+    "c019-p0001",
+    "c020-p0001"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.44,
+   "lon": 12.332,
+   "region": "Tour",
+   "about": "A city Newman was particularly eager to see.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0129",
+    "c005-p0008",
+    "c011-p0052"
+   ],
+   "first": "c002-p0129"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Tour",
+   "about": "A stop on the way home from Italy.",
+   "zoom": 7,
+   "named": [
+    "c005-p0035"
+   ],
+   "first": "c005-p0035"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Tour",
+   "about": "A spa town, where Newman spends some weeks in the autumn.",
+   "zoom": 7,
+   "named": [
+    "c005-p0035"
+   ],
+   "first": "c005-p0035"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain",
+   "about": "The great city in the height of the season.",
+   "zoom": 7,
+   "named": [
+    "c005-p0037",
+    "c013-p0127",
+    "c025-p0012"
+   ],
+   "first": "c005-p0037"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "Britain",
+   "about": "The port for the American steamers.",
+   "zoom": 7,
+   "named": [
+    "c026-p0002"
+   ],
+   "first": "c026-p0002"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "America",
+   "about": "Where Wall Street is, the scene of a turning point in Newman’s business life.",
+   "zoom": 6,
+   "named": [
+    "c002-p0111",
+    "c005-p0003",
+    "c006-p0041",
+    "c014-p0083",
+    "c017-p0061",
+    "c026-p0002"
+   ],
+   "first": "c002-p0111"
+  },
+  {
+   "id": "stlouis",
+   "name": "St. Louis",
+   "lat": 38.627,
+   "lon": -90.199,
+   "region": "America",
+   "about": "One of the cities of Newman’s business past.",
+   "zoom": 6,
+   "named": [
+    "c002-p0012",
+    "c014-p0083"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "sanfrancisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "America",
+   "about": "One of the cities where Newman has business and friends.",
+   "zoom": 6,
+   "named": [
+    "c002-p0090",
+    "c003-p0171",
+    "c005-p0001",
+    "c014-p0083",
+    "c017-p0061",
+    "c026-p0002"
+   ],
+   "first": "c002-p0090"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0012",
+   "kind": "mention",
+   "place": "stlouis"
+  },
+  {
+   "at": "c002-p0113",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "route",
+   "route": [
+    "paris",
+    "brussels",
+    "amsterdam",
+    "geneva",
+    "venice"
+   ],
+   "label": "The summer tour, roughly"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c005-p0035",
+   "kind": "scene",
+   "place": "vienna"
+  },
+  {
+   "at": "c005-p0035",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c005-p0035",
+   "kind": "route",
+   "route": [
+    "venice",
+    "vienna",
+    "baden",
+    "paris"
+   ],
+   "label": "The way back"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c014-p0083",
+   "kind": "mention",
+   "place": "sanfrancisco"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c019-h",
+   "kind": "route",
+   "route": [
+    "paris",
+    "geneva"
+   ],
+   "label": "The night express"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "fleurieres"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "route",
+   "route": [
+    "paris",
+    "poitiers",
+    "fleurieres"
+   ],
+   "label": "South to Fleurières"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "mention",
+   "place": "poitiers"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "poitiers"
+  },
+  {
+   "at": "c021-p0003",
+   "kind": "scene",
+   "place": "fleurieres"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c025-p0028",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c026-p0002",
+   "kind": "scene",
+   "place": "liverpool"
+  },
+  {
+   "at": "c026-p0005",
+   "kind": "scene",
+   "place": "paris"
+  }
+ ]
+}

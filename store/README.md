@@ -10,11 +10,12 @@ for now so the store build can read the open book sources in `../books`; it can 
   `bookstream_config.shared_payment_link`). Each priced book also needs a `paid_books` row (price_cents 99).
   A new book: `"price": 99`, that `checkoutUrl`, a `preview` list (first chapters, about 10% of the words, at most 5, never the whole book),
   plus a `paid_books` row.
+  When a book becomes free or stops being free, run `node ../tools/site/free-books.mjs`: it updates the free list in the Liber reader (`books/read/catalog.json`), and GitHub fails the pull request if you forget.
 - `build.mjs`: builds `dist/` (shelf page, a page per book, the streamed books, `.liber` files, map tiles,
   and the extensions data). Node only, no packages: `node build.mjs`.
 - `vercel.json`: settings for the Vercel project `bookstream` (root directory `store`).
   Book files are rewritten to R2 (`files.bookstream.cloud`). Vercel must not cache those rewrites (`x-vercel-enable-rewrite-caching: 0`): its cache ignores the Range header (map tiles, audio) and serves R2's zstd copy to browsers without zstd (iOS Safari before 26.3).
-- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (15, from 7reads). `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
+- `upcoming.json`: planned titles (from `catalog/top100.csv`), shown as "coming soon" on previews only. `paths.json`: reading paths with a goal each (from 7reads, plus Bookstream's own), and an optional `note` shown under the steps. `descriptions.json`: long descriptions for titles without a blurb (Standard Ebooks CC0, credited; or written for 7reads). `notes.json`: "Why it matters" notes from 7reads Book of the Day, labelled AI-assisted. Set `SHOW_SOON=1` or `0` to override.
 
 Home Screen: the build writes `/<slug>/manifest.json` for every book (scope `/`, display standalone, start at `/<slug>/?app=1`) and links it from every streamed page, so a book saved to an iPhone's Home Screen stays full screen from chapter to chapter, and opens where the reader stopped.
 
@@ -60,6 +61,11 @@ production, each pull request gets a Preview at `https://pr-<number>-bookstream.
 on the PR, deleted when it closes). The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`
 ("Edit Cloudflare Workers" template, Bookstream account only).
 
+A new book goes on sale by itself once its files are up. "Publish books" ends by writing the list of uploaded books to
+R2 (`published.json`), then the store deploys again. `ready.mjs` runs before every production build and shows any
+catalog book missing from that list as "Coming soon", with no Buy button. If "Publish books" fails, its new books stay
+"Coming soon" and the rest of the store is unchanged.
+
 Until DNS cutover the production Worker answers only at `https://bookstream.bookstream.workers.dev`; Vercel keeps
 serving bookstream.global and stays a 7-day fallback after cutover.
 
@@ -71,3 +77,25 @@ Payment keys (Worker secrets; Previews get none, so checkout is off there):
   (project `hxoagtvagflcnkedhasl`, table `public.bookstream_config`, row `pass_key`), so the Worker gets the same
   value (`npx wrangler secret put PASS_KEY`) and Vercel keeps working as the fallback. Rotate it only after Vercel
   is shut down: update that row and the Worker secret together.
+
+## Daily totals per book
+
+`worker/count.js` (`POST /api/count`) adds one to a book's total for the day in `public.book_counts` (Supabase, project
+`hxoagtvagflcnkedhasl`): `read` = a page of the book opened (contents page or chapter), `store` = its `/books/` page
+opened, `share_quote` and `share_paragraph` = a shared line opened (KPI 3). It stores the day (Eastern), book, kind and
+total, and nothing about the reader. The home page has two totals of its own, under the slug `(home)`: `home` = opened,
+`home_continue` = its "Keep reading" link used (`site/keep-reading.js`). Previews, local runs, crawlers and automated browsers don't add to it. Last week:
+
+```sql
+select slug, kind, sum(n) as opens from public.book_counts
+where day >= (now() at time zone 'America/New_York')::date - 7 and day < (now() at time zone 'America/New_York')::date
+group by slug, kind order by opens desc;
+```
+
+How often the "Keep reading" link is used, per 100 home page visits:
+
+```sql
+select sum(n) filter (where kind = 'home') as visits, sum(n) filter (where kind = 'home_continue') as used,
+  round(100.0 * sum(n) filter (where kind = 'home_continue') / sum(n) filter (where kind = 'home'), 1) as per_100
+from public.book_counts where slug = '(home)';
+```

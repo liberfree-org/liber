@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1874",
-  "edition": "2026-12-13",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/thucydides/history-of-the-peloponnesian-war/richard-crawley",
   "cover": "images/cover.jpg",
@@ -211,6 +211,14 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Old maps and views, portraits, and ancient ships, armor, and coins, each beside the passage it belongs to.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
@@ -222,7 +230,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the leaders of Athens, Sparta, Sicily and Persia.",
+      "about": "Tap a name to see who they are: the leaders of Athens, Sparta, Sicily, and Persia.",
       "ai": true,
       "on": false
     },
@@ -230,9 +238,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Corcyra and Plataea to Pylos, Amphipolis and Syracuse, and across the Aegean to the Hellespont. The map button lights up when the war moves or names a place.",
+      "about": "From Corcyra and Plataea to Pylos, Amphipolis, and Syracuse, and across the Aegean to the Hellespont. The map button lights up when the war moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Offices, coins, soldiers, ships, and old words, in plain English.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -264,6 +281,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -292,6 +313,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -303,5 +332,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

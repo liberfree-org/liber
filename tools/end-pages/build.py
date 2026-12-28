@@ -46,7 +46,7 @@ def page(title, book, prev, nxt, body, scroll=False):
 
 
 # Front pages (Rights Page, Contents, introductions) are not part of the ending chain.
-FRONT = re.compile(r"(rights|contents|intro|introduction|preface|foreword)\.html$")
+FRONT = re.compile(r"(rights|dedication|contents|intro|introduction|preface|foreword)\.html$")
 
 
 def nav_html(book, prev, nxt):

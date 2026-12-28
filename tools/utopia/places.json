@@ -1,0 +1,303 @@
+{
+ "id": "places",
+ "title": "Places",
+ "description": "The real places of the book, from London and Antwerp to Calicut. Utopia itself is not on any map.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "antwerp",
+ "trail": false,
+ "view": {
+  "center": [
+   5,
+   50
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "lowcountries",
+   "The Low Countries",
+   [
+    "Low Countries"
+   ]
+  ],
+  [
+   "europe",
+   "Elsewhere in Europe",
+   [
+    "Europe",
+    "Italy"
+   ]
+  ],
+  [
+   "asia",
+   "Raphael’s way home",
+   [
+    "Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.09,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "More’s city, where he was born, practiced law, and served as under-sheriff.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.75,
+   "lon": -1.25,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Where the young More began to learn Greek.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "bruges",
+   "name": "Bruges",
+   "lat": 51.21,
+   "lon": 3.22,
+   "region": "Low Countries",
+   "names": [
+    "Bruges"
+   ],
+   "about": "Where the English envoys met those of Prince Charles in 1515.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Low Countries",
+   "names": [
+    "Brussels"
+   ],
+   "about": "The Prince’s court, where the other side went for instructions.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.22,
+   "lon": 4.4,
+   "region": "Low Countries",
+   "names": [
+    "Antwerp"
+   ],
+   "about": "The great trading port where More stayed with time on his hands, and where the story has him meet Raphael.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "louvain",
+   "name": "Louvain",
+   "lat": 50.88,
+   "lon": 4.7,
+   "region": "Low Countries",
+   "names": [
+    "Louvain"
+   ],
+   "about": "University town where Utopia was first printed in 1516.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "basle",
+   "name": "Basle",
+   "lat": 47.56,
+   "lon": 7.59,
+   "region": "Europe",
+   "names": [
+    "Basle"
+   ],
+   "about": "Home of Froben’s press, which printed the revised edition of 1518.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "One of the cities where Utopia was reprinted.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "One of the cities where Utopia was reprinted.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.46,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Duchy fought over by France, used by Raphael as an example of a king’s greed.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Southern kingdom that France had won and lost.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon (Sri Lanka)",
+   "lat": 7.5,
+   "lon": 80.7,
+   "region": "Asia",
+   "names": [
+    "Ceylon"
+   ],
+   "about": "Where Raphael says he arrived on his way home from the unknown world.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "calicut",
+   "name": "Calicut",
+   "lat": 11.26,
+   "lon": 75.78,
+   "region": "Asia",
+   "names": [
+    "Calicut"
+   ],
+   "about": "Port on India’s southwest coast, where Raphael finds Portuguese ships.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   2,
+   "sent me into Flanders",
+   "bruges"
+  ],
+  [
+   2,
+   "I went to Antwerp",
+   "antwerp"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "joined in a commission to the Low Countries",
+   [
+    "london",
+    "bruges",
+    "brussels",
+    "antwerp"
+   ],
+   "More’s embassy, 1515"
+  ],
+  [
+   2,
+   "got to Ceylon",
+   [
+    "ceylon",
+    "calicut"
+   ],
+   "Raphael’s way home"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "Canterbury College, Oxford",
+   "oxford"
+  ],
+  [
+   1,
+   "first printed at Louvain",
+   "louvain"
+  ],
+  [
+   1,
+   "printed by Frobenius at Basle",
+   "basle"
+  ],
+  [
+   1,
+   "reprinted at Paris and Vienna",
+   "paris"
+  ],
+  [
+   1,
+   "reprinted at Paris and Vienna",
+   "vienna"
+  ],
+  [
+   2,
+   "Milan may be kept",
+   "milan"
+  ],
+  [
+   2,
+   "Milan may be kept",
+   "naples"
+  ]
+ ]
+}

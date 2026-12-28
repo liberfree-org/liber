@@ -1,0 +1,490 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Frank’s road from London to the Highlands, page by page.",
+ "by": "Places, positions, routes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; routes are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Scott",
+ "view": {
+  "center": [
+   -3.0,
+   54.3
+  ],
+  "zoom": 4.8,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.838,
+   "lon": -0.579,
+   "region": "France",
+   "about": "French wine port where Frank was sent to learn business. The book spells it Bourdeaux.",
+   "named": [
+    "c005-p0007",
+    "c006-p0006",
+    "c007-p0004",
+    "c017-p0036",
+    "c039-p0002"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Home of the house of Osbaldistone and Tresham.",
+   "major": true,
+   "named": [
+    "c002-p0116",
+    "c004-p0014",
+    "c007-p0002",
+    "c015-p0023",
+    "c017-p0011",
+    "c018-p0025",
+    "c019-p0002",
+    "c020-p0026",
+    "c021-p0045",
+    "c025-p0005",
+    "c030-p0073",
+    "c033-p0050",
+    "c039-p0042",
+    "c040-p0020",
+    "c041-p0011",
+    "c043-p0056"
+   ],
+   "first": "c002-p0116"
+  },
+  {
+   "id": "grantham",
+   "name": "Grantham",
+   "lat": 52.912,
+   "lon": -0.642,
+   "region": "England",
+   "about": "A stage on the great north road.",
+   "named": [
+    "c007-p0006"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "darlington",
+   "name": "Darlington",
+   "lat": 54.524,
+   "lon": -1.553,
+   "region": "Northern England",
+   "about": "Market town where Frank halts for a Sunday at the Black Bear.",
+   "named": [
+    "c008-p0004"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "hall",
+   "name": "Osbaldistone Hall",
+   "lat": 55.37,
+   "lon": -2.15,
+   "region": "Northern England",
+   "about": "Sir Hildebrand’s old house in a glen of the Cheviot Hills. Invented; the position is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0028",
+    "c006-p0053",
+    "c008-p0039",
+    "c009-p0004",
+    "c010-p0002",
+    "c011-p0003",
+    "c013-p0032",
+    "c014-p0002",
+    "c015-p0002",
+    "c016-p0025",
+    "c017-p0002",
+    "c018-p0002",
+    "c019-p0003",
+    "c020-p0002",
+    "c021-p0011",
+    "c022-p0004",
+    "c023-p0014",
+    "c028-p0015",
+    "c029-p0015",
+    "c037-p0015",
+    "c038-p0036",
+    "c041-p0015",
+    "c042-p0002",
+    "c043-p0033"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.978,
+   "lon": -1.613,
+   "region": "Northern England",
+   "about": "The chief town of the northeast.",
+   "named": [
+    "c011-p0063",
+    "c014-p0019",
+    "c019-p0005",
+    "c030-p0007"
+   ],
+   "first": "c011-p0063"
+  },
+  {
+   "id": "lochmaben",
+   "name": "Lochmaben",
+   "lat": 55.129,
+   "lon": -3.443,
+   "region": "Southern Scotland",
+   "about": "Small town in Dumfriesshire, spelled Loughmaben in the book.",
+   "named": [
+    "c022-p0059"
+   ],
+   "first": "c022-p0059"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.24,
+   "region": "Glasgow",
+   "about": "A growing trading city on the Clyde, with its old cathedral and college.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0003",
+    "c004-p0008",
+    "c021-p0047",
+    "c022-p0003",
+    "c023-p0006",
+    "c024-p0011",
+    "c025-p0004",
+    "c026-p0022",
+    "c027-p0005",
+    "c028-p0004",
+    "c029-p0021",
+    "c030-p0006",
+    "c031-p0002",
+    "c032-p0033",
+    "c033-p0016",
+    "c035-p0013",
+    "c036-p0021",
+    "c038-p0003",
+    "c040-p0004",
+    "c041-p0003",
+    "c044-p0003"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "greenock",
+   "name": "Greenock",
+   "lat": 55.949,
+   "lon": -4.765,
+   "region": "Glasgow",
+   "about": "Port on the Firth of Clyde, below Glasgow.",
+   "named": [
+    "c030-p0018",
+    "c040-p0009"
+   ],
+   "first": "c030-p0018"
+  },
+  {
+   "id": "aberfoil",
+   "name": "Aberfoil",
+   "lat": 56.178,
+   "lon": -4.385,
+   "region": "Highlands",
+   "about": "Village on the upper Forth at the edge of the Highlands, today spelled Aberfoyle.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c027-p0037",
+    "c029-p0039",
+    "c032-p0005",
+    "c033-p0004",
+    "c034-p0030",
+    "c035-p0027",
+    "c036-p0025",
+    "c037-p0023",
+    "c038-p0003",
+    "c039-p0021",
+    "c040-p0025",
+    "c045-p0013"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "loch-ard",
+   "name": "Loch Ard",
+   "lat": 56.18,
+   "lon": -4.45,
+   "region": "Highlands",
+   "about": "A small loch west of Aberfoil, with a narrow path along its shore.",
+   "named": [
+    "c035-p0038",
+    "c036-p0028",
+    "c039-p0016"
+   ],
+   "first": "c034-p0040"
+  },
+  {
+   "id": "ledard",
+   "name": "Ledard",
+   "lat": 56.188,
+   "lon": -4.485,
+   "region": "Highlands",
+   "about": "A farm near the head of Loch Ard, with a waterfall. The book calls it Lediart.",
+   "approx": true,
+   "named": [
+    "c039-p0046"
+   ],
+   "first": "c039-p0046"
+  },
+  {
+   "id": "lomond",
+   "name": "Loch Lomond",
+   "lat": 56.2,
+   "lon": -4.69,
+   "region": "Highlands",
+   "about": "The great loch of the MacGregor country.",
+   "named": [
+    "c002-p0011",
+    "c004-p0008",
+    "c035-p0038",
+    "c039-p0019",
+    "c040-p0002",
+    "c043-p0060",
+    "c045-p0004"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "balloch",
+   "name": "Balloch",
+   "lat": 56.003,
+   "lon": -4.581,
+   "region": "Highlands",
+   "about": "Ferry at the foot of Loch Lomond, where the river Leven flows out.",
+   "named": [
+    "c003-p0059",
+    "c039-p0019"
+   ],
+   "first": "c003-p0059"
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "lat": 56.119,
+   "lon": -3.937,
+   "region": "Highlands",
+   "about": "Castle and bridge town guarding the crossing of the Forth.",
+   "named": [
+    "c002-p0008",
+    "c003-p0012",
+    "c030-p0007",
+    "c032-p0007",
+    "c036-p0026",
+    "c039-p0021",
+    "c045-p0007"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "preston",
+   "name": "Preston",
+   "lat": 53.759,
+   "lon": -2.699,
+   "region": "Northern England",
+   "about": "Lancashire town on the river Ribble.",
+   "named": [
+    "c041-p0019",
+    "c042-p0040"
+   ],
+   "first": "c041-p0019"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "route",
+   "route": [
+    "london",
+    "grantham",
+    "darlington"
+   ],
+   "label": "North from London on horseback"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "darlington"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "route",
+   "route": [
+    "darlington",
+    "hall"
+   ],
+   "label": "Westward into the Cheviot Hills"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "scene",
+   "place": "hall"
+  },
+  {
+   "at": "c022-p0059",
+   "kind": "mention",
+   "place": "lochmaben"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "route",
+   "route": [
+    "hall",
+    "glasgow"
+   ],
+   "label": "By night over the Border, and on to Glasgow (line approximate)"
+  },
+  {
+   "at": "c031-p0011",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "aberfoil"
+   ],
+   "label": "Glasgow to Aberfoil"
+  },
+  {
+   "at": "c032-p0005",
+   "kind": "scene",
+   "place": "aberfoil"
+  },
+  {
+   "at": "c034-p0040",
+   "kind": "scene",
+   "place": "loch-ard"
+  },
+  {
+   "at": "c037-p0023",
+   "kind": "scene",
+   "place": "aberfoil"
+  },
+  {
+   "at": "c039-p0046",
+   "kind": "scene",
+   "place": "ledard"
+  },
+  {
+   "at": "c039-p0046",
+   "kind": "route",
+   "route": [
+    "aberfoil",
+    "loch-ard",
+    "ledard",
+    "lomond"
+   ],
+   "label": "On foot toward Loch Lomond"
+  },
+  {
+   "at": "c040-p0002",
+   "kind": "scene",
+   "place": "lomond"
+  },
+  {
+   "at": "c040-p0005",
+   "kind": "route",
+   "route": [
+    "lomond",
+    "balloch",
+    "glasgow"
+   ],
+   "label": "Down Loch Lomond by boat, then to Glasgow"
+  },
+  {
+   "at": "c040-p0017",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c041-p0012",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "london"
+   ],
+   "label": "Back to London through Dumfriesshire"
+  },
+  {
+   "at": "c041-p0013",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c041-p0032",
+   "kind": "route",
+   "route": [
+    "london",
+    "hall"
+   ],
+   "label": "North again to the Hall"
+  },
+  {
+   "at": "c042-p0002",
+   "kind": "scene",
+   "place": "hall"
+  }
+ ]
+}

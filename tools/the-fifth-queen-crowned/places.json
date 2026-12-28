@@ -1,0 +1,277 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The northern progress of 1541, the road from Scotland, and the return south.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Ford",
+ "start": "pontefract",
+ "view": {
+  "center": [
+   -1.8,
+   53.6
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "north",
+   "The north of England",
+   [
+    "North"
+   ]
+  ],
+  [
+   "lincs",
+   "Lincolnshire",
+   [
+    "Lincolnshire"
+   ]
+  ],
+  [
+   "london",
+   "London and the Thames",
+   [
+    "London"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "pontefract",
+   "name": "Pontefract Castle",
+   "lat": 53.695,
+   "lon": -1.304,
+   "region": "North",
+   "names": [
+    "Pontefract"
+   ],
+   "about": "The royal castle in Yorkshire where the court halts on its northern progress.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.97,
+   "lon": -1.61,
+   "region": "North",
+   "names": [
+    "Newcastle"
+   ],
+   "about": "The king passes through on his way to the Scottish border.",
+   "zoom": 7
+  },
+  {
+   "id": "berwick",
+   "name": "Berwick",
+   "lat": 55.77,
+   "lon": -2.005,
+   "region": "North",
+   "names": [
+    "Berwick"
+   ],
+   "about": "The border town near which Henry looks for the King of Scots.",
+   "zoom": 7
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.776,
+   "lon": -1.575,
+   "region": "North",
+   "names": [
+    "Durham"
+   ],
+   "about": "Where Culpepper lands from Scotland and buys a horse.",
+   "zoom": 7
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh",
+    "Edinboro’"
+   ],
+   "about": "Where Culpepper has been kept, far from court.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "leith",
+   "name": "Leith",
+   "lat": 55.976,
+   "lon": -3.17,
+   "region": "Scotland",
+   "names": [
+    "Leith"
+   ],
+   "about": "Edinburgh’s port, from which coal boats sailed south.",
+   "zoom": 7
+  },
+  {
+   "id": "neotsend",
+   "name": "Neot’s End",
+   "lat": 52.75,
+   "lon": -0.25,
+   "region": "Lincolnshire",
+   "names": [
+    "Neot’s End"
+   ],
+   "about": "Mary Hall’s farm in the Lincolnshire fens, northeast of Stamford. Placed roughly.",
+   "zoom": 7,
+   "fictional": true
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.403,
+   "lon": -0.338,
+   "region": "London",
+   "names": [
+    "Hampton Court",
+    "Hampton"
+   ],
+   "about": "Henry’s palace on the Thames, west of London.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.09,
+   "region": "London",
+   "names": [
+    "London",
+    "Smithfield",
+    "Austin Friars"
+   ],
+   "about": "The city, where the printer Badge lives and rumors are printed.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "pontefract"
+  ],
+  [
+   13,
+   null,
+   "newcastle"
+  ],
+  [
+   13,
+   "there was one man, Thomas Culpepper",
+   "edinburgh"
+  ],
+  [
+   13,
+   "For the Queen, having news",
+   "pontefract"
+  ],
+  [
+   14,
+   null,
+   "neotsend"
+  ],
+  [
+   15,
+   "On the fourth day from then",
+   "pontefract"
+  ],
+  [
+   16,
+   null,
+   "pontefract"
+  ],
+  [
+   23,
+   null,
+   "hampton"
+  ],
+  [
+   24,
+   null,
+   "london"
+  ],
+  [
+   25,
+   null,
+   "london"
+  ],
+  [
+   26,
+   null,
+   "hampton"
+  ],
+  [
+   27,
+   null,
+   "hampton"
+  ]
+ ],
+ "routes": [
+  [
+   13,
+   "The King was come with all his many",
+   [
+    "pontefract",
+    "newcastle",
+    "berwick"
+   ],
+   "The king rides north"
+  ],
+  [
+   13,
+   "leaving the port of Leith for Durham",
+   [
+    "leith",
+    "durham",
+    "pontefract"
+   ],
+   "Culpepper’s flight from Scotland"
+  ],
+  [
+   15,
+   "On the fourth day from then",
+   [
+    "neotsend",
+    "pontefract"
+   ],
+   "Mary Hall rides to court"
+  ],
+  [
+   23,
+   "when they were come back to Hampton",
+   [
+    "pontefract",
+    "hampton"
+   ],
+   "The court returns south"
+  ]
+ ],
+ "mentions": []
+}

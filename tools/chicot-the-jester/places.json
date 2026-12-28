@@ -1,0 +1,258 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "description": "Paris, Anjou, and the road to Lyons in the France of Henri III.",
+ "start": "louvre",
+ "trail": false,
+ "view": {
+  "center": [
+   1.8,
+   47.2
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "louvre",
+   "name": "The Louvre",
+   "lat": 48.8606,
+   "lon": 2.3376,
+   "region": "Paris",
+   "names": [
+    "Louvre"
+   ],
+   "about": "The royal palace, where the king sleeps, plots, and holds court.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "antoine",
+   "name": "Rue St. Antoine and the Bastille",
+   "lat": 48.8532,
+   "lon": 2.3691,
+   "region": "Paris",
+   "names": [
+    "Bastile",
+    "Rue St. Antoine",
+    "Porte St. Antoine"
+   ],
+   "about": "The fortress, the city gate, and the old Tournelles quarter.",
+   "zoom": 7
+  },
+  {
+   "id": "genevieve",
+   "name": "Abbey of Sainte-Geneviève",
+   "lat": 48.8462,
+   "lon": 2.3467,
+   "region": "Paris",
+   "names": [
+    "St. Geneviève",
+    "St. Genevieve"
+   ],
+   "about": "Gorenflot’s monastery, on the hill south of the Seine.",
+   "zoom": 7
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.402,
+   "lon": 2.7005,
+   "region": "Île-de-France",
+   "names": [
+    "Fontainebleau"
+   ],
+   "about": "Royal château and hunting forest.",
+   "zoom": 7
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.4477,
+   "lon": 1.4878,
+   "region": "Beauce",
+   "names": [
+    "Chartres"
+   ],
+   "about": "Cathedral town and place of royal pilgrimage.",
+   "zoom": 7
+  },
+  {
+   "id": "angers",
+   "name": "Angers",
+   "lat": 47.4706,
+   "lon": -0.5517,
+   "region": "Anjou",
+   "names": [
+    "Angers"
+   ],
+   "about": "Capital of the Duke of Anjou’s province.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "meridor",
+   "name": "Château de Méridor",
+   "lat": 47.55,
+   "lon": -0.25,
+   "region": "Anjou",
+   "names": [
+    "Méridor"
+   ],
+   "about": "The baron’s castle and park. Its position here is approximate.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "lude",
+   "name": "Le Lude",
+   "lat": 47.6456,
+   "lon": 0.1539,
+   "region": "Anjou border",
+   "names": [
+    "Lude"
+   ],
+   "about": "A château on the river Loir.",
+   "zoom": 7
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "Lyonnais",
+   "names": [
+    "Lyons"
+   ],
+   "about": "The great city on the road to Italy.",
+   "zoom": 7
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.9493,
+   "lon": 4.8055,
+   "region": "Comtat Venaissin",
+   "names": [
+    "Avignon"
+   ],
+   "about": "A papal city on the Rhône.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "louvre"
+  ],
+  [
+   2,
+   null,
+   "antoine"
+  ],
+  [
+   5,
+   null,
+   "louvre"
+  ],
+  [
+   10,
+   null,
+   "antoine"
+  ],
+  [
+   17,
+   null,
+   "fontainebleau"
+  ],
+  [
+   18,
+   null,
+   "genevieve"
+  ],
+  [
+   23,
+   null,
+   "meridor"
+  ],
+  [
+   30,
+   null,
+   "lyons"
+  ],
+  [
+   33,
+   null,
+   "chartres"
+  ],
+  [
+   34,
+   null,
+   "louvre"
+  ],
+  [
+   53,
+   null,
+   "meridor"
+  ],
+  [
+   56,
+   null,
+   "angers"
+  ],
+  [
+   71,
+   null,
+   "louvre"
+  ],
+  [
+   90,
+   null,
+   "antoine"
+  ]
+ ],
+ "routes": [
+  [
+   22,
+   null,
+   [
+    "louvre",
+    "chartres",
+    "angers",
+    "meridor"
+   ],
+   "The St. Lucs’ road to Anjou"
+  ],
+  [
+   29,
+   "on the eighth day after their departure",
+   [
+    "louvre",
+    "lyons"
+   ],
+   "Chicot and Gorenflot go south"
+  ],
+  [
+   73,
+   "It was the end of May",
+   [
+    "meridor",
+    "louvre"
+   ],
+   "Back to Paris"
+  ]
+ ],
+ "mentions": []
+}

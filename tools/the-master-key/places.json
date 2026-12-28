@@ -1,0 +1,481 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Rob’s flights, page by page.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; flight lines are only a sketch.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Baum",
+ "start": "home",
+ "view": {
+  "world": true,
+  "center": [
+   0,
+   30
+  ],
+  "zoom": 0.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "america",
+   "Home and across America",
+   [
+    "America"
+   ]
+  ],
+  [
+   "atlantic",
+   "The Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "asia",
+   "Asia",
+   [
+    "Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "home",
+   "name": "Rob’s village",
+   "lat": 42.36,
+   "lon": -71.35,
+   "region": "America",
+   "names": [
+    "village"
+   ],
+   "about": "Where the Joslyns live. The book never names it; it lies not far from Boston, so this spot is a guess.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "America",
+   "names": [
+    "Boston"
+   ],
+   "about": "The capital of Massachusetts, and Rob’s first stop."
+  },
+  {
+   "id": "cuba",
+   "name": "Cuba",
+   "lat": 21.8,
+   "lon": -79.0,
+   "region": "America",
+   "names": [
+    "Cuba"
+   ],
+   "about": "The Caribbean island Rob means to visit."
+  },
+  {
+   "id": "brava",
+   "name": "Brava",
+   "lat": 14.86,
+   "lon": -24.71,
+   "region": "Atlantic",
+   "names": [
+    "Brava"
+   ],
+   "about": "A small island of Cape Verde, off the coast of West Africa."
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "lat": 53.3,
+   "lon": -8.0,
+   "region": "Europe",
+   "names": [
+    "Ireland",
+    "Emerald Isle"
+   ],
+   "about": "The first land Rob meets after crossing the Atlantic on his second journey. The exact spot is not given.",
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Europe",
+   "names": [
+    "London"
+   ],
+   "about": "The British capital in the first year of King Edward VII.",
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital of France.",
+   "major": true
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The capital of Austria-Hungary, where Rob intends to stop next."
+  },
+  {
+   "id": "tianshan",
+   "name": "Tian Shan mountains",
+   "lat": 42.0,
+   "lon": 78.0,
+   "region": "Asia",
+   "names": [
+    "Thian-Shan"
+   ],
+   "about": "A great mountain range of Central Asia.",
+   "approx": true
+  },
+  {
+   "id": "yarkand",
+   "name": "Yarkand",
+   "lat": 38.42,
+   "lon": 77.25,
+   "region": "Asia",
+   "names": [
+    "Yarkand"
+   ],
+   "about": "An oasis city at the western edge of the Taklamakan Desert, now in China’s Xinjiang region.",
+   "major": true
+  },
+  {
+   "id": "kunlun",
+   "name": "Kunlun mountains",
+   "lat": 36.3,
+   "lon": 80.5,
+   "region": "Asia",
+   "names": [
+    "Kuen-Lun"
+   ],
+   "about": "The long mountain wall south of the Central Asian deserts.",
+   "approx": true
+  },
+  {
+   "id": "gobi",
+   "name": "Gobi Desert",
+   "lat": 42.8,
+   "lon": 105.0,
+   "region": "Asia",
+   "names": [
+    "Gobi"
+   ],
+   "about": "The vast desert of northern China and Mongolia.",
+   "approx": true
+  },
+  {
+   "id": "peking",
+   "name": "Peking (Beijing)",
+   "lat": 39.9,
+   "lon": 116.4,
+   "region": "Asia",
+   "names": [
+    "Peking"
+   ],
+   "about": "The capital of China."
+  },
+  {
+   "id": "liaodong",
+   "name": "Gulf of Liaodong",
+   "lat": 40.3,
+   "lon": 121.0,
+   "region": "Asia",
+   "names": [
+    "Laou Tong"
+   ],
+   "about": "An arm of the Yellow Sea.",
+   "approx": true
+  },
+  {
+   "id": "korea",
+   "name": "Korea",
+   "lat": 37.5,
+   "lon": 127.5,
+   "region": "Asia",
+   "names": [
+    "Korea"
+   ],
+   "about": "The peninsula between China and Japan.",
+   "approx": true
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.75,
+   "region": "Asia",
+   "names": [
+    "Tokio",
+    "Japan"
+   ],
+   "about": "The capital of Japan; the book spells it Tokio."
+  },
+  {
+   "id": "orford",
+   "name": "Port Orford",
+   "lat": 42.75,
+   "lon": -124.5,
+   "region": "America",
+   "names": [
+    "Port Orford",
+    "Oregon"
+   ],
+   "about": "A small fishing town on the southern coast of Oregon."
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "America",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "The great city of the Pacific coast."
+  },
+  {
+   "id": "paloalto",
+   "name": "Palo Alto",
+   "lat": 37.43,
+   "lon": -122.17,
+   "region": "America",
+   "names": [
+    "Palo Alto"
+   ],
+   "about": "South of San Francisco, home of Stanford University."
+  },
+  {
+   "id": "lick",
+   "name": "Mount Hamilton",
+   "lat": 37.34,
+   "lon": -121.64,
+   "region": "America",
+   "names": [
+    "Mount Hamilton",
+    "Lick Observatory"
+   ],
+   "about": "The mountain where the Lick Observatory stands."
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "America",
+   "names": [
+    "Chicago"
+   ],
+   "about": "Rob’s last stop on the way home.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "home"
+  ],
+  [
+   7,
+   "he reached the city of Boston",
+   "boston"
+  ],
+  [
+   8,
+   "compared himself to the explorers",
+   "brava"
+  ],
+  [
+   10,
+   null,
+   "home"
+  ],
+  [
+   13,
+   "he came to the great city of London",
+   "london"
+  ],
+  [
+   14,
+   "reached Paris before ten o",
+   "paris"
+  ],
+  [
+   16,
+   "was built the walled city of Yarkand",
+   "yarkand"
+  ],
+  [
+   18,
+   "the beautiful islands of Japan came in sight",
+   "tokyo"
+  ],
+  [
+   20,
+   "Port Orford by land",
+   "orford"
+  ],
+  [
+   21,
+   null,
+   "chicago"
+  ],
+  [
+   22,
+   null,
+   "home"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "began gliding swiftly toward the southeast",
+   [
+    "boston",
+    "brava"
+   ],
+   "Toward Cuba, or so Rob thinks"
+  ],
+  [
+   9,
+   "The rising sun found him passing over a big city",
+   [
+    "brava",
+    "boston",
+    "home"
+   ],
+   "The slow way home"
+  ],
+  [
+   13,
+   "passing over the channel towards the shores of England",
+   [
+    "home",
+    "ireland",
+    "london"
+   ],
+   "Across the Atlantic"
+  ],
+  [
+   14,
+   "Then he sped away to the southeast",
+   [
+    "london",
+    "paris"
+   ],
+   "To Paris"
+  ],
+  [
+   16,
+   "turned the indicator of the traveling machine to the east",
+   [
+    "paris",
+    "tianshan",
+    "yarkand"
+   ],
+   "East while he sleeps"
+  ],
+  [
+   17,
+   "After traveling eastward a few minutes",
+   [
+    "yarkand",
+    "kunlun"
+   ],
+   "Out of the oasis"
+  ],
+  [
+   18,
+   "For several hours he traveled above the great desert",
+   [
+    "kunlun",
+    "gobi",
+    "peking",
+    "liaodong",
+    "korea",
+    "tokyo"
+   ],
+   "Over China toward Japan"
+  ],
+  [
+   19,
+   "began moving rapidly through the air, the shipwrecked sailors",
+   [
+    "tokyo",
+    "orford"
+   ],
+   "Across the Pacific"
+  ],
+  [
+   20,
+   "He followed the coast line",
+   [
+    "orford",
+    "sf",
+    "paloalto",
+    "lick",
+    "chicago"
+   ],
+   "Down the coast and east"
+  ],
+  [
+   21,
+   "Then he fled away into the east",
+   [
+    "chicago",
+    "home"
+   ],
+   "Home"
+  ]
+ ],
+ "mentions": [
+  [
+   7,
+   "Cuba had always interested him",
+   "cuba"
+  ],
+  [
+   16,
+   "passed the barren mountain range of Thian-Shan",
+   "tianshan"
+  ],
+  [
+   16,
+   "intending to make the city of Vienna",
+   "vienna"
+  ]
+ ]
+}

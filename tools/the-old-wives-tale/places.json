@@ -1,0 +1,584 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Bennett",
+ "description": "The Five Towns and their real counterparts in Stoke-on-Trent, with London and the Paris of 1866 to 1871.",
+ "start": "square",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.6,
+   51.2
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "towns",
+   "The Five Towns",
+   [
+    "Towns"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "france",
+   "Elsewhere in France",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "square",
+   "name": "St. Luke’s Square, Bursley",
+   "lat": 53.0456,
+   "lon": -2.1975,
+   "region": "Towns",
+   "names": [
+    "St. Luke’s Square",
+    "Bursley"
+   ],
+   "about": "The home of the Baineses’ drapery. Bursley is Bennett’s name for Burslem, the old mother town of the Potteries, and the Square is modeled on St. John’s Square there.",
+   "zoom": 10,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "turnhill",
+   "name": "Turnhill",
+   "lat": 53.057,
+   "lon": -2.212,
+   "region": "Towns",
+   "names": [
+    "Turnhill"
+   ],
+   "about": "The most northerly of the Five Towns, Bennett’s Tunstall.",
+   "zoom": 10,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "hanbridge",
+   "name": "Hanbridge",
+   "lat": 53.025,
+   "lon": -2.177,
+   "region": "Towns",
+   "names": [
+    "Hanbridge"
+   ],
+   "about": "The big, pushing neighbor that draws Bursley’s trade away. It stands for Hanley.",
+   "zoom": 10,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "knype",
+   "name": "Knype",
+   "lat": 53.008,
+   "lon": -2.181,
+   "region": "Towns",
+   "names": [
+    "Knype"
+   ],
+   "about": "The town with the main-line station, where the local Loop Line meets the expresses. It stands for Stoke-upon-Trent.",
+   "zoom": 10,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "longshaw",
+   "name": "Longshaw",
+   "lat": 52.988,
+   "lon": -2.137,
+   "region": "Towns",
+   "names": [
+    "Longshaw"
+   ],
+   "about": "The southernmost of the Five Towns, Bennett’s Longton.",
+   "zoom": 10,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "lat": 53.106,
+   "lon": -2.024,
+   "region": "England",
+   "names": [
+    "Axe"
+   ],
+   "about": "Mrs. Baines’s home town on the edge of the moorland, where Aunt Harriet lives. It stands for Leek.",
+   "zoom": 10,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford",
+   "lat": 52.806,
+   "lon": -2.117,
+   "region": "England",
+   "names": [
+    "Stafford"
+   ],
+   "about": "The county town, with the assize court and the jail.",
+   "zoom": 10,
+   "major": false
+  },
+  {
+   "id": "buxton",
+   "name": "Buxton",
+   "lat": 53.259,
+   "lon": -1.913,
+   "region": "England",
+   "names": [
+    "Buxton"
+   ],
+   "about": "A spa town in the Derbyshire hills, where families from the Five Towns go on holiday.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "manchester",
+   "name": "Deansgate, Manchester",
+   "lat": 53.4795,
+   "lon": -2.2485,
+   "region": "England",
+   "names": [
+    "Manchester",
+    "Deansgate"
+   ],
+   "about": "The great cotton city, home of the wholesale firm Gerald travels for. Deansgate is one of its main streets.",
+   "zoom": 10,
+   "major": false
+  },
+  {
+   "id": "strand",
+   "name": "Salisbury Street, off the Strand",
+   "lat": 51.51,
+   "lon": -0.121,
+   "region": "London",
+   "names": [
+    "Salisbury Street",
+    "the Strand"
+   ],
+   "about": "The London street of the shabby Hatfield Hotel, since swept away by later building.",
+   "zoom": 12,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "chelsea",
+   "name": "Victoria Grove, Chelsea",
+   "lat": 51.485,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Victoria Grove",
+    "Chelsea"
+   ],
+   "about": "A London street of artists’ lodgings and studios.",
+   "zoom": 12,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "sylvain",
+   "name": "Restaurant Sylvain",
+   "lat": 48.8712,
+   "lon": 2.3335,
+   "region": "Paris",
+   "names": [
+    "Restaurant Sylvain",
+    "Sylvain"
+   ],
+   "about": "A supper room near the new opera house, a showplace of the Second Empire.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "fontaine",
+   "name": "Hotel near the Rue Fontaine",
+   "lat": 48.8815,
+   "lon": 2.334,
+   "region": "Paris",
+   "names": [
+    "Rue Fontaine"
+   ],
+   "about": "A district of small hotels below the Boulevard de Clichy.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "breda",
+   "name": "Rue Bréda",
+   "lat": 48.8785,
+   "lon": 2.3375,
+   "region": "Paris",
+   "names": [
+    "Rue Bréda"
+   ],
+   "about": "Madame Foucault’s street, off the Rue Notre Dame de Lorette, with a doubtful name. It is now the Rue Henry-Monnier.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lepic",
+   "name": "The Little Louis, Rue Lepic",
+   "lat": 48.8845,
+   "lon": 2.3335,
+   "region": "Paris",
+   "names": [
+    "Rue Lepic"
+   ],
+   "about": "The small restaurant just up the hill from the Place Blanche.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "concorde",
+   "name": "Place de la Concorde",
+   "lat": 48.8656,
+   "lon": 2.3212,
+   "region": "Paris",
+   "names": [
+    "Place de la Concorde"
+   ],
+   "about": "The great square where crowds gather in the summer of 1870.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "garenord",
+   "name": "Gare du Nord",
+   "lat": 48.8809,
+   "lon": 2.3553,
+   "region": "Paris",
+   "names": [
+    "Gare du Nord",
+    "Nord Railway Station"
+   ],
+   "about": "The northern railway station, whose courtyard served as a launching ground for balloons during the siege.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "lordbyron",
+   "name": "Rue Lord Byron",
+   "lat": 48.8735,
+   "lon": 2.302,
+   "region": "Paris",
+   "names": [
+    "Rue Lord Byron"
+   ],
+   "about": "A quiet, correct street off the Champs Élysées, home of the Pension Frensham.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "auxerre",
+   "name": "Auxerre",
+   "lat": 47.798,
+   "lon": 3.571,
+   "region": "France",
+   "names": [
+    "Auxerre"
+   ],
+   "about": "A cathedral town southeast of Paris.",
+   "zoom": 7,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "square"
+  ],
+  [
+   5,
+   null,
+   "square"
+  ],
+  [
+   6,
+   null,
+   "square"
+  ],
+  [
+   7,
+   null,
+   "square"
+  ],
+  [
+   8,
+   null,
+   "square"
+  ],
+  [
+   9,
+   null,
+   "square"
+  ],
+  [
+   10,
+   null,
+   "square"
+  ],
+  [
+   12,
+   null,
+   "square"
+  ],
+  [
+   13,
+   null,
+   "square"
+  ],
+  [
+   14,
+   null,
+   "square"
+  ],
+  [
+   15,
+   null,
+   "square"
+  ],
+  [
+   16,
+   null,
+   "square"
+  ],
+  [
+   17,
+   null,
+   "square"
+  ],
+  [
+   18,
+   null,
+   "square"
+  ],
+  [
+   19,
+   null,
+   "square"
+  ],
+  [
+   21,
+   null,
+   "strand"
+  ],
+  [
+   22,
+   "into the Restaurant Sylvain",
+   "sylvain"
+  ],
+  [
+   23,
+   "in the great station at Auxerre",
+   "auxerre"
+  ],
+  [
+   24,
+   null,
+   "fontaine"
+  ],
+  [
+   25,
+   null,
+   "breda"
+  ],
+  [
+   26,
+   null,
+   "breda"
+  ],
+  [
+   26,
+   "known as “The Little Louis.”",
+   "lepic"
+  ],
+  [
+   27,
+   null,
+   "breda"
+  ],
+  [
+   27,
+   "The courtyard of the Nord Railway Station",
+   "garenord"
+  ],
+  [
+   27,
+   "became the proprietress of the Pension Frensham",
+   "lordbyron"
+  ],
+  [
+   29,
+   null,
+   "lordbyron"
+  ],
+  [
+   29,
+   "Victoria Grove, Chelsea; his kit-bag",
+   "chelsea"
+  ],
+  [
+   29,
+   "walking along Bursley Market Place",
+   "square"
+  ],
+  [
+   29,
+   "When the old portress came downstairs",
+   "lordbyron"
+  ],
+  [
+   30,
+   null,
+   "square"
+  ],
+  [
+   30,
+   "the stony calmness of Knype platform",
+   "knype"
+  ],
+  [
+   30,
+   "Nobody accosted them at Bursley Station",
+   "square"
+  ],
+  [
+   31,
+   null,
+   "square"
+  ],
+  [
+   31,
+   "A week before Easter",
+   "buxton"
+  ],
+  [
+   32,
+   null,
+   "square"
+  ],
+  [
+   32,
+   "At a quarter-past five he drew up",
+   "manchester"
+  ],
+  [
+   32,
+   "Constance had opened the door before the car",
+   "square"
+  ],
+  [
+   33,
+   null,
+   "square"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "a telegram, despatched from Charing Cross",
+   [
+    "axe",
+    "knype",
+    "strand"
+   ],
+   "Sophia’s journey from Axe to London"
+  ],
+  [
+   32,
+   "In half an hour they had escaped",
+   [
+    "manchester",
+    "square"
+   ],
+   "The night drive home through Cheshire"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "Axe",
+   "axe"
+  ],
+  [
+   13,
+   "Unless their visits to Buxton",
+   "buxton"
+  ],
+  [
+   16,
+   "committed to the Stafford Assizes",
+   "stafford"
+  ],
+  [
+   25,
+   "At the Place de la Concorde",
+   "concorde"
+  ]
+ ]
+}

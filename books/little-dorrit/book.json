@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1857",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/little-dorrit",
   "cover": "images/cover.jpg",
@@ -464,10 +464,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Phiz’s plates from the first edition, from the Marseilles cell to the church register.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Debtors’ prisons, Victorian money and the civil service, and the Alps, Venice and Rome, explained in a line or two.",
+      "about": "Debtors’ prisons, Victorian money and the civil service, and the road from Marseilles to Venice and Rome, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -483,9 +491,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Marseilles to the Marshalsea, and the Dorrits’ road over the Alps to Venice and Rome. The map button lights up when the story moves or names a place.",
+      "about": "From Marseilles to the Marshalsea, and the road over the Alps to Venice and Rome.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old, legal, foreign, and period words from the prison yard to the drawing room, explained in plain English.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -517,6 +534,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -545,6 +566,14 @@
       "title": "Places"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -556,5 +585,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

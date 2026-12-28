@@ -1,0 +1,855 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The voyage of the Nautilus around the world, stage by stage.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the vessel’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "japan-waters",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   5
+  ],
+  "zoom": 1.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "pacific",
+   "Pacific",
+   [
+    "Pacific"
+   ]
+  ],
+  [
+   "indian",
+   "Indian Ocean and East Indies",
+   [
+    "Indian Ocean and East Indies"
+   ]
+  ],
+  [
+   "red",
+   "Red Sea and Mediterranean",
+   [
+    "Red Sea and Mediterranean"
+   ]
+  ],
+  [
+   "atlantic",
+   "Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "far",
+   "Far south",
+   [
+    "Far south"
+   ]
+  ],
+  [
+   "americas",
+   "Americas",
+   [
+    "Americas"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Home of the Museum of Natural History, where Aronnax works.",
+   "major": true
+  },
+  {
+   "id": "brooklyn",
+   "name": "Brooklyn",
+   "lat": 40.7,
+   "lon": -73.99,
+   "region": "Americas",
+   "names": [
+    "Brooklyn"
+   ],
+   "about": "The Abraham Lincoln sails from here.",
+   "major": true
+  },
+  {
+   "id": "cape-horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Americas",
+   "names": [
+    "Cape Horn"
+   ],
+   "about": "The southern tip of South America."
+  },
+  {
+   "id": "japan-waters",
+   "name": "Off Japan",
+   "lat": 31.25,
+   "lon": 136.7,
+   "region": "Pacific",
+   "names": [
+    "Japan"
+   ],
+   "about": "The waters where the frigate meets its quarry, and where the voyage under the sea begins.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "crespo",
+   "name": "Crespo Island",
+   "lat": 32.67,
+   "lon": -157.83,
+   "region": "Pacific",
+   "names": [
+    "Crespo"
+   ],
+   "about": "An island on old charts where none exists. Its undersea forest is the goal of the first walk on the sea floor.",
+   "approx": true
+  },
+  {
+   "id": "hawaii",
+   "name": "Sandwich Islands",
+   "lat": 20.6,
+   "lon": -156.5,
+   "region": "Pacific",
+   "names": [
+    "Sandwich Islands"
+   ],
+   "about": "The old name for Hawaii.",
+   "approx": true
+  },
+  {
+   "id": "marquesas",
+   "name": "Marquesas Islands",
+   "lat": -9.4,
+   "lon": -139.6,
+   "region": "Pacific",
+   "names": [
+    "Marquesas"
+   ],
+   "about": "A French-held group in the South Pacific.",
+   "approx": true
+  },
+  {
+   "id": "tahiti",
+   "name": "Society Islands",
+   "lat": -17.6,
+   "lon": -149.5,
+   "region": "Pacific",
+   "names": [
+    "Tahiti"
+   ],
+   "about": "The group that includes Tahiti.",
+   "approx": true
+  },
+  {
+   "id": "vanikoro",
+   "name": "Vanikoro",
+   "lat": -11.65,
+   "lon": 166.9,
+   "region": "Pacific",
+   "names": [
+    "Vanikoro"
+   ],
+   "about": "The island in the Santa Cruz group where La Pérouse’s ships were wrecked.",
+   "major": true
+  },
+  {
+   "id": "torres",
+   "name": "Torres Strait",
+   "lat": -10.2,
+   "lon": 142.4,
+   "region": "Indian Ocean and East Indies",
+   "names": [
+    "Torres Straits"
+   ],
+   "about": "The reef-strewn passage between Australia and New Guinea.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "timor",
+   "name": "Timor Sea",
+   "lat": -10.0,
+   "lon": 126.0,
+   "region": "Indian Ocean and East Indies",
+   "names": [
+    "Timor"
+   ],
+   "about": "The sea south of Timor.",
+   "approx": true
+  },
+  {
+   "id": "keeling",
+   "name": "Keeling Island",
+   "lat": -12.08,
+   "lon": 96.88,
+   "region": "Indian Ocean and East Indies",
+   "names": [
+    "Keeling Island"
+   ],
+   "about": "A coral group visited by Darwin, also called the Cocos Islands."
+  },
+  {
+   "id": "manaar",
+   "name": "Gulf of Mannar",
+   "lat": 9.0,
+   "lon": 79.0,
+   "region": "Indian Ocean and East Indies",
+   "names": [
+    "Manaar",
+    "Ceylon"
+   ],
+   "about": "The pearl fishery between Ceylon (Sri Lanka) and India.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "oman",
+   "name": "Gulf of Oman",
+   "lat": 24.0,
+   "lon": 59.0,
+   "region": "Indian Ocean and East Indies",
+   "names": [
+    "Oman"
+   ],
+   "about": "The entrance to the Persian Gulf.",
+   "approx": true
+  },
+  {
+   "id": "bab",
+   "name": "Bab-el-Mandeb",
+   "lat": 12.6,
+   "lon": 43.3,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Bab-el-mandeb",
+    "Aden"
+   ],
+   "about": "The narrow southern entrance to the Red Sea."
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.95,
+   "lon": 32.55,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Suez"
+   ],
+   "about": "The head of the Red Sea, where the canal was being dug.",
+   "major": true
+  },
+  {
+   "id": "port-said",
+   "name": "Port Said",
+   "lat": 31.27,
+   "lon": 32.31,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Port Said"
+   ],
+   "about": "The Mediterranean end of the Suez Canal."
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.0,
+   "lon": 24.2,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Candia",
+    "Crete"
+   ],
+   "about": "The island then in revolt against Turkish rule, also called Candia.",
+   "approx": true
+  },
+  {
+   "id": "santorin",
+   "name": "Santorin",
+   "lat": 36.4,
+   "lon": 25.4,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Santorin"
+   ],
+   "about": "A volcanic island in the Greek archipelago, now usually called Santorini."
+  },
+  {
+   "id": "sicily",
+   "name": "Strait of Sicily",
+   "lat": 37.3,
+   "lon": 11.3,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Sicily"
+   ],
+   "about": "The narrows between Sicily and Tunisia.",
+   "approx": true
+  },
+  {
+   "id": "gibraltar",
+   "name": "Strait of Gibraltar",
+   "lat": 35.95,
+   "lon": -5.6,
+   "region": "Red Sea and Mediterranean",
+   "names": [
+    "Gibraltar"
+   ],
+   "about": "The way out of the Mediterranean."
+  },
+  {
+   "id": "vigo",
+   "name": "Vigo Bay",
+   "lat": 42.23,
+   "lon": -8.78,
+   "region": "Atlantic",
+   "names": [
+    "Vigo"
+   ],
+   "about": "A bay in northwest Spain, scene of a naval battle in 1702.",
+   "major": true
+  },
+  {
+   "id": "atlantis",
+   "name": "Atlantis",
+   "lat": 32.0,
+   "lon": -19.0,
+   "region": "Atlantic",
+   "names": [
+    "Atlantis"
+   ],
+   "about": "The sunken land of Plato’s story. The novel places it in the Atlantic; the position here is only a guess.",
+   "approx": true
+  },
+  {
+   "id": "sargasso",
+   "name": "Sargasso Sea",
+   "lat": 28.0,
+   "lon": -45.0,
+   "region": "Atlantic",
+   "names": [
+    "Sargasso Sea"
+   ],
+   "about": "A calm stretch of the Atlantic covered in floating weed.",
+   "approx": true
+  },
+  {
+   "id": "s-atlantic",
+   "name": "Deep sounding",
+   "lat": -45.62,
+   "lon": -37.88,
+   "region": "Atlantic",
+   "names": [
+    "45° 37′ S"
+   ],
+   "about": "The spot in the South Atlantic where Nemo takes the Nautilus down as far as it can go.",
+   "approx": true
+  },
+  {
+   "id": "antarctic",
+   "name": "Antarctic Circle",
+   "lat": -66.5,
+   "lon": -55.0,
+   "region": "Far south",
+   "names": [
+    "Antarctic"
+   ],
+   "about": "Where the Nautilus enters the polar seas.",
+   "approx": true
+  },
+  {
+   "id": "south-pole",
+   "name": "South Pole",
+   "lat": -84.0,
+   "lon": -55.0,
+   "region": "Far south",
+   "names": [
+    "South Pole"
+   ],
+   "about": "In the novel, an islet in an open sea. The real pole is on a high, ice-covered continent; the marker is drawn short of it because the map cannot show it.",
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "amazon",
+   "name": "Mouth of the Amazon",
+   "lat": 0.5,
+   "lon": -49.0,
+   "region": "Americas",
+   "names": [
+    "Amazon"
+   ],
+   "about": "The great river’s estuary in Brazil.",
+   "approx": true
+  },
+  {
+   "id": "martinique",
+   "name": "Martinique",
+   "lat": 14.6,
+   "lon": -61.0,
+   "region": "Americas",
+   "names": [
+    "Martinique"
+   ],
+   "about": "A French island in the West Indies."
+  },
+  {
+   "id": "bahamas",
+   "name": "Bahamas",
+   "lat": 24.5,
+   "lon": -75.5,
+   "region": "Americas",
+   "names": [
+    "Bahamas"
+   ],
+   "about": "Islands southeast of Florida, above deep submarine cliffs.",
+   "approx": true
+  },
+  {
+   "id": "long-island",
+   "name": "Off Long Island",
+   "lat": 40.0,
+   "lon": -72.5,
+   "region": "Americas",
+   "names": [
+    "Long Island"
+   ],
+   "about": "Where the Nautilus rides out a hurricane.",
+   "approx": true
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland Banks",
+   "lat": 45.0,
+   "lon": -50.0,
+   "region": "Atlantic",
+   "names": [
+    "Newfoundland"
+   ],
+   "about": "Shallow fishing grounds, often wrapped in fog.",
+   "approx": true
+  },
+  {
+   "id": "ireland",
+   "name": "Off Ireland",
+   "lat": 52.0,
+   "lon": -13.0,
+   "region": "Atlantic",
+   "names": [
+    "Ireland"
+   ],
+   "about": "Near the landing of the transatlantic telegraph cable.",
+   "approx": true
+  },
+  {
+   "id": "lands-end",
+   "name": "Land’s End",
+   "lat": 50.07,
+   "lon": -5.71,
+   "region": "Europe",
+   "names": [
+    "Land’s End"
+   ],
+   "about": "The southwestern tip of England."
+  },
+  {
+   "id": "avenger",
+   "name": "47° 24′ N, 17° 28′ W",
+   "lat": 47.4,
+   "lon": -17.47,
+   "region": "Atlantic",
+   "names": [
+    "47° 24′"
+   ],
+   "about": "A spot far out in the Atlantic that Nemo seeks out."
+  },
+  {
+   "id": "lofoten",
+   "name": "Lofoten Islands",
+   "lat": 67.9,
+   "lon": 13.0,
+   "region": "Europe",
+   "names": [
+    "Loffoden",
+    "maelstrom"
+   ],
+   "about": "Islands off northern Norway, near the Maelstrom.",
+   "major": true,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "brooklyn"
+  ],
+  [
+   2,
+   null,
+   "brooklyn"
+  ],
+  [
+   3,
+   null,
+   "brooklyn"
+  ],
+  [
+   5,
+   "31° 15′ north latitude",
+   "japan-waters"
+  ],
+  [
+   14,
+   "The next morning, the 17th of November",
+   "crespo"
+  ],
+  [
+   17,
+   null,
+   "hawaii"
+  ],
+  [
+   18,
+   null,
+   "vanikoro"
+  ],
+  [
+   19,
+   null,
+   "torres"
+  ],
+  [
+   22,
+   null,
+   "timor"
+  ],
+  [
+   24,
+   null,
+   "keeling"
+  ],
+  [
+   26,
+   null,
+   "manaar"
+  ],
+  [
+   27,
+   null,
+   "bab"
+  ],
+  [
+   28,
+   null,
+   "suez"
+  ],
+  [
+   29,
+   null,
+   "crete"
+  ],
+  [
+   30,
+   null,
+   "sicily"
+  ],
+  [
+   31,
+   null,
+   "vigo"
+  ],
+  [
+   32,
+   null,
+   "atlantis"
+  ],
+  [
+   34,
+   null,
+   "sargasso"
+  ],
+  [
+   35,
+   null,
+   "s-atlantic"
+  ],
+  [
+   36,
+   null,
+   "antarctic"
+  ],
+  [
+   37,
+   null,
+   "south-pole"
+  ],
+  [
+   40,
+   null,
+   "amazon"
+  ],
+  [
+   41,
+   null,
+   "bahamas"
+  ],
+  [
+   42,
+   null,
+   "long-island"
+  ],
+  [
+   43,
+   null,
+   "avenger"
+  ],
+  [
+   46,
+   null,
+   "lofoten"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "to the pier of Brooklyn",
+   [
+    "brooklyn",
+    "cape-horn",
+    "japan-waters"
+   ],
+   "The Abraham Lincoln: Brooklyn to Japan"
+  ],
+  [
+   14,
+   "The next morning, the 17th of November",
+   [
+    "japan-waters",
+    "crespo"
+   ],
+   "Across the North Pacific"
+  ],
+  [
+   17,
+   "crossed the tropic of Cancer at 172° long",
+   [
+    "crespo",
+    "hawaii",
+    "marquesas",
+    "tahiti",
+    "vanikoro"
+   ],
+   "South across the Pacific"
+  ],
+  [
+   19,
+   "4th January, we sighted the Papuan coasts",
+   [
+    "vanikoro",
+    "torres"
+   ],
+   "To the Torres Strait"
+  ],
+  [
+   22,
+   "On the 18th of January",
+   [
+    "torres",
+    "timor",
+    "keeling"
+   ],
+   "Into the Indian Ocean"
+  ],
+  [
+   24,
+   "we observed Keeling Island",
+   [
+    "keeling",
+    "manaar"
+   ],
+   "To Ceylon"
+  ],
+  [
+   27,
+   "The next day, the 7th of February",
+   [
+    "manaar",
+    "oman",
+    "bab"
+   ],
+   "Across the Arabian Sea"
+  ],
+  [
+   27,
+   "Isthmus of Suez is not yet cut",
+   [
+    "bab",
+    "suez"
+   ],
+   "Up the Red Sea"
+  ],
+  [
+   28,
+   "the Captain himself took the helm",
+   [
+    "suez",
+    "port-said"
+   ],
+   "Through the Arabian Tunnel"
+  ],
+  [
+   29,
+   "The next day, the 14th of February",
+   [
+    "port-said",
+    "crete",
+    "santorin"
+   ],
+   "The Greek islands"
+  ],
+  [
+   30,
+   "We were then passing between Sicily",
+   [
+    "santorin",
+    "sicily",
+    "gibraltar"
+   ],
+   "Across the Mediterranean"
+  ],
+  [
+   31,
+   null,
+   [
+    "gibraltar",
+    "vigo"
+   ],
+   "To Vigo Bay"
+  ],
+  [
+   32,
+   null,
+   [
+    "vigo",
+    "atlantis"
+   ],
+   "To Atlantis"
+  ],
+  [
+   34,
+   null,
+   [
+    "atlantis",
+    "sargasso",
+    "s-atlantic"
+   ],
+   "South through the Atlantic"
+  ],
+  [
+   36,
+   null,
+   [
+    "s-atlantic",
+    "antarctic"
+   ],
+   "Into the Antarctic"
+  ],
+  [
+   37,
+   null,
+   [
+    "antarctic",
+    "south-pole"
+   ],
+   "To the pole"
+  ],
+  [
+   40,
+   null,
+   [
+    "south-pole",
+    "cape-horn",
+    "amazon"
+   ],
+   "North to the Amazon"
+  ],
+  [
+   41,
+   "April 16th, we sighted Martinique",
+   [
+    "amazon",
+    "martinique",
+    "bahamas"
+   ],
+   "Through the West Indies"
+  ],
+  [
+   42,
+   null,
+   [
+    "bahamas",
+    "long-island",
+    "newfoundland",
+    "ireland"
+   ],
+   "Up the American coast and east"
+  ],
+  [
+   43,
+   null,
+   [
+    "ireland",
+    "lands-end",
+    "avenger"
+   ],
+   "To the Channel and back"
+  ],
+  [
+   45,
+   null,
+   [
+    "avenger",
+    "lofoten"
+   ],
+   "North to Norway"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Museum of Natural History in Paris",
+   "paris"
+  ]
+ ]
+}

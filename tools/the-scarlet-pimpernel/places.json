@@ -1,0 +1,489 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Paris to Dover, London, Richmond, and the coast near Calais.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Orczy",
+ "start": "paris",
+ "view": {
+  "center": [
+   0.9,
+   50.4
+  ],
+  "zoom": 5.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Capital of revolutionary France, where the guillotine is at work.",
+   "major": true
+  },
+  {
+   "id": "greve",
+   "name": "Place de la Grève",
+   "lat": 48.8565,
+   "lon": 2.3524,
+   "region": "France",
+   "names": [
+    "Place de la Grève"
+   ],
+   "about": "The square before the city hall, where the story sets the guillotine."
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.857,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port facing Dover.",
+   "major": true
+  },
+  {
+   "id": "chat-gris",
+   "name": "The Chat Gris",
+   "lat": 50.946,
+   "lon": 1.822,
+   "region": "France",
+   "names": [
+    "Chat Gris"
+   ],
+   "about": "A dirty little inn on the edge of Calais, on the way to Gris Nez.",
+   "fictional": true
+  },
+  {
+   "id": "miquelon",
+   "name": "Miquelon",
+   "lat": 50.878,
+   "lon": 1.628,
+   "region": "France",
+   "names": [
+    "Miquelon"
+   ],
+   "about": "The village nearest the path to the cliffs; its position here is a guess from the story.",
+   "fictional": true
+  },
+  {
+   "id": "hut",
+   "name": "The Père Blanchard’s hut",
+   "lat": 50.874,
+   "lon": 1.605,
+   "region": "France",
+   "names": [
+    "Blanchard’s hut"
+   ],
+   "about": "A fisherman’s hut halfway down the cliff, a meeting place for fugitives.",
+   "fictional": true
+  },
+  {
+   "id": "gris-nez",
+   "name": "Cap Gris-Nez",
+   "lat": 50.871,
+   "lon": 1.583,
+   "region": "France",
+   "names": [
+    "Gris Nez"
+   ],
+   "about": "The headland southwest of Calais, the nearest point of France to England.",
+   "major": true
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.314,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The English Channel port, home of the Fisherman’s Rest and its Admiralty Pier.",
+   "major": true
+  },
+  {
+   "id": "faversham",
+   "name": "Faversham",
+   "lat": 51.315,
+   "lon": 0.891,
+   "region": "England",
+   "names": [
+    "Faversham"
+   ],
+   "about": "A town in Kent on the London to Dover road, where coaches could change horses."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Home of the court, the opera, and fashionable society.",
+   "major": true
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden Theatre",
+   "lat": 51.513,
+   "lon": -0.122,
+   "region": "England",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "The theater where the autumn opera season opens."
+  },
+  {
+   "id": "pall-mall",
+   "name": "Pall Mall",
+   "lat": 51.506,
+   "lon": -0.134,
+   "region": "England",
+   "names": [
+    "Pall Mall"
+   ],
+   "about": "A fashionable street in the West End, where Sir Andrew Ffoulkes has rooms."
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.5073,
+   "lon": -0.1269,
+   "region": "England",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "A central crossroads and coaching point."
+  },
+  {
+   "id": "bridge",
+   "name": "London Bridge",
+   "lat": 51.5079,
+   "lon": -0.0877,
+   "region": "England",
+   "names": [
+    "London Bridge"
+   ],
+   "about": "Below the bridge, seagoing vessels could lie in the Thames."
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.459,
+   "lon": -0.306,
+   "region": "England",
+   "names": [
+    "Richmond"
+   ],
+   "about": "A town on the Thames above London, where the Blakeneys have their riverside house.",
+   "major": true
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.444,
+   "lon": 0.368,
+   "region": "England",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A sheltered anchorage down the Thames."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "paris"
+  ],
+  [
+   3,
+   null,
+   "dover"
+  ],
+  [
+   11,
+   null,
+   "covent"
+  ],
+  [
+   12,
+   null,
+   "london"
+  ],
+  [
+   17,
+   "massive gates of her beautiful English home",
+   "richmond"
+  ],
+  [
+   21,
+   "carried to the house in Pall Mall",
+   "pall-mall"
+  ],
+  [
+   22,
+   null,
+   "dover"
+  ],
+  [
+   23,
+   "Half an hour later Marguerite had landed",
+   "calais"
+  ],
+  [
+   23,
+   "At last they reached their destination",
+   "chat-gris"
+  ],
+  [
+   29,
+   null,
+   "hut"
+  ],
+  [
+   32,
+   "when at last they reached the creek",
+   "gris-nez"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "the old hag whipped up her lean nag",
+   [
+    "paris",
+    "calais"
+   ],
+   "Flight from Paris toward the coast"
+  ],
+  [
+   4,
+   "The door was thrown wide open",
+   [
+    "calais",
+    "dover"
+   ],
+   "The refugees cross to England"
+  ],
+  [
+   9,
+   "The Daydream had set sail",
+   [
+    "dover",
+    "calais"
+   ],
+   "The Daydream carries Armand to France"
+  ],
+  [
+   10,
+   "had driven off along the London road",
+   [
+    "dover",
+    "london"
+   ],
+   "By coach to London"
+  ],
+  [
+   17,
+   "Soon London houses were left behind",
+   [
+    "london",
+    "richmond"
+   ],
+   "The night drive to Richmond"
+  ],
+  [
+   20,
+   "He had set sail early that morning from London Bridge",
+   [
+    "london",
+    "bridge",
+    "calais"
+   ],
+   "The Daydream sails from the Thames"
+  ],
+  [
+   21,
+   "bearing her swiftly to London",
+   [
+    "richmond",
+    "london"
+   ],
+   "Marguerite goes to town"
+  ],
+  [
+   22,
+   "She had done the whole journey in less than eight",
+   [
+    "london",
+    "faversham",
+    "dover"
+   ],
+   "Posting down the Dover road"
+  ],
+  [
+   23,
+   "Once on board, the keen, fresh sea-air revived",
+   [
+    "dover",
+    "calais"
+   ],
+   "The Foam Crest crosses the Channel"
+  ],
+  [
+   23,
+   "At last they reached their destination",
+   [
+    "calais",
+    "chat-gris"
+   ],
+   "Across Calais to the Chat Gris"
+  ],
+  [
+   28,
+   "Thus she started to do this, the last stage",
+   [
+    "chat-gris",
+    "miquelon",
+    "hut"
+   ],
+   "Along the St. Martin road"
+  ],
+  [
+   32,
+   "On he tramped, with firm footstep",
+   [
+    "hut",
+    "gris-nez"
+   ],
+   "Along the cliffs beyond Gris Nez"
+  ],
+  [
+   32,
+   "by the time they all landed at Dover",
+   [
+    "gris-nez",
+    "dover"
+   ],
+   "Home across the Channel"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "really had escaped out of Paris",
+   "paris"
+  ],
+  [
+   2,
+   "spent their day on the Place de la",
+   "greve"
+  ],
+  [
+   3,
+   "landlord of the Fisherman’s Rest at Dover",
+   "dover"
+  ],
+  [
+   9,
+   "I present my credentials to Mr. Pitt in London",
+   "london"
+  ],
+  [
+   10,
+   "alone, for a few moments in Calais",
+   "calais"
+  ],
+  [
+   11,
+   "It was one of the gala nights at Covent Garden",
+   "covent"
+  ],
+  [
+   7,
+   "In his beautiful house at Richmond",
+   "richmond"
+  ],
+  [
+   21,
+   "carried to the house in Pall Mall",
+   "pall-mall"
+  ],
+  [
+   20,
+   "inn opposite Charing Cross",
+   "charing"
+  ],
+  [
+   21,
+   "relay of horses at Faversham",
+   "faversham"
+  ],
+  [
+   22,
+   "lying quietly at Gravesend",
+   "gravesend"
+  ],
+  [
+   23,
+   "the way towards Cap Gris Nez",
+   "gris-nez"
+  ],
+  [
+   23,
+   "The Chat Gris, as Sir Andrew had called it",
+   "chat-gris"
+  ],
+  [
+   24,
+   "vaguely alluded to as the",
+   "hut"
+  ],
+  [
+   27,
+   "Miquelon is the nearest village",
+   "miquelon"
+  ],
+  [
+   19,
+   "lying off just below London Bridge",
+   "bridge"
+  ]
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Dickie’s roads: from New Cross and Deptford through Kent to the Sussex coast.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newcross",
+ "author": "Nesbit",
+ "view": {
+  "center": [
+   0.2,
+   51.2
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newcross",
+   "name": "New Cross",
+   "lat": 51.475,
+   "lon": -0.033,
+   "region": "London",
+   "about": "Where Dickie lives, among yellow brick houses.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c004-p0132",
+    "c005-p0017",
+    "c006-p0098",
+    "c010-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "deptford",
+   "name": "Deptford",
+   "lat": 51.481,
+   "lon": -0.022,
+   "region": "London",
+   "about": "By the Thames. In the time of James I it has fields, orchards, and a royal dockyard.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0020",
+    "c005-p0025",
+    "c006-p0056",
+    "c007-p0002",
+    "c008-p0026",
+    "c009-p0001",
+    "c010-p0064",
+    "c011-p0082",
+    "c012-p0004",
+    "c013-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant and Castle",
+   "lat": 51.495,
+   "lon": -0.1,
+   "region": "London",
+   "about": "A great road junction south of the river, on the way to the Old Kent Road.",
+   "zoom": 7,
+   "named": [
+    "c004-p0130"
+   ],
+   "first": "c004-p0130"
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.511,
+   "lon": -0.139,
+   "region": "London",
+   "about": "A smart shopping street, good for selling puppies.",
+   "zoom": 7,
+   "named": [
+    "c006-p0161"
+   ],
+   "first": "c006-p0161"
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.513,
+   "lon": -0.132,
+   "region": "London",
+   "about": "Where the Ardens have their town house in the older time.",
+   "zoom": 7,
+   "named": [
+    "c008-p0055"
+   ],
+   "first": "c008-p0055"
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.508,
+   "lon": -0.076,
+   "region": "London",
+   "about": "The fortress and state prison.",
+   "zoom": 7,
+   "named": [
+    "c008-p0052"
+   ],
+   "first": "c008-p0052"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.443,
+   "lon": 0.368,
+   "region": "Kent",
+   "about": "A river town downstream from London, with a lodging-house Dickie knows.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0110",
+    "c004-p0019",
+    "c005-p0106",
+    "c006-p0051",
+    "c007-p0123",
+    "c008-p0042"
+   ],
+   "first": "c003-p0110"
+  },
+  {
+   "id": "orpington",
+   "name": "Orpington",
+   "lat": 51.375,
+   "lon": 0.098,
+   "region": "Kent",
+   "about": "On the road south through Kent.",
+   "zoom": 7,
+   "named": [
+    "c009-p0043"
+   ],
+   "first": "c009-p0013"
+  },
+  {
+   "id": "chevening",
+   "name": "Chevening Park",
+   "lat": 51.296,
+   "lon": 0.132,
+   "region": "Kent",
+   "about": "A beautiful park where the travelers camp; the book spells it Chevering.",
+   "zoom": 7,
+   "named": [
+    "c009-p0057"
+   ],
+   "first": "c009-p0013"
+  },
+  {
+   "id": "hythe",
+   "name": "Hythe",
+   "lat": 51.072,
+   "lon": 1.084,
+   "region": "Coast",
+   "about": "A town on the Kent coast.",
+   "zoom": 7,
+   "named": [
+    "c003-p0066"
+   ],
+   "first": "c003-p0066"
+  },
+  {
+   "id": "talbot",
+   "name": "Talbot Court",
+   "lat": 50.82,
+   "lon": 0.17,
+   "region": "Coast",
+   "about": "The Talbots’ great house, across the downs from the sea. An invented place, put here roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0060",
+    "c006-p0002",
+    "c008-p0142",
+    "c009-p0062",
+    "c011-p0082",
+    "c012-p0007"
+   ],
+   "first": "c003-p0090"
+  },
+  {
+   "id": "arden",
+   "name": "Arden Castle",
+   "lat": 50.79,
+   "lon": 0.15,
+   "region": "Coast",
+   "about": "A ruined castle by the sea below the South Downs. An invented place, put here roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0128",
+    "c009-p0061",
+    "c010-p0004",
+    "c012-p0004"
+   ],
+   "first": "c008-p0128"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "newcross"
+  },
+  {
+   "at": "c003-p0066",
+   "kind": "mention",
+   "place": "hythe"
+  },
+  {
+   "at": "c003-p0090",
+   "kind": "scene",
+   "place": "talbot"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "talbot"
+  },
+  {
+   "at": "c004-p0130",
+   "kind": "scene",
+   "place": "elephant"
+  },
+  {
+   "at": "c004-p0152",
+   "kind": "scene",
+   "place": "newcross"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "deptford"
+  },
+  {
+   "at": "c005-p0172",
+   "kind": "scene",
+   "place": "gravesend"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "gravesend"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "deptford"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "deptford"
+  },
+  {
+   "at": "c008-p0055",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c009-p0013",
+   "kind": "route",
+   "route": [
+    "deptford",
+    "orpington",
+    "chevening",
+    "arden"
+   ],
+   "label": "The summer tramp to the coast, roughly"
+  },
+  {
+   "at": "c009-p0043",
+   "kind": "mention",
+   "place": "orpington"
+  },
+  {
+   "at": "c009-p0057",
+   "kind": "mention",
+   "place": "chevening"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "arden"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "arden"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "arden"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "arden"
+  }
+ ]
+}

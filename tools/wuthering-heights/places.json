@@ -1,0 +1,452 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the book’s moorland places are invented and are placed only roughly, on the moors above Haworth.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Brontë",
+ "today": "world",
+ "trail": false,
+ "description": "The Heights, the Grange, and the village between, set roughly on the moors above Haworth, with the roads out to Liverpool and London.",
+ "start": "heights",
+ "view": {
+  "center": [
+   -1.985,
+   53.821
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "moors",
+   "The moors",
+   [
+    "Moors"
+   ]
+  ],
+  [
+   "valley",
+   "The valley",
+   [
+    "Valley"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "heights",
+   "name": "Wuthering Heights",
+   "lat": 53.8163,
+   "lon": -2.0262,
+   "region": "Moors",
+   "names": [
+    "Wuthering Heights",
+    "the Heights"
+   ],
+   "about": "The Earnshaws’ old farmhouse on an exposed hilltop. Invented; it is often linked with the ruin of Top Withens above Haworth, which is where it is pinned here.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "grange",
+   "name": "Thrushcross Grange",
+   "lat": 53.8205,
+   "lon": -1.933,
+   "region": "Valley",
+   "names": [
+    "Thrushcross Grange",
+    "the Grange"
+   ],
+   "about": "The Lintons’ house in its park, four miles from the Heights. Invented, and pinned by the distance the book gives.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "park",
+   "name": "Thrushcross Park",
+   "lat": 53.8188,
+   "lon": -1.9795,
+   "region": "Valley",
+   "names": [
+    "Thrushcross Park"
+   ],
+   "about": "The walled grounds of the Grange; the gate lies two miles from the house.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "gimmerton",
+   "name": "Gimmerton",
+   "lat": 53.8285,
+   "lon": -1.956,
+   "region": "Valley",
+   "names": [
+    "Gimmerton"
+   ],
+   "about": "The nearest village, with its chapel, fair, and doctor. Invented.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "kirk",
+   "name": "Gimmerton Kirk",
+   "lat": 53.8232,
+   "lon": -1.9685,
+   "region": "Valley",
+   "names": [
+    "Gimmerton Kirk",
+    "kirkyard",
+    "kirk-yard"
+   ],
+   "about": "The old church and its graveyard in a hollow by the moor. Invented.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "stone",
+   "name": "The guide-stone",
+   "lat": 53.8172,
+   "lon": -1.988,
+   "region": "Moors",
+   "names": [
+    "guide-stone",
+    "guidepost",
+    "sand-pillar"
+   ],
+   "about": "A stone post at the crossroads, pointing to the Heights, the Grange, and the village.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "marsh",
+   "name": "Blackhorse marsh",
+   "lat": 53.8085,
+   "lon": -1.996,
+   "region": "Moors",
+   "names": [
+    "Black-horse marsh",
+    "Blackhorse marsh"
+   ],
+   "about": "A bog on the moors, dangerous to strangers. Invented and pinned only roughly.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "crags",
+   "name": "Penistone Crags",
+   "lat": 53.824,
+   "lon": -2.052,
+   "region": "Moors",
+   "names": [
+    "Penistone Crags",
+    "Penistone crags"
+   ],
+   "about": "Steep rocks with a “Fairy Cave,” a mile and a half beyond the Heights. Often linked with Ponden Kirk.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.406,
+   "lon": -2.991,
+   "region": "Beyond",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port, sixty miles from the Heights by the book’s reckoning.",
+   "zoom": 10
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Beyond",
+   "names": [
+    "London"
+   ],
+   "about": "The capital, and the world of society that Lockwood comes from.",
+   "zoom": 9
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "heights"
+  ],
+  [
+   2,
+   "Yesterday afternoon set in misty",
+   "heights"
+  ],
+  [
+   3,
+   "the clock chimed twelve as I entered",
+   "grange"
+  ],
+  [
+   4,
+   "I was almost always at Wuthering Heights",
+   "heights"
+  ],
+  [
+   6,
+   "He carried her in",
+   "grange"
+  ],
+  [
+   7,
+   "Cathy stayed at Thrushcross Grange five weeks",
+   "heights"
+  ],
+  [
+   10,
+   "I got Miss Catherine and myself",
+   "grange"
+  ],
+  [
+   13,
+   "I came last night to Wuthering Heights",
+   "heights"
+  ],
+  [
+   14,
+   "As soon as I had perused this epistle",
+   "grange"
+  ],
+  [
+   14,
+   "I came up the garden causeway",
+   "heights"
+  ],
+  [
+   15,
+   "In the evening, she said",
+   "grange"
+  ],
+  [
+   17,
+   "Yesterday, you know, Mr. Earnshaw",
+   "heights"
+  ],
+  [
+   18,
+   "The twelve years, continued Mrs. Dean",
+   "grange"
+  ],
+  [
+   18,
+   "I entered, and beheld my stray lamb",
+   "heights"
+  ],
+  [
+   19,
+   "announced the day of my master’s return",
+   "grange"
+  ],
+  [
+   20,
+   "till we halted before the farmhouse",
+   "heights"
+  ],
+  [
+   21,
+   "We had sad work with little Cathy",
+   "grange"
+  ],
+  [
+   21,
+   "hastened to open the door",
+   "heights"
+  ],
+  [
+   21,
+   "Next day it all came out",
+   "grange"
+  ],
+  [
+   23,
+   "We entered the farmhouse by the kitchen way",
+   "heights"
+  ],
+  [
+   23,
+   "We both reached home before",
+   "grange"
+  ],
+  [
+   27,
+   "He shut and locked it",
+   "heights"
+  ],
+  [
+   28,
+   "On reaching it, the astonishment",
+   "grange"
+  ],
+  [
+   29,
+   "The evening after the funeral",
+   "grange"
+  ],
+  [
+   30,
+   "I have paid a visit to the Heights",
+   "grange"
+  ],
+  [
+   31,
+   "I went to the Heights as I proposed",
+   "heights"
+  ],
+  [
+   32,
+   "I reached the Grange before sunset",
+   "grange"
+  ],
+  [
+   32,
+   "Before I arrived in sight of it",
+   "heights"
+  ],
+  [
+   34,
+   "a diversion in the direction of the kirk",
+   "kirk"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "after a four-miles’ walk",
+   [
+    "grange",
+    "heights"
+   ],
+   "Lockwood walks up to the Heights"
+  ],
+  [
+   4,
+   "I’m going to Liverpool today",
+   [
+    "heights",
+    "liverpool",
+    "heights"
+   ],
+   "Mr. Earnshaw’s walk to Liverpool and back"
+  ],
+  [
+   12,
+   "they set their faces from the village",
+   [
+    "grange",
+    "gimmerton"
+   ],
+   "The elopement, by way of Gimmerton"
+  ],
+  [
+   17,
+   "shot direct across the moor",
+   [
+    "heights",
+    "grange"
+   ],
+   "Isabella’s flight across the moor"
+  ],
+  [
+   17,
+   "her new abode was in the south",
+   [
+    "grange",
+    "london"
+   ],
+   "Isabella goes south"
+  ],
+  [
+   19,
+   "the travelling carriage rolled in sight",
+   [
+    "london",
+    "grange"
+   ],
+   "Linton is brought north"
+  ],
+  [
+   20,
+   "An early ride on such a beautiful morning",
+   [
+    "grange",
+    "heights"
+   ],
+   "Nelly takes Linton to his father"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "We came to the chapel",
+   "kirk"
+  ],
+  [
+   9,
+   "head-downmost, in the Black-horse marsh",
+   "marsh"
+  ],
+  [
+   11,
+   "I came to a stone where the highway",
+   "stone"
+  ],
+  [
+   12,
+   "under Penistone crags",
+   "crags"
+  ],
+  [
+   18,
+   "The abrupt descent of Penistone Crags",
+   "crags"
+  ],
+  [
+   31,
+   "I shall set out for London",
+   "london"
+  ],
+  [
+   3,
+   "at the entrance of Thrushcross Park",
+   "park"
+  ]
+ ]
+}

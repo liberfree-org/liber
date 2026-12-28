@@ -1,0 +1,558 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "A map that fills in as you read.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Inland places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "first",
+ "trail": false,
+ "author": "Verne",
+ "view": {
+  "world": true,
+  "center": [
+   -20,
+   -60
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "first",
+   "name": "The Pilgrim, February 2",
+   "lat": -43.95,
+   "lon": -165.32,
+   "region": "South Pacific",
+   "about": "Where the story opens: the schooner becalmed, far from land.",
+   "major": true,
+   "named": [],
+   "first": "c002-h"
+  },
+  {
+   "id": "last",
+   "name": "Pilgrim’s last known position",
+   "lat": -43.58,
+   "lon": -164.22,
+   "region": "South Pacific",
+   "about": "The last position reckoned under Captain Hull.",
+   "named": [],
+   "first": "c010-p0031"
+  },
+  {
+   "id": "auckland",
+   "name": "Auckland",
+   "lat": -36.85,
+   "lon": 174.76,
+   "region": "New Zealand",
+   "about": "The Pilgrim’s port of departure.",
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c003-p0005",
+    "c007-p0014",
+    "c022-p0032",
+    "c033-p0011"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "North America",
+   "about": "Home of the Weldons and port of the Pilgrim.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0019",
+    "c012-p0036",
+    "c014-p0033",
+    "c016-p0045",
+    "c018-p0048",
+    "c033-p0011",
+    "c040-p0004"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "region": "Australia",
+   "about": "Starting point of the steamer line Mrs. Weldon might have taken.",
+   "named": [
+    "c002-p0010",
+    "c005-p0007"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "panama",
+   "name": "Isthmus of Panama",
+   "lat": 9.0,
+   "lon": -79.6,
+   "region": "Central America",
+   "about": "The land crossing between the Pacific and Atlantic steamer lines.",
+   "named": [
+    "c002-p0010",
+    "c003-p0024",
+    "c040-p0003"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "valparaiso",
+   "name": "Valparaiso",
+   "lat": -33.05,
+   "lon": -71.62,
+   "region": "South America",
+   "about": "Chilean port where the Pilgrim was to unload.",
+   "named": [
+    "c002-p0014",
+    "c003-p0006",
+    "c005-p0016",
+    "c006-p0002",
+    "c008-p0029",
+    "c010-p0027",
+    "c011-p0001",
+    "c014-p0035"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "South America",
+   "about": "The southern tip of South America, notorious for storms.",
+   "named": [
+    "c002-p0002",
+    "c010-p0032",
+    "c012-p0002",
+    "c019-p0063",
+    "c022-p0042",
+    "c023-p0001"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "easter",
+   "name": "Easter Island",
+   "lat": -27.12,
+   "lon": -109.35,
+   "region": "Pacific",
+   "about": "Dick identifies a peak they pass with this island on his chart.",
+   "named": [
+    "c013-p0049",
+    "c015-p0003",
+    "c019-p0063",
+    "c022-p0042"
+   ],
+   "first": "c013-p0049"
+  },
+  {
+   "id": "tristan",
+   "name": "Tristan da Cunha",
+   "lat": -37.11,
+   "lon": -12.28,
+   "region": "South Atlantic",
+   "about": "A lonely volcanic island.",
+   "named": [
+    "c022-p0042"
+   ],
+   "first": "c022-p0042"
+  },
+  {
+   "id": "longa",
+   "name": "Mouth of the Longa",
+   "lat": -10.25,
+   "lon": 13.5,
+   "region": "Angola",
+   "about": "A river mouth on the coast of Angola.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c022-p0016"
+   ],
+   "first": "c022-p0016"
+  },
+  {
+   "id": "cuanza",
+   "name": "Camp on the Cuanza",
+   "lat": -9.75,
+   "lon": 14.9,
+   "region": "Angola",
+   "about": "The Cuanza, Angola’s great river, and the caravan camp near it.",
+   "approx": true,
+   "named": [
+    "c021-p0023",
+    "c022-p0062",
+    "c027-p0001",
+    "c028-p0002",
+    "c029-p0003",
+    "c033-p0004",
+    "c034-p0037",
+    "c037-p0013"
+   ],
+   "first": "c021-p0023"
+  },
+  {
+   "id": "kazonnde",
+   "name": "Kazonndé",
+   "lat": -10.0,
+   "lon": 18.6,
+   "region": "Central Africa",
+   "about": "A market town of the slave trade. Its place here is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c021-p0028",
+    "c022-p0049",
+    "c027-p0005",
+    "c028-p0007",
+    "c029-h",
+    "c030-p0006",
+    "c031-p0002",
+    "c032-p0001",
+    "c033-p0001",
+    "c034-p0001",
+    "c035-p0005",
+    "c036-p0009",
+    "c037-p0013",
+    "c039-p0021"
+   ],
+   "first": "c021-p0028"
+  },
+  {
+   "id": "luanda",
+   "name": "Luanda",
+   "lat": -8.84,
+   "lon": 13.23,
+   "region": "Angola",
+   "about": "Capital of the Portuguese colony of Angola.",
+   "named": [
+    "c021-p0019",
+    "c022-p0022",
+    "c027-p0019",
+    "c029-p0002",
+    "c034-p0036",
+    "c037-p0029"
+   ],
+   "first": "c021-p0019"
+  },
+  {
+   "id": "benguela",
+   "name": "Benguela",
+   "lat": -12.58,
+   "lon": 13.41,
+   "region": "Angola",
+   "about": "A port of Angola.",
+   "named": [
+    "c021-p0019",
+    "c022-p0009",
+    "c027-p0002",
+    "c029-p0002"
+   ],
+   "first": "c021-p0019"
+  },
+  {
+   "id": "mossamedes",
+   "name": "Mossamedes",
+   "lat": -15.19,
+   "lon": 12.15,
+   "region": "Angola",
+   "about": "A small port in the south of Angola.",
+   "named": [
+    "c022-p0051",
+    "c035-p0004",
+    "c037-p0027"
+   ],
+   "first": "c022-p0051"
+  },
+  {
+   "id": "bihe",
+   "name": "Bihé",
+   "lat": -12.38,
+   "lon": 16.94,
+   "region": "Angola",
+   "about": "An inland trading district.",
+   "approx": true,
+   "named": [
+    "c021-p0028",
+    "c022-p0048",
+    "c029-p0005",
+    "c034-p0022"
+   ],
+   "first": "c021-p0028"
+  },
+  {
+   "id": "cassange",
+   "name": "Cassangé",
+   "lat": -9.6,
+   "lon": 17.9,
+   "region": "Angola",
+   "about": "An inland market.",
+   "approx": true,
+   "named": [
+    "c021-p0028",
+    "c022-p0016",
+    "c029-p0005",
+    "c034-p0022"
+   ],
+   "first": "c021-p0028"
+  },
+  {
+   "id": "nyangwe",
+   "name": "Nyangwé",
+   "lat": -4.22,
+   "lon": 26.18,
+   "region": "Central Africa",
+   "about": "A trading town on the Lualaba.",
+   "named": [
+    "c021-p0024",
+    "c022-p0051",
+    "c025-p0004",
+    "c027-p0005",
+    "c029-p0010",
+    "c034-p0022"
+   ],
+   "first": "c021-p0024"
+  },
+  {
+   "id": "ujiji",
+   "name": "Ujiji",
+   "lat": -4.91,
+   "lon": 29.68,
+   "region": "East Africa",
+   "about": "A town on Lake Tanganyika where Stanley found Livingstone.",
+   "named": [
+    "c021-p0024",
+    "c030-p0007",
+    "c033-p0014",
+    "c034-p0018"
+   ],
+   "first": "c021-p0024"
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.16,
+   "lon": 39.19,
+   "region": "East Africa",
+   "about": "Island port off East Africa, a great market for ivory and slaves.",
+   "named": [
+    "c021-p0011",
+    "c027-p0005",
+    "c030-p0013",
+    "c032-p0019",
+    "c034-p0022"
+   ],
+   "first": "c021-p0011"
+  },
+  {
+   "id": "yellala",
+   "name": "Yellala Falls",
+   "lat": -5.8,
+   "lon": 13.55,
+   "region": "Central Africa",
+   "about": "Cataracts on the lower Congo.",
+   "approx": true,
+   "named": [
+    "c021-p0020",
+    "c040-p0002"
+   ],
+   "first": "c021-p0020"
+  },
+  {
+   "id": "hut",
+   "name": "Hut above the falls",
+   "lat": -5.3,
+   "lon": 14.1,
+   "region": "Central Africa",
+   "about": "A ruined hut in the forest beside the river.",
+   "approx": true,
+   "named": [
+    "c039-p0008"
+   ],
+   "first": "c039-p0008"
+  },
+  {
+   "id": "congo",
+   "name": "Mouth of the Congo",
+   "lat": -6.07,
+   "lon": 12.35,
+   "region": "Central Africa",
+   "about": "Where the Congo, or Zaire, meets the Atlantic.",
+   "named": [
+    "c005-p0012",
+    "c006-p0066",
+    "c035-p0006",
+    "c040-p0001"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "emboma",
+   "name": "Emboma",
+   "lat": -5.85,
+   "lon": 13.05,
+   "region": "Central Africa",
+   "about": "A trading town, now Boma, near the mouth of the Congo.",
+   "named": [
+    "c021-p0027",
+    "c040-p0001"
+   ],
+   "first": "c021-p0027"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "first"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "route",
+   "route": [
+    "auckland",
+    "first"
+   ],
+   "label": "Out of Auckland"
+  },
+  {
+   "at": "c010-p0031",
+   "kind": "scene",
+   "place": "last"
+  },
+  {
+   "at": "c010-p0031",
+   "kind": "route",
+   "route": [
+    "first",
+    "last"
+   ],
+   "label": "Under Captain Hull"
+  },
+  {
+   "at": "c022-p0016",
+   "kind": "scene",
+   "place": "longa"
+  },
+  {
+   "at": "c022-p0042",
+   "kind": "route",
+   "route": [
+    "last",
+    "horn",
+    "tristan",
+    "longa"
+   ],
+   "label": "The Pilgrim’s true course"
+  },
+  {
+   "at": "c023-h",
+   "kind": "route",
+   "route": [
+    "longa",
+    "cuanza"
+   ],
+   "label": "The march inland"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "cuanza"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "cuanza"
+  },
+  {
+   "at": "c028-p0002",
+   "kind": "route",
+   "route": [
+    "cuanza",
+    "kazonnde"
+   ],
+   "label": "With the caravan"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "scene",
+   "place": "kazonnde"
+  },
+  {
+   "at": "c039-p0009",
+   "kind": "scene",
+   "place": "hut"
+  },
+  {
+   "at": "c039-p0009",
+   "kind": "route",
+   "route": [
+    "kazonnde",
+    "hut"
+   ],
+   "label": "By canoe"
+  },
+  {
+   "at": "c040-p0003",
+   "kind": "scene",
+   "place": "emboma"
+  },
+  {
+   "at": "c040-p0003",
+   "kind": "route",
+   "route": [
+    "hut",
+    "emboma"
+   ],
+   "label": "To the coast"
+  },
+  {
+   "at": "c040-p0003",
+   "kind": "route",
+   "route": [
+    "emboma",
+    "panama",
+    "sf"
+   ],
+   "label": "Home by steamer"
+  },
+  {
+   "at": "c040-p0013",
+   "kind": "scene",
+   "place": "sf"
+  }
+ ]
+}

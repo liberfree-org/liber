@@ -1,0 +1,221 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a school in Sussex to wartime New York.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; anchorages and some places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "chichester",
+ "author": "Rowson",
+ "view": {
+  "world": true,
+  "center": [
+   -37,
+   40
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "chichester",
+   "name": "Chichester",
+   "lat": 50.837,
+   "lon": -0.779,
+   "region": "England",
+   "about": "A cathedral town in Sussex, where Charlotte goes to school.",
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c012-p0003",
+    "c035-p0012"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "England",
+   "about": "Naval port where the troops wait to embark.",
+   "named": [
+    "c004-p0001",
+    "c018-p0001",
+    "c019-p0004",
+    "c030-p0008"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "spithead",
+   "name": "Spithead",
+   "lat": 50.76,
+   "lon": -1.12,
+   "region": "England",
+   "about": "The anchorage off Portsmouth where the fleet gathers.",
+   "approx": true,
+   "named": [
+    "c018-p0005"
+   ],
+   "first": "c018-p0005"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.514,
+   "lon": -0.105,
+   "region": "England",
+   "about": "The Fleet Prison stood near the foot of Ludgate Hill.",
+   "named": [
+    "c005-p0006",
+    "c007-p0017",
+    "c039-p0002"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "America",
+   "about": "Held by the British army as its base in the war; most of the second half of the story happens in and near it.",
+   "major": true,
+   "named": [
+    "c019-p0006",
+    "c020-p0001",
+    "c022-p0002",
+    "c023-p0001",
+    "c024-p0013",
+    "c026-p0004",
+    "c028-p0004",
+    "c029-p0009",
+    "c031-p0004",
+    "c034-p0003",
+    "c038-p0001"
+   ],
+   "first": "c018-p0005"
+  },
+  {
+   "id": "rhode-island",
+   "name": "Rhode Island",
+   "lat": 41.49,
+   "lon": -71.31,
+   "region": "America",
+   "about": "Captain Beauchamp is ordered there; Newport was held by the British for part of the war.",
+   "approx": true,
+   "named": [
+    "c028-p0001",
+    "c036-p0007"
+   ],
+   "first": "c028-p0001"
+  },
+  {
+   "id": "eustatius",
+   "name": "St. Eustatius",
+   "lat": 17.49,
+   "lon": -62.98,
+   "region": "Caribbean",
+   "about": "A small Dutch trading island in the Caribbean.",
+   "named": [
+    "c030-p0003",
+    "c031-p0017"
+   ],
+   "first": "c030-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "chichester"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "chichester"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "chichester",
+    "portsmouth"
+   ],
+   "label": "The chaise to the port"
+  },
+  {
+   "at": "c018-p0005",
+   "kind": "scene",
+   "place": "spithead"
+  },
+  {
+   "at": "c018-p0005",
+   "kind": "route",
+   "route": [
+    "spithead",
+    "new-york"
+   ],
+   "label": "The crossing to America"
+  },
+  {
+   "at": "c020-p0011",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c031-p0017",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "eustatius"
+   ],
+   "label": "Montraville sails south"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "scene",
+   "place": "london"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Joe’s way from the Hill to San Francisco Bay and beyond.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are only approximate, and routes join places in order without following the boats’ actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hill",
+ "author": "London",
+ "view": {
+  "center": [
+   -122.4,
+   37.6
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "park",
+   "name": "Golden Gate Park",
+   "lat": 37.769,
+   "lon": -122.483,
+   "region": "San Francisco",
+   "about": "Where the story’s opening bicycle ride begins its dash home.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "hill",
+   "name": "The Hill",
+   "lat": 37.7965,
+   "lon": -122.432,
+   "region": "San Francisco",
+   "about": "The comfortable neighborhood where Joe lives.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0002"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "pit",
+   "name": "The Pit",
+   "lat": 37.7975,
+   "lon": -122.427,
+   "region": "San Francisco",
+   "about": "The boys’ name for the crowded quarter around Union Street below the Hill.",
+   "approx": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry Building",
+   "lat": 37.7955,
+   "lon": -122.3937,
+   "region": "San Francisco",
+   "about": "Where the bay ferries left San Francisco.",
+   "named": [
+    "c006-p0021",
+    "c010-p0029"
+   ],
+   "first": "c006-p0021"
+  },
+  {
+   "id": "golden-gate",
+   "name": "Golden Gate",
+   "lat": 37.815,
+   "lon": -122.48,
+   "region": "San Francisco",
+   "about": "The strait between San Francisco Bay and the Pacific.",
+   "named": [
+    "c001-p0002",
+    "c011-p0002",
+    "c018-p0019"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland city wharf",
+   "lat": 37.795,
+   "lon": -122.279,
+   "region": "Around the bay",
+   "about": "Where the small sloops of the bay tie up.",
+   "major": true,
+   "named": [
+    "c001-p0025",
+    "c006-p0022",
+    "c007-p0011",
+    "c009-p0014",
+    "c010-p0029",
+    "c013-p0001",
+    "c014-p0039"
+   ],
+   "first": "c001-p0025"
+  },
+  {
+   "id": "alcatraz",
+   "name": "Alcatraz Island",
+   "lat": 37.827,
+   "lon": -122.423,
+   "region": "Around the bay",
+   "about": "A fortified island in the bay.",
+   "named": [
+    "c011-p0002"
+   ],
+   "first": "c009-p0014"
+  },
+  {
+   "id": "angel",
+   "name": "Angel Island",
+   "lat": 37.861,
+   "lon": -122.431,
+   "region": "Around the bay",
+   "about": "Large island with the quarantine station.",
+   "named": [
+    "c010-p0027",
+    "c013-p0001",
+    "c018-p0023"
+   ],
+   "first": "c009-p0014"
+  },
+  {
+   "id": "goat",
+   "name": "Goat Island",
+   "lat": 37.81,
+   "lon": -122.366,
+   "region": "Around the bay",
+   "about": "Now Yerba Buena Island.",
+   "named": [
+    "c010-p0027"
+   ],
+   "first": "c010-p0027"
+  },
+  {
+   "id": "hunters",
+   "name": "Hunter’s Point",
+   "lat": 37.727,
+   "lon": -122.366,
+   "region": "Around the bay",
+   "about": "A headland on the San Francisco side of the southern bay.",
+   "named": [
+    "c012-p0040",
+    "c013-p0022",
+    "c018-p0022"
+   ],
+   "first": "c012-p0040"
+  },
+  {
+   "id": "redwood",
+   "name": "Redwood City",
+   "lat": 37.505,
+   "lon": -122.215,
+   "region": "Around the bay",
+   "about": "A town near the southwestern shore of the bay.",
+   "named": [
+    "c013-p0023",
+    "c015-p0044"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "bayfarm",
+   "name": "Asparagus Island (Bay Farm Island)",
+   "lat": 37.735,
+   "lon": -122.25,
+   "region": "Around the bay",
+   "about": "Low shore off which the oyster boats dredge.",
+   "approx": true,
+   "named": [
+    "c014-p0054",
+    "c015-p0019"
+   ],
+   "first": "c014-p0013"
+  },
+  {
+   "id": "mole",
+   "name": "Alameda Mole",
+   "lat": 37.79,
+   "lon": -122.325,
+   "region": "Around the bay",
+   "about": "A long causeway that gives shelter from the southwest wind.",
+   "approx": true,
+   "named": [
+    "c015-p0038"
+   ],
+   "first": "c015-p0038"
+  },
+  {
+   "id": "andreas",
+   "name": "San Andreas",
+   "lat": 37.525,
+   "lon": -122.255,
+   "region": "Around the bay",
+   "about": "Where Mr. Bronson works big quarries. Placed roughly on the San Mateo shore, as the story has it.",
+   "approx": true,
+   "named": [
+    "c018-p0032",
+    "c021-p0010"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "farallones",
+   "name": "The Farallones",
+   "lat": 37.7,
+   "lon": -123.0,
+   "region": "The ocean coast",
+   "about": "Rocky islands about thirty miles out to sea.",
+   "named": [
+    "c018-p0019",
+    "c019-p0006",
+    "c021-p0010"
+   ],
+   "first": "c018-p0019"
+  },
+  {
+   "id": "santacruz",
+   "name": "Santa Cruz",
+   "lat": 36.964,
+   "lon": -122.02,
+   "region": "The ocean coast",
+   "about": "Seaside town at the mouth of the San Lorenzo River.",
+   "major": true,
+   "named": [
+    "c020-p0026"
+   ],
+   "first": "c020-p0026"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "park"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "scene",
+   "place": "hill"
+  },
+  {
+   "at": "c002-p0028",
+   "kind": "mention",
+   "place": "golden-gate"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "pit"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "hill"
+  },
+  {
+   "at": "c006-p0022",
+   "kind": "route",
+   "route": [
+    "ferry",
+    "oakland"
+   ],
+   "label": "By ferry to Oakland"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "alcatraz",
+    "angel"
+   ],
+   "label": "The night’s run across the bay"
+  },
+  {
+   "at": "c009-p0025",
+   "kind": "mention",
+   "place": "oakland"
+  },
+  {
+   "at": "c010-p0027",
+   "kind": "mention",
+   "place": "goat"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "mention",
+   "place": "alcatraz"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "route",
+   "route": [
+    "angel",
+    "hunters",
+    "redwood"
+   ],
+   "label": "Down the bay"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "route",
+   "route": [
+    "redwood",
+    "bayfarm"
+   ],
+   "label": "To the oyster beds"
+  },
+  {
+   "at": "c015-p0038",
+   "kind": "route",
+   "route": [
+    "bayfarm",
+    "mole"
+   ],
+   "label": "Running for shelter"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "mole",
+    "andreas"
+   ],
+   "label": "To the San Mateo shore"
+  },
+  {
+   "at": "c018-p0019",
+   "kind": "route",
+   "route": [
+    "andreas",
+    "hunters",
+    "angel",
+    "golden-gate",
+    "farallones"
+   ],
+   "label": "Out to sea"
+  },
+  {
+   "at": "c020-p0029",
+   "kind": "route",
+   "route": [
+    "farallones",
+    "santacruz"
+   ],
+   "label": "Before the storm and in to Santa Cruz"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "route",
+   "route": [
+    "santacruz",
+    "ferry"
+   ],
+   "label": "By train to San Francisco"
+  }
+ ]
+}

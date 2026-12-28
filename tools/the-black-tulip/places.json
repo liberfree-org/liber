@@ -1,0 +1,303 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "description": "Holland in 1672 and 1673: from The Hague to Dordrecht, Loevestein, and Haarlem.",
+ "start": "hague",
+ "view": {
+  "center": [
+   4.65,
+   52.05
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "holland",
+   "The Hague to Haarlem",
+   [
+    "Holland"
+   ]
+  ],
+  [
+   "south",
+   "The great rivers",
+   [
+    "South"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hague",
+   "name": "The Hague",
+   "lat": 52.0799,
+   "lon": 4.3113,
+   "region": "Holland",
+   "names": [
+    "Hague",
+    "Buytenhof"
+   ],
+   "about": "Seat of the States. The Buytenhof prison stands here.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "dort",
+   "name": "Dordrecht (Dort)",
+   "lat": 51.8133,
+   "lon": 4.6901,
+   "region": "South",
+   "names": [
+    "Dort"
+   ],
+   "about": "Old river town, home of Van Baerle, Boxtel, and the De Witts.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "loevestein",
+   "name": "Loevestein Castle",
+   "lat": 51.8169,
+   "lon": 5.0211,
+   "region": "South",
+   "names": [
+    "Loewestein"
+   ],
+   "about": "Fortress and state prison where the Waal and Meuse meet.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "gorcum",
+   "name": "Gorinchem (Gorcum)",
+   "lat": 51.8306,
+   "lon": 4.9742,
+   "region": "South",
+   "names": [
+    "Gorcum"
+   ],
+   "about": "The town across the river from Loevestein.",
+   "zoom": 7
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.9225,
+   "lon": 4.4792,
+   "region": "South",
+   "names": [
+    "Rotterdam"
+   ],
+   "about": "Great port on the Meuse, on the road north.",
+   "zoom": 7
+  },
+  {
+   "id": "delft",
+   "name": "Delft",
+   "lat": 52.0116,
+   "lon": 4.3571,
+   "region": "Holland",
+   "names": [
+    "Delft"
+   ],
+   "about": "A town between Rotterdam and The Hague.",
+   "zoom": 7
+  },
+  {
+   "id": "leiden",
+   "name": "Leiden",
+   "lat": 52.1601,
+   "lon": 4.497,
+   "region": "Holland",
+   "names": [
+    "Leyden"
+   ],
+   "about": "University town; the Prince has a country house nearby.",
+   "zoom": 7
+  },
+  {
+   "id": "haarlem",
+   "name": "Haarlem",
+   "lat": 52.3874,
+   "lon": 4.6462,
+   "region": "Holland",
+   "names": [
+    "Haarlem"
+   ],
+   "about": "The capital of tulip growing and home of the Horticultural Society.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "hague"
+  ],
+  [
+   5,
+   "Craeke, standing on the deck of the boat",
+   "dort"
+  ],
+  [
+   9,
+   null,
+   "hague"
+  ],
+  [
+   14,
+   null,
+   "loevestein"
+  ],
+  [
+   24,
+   "arrived at Haarlem with a perfectly black",
+   "haarlem"
+  ],
+  [
+   25,
+   null,
+   "loevestein"
+  ],
+  [
+   25,
+   "At that very moment she entered Rotterdam",
+   "rotterdam"
+  ],
+  [
+   25,
+   "she reached Haarlem",
+   "haarlem"
+  ],
+  [
+   28,
+   null,
+   "loevestein"
+  ],
+  [
+   30,
+   "reached Delft",
+   "delft"
+  ],
+  [
+   31,
+   null,
+   "haarlem"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "continued his journey on the canal-boats",
+   [
+    "hague",
+    "dort"
+   ],
+   "Craeke by horse and canal boat to Dort"
+  ],
+  [
+   14,
+   null,
+   [
+    "hague",
+    "loevestein"
+   ],
+   "Van Baerle to Loevestein"
+  ],
+  [
+   25,
+   "was on his road to Delft",
+   [
+    "loevestein",
+    "gorcum",
+    "delft",
+    "haarlem"
+   ],
+   "The black tulip goes north, roughly"
+  ],
+  [
+   25,
+   "she entered Rotterdam",
+   [
+    "loevestein",
+    "rotterdam",
+    "delft",
+    "haarlem"
+   ],
+   "Rosa’s ride to Haarlem"
+  ],
+  [
+   30,
+   "reached Delft",
+   [
+    "loevestein",
+    "dort",
+    "rotterdam",
+    "delft",
+    "leiden",
+    "haarlem"
+   ],
+   "Van Baerle’s coach journey"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "Craeke from afar off recognised Dort",
+   "dort"
+  ],
+  [
+   6,
+   "at Haarlem or Leyden",
+   "leiden"
+  ],
+  [
+   6,
+   "Just then the Tulip Society of Haarlem",
+   "haarlem"
+  ],
+  [
+   12,
+   "fortress of Loewestein, very near Dort",
+   "loevestein"
+  ],
+  [
+   12,
+   "opposite Gorcum",
+   "gorcum"
+  ],
+  [
+   14,
+   "visited the Hague, Loewestein, and Rotterdam",
+   "rotterdam"
+  ],
+  [
+   14,
+   "one league distant from Leyden",
+   "leiden"
+  ],
+  [
+   24,
+   "waiting for him at Gorcum",
+   "gorcum"
+  ],
+  [
+   24,
+   "procured at Delft a box",
+   "delft"
+  ]
+ ]
+}

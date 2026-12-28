@@ -1,0 +1,608 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Christie",
+ "description": "London, Paris, and the French Riviera, joined by the line of the Blue Train.",
+ "start": "concorde",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   3.5,
+   47.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "line",
+   "Along the line",
+   [
+    "Line"
+   ]
+  ],
+  [
+   "riviera",
+   "The Riviera",
+   [
+    "Riviera"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "Much of the first part of the story, and Poirot’s later inquiries, take place in the city.",
+   "zoom": 10
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy Hotel",
+   "lat": 51.5103,
+   "lon": -0.1204,
+   "region": "London",
+   "names": [
+    "Savoy"
+   ],
+   "about": "Van Aldin’s London headquarters, off the Strand.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street",
+   "lat": 51.5065,
+   "lon": -0.149,
+   "region": "London",
+   "names": [
+    "Curzon Street"
+   ],
+   "about": "The Ketterings’ house in Mayfair.",
+   "zoom": 15
+  },
+  {
+   "id": "jermyn",
+   "name": "Jermyn Street",
+   "lat": 51.5087,
+   "lon": -0.137,
+   "region": "London",
+   "names": [
+    "Jermyn Street"
+   ],
+   "about": "Derek Kettering’s rooms.",
+   "zoom": 15
+  },
+  {
+   "id": "cooks",
+   "name": "Cook’s, Piccadilly",
+   "lat": 51.5092,
+   "lon": -0.1366,
+   "region": "London",
+   "names": [
+    "Cook’s",
+    "Thomas Cook"
+   ],
+   "about": "The travel office where tickets to the Riviera are booked. Its exact address is not given.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.5163,
+   "lon": -0.117,
+   "region": "London",
+   "names": [
+    "Lincoln’s Inn Fields"
+   ],
+   "about": "Where Katherine sees Mrs. Harfield’s lawyers.",
+   "zoom": 15
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "names": [
+    "Victoria"
+   ],
+   "about": "Where the journey to the Continent begins.",
+   "zoom": 14
+  },
+  {
+   "id": "mead",
+   "name": "St. Mary Mead",
+   "lat": 51.27,
+   "lon": 0.6,
+   "region": "England",
+   "names": [
+    "St. Mary Mead"
+   ],
+   "about": "Katherine’s village in Kent. It is invented, so its position is only a guess.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "concorde",
+   "name": "Place de la Concorde",
+   "lat": 48.8656,
+   "lon": 2.3212,
+   "region": "Paris",
+   "names": [
+    "Place de la Concorde"
+   ],
+   "about": "A man crosses it near midnight as the story opens.",
+   "zoom": 7
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz, Paris",
+   "lat": 48.8681,
+   "lon": 2.329,
+   "region": "Paris",
+   "names": [
+    "Ritz"
+   ],
+   "about": "A grand hotel on the Place Vendôme.",
+   "zoom": 7
+  },
+  {
+   "id": "garelyon",
+   "name": "Gare de Lyon",
+   "lat": 48.8443,
+   "lon": 2.3743,
+   "region": "Paris",
+   "names": [
+    "Gare de Lyon"
+   ],
+   "about": "The Paris station for the south, where the Blue Train waits before its night run.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "Line",
+   "names": [
+    "Dover"
+   ],
+   "about": "The Channel port where passengers leave England.",
+   "zoom": 7
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "Line",
+   "names": [
+    "Calais"
+   ],
+   "about": "Where the Blue Train starts on the French side.",
+   "zoom": 7
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.76,
+   "lon": 4.835,
+   "region": "Line",
+   "names": [
+    "Lyons"
+   ],
+   "about": "A night stop on the way south.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hyeres",
+   "name": "Hyères and the Isles d’Or",
+   "lat": 43.12,
+   "lon": 6.13,
+   "region": "Riviera",
+   "names": [
+    "Hyères",
+    "Isles d’Or"
+   ],
+   "about": "A quiet corner of the coast, with islands offshore.",
+   "zoom": 7
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.5528,
+   "lon": 7.0174,
+   "region": "Riviera",
+   "names": [
+    "Cannes"
+   ],
+   "about": "A stop before Nice, and the scene of the tennis.",
+   "zoom": 7
+  },
+  {
+   "id": "antibes",
+   "name": "Antibes",
+   "lat": 43.5808,
+   "lon": 7.1239,
+   "region": "Riviera",
+   "names": [
+    "Antibes",
+    "Villa Marina"
+   ],
+   "about": "Where the Comte de la Roche has leased the Villa Marina.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7034,
+   "lon": 7.2663,
+   "region": "Riviera",
+   "names": [
+    "Nice"
+   ],
+   "about": "The end of Ruth’s ticket, and where the French inquiry is led.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.7392,
+   "lon": 7.4277,
+   "region": "Riviera",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The Casino and its gardens.",
+   "zoom": 7
+  },
+  {
+   "id": "capmartin",
+   "name": "Cap Martin",
+   "lat": 43.752,
+   "lon": 7.474,
+   "region": "Riviera",
+   "names": [
+    "Cap Martin",
+    "Villa Marguerite"
+   ],
+   "about": "Lady Tamplin’s Villa Marguerite.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "menton",
+   "name": "Mentone",
+   "lat": 43.7765,
+   "lon": 7.5,
+   "region": "Riviera",
+   "names": [
+    "Mentone"
+   ],
+   "about": "A town near the Italian border, now usually spelled Menton.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "concorde"
+  ],
+  [
+   4,
+   null,
+   "savoy"
+  ],
+  [
+   5,
+   null,
+   "curzon"
+  ],
+  [
+   6,
+   null,
+   "savoy"
+  ],
+  [
+   8,
+   null,
+   "mead"
+  ],
+  [
+   9,
+   null,
+   "capmartin"
+  ],
+  [
+   9,
+   "old-established one in Lincoln’s Inn Fields",
+   "lincoln"
+  ],
+  [
+   9,
+   "turned into Cook’s",
+   "cooks"
+  ],
+  [
+   10,
+   "He went back to his rooms",
+   "jermyn"
+  ],
+  [
+   11,
+   null,
+   "victoria"
+  ],
+  [
+   11,
+   "seemed no time before Dover",
+   "dover"
+  ],
+  [
+   11,
+   "disembarking at Calais",
+   "calais"
+  ],
+  [
+   11,
+   "arrived at the Gare de Lyon",
+   "garelyon"
+  ],
+  [
+   11,
+   "came to a stop at Lyons",
+   "lyons"
+  ],
+  [
+   12,
+   null,
+   "nice"
+  ],
+  [
+   13,
+   null,
+   "capmartin"
+  ],
+  [
+   14,
+   null,
+   "savoy"
+  ],
+  [
+   15,
+   null,
+   "nice"
+  ],
+  [
+   18,
+   null,
+   "nice"
+  ],
+  [
+   20,
+   null,
+   "antibes"
+  ],
+  [
+   21,
+   null,
+   "capmartin"
+  ],
+  [
+   22,
+   "driving together towards Cannes",
+   "cannes"
+  ],
+  [
+   21,
+   "They went straight up to",
+   "nice"
+  ],
+  [
+   23,
+   null,
+   "nice"
+  ],
+  [
+   24,
+   null,
+   "nice"
+  ],
+  [
+   26,
+   null,
+   "nice"
+  ],
+  [
+   27,
+   null,
+   "monte"
+  ],
+  [
+   29,
+   null,
+   "capmartin"
+  ],
+  [
+   29,
+   "He was a few minutes late",
+   "monte"
+  ],
+  [
+   30,
+   "The two girls arrived at the Negresco",
+   "nice"
+  ],
+  [
+   30,
+   "He left the Villa Marina, smiling",
+   "antibes"
+  ],
+  [
+   31,
+   null,
+   "mead"
+  ],
+  [
+   32,
+   null,
+   "london"
+  ],
+  [
+   33,
+   null,
+   "savoy"
+  ],
+  [
+   34,
+   null,
+   "savoy"
+  ],
+  [
+   35,
+   null,
+   "calais"
+  ],
+  [
+   35,
+   "reached the Gare de Lyon",
+   "garelyon"
+  ],
+  [
+   35,
+   "we shall arrive at Lyons",
+   "lyons"
+  ],
+  [
+   36,
+   null,
+   "nice"
+  ],
+  [
+   37,
+   null,
+   "capmartin"
+  ]
+ ],
+ "routes": [
+  [
+   11,
+   "seemed no time before Dover",
+   [
+    "victoria",
+    "dover",
+    "calais"
+   ],
+   "Across the Channel"
+  ],
+  [
+   11,
+   "When the train started once more",
+   [
+    "garelyon",
+    "lyons"
+   ],
+   "South through the night"
+  ],
+  [
+   12,
+   "When they arrived at Cannes",
+   [
+    "lyons",
+    "cannes",
+    "nice"
+   ],
+   "Along the coast"
+  ],
+  [
+   20,
+   "taken the road for Monte Carlo",
+   [
+    "antibes",
+    "monte",
+    "menton"
+   ],
+   "The Comte’s drive"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "crossed the Place de la Concorde",
+   "concorde"
+  ],
+  [
+   14,
+   "back to the Ritz to pick up",
+   "ritz"
+  ],
+  [
+   15,
+   "the Isles d’Or are far away",
+   "hyeres"
+  ],
+  [
+   16,
+   "the Villa Marina at Antibes",
+   "antibes"
+  ]
+ ]
+}

@@ -1,0 +1,590 @@
+{
+ "id": "places",
+ "title": "Map",
+ "description": "The places of the Song of Roland, from Spain to Aachen.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The poem’s geography is loose; uncertain or disputed places are marked. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Anonymous",
+ "start": "saragossa",
+ "view": {
+  "center": [
+   2.0,
+   44.0
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": [
+   [
+    -20,
+    22
+   ],
+   [
+    45,
+    58
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "mountains",
+   "The pass",
+   [
+    "The Pyrenees"
+   ]
+  ],
+  [
+   "spain",
+   "Spain",
+   [
+    "Spain"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "empire",
+   "The emperor’s seat",
+   [
+    "The empire"
+   ]
+  ],
+  [
+   "abroad",
+   "Farther off",
+   [
+    "Beyond France",
+    "Beyond the sea"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "saragossa",
+   "name": "Saragossa",
+   "lat": 41.649,
+   "lon": -0.889,
+   "region": "Spain",
+   "names": [
+    "Sarraguce",
+    "Sarragus"
+   ],
+   "about": "Marsile’s city, the last in Spain to hold out. The real Saragossa stands on a plain by the Ebro, not on a mountain.",
+   "major": true
+  },
+  {
+   "id": "roncesvalles",
+   "name": "Roncesvalles",
+   "lat": 43.009,
+   "lon": -1.32,
+   "region": "The Pyrenees",
+   "names": [
+    "Rencesvals"
+   ],
+   "about": "The mountain pass where the rearguard is attacked. The historical ambush of 778 is placed hereabouts.",
+   "major": true
+  },
+  {
+   "id": "aix",
+   "name": "Aix (Aachen)",
+   "lat": 50.775,
+   "lon": 6.084,
+   "region": "The empire",
+   "names": [
+    "Aix"
+   ],
+   "about": "Charlemagne’s favorite seat, with his chapel and hot baths.",
+   "major": true
+  },
+  {
+   "id": "cordres",
+   "name": "Cordres (Córdoba?)",
+   "lat": 37.885,
+   "lon": -4.779,
+   "region": "Spain",
+   "names": [
+    "Cordres"
+   ],
+   "about": "The city Charles takes at the start. It is usually identified with Córdoba, but the poem’s geography does not fit well.",
+   "approx": true
+  },
+  {
+   "id": "cize",
+   "name": "The pass of Cize",
+   "lat": 43.163,
+   "lon": -1.236,
+   "region": "The Pyrenees",
+   "names": [
+    "Size"
+   ],
+   "about": "The old road over the mountains from Saint-Jean-Pied-de-Port to Roncesvalles.",
+   "approx": true
+  },
+  {
+   "id": "aspe",
+   "name": "Pass of Aspre",
+   "lat": 42.795,
+   "lon": -0.531,
+   "region": "The Pyrenees",
+   "names": [
+    "Aspre"
+   ],
+   "about": "Perhaps the Aspe valley and the Somport, another way over the Pyrenees.",
+   "approx": true
+  },
+  {
+   "id": "balaguer",
+   "name": "Balaguer",
+   "lat": 41.79,
+   "lon": 0.811,
+   "region": "Spain",
+   "names": [
+    "Balaguee",
+    "Balaguet"
+   ],
+   "about": "A Catalan town; several pagan lords come from it."
+  },
+  {
+   "id": "tudela",
+   "name": "Tudela",
+   "lat": 42.062,
+   "lon": -1.606,
+   "region": "Spain",
+   "names": [
+    "Tuele"
+   ],
+   "about": "A town on the Ebro that Rollant says he conquered.",
+   "approx": true
+  },
+  {
+   "id": "valtierra",
+   "name": "Valtierra",
+   "lat": 42.195,
+   "lon": -1.636,
+   "region": "Spain",
+   "names": [
+    "Valterne",
+    "Valtrene",
+    "Valtrenne"
+   ],
+   "about": "A town near Tudela, another of Rollant’s conquests.",
+   "approx": true
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.389,
+   "lon": -5.984,
+   "region": "Spain",
+   "names": [
+    "Sezilie",
+    "Sibile"
+   ],
+   "about": "Named among Rollant’s conquests, and as the land of Margariz.",
+   "approx": true
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.293,
+   "region": "Spain",
+   "names": [
+    "Cadiz"
+   ],
+   "about": "The port on the Atlantic near the land of Margariz."
+  },
+  {
+   "id": "ebro",
+   "name": "The river Ebro",
+   "lat": 41.23,
+   "lon": 0.54,
+   "region": "Spain",
+   "names": [
+    "Sebre",
+    "Sebres"
+   ],
+   "about": "The great river of northeastern Spain. In the poem, ships can sail up it to Saragossa.",
+   "approx": true
+  },
+  {
+   "id": "carcassonne",
+   "name": "Carcassonne",
+   "lat": 43.212,
+   "lon": 2.353,
+   "region": "France",
+   "names": [
+    "Carcasoune"
+   ],
+   "about": "Rollant once brought spoils from near here."
+  },
+  {
+   "id": "narbonne",
+   "name": "Narbonne",
+   "lat": 43.184,
+   "lon": 3.003,
+   "region": "France",
+   "names": [
+    "Nerbone",
+    "Nerbune"
+   ],
+   "about": "The army passes it on the way home."
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.838,
+   "lon": -0.579,
+   "region": "France",
+   "names": [
+    "Burdele",
+    "Burdel"
+   ],
+   "about": "Where Charles leaves the olifant on the altar of Saint-Seurin.",
+   "major": true
+  },
+  {
+   "id": "blaye",
+   "name": "Blaye",
+   "lat": 45.128,
+   "lon": -0.665,
+   "region": "France",
+   "names": [
+    "Blaive"
+   ],
+   "about": "Across the Gironde estuary; Rollant, Oliver, and Turpin are laid to rest here, at Saint-Romain.",
+   "major": true
+  },
+  {
+   "id": "mont",
+   "name": "Mont-Saint-Michel",
+   "lat": 48.636,
+   "lon": -1.511,
+   "region": "France",
+   "names": [
+    "Saint Michael of Peril"
+   ],
+   "about": "The abbey in the sea, one of the four bounds of the poet’s France."
+  },
+  {
+   "id": "sens",
+   "name": "Sens",
+   "lat": 48.197,
+   "lon": 3.283,
+   "region": "France",
+   "names": [
+    "Sanz"
+   ],
+   "about": "Named with the other bounds of France in the great storm.",
+   "approx": true
+  },
+  {
+   "id": "besancon",
+   "name": "Besançon",
+   "lat": 47.237,
+   "lon": 6.024,
+   "region": "France",
+   "names": [
+    "Besencun"
+   ],
+   "about": "The eastern bound of France in the great storm."
+  },
+  {
+   "id": "wissant",
+   "name": "Wissant",
+   "lat": 50.886,
+   "lon": 1.663,
+   "region": "France",
+   "names": [
+    "Guitsand"
+   ],
+   "about": "A harbor on the Channel, the northern bound of France."
+  },
+  {
+   "id": "reims",
+   "name": "Reims",
+   "lat": 49.253,
+   "lon": 4.034,
+   "region": "France",
+   "names": [
+    "Reims",
+    "Reins"
+   ],
+   "about": "The seat of Archbishop Turpin."
+  },
+  {
+   "id": "laon",
+   "name": "Laon",
+   "lat": 49.564,
+   "lon": 3.62,
+   "region": "France",
+   "names": [
+    "Loum"
+   ],
+   "about": "A royal city, where Charles expects to be asked for Rollant."
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.042,
+   "region": "France",
+   "names": [
+    "Dijon"
+   ],
+   "about": "Dijon and Beaune belong to a lord whom Marsile kills."
+  },
+  {
+   "id": "angers",
+   "name": "Anjou",
+   "lat": 47.474,
+   "lon": -0.554,
+   "region": "France",
+   "names": [
+    "Anjou"
+   ],
+   "about": "The land of Gefreid, Charles’s standard-bearer.",
+   "approx": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.454,
+   "region": "Beyond France",
+   "names": [
+    "Roum"
+   ],
+   "about": "The city of the Pope and of Saint Peter."
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.008,
+   "lon": 28.978,
+   "region": "Beyond France",
+   "names": [
+    "Costentinnople"
+   ],
+   "about": "Named among the lands that obey Charles; the historical Charlemagne never ruled it."
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "Beyond the sea",
+   "names": [
+    "Jerusalem"
+   ],
+   "about": "Said to have been sacked by Valdabron."
+  },
+  {
+   "id": "cairo",
+   "name": "“Babylon” (Old Cairo)",
+   "lat": 30.006,
+   "lon": 31.23,
+   "region": "Beyond the sea",
+   "names": [
+    "Babilonie"
+   ],
+   "about": "The home of the admiral Baligant. Medieval Europeans often called Old Cairo “Babylon.”",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Beyond the sea",
+   "names": [
+    "Alexandre"
+   ],
+   "about": "The harbor near which Baligant readies his fleet."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "saragossa"
+  ],
+  [
+   1,
+   "Cordres he holds, the walls",
+   "cordres"
+  ],
+  [
+   2,
+   "halts beneath a tree",
+   "saragossa"
+  ],
+  [
+   2,
+   "That Emperour draws near to his domain",
+   "roncesvalles"
+  ],
+  [
+   4,
+   "Oliver mounts upon a lofty peak",
+   "roncesvalles"
+  ],
+  [
+   8,
+   "King Marsilies, fleeing to Sarraguce",
+   "saragossa"
+  ],
+  [
+   9,
+   "In Rencesvals is Charles entered",
+   "roncesvalles"
+  ],
+  [
+   10,
+   "Great was the heat, the dust",
+   "saragossa"
+  ],
+  [
+   11,
+   "Come to Burdele",
+   "bordeaux"
+  ],
+  [
+   11,
+   "Ev’n unto Blaive",
+   "blaye"
+  ],
+  [
+   11,
+   "When he is come into his lofty house",
+   "aix"
+  ]
+ ],
+ "routes": [
+  [
+   11,
+   "Come to Burdele",
+   [
+    "saragossa",
+    "roncesvalles",
+    "bordeaux",
+    "blaye",
+    "aix"
+   ],
+   "The army’s way home (drawn roughly)"
+  ],
+  [
+   8,
+   "Neath Alexandre, a haven",
+   [
+    "alexandria",
+    "ebro",
+    "saragossa"
+   ],
+   "Baligant’s fleet to Spain (drawn roughly)"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "In his Chapelle at Aix",
+   "aix"
+  ],
+  [
+   1,
+   "Calleth aside Clarun of Balaguee",
+   "balaguer"
+  ],
+  [
+   1,
+   "And took Valterne",
+   "valtierra"
+  ],
+  [
+   1,
+   "And Balaguet, and Tuele",
+   "tudela"
+  ],
+  [
+   2,
+   "beyond by Carcasoune",
+   "carcassonne"
+  ],
+  [
+   2,
+   "the good pass of Size",
+   "cize"
+  ],
+  [
+   3,
+   "France, at Aix",
+   "aix"
+  ],
+  [
+   3,
+   "From Pass of Aspre",
+   "aspe"
+  ],
+  [
+   3,
+   "Who holds the land by Cadiz",
+   "cadiz"
+  ],
+  [
+   5,
+   "From Saint Michael of Peril",
+   "mont"
+  ],
+  [
+   5,
+   "From Besencun to the harbour",
+   "besancon"
+  ],
+  [
+   5,
+   "Jerusalem he’d taken by treason",
+   "jerusalem"
+  ],
+  [
+   6,
+   "That was the lord of Beaune",
+   "dijon"
+  ],
+  [
+   8,
+   "into Babilonie",
+   "cairo"
+  ],
+  [
+   8,
+   "by Sebre doth all their navy turn",
+   "ebro"
+  ],
+  [
+   9,
+   "When at Loum",
+   "laon"
+  ],
+  [
+   10,
+   "To France the Douce goes in captivity",
+   "aix"
+  ],
+  [
+   11,
+   "At Saint Romain",
+   "blaye"
+  ]
+ ]
+}

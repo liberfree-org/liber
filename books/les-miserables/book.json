@@ -14,7 +14,7 @@
   ],
   "language": "en-US",
   "published": "1862",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/victor-hugo/les-miserables/isabel-f-hapgood",
   "cover": "images/cover.jpg",
@@ -2548,10 +2548,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Gustave Brion’s wood engravings from the French illustrated edition of the 1860s, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "French money, the 1815 to 1832 political world, Waterloo, the galleys, Paris streets and slang, and the real history behind Hugo’s novel, explained in a line or two, with a few pointers to what Hugo is doing.",
+      "about": "French money and law, the politics of 1815 to 1832, Waterloo, the galleys, Paris streets, and the history behind the story.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Who’s who, from the Bishop of Digne to the students of the Café Musain. Tap a name to see who it is.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Digne, Toulon, Montreuil-sur-Mer, Arras, Waterloo, and the streets of Paris on a map.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "French coins, officials, soldiers, carriages, clothes, and other words a modern reader may not know.",
       "ai": true,
       "on": false
     }
@@ -2578,12 +2611,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -2597,5 +2658,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

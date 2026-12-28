@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1906",
-  "edition": "2026-12-11",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/jack-london/white-fang",
   "cover": "images/cover.jpg",
@@ -202,12 +202,51 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Illustrations",
+      "about": "Seven color plates by Charles Livingston Bull from the 1906 first edition, each beside the passage it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Old words and Native and trapper terms, the Klondike gold rush and fur trade, Arctic wildlife, and places from the Mackenzie to California, explained in a line or two, with a few pointers to how London builds the story.",
       "ai": true,
       "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who it is, person, wolf, or dog.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "From the Mackenzie River over the Rockies to the Yukon, and south to California. Several positions are rough guesses.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Trail words, gold-rush slang, and harder vocabulary (traces, Factor, faggots, mush-ice), explained where they appear.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "Mark F. Smith’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
     }
   ],
   "extras": [
@@ -232,12 +271,44 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-audio.html",
+      "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -251,5 +322,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

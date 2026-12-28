@@ -26,40 +26,39 @@
    "title": "Tom and Ruth Pinch",
    "place": "Pecksniff’s house, then London",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "Tom is Pecksniff’s assistant; John Westlock is a former pupil and Tom’s friend.",
+   "also": [
     "tom",
     "ruth",
-    "john"
-   ],
-   "note": "Tom is Pecksniff’s assistant; John Westlock is a former pupil and Tom’s friend.",
-   "also": []
+    "john",
+    "fips"
+   ]
   },
   {
    "id": "dragon",
    "title": "The Blue Dragon",
    "place": "The village inn",
-   "parents": [
-    "lupin"
-   ],
-   "children": [
-    "mark"
-   ],
+   "parents": [],
+   "children": [],
    "note": "The inn in Pecksniff’s village.",
-   "also": []
+   "also": [
+    "lupin",
+    "mark"
+   ]
   },
   {
    "id": "martins",
    "title": "The Martin Chuzzlewits",
    "place": "",
-   "parents": [
-    "old-martin"
-   ],
-   "children": [
+   "parents": [],
+   "children": [],
+   "note": "A wealthy old man, his grandson, and the young woman who looks after him.",
+   "also": [
+    "old-martin",
     "young-martin",
     "mary"
-   ],
-   "note": "A wealthy old man, his grandson, and the young woman who looks after him.",
-   "also": []
+   ]
   },
   {
    "id": "anthony",
@@ -69,81 +68,94 @@
     "anthony"
    ],
    "children": [
-    "jonas",
-    "chuffey"
+    "jonas"
    ],
    "note": "Anthony runs a business with his son and an old clerk.",
-   "also": []
+   "also": [
+    "chuffey"
+   ]
   },
   {
    "id": "kin",
    "title": "Other kin and hangers-on",
    "place": "",
    "parents": [],
-   "children": [
-    "slyme",
-    "tigg"
-   ],
+   "children": [],
    "note": "Cousins and acquaintances circling the family’s money.",
-   "also": []
+   "also": [
+    "slyme",
+    "tigg",
+    "spottletoe"
+   ]
   },
   {
    "id": "todgers",
    "title": "Todgers’s boardinghouse",
    "place": "Todgers’s, near the Monument",
-   "parents": [
-    "todgers"
-   ],
-   "children": [
-    "bailey",
-    "moddle"
-   ],
+   "parents": [],
+   "children": [],
    "note": "A commercial boardinghouse in the City of London.",
-   "also": []
+   "also": [
+    "todgers",
+    "bailey",
+    "moddle",
+    "jinkins"
+   ]
   },
   {
    "id": "trades",
-   "title": "Nurse, undertaker and barber",
+   "title": "Nurses, undertaker, barber, and patient",
    "place": "London",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "A few London tradespeople.",
+   "also": [
     "gamp",
     "mould",
-    "sweedlepipe"
-   ],
-   "note": "A few London tradespeople.",
-   "also": []
+    "sweedlepipe",
+    "prig",
+    "lewsome"
+   ]
   },
   {
    "id": "company",
    "title": "The Anglo-Bengalee",
    "place": "Pall Mall",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "A company with a grand office, and a doctor.",
+   "also": [
     "crimple",
-    "nadgett"
-   ],
-   "note": "A company with a grand office.",
-   "also": []
+    "nadgett",
+    "jobling"
+   ]
   },
   {
    "id": "america",
    "title": "In America",
    "place": "New York and the western settlements",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "The people Martin meets abroad.",
+   "also": [
     "brick",
     "diver",
     "bevan",
     "scadder",
     "hominy",
-    "pogram"
-   ],
-   "note": "The people Martin meets abroad.",
-   "also": []
+    "pogram",
+    "choke",
+    "chollop"
+   ]
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "jonas",
+   "b": "mercy",
+   "ch": 28
+  }
+ ],
  "people": [
   {
    "id": "pecksniff",
@@ -226,7 +238,7 @@
     "Mr. Tapley",
     "Tapley"
    ],
-   "about": "The inn’s ostler, who wants to find a harder place to be cheerful, as he thinks it is no credit to be jolly when things are easy."
+   "about": "A cheerful man at the Blue Dragon, who wants to find a harder place to be cheerful, as he thinks it is no credit to be jolly when things are easy."
   },
   {
    "id": "old-martin",
@@ -236,7 +248,7 @@
     "Old Martin",
     "old Martin"
    ],
-   "about": "A rich, suspicious old man, who tests the people around him."
+   "about": "A rich, suspicious old man who distrusts everyone who might want his money."
   },
   {
    "id": "young-martin",
@@ -247,7 +259,7 @@
     "young Martin",
     "Martin Chuzzlewit"
    ],
-   "about": "The old man’s grandson, headstrong and in love. He becomes Pecksniff’s pupil and later sails to America."
+   "about": "The old man’s grandson, headstrong and in love. He comes to Pecksniff as a new pupil."
   },
   {
    "id": "mary",
@@ -298,7 +310,7 @@
     "Mr. Slyme",
     "Slyme"
    ],
-   "about": "Another cousin, shabby and proud, who lives on others."
+   "about": "A nephew of old Martin, shabby and proud, who lives on others."
   },
   {
    "id": "tigg",
@@ -453,6 +465,88 @@
     "Mr. Pogram"
    ],
    "about": "A member of Congress and noted speaker."
+  },
+  {
+   "id": "spottletoe",
+   "name": "Mr. and Mrs. Spottletoe",
+   "family": "kin",
+   "names": [
+    "Mr. Spottletoe",
+    "Spottletoe",
+    "Mrs. Spottletoe"
+   ],
+   "about": "Quarrelsome relations of old Martin who come to press their claim."
+  },
+  {
+   "id": "jinkins",
+   "name": "Mr. Jinkins",
+   "family": "todgers",
+   "names": [
+    "Mr. Jinkins",
+    "Jinkins"
+   ],
+   "about": "The senior boarder at Todgers’s, who takes the lead in its amusements."
+  },
+  {
+   "id": "prig",
+   "name": "Betsey Prig",
+   "family": "trades",
+   "names": [
+    "Betsey Prig",
+    "Mrs. Prig"
+   ],
+   "about": "A hospital nurse and Mrs. Gamp’s partner in sickroom work."
+  },
+  {
+   "id": "jobling",
+   "name": "Dr. John Jobling",
+   "family": "company",
+   "names": [
+    "Doctor Jobling",
+    "Mr. Jobling",
+    "Jobling"
+   ],
+   "about": "A smooth and popular medical man."
+  },
+  {
+   "id": "lewsome",
+   "name": "Mr. Lewsome",
+   "family": "trades",
+   "names": [
+    "Mr. Lewsome",
+    "Lewsome"
+   ],
+   "about": "A young man taken ill at an inn, where Mrs. Gamp helps to nurse him."
+  },
+  {
+   "id": "fips",
+   "name": "Mr. Fips",
+   "family": "pinch",
+   "names": [
+    "Mr. Fips",
+    "Fips"
+   ],
+   "about": "A small, neat lawyer with an office in Austin Friars."
+  },
+  {
+   "id": "choke",
+   "name": "General Choke",
+   "family": "america",
+   "names": [
+    "General Choke"
+   ],
+   "about": "A solemn American with firm opinions about England and about Eden."
+  },
+  {
+   "id": "chollop",
+   "name": "Hannibal Chollop",
+   "family": "america",
+   "names": [
+    "Hannibal Chollop",
+    "Mr. Chollop",
+    "Chollop"
+   ],
+   "about": "A well-armed frontier settler who calls on his neighbors in Eden."
   }
  ]
 }

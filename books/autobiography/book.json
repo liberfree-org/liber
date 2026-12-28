@@ -187,7 +187,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Scotland, American railroads, steel and money, explained in a line or two.",
+      "about": "Scotland, American railroads, steel, and money are explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -195,7 +195,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are.",
+      "about": "Tap to see who each person in Carnegie’s story is.",
       "ai": true,
       "on": false
     },
@@ -203,9 +203,25 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Dunfermline to Pittsburgh and the coaching trip across Britain. The map button lights up when the story names a place.",
+      "about": "A map of Dunfermline, Pittsburgh, and the coaching trip across Britain, with a button that lights up when the story names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Tap to see the meaning of words about weaving, ironmaking, finance, and public life.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "audio",
+      "file": "layers/audio.json",
+      "title": "Read to me",
+      "about": "William Tomcho’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+      "kind": "audio"
     }
   ],
   "extras": [
@@ -230,6 +246,10 @@
       "title": "Text"
     },
     {
+      "file": "media-audio.html",
+      "title": "Audio"
+    },
+    {
       "file": "media-maps.html",
       "title": "Maps"
     },
@@ -243,7 +263,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -252,6 +272,10 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -265,5 +289,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

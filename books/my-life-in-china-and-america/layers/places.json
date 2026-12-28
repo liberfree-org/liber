@@ -1,0 +1,1566 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Journey map",
+ "description": "Yung Wing’s journeys: from his village near Macao to New England, up China’s rivers, and twice and more around the world.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "nam-ping",
+ "trail": false,
+ "author": "Yung",
+ "view": {
+  "world": true,
+  "center": [
+   60,
+   25
+  ],
+  "zoom": 1.4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "nam-ping",
+   "name": "Nam Ping",
+   "lat": 22.23,
+   "lon": 113.5,
+   "region": "South China",
+   "about": "Yung’s home village, near Macao. Placed approximately.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "macao",
+   "name": "Macao",
+   "lat": 22.194,
+   "lon": 113.545,
+   "region": "South China",
+   "about": "The Portuguese colony where Yung first goes to school.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0001",
+    "c006-p0010",
+    "c008-p0006",
+    "c009-p0002",
+    "c012-p0016",
+    "c020-p0002",
+    "c025-p0006"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "hong-kong",
+   "name": "Hong Kong",
+   "lat": 22.28,
+   "lon": 114.16,
+   "region": "South China",
+   "about": "British colony where the Morrison School moves in 1842, and where Yung later tries the law.",
+   "zoom": 7,
+   "major": true,
+   "via": {
+    "macassar": [
+     [
+      119,
+      1
+     ],
+     [
+      121,
+      4
+     ],
+     [
+      121.8,
+      6.8
+     ],
+     [
+      121,
+      9
+     ],
+     [
+      120,
+      12.5
+     ],
+     [
+      119.3,
+      15
+     ],
+     [
+      117,
+      19
+     ]
+    ]
+   },
+   "named": [
+    "c004-p0003",
+    "c006-p0008",
+    "c008-p0002",
+    "c009-p0002",
+    "c012-p0017",
+    "c016-p0002",
+    "c019-p0008",
+    "c024-p0007",
+    "c025-p0006"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "canton",
+   "name": "Canton (Guangzhou)",
+   "lat": 23.129,
+   "lon": 113.264,
+   "region": "South China",
+   "about": "The great southern trading city, where Yung relearns Chinese.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0011",
+    "c008-p0008",
+    "c009-p0002",
+    "c011-p0012",
+    "c013-p0005",
+    "c016-p0001",
+    "c019-p0008",
+    "c020-p0003",
+    "c025-p0009"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "whampoa",
+   "name": "Whampoa",
+   "lat": 23.09,
+   "lon": 113.42,
+   "region": "South China",
+   "about": "Anchorage below Canton from which the Huntress sails.",
+   "zoom": 7,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "lat": 31.23,
+   "lon": 121.47,
+   "region": "Lower Yangtze",
+   "about": "Treaty port and Yung’s base for much of his working life in China.",
+   "zoom": 7,
+   "major": true,
+   "via": {
+    "hong-kong": [
+     [
+      115,
+      22.2
+     ],
+     [
+      118,
+      23.5
+     ],
+     [
+      120.3,
+      25.5
+     ],
+     [
+      122.5,
+      29
+     ],
+     [
+      122.5,
+      31.1
+     ]
+    ],
+    "yokohama": [
+     [
+      139.7,
+      34.6
+     ],
+     [
+      135,
+      32.8
+     ],
+     [
+      131,
+      30.5
+     ],
+     [
+      125,
+      31.2
+     ]
+    ]
+   },
+   "named": [
+    "c008-p0007",
+    "c009-p0007",
+    "c010-p0002",
+    "c011-p0011",
+    "c012-p0001",
+    "c014-p0002",
+    "c015-p0001",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0002",
+    "c019-p0007",
+    "c021-p0006",
+    "c022-p0006",
+    "c023-p0007",
+    "c024-p0006",
+    "c025-p0016"
+   ],
+   "first": "c008-p0007"
+  },
+  {
+   "id": "hangchow",
+   "name": "Hangchow (Hangzhou)",
+   "lat": 30.25,
+   "lon": 120.16,
+   "region": "Lower Yangtze",
+   "about": "Old Song dynasty capital and starting point of the river journey inland.",
+   "zoom": 7,
+   "named": [
+    "c011-p0001",
+    "c012-p0013",
+    "c013-p0014"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "shaohing",
+   "name": "Shau Hing (Shaoxing)",
+   "lat": 30.0,
+   "lon": 120.58,
+   "region": "Lower Yangtze",
+   "about": "Silk town where Yung catches fever.",
+   "zoom": 7,
+   "named": [
+    "c011-p0020"
+   ],
+   "first": "c011-p0020"
+  },
+  {
+   "id": "suchow",
+   "name": "Suchau (Suzhou)",
+   "lat": 31.3,
+   "lon": 120.62,
+   "region": "Lower Yangtze",
+   "about": "City of silk and canals, held by the Taipings in 1859 as Yung describes it.",
+   "zoom": 7,
+   "named": [
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0014",
+    "c018-p0002"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "woosik",
+   "name": "Woo Sik (Wuxi)",
+   "lat": 31.57,
+   "lon": 120.3,
+   "region": "Lower Yangtze",
+   "about": "Town on the Grand Canal.",
+   "zoom": 7,
+   "named": [
+    "c012-p0003"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "tanyang",
+   "name": "Tan Yang (Danyang)",
+   "lat": 32.0,
+   "lon": 119.58,
+   "region": "Lower Yangtze",
+   "about": "Where the party leaves its boat and walks toward Nanking.",
+   "zoom": 7,
+   "named": [
+    "c012-p0003"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "nanking",
+   "name": "Nanking (Nanjing)",
+   "lat": 32.06,
+   "lon": 118.79,
+   "region": "Lower Yangtze",
+   "about": "The Taiping capital, later the viceroy’s seat.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0002",
+    "c014-p0001",
+    "c015-p0001",
+    "c017-p0004",
+    "c018-p0002",
+    "c019-p0001",
+    "c023-p0007"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "wuhu",
+   "name": "Wuhu",
+   "lat": 31.35,
+   "lon": 118.38,
+   "region": "Lower Yangtze",
+   "about": "Yangtze port, the base for the green tea expedition.",
+   "zoom": 7,
+   "named": [
+    "c011-p0008",
+    "c014-p0004"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "taiping",
+   "name": "Taiping district",
+   "lat": 30.29,
+   "lon": 118.14,
+   "region": "Lower Yangtze",
+   "about": "Green tea district in Anhwei (now Anhui). Placed approximately.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0002",
+    "c015-p0001"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "anking",
+   "name": "Ngan Khing (Anqing)",
+   "lat": 30.51,
+   "lon": 117.05,
+   "region": "Lower Yangtze",
+   "about": "Capital of Anhwei and the viceroy’s military headquarters in 1863.",
+   "zoom": 7,
+   "named": [
+    "c015-p0001",
+    "c023-p0008",
+    "c025-p0021"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "yangchow",
+   "name": "Yang Chow (Yangzhou)",
+   "lat": 32.39,
+   "lon": 119.42,
+   "region": "Lower Yangtze",
+   "about": "Center of the government salt monopoly on the Grand Canal.",
+   "zoom": 7,
+   "named": [
+    "c013-p0014",
+    "c017-p0006"
+   ],
+   "first": "c013-p0014"
+  },
+  {
+   "id": "chuchow",
+   "name": "Chu Chow (Xuzhou)",
+   "lat": 34.26,
+   "lon": 117.19,
+   "region": "North China",
+   "about": "Town in northern Kiangsu where Yung reports to the viceroy. Identified approximately.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c017-p0005"
+   ],
+   "first": "c017-p0005"
+  },
+  {
+   "id": "lanchi",
+   "name": "Lan Chi (Lanxi)",
+   "lat": 29.21,
+   "lon": 119.46,
+   "region": "Interior China",
+   "about": "One-street river port, famous for hams.",
+   "zoom": 7,
+   "named": [
+    "c011-p0011"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "yushan",
+   "name": "Yuh-Shan (Yushan)",
+   "lat": 28.68,
+   "lon": 118.25,
+   "region": "Interior China",
+   "about": "Entry to Kiangsi province over a paved road from Chekiang.",
+   "zoom": 7,
+   "named": [
+    "c011-p0005"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "nanchang",
+   "name": "Nan Cheong (Nanchang)",
+   "lat": 28.68,
+   "lon": 115.86,
+   "region": "Interior China",
+   "about": "Capital of Kiangsi.",
+   "zoom": 7,
+   "named": [
+    "c011-p0011"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "siangtan",
+   "name": "Siang Tan (Xiangtan)",
+   "lat": 27.83,
+   "lon": 112.94,
+   "region": "Interior China",
+   "about": "Great inland market for tea and silk.",
+   "zoom": 7,
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "changsha",
+   "name": "Cheong Sha (Changsha)",
+   "lat": 28.23,
+   "lon": 112.94,
+   "region": "Interior China",
+   "about": "Capital of Hunan.",
+   "zoom": 7,
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "hoyung",
+   "name": "Ho Yung",
+   "lat": 30.1,
+   "lon": 112.2,
+   "region": "Interior China",
+   "about": "District in Hupeh that produced yellow silk. Placed very roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0014"
+   ],
+   "first": "c011-p0014"
+  },
+  {
+   "id": "hankow",
+   "name": "Hankow (now part of Wuhan)",
+   "lat": 30.58,
+   "lon": 114.28,
+   "region": "Interior China",
+   "about": "Great river port, rebuilding after the war.",
+   "zoom": 7,
+   "named": [
+    "c008-p0012",
+    "c011-p0008"
+   ],
+   "first": "c008-p0012"
+  },
+  {
+   "id": "kiukiang",
+   "name": "Kew Keang (Jiujiang)",
+   "lat": 29.71,
+   "lon": 116.0,
+   "region": "Interior China",
+   "about": "Yangtze port where Yung runs a business of his own.",
+   "zoom": 7,
+   "named": [
+    "c011-p0019",
+    "c014-p0012"
+   ],
+   "first": "c011-p0019"
+  },
+  {
+   "id": "tientsin",
+   "name": "Tientsin (Tianjin)",
+   "lat": 39.13,
+   "lon": 117.2,
+   "region": "North China",
+   "about": "Northern port, scene of the 1870 massacre.",
+   "zoom": 7,
+   "named": [
+    "c013-p0014",
+    "c018-p0015",
+    "c019-p0001",
+    "c020-p0001",
+    "c022-p0001",
+    "c023-p0016",
+    "c025-p0027"
+   ],
+   "first": "c013-p0014"
+  },
+  {
+   "id": "peking",
+   "name": "Peking (Beijing)",
+   "lat": 39.91,
+   "lon": 116.4,
+   "region": "North China",
+   "about": "The imperial capital.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c009-p0002",
+    "c013-p0014",
+    "c018-p0002",
+    "c019-p0001",
+    "c021-p0003",
+    "c022-h",
+    "c023-p0008",
+    "c024-p0004",
+    "c025-p0025"
+   ],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "formosa",
+   "name": "Formosa (Taiwan)",
+   "lat": 25.04,
+   "lon": 121.56,
+   "region": "South China",
+   "about": "Ruled by Japan from 1895.",
+   "zoom": 6,
+   "named": [
+    "c023-p0002",
+    "c024-p0009"
+   ],
+   "first": "c023-p0002"
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "region": "On the way",
+   "about": "A port of call on the way to Europe.",
+   "zoom": 5,
+   "via": {
+    "hong-kong": [
+     [
+      112,
+      17
+     ],
+     [
+      110.3,
+      11
+     ],
+     [
+      105,
+      2
+     ]
+    ]
+   },
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "macassar",
+   "name": "Macassar Strait",
+   "lat": -2.0,
+   "lon": 118.0,
+   "region": "On the way",
+   "about": "Strait between Borneo and Celebes, where headwinds hold up the Eureka.",
+   "zoom": 5,
+   "via": {
+    "cape": [
+     [
+      30,
+      -36
+     ],
+     [
+      60,
+      -32
+     ],
+     [
+      90,
+      -20
+     ],
+     [
+      103,
+      -8
+     ],
+     [
+      105.8,
+      -6
+     ],
+     [
+      110,
+      -5
+     ],
+     [
+      116,
+      -4.5
+     ]
+    ]
+   },
+   "named": [
+    "c008-p0003"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "ceylon",
+   "name": "Ceylon (Sri Lanka)",
+   "lat": 6.03,
+   "lon": 80.22,
+   "region": "On the way",
+   "about": "Where Yung changes steamers. The port shown is approximate.",
+   "zoom": 5,
+   "approx": true,
+   "via": {
+    "singapore": [
+     [
+      103.4,
+      1.1
+     ],
+     [
+      100,
+      3
+     ],
+     [
+      97,
+      6
+     ],
+     [
+      90,
+      6
+     ],
+     [
+      82,
+      5.5
+     ]
+    ]
+   },
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "cape",
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "region": "On the way",
+   "about": "The southern tip of Africa’s sea route between Asia and the Atlantic.",
+   "zoom": 4,
+   "via": {
+    "whampoa": [
+     [
+      113.8,
+      22.2
+     ],
+     [
+      114.5,
+      18
+     ],
+     [
+      111,
+      10
+     ],
+     [
+      108,
+      3
+     ],
+     [
+      107.2,
+      -2.8
+     ],
+     [
+      105.8,
+      -6
+     ],
+     [
+      103,
+      -8
+     ],
+     [
+      80,
+      -20
+     ],
+     [
+      50,
+      -32
+     ],
+     [
+      30,
+      -36
+     ]
+    ]
+   },
+   "named": [
+    "c005-p0001",
+    "c006-p0011",
+    "c008-p0003",
+    "c015-p0023",
+    "c017-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "st-helena",
+   "name": "St. Helena",
+   "lat": -15.93,
+   "lon": -5.72,
+   "region": "On the way",
+   "about": "Atlantic island where ships took on water, and where Napoleon died.",
+   "zoom": 5,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.04,
+   "lon": 31.24,
+   "region": "Europe and the Mediterranean",
+   "about": "Crossed by rail before the Suez Canal opened.",
+   "zoom": 5,
+   "via": {
+    "ceylon": [
+     [
+      70,
+      9
+     ],
+     [
+      52,
+      13
+     ],
+     [
+      45,
+      12
+     ],
+     [
+      43.3,
+      12.6
+     ],
+     [
+      39,
+      19
+     ],
+     [
+      34,
+      27
+     ],
+     [
+      32.55,
+      29.95
+     ]
+    ]
+   },
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.92,
+   "region": "Europe and the Mediterranean",
+   "about": "Mediterranean port of Egypt.",
+   "zoom": 5,
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.3,
+   "lon": 5.37,
+   "region": "Europe and the Mediterranean",
+   "about": "Port in the south of France.",
+   "zoom": 5,
+   "via": {
+    "alexandria": [
+     [
+      20,
+      34
+     ],
+     [
+      15,
+      35.5
+     ],
+     [
+      11,
+      37.7
+     ],
+     [
+      7.5,
+      39.5
+     ]
+    ]
+   },
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "Europe and the Mediterranean",
+   "about": "Yung spends about ten days here.",
+   "zoom": 5,
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Europe and the Mediterranean",
+   "about": "Visited in 1864, and again to seek a war loan.",
+   "zoom": 5,
+   "major": true,
+   "named": [
+    "c003-p0003",
+    "c004-p0002",
+    "c005-p0002",
+    "c007-p0006",
+    "c012-p0017",
+    "c013-p0003",
+    "c015-p0003",
+    "c016-p0002",
+    "c023-p0002",
+    "c025-p0008"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "United States",
+   "about": "Where Yung first lands in America.",
+   "zoom": 6,
+   "major": true,
+   "via": {
+    "london": [
+     [
+      1.4,
+      51.4
+     ],
+     [
+      1.5,
+      50.9
+     ],
+     [
+      -5,
+      49.5
+     ],
+     [
+      -10,
+      50
+     ],
+     [
+      -40,
+      45
+     ]
+    ]
+   },
+   "named": [
+    "c004-p0002",
+    "c005-p0002",
+    "c007-p0008",
+    "c008-p0002",
+    "c016-p0002",
+    "c017-p0001",
+    "c019-p0011",
+    "c023-p0004"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "east-windsor",
+   "name": "East Windsor",
+   "lat": 41.91,
+   "lon": -72.61,
+   "region": "United States",
+   "about": "Connecticut town where the boys first stay.",
+   "zoom": 7,
+   "named": [
+    "c005-p0005",
+    "c006-p0001",
+    "c007-p0006"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "monson",
+   "name": "Monson",
+   "lat": 42.1,
+   "lon": -72.32,
+   "region": "United States",
+   "about": "Massachusetts town with the academy that prepares Yung for college.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c005-p0007",
+    "c006-h",
+    "c008-p0006",
+    "c025-p0007"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "new-haven",
+   "name": "New Haven",
+   "lat": 41.31,
+   "lon": -72.93,
+   "region": "United States",
+   "about": "Home of Yale College.",
+   "zoom": 7,
+   "named": [
+    "c005-p0005",
+    "c007-p0006",
+    "c016-p0003",
+    "c019-p0011",
+    "c025-p0010"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "springfield",
+   "name": "Springfield",
+   "lat": 42.1,
+   "lon": -72.59,
+   "region": "United States",
+   "about": "Home of the McCleans and Yung’s first headquarters for the Mission.",
+   "zoom": 7,
+   "named": [
+    "c006-p0002",
+    "c016-p0004",
+    "c019-p0011"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "hartford",
+   "name": "Hartford",
+   "lat": 41.764,
+   "lon": -72.685,
+   "region": "United States",
+   "about": "Permanent home of the Chinese Educational Mission and of Yung’s family.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0005",
+    "c005-p0004",
+    "c019-p0012",
+    "c020-p0004",
+    "c021-p0003",
+    "c022-p0001",
+    "c023-p0006",
+    "c025-p0002"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "fitchburg",
+   "name": "Fitchburg",
+   "lat": 42.58,
+   "lon": -71.8,
+   "region": "United States",
+   "about": "Massachusetts town where the arsenal machinery is built.",
+   "zoom": 7,
+   "named": [
+    "c015-p0023",
+    "c016-p0002"
+   ],
+   "first": "c015-p0023"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.9,
+   "lon": -77.04,
+   "region": "United States",
+   "about": "The capital, and later the seat of the Chinese Legation.",
+   "zoom": 6,
+   "named": [
+    "c016-p0003",
+    "c019-p0011",
+    "c021-p0003",
+    "c023-p0012",
+    "c025-p0008"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "panama",
+   "name": "Panama",
+   "lat": 8.98,
+   "lon": -79.52,
+   "region": "United States and the Pacific",
+   "about": "Crossing point between the Atlantic and Pacific.",
+   "zoom": 5,
+   "via": {
+    "new-york": [
+     [
+      -73.8,
+      40.3
+     ],
+     [
+      -74,
+      30
+     ],
+     [
+      -74,
+      23
+     ],
+     [
+      -73.9,
+      20.1
+     ],
+     [
+      -76,
+      17
+     ],
+     [
+      -79.9,
+      9.4
+     ]
+    ]
+   },
+   "named": [
+    "c017-p0001"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "United States and the Pacific",
+   "about": "Where Yung waits for a ship across the Pacific.",
+   "zoom": 5,
+   "via": {
+    "panama": [
+     [
+      -79.5,
+      7
+     ],
+     [
+      -82,
+      6.5
+     ],
+     [
+      -86,
+      10
+     ],
+     [
+      -95,
+      14
+     ],
+     [
+      -106,
+      19
+     ],
+     [
+      -111,
+      22.3
+     ],
+     [
+      -116,
+      28
+     ],
+     [
+      -123,
+      37.5
+     ]
+    ]
+   },
+   "named": [
+    "c016-p0004",
+    "c017-p0001"
+   ],
+   "first": "c016-p0004"
+  },
+  {
+   "id": "hawaii",
+   "name": "Kauai, Hawaii",
+   "lat": 21.95,
+   "lon": -159.37,
+   "region": "United States and the Pacific",
+   "about": "“One of the most northerly islands” of the group; which one is not named.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c017-p0002"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.44,
+   "lon": 139.64,
+   "region": "United States and the Pacific",
+   "about": "Japanese port where the Pacific crossing ends.",
+   "zoom": 5,
+   "named": [
+    "c017-p0002"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "peru",
+   "name": "Peru (Lima)",
+   "lat": -12.05,
+   "lon": -77.04,
+   "region": "United States and the Pacific",
+   "about": "Where Yung looks into the treatment of Chinese laborers.",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c020-h",
+    "c021-p0007",
+    "c025-p0033"
+   ],
+   "first": "c020-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "nam-ping"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "macao"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "whampoa"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "st-helena"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "whampoa",
+    "cape",
+    "st-helena",
+    "new-york"
+   ],
+   "label": "The Huntress, Whampoa to New York, January–April 1847 (route approximate)"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "mention",
+   "place": "st-helena"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "monson"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "east-windsor",
+    "monson"
+   ],
+   "label": "New York to New England, 1847"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "scene",
+   "place": "new-haven"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "cape",
+    "macassar",
+    "hong-kong"
+   ],
+   "label": "The Eureka, New York to Hong Kong, 1854–55 (route approximate)"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "canton"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c009-p0007",
+   "kind": "route",
+   "route": [
+    "hong-kong",
+    "shanghai"
+   ],
+   "label": "By tea clipper to Shanghai, 1856"
+  },
+  {
+   "at": "c009-p0008",
+   "kind": "scene",
+   "place": "shanghai"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "scene",
+   "place": "hangchow"
+  },
+  {
+   "at": "c011-p0002",
+   "kind": "route",
+   "route": [
+    "shanghai",
+    "hangchow",
+    "lanchi",
+    "yushan",
+    "nanchang",
+    "changsha",
+    "siangtan"
+   ],
+   "label": "To the tea districts, March–April 1859"
+  },
+  {
+   "at": "c011-p0011",
+   "kind": "mention",
+   "place": "lanchi"
+  },
+  {
+   "at": "c011-p0012",
+   "kind": "scene",
+   "place": "siangtan"
+  },
+  {
+   "at": "c011-p0015",
+   "kind": "route",
+   "route": [
+    "siangtan",
+    "changsha",
+    "hoyung"
+   ],
+   "label": "North for yellow silk, April–May 1859"
+  },
+  {
+   "at": "c011-p0016",
+   "kind": "scene",
+   "place": "hankow"
+  },
+  {
+   "at": "c011-p0016",
+   "kind": "route",
+   "route": [
+    "hoyung",
+    "hankow"
+   ],
+   "label": "To Hankow, May–June 1859"
+  },
+  {
+   "at": "c011-p0019",
+   "kind": "route",
+   "route": [
+    "hankow",
+    "kiukiang",
+    "nanchang",
+    "yushan",
+    "hangchow",
+    "shanghai"
+   ],
+   "label": "Home to Shanghai, August–September 1859 (route approximate)"
+  },
+  {
+   "at": "c011-p0020",
+   "kind": "mention",
+   "place": "shaohing"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "shanghai",
+    "suchow",
+    "woosik",
+    "tanyang",
+    "nanking"
+   ],
+   "label": "To the Taiping capital, November 1859"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "suchow"
+  },
+  {
+   "at": "c012-p0015",
+   "kind": "scene",
+   "place": "nanking"
+  },
+  {
+   "at": "c014-p0005",
+   "kind": "scene",
+   "place": "wuhu"
+  },
+  {
+   "at": "c014-p0005",
+   "kind": "route",
+   "route": [
+    "wuhu",
+    "taiping"
+   ],
+   "label": "The green tea expeditions (route approximate)"
+  },
+  {
+   "at": "c014-p0012",
+   "kind": "mention",
+   "place": "kiukiang"
+  },
+  {
+   "at": "c015-p0007",
+   "kind": "scene",
+   "place": "anking"
+  },
+  {
+   "at": "c015-p0007",
+   "kind": "route",
+   "route": [
+    "kiukiang",
+    "anking"
+   ],
+   "label": "To the viceroy’s headquarters, 1863"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "route",
+   "route": [
+    "hong-kong",
+    "singapore",
+    "ceylon",
+    "cairo",
+    "alexandria",
+    "marseilles",
+    "paris",
+    "london"
+   ],
+   "label": "To Europe, 1863–64"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "route",
+   "route": [
+    "london",
+    "new-york",
+    "fitchburg"
+   ],
+   "label": "Across the Atlantic to Fitchburg, 1864"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "panama",
+    "san-francisco",
+    "hawaii",
+    "yokohama",
+    "shanghai"
+   ],
+   "label": "Back to China the other way round, 1865"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "scene",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "chuchow"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "route",
+   "route": [
+    "shanghai",
+    "yangchow",
+    "chuchow"
+   ],
+   "label": "To report to the viceroy, 1865"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "shanghai"
+  },
+  {
+   "at": "c018-p0016",
+   "kind": "mention",
+   "place": "tientsin"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "tientsin"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "mention",
+   "place": "springfield"
+  },
+  {
+   "at": "c019-p0012",
+   "kind": "scene",
+   "place": "hartford"
+  },
+  {
+   "at": "c020-p0005",
+   "kind": "scene",
+   "place": "peru"
+  },
+  {
+   "at": "c020-p0005",
+   "kind": "route",
+   "route": [
+    "hartford",
+    "peru"
+   ],
+   "label": "To Peru (route not given in the book)"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "hartford"
+  },
+  {
+   "at": "c022-p0004",
+   "kind": "scene",
+   "place": "peking"
+  },
+  {
+   "at": "c022-p0007",
+   "kind": "scene",
+   "place": "hartford"
+  },
+  {
+   "at": "c023-p0007",
+   "kind": "scene",
+   "place": "shanghai"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "scene",
+   "place": "peking"
+  },
+  {
+   "at": "c024-p0006",
+   "kind": "scene",
+   "place": "shanghai"
+  },
+  {
+   "at": "c024-p0007",
+   "kind": "scene",
+   "place": "hong-kong"
+  },
+  {
+   "at": "c024-p0009",
+   "kind": "scene",
+   "place": "formosa"
+  }
+ ]
+}

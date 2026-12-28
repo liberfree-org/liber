@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1840",
-  "edition": "2026-12-12",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/charles-dickens/the-old-curiosity-shop",
   "cover": "images/cover.jpg",
@@ -27,7 +27,7 @@
     {
       "file": "ch-001.html",
       "title": "Dedication",
-      "words": 68
+      "words": 72
     },
     {
       "file": "ch-002.html",
@@ -402,10 +402,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "The wood engravings made for the story’s first publication, beside the moments they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Victorian money, courts, travel, and the entertainments of 1840, explained in a line or two.",
+      "about": "Victorian money, law, travel, and the entertainments of 1840, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -414,6 +422,23 @@
       "file": "layers/people.json",
       "title": "Who’s who",
       "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Follow Quilp, Kit, and Dick around London, and Nell out of it.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Old and legal words, explained where they appear.",
       "ai": true,
       "on": false
     },
@@ -447,8 +472,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -467,6 +500,18 @@
       "title": "Timeline"
     },
     {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -478,5 +523,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

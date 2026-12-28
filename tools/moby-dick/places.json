@@ -1,0 +1,467 @@
+{
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Pequod’s voyage from Nantucket across the Atlantic and Indian Oceans to the Pacific.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Melville",
+ "start": "new-bedford",
+ "view": {
+  "world": true,
+  "center": [
+   40,
+   5
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "shore",
+   "Ashore",
+   [
+    "Shore"
+   ]
+  ],
+  [
+   "atlantic",
+   "The Atlantic",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "indian",
+   "The Indian Ocean and the East Indies",
+   [
+    "Indian Ocean",
+    "East Indies"
+   ]
+  ],
+  [
+   "pacific",
+   "The Pacific",
+   [
+    "Pacific"
+   ]
+  ],
+  [
+   "far",
+   "Also named",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-york",
+   "name": "Manhattan",
+   "lat": 40.7,
+   "lon": -74.01,
+   "region": "Shore",
+   "names": [
+    "Manhattoes",
+    "Manhatto"
+   ],
+   "about": "Where Ishmael sets out from.",
+   "major": true
+  },
+  {
+   "id": "new-bedford",
+   "name": "New Bedford",
+   "lat": 41.635,
+   "lon": -70.926,
+   "region": "Shore",
+   "names": [
+    "New Bedford"
+   ],
+   "about": "The great whaling port of the day.",
+   "major": true
+  },
+  {
+   "id": "nantucket",
+   "name": "Nantucket",
+   "lat": 41.283,
+   "lon": -70.099,
+   "region": "Shore",
+   "names": [
+    "Nantucket"
+   ],
+   "about": "The island home of American whaling, and the Pequod’s port.",
+   "major": true
+  },
+  {
+   "id": "azores",
+   "name": "Off the Azores",
+   "lat": 38.0,
+   "lon": -30.0,
+   "region": "Atlantic",
+   "names": [
+    "Azores"
+   ],
+   "about": "A whaling ground in the North Atlantic. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "cape-verde",
+   "name": "Off the Cape Verde Islands",
+   "lat": 16.0,
+   "lon": -25.0,
+   "region": "Atlantic",
+   "names": [
+    "Cape de Verdes"
+   ],
+   "about": "A whaling ground off West Africa.",
+   "approx": true
+  },
+  {
+   "id": "plate",
+   "name": "Off the Plate",
+   "lat": -36.0,
+   "lon": -52.0,
+   "region": "Atlantic",
+   "names": [
+    "Rio de la Plata"
+   ],
+   "about": "The ground off the mouth of the Río de la Plata.",
+   "approx": true
+  },
+  {
+   "id": "carrol",
+   "name": "Carrol Ground",
+   "lat": -25.0,
+   "lon": -7.0,
+   "region": "Atlantic",
+   "names": [
+    "Carrol Ground"
+   ],
+   "about": "A whaling ground south of Saint Helena. Position approximate.",
+   "approx": true
+  },
+  {
+   "id": "good-hope",
+   "name": "Cape of Good Hope",
+   "lat": -35.0,
+   "lon": 18.5,
+   "region": "Atlantic",
+   "names": [
+    "Cape of Good Hope"
+   ],
+   "about": "Near the southern end of Africa, the gateway to the Indian Ocean.",
+   "major": true
+  },
+  {
+   "id": "crozets",
+   "name": "Crozet Islands",
+   "lat": -46.4,
+   "lon": 51.8,
+   "region": "Indian Ocean",
+   "names": [
+    "Crozetts"
+   ],
+   "about": "Remote islands in the far southern Indian Ocean, a right whale ground.",
+   "major": true
+  },
+  {
+   "id": "java",
+   "name": "Java Head",
+   "lat": -6.75,
+   "lon": 105.2,
+   "region": "East Indies",
+   "names": [
+    "Java Head"
+   ],
+   "about": "The western headland of Java, landmark for the Sunda Strait.",
+   "major": true
+  },
+  {
+   "id": "sunda",
+   "name": "Sunda Strait",
+   "lat": -5.95,
+   "lon": 105.75,
+   "region": "East Indies",
+   "names": [
+    "Straits of Sunda",
+    "straits of Sunda"
+   ],
+   "about": "The passage between Sumatra and Java."
+  },
+  {
+   "id": "china-sea",
+   "name": "South China Sea",
+   "lat": 14.0,
+   "lon": 114.0,
+   "region": "East Indies",
+   "names": [
+    "China Seas",
+    "China seas"
+   ],
+   "about": "Crossed on the way north to the Pacific.",
+   "approx": true
+  },
+  {
+   "id": "bashi",
+   "name": "Bashi Islands",
+   "lat": 20.8,
+   "lon": 121.9,
+   "region": "Pacific",
+   "names": [
+    "Bashee"
+   ],
+   "about": "Islands between Taiwan (Formosa) and the Philippines, an outlet to the Pacific.",
+   "major": true
+  },
+  {
+   "id": "japan",
+   "name": "Japan grounds",
+   "lat": 32.0,
+   "lon": 146.0,
+   "region": "Pacific",
+   "names": [
+    "Japanese cruising-ground",
+    "Japanese sea",
+    "Japanese seas"
+   ],
+   "about": "The sperm whale ground off Japan. Position approximate.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "line",
+   "name": "The Line",
+   "lat": 0.0,
+   "lon": 170.0,
+   "region": "Pacific",
+   "names": [
+    "Line in the Pacific",
+    "Equatorial fishing-ground"
+   ],
+   "about": "The equatorial whaling ground in the Pacific. Position approximate.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "cape-horn",
+   "name": "Cape Horn",
+   "lat": -55.98,
+   "lon": -67.27,
+   "region": "Elsewhere",
+   "names": [
+    "Cape Horn"
+   ],
+   "about": "The stormy tip of South America, the other road to the Pacific."
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "lat": -12.05,
+   "lon": -77.04,
+   "region": "Elsewhere",
+   "names": [
+    "Lima"
+   ],
+   "about": "Where Ishmael says he once told the Town-Ho’s story."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.1,
+   "region": "Elsewhere",
+   "names": [
+    "London"
+   ],
+   "about": "Home port of the Samuel Enderby’s owners."
+  },
+  {
+   "id": "gay-head",
+   "name": "Gay Head",
+   "lat": 41.35,
+   "lon": -70.83,
+   "region": "Shore",
+   "names": [
+    "Gay Head"
+   ],
+   "about": "The western point of Martha’s Vineyard, now called Aquinnah; Tashtego’s home."
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   "insular city of the Manhattoes",
+   "new-york"
+  ],
+  [
+   5,
+   "duly arrived in New Bedford",
+   "new-bedford"
+  ],
+  [
+   17,
+   null,
+   "nantucket"
+  ],
+  [
+   54,
+   "four several cruising-grounds",
+   "carrol"
+  ],
+  [
+   55,
+   "off the distant Crozetts",
+   "good-hope"
+  ],
+  [
+   61,
+   null,
+   "crozets"
+  ],
+  [
+   90,
+   null,
+   "sunda"
+  ],
+  [
+   112,
+   null,
+   "bashi"
+  ],
+  [
+   114,
+   null,
+   "japan"
+  ],
+  [
+   129,
+   null,
+   "line"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "duly arrived in New Bedford",
+   [
+    "new-york",
+    "new-bedford"
+   ],
+   "Ishmael from Manhattan to New Bedford"
+  ],
+  [
+   16,
+   null,
+   [
+    "new-bedford",
+    "nantucket"
+   ],
+   "By packet schooner to Nantucket"
+  ],
+  [
+   54,
+   "four several cruising-grounds",
+   [
+    "nantucket",
+    "azores",
+    "cape-verde",
+    "plate",
+    "carrol"
+   ],
+   "The Atlantic cruising grounds"
+  ],
+  [
+   54,
+   "Cape of Good Hope",
+   [
+    "carrol",
+    "good-hope"
+   ],
+   "To the Cape of Good Hope"
+  ],
+  [
+   55,
+   "off the distant Crozetts",
+   [
+    "good-hope",
+    "crozets"
+   ],
+   "Toward the Crozets"
+  ],
+  [
+   61,
+   null,
+   [
+    "crozets",
+    "java"
+   ],
+   "Northeast from the Crozets to Java"
+  ],
+  [
+   90,
+   null,
+   [
+    "java",
+    "sunda",
+    "china-sea"
+   ],
+   "Through the Sunda Strait into the China seas"
+  ],
+  [
+   112,
+   null,
+   [
+    "china-sea",
+    "bashi"
+   ],
+   "North to the Bashi Islands"
+  ],
+  [
+   114,
+   null,
+   [
+    "bashi",
+    "japan"
+   ],
+   "Into the Pacific, to the Japan grounds"
+  ],
+  [
+   129,
+   null,
+   [
+    "japan",
+    "line"
+   ],
+   "Southeast to the Line"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "Cape Horn",
+   "cape-horn"
+  ],
+  [
+   30,
+   "Gay Head",
+   "gay-head"
+  ],
+  [
+   57,
+   "Golden Inn",
+   "lima"
+  ],
+  [
+   104,
+   "London",
+   "london"
+  ]
+ ],
+ "today": "world"
+}

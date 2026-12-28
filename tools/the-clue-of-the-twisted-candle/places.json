@@ -1,0 +1,356 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Sussex and London to Dartmoor and the Albanian coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wallace",
+ "start": "london",
+ "view": {
+  "center": [
+   6,
+   46
+  ],
+  "zoom": 3.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "sussex",
+   "Sussex",
+   [
+    "Sussex"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "devon",
+   "Devon",
+   [
+    "Devon"
+   ]
+  ],
+  [
+   "balkans",
+   "Albania and the Balkans",
+   [
+    "Balkans"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere",
+   [
+    "Italy and France",
+    "Mediterranean"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "beston",
+   "name": "Beston Tracey",
+   "lat": 50.89,
+   "lon": 0.04,
+   "region": "Sussex",
+   "names": [
+    "Beston Tracey",
+    "Beston Priory",
+    "Little Beston"
+   ],
+   "about": "The village near Lewes where the Lexmans live. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.011,
+   "region": "Sussex",
+   "names": [
+    "Lewes"
+   ],
+   "about": "The county town of East Sussex, with the railway junction and the jail.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "names": [
+    "London",
+    "Whitehall",
+    "Cadogan Square",
+    "Scotland Yard"
+   ],
+   "about": "Scotland Yard, Whitehall, and Kara’s house in Cadogan Square.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "princetown",
+   "name": "Princetown",
+   "lat": 50.544,
+   "lon": -3.99,
+   "region": "Devon",
+   "names": [
+    "Princetown",
+    "Dartmoor"
+   ],
+   "about": "The village on Dartmoor beside the great convict prison.",
+   "zoom": 7
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.462,
+   "lon": -3.525,
+   "region": "Devon",
+   "names": [
+    "Torquay",
+    "Babbacombe"
+   ],
+   "about": "Seaside town on the south Devon coast. The Lexmans once stayed at Babbacombe, part of the town.",
+   "zoom": 7
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Mediterranean",
+   "names": [
+    "Gibraltar"
+   ],
+   "about": "The British fortress at the entrance to the Mediterranean.",
+   "zoom": 7
+  },
+  {
+   "id": "salonika",
+   "name": "Salonika",
+   "lat": 40.64,
+   "lon": 22.944,
+   "region": "Balkans",
+   "names": [
+    "Salonika"
+   ],
+   "about": "Ottoman port, now Thessaloniki, where Grace first met Kara.",
+   "zoom": 7
+  },
+  {
+   "id": "durazzo",
+   "name": "Durazzo",
+   "lat": 41.323,
+   "lon": 19.454,
+   "region": "Balkans",
+   "names": [
+    "Durazzo"
+   ],
+   "about": "Albania’s chief port, now Durrës. Kara’s country estate is in the hills outside it.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "linguetta",
+   "name": "Cape Linguetta",
+   "lat": 40.43,
+   "lon": 19.29,
+   "region": "Balkans",
+   "names": [
+    "Cape Linguetta"
+   ],
+   "about": "A headland on the Albanian coast near Valona, where the story places Kara’s palace. It is really much farther from Durazzo than the eighteen miles the book gives.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "scutari",
+   "name": "Scutari",
+   "lat": 42.068,
+   "lon": 19.512,
+   "region": "Balkans",
+   "names": [
+    "Scutari"
+   ],
+   "about": "Town in northern Albania, now Shkodër.",
+   "zoom": 7
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.934,
+   "region": "Italy and France",
+   "names": [
+    "Genoa"
+   ],
+   "about": "Italian port where liners from South America call.",
+   "zoom": 7
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Italy and France",
+   "names": [
+    "Milan"
+   ],
+   "about": "The great city of northern Italy.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Italy and France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, a train and boat ride from London.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "beston"
+  ],
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   3,
+   null,
+   "beston"
+  ],
+  [
+   5,
+   null,
+   "london"
+  ],
+  [
+   6,
+   null,
+   "princetown"
+  ],
+  [
+   7,
+   null,
+   "london"
+  ],
+  [
+   7,
+   "The morning journey to Devonshire",
+   "princetown"
+  ],
+  [
+   8,
+   null,
+   "london"
+  ],
+  [
+   19,
+   null,
+   "durazzo"
+  ],
+  [
+   19,
+   "waited up very late",
+   "london"
+  ],
+  [
+   21,
+   "nothing happened until we arrived at Durazzo",
+   "durazzo"
+  ],
+  [
+   21,
+   "is really built within sight of the sea",
+   "linguetta"
+  ],
+  [
+   22,
+   "We made our way from the dungeon",
+   "durazzo"
+  ],
+  [
+   22,
+   "My next step was to find suitable lodgings",
+   "london"
+  ],
+  [
+   23,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "recognized the fringe of white houses",
+   [
+    "princetown",
+    "torquay"
+   ],
+   "The flight from the moor to the sea"
+  ],
+  [
+   21,
+   "nothing happened until we arrived at Durazzo",
+   [
+    "torquay",
+    "gibraltar",
+    "durazzo"
+   ],
+   "The yacht to the Adriatic"
+  ],
+  [
+   22,
+   "I crossed to Italy and went on to Milan",
+   [
+    "durazzo",
+    "milan"
+   ],
+   "Across to Italy"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "in Salonika two years before",
+   "salonika"
+  ],
+  [
+   15,
+   "train for Paris last night",
+   "paris"
+  ],
+  [
+   22,
+   "Turkish merchant of Scutari",
+   "scutari"
+  ]
+ ]
+}

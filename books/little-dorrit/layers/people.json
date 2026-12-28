@@ -73,7 +73,7 @@
     "Little Dorrit",
     "Amy"
    ],
-   "about": "Born in the prison and still living there, she sews for a living and cares for her father and family. Quiet, small and brave, she is the book’s heart.",
+   "about": "Born in the Marshalsea, she sews for a living and looks after her father and family. Quiet, small, and brave, she is the book’s heart.",
    "first": "c001-p0003"
   },
   {
@@ -104,7 +104,7 @@
    "names": [
     "Frederick"
    ],
-   "about": "William’s gentle, bewildered younger brother, a theatre clarionet player who adores his niece Amy.",
+   "about": "William’s gentle, bewildered younger brother, a theater clarionet player who adores his niece Amy.",
    "first": "c010-p0018"
   },
   {
@@ -147,7 +147,7 @@
     "Tattycoram",
     "Harriet"
    ],
-   "about": "A foundling the Meagleses adopted as Pet’s maid. She has a quick temper and counts to ten to control it.",
+   "about": "A foundling the Meagleses took in as Pet’s maid. She has a quick temper and is told to count to twenty-five to control it.",
    "first": "c004-p0024"
   },
   {
@@ -210,17 +210,17 @@
     "Daniel Doyce",
     "Doyce"
    ],
-   "about": "A quiet inventor whose invention the government will never take up. He and Arthur become partners.",
+   "about": "A quiet, patient engineer and inventor whose invention the government will not take up.",
    "first": "c012-p0127"
   },
   {
    "id": "maggy",
    "name": "Maggy",
-   "family": "yard",
+   "family": "prison",
    "names": [
     "Maggy"
    ],
-   "about": "A grown woman with the mind of a child, whom Amy calls her “child”. She does laundry and follows Amy about.",
+   "about": "A grown woman with the mind of a child, who calls Amy her “little mother.” She earns her living by running errands.",
    "first": "c011-p0094"
   },
   {
@@ -241,7 +241,7 @@
    "names": [
     "Mrs. Merdle"
    ],
-   "about": "His second wife, a proud lady who looks down on everyone who is not in society.",
+   "about": "Mr. Merdle’s wife, a proud lady who speaks for Society and looks down on everyone outside it.",
    "first": "c022-p0033"
   },
   {
@@ -279,16 +279,16 @@
   {
    "id": "mrs-general",
    "name": "Mrs General",
-   "family": "dorrit",
+   "family": "shadows",
    "names": [
     "Mrs. General"
    ],
-   "about": "A dignified widow hired to give the Dorrit daughters “polish” abroad. She prizes manners over feeling.",
+   "about": "A dignified widow whose business is giving young ladies “polish.” She prizes manners over feeling.",
    "first": "c040-p0026"
   },
   {
    "id": "rigaud",
-   "name": "Rigaud (Blandois)",
+   "name": "Rigaud",
    "family": "shadows",
    "names": [
     "Rigaud",
@@ -327,7 +327,7 @@
    "names": [
     "Miss Wade"
    ],
-   "about": "A proud, bitter young woman who seems to see slights everywhere, and takes Tattycoram under her wing.",
+   "about": "A proud, bitter young woman who seems to see slights everywhere.",
    "first": "c004-p0074"
   }
  ],
@@ -362,8 +362,7 @@
    ],
    "note": "The father has lived in the prison so long that he is its “Father”; his children grow up inside it.",
    "also": [
-    "frederick",
-    "mrs-general"
+    "frederick"
    ]
   },
   {
@@ -375,28 +374,28 @@
     "mrs-meagles"
    ],
    "children": [
-    "pet",
-    "tatty"
+    "pet"
    ],
-   "note": "Kindly, well-off travellers whom Arthur meets in quarantine.",
-   "also": []
+   "note": "Kindly, well-off travelers whom Arthur meets in quarantine.",
+   "also": [
+    "tatty"
+   ]
   },
   {
    "id": "yard",
    "title": "Bleeding Heart Yard",
    "place": "Bleeding Heart Yard, London",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "The Yard’s tenants and landlord, and their circle.",
+   "also": [
     "plornish",
     "sally",
     "casby",
     "pancks",
     "flora",
-    "doyce",
-    "maggy"
-   ],
-   "note": "Poor tenants, their landlord and the inventor next door.",
-   "also": []
+    "doyce"
+   ]
   },
   {
    "id": "merdle",
@@ -406,47 +405,49 @@
     "merdle",
     "mrs-merdle"
    ],
-   "children": [
-    "sparkler"
-   ],
+   "children": [],
    "note": "The richest man in England and the lady who shows him off.",
-   "also": []
+   "also": [
+    "sparkler"
+   ]
   },
   {
    "id": "government",
    "title": "The Barnacles",
    "place": "Whitehall and Grosvenor Square",
    "parents": [],
-   "children": [
-    "tite"
-   ],
+   "children": [],
    "note": "A great family that has run the government for generations.",
-   "also": []
+   "also": [
+    "tite"
+   ]
   },
   {
    "id": "prison",
    "title": "In and around the Marshalsea",
    "place": "Southwark",
    "parents": [],
-   "children": [
-    "john-chivery"
-   ],
-   "note": "The people of the lodge and the yard.",
-   "also": []
+   "children": [],
+   "note": "People of the lodge, the yard, and the streets nearby.",
+   "also": [
+    "john-chivery",
+    "maggy"
+   ]
   },
   {
    "id": "shadows",
    "title": "Strangers and shadows",
-   "place": "Paris, Venice and wherever they appear",
+   "place": "Marseilles, London, and abroad",
    "parents": [],
-   "children": [
+   "children": [],
+   "note": "Some of the people who cross the Clennams’ and Dorrits’ paths.",
+   "also": [
     "rigaud",
     "cavalletto",
     "gowan",
-    "miss-wade"
-   ],
-   "note": "Some of the people who cross the Clennams’ and Dorrits’ paths.",
-   "also": []
+    "miss-wade",
+    "mrs-general"
+   ]
   }
  ],
  "marriages": [
@@ -473,6 +474,24 @@
    "b": "mrs-merdle",
    "ch": 22,
    "note": "The richest couple in society."
+  },
+  {
+   "a": "gowan",
+   "b": "pet",
+   "ch": 36,
+   "note": "Married from the cottage at Twickenham."
+  },
+  {
+   "a": "sparkler",
+   "b": "fanny",
+   "ch": 55,
+   "note": "Married in Italy."
+  },
+  {
+   "a": "arthur",
+   "b": "amy",
+   "ch": 73,
+   "note": "Married at Saint George’s Church."
   }
  ]
 }

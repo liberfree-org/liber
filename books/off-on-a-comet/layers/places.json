@@ -1,0 +1,373 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Mediterranean of the story, and the Dobryna’s cruise around it.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The story redraws the coasts, so routes only join the old positions of the places named and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "shelif",
+ "author": "Verne",
+ "view": {
+  "center": [
+   4,
+   39
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mostaganem",
+   "name": "Mostaganem",
+   "lat": 35.931,
+   "lon": 0.089,
+   "region": "Algeria",
+   "about": "The town where Captain Servadac holds his staff appointment.",
+   "major": true,
+   "named": [
+    "c001-p0009",
+    "c002-p0007",
+    "c005-p0051",
+    "c006-p0007",
+    "c043-p0002"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "shelif",
+   "name": "Mouth of the Shelif",
+   "lat": 36.035,
+   "lon": 0.13,
+   "region": "Algeria",
+   "about": "The river mouth near Servadac’s hut.",
+   "major": true,
+   "named": [
+    "c001-p0016",
+    "c002-p0014",
+    "c003-p0002",
+    "c005-p0001",
+    "c006-p0007",
+    "c009-p0007",
+    "c012-p0006",
+    "c014-p0022",
+    "c018-p0003",
+    "c019-p0022",
+    "c020-p0001",
+    "c021-p0030"
+   ],
+   "first": "c001-p0016"
+  },
+  {
+   "id": "tenes",
+   "name": "Tenes",
+   "lat": 36.512,
+   "lon": 1.303,
+   "region": "Algeria",
+   "about": "A port east of the Shelif, on the stretch of coast Servadac is surveying.",
+   "named": [
+    "c001-p0016",
+    "c002-p0014",
+    "c005-p0051",
+    "c006-p0022",
+    "c010-p0017"
+   ],
+   "first": "c001-p0016"
+  },
+  {
+   "id": "algiers",
+   "name": "Algiers",
+   "lat": 36.775,
+   "lon": 3.06,
+   "region": "Algeria",
+   "about": "Capital of French Algeria and seat of the governor general.",
+   "major": true,
+   "named": [
+    "c002-p0014",
+    "c006-p0007",
+    "c007-p0017",
+    "c009-p0030",
+    "c010-p0017",
+    "c011-p0003",
+    "c019-p0040",
+    "c020-p0001",
+    "c021-p0022"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "montmartre",
+   "name": "Montmartre",
+   "lat": 48.887,
+   "lon": 2.343,
+   "region": "France",
+   "about": "Ben Zoof’s birthplace, the hill in Paris he holds above every mountain.",
+   "major": true,
+   "named": [
+    "c001-p0030",
+    "c002-p0016",
+    "c005-p0028",
+    "c006-p0024",
+    "c008-p0005",
+    "c009-p0036",
+    "c018-p0010",
+    "c020-p0015",
+    "c021-p0039",
+    "c023-p0005",
+    "c027-p0043",
+    "c028-p0075",
+    "c031-p0007",
+    "c033-p0002",
+    "c037-p0035",
+    "c041-p0010",
+    "c042-p0012",
+    "c043-p0025"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "formentera",
+   "name": "Formentera",
+   "lat": 38.7,
+   "lon": 1.45,
+   "region": "Spain",
+   "about": "The smallest of the main Balearic Islands, used for surveying the meridian.",
+   "major": true,
+   "named": [
+    "c024-p0001",
+    "c025-p0001",
+    "c026-p0075",
+    "c027-p0018",
+    "c036-p0017",
+    "c039-p0007",
+    "c040-p0003"
+   ],
+   "first": "c016-p0008"
+  },
+  {
+   "id": "ceuta",
+   "name": "Ceuta",
+   "lat": 35.889,
+   "lon": -5.32,
+   "region": "Strait of Gibraltar",
+   "about": "The Spanish outpost on the African shore opposite Gibraltar.",
+   "named": [
+    "c011-p0006",
+    "c018-p0052",
+    "c019-p0002",
+    "c024-p0003",
+    "c039-p0015",
+    "c040-p0001",
+    "c042-p0002"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Strait of Gibraltar",
+   "about": "The British rock and fortress at the mouth of the Mediterranean.",
+   "major": true,
+   "named": [
+    "c011-p0006",
+    "c012-p0006",
+    "c014-p0076",
+    "c015-p0002",
+    "c017-p0002",
+    "c018-p0018",
+    "c019-p0002",
+    "c024-p0003",
+    "c026-p0075",
+    "c037-p0002",
+    "c039-p0006",
+    "c040-p0003",
+    "c042-p0002",
+    "c043-p0022"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "carthage",
+   "name": "Carthage",
+   "lat": 36.853,
+   "lon": 10.323,
+   "region": "Tunisia",
+   "about": "The ancient city near Tunis, where the chapel of Saint Louis stood on the hill of Byrsa.",
+   "major": true,
+   "named": [
+    "c011-p0011"
+   ],
+   "first": "c011-p0005"
+  },
+  {
+   "id": "gabes",
+   "name": "Gulf of Gabes",
+   "lat": 33.95,
+   "lon": 10.45,
+   "region": "Tunisia",
+   "about": "The gulf on the east coast of Tunisia, printed here as Cabes.",
+   "named": [
+    "c014-p0037",
+    "c017-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "lat": 35.9,
+   "lon": 14.45,
+   "region": "Malta",
+   "about": "A British island colony in the middle of the Mediterranean.",
+   "major": true,
+   "named": [
+    "c012-p0018",
+    "c014-p0039",
+    "c015-p0002"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "antibes",
+   "name": "Antibes",
+   "lat": 43.581,
+   "lon": 7.125,
+   "region": "France",
+   "about": "A town on the French Riviera, between Cannes and Nice.",
+   "major": true,
+   "named": [
+    "c016-p0008",
+    "c017-p0002"
+   ],
+   "first": "c016-p0008"
+  },
+  {
+   "id": "madalena",
+   "name": "Madalena",
+   "lat": 41.215,
+   "lon": 9.405,
+   "region": "Italy",
+   "about": "A small island off the north coast of Sardinia.",
+   "major": true,
+   "named": [
+    "c017-p0022",
+    "c019-p0002",
+    "c029-p0009",
+    "c040-p0003"
+   ],
+   "first": "c017-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c010-p0017",
+   "kind": "route",
+   "route": [
+    "shelif",
+    "tenes",
+    "algiers"
+   ],
+   "label": "East along the African coast"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "route",
+   "route": [
+    "algiers",
+    "carthage"
+   ],
+   "label": "To the site of Carthage"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "carthage",
+    "gabes",
+    "malta"
+   ],
+   "label": "South, then north to the site of Malta"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "route",
+   "route": [
+    "malta",
+    "gibraltar"
+   ],
+   "label": "West to the British garrison"
+  },
+  {
+   "at": "c016-p0008",
+   "kind": "route",
+   "route": [
+    "gibraltar",
+    "formentera",
+    "antibes"
+   ],
+   "label": "To the coast of Provence"
+  },
+  {
+   "at": "c017-p0010",
+   "kind": "route",
+   "route": [
+    "antibes",
+    "madalena"
+   ],
+   "label": "East toward Sardinia"
+  },
+  {
+   "at": "c017-p0059",
+   "kind": "route",
+   "route": [
+    "madalena",
+    "carthage",
+    "shelif"
+   ],
+   "label": "Back to Gourbi Island"
+  },
+  {
+   "at": "c024-p0027",
+   "kind": "route",
+   "route": [
+    "shelif",
+    "formentera"
+   ],
+   "label": "By sail-sledge to Formentera"
+  },
+  {
+   "at": "c039-p0010",
+   "kind": "route",
+   "route": [
+    "shelif",
+    "ceuta"
+   ],
+   "label": "On foot across the ice to Ceuta"
+  }
+ ]
+}

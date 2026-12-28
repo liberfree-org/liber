@@ -1,0 +1,605 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Map",
+ "description": "The places of the Song of Roland, from Spain to Aachen.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The poem’s geography is loose; uncertain or disputed places are marked. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "saragossa",
+ "author": "Anonymous",
+ "view": {
+  "center": [
+   2.0,
+   44.0
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": [
+   [
+    -20,
+    22
+   ],
+   [
+    45,
+    58
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "saragossa",
+   "name": "Saragossa",
+   "lat": 41.649,
+   "lon": -0.889,
+   "region": "Spain",
+   "about": "Marsile’s city, the last in Spain to hold out. The real Saragossa stands on a plain by the Ebro, not on a mountain.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0005",
+    "c003-p0001",
+    "c005-p0006",
+    "c008-p0004",
+    "c010-p0030",
+    "c011-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "roncesvalles",
+   "name": "Roncesvalles",
+   "lat": 43.009,
+   "lon": -1.32,
+   "region": "The Pyrenees",
+   "about": "The mountain pass where the rearguard is attacked. The historical ambush of 778 is placed hereabouts.",
+   "major": true,
+   "named": [
+    "c003-p0018",
+    "c007-p0014",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0012"
+   ],
+   "first": "c002-p0027"
+  },
+  {
+   "id": "aix",
+   "name": "Aix (Aachen)",
+   "lat": 50.775,
+   "lon": 6.084,
+   "region": "The empire",
+   "about": "Charlemagne’s favorite seat, with his chapel and hot baths.",
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0007",
+    "c003-p0004",
+    "c005-p0006",
+    "c008-p0010",
+    "c009-p0002",
+    "c011-p0001"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "cordres",
+   "name": "Cordres (Córdoba?)",
+   "lat": 37.885,
+   "lon": -4.779,
+   "region": "Spain",
+   "about": "The city Charles takes at the start. It is usually identified with Córdoba, but the poem’s geography does not fit well.",
+   "approx": true,
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "cize",
+   "name": "The pass of Cize",
+   "lat": 43.163,
+   "lon": -1.236,
+   "region": "The Pyrenees",
+   "about": "The old road over the mountains from Saint-Jean-Pied-de-Port to Roncesvalles.",
+   "approx": true,
+   "named": [
+    "c002-p0018",
+    "c003-p0003",
+    "c009-p0008"
+   ],
+   "first": "c002-p0018"
+  },
+  {
+   "id": "aspe",
+   "name": "Pass of Aspre",
+   "lat": 42.795,
+   "lon": -0.531,
+   "region": "The Pyrenees",
+   "about": "Perhaps the Aspe valley and the Somport, another way over the Pyrenees.",
+   "approx": true,
+   "named": [
+    "c003-p0016",
+    "c004-p0008"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "balaguer",
+   "name": "Balaguer",
+   "lat": 41.79,
+   "lon": 0.811,
+   "region": "Spain",
+   "about": "A Catalan town; several pagan lords come from it.",
+   "named": [
+    "c001-p0005",
+    "c003-p0019"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "tudela",
+   "name": "Tudela",
+   "lat": 42.062,
+   "lon": -1.606,
+   "region": "Spain",
+   "about": "A town on the Ebro that Rollant says he conquered.",
+   "approx": true,
+   "named": [
+    "c001-p0014"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "valtierra",
+   "name": "Valtierra",
+   "lat": 42.195,
+   "lon": -1.636,
+   "region": "Spain",
+   "about": "A town near Tudela, another of Rollant’s conquests.",
+   "approx": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0022",
+    "c004-p0021"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.389,
+   "lon": -5.984,
+   "region": "Spain",
+   "about": "Named among Rollant’s conquests, and as the land of Margariz.",
+   "approx": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0024"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.293,
+   "region": "Spain",
+   "about": "The port on the Atlantic near the land of Margariz.",
+   "named": [
+    "c003-p0024"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "ebro",
+   "name": "The river Ebro",
+   "lat": 41.23,
+   "lon": 0.54,
+   "region": "Spain",
+   "about": "The great river of northeastern Spain. In the poem, ships can sail up it to Saragossa.",
+   "approx": true,
+   "named": [
+    "c008-p0004"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "carcassonne",
+   "name": "Carcassonne",
+   "lat": 43.212,
+   "lon": 2.353,
+   "region": "France",
+   "about": "Rollant once brought spoils from near here.",
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "narbonne",
+   "name": "Narbonne",
+   "lat": 43.184,
+   "lon": 3.003,
+   "region": "France",
+   "about": "The army passes it on the way home.",
+   "named": [
+    "c009-p0013",
+    "c011-p0001"
+   ],
+   "first": "c009-p0013"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.838,
+   "lon": -0.579,
+   "region": "France",
+   "about": "Where Charles leaves the olifant on the altar of Saint-Seurin.",
+   "major": true,
+   "named": [
+    "c004-p0021",
+    "c005-p0005",
+    "c011-p0001"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "blaye",
+   "name": "Blaye",
+   "lat": 45.128,
+   "lon": -0.665,
+   "region": "France",
+   "about": "Across the Gironde estuary; Rollant, Oliver, and Turpin are laid to rest here, at Saint-Romain.",
+   "major": true,
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "mont",
+   "name": "Mont-Saint-Michel",
+   "lat": 48.636,
+   "lon": -1.511,
+   "region": "France",
+   "about": "The abbey in the sea, one of the four bounds of the poet’s France.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "sens",
+   "name": "Sens",
+   "lat": 48.197,
+   "lon": 3.283,
+   "region": "France",
+   "about": "Named with the other bounds of France in the great storm.",
+   "approx": true,
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "besancon",
+   "name": "Besançon",
+   "lat": 47.237,
+   "lon": 6.024,
+   "region": "France",
+   "about": "The eastern bound of France in the great storm.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "wissant",
+   "name": "Wissant",
+   "lat": 50.886,
+   "lon": 1.663,
+   "region": "France",
+   "about": "A harbor on the Channel, the northern bound of France.",
+   "named": [
+    "c005-p0007"
+   ],
+   "first": "c005-p0007"
+  },
+  {
+   "id": "reims",
+   "name": "Reims",
+   "lat": 49.253,
+   "lon": 4.034,
+   "region": "France",
+   "about": "The seat of Archbishop Turpin.",
+   "named": [
+    "c001-p0012",
+    "c007-p0003",
+    "c008-p0002",
+    "c009-p0019"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "laon",
+   "name": "Laon",
+   "lat": 49.564,
+   "lon": 3.62,
+   "region": "France",
+   "about": "A royal city, where Charles expects to be asked for Rollant.",
+   "named": [
+    "c007-p0004",
+    "c009-p0006"
+   ],
+   "first": "c007-p0004"
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.042,
+   "region": "France",
+   "about": "Dijon and Beaune belong to a lord whom Marsile kills.",
+   "named": [
+    "c006-p0015"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "angers",
+   "name": "Anjou",
+   "lat": 47.474,
+   "lon": -0.554,
+   "region": "France",
+   "about": "The land of Gefreid, Charles’s standard-bearer.",
+   "approx": true,
+   "named": [
+    "c001-p0008",
+    "c007-p0021",
+    "c009-p0004",
+    "c010-p0022",
+    "c011-p0011"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.454,
+   "region": "Beyond France",
+   "about": "The city of the Pope and of Saint Peter.",
+   "named": [
+    "c002-p0024",
+    "c009-p0013"
+   ],
+   "first": "c002-p0024"
+  },
+  {
+   "id": "constantinople",
+   "name": "Constantinople",
+   "lat": 41.008,
+   "lon": 28.978,
+   "region": "Beyond France",
+   "about": "Named among the lands that obey Charles; the historical Charlemagne never ruled it.",
+   "named": [
+    "c007-p0021"
+   ],
+   "first": "c007-p0021"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "Beyond the sea",
+   "about": "Said to have been sacked by Valdabron.",
+   "named": [
+    "c005-p0013"
+   ],
+   "first": "c005-p0013"
+  },
+  {
+   "id": "cairo",
+   "name": "“Babylon” (Old Cairo)",
+   "lat": 30.006,
+   "lon": 31.23,
+   "region": "Beyond the sea",
+   "about": "The home of the admiral Baligant. Medieval Europeans often called Old Cairo “Babylon.”",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0013"
+   ],
+   "first": "c008-p0013"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "Beyond the sea",
+   "about": "The harbor near which Baligant readies his fleet.",
+   "named": [
+    "c008-p0013"
+   ],
+   "first": "c008-p0013"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "saragossa"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "aix"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "balaguer"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "scene",
+   "place": "cordres"
+  },
+  {
+   "at": "c001-p0014",
+   "kind": "mention",
+   "place": "valtierra"
+  },
+  {
+   "at": "c001-p0014",
+   "kind": "mention",
+   "place": "tudela"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "scene",
+   "place": "saragossa"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "carcassonne"
+  },
+  {
+   "at": "c002-p0018",
+   "kind": "mention",
+   "place": "cize"
+  },
+  {
+   "at": "c002-p0027",
+   "kind": "scene",
+   "place": "roncesvalles"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "mention",
+   "place": "aix"
+  },
+  {
+   "at": "c003-p0016",
+   "kind": "mention",
+   "place": "aspe"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "mention",
+   "place": "cadiz"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "roncesvalles"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "mont"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "mention",
+   "place": "besancon"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "mention",
+   "place": "dijon"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "scene",
+   "place": "saragossa"
+  },
+  {
+   "at": "c008-p0013",
+   "kind": "route",
+   "route": [
+    "alexandria",
+    "ebro",
+    "saragossa"
+   ],
+   "label": "Baligant’s fleet to Spain (drawn roughly)"
+  },
+  {
+   "at": "c008-p0013",
+   "kind": "mention",
+   "place": "cairo"
+  },
+  {
+   "at": "c008-p0015",
+   "kind": "mention",
+   "place": "ebro"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "roncesvalles"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "mention",
+   "place": "laon"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "scene",
+   "place": "saragossa"
+  },
+  {
+   "at": "c010-p0032",
+   "kind": "mention",
+   "place": "aix"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "blaye"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "aix"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "saragossa",
+    "roncesvalles",
+    "bordeaux",
+    "blaye",
+    "aix"
+   ],
+   "label": "The army’s way home (drawn roughly)"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "blaye"
+  }
+ ]
+}

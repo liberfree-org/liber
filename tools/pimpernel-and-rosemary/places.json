@@ -1,0 +1,330 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From London to Budapest and across the new frontier into Transylvania.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Orczy",
+ "start": "lille",
+ "view": {
+  "center": [
+   14,
+   48
+  ],
+  "zoom": 3.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "west",
+   "France and England",
+   [
+    "France",
+    "England"
+   ]
+  ],
+  [
+   "hungary",
+   "Hungary",
+   [
+    "Hungary"
+   ]
+  ],
+  [
+   "transylvania",
+   "Transylvania",
+   [
+    "Transylvania"
+   ]
+  ],
+  [
+   "romania",
+   "Bucharest",
+   [
+    "Romania"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "lille",
+   "name": "Lille",
+   "lat": 50.633,
+   "lon": 3.066,
+   "region": "France",
+   "names": [
+    "Lille"
+   ],
+   "about": "City in northern France, where Number Ten reports in the Prologue.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.501,
+   "lon": -0.177,
+   "region": "England",
+   "names": [
+    "London",
+    "Albert Hall",
+    "Lord’s",
+    "Ashley Gardens"
+   ],
+   "about": "The Albert Hall ball, Lord’s cricket ground, and Rosemary’s flat near Victoria.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.17,
+   "region": "England",
+   "names": [
+    "Folkestone"
+   ],
+   "about": "Channel port in Kent.",
+   "zoom": 7
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "lat": 47.497,
+   "lon": 19.04,
+   "region": "Hungary",
+   "names": [
+    "Budapest"
+   ],
+   "about": "The Hungarian capital on the Danube, and the Hungaria hotel.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hodmezo",
+   "name": "Hódmezö",
+   "lat": 47.05,
+   "lon": 21.65,
+   "region": "Hungary",
+   "names": [
+    "Hódmezö"
+   ],
+   "about": "Town just over the frontier in Hungary, where the cricket match is to be played. Placed roughly, from the story.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "cluj",
+   "name": "Cluj (Kolozsvár)",
+   "lat": 46.771,
+   "lon": 23.624,
+   "region": "Transylvania",
+   "names": [
+    "Cluj",
+    "Kolozsvár"
+   ],
+   "about": "The chief city of Transylvania, under Romanian rule, where General Naniescu lives in the Imreys’ town house.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kisimre",
+   "name": "Kis-Imre",
+   "lat": 46.93,
+   "lon": 23.5,
+   "region": "Transylvania",
+   "names": [
+    "Kis-Imre"
+   ],
+   "about": "The Imreys’ château. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "ujlak",
+   "name": "Ujlak",
+   "lat": 46.9,
+   "lon": 23.2,
+   "region": "Transylvania",
+   "names": [
+    "Ujlak"
+   ],
+   "about": "The Heves family estate. Placed roughly, from the story.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "apahida",
+   "name": "Apahida",
+   "lat": 46.808,
+   "lon": 23.745,
+   "region": "Transylvania",
+   "names": [
+    "Apahida"
+   ],
+   "about": "The railway station next before Cluj.",
+   "zoom": 7
+  },
+  {
+   "id": "sot",
+   "name": "Sót",
+   "lat": 47.05,
+   "lon": 22.35,
+   "region": "Transylvania",
+   "names": [
+    "Sót"
+   ],
+   "about": "Village near the frontier with a château used as a military prison. Placed roughly, from the story.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "bucharest",
+   "name": "Bucharest",
+   "lat": 44.427,
+   "lon": 26.103,
+   "region": "Romania",
+   "names": [
+    "Bucharest"
+   ],
+   "about": "The Romanian capital, seat of the King and the government.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "lille"
+  ],
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   9,
+   "Budapest had been baking all day",
+   "budapest"
+  ],
+  [
+   10,
+   "The arrival at Cluj was dreary",
+   "cluj"
+  ],
+  [
+   11,
+   "It was a week later",
+   "kisimre"
+  ],
+  [
+   27,
+   "General Naniescu and his friend",
+   "cluj"
+  ],
+  [
+   28,
+   null,
+   "kisimre"
+  ],
+  [
+   35,
+   null,
+   "cluj"
+  ],
+  [
+   37,
+   null,
+   "kisimre"
+  ],
+  [
+   38,
+   null,
+   "cluj"
+  ],
+  [
+   39,
+   null,
+   "kisimre"
+  ],
+  [
+   40,
+   "We are at Sót, my darling",
+   "sot"
+  ],
+  [
+   49,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "Then came the weary journey to Budapest",
+   [
+    "london",
+    "folkestone",
+    "budapest"
+   ],
+   "The wedding journey"
+  ],
+  [
+   10,
+   "The journey across Hungary",
+   [
+    "budapest",
+    "cluj"
+   ],
+   "By rail to Cluj"
+  ],
+  [
+   16,
+   "he would start for Bucharest",
+   [
+    "cluj",
+    "bucharest"
+   ],
+   "Jasper’s journey to the King"
+  ],
+  [
+   39,
+   "The car swung out of the gates",
+   [
+    "kisimre",
+    "cluj",
+    "sot"
+   ],
+   "The midnight express"
+  ]
+ ],
+ "mentions": [
+  [
+   18,
+   "Hódmezö was in Hungary",
+   "hodmezo"
+  ],
+  [
+   10,
+   "He rides over from Kis-Imre",
+   "kisimre"
+  ],
+  [
+   19,
+   "Ujlak is where I was born",
+   "ujlak"
+  ],
+  [
+   29,
+   "He had jumped out of the train at Apahida",
+   "apahida"
+  ]
+ ]
+}

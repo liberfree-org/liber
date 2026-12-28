@@ -1,0 +1,320 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Brittany, Paris and the seas beyond, page by page.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "start": "port-louis",
+ "view": {
+  "center": [
+   -2.5,
+   48.2
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "trail": false,
+ "groups": [
+  [
+   "brittany",
+   "Brittany",
+   [
+    "Brittany"
+   ]
+  ],
+  [
+   "france",
+   "Paris and Versailles",
+   [
+    "France"
+   ]
+  ],
+  [
+   "britain",
+   "The British coast",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "caribbean",
+   "The Caribbean and South America",
+   [
+    "Caribbean"
+   ]
+  ],
+  [
+   "russia",
+   "Russia",
+   [
+    "Russia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "port-louis",
+   "name": "Port-Louis",
+   "lat": 47.708,
+   "lon": -3.355,
+   "region": "Brittany",
+   "about": "The fortified village facing Lorient across the harbor mouth, which this translation also calls Fort Louis. The Indienne anchors here.",
+   "names": [
+    "Port Louis",
+    "Fort Louis"
+   ],
+   "major": true
+  },
+  {
+   "id": "lorient",
+   "name": "Lorient",
+   "lat": 47.748,
+   "lon": -3.37,
+   "region": "Brittany",
+   "about": "The naval port of southern Brittany, which Jones really did use.",
+   "names": [
+    "Lorient",
+    "l’Orient"
+   ],
+   "major": true
+  },
+  {
+   "id": "auray",
+   "name": "Auray",
+   "lat": 47.668,
+   "lon": -2.982,
+   "region": "Brittany",
+   "about": "The d’Aurays’ castle stands near here, above the Gulf of Morbihan. The town is real; the family and castle of the story are Dumas’s.",
+   "names": [
+    "Auray"
+   ],
+   "major": true
+  },
+  {
+   "id": "vannes",
+   "name": "Vannes",
+   "lat": 47.658,
+   "lon": -2.76,
+   "region": "Brittany",
+   "about": "The cathedral town on the Gulf of Morbihan, on the road from Paris.",
+   "names": [
+    "Vannes",
+    "Vanness"
+   ]
+  },
+  {
+   "id": "rennes",
+   "name": "Rennes",
+   "lat": 48.117,
+   "lon": -1.678,
+   "region": "Brittany",
+   "about": "The capital of Brittany.",
+   "names": [
+    "Rennes"
+   ]
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where favors are sought and fencing matches fought.",
+   "names": [
+    "Paris"
+   ],
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "France",
+   "about": "The king’s palace and seat of government.",
+   "names": [
+    "Versailles"
+   ]
+  },
+  {
+   "id": "whitehaven",
+   "name": "Whitehaven",
+   "lat": 54.549,
+   "lon": -3.589,
+   "region": "Britain",
+   "about": "A port in Cumberland, raided by Jones in 1778.",
+   "names": [
+    "Whitehaven"
+   ]
+  },
+  {
+   "id": "st-marys",
+   "name": "St. Mary’s Isle",
+   "lat": 54.822,
+   "lon": -4.05,
+   "region": "Britain",
+   "about": "The Earl of Selkirk’s house near Kirkcudbright, the target of Jones’s second raid.",
+   "names": [
+    "Earl of Selkirk"
+   ],
+   "approx": true
+  },
+  {
+   "id": "selkirk",
+   "name": "Selkirk",
+   "lat": 55.547,
+   "lon": -2.84,
+   "region": "Britain",
+   "about": "A town in the Scottish Borders.",
+   "names": [
+    "Selkirk, in Scotland",
+    "from Selkirk"
+   ]
+  },
+  {
+   "id": "port-au-prince",
+   "name": "Port-au-Prince",
+   "lat": 18.545,
+   "lon": -72.339,
+   "region": "Caribbean",
+   "about": "The chief port of Saint-Domingue, now the capital of Haiti.",
+   "names": [
+    "Port au Prince",
+    "Saint Domingo"
+   ]
+  },
+  {
+   "id": "cayenne",
+   "name": "Cayenne",
+   "lat": 4.933,
+   "lon": -52.33,
+   "region": "Caribbean",
+   "about": "Capital of French Guiana, where prisoners of state could be sent.",
+   "names": [
+    "Cayenne"
+   ]
+  },
+  {
+   "id": "basse-terre",
+   "name": "Basse-Terre",
+   "lat": 15.997,
+   "lon": -61.729,
+   "region": "Caribbean",
+   "about": "The chief town of Guadeloupe, between the sea and the Soufrière volcano.",
+   "names": [
+    "Basseterre",
+    "Guadaloupe"
+   ],
+   "major": true
+  },
+  {
+   "id": "st-petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.937,
+   "lon": 30.309,
+   "region": "Russia",
+   "about": "Catherine the Great’s capital.",
+   "names": [
+    "St. Petersburgh"
+   ]
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "port-louis"
+  ],
+  [
+   5,
+   "upon the road between Vanness and Auray",
+   "auray"
+  ],
+  [
+   21,
+   "at the port of Basseterre",
+   "basse-terre"
+  ],
+  [
+   21,
+   "arrival of such a man",
+   "st-petersburg"
+  ],
+  [
+   21,
+   "Paul arrived in Paris",
+   "paris"
+  ],
+  [
+   21,
+   "He set out for Brittany",
+   "auray"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "Thence he sailed for the coast of Scotland",
+   [
+    "whitehaven",
+    "st-marys"
+   ],
+   "Paul’s raids on the British coast"
+  ],
+  [
+   21,
+   "He set out for Brittany",
+   [
+    "paris",
+    "vannes",
+    "auray"
+   ],
+   "Paul’s last journey to Auray"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "a small cove in the roadstead",
+   "lorient"
+  ],
+  [
+   3,
+   "calling on my way at Cayenne",
+   "cayenne"
+  ],
+  [
+   6,
+   "a week since, at Paris",
+   "paris"
+  ],
+  [
+   8,
+   "he had to repair to Versailles",
+   "versailles"
+  ],
+  [
+   10,
+   "He sailed for Saint Domingo",
+   "port-au-prince"
+  ],
+  [
+   10,
+   "escaped from Selkirk",
+   "selkirk"
+  ],
+  [
+   17,
+   "set out for Rennes with Emanuel",
+   "rennes"
+  ]
+ ]
+}

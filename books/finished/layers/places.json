@@ -1,0 +1,726 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Pretoria to the eastern Transvaal, Swaziland, Zululand, and Natal.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; invented or uncertain places are put roughly, and route lines join stops without following real tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "pretoria",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   30.4,
+   -27.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.747,
+   "lon": 28.188,
+   "region": "transvaal",
+   "about": "Capital of the Transvaal, where the story opens.",
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c002-p0001",
+    "c003-p0006",
+    "c005-p0104",
+    "c006-p0001",
+    "c008-p0025",
+    "c009-p0024",
+    "c010-p0031",
+    "c019-p0010"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.74,
+   "lon": 24.76,
+   "region": "transvaal",
+   "about": "The diamond-mining town.",
+   "named": [
+    "c003-p0002",
+    "c004-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "lydenburg",
+   "name": "Lydenburg",
+   "lat": -25.097,
+   "lon": 30.446,
+   "region": "transvaal",
+   "about": "Town and district in the eastern Transvaal, now Mashishing.",
+   "named": [
+    "c002-p0001",
+    "c003-p0006",
+    "c006-p0030",
+    "c009-p0099",
+    "c010-p0002",
+    "c011-p0039"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "pilgrims",
+   "name": "Pilgrim’s Rest",
+   "lat": -24.897,
+   "lon": 30.758,
+   "region": "transvaal",
+   "about": "A small gold-mining settlement.",
+   "major": true,
+   "named": [
+    "c003-p0013",
+    "c004-p0019",
+    "c006-p0014",
+    "c009-p0022",
+    "c011-p0039"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": -24.75,
+   "lon": 30.87,
+   "region": "transvaal",
+   "about": "Marnham’s marble house, an invented place. Its position is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0032",
+    "c004-p0003",
+    "c005-p0018",
+    "c007-p0052",
+    "c008-p0037",
+    "c009-p0063",
+    "c019-p0003",
+    "c021-p0037",
+    "c023-p0055"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "oliphant",
+   "name": "Oliphant’s River",
+   "lat": -24.5,
+   "lon": 30.65,
+   "region": "transvaal",
+   "about": "River bordering Sekukuni’s country. The point for the ford is rough.",
+   "approx": true,
+   "named": [
+    "c004-p0041",
+    "c009-p0085",
+    "c010-p0033",
+    "c012-p0054"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "barberton",
+   "name": "Barberton",
+   "lat": -25.787,
+   "lon": 31.053,
+   "region": "transvaal",
+   "about": "Gold-field town in the eastern Transvaal.",
+   "named": [
+    "c005-p0046",
+    "c009-p0099",
+    "c011-p0040"
+   ],
+   "first": "c005-p0046"
+  },
+  {
+   "id": "crocodile",
+   "name": "Crocodile River drift",
+   "lat": -25.5,
+   "lon": 31.2,
+   "region": "swazi",
+   "about": "Crossing on the way into Swaziland. The point is rough.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0051",
+    "c011-p0008"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "swazikraal",
+   "name": "Swazi king’s kraal",
+   "lat": -26.45,
+   "lon": 31.2,
+   "region": "swazi",
+   "about": "The royal town in Swaziland, now Eswatini. The point is rough.",
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "delagoa",
+   "name": "Delagoa Bay",
+   "lat": -25.97,
+   "lon": 32.6,
+   "region": "swazi",
+   "about": "Portuguese harbor, now Maputo.",
+   "named": [
+    "c003-p0009",
+    "c006-p0020",
+    "c010-p0021"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "nongoma",
+   "name": "Nongoma",
+   "lat": -27.893,
+   "lon": 31.645,
+   "region": "zulu",
+   "about": "Uplands in northern Zululand.",
+   "named": [
+    "c012-p0014",
+    "c013-p0073"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "kloof",
+   "name": "The Black Kloof",
+   "lat": -28.0,
+   "lon": 31.38,
+   "region": "zulu",
+   "about": "Zikali’s gorge, placed by the book at the foot of the Ceza stronghold. The point is rough.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0028",
+    "c011-p0071",
+    "c012-p0001",
+    "c013-p0029",
+    "c014-p0075",
+    "c015-p0004",
+    "c016-p0043",
+    "c018-p0034",
+    "c020-p0034",
+    "c021-p0003",
+    "c022-p0024",
+    "c023-p0020",
+    "c024-p0006"
+   ],
+   "first": "c008-p0028"
+  },
+  {
+   "id": "ulundi",
+   "name": "Ulundi",
+   "lat": -28.32,
+   "lon": 31.42,
+   "region": "zulu",
+   "about": "Cetewayo’s royal town.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c012-p0001",
+    "c013-p0043",
+    "c014-p0001",
+    "c015-p0007",
+    "c016-p0037",
+    "c017-p0033",
+    "c018-p0008",
+    "c019-p0015",
+    "c020-p0001",
+    "c021-p0010",
+    "c022-p0039",
+    "c024-p0003"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "bones",
+   "name": "The Valley of Bones",
+   "lat": -28.27,
+   "lon": 31.47,
+   "region": "zulu",
+   "about": "A place of execution in the hills above Ulundi. The point is rough.",
+   "approx": true,
+   "named": [
+    "c014-p0058",
+    "c015-h",
+    "c016-p0010",
+    "c017-p0070",
+    "c018-p0077",
+    "c019-p0042",
+    "c020-p0024",
+    "c022-p0041",
+    "c023-p0016",
+    "c024-p0003"
+   ],
+   "first": "c014-p0058"
+  },
+  {
+   "id": "ingome",
+   "name": "Ingome Forest",
+   "lat": -27.83,
+   "lon": 31.4,
+   "region": "zulu",
+   "about": "Wooded hill country in northern Zululand, now Ngome.",
+   "approx": true,
+   "named": [
+    "c022-p0054",
+    "c024-p0003"
+   ],
+   "first": "c022-p0054"
+  },
+  {
+   "id": "isandlwana",
+   "name": "Isandhlwana",
+   "lat": -28.358,
+   "lon": 30.652,
+   "region": "zulu",
+   "about": "The mountain and battlefield of January 1879, now spelled Isandlwana.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c016-p0032",
+    "c018-p0068",
+    "c019-h",
+    "c020-p0005",
+    "c023-p0019"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "rorke",
+   "name": "Rorke’s Drift",
+   "lat": -28.359,
+   "lon": 30.535,
+   "region": "natal",
+   "about": "Mission station and river crossing on the Buffalo River.",
+   "named": [
+    "c019-p0013"
+   ],
+   "first": "c019-p0013"
+  },
+  {
+   "id": "helpmakaar",
+   "name": "Helpmakaar",
+   "lat": -28.45,
+   "lon": 30.42,
+   "region": "natal",
+   "about": "Highland post in Natal where a British column gathered.",
+   "named": [
+    "c019-p0013"
+   ],
+   "first": "c019-p0013"
+  },
+  {
+   "id": "middledrift",
+   "name": "Middle Drift",
+   "lat": -28.92,
+   "lon": 30.98,
+   "region": "natal",
+   "about": "A ford on the Tugela River, between Zululand and Natal. The point is rough.",
+   "approx": true,
+   "named": [
+    "c019-p0001"
+   ],
+   "first": "c018-p0068"
+  },
+  {
+   "id": "jazi",
+   "name": "Kraal Jazi, Eshowe",
+   "lat": -28.89,
+   "lon": 31.45,
+   "region": "zulu",
+   "about": "The kraal near Eshowe whose name means “Finished.”",
+   "named": [
+    "c001-p0003",
+    "c024-h"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": -27.758,
+   "lon": 29.932,
+   "region": "natal",
+   "about": "Town in northern Natal.",
+   "named": [
+    "c023-p0049"
+   ],
+   "first": "c023-p0049"
+  },
+  {
+   "id": "howick",
+   "name": "Howick",
+   "lat": -29.478,
+   "lon": 30.23,
+   "region": "natal",
+   "about": "Village in the Natal midlands.",
+   "named": [
+    "c019-p0008",
+    "c023-p0050"
+   ],
+   "first": "c019-p0008"
+  },
+  {
+   "id": "maritzburg",
+   "name": "Maritzburg",
+   "lat": -29.6,
+   "lon": 30.38,
+   "region": "natal",
+   "about": "Pietermaritzburg, capital of Natal.",
+   "major": true,
+   "named": [
+    "c007-p0060",
+    "c019-p0007",
+    "c021-p0022",
+    "c023-p0050"
+   ],
+   "first": "c007-p0060"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.029,
+   "region": "natal",
+   "about": "The port of Natal.",
+   "named": [
+    "c002-p0021",
+    "c003-p0006",
+    "c019-p0055",
+    "c023-p0053"
+   ],
+   "first": "c002-p0021"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "pretoria"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "kimberley"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "pretoria"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "delagoa"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "scene",
+   "place": "pilgrims"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "route",
+   "route": [
+    "pretoria",
+    "pilgrims",
+    "temple"
+   ],
+   "label": "After buffalo"
+  },
+  {
+   "at": "c003-p0013",
+   "kind": "mention",
+   "place": "pilgrims"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "scene",
+   "place": "oliphant"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "route",
+   "route": [
+    "temple",
+    "oliphant"
+   ],
+   "label": "To the Oliphant’s River"
+  },
+  {
+   "at": "c004-p0093",
+   "kind": "route",
+   "route": [
+    "oliphant",
+    "temple"
+   ],
+   "label": "The retreat"
+  },
+  {
+   "at": "c004-p0097",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c005-p0046",
+   "kind": "mention",
+   "place": "barberton"
+  },
+  {
+   "at": "c009-p0099",
+   "kind": "mention",
+   "place": "lydenburg"
+  },
+  {
+   "at": "c010-p0051",
+   "kind": "route",
+   "route": [
+    "temple",
+    "crocodile"
+   ],
+   "label": "The flight south"
+  },
+  {
+   "at": "c010-p0052",
+   "kind": "scene",
+   "place": "crocodile"
+  },
+  {
+   "at": "c011-p0019",
+   "kind": "route",
+   "route": [
+    "crocodile",
+    "swazikraal"
+   ],
+   "label": "Through Swaziland"
+  },
+  {
+   "at": "c011-p0038",
+   "kind": "scene",
+   "place": "swazikraal"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "kloof"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "swazikraal",
+    "nongoma",
+    "kloof"
+   ],
+   "label": "Into Zululand"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "mention",
+   "place": "kloof"
+  },
+  {
+   "at": "c013-p0069",
+   "kind": "route",
+   "route": [
+    "kloof",
+    "nongoma",
+    "ulundi"
+   ],
+   "label": "Under guard to Ulundi"
+  },
+  {
+   "at": "c013-p0073",
+   "kind": "scene",
+   "place": "nongoma"
+  },
+  {
+   "at": "c013-p0078",
+   "kind": "scene",
+   "place": "ulundi"
+  },
+  {
+   "at": "c015-p0054",
+   "kind": "scene",
+   "place": "bones"
+  },
+  {
+   "at": "c018-p0015",
+   "kind": "scene",
+   "place": "ulundi"
+  },
+  {
+   "at": "c018-p0068",
+   "kind": "route",
+   "route": [
+    "ulundi",
+    "middledrift"
+   ],
+   "label": "Out of Zululand"
+  },
+  {
+   "at": "c018-p0078",
+   "kind": "scene",
+   "place": "middledrift"
+  },
+  {
+   "at": "c019-p0007",
+   "kind": "scene",
+   "place": "maritzburg"
+  },
+  {
+   "at": "c019-p0007",
+   "kind": "route",
+   "route": [
+    "middledrift",
+    "maritzburg"
+   ],
+   "label": "To Maritzburg"
+  },
+  {
+   "at": "c019-p0013",
+   "kind": "scene",
+   "place": "helpmakaar"
+  },
+  {
+   "at": "c019-p0013",
+   "kind": "route",
+   "route": [
+    "maritzburg",
+    "helpmakaar",
+    "rorke",
+    "isandlwana"
+   ],
+   "label": "With the invading column"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "scene",
+   "place": "isandlwana"
+  },
+  {
+   "at": "c019-p0043",
+   "kind": "mention",
+   "place": "rorke"
+  },
+  {
+   "at": "c019-p0055",
+   "kind": "mention",
+   "place": "durban"
+  },
+  {
+   "at": "c020-p0012",
+   "kind": "scene",
+   "place": "kloof"
+  },
+  {
+   "at": "c021-p0022",
+   "kind": "mention",
+   "place": "maritzburg"
+  },
+  {
+   "at": "c022-p0054",
+   "kind": "mention",
+   "place": "ingome"
+  },
+  {
+   "at": "c023-p0049",
+   "kind": "route",
+   "route": [
+    "kloof",
+    "newcastle",
+    "howick",
+    "maritzburg"
+   ],
+   "label": "To Maritzburg"
+  },
+  {
+   "at": "c023-p0049",
+   "kind": "mention",
+   "place": "newcastle"
+  },
+  {
+   "at": "c023-p0050",
+   "kind": "scene",
+   "place": "howick"
+  },
+  {
+   "at": "c023-p0052",
+   "kind": "scene",
+   "place": "maritzburg"
+  },
+  {
+   "at": "c024-p0017",
+   "kind": "scene",
+   "place": "jazi"
+  }
+ ]
+}

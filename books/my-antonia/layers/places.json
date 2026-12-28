@@ -1,0 +1,460 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Jim’s Nebraska, and the places his people came from and went to.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "black-hawk",
+ "trail": false,
+ "author": "Cather",
+ "view": {
+  "world": true,
+  "center": [
+   -98,
+   42
+  ],
+  "zoom": 2.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "virginia",
+   "name": "Virginia (the Blue Ridge)",
+   "lat": 38.5,
+   "lon": -78.4,
+   "region": "East",
+   "about": "Jim’s first home, and his grandparents’ before they went west.",
+   "approx": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0007",
+    "c007-p0016",
+    "c012-p0033",
+    "c013-p0008",
+    "c014-p0015",
+    "c015-p0004",
+    "c016-p0003",
+    "c018-p0027",
+    "c021-p0001",
+    "c031-p0008",
+    "c044-p0062"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "black-hawk",
+   "name": "Black Hawk",
+   "lat": 40.09,
+   "lon": -98.52,
+   "region": "Nebraska",
+   "about": "The little prairie town of the story, modeled on Red Cloud, Nebraska. The farms lie some miles out.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c005-p0004",
+    "c006-p0013",
+    "c007-p0009",
+    "c008-p0008",
+    "c012-p0001",
+    "c015-p0002",
+    "c018-p0019",
+    "c019-p0001",
+    "c020-p0003",
+    "c022-p0015",
+    "c025-p0001",
+    "c026-p0004",
+    "c027-p0009",
+    "c028-p0028",
+    "c029-p0001",
+    "c030-p0024",
+    "c031-p0001",
+    "c032-p0003",
+    "c033-p0001",
+    "c035-p0003",
+    "c036-p0013",
+    "c037-p0021",
+    "c038-p0005",
+    "c039-p0001",
+    "c041-p0005",
+    "c046-p0001",
+    "c048-p0012",
+    "c051-p0090",
+    "c052-p0017",
+    "c053-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln",
+   "lat": 40.81,
+   "lon": -96.7,
+   "region": "Nebraska",
+   "about": "The state capital and home of the University of Nebraska.",
+   "named": [
+    "c028-p0039",
+    "c041-p0001",
+    "c042-p0008",
+    "c043-p0001",
+    "c044-p0001",
+    "c046-p0001",
+    "c048-p0009"
+   ],
+   "first": "c028-p0039"
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha",
+   "lat": 41.26,
+   "lon": -95.94,
+   "region": "Nebraska",
+   "about": "Nebraska’s big city, where Black Hawk people go on business.",
+   "named": [
+    "c028-p0023",
+    "c031-p0004",
+    "c035-p0003",
+    "c036-p0017",
+    "c039-p0001"
+   ],
+   "first": "c028-p0023"
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings",
+   "lat": 40.59,
+   "lon": -98.39,
+   "region": "Nebraska",
+   "about": "A railroad town north of Red Cloud.",
+   "named": [
+    "c051-p0005",
+    "c053-p0001"
+   ],
+   "first": "c051-p0005"
+  },
+  {
+   "id": "wilber",
+   "name": "Wilber",
+   "lat": 40.48,
+   "lon": -96.96,
+   "region": "Nebraska",
+   "about": "A town with many Czech settlers.",
+   "named": [
+    "c036-p0021",
+    "c051-p0019",
+    "c052-p0002"
+   ],
+   "first": "c036-p0021"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "East",
+   "about": "The great railroad junction between East and West.",
+   "named": [
+    "c005-p0002",
+    "c012-p0030",
+    "c013-p0014",
+    "c018-p0027",
+    "c031-p0006",
+    "c039-p0020",
+    "c043-p0001",
+    "c051-p0077"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "East",
+   "about": "Where Jim lives as a grown man, and the immigrants’ usual port of arrival.",
+   "named": [
+    "c003-p0002",
+    "c013-p0014",
+    "c014-p0024",
+    "c036-p0024",
+    "c043-p0001",
+    "c049-p0004",
+    "c052-p0035"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "East",
+   "about": "Where Jim joins Cleric to study at Harvard.",
+   "named": [
+    "c033-p0011",
+    "c044-p0062"
+   ],
+   "first": "c033-p0011"
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.58,
+   "region": "West",
+   "about": "A big rail center southeast of Nebraska.",
+   "named": [
+    "c031-p0006",
+    "c032-p0003",
+    "c039-p0019"
+   ],
+   "first": "c031-p0006"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.74,
+   "lon": -104.99,
+   "region": "West",
+   "about": "The nearest big city to the west.",
+   "named": [
+    "c036-p0017",
+    "c039-p0014",
+    "c047-p0004",
+    "c048-p0010",
+    "c052-p0012"
+   ],
+   "first": "c036-p0017"
+  },
+  {
+   "id": "salt-lake",
+   "name": "Salt Lake City",
+   "lat": 40.76,
+   "lon": -111.89,
+   "region": "West",
+   "about": "A city in Utah founded by the Mormons.",
+   "named": [
+    "c046-p0010",
+    "c051-p0001"
+   ],
+   "first": "c046-p0010"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.77,
+   "lon": -122.42,
+   "region": "West",
+   "about": "The big port of California.",
+   "named": [
+    "c046-p0010",
+    "c051-p0002"
+   ],
+   "first": "c046-p0010"
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "lat": 47.61,
+   "lon": -122.33,
+   "region": "North",
+   "about": "The port for ships bound to Alaska.",
+   "named": [
+    "c046-p0006"
+   ],
+   "first": "c046-p0006"
+  },
+  {
+   "id": "skagway",
+   "name": "Skagway",
+   "lat": 59.46,
+   "lon": -135.31,
+   "region": "North",
+   "about": "The landing place in Alaska for the trail over the Chilkoot Pass.",
+   "named": [
+    "c046-p0008"
+   ],
+   "first": "c046-p0008"
+  },
+  {
+   "id": "circle-city",
+   "name": "Circle City",
+   "lat": 65.83,
+   "lon": -144.06,
+   "region": "North",
+   "about": "A mining town on the Yukon River in Alaska.",
+   "named": [
+    "c046-p0008"
+   ],
+   "first": "c046-p0008"
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson City",
+   "lat": 64.06,
+   "lon": -139.43,
+   "region": "North",
+   "about": "The boomtown of the Klondike Gold Rush, in Canada’s Yukon.",
+   "named": [
+    "c046-p0008"
+   ],
+   "first": "c046-p0008"
+  },
+  {
+   "id": "bohemia",
+   "name": "Bohemia",
+   "lat": 49.9,
+   "lon": 14.5,
+   "region": "Europe",
+   "about": "The Shimerdas’ homeland, now the western part of the Czech Republic.",
+   "approx": true,
+   "named": [
+    "c010-p0013",
+    "c014-p0022",
+    "c019-p0031",
+    "c021-p0016",
+    "c030-p0006",
+    "c051-p0001",
+    "c052-p0015"
+   ],
+   "first": "c010-p0013"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.21,
+   "lon": 16.37,
+   "region": "Europe",
+   "about": "The capital of Austria, which then ruled Bohemia.",
+   "named": [
+    "c019-p0017",
+    "c052-p0015"
+   ],
+   "first": "c019-p0017"
+  },
+  {
+   "id": "ukraine",
+   "name": "The Ukraine",
+   "lat": 49.5,
+   "lon": 31.5,
+   "region": "Europe",
+   "about": "Jim’s name for the country Pavel and Peter left.",
+   "approx": true,
+   "named": [
+    "c012-p0033"
+   ],
+   "first": "c012-p0033"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "black-hawk"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "virginia",
+    "chicago",
+    "black-hawk"
+   ],
+   "label": "Jim’s journey west from Virginia"
+  },
+  {
+   "at": "c012-p0033",
+   "kind": "mention",
+   "place": "ukraine"
+  },
+  {
+   "at": "c014-p0024",
+   "kind": "mention",
+   "place": "bohemia"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "lincoln"
+  },
+  {
+   "at": "c044-p0062",
+   "kind": "route",
+   "route": [
+    "lincoln",
+    "black-hawk",
+    "virginia",
+    "boston"
+   ],
+   "label": "Jim goes east, by way of home and Virginia"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "black-hawk"
+  },
+  {
+   "at": "c046-p0008",
+   "kind": "route",
+   "route": [
+    "seattle",
+    "skagway",
+    "dawson"
+   ],
+   "label": "Tiny’s way to the gold fields (by way of Circle City)"
+  },
+  {
+   "at": "c046-p0008",
+   "kind": "mention",
+   "place": "circle-city"
+  },
+  {
+   "at": "c046-p0010",
+   "kind": "mention",
+   "place": "san-francisco"
+  },
+  {
+   "at": "c051-p0005",
+   "kind": "scene",
+   "place": "hastings"
+  },
+  {
+   "at": "c051-p0005",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "hastings"
+   ],
+   "label": "Jim’s way east from San Francisco"
+  },
+  {
+   "at": "c053-p0009",
+   "kind": "scene",
+   "place": "black-hawk"
+  }
+ ]
+}

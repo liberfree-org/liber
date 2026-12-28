@@ -1,0 +1,996 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places of the poem",
+ "description": "Where the stories happen, from Thebes and Crete to Troy and Rome.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand. Many places are legendary, and some are only roughly placed. Colchis, Babylon, Ethiopia, and Scythia lie beyond the edges of this map.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "thebes",
+ "trail": false,
+ "author": "Ovid",
+ "view": {
+  "center": [
+   20.5,
+   38.6
+  ],
+  "zoom": 4.4,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.32,
+   "lon": 23.32,
+   "region": "Greece",
+   "about": "The city Cadmus founds in Boeotia, and the home of many stories in Books 3 to 6.",
+   "major": true,
+   "named": [
+    "c024-p0001",
+    "c026-p0005",
+    "c033-p0002",
+    "c034-h",
+    "c041-p0002",
+    "c055-p0003",
+    "c060-p0002",
+    "c067-p0002",
+    "c084-p0004",
+    "c087-p0001",
+    "c108-p0004",
+    "c115-p0006",
+    "c140-p0058"
+   ],
+   "first": "c019-p0003"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.97,
+   "lon": 23.73,
+   "region": "Greece",
+   "about": "The city of Minerva, and of Theseus and his father Aegeus.",
+   "major": true,
+   "named": [
+    "c006-p0015",
+    "c017-p0002",
+    "c018-p0002",
+    "c051-p0005",
+    "c052-p0002",
+    "c054-p0010",
+    "c060-p0003",
+    "c061-p0002",
+    "c065-p0001",
+    "c069-p0004",
+    "c070-p0010",
+    "c072-p0002",
+    "c110-p0014"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.48,
+   "lon": 22.5,
+   "region": "Greece",
+   "about": "Apollo’s great oracle on the slopes of Parnassus.",
+   "named": [
+    "c019-p0003",
+    "c085-p0002",
+    "c093-p0003",
+    "c102-p0003",
+    "c104-p0002",
+    "c144-p0003"
+   ],
+   "first": "c019-p0003"
+  },
+  {
+   "id": "parnassus",
+   "name": "Mount Parnassus",
+   "lat": 38.54,
+   "lon": 22.62,
+   "region": "Greece",
+   "about": "The mountain above Delphi, where the flood’s two survivors come to rest.",
+   "named": [
+    "c006-p0015",
+    "c007-p0003",
+    "c010-p0017",
+    "c042-p0002",
+    "c102-p0001"
+   ],
+   "first": "c006-p0015"
+  },
+  {
+   "id": "helicon",
+   "name": "Mount Helicon",
+   "lat": 38.32,
+   "lon": 22.83,
+   "region": "Greece",
+   "about": "The mountain of the Muses, with their sacred spring.",
+   "named": [
+    "c010-p0017",
+    "c041-p0001",
+    "c053-p0002",
+    "c071-p0027"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "corinth",
+   "name": "Corinth",
+   "lat": 37.91,
+   "lon": 22.88,
+   "region": "Greece",
+   "about": "The city on the isthmus where Medea’s life with Jason ends.",
+   "named": [
+    "c010-p0019",
+    "c060-p0002",
+    "c064-p0001",
+    "c065-p0001"
+   ],
+   "first": "c010-p0019"
+  },
+  {
+   "id": "megara",
+   "name": "Megara",
+   "lat": 38.0,
+   "lon": 23.34,
+   "region": "Greece",
+   "about": "The city of King Nisus, besieged by Minos.",
+   "named": [
+    "c068-p0001"
+   ],
+   "first": "c068-p0001"
+  },
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.63,
+   "lon": 22.72,
+   "region": "Greece",
+   "about": "An old city of the Peloponnese, home of Perseus’s family.",
+   "named": [
+    "c010-p0019",
+    "c036-p0002",
+    "c040-p0008",
+    "c060-p0002",
+    "c140-p0003"
+   ],
+   "first": "c010-p0019"
+  },
+  {
+   "id": "arcadia",
+   "name": "Arcadia",
+   "lat": 37.6,
+   "lon": 22.2,
+   "region": "Greece",
+   "about": "The mountain country of nymphs, shepherds, and Pan.",
+   "approx": true,
+   "named": [
+    "c006-p0001",
+    "c009-p0001",
+    "c013-p0002",
+    "c062-p0002",
+    "c081-p0006",
+    "c140-p0043"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "calydon",
+   "name": "Calydon",
+   "lat": 38.37,
+   "lon": 21.53,
+   "region": "Greece",
+   "about": "The city in Aetolia ravaged by Diana’s boar.",
+   "named": [
+    "c060-p0002",
+    "c071-p0004",
+    "c075-p0002",
+    "c079-p0002",
+    "c081-p0002"
+   ],
+   "first": "c060-p0002"
+  },
+  {
+   "id": "oete",
+   "name": "Mount Oeta",
+   "lat": 38.8,
+   "lon": 22.3,
+   "region": "Greece",
+   "about": "The mountain where Hercules builds his last fire.",
+   "named": [
+    "c010-p0017",
+    "c081-p0004",
+    "c082-p0002",
+    "c083-p0001"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "tempe",
+   "name": "Vale of Tempe",
+   "lat": 39.88,
+   "lon": 22.6,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "The green gorge of the river Peneus in Thessaly.",
+   "named": [
+    "c007-p0001",
+    "c008-p0002",
+    "c063-p0010",
+    "c064-p0010"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "olympus",
+   "name": "Mount Olympus",
+   "lat": 40.08,
+   "lon": 22.35,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "The highest mountain in Greece, the traditional home of the gods.",
+   "named": [
+    "c010-p0017",
+    "c058-p0003",
+    "c063-p0010"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "iolcos",
+   "name": "Iolcos",
+   "lat": 39.37,
+   "lon": 22.94,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "Jason’s city in Thessaly, ruled by his uncle Pelias.",
+   "approx": true,
+   "named": []
+  },
+  {
+   "id": "trachis",
+   "name": "Trachis",
+   "lat": 38.8,
+   "lon": 22.53,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "The city of King Ceyx, near the foot of Mount Oeta.",
+   "approx": true,
+   "named": [
+    "c102-p0002",
+    "c103-p0001",
+    "c104-p0011"
+   ],
+   "first": "c102-p0002"
+  },
+  {
+   "id": "thrace",
+   "name": "Thrace",
+   "lat": 41.2,
+   "lon": 25.5,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "The wild northern land of Tereus, Boreas, and Orpheus.",
+   "approx": true,
+   "named": [
+    "c042-p0001",
+    "c054-p0012",
+    "c060-p0001",
+    "c061-p0003",
+    "c081-p0006",
+    "c091-p0002",
+    "c097-p0001",
+    "c098-h",
+    "c115-p0012",
+    "c117-p0001",
+    "c119-p0002"
+   ],
+   "first": "c042-p0001"
+  },
+  {
+   "id": "illyria",
+   "name": "Illyria",
+   "lat": 42.4,
+   "lon": 18.8,
+   "region": "Thessaly, Thrace, and the north",
+   "about": "The coast to the northwest, where Cadmus ends his wanderings.",
+   "approx": true,
+   "named": [
+    "c035-p0002"
+   ],
+   "first": "c035-p0002"
+  },
+  {
+   "id": "delos",
+   "name": "Delos",
+   "lat": 37.4,
+   "lon": 25.27,
+   "region": "The islands",
+   "about": "The small island where Latona gave birth to Apollo and Diana.",
+   "named": [
+    "c025-p0004",
+    "c055-p0004",
+    "c057-p0002",
+    "c070-p0005",
+    "c085-p0002",
+    "c119-p0001",
+    "c141-p0004"
+   ],
+   "first": "c025-p0004"
+  },
+  {
+   "id": "crete",
+   "name": "Crete (Cnossos)",
+   "lat": 35.3,
+   "lon": 25.16,
+   "region": "The islands",
+   "about": "The island of King Minos and the Labyrinth.",
+   "major": true,
+   "named": [
+    "c018-p0001",
+    "c063-p0010",
+    "c065-p0001",
+    "c068-p0011",
+    "c069-p0002",
+    "c090-p0002",
+    "c115-p0023",
+    "c119-p0012",
+    "c141-p0004"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus (Paphos)",
+   "lat": 34.76,
+   "lon": 32.42,
+   "region": "The islands",
+   "about": "Venus’s island, home of Pygmalion and Adonis.",
+   "named": [
+    "c095-p0005",
+    "c096-p0008",
+    "c135-p0006",
+    "c136-p0006"
+   ],
+   "first": "c095-p0002"
+  },
+  {
+   "id": "naxos",
+   "name": "Naxos",
+   "lat": 37.08,
+   "lon": 25.45,
+   "region": "The islands",
+   "about": "The largest of the Cyclades, where Bacchus asks sailors to take him.",
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "seriphos",
+   "name": "Seriphos",
+   "lat": 37.15,
+   "lon": 24.5,
+   "region": "The islands",
+   "about": "The island where Perseus grew up.",
+   "named": [
+    "c040-p0023",
+    "c041-p0002"
+   ],
+   "first": "c040-p0023"
+  },
+  {
+   "id": "aegina",
+   "name": "Aegina",
+   "lat": 37.75,
+   "lon": 23.45,
+   "region": "The islands",
+   "about": "King Aeacus’s island, emptied by plague.",
+   "named": [
+    "c054-p0013",
+    "c065-p0001",
+    "c066-p0016"
+   ],
+   "first": "c054-p0013"
+  },
+  {
+   "id": "lemnos",
+   "name": "Lemnos",
+   "lat": 39.92,
+   "lon": 25.2,
+   "region": "The islands",
+   "about": "The island where Philoctetes was left with Hercules’s arrows.",
+   "named": [
+    "c115-p0020",
+    "c117-p0002"
+   ],
+   "first": "c115-p0020"
+  },
+  {
+   "id": "samos",
+   "name": "Samos",
+   "lat": 37.75,
+   "lon": 26.83,
+   "region": "The islands",
+   "about": "The birthplace of Pythagoras.",
+   "named": [
+    "c070-p0005",
+    "c140-p0006"
+   ],
+   "first": "c070-p0005"
+  },
+  {
+   "id": "rhodes",
+   "name": "Rhodes",
+   "lat": 36.2,
+   "lon": 28.0,
+   "region": "The islands",
+   "about": "A great island off Asia Minor.",
+   "named": [
+    "c064-p0010",
+    "c113-p0006"
+   ],
+   "first": "c064-p0010"
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 39.957,
+   "lon": 26.24,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "The city by the Hellespont, besieged by the Greeks for ten years.",
+   "major": true,
+   "named": [
+    "c054-p0012",
+    "c071-p0008",
+    "c083-p0002",
+    "c100-h",
+    "c105-p0001",
+    "c106-h",
+    "c107-p0001",
+    "c108-p0002",
+    "c111-p0005",
+    "c114-p0002",
+    "c115-p0002",
+    "c117-p0002",
+    "c118-p0001",
+    "c119-p0002",
+    "c123-p0002",
+    "c125-p0004",
+    "c126-p0004",
+    "c131-p0001",
+    "c133-h",
+    "c140-p0017",
+    "c145-p0003",
+    "c146-p0003"
+   ],
+   "first": "c054-p0012"
+  },
+  {
+   "id": "lycia",
+   "name": "Lycia",
+   "lat": 36.36,
+   "lon": 29.32,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "A land of southwest Asia Minor, where Latona asks for a drink of water.",
+   "approx": true,
+   "named": [
+    "c031-p0003",
+    "c057-h",
+    "c058-p0002",
+    "c108-p0004",
+    "c115-p0013"
+   ],
+   "first": "c031-p0003"
+  },
+  {
+   "id": "sardis",
+   "name": "Sardis and the Pactolus",
+   "lat": 38.49,
+   "lon": 28.04,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "The capital of Lydia, on the gold-bearing river Pactolus.",
+   "named": [
+    "c010-p0017",
+    "c099-p0002",
+    "c100-p0002"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "phrygia",
+   "name": "Phrygia",
+   "lat": 39.2,
+   "lon": 30.5,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "The inland country of Asia Minor, home of Midas and of Baucis and Philemon.",
+   "approx": true,
+   "named": [
+    "c055-p0002",
+    "c058-p0001",
+    "c060-p0021",
+    "c069-p0004",
+    "c074-p0003",
+    "c096-p0002",
+    "c099-p0002",
+    "c100-p0002",
+    "c104-p0002",
+    "c115-p0022",
+    "c118-p0002",
+    "c133-p0002"
+   ],
+   "first": "c055-p0002"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre",
+   "lat": 33.27,
+   "lon": 35.19,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "The Phoenician port of King Agenor, father of Europa and Cadmus.",
+   "named": [
+    "c006-p0016",
+    "c018-p0003",
+    "c054-p0009",
+    "c055-p0009",
+    "c067-p0002",
+    "c085-p0003",
+    "c093-p0007",
+    "c095-p0002",
+    "c129-p0004",
+    "c140-p0038"
+   ],
+   "first": "c006-p0016"
+  },
+  {
+   "id": "memphis",
+   "name": "The Nile",
+   "lat": 30.05,
+   "lon": 31.23,
+   "region": "Troy, Asia Minor, and the east",
+   "about": "The river of Egypt, where Io’s wandering ends.",
+   "approx": true,
+   "named": [
+    "c006-p0021",
+    "c008-p0001",
+    "c009-p0005",
+    "c010-p0020",
+    "c040-p0018",
+    "c044-p0002",
+    "c090-p0003",
+    "c145-p0002"
+   ],
+   "first": "c006-p0021"
+  },
+  {
+   "id": "enna",
+   "name": "Enna",
+   "lat": 37.57,
+   "lon": 14.28,
+   "region": "Italy and Sicily",
+   "about": "The hill town in the middle of Sicily, near the meadow where Proserpine gathers flowers.",
+   "named": [
+    "c046-p0001"
+   ],
+   "first": "c046-p0001"
+  },
+  {
+   "id": "etna",
+   "name": "Mount Etna",
+   "lat": 37.75,
+   "lon": 14.99,
+   "region": "Italy and Sicily",
+   "about": "The volcano of Sicily, said to lie on top of a giant.",
+   "named": [
+    "c010-p0017",
+    "c045-p0003",
+    "c048-p0002",
+    "c120-p0003",
+    "c122-p0002",
+    "c127-p0002",
+    "c140-p0044"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "ortygia",
+   "name": "Ortygia (Syracuse)",
+   "lat": 37.06,
+   "lon": 15.29,
+   "region": "Italy and Sicily",
+   "about": "The island in the harbor of Syracuse where Arethusa’s spring rises.",
+   "named": [
+    "c048-p0006",
+    "c051-p0004",
+    "c140-p0044"
+   ],
+   "first": "c048-p0006"
+  },
+  {
+   "id": "strait",
+   "name": "Scylla and Charybdis",
+   "lat": 38.25,
+   "lon": 15.65,
+   "region": "Italy and Sicily",
+   "about": "The strait between Italy and Sicily, the traditional place of the two sea perils.",
+   "approx": true,
+   "named": [
+    "c062-p0003",
+    "c068-p0013",
+    "c119-p0014",
+    "c123-p0002"
+   ],
+   "first": "c062-p0003"
+  },
+  {
+   "id": "cumae",
+   "name": "Cumae",
+   "lat": 40.85,
+   "lon": 14.05,
+   "region": "Italy and Sicily",
+   "about": "The old Greek town near Naples, home of the Sibyl.",
+   "named": [
+    "c125-p0002",
+    "c126-p0003"
+   ],
+   "first": "c123-p0003"
+  },
+  {
+   "id": "pithecusa",
+   "name": "Pithecusa (Ischia)",
+   "lat": 40.73,
+   "lon": 13.9,
+   "region": "Italy and Sicily",
+   "about": "An island off Naples; its name was linked to the Greek word for ape.",
+   "named": [
+    "c124-p0001"
+   ],
+   "first": "c124-p0001"
+  },
+  {
+   "id": "latium",
+   "name": "Latium",
+   "lat": 41.75,
+   "lon": 12.6,
+   "region": "Italy and Sicily",
+   "about": "The country around the mouth of the Tiber where the Trojans settle.",
+   "approx": true,
+   "named": [
+    "c011-p0001",
+    "c045-p0003",
+    "c122-p0002",
+    "c123-p0002",
+    "c129-p0001",
+    "c130-p0001",
+    "c133-p0002",
+    "c134-p0001",
+    "c137-h",
+    "c144-p0003"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.49,
+   "region": "Italy and Sicily",
+   "about": "The city the poem ends in.",
+   "major": true,
+   "named": [
+    "c006-p0006",
+    "c007-p0007",
+    "c027-p0004",
+    "c032-p0003",
+    "c134-p0002",
+    "c137-p0002",
+    "c138-p0003",
+    "c140-p0001",
+    "c141-p0002",
+    "c143-p0001",
+    "c144-h",
+    "c145-p0002",
+    "c146-p0003",
+    "c147-p0002"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "crotona",
+   "name": "Crotona",
+   "lat": 39.08,
+   "lon": 17.12,
+   "region": "Italy and Sicily",
+   "about": "The Greek city in southern Italy where Pythagoras taught.",
+   "named": [
+    "c140-p0002"
+   ],
+   "first": "c140-p0002"
+  },
+  {
+   "id": "epidaurus",
+   "name": "Epidaurus",
+   "lat": 37.63,
+   "lon": 23.16,
+   "region": "Greece",
+   "about": "The great sanctuary of the healing god Aesculapius.",
+   "named": [
+    "c065-p0008",
+    "c144-p0001"
+   ],
+   "first": "c065-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c006-p0015",
+   "kind": "scene",
+   "place": "parnassus"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "tempe"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "scene",
+   "place": "tempe"
+  },
+  {
+   "at": "c018-p0006",
+   "kind": "scene",
+   "place": "tyre"
+  },
+  {
+   "at": "c018-p0007",
+   "kind": "route",
+   "route": [
+    "tyre",
+    "crete"
+   ],
+   "label": "Europa is carried over the sea to Crete"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "route",
+   "route": [
+    "tyre",
+    "delphi",
+    "thebes"
+   ],
+   "label": "Cadmus searches for his sister and settles at Thebes"
+  },
+  {
+   "at": "c019-p0005",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c020-p0002",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c035-p0002",
+   "kind": "scene",
+   "place": "illyria"
+  },
+  {
+   "at": "c041-p0002",
+   "kind": "scene",
+   "place": "helicon"
+  },
+  {
+   "at": "c046-p0002",
+   "kind": "scene",
+   "place": "enna"
+  },
+  {
+   "at": "c051-p0003",
+   "kind": "scene",
+   "place": "ortygia"
+  },
+  {
+   "at": "c055-p0002",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c057-p0002",
+   "kind": "scene",
+   "place": "lycia"
+  },
+  {
+   "at": "c060-p0004",
+   "kind": "scene",
+   "place": "thrace"
+  },
+  {
+   "at": "c064-p0014",
+   "kind": "scene",
+   "place": "corinth"
+  },
+  {
+   "at": "c065-p0002",
+   "kind": "scene",
+   "place": "athens"
+  },
+  {
+   "at": "c066-p0002",
+   "kind": "scene",
+   "place": "aegina"
+  },
+  {
+   "at": "c068-p0002",
+   "kind": "scene",
+   "place": "megara"
+  },
+  {
+   "at": "c069-p0002",
+   "kind": "scene",
+   "place": "crete"
+  },
+  {
+   "at": "c071-p0002",
+   "kind": "scene",
+   "place": "calydon"
+  },
+  {
+   "at": "c074-p0002",
+   "kind": "scene",
+   "place": "phrygia"
+  },
+  {
+   "at": "c082-p0002",
+   "kind": "scene",
+   "place": "oete"
+  },
+  {
+   "at": "c091-p0002",
+   "kind": "scene",
+   "place": "thrace"
+  },
+  {
+   "at": "c095-p0002",
+   "kind": "scene",
+   "place": "cyprus"
+  },
+  {
+   "at": "c099-p0004",
+   "kind": "scene",
+   "place": "sardis"
+  },
+  {
+   "at": "c104-p0002",
+   "kind": "scene",
+   "place": "trachis"
+  },
+  {
+   "at": "c106-p0004",
+   "kind": "scene",
+   "place": "troy"
+  },
+  {
+   "at": "c115-p0002",
+   "kind": "scene",
+   "place": "troy"
+  },
+  {
+   "at": "c117-p0004",
+   "kind": "scene",
+   "place": "thrace"
+  },
+  {
+   "at": "c119-p0002",
+   "kind": "route",
+   "route": [
+    "troy",
+    "delos",
+    "crete"
+   ],
+   "label": "Aeneas leaves Troy for Delos and Crete"
+  },
+  {
+   "at": "c119-p0003",
+   "kind": "scene",
+   "place": "delos"
+  },
+  {
+   "at": "c119-p0013",
+   "kind": "route",
+   "route": [
+    "crete",
+    "strait"
+   ],
+   "label": "The Trojans sail west toward Italy and Sicily"
+  },
+  {
+   "at": "c120-p0002",
+   "kind": "scene",
+   "place": "etna"
+  },
+  {
+   "at": "c123-p0003",
+   "kind": "route",
+   "route": [
+    "strait",
+    "cumae"
+   ],
+   "label": "Aeneas goes on to the coast of Italy"
+  },
+  {
+   "at": "c125-p0002",
+   "kind": "scene",
+   "place": "cumae"
+  },
+  {
+   "at": "c130-p0003",
+   "kind": "route",
+   "route": [
+    "cumae",
+    "latium"
+   ],
+   "label": "Aeneas reaches Latium"
+  },
+  {
+   "at": "c130-p0004",
+   "kind": "scene",
+   "place": "latium"
+  },
+  {
+   "at": "c138-p0002",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c140-p0006",
+   "kind": "scene",
+   "place": "crotona"
+  },
+  {
+   "at": "c144-p0008",
+   "kind": "route",
+   "route": [
+    "epidaurus",
+    "rome"
+   ],
+   "label": "The healing god sails from Epidaurus to Rome"
+  },
+  {
+   "at": "c145-p0002",
+   "kind": "scene",
+   "place": "rome"
+  }
+ ]
+}

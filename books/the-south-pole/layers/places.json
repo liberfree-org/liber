@@ -1,0 +1,548 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "The race to the Pole",
+ "description": "The Fram’s voyage from Norway to the Bay of Whales, the winter at Framheim, the sledge journey south, and the voyage home.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and the book; depot positions are approximate. The map cannot show latitudes beyond about 85° S, so the Pole itself is not drawn, and its coastline draws the floating Ross Ice Shelf (the Barrier) as sea.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "christiania",
+ "author": "Amundsen",
+ "view": {
+  "center": [
+   -163,
+   -80
+  ],
+  "zoom": 3.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "christiania",
+   "name": "Christiania (Oslo)",
+   "lat": 59.913,
+   "lon": 10.752,
+   "region": "north",
+   "about": "Norway’s capital, then called Christiania. The Fram left on 7 June 1910.",
+   "major": true,
+   "named": [
+    "c004-p0025",
+    "c005-p0006",
+    "c006-p0008",
+    "c010-p0043",
+    "c016-p0024",
+    "c018-p0002"
+   ],
+   "first": "c004-p0025"
+  },
+  {
+   "id": "horten",
+   "name": "Horten",
+   "lat": 59.417,
+   "lon": 10.483,
+   "region": "north",
+   "about": "Naval dockyard on the Oslofjord where the Fram was refitted.",
+   "named": [
+    "c004-p0044",
+    "c005-p0002",
+    "c006-p0014",
+    "c016-p0034",
+    "c018-p0002"
+   ],
+   "first": "c004-p0044"
+  },
+  {
+   "id": "funchal",
+   "name": "Funchal, Madeira",
+   "lat": 32.65,
+   "lon": -16.908,
+   "region": "atlantic",
+   "about": "Where, on 9 September 1910, Amundsen told his men they were going south, not north.",
+   "major": true,
+   "named": [
+    "c005-p0058",
+    "c006-p0001"
+   ],
+   "first": "c005-p0058"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.603,
+   "lon": -58.381,
+   "region": "atlantic",
+   "about": "The Fram’s base between Antarctic voyages, helped by the Norwegian-Argentine Don Pedro Christophersen.",
+   "major": true,
+   "named": [
+    "c004-p0013",
+    "c006-p0014",
+    "c015-p0050",
+    "c016-p0011",
+    "c017-p0008",
+    "c018-p0044"
+   ],
+   "first": "c004-p0013"
+  },
+  {
+   "id": "trinidad",
+   "name": "Trindade",
+   "lat": -20.51,
+   "lon": -29.32,
+   "region": "atlantic",
+   "about": "A lonely Brazilian island in the South Atlantic, sighted on the way.",
+   "named": [
+    "c006-p0037",
+    "c018-p0107"
+   ],
+   "first": "c006-p0037"
+  },
+  {
+   "id": "kerguelen",
+   "name": "Kerguelen",
+   "lat": -49.35,
+   "lon": 70.22,
+   "region": "southern",
+   "about": "Remote French islands in the southern Indian Ocean, passed far to the north.",
+   "named": [
+    "c003-p0022",
+    "c006-p0042",
+    "c018-p0158"
+   ],
+   "first": "c003-p0022"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.882,
+   "lon": 147.327,
+   "region": "southern",
+   "about": "Tasmania’s capital, where the Fram arrived on 7 March 1912 and Amundsen cabled the news.",
+   "major": true,
+   "named": [
+    "c001-p0037",
+    "c003-p0037",
+    "c007-p0040",
+    "c014-p0014",
+    "c016-p0003",
+    "c018-p0130"
+   ],
+   "first": "c001-p0037"
+  },
+  {
+   "id": "bay-of-whales",
+   "name": "Bay of Whales",
+   "lat": -78.5,
+   "lon": -164.2,
+   "region": "ant",
+   "about": "An inlet in the Ross Ice Shelf, the Barrier, where the Fram landed the shore party in January 1911.",
+   "major": true,
+   "named": [
+    "c001-p0031",
+    "c003-p0179",
+    "c004-p0013",
+    "c005-p0055",
+    "c006-p0065",
+    "c007-p0014",
+    "c008-p0016",
+    "c011-p0067",
+    "c016-p0003",
+    "c017-p0006",
+    "c018-p0018"
+   ],
+   "first": "c001-p0031"
+  },
+  {
+   "id": "framheim",
+   "name": "Framheim",
+   "lat": -78.6,
+   "lon": -163.8,
+   "region": "ant",
+   "about": "The expedition’s hut on the Barrier ice, “the home of the Fram.” It has long since drifted out to sea.",
+   "major": true,
+   "named": [
+    "c001-p0013",
+    "c004-p0023",
+    "c006-p0014",
+    "c007-p0038",
+    "c008-p0003",
+    "c009-p0004",
+    "c010-h",
+    "c011-p0006",
+    "c012-p0021",
+    "c014-p0033",
+    "c015-h",
+    "c016-p0001",
+    "c017-p0003",
+    "c018-p0028"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "depot-80",
+   "name": "Depot at 80° S",
+   "lat": -80.0,
+   "lon": -163.6,
+   "region": "ant",
+   "about": "The first depot, laid in February 1911.",
+   "named": [
+    "c008-p0022",
+    "c011-p0016"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "depot-81",
+   "name": "Depot at 81° S",
+   "lat": -81.0,
+   "lon": -163.6,
+   "region": "ant",
+   "about": "Second depot.",
+   "named": [
+    "c008-p0076"
+   ],
+   "first": "c008-p0076"
+  },
+  {
+   "id": "depot-82",
+   "name": "Depot at 82° S",
+   "lat": -82.0,
+   "lon": -163.6,
+   "region": "ant",
+   "about": "Third depot, the farthest south laid before winter.",
+   "major": true,
+   "named": [
+    "c008-p0076"
+   ],
+   "first": "c008-p0042"
+  },
+  {
+   "id": "depot-83",
+   "name": "Depot at 83° S",
+   "lat": -83.0,
+   "lon": -164.0,
+   "region": "ant",
+   "about": "Depot built on the way south in November 1911.",
+   "named": [],
+   "first": "c012-p0049"
+  },
+  {
+   "id": "depot-84",
+   "name": "Depot at 84° S",
+   "lat": -84.0,
+   "lon": -164.5,
+   "region": "ant",
+   "about": "Depot built on the way south.",
+   "named": [
+    "c010-p0008",
+    "c015-p0045"
+   ],
+   "first": "c010-p0008"
+  },
+  {
+   "id": "axel-heiberg",
+   "name": "Axel Heiberg Glacier",
+   "lat": -85.0,
+   "lon": -163.5,
+   "region": "ant",
+   "about": "The glacier the polar party climbed to the plateau, named for a backer. Its foot lies just past 85° S, at the very edge of what this map can show; the last stretch to the Pole is beyond it.",
+   "major": true,
+   "named": [
+    "c001-p0018",
+    "c013-p0007",
+    "c015-p0030"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "king-edward",
+   "name": "King Edward VII Land",
+   "lat": -77.0,
+   "lon": -155.0,
+   "region": "ant",
+   "about": "The land east of the Barrier, explored by Prestrud’s eastern party.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0018",
+    "c003-p0052",
+    "c004-p0010",
+    "c007-p0048",
+    "c008-p0018",
+    "c011-p0067",
+    "c012-p0024",
+    "c016-p0007",
+    "c017-p0005",
+    "c018-p0053"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "mcmurdo",
+   "name": "McMurdo Sound",
+   "lat": -77.5,
+   "lon": 166.0,
+   "region": "ant",
+   "about": "The strait where Scott’s expedition wintered, about 400 miles west of Framheim.",
+   "major": true,
+   "named": [
+    "c003-p0127",
+    "c004-p0015",
+    "c007-p0049",
+    "c008-p0040",
+    "c011-p0002",
+    "c017-p0072"
+   ],
+   "first": "c003-p0127"
+  },
+  {
+   "id": "ross-sea",
+   "name": "Ross Sea",
+   "lat": -75.0,
+   "lon": -175.0,
+   "region": "ant",
+   "about": "The deep bay of the Southern Ocean, bounded by the Barrier.",
+   "named": [
+    "c003-p0112",
+    "c004-p0012",
+    "c006-p0055",
+    "c011-p0003",
+    "c016-p0003",
+    "c017-p0108",
+    "c018-p0022"
+   ],
+   "first": "c003-p0112"
+  },
+  {
+   "id": "cape-colbeck",
+   "name": "Cape Colbeck",
+   "lat": -77.1,
+   "lon": -157.8,
+   "region": "ant",
+   "about": "Cape at the edge of King Edward VII Land.",
+   "named": [
+    "c017-p0064",
+    "c018-p0055"
+   ],
+   "first": "c017-p0064"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0031",
+   "kind": "scene",
+   "place": "bay-of-whales"
+  },
+  {
+   "at": "c001-p0037",
+   "kind": "scene",
+   "place": "hobart"
+  },
+  {
+   "at": "c003-p0022",
+   "kind": "mention",
+   "place": "kerguelen"
+  },
+  {
+   "at": "c003-p0112",
+   "kind": "mention",
+   "place": "ross-sea"
+  },
+  {
+   "at": "c003-p0127",
+   "kind": "mention",
+   "place": "mcmurdo"
+  },
+  {
+   "at": "c004-p0025",
+   "kind": "scene",
+   "place": "christiania"
+  },
+  {
+   "at": "c004-p0044",
+   "kind": "mention",
+   "place": "horten"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "christiania"
+  },
+  {
+   "at": "c005-p0058",
+   "kind": "scene",
+   "place": "funchal"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "funchal"
+  },
+  {
+   "at": "c006-p0065",
+   "kind": "scene",
+   "place": "bay-of-whales"
+  },
+  {
+   "at": "c006-p0065",
+   "kind": "route",
+   "route": [
+    "christiania",
+    "funchal",
+    "trinidad",
+    "kerguelen",
+    "bay-of-whales"
+   ],
+   "label": "The Fram’s voyage south, June 1910 to January 1911"
+  },
+  {
+   "at": "c007-p0014",
+   "kind": "scene",
+   "place": "bay-of-whales"
+  },
+  {
+   "at": "c007-p0038",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c008-p0020",
+   "kind": "scene",
+   "place": "depot-80"
+  },
+  {
+   "at": "c008-p0042",
+   "kind": "scene",
+   "place": "depot-82"
+  },
+  {
+   "at": "c009-p0004",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c012-p0021",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c012-p0049",
+   "kind": "scene",
+   "place": "depot-83"
+  },
+  {
+   "at": "c012-p0051",
+   "kind": "scene",
+   "place": "depot-84"
+  },
+  {
+   "at": "c012-p0051",
+   "kind": "route",
+   "route": [
+    "framheim",
+    "depot-80",
+    "depot-81",
+    "depot-82",
+    "depot-83",
+    "depot-84",
+    "axel-heiberg"
+   ],
+   "label": "The polar party’s route south, from 20 October 1911; the map stops at 85° S"
+  },
+  {
+   "at": "c013-p0007",
+   "kind": "scene",
+   "place": "axel-heiberg"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "framheim"
+  },
+  {
+   "at": "c015-p0030",
+   "kind": "scene",
+   "place": "axel-heiberg"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "scene",
+   "place": "hobart"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "route",
+   "route": [
+    "bay-of-whales",
+    "hobart"
+   ],
+   "label": "North to Hobart, January–March 1912"
+  },
+  {
+   "at": "c017-p0005",
+   "kind": "scene",
+   "place": "king-edward"
+  },
+  {
+   "at": "c017-p0005",
+   "kind": "route",
+   "route": [
+    "framheim",
+    "king-edward"
+   ],
+   "label": "Prestrud’s eastern sledge journey, November–December 1911"
+  },
+  {
+   "at": "c017-p0064",
+   "kind": "mention",
+   "place": "cape-colbeck"
+  },
+  {
+   "at": "c018-p0002",
+   "kind": "scene",
+   "place": "christiania"
+  },
+  {
+   "at": "c018-p0044",
+   "kind": "scene",
+   "place": "buenos-aires"
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Nesbit",
+ "description": "Dickie’s roads: from New Cross and Deptford through Kent to the Sussex coast.",
+ "start": "newcross",
+ "view": {
+  "center": [
+   0.2,
+   51.2
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "kent",
+   "Kent",
+   [
+    "Kent"
+   ]
+  ],
+  [
+   "coast",
+   "The coast",
+   [
+    "Coast"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "newcross",
+   "name": "New Cross",
+   "lat": 51.475,
+   "lon": -0.033,
+   "region": "London",
+   "names": [
+    "New Cross"
+   ],
+   "about": "Where Dickie lives, among yellow brick houses.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "deptford",
+   "name": "Deptford",
+   "lat": 51.481,
+   "lon": -0.022,
+   "region": "London",
+   "names": [
+    "Deptford"
+   ],
+   "about": "By the Thames. In the time of James I it has fields, orchards, and a royal dockyard.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant and Castle",
+   "lat": 51.495,
+   "lon": -0.1,
+   "region": "London",
+   "names": [
+    "Elephant and Castle"
+   ],
+   "about": "A great road junction south of the river, on the way to the Old Kent Road.",
+   "zoom": 7
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.511,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "Regent Street"
+   ],
+   "about": "A smart shopping street, good for selling puppies.",
+   "zoom": 7
+  },
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.513,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Soho"
+   ],
+   "about": "Where the Ardens have their town house in the older time.",
+   "zoom": 7
+  },
+  {
+   "id": "tower",
+   "name": "The Tower of London",
+   "lat": 51.508,
+   "lon": -0.076,
+   "region": "London",
+   "names": [
+    "Tower of London"
+   ],
+   "about": "The fortress and state prison.",
+   "zoom": 7
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.443,
+   "lon": 0.368,
+   "region": "Kent",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A river town downstream from London, with a lodging-house Dickie knows.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "orpington",
+   "name": "Orpington",
+   "lat": 51.375,
+   "lon": 0.098,
+   "region": "Kent",
+   "names": [
+    "Orpington"
+   ],
+   "about": "On the road south through Kent.",
+   "zoom": 7
+  },
+  {
+   "id": "chevening",
+   "name": "Chevening Park",
+   "lat": 51.296,
+   "lon": 0.132,
+   "region": "Kent",
+   "names": [
+    "Chevering Park"
+   ],
+   "about": "A beautiful park where the travelers camp; the book spells it Chevering.",
+   "zoom": 7
+  },
+  {
+   "id": "hythe",
+   "name": "Hythe",
+   "lat": 51.072,
+   "lon": 1.084,
+   "region": "Coast",
+   "names": [
+    "Hythe"
+   ],
+   "about": "A town on the Kent coast.",
+   "zoom": 7
+  },
+  {
+   "id": "talbot",
+   "name": "Talbot Court",
+   "lat": 50.82,
+   "lon": 0.17,
+   "region": "Coast",
+   "names": [
+    "Talbot Court",
+    "Talbot house"
+   ],
+   "about": "The Talbots’ great house, across the downs from the sea. An invented place, put here roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "arden",
+   "name": "Arden Castle",
+   "lat": 50.79,
+   "lon": 0.15,
+   "region": "Coast",
+   "names": [
+    "Arden Castle"
+   ],
+   "about": "A ruined castle by the sea below the South Downs. An invented place, put here roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "newcross"
+  ],
+  [
+   4,
+   null,
+   "talbot"
+  ],
+  [
+   3,
+   "They took the train on Monday",
+   "talbot"
+  ],
+  [
+   4,
+   "The Elephant and Castle marks",
+   "elephant"
+  ],
+  [
+   4,
+   "the twilight saw him creeping down",
+   "newcross"
+  ],
+  [
+   5,
+   "So he came to Gravesend",
+   "gravesend"
+  ],
+  [
+   8,
+   "gloom hung over Arden House in Soho",
+   "soho"
+  ],
+  [
+   5,
+   null,
+   "deptford"
+  ],
+  [
+   6,
+   null,
+   "gravesend"
+  ],
+  [
+   7,
+   null,
+   "deptford"
+  ],
+  [
+   8,
+   null,
+   "deptford"
+  ],
+  [
+   10,
+   null,
+   "arden"
+  ],
+  [
+   11,
+   null,
+   "arden"
+  ],
+  [
+   12,
+   null,
+   "arden"
+  ],
+  [
+   13,
+   null,
+   "arden"
+  ]
+ ],
+ "routes": [
+  [
+   9,
+   "Soon as ever you like",
+   [
+    "deptford",
+    "orpington",
+    "chevening",
+    "arden"
+   ],
+   "The summer tramp to the coast, roughly"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "when they got nearly to Hythe",
+   "hythe"
+  ],
+  [
+   9,
+   "As they neared Orpington",
+   "orpington"
+  ],
+  [
+   9,
+   "called Chevering Park",
+   "chevening"
+  ]
+ ]
+}

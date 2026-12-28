@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1901",
-  "edition": "2026-12-12",
+  "edition": "2026-12-26",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/rudyard-kipling/kim",
   "cover": "images/cover.jpg",
@@ -27,77 +27,77 @@
     {
       "file": "ch-001.html",
       "title": "Chapter I",
-      "words": 9049
+      "words": 9074
     },
     {
       "file": "ch-002.html",
       "title": "Chapter II",
-      "words": 5309
+      "words": 5335
     },
     {
       "file": "ch-003.html",
       "title": "Chapter III",
-      "words": 6014
+      "words": 6042
     },
     {
       "file": "ch-004.html",
       "title": "Chapter IV",
-      "words": 6735
+      "words": 6805
     },
     {
       "file": "ch-005.html",
       "title": "Chapter V",
-      "words": 6807
+      "words": 6868
     },
     {
       "file": "ch-006.html",
       "title": "Chapter VI",
-      "words": 6476
+      "words": 6516
     },
     {
       "file": "ch-007.html",
       "title": "Chapter VII",
-      "words": 5754
+      "words": 5818
     },
     {
       "file": "ch-008.html",
       "title": "Chapter VIII",
-      "words": 6090
+      "words": 6142
     },
     {
       "file": "ch-009.html",
       "title": "Chapter IX",
-      "words": 7431
+      "words": 7480
     },
     {
       "file": "ch-010.html",
       "title": "Chapter X",
-      "words": 6098
+      "words": 6172
     },
     {
       "file": "ch-011.html",
       "title": "Chapter XI",
-      "words": 7779
+      "words": 7870
     },
     {
       "file": "ch-012.html",
       "title": "Chapter XII",
-      "words": 8361
+      "words": 8442
     },
     {
       "file": "ch-013.html",
       "title": "Chapter XIII",
-      "words": 7518
+      "words": 7599
     },
     {
       "file": "ch-014.html",
       "title": "Chapter XIV",
-      "words": 5894
+      "words": 5934
     },
     {
       "file": "ch-015.html",
       "title": "Chapter XV",
-      "words": 8658
+      "words": 8718
     },
     {
       "file": "notes.html",
@@ -108,10 +108,42 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "John Lockwood Kipling’s ten pictures for the 1901 edition, each beside the scene it shows.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "British India in the 1890s: places, castes and customs, money, spies and the Great Game, Buddhist ideas, and Kipling’s views of empire.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see who they are.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Kim’s India",
+      "about": "The journeys from Lahore to Umballa, Lucknow, Simla, Benares, and the hills, leg by leg, on the map then and today.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Hindi, Urdu, and Anglo-Indian words as Kipling prints them.",
       "ai": true,
       "on": false
     },
@@ -145,8 +177,16 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
     },
     {
       "file": "media-bookmarks.html",
@@ -155,6 +195,26 @@
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Who’s who"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -168,5 +228,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

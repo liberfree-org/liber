@@ -88,13 +88,22 @@ def heading_parts(el):
         return None, None, None, None
     if tag(h) == "header":
         inner = next((c for c in h if tag(c) in ("hgroup", "h2", "h3", "h4", "h5", "h6")), None)
-        sub_p = [flat(c) for c in h if tag(c) == "p" and "se:bridgehead" not in types(c)]
+        sub_p = [flat(c) for c in h if tag(c) == "p" and not types(c)]
         if inner is None:
             return None, None, None, h
         lab, tit, sub, _ = heading_parts_from(inner)
         return lab, tit, sub or (sub_p[0] if sub_p else None), h
     lab, tit, sub, _ = heading_parts_from(h)
     return lab, tit, sub, h
+
+
+def header_text(el):
+    """What a section's <header> holds besides its title and one plain subtitle line (those go in the <h1>)."""
+    _, _, sub, h = heading_parts(el)
+    if h is None or tag(h) != "header":
+        return []
+    return [c for c in h if tag(c) not in ("hgroup", "h1", "h2", "h3", "h4", "h5", "h6")
+            and not (tag(c) == "p" and not types(c) and sub and flat(c) == sub)]
 
 
 def heading_parts_from(h):
@@ -130,6 +139,11 @@ class Book:
 
     # ---- pass 1: structure
     def spine(self):
+        for old, new in self.entry.get("fixes", []):   # slips and editors' asides in the source, each found once
+            hits = [f for f in sorted((self.epub / "text").glob("*.xhtml")) if old in f.read_text(encoding="utf-8")]
+            if len(hits) != 1 or hits[0].read_text(encoding="utf-8").count(old) != 1:
+                sys.exit(f"fix not found exactly once: {old[:80]}")
+            hits[0].write_text(hits[0].read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
         opf = ET.parse(self.epub / "content.opf").getroot()
         items = {i.get("id"): i.get("href") for i in opf.iter(OPF + "item")}
         self.meta = opf.find(OPF + "metadata")
@@ -138,6 +152,10 @@ class Book:
     def collect(self, fname, el, part):
         kids = [c for c in el if tag(c) in ("section", "article")]
         is_part = any(t in types(el) for t in ("part", "volume", "z3998:volume", "z3998:part", "division"))
+        if self.entry.get("flat_parts"):    # numbered sections of a few lines (Beyond Good and Evil): one page per part
+            is_part = False
+        if self.entry.get("split_chapters") and kids and part is None:   # a "chapter" that is a whole book of chapters
+            is_part = True                  # (Epictetus' Discourses): one page per section, grouped under it
         content = [c for c in el if tag(c) not in ("section", "article", "header", "hgroup", "h2", "h3", "h4", "h5", "h6")]
         if is_part and kids:
             lab, tit, sub, _ = heading_parts(el)
@@ -147,6 +165,8 @@ class Book:
             self.parts.append({"title": title, "from": len(self.units) + 1})
             self.idmap.setdefault(f"{fname}#{el.get('id')}", None)
             self._pending.append(f"{fname}#{el.get('id')}")
+            if not content:   # no page of its own: the part's summary or epigraph opens its first chapter
+                self._opening += header_text(el)
             if content:
                 self.r.add("part-intro-text")
                 self.units.append(Unit(len(self.units) + 1, fname, el, title))
@@ -155,6 +175,7 @@ class Book:
                 self.collect(fname, k, title)
             return
         u = Unit(len(self.units) + 1, fname, el, part)
+        u.opening, self._opening = self._opening, []
         self.units.append(u)
         for p in self._pending:
             self.idmap[p] = u.file
@@ -166,6 +187,7 @@ class Book:
 
     def structure(self):
         self._pending = []
+        self._opening = []
         self.endnotes = None
         for href in self.spine():
             name = Path(href).stem
@@ -182,7 +204,8 @@ class Book:
                         first.extend(list(ol))
                         break
                 continue
-            if base in SKIP:
+            # skip_files: a page that only held a picture. A frontispiece without "images" is the same.
+            if base in SKIP or fname in self.entry.get("skip_files", []) or (base == "frontispiece" and not self.entry.get("images")):
                 continue
             body = ET.parse(self.epub / href).getroot().find(X + "body")
             tops = [c for c in body if tag(c) in ("section", "article")]
@@ -221,8 +244,13 @@ class Book:
         if t == "span" and re.fullmatch(r"i\d", el.get("class") or ""):
             cls.append(el.get("class"))
         if t == "img":
-            self.r.images += 1
-            return ""
+            return self.picture(el, "inline-art") if self.entry.get("images") else self.drop()
+        if t == "figure" and self.entry.get("images") and el.find(f".//{X}img") is not None:
+            # Pictures the story itself prints (a plan, a note in someone's hand, a bar of music): content with its own ID.
+            pid = self.nid(u)
+            cap = el.find(f".//{X}figcaption")
+            text = "" if cap is None else f"<figcaption>{self.inner(u, cap)}</figcaption>"
+            return f'<figure id="{pid}" class="photo">{"".join(self.picture(i) for i in el.iter(X + "img"))}{text}</figure>'
         if t == "figure":
             self.r.images += 1
             cap = el.find(f".//{X}figcaption")
@@ -287,6 +315,25 @@ class Book:
             u.words += len(re.sub(r"<[^>]+>", " ", s).split())
         return f"{open_tag}{s}</{t}>"
 
+    def drop(self):
+        self.r.images += 1
+        return ""
+
+    def picture(self, img, cls=""):
+        """Copy a picture from the EPUB (the 2x file if there is one), on white so it shows on any page colour."""
+        from PIL import Image  # only books with pictures need Pillow
+        src = (self.epub / "text" / img.get("src")).resolve()
+        big = src.with_name(f"{src.stem}-2x{src.suffix}")
+        pic = Image.open(big if big.exists() else src).convert("RGBA")
+        flat_pic = Image.new("RGB", pic.size, "white")
+        flat_pic.paste(pic, mask=pic.getchannel("A"))
+        name = f"images/{src.stem}.jpg" if src.suffix.lower() in (".jpg", ".jpeg") else f"images/{src.stem}.png"
+        (self.out / "images").mkdir(parents=True, exist_ok=True)
+        flat_pic.save(self.out / name, quality=85) if name.endswith("jpg") else flat_pic.quantize(32).save(self.out / name)
+        w, h = Image.open(src).size
+        c = f' class="{cls}"' if cls else ""
+        return f'<img{c} src="{name}" alt="{escape(img.get("alt") or "")}" width="{w}" height="{h}">'
+
     def inner(self, u, el, drama=False):
         s = escape(re.sub(r"\s+", " ", el.text or ""), quote=False)
         for c in el:
@@ -317,9 +364,12 @@ class Book:
             text_td = body[-1] if body else None
             if text_td is None:
                 continue
+            labels = set()
+
             def speech_blocks(el):  # <td><div epub:type="z3998:verse"><p>...</p></div></td> too
                 for c in el:
-                    if tag(c) in ("div", "blockquote"):
+                    if tag(c) in ("div", "blockquote", "header", "footer"):  # a header holds a chorus label ("Strophe 1"), a footer a letter's signature
+                        labels.update(id(p) for p in c if tag(c) == "header")
                         yield from speech_blocks(c)
                     elif tag(c) in ("p", "table"):
                         yield c
@@ -344,6 +394,8 @@ class Book:
                         self.lines.update({id(c): f"{pid}-l{n:02d}" for n, c in enumerate(spans, 1)})
                     s = self.inner(u, b, True).strip()
                     u.words += len(re.sub(r"<[^>]+>", " ", s).split())
+                    if id(b) in labels:
+                        s = f'<span class="direction">{s}</span>'
                     cls = "speech" if first and persona else "speech cont"
                     out.append(f'<p id="{pid}" class="{cls}">{persona if first else ""}{s}</p>')
                     first = False
@@ -353,7 +405,7 @@ class Book:
         lab, tit, sub, h = heading_parts(u.el)
         if u.kind == "notes":
             lab, tit, sub, h = None, "Notes", None, None
-        if not lab and tit and re.fullmatch(r"[IVXLCDM]+|\d+", tit) and "chapter" in types(u.el):
+        if not lab and tit and re.fullmatch(r"[IVXLCDM]+|\d+", tit) and ("chapter" in types(u.el) or self.entry.get("split_chapters")):
             lab = "Chapter"
         if not (lab or tit):
             base = re.sub(r"-\d+$", "", Path(u.src).stem)
@@ -368,9 +420,10 @@ class Book:
             ol = u.el.find(f".//{X}ol")
             blocks = [self.render(u, ol)] if ol is not None else []
         else:
-            # A bridgehead (a chapter's summary, as in Bryant's Iliad) is reading text: keep it as a
-            # shareable paragraph under the heading, not as a subtitle.
-            bridge = [c for c in h if tag(c) == "p" and "se:bridgehead" in types(c)] if h is not None and tag(h) == "header" else []
+            # Everything else a chapter's header holds is reading text: a summary (bridgehead), an epigraph,
+            # a letter's date line and salutation, a newspaper's headline. Keep each as a shareable block
+            # under the heading. Only the title, and one plain subtitle line, are already in the <h1>.
+            bridge = getattr(u, "opening", []) + header_text(u.el)
             blocks = [self.render(u, c, drama) for c in bridge] + [self.render(u, c, drama) for c in u.el if c is not h
                                                                              and not (getattr(u, "intro", False) and tag(c) in ("section", "article"))]
         kind_cls = {"notes": "chapter notes"}.get(u.kind, "chapter")

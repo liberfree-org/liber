@@ -37,6 +37,20 @@ UA = {"User-Agent": "liber-queue-bot (+https://liberfree.org)"}
 HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-baskervilles|sign-of-the-four|study-in-scarlet")
 
 
+# Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
+PICTURES_IN_TEXT = {"the-hollow-needle", "erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
+                    "the-narrative-of-arthur-gordon-pym-of-nantucket", "the-wheels-of-chance", "tono-bungay", "topsy-turvy",
+                    "when-the-world-shook",  # adventure shelf, 26 Dec 2026
+                    "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
+                    "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
+                    "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
+                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck",
+                    "ben-hur", "cimarron", "jibby-jones", "the-sound-and-the-fury",
+                    "as-i-lay-dying", "smoky-the-cowhorse"}
+# Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
+LEAVE_OUT = {"winesburg-ohio": ["introduction"]}   # Irving Howe's introduction (Howe d. 1993, cites his own 1951 book)
+
+
 def now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
@@ -47,6 +61,20 @@ def load_state():
 
 def save_state(s):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def us_only_note(published, r):
+    """The reader-facing line of a US-ONLY book. It names whoever's life+70 term still runs: the author, else the translator.
+    Never the author's own term once it has ended (a Verne book said "in copyright until 1 January 1976")."""
+    note = f"US public domain: first published {published}, more than 95 years ago."
+    for who, col in (("author", "died"), ("translator", "t_died")):
+        years = [int(y) for y in re.findall(r"\d{4}", r.get(col) or "")]
+        if years and max(years) + 71 > datetime.date.today().year:
+            return (f"{note} The {who} died in {max(years)}, so it is still in copyright in countries with a life+70 term"
+                    f" until 1 January {max(years) + 71}.")
+    if (r.get("translator") or "").strip() and not (r.get("t_died") or "").strip():
+        return f"{note} The translator’s dates are not known, so the translation may still be in copyright in other countries."
+    return f"{note} It may still be in copyright in other countries: check before you download it there."
 
 
 def rows():
@@ -124,6 +152,9 @@ def fetch_epub(row, dest):
     if len(parts) > 4:                          # several authors: SE joins them with "_" in the path, "-" in the file
         authors = parts[2:-1]
         tries.append(("/ebooks/" + "_".join(authors) + "/" + parts[-1], "-".join(authors) + "_" + parts[-1]))
+    if len(parts) > 5:                          # several translators: "_" in the path, "-" in the file name
+        two = "/".join(parts[:4])
+        tries.append((two + "/" + "_".join(parts[4:]), f"{parts[2]}_{parts[3]}_" + "-".join(parts[4:])))
     for i, (p, name) in enumerate(tries):
         try:
             page = get(f"https://standardebooks.org{p}/downloads/{name}.epub")
@@ -169,13 +200,18 @@ def prep(slugs):
         r = by[slug]
         try:
             d = fetch_epub(r, WORK / slug)
+            for name in LEAVE_OUT.get(slug, []):
+                opf_p = next(d.glob("src/**/content.opf"))
+                t = opf_p.read_text(encoding="utf-8")
+                opf_p.write_text(re.sub(rf'<item(ref)? [^>]*"(text/)?{name}\.xhtml"[^>]*/>', "", t), encoding="utf-8")
+                (opf_p.parent / "text" / f"{name}.xhtml").unlink()
             opf = next(d.glob("src/**/content.opf")).read_text(encoding="utf-8")
             lang = (re.search(r"<dc:language>([^<]+)", opf) or [None, "en-GB"])[1]
-            authors = [{"name": r["author"], "role": "author"}]
+            authors = [{"name": a.strip(), "role": "author"} for a in r["author"].split(";")]
             if r["translator"].strip():
                 authors += [{"name": t.strip(), "role": "translator"} for t in r["translator"].split(";")]
             seeds = list(csv.DictReader(open("catalog/se-seed.csv", encoding="utf-8")))
-            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}[slug]
+            seed = next((x for x in seeds if r.get("se_repo") and x["se_repo"] == r["se_repo"]), None) or {x["slug"]: x for x in seeds}.get(slug, {"pub": ""})   # a title newer than the seed: its queue row says the year
             if r.get("published", "").lstrip("-").isdigit():   # a hand-checked year wins over the seed
                 seed = {**seed, "pub": r["published"]}
             cfg = {"slug": slug, "repo": f"se/{slug}", "title": r["title"], "authors": authors, "language": lang,
@@ -183,6 +219,8 @@ def prep(slugs):
                    "edition": datetime.date.today().isoformat(), "source": r["source_url"],
                    "rights_check": f"{r['rights']} (rights_gate.py, {datetime.date.today():%d %b %Y})"
                    + (f"; flagged UK/EU risk: {r['rights_note']}" if r["rights"] == "US-ONLY" else "")}
+            if r["slug"] in PICTURES_IN_TEXT:
+                cfg["images"] = True
             pub = cfg["published"] if isinstance(cfg["published"], int) else 0
             if pub > 1930:   # US public domain only because the copyright was never renewed (Charlie, 12 Dec 2026)
                 cfg["rightsRegion"] = "US"
@@ -190,10 +228,10 @@ def prep(slugs):
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
             elif r["rights"] == "US-ONLY":   # US public domain by date, but the author's life+70 term still runs elsewhere
                 cfg["rightsRegion"] = "US"
-                died = r.get("died", "").strip()
-                cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
-                                     + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
-                                        f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+                cfg["rightsNote"] = us_only_note(pub or cfg["published"], r)
+            opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
+            if opts.exists():
+                cfg.update(json.loads(opts.read_text(encoding="utf-8")))
             (Q / "configs").mkdir(parents=True, exist_ok=True)
             (Q / "configs" / f"{slug}.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             book = Path("books") / slug
@@ -203,6 +241,10 @@ def prep(slugs):
             shutil.copy("books/read/liber.js", book / "liber.js")
             (book / "style.css").write_text(Path("books/pride-and-prejudice/style.css").read_text(encoding="utf-8")
                                             + Path("tools/bulk/shapes.css").read_text(encoding="utf-8"), encoding="utf-8")
+            if cfg.get("images"):
+                with open(book / "style.css", "a", encoding="utf-8") as f:
+                    f.write(Path("tools/imagebook/figures.css").read_text(encoding="utf-8"))
+                    f.write("/* ---- This book only ---- */\n.chapter img.inline-art { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }\n")
             gain = "0.06" if any(g in r["genres"] for g in ("Poetry", "Drama", "Plays")) or int(r["words"] or 0) < 40000 else "0.03"
             run(["python3", "tools/bulk/check_book.py", str(book), str(d)], env={"LIBER_MAX_GAIN": gain})
             msg = "converted"
@@ -231,7 +273,8 @@ def about(slug, man, src, layers):
     text = (f"<strong>Text.</strong> {', '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
             + (f", translated by {' and '.join(t)}" if t else "") + f". The transcription comes from "
             f"<a href=\"{man['source']}\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). "
-            "Only the text and metadata were used.")
+            + ("Only the text, the figures printed in it, and the metadata were used." if slug in PICTURES_IN_TEXT
+               else "Only the text and metadata were used."))
     if "gutenberg.org" in man.get("source", ""):   # pg_convert books: plain credit, no PG trademark beyond it
         pg = Path("catalog/gutenberg") / f"{slug}.json"
         extra = json.loads(pg.read_text(encoding="utf-8")).get("about", "") if pg.exists() else ""
@@ -239,6 +282,9 @@ def about(slug, man, src, layers):
                 + (f", translated by {' and '.join(t)}" if t else "") + f". Text from <a href=\"{man['source']}\">Project Gutenberg</a>. "
                 "Only the public-domain text was used: the transcribers’ header, licence and added matter are left out."
                 + (f" {extra}" if extra else ""))
+    st = Path("tools") / slug / "store.json"          # "text_note": a word on the edition (a split, a joined volume)
+    if st.exists() and (note := json.loads(st.read_text(encoding="utf-8")).get("text_note")):
+        text += f" {note}"
     made = [n for n, k in (("the notes", "notes"), ("who’s who", "people"), ("timeline", "timeline"), ("story map", "places"))
             if k in layers]
     lay = "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button."
@@ -265,7 +311,9 @@ def store_entry(slug, man, st, r, counts):
     hl = []
     feats = []
     if counts.get("plates"):
-        hl.append(f"{counts['plates']} illustrations by {st.get('illustrator') or 'the first illustrators'}, beside the moments they show")
+        who = re.sub(r"^made\b:? ?(\d+ )?(by )?", "", st.get("illustrator") or "the first illustrators").strip()   # a whole "made: 12 engravings by X" can land here
+        sep = " by" if who[:1].isupper() or who.startswith("the ") else ":" if who else ""
+        hl.append(f"{counts['plates']} illustrations{sep}{' ' + who if who else ''}, beside the moments they show")
         feats.append("pictures")
     hl.append("Send any line as a link that opens at that exact sentence, or as a picture")
     if counts.get("notes"):
@@ -278,7 +326,7 @@ def store_entry(slug, man, st, r, counts):
     hl.append("Keep the whole book on your phone: it opens offline, at your page")
     if t:
         hl.append(f"Translated by {' and '.join(t)}")
-    entry = {"slug": slug, "title": man["title"], "author": r["author"], "year": int(str(man["published"])[:4]) if str(man["published"])[:4].isdigit() else man["published"],
+    entry = {"slug": slug, "title": man["title"], "author": " and ".join(a.strip() for a in r["author"].split(";")), "year": int(str(man["published"])[:4]) if str(man["published"])[:4].isdigit() else man["published"],
              "edition": "The Liber edition", "price": 0, "stripePriceId": None, "blurb": st["blurb"], "features": feats,
              "genres": st.get("genres", [])[:2], "lang": man["language"][:2], "highlights": hl}
     if r["rights"] == "US-ONLY":

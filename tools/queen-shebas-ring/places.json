@@ -1,0 +1,251 @@
+{
+ "id": "places",
+ "title": "Real places",
+ "description": "The real places of the story. Mur, Harmac, the oasis of Zeu, and the river Ebur are invented and are not shown.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; route lines join the ends of a journey and do not show the way taken.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Haggard",
+ "start": "london",
+ "view": {
+  "center": [
+   20,
+   35
+  ],
+  "zoom": 2.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "britain",
+   "Britain",
+   [
+    "britain"
+   ]
+  ],
+  [
+   "med",
+   "The way out",
+   [
+    "med"
+   ]
+  ],
+  [
+   "nile",
+   "Egypt and the Sudan",
+   [
+    "nile"
+   ]
+  ],
+  [
+   "south",
+   "South Africa",
+   [
+    "south"
+   ]
+  ],
+  [
+   "east",
+   "Japan",
+   [
+    "east"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "britain",
+   "names": [
+    "London"
+   ],
+   "about": "Higgs has rooms in Guildford Street, Bloomsbury, where the expedition is planned.",
+   "major": true
+  },
+  {
+   "id": "cumberland",
+   "name": "Cumberland",
+   "lat": 54.6,
+   "lon": -3.1,
+   "region": "britain",
+   "names": [
+    "Cumberland"
+   ],
+   "about": "The northwest English county of Adams’s family."
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.632,
+   "lon": 17.936,
+   "region": "med",
+   "names": [
+    "Brindisi"
+   ],
+   "about": "Italian port where the mail route to Egypt took ship, as Quick knows."
+  },
+  {
+   "id": "tunis",
+   "name": "Tunis",
+   "lat": 36.806,
+   "lon": 10.181,
+   "region": "med",
+   "names": [
+    "Tunis"
+   ],
+   "about": "The other way to Africa that Quick proposes."
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "nile",
+   "names": [
+    "Cairo"
+   ],
+   "about": "Where Adams practiced as a doctor, met Higgs, and married.",
+   "major": true
+  },
+  {
+   "id": "giza",
+   "name": "Giza",
+   "lat": 29.975,
+   "lon": 31.138,
+   "region": "nile",
+   "names": [
+    "Gizeh"
+   ],
+   "about": "Site of the Great Sphinx, which Adams uses as a measure."
+  },
+  {
+   "id": "assouan",
+   "name": "Assouan (Aswan)",
+   "lat": 24.089,
+   "lon": 32.899,
+   "region": "nile",
+   "names": [
+    "Assouan"
+   ],
+   "about": "Town on the Nile where Adams later practiced, and the starting point for the desert.",
+   "major": true
+  },
+  {
+   "id": "khartoum",
+   "name": "Khartoum",
+   "lat": 15.5,
+   "lon": 32.56,
+   "region": "nile",
+   "names": [
+    "Khartoum"
+   ],
+   "about": "Capital of the Sudan, where General Gordon was killed in 1885."
+  },
+  {
+   "id": "spion-kop",
+   "name": "Spion Kop",
+   "lat": -28.65,
+   "lon": 29.52,
+   "region": "south",
+   "names": [
+    "Spion Kop"
+   ],
+   "about": "Hill in Natal, South Africa, where Quick was badly wounded."
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.76,
+   "region": "east",
+   "names": [
+    "Tokyo"
+   ],
+   "about": "From here Orme cables his consent to the book."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   3,
+   "a letter and various telegrams overtook",
+   "assouan"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "I crossed the desert to Assouan in safety",
+   [
+    "assouan",
+    "london"
+   ],
+   "Adams’s journey to England for help"
+  ],
+  [
+   3,
+   "a letter and various telegrams overtook",
+   [
+    "london",
+    "assouan"
+   ],
+   "London to Assouan"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "cabled to Oliver",
+   "tokyo"
+  ],
+  [
+   1,
+   "the son of a Cumberland yeoman",
+   "cumberland"
+  ],
+  [
+   1,
+   "practising at Cairo",
+   "cairo"
+  ],
+  [
+   2,
+   "The Brindisi mail leaves",
+   "brindisi"
+  ],
+  [
+   2,
+   "if you go by Tunis",
+   "tunis"
+  ],
+  [
+   6,
+   "the boasted Sphinx of Gizeh",
+   "giza"
+  ],
+  [
+   7,
+   "down yonder at Khartoum",
+   "khartoum"
+  ],
+  [
+   8,
+   "left for dead on Spion Kop",
+   "spion-kop"
+  ]
+ ]
+}

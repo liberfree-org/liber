@@ -30,6 +30,7 @@ The ink colour (band rule, author, frame) is taken from the art, so every cover 
 ## Where the art comes from
 
 1. `catalog/covers.json`, when the book has an entry (a chosen painting, the book's own illustration, or `"art": null`).
+   `"crop": [x0, y0, x1, y1]` in `art` (parts of the width and height) cuts a caption or an oval mat away first.
 2. Standard Ebooks titles: the public-domain painting SE chose for its edition. We use SE's crop (`images/cover.jpg` in the SE source repository, CC0) and credit the painting from SE's colophon. Charlie approved this 11 Dec 2026; we never use SE's title lettering, fonts or layout.
 3. Otherwise: type only.
 

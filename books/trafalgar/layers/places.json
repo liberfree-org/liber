@@ -1,0 +1,542 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Cádiz, its coast, and the waters of the battle.",
+ "by": "Places, positions, routes, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand and are approximate, above all at sea.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cadiz",
+ "trail": false,
+ "author": "Galdós",
+ "view": {
+  "center": [
+   -6.0,
+   36.45
+  ],
+  "zoom": 6.5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cadiz",
+   "name": "Cádiz",
+   "lat": 36.529,
+   "lon": -6.292,
+   "region": "Cádiz",
+   "about": "Gabriel’s native city, a great port almost surrounded by the sea, and the base of the combined fleet.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c001-p0003",
+    "c002-p0008",
+    "c004-p0012",
+    "c006-p0012",
+    "c007-p0003",
+    "c008-p0001",
+    "c009-p0014",
+    "c010-p0002",
+    "c012-p0011",
+    "c013-p0004",
+    "c014-p0005",
+    "c015-p0001",
+    "c016-p0002",
+    "c017-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "caleta",
+   "name": "La Caleta and La Viña",
+   "lat": 36.531,
+   "lon": -6.308,
+   "region": "Cádiz",
+   "about": "The little cove and the poor quarter beside it where Gabriel grew up.",
+   "named": [
+    "c001-p0008",
+    "c004-p0050",
+    "c007-p0003",
+    "c008-p0003",
+    "c009-p0018",
+    "c014-p0001"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "puntales",
+   "name": "Puntales",
+   "lat": 36.502,
+   "lon": -6.264,
+   "region": "Cádiz",
+   "about": "A suburb on the inner side of the bay, home of the rival gang of boys.",
+   "named": [
+    "c001-p0005"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "sanfernando",
+   "name": "San Fernando",
+   "lat": 36.466,
+   "lon": -6.197,
+   "region": "Around the bay",
+   "about": "The naval town on the Isla de León, next to Cádiz.",
+   "named": [
+    "c001-p0007"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "puertoreal",
+   "name": "Puerto Real",
+   "lat": 36.528,
+   "lon": -6.191,
+   "region": "Around the bay",
+   "about": "A town on the bay where the runaway Gabriel drifted.",
+   "named": [
+    "c001-p0013"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "medina",
+   "name": "Medina-Sidonia",
+   "lat": 36.457,
+   "lon": -5.927,
+   "region": "The country",
+   "about": "A hill town inland, home of the Malespinas.",
+   "named": [
+    "c001-p0013",
+    "c005-p0002",
+    "c017-p0021"
+   ],
+   "first": "c001-p0013"
+  },
+  {
+   "id": "vejer",
+   "name": "Vejer de la Frontera",
+   "lat": 36.252,
+   "lon": -5.964,
+   "region": "The country",
+   "about": "Don Alonso’s home, a white town on a hill near the coast.",
+   "major": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0001",
+    "c005-p0012",
+    "c006-p0012",
+    "c010-p0022",
+    "c013-p0013",
+    "c014-p0024",
+    "c017-p0025"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "conil",
+   "name": "Conil",
+   "lat": 36.277,
+   "lon": -6.088,
+   "region": "The country",
+   "about": "A fishing town where the travelers stop to eat.",
+   "named": [
+    "c007-p0004"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "chiclana",
+   "name": "Chiclana",
+   "lat": 36.419,
+   "lon": -6.147,
+   "region": "The country",
+   "about": "The last night’s halt before Cádiz.",
+   "named": [
+    "c007-p0027"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "rota",
+   "name": "Rota",
+   "lat": 36.617,
+   "lon": -6.358,
+   "region": "North of Cádiz",
+   "about": "A port across the mouth of the bay.",
+   "named": [
+    "c015-p0046",
+    "c016-p0023"
+   ],
+   "first": "c015-p0045"
+  },
+  {
+   "id": "chipiona",
+   "name": "Chipiona",
+   "lat": 36.737,
+   "lon": -6.437,
+   "region": "North of Cádiz",
+   "about": "A fishing town near the mouth of the Guadalquivir.",
+   "named": [
+    "c015-p0046"
+   ],
+   "first": "c015-p0045"
+  },
+  {
+   "id": "sanlucar",
+   "name": "Sanlúcar de Barrameda",
+   "lat": 36.778,
+   "lon": -6.353,
+   "region": "North of Cádiz",
+   "about": "The town at the mouth of the Guadalquivir.",
+   "named": [
+    "c016-p0002",
+    "c017-p0008"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "trafalgar",
+   "name": "Cape Trafalgar (the battle)",
+   "lat": 36.182,
+   "lon": -6.034,
+   "region": "Battle waters",
+   "about": "The cape that gave the battle its name. The fighting took place some miles out to sea to the west.",
+   "major": true,
+   "named": [
+    "c001-p0019",
+    "c013-p0009",
+    "c014-p0006",
+    "c015-p0042",
+    "c016-p0028",
+    "c017-p0021"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "algeciras",
+   "name": "Algeciras",
+   "lat": 36.128,
+   "lon": -5.447,
+   "region": "Battle waters",
+   "about": "Spanish port across the bay from Gibraltar, scene of the fighting of 1801.",
+   "named": [
+    "c003-p0008",
+    "c004-p0012"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Battle waters",
+   "about": "The British fortress and naval base at the entrance to the Mediterranean.",
+   "major": true,
+   "named": [
+    "c001-p0009",
+    "c003-p0001",
+    "c004-p0012",
+    "c012-p0041",
+    "c013-p0033",
+    "c016-p0015"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "stamaria",
+   "name": "Cape Santa María",
+   "lat": 36.96,
+   "lon": -7.887,
+   "region": "Battle waters",
+   "about": "Off this cape in southern Portugal the treasure frigates were stopped in 1804.",
+   "named": [
+    "c003-p0008"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "stvincent",
+   "name": "Cape St. Vincent",
+   "lat": 37.023,
+   "lon": -8.996,
+   "region": "Battle waters",
+   "about": "The southwest corner of Portugal, off which Spain was beaten in 1797.",
+   "named": [
+    "c001-p0003",
+    "c002-p0009",
+    "c003-p0001",
+    "c004-p0009",
+    "c006-p0032",
+    "c016-p0025"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "finisterre",
+   "name": "Cape Finisterre",
+   "lat": 42.88,
+   "lon": -9.27,
+   "region": "Spain and Europe",
+   "about": "The northwest corner of Spain, near the action of July 1805.",
+   "named": [
+    "c003-p0008",
+    "c006-p0034",
+    "c008-p0010",
+    "c009-p0024",
+    "c017-p0017"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.704,
+   "region": "Spain and Europe",
+   "about": "The seat of the king, Godoy, and the ministers.",
+   "named": [
+    "c001-p0019",
+    "c002-p0011",
+    "c004-p0006",
+    "c006-p0020",
+    "c007-p0024",
+    "c008-p0007",
+    "c016-p0005",
+    "c017-p0025"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "lat": 37.6,
+   "lon": -0.986,
+   "region": "Spain and Europe",
+   "about": "Spain’s naval base on the Mediterranean.",
+   "named": [
+    "c003-p0001",
+    "c008-p0019"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.117,
+   "lon": 5.933,
+   "region": "Spain and Europe",
+   "about": "France’s Mediterranean naval port.",
+   "named": [
+    "c001-p0009",
+    "c002-p0011",
+    "c003-p0001",
+    "c008-p0019"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.39,
+   "lon": -4.486,
+   "region": "Spain and Europe",
+   "about": "France’s great Atlantic naval port.",
+   "named": [
+    "c002-p0011",
+    "c006-p0034"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.371,
+   "lon": -4.142,
+   "region": "Spain and Europe",
+   "about": "The English port where Marcial lay wounded.",
+   "named": [
+    "c004-p0030"
+   ],
+   "first": "c004-p0030"
+  },
+  {
+   "id": "ulm",
+   "name": "Ulm",
+   "lat": 48.398,
+   "lon": 9.991,
+   "region": "Spain and Europe",
+   "about": "German city where an Austrian army surrendered to Napoleon the day before Trafalgar.",
+   "named": [
+    "c016-p0028"
+   ],
+   "first": "c016-p0028"
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.14,
+   "lon": -82.357,
+   "region": "Across the ocean",
+   "about": "Spain’s Cuban port and shipyard, where the Santísima Trinidad was built.",
+   "named": [
+    "c003-p0001",
+    "c009-p0006",
+    "c013-p0009",
+    "c016-p0009"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "martinique",
+   "name": "Martinique",
+   "lat": 14.64,
+   "lon": -61.02,
+   "region": "Across the ocean",
+   "about": "French island in the Caribbean, the goal of Villeneuve’s feint in 1805.",
+   "named": [
+    "c003-p0008",
+    "c006-p0034",
+    "c008-p0010"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "montevideo",
+   "name": "Montevideo",
+   "lat": -34.906,
+   "lon": -56.19,
+   "region": "Across the ocean",
+   "about": "Port on the River Plate, then a Spanish colony.",
+   "named": [
+    "c004-p0025"
+   ],
+   "first": "c004-p0025"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "vejer"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "route",
+   "route": [
+    "vejer",
+    "conil",
+    "chiclana",
+    "cadiz"
+   ],
+   "label": "From Vejer to Cádiz by chaise"
+  },
+  {
+   "at": "c007-p0004",
+   "kind": "scene",
+   "place": "conil"
+  },
+  {
+   "at": "c007-p0027",
+   "kind": "scene",
+   "place": "chiclana"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c009-p0022",
+   "kind": "route",
+   "route": [
+    "cadiz",
+    "trafalgar"
+   ],
+   "label": "The combined fleet puts to sea"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "trafalgar"
+  },
+  {
+   "at": "c015-p0045",
+   "kind": "route",
+   "route": [
+    "trafalgar",
+    "cadiz",
+    "rota",
+    "chipiona"
+   ],
+   "label": "The Rayo driven before the gale"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "sanlucar"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "route",
+   "route": [
+    "sanlucar",
+    "rota",
+    "cadiz"
+   ],
+   "label": "Gabriel’s way back"
+  },
+  {
+   "at": "c016-p0023",
+   "kind": "scene",
+   "place": "rota"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c017-p0022",
+   "kind": "scene",
+   "place": "medina"
+  },
+  {
+   "at": "c017-p0022",
+   "kind": "route",
+   "route": [
+    "cadiz",
+    "medina"
+   ],
+   "label": "To Medina-Sidonia"
+  }
+ ]
+}

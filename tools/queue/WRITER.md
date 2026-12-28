@@ -15,6 +15,10 @@ appear only once in that chapter. Use 3–8 distinctive words. `null` phrase = t
 Chapter number = the NNN of the file (front matter and part pages count).
 `python3 tools/bulk/notes_tool.py find books/<slug> "<phrase>"` shows where a phrase occurs.
 
+0. **Family trees** in people.json: `parents` draws two people as a married couple (═) and `children` as their
+   descendants. Use `parents` only for real parents or couples, and `children` under them only for their own children.
+   Staff, guests, wards, and other kin go in `also`; for any group that is not a family leave `parents` empty. Never let a
+   grouping, title, or tree give away a relationship the story reveals later.
 1. **notes.json**: 30–60 short notes (one or two sentences) on what a modern reader stumbles
    on: period words, money, places, customs, allusions, historical people. Accurate, plain, no
    spoilers, no literary criticism. `"by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person."`, `"ai": true`, `"licence": "CC-BY-4.0"`.

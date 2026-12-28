@@ -30,7 +30,7 @@
   root.classList.toggle("lx-scroll", scrollMode);
   (function () {
     var st = document.createElement("style");
-    st.textContent = STYLES("base");
+    st.textContent = STYLES("base") + STYLES("eink");
     document.head.appendChild(st);
   })();
 

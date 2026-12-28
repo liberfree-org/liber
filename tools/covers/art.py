@@ -162,6 +162,11 @@ if __name__ == "__main__":
         rect = [int(float(v)) for v in a[4:8]] if len(a) >= 8 else None
         focus = (float(a[8]), float(a[9])) if len(a) >= 10 else (0.5, 0.4)
         print(json.dumps(prep(a[0], a[1], bw, bh, rect, focus)))
+    elif cmd == "crop":     # art.py crop <picture> x0 y0 x1 y1 (parts of the width and height): cut a caption or an oval mat away, in place
+        im = Image.open(a[0]).convert("RGB")
+        x0, y0, x1, y1 = (float(v) for v in a[1:5])
+        save_jpg(im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height))), a[0], 95)
+        print("{}")
     elif cmd == "encode":
         print(json.dumps(encode(*a)))
     else:

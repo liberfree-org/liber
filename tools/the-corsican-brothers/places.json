@@ -1,0 +1,285 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Corsican village to Paris.",
+ "by": "Places, positions, and descriptions chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and routes are straight lines.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "start": "sullacaro",
+ "view": {
+  "center": [
+   5.8,
+   45.3
+  ],
+  "zoom": 4.5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "corsica",
+   "Corsica",
+   [
+    "Corsica"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "elsewhere",
+   "On the way",
+   [
+    "France",
+    "Italy"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "sullacaro",
+   "name": "Sullacaro",
+   "lat": 41.722,
+   "lon": 8.913,
+   "region": "Corsica",
+   "names": [
+    "Sullacaro"
+   ],
+   "about": "A village (today spelled Sollacaro) above the valley of the Tavaro, home of the de Franchi.",
+   "major": true
+  },
+  {
+   "id": "vicentello",
+   "name": "Castle of Vicentello d’Istria",
+   "lat": 41.735,
+   "lon": 8.925,
+   "region": "Corsica",
+   "names": [
+    "Vicentello"
+   ],
+   "about": "A ruined hill castle near Sullacaro.",
+   "approx": true
+  },
+  {
+   "id": "sartene",
+   "name": "Sartène",
+   "lat": 41.621,
+   "lon": 8.974,
+   "region": "Corsica",
+   "names": [
+    "Sartène"
+   ],
+   "about": "Chief town of the southern district, called here the classic ground of the vendetta."
+  },
+  {
+   "id": "ajaccio",
+   "name": "Ajaccio",
+   "lat": 41.927,
+   "lon": 8.737,
+   "region": "Corsica",
+   "names": [
+    "Ajaccio"
+   ],
+   "about": "The island’s capital and Napoleon’s birthplace.",
+   "major": true
+  },
+  {
+   "id": "bastia",
+   "name": "Bastia",
+   "lat": 42.7,
+   "lon": 9.45,
+   "region": "Corsica",
+   "names": [
+    "Bastia"
+   ],
+   "about": "The port in the north where the narrator landed and bought a horse."
+  },
+  {
+   "id": "corte",
+   "name": "Corte",
+   "lat": 42.306,
+   "lon": 9.15,
+   "region": "Corsica",
+   "names": [
+    "Corte"
+   ],
+   "about": "A mountain town in the middle of the island, once Paoli’s capital."
+  },
+  {
+   "id": "elba",
+   "name": "Elba",
+   "lat": 42.778,
+   "lon": 10.275,
+   "region": "Italy",
+   "names": [
+    "Elba"
+   ],
+   "about": "The Italian island from which the narrator crossed to Corsica."
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.125,
+   "lon": 5.93,
+   "region": "France",
+   "names": [
+    "Toulon"
+   ],
+   "about": "French Mediterranean port, a usual point of departure for Corsica."
+  },
+  {
+   "id": "auxerre",
+   "name": "Auxerre",
+   "lat": 47.798,
+   "lon": 3.567,
+   "region": "France",
+   "names": [
+    "Auxerre"
+   ],
+   "about": "A town on the road to Paris from the south."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.35,
+   "region": "Paris",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Louis studies law, lodging at 7 Rue du Helder, and where the narrator lives.",
+   "major": true
+  },
+  {
+   "id": "vincennes",
+   "name": "Wood of Vincennes",
+   "lat": 48.832,
+   "lon": 2.435,
+   "region": "Paris",
+   "names": [
+    "Vincennes"
+   ],
+   "about": "A large wood on the eastern edge of Paris."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "sartene"
+  ],
+  [
+   1,
+   "We at length reached the house",
+   "sullacaro"
+  ],
+  [
+   7,
+   "These ruins were those of the Castle",
+   "vicentello"
+  ],
+  [
+   9,
+   "At length, finding the path quite smooth",
+   "sullacaro"
+  ],
+  [
+   12,
+   "The day I arrived in Paris",
+   "paris"
+  ],
+  [
+   17,
+   "We reached Vincennes at five minutes",
+   "vincennes"
+  ],
+  [
+   17,
+   "We took back the body",
+   "paris"
+  ],
+  [
+   19,
+   "Here we are,” said the young man",
+   "vincennes"
+  ],
+  [
+   20,
+   "Lucien’s appearance created quite a sensation",
+   "paris"
+  ],
+  [
+   20,
+   "so we were on the field ten minutes",
+   "vincennes"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "I was riding from Sartène to Sullacaro",
+   [
+    "sartene",
+    "sullacaro"
+   ],
+   "The narrator rides to Sullacaro"
+  ],
+  [
+   11,
+   "next day I reached Ajaccio",
+   [
+    "sullacaro",
+    "ajaccio",
+    "paris"
+   ],
+   "The narrator goes home to Paris"
+  ],
+  [
+   18,
+   "since we left Auxerre",
+   [
+    "sullacaro",
+    "auxerre",
+    "paris"
+   ],
+   "A journey from Corsica to Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "You can embark at Toulon",
+   "toulon"
+  ],
+  [
+   1,
+   "I had come across from Elba",
+   "elba"
+  ],
+  [
+   1,
+   "disembarked at Bastia",
+   "bastia"
+  ],
+  [
+   1,
+   "I had visited Corte and Ajaccio",
+   "corte"
+  ],
+  [
+   2,
+   "first cabinet maker in Ajaccio",
+   "ajaccio"
+  ]
+ ]
+}

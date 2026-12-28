@@ -32,7 +32,7 @@
    "lon": -0.134,
    "region": "England",
    "zoom": 7,
-   "about": "Where most of the story takes place: Russell Square for the Sedleys and Osbornes, Curzon Street and Gaunt House for the fashionable Crawleys.",
+   "about": "Where most of the story takes place: Russell Square, Great Gaunt Street, Curzon Street, and Gaunt House are all here.",
    "major": true,
    "named": [
     "c001-p0006",
@@ -153,7 +153,7 @@
    "lon": -0.137,
    "region": "England",
    "zoom": 7,
-   "about": "The seaside resort where Miss Crawley goes to recover, and where the Osbornes and the Crawleys follow her.",
+   "about": "A seaside resort on the Sussex coast, much favored by fashionable society.",
    "major": true,
    "named": [
     "c020-p0043",
@@ -260,12 +260,26 @@
    "zoom": 7,
    "about": "The canal town the regiment passes through on its way to Brussels.",
    "named": [
+    "c029-p0006",
+    "c032-p0016",
+    "c068-p0062"
+   ],
+   "first": "c029-p0001"
+  },
+  {
+   "id": "ghent",
+   "name": "Ghent",
+   "lat": 51.054,
+   "lon": 3.722,
+   "region": "Belgium",
+   "zoom": 7,
+   "about": "A Flemish city where the exiled French king, Louis XVIII, held his court in 1815.",
+   "named": [
     "c026-p0046",
     "c027-p0018",
     "c029-p0006",
     "c032-p0015",
-    "c033-p0001",
-    "c068-p0062"
+    "c033-p0001"
    ],
    "first": "c026-p0046"
   },
@@ -353,13 +367,39 @@
    "first": "c006-p0034"
   },
   {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "zoom": 7,
+   "about": "The French capital, crowded with English visitors after the fall of Napoleon.",
+   "named": [
+    "c009-p0061",
+    "c029-p0007",
+    "c034-p0007",
+    "c035-p0004",
+    "c037-p0003",
+    "c038-p0010",
+    "c042-p0027",
+    "c048-p0005",
+    "c052-p0045",
+    "c056-p0005",
+    "c058-p0003",
+    "c064-p0018",
+    "c065-p0024",
+    "c068-p0066"
+   ],
+   "first": "c009-p0061"
+  },
+  {
    "id": "rotterdam",
    "name": "Rotterdam",
    "lat": 51.924,
    "lon": 4.478,
    "region": "Netherlands",
    "zoom": 7,
-   "about": "Where the English party lands on its way to the Rhine and Pumpernickel in the 1830s.",
+   "about": "The Dutch port where travelers from London land to go on up the Rhine.",
    "named": [
     "c063-p0013",
     "c068-p0025"
@@ -373,7 +413,7 @@
    "lon": 8.6,
    "region": "Germany",
    "zoom": 7,
-   "about": "Thackeray’s imaginary small German capital, with a Grand Duke, an opera, and a shabby court. Placed roughly on the Rhine, near Frankfurt.",
+   "about": "Thackeray’s imaginary small German capital, with a Grand Duke, an opera, and a shabby court. Thackeray partly modeled it on Weimar. Placed roughly, inland from the Rhine near Frankfurt.",
    "major": true,
    "approx": true,
    "named": [
@@ -396,7 +436,7 @@
    "lon": 88.4,
    "region": "India",
    "zoom": 7,
-   "about": "Jos Sedley’s district in Bengal, where he is a tax collector. Invented; placed roughly north of Calcutta.",
+   "about": "Jos Sedley’s district in India, where he is a collector of revenue. Invented; placed roughly north of Calcutta.",
    "approx": true,
    "named": [
     "c004-p0027",
@@ -437,7 +477,7 @@
    "lon": 80.27,
    "region": "India",
    "zoom": 7,
-   "about": "Where Major Dobbin is posted, a long way from Amelia and Georgy.",
+   "about": "A great port of British India, and the center of the East India Company’s southern presidency.",
    "major": true,
    "named": [
     "c039-p0027",
@@ -457,7 +497,7 @@
    "lon": -61.0,
    "region": "Caribbean",
    "zoom": 7,
-   "about": "An invented British colony to which Rawdon is sent as governor. Placed roughly in the Caribbean.",
+   "about": "An invented British colony in the tropics, known for its fevers. Placed roughly in the Caribbean.",
    "approx": true,
    "named": [
     "c056-p0027",
@@ -494,14 +534,19 @@
    "place": "cheltenham"
   },
   {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "queens-crawley"
+  },
+  {
    "at": "c010-p0010",
    "kind": "mention",
    "place": "pumpernickel"
   },
   {
-   "at": "c012-h",
+   "at": "c013-h",
    "kind": "scene",
-   "place": "queens-crawley"
+   "place": "london"
   },
   {
    "at": "c017-p0054",
@@ -510,8 +555,18 @@
   },
   {
    "at": "c020-p0043",
+   "kind": "mention",
+   "place": "brighton"
+  },
+  {
+   "at": "c026-h",
    "kind": "scene",
    "place": "brighton"
+  },
+  {
+   "at": "c027-p0018",
+   "kind": "mention",
+   "place": "ghent"
   },
   {
    "at": "c028-h",
@@ -550,23 +605,68 @@
    "place": "quatre-bras"
   },
   {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
    "at": "c036-p0017",
    "kind": "mention",
    "place": "waterloo"
   },
   {
-   "at": "c038-p0002",
+   "at": "c037-p0004",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c038-h",
    "kind": "scene",
    "place": "london"
   },
   {
    "at": "c039-p0027",
+   "kind": "mention",
+   "place": "madras"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "queens-crawley"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c044-h",
    "kind": "scene",
    "place": "madras"
   },
   {
-   "at": "c056-p0027",
+   "at": "c045-h",
    "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c045-p0028",
+   "kind": "scene",
+   "place": "queens-crawley"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c056-p0027",
+   "kind": "mention",
    "place": "coventry-island"
   },
   {

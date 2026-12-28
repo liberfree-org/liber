@@ -1,0 +1,572 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Allan’s journeys",
+ "description": "From the Cape frontier by sea to Delagoa Bay, then overland to Zululand and Natal.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and many are rough; route lines join stops and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "maraisfontein",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   27.5,
+   -29.5
+  ],
+  "zoom": 4.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "cape",
+   "about": "Chief town of the Cape Colony.",
+   "named": [
+    "c007-p0005",
+    "c010-p0023"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "cradock",
+   "name": "Cradock district",
+   "lat": -32.17,
+   "lon": 25.62,
+   "region": "cape",
+   "about": "Frontier district where Allan grows up at his father’s mission station.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0004",
+    "c005-p0006",
+    "c010-p0029",
+    "c011-p0048"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "maraisfontein",
+   "name": "Maraisfontein",
+   "lat": -32.12,
+   "lon": 25.4,
+   "region": "cape",
+   "about": "Henri Marais’s farm, about fifteen miles from the mission station.",
+   "approx": true,
+   "named": [
+    "c004-p0005",
+    "c005-h",
+    "c007-p0005",
+    "c008-p0003",
+    "c009-p0001",
+    "c010-p0014",
+    "c012-p0001",
+    "c018-p0007"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "port-elizabeth",
+   "name": "Port Elizabeth",
+   "lat": -33.96,
+   "lon": 25.61,
+   "region": "cape",
+   "about": "Harbor town, now part of Gqeberha.",
+   "major": true,
+   "named": [
+    "c010-p0029",
+    "c011-p0011",
+    "c012-p0008"
+   ],
+   "first": "c010-p0029"
+  },
+  {
+   "id": "port-natal",
+   "name": "Port Natal (Durban)",
+   "lat": -29.87,
+   "lon": 31.04,
+   "region": "natal",
+   "about": "A small trading settlement on a sheltered bay, the beginning of Durban.",
+   "named": [
+    "c011-p0006",
+    "c019-p0004",
+    "c021-p0100",
+    "c022-p0068",
+    "c024-p0039"
+   ],
+   "first": "c011-p0006"
+  },
+  {
+   "id": "delagoa",
+   "name": "Delagoa Bay (Lourenço Marques)",
+   "lat": -25.97,
+   "lon": 32.57,
+   "region": "delagoa",
+   "about": "Portuguese fort and trading post, now Maputo.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c007-p0004",
+    "c009-p0080",
+    "c010-p0022",
+    "c011-p0008",
+    "c012-p0057",
+    "c014-p0049",
+    "c015-p0037",
+    "c018-p0071",
+    "c021-p0077",
+    "c022-p0062",
+    "c023-p0061"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "crocodile",
+   "name": "The camp on the Crocodile River",
+   "lat": -25.45,
+   "lon": 31.98,
+   "region": "delagoa",
+   "about": "The fever country where the Marais party settles and names its camp after the old farm.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0032",
+    "c011-p0016"
+   ],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "lydenburg",
+   "name": "Lydenburg",
+   "lat": -25.1,
+   "lon": 30.45,
+   "region": "interior",
+   "about": "District in the eastern Transvaal from which the Marais party comes down.",
+   "named": [
+    "c010-p0032"
+   ],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "rustenburg",
+   "name": "Rustenburg",
+   "lat": -25.67,
+   "lon": 27.24,
+   "region": "interior",
+   "about": "District the Marais party is rumored to have passed through.",
+   "named": [
+    "c010-p0022"
+   ],
+   "first": "c010-p0022"
+  },
+  {
+   "id": "zoutpansberg",
+   "name": "Zoutpansberg",
+   "lat": -23.05,
+   "lon": 29.75,
+   "region": "interior",
+   "about": "Mountain range in the far north.",
+   "approx": true,
+   "named": [
+    "c010-p0032"
+   ],
+   "first": "c010-p0032"
+  },
+  {
+   "id": "lobombo",
+   "name": "Lobombo Mountains",
+   "lat": -26.9,
+   "lon": 32.0,
+   "region": "zulu",
+   "about": "A long ridge between the coast plain and the interior.",
+   "approx": true,
+   "named": [
+    "c014-p0050"
+   ],
+   "first": "c014-p0050"
+  },
+  {
+   "id": "umkusi",
+   "name": "Umkusi River",
+   "lat": -27.6,
+   "lon": 32.1,
+   "region": "zulu",
+   "about": "The Mkuze River, where the Zulu country begins.",
+   "approx": true,
+   "named": [
+    "c014-p0058"
+   ],
+   "first": "c014-p0049"
+  },
+  {
+   "id": "umgungundhlovu",
+   "name": "Umgungundhlovu",
+   "lat": -28.43,
+   "lon": 31.27,
+   "region": "zulu",
+   "about": "Dingaan’s royal town, the “Great Place.”",
+   "major": true,
+   "named": [
+    "c014-p0091",
+    "c015-p0034",
+    "c016-p0069",
+    "c018-p0076",
+    "c019-p0002",
+    "c021-p0001",
+    "c022-p0060",
+    "c023-p0079"
+   ],
+   "first": "c014-p0049"
+  },
+  {
+   "id": "hloma",
+   "name": "Hloma Amabutu",
+   "lat": -28.42,
+   "lon": 31.29,
+   "region": "zulu",
+   "about": "A stony hill near the royal town, used as a place of execution.",
+   "approx": true,
+   "named": [
+    "c015-p0075",
+    "c016-p0014",
+    "c018-p0013",
+    "c021-p0045",
+    "c022-p0017"
+   ],
+   "first": "c015-p0075"
+  },
+  {
+   "id": "tugela",
+   "name": "Tugela ford",
+   "lat": -28.75,
+   "lon": 31.1,
+   "region": "natal",
+   "about": "The Tugela River, the boundary between Zululand and Natal.",
+   "approx": true,
+   "named": [
+    "c018-p0017",
+    "c021-p0100",
+    "c022-p0080",
+    "c023-p0023",
+    "c024-p0069"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "bushman",
+   "name": "Bushman’s River camp",
+   "lat": -28.9,
+   "lon": 30.0,
+   "region": "natal",
+   "about": "Camp of the trek-Boers in Natal.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c018-p0068",
+    "c019-p0004",
+    "c021-p0092",
+    "c023-p0065"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "mooi",
+   "name": "Allan’s farm on the Mooi River",
+   "lat": -28.95,
+   "lon": 30.35,
+   "region": "natal",
+   "about": "The land Allan pegs out in a loop of the river, about thirty miles from the camp.",
+   "approx": true,
+   "named": [
+    "c018-p0069",
+    "c023-p0001"
+   ],
+   "first": "c018-p0069"
+  },
+  {
+   "id": "maritzburg",
+   "name": "Maritzburg",
+   "lat": -29.6,
+   "lon": 30.38,
+   "region": "natal",
+   "about": "Pietermaritzburg, where the narrator later buys an old Bible.",
+   "named": [
+    "c004-p0006"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "drakensberg",
+   "name": "Drakensberg (Quathlamba)",
+   "lat": -29.0,
+   "lon": 29.2,
+   "region": "interior",
+   "about": "The great mountain wall between Natal and the interior.",
+   "approx": true,
+   "named": [
+    "c010-p0037",
+    "c011-p0007",
+    "c012-p0060",
+    "c019-p0003"
+   ],
+   "first": "c010-p0037"
+  },
+  {
+   "id": "caledon",
+   "name": "Sikonyela’s country, Caledon River",
+   "lat": -28.65,
+   "lon": 28.05,
+   "region": "interior",
+   "about": "The chief Sikonyela’s home.",
+   "approx": true,
+   "named": [
+    "c018-p0073"
+   ],
+   "first": "c018-p0073"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "maraisfontein"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "mention",
+   "place": "maritzburg"
+  },
+  {
+   "at": "c005-p0007",
+   "kind": "scene",
+   "place": "cradock"
+  },
+  {
+   "at": "c005-p0027",
+   "kind": "scene",
+   "place": "maraisfontein"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "mention",
+   "place": "cape-town"
+  },
+  {
+   "at": "c007-p0092",
+   "kind": "scene",
+   "place": "cradock"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "scene",
+   "place": "maraisfontein"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "scene",
+   "place": "cradock"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "route",
+   "route": [
+    "maraisfontein",
+    "rustenburg",
+    "lydenburg",
+    "crocodile"
+   ],
+   "label": "The Marais party’s trek north and east"
+  },
+  {
+   "at": "c010-p0032",
+   "kind": "mention",
+   "place": "zoutpansberg"
+  },
+  {
+   "at": "c010-p0059",
+   "kind": "route",
+   "route": [
+    "cradock",
+    "port-elizabeth"
+   ],
+   "label": "Allan’s night ride"
+  },
+  {
+   "at": "c010-p0067",
+   "kind": "scene",
+   "place": "port-elizabeth"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "scene",
+   "place": "port-natal"
+  },
+  {
+   "at": "c011-p0006",
+   "kind": "route",
+   "route": [
+    "port-elizabeth",
+    "port-natal",
+    "delagoa"
+   ],
+   "label": "By sea in the Seven Stars"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "scene",
+   "place": "delagoa"
+  },
+  {
+   "at": "c011-p0023",
+   "kind": "route",
+   "route": [
+    "delagoa",
+    "crocodile"
+   ],
+   "label": "The relief wagons inland"
+  },
+  {
+   "at": "c011-p0035",
+   "kind": "scene",
+   "place": "crocodile"
+  },
+  {
+   "at": "c014-p0049",
+   "kind": "route",
+   "route": [
+    "crocodile",
+    "umkusi",
+    "umgungundhlovu"
+   ],
+   "label": "South between the mountains and the sea"
+  },
+  {
+   "at": "c014-p0050",
+   "kind": "mention",
+   "place": "lobombo"
+  },
+  {
+   "at": "c015-p0034",
+   "kind": "scene",
+   "place": "umgungundhlovu"
+  },
+  {
+   "at": "c016-p0042",
+   "kind": "scene",
+   "place": "hloma"
+  },
+  {
+   "at": "c018-p0010",
+   "kind": "route",
+   "route": [
+    "umgungundhlovu",
+    "tugela",
+    "bushman"
+   ],
+   "label": "To Natal"
+  },
+  {
+   "at": "c018-p0068",
+   "kind": "scene",
+   "place": "tugela"
+  },
+  {
+   "at": "c018-p0068",
+   "kind": "scene",
+   "place": "bushman"
+  },
+  {
+   "at": "c018-p0069",
+   "kind": "scene",
+   "place": "mooi"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "route",
+   "route": [
+    "bushman",
+    "caledon"
+   ],
+   "label": "After Sikonyela’s cattle"
+  },
+  {
+   "at": "c019-p0002",
+   "kind": "scene",
+   "place": "caledon"
+  },
+  {
+   "at": "c019-p0004",
+   "kind": "scene",
+   "place": "bushman"
+  },
+  {
+   "at": "c019-p0004",
+   "kind": "route",
+   "route": [
+    "caledon",
+    "drakensberg",
+    "bushman"
+   ],
+   "label": "Back by way of the camps beyond the mountains"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "bushman",
+    "umgungundhlovu"
+   ],
+   "label": "Retief’s commission to Zululand"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "scene",
+   "place": "umgungundhlovu"
+  },
+  {
+   "at": "c022-p0075",
+   "kind": "route",
+   "route": [
+    "umgungundhlovu",
+    "tugela",
+    "mooi"
+   ],
+   "label": "Back across the Tugela"
+  },
+  {
+   "at": "c022-p0080",
+   "kind": "scene",
+   "place": "tugela"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "mooi"
+  }
+ ]
+}

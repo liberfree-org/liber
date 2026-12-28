@@ -4,7 +4,7 @@
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "The writers, books and grammar terms the handbook mentions, explained in a line or two.",
+   "about": "The writers, books, historical events, and grammar terms the handbook mentions, explained in a line or two.",
    "ai": true,
    "on": false
   },
@@ -12,7 +12,16 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The writers Strunk quotes or recommends. Tap a name to see who they are.",
+   "about": "The writers Strunk quotes or recommends, so you can tap a name to see who they are.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "glossary",
+   "kind": "wiki",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "about": "Grammar and composition terms such as antecedent, periodic sentence, and apposition, explained where they first appear on a page.",
    "ai": true,
    "on": false
   }
@@ -20,7 +29,15 @@
  "extras": [
   {
    "file": "people.html",
-   "title": "Writers"
+   "title": "Who’s who"
+  },
+  {
+   "file": "timeline.html",
+   "title": "Timeline"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
  ],
  "_about": [

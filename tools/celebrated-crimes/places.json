@@ -1,0 +1,605 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas",
+ "description": "Where the eighteen histories happen, from Edinburgh to Janina and St. Petersburg.",
+ "start": "rome",
+ "view": {
+  "center": [
+   8,
+   46
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "britain",
+   "Scotland and England",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "balkans",
+   "Ali Pacha’s country",
+   [
+    "Balkans"
+   ]
+  ],
+  [
+   "europe",
+   "Elsewhere in Europe",
+   [
+    "Europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.48,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Seat of the popes: the Borgias, and the Cenci a century later.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.26,
+   "region": "Italy",
+   "names": [
+    "Florence"
+   ],
+   "about": "Lorenzo de’ Medici’s city, later the city of Savonarola.",
+   "zoom": 7
+  },
+  {
+   "id": "viana",
+   "name": "Viana",
+   "lat": 42.51,
+   "lon": -2.37,
+   "region": "Europe",
+   "names": [
+    "Viane"
+   ],
+   "about": "A town in Navarre that enters the last part of the Borgia story.",
+   "zoom": 7
+  },
+  {
+   "id": "nimes",
+   "name": "Nîmes",
+   "lat": 43.84,
+   "lon": 4.36,
+   "region": "France",
+   "names": [
+    "Nimes"
+   ],
+   "about": "The center of Massacres of the South.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cevennes",
+   "name": "The Cévennes",
+   "lat": 44.2,
+   "lon": 3.7,
+   "region": "France",
+   "names": [
+    "Cevennes"
+   ],
+   "about": "The mountains where the Camisards fought.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.95,
+   "lon": 4.81,
+   "region": "France",
+   "names": [
+    "Avignon"
+   ],
+   "about": "Scene of violence in 1815, and a home of the Marquise de Ganges; the popes’ city in Joan’s day.",
+   "zoom": 7
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.95,
+   "lon": -3.19,
+   "region": "Britain",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "Mary Stuart’s capital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "lochleven",
+   "name": "Lochleven Castle",
+   "lat": 56.2,
+   "lon": -3.39,
+   "region": "Britain",
+   "names": [
+    "Lochleven"
+   ],
+   "about": "The island castle in Mary Stuart’s story.",
+   "zoom": 7
+  },
+  {
+   "id": "fotheringay",
+   "name": "Fotheringhay",
+   "lat": 52.52,
+   "lon": -0.44,
+   "region": "Britain",
+   "names": [
+    "Fotheringay"
+   ],
+   "about": "The English castle where Mary’s case is heard.",
+   "zoom": 7
+  },
+  {
+   "id": "mannheim",
+   "name": "Mannheim",
+   "lat": 49.49,
+   "lon": 8.47,
+   "region": "Europe",
+   "names": [
+    "Mannheim"
+   ],
+   "about": "Where Karl-Ludwig Sand goes to find Kotzebue.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "jena",
+   "name": "Jena",
+   "lat": 50.93,
+   "lon": 11.59,
+   "region": "Europe",
+   "names": [
+    "Jena"
+   ],
+   "about": "The university town where Sand studied.",
+   "zoom": 7
+  },
+  {
+   "id": "loudun",
+   "name": "Loudun",
+   "lat": 47.01,
+   "lon": 0.08,
+   "region": "France",
+   "names": [
+    "Loudun"
+   ],
+   "about": "Urbain Grandier’s parish.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nisida",
+   "name": "Nisida and Naples",
+   "lat": 40.8,
+   "lon": 14.16,
+   "region": "Italy",
+   "names": [
+    "Nisida"
+   ],
+   "about": "The little island off Posillipo, beside the Bay of Naples.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Queen Joan’s capital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.45,
+   "lon": 1.49,
+   "region": "France",
+   "names": [
+    "Chartres"
+   ],
+   "about": "Where Derues’s story begins.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.35,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Derues, La Constantin, and the Marquise de Brinvilliers.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "buisson",
+   "name": "Buisson-Souef",
+   "lat": 48.09,
+   "lon": 3.29,
+   "region": "France",
+   "names": [
+    "Buisson-Souef"
+   ],
+   "about": "The Lamottes’ estate near Villeneuve-le-Roi, south of Sens.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "pignerol",
+   "name": "Pignerol (Pinerolo)",
+   "lat": 44.89,
+   "lon": 7.33,
+   "region": "Italy",
+   "names": [
+    "Pignerol"
+   ],
+   "about": "Fortress prison, then French, in the riddle of the Iron Mask.",
+   "zoom": 7
+  },
+  {
+   "id": "marguerite",
+   "name": "Île Sainte-Marguerite",
+   "lat": 43.52,
+   "lon": 7.05,
+   "region": "France",
+   "names": [
+    "Sainte-Marguerite"
+   ],
+   "about": "Island prison off Cannes where the masked man was held.",
+   "zoom": 7
+  },
+  {
+   "id": "artigues",
+   "name": "Artigues",
+   "lat": 43.24,
+   "lon": 1.2,
+   "region": "France",
+   "names": [
+    "Artigues"
+   ],
+   "about": "Martin Guerre’s village, near Rieux.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.6,
+   "lon": 1.44,
+   "region": "France",
+   "names": [
+    "Toulouse"
+   ],
+   "about": "Seat of the high court of Languedoc.",
+   "zoom": 7
+  },
+  {
+   "id": "janina",
+   "name": "Janina (Ioannina)",
+   "lat": 39.67,
+   "lon": 20.85,
+   "region": "Balkans",
+   "names": [
+    "Janina"
+   ],
+   "about": "Ali Pacha’s stronghold on its lake.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tepelen",
+   "name": "Tepelen",
+   "lat": 40.3,
+   "lon": 20.02,
+   "region": "Balkans",
+   "names": [
+    "Tepelen"
+   ],
+   "about": "Ali’s birthplace, in southern Albania.",
+   "zoom": 7
+  },
+  {
+   "id": "parga",
+   "name": "Parga",
+   "lat": 39.28,
+   "lon": 20.4,
+   "region": "Balkans",
+   "names": [
+    "Parga"
+   ],
+   "about": "The coastal town Ali covets.",
+   "zoom": 7
+  },
+  {
+   "id": "geran",
+   "name": "Saint-Geran",
+   "lat": 46.42,
+   "lon": 3.62,
+   "region": "France",
+   "names": [
+    "chateau of Saint-Geran",
+    "Saint-Geran"
+   ],
+   "about": "The family’s seat in the Bourbonnais.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.12,
+   "lon": 5.93,
+   "region": "France",
+   "names": [
+    "Toulon"
+   ],
+   "about": "Where Murat’s flight begins.",
+   "zoom": 7
+  },
+  {
+   "id": "bastia",
+   "name": "Bastia",
+   "lat": 42.7,
+   "lon": 9.45,
+   "region": "Europe",
+   "names": [
+    "Bastia"
+   ],
+   "about": "Murat’s landing in Corsica.",
+   "zoom": 7
+  },
+  {
+   "id": "pizzo",
+   "name": "Pizzo",
+   "lat": 38.73,
+   "lon": 16.16,
+   "region": "Italy",
+   "names": [
+    "Pizzo"
+   ],
+   "about": "A small port in Calabria.",
+   "zoom": 7
+  },
+  {
+   "id": "liege",
+   "name": "Liège",
+   "lat": 50.63,
+   "lon": 5.57,
+   "region": "Europe",
+   "names": [
+    "Liege"
+   ],
+   "about": "A refuge outside French jurisdiction in the Brinvilliers case.",
+   "zoom": 7
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.34,
+   "region": "Europe",
+   "names": [
+    "St. Petersburg"
+   ],
+   "about": "The setting of Vaninka.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "ganges",
+   "name": "Ganges",
+   "lat": 43.93,
+   "lon": 3.71,
+   "region": "France",
+   "names": [
+    "Ganges"
+   ],
+   "about": "The marquis’s town in Languedoc.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "rome"
+  ],
+  [
+   2,
+   null,
+   "florence"
+  ],
+  [
+   3,
+   null,
+   "rome"
+  ],
+  [
+   20,
+   null,
+   "rome"
+  ],
+  [
+   21,
+   null,
+   "nimes"
+  ],
+  [
+   28,
+   null,
+   "avignon"
+  ],
+  [
+   29,
+   null,
+   "nimes"
+  ],
+  [
+   30,
+   null,
+   "edinburgh"
+  ],
+  [
+   34,
+   "high towers of Lochleven Castle",
+   "lochleven"
+  ],
+  [
+   37,
+   "move her to Fotheringay Castle",
+   "fotheringay"
+  ],
+  [
+   40,
+   null,
+   "mannheim"
+  ],
+  [
+   41,
+   null,
+   "loudun"
+  ],
+  [
+   53,
+   null,
+   "nisida"
+  ],
+  [
+   54,
+   null,
+   "chartres"
+  ],
+  [
+   54,
+   "Derues arrived in Paris in 1760",
+   "paris"
+  ],
+  [
+   55,
+   null,
+   "paris"
+  ],
+  [
+   64,
+   null,
+   "naples"
+  ],
+  [
+   72,
+   null,
+   "marguerite"
+  ],
+  [
+   73,
+   null,
+   "artigues"
+  ],
+  [
+   74,
+   null,
+   "tepelen"
+  ],
+  [
+   76,
+   null,
+   "janina"
+  ],
+  [
+   85,
+   null,
+   "geran"
+  ],
+  [
+   86,
+   null,
+   "toulon"
+  ],
+  [
+   87,
+   null,
+   "bastia"
+  ],
+  [
+   88,
+   "The next day, the 8th October",
+   "pizzo"
+  ],
+  [
+   89,
+   null,
+   "paris"
+  ],
+  [
+   90,
+   null,
+   "petersburg"
+  ],
+  [
+   91,
+   null,
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   87,
+   "course from Toulon to Bastia",
+   [
+    "toulon",
+    "bastia"
+   ],
+   "Murat’s crossing to Corsica"
+  ]
+ ],
+ "mentions": []
+}

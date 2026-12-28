@@ -1,0 +1,26 @@
+-- LibriVox titles, group 3: 99 cents each, like every book.
+insert into public.paid_books (slug, price_cents) values
+  ('the-fifth-queen-crowned', 99),
+  ('pimpernel-and-rosemary', 99),
+  ('the-marrow-of-tradition', 99),
+  ('the-magic-city', 99),
+  ('the-fifth-queen', 99),
+  ('now-it-can-be-told', 99),
+  ('the-rough-riders', 99),
+  ('the-journal-of-a-disappointed-man', 99),
+  ('the-box-office-murders', 99),
+  ('the-sea-mystery', 99),
+  ('the-wrong-letter', 99),
+  ('a-pluralistic-universe', 99),
+  ('the-new-freedom', 99),
+  ('my-life-in-china-and-america', 99),
+  ('poems-on-various-subjects-religious-and-moral', 99),
+  ('the-starvel-hollow-tragedy', 99),
+  ('pastors-and-masters', 99),
+  ('the-nebuly-coat', 99),
+  ('the-man-in-the-queue', 99),
+  ('star-hunter', 99),
+  ('four-day-planet', 99),
+  ('murder-in-the-gunroom', 99),
+  ('the-cosmic-computer', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

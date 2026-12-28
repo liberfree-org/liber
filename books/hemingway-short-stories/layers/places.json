@@ -1,0 +1,580 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the stories happen.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "horton",
+ "trail": false,
+ "author": "Hemingway",
+ "view": {
+  "world": false,
+  "center": [
+   -35,
+   45
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "horton",
+   "name": "Hortons Bay",
+   "lat": 45.285,
+   "lon": -85.085,
+   "region": "michigan",
+   "about": "A tiny lumber town on an arm of Lake Charlevoix.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c009-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "petoskey",
+   "name": "Petoskey",
+   "lat": 45.373,
+   "lon": -84.955,
+   "region": "michigan",
+   "about": "A town on Little Traverse Bay.",
+   "major": true,
+   "zoom": 7,
+   "named": [
+    "c035-p0006",
+    "c043-p0012"
+   ],
+   "first": "c035-h"
+  },
+  {
+   "id": "mancelona",
+   "name": "Mancelona",
+   "lat": 44.902,
+   "lon": -85.061,
+   "region": "michigan",
+   "about": "A railroad town south of Petoskey.",
+   "named": [
+    "c013-p0010",
+    "c035-p0006"
+   ],
+   "first": "c013-p0010"
+  },
+  {
+   "id": "seney",
+   "name": "Seney",
+   "lat": 46.346,
+   "lon": -85.95,
+   "region": "michigan",
+   "about": "A burned-over lumber town in the Upper Peninsula.",
+   "zoom": 7,
+   "named": [
+    "c031-p0001"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "ignace",
+   "name": "St. Ignace",
+   "lat": 45.869,
+   "lon": -84.728,
+   "region": "michigan",
+   "about": "A town on the north side of the Straits of Mackinac.",
+   "named": [
+    "c005-p0037",
+    "c031-p0033",
+    "c033-p0009",
+    "c035-p0308"
+   ],
+   "first": "c005-p0037"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "america",
+   "about": "The great city at the foot of Lake Michigan.",
+   "major": true,
+   "named": [
+    "c013-p0080",
+    "c015-p0007",
+    "c031-p0036",
+    "c035-p0018",
+    "c039-p0222",
+    "c049-p0011"
+   ],
+   "first": "c013-p0080"
+  },
+  {
+   "id": "summit",
+   "name": "Summit",
+   "lat": 41.788,
+   "lon": -87.81,
+   "region": "america",
+   "about": "A town just outside Chicago, setting of “The Killers.”",
+   "named": [
+    "c039-p0027"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "kc",
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.578,
+   "region": "america",
+   "about": "A Missouri city on the Kansas line.",
+   "named": [
+    "c017-p0030",
+    "c046-p0001"
+   ],
+   "first": "c017-p0030"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.059,
+   "region": "america",
+   "about": "The chief city of Massachusetts.",
+   "named": [
+    "c021-p0001",
+    "c035-p0249"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "italy",
+   "about": "Home of the military hospital, and of the San Siro racecourse.",
+   "major": true,
+   "named": [
+    "c015-p0001",
+    "c019-p0008",
+    "c029-p0008",
+    "c037-p0001",
+    "c049-p0089"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "fossalta",
+   "name": "Fossalta",
+   "lat": 45.648,
+   "lon": 12.512,
+   "region": "italy",
+   "about": "A village on the Piave River, near the front.",
+   "zoom": 7,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "cortina",
+   "name": "Cortina",
+   "lat": 46.54,
+   "lon": 12.135,
+   "region": "italy",
+   "about": "A mountain town in the Dolomites.",
+   "named": [
+    "c025-p0003"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.934,
+   "region": "italy",
+   "about": "Italy’s great northwestern port.",
+   "named": [
+    "c015-p0006",
+    "c040-p0103"
+   ],
+   "first": "c015-p0006"
+  },
+  {
+   "id": "spezia",
+   "name": "La Spezia",
+   "lat": 44.103,
+   "lon": 9.825,
+   "region": "italy",
+   "about": "A naval port on the Ligurian coast.",
+   "named": [
+    "c040-p0004"
+   ],
+   "first": "c040-p0004"
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "lat": 44.494,
+   "lon": 11.343,
+   "region": "italy",
+   "about": "The chief city of Emilia-Romagna.",
+   "named": [
+    "c019-p0003",
+    "c040-p0148"
+   ],
+   "first": "c019-p0003"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "about": "The French capital.",
+   "major": true,
+   "named": [
+    "c021-p0010",
+    "c029-p0011",
+    "c035-p0005",
+    "c044-p0005",
+    "c048-p0002"
+   ],
+   "first": "c021-p0010"
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.041,
+   "region": "france",
+   "about": "A university city in Burgundy.",
+   "named": [
+    "c021-p0011"
+   ],
+   "first": "c021-p0011"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "france",
+   "about": "A Mediterranean port.",
+   "named": [
+    "c044-p0004"
+   ],
+   "first": "c044-p0004"
+  },
+  {
+   "id": "menton",
+   "name": "Menton",
+   "lat": 43.775,
+   "lon": 7.5,
+   "region": "france",
+   "about": "A French resort just across the Italian border.",
+   "named": [
+    "c040-p0148"
+   ],
+   "first": "c040-p0148"
+  },
+  {
+   "id": "mons",
+   "name": "Mons",
+   "lat": 50.454,
+   "lon": 3.952,
+   "region": "france",
+   "about": "A Belgian town near the French border.",
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.704,
+   "region": "spain",
+   "about": "The Spanish capital and its bullring.",
+   "major": true,
+   "named": [
+    "c036-p0011",
+    "c038-p0001"
+   ],
+   "first": "c036-h"
+  },
+  {
+   "id": "ebro",
+   "name": "Ebro valley",
+   "lat": 41.45,
+   "lon": -0.7,
+   "region": "spain",
+   "about": "The valley of the Ebro River in northeastern Spain.",
+   "approx": true,
+   "named": [
+    "c038-p0001"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "galtur",
+   "name": "Galtür",
+   "lat": 46.968,
+   "lon": 10.187,
+   "region": "alps",
+   "about": "An Austrian mountain village below the Silvretta range.",
+   "zoom": 7,
+   "named": [
+    "c045-p0001"
+   ],
+   "first": "c045-h"
+  },
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "lat": 46.463,
+   "lon": 6.843,
+   "region": "alps",
+   "about": "A town on Lake Geneva.",
+   "named": [
+    "c044-p0016"
+   ],
+   "first": "c044-p0016"
+  },
+  {
+   "id": "sion",
+   "name": "Sion",
+   "lat": 46.233,
+   "lon": 7.36,
+   "region": "alps",
+   "about": "The capital of the Valais in Switzerland.",
+   "named": [
+    "c019-p0008",
+    "c027-p0017"
+   ],
+   "first": "c019-p0008"
+  },
+  {
+   "id": "adrianople",
+   "name": "Adrianople (Edirne)",
+   "lat": 41.677,
+   "lon": 26.556,
+   "region": "east",
+   "about": "A city in European Turkey near the Greek border.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "horton"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "mons"
+  },
+  {
+   "at": "c005-p0037",
+   "kind": "mention",
+   "place": "ignace"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "adrianople"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "mons"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "horton"
+  },
+  {
+   "at": "c013-p0010",
+   "kind": "scene",
+   "place": "mancelona"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c015-p0006",
+   "kind": "mention",
+   "place": "genoa"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "fossalta"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "scene",
+   "place": "bologna"
+  },
+  {
+   "at": "c021-p0013",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "cortina"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "mention",
+   "place": "sion"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c029-p0016",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "seney"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "seney"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "petoskey"
+  },
+  {
+   "at": "c035-p0021",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "madrid"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "ebro"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "summit"
+  },
+  {
+   "at": "c039-p0222",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c040-p0039",
+   "kind": "scene",
+   "place": "spezia"
+  },
+  {
+   "at": "c040-p0103",
+   "kind": "scene",
+   "place": "genoa"
+  },
+  {
+   "at": "c040-p0148",
+   "kind": "route",
+   "route": [
+    "menton",
+    "genoa",
+    "spezia",
+    "bologna",
+    "genoa",
+    "menton"
+   ],
+   "label": "A ten-day drive through Italy"
+  },
+  {
+   "at": "c043-p0012",
+   "kind": "scene",
+   "place": "petoskey"
+  },
+  {
+   "at": "c044-p0005",
+   "kind": "scene",
+   "place": "marseilles"
+  },
+  {
+   "at": "c044-p0021",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c044-p0023",
+   "kind": "mention",
+   "place": "vevey"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "galtur"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "kc"
+  },
+  {
+   "at": "c049-p0089",
+   "kind": "scene",
+   "place": "milan"
+  }
+ ]
+}

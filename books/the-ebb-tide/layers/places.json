@@ -1,0 +1,384 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Farallone’s course from Tahiti through the Tuamotus.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; the island of the second part is invented and placed roughly, and routes join stopping places in order, not a ship’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "papeete",
+ "author": "Stevenson",
+ "view": {
+  "world": true,
+  "center": [
+   -145,
+   -10
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "papeete",
+   "name": "Papeete",
+   "lat": -17.54,
+   "lon": -149.57,
+   "region": "tahiti",
+   "about": "The chief town of Tahiti, where the story opens.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0001",
+    "c003-p0034",
+    "c004-p0047",
+    "c005-p0003",
+    "c006-p0010",
+    "c012-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "eimeo",
+   "name": "Eimeo (Moorea)",
+   "lat": -17.53,
+   "lon": -149.83,
+   "region": "tahiti",
+   "about": "The mountainous island across from Papeete, now called Moorea.",
+   "named": [
+    "c001-p0006",
+    "c004-p0055",
+    "c005-p0001"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "fakarava",
+   "name": "Fakarava",
+   "lat": -16.3,
+   "lon": -145.6,
+   "region": "tuamotus",
+   "about": "A large atoll of the Tuamotus that the captain means to clear.",
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "raraka",
+   "name": "Raraka and Katiu",
+   "lat": -16.3,
+   "lon": -144.65,
+   "region": "tuamotus",
+   "about": "Atolls the schooner passes between; the text calls them Ranaka and Ratiu.",
+   "named": [
+    "c005-p0107"
+   ],
+   "first": "c005-p0107"
+  },
+  {
+   "id": "puka",
+   "name": "Honden (Puka-Puka)",
+   "lat": -14.82,
+   "lon": -138.81,
+   "region": "tuamotus",
+   "about": "An outlying atoll of the Tuamotus, passed unseen.",
+   "named": [
+    "c005-p0107"
+   ],
+   "first": "c005-p0107"
+  },
+  {
+   "id": "calm",
+   "name": "The calm",
+   "lat": -14.0,
+   "lon": -134.5,
+   "region": "tuamotus",
+   "about": "Where the schooner lay becalmed for three days, about 14° south.",
+   "approx": true,
+   "named": [
+    "c005-p0107"
+   ],
+   "first": "c005-p0107"
+  },
+  {
+   "id": "island",
+   "name": "The unlisted island",
+   "lat": -12.82,
+   "lon": -133.1,
+   "region": "tuamotus",
+   "about": "The island of the second part. It is invented; its position is put roughly from the figures the story quotes.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0074"
+   ],
+   "first": "c006-p0074"
+  },
+  {
+   "id": "anaa",
+   "name": "Anaa",
+   "lat": -17.35,
+   "lon": -145.5,
+   "region": "tuamotus",
+   "about": "An atoll whose lagoon reflects in the sky, as Uncle Ned remembers.",
+   "named": [
+    "c006-p0065"
+   ],
+   "first": "c006-p0065"
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "lat": 37.79,
+   "lon": -122.4,
+   "region": "far",
+   "about": "Where the Farallone loaded her cargo, and Herrick took ship.",
+   "named": [
+    "c001-p0008",
+    "c006-p0030"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.86,
+   "lon": 151.21,
+   "region": "far",
+   "about": "The Farallone’s declared destination.",
+   "named": [
+    "c003-p0034",
+    "c005-p0101",
+    "c006-p0009"
+   ],
+   "first": "c003-p0034"
+  },
+  {
+   "id": "noumea",
+   "name": "Nouméa",
+   "lat": -22.27,
+   "lon": 166.45,
+   "region": "far",
+   "about": "The French penal settlement in New Caledonia.",
+   "named": [
+    "c003-p0058",
+    "c012-p0002"
+   ],
+   "first": "c003-p0058"
+  },
+  {
+   "id": "samoa",
+   "name": "Samoa (Apia)",
+   "lat": -13.83,
+   "lon": -171.76,
+   "region": "far",
+   "about": "Where the captain thinks of finding an American consul.",
+   "named": [
+    "c006-p0030"
+   ],
+   "first": "c006-p0030"
+  },
+  {
+   "id": "callao",
+   "name": "Callao",
+   "lat": -12.05,
+   "lon": -77.14,
+   "region": "far",
+   "about": "The port of Lima, Peru.",
+   "named": [
+    "c006-p0027"
+   ],
+   "first": "c006-p0027"
+  },
+  {
+   "id": "portland",
+   "name": "Portland, Maine",
+   "lat": 43.66,
+   "lon": -70.25,
+   "region": "far",
+   "about": "The captain’s home port.",
+   "named": [
+    "c002-p0056",
+    "c005-p0140",
+    "c012-p0094"
+   ],
+   "first": "c002-p0056"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.0,
+   "region": "far",
+   "about": "Where Herrick first tried life as a clerk.",
+   "named": [
+    "c001-p0007"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5,
+   "lon": -0.12,
+   "region": "far",
+   "about": "Home, for Herrick and Huish.",
+   "named": [
+    "c001-p0006",
+    "c003-p0056",
+    "c008-p0102",
+    "c010-p0006",
+    "c012-p0094"
+   ],
+   "first": "c001-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "papeete"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "papeete"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "eimeo"
+  },
+  {
+   "at": "c001-p0007",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "route",
+   "route": [
+    "sf",
+    "papeete"
+   ],
+   "label": "Herrick’s passage to Tahiti"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "sf"
+  },
+  {
+   "at": "c002-p0056",
+   "kind": "mention",
+   "place": "portland"
+  },
+  {
+   "at": "c003-p0032",
+   "kind": "route",
+   "route": [
+    "sf",
+    "papeete"
+   ],
+   "label": "The Farallone’s passage, out of San Francisco for Sydney"
+  },
+  {
+   "at": "c003-p0034",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c003-p0058",
+   "kind": "mention",
+   "place": "noumea"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "eimeo"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "papeete",
+    "eimeo",
+    "fakarava"
+   ],
+   "label": "Out of Papeete"
+  },
+  {
+   "at": "c005-p0107",
+   "kind": "route",
+   "route": [
+    "fakarava",
+    "raraka",
+    "puka",
+    "calm"
+   ],
+   "label": "Through the Dangerous Archipelago"
+  },
+  {
+   "at": "c005-p0107",
+   "kind": "mention",
+   "place": "fakarava"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "mention",
+   "place": "callao"
+  },
+  {
+   "at": "c006-p0030",
+   "kind": "mention",
+   "place": "samoa"
+  },
+  {
+   "at": "c006-p0065",
+   "kind": "mention",
+   "place": "anaa"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "island"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "calm",
+    "island"
+   ],
+   "label": "To the island"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "mention",
+   "place": "island"
+  }
+ ]
+}

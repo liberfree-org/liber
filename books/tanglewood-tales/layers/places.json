@@ -1,0 +1,294 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Greek and Mediterranean places named in the tales. The journeys are myth, so routes are only suggestions.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "athens",
+ "author": "Hawthorne",
+ "view": {
+  "center": [
+   28,
+   37
+  ],
+  "zoom": 4,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "troezene",
+   "name": "Troezene",
+   "lat": 37.5,
+   "lon": 23.36,
+   "region": "Greece",
+   "about": "Where Theseus grows up.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.975,
+   "lon": 23.735,
+   "region": "Greece",
+   "about": "The city of King Aegeus.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "eleusis",
+   "name": "Eleusis",
+   "lat": 38.041,
+   "lon": 23.542,
+   "region": "Greece",
+   "about": "A town near Athens where Ceres serves as a nurse.",
+   "zoom": 7,
+   "named": [
+    "c006-p0087"
+   ],
+   "first": "c006-p0087"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Greece",
+   "about": "Seat of the most famous oracle.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0065"
+   ],
+   "first": "c004-p0065"
+  },
+  {
+   "id": "iolchos",
+   "name": "Iolchos",
+   "lat": 39.37,
+   "lon": 22.96,
+   "region": "Greece",
+   "about": "Jason’s city, near modern Volos.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c007-p0001"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "ithaca",
+   "name": "Ithaca",
+   "lat": 38.37,
+   "lon": 20.72,
+   "region": "Greece",
+   "about": "The island kingdom of Ulysses.",
+   "zoom": 6,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "crete",
+   "name": "Crete (Knossos)",
+   "lat": 35.298,
+   "lon": 25.163,
+   "region": "Greece",
+   "about": "The island of King Minos; the marker is at ancient Knossos.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c002-p0060"
+   ],
+   "first": "c002-p0060"
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "East",
+   "about": "The city besieged in the Trojan War.",
+   "zoom": 6,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "thrace",
+   "name": "Thrace",
+   "lat": 41.3,
+   "lon": 26.5,
+   "region": "East",
+   "about": "The land where the Argonauts find King Phineus.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c007-p0087"
+   ],
+   "first": "c007-p0087"
+  },
+  {
+   "id": "phoenicia",
+   "name": "Phoenicia",
+   "lat": 33.8,
+   "lon": 35.55,
+   "region": "East",
+   "about": "The kingdom of King Agenor.",
+   "zoom": 5,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "colchis",
+   "name": "Colchis",
+   "lat": 42.15,
+   "lon": 42.3,
+   "region": "East",
+   "about": "The land of the Golden Fleece.",
+   "zoom": 5,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0081"
+   ],
+   "first": "c007-p0081"
+  },
+  {
+   "id": "enna",
+   "name": "Enna",
+   "lat": 37.567,
+   "lon": 14.279,
+   "region": "West",
+   "about": "The vale where Proserpina lives, in Sicily.",
+   "zoom": 6,
+   "named": [
+    "c006-p0018"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "africa",
+   "name": "Africa",
+   "lat": 31.0,
+   "lon": 10.0,
+   "region": "West",
+   "about": "The home of the giant and the Pygmies, placed only very roughly.",
+   "zoom": 4,
+   "approx": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "troezene"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "route",
+   "route": [
+    "troezene",
+    "athens"
+   ],
+   "label": "Theseus goes to Athens"
+  },
+  {
+   "at": "c002-p0127",
+   "kind": "route",
+   "route": [
+    "athens",
+    "crete"
+   ],
+   "label": "The voyage between Athens and Crete"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "africa"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "phoenicia"
+  },
+  {
+   "at": "c004-p0073",
+   "kind": "mention",
+   "place": "delphi"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "ithaca"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "enna"
+  },
+  {
+   "at": "c006-p0087",
+   "kind": "mention",
+   "place": "eleusis"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "iolchos"
+  },
+  {
+   "at": "c007-p0081",
+   "kind": "route",
+   "route": [
+    "iolchos",
+    "colchis"
+   ],
+   "label": "The way to Colchis"
+  }
+ ]
+}

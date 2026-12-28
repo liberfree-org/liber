@@ -1,0 +1,238 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Dumas fils",
+ "description": "From the Rue d’Antin to the river at Bougival, with the spa, the Channel port, and the Mediterranean beyond.",
+ "start": "paris",
+ "view": {
+  "center": [
+   2.3,
+   48.86
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris: the Rue d’Antin",
+   "lat": 48.8693,
+   "lon": 2.3342,
+   "region": "Paris",
+   "names": [
+    "Rue d’Antin",
+    "Paris"
+   ],
+   "about": "Marguerite’s apartment is at No. 9, near the Opera and the boulevards.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "montmartre",
+   "name": "Montmartre Cemetery",
+   "lat": 48.8878,
+   "lon": 2.33,
+   "region": "Paris",
+   "names": [
+    "Montmartre"
+   ],
+   "about": "The cemetery north of the boulevards where Marguerite is buried.",
+   "zoom": 7
+  },
+  {
+   "id": "bougival",
+   "name": "Bougival",
+   "lat": 48.865,
+   "lon": 2.142,
+   "region": "Near Paris",
+   "names": [
+    "Bougival"
+   ],
+   "about": "A village on the Seine where Marguerite and Armand spend their summer.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bagneres",
+   "name": "Bagnères",
+   "lat": 42.79,
+   "lon": 0.593,
+   "region": "Pyrenees",
+   "names": [
+    "Bagnères"
+   ],
+   "about": "A spa where invalids take the waters. The book does not say which Bagnères; placed at Bagnères-de-Luchon.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Channel coast",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "The port where travelers from Paris took ship for England.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where the Comte de G. spends some of the winter.",
+   "zoom": 7
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "lat": 43.1242,
+   "lon": 5.928,
+   "region": "Mediterranean coast",
+   "names": [
+    "Toulon"
+   ],
+   "about": "Where Marguerite’s answer reaches Armand on his way home.",
+   "zoom": 7
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2001,
+   "lon": 29.9187,
+   "region": "Egypt",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "On his tour of the East, Armand has news of Marguerite here.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "paris"
+  ],
+  [
+   5,
+   null,
+   "montmartre"
+  ],
+  [
+   6,
+   null,
+   "paris"
+  ],
+  [
+   16,
+   "Just then, one fine day in summer",
+   "paris"
+  ],
+  [
+   17,
+   "A week later Marguerite was settled",
+   "bougival"
+  ],
+  [
+   20,
+   null,
+   "paris"
+  ],
+  [
+   21,
+   null,
+   "bougival"
+  ],
+  [
+   23,
+   null,
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "let us go to Bougival",
+   [
+    "paris",
+    "bougival"
+   ],
+   "A day in the country"
+  ],
+  [
+   24,
+   "in the next mail for Boulogne",
+   [
+    "paris",
+    "boulogne",
+    "london"
+   ],
+   "Marguerite leaves for England"
+  ],
+  [
+   24,
+   "It was at Alexandria that I learned",
+   [
+    "alexandria",
+    "toulon",
+    "paris"
+   ],
+   "Armand’s way home"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "after a visit to Bagnères",
+   "bagneres"
+  ],
+  [
+   5,
+   "It was the Montmartre Cemetery",
+   "montmartre"
+  ],
+  [
+   16,
+   "let us go to Bougival",
+   "bougival"
+  ],
+  [
+   24,
+   "in the next mail for Boulogne",
+   "boulogne"
+  ],
+  [
+   24,
+   "It was at Alexandria that I learned",
+   "alexandria"
+  ],
+  [
+   24,
+   "I received it at Toulon",
+   "toulon"
+  ],
+  [
+   26,
+   "The Comte de G. was at London",
+   "london"
+  ]
+ ]
+}

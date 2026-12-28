@@ -1,0 +1,314 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The places of the story.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "J. S. Fletcher",
+ "start": "norcaster",
+ "view": {
+  "center": [
+   -2.5,
+   54.6
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "The northern coast",
+   [
+    "Northern England"
+   ]
+  ],
+  [
+   "south",
+   "London and the south",
+   [
+    "Southern England"
+   ]
+  ],
+  [
+   "scot",
+   "Scotland and the sea",
+   [
+    "Scotland",
+    "North Sea"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "norcaster",
+   "name": "Norcaster",
+   "lat": 54.98,
+   "lon": -1.55,
+   "region": "Northern England",
+   "names": [
+    "Norcaster"
+   ],
+   "about": "A port and theater town on a river near the North Sea. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "scarhaven",
+   "name": "Scarhaven",
+   "lat": 54.77,
+   "lon": -1.32,
+   "region": "Northern England",
+   "names": [
+    "Scarhaven"
+   ],
+   "about": "A fishing village on a rocky bay, twenty miles from Norcaster. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "northborough",
+   "name": "Northborough",
+   "lat": 54.49,
+   "lon": -0.62,
+   "region": "Northern England",
+   "names": [
+    "Northborough"
+   ],
+   "about": "A coast town about fifty miles from Norcaster, the company’s stop the week before. Invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "Southern England",
+   "names": [
+    "London",
+    "King’s Cross",
+    "Jermyn Street"
+   ],
+   "about": "Home of Copplestone’s rooms, the lawyers’ offices, and King’s Cross station.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "falmouth",
+   "name": "Falmouth",
+   "lat": 50.153,
+   "lon": -5.07,
+   "region": "Southern England",
+   "names": [
+    "Falmouth"
+   ],
+   "about": "Cornish harbor town where transatlantic ships called.",
+   "zoom": 7
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.587,
+   "region": "Southern England",
+   "names": [
+    "Bristol"
+   ],
+   "about": "Large port city in the west of England.",
+   "zoom": 7
+  },
+  {
+   "id": "dogger",
+   "name": "Dogger Bank",
+   "lat": 54.8,
+   "lon": 2.3,
+   "region": "North Sea",
+   "names": [
+    "Dogger Bank",
+    "the Dogger"
+   ],
+   "about": "Shallow fishing ground in the middle of the North Sea.",
+   "zoom": 7
+  },
+  {
+   "id": "orkney",
+   "name": "An Orkney island",
+   "lat": 59.2,
+   "lon": -2.75,
+   "region": "Scotland",
+   "names": [
+    "Orkneys"
+   ],
+   "about": "An uninhabited outlying island. The book does not name it, so the spot is a guess.",
+   "zoom": 6,
+   "approx": true
+  },
+  {
+   "id": "thurso",
+   "name": "Thurso",
+   "lat": 58.593,
+   "lon": -3.522,
+   "region": "Scotland",
+   "names": [
+    "Thurso"
+   ],
+   "about": "Town on the north coast of mainland Scotland.",
+   "zoom": 7
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness",
+   "lat": 57.478,
+   "lon": -4.225,
+   "region": "Scotland",
+   "names": [
+    "Inverness"
+   ],
+   "about": "Chief town of the Highlands, with trains south.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "norcaster"
+  ],
+  [
+   2,
+   "The first half hour at Northborough",
+   "northborough"
+  ],
+  [
+   2,
+   "coming to a stop in a little station",
+   "scarhaven"
+  ],
+  [
+   15,
+   "the train drew into King’s Cross",
+   "london"
+  ],
+  [
+   16,
+   "It was late that night when Copplestone",
+   "falmouth"
+  ],
+  [
+   17,
+   "a city the size of Bristol",
+   "bristol"
+  ],
+  [
+   18,
+   "Sir Cresswell Oliver and Petherton were in conference",
+   "london"
+  ],
+  [
+   19,
+   "It was ten o’clock when he arrived there",
+   "norcaster"
+  ],
+  [
+   19,
+   "they ran on the level stretch by the Admiral’s Arms",
+   "scarhaven"
+  ],
+  [
+   21,
+   "one of the seventy-odd islands",
+   "orkney"
+  ],
+  [
+   24,
+   "after being landed at Thurso",
+   "thurso"
+  ],
+  [
+   24,
+   "came out of the stationmaster’s office at Inverness",
+   "inverness"
+  ],
+  [
+   25,
+   "wondered why the two old gentlemen",
+   "norcaster"
+  ],
+  [
+   30,
+   "Spurge led Copplestone a little way",
+   "norcaster"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "an express was just leaving for the south",
+   [
+    "norcaster",
+    "northborough",
+    "scarhaven"
+   ],
+   "By train, tracking Oliver"
+  ],
+  [
+   16,
+   "It was late that night when Copplestone",
+   [
+    "london",
+    "falmouth"
+   ],
+   "To Cornwall"
+  ],
+  [
+   17,
+   "a city the size of Bristol",
+   [
+    "falmouth",
+    "bristol"
+   ],
+   "Following the trail"
+  ],
+  [
+   19,
+   "raced off to King’s Cross",
+   [
+    "london",
+    "norcaster",
+    "scarhaven"
+   ],
+   "Answering the telegram"
+  ],
+  [
+   21,
+   "one of the seventy-odd islands",
+   [
+    "scarhaven",
+    "orkney"
+   ],
+   "Aboard the Pike"
+  ],
+  [
+   24,
+   "after being landed at Thurso",
+   [
+    "orkney",
+    "thurso",
+    "inverness",
+    "norcaster"
+   ],
+   "The way back"
+  ]
+ ],
+ "mentions": []
+}

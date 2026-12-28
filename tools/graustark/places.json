@@ -1,0 +1,293 @@
+{
+ "id": "places",
+ "title": "Lorry’s journey",
+ "description": "From Denver to Washington and on to Paris. Graustark is an invented country, so it is not placed on the map.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join stopping places and do not follow the actual railroad or sea tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "McCutcheon",
+ "start": "denver",
+ "view": {
+  "world": true,
+  "center": [
+   -45,
+   42
+  ],
+  "zoom": 2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "west",
+   "The West",
+   [
+    "west"
+   ]
+  ],
+  [
+   "east",
+   "The East",
+   [
+    "east"
+   ]
+  ],
+  [
+   "europe",
+   "Europe",
+   [
+    "europe"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.753,
+   "lon": -105.0,
+   "region": "west",
+   "names": [
+    "Denver"
+   ],
+   "about": "Where Lorry boards the eastbound express.",
+   "major": true
+  },
+  {
+   "id": "abilene",
+   "name": "Abilene",
+   "lat": 38.917,
+   "lon": -97.214,
+   "region": "west",
+   "names": [
+    "Abilene"
+   ],
+   "about": "A Kansas railroad town where Lorry buys the Kansas City papers."
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "lat": 38.628,
+   "lon": -90.208,
+   "region": "west",
+   "names": [
+    "St. Louis"
+   ],
+   "about": "Where Lorry changes his ticket to go by way of Washington."
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati",
+   "lat": 39.103,
+   "lon": -84.512,
+   "region": "east",
+   "names": [
+    "Cincinnati"
+   ],
+   "about": "On the travelers’ route from St. Louis to Washington."
+  },
+  {
+   "id": "bellaire",
+   "name": "Bellaire",
+   "lat": 40.014,
+   "lon": -80.742,
+   "region": "east",
+   "names": [
+    "Bellaire"
+   ],
+   "about": "An Ohio River town where the line crosses into West Virginia."
+  },
+  {
+   "id": "grafton",
+   "name": "Grafton",
+   "lat": 39.341,
+   "lon": -80.019,
+   "region": "east",
+   "names": [
+    "Grafton"
+   ],
+   "about": "A West Virginia railroad town at the foot of the mountain grades."
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.897,
+   "lon": -77.006,
+   "region": "east",
+   "names": [
+    "Washington"
+   ],
+   "about": "Lorry’s home city.",
+   "major": true
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.707,
+   "lon": -74.011,
+   "region": "east",
+   "names": [
+    "New York"
+   ],
+   "about": "The port from which the liners sail to Europe.",
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Lorry lands on Harry Anguish.",
+   "major": true
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.374,
+   "region": "europe",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The Austrian capital."
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "lat": 42.698,
+   "lon": 23.322,
+   "region": "europe",
+   "names": [
+    "Sofia"
+   ],
+   "about": "The capital of Bulgaria, where a treaty important to the story was signed."
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.984,
+   "lon": 23.728,
+   "region": "europe",
+   "names": [
+    "Athens"
+   ],
+   "about": "A way out of this part of Europe toward home."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "boarded the east-bound express",
+   "denver"
+  ],
+  [
+   1,
+   "At Abilene he bought",
+   "abilene"
+  ],
+  [
+   1,
+   "Before the train reached St. Louis",
+   "st-louis"
+  ],
+  [
+   1,
+   "Bellaire, Grafton and other towns",
+   "grafton"
+  ],
+  [
+   4,
+   "The train was pulling into Washington",
+   "washington"
+  ],
+  [
+   5,
+   "After a hasty breakfast in New York",
+   "new-york"
+  ],
+  [
+   5,
+   "returned to Washington as in a dream",
+   "washington"
+  ],
+  [
+   6,
+   "Grenfall Lorry was landed",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "Before the train reached St. Louis",
+   [
+    "denver",
+    "abilene",
+    "st-louis"
+   ],
+   "East from Denver"
+  ],
+  [
+   1,
+   "Bellaire, Grafton and other towns",
+   [
+    "st-louis",
+    "cincinnati",
+    "bellaire",
+    "grafton",
+    "washington"
+   ],
+   "By way of Cincinnati to Washington"
+  ],
+  [
+   5,
+   "After a hasty breakfast in New York",
+   [
+    "washington",
+    "new-york"
+   ],
+   "A dash to New York"
+  ],
+  [
+   6,
+   "Grenfall Lorry was landed",
+   [
+    "new-york",
+    "paris"
+   ],
+   "By sea to Europe"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "St. Louis—goin’ by way of Cincinnati",
+   "cincinnati"
+  ],
+  [
+   6,
+   "take a run over toward Vienna",
+   "vienna"
+  ],
+  [
+   12,
+   "signed in Sofia",
+   "sofia"
+  ],
+  [
+   23,
+   "by way of Athens",
+   "athens"
+  ]
+ ]
+}

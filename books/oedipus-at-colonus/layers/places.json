@@ -1,0 +1,331 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "Colonus and Athens, and the places the characters and the Chorus name.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. The action stays at Colonus; uncertain spots are marked approximate. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "colonus",
+ "author": "Sophocles",
+ "view": {
+  "center": [
+   23.3,
+   38.15
+  ],
+  "zoom": 7,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "colonus",
+   "name": "Colonus",
+   "lat": 37.9985,
+   "lon": 23.724,
+   "region": "Attica",
+   "about": "A village on a low hill just outside Athens, where the whole play takes place. Sophocles was born there.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0014",
+    "c003-h"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.975,
+   "lon": 23.727,
+   "region": "Attica",
+   "about": "The city whose king and protection Oedipus asks for.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0008",
+    "c003-p0007"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "areopagus",
+   "name": "Areopagus",
+   "lat": 37.9723,
+   "lon": 23.7236,
+   "region": "Attica",
+   "about": "The Hill of Ares, seat of an ancient Athenian court.",
+   "named": [
+    "c003-p0397"
+   ],
+   "first": "c003-p0397"
+  },
+  {
+   "id": "cephisus",
+   "name": "Cephisus River",
+   "lat": 38.005,
+   "lon": 23.705,
+   "region": "Attica",
+   "about": "The stream that watered the plain west of Athens.",
+   "approx": true,
+   "named": [
+    "c003-p0301"
+   ],
+   "first": "c003-p0301"
+  },
+  {
+   "id": "pythian",
+   "name": "The Pythian shore",
+   "lat": 38.012,
+   "lon": 23.6,
+   "region": "Attica",
+   "about": "Apollo’s shrine near the Bay of Eleusis, on the road west from Athens.",
+   "approx": true,
+   "named": [
+    "c003-p0407"
+   ],
+   "first": "c003-p0407"
+  },
+  {
+   "id": "eleusis",
+   "name": "Eleusis",
+   "lat": 38.041,
+   "lon": 23.538,
+   "region": "Attica",
+   "about": "Home of the Mysteries of Demeter and Persephone.",
+   "named": [
+    "c003-p0407"
+   ],
+   "first": "c003-p0407"
+  },
+  {
+   "id": "oea",
+   "name": "Oea",
+   "lat": 38.045,
+   "lon": 23.625,
+   "region": "Attica",
+   "about": "A district of Attica whose white crag the Chorus names. Its exact place is uncertain.",
+   "approx": true,
+   "named": [
+    "c003-p0410"
+   ],
+   "first": "c003-p0410"
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.319,
+   "lon": 23.318,
+   "region": "Elsewhere in Greece",
+   "about": "The city of Oedipus, chief city of Boeotia.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0002",
+    "c003-p0145"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Elsewhere in Greece",
+   "about": "Apollo’s oracle, on the slopes of Mount Parnassus.",
+   "major": true,
+   "named": [
+    "c003-p0169"
+   ],
+   "first": "c003-p0169"
+  },
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.634,
+   "lon": 22.727,
+   "region": "Elsewhere in Greece",
+   "about": "A city in the Peloponnese, where Polyneices gathers his army.",
+   "major": true,
+   "named": [
+    "c003-p0145"
+   ],
+   "first": "c003-p0145"
+  },
+  {
+   "id": "arcadia",
+   "name": "Arcadia",
+   "lat": 37.6,
+   "lon": 22.2,
+   "region": "Elsewhere in Greece",
+   "about": "The mountain country of the central Peloponnese.",
+   "approx": true,
+   "named": [
+    "c003-p0468"
+   ],
+   "first": "c003-p0468"
+  },
+  {
+   "id": "aetolia",
+   "name": "Aetolia",
+   "lat": 38.6,
+   "lon": 21.55,
+   "region": "Elsewhere in Greece",
+   "about": "A region of western Greece, home of Tydeus.",
+   "approx": true,
+   "named": [
+    "c003-p0468"
+   ],
+   "first": "c003-p0468"
+  },
+  {
+   "id": "thessaly",
+   "name": "Thessaly",
+   "lat": 39.5,
+   "lon": 22.2,
+   "region": "Elsewhere in Greece",
+   "about": "The broad plain of northern Greece.",
+   "approx": true,
+   "named": [
+    "c003-p0123"
+   ],
+   "first": "c003-p0123"
+  },
+  {
+   "id": "etna",
+   "name": "Mount Etna",
+   "lat": 37.751,
+   "lon": 14.993,
+   "region": "Farther afield",
+   "about": "The volcano of Sicily. The island was known for its horses.",
+   "named": [
+    "c003-p0123"
+   ],
+   "first": "c003-p0123"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.9,
+   "lon": 31.1,
+   "region": "Farther afield",
+   "about": "Oedipus compares his sons to men in Egypt.",
+   "approx": true,
+   "named": [
+    "c003-p0144"
+   ],
+   "first": "c003-p0144"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "colonus"
+  },
+  {
+   "at": "c003-p0007",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c003-p0123",
+   "kind": "mention",
+   "place": "etna"
+  },
+  {
+   "at": "c003-p0123",
+   "kind": "mention",
+   "place": "thessaly"
+  },
+  {
+   "at": "c003-p0144",
+   "kind": "mention",
+   "place": "egypt"
+  },
+  {
+   "at": "c003-p0145",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "argos"
+   ],
+   "label": "Polyneices goes into exile"
+  },
+  {
+   "at": "c003-p0169",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "delphi"
+   ],
+   "label": "Theban envoys consult Apollo"
+  },
+  {
+   "at": "c003-p0301",
+   "kind": "mention",
+   "place": "cephisus"
+  },
+  {
+   "at": "c003-p0397",
+   "kind": "mention",
+   "place": "areopagus"
+  },
+  {
+   "at": "c003-p0407",
+   "kind": "mention",
+   "place": "pythian"
+  },
+  {
+   "at": "c003-p0407",
+   "kind": "mention",
+   "place": "eleusis"
+  },
+  {
+   "at": "c003-p0410",
+   "kind": "mention",
+   "place": "oea"
+  },
+  {
+   "at": "c003-p0468",
+   "kind": "mention",
+   "place": "aetolia"
+  },
+  {
+   "at": "c003-p0468",
+   "kind": "mention",
+   "place": "arcadia"
+  }
+ ]
+}

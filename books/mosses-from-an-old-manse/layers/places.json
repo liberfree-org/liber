@@ -1,0 +1,223 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where some of the tales and sketches take place, from Concord and Salem to Padua.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "concord",
+ "author": "Hawthorne",
+ "view": {
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 2.4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2.2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "concord",
+   "name": "The Old Manse, Concord",
+   "lat": 42.4695,
+   "lon": -71.3497,
+   "region": "Massachusetts",
+   "about": "Hawthorne’s home from 1842 to 1845, beside the river and the old battleground.",
+   "zoom": 7,
+   "named": [
+    "c001-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "salem",
+   "name": "Salem village (Danvers)",
+   "lat": 42.564,
+   "lon": -70.932,
+   "region": "Massachusetts",
+   "about": "The setting of “Young Goodman Brown.”",
+   "zoom": 7,
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "Massachusetts",
+   "about": "Where Drowne carves.",
+   "zoom": 7,
+   "named": [
+    "c001-p0010",
+    "c004-p0011",
+    "c017-p0001",
+    "c026-p0090"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "fryeburg",
+   "name": "Lovewell’s Pond",
+   "lat": 44.0,
+   "lon": -70.95,
+   "region": "Maine",
+   "about": "Near the fight from which “Roger Malvin’s Burial” begins.",
+   "zoom": 7,
+   "named": [
+    "c019-p0001"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "notch",
+   "name": "Crawford Notch",
+   "lat": 44.2,
+   "lon": -71.4,
+   "region": "New Hampshire",
+   "about": "The great pass of the White Mountains, in “Sketches from Memory.”",
+   "zoom": 7,
+   "named": [
+    "c023-p0002"
+   ],
+   "first": "c023-h"
+  },
+  {
+   "id": "utica",
+   "name": "Utica",
+   "lat": 43.1,
+   "lon": -75.23,
+   "region": "New York",
+   "about": "A canal city.",
+   "zoom": 7,
+   "named": [
+    "c023-p0015"
+   ],
+   "first": "c023-p0015"
+  },
+  {
+   "id": "syracuse",
+   "name": "Syracuse",
+   "lat": 43.05,
+   "lon": -76.15,
+   "region": "New York",
+   "about": "At the far end of the canal’s long level.",
+   "zoom": 7,
+   "named": [
+    "c023-p0017"
+   ],
+   "first": "c023-p0017"
+  },
+  {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.407,
+   "lon": 11.877,
+   "region": "Italy",
+   "about": "The university town of “Rappaccini’s Daughter.”",
+   "zoom": 7,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.118,
+   "region": "England",
+   "about": "The imagined London of “P.’s Correspondence.”",
+   "zoom": 7,
+   "named": [
+    "c007-p0002",
+    "c013-p0009",
+    "c020-p0003"
+   ],
+   "first": "c007-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "concord"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "salem"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "padua"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "fryeburg"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "notch"
+  },
+  {
+   "at": "c023-p0015",
+   "kind": "scene",
+   "place": "utica"
+  },
+  {
+   "at": "c023-p0017",
+   "kind": "mention",
+   "place": "syracuse"
+  },
+  {
+   "at": "c023-p0025",
+   "kind": "route",
+   "route": [
+    "utica",
+    "syracuse"
+   ],
+   "label": "The canal’s long level"
+  }
+ ]
+}

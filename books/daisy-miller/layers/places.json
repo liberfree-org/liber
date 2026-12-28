@@ -1,0 +1,192 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Vevey and Chillon on Lake Geneva to Rome, with a look back to Schenectady.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "vevey",
+ "author": "James",
+ "view": {
+  "center": [
+   7.5,
+   45.5
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "lat": 46.46,
+   "lon": 6.843,
+   "region": "Switzerland",
+   "about": "A resort town on Lake Geneva, where the story opens at the Trois Couronnes hotel.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "chillon",
+   "name": "The Castle of Chillon",
+   "lat": 46.414,
+   "lon": 6.927,
+   "region": "Switzerland",
+   "about": "The island castle at the end of the lake, a favorite excursion by steamer or carriage.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "Switzerland",
+   "about": "The strict old city at the other end of the lake, where Winterbourne lives.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.377,
+   "lon": 8.541,
+   "region": "Switzerland",
+   "about": "The city Mrs. Miller prefers to Rome.",
+   "zoom": 7,
+   "named": [
+    "c002-p0032"
+   ],
+   "first": "c002-p0032"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.486,
+   "region": "Italy",
+   "about": "The winter’s scene: the Via Gregoriana, the Pincian Gardens, St. Peter’s, the Palatine, and the Colosseum.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0044",
+    "c002-p0001"
+   ],
+   "first": "c001-p0044"
+  },
+  {
+   "id": "schenectady",
+   "name": "Schenectady",
+   "lat": 42.814,
+   "lon": -73.94,
+   "region": "America",
+   "about": "The Millers’ home town in New York State.",
+   "zoom": 6,
+   "named": [
+    "c001-p0054",
+    "c002-p0026"
+   ],
+   "first": "c001-p0054"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "vevey"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "geneva"
+  },
+  {
+   "at": "c001-p0054",
+   "kind": "mention",
+   "place": "schenectady"
+  },
+  {
+   "at": "c001-p0238",
+   "kind": "scene",
+   "place": "chillon"
+  },
+  {
+   "at": "c001-p0238",
+   "kind": "route",
+   "route": [
+    "vevey",
+    "chillon"
+   ],
+   "label": "By steamer to Chillon"
+  },
+  {
+   "at": "c001-p0254",
+   "kind": "scene",
+   "place": "vevey"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c002-h",
+   "kind": "route",
+   "route": [
+    "geneva",
+    "rome"
+   ],
+   "label": "Winterbourne goes to Rome"
+  },
+  {
+   "at": "c002-p0032",
+   "kind": "mention",
+   "place": "zurich"
+  },
+  {
+   "at": "c002-p0271",
+   "kind": "scene",
+   "place": "vevey"
+  }
+ ]
+}

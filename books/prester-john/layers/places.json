@@ -1,0 +1,762 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the coast of Fife to the far north of the Transvaal.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed only roughly, and routes join places in order without following real tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "kirkcaple",
+ "author": "Buchan",
+ "view": {
+  "world": true,
+  "center": [
+   15,
+   8
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "kirkcaple",
+   "name": "Kirkcaple",
+   "lat": 56.125,
+   "lon": -3.13,
+   "region": "Scotland and the sea",
+   "about": "David’s home town on the Fife coast. The name is invented; it is placed by Kirkcaldy, where Buchan spent part of his childhood.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c003-p0001",
+    "c004-p0022",
+    "c005-p0018",
+    "c007-p0022",
+    "c008-p0031",
+    "c009-p0010",
+    "c011-p0001",
+    "c012-p0003",
+    "c015-p0008",
+    "c021-p0029",
+    "c024-p0005"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "Scotland and the sea",
+   "about": "School, university, and David’s great-uncle’s house.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c018-p0010",
+    "c024-p0009"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Scotland and the sea",
+   "about": "The English port from which David sails.",
+   "named": [
+    "c003-p0010"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "Scotland and the sea",
+   "about": "Atlantic island where the weather turns fair.",
+   "named": [
+    "c003-p0011"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.918,
+   "lon": 18.423,
+   "region": "The coast",
+   "about": "First South African port of call.",
+   "major": true,
+   "named": [
+    "c003-p0024",
+    "c004-p0006",
+    "c008-p0052",
+    "c024-p0005"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "agulhas",
+   "name": "Cape Agulhas",
+   "lat": -34.833,
+   "lon": 20.0,
+   "region": "The coast",
+   "about": "The southern tip of Africa.",
+   "named": [
+    "c003-p0024"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "port-elizabeth",
+   "name": "Port Elizabeth",
+   "lat": -33.961,
+   "lon": 25.615,
+   "region": "The coast",
+   "about": "A coastal stop, now Gqeberha.",
+   "named": [
+    "c003-p0024"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "east-london",
+   "name": "East London",
+   "lat": -33.015,
+   "lon": 27.912,
+   "region": "The coast",
+   "about": "A coastal stop in the eastern Cape.",
+   "named": [
+    "c003-p0024"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.029,
+   "region": "The coast",
+   "about": "The chief port of Natal, and the firm’s office.",
+   "major": true,
+   "named": [
+    "c003-p0017",
+    "c004-p0012",
+    "c005-p0007",
+    "c007-p0001",
+    "c008-p0018",
+    "c021-p0029"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "lm",
+   "name": "Lourenço Marques",
+   "lat": -25.969,
+   "lon": 32.573,
+   "region": "The coast",
+   "about": "Portuguese port on Delagoa Bay, now Maputo.",
+   "major": true,
+   "named": [
+    "c003-p0025",
+    "c004-p0022",
+    "c007-p0016",
+    "c008-p0068",
+    "c019-p0010",
+    "c021-p0029"
+   ],
+   "first": "c003-p0025"
+  },
+  {
+   "id": "pietersdorp",
+   "name": "Pietersdorp",
+   "lat": -23.904,
+   "lon": 29.469,
+   "region": "The Berg and the plains",
+   "about": "The nearest town of any size. It stands for Pietersburg, now Polokwane.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0021",
+    "c005-p0002",
+    "c006-p0014",
+    "c007-p0005",
+    "c009-p0023",
+    "c020-p0002",
+    "c023-p0004",
+    "c024-p0003"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "blaauw",
+   "name": "Blaauwildebeestefontein",
+   "lat": -23.33,
+   "lon": 30.18,
+   "region": "The Berg and the plains",
+   "about": "The store and school on the edge of the plateau. An invented place.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0005",
+    "c004-h",
+    "c005-p0010",
+    "c006-p0001",
+    "c007-p0002",
+    "c008-p0017",
+    "c009-p0003",
+    "c011-p0002",
+    "c013-p0017",
+    "c015-p0003",
+    "c020-p0002",
+    "c022-p0009",
+    "c023-p0004",
+    "c024-p0012"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "umvelos",
+   "name": "Umvelos’",
+   "lat": -23.36,
+   "lon": 30.66,
+   "region": "The Berg and the plains",
+   "about": "Site of the new branch store out on the plains. An invented place.",
+   "approx": true,
+   "named": [],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "rooirand",
+   "name": "The Rooirand",
+   "lat": -22.95,
+   "lon": 30.72,
+   "region": "The Berg and the plains",
+   "about": "A wall of red cliffs running east from the Berg. An invented place.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0008",
+    "c007-p0004",
+    "c008-p0033",
+    "c010-p0023",
+    "c011-p0003",
+    "c012-h",
+    "c019-p0039",
+    "c020-p0012",
+    "c021-p0003",
+    "c023-p0002",
+    "c024-p0012"
+   ],
+   "first": "c005-p0008"
+  },
+  {
+   "id": "dupree",
+   "name": "Dupree’s Drift",
+   "lat": -23.74,
+   "lon": 30.68,
+   "region": "The Berg and the plains",
+   "about": "A ford on the Letaba River. An invented place.",
+   "approx": true,
+   "named": [
+    "c010-p0021",
+    "c013-p0024",
+    "c015-p0011",
+    "c017-p0019",
+    "c018-p0005",
+    "c019-p0020",
+    "c020-p0008",
+    "c021-p0003",
+    "c023-p0002"
+   ],
+   "first": "c010-p0021"
+  },
+  {
+   "id": "machudi",
+   "name": "Machudi’s glen",
+   "lat": -23.89,
+   "lon": 30.14,
+   "region": "The Berg and the plains",
+   "about": "A mountain glen leading up to the plateau. An invented place.",
+   "approx": true,
+   "named": [
+    "c015-p0035",
+    "c016-p0006",
+    "c017-p0001",
+    "c018-p0006",
+    "c019-p0022",
+    "c020-p0003",
+    "c023-p0003",
+    "c024-p0015"
+   ],
+   "first": "c015-p0004"
+  },
+  {
+   "id": "inanda",
+   "name": "Inanda’s Kraal",
+   "lat": -24.02,
+   "lon": 30.03,
+   "region": "The Berg and the plains",
+   "about": "A rock-walled hollow among the Cloud Mountains. An invented place.",
+   "approx": true,
+   "named": [
+    "c010-p0021",
+    "c011-p0001",
+    "c013-p0014",
+    "c014-p0004",
+    "c016-p0001",
+    "c017-h",
+    "c018-p0003",
+    "c019-p0006",
+    "c020-p0002",
+    "c023-p0003",
+    "c024-p0003"
+   ],
+   "first": "c010-p0021"
+  },
+  {
+   "id": "wolkberg",
+   "name": "The Wolkberg",
+   "lat": -24.07,
+   "lon": 30.07,
+   "region": "The Berg and the plains",
+   "about": "The “Cloud Mountains” at the edge of the plateau.",
+   "approx": true,
+   "named": [
+    "c010-p0021",
+    "c016-p0034",
+    "c018-p0004",
+    "c019-p0024",
+    "c020-p0002",
+    "c021-p0044"
+   ],
+   "first": "c010-p0021"
+  },
+  {
+   "id": "bruderstroom",
+   "name": "Bruderstroom",
+   "lat": -23.87,
+   "lon": 29.94,
+   "region": "The Berg and the plains",
+   "about": "A camp on the plateau near the highroad.",
+   "approx": true,
+   "named": [
+    "c020-p0002",
+    "c021-p0005",
+    "c022-p0027",
+    "c023-p0002"
+   ],
+   "first": "c019-p0007"
+  },
+  {
+   "id": "main-drift",
+   "name": "Main Drift",
+   "lat": -23.85,
+   "lon": 30.38,
+   "region": "The Berg and the plains",
+   "about": "Where the highroad crosses the Letaba. An invented place.",
+   "approx": true,
+   "named": [
+    "c020-p0003",
+    "c021-p0002",
+    "c023-p0002"
+   ],
+   "first": "c020-p0003"
+  },
+  {
+   "id": "wesselsburg",
+   "name": "Wesselsburg",
+   "lat": -23.9,
+   "lon": 30.62,
+   "region": "The Berg and the plains",
+   "about": "A mining township out on the plain. An invented place.",
+   "approx": true,
+   "named": [
+    "c007-p0005",
+    "c015-p0035",
+    "c016-p0032",
+    "c019-p0041",
+    "c020-p0002"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "zoutpansberg",
+   "name": "Zoutpansberg",
+   "lat": -23.0,
+   "lon": 29.6,
+   "region": "The Berg and the plains",
+   "about": "The mountain range of the far northern Transvaal, now Soutpansberg.",
+   "named": [
+    "c003-p0012"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.74,
+   "lon": 24.77,
+   "region": "Farther afield",
+   "about": "The diamond town of the Cape.",
+   "named": [
+    "c003-p0051",
+    "c004-p0022",
+    "c024-p0012"
+   ],
+   "first": "c003-p0051"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": -26.62,
+   "lon": 30.66,
+   "region": "Farther afield",
+   "about": "A village on the high veld near Swaziland.",
+   "named": [
+    "c008-p0068",
+    "c020-p0012"
+   ],
+   "first": "c008-p0068"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Farther afield",
+   "about": "Capital of the empire.",
+   "named": [
+    "c003-p0012",
+    "c008-p0050"
+   ],
+   "first": "c003-p0012"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "kirkcaple"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "kirkcaple"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c003-p0010",
+   "kind": "route",
+   "route": [
+    "kirkcaple",
+    "edinburgh",
+    "southampton",
+    "madeira",
+    "capetown"
+   ],
+   "label": "Scotland to the Cape"
+  },
+  {
+   "at": "c003-p0011",
+   "kind": "mention",
+   "place": "madeira"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "mention",
+   "place": "zoutpansberg"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "route",
+   "route": [
+    "capetown",
+    "agulhas",
+    "port-elizabeth",
+    "east-london",
+    "durban"
+   ],
+   "label": "Up the coast to Durban"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "mention",
+   "place": "agulhas"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "mention",
+   "place": "durban"
+  },
+  {
+   "at": "c003-p0038",
+   "kind": "route",
+   "route": [
+    "durban",
+    "lm"
+   ],
+   "label": "By cargo boat to Delagoa Bay"
+  },
+  {
+   "at": "c003-p0042",
+   "kind": "scene",
+   "place": "lm"
+  },
+  {
+   "at": "c003-p0051",
+   "kind": "mention",
+   "place": "kimberley"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "blaauw"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "lm",
+    "pietersdorp",
+    "blaauw"
+   ],
+   "label": "Rail and Cape-cart to the Berg"
+  },
+  {
+   "at": "c004-p0021",
+   "kind": "mention",
+   "place": "pietersdorp"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "route",
+   "route": [
+    "blaauw",
+    "umvelos"
+   ],
+   "label": "With the wagons to the plains"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "mention",
+   "place": "rooirand"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "scene",
+   "place": "umvelos"
+  },
+  {
+   "at": "c005-p0013",
+   "kind": "route",
+   "route": [
+    "umvelos",
+    "rooirand"
+   ],
+   "label": "Exploring the Rooirand"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "blaauw"
+  },
+  {
+   "at": "c008-p0068",
+   "kind": "mention",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "route",
+   "route": [
+    "blaauw",
+    "umvelos"
+   ],
+   "label": "Back to Umvelos’"
+  },
+  {
+   "at": "c009-p0009",
+   "kind": "scene",
+   "place": "umvelos"
+  },
+  {
+   "at": "c010-p0021",
+   "kind": "mention",
+   "place": "dupree"
+  },
+  {
+   "at": "c010-p0021",
+   "kind": "mention",
+   "place": "inanda"
+  },
+  {
+   "at": "c010-p0021",
+   "kind": "mention",
+   "place": "wolkberg"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "umvelos",
+    "rooirand"
+   ],
+   "label": "The night ride"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "rooirand"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "route",
+   "route": [
+    "rooirand",
+    "umvelos",
+    "dupree"
+   ],
+   "label": "With the army to the Letaba"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "dupree"
+  },
+  {
+   "at": "c015-p0004",
+   "kind": "route",
+   "route": [
+    "dupree",
+    "machudi"
+   ],
+   "label": "The night run to the mountains"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "machudi"
+  },
+  {
+   "at": "c016-p0030",
+   "kind": "route",
+   "route": [
+    "machudi",
+    "inanda"
+   ],
+   "label": "Carried to Inanda’s Kraal"
+  },
+  {
+   "at": "c017-p0008",
+   "kind": "scene",
+   "place": "inanda"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "inanda",
+    "machudi"
+   ],
+   "label": "Back to Machudi’s"
+  },
+  {
+   "at": "c019-p0007",
+   "kind": "route",
+   "route": [
+    "machudi",
+    "bruderstroom"
+   ],
+   "label": "To the camp"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "scene",
+   "place": "bruderstroom"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "bruderstroom",
+    "main-drift",
+    "dupree",
+    "umvelos",
+    "rooirand"
+   ],
+   "label": "The last ride"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "scene",
+   "place": "main-drift"
+  },
+  {
+   "at": "c021-p0006",
+   "kind": "scene",
+   "place": "rooirand"
+  },
+  {
+   "at": "c023-p0004",
+   "kind": "route",
+   "route": [
+    "rooirand",
+    "umvelos",
+    "blaauw",
+    "bruderstroom"
+   ],
+   "label": "Back to the plateau"
+  },
+  {
+   "at": "c024-p0003",
+   "kind": "route",
+   "route": [
+    "rooirand",
+    "pietersdorp",
+    "capetown"
+   ],
+   "label": "Toward home"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "scene",
+   "place": "capetown"
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Christie",
+ "today": "world",
+ "trail": false,
+ "description": "The places of Poirot’s long duel, from London and Dartmoor to the Continent.",
+ "start": "flat",
+ "view": {
+  "center": [
+   1.0,
+   49.5
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "europe",
+   "The Continent",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "world",
+   "Farther off",
+   [
+    "World"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "flat",
+   "name": "Poirot’s rooms, Farraway Street",
+   "lat": 51.515,
+   "lon": -0.15,
+   "region": "London",
+   "names": [
+    "Farraway Street"
+   ],
+   "about": "Poirot’s London address. The street is invented; placed roughly in central London.",
+   "zoom": 12,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "names": [
+    "Dover"
+   ],
+   "about": "The port where Hastings first sights England again.",
+   "zoom": 7
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The port for Poirot’s ship to South America.",
+   "zoom": 7
+  },
+  {
+   "id": "woking",
+   "name": "Woking",
+   "lat": 51.319,
+   "lon": -0.559,
+   "region": "England",
+   "names": [
+    "Woking"
+   ],
+   "about": "Just past here the boat train is held at a signal.",
+   "zoom": 9
+  },
+  {
+   "id": "hanwell",
+   "name": "Hanwell",
+   "lat": 51.509,
+   "lon": -0.339,
+   "region": "England",
+   "names": [
+    "Hanwell"
+   ],
+   "about": "Site of the asylum west of London.",
+   "zoom": 11
+  },
+  {
+   "id": "dartmoor",
+   "name": "Hoppaton, Dartmoor",
+   "lat": 50.62,
+   "lon": -3.82,
+   "region": "England",
+   "names": [
+    "Dartmoor",
+    "Hoppaton",
+    "Moretonhampstead"
+   ],
+   "about": "Whalley’s village on the edge of the moor. Hoppaton is invented; placed roughly near Moretonhampstead.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "chobham",
+   "name": "Chobham",
+   "lat": 51.348,
+   "lon": -0.602,
+   "region": "England",
+   "names": [
+    "Chobham"
+   ],
+   "about": "The Surrey village near which the Hallidays live.",
+   "zoom": 9
+  },
+  {
+   "id": "handford",
+   "name": "Market Handford",
+   "lat": 52.2,
+   "lon": -2.1,
+   "region": "England",
+   "names": [
+    "Market Handford",
+    "Croftlands"
+   ],
+   "about": "The Worcestershire town near Croftlands. Invented; placed roughly in the county.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.496,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Westminster"
+   ],
+   "about": "Dr. Savaronoff’s flat is here.",
+   "zoom": 13
+  },
+  {
+   "id": "limehouse",
+   "name": "Limehouse",
+   "lat": 51.511,
+   "lon": -0.035,
+   "region": "London",
+   "names": [
+    "Limehouse",
+    "Chinatown"
+   ],
+   "about": "The dockside district that then held London’s Chinatown.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.507,
+   "lon": -0.166,
+   "region": "London",
+   "names": [
+    "Hyde Park"
+   ],
+   "about": "Hastings is hailed here from a passing car.",
+   "zoom": 13
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Halliday vanished.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "passy",
+   "name": "Passy",
+   "lat": 48.858,
+   "lon": 2.278,
+   "region": "Europe",
+   "names": [
+    "Passy"
+   ],
+   "about": "The district of Madame Olivier’s villa.",
+   "zoom": 7
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "Europe",
+   "names": [
+    "Marseilles"
+   ],
+   "about": "The French Mediterranean port where ships called on the way to the East.",
+   "zoom": 6
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "Europe",
+   "names": [
+    "Brussels"
+   ],
+   "about": "A night’s stop on a journey across Belgium.",
+   "zoom": 7
+  },
+  {
+   "id": "spa",
+   "name": "Spa",
+   "lat": 50.492,
+   "lon": 5.864,
+   "region": "Europe",
+   "names": [
+    "Spa"
+   ],
+   "about": "A resort town in the Ardennes, in eastern Belgium.",
+   "zoom": 7
+  },
+  {
+   "id": "bolzano",
+   "name": "Bolzano",
+   "lat": 46.498,
+   "lon": 11.354,
+   "region": "Europe",
+   "names": [
+    "Bolzano"
+   ],
+   "about": "Town in South Tyrol, the end of the railway journey.",
+   "zoom": 7
+  },
+  {
+   "id": "karersee",
+   "name": "Karersee (Lago di Carezza)",
+   "lat": 46.409,
+   "lon": 11.575,
+   "region": "Europe",
+   "names": [
+    "Karersee"
+   ],
+   "about": "A small lake and summer resort high in the Dolomites.",
+   "zoom": 7
+  },
+  {
+   "id": "peking",
+   "name": "Peking (Beijing)",
+   "lat": 39.904,
+   "lon": 116.407,
+   "region": "World",
+   "names": [
+    "Peking"
+   ],
+   "about": "The capital of China, where Li Chang Yen has his palace.",
+   "zoom": 4
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.907,
+   "lon": -43.173,
+   "region": "World",
+   "names": [
+    "Rio"
+   ],
+   "about": "Where Ryland wants Poirot to go.",
+   "zoom": 4
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "white cliffs of Dover",
+   "dover"
+  ],
+  [
+   1,
+   "just after we passed Woking",
+   "woking"
+  ],
+  [
+   3,
+   "We drove into the narrow street",
+   "dartmoor"
+  ],
+  [
+   5,
+   "near the village of Chobham",
+   "chobham"
+  ],
+  [
+   6,
+   "her villa at Passy",
+   "passy"
+  ],
+  [
+   7,
+   "started back to Paris afterwards",
+   "paris"
+  ],
+  [
+   9,
+   "bound for the little town of Market Handford",
+   "handford"
+  ],
+  [
+   11,
+   "saw us wending our way",
+   "westminster"
+  ],
+  [
+   12,
+   "into the heart of Chinatown",
+   "limehouse"
+  ],
+  [
+   16,
+   "I was crossing Hyde Park",
+   "hydepark"
+  ],
+  [
+   16,
+   "at a small hotel in Brussels",
+   "brussels"
+  ],
+  [
+   17,
+   "We arrived at Bolzano about midday",
+   "bolzano"
+  ],
+  [
+   18,
+   "extraordinary conglomeration of fantastic rocks",
+   "karersee"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "duly caught the train by the skin",
+   [
+    "flat",
+    "woking"
+   ],
+   "Toward Southampton by boat train"
+  ],
+  [
+   3,
+   "soon we were in the train moving out of Paddington",
+   [
+    "flat",
+    "dartmoor"
+   ],
+   "Paddington to Dartmoor"
+  ],
+  [
+   6,
+   "saw us en route for the Continent",
+   [
+    "flat",
+    "paris"
+   ],
+   "To Paris"
+  ],
+  [
+   16,
+   "the flat Flemish plains",
+   [
+    "brussels",
+    "spa"
+   ],
+   "Into the Ardennes"
+  ],
+  [
+   17,
+   "We were bound for Bolzano",
+   [
+    "spa",
+    "paris",
+    "bolzano"
+   ],
+   "To Italy by way of Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "It is to Rio I go",
+   "rio"
+  ],
+  [
+   3,
+   "never moves from his palace in Peking",
+   "peking"
+  ],
+  [
+   16,
+   "shortly after the latter had left Marseilles",
+   "marseilles"
+  ]
+ ]
+}

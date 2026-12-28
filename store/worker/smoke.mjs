@@ -15,7 +15,7 @@ const tile = Object.keys(read("../../books/tiles/.media.json").files).find((f) =
 // Reader files and book data are reused between chapters (stale-while-revalidate); the paywall is never stored.
 const BOOK_CACHE = /^public, max-age=300, stale-while-revalidate=86400$/;
 const checks = [
-  ["/", 200, { type: /text\/html/ }],
+  ["/", 200, { type: /text\/html/, body: /id="keep-reading"/ }],
   ["/about", 308, { location: /\/about\/$/ }],
   ["/browse/", 200, { type: /text\/html/ }],
   ["/store.css", 200, { type: /text\/css/ }],
@@ -31,7 +31,17 @@ const checks = [
   ["/api/lightning?on=1", 200, { type: /application\/json/, body: /^\{"on":(true|false)\}$/ }],
   ["/lightning.js", 200, { type: /javascript/, cache: /^public, max-age=300$/ }],
   ["/gift.js", 200, { type: /javascript/ }],
+  ["/progress.js", 200, { type: /javascript/ }],
+  ["/journey/", 200, { type: /text\/html/, body: /id="journey"/ }],
   ["/gift/?c=not-a-gift", 404, { body: /Gift not found/ }],
+  ["/membership/", 200, { type: /text\/html/, body: /class="levels"/ }],
+  ["/terms/", 200, { type: /text\/html/, body: /Coworkers Global, Inc\./ }],
+  ["/privacy/", 200, { type: /text\/html/, body: /id="your-data"/ }],
+  ["/christmas/", 200, { type: /text\/html/, body: /id="xmas-card"/ }],
+  ["/api/give", 405, {}], // a Sponsor's free gift: POST only
+  ["/api/count", 405, {}], // daily totals per book: POST only
+  ["/api/sponsor", 405, {}], // paid Sponsor plans: POST only
+  usOnly && usOnly.price > 0 && [`/books/${usOnly.slug}/`, 200, { body: /^(?![\s\S]*data-gift=)/ }], // US-ONLY books can't be given
   ["/api/opds-search?query=austen", 200, { type: /application\/opds\+json/, body: /"publications"/ }],
   ["/mcp", 405, {}], // Claude connector: POST only
   ["/claude/", 200, { type: /text\/html/, body: /mastering-claude/ }], // Books view start page (resume)

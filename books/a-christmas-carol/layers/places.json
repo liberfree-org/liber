@@ -1,0 +1,260 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Scrooge’s London, from the City to Camden Town.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "counting",
+ "trail": false,
+ "author": "Dickens",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "counting",
+   "name": "Scrooge and Marley’s counting house",
+   "lat": 51.5128,
+   "lon": -0.0838,
+   "region": "City",
+   "about": "In a narrow court in the City. The text gives no address, so it is set near Cornhill, where the clerk goes sliding.",
+   "zoom": 15,
+   "major": true,
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c002-p0010",
+    "c006-p0037"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "cornhill",
+   "name": "Cornhill",
+   "lat": 51.5133,
+   "lon": -0.0855,
+   "region": "City",
+   "about": "A main street of the City, where Bob Cratchit goes down a slide twenty times on Christmas Eve.",
+   "zoom": 16,
+   "named": [
+    "c002-p0079"
+   ],
+   "first": "c002-p0079"
+  },
+  {
+   "id": "change",
+   "name": "The Royal Exchange (’Change)",
+   "lat": 51.5136,
+   "lon": -0.0871,
+   "region": "City",
+   "about": "Where the City’s merchants meet, and where a man’s name is good or not.",
+   "zoom": 16,
+   "major": true,
+   "named": [],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "mansion",
+   "name": "The Mansion House",
+   "lat": 51.5126,
+   "lon": -0.0894,
+   "region": "City",
+   "about": "The Lord Mayor’s residence, where fifty cooks and butlers make ready for Christmas.",
+   "zoom": 16,
+   "named": [
+    "c002-p0066"
+   ],
+   "first": "c002-p0066"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Churchyard",
+   "lat": 51.5137,
+   "lon": -0.0993,
+   "region": "City",
+   "about": "The street around St. Paul’s Cathedral, picked by the narrator as a breezy spot for a ghost to walk.",
+   "zoom": 16,
+   "named": [
+    "c002-p0004"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "camden",
+   "name": "Camden Town",
+   "lat": 51.539,
+   "lon": -0.1426,
+   "region": "London",
+   "about": "The Cratchits’ home, then a modest suburb north of the City.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0079",
+    "c006-p0033"
+   ],
+   "first": "c002-p0079"
+  },
+  {
+   "id": "bedlam",
+   "name": "Bedlam (Bethlem Hospital)",
+   "lat": 51.4958,
+   "lon": -0.1087,
+   "region": "London",
+   "about": "The London asylum, then south of the river in Southwark, where Scrooge says he will retire.",
+   "zoom": 15,
+   "named": [
+    "c002-p0043"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5165,
+   "lon": -0.07,
+   "region": "London",
+   "about": "A district just east of the City, whose name was stamped on a well-known kind of needle.",
+   "zoom": 14,
+   "named": [
+    "c004-p0118"
+   ],
+   "first": "c004-p0118"
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.5138,
+   "lon": 36.2765,
+   "region": "Tales",
+   "about": "A city in Syria, where a sleeper is set down at the gate in one of the boy Scrooge’s Arabian Nights tales.",
+   "zoom": 6,
+   "named": [
+    "c003-p0057"
+   ],
+   "first": "c003-p0057"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "change"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "stpauls"
+  },
+  {
+   "at": "c002-p0010",
+   "kind": "scene",
+   "place": "counting"
+  },
+  {
+   "at": "c002-p0043",
+   "kind": "mention",
+   "place": "bedlam"
+  },
+  {
+   "at": "c002-p0066",
+   "kind": "mention",
+   "place": "mansion"
+  },
+  {
+   "at": "c002-p0079",
+   "kind": "scene",
+   "place": "cornhill"
+  },
+  {
+   "at": "c002-p0079",
+   "kind": "route",
+   "route": [
+    "cornhill",
+    "camden"
+   ],
+   "label": "Bob Cratchit runs home on Christmas Eve"
+  },
+  {
+   "at": "c003-p0057",
+   "kind": "mention",
+   "place": "damascus"
+  },
+  {
+   "at": "c004-p0041",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c004-p0118",
+   "kind": "mention",
+   "place": "whitechapel"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "scene",
+   "place": "change"
+  },
+  {
+   "at": "c005-p0105",
+   "kind": "scene",
+   "place": "camden"
+  },
+  {
+   "at": "c005-p0147",
+   "kind": "scene",
+   "place": "counting"
+  },
+  {
+   "at": "c006-p0033",
+   "kind": "mention",
+   "place": "camden"
+  },
+  {
+   "at": "c006-p0060",
+   "kind": "scene",
+   "place": "counting"
+  }
+ ]
+}

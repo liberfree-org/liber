@@ -1,0 +1,650 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Five Towns and their real counterparts in Stoke-on-Trent, with London and the Paris of 1866 to 1871.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "square",
+ "trail": false,
+ "author": "Bennett",
+ "view": {
+  "center": [
+   -0.6,
+   51.2
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "square",
+   "name": "St. Luke’s Square, Bursley",
+   "lat": 53.0456,
+   "lon": -2.1975,
+   "region": "Towns",
+   "about": "The home of the Baineses’ drapery. Bursley is Bennett’s name for Burslem, the old mother town of the Potteries, and the Square is modeled on St. John’s Square there.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c005-p0007",
+    "c006-p0047",
+    "c007-p0010",
+    "c008-p0007",
+    "c009-p0003",
+    "c010-p0002",
+    "c012-p0004",
+    "c013-p0003",
+    "c014-p0042",
+    "c015-p0083",
+    "c016-p0032",
+    "c017-p0002",
+    "c018-p0002",
+    "c019-p0002",
+    "c022-p0040",
+    "c023-p0044",
+    "c024-p0022",
+    "c025-p0038",
+    "c026-p0039",
+    "c027-p0093",
+    "c029-p0070",
+    "c030-p0010",
+    "c031-p0002",
+    "c032-p0050",
+    "c033-p0002"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "turnhill",
+   "name": "Turnhill",
+   "lat": 53.057,
+   "lon": -2.212,
+   "region": "Towns",
+   "about": "The most northerly of the Five Towns, Bennett’s Tunstall.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c009-p0033",
+    "c013-p0061",
+    "c016-p0116",
+    "c019-p0054",
+    "c030-p0077",
+    "c033-p0118"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "hanbridge",
+   "name": "Hanbridge",
+   "lat": 53.025,
+   "lon": -2.177,
+   "region": "Towns",
+   "about": "The big, pushing neighbor that draws Bursley’s trade away. It stands for Hanley.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c007-p0107",
+    "c008-p0150",
+    "c016-p0116",
+    "c018-p0003",
+    "c029-p0211",
+    "c030-p0077",
+    "c032-p0081",
+    "c033-p0002"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "knype",
+   "name": "Knype",
+   "lat": 53.008,
+   "lon": -2.181,
+   "region": "Towns",
+   "about": "The town with the main-line station, where the local Loop Line meets the expresses. It stands for Stoke-upon-Trent.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c010-p0120",
+    "c016-p0115",
+    "c018-p0012",
+    "c019-p0037",
+    "c021-p0005",
+    "c030-p0020",
+    "c031-p0185",
+    "c033-p0118"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "longshaw",
+   "name": "Longshaw",
+   "lat": 52.988,
+   "lon": -2.137,
+   "region": "Towns",
+   "about": "The southernmost of the Five Towns, Bennett’s Longton.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c015-p0078",
+    "c016-p0126",
+    "c030-p0077",
+    "c033-p0118"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "lat": 53.106,
+   "lon": -2.024,
+   "region": "England",
+   "about": "Mrs. Baines’s home town on the edge of the moorland, where Aunt Harriet lives. It stands for Leek.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0056",
+    "c006-p0012",
+    "c007-p0109",
+    "c010-p0002",
+    "c012-p0004",
+    "c013-p0003",
+    "c014-p0030",
+    "c021-p0005",
+    "c023-p0096",
+    "c029-p0208",
+    "c032-p0017"
+   ],
+   "first": "c004-p0056"
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford",
+   "lat": 52.806,
+   "lon": -2.117,
+   "region": "England",
+   "about": "The county town, with the assize court and the jail.",
+   "zoom": 10,
+   "major": false,
+   "named": [
+    "c016-p0118",
+    "c018-p0003",
+    "c029-p0123"
+   ],
+   "first": "c016-p0118"
+  },
+  {
+   "id": "buxton",
+   "name": "Buxton",
+   "lat": 53.259,
+   "lon": -1.913,
+   "region": "England",
+   "about": "A spa town in the Derbyshire hills, where families from the Five Towns go on holiday.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c012-p0004",
+    "c013-p0045",
+    "c015-p0081",
+    "c031-p0322",
+    "c032-p0079"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "manchester",
+   "name": "Deansgate, Manchester",
+   "lat": 53.4795,
+   "lon": -2.2485,
+   "region": "England",
+   "about": "The great cotton city, home of the wholesale firm Gerald travels for. Deansgate is one of its main streets.",
+   "zoom": 10,
+   "major": false,
+   "named": [
+    "c006-p0052",
+    "c007-p0033",
+    "c008-p0069",
+    "c009-p0010",
+    "c010-p0130",
+    "c014-p0030",
+    "c030-p0049",
+    "c031-p0325",
+    "c032-p0093",
+    "c033-p0108"
+   ],
+   "first": "c006-p0052"
+  },
+  {
+   "id": "strand",
+   "name": "Salisbury Street, off the Strand",
+   "lat": 51.51,
+   "lon": -0.121,
+   "region": "London",
+   "about": "The London street of the shabby Hatfield Hotel, since swept away by later building.",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c021-p0003"
+   ],
+   "first": "c010-p0128"
+  },
+  {
+   "id": "chelsea",
+   "name": "Victoria Grove, Chelsea",
+   "lat": 51.485,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A London street of artists’ lodgings and studios.",
+   "zoom": 12,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c019-p0032",
+    "c029-p0077"
+   ],
+   "first": "c019-p0032"
+  },
+  {
+   "id": "sylvain",
+   "name": "Restaurant Sylvain",
+   "lat": 48.8712,
+   "lon": 2.3335,
+   "region": "Paris",
+   "about": "A supper room near the new opera house, a showplace of the Second Empire.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c022-p0034",
+    "c023-p0074",
+    "c025-p0006"
+   ],
+   "first": "c022-p0034"
+  },
+  {
+   "id": "fontaine",
+   "name": "Hotel near the Rue Fontaine",
+   "lat": 48.8815,
+   "lon": 2.334,
+   "region": "Paris",
+   "about": "A district of small hotels below the Boulevard de Clichy.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c024-p0005",
+    "c026-p0167"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "breda",
+   "name": "Rue Bréda",
+   "lat": 48.8785,
+   "lon": 2.3375,
+   "region": "Paris",
+   "about": "Madame Foucault’s street, off the Rue Notre Dame de Lorette, with a doubtful name. It is now the Rue Henry-Monnier.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c025-p0020",
+    "c026-p0016",
+    "c027-p0069"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "lepic",
+   "name": "The Little Louis, Rue Lepic",
+   "lat": 48.8845,
+   "lon": 2.3335,
+   "region": "Paris",
+   "about": "The small restaurant just up the hill from the Place Blanche.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c026-p0172"
+   ],
+   "first": "c026-p0172"
+  },
+  {
+   "id": "concorde",
+   "name": "Place de la Concorde",
+   "lat": 48.8656,
+   "lon": 2.3212,
+   "region": "Paris",
+   "about": "The great square where crowds gather in the summer of 1870.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c022-p0027",
+    "c025-p0253",
+    "c026-p0056",
+    "c031-p0314"
+   ],
+   "first": "c022-p0027"
+  },
+  {
+   "id": "garenord",
+   "name": "Gare du Nord",
+   "lat": 48.8809,
+   "lon": 2.3553,
+   "region": "Paris",
+   "about": "The northern railway station, whose courtyard served as a launching ground for balloons during the siege.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c026-p0052",
+    "c027-p0033",
+    "c032-p0172"
+   ],
+   "first": "c026-p0052"
+  },
+  {
+   "id": "lordbyron",
+   "name": "Rue Lord Byron",
+   "lat": 48.8735,
+   "lon": 2.302,
+   "region": "Paris",
+   "about": "A quiet, correct street off the Champs Élysées, home of the Pension Frensham.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c027-p0089",
+    "c029-p0002",
+    "c030-p0010",
+    "c031-p0002"
+   ],
+   "first": "c027-p0089"
+  },
+  {
+   "id": "auxerre",
+   "name": "Auxerre",
+   "lat": 47.798,
+   "lon": 3.571,
+   "region": "France",
+   "about": "A cathedral town southeast of Paris.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0007",
+    "c022-p0046",
+    "c023-p0023"
+   ],
+   "first": "c002-p0007"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c004-p0056",
+   "kind": "mention",
+   "place": "axe"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c010-p0128",
+   "kind": "route",
+   "route": [
+    "axe",
+    "knype",
+    "strand"
+   ],
+   "label": "Sophia’s journey from Axe to London"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c013-p0045",
+   "kind": "mention",
+   "place": "buxton"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c016-p0118",
+   "kind": "mention",
+   "place": "stafford"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c022-p0034",
+   "kind": "scene",
+   "place": "sylvain"
+  },
+  {
+   "at": "c023-p0045",
+   "kind": "scene",
+   "place": "auxerre"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "fontaine"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "breda"
+  },
+  {
+   "at": "c025-p0253",
+   "kind": "mention",
+   "place": "concorde"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "breda"
+  },
+  {
+   "at": "c026-p0172",
+   "kind": "scene",
+   "place": "lepic"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "breda"
+  },
+  {
+   "at": "c027-p0043",
+   "kind": "scene",
+   "place": "garenord"
+  },
+  {
+   "at": "c027-p0090",
+   "kind": "scene",
+   "place": "lordbyron"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "lordbyron"
+  },
+  {
+   "at": "c029-p0077",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c029-p0123",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c029-p0174",
+   "kind": "scene",
+   "place": "lordbyron"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c030-p0049",
+   "kind": "scene",
+   "place": "knype"
+  },
+  {
+   "at": "c030-p0080",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c031-p0322",
+   "kind": "scene",
+   "place": "buxton"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c032-p0132",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c032-p0203",
+   "kind": "route",
+   "route": [
+    "manchester",
+    "square"
+   ],
+   "label": "The night drive home through Cheshire"
+  },
+  {
+   "at": "c032-p0210",
+   "kind": "scene",
+   "place": "square"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "square"
+  }
+ ]
+}

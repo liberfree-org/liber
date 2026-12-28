@@ -1,0 +1,495 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "The mountains, waters, and points of land in and around Vancouver where the legends are set. Switch to Today to see the city as it is now.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stanley",
+ "trail": false,
+ "author": "E. Pauline Johnson",
+ "view": {
+  "center": [
+   -123.0,
+   49.32
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "stanley",
+   "name": "Stanley Park",
+   "lat": 49.302,
+   "lon": -123.143,
+   "region": "Park and harbor",
+   "about": "The large wooded park on the peninsula beside downtown Vancouver.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0011",
+    "c005-p0014",
+    "c007-p0002",
+    "c016-h"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "siwash",
+   "name": "Siwash Rock",
+   "lat": 49.3092,
+   "lon": -123.1565,
+   "region": "Park and harbor",
+   "about": "A rock pillar off the west side of Stanley Park.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0011",
+    "c005-h",
+    "c016-p0003"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "prospect",
+   "name": "Prospect Point",
+   "lat": 49.314,
+   "lon": -123.141,
+   "region": "Park and harbor",
+   "about": "The high northern tip of Stanley Park, above the First Narrows.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c005-p0014",
+    "c016-p0006"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "brockton",
+   "name": "Brockton Point",
+   "lat": 49.301,
+   "lon": -123.117,
+   "region": "Park and harbor",
+   "about": "The eastern point of Stanley Park.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c009-p0015",
+    "c015-p0009"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "deadman",
+   "name": "Deadman’s Island",
+   "lat": 49.2955,
+   "lon": -123.1205,
+   "region": "Park and harbor",
+   "about": "A small island in Coal Harbour, next to the park.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c014-h"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "lagoon",
+   "name": "Lost Lagoon (Coal Harbour)",
+   "lat": 49.2955,
+   "lon": -123.137,
+   "region": "Park and harbor",
+   "about": "Once the tidal head of Coal Harbour, now a lake at the park entrance.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c014-p0002"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "english",
+   "name": "English Bay",
+   "lat": 49.288,
+   "lon": -123.17,
+   "region": "Park and harbor",
+   "about": "The bay on the south and west side of the downtown peninsula.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c003-p0011",
+    "c011-p0002"
+   ],
+   "first": "c003-p0011"
+  },
+  {
+   "id": "falsecreek",
+   "name": "False Creek",
+   "lat": 49.272,
+   "lon": -123.115,
+   "region": "Park and harbor",
+   "about": "The inlet on the south side of downtown.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c010-p0009",
+    "c017-p0005"
+   ],
+   "first": "c010-p0009"
+  },
+  {
+   "id": "pointgrey",
+   "name": "Point Grey",
+   "lat": 49.264,
+   "lon": -123.262,
+   "region": "Park and harbor",
+   "about": "The headland where the Battle Ground of the West Wind lies.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c011-h",
+    "c017-p0005"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "lions",
+   "name": "The Lions (The Two Sisters)",
+   "lat": 49.456,
+   "lon": -123.187,
+   "region": "North shore and inlet",
+   "about": "Twin peaks in the mountains north of Vancouver.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "capilano",
+   "name": "Capilano Canyon and River",
+   "lat": 49.36,
+   "lon": -123.11,
+   "region": "North shore and inlet",
+   "about": "The river valley running down from the north shore mountains.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0001"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "grouse",
+   "name": "Grouse Mountain",
+   "lat": 49.38,
+   "lon": -123.082,
+   "region": "North shore and inlet",
+   "about": "A north shore peak overlooking the city.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c010-p0009"
+   ],
+   "first": "c010-p0009"
+  },
+  {
+   "id": "northarm",
+   "name": "The North Arm (Indian Arm)",
+   "lat": 49.37,
+   "lon": -122.885,
+   "region": "North shore and inlet",
+   "about": "The long fjord running north from Burrard Inlet.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c008-p0025",
+    "c009-p0015",
+    "c010-p0001"
+   ],
+   "first": "c008-p0025"
+  },
+  {
+   "id": "lake",
+   "name": "Lake Beautiful (Buntzen Lake)",
+   "lat": 49.345,
+   "lon": -122.857,
+   "region": "North shore and inlet",
+   "about": "The gathering place in the flood story.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c008-p0025"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "lulu",
+   "name": "Lulu Island",
+   "lat": 49.16,
+   "lon": -123.13,
+   "region": "South and east of the city",
+   "about": "A large island in the Fraser delta, now mostly the city of Richmond.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "deer",
+   "name": "Deer Lake",
+   "lat": 49.235,
+   "lon": -122.975,
+   "region": "South and east of the city",
+   "about": "A small lake in what is now Burnaby.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c017-h"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "newwest",
+   "name": "New Westminster",
+   "lat": 49.206,
+   "lon": -122.911,
+   "region": "South and east of the city",
+   "about": "City on the Fraser River, east of Vancouver.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c017-p0007"
+   ],
+   "first": "c017-p0007"
+  },
+  {
+   "id": "baker",
+   "name": "Mount Baker",
+   "lat": 48.777,
+   "lon": -121.813,
+   "region": "South and east of the city",
+   "about": "A volcano in Washington State, where the great canoe comes to land.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "fraser",
+   "name": "Fraser River",
+   "lat": 49.19,
+   "lon": -122.1,
+   "region": "South and east of the city",
+   "about": "The great river of southern British Columbia; the marker is on its lower course.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c007-p0018",
+    "c008-p0031",
+    "c009-p0006",
+    "c011-p0005",
+    "c016-p0002",
+    "c017-p0001"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "tulameen",
+   "name": "Tulameen River",
+   "lat": 49.49,
+   "lon": -120.65,
+   "region": "Farther away",
+   "about": "A river of the southern interior that joins the Similkameen at Princeton.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c012-h"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "nicola",
+   "name": "Nicola Valley",
+   "lat": 50.11,
+   "lon": -120.79,
+   "region": "Farther away",
+   "about": "Ranching valley of the southern interior, around Merritt.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0003"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "rupert",
+   "name": "Prince Rupert",
+   "lat": 54.31,
+   "lon": -130.32,
+   "region": "Farther away",
+   "about": "Port on the north coast of British Columbia.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c004-p0004"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "haida",
+   "name": "Haida Gwaii (Charlotte Islands)",
+   "lat": 53.1,
+   "lon": -132.1,
+   "region": "Farther away",
+   "about": "The islands that are the homeland of the Haida.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c011-p0008"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "brantford",
+   "name": "Brantford and the Grand River",
+   "lat": 43.12,
+   "lon": -80.2,
+   "region": "Farther away",
+   "about": "Home of the Six Nations of the Grand River, where Johnson was born.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c018-p0003"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Farther away",
+   "about": "Where Johnson first met Chief Capilano, in 1906.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0008",
+    "c004-p0002",
+    "c015-p0028"
+   ],
+   "first": "c002-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "lions"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "siwash"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "capilano"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "stanley"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "brockton"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "northarm"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "pointgrey"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "tulameen"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "deadman"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "stanley"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "falsecreek"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "brantford"
+  }
+ ]
+}

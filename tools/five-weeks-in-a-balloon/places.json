@@ -1,0 +1,876 @@
+{
+ "id": "places",
+ "title": "Flight map",
+ "description": "The voyage out, the flight across Africa, and the way home.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference and the bearings in the text, not from OpenStreetMap; many in the interior are approximate, and routes join stopping places in order rather than tracing a real track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Verne",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   15,
+   10
+  ],
+  "zoom": 2.2,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "britain-and-the-voyage",
+   "Britain and the voyage",
+   [
+    "Britain and the voyage"
+   ]
+  ],
+  [
+   "east-africa",
+   "East Africa",
+   [
+    "East Africa"
+   ]
+  ],
+  [
+   "upper-nile-and-the-center",
+   "Upper Nile and the center",
+   [
+    "Upper Nile and the center"
+   ]
+  ],
+  [
+   "lake-chad-country",
+   "Lake Chad country",
+   [
+    "Lake Chad country"
+   ]
+  ],
+  [
+   "the-west",
+   "The west",
+   [
+    "The west"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain and the voyage",
+   "names": [
+    "London"
+   ],
+   "about": "Where the plan is announced and the balloon is built.",
+   "major": true
+  },
+  {
+   "id": "leith",
+   "name": "Leith",
+   "lat": 55.975,
+   "lon": -3.17,
+   "region": "Britain and the voyage",
+   "names": [
+    "Leith"
+   ],
+   "about": "Kennedy’s home, the port of Edinburgh."
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.481,
+   "lon": -0.006,
+   "region": "Britain and the voyage",
+   "names": [
+    "Greenwich"
+   ],
+   "about": "The Resolute loads the balloon here."
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Britain and the voyage",
+   "names": [
+    "Cape City",
+    "Table Mountain"
+   ],
+   "about": "A coaling stop on the way east."
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar",
+   "lat": -6.165,
+   "lon": 39.2,
+   "region": "East Africa",
+   "names": [
+    "Zanzibar"
+   ],
+   "about": "The island off East Africa where the flight begins.",
+   "major": true
+  },
+  {
+   "id": "koumbeni",
+   "name": "Koumbeni",
+   "lat": -6.27,
+   "lon": 39.17,
+   "region": "East Africa",
+   "names": [
+    "Koumbeni"
+   ],
+   "about": "The small island where the balloon is filled.",
+   "approx": true
+  },
+  {
+   "id": "kaole",
+   "name": "Kaole",
+   "lat": -6.47,
+   "lon": 38.95,
+   "region": "East Africa",
+   "names": [
+    "Kaole"
+   ],
+   "about": "A coast village the balloon passes over."
+  },
+  {
+   "id": "duthumi",
+   "name": "Mount Duthumi",
+   "lat": -7.3,
+   "lon": 37.8,
+   "region": "East Africa",
+   "names": [
+    "Duthumi"
+   ],
+   "about": "The first night is spent beyond this mountain.",
+   "approx": true
+  },
+  {
+   "id": "rubeho",
+   "name": "Mount Rubeho",
+   "lat": -6.8,
+   "lon": 36.5,
+   "region": "East Africa",
+   "names": [
+    "Rubeho"
+   ],
+   "about": "The high range on the way inland.",
+   "approx": true
+  },
+  {
+   "id": "kazeh",
+   "name": "Kazeh",
+   "lat": -5.02,
+   "lon": 32.8,
+   "region": "East Africa",
+   "names": [
+    "Kazeh"
+   ],
+   "about": "A caravan town near modern Tabora.",
+   "major": true
+  },
+  {
+   "id": "karagwah",
+   "name": "Karagwah",
+   "lat": -1.7,
+   "lon": 31.1,
+   "region": "East Africa",
+   "names": [
+    "Karagwah"
+   ],
+   "about": "The kingdom of Karagwe, west of the great lake.",
+   "approx": true
+  },
+  {
+   "id": "victoria",
+   "name": "Lake Victoria",
+   "lat": -1.0,
+   "lon": 33.0,
+   "region": "East Africa",
+   "names": [
+    "Lake Ukéréoué",
+    "Victoria Lake",
+    "Nyanza"
+   ],
+   "about": "The great lake Speke sighted, which he believed feeds the Nile.",
+   "major": true
+  },
+  {
+   "id": "benga",
+   "name": "Benga Island",
+   "lat": 2.3,
+   "lon": 32.3,
+   "region": "Upper Nile and the center",
+   "names": [
+    "Benga",
+    "Bengal Island"
+   ],
+   "about": "An island in the Nile where the doctor wants to land.",
+   "approx": true
+  },
+  {
+   "id": "gondokoro",
+   "name": "Gondokoro",
+   "lat": 4.9,
+   "lon": 31.66,
+   "region": "Upper Nile and the center",
+   "names": [
+    "Gondokoro"
+   ],
+   "about": "The furthest point usually reached up the Nile from the north."
+  },
+  {
+   "id": "battle",
+   "name": "War country",
+   "lat": 4.33,
+   "lon": 27.0,
+   "region": "Upper Nile and the center",
+   "names": [],
+   "about": "A night’s anchorage at 27° east, after a battle seen from the air.",
+   "approx": true
+  },
+  {
+   "id": "volcano",
+   "name": "The volcano",
+   "lat": 4.7,
+   "lon": 24.25,
+   "region": "Upper Nile and the center",
+   "names": [],
+   "about": "A volcano of Verne’s invention.",
+   "approx": true
+  },
+  {
+   "id": "goldravine",
+   "name": "The ravine",
+   "lat": 4.92,
+   "lon": 22.38,
+   "region": "Upper Nile and the center",
+   "names": [],
+   "about": "A barren ravine at the bearings the doctor records.",
+   "approx": true
+  },
+  {
+   "id": "calm",
+   "name": "The dead calm",
+   "lat": 6.85,
+   "lon": 19.58,
+   "region": "Upper Nile and the center",
+   "names": [],
+   "about": "Where the balloon comes down on the sand without wind.",
+   "approx": true
+  },
+  {
+   "id": "oasis",
+   "name": "The oasis",
+   "lat": 8.53,
+   "lon": 15.72,
+   "region": "Upper Nile and the center",
+   "names": [],
+   "about": "A spring and palms, at the doctor’s bearings.",
+   "approx": true
+  },
+  {
+   "id": "yola",
+   "name": "Yola",
+   "lat": 9.21,
+   "lon": 12.48,
+   "region": "Lake Chad country",
+   "names": [
+    "Yola"
+   ],
+   "about": "Barth’s farthest point south, in Adamawa."
+  },
+  {
+   "id": "mendif",
+   "name": "Mount Mendif",
+   "lat": 10.4,
+   "lon": 14.43,
+   "region": "Lake Chad country",
+   "names": [
+    "Mount Mendif"
+   ],
+   "about": "A peak the balloon must climb to cross.",
+   "approx": true
+  },
+  {
+   "id": "mosfeia",
+   "name": "Mosfeia",
+   "lat": 11.0,
+   "lon": 14.0,
+   "region": "Lake Chad country",
+   "names": [
+    "Mosfeia"
+   ],
+   "about": "A town of the Mandara country visited by Denham.",
+   "approx": true
+  },
+  {
+   "id": "kernak",
+   "name": "Kernak",
+   "lat": 11.78,
+   "lon": 15.1,
+   "region": "Lake Chad country",
+   "names": [
+    "Kernak"
+   ],
+   "about": "Capital of Logone, on the river south of Lake Chad.",
+   "approx": true
+  },
+  {
+   "id": "chad",
+   "name": "Lake Chad",
+   "lat": 13.3,
+   "lon": 14.2,
+   "region": "Lake Chad country",
+   "names": [
+    "Lake Tchad"
+   ],
+   "about": "The wide, marshy lake of the central Sudan.",
+   "major": true
+  },
+  {
+   "id": "kouka",
+   "name": "Kouka",
+   "lat": 12.92,
+   "lon": 13.57,
+   "region": "Lake Chad country",
+   "names": [
+    "Kouka"
+   ],
+   "about": "Kukawa, capital of Bornu."
+  },
+  {
+   "id": "shore",
+   "name": "The northern shore",
+   "lat": 13.75,
+   "lon": 13.6,
+   "region": "Lake Chad country",
+   "names": [
+    "Lari"
+   ],
+   "about": "Marshes near Lari where the balloon anchors.",
+   "approx": true
+  },
+  {
+   "id": "zinder",
+   "name": "Zinder",
+   "lat": 13.8,
+   "lon": 8.99,
+   "region": "Lake Chad country",
+   "names": [
+    "Zinder"
+   ],
+   "about": "A town of the Damergu country."
+  },
+  {
+   "id": "agades",
+   "name": "Aghades",
+   "lat": 16.97,
+   "lon": 7.99,
+   "region": "Lake Chad country",
+   "names": [
+    "Aghades"
+   ],
+   "about": "Agadez, an old desert trading city."
+  },
+  {
+   "id": "gao",
+   "name": "Goa",
+   "lat": 16.27,
+   "lon": -0.04,
+   "region": "The west",
+   "names": [
+    "Goa"
+   ],
+   "about": "Gao, once a great capital, where Barth crossed the Niger."
+  },
+  {
+   "id": "hombori",
+   "name": "Hombori Mountains",
+   "lat": 15.28,
+   "lon": -1.7,
+   "region": "The west",
+   "names": [
+    "Hombori"
+   ],
+   "about": "Sheer rock towers in the bend of the Niger."
+  },
+  {
+   "id": "timbuktu",
+   "name": "Timbuktu",
+   "lat": 16.77,
+   "lon": -3.01,
+   "region": "The west",
+   "names": [
+    "Timbuktu"
+   ],
+   "about": "The fabled city of trade and learning.",
+   "major": true
+  },
+  {
+   "id": "jenne",
+   "name": "Jenné",
+   "lat": 13.9,
+   "lon": -4.55,
+   "region": "The west",
+   "names": [
+    "Jenné"
+   ],
+   "about": "A trading city of clay architecture on the inland delta."
+  },
+  {
+   "id": "sego",
+   "name": "Sego",
+   "lat": 13.45,
+   "lon": -6.26,
+   "region": "The west",
+   "names": [
+    "Sego",
+    "Ségo"
+   ],
+   "about": "Ségou, on the Niger."
+  },
+  {
+   "id": "gouina",
+   "name": "Gouina Falls",
+   "lat": 14.01,
+   "lon": -11.1,
+   "region": "The west",
+   "names": [
+    "Gouina"
+   ],
+   "about": "Cataracts on the Senegal River.",
+   "major": true
+  },
+  {
+   "id": "medina",
+   "name": "Medina",
+   "lat": 14.36,
+   "lon": -11.36,
+   "region": "The west",
+   "names": [
+    "post of Medina"
+   ],
+   "about": "A French fort on the Senegal."
+  },
+  {
+   "id": "stlouis",
+   "name": "Saint Louis",
+   "lat": 16.03,
+   "lon": -16.5,
+   "region": "The west",
+   "names": [
+    "Saint Louis",
+    "St. Louis"
+   ],
+   "about": "The capital of French Senegal, at the river mouth."
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.8,
+   "lon": -1.09,
+   "region": "Britain and the voyage",
+   "names": [
+    "Portsmouth"
+   ],
+   "about": "The English port where the travelers land."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   9,
+   "plunged along rapidly toward",
+   "capetown"
+  ],
+  [
+   11,
+   "anchored in the port",
+   "zanzibar"
+  ],
+  [
+   12,
+   "The air was pure, the wind moderate",
+   "zanzibar"
+  ],
+  [
+   12,
+   "At eight o’clock it descended the farther slope",
+   "duthumi"
+  ],
+  [
+   14,
+   "the balloon was floating over the town of Kazeh",
+   "kazeh"
+  ],
+  [
+   18,
+   "the lake so much desired and so long sought",
+   "victoria"
+  ],
+  [
+   18,
+   "In a few moments the balloon was advancing",
+   "benga"
+  ],
+  [
+   20,
+   "At nightfall, the balloon cast anchor",
+   "battle"
+  ],
+  [
+   22,
+   "In front of her a volcanic crater",
+   "volcano"
+  ],
+  [
+   23,
+   "Toward noon, the doctor, for the purpose",
+   "goldravine"
+  ],
+  [
+   26,
+   "It was noon; and solar observations gave",
+   "calm"
+  ],
+  [
+   27,
+   "was floating in sight of an oasis",
+   "oasis"
+  ],
+  [
+   29,
+   "caught a glimpse of some signs of vegetation",
+   "oasis"
+  ],
+  [
+   29,
+   "was directly in front of Mount Mendif",
+   "mendif"
+  ],
+  [
+   30,
+   "they sighted the larger city of Mosfeia",
+   "mosfeia"
+  ],
+  [
+   30,
+   "The last puffs of the breeze are wafting",
+   "kernak"
+  ],
+  [
+   31,
+   "reached the southern shore of Lake Tchad",
+   "chad"
+  ],
+  [
+   33,
+   "On the morrow, the 13th of May",
+   "shore"
+  ],
+  [
+   37,
+   "halted over an important town",
+   "agades"
+  ],
+  [
+   38,
+   "which once was Goa, a great capital",
+   "gao"
+  ],
+  [
+   39,
+   "about two o’clock, the Queen of the Desert",
+   "timbuktu"
+  ],
+  [
+   40,
+   "At last the city of Jenné, on a large island",
+   "jenne"
+  ],
+  [
+   43,
+   "he recognized the falls of Gouina",
+   "gouina"
+  ],
+  [
+   44,
+   "Two weeks later, on the 10th of June",
+   "stlouis"
+  ],
+  [
+   44,
+   "On the 25th of June they arrived at Portsmouth",
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "The next morning, February 21st",
+   [
+    "greenwich",
+    "capetown",
+    "zanzibar"
+   ],
+   "The Resolute: London to Zanzibar"
+  ],
+  [
+   12,
+   "The air was pure, the wind moderate",
+   [
+    "koumbeni",
+    "kaole",
+    "duthumi"
+   ],
+   "First day: across the strait and inland"
+  ],
+  [
+   13,
+   "The night was calm. However, on Saturday",
+   [
+    "duthumi",
+    "rubeho"
+   ],
+   "Over the mountains"
+  ],
+  [
+   14,
+   "The balloon, gradually losing its ascensional force",
+   [
+    "rubeho",
+    "kazeh"
+   ],
+   "To Kazeh"
+  ],
+  [
+   18,
+   "At five o’clock in the morning, preparations",
+   [
+    "kazeh",
+    "karagwah",
+    "victoria"
+   ],
+   "To the great lake"
+  ],
+  [
+   18,
+   "On Wednesday, April 23rd",
+   [
+    "victoria",
+    "benga"
+   ],
+   "Across the lake and down the Nile"
+  ],
+  [
+   19,
+   "The balloon was now receding gradually",
+   [
+    "benga",
+    "battle"
+   ],
+   "West into unknown country"
+  ],
+  [
+   22,
+   "In front of her a volcanic crater",
+   [
+    "battle",
+    "volcano",
+    "goldravine"
+   ],
+   "Past the volcano"
+  ],
+  [
+   24,
+   "Toward morning, the sky had resumed",
+   [
+    "goldravine",
+    "calm"
+   ],
+   "Into the desert"
+  ],
+  [
+   27,
+   "was floating in sight of an oasis",
+   [
+    "calm",
+    "oasis"
+   ],
+   "Carried by the sandstorm"
+  ],
+  [
+   29,
+   "From the moment of their departure",
+   [
+    "oasis",
+    "yola",
+    "mendif"
+   ],
+   "Into Adamawa"
+  ],
+  [
+   30,
+   "On the next day, May 11th",
+   [
+    "mendif",
+    "mosfeia",
+    "kernak"
+   ],
+   "Toward Lake Chad"
+  ],
+  [
+   31,
+   "About three o’clock in the morning, Joe",
+   [
+    "kernak",
+    "chad"
+   ],
+   "Down the Shari"
+  ],
+  [
+   32,
+   "Since its arrival at Lake Tchad",
+   [
+    "chad",
+    "kouka",
+    "shore"
+   ],
+   "Over the lake"
+  ],
+  [
+   37,
+   "With the dawn the wind sprang up",
+   [
+    "shore",
+    "zinder",
+    "agades"
+   ],
+   "North toward the Sahara"
+  ],
+  [
+   38,
+   "The 17th of May passed tranquilly",
+   [
+    "agades",
+    "gao"
+   ],
+   "Southwest to the Niger"
+  ],
+  [
+   39,
+   "During this dull Monday",
+   [
+    "gao",
+    "hombori",
+    "timbuktu"
+   ],
+   "Around the bend of the Niger"
+  ],
+  [
+   40,
+   "The flow of the river was, at that point",
+   [
+    "timbuktu",
+    "jenne",
+    "sego"
+   ],
+   "Up the Niger"
+  ],
+  [
+   41,
+   "On the 27th of May, at nine o",
+   [
+    "sego",
+    "gouina"
+   ],
+   "Toward the Senegal"
+  ],
+  [
+   44,
+   "There the French officers received them",
+   [
+    "gouina",
+    "medina",
+    "stlouis"
+   ],
+   "Down the Senegal by steamer"
+  ],
+  [
+   44,
+   "An English frigate was just about to sail",
+   [
+    "stlouis",
+    "portsmouth",
+    "london"
+   ],
+   "Home by sea"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "He lived in the town of Leith",
+   "leith"
+  ],
+  [
+   8,
+   "cast anchor near Greenwich",
+   "greenwich"
+  ],
+  [
+   11,
+   "was headed for the island",
+   "koumbeni"
+  ],
+  [
+   12,
+   "to a village which the doctor found marked",
+   "kaole"
+  ],
+  [
+   13,
+   "Mount Rubeho raised its sparkling crest",
+   "rubeho"
+  ],
+  [
+   18,
+   "We are not ninety miles from Gondokoro",
+   "gondokoro"
+  ],
+  [
+   29,
+   "And the city of Yola, which we shall sight",
+   "yola"
+  ],
+  [
+   32,
+   "when he caught sight of the city of Kouka",
+   "kouka"
+  ],
+  [
+   37,
+   "They soon passed the town of Zinder",
+   "zinder"
+  ],
+  [
+   39,
+   "they stood out in fantastic profile",
+   "hombori"
+  ]
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Lorelei’s tour, from Little Rock to Budapest.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "trail": false,
+ "author": "Loos",
+ "view": {
+  "world": true,
+  "center": [
+   -30,
+   45
+  ],
+  "zoom": 1.5,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.98,
+   "region": "United States",
+   "about": "Where Lorelei has her apartment, and where the diary begins.",
+   "major": true,
+   "named": [
+    "c002-p0004",
+    "c004-p0002",
+    "c005-p0011",
+    "c006-p0007",
+    "c007-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "littlerock",
+   "name": "Little Rock",
+   "lat": 34.746,
+   "lon": -92.29,
+   "region": "United States",
+   "about": "Lorelei’s home town, or near it.",
+   "named": [
+    "c002-p0005",
+    "c003-p0013",
+    "c004-p0016",
+    "c006-p0010",
+    "c007-p0005"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63,
+   "region": "United States",
+   "about": "Home of Mr. Eisman’s button business.",
+   "named": [
+    "c002-p0004",
+    "c007-p0015"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.06,
+   "region": "United States",
+   "about": "Where Mr. Lamson goes to lecture.",
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.95,
+   "lon": -75.165,
+   "region": "United States",
+   "about": "The Spoffards’ old family home is outside the city.",
+   "named": [
+    "c007-p0005"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "The Ritz, tea parties, and a great many things for sale.",
+   "major": true,
+   "named": [
+    "c002-p0016",
+    "c003-p0005",
+    "c004-h",
+    "c005-p0009"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "“Devine.” The Ritz, the Place Vendôme, and the Eiffel Tower.",
+   "major": true,
+   "named": [
+    "c002-p0019",
+    "c003-p0002",
+    "c004-p0017",
+    "c005-h",
+    "c006-p0002"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.404,
+   "lon": 2.7,
+   "region": "France",
+   "about": "A day’s outing from Paris.",
+   "named": [
+    "c005-p0021"
+   ],
+   "first": "c005-p0021"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8,
+   "lon": 2.12,
+   "region": "France",
+   "about": "Another outing, with business on the way home.",
+   "named": [
+    "c005-p0043"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Germany",
+   "about": "Full of kunst.",
+   "named": [
+    "c006-p0018"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria",
+   "about": "Coffee houses, the Prater, and Dr. Froyd.",
+   "major": true,
+   "named": [
+    "c003-p0015",
+    "c006-p0003"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "lat": 47.498,
+   "lon": 19.04,
+   "region": "Hungary",
+   "about": "Where Lorelei retreats to read her mail.",
+   "named": [
+    "c006-p0050",
+    "c007-p0002"
+   ],
+   "first": "c006-p0050"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "mention",
+   "place": "littlerock"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "boston"
+  },
+  {
+   "at": "c003-h",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "london"
+   ],
+   "label": "To England on the Majestic"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c004-p0039",
+   "kind": "route",
+   "route": [
+    "london",
+    "paris"
+   ],
+   "label": "Across the Channel"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "mention",
+   "place": "fontainebleau"
+  },
+  {
+   "at": "c005-p0043",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "route",
+   "route": [
+    "paris",
+    "munich",
+    "vienna"
+   ],
+   "label": "East on the Orient Express"
+  },
+  {
+   "at": "c006-p0021",
+   "kind": "scene",
+   "place": "munich"
+  },
+  {
+   "at": "c006-p0028",
+   "kind": "scene",
+   "place": "vienna"
+  },
+  {
+   "at": "c006-p0050",
+   "kind": "scene",
+   "place": "budapest"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c007-h",
+   "kind": "route",
+   "route": [
+    "budapest",
+    "newyork"
+   ],
+   "label": "Home by sea"
+  },
+  {
+   "at": "c007-p0032",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c007-p0047",
+   "kind": "scene",
+   "place": "newyork"
+  }
+ ]
+}
