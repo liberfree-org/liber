@@ -54,6 +54,25 @@
       }
     });
   }
+  /* A store can keep some features for its members: LiberAccount.membersOnly lists them ("notes", "bookmarks", "quotes",
+     "shelf", "bookplate"). While nobody is signed in the reader leaves those out: buttons, panels and saved marks. What is
+     saved on the device stays there, untouched. No account, or no list: nothing is left out. */
+  function hides(feature) {
+    var A = window.LiberAccount;
+    return !!(A && Array.isArray(A.membersOnly) && A.membersOnly.indexOf(feature) >= 0 && !A.signedIn());
+  }
+  function joinUrl() { return window.LiberAccount.accountUrl + "?then=" + encodeURIComponent(location.pathname); }
+  function joinLine() { return hides("notes") ? '<p class="lx-hint lx-join"><a href="' + esc(joinUrl()) + '">Join free to keep notes ›</a></p>' : ""; }
+  /* The store's account script can arrive after the page is drawn, and a reader can sign in or out: bring the page in line. */
+  var leftOut = "";
+  function membersChanged() {
+    var now = ["notes", "bookmarks", "quotes", "shelf", "bookplate"].filter(hides).join();
+    if (now === leftOut) return;
+    leftOut = now;
+    root.classList.toggle("lx-no-shelf", hides("shelf"));
+    markBookmarks(); bookplate(); syncLayerTabs();
+    if (manifest) { withExtensions(manifest); reapplyKind("mynotes").then(relayout); }
+  }
   /* Members: only when a store offers an account (window.LiberAccount). The store says what each tier includes. */
   function membersBlock() {
     var A = window.LiberAccount;
@@ -61,11 +80,11 @@
     var tiers = (A.tiers || []).map(function (t) {
       return '<p class="lx-hint"><strong>' + esc(t.name) + "</strong> · " + esc(t.price || "") + "<br>" + (t.items || []).map(esc).join(" · ") + "</p>";
     }).join("");
-    return '<div class="lx-kicker">Members</div>' +
+    return '<div class="lx-kicker">Membership</div>' +
       (A.signedIn() ? '<p class="lx-hint">Signed in to ' + esc(A.name) + (A.email() ? " as " + esc(A.email()) : "") + ".</p>" : "") + tiers +
       '<div class="lx-extras">' + (A.signedIn() ? '<a href="' + esc(A.quotesUrl) + '">My quotes ›</a><a href="' + esc(A.accountUrl) + '">Account ›</a>' +
         (A.signOut ? '<a href="#" data-signout>Sign out</a>' : "") :
-        '<a href="' + esc(A.accountUrl) + "?then=" + encodeURIComponent(location.pathname) + '">Sign in or create a free account ›</a>') + "</div>" +
+        '<a href="' + esc(joinUrl()) + '">Sign in or join free ›</a>') + "</div>" +
       '<p class="lx-hint">Reading never needs an account.</p>';
   }
   /* The book's other editions (translation layers). With two or more, they are one choice, not a row of switches. */
@@ -174,7 +193,7 @@
      A book at /<slug>/ is packed at /<slug>.liber, so any store laid out that way gets the button. */
   var inApp = /\/(read|shelf)\/books\/[^\/]+\//.test(location.pathname);
   function keepRow() {
-    if (inApp) return '<div class="lx-kicker">Your books</div><div class="lx-extras"><a href="../../">‹ Back to your shelf</a></div>';
+    if (inApp) return hides("shelf") ? "" : '<div class="lx-kicker">Your books</div><div class="lx-extras"><a href="../../">‹ Back to your shelf</a></div>';
     if (location.protocol === "file:") return "";
     var liber = location.origin + location.pathname.replace(/\/[^\/]*$/, "") + ".liber";
     var b = currentBlock && section ? currentBlock() : null;
@@ -210,7 +229,7 @@
       (isChapter ? '<label class="lx-toggle"><input type="checkbox" data-tabs' + (tabsWanted ? " checked" : "") + '><span><strong>Tabs</strong>' +
         "<small>One tab per layer under the page: Text, Map, Pictures, Notes and more. Remembered for this book.</small></span></label>" : "") +
       layersBlock +
-      (isChapter && manifest ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
+      (isChapter && manifest && !hides("notes") ? '<div class="lx-kicker">My notes</div><p class="lx-hint">' +
         (myNotes().length ? myNotes().length + (myNotes().length > 1 ? " notes" : " note") + " in this book, kept on this device." :
           "Tap <strong>Share</strong>, then <strong>Note</strong>, to write a note on any paragraph. Only you see it.") +
         '</p><div class="lx-extras">' + (myNotes().length ? '<a href="#" data-mynotes-export>Export my notes ›</a>' : "") +
@@ -218,7 +237,7 @@
         (window.LiberAccount ? (window.LiberAccount.signedIn() ?
           '<p class="lx-hint">Backed up to your ' + esc(window.LiberAccount.name) + " account.</p>" +
             (myNotes().length ? '<div class="lx-extras"><a href="#" data-mynotes-share>Share my notes as a link ›</a></div>' : "") :
-          '<div class="lx-extras"><a href="' + esc(window.LiberAccount.accountUrl) + '?then=' + encodeURIComponent(location.pathname) + '">Back up and share notes with a free ' +
+          '<div class="lx-extras"><a href="' + esc(joinUrl()) + '">Back up and share notes with a free ' +
             esc(window.LiberAccount.name) + " account ›</a></div>") : "") : "") +
       (layerInfo("places") ? '<label class="lx-toggle lx-sub"><input type="checkbox" data-follow' + (mapStays() ? " checked" : "") +
         (isOn("places") ? "" : " disabled") + '><span><strong>Keep the map open while reading</strong>' +
@@ -249,7 +268,7 @@
     var so = s.querySelector("[data-signout]");
     if (so) so.addEventListener("click", function (e) {
       e.preventDefault();
-      window.LiberAccount.signOut().then(function () { closeSheet(); settingsPanel(); toast("Signed out"); })
+      window.LiberAccount.signOut().then(function () { membersChanged(); closeSheet(); settingsPanel(); toast("Signed out"); })
         .catch(function (x) { toast("Couldn’t sign out: " + x.message); });
     });
     var noteLink = s.querySelector("[data-note]");

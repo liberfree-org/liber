@@ -14,7 +14,7 @@
         by: x.by, lang: x.lang, badge: x.badge, ext: true, on: true };
     }));
     m.layers = m.layers.filter(function (l) { return l.id !== "mynotes"; });
-    if (myNotes().length) m.layers.push({ id: "mynotes", kind: "mynotes", title: "My notes",
+    if (myNotes().length && !hides("notes")) m.layers.push({ id: "mynotes", kind: "mynotes", title: "My notes",
       about: "Your own notes, kept on this device.", ai: false, mine: true, on: true });
     return m;
   }
