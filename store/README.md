@@ -61,6 +61,11 @@ production, each pull request gets a Preview at `https://pr-<number>-bookstream.
 on the PR, deleted when it closes). The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`
 ("Edit Cloudflare Workers" template, Bookstream account only).
 
+A new book goes on sale by itself once its files are up. "Publish books" ends by writing the list of uploaded books to
+R2 (`published.json`), then the store deploys again. `ready.mjs` runs before every production build and shows any
+catalog book missing from that list as "Coming soon", with no Buy button. If "Publish books" fails, its new books stay
+"Coming soon" and the rest of the store is unchanged.
+
 Until DNS cutover the production Worker answers only at `https://bookstream.bookstream.workers.dev`; Vercel keeps
 serving bookstream.global and stays a 7-day fallback after cutover.
 
