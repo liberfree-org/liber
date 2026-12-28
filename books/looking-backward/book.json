@@ -181,7 +181,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Boston in 1887, the labour troubles of the day and the period words, explained in a line or two.",
+      "about": "Boston in 1887, the labor troubles of the day, and the period words are explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -189,7 +189,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are, in 1887 and in 2000.",
+      "about": "Tap a name to see who each person is, whether they belong to 1887, to 2000, or to the books and sermons of the new age.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "",
       "ai": true,
       "on": false
     },
@@ -236,11 +245,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -254,5 +267,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }

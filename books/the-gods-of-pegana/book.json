@@ -203,7 +203,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old words, Dunsany’s Bible-like style and the few real things the book mentions, explained in a line or two.",
+      "about": "Old words, Dunsany’s Bible-like style, and the few real things the book mentions, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -211,7 +211,16 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The gods, home gods, river-gods and prophets of Pegāna. Tap a name to see who it is.",
+      "about": "The gods, home gods, river gods, and prophets of Pegāna. Tap a name to see who each one is.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Old and poetic words (saith, whither, fain, dirges), explained where they first appear on a page.",
       "ai": true,
       "on": false
     },
@@ -258,11 +267,15 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
       "title": "Timeline"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
@@ -276,5 +289,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "fiction": false
 }
