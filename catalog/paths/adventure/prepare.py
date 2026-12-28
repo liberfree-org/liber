@@ -15,6 +15,21 @@ import prepare as base  # noqa: E402
 
 CH1 = r"^CHAPTER (I|1)\b"
 NUM = r"^CHAPTER\s+[IVXLC\d]+\s*[.:—–\- ]*\s*"
+def lines(m):
+    """A ballad run together as prose: a line starts at every capital."""
+    s = re.sub(r"\s+", " ", m[1]).strip()
+    return "<pre>\n" + re.sub(r"(?<!Earl) (?='?(?!Earl|Haldan|Westward|'?hey)[A-Z])", "\n", s).replace("And 'hey", "And 'hey") + "\n</pre>"
+
+
+# Words that open with an apostrophe: the converter would take the mark for an opening quote.
+DIALECT = "ave|ouse|oped|andsome|urt|ow|eart|alf|ole|ere|elp|im|undred|ands|ets|e|ad|ung|ooks|scuse|ouldin|arry|icks|igh|eathen|ee|njoyment|eavy|er|erself|cert|varsity|imself|ansoms|olroyd|oot|nineties"
+APOS = {
+    "the-exploits-of-brigadier-gerard": r"\d\d|pon", "the-adventures-of-gerard": r"\d\d", "uncle-bernac": r"\d\d",
+    "westward-ho": r"\d\d|prentices?|ee|a|slid|tas|midst|e|riff|kerchief|most", "the-purple-land": "sixties|seventies",
+    "the-power-house": r"\d\d|" + DIALECT, "wildfire": "dobe|pears?|peared|cept|scuse|deed|pon|most",
+    "the-man-of-the-forest": "cept|cause|way|most|round|peared|ern|shamed", "to-the-last-man": "way|seventies|pears|n",
+    "to-have-and-to-hold": "prentices", "tales-of-space-and-time": DIALECT + "|is|stead",
+    "the-country-of-the-blind": r"\d\d|sixties|at|as|" + DIALECT}
 BOOKS = {
     "twenty-thousand-leagues-under-the-sea": dict(heads=["h2"], start="^PART ONE", part="^PART (ONE|TWO)"),
     "heart-of-darkness": dict(heads=["h2"], start="^I$", word="Part"),
@@ -120,6 +135,36 @@ BOOKS = {
     "the-mysterious-rider": dict(quotes=True, heads=["h2"], start=r"^CHAPTER I\b"),
     "the-new-machiavelli": dict(heads=["h1", "h2"], start="^BOOK THE FIRST", part="^BOOK THE", strip=r"^CHAPTER THE \w+ ~~ ", sub="."),
     "count-hannibal": dict(heads=["h2"], start=CH1, strip=NUM),
+    "the-exploits-of-brigadier-gerard": dict(heads=["h2"], start=r"^1\. ", strip=r"^\d+\.\s+",
+        subs=[(r'\[<a href="#note-A"[^>]*>A</a>\]</h2>', "</h2><p><i>The term Brigadier is used throughout in its English and not in its French sense.</i></p>"),
+              (r'<div class="pg_body_wrapper"><div class="xhtml_center">\s*FOOTNOTES:\s*</div></div>\s*<p><a id="note-A">.*?</p>', "")]),
+    "the-adventures-of-gerard": dict(heads=["h2"], start="^PREFACE", strip=r"^[IVXLC]+\.\s+",
+        subs=[(r"<p>\s*\{illust\. caption.*?</p>", ""), (r"The word\s*</p>\s*<p>\s*“Fire!”", "The word “Fire!”"), (r"the Fox \[\*\](\s*</h2>)", r"the Fox\1"), (r"<pre[^>]*>\s*\[\*\] This story,(.*?)</pre>", r"<p><i>This story,\1</i></p>")]),
+    "uncle-bernac": dict(heads=["h2"], start=r"^CHAPTER I "),
+    "plain-tales-from-the-hills": dict(heads=["h2"], start="^LISPETH"),
+    "benita": dict(heads=["h2"], start="^NOTE", skip="^BENITA", strip=r"^[IVXLC]+\.\s+"),
+    "westward-ho": dict(stars=True, sub="$^", heads=["h2", "h3"], start="^CHAPTER I$",
+        subs=[(r"<p>\s*(?=“It was Earl Haldan's|“'The locks of five|“He leapt into the water, That)(.*?)</p>", lines),
+              (r"<p>\s*“('Then, Goddess, turn,'.*?Blinded.*?)</p>", r"<p>“\1</p>"),
+              (r"(CHAPTER I\s*)</h2>\s*<p>\s*(HOW MR\. OXENHAM SAW THE WHITE BIRD)\s*</p>", r"\1</h2><h3>\2</h3>"),
+              (r"(CHAPTER III\s*)</h2>\s*<p>\s*(OF TWO GENTLEMEN OF WALES.*?)\s*</p>", r"\1</h2><h3>\2</h3>"),
+              (r"\[Greek text\]", "Βασανίζομαι"),
+              (r"(Ninety-fourth\s+Psalm:\*\s*</p>\s*<pre>)(.*?),”\s+etc\.(.*?)</pre>", r"\1\2,” etc.</pre><p>\3</p>"),
+              (r"<pre>\s*\*\s*(“Some natural tears.*?)</pre>", r"<pre>\1</pre>")]),
+    "the-purple-land": dict(heads=["h2"], start="^PREFACE"),
+    "the-power-house": dict(heads=["h3"], start="^PREFACE", subs=[(r'<p class="t3b">\s*PREFACE BY THE EDITOR\s*</p>', "<h3>PREFACE BY THE EDITOR</h3>")]),
+    "love-at-arms": dict(heads=["h2"], start=r"^CHAPTER I\."),
+    "the-shame-of-motley": dict(heads=["h2"], start=r"^PART I\.", part=r"^PART I+\."),
+    "wildfire": dict(heads=["h3"], start="^CHAPTER I$"),
+    "the-man-of-the-forest": dict(heads=["h2", "h3"], start="^CHAPTER I$", text="^(?!CHAPTER)"),
+    "to-the-last-man": dict(heads=["h2"], start="^FOREWORD"),
+    "to-have-and-to-hold": dict(heads=["h2"], start="^CHAPTER I "),
+    "tales-of-space-and-time": dict(heads=["h2"], start="^THE CRYSTAL EGG", sub="^[IV]+—",
+        titles={"The Man Who Could Work Miracles a Pantoum in Prose": "The Man Who Could Work Miracles: A Pantoum in Prose"}),
+    "the-country-of-the-blind": dict(sub="^(H\\. G\\. WELLS|A PANTOUM)", heads=["h2"], start="^INTRODUCTION", strip=r"^[IVXLC]+\.\s+(—\s+)?",
+        retag=[(r"H\. G\. WELLS\.|A PANTOUM", "h5")],
+        subs=[(r"<p>\s*\[\s*(No European is known.*?H\.G\.W\.)\]\s*</p>", r'<div class="footnote"><p>\1</p></div>'), (r"<p>\s*\[[ABC]\s+(\S.*?)\]\s*</p>", r'<div class="footnote"><p>\1</p></div>'), (r"myself\.\[\*\]", 'myself.<a class="fnanchor">[*]</a>'),
+              (r"(Pawkins\.|“Rejoinder”|\"Rejoinder\"|retort,)\[[ABC]\]", r'\1<a class="fnanchor">[*]</a>')]),
 }
 
 
@@ -263,6 +308,10 @@ def main(src, out, *slugs):
                     raw = raw.replace(h, good)
             return raw
         raw = fix_typos(raw, " before notes")    # corrections the star notes depend on
+        for a, b in BOOKS[slug].get("subs", []):    # one-off repairs, each found once or more
+            raw, n = re.subn(a, b, raw, flags=re.S)
+            if not n:
+                print(f"   repair not found: {slug}: {a}")
         if BOOKS[slug].get("brackets"):
             raw = brackets(raw, slug, BOOKS[slug]["brackets"])
         if BOOKS[slug].get("stars"):
@@ -284,6 +333,9 @@ def main(src, out, *slugs):
             raw = re.sub(r"<blockquote><div>(?!\s*<)(.*?)</div>\s*</blockquote>", lambda m: "<blockquote>" + "".join(
                 f"<p>{x.strip()}</p>" for x in re.split(r"(?:<br\s*/?>\s*)+", m[1]) if x.strip()) + "</blockquote>", raw, flags=re.S)
         raw = fix_typos(raw, "")
+        if slug in APOS:
+            raw = re.sub(rf"(?<![\w'’=])['‘](?=(?:{APOS[slug]})\b(?!['’]))(?=[^<>]*<)", "’", raw, flags=re.I)
+            raw = re.sub(r"(?<=[a-z]) ['‘’](ll|ve|s|d)\b(?!['’])", r"’\1", raw)    # "he 'll"
         (tmp / f"{slug}.html").write_text(raw, encoding="utf-8")
         p = base.Prep(BOOKS[slug])
         p.run([tmp / f"{slug}.html"])

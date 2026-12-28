@@ -1,0 +1,345 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From England to Natal, the Transvaal, and the Zambezi.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow an actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "natal-coast",
+ "author": "Haggard",
+ "view": {
+  "world": true,
+  "center": [
+   20,
+   -18
+  ],
+  "zoom": 2.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9,
+   "lon": -1.4,
+   "region": "Europe",
+   "about": "English port where Robert boards the Zanzibar.",
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.65,
+   "lon": -16.91,
+   "region": "Europe",
+   "about": "Portuguese island in the Atlantic, a port of call on the way south.",
+   "named": [
+    "c003-p0005"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "Europe",
+   "about": "Where Benita lived from the age of thirteen.",
+   "named": [
+    "c002-p0038",
+    "c005-p0084",
+    "c009-p0002",
+    "c014-p0025",
+    "c023-p0036"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "natal-coast",
+   "name": "Off the Natal coast",
+   "lat": -29.45,
+   "lon": 31.6,
+   "region": "Natal",
+   "about": "Where the story opens, aboard the mail steamer.",
+   "approx": true,
+   "named": [],
+   "first": "c002-h"
+  },
+  {
+   "id": "umvoli",
+   "name": "Umvoli River mouth",
+   "lat": -29.39,
+   "lon": 31.35,
+   "region": "Natal",
+   "about": "On the Natal coast north of Durban; the river is now spelled Umvoti.",
+   "named": [
+    "c005-p0045"
+   ],
+   "first": "c005-p0045"
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.86,
+   "lon": 31.03,
+   "region": "Natal",
+   "about": "The chief port of Natal.",
+   "major": true,
+   "named": [
+    "c002-p0037",
+    "c005-p0026"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "port-elizabeth",
+   "name": "Port Elizabeth",
+   "lat": -33.96,
+   "lon": 25.62,
+   "region": "Cape",
+   "about": "South African port, now Gqeberha.",
+   "named": [
+    "c005-p0025"
+   ],
+   "first": "c005-p0025"
+  },
+  {
+   "id": "wakkerstroom",
+   "name": "Wakkerstroom",
+   "lat": -27.35,
+   "lon": 30.14,
+   "region": "Transvaal",
+   "about": "Town in the southeastern Transvaal where supplies are bought.",
+   "named": [
+    "c005-p0064",
+    "c008-p0049"
+   ],
+   "first": "c005-p0064"
+  },
+  {
+   "id": "lake-chrissie",
+   "name": "Lake Chrissie",
+   "lat": -26.33,
+   "lon": 30.22,
+   "region": "Transvaal",
+   "about": "A broad, shallow lake on the Transvaal high veld.",
+   "named": [
+    "c005-p0064",
+    "c013-p0010"
+   ],
+   "first": "c005-p0064"
+  },
+  {
+   "id": "rooi-krantz",
+   "name": "Rooi Krantz",
+   "lat": -26.4,
+   "lon": 30.28,
+   "region": "Transvaal",
+   "about": "Mr. Clifford’s horse farm, placed here near Lake Chrissie.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-p0005",
+    "c007-p0001",
+    "c008-p0062",
+    "c009-p0003",
+    "c010-p0053",
+    "c012-p0015",
+    "c024-p0067"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "bambatse",
+   "name": "Bambatse",
+   "lat": -17.65,
+   "lon": 27.35,
+   "region": "Zambezi",
+   "about": "The ruined hill fortress above the Zambezi. It is Haggard’s invention, placed here roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0048",
+    "c007-p0035",
+    "c008-p0005",
+    "c009-h",
+    "c010-p0005",
+    "c011-p0002",
+    "c013-p0027",
+    "c014-p0025",
+    "c015-p0002",
+    "c016-p0003",
+    "c017-h",
+    "c021-p0013",
+    "c023-p0032",
+    "c024-p0014",
+    "c025-p0074"
+   ],
+   "first": "c002-p0048"
+  },
+  {
+   "id": "bulawayo",
+   "name": "Bulawayo",
+   "lat": -20.15,
+   "lon": 28.58,
+   "region": "Zambezi",
+   "about": "Lobengula’s capital, spelled Buluwayo in the book.",
+   "named": [
+    "c010-p0020",
+    "c019-p0010"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "lourenco",
+   "name": "Lourenço Marques",
+   "lat": -25.97,
+   "lon": 32.57,
+   "region": "Mozambique",
+   "about": "Portuguese port, now Maputo.",
+   "named": [
+    "c019-p0049"
+   ],
+   "first": "c019-p0049"
+  },
+  {
+   "id": "quilimane",
+   "name": "Quilimane",
+   "lat": -17.88,
+   "lon": 36.89,
+   "region": "Mozambique",
+   "about": "Port near the mouths of the Zambezi, named in the author’s opening note.",
+   "named": [
+    "c001-p0002"
+   ],
+   "first": "c001-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "quilimane"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "natal-coast"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0038",
+   "kind": "mention",
+   "place": "durban"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "madeira",
+    "natal-coast"
+   ],
+   "label": "The Zanzibar: Southampton to the Natal coast"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "mention",
+   "place": "madeira"
+  },
+  {
+   "at": "c005-p0025",
+   "kind": "mention",
+   "place": "port-elizabeth"
+  },
+  {
+   "at": "c005-p0026",
+   "kind": "scene",
+   "place": "durban"
+  },
+  {
+   "at": "c005-p0045",
+   "kind": "mention",
+   "place": "umvoli"
+  },
+  {
+   "at": "c005-p0064",
+   "kind": "mention",
+   "place": "lake-chrissie"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "rooi-krantz"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "route",
+   "route": [
+    "durban",
+    "rooi-krantz"
+   ],
+   "label": "Trek from Natal to the farm"
+  },
+  {
+   "at": "c008-p0049",
+   "kind": "mention",
+   "place": "wakkerstroom"
+  },
+  {
+   "at": "c008-p0062",
+   "kind": "route",
+   "route": [
+    "rooi-krantz",
+    "bambatse"
+   ],
+   "label": "Four months by wagon to the Zambezi"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "bambatse"
+  },
+  {
+   "at": "c010-p0020",
+   "kind": "mention",
+   "place": "bulawayo"
+  },
+  {
+   "at": "c019-p0049",
+   "kind": "mention",
+   "place": "lourenco"
+  }
+ ]
+}
