@@ -28,7 +28,7 @@ import build as endpages  # noqa: E402
 
 BOOKS = Path("books")
 SKIP = {"lewis-and-clark"}
-FRONT = re.compile(r"(intro|introduction|preface|foreword)\.html$")
+FRONT = re.compile(r"(intro|introduction|preface|foreword|reading-plan)\.html$")
 CC = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
 LIBER_LINE = ("Plain web pages you can read in any browser, keep forever, and share freely. No app, no account, "
               "no DRM. Every paragraph has a permanent address: tap <strong>Share</strong> to send a link that "
