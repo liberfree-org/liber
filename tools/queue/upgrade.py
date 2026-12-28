@@ -94,12 +94,14 @@ def store(slug, book, up, counts):
     told = next((m.group(1) for h in e["highlights"] if (m := re.match(r"(Notes on .+?), one tap away", h))), "Notes")
     more = up.get("more_lines") or []
     keep = [h for h in e["highlights"] if h not in more and not re.search(
-        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^Notes, one tap|^\d+ notes|story map|Story map|^A map that follows the book|Who’s who|who’s who|[Gg]lossary|^Characters, timeline", h)]
+        r"^\d+ .*(illustrations|pictures|drawings|etchings|plates)|^Notes on|^Notes, one tap|^\d+ notes|story map|Story map|^A map |Who’s who|who’s who|[Gg]lossary|^Characters, timeline", h)]
     new = []
     if counts.get("plates"):
         new.append(up.get("pictures_line") or f"{counts['plates']} pictures beside the moments they show")
+    # The same for the map line, for books that already have a map.
+    drawn = next((h for h in e["highlights"] if re.match(r"A (story )?map ", h)), None)
     if counts.get("places"):
-        new.append("A story map that follows the book as you read" + (f", {up['map_line']}" if up.get("map_line") else "") + " (written by AI and labeled)")
+        new.append(drawn if drawn and not up.get("map_line") else "A story map that follows the book as you read" + (f", {up['map_line']}" if up.get("map_line") else "") + " (written by AI and labeled)")
     if counts.get("notes"):
         new.append(f"{up.get('notes_line') or told}, one tap away ({counts['notes']} notes, written by AI and labeled)")
     g = f"A glossary of {counts['glossary']} old words, a who’s who" if counts.get("glossary") else "A who’s who"
@@ -145,12 +147,15 @@ def finish(slug):
         man.setdefault("layout", "facing")
     man["edition"] = datetime.date.today().isoformat()
     ref = {f for f, _ in PAGES}
-    man["extras"] = [e for e in man["extras"] if e["file"] not in ref] + [{"file": f, "title": t} for f, t in PAGES if (book / f).exists()]
+    # A book of history says "Who’s who" where a novel says "Characters": keep the name each page already has.
+    named = {e["file"]: e["title"] for e in man["extras"]}
+    pages = [{"file": f, "title": named.get(f, t)} for f, t in PAGES if (book / f).exists()]
+    man["extras"] = [e for e in man["extras"] if e["file"] not in ref] + pages
     save(book / "book.json", man, 2)
     rights(book, man, up)
     run(["python3", "tools/end-pages/build.py", slug])
     run(["node", "tools/toc-numbers.mjs", slug])
-    save(src / "book.json", {"layers": layers, "extras": [{"file": f, "title": t} for f, t in PAGES if (book / f).exists()]})
+    save(src / "book.json", {"layers": layers, "extras": pages})
     n = lambda i, k="items": len(load(book / f"layers/{i}.json")[k]) if (book / f"layers/{i}.json").exists() else 0
     counts = {"plates": n("plates"), "notes": n("notes"), "people": n("people"), "timeline": n("timeline"),
               "places": n("places", "places"), "glossary": n("glossary")}
