@@ -1,0 +1,441 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Yokohama and Kamakura to Izumo and the Oki Islands.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Lafcadio Hearn",
+ "start": "yokohama",
+ "trail": false,
+ "view": {
+  "center": [
+   135,
+   35.4
+  ],
+  "zoom": 5,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "east",
+   "Around Tokyo Bay",
+   [
+    "east"
+   ]
+  ],
+  [
+   "izumo",
+   "Izumo",
+   [
+    "izumo"
+   ]
+  ],
+  [
+   "hoki",
+   "Hoki",
+   [
+    "hoki"
+   ]
+  ],
+  [
+   "oki",
+   "Oki Islands",
+   [
+    "oki"
+   ]
+  ],
+  [
+   "beyond",
+   "Elsewhere",
+   [
+    "beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.45,
+   "lon": 139.64,
+   "region": "east",
+   "names": [
+    "Yokohama"
+   ],
+   "about": "The treaty port where Hearn landed in April 1890.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kamakura",
+   "name": "Kamakura",
+   "lat": 35.317,
+   "lon": 139.536,
+   "region": "east",
+   "names": [
+    "Kamakura"
+   ],
+   "about": "Seat of the first shogunate, with its temples and great bronze Buddha.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "enoshima",
+   "name": "Enoshima",
+   "lat": 35.3,
+   "lon": 139.48,
+   "region": "east",
+   "names": [
+    "Enoshima"
+   ],
+   "about": "A small island sacred to the goddess Benten.",
+   "zoom": 7
+  },
+  {
+   "id": "matsue",
+   "name": "Matsue",
+   "lat": 35.47,
+   "lon": 133.05,
+   "region": "izumo",
+   "names": [
+    "Matsue"
+   ],
+   "about": "Chief city of Izumo, where Hearn taught and lived.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kitzuki",
+   "name": "Kitzuki (Izumo Taisha)",
+   "lat": 35.4,
+   "lon": 132.685,
+   "region": "izumo",
+   "names": [
+    "Kitzuki",
+    "Kitsuki"
+   ],
+   "about": "Town of the great Izumo shrine.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "hinomisaki",
+   "name": "Hinomisaki",
+   "lat": 35.43,
+   "lon": 132.63,
+   "region": "izumo",
+   "names": [
+    "Hinomisaki"
+   ],
+   "about": "Cape village with a double shrine, west of Kitzuki.",
+   "zoom": 7
+  },
+  {
+   "id": "kaka",
+   "name": "Kaka",
+   "lat": 35.57,
+   "lon": 133.07,
+   "region": "izumo",
+   "names": [
+    "Kaka-ura",
+    "Kaka"
+   ],
+   "about": "Fishing village with sea caves.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "sakusa",
+   "name": "Sakusa (Yaegaki shrine)",
+   "lat": 35.43,
+   "lon": 133.07,
+   "region": "izumo",
+   "names": [
+    "Sakusa",
+    "Yaegaki"
+   ],
+   "about": "Shrine of the gods of marriage, south of Matsue.",
+   "zoom": 7
+  },
+  {
+   "id": "mionoseki",
+   "name": "Mionoseki",
+   "lat": 35.56,
+   "lon": 133.31,
+   "region": "izumo",
+   "names": [
+    "Mionoseki"
+   ],
+   "about": "Port at the eastern tip of the Shimane Peninsula, where eggs were forbidden.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "sakai",
+   "name": "Sakai (Sakaiminato)",
+   "lat": 35.54,
+   "lon": 133.23,
+   "region": "hoki",
+   "names": [
+    "Sakai"
+   ],
+   "about": "Port of Hoki and starting point for Oki.",
+   "zoom": 7
+  },
+  {
+   "id": "daisen",
+   "name": "Daisen",
+   "lat": 35.37,
+   "lon": 133.54,
+   "region": "hoki",
+   "names": [
+    "Daisen"
+   ],
+   "about": "The great volcano of Hoki.",
+   "zoom": 7
+  },
+  {
+   "id": "saigo",
+   "name": "Saigo",
+   "lat": 36.2,
+   "lon": 133.33,
+   "region": "oki",
+   "names": [
+    "Saigo"
+   ],
+   "about": "Chief town of the Oki Islands, on Dogo.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "urago",
+   "name": "Urago",
+   "lat": 36.09,
+   "lon": 132.99,
+   "region": "oki",
+   "names": [
+    "Urago"
+   ],
+   "about": "Port on Nishinoshima.",
+   "zoom": 7
+  },
+  {
+   "id": "hishiura",
+   "name": "Hishi-ura",
+   "lat": 36.105,
+   "lon": 133.08,
+   "region": "oki",
+   "names": [
+    "Hishi-ura"
+   ],
+   "about": "Port on Nakanoshima, near the tomb of the Emperor Go-Toba.",
+   "zoom": 7
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyoto",
+   "lat": 35.01,
+   "lon": 135.77,
+   "region": "beyond",
+   "names": [
+    "Kyoto"
+   ],
+   "about": "The old imperial capital.",
+   "zoom": 7
+  },
+  {
+   "id": "kobe",
+   "name": "Kobe",
+   "lat": 34.69,
+   "lon": 135.19,
+   "region": "beyond",
+   "names": [
+    "Kobe"
+   ],
+   "about": "Treaty port where Hearn briefly returned to English company.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "yokohama"
+  ],
+  [
+   4,
+   null,
+   "yokohama"
+  ],
+  [
+   5,
+   null,
+   "kamakura"
+  ],
+  [
+   6,
+   null,
+   "yokohama"
+  ],
+  [
+   8,
+   null,
+   "matsue"
+  ],
+  [
+   9,
+   null,
+   "kitzuki"
+  ],
+  [
+   10,
+   null,
+   "kaka"
+  ],
+  [
+   11,
+   null,
+   "mionoseki"
+  ],
+  [
+   12,
+   null,
+   "kitzuki"
+  ],
+  [
+   13,
+   null,
+   "hinomisaki"
+  ],
+  [
+   15,
+   null,
+   "sakusa"
+  ],
+  [
+   17,
+   null,
+   "matsue"
+  ],
+  [
+   20,
+   null,
+   "matsue"
+  ],
+  [
+   24,
+   null,
+   "sakai"
+  ],
+  [
+   28,
+   null,
+   "matsue"
+  ]
+ ],
+ "routes": [
+  [
+   24,
+   "I RESOLVED to go to Oki",
+   [
+    "matsue",
+    "sakai",
+    "mionoseki",
+    "urago",
+    "hishiura",
+    "saigo"
+   ],
+   "To the Oki Islands"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Yokohama",
+   "yokohama"
+  ],
+  [
+   4,
+   "Kamakura",
+   "kamakura"
+  ],
+  [
+   5,
+   "o Enoshima",
+   "enoshima"
+  ],
+  [
+   8,
+   "a Matsue d",
+   "matsue"
+  ],
+  [
+   8,
+   " Kitzuki,",
+   "kitzuki"
+  ],
+  [
+   13,
+   "At Hinomisaki",
+   "hinomisaki"
+  ],
+  [
+   8,
+   "d Kaka, ",
+   "kaka"
+  ],
+  [
+   8,
+   "Yaegaki",
+   "sakusa"
+  ],
+  [
+   11,
+   "At Mionoseki",
+   "mionoseki"
+  ],
+  [
+   11,
+   "Sakai",
+   "sakai"
+  ],
+  [
+   8,
+   "Daisen",
+   "daisen"
+  ],
+  [
+   24,
+   "o Saigo, ",
+   "saigo"
+  ],
+  [
+   24,
+   "f Urago, ",
+   "urago"
+  ],
+  [
+   24,
+   "o Hishi-ura, ",
+   "hishiura"
+  ],
+  [
+   3,
+   " Kyoto,",
+   "kyoto"
+  ],
+  [
+   27,
+   "Kobe",
+   "kobe"
+  ]
+ ]
+}

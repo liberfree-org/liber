@@ -1,0 +1,386 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Basil’s London, the places he rides to, and the far west of Cornwall.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hollyoake",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hollyoake",
+   "name": "Hollyoake Square",
+   "lat": 51.5405,
+   "lon": -0.1585,
+   "region": "London",
+   "about": "An invented square of new houses near the north side of Regent’s Park, home of the Sherwins.",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0021",
+    "c010-p0029",
+    "c011-p0002",
+    "c012-p0001",
+    "c013-p0006",
+    "c014-p0035",
+    "c016-p0004",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0002",
+    "c020-p0007",
+    "c021-p0002",
+    "c022-p0002",
+    "c024-p0007",
+    "c025-p0019",
+    "c027-p0002",
+    "c028-p0001",
+    "c029-p0037",
+    "c030-p0106"
+   ],
+   "first": "c009-p0021"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5313,
+   "lon": -0.157,
+   "region": "London",
+   "about": "A large park in the north of the West End, laid out in the early nineteenth century.",
+   "zoom": 13,
+   "named": [
+    "c009-p0022"
+   ],
+   "first": "c009-p0022"
+  },
+  {
+   "id": "city",
+   "name": "The City",
+   "lat": 51.5134,
+   "lon": -0.089,
+   "region": "London",
+   "about": "London’s old commercial center, where Basil’s father has his bankers.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c009-p0001",
+    "c028-p0080"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.1479,
+   "region": "London",
+   "about": "The street from which Collins signed his dedication in 1862.",
+   "zoom": 13,
+   "named": [
+    "c001-p0015"
+   ],
+   "first": "c001-p0015"
+  },
+  {
+   "id": "edgeware",
+   "name": "Edgeware Road",
+   "lat": 51.5205,
+   "lon": -0.169,
+   "region": "London",
+   "about": "A main road running northwest out of the West End.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "brompton",
+   "name": "Brompton",
+   "lat": 51.494,
+   "lon": -0.172,
+   "region": "London",
+   "about": "A district southwest of Hyde Park, then full of modest new villas.",
+   "zoom": 13,
+   "named": [
+    "c029-p0009",
+    "c030-p0034"
+   ],
+   "first": "c029-p0009"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall",
+   "lat": 51.4865,
+   "lon": -0.122,
+   "region": "London",
+   "about": "South of the Thames, known for its pleasure gardens.",
+   "zoom": 13,
+   "named": [
+    "c006-p0007"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4613,
+   "lon": -0.3037,
+   "region": "Country",
+   "about": "A town up the Thames, a favorite outing from London.",
+   "zoom": 13,
+   "named": [
+    "c006-p0007",
+    "c013-p0006"
+   ],
+   "first": "c006-p0007"
+  },
+  {
+   "id": "ewell",
+   "name": "Ewell",
+   "lat": 51.35,
+   "lon": -0.2495,
+   "region": "Country",
+   "about": "A Surrey village south of London, with lanes and fields around it.",
+   "zoom": 13,
+   "named": [
+    "c013-p0005"
+   ],
+   "first": "c013-p0005"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "France",
+   "about": "The silk city of France, where Mr. Sherwin’s business takes his clerk.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c012-p0069",
+    "c017-p0016",
+    "c028-p0048"
+   ],
+   "first": "c012-p0069"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8539,
+   "lon": 2.3488,
+   "region": "France",
+   "about": "Where Mr. Bernard studied surgery.",
+   "zoom": 11,
+   "named": [
+    "c006-p0011",
+    "c030-p0007"
+   ],
+   "first": "c006-p0011"
+  },
+  {
+   "id": "hamlet",
+   "name": "The fishing hamlet",
+   "lat": 50.045,
+   "lon": -5.66,
+   "region": "Cornwall",
+   "about": "A tiny village on the south coast of Cornwall, a few miles from Land’s End. The book does not name it.",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0005",
+    "c032-p0005"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "treen",
+   "name": "Treen",
+   "lat": 50.0487,
+   "lon": -5.6405,
+   "region": "Cornwall",
+   "about": "A village on the cliffs east of Land’s End.",
+   "zoom": 13,
+   "named": [
+    "c032-p0037",
+    "c033-p0005"
+   ],
+   "first": "c032-p0037"
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.1188,
+   "lon": -5.5376,
+   "region": "Cornwall",
+   "about": "The chief town of the far west of Cornwall.",
+   "zoom": 13,
+   "named": [
+    "c032-p0040"
+   ],
+   "first": "c032-p0040"
+  },
+  {
+   "id": "landsend",
+   "name": "Land’s End",
+   "lat": 50.066,
+   "lon": -5.7138,
+   "region": "Cornwall",
+   "about": "The westernmost point of mainland England.",
+   "zoom": 13,
+   "named": [
+    "c032-p0005"
+   ],
+   "first": "c032-p0005"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0015",
+   "kind": "mention",
+   "place": "harley"
+  },
+  {
+   "at": "c003-p0005",
+   "kind": "scene",
+   "place": "hamlet"
+  },
+  {
+   "at": "c006-p0007",
+   "kind": "mention",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "city"
+  },
+  {
+   "at": "c009-p0022",
+   "kind": "scene",
+   "place": "regents"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hollyoake"
+  },
+  {
+   "at": "c012-p0069",
+   "kind": "mention",
+   "place": "lyons"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "scene",
+   "place": "ewell"
+  },
+  {
+   "at": "c013-p0006",
+   "kind": "scene",
+   "place": "hollyoake"
+  },
+  {
+   "at": "c013-p0006",
+   "kind": "route",
+   "route": [
+    "ewell",
+    "richmond",
+    "hollyoake"
+   ],
+   "label": "The ride back from Surrey"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "edgeware"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "hollyoake"
+  },
+  {
+   "at": "c029-p0009",
+   "kind": "mention",
+   "place": "brompton"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "hamlet"
+  },
+  {
+   "at": "c032-p0005",
+   "kind": "mention",
+   "place": "landsend"
+  },
+  {
+   "at": "c032-p0038",
+   "kind": "route",
+   "route": [
+    "hamlet",
+    "treen"
+   ],
+   "label": "Along the cliffs"
+  },
+  {
+   "at": "c032-p0040",
+   "kind": "scene",
+   "place": "treen"
+  },
+  {
+   "at": "c032-p0040",
+   "kind": "mention",
+   "place": "penzance"
+  }
+ ]
+}

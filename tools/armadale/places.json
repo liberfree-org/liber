@@ -1,0 +1,591 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Collins",
+ "description": "The places of Armadale: the Isle of Man, Somerset, Norfolk, London, and abroad.",
+ "start": "wildbad",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   0,
+   50
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "norfolk",
+   "Norfolk",
+   [
+    "Norfolk"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "man",
+   "The Isle of Man",
+   [
+    "Man"
+   ]
+  ],
+  [
+   "west",
+   "England, west and north",
+   [
+    "West",
+    "North"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "wildbad",
+   "name": "Wildbad",
+   "lat": 48.75,
+   "lon": 8.55,
+   "region": "Abroad",
+   "names": [
+    "Wildbad"
+   ],
+   "about": "A spa town in the Black Forest, where the Prologue takes place.",
+   "major": true
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.52,
+   "lon": 6.63,
+   "region": "Abroad",
+   "names": [
+    "Lausanne"
+   ],
+   "about": "A Swiss city on Lake Geneva, popular with British travelers."
+  },
+  {
+   "id": "madeira",
+   "name": "Madeira",
+   "lat": 32.66,
+   "lon": -16.91,
+   "region": "Abroad",
+   "names": [
+    "Madeira"
+   ],
+   "about": "A Portuguese island in the Atlantic, a winter refuge for invalids."
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.6,
+   "region": "Abroad",
+   "names": [
+    "Barbadoes"
+   ],
+   "about": "A British colony in the West Indies, with its sugar estates."
+  },
+  {
+   "id": "somerset",
+   "name": "The Somerset coast",
+   "lat": 51.19,
+   "lon": -3.36,
+   "region": "West",
+   "names": [
+    "Somersetshire",
+    "Bascombe"
+   ],
+   "about": "The fishing village and rectory where Allan grows up. The village is not on any map, so the pin is rough.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "castletown",
+   "name": "Castletown",
+   "lat": 54.074,
+   "lon": -4.653,
+   "region": "Man",
+   "names": [
+    "Castletown"
+   ],
+   "about": "The old capital of the Isle of Man.",
+   "zoom": 8
+  },
+  {
+   "id": "douglas",
+   "name": "Douglas",
+   "lat": 54.15,
+   "lon": -4.48,
+   "region": "Man",
+   "names": [
+    "Douglas"
+   ],
+   "about": "The chief harbor of the Isle of Man, where the steamers call."
+  },
+  {
+   "id": "portstmary",
+   "name": "Port St. Mary and the Sound",
+   "lat": 54.07,
+   "lon": -4.74,
+   "region": "Man",
+   "names": [
+    "Port St. Mary",
+    "the Sound"
+   ],
+   "about": "A fishing port near the southern tip of the Isle of Man, close to the narrow Sound off the Calf of Man.",
+   "major": true
+  },
+  {
+   "id": "thorpe",
+   "name": "Thorpe Ambrose",
+   "lat": 52.72,
+   "lon": 1.38,
+   "region": "Norfolk",
+   "names": [
+    "Thorpe Ambrose"
+   ],
+   "about": "A great house and the little town beside it, somewhere in Norfolk. Both are invented.",
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "broads",
+   "name": "The Norfolk Broads and Hurle Mere",
+   "lat": 52.7,
+   "lon": 1.57,
+   "region": "Norfolk",
+   "names": [
+    "Broads",
+    "Hurle Mere"
+   ],
+   "about": "A flat country of shallow lakes, reed beds, and slow channels. Hurle Mere is placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "yorkshire",
+   "name": "The Yorkshire moors",
+   "lat": 54.4,
+   "lon": -0.95,
+   "region": "North",
+   "names": [
+    "Yorkshire"
+   ],
+   "about": "Open, high country in the north of England, good for long walks.",
+   "approx": true
+  },
+  {
+   "id": "pimlico",
+   "name": "Diana Street, Pimlico",
+   "lat": 51.489,
+   "lon": -0.138,
+   "region": "London",
+   "names": [
+    "Diana Street",
+    "Pimlico"
+   ],
+   "about": "An invented street in a district of southwest London.",
+   "approx": true,
+   "zoom": 14
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "London",
+   "names": [
+    "Richmond"
+   ],
+   "about": "A riverside town just west of London.",
+   "zoom": 13
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.506,
+   "lon": -0.179,
+   "region": "London",
+   "names": [
+    "Kensington Gardens"
+   ],
+   "about": "A large public garden in west London.",
+   "zoom": 14
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.513,
+   "lon": -0.188,
+   "region": "London",
+   "names": [
+    "Bayswater",
+    "Kingsdown Crescent"
+   ],
+   "about": "A district of new houses and lodgings north of Kensington Gardens.",
+   "zoom": 14
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden",
+   "lat": 51.512,
+   "lon": -0.122,
+   "region": "London",
+   "names": [
+    "Covent Garden"
+   ],
+   "about": "The market square in central London, ringed with hotels.",
+   "zoom": 14
+  },
+  {
+   "id": "tottenham",
+   "name": "Tottenham Court Road",
+   "lat": 51.52,
+   "lon": -0.133,
+   "region": "London",
+   "names": [
+    "Tottenham Court Road"
+   ],
+   "about": "A busy shopping street with cheap lodgings around it.",
+   "zoom": 14
+  },
+  {
+   "id": "londonbridge",
+   "name": "London Bridge terminus",
+   "lat": 51.505,
+   "lon": -0.086,
+   "region": "London",
+   "names": [
+    "London Bridge"
+   ],
+   "about": "The station south of the Thames where trains from the Channel ports arrive.",
+   "zoom": 14
+  },
+  {
+   "id": "hampstead",
+   "name": "Fairweather Vale, Hampstead",
+   "lat": 51.548,
+   "lon": -0.17,
+   "region": "London",
+   "names": [
+    "Fairweather Vale",
+    "Hampstead"
+   ],
+   "about": "A half-built new neighborhood below the heights of Hampstead. Fairweather Vale is invented.",
+   "approx": true,
+   "major": true,
+   "zoom": 13
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Abroad",
+   "names": [
+    "Naples"
+   ],
+   "about": "A great city on its bay, below Vesuvius.",
+   "major": true
+  },
+  {
+   "id": "messina",
+   "name": "Messina",
+   "lat": 38.19,
+   "lon": 15.56,
+   "region": "Abroad",
+   "names": [
+    "Messina"
+   ],
+   "about": "A port in Sicily, on the strait facing mainland Italy."
+  },
+  {
+   "id": "turin",
+   "name": "Turin",
+   "lat": 45.07,
+   "lon": 7.69,
+   "region": "Abroad",
+   "names": [
+    "Turin"
+   ],
+   "about": "The capital of the Kingdom of Sardinia, in northern Italy."
+  },
+  {
+   "id": "fiume",
+   "name": "Fiume",
+   "lat": 45.33,
+   "lon": 14.44,
+   "region": "Abroad",
+   "names": [
+    "Fiume"
+   ],
+   "about": "A port at the head of the Adriatic, now Rijeka in Croatia."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "wildbad"
+  ],
+  [
+   4,
+   null,
+   "castletown"
+  ],
+  [
+   4,
+   "The fishing-village on the Somersetshire coast was still",
+   "somerset"
+  ],
+  [
+   4,
+   "bedroom at Castletown",
+   "castletown"
+  ],
+  [
+   5,
+   null,
+   "castletown"
+  ],
+  [
+   6,
+   null,
+   "castletown"
+  ],
+  [
+   6,
+   "here’s a wrecked ship right ahead of us",
+   "portstmary"
+  ],
+  [
+   7,
+   null,
+   "portstmary"
+  ],
+  [
+   8,
+   null,
+   "portstmary"
+  ],
+  [
+   9,
+   null,
+   "thorpe"
+  ],
+  [
+   9,
+   "Ladies’ Toilet Repository, Diana Street",
+   "pimlico"
+  ],
+  [
+   9,
+   "Richmond, Thursday",
+   "richmond"
+  ],
+  [
+   10,
+   null,
+   "thorpe"
+  ],
+  [
+   13,
+   null,
+   "pimlico"
+  ],
+  [
+   14,
+   null,
+   "thorpe"
+  ],
+  [
+   16,
+   "The boat floated out from the creek",
+   "broads"
+  ],
+  [
+   18,
+   null,
+   "thorpe"
+  ],
+  [
+   22,
+   null,
+   "thorpe"
+  ],
+  [
+   24,
+   "a hotel in Covent Garden Market",
+   "covent"
+  ],
+  [
+   24,
+   "Here it is, gentlemen",
+   "pimlico"
+  ],
+  [
+   25,
+   null,
+   "covent"
+  ],
+  [
+   25,
+   "Allan was back again in his own house",
+   "thorpe"
+  ],
+  [
+   26,
+   null,
+   "thorpe"
+  ],
+  [
+   35,
+   null,
+   "tottenham"
+  ],
+  [
+   36,
+   null,
+   "londonbridge"
+  ],
+  [
+   37,
+   null,
+   "naples"
+  ],
+  [
+   39,
+   "I found the Sanitarium with some little difficulty",
+   "hampstead"
+  ],
+  [
+   40,
+   null,
+   "londonbridge"
+  ],
+  [
+   41,
+   "between nine and ten o’clock when the driver",
+   "hampstead"
+  ],
+  [
+   42,
+   null,
+   "hampstead"
+  ],
+  [
+   43,
+   null,
+   "thorpe"
+  ],
+  [
+   44,
+   null,
+   "thorpe"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "Early on the morning after his first night",
+   [
+    "castletown",
+    "thorpe"
+   ],
+   "From the Isle of Man to Norfolk"
+  ],
+  [
+   24,
+   "On reaching the station",
+   [
+    "thorpe",
+    "covent"
+   ],
+   "Allan’s journey to London"
+  ],
+  [
+   39,
+   "On the ninth of the month we were installed at Turin",
+   [
+    "naples",
+    "turin"
+   ],
+   "To Turin"
+  ],
+  [
+   39,
+   "my arrival in London stands recorded",
+   [
+    "turin",
+    "tottenham"
+   ],
+   "Back to London"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "from the Island of Madeira",
+   "madeira"
+  ],
+  [
+   3,
+   "late Mathew Wrentmore, of Barbadoes",
+   "barbados"
+  ],
+  [
+   39,
+   "Fiume, Illyria",
+   "fiume"
+  ],
+  [
+   39,
+   "date ‘Messina.’",
+   "messina"
+  ]
+ ]
+}

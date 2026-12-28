@@ -1,0 +1,534 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Meredith",
+ "description": "From a ball in Dublin to the Surrey hills, London, the Italian lakes, and Normandy.",
+ "start": "dublin",
+ "view": {
+  "center": [
+   -1.5,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "ireland",
+   "Ireland",
+   [
+    "Ireland"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "europe",
+   "France, Switzerland, and Italy",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "east",
+   "Greece and Egypt",
+   [
+    "East"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.267,
+   "region": "Ireland",
+   "names": [
+    "Dublin"
+   ],
+   "about": "The Irish capital, where the public ball is held.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "Where Diana tries her fortunes, and where Society talks.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "copsley",
+   "name": "Copsley",
+   "lat": 51.17,
+   "lon": -0.37,
+   "region": "England",
+   "names": [
+    "Copsley"
+   ],
+   "about": "The Dunstanes’ estate on the Surrey hills. Invented, and placed roughly near Leith Hill.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "crossways",
+   "name": "The Crossways",
+   "lat": 50.95,
+   "lon": -0.33,
+   "region": "England",
+   "names": [
+    "The Crossways"
+   ],
+   "about": "Diana’s old family house in Sussex, within sight of the Downs. Invented, and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "hallowmere",
+   "name": "The Priory, Hallowmere",
+   "lat": 51.05,
+   "lon": -1.05,
+   "region": "England",
+   "names": [
+    "Hallowmere"
+   ],
+   "about": "Lord Dannisburgh’s house in Hampshire. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "cowes",
+   "name": "Cowes",
+   "lat": 50.763,
+   "lon": -1.298,
+   "region": "England",
+   "names": [
+    "Cowes"
+   ],
+   "about": "The yachting town on the Isle of Wight.",
+   "zoom": 7
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "England",
+   "names": [
+    "Richmond"
+   ],
+   "about": "A riverside town on the Thames, a favorite outing from London.",
+   "zoom": 7
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.501,
+   "lon": -0.125,
+   "region": "England",
+   "names": [
+    "Westminster"
+   ],
+   "about": "Parliament and its neighborhood.",
+   "zoom": 7
+  },
+  {
+   "id": "berkshire",
+   "name": "Redworth’s Berkshire house",
+   "lat": 51.45,
+   "lon": -1.2,
+   "region": "England",
+   "names": [
+    "Berkshire mansion"
+   ],
+   "about": "A country mansion in Berkshire, not yet named. Placed roughly.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.182,
+   "lon": -0.371,
+   "region": "Europe",
+   "names": [
+    "Caen"
+   ],
+   "about": "An old Norman city near the flat sandy coast.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital.",
+   "zoom": 7
+  },
+  {
+   "id": "lugano",
+   "name": "Lugano",
+   "lat": 46.005,
+   "lon": 8.952,
+   "region": "Europe",
+   "names": [
+    "Lugano"
+   ],
+   "about": "The Italian-speaking lake town in Switzerland, ringed by mountains.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rovio",
+   "name": "Rovio",
+   "lat": 45.933,
+   "lon": 8.987,
+   "region": "Europe",
+   "names": [
+    "Rovio"
+   ],
+   "about": "A village above Lake Lugano, under Monte Generoso.",
+   "zoom": 7
+  },
+  {
+   "id": "bellagio",
+   "name": "Bellagio",
+   "lat": 45.987,
+   "lon": 9.262,
+   "region": "Europe",
+   "names": [
+    "Bellagio"
+   ],
+   "about": "A town on the point that divides Lake Como.",
+   "zoom": 7
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.335,
+   "region": "Europe",
+   "names": [
+    "Venice"
+   ],
+   "about": "The city on the lagoon.",
+   "zoom": 7
+  },
+  {
+   "id": "piraeus",
+   "name": "Piraeus",
+   "lat": 37.943,
+   "lon": 23.647,
+   "region": "East",
+   "names": [
+    "Piraeus"
+   ],
+   "about": "The port of Athens.",
+   "zoom": 7
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "East",
+   "names": [
+    "Cairo"
+   ],
+   "about": "The starting place for voyages up the Nile.",
+   "zoom": 7,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   2,
+   null,
+   "dublin"
+  ],
+  [
+   4,
+   null,
+   "copsley"
+  ],
+  [
+   4,
+   "first pilgrimage",
+   "crossways"
+  ],
+  [
+   4,
+   "regained her happy composure",
+   "copsley"
+  ],
+  [
+   5,
+   null,
+   "copsley"
+  ],
+  [
+   6,
+   null,
+   "copsley"
+  ],
+  [
+   7,
+   null,
+   "copsley"
+  ],
+  [
+   8,
+   null,
+   "copsley"
+  ],
+  [
+   8,
+   "there stood Diana",
+   "crossways"
+  ],
+  [
+   9,
+   null,
+   "crossways"
+  ],
+  [
+   12,
+   null,
+   "copsley"
+  ],
+  [
+   13,
+   "started for London",
+   "london"
+  ],
+  [
+   14,
+   null,
+   "london"
+  ],
+  [
+   15,
+   null,
+   "london"
+  ],
+  [
+   15,
+   "On the Nile",
+   "cairo"
+  ],
+  [
+   15,
+   "Lugano is the Italian",
+   "lugano"
+  ],
+  [
+   16,
+   null,
+   "rovio"
+  ],
+  [
+   17,
+   null,
+   "london"
+  ],
+  [
+   19,
+   null,
+   "copsley"
+  ],
+  [
+   19,
+   "looked at last on the green",
+   "hallowmere"
+  ],
+  [
+   20,
+   null,
+   "hallowmere"
+  ],
+  [
+   21,
+   null,
+   "london"
+  ],
+  [
+   22,
+   null,
+   "caen"
+  ],
+  [
+   23,
+   null,
+   "london"
+  ],
+  [
+   24,
+   null,
+   "copsley"
+  ],
+  [
+   24,
+   "On her table at home",
+   "london"
+  ],
+  [
+   26,
+   null,
+   "london"
+  ],
+  [
+   26,
+   "proceed to Copsley",
+   "copsley"
+  ],
+  [
+   27,
+   "removed to Cowes",
+   "cowes"
+  ],
+  [
+   27,
+   "annual garden-party",
+   "london"
+  ],
+  [
+   28,
+   null,
+   "london"
+  ],
+  [
+   32,
+   null,
+   "london"
+  ],
+  [
+   37,
+   null,
+   "london"
+  ],
+  [
+   38,
+   null,
+   "london"
+  ],
+  [
+   39,
+   null,
+   "copsley"
+  ],
+  [
+   39,
+   "The second campaign",
+   "london"
+  ],
+  [
+   40,
+   null,
+   "copsley"
+  ],
+  [
+   41,
+   null,
+   "london"
+  ],
+  [
+   42,
+   null,
+   "copsley"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "A fortnight after",
+   [
+    "dublin",
+    "copsley"
+   ],
+   "Back to England"
+  ],
+  [
+   14,
+   "for a voyage in the Mediterranean",
+   [
+    "london",
+    "piraeus",
+    "cairo"
+   ],
+   "A voyage in the Mediterranean"
+  ],
+  [
+   15,
+   "descending the Stelvio",
+   [
+    "venice",
+    "bellagio",
+    "lugano"
+   ],
+   "A summer through the Alps and lakes"
+  ],
+  [
+   22,
+   "landed from the Havre",
+   [
+    "london",
+    "caen"
+   ],
+   "Across the Channel"
+  ]
+ ],
+ "mentions": [
+  [
+   22,
+   "Caen for Paris",
+   "paris"
+  ]
+ ]
+}

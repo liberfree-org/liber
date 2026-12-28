@@ -1,0 +1,365 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a London hotel to a school on the Hampshire coast.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented Hotel Guelph and Sanstead House are placed roughly, and journey lines are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "guelph",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "world": true,
+  "center": [
+   -1.2,
+   51.3
+  ],
+  "zoom": 7,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "guelph",
+   "name": "Hotel Guelph",
+   "lat": 51.5078,
+   "lon": -0.14,
+   "region": "London",
+   "about": "Where the story opens: a grand London hotel where Mrs. Ford has a suite. Peter’s rooms are a couple of minutes away. The hotel is invented, so the spot is a guess.",
+   "major": true,
+   "approx": true,
+   "zoom": 13,
+   "named": [
+    "c002-p0001",
+    "c005-p0108",
+    "c006-p0039"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "shaftesbury",
+   "name": "Shaftesbury Avenue",
+   "lat": 51.5118,
+   "lon": -0.132,
+   "region": "London",
+   "about": "A street of theaters in the West End.",
+   "zoom": 14,
+   "named": [
+    "c014-p0064"
+   ],
+   "first": "c014-p0064"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5036,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "A London station for trains to Hampshire and the south.",
+   "zoom": 13,
+   "named": [
+    "c014-p0053"
+   ],
+   "first": "c013-p0026"
+  },
+  {
+   "id": "sanstead",
+   "name": "Sanstead House",
+   "lat": 50.87,
+   "lon": -1.22,
+   "region": "Hampshire",
+   "about": "The preparatory school where Peter goes to work: a Georgian house two miles from its village, near the sea. It is invented, and placed roughly on the Hampshire coast.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0222",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0084",
+    "c010-p0016",
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0140",
+    "c014-p0004",
+    "c015-p0004",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0012",
+    "c019-p0033",
+    "c020-p0008",
+    "c021-p0001"
+   ],
+   "first": "c005-p0222"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.805,
+   "lon": -1.087,
+   "region": "Hampshire",
+   "about": "The great naval port on the Hampshire coast.",
+   "named": [
+    "c012-p0007"
+   ],
+   "first": "c012-p0007"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.237,
+   "lon": -0.58,
+   "region": "England",
+   "about": "A Surrey town on the line to London.",
+   "named": [
+    "c017-p0005"
+   ],
+   "first": "c013-p0026"
+  },
+  {
+   "id": "eastnor",
+   "name": "Eastnor",
+   "lat": 52.035,
+   "lon": -2.386,
+   "region": "England",
+   "about": "Mr. Ford’s country house is here. The village is in Herefordshire; the house is invented.",
+   "named": [
+    "c002-p0096",
+    "c003-p0024"
+   ],
+   "first": "c002-p0096"
+  },
+  {
+   "id": "droitwich",
+   "name": "Droitwich",
+   "lat": 52.267,
+   "lon": -2.153,
+   "region": "England",
+   "about": "A spa town with salt-water baths, where Mr. Ford goes for his rheumatism.",
+   "named": [
+    "c002-p0134"
+   ],
+   "first": "c002-p0134"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.127,
+   "lon": 1.313,
+   "region": "England",
+   "about": "The port for the boat-train to the Continent.",
+   "named": [
+    "c012-p0257"
+   ],
+   "first": "c012-p0257"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Where Mrs. Ford met Lord Mountry.",
+   "named": [
+    "c002-p0101"
+   ],
+   "first": "c002-p0101"
+  },
+  {
+   "id": "monaco",
+   "name": "Monaco",
+   "lat": 43.737,
+   "lon": 7.424,
+   "region": "Monaco",
+   "about": "On the Riviera, where Lord Mountry’s yacht lies in harbor.",
+   "named": [
+    "c010-p0001",
+    "c012-p0257",
+    "c013-p0002",
+    "c014-p0076"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "United States",
+   "about": "The Fords’ old home, and the kidnappers’ home ground.",
+   "zoom": 7,
+   "named": [
+    "c002-p0001",
+    "c003-p0093",
+    "c009-p0083",
+    "c010-p0035",
+    "c011-p0049"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "United States",
+   "about": "Where Buck MacGinnis is said to have tried for Ogden in 1907.",
+   "named": [
+    "c003-p0093",
+    "c008-p0049"
+   ],
+   "first": "c003-p0093"
+  },
+  {
+   "id": "washington",
+   "name": "Washington",
+   "lat": 38.907,
+   "lon": -77.037,
+   "region": "United States",
+   "about": "Where the Fords were divorced.",
+   "named": [
+    "c002-p0035"
+   ],
+   "first": "c002-p0035"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "guelph"
+  },
+  {
+   "at": "c002-p0035",
+   "kind": "mention",
+   "place": "washington"
+  },
+  {
+   "at": "c002-p0101",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0134",
+   "kind": "route",
+   "route": [
+    "guelph",
+    "eastnor"
+   ],
+   "label": "Cynthia’s trip to Eastnor and back"
+  },
+  {
+   "at": "c002-p0134",
+   "kind": "mention",
+   "place": "droitwich"
+  },
+  {
+   "at": "c003-p0093",
+   "kind": "mention",
+   "place": "chicago"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "sanstead"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "mention",
+   "place": "monaco"
+  },
+  {
+   "at": "c012-p0007",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c012-p0257",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c013-p0026",
+   "kind": "route",
+   "route": [
+    "sanstead",
+    "guildford",
+    "waterloo"
+   ],
+   "label": "The evening train to London"
+  },
+  {
+   "at": "c013-p0141",
+   "kind": "scene",
+   "place": "guelph"
+  },
+  {
+   "at": "c014-p0053",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c014-p0064",
+   "kind": "mention",
+   "place": "shaftesbury"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "sanstead"
+  },
+  {
+   "at": "c015-h",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "sanstead"
+   ],
+   "label": "Back to school with the runaways"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "guelph"
+  },
+  {
+   "at": "c017-p0006",
+   "kind": "scene",
+   "place": "sanstead"
+  }
+ ]
+}

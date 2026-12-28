@@ -24,6 +24,9 @@ queues so parallel sessions never edit the same state file:
   books that don't overlap, split where Standard Ebooks splits its edition into parts. Dumas fils is not included.
 - `i/` Nonfiction classics (Sideways, 26 Dec 2026; Charlie: "Do some non-fiction classics"): philosophy, science,
   politics, memoir, and essays, best known first, released in small batches at $0.99.
+- `egypt/` Into Egypt (Sideways, 28 Dec 2026; Charlie yes): Belzoni's *Narrative* (1820), Edwards's *A Thousand Miles up the
+  Nile* (1877), and Carter and Mace's *The Tomb of Tut-ankh-Amen*, vol. 1 (1923), all WORLD. `prepare.py` and `text/` hold the
+  texts made from library scans; `after.py` puts back tables and slips after a conversion.
 
 Same tools as the production queue (`tools/queue/README.md`), pointed at a worker's folder:
 
@@ -33,6 +36,8 @@ LIBERQ_DIR=catalog/paths/a python3 tools/queue/liberq.py prep <slugs>      # Sta
 ```
 
 `plays` (27 Dec 2026): *King Lear*, the one title missing from Bookstream's list of most important books.
+
+`homer` (27 Dec 2026; Charlie yes): a second *Odyssey*, in Samuel Butler's prose, to match the LibriVox reading by Peter Dann.
 
 `american` (26 Dec 2026): American fiction and poetry, and children's classics, new to the catalog.
 

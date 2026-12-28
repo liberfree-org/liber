@@ -1,0 +1,630 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From San Francisco to a lonely ranch in the California desert, with excursions to Pasadena and Hollywood.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "postst",
+ "trail": false,
+ "author": "Biggers",
+ "view": {
+  "center": [
+   -119.0,
+   35.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "Islands",
+   "about": "Sally Jordan’s home, and Charlie Chan’s.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0036",
+    "c003-p0010",
+    "c004-p0003",
+    "c007-p0112",
+    "c010-p0037",
+    "c013-p0106",
+    "c016-p0025",
+    "c017-p0046",
+    "c021-p0015",
+    "c022-p0055"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "punchbowl",
+   "name": "Punchbowl Hill",
+   "lat": 21.313,
+   "lon": -157.846,
+   "region": "Islands",
+   "about": "The hill above Honolulu where Chan’s house and large family are.",
+   "zoom": 7,
+   "named": [
+    "c003-p0090",
+    "c007-p0167",
+    "c008-p0001",
+    "c016-p0025",
+    "c018-p0013"
+   ],
+   "first": "c003-p0090"
+  },
+  {
+   "id": "postst",
+   "name": "Post Street",
+   "lat": 37.7883,
+   "lon": -122.4067,
+   "region": "North",
+   "about": "The smart shopping street where Meek and Eden have their jewelry store.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0014",
+    "c003-p0011",
+    "c005-p0044",
+    "c021-p0085"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "chinatown",
+   "name": "Chinatown, San Francisco",
+   "lat": 37.7944,
+   "lon": -122.4068,
+   "region": "North",
+   "about": "Where Chan’s cousin lives, in streets hung with lanterns for the New Year.",
+   "zoom": 7,
+   "named": [
+    "c003-p0008",
+    "c005-p0020"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 37.915,
+   "lon": -122.377,
+   "region": "North",
+   "about": "Across the bay, where the night ferry meets the train south.",
+   "zoom": 7,
+   "named": [
+    "c002-p0090"
+   ],
+   "first": "c002-p0090"
+  },
+  {
+   "id": "barstow",
+   "name": "Barstow",
+   "lat": 34.8958,
+   "lon": -117.0173,
+   "region": "Desert",
+   "about": "A desert railroad junction, where travelers change for Eldorado.",
+   "zoom": 7,
+   "named": [
+    "c002-p0090",
+    "c003-p0084",
+    "c004-p0001",
+    "c005-p0105",
+    "c010-p0152",
+    "c011-p0027",
+    "c012-p0003",
+    "c013-p0109",
+    "c014-p0065",
+    "c017-p0120",
+    "c018-h",
+    "c019-p0001",
+    "c022-p0045"
+   ],
+   "first": "c002-p0090"
+  },
+  {
+   "id": "eldorado",
+   "name": "Eldorado",
+   "lat": 34.02,
+   "lon": -116.25,
+   "region": "Desert",
+   "about": "A small desert town with one main street, a hotel, and a weekly newspaper. It is invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0067",
+    "c002-p0020",
+    "c003-p0039",
+    "c004-p0001",
+    "c005-p0025",
+    "c006-p0080",
+    "c007-p0007",
+    "c008-p0022",
+    "c009-p0075",
+    "c010-p0010",
+    "c011-p0027",
+    "c012-p0020",
+    "c013-p0036",
+    "c015-p0036",
+    "c016-p0031",
+    "c017-p0024",
+    "c018-p0040",
+    "c019-p0002",
+    "c021-p0001",
+    "c022-h"
+   ],
+   "first": "c001-p0067"
+  },
+  {
+   "id": "ranch",
+   "name": "Madden’s ranch",
+   "lat": 34.02,
+   "lon": -116.17,
+   "region": "Desert",
+   "about": "The millionaire’s lonely house beyond two hills, a few miles from town. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0086",
+    "c002-p0016",
+    "c003-p0039",
+    "c004-p0054",
+    "c005-p0005",
+    "c006-p0002",
+    "c007-p0082",
+    "c008-p0011",
+    "c009-p0001",
+    "c010-p0008",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0036",
+    "c014-p0003",
+    "c015-p0018",
+    "c016-p0025",
+    "c017-p0020",
+    "c018-p0022",
+    "c019-p0002",
+    "c020-p0014",
+    "c021-p0001",
+    "c022-p0004"
+   ],
+   "first": "c001-p0086"
+  },
+  {
+   "id": "whitcomb",
+   "name": "Doctor Whitcomb’s",
+   "lat": 34.06,
+   "lon": -116.16,
+   "region": "Desert",
+   "about": "The doctor’s place, a neighbor to the ranch as desert neighbors go. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c004-p0054",
+    "c007-p0104",
+    "c008-p0107",
+    "c009-p0063",
+    "c012-p0022"
+   ],
+   "first": "c004-p0054"
+  },
+  {
+   "id": "datecity",
+   "name": "Date City",
+   "lat": 33.95,
+   "lon": -116.3,
+   "region": "Desert",
+   "about": "A real-estate development that is more signs and hopes than city. Invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0010",
+    "c007-p0029",
+    "c008-p0026",
+    "c015-p0010"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "sevenpalms",
+   "name": "Seven Palms",
+   "lat": 33.86,
+   "lon": -116.4,
+   "region": "Desert",
+   "about": "A desert spot where a day’s ride begins. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0062",
+    "c013-p0008"
+   ],
+   "first": "c012-p0062"
+  },
+  {
+   "id": "petticoat",
+   "name": "Petticoat Mine",
+   "lat": 34.18,
+   "lon": -116.33,
+   "region": "Desert",
+   "about": "A deserted mining town in the hills, seventeen miles from Eldorado. Invented and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0043",
+    "c019-p0040",
+    "c020-h",
+    "c022-p0021"
+   ],
+   "first": "c018-p0043"
+  },
+  {
+   "id": "salton",
+   "name": "The Salton Sea",
+   "lat": 33.33,
+   "lon": -115.84,
+   "region": "Desert",
+   "about": "A salt lake in the low desert to the south.",
+   "zoom": 7,
+   "named": [
+    "c004-p0050"
+   ],
+   "first": "c004-p0050"
+  },
+  {
+   "id": "riverside",
+   "name": "Riverside",
+   "lat": 33.981,
+   "lon": -117.375,
+   "region": "South",
+   "about": "Orange country on the road from the desert to Pasadena.",
+   "zoom": 7,
+   "named": [
+    "c017-p0077"
+   ],
+   "first": "c017-p0077"
+  },
+  {
+   "id": "pasadena",
+   "name": "Pasadena",
+   "lat": 34.147,
+   "lon": -118.144,
+   "region": "South",
+   "about": "A rich city where Madden has a house and a bank.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0083",
+    "c005-p0094",
+    "c006-p0062",
+    "c011-p0124",
+    "c012-p0048",
+    "c013-p0138",
+    "c014-p0008",
+    "c015-p0057",
+    "c016-p0085",
+    "c017-p0020",
+    "c019-p0072",
+    "c022-p0055"
+   ],
+   "first": "c001-p0083"
+  },
+  {
+   "id": "hollywood",
+   "name": "Hollywood",
+   "lat": 34.101,
+   "lon": -118.327,
+   "region": "South",
+   "about": "The film city.",
+   "zoom": 7,
+   "named": [
+    "c012-p0068",
+    "c016-p0043",
+    "c017-p0007",
+    "c018-p0009"
+   ],
+   "first": "c012-p0068"
+  },
+  {
+   "id": "la",
+   "name": "Los Angeles",
+   "lat": 34.049,
+   "lon": -118.25,
+   "region": "South",
+   "about": "The big city, with its theaters, hotels, and radio stations.",
+   "zoom": 7,
+   "named": [
+    "c004-p0006",
+    "c006-p0110",
+    "c007-p0032",
+    "c008-p0047",
+    "c010-p0076",
+    "c014-p0071",
+    "c017-p0003",
+    "c018-p0049",
+    "c019-p0078",
+    "c022-p0067"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.745,
+   "lon": -104.987,
+   "region": "East",
+   "about": "A city on the way east, home of the Brown Palace Hotel.",
+   "zoom": 5,
+   "named": [
+    "c001-p0067",
+    "c005-p0054",
+    "c006-p0002",
+    "c008-p0073",
+    "c011-p0027",
+    "c015-p0057",
+    "c019-p0075"
+   ],
+   "first": "c001-p0067"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.756,
+   "lon": -73.986,
+   "region": "East",
+   "about": "Madden’s business home, and the city Holley still dreams of.",
+   "zoom": 5,
+   "named": [
+    "c001-p0052",
+    "c002-p0014",
+    "c003-p0066",
+    "c004-p0074",
+    "c005-p0018",
+    "c006-p0095",
+    "c007-p0082",
+    "c008-p0025",
+    "c009-p0119",
+    "c010-p0081",
+    "c011-p0070",
+    "c013-p0071",
+    "c014-p0060",
+    "c015-p0063",
+    "c016-p0037",
+    "c017-p0110",
+    "c018-p0076",
+    "c019-p0032",
+    "c022-p0009"
+   ],
+   "first": "c001-p0052"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "postst"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "honolulu"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "postst"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "chinatown"
+  },
+  {
+   "at": "c003-p0089",
+   "kind": "route",
+   "route": [
+    "postst",
+    "richmond",
+    "barstow",
+    "eldorado"
+   ],
+   "label": "South to the desert"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c004-p0097",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c007-p0159",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c008-p0081",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c009-p0063",
+   "kind": "scene",
+   "place": "whitcomb"
+  },
+  {
+   "at": "c009-p0097",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c009-p0105",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c012-p0064",
+   "kind": "scene",
+   "place": "sevenpalms"
+  },
+  {
+   "at": "c013-p0127",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c016-p0050",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c016-p0085",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c017-p0077",
+   "kind": "scene",
+   "place": "pasadena"
+  },
+  {
+   "at": "c017-p0077",
+   "kind": "route",
+   "route": [
+    "eldorado",
+    "riverside",
+    "pasadena"
+   ],
+   "label": "Over the hills to Pasadena"
+  },
+  {
+   "at": "c018-p0018",
+   "kind": "scene",
+   "place": "hollywood"
+  },
+  {
+   "at": "c018-p0018",
+   "kind": "route",
+   "route": [
+    "pasadena",
+    "hollywood",
+    "la"
+   ],
+   "label": "To Hollywood and Los Angeles"
+  },
+  {
+   "at": "c018-p0060",
+   "kind": "scene",
+   "place": "la"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "barstow"
+  },
+  {
+   "at": "c019-h",
+   "kind": "route",
+   "route": [
+    "la",
+    "barstow",
+    "eldorado"
+   ],
+   "label": "Back to the desert"
+  },
+  {
+   "at": "c019-p0023",
+   "kind": "scene",
+   "place": "eldorado"
+  },
+  {
+   "at": "c019-p0053",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c020-p0077",
+   "kind": "scene",
+   "place": "petticoat"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "ranch"
+  },
+  {
+   "at": "c022-p0067",
+   "kind": "mention",
+   "place": "eldorado"
+  },
+  {
+   "at": "c022-p0104",
+   "kind": "scene",
+   "place": "eldorado"
+  }
+ ]
+}

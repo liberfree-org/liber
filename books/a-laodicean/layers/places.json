@@ -1,0 +1,723 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the story goes, from a castle in the west of England to the Riviera, the Rhine, and Normandy.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stancy",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   2.5,
+   48.8
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "stancy",
+   "name": "Stancy Castle",
+   "lat": 51.181,
+   "lon": -3.443,
+   "region": "Wessex",
+   "about": "The castle of the story. It is usually linked with Dunster Castle in Somerset, though Hardy’s building is largely his own.",
+   "zoom": 10,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c007-p0001",
+    "c012-p0033",
+    "c014-p0006",
+    "c018-p0001",
+    "c021-p0001",
+    "c027-p0001",
+    "c028-p0001",
+    "c029-p0028",
+    "c030-p0003",
+    "c033-p0037",
+    "c034-p0006",
+    "c037-p0010",
+    "c038-p0006",
+    "c040-p0012",
+    "c045-p0005",
+    "c047-p0034",
+    "c048-p0045",
+    "c050-p0022",
+    "c051-p0001",
+    "c054-p0018",
+    "c057-p0025",
+    "c058-p0021"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "markton",
+   "name": "Markton",
+   "lat": 51.186,
+   "lon": -3.447,
+   "region": "Wessex",
+   "about": "The town below the castle, usually taken to be Dunster.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c006-p0020",
+    "c007-p0002",
+    "c009-p0007",
+    "c011-p0039",
+    "c013-p0039",
+    "c015-p0061",
+    "c016-p0021",
+    "c018-p0001",
+    "c019-p0020",
+    "c020-p0004",
+    "c021-p0001",
+    "c022-p0001",
+    "c025-p0046",
+    "c027-p0001",
+    "c029-p0006",
+    "c030-p0003",
+    "c031-p0005",
+    "c033-p0037",
+    "c034-p0060",
+    "c037-p0002",
+    "c038-p0004",
+    "c041-p0021",
+    "c050-p0001",
+    "c051-p0006",
+    "c052-p0002",
+    "c053-p0060",
+    "c054-p0001",
+    "c057-p0001",
+    "c058-p0008"
+   ],
+   "first": "c006-p0003"
+  },
+  {
+   "id": "sleeping",
+   "name": "Sleeping-Green",
+   "lat": 51.17,
+   "lon": -3.48,
+   "region": "Wessex",
+   "about": "The village near the castle where Somerset puts up at the inn.",
+   "zoom": 10,
+   "fictional": true,
+   "named": [
+    "c003-p0038",
+    "c005-p0081",
+    "c011-p0039",
+    "c018-p0093",
+    "c021-p0001",
+    "c032-p0007",
+    "c049-p0083",
+    "c057-p0003"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "toneborough",
+   "name": "Toneborough",
+   "lat": 51.015,
+   "lon": -3.103,
+   "region": "Wessex",
+   "about": "Hardy’s name for Taunton.",
+   "zoom": 10,
+   "named": [
+    "c009-p0035",
+    "c020-p0021"
+   ],
+   "first": "c009-p0035"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth",
+   "lat": 50.613,
+   "lon": -2.457,
+   "region": "Wessex",
+   "about": "Hardy’s name for Weymouth, the port on the south coast.",
+   "zoom": 10,
+   "named": [
+    "c006-p0056",
+    "c051-p0033",
+    "c054-p0009",
+    "c058-p0010"
+   ],
+   "first": "c006-p0056"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where Somerset has his rooms and his father his studio.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0008",
+    "c005-p0076",
+    "c006-p0038",
+    "c009-p0059",
+    "c010-p0018",
+    "c012-p0015",
+    "c013-p0012",
+    "c018-p0059",
+    "c020-p0003",
+    "c022-p0006",
+    "c024-p0033",
+    "c026-p0048",
+    "c028-p0004",
+    "c029-p0028",
+    "c030-p0009",
+    "c031-p0019",
+    "c033-p0006",
+    "c037-p0017",
+    "c052-p0019",
+    "c056-p0043"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "England",
+   "about": "A port on the south coast.",
+   "zoom": 7,
+   "named": [
+    "c021-p0007"
+   ],
+   "first": "c021-p0007"
+  },
+  {
+   "id": "scilly",
+   "name": "The Isles of Scilly",
+   "lat": 49.92,
+   "lon": -6.3,
+   "region": "England",
+   "about": "Islands off the tip of Cornwall.",
+   "zoom": 7,
+   "named": [
+    "c017-p0066"
+   ],
+   "first": "c017-p0066"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7,
+   "lon": 7.268,
+   "region": "Riviera",
+   "about": "The winter resort on the French Riviera.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c034-p0025",
+    "c037-p0008",
+    "c038-p0021",
+    "c039-p0001",
+    "c040-p0017",
+    "c042-p0001",
+    "c043-p0005",
+    "c045-p0001",
+    "c051-p0022"
+   ],
+   "first": "c034-p0025"
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.739,
+   "lon": 7.427,
+   "region": "Riviera",
+   "about": "The gaming resort of Monaco, famous for its casino.",
+   "zoom": 7,
+   "named": [
+    "c037-p0030",
+    "c038-p0043",
+    "c039-p0005",
+    "c043-p0018",
+    "c051-p0034"
+   ],
+   "first": "c037-p0030"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.407,
+   "lon": 8.934,
+   "region": "Riviera",
+   "about": "The great Italian port on the coast east of Nice.",
+   "zoom": 7,
+   "named": [
+    "c038-p0014",
+    "c039-p0001",
+    "c040-p0017",
+    "c042-p0001",
+    "c043-p0004",
+    "c044-p0025"
+   ],
+   "first": "c038-p0014"
+  },
+  {
+   "id": "strassburg",
+   "name": "Strassburg",
+   "lat": 48.582,
+   "lon": 7.75,
+   "region": "Germany",
+   "about": "Strasbourg, German from 1871 to 1918 and now French.",
+   "zoom": 7,
+   "named": [
+    "c040-p0001",
+    "c042-p0003"
+   ],
+   "first": "c040-h"
+  },
+  {
+   "id": "baden",
+   "name": "Baden",
+   "lat": 48.761,
+   "lon": 8.241,
+   "region": "Germany",
+   "about": "Baden-Baden, the spa at the edge of the Black Forest.",
+   "zoom": 7,
+   "named": [
+    "c040-p0041",
+    "c041-p0001",
+    "c042-p0003"
+   ],
+   "first": "c040-p0041"
+  },
+  {
+   "id": "carlsruhe",
+   "name": "Carlsruhe",
+   "lat": 49.009,
+   "lon": 8.404,
+   "region": "Germany",
+   "about": "Karlsruhe, then the capital of the Grand Duchy of Baden.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c041-p0050",
+    "c042-p0003",
+    "c045-p0002",
+    "c046-p0006",
+    "c048-p0042",
+    "c050-p0002",
+    "c051-p0034"
+   ],
+   "first": "c041-p0050"
+  },
+  {
+   "id": "heidelberg",
+   "name": "Heidelberg",
+   "lat": 49.411,
+   "lon": 8.715,
+   "region": "Germany",
+   "about": "The university town on the Neckar, with its ruined castle.",
+   "zoom": 7,
+   "named": [
+    "c045-p0003",
+    "c046-p0001"
+   ],
+   "first": "c045-p0003"
+  },
+  {
+   "id": "coblenz",
+   "name": "Coblenz",
+   "lat": 50.356,
+   "lon": 7.594,
+   "region": "Germany",
+   "about": "Koblenz, where the Moselle meets the Rhine.",
+   "zoom": 7,
+   "named": [
+    "c047-p0052",
+    "c048-p0001"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "cologne",
+   "name": "Cologne",
+   "lat": 50.938,
+   "lon": 6.96,
+   "region": "Germany",
+   "about": "The cathedral city on the Rhine.",
+   "zoom": 7,
+   "named": [
+    "c048-p0016"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "scheveningen",
+   "name": "Scheveningen",
+   "lat": 52.108,
+   "lon": 4.273,
+   "region": "Low",
+   "about": "The seaside resort next to The Hague.",
+   "zoom": 7,
+   "named": [
+    "c048-p0029"
+   ],
+   "first": "c048-p0029"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.847,
+   "lon": 4.352,
+   "region": "Low",
+   "about": "The Belgian capital.",
+   "zoom": 7,
+   "named": [
+    "c048-p0045"
+   ],
+   "first": "c048-p0045"
+  },
+  {
+   "id": "amiens",
+   "name": "Amiens",
+   "lat": 49.894,
+   "lon": 2.296,
+   "region": "France",
+   "about": "The cathedral city of Picardy.",
+   "zoom": 7,
+   "named": [
+    "c049-p0001",
+    "c050-p0001"
+   ],
+   "first": "c049-h"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.634,
+   "lon": -1.622,
+   "region": "France",
+   "about": "A Channel port in Normandy.",
+   "zoom": 7,
+   "named": [
+    "c051-p0009",
+    "c054-p0018"
+   ],
+   "first": "c051-p0009"
+  },
+  {
+   "id": "lisieux",
+   "name": "Lisieux",
+   "lat": 49.146,
+   "lon": 0.229,
+   "region": "France",
+   "about": "A Norman town then known for its old timbered houses.",
+   "zoom": 7,
+   "named": [
+    "c054-p0019"
+   ],
+   "first": "c054-p0019"
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.183,
+   "lon": -0.371,
+   "region": "France",
+   "about": "The city of Norman churches and abbeys.",
+   "zoom": 7,
+   "named": [
+    "c054-p0045",
+    "c055-p0001"
+   ],
+   "first": "c054-p0045"
+  },
+  {
+   "id": "etretat",
+   "name": "Etretat",
+   "lat": 49.707,
+   "lon": 0.205,
+   "region": "France",
+   "about": "A seaside resort between chalk cliffs on the Normandy coast.",
+   "zoom": 7,
+   "named": [
+    "c055-p0026",
+    "c056-p0044"
+   ],
+   "first": "c055-p0026"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "sleeping"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "sleeping"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "scene",
+   "place": "markton"
+  },
+  {
+   "at": "c006-p0056",
+   "kind": "mention",
+   "place": "budmouth"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c009-p0035",
+   "kind": "mention",
+   "place": "toneborough"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c017-p0066",
+   "kind": "mention",
+   "place": "scilly"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "sleeping"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "markton"
+  },
+  {
+   "at": "c021-p0007",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "markton"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c035-h",
+   "kind": "route",
+   "route": [
+    "london",
+    "nice"
+   ],
+   "label": "Paula’s party travels south to the Riviera"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "monte"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "nice"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "strassburg"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "genoa"
+  },
+  {
+   "at": "c042-p0038",
+   "kind": "scene",
+   "place": "carlsruhe"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "carlsruhe"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "heidelberg"
+  },
+  {
+   "at": "c047-h",
+   "kind": "route",
+   "route": [
+    "heidelberg",
+    "coblenz",
+    "cologne"
+   ],
+   "label": "Down the Rhine"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "coblenz"
+  },
+  {
+   "at": "c048-p0029",
+   "kind": "scene",
+   "place": "scheveningen"
+  },
+  {
+   "at": "c048-p0046",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "amiens"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "markton"
+  },
+  {
+   "at": "c051-p0009",
+   "kind": "mention",
+   "place": "cherbourg"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "stancy"
+  },
+  {
+   "at": "c054-p0019",
+   "kind": "scene",
+   "place": "lisieux"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "caen"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "etretat"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "markton"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "stancy"
+  }
+ ]
+}

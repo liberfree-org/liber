@@ -1,0 +1,573 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Normandy to the coast of Brittany, with the war places and far homes the story recalls.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "domfront",
+ "trail": false,
+ "author": "Leblanc",
+ "view": {
+  "center": [
+   -0.9,
+   47.9
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "roborey",
+   "name": "Château de Roborey",
+   "lat": 48.6,
+   "lon": -0.69,
+   "region": "West",
+   "about": "An old château near Domfront, with a village fête in its grounds.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-p0001",
+    "c003-p0065",
+    "c004-p0097",
+    "c005-p0052",
+    "c006-p0025",
+    "c007-p0004",
+    "c008-p0085",
+    "c009-p0092",
+    "c010-p0060",
+    "c013-p0076",
+    "c016-p0015",
+    "c017-p0090",
+    "c018-p0048"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "domfront",
+   "name": "Domfront",
+   "lat": 48.593,
+   "lon": -0.646,
+   "region": "West",
+   "about": "An old hill town in southern Normandy.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c006-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "mortain",
+   "name": "Mortain",
+   "lat": 48.648,
+   "lon": -0.941,
+   "region": "West",
+   "about": "A small town in Normandy.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "avranches",
+   "name": "Avranches",
+   "lat": 48.685,
+   "lon": -1.357,
+   "region": "West",
+   "about": "A town above the bay of Mont Saint-Michel.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "fougeres",
+   "name": "Fougères",
+   "lat": 48.352,
+   "lon": -1.199,
+   "region": "West",
+   "about": "A fortress town on the edge of Brittany.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "vitre",
+   "name": "Vitré",
+   "lat": 48.124,
+   "lon": -1.209,
+   "region": "West",
+   "about": "A walled town with narrow old streets.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "nantes",
+   "name": "Nantes",
+   "lat": 47.218,
+   "lon": -1.554,
+   "region": "West",
+   "about": "A great city on the Loire.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0117",
+    "c010-p0001",
+    "c011-p0006",
+    "c017-p0158",
+    "c018-p0115"
+   ],
+   "first": "c006-p0117"
+  },
+  {
+   "id": "clisson",
+   "name": "Clisson",
+   "lat": 47.087,
+   "lon": -1.281,
+   "region": "West",
+   "about": "A market town south of Nantes.",
+   "zoom": 7,
+   "named": [
+    "c006-p0074",
+    "c007-p0034",
+    "c008-p0043"
+   ],
+   "first": "c006-p0074"
+  },
+  {
+   "id": "manor",
+   "name": "Hillocks Manor",
+   "lat": 47.07,
+   "lon": -1.24,
+   "region": "West",
+   "about": "The Davernoies’ old house among hillocks and water, near Clisson.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0048",
+    "c006-p0074",
+    "c007-p0001",
+    "c008-p0042",
+    "c016-p0015",
+    "c017-p0141"
+   ],
+   "first": "c005-p0048"
+  },
+  {
+   "id": "yon",
+   "name": "La Roche-sur-Yon",
+   "lat": 46.67,
+   "lon": -1.426,
+   "region": "West",
+   "about": "The chief town of the Vendée.",
+   "zoom": 7,
+   "named": [
+    "c009-p0174"
+   ],
+   "first": "c009-p0174"
+  },
+  {
+   "id": "vannes",
+   "name": "Vannes",
+   "lat": 47.658,
+   "lon": -2.761,
+   "region": "West",
+   "about": "A town in southern Brittany.",
+   "zoom": 7,
+   "named": [
+    "c010-p0036",
+    "c011-p0047"
+   ],
+   "first": "c010-p0036"
+  },
+  {
+   "id": "sarzeau",
+   "name": "Sarzeau",
+   "lat": 47.527,
+   "lon": -2.769,
+   "region": "West",
+   "about": "A village of the Breton coast, with a monastery in the story.",
+   "zoom": 7,
+   "named": [
+    "c010-p0034",
+    "c017-p0118"
+   ],
+   "first": "c010-p0034"
+  },
+  {
+   "id": "periac",
+   "name": "Roche-Périac",
+   "lat": 47.5,
+   "lon": -2.5,
+   "region": "West",
+   "about": "A ruined château on a peninsula by the mouth of the Vilaine.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0196",
+    "c010-p0002",
+    "c011-p0003",
+    "c012-p0044",
+    "c013-p0078",
+    "c014-p0013",
+    "c015-p0111",
+    "c017-p0116",
+    "c018-p0010"
+   ],
+   "first": "c009-p0196"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.446,
+   "lon": 1.489,
+   "region": "East",
+   "about": "A cathedral town southwest of Paris, with a war hospital.",
+   "zoom": 7,
+   "named": [
+    "c001-p0126",
+    "c004-p0107",
+    "c005-p0018"
+   ],
+   "first": "c001-p0126"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "East",
+   "about": "The capital of France.",
+   "zoom": 7,
+   "named": [
+    "c002-p0126",
+    "c004-p0091",
+    "c006-p0103",
+    "c010-p0019",
+    "c011-p0099",
+    "c013-p0078"
+   ],
+   "first": "c002-p0126"
+  },
+  {
+   "id": "chalons",
+   "name": "Châlons",
+   "lat": 48.956,
+   "lon": 4.363,
+   "region": "East",
+   "about": "A city of Champagne, near the wartime front.",
+   "zoom": 7,
+   "named": [
+    "c004-p0038"
+   ],
+   "first": "c004-p0038"
+  },
+  {
+   "id": "barleduc",
+   "name": "Bar-le-Duc",
+   "lat": 48.772,
+   "lon": 5.16,
+   "region": "East",
+   "about": "A town behind the front, where Dorothy nursed.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0035",
+    "c005-p0021"
+   ],
+   "first": "c004-p0035"
+  },
+  {
+   "id": "verdun",
+   "name": "Verdun",
+   "lat": 49.16,
+   "lon": 5.383,
+   "region": "East",
+   "about": "The fortress town besieged in 1916.",
+   "zoom": 7,
+   "named": [
+    "c005-p0021"
+   ],
+   "first": "c005-p0021"
+  },
+  {
+   "id": "salonica",
+   "name": "Salonica",
+   "lat": 40.64,
+   "lon": 22.944,
+   "region": "Far",
+   "about": "A Greek port, base of an Allied army in the war.",
+   "zoom": 7,
+   "named": [
+    "c005-p0021",
+    "c011-p0043"
+   ],
+   "first": "c005-p0021"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Far",
+   "about": "The capital of England.",
+   "zoom": 7,
+   "named": [
+    "c002-p0063",
+    "c011-p0038",
+    "c012-p0001",
+    "c013-p0096",
+    "c018-p0007"
+   ],
+   "first": "c002-p0063"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.405,
+   "lon": 8.946,
+   "region": "Far",
+   "about": "A great Italian port.",
+   "zoom": 7,
+   "named": [
+    "c011-p0045",
+    "c012-p0032",
+    "c018-p0007"
+   ],
+   "first": "c011-p0045"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.953,
+   "lon": -75.165,
+   "region": "Far",
+   "about": "A city in the United States.",
+   "zoom": 7,
+   "named": [
+    "c011-p0025",
+    "c018-p0007"
+   ],
+   "first": "c011-p0025"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "roborey"
+  },
+  {
+   "at": "c001-p0126",
+   "kind": "mention",
+   "place": "chartres"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "domfront"
+  },
+  {
+   "at": "c002-p0009",
+   "kind": "scene",
+   "place": "roborey"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "roborey"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "roborey"
+  },
+  {
+   "at": "c004-p0035",
+   "kind": "mention",
+   "place": "barleduc"
+  },
+  {
+   "at": "c004-p0104",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "roborey"
+  },
+  {
+   "at": "c005-p0021",
+   "kind": "mention",
+   "place": "salonica"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "vitre"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "domfront",
+    "mortain",
+    "avranches",
+    "fougeres",
+    "vitre"
+   ],
+   "label": "The caravan’s road from Roborey"
+  },
+  {
+   "at": "c006-p0120",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c006-p0120",
+   "kind": "route",
+   "route": [
+    "vitre",
+    "nantes",
+    "clisson",
+    "manor"
+   ],
+   "label": "By car to the Vendée"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "scene",
+   "place": "nantes"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "route",
+   "route": [
+    "manor",
+    "nantes",
+    "periac"
+   ],
+   "label": "The road to Roche-Périac"
+  },
+  {
+   "at": "c010-p0022",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c011-p0025",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c011-p0038",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "periac"
+  },
+  {
+   "at": "c017-p0159",
+   "kind": "scene",
+   "place": "nantes"
+  },
+  {
+   "at": "c017-p0160",
+   "kind": "scene",
+   "place": "manor"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "manor"
+  }
+ ]
+}

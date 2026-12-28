@@ -52,7 +52,7 @@
     "Bellona Club",
     "Bellona"
    ],
-   "about": "Where the General dies, and where much of the book takes place. The club is invented, but sits among the real clubs of Piccadilly, near Wimsey’s own flat at 110A.",
+   "about": "Where the General is found dead, and where much of the book takes place. The club is invented, but sits among the real clubs of Piccadilly, near Wimsey’s own flat at 110A.",
    "zoom": 7,
    "major": true,
    "approx": true
@@ -66,7 +66,7 @@
    "names": [
     "Dover Street"
    ],
-   "about": "The General’s flat in Mayfair, where Major Fentiman now lives and where the General set out on his last morning.",
+   "about": "General Fentiman’s small flat in Mayfair.",
    "zoom": 7
   },
   {
@@ -78,7 +78,7 @@
    "names": [
     "Portman Square"
    ],
-   "about": "Lady Dormer’s big house, where the General called on his sister for the first time in many years.",
+   "about": "Lady Dormer’s big house.",
    "zoom": 7,
    "major": true
   },
@@ -91,7 +91,7 @@
    "names": [
     "Harley Street"
    ],
-   "about": "The street of private doctors. Dr. Penberthy has his practice here, and the General was nearby on his last day.",
+   "about": "The street of private doctors. Dr. Penberthy has a practice here.",
    "zoom": 7
   },
   {
@@ -109,8 +109,8 @@
   {
    "id": "yard",
    "name": "New Scotland Yard",
-   "lat": 51.5011,
-   "lon": -0.1226,
+   "lat": 51.5022,
+   "lon": -0.1246,
    "region": "London",
    "names": [
     "New Scotland Yard",
@@ -129,7 +129,7 @@
    "names": [
     "Cenotaph"
    ],
-   "about": "The war memorial in Whitehall, the centre of Armistice Day.",
+   "about": "The war memorial in Whitehall, the center of Armistice Day.",
    "zoom": 7
   },
   {
@@ -177,7 +177,7 @@
    "names": [
     "Finsbury Park"
    ],
-   "about": "A north London suburb. George Fentiman says a man followed him on the bus from here.",
+   "about": "A district of north London, where George and Sheila Fentiman lodge.",
    "zoom": 7
   },
   {
@@ -189,7 +189,7 @@
    "names": [
     "Charing Cross"
    ],
-   "about": "The railway terminus for the boat trains to the Continent, watched for a man to appear.",
+   "about": "A railway terminus for the boat trains to the Continent, with an Underground station.",
    "zoom": 7
   },
   {
@@ -201,7 +201,7 @@
    "names": [
     "Waterloo"
    ],
-   "about": "The terminus for Southampton and the south-west, where a pursuit begins.",
+   "about": "The London terminus for Southampton and the south-west.",
    "zoom": 7
   },
   {
@@ -213,7 +213,7 @@
    "names": [
     "Southampton"
    ],
-   "about": "The great port on the south coast, which a pursuit by train brings the story to.",
+   "about": "The great port on the south coast, where boats leave for France.",
    "zoom": 6
   },
   {
@@ -225,7 +225,7 @@
    "names": [
     "Paris"
    ],
-   "about": "Where a hotel message sends Wimsey and where the chase seems to lead.",
+   "about": "The French capital, a day’s journey by boat train.",
    "zoom": 6,
    "major": true
   },
@@ -238,8 +238,45 @@
    "names": [
     "Venice"
    ],
-   "about": "A distant false trail, mentioned only as a place to send a man.",
+   "about": "An Italian city named as a traveler’s destination.",
    "zoom": 5
+  },
+  {
+   "id": "staple",
+   "name": "Staple Inn",
+   "lat": 51.5175,
+   "lon": -0.1112,
+   "region": "London",
+   "names": [
+    "Staple Inn"
+   ],
+   "about": "An old Inn of Chancery on Holborn, where Mr. Murbles has his chambers.",
+   "zoom": 7
+  },
+  {
+   "id": "gattis",
+   "name": "Gatti’s",
+   "lat": 51.5097,
+   "lon": -0.1233,
+   "region": "London",
+   "names": [
+    "Gatti’s"
+   ],
+   "about": "A restaurant in the Strand.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5104,
+   "lon": -0.1208,
+   "region": "London",
+   "names": [
+    "The Savoy"
+   ],
+   "about": "The grand hotel and restaurant off the Strand.",
+   "zoom": 7
   }
  ],
  "scenes": [
@@ -275,8 +312,18 @@
   ],
   [
    8,
-   "Lubbock, the well-known analyst",
-   "harley"
+   null,
+   "piccadilly"
+  ],
+  [
+   8,
+   "The George Fentimans lived in two",
+   "finsbury"
+  ],
+  [
+   9,
+   null,
+   "portman"
   ],
   [
    9,
@@ -284,9 +331,19 @@
    "yard"
   ],
   [
+   9,
+   "Chambers in Staple Inn",
+   "staple"
+  ],
+  [
    10,
-   "There’s a fellow following me about",
-   "finsbury"
+   null,
+   "piccadilly"
+  ],
+  [
+   10,
+   "At Gatti’s he left George",
+   "gattis"
   ],
   [
    11,
@@ -304,6 +361,11 @@
    "paris"
   ],
   [
+   15,
+   null,
+   "staple"
+  ],
+  [
    16,
    "the Fleet Street gang",
    "fleet"
@@ -312,6 +374,16 @@
    18,
    "It’s a big room on the first floor",
    "portman"
+  ],
+  [
+   21,
+   null,
+   "chelsea"
+  ],
+  [
+   22,
+   "told the driver to go to the Savoy",
+   "savoy"
   ],
   [
    23,

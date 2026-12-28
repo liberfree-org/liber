@@ -5,7 +5,7 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of Strong Poison, by where they belong. Tap a name to read where that person first appears. Nothing here tells you how the case ends.",
+ "lede": "The people of Strong Poison, by where they belong. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "wimsey",
@@ -15,11 +15,14 @@
     "dowager"
    ],
    "children": [
+    "denver",
     "wimsey",
     "lady-mary"
    ],
-   "note": "Wimsey’s mother and sister. His elder brother, the Duke, is mentioned but does not appear.",
-   "also": []
+   "note": "The Duke of Denver’s wife is Helen. The family seat is Duke’s Denver.",
+   "also": [
+    "helen"
+   ]
   },
   {
    "id": "friends",
@@ -30,35 +33,38 @@
     "bunter",
     "parker",
     "freddy",
-    "climpson"
+    "climpson",
+    "murchison",
+    "phelps",
+    "rumm"
    ],
-   "note": "The people Wimsey leans on, from his manservant to Scotland Yard.",
+   "note": "The people Wimsey leans on.",
    "also": []
   },
   {
    "id": "defence",
-   "title": "The defence",
+   "title": "The defense",
    "place": "Chambers and solicitors’ offices, London",
    "parents": [],
    "children": [
     "biggs",
-    "crofts",
-    "challoner"
+    "crofts"
    ],
-   "note": "Those who prepare and plead Harriet’s case.",
+   "note": "The lawyers who prepare and plead Harriet’s case.",
    "also": []
   },
   {
    "id": "vane",
-   "title": "Harriet and her friends",
+   "title": "Harriet and her circle",
    "place": "Holloway Prison, and the artists’ circle of Bloomsbury",
    "parents": [],
    "children": [
     "vane",
     "marriott",
-    "price"
+    "price",
+    "challoner"
    ],
-   "note": "Harriet’s detective writing and her friends in the arts.",
+   "note": "Harriet Vane, her friends, and her literary agent.",
    "also": []
   },
   {
@@ -69,32 +75,43 @@
     "rev-boyes"
    ],
    "children": [
-    "philip",
-    "vaughan"
+    "philip"
    ],
-   "note": "The dead man’s father and the friend who suspected foul play.",
-   "also": []
+   "note": "Philip Boyes, his father, and his friend.",
+   "also": [
+    "vaughan"
+   ]
   },
   {
    "id": "urquhart",
    "title": "Mr. Urquhart’s house and office",
    "place": "Woburn Square and Bedford Row",
-   "parents": [
-    "urquhart"
-   ],
+   "parents": [],
    "children": [
+    "urquhart",
     "hannah",
     "pettican",
-    "pond",
-    "murchison"
+    "pond"
    ],
-   "note": "The solicitor cousin, his servants and his staff.",
+   "note": "The solicitor cousin, his servants, and his head clerk.",
+   "also": []
+  },
+  {
+   "id": "witnesses",
+   "title": "Others who saw something",
+   "place": "London",
+   "parents": [],
+   "children": [
+    "bulfinch",
+    "williams"
+   ],
+   "note": "",
    "also": []
   },
   {
    "id": "windle",
    "title": "Windle, Westmorland",
-   "place": "A great house at Windle and a boarding house, Hillside View",
+   "place": "Appleford, near Windle, and a boarding house, Hillside View",
    "parents": [],
    "children": [
     "wrayburn",
@@ -102,7 +119,7 @@
     "pegler",
     "craig"
    ],
-   "note": "A far-off household of the Boyes family’s elder relatives, and Miss Climpson’s fellow boarders.",
+   "note": "A household in the north, and some of the townspeople.",
    "also": []
   }
  ],
@@ -125,10 +142,10 @@
    "family": "wimsey",
    "names": [
     "Dowager Duchess of Denver",
-    "Dowager",
-    "Duchess"
+    "Dowager Duchess",
+    "Dowager"
    ],
-   "about": "Wimsey’s mother, rambling and vague in speech and sharp in observation. She sits in court beside the friends of her son."
+   "about": "Wimsey’s mother, rambling in speech and sharp in observation. She attends the trial and waits for her son at the lunch break."
   },
   {
    "id": "lady-mary",
@@ -138,7 +155,7 @@
     "Lady Mary Wimsey",
     "Lady Mary"
    ],
-   "about": "Wimsey’s sister. She is lively and direct, and she is engaged to the detective inspector."
+   "about": "Wimsey’s younger sister, lively and direct."
   },
   {
    "id": "bunter",
@@ -160,7 +177,7 @@
     "Charles Parker",
     "Parker"
    ],
-   "about": "A Scotland Yard detective and Wimsey’s old friend. He thinks Harriet guilty but he respects Wimsey’s judgement."
+   "about": "A Scotland Yard detective and Wimsey’s old friend. The case against Harriet Vane is one of his."
   },
   {
    "id": "freddy",
@@ -183,7 +200,7 @@
     "Miss Kitty Climpson",
     "Climpson"
    ],
-   "about": "A respectable middle-aged spinster who runs Wimsey’s typing bureau and has a gift for making people talk. On the jury she holds out against the rest."
+   "about": "A respectable, talkative, middle-aged spinster who sits on the jury. She runs a typing bureau that Wimsey pays for."
   },
   {
    "id": "biggs",
@@ -194,7 +211,7 @@
     "Sir Impey",
     "Biggy"
    ],
-   "about": "The barrister who defends Harriet at her first trial, an old friend of Wimsey."
+   "about": "The barrister who leads Harriet’s defense, and a friend of Wimsey’s."
   },
   {
    "id": "crofts",
@@ -204,7 +221,7 @@
     "Mr. Crofts",
     "Crofts"
    ],
-   "about": "The solicitor from Crofts & Cooper who prepares the defence. Careful and cautious, he is rather alarmed by Wimsey’s methods."
+   "about": "The solicitor from Crofts & Cooper who prepares the defense. Careful and cautious, he is rather alarmed by Wimsey’s methods."
   },
   {
    "id": "challoner",
@@ -236,7 +253,7 @@
     "Miss Marriott",
     "Sylvia"
    ],
-   "about": "Harriet’s friend, an artist, who gave evidence on her behalf."
+   "about": "Harriet’s friend, who took her in after the quarrel and gave evidence about it."
   },
   {
    "id": "price",
@@ -259,7 +276,7 @@
     "Phil Boyes",
     "Philip"
    ],
-   "about": "A young novelist admired by the literary set. He is the man whose death is tried in the book."
+   "about": "A novelist of thirty-six with advanced opinions. His death is the subject of the trial."
   },
   {
    "id": "rev-boyes",
@@ -270,7 +287,7 @@
     "Arthur Boyes",
     "the Rev. Arthur Boyes"
    ],
-   "about": "Philip’s father, a country clergyman in Tweedling Parva, who gets a visit from Wimsey."
+   "about": "Philip’s father, a country clergyman in Tweedling Parva."
   },
   {
    "id": "vaughan",
@@ -281,7 +298,7 @@
     "Mr. Vaughan",
     "Vaughan"
    ],
-   "about": "Philip’s friend and companion on his last holiday. It was he who first suspected that Philip’s illness had a cause."
+   "about": "Philip’s devoted friend, who went with him on his holiday in Wales."
   },
   {
    "id": "urquhart",
@@ -293,7 +310,7 @@
     "Mr. Urquhart",
     "Urquhart"
    ],
-   "about": "A solicitor in Bedford Row and Philip Boyes’s cousin, the man in whose house Philip dined on the last night."
+   "about": "A solicitor with an office in Bedford Row and a house in Woburn Square. He is Philip Boyes’s cousin, and Philip had been staying with him."
   },
   {
    "id": "hannah",
@@ -304,7 +321,7 @@
     "Miss Westlock",
     "Hannah"
    ],
-   "about": "Mr. Urquhart’s sensible parlourmaid, whose evidence about the dinner is given at the trial."
+   "about": "Mr. Urquhart’s sensible parlormaid, whose evidence about the dinner is given at the trial."
   },
   {
    "id": "pettican",
@@ -329,13 +346,13 @@
   {
    "id": "murchison",
    "name": "Miss Murchison",
-   "family": "urquhart",
+   "family": "friends",
    "names": [
     "Miss Murchison",
     "Joan Murchison",
     "Murchison"
    ],
-   "about": "A capable, plain, middle-aged secretary of thirty-eight who is out of work when the book begins and ready for an odd adventure."
+   "about": "A plain, capable secretary of thirty-eight who has joined Miss Climpson’s staff."
   },
   {
    "id": "wrayburn",
@@ -345,7 +362,7 @@
     "Rosanna Wrayburn",
     "Mrs. Wrayburn"
    ],
-   "about": "A very old, wealthy, paralysed lady, a relation of Philip Boyes and of Mr. Urquhart, who lives at Windle in the north."
+   "about": "A very old, wealthy, paralyzed lady, once a celebrated figure on the stage. She is a great aunt of Philip Boyes and of Mr. Urquhart, and lives near Windle."
   },
   {
    "id": "booth",
@@ -372,7 +389,67 @@
    "names": [
     "Mrs. Craig"
    ],
-   "about": "A woman of Windle who holds séances. Her “control” is a spirit named Pongo."
+   "about": "A woman of Windle who holds séances. Her “control” is a spirit named Fedora."
+  },
+  {
+   "id": "denver",
+   "name": "The Duke of Denver",
+   "family": "wimsey",
+   "names": [
+    "Duke of Denver",
+    "Gerald"
+   ],
+   "about": "Wimsey’s elder brother, head of the family, who is happiest in the stables."
+  },
+  {
+   "id": "helen",
+   "name": "The Duchess of Denver",
+   "family": "wimsey",
+   "names": [
+    "Duchess Helen",
+    "Helen"
+   ],
+   "about": "The Duke’s wife, sharp with her brother-in-law."
+  },
+  {
+   "id": "phelps",
+   "name": "Marjorie Phelps",
+   "family": "friends",
+   "names": [
+    "Miss Marjorie Phelps",
+    "Marjorie Phelps",
+    "Marjorie"
+   ],
+   "about": "A maker of porcelain figurines who knows Bohemian London and guides Wimsey through it."
+  },
+  {
+   "id": "rumm",
+   "name": "Bill Rumm",
+   "family": "friends",
+   "names": [
+    "Blindfold Bill",
+    "Mr. Bill Rumm",
+    "Bill Rumm"
+   ],
+   "about": "A former burglar, now a locksmith and an earnest revival preacher."
+  },
+  {
+   "id": "bulfinch",
+   "name": "Mrs. Bulfinch",
+   "family": "witnesses",
+   "names": [
+    "Mrs. Bulfinch"
+   ],
+   "about": "A cheerful former barmaid of the Nine Rings in Gray’s Inn Road."
+  },
+  {
+   "id": "williams",
+   "name": "Nurse Williams",
+   "family": "witnesses",
+   "names": [
+    "Nurse Williams"
+   ],
+   "about": "The nurse who attended Philip Boyes in his last illness."
   }
  ]
 }

@@ -1,20 +1,20 @@
 {
  "id": "places",
  "title": "Story map",
- "description": "From San Francisco to a small town on the Pacific coast.",
+ "description": "From San Francisco to a town on the Pacific coast, with places farther off that come into people’s pasts.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town of Quesada is placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Hammett",
  "start": "san-francisco",
  "view": {
-  "world": false,
+  "world": true,
   "center": [
-   -105,
-   38.5
+   -55,
+   32
   ],
-  "zoom": 2.6,
-  "minZoom": 1,
+  "zoom": 1.4,
+  "minZoom": 0,
   "maxBounds": null,
   "placeZoom": 7
  },
@@ -25,18 +25,28 @@
  "groups": [
   [
    "california",
-   "The California coast",
+   "San Francisco and the coast",
    [
     "California"
    ]
   ],
   [
    "east",
-   "New York, Virginia and Nevada",
+   "Elsewhere in the United States",
    [
     "New York",
     "Virginia",
     "Nevada"
+   ]
+  ],
+  [
+   "abroad",
+   "France and Latin America",
+   [
+    "France",
+    "French Guiana",
+    "Venezuela",
+    "Mexico"
    ]
   ]
  ],
@@ -125,7 +135,7 @@
    "names": [
     "Reno"
    ],
-   "about": "Nevada’s quick marriage and divorce city, mentioned as the place people ran off to marry.",
+   "about": "Then Nevada’s largest city, just over the state line from California.",
    "zoom": 7
   },
   {
@@ -164,6 +174,67 @@
    "about": "A small invented town on the Pacific coast. Placed roughly: Hammett never says exactly where it is, only that it lies south of San Francisco by rail and road.",
    "zoom": 7,
    "approx": true
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital, long a magnet for students of painting.",
+   "zoom": 7
+  },
+  {
+   "id": "fecamp",
+   "name": "Fécamp",
+   "lat": 49.7578,
+   "lon": 0.3746,
+   "region": "France",
+   "names": [
+    "Fécamp"
+   ],
+   "about": "A fishing port on the Normandy coast.",
+   "zoom": 7
+  },
+  {
+   "id": "devils-island",
+   "name": "Îles du Salut",
+   "lat": 5.2936,
+   "lon": -52.5861,
+   "region": "French Guiana",
+   "names": [
+    "Devil’s Island",
+    "Îles du Salut"
+   ],
+   "about": "The small islands off French Guiana that held France’s penal colony. Devil’s Island is one of them.",
+   "zoom": 7
+  },
+  {
+   "id": "aroa",
+   "name": "Aroa",
+   "lat": 10.4333,
+   "lon": -68.9,
+   "region": "Venezuela",
+   "names": [
+    "Aroa"
+   ],
+   "about": "A copper-mining town in northwestern Venezuela, where British companies once worked the mines.",
+   "zoom": 7
+  },
+  {
+   "id": "mexico-city",
+   "name": "Mexico City",
+   "lat": 19.4326,
+   "lon": -99.1332,
+   "region": "Mexico",
+   "names": [
+    "Mexico City"
+   ],
+   "about": "The capital of Mexico, named among the places in one person’s past.",
+   "zoom": 7
   }
  ],
  "scenes": [
@@ -181,14 +252,14 @@
  "routes": [],
  "mentions": [
   [
-   5,
-   "Berkeley section of the telephone directory",
-   "berkeley"
-  ],
-  [
    4,
    "Winchester, Virginia",
    "winchester"
+  ],
+  [
+   5,
+   "Berkeley section of the telephone directory",
+   "berkeley"
   ],
   [
    6,
@@ -206,6 +277,31 @@
    "new-york"
   ],
   [
+   8,
+   "born in Fécamp",
+   "fecamp"
+  ],
+  [
+   8,
+   "went to Paris to study painting",
+   "paris"
+  ],
+  [
+   8,
+   "on the Îles du Salut",
+   "devils-island"
+  ],
+  [
+   8,
+   "mining company at Aroa",
+   "aroa"
+  ],
+  [
+   8,
+   "Two months later, in Mexico City",
+   "mexico-city"
+  ],
+  [
    15,
    "Reno",
    "reno"
@@ -220,5 +316,7 @@
    "Jeffries’ place in San Mateo",
    "san-mateo"
   ]
- ]
+ ],
+ "today": "world",
+ "trail": false
 }

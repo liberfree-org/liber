@@ -1,0 +1,300 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Brontë",
+ "description": "Brussels, and the places in England and abroad that the story names. The northern mill town is never named, so it is not shown.",
+ "start": "brussels",
+ "view": {
+  "center": [
+   2.0,
+   50.8
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "brussels",
+   "Brussels",
+   [
+    "Brussels"
+   ]
+  ],
+  [
+   "abroad",
+   "Belgium and Switzerland",
+   [
+    "Belgium",
+    "Switzerland"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.8467,
+   "lon": 4.3525,
+   "region": "Brussels",
+   "names": [
+    "Brussels"
+   ],
+   "about": "The city where William goes to teach.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "rueroyale",
+   "name": "Rue Royale",
+   "lat": 50.8483,
+   "lon": 4.364,
+   "region": "Brussels",
+   "names": [
+    "Rue Royale"
+   ],
+   "about": "A fine street in the upper town.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "gudule",
+   "name": "Ste. Gudule",
+   "lat": 50.8478,
+   "lon": 4.3602,
+   "region": "Brussels",
+   "names": [
+    "St. Gudule",
+    "Ste. Gudule"
+   ],
+   "about": "The great church whose bell is heard over the schools.",
+   "zoom": 7
+  },
+  {
+   "id": "stjacques",
+   "name": "St. Jacques",
+   "lat": 50.842,
+   "lon": 4.3598,
+   "region": "Brussels",
+   "names": [
+    "St. Jacques"
+   ],
+   "about": "A church on the Place Royale.",
+   "zoom": 7
+  },
+  {
+   "id": "louvaingate",
+   "name": "Porte de Louvain",
+   "lat": 50.848,
+   "lon": 4.372,
+   "region": "Brussels",
+   "names": [
+    "Porte de Louvain",
+    "gate of Louvain"
+   ],
+   "about": "A gate on the road east out of the old city.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "aneiges",
+   "name": "Rue Notre Dame aux Neiges",
+   "lat": 50.8495,
+   "lon": 4.366,
+   "region": "Brussels",
+   "names": [
+    "Rue Notre Dame aux Neiges"
+   ],
+   "about": "A modest street not far from the Rue Royale.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "ostend",
+   "name": "Ostend",
+   "lat": 51.2154,
+   "lon": 2.9286,
+   "region": "Belgium",
+   "names": [
+    "Ostend"
+   ],
+   "about": "The Channel port where travelers from England land.",
+   "zoom": 7
+  },
+  {
+   "id": "louvain",
+   "name": "Louvain",
+   "lat": 50.8798,
+   "lon": 4.7005,
+   "region": "Belgium",
+   "names": [
+    "Louvain"
+   ],
+   "about": "A university town east of Brussels.",
+   "zoom": 7
+  },
+  {
+   "id": "liege",
+   "name": "Liège",
+   "lat": 50.6326,
+   "lon": 5.5797,
+   "region": "Belgium",
+   "names": [
+    "Liege"
+   ],
+   "about": "An industrial city in the east.",
+   "zoom": 7
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2044,
+   "lon": 6.1432,
+   "region": "Switzerland",
+   "names": [
+    "Geneva"
+   ],
+   "about": "Frances’s birthplace.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "eton",
+   "name": "Eton",
+   "lat": 51.4965,
+   "lon": -0.609,
+   "region": "England",
+   "names": [
+    "Eton"
+   ],
+   "about": "The school William and his friend Charles attended.",
+   "zoom": 7
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "England",
+   "names": [
+    "London"
+   ],
+   "about": "The capital.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.4862,
+   "lon": -1.8904,
+   "region": "England",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "A manufacturing town.",
+   "zoom": 7
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "region": "England",
+   "names": [
+    "Manchester"
+   ],
+   "about": "The cotton city.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   8,
+   null,
+   "ostend"
+  ],
+  [
+   8,
+   "what a fine street was the Rue Royale",
+   "rueroyale"
+  ],
+  [
+   9,
+   null,
+   "brussels"
+  ],
+  [
+   20,
+   "announced, “The Protestant Cemetery",
+   "louvaingate"
+  ],
+  [
+   20,
+   "“Rue Notre Dame aux Neiges,” answered Frances",
+   "aneiges"
+  ],
+  [
+   21,
+   null,
+   "brussels"
+  ]
+ ],
+ "routes": [
+  [
+   8,
+   "When I left Ostend on a mild February morning",
+   [
+    "ostend",
+    "brussels"
+   ],
+   "From Ostend to Brussels"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "when you and I were at Eton",
+   "eton"
+  ],
+  [
+   18,
+   "“I was born at Geneva.”",
+   "geneva"
+  ],
+  [
+   25,
+   "Come to England and see. Come to Birmingham",
+   "birmingham"
+  ]
+ ]
+}

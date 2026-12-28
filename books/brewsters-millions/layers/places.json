@@ -1,0 +1,359 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Monty Brewster’s year, from New York to the Mediterranean and back.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "new-york",
+ "author": "McCutcheon",
+ "view": {
+  "world": true,
+  "center": [
+   -40,
+   40
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.744,
+   "lon": -73.987,
+   "region": "United States",
+   "about": "Monty’s home: Fifth Avenue, Fortieth Street, Wall Street, and the restaurants of society.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0045",
+    "c004-p0003",
+    "c005-p0056",
+    "c006-p0001",
+    "c008-p0034",
+    "c009-p0011",
+    "c011-p0006",
+    "c012-p0033",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0002",
+    "c023-p0001",
+    "c026-p0025",
+    "c027-p0008",
+    "c028-p0022",
+    "c029-p0003",
+    "c031-p0008",
+    "c033-p0010",
+    "c034-p0026"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "butte",
+   "name": "Butte",
+   "lat": 46.004,
+   "lon": -112.535,
+   "region": "United States",
+   "about": "The Montana copper-mining city from which Swearengen Jones sends his telegrams.",
+   "named": [
+    "c008-p0009",
+    "c009-p0012",
+    "c017-p0005",
+    "c025-p0018",
+    "c031-p0008",
+    "c033-p0010",
+    "c034-p0042"
+   ],
+   "first": "c005-p0057"
+  },
+  {
+   "id": "st-augustine",
+   "name": "St. Augustine",
+   "lat": 29.892,
+   "lon": -81.314,
+   "region": "United States",
+   "about": "A fashionable winter resort in Florida.",
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Mediterranean",
+   "about": "The British fortress at the entrance to the Mediterranean.",
+   "named": [
+    "c019-p0001",
+    "c025-p0024"
+   ],
+   "first": "c018-p0014"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.701,
+   "lon": 7.268,
+   "region": "Mediterranean",
+   "about": "The chief city of the French Riviera.",
+   "named": [
+    "c019-p0022"
+   ],
+   "first": "c019-p0022"
+  },
+  {
+   "id": "monte-carlo",
+   "name": "Monte Carlo",
+   "lat": 43.739,
+   "lon": 7.427,
+   "region": "Mediterranean",
+   "about": "The gambling resort of Monaco.",
+   "named": [
+    "c019-p0009",
+    "c020-p0029",
+    "c021-p0001"
+   ],
+   "first": "c019-p0009"
+  },
+  {
+   "id": "como",
+   "name": "Lake Como",
+   "lat": 45.986,
+   "lon": 9.257,
+   "region": "Italy",
+   "about": "A lake in the Italian Alps, lined with villas. The villa in the story is not named.",
+   "named": [
+    "c021-p0002",
+    "c026-p0022"
+   ],
+   "first": "c021-p0002"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.467,
+   "lon": 9.19,
+   "region": "Italy",
+   "about": "Home of the opera house of La Scala.",
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.336,
+   "region": "Italy",
+   "about": "Reached by automobile across northern Italy.",
+   "named": [
+    "c022-p0030"
+   ],
+   "first": "c022-p0030"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.771,
+   "lon": 11.254,
+   "region": "Italy",
+   "about": "Where the automobile tour ends.",
+   "named": [
+    "c021-p0016",
+    "c022-p0001",
+    "c023-p0001"
+   ],
+   "first": "c021-p0016"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.851,
+   "lon": 14.268,
+   "region": "Italy",
+   "about": "Where the yacht rejoins the party.",
+   "named": [
+    "c023-p0001"
+   ],
+   "first": "c023-p0001"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.975,
+   "lon": 23.735,
+   "region": "East and south",
+   "about": "A stop on the summer cruise.",
+   "named": [
+    "c023-p0001"
+   ],
+   "first": "c023-p0001"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "East and south",
+   "about": "The Mediterranean port of Egypt.",
+   "named": [
+    "c023-p0001",
+    "c025-p0020"
+   ],
+   "first": "c023-p0001"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "Britain",
+   "about": "The great English passenger port.",
+   "named": [
+    "c028-p0047",
+    "c029-p0001"
+   ],
+   "first": "c028-p0047"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "Britain",
+   "about": "A brief, expensive stop.",
+   "named": [
+    "c029-p0009"
+   ],
+   "first": "c029-p0009"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c005-p0057",
+   "kind": "mention",
+   "place": "butte"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "st-augustine"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c018-p0014",
+   "kind": "route",
+   "route": [
+    "new-york",
+    "gibraltar"
+   ],
+   "label": "The Flitter crosses the Atlantic"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "gibraltar"
+  },
+  {
+   "at": "c019-p0022",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "monte-carlo"
+  },
+  {
+   "at": "c021-p0018",
+   "kind": "scene",
+   "place": "como"
+  },
+  {
+   "at": "c022-p0002",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c022-p0030",
+   "kind": "route",
+   "route": [
+    "milan",
+    "venice",
+    "florence"
+   ],
+   "label": "By automobile across northern Italy"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "route",
+   "route": [
+    "naples",
+    "athens",
+    "alexandria"
+   ],
+   "label": "The summer cruise"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c029-p0010",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "new-york"
+   ],
+   "label": "Home by liner"
+  },
+  {
+   "at": "c029-p0012",
+   "kind": "scene",
+   "place": "new-york"
+  }
+ ]
+}

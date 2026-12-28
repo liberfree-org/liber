@@ -1,0 +1,493 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Thackeray",
+ "today": "world",
+ "trail": false,
+ "description": "The London of The Newcomes, and the road to Brighton, Paris, Baden, Rome, and beyond.",
+ "start": "greyfriars",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "europe",
+   "France, Belgium, and Germany",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "india",
+   "India",
+   [
+    "India"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "greyfriars",
+   "name": "Grey Friars (Charterhouse)",
+   "lat": 51.5215,
+   "lon": -0.0995,
+   "region": "London",
+   "names": [
+    "Grey Friars"
+   ],
+   "about": "The old school and almshouse beside Smithfield where Clive and Pendennis were pupils. Thackeray’s own school, Charterhouse.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "temple",
+   "name": "Lamb Court, the Temple",
+   "lat": 51.513,
+   "lon": -0.111,
+   "region": "London",
+   "names": [
+    "Lamb Court",
+    "Temple"
+   ],
+   "about": "Pendennis and Warrington’s chambers, among the lawyers.",
+   "zoom": 15
+  },
+  {
+   "id": "city",
+   "name": "Hobson Brothers, Threadneedle Street",
+   "lat": 51.514,
+   "lon": -0.087,
+   "region": "London",
+   "names": [
+    "Threadneedle Street"
+   ],
+   "about": "The Newcomes’ bank in the City of London.",
+   "zoom": 14
+  },
+  {
+   "id": "soho",
+   "name": "Gandish’s, Soho",
+   "lat": 51.514,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Soho"
+   ],
+   "about": "The drawing school. Invented; placed in the middle of Soho.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "fitzroy",
+   "name": "Fitzroy Square",
+   "lat": 51.524,
+   "lon": -0.14,
+   "region": "London",
+   "names": [
+    "Fitzroy Square"
+   ],
+   "about": "Where the Colonel and Mr. Binnie take a large, gloomy house.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.507,
+   "lon": -0.153,
+   "region": "London",
+   "names": [
+    "Park Lane"
+   ],
+   "about": "Sir Brian Newcome’s fashionable house, facing Hyde Park.",
+   "zoom": 14
+  },
+  {
+   "id": "bryanstone",
+   "name": "Bryanstone Square",
+   "lat": 51.519,
+   "lon": -0.161,
+   "region": "London",
+   "names": [
+    "Bryanstone Square"
+   ],
+   "about": "The Hobson Newcomes’ house, north of Oxford Street.",
+   "zoom": 15
+  },
+  {
+   "id": "clapham",
+   "name": "The Hermitage, Clapham",
+   "lat": 51.462,
+   "lon": -0.138,
+   "region": "London",
+   "names": [
+    "Clapham"
+   ],
+   "about": "The elder Newcomes’ home, in a village then famous for its devout families. The house is invented.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.14,
+   "region": "England",
+   "names": [
+    "Brighton",
+    "Steyne Gardens"
+   ],
+   "about": "Seaside town where Miss Honeyman lets lodgings.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "newcome",
+   "name": "Newcome",
+   "lat": 53.55,
+   "lon": -2.3,
+   "region": "England",
+   "names": [
+    "town of Newcome",
+    "at Newcome"
+   ],
+   "about": "The manufacturing town that bears the family’s name. Invented; placed roughly in the north of England.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "paris",
+   "name": "Rue Saint Dominique, Paris",
+   "lat": 48.857,
+   "lon": 2.318,
+   "region": "Europe",
+   "names": [
+    "Rue Saint Dominique",
+    "Paris"
+   ],
+   "about": "The Faubourg Saint Germain, where the Florac family lives.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Europe",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "French port across the Channel, cheaper to live in than London.",
+   "zoom": 7
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.22,
+   "lon": 4.4,
+   "region": "Europe",
+   "names": [
+    "Antwerp"
+   ],
+   "about": "First stop of Clive and J. J. on their way south, to see the pictures.",
+   "zoom": 7
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Europe",
+   "names": [
+    "Brussels"
+   ],
+   "about": "Capital of Belgium, with a sizeable English colony.",
+   "zoom": 7
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.735,
+   "lon": 7.1,
+   "region": "Europe",
+   "names": [
+    "Bonn"
+   ],
+   "about": "University town on the Rhine, on Clive’s route.",
+   "zoom": 7
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.762,
+   "lon": 8.241,
+   "region": "Europe",
+   "names": [
+    "Baden"
+   ],
+   "about": "German spa town with famous gaming tables, crowded with society in the season.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "kehl",
+   "name": "Kehl",
+   "lat": 48.573,
+   "lon": 7.815,
+   "region": "Europe",
+   "names": [
+    "Kehl"
+   ],
+   "about": "Town on the Rhine facing Strasbourg.",
+   "zoom": 7
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.48,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where painters from all over Europe went to study.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Southern city on its famous bay.",
+   "zoom": 7
+  },
+  {
+   "id": "pompeii",
+   "name": "Pompeii",
+   "lat": 40.75,
+   "lon": 14.487,
+   "region": "Italy",
+   "names": [
+    "Pompeii"
+   ],
+   "about": "The Roman town buried by Vesuvius, a sight every traveler visited.",
+   "zoom": 7
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "India",
+   "names": [
+    "Calcutta"
+   ],
+   "about": "Seat of British government in India, and of the East India Company’s trade there.",
+   "zoom": 5,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "Newcome, who had been a weaver",
+   "newcome"
+  ],
+  [
+   4,
+   null,
+   "temple"
+  ],
+  [
+   6,
+   null,
+   "city"
+  ],
+  [
+   7,
+   null,
+   "greyfriars"
+  ],
+  [
+   9,
+   null,
+   "brighton"
+  ],
+  [
+   14,
+   "walked up to Sir Brian Newcome’s",
+   "parklane"
+  ],
+  [
+   15,
+   null,
+   "newcome"
+  ],
+  [
+   16,
+   "No. 120 Fitzroy Square",
+   "fitzroy"
+  ],
+  [
+   17,
+   "under the eminent Mr. Gandish",
+   "soho"
+  ],
+  [
+   22,
+   "Rue Saint Dominique",
+   "paris"
+  ],
+  [
+   23,
+   null,
+   "fitzroy"
+  ],
+  [
+   27,
+   "to Antwerp",
+   "antwerp"
+  ],
+  [
+   27,
+   "prettiest town of all places",
+   "baden"
+  ],
+  [
+   28,
+   null,
+   "baden"
+  ],
+  [
+   35,
+   "found himself at Rome",
+   "rome"
+  ],
+  [
+   37,
+   null,
+   "kehl"
+  ],
+  [
+   39,
+   "Here is CAPUA",
+   "naples"
+  ],
+  [
+   40,
+   null,
+   "temple"
+  ],
+  [
+   42,
+   null,
+   "brighton"
+  ],
+  [
+   46,
+   null,
+   "paris"
+  ],
+  [
+   48,
+   null,
+   "fitzroy"
+  ],
+  [
+   56,
+   null,
+   "brussels"
+  ],
+  [
+   57,
+   null,
+   "newcome"
+  ],
+  [
+   69,
+   null,
+   "newcome"
+  ],
+  [
+   72,
+   null,
+   "boulogne"
+  ],
+  [
+   75,
+   "the Founder’s Day",
+   "greyfriars"
+  ],
+  [
+   79,
+   null,
+   "greyfriars"
+  ]
+ ],
+ "routes": [
+  [
+   30,
+   "Away goes the postillion",
+   [
+    "baden",
+    "rome"
+   ],
+   "Clive leaves for Italy"
+  ]
+ ],
+ "mentions": []
+}

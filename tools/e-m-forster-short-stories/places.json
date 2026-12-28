@@ -1,0 +1,402 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Forster",
+ "description": "The real settings of the stories in Italy, Greece, and England, with each place keyed to the paragraphs where it comes in.",
+ "start": "girgenti",
+ "view": {
+  "center": [
+   8,
+   45
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "italy",
+   "Italy and Sicily",
+   [
+    "italy"
+   ]
+  ],
+  [
+   "greece",
+   "Greece and Macedonia",
+   [
+    "greece"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "england"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "The city Harold writes from, with its museum, and where the Ravello party’s doctor practices.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "ravello",
+   "name": "Ravello",
+   "lat": 40.649,
+   "lon": 14.611,
+   "region": "italy",
+   "names": [
+    "Ravello"
+   ],
+   "about": "A hill town above the Amalfi coast, with chestnut woods behind it.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "girgenti",
+   "name": "Girgenti (Agrigento)",
+   "lat": 37.29,
+   "lon": 13.59,
+   "region": "italy",
+   "names": [
+    "Girgenti",
+    "Acragas"
+   ],
+   "about": "The ancient Acragas, with its row of Greek temples.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "lat": 38.12,
+   "lon": 13.36,
+   "region": "italy",
+   "names": [
+    "Palermo"
+   ],
+   "about": "The chief city of Sicily.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.6,
+   "lon": 14.2,
+   "region": "italy",
+   "names": [
+    "Sicily",
+    "Sicilian"
+   ],
+   "about": "The island of the boatman and his story. The village is not named.",
+   "zoom": 6,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "etna",
+   "name": "Mount Etna (Mongibello)",
+   "lat": 37.75,
+   "lon": 14.99,
+   "region": "italy",
+   "names": [
+    "Etna",
+    "Mongibello"
+   ],
+   "about": "The great volcano of eastern Sicily.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "vorta",
+   "name": "Vorta",
+   "lat": 46.4,
+   "lon": 11.6,
+   "region": "italy",
+   "names": [
+    "Vorta"
+   ],
+   "about": "An invented Italian-speaking mountain village on the Austrian side of the old frontier with Italy, placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "plataniste",
+   "name": "Plataniste",
+   "lat": 37.15,
+   "lon": 21.9,
+   "region": "greece",
+   "names": [
+    "Plataniste",
+    "Platanista"
+   ],
+   "about": "The place in Messenia with the inn under the plane trees, placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "olympia",
+   "name": "Olympia",
+   "lat": 37.64,
+   "lon": 21.63,
+   "region": "greece",
+   "names": [
+    "Olympia"
+   ],
+   "about": "The site of the ancient Olympic Games, next on the travelers’ route.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "patras",
+   "name": "Patras",
+   "lat": 38.25,
+   "lon": 21.73,
+   "region": "greece",
+   "names": [
+    "Patras"
+   ],
+   "about": "The port where the boat home is waiting.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "salonika",
+   "name": "Salonika",
+   "lat": 40.64,
+   "lon": 22.94,
+   "region": "greece",
+   "names": [
+    "Salonika"
+   ],
+   "about": "The Turkish port, now Thessaloniki, where the Turk grew up.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.393,
+   "lon": -0.303,
+   "region": "england",
+   "names": [
+    "Surbiton"
+   ],
+   "about": "A suburb southwest of London, where the boy lives.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "bermondsey",
+   "name": "Bermondsey",
+   "lat": 51.496,
+   "lon": -0.064,
+   "region": "england",
+   "names": [
+    "Bermondsey"
+   ],
+   "about": "A district of London on the south bank of the Thames.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham",
+   "lat": 51.474,
+   "lon": -0.069,
+   "region": "england",
+   "names": [
+    "Peckham"
+   ],
+   "about": "A district of south London.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "hertfordshire",
+   "name": "Hertfordshire",
+   "lat": 51.82,
+   "lon": -0.2,
+   "region": "england",
+   "names": [
+    "Hertfordshire"
+   ],
+   "about": "The county of the Worters estate and Other Kingdom Copse.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "wiltshire",
+   "name": "The Wiltshire downs",
+   "lat": 51.2,
+   "lon": -1.9,
+   "region": "england",
+   "names": [
+    "Wiltshire"
+   ],
+   "about": "Chalk hills with beech clumps and old earthworks.",
+   "zoom": 7,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "wessex",
+   "name": "Wessex",
+   "lat": 51.06,
+   "lon": -1.31,
+   "region": "england",
+   "names": [
+    "Wessex"
+   ],
+   "about": "The old West Saxon kingdom in southern England, marked here near its capital, Winchester.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -2.98,
+   "region": "england",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port in northwest England.",
+   "zoom": 7,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "girgenti"
+  ],
+  [
+   2,
+   null,
+   "plataniste"
+  ],
+  [
+   3,
+   null,
+   "ravello"
+  ],
+  [
+   5,
+   null,
+   "vorta"
+  ],
+  [
+   6,
+   null,
+   "wiltshire"
+  ],
+  [
+   7,
+   null,
+   "surbiton"
+  ],
+  [
+   8,
+   null,
+   "hertfordshire"
+  ],
+  [
+   13,
+   null,
+   "sicily"
+  ],
+  [
+   9,
+   "By a vestibule, by a lift",
+   "wessex"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   1,
+   "The last letter I had from Harold",
+   "naples"
+  ],
+  [
+   1,
+   "from Palermo to Girgenti",
+   "palermo"
+  ],
+  [
+   2,
+   "we have to get to Olympia tonight",
+   "olympia"
+  ],
+  [
+   2,
+   "miss the boat at Patras",
+   "patras"
+  ],
+  [
+   8,
+   "To an aunt at Peckham",
+   "peckham"
+  ],
+  [
+   10,
+   "slums of Salonika",
+   "salonika"
+  ],
+  [
+   13,
+   "At last he came to Liverpool",
+   "liverpool"
+  ],
+  [
+   13,
+   "Mongibello flame",
+   "etna"
+  ],
+  [
+   7,
+   "vicinity of the Bermondsey gasworks",
+   "bermondsey"
+  ]
+ ]
+}

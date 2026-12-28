@@ -1,0 +1,391 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wallace",
+ "today": "world",
+ "trail": false,
+ "description": "The London of burglars and stockbrokers, with journeys to Epsom and Huntingdon.",
+ "start": "hatton",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Beyond London",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hatton",
+   "name": "Hatton Garden",
+   "lat": 51.52,
+   "lon": -0.1083,
+   "region": "London",
+   "names": [
+    "Hatton Garden"
+   ],
+   "about": "London’s diamond quarter.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "holborn",
+   "name": "Holborn",
+   "lat": 51.5176,
+   "lon": -0.1185,
+   "region": "London",
+   "names": [
+    "Holborn"
+   ],
+   "about": "A busy street and district between the West End and the City.",
+   "zoom": 15
+  },
+  {
+   "id": "portland",
+   "name": "Portland Square",
+   "lat": 51.5215,
+   "lon": -0.146,
+   "region": "London",
+   "names": [
+    "Portland Square"
+   ],
+   "about": "Where the Cathcarts live. The square is placed roughly, in the Portland Place district.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true
+  },
+  {
+   "id": "stjohns",
+   "name": "St. John’s Wood",
+   "lat": 51.532,
+   "lon": -0.174,
+   "region": "London",
+   "names": [
+    "St. John’s Wood"
+   ],
+   "about": "A leafy district northwest of the center, where Gilbert has his house.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Street",
+   "lat": 51.5067,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "St. James’s Street"
+   ],
+   "about": "A West End street known for its clubs.",
+   "zoom": 15
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross",
+   "lat": 51.5308,
+   "lon": -0.1238,
+   "region": "London",
+   "names": [
+    "King’s Cross"
+   ],
+   "about": "The terminus for trains to Yorkshire and the north.",
+   "zoom": 15
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross Station",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Charing Cross Station"
+   ],
+   "about": "A main railway station in the heart of London.",
+   "zoom": 15
+  },
+  {
+   "id": "charingrd",
+   "name": "Charing Cross Road",
+   "lat": 51.5133,
+   "lon": -0.129,
+   "region": "London",
+   "names": [
+    "Charing Cross Road"
+   ],
+   "about": "Wallis lives in a small street off it.",
+   "zoom": 15
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5027,
+   "lon": -0.1245,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police.",
+   "zoom": 15
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.532,
+   "lon": -0.08,
+   "region": "London",
+   "names": [
+    "Hoxton"
+   ],
+   "about": "An East End district where the musicians live.",
+   "zoom": 14
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lat": 51.443,
+   "lon": -0.152,
+   "region": "London",
+   "names": [
+    "Balham"
+   ],
+   "about": "A south London suburb.",
+   "zoom": 13
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Hampstead",
+    "Belsize Park"
+   ],
+   "about": "A hilly district of north London.",
+   "zoom": 13
+  },
+  {
+   "id": "chalkfarm",
+   "name": "Chalk Farm Station",
+   "lat": 51.5441,
+   "lon": -0.1538,
+   "region": "London",
+   "names": [
+    "Chalk Farm Station"
+   ],
+   "about": "An Underground station in north London.",
+   "zoom": 15
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom Downs",
+   "lat": 51.313,
+   "lon": -0.256,
+   "region": "England",
+   "names": [
+    "Epsom Downs",
+    "Epsom"
+   ],
+   "about": "The racecourse where the Derby is run.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "sutton",
+   "name": "Sutton",
+   "lat": 51.3618,
+   "lon": -0.1945,
+   "region": "England",
+   "names": [
+    "Sutton"
+   ],
+   "about": "A town on the road from Epsom to London.",
+   "zoom": 12
+  },
+  {
+   "id": "doncaster",
+   "name": "Doncaster",
+   "lat": 53.5228,
+   "lon": -1.1285,
+   "region": "England",
+   "names": [
+    "Doncaster"
+   ],
+   "about": "A Yorkshire railway and racing town.",
+   "zoom": 9
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.9921,
+   "lon": -1.5418,
+   "region": "England",
+   "names": [
+    "Harrogate"
+   ],
+   "about": "A Yorkshire spa town.",
+   "zoom": 9
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.8008,
+   "lon": -1.5491,
+   "region": "England",
+   "names": [
+    "Leeds"
+   ],
+   "about": "The great city of the West Riding of Yorkshire.",
+   "zoom": 9
+  },
+  {
+   "id": "huntingdon",
+   "name": "Huntingdon",
+   "lat": 52.331,
+   "lon": -0.186,
+   "region": "England",
+   "names": [
+    "Huntingdon"
+   ],
+   "about": "A county town north of Cambridge. Sir John’s house is nearby.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "in Hatton Garden to be clear of clerks",
+   "hatton"
+  ],
+  [
+   2,
+   "the murky clouds banking up over Banstead",
+   "epsom"
+  ],
+  [
+   3,
+   "He descended from his cab at the door of",
+   "portland"
+  ],
+  [
+   4,
+   "drove to King’s Cross",
+   "kingscross"
+  ],
+  [
+   5,
+   "Punctually to the minute Leslie reached the terminus",
+   "charingx"
+  ],
+  [
+   7,
+   "small street off Charing Cross Road",
+   "charingrd"
+  ],
+  [
+   9,
+   "respectable little street in the main inhabited",
+   "hoxton"
+  ],
+  [
+   11,
+   "He walked down the hill towards Belsize Park",
+   "hampstead"
+  ],
+  [
+   13,
+   "Jack Frankfort journeyed down to Huntingdon",
+   "huntingdon"
+  ],
+  [
+   16,
+   "came back from the Foreign Office to his little house",
+   "stjohns"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "They had passed through Sutton",
+   [
+    "epsom",
+    "sutton",
+    "balham"
+   ],
+   "The drive back from the Derby"
+  ],
+  [
+   13,
+   "Jack Frankfort journeyed down to Huntingdon",
+   [
+    "kingscross",
+    "huntingdon"
+   ],
+   "Jack’s journey to Sir John"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Gilbert put his friend down",
+   "stjames"
+  ],
+  [
+   3,
+   "why on earth he practises in Leeds",
+   "leeds"
+  ],
+  [
+   4,
+   "the honeymoon was to be spent at Harrogate",
+   "harrogate"
+  ],
+  [
+   9,
+   "“Doncaster, 7:30,” it said",
+   "doncaster"
+  ],
+  [
+   11,
+   "men from Scotland Yard",
+   "yard"
+  ]
+ ]
+}

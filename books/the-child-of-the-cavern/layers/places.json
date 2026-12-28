@@ -1,0 +1,547 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Central Scotland",
+ "description": "The mines, lochs, and towns of the story.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; invented places are placed approximately, and route lines are drawn between stops by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "edinburgh",
+ "author": "Verne",
+ "view": {
+  "center": [
+   -3.95,
+   56.0
+  ],
+  "zoom": 6.8,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "east",
+   "about": "Starr’s home, in the Canongate. “Auld Reekie” (Old Smoky) is its Scots nickname.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0017",
+    "c004-p0052",
+    "c009-p0002",
+    "c010-p0007",
+    "c013-p0040",
+    "c014-p0003",
+    "c015-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "granton",
+   "name": "Granton Pier",
+   "lat": 55.983,
+   "lon": -3.224,
+   "region": "east",
+   "about": "Harbor on the Firth of Forth where the steamer for Stirling starts.",
+   "named": [
+    "c002-p0007",
+    "c009-p0001",
+    "c014-p0026"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "arthurs-seat",
+   "name": "Arthur’s Seat",
+   "lat": 55.944,
+   "lon": -3.162,
+   "region": "east",
+   "about": "The hill above Holyrood, with a view over Edinburgh and the Forth.",
+   "named": [
+    "c014-p0040",
+    "c015-p0001"
+   ],
+   "first": "c014-p0026"
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "lat": 56.119,
+   "lon": -3.937,
+   "region": "mines",
+   "about": "Town on the Forth and capital of the county where the mines lie.",
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c002-p0002",
+    "c005-p0004",
+    "c007-p0029",
+    "c008-p0031",
+    "c009-p0037",
+    "c010-p0001",
+    "c011-p0003",
+    "c012-p0048",
+    "c013-p0004",
+    "c014-p0013",
+    "c015-p0022"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "alloa",
+   "name": "Alloa",
+   "lat": 56.116,
+   "lon": -3.792,
+   "region": "mines",
+   "about": "Town on the Forth with mines of its own, bordering on those of Aberfoyle.",
+   "named": [
+    "c001-p0007",
+    "c007-p0037"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "callander",
+   "name": "Callander",
+   "lat": 56.244,
+   "lon": -4.214,
+   "region": "mines",
+   "about": "The railway station nearest the Dochart pit.",
+   "named": [
+    "c001-p0004",
+    "c002-p0008",
+    "c003-p0003",
+    "c009-p0037",
+    "c010-p0003",
+    "c015-p0022"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "dochart",
+   "name": "Dochart pit",
+   "lat": 56.205,
+   "lon": -4.29,
+   "region": "mines",
+   "about": "The old pit where the Fords live, four miles from Callander. Invented; its position here is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0002",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0002",
+    "c006-p0001",
+    "c007-p0003",
+    "c008-p0001",
+    "c009-p0004",
+    "c011-p0028",
+    "c017-p0001"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "aberfoyle",
+   "name": "Aberfoyle",
+   "lat": 56.178,
+   "lon": -4.386,
+   "region": "mines",
+   "about": "A real village, which gives its name to Verne’s mines.",
+   "named": [
+    "c001-p0003",
+    "c002-p0002",
+    "c003-p0003",
+    "c004-p0007",
+    "c005-p0003",
+    "c007-h",
+    "c008-p0013",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0015",
+    "c012-p0028",
+    "c013-p0001",
+    "c014-p0013",
+    "c015-p0030",
+    "c016-p0001",
+    "c017-p0004",
+    "c018-p0001",
+    "c019-p0004"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "coal-town",
+   "name": "Coal Town",
+   "lat": 56.225,
+   "lon": -4.41,
+   "region": "mines",
+   "about": "The underground town on Loch Malcolm, below the eastern end of Loch Katrine. Invented; its position is approximate.",
+   "approx": true,
+   "named": [
+    "c010-h",
+    "c011-p0002",
+    "c013-p0062",
+    "c014-p0049",
+    "c016-p0002",
+    "c018-p0002",
+    "c019-p0008"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "katrine",
+   "name": "Loch Katrine",
+   "lat": 56.252,
+   "lon": -4.52,
+   "region": "lakes",
+   "about": "A long, narrow lake in the Trossachs, the scene of Scott’s The Lady of the Lake.",
+   "major": true,
+   "named": [
+    "c007-p0036",
+    "c008-p0036",
+    "c010-p0009",
+    "c015-h",
+    "c016-p0012"
+   ],
+   "first": "c007-p0036"
+  },
+  {
+   "id": "stronachlachar",
+   "name": "Stronachlachar",
+   "lat": 56.256,
+   "lon": -4.597,
+   "region": "lakes",
+   "about": "Landing place at the western end of Loch Katrine.",
+   "named": [
+    "c015-p0018"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "inversnaid",
+   "name": "Inversnaid",
+   "lat": 56.245,
+   "lon": -4.685,
+   "region": "lakes",
+   "about": "Landing place on the eastern shore of Loch Lomond.",
+   "named": [
+    "c015-p0017"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "ben-lomond",
+   "name": "Ben Lomond",
+   "lat": 56.19,
+   "lon": -4.633,
+   "region": "lakes",
+   "about": "The mountain above Loch Lomond, about 3,200 feet high.",
+   "named": [
+    "c011-p0032",
+    "c015-p0011"
+   ],
+   "first": "c011-p0032"
+  },
+  {
+   "id": "luss",
+   "name": "Luss",
+   "lat": 56.101,
+   "lon": -4.638,
+   "region": "lakes",
+   "about": "Village on the western shore of Loch Lomond.",
+   "named": [
+    "c015-p0011"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "balloch",
+   "name": "Balloch",
+   "lat": 56.003,
+   "lon": -4.581,
+   "region": "lakes",
+   "about": "Town at the southern end of Loch Lomond.",
+   "named": [
+    "c010-p0028",
+    "c015-p0003"
+   ],
+   "first": "c010-p0028"
+  },
+  {
+   "id": "dumbarton",
+   "name": "Dumbarton",
+   "lat": 55.944,
+   "lon": -4.571,
+   "region": "west",
+   "about": "Town on the Clyde, on the way to Loch Lomond.",
+   "named": [
+    "c007-p0029",
+    "c010-p0028",
+    "c014-p0013",
+    "c015-p0003"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.251,
+   "region": "west",
+   "about": "The great city on the Clyde.",
+   "major": true,
+   "named": [
+    "c002-p0017",
+    "c003-p0003",
+    "c009-p0005",
+    "c014-p0003",
+    "c015-p0003"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "irvine",
+   "name": "Irvine",
+   "lat": 55.616,
+   "lon": -4.669,
+   "region": "west",
+   "about": "Small port on the Ayrshire coast, scene of the games Jack invites Harry to.",
+   "named": [
+    "c003-p0058",
+    "c009-p0004",
+    "c010-p0018",
+    "c012-p0035"
+   ],
+   "first": "c003-p0058"
+  },
+  {
+   "id": "dundonald",
+   "name": "Dundonald Castle",
+   "lat": 55.576,
+   "lon": -4.596,
+   "region": "west",
+   "about": "A ruined castle on a hill near Irvine, said in the story to be haunted.",
+   "named": [
+    "c009-p0006",
+    "c012-p0035",
+    "c018-p0004"
+   ],
+   "first": "c009-p0006"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c001-p0003",
+   "kind": "mention",
+   "place": "aberfoyle"
+  },
+  {
+   "at": "c001-p0007",
+   "kind": "mention",
+   "place": "alloa"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "route",
+   "route": [
+    "edinburgh",
+    "granton",
+    "stirling",
+    "callander"
+   ],
+   "label": "Starr to Callander: steamer to Stirling, then on by land"
+  },
+  {
+   "at": "c002-p0020",
+   "kind": "scene",
+   "place": "callander"
+  },
+  {
+   "at": "c002-p0049",
+   "kind": "route",
+   "route": [
+    "callander",
+    "dochart"
+   ],
+   "label": "On foot to the Dochart pit"
+  },
+  {
+   "at": "c003-p0017",
+   "kind": "scene",
+   "place": "dochart"
+  },
+  {
+   "at": "c007-p0028",
+   "kind": "scene",
+   "place": "dochart"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "scene",
+   "place": "irvine"
+  },
+  {
+   "at": "c009-p0007",
+   "kind": "mention",
+   "place": "dundonald"
+  },
+  {
+   "at": "c009-p0037",
+   "kind": "route",
+   "route": [
+    "irvine",
+    "glasgow",
+    "stirling",
+    "callander",
+    "dochart"
+   ],
+   "label": "Jack Ryan to the pit, by rail and on foot"
+  },
+  {
+   "at": "c009-p0057",
+   "kind": "route",
+   "route": [
+    "callander",
+    "edinburgh"
+   ],
+   "label": "Jack Ryan raises the alarm"
+  },
+  {
+   "at": "c009-p0059",
+   "kind": "scene",
+   "place": "dochart"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "coal-town"
+  },
+  {
+   "at": "c011-p0032",
+   "kind": "mention",
+   "place": "ben-lomond"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "route",
+   "route": [
+    "coal-town",
+    "stirling"
+   ],
+   "label": "Out of the mine by rail"
+  },
+  {
+   "at": "c014-p0015",
+   "kind": "scene",
+   "place": "stirling"
+  },
+  {
+   "at": "c014-p0026",
+   "kind": "route",
+   "route": [
+    "stirling",
+    "granton",
+    "arthurs-seat"
+   ],
+   "label": "By night down the Forth to Edinburgh"
+  },
+  {
+   "at": "c014-p0045",
+   "kind": "scene",
+   "place": "granton"
+  },
+  {
+   "at": "c014-p0060",
+   "kind": "scene",
+   "place": "arthurs-seat"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "route",
+   "route": [
+    "edinburgh",
+    "glasgow"
+   ],
+   "label": "By rail to Glasgow"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "dumbarton",
+    "balloch",
+    "luss",
+    "inversnaid",
+    "stronachlachar",
+    "katrine"
+   ],
+   "label": "Up Loch Lomond to Loch Katrine"
+  },
+  {
+   "at": "c015-p0008",
+   "kind": "scene",
+   "place": "luss"
+  },
+  {
+   "at": "c015-p0011",
+   "kind": "mention",
+   "place": "luss"
+  },
+  {
+   "at": "c015-p0017",
+   "kind": "scene",
+   "place": "inversnaid"
+  },
+  {
+   "at": "c015-p0020",
+   "kind": "scene",
+   "place": "katrine"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "coal-town"
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Loveday’s cases, from Fleet Street and the West End to Surrey, Brighton, the north, and the Midlands.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "fleet",
+ "trail": false,
+ "author": "Pirkis",
+ "view": {
+  "center": [
+   -0.9,
+   52.2
+  ],
+  "zoom": 5.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.5142,
+   "lon": -0.1085,
+   "region": "London",
+   "about": "The newspaper street. The detective agency is in Lynch Court, off it.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "bishopsgate",
+   "name": "Bishopsgate Station",
+   "lat": 51.5235,
+   "lon": -0.0755,
+   "region": "London",
+   "about": "Trains of the Great Eastern line.",
+   "zoom": 14,
+   "named": [
+    "c001-p0048"
+   ],
+   "first": "c001-p0048"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Terminus for trains to Surrey and the south coast.",
+   "zoom": 14,
+   "named": [
+    "c003-p0008"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "portlandplace",
+   "name": "Portland Place",
+   "lat": 51.5205,
+   "lon": -0.1452,
+   "region": "London",
+   "about": "Mrs. Druce’s house is here.",
+   "zoom": 15,
+   "named": [
+    "c004-p0032"
+   ],
+   "first": "c004-p0032"
+  },
+  {
+   "id": "bondstreet",
+   "name": "Old Bond Street",
+   "lat": 51.509,
+   "lon": -0.1414,
+   "region": "London",
+   "about": "A street of fashionable shops.",
+   "zoom": 15,
+   "named": [
+    "c004-p0103"
+   ],
+   "first": "c004-p0103"
+  },
+  {
+   "id": "gower",
+   "name": "Gower Street",
+   "lat": 51.5222,
+   "lon": -0.1319,
+   "region": "London",
+   "about": "Loveday’s own rooms.",
+   "zoom": 15,
+   "named": [
+    "c004-p0106",
+    "c005-p0108"
+   ],
+   "first": "c004-p0106"
+  },
+  {
+   "id": "tavistock",
+   "name": "Tavistock Square",
+   "lat": 51.5251,
+   "lon": -0.1287,
+   "region": "London",
+   "about": "Mr. Hawke’s house.",
+   "zoom": 15,
+   "named": [
+    "c005-p0065"
+   ],
+   "first": "c005-p0065"
+  },
+  {
+   "id": "redhill",
+   "name": "Redhill",
+   "lat": 51.2403,
+   "lon": -0.1703,
+   "region": "England",
+   "about": "A Surrey railway town where a new Sisterhood has settled.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-h"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "reigate",
+   "name": "Reigate",
+   "lat": 51.237,
+   "lon": -0.206,
+   "region": "England",
+   "about": "The police district that includes Redhill.",
+   "zoom": 11,
+   "named": [
+    "c001-p0025",
+    "c003-p0004"
+   ],
+   "first": "c001-p0025"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "England",
+   "about": "A seaside resort on the Sussex coast, where Loveday takes a holiday.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c006-p0005"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "England",
+   "about": "A port where ships from the East could put passengers ashore.",
+   "zoom": 9,
+   "named": [
+    "c005-p0045"
+   ],
+   "first": "c005-p0045"
+  },
+  {
+   "id": "troyte",
+   "name": "Troyte’s Hill",
+   "lat": 54.9,
+   "lon": -2.7,
+   "region": "England",
+   "about": "Mr. Craven’s house in Cumberland. It is invented, and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c002-h",
+    "c003-p0050"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": 54.9783,
+   "lon": -1.6178,
+   "region": "England",
+   "about": "Its police force has charge of the Troyte’s Hill case.",
+   "zoom": 10,
+   "named": [
+    "c002-p0001",
+    "c003-p0052"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "langford",
+   "name": "Langford Cross",
+   "lat": 52.65,
+   "lon": -0.95,
+   "region": "England",
+   "about": "An invented spot in Leicestershire, placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c007-p0003"
+   ],
+   "first": "c007-p0003"
+  },
+  {
+   "id": "cork",
+   "name": "Cork",
+   "lat": 51.8985,
+   "lon": -8.4756,
+   "region": "Abroad",
+   "about": "A city in the south of Ireland.",
+   "zoom": 9,
+   "named": [
+    "c005-p0019"
+   ],
+   "first": "c005-p0019"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital.",
+   "zoom": 9,
+   "named": [
+    "c004-p0140",
+    "c007-p0070"
+   ],
+   "first": "c004-p0140"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "Abroad",
+   "about": "The great city of southern Italy.",
+   "zoom": 8,
+   "named": [
+    "c007-p0014"
+   ],
+   "first": "c007-p0014"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c001-p0140",
+   "kind": "scene",
+   "place": "bishopsgate"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "newcastle"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "scene",
+   "place": "troyte"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "redhill"
+  },
+  {
+   "at": "c003-p0027",
+   "kind": "mention",
+   "place": "victoria"
+  },
+  {
+   "at": "c004-p0032",
+   "kind": "scene",
+   "place": "portlandplace"
+  },
+  {
+   "at": "c004-p0103",
+   "kind": "mention",
+   "place": "bondstreet"
+  },
+  {
+   "at": "c005-p0026",
+   "kind": "mention",
+   "place": "cork"
+  },
+  {
+   "at": "c005-p0045",
+   "kind": "mention",
+   "place": "plymouth"
+  },
+  {
+   "at": "c005-p0065",
+   "kind": "scene",
+   "place": "tavistock"
+  },
+  {
+   "at": "c005-p0108",
+   "kind": "mention",
+   "place": "gower"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c007-p0014",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c007-p0027",
+   "kind": "scene",
+   "place": "langford"
+  },
+  {
+   "at": "c007-p0069",
+   "kind": "mention",
+   "place": "paris"
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, the siege lines at Arras, and the Gascon homeland. Switch to today’s map to see the Paris streets.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bourgogne",
+ "trail": false,
+ "author": "Rostand",
+ "view": {
+  "center": [
+   2.45,
+   49.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bourgogne",
+   "name": "Hôtel de Bourgogne",
+   "lat": 48.8644,
+   "lon": 2.3487,
+   "region": "Paris",
+   "about": "The theater where the play opens, near the central markets. A medieval tower from the old ducal mansion still stands nearby.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0066"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "nesle",
+   "name": "Porte de Nesle",
+   "lat": 48.8575,
+   "lon": 2.337,
+   "region": "Paris",
+   "about": "A gate and tower on the left bank of the Seine, since pulled down. The Institut de France stands about there.",
+   "zoom": 7,
+   "named": [
+    "c002-p0217",
+    "c003-p0102"
+   ],
+   "first": "c002-p0217"
+  },
+  {
+   "id": "orfevres",
+   "name": "Quai des Orfèvres",
+   "lat": 48.8548,
+   "lon": 2.344,
+   "region": "Paris",
+   "about": "The goldsmiths’ quay on the Île de la Cité.",
+   "zoom": 7,
+   "named": [
+    "c003-p0114"
+   ],
+   "first": "c003-p0114"
+  },
+  {
+   "id": "ragueneau",
+   "name": "Ragueneau’s pastry shop",
+   "lat": 48.8606,
+   "lon": 2.3422,
+   "region": "Paris",
+   "about": "At the corner of the Rue Saint-Honoré and the Rue de l’Arbre-Sec.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0543",
+    "c003-p0002"
+   ],
+   "first": "c002-p0543"
+  },
+  {
+   "id": "stroch",
+   "name": "Church of Saint-Roch",
+   "lat": 48.8652,
+   "lon": 2.3325,
+   "region": "Paris",
+   "about": "Where Roxane goes to hear early mass.",
+   "zoom": 7,
+   "named": [
+    "c002-p0534"
+   ],
+   "first": "c002-p0534"
+  },
+  {
+   "id": "marais",
+   "name": "Roxane’s house, the Marais",
+   "lat": 48.8578,
+   "lon": 2.361,
+   "region": "Paris",
+   "about": "An old, fashionable quarter on the right bank. The exact square is the play’s own.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0293",
+    "c004-p0002"
+   ],
+   "first": "c003-p0293"
+  },
+  {
+   "id": "royale",
+   "name": "Place Royale",
+   "lat": 48.8555,
+   "lon": 2.3655,
+   "region": "Paris",
+   "about": "The arcaded square in the Marais now called the Place des Vosges, a place to stroll and gossip.",
+   "zoom": 7,
+   "named": [
+    "c003-p0224"
+   ],
+   "first": "c003-p0224"
+  },
+  {
+   "id": "convent",
+   "name": "Convent of the Daughters of the Cross",
+   "lat": 48.853,
+   "lon": 2.381,
+   "region": "Paris",
+   "about": "The convent of the last act, then on the eastern edge of the city.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "arras",
+   "name": "Arras",
+   "lat": 50.291,
+   "lon": 2.7775,
+   "region": "The north",
+   "about": "A walled town held by Spain, besieged by the French in 1640.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0069",
+    "c005-p0002",
+    "c006-p0162"
+   ],
+   "first": "c004-p0069"
+  },
+  {
+   "id": "doullens",
+   "name": "Doullens",
+   "lat": 50.156,
+   "lon": 2.34,
+   "region": "The north",
+   "about": "Where the army’s supplies were stored.",
+   "zoom": 7,
+   "named": [
+    "c005-p0144"
+   ],
+   "first": "c005-p0144"
+  },
+  {
+   "id": "bapaume",
+   "name": "Bapaume",
+   "lat": 50.1036,
+   "lon": 2.8506,
+   "region": "The north",
+   "about": "A town south of Arras, where De Guiche says he fought.",
+   "zoom": 7,
+   "named": [
+    "c005-p0124"
+   ],
+   "first": "c005-p0124"
+  },
+  {
+   "id": "bergerac",
+   "name": "Bergerac",
+   "lat": 44.851,
+   "lon": 0.482,
+   "region": "The southwest and elsewhere",
+   "about": "A town on the Dordogne, the Bergerac of the play’s childhood memories. The real family’s estate of that name was near Paris.",
+   "zoom": 7,
+   "named": [
+    "c002-p0154",
+    "c003-p0183",
+    "c004-p0008",
+    "c005-p0017",
+    "c006-p0116"
+   ],
+   "first": "c002-p0154"
+  },
+  {
+   "id": "gascony",
+   "name": "Gascony",
+   "lat": 43.7,
+   "lon": 0.2,
+   "region": "The southwest and elsewhere",
+   "about": "The old province in the southwest that gives the cadets their name, their oaths, and their pride.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c001-p0046",
+    "c002-p0163",
+    "c003-p0240",
+    "c004-p0378",
+    "c005-p0001",
+    "c006-p0243"
+   ],
+   "first": "c001-p0046"
+  },
+  {
+   "id": "touraine",
+   "name": "Touraine",
+   "lat": 47.35,
+   "lon": 0.7,
+   "region": "The southwest and elsewhere",
+   "about": "The region around Tours, on the Loire. Christian comes from there.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0087"
+   ],
+   "first": "c002-p0087"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.1,
+   "region": "The southwest and elsewhere",
+   "about": "Corneille’s home city.",
+   "zoom": 7,
+   "named": [
+    "c002-p0101"
+   ],
+   "first": "c002-p0101"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.402,
+   "lon": 2.7,
+   "region": "The southwest and elsewhere",
+   "about": "A royal palace in the forest southeast of Paris.",
+   "zoom": 7,
+   "named": [
+    "c006-p0157"
+   ],
+   "first": "c006-p0157"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bourgogne"
+  },
+  {
+   "at": "c002-p0087",
+   "kind": "mention",
+   "place": "touraine"
+  },
+  {
+   "at": "c002-p0101",
+   "kind": "mention",
+   "place": "rouen"
+  },
+  {
+   "at": "c002-p0534",
+   "kind": "mention",
+   "place": "stroch"
+  },
+  {
+   "at": "c002-p0587",
+   "kind": "route",
+   "route": [
+    "bourgogne",
+    "nesle"
+   ],
+   "label": "Cyrano’s march by torchlight"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "ragueneau"
+  },
+  {
+   "at": "c003-p0114",
+   "kind": "mention",
+   "place": "orfevres"
+  },
+  {
+   "at": "c003-p0183",
+   "kind": "mention",
+   "place": "bergerac"
+  },
+  {
+   "at": "c003-p0224",
+   "kind": "mention",
+   "place": "royale"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "marais"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "arras"
+  },
+  {
+   "at": "c005-p0093",
+   "kind": "mention",
+   "place": "gascony"
+  },
+  {
+   "at": "c005-p0124",
+   "kind": "mention",
+   "place": "bapaume"
+  },
+  {
+   "at": "c005-p0144",
+   "kind": "mention",
+   "place": "doullens"
+  },
+  {
+   "at": "c005-p0211",
+   "kind": "route",
+   "route": [
+    "marais",
+    "arras"
+   ],
+   "label": "Roxane’s drive to the camp"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "convent"
+  },
+  {
+   "at": "c006-p0157",
+   "kind": "mention",
+   "place": "fontainebleau"
+  }
+ ]
+}

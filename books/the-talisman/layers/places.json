@@ -1,0 +1,442 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "The Holy Land of the story, with the distant places it names.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; the camp and fountain are placed roughly, and route lines are drawn between stops by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dead-sea",
+ "trail": false,
+ "author": "Scott",
+ "view": {
+  "center": [
+   35.3,
+   31.8
+  ],
+  "zoom": 7,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dead-sea",
+   "name": "Dead Sea",
+   "lat": 31.55,
+   "lon": 35.48,
+   "region": "holy",
+   "about": "The salt lake in whose wilderness the story opens.",
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0010",
+    "c011-p0017",
+    "c020-p0052",
+    "c024-p0045",
+    "c029-p0023"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "jordan",
+   "name": "River Jordan",
+   "lat": 31.77,
+   "lon": 35.55,
+   "region": "holy",
+   "about": "The river that feeds the Dead Sea.",
+   "named": [
+    "c003-p0002",
+    "c008-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "engaddi",
+   "name": "Engaddi",
+   "lat": 31.46,
+   "lon": 35.39,
+   "region": "holy",
+   "about": "Ein Gedi, an oasis on the western shore of the Dead Sea; Scott sets a hermit’s cave and a convent here.",
+   "major": true,
+   "named": [
+    "c004-p0050",
+    "c005-p0083",
+    "c008-p0015",
+    "c009-p0024",
+    "c010-p0015",
+    "c011-p0017",
+    "c014-p0012",
+    "c018-p0005",
+    "c019-p0055",
+    "c020-p0040",
+    "c021-p0012",
+    "c023-p0037",
+    "c028-p0077",
+    "c029-p0009",
+    "c030-p0011"
+   ],
+   "first": "c004-p0050"
+  },
+  {
+   "id": "diamond",
+   "name": "The Diamond of the Desert",
+   "lat": 31.56,
+   "lon": 35.36,
+   "region": "holy",
+   "about": "A fountain under palms, midway between the two camps.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c005-p0003",
+    "c024-p0045",
+    "c029-p0006",
+    "c030-p0002"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "holy",
+   "about": "The goal of the Crusade, held by Saladin since 1187.",
+   "major": true,
+   "named": [
+    "c004-p0039",
+    "c005-p0098",
+    "c007-p0009",
+    "c008-p0002",
+    "c009-p0038",
+    "c011-p0083",
+    "c012-p0015",
+    "c016-p0029",
+    "c018-p0005",
+    "c020-p0064",
+    "c021-p0005",
+    "c030-p0110"
+   ],
+   "first": "c004-p0039"
+  },
+  {
+   "id": "camp",
+   "name": "The Crusaders’ camp",
+   "lat": 32.05,
+   "lon": 34.8,
+   "region": "holy",
+   "about": "Richard’s camp, somewhere on the coast between Acre and Ascalon.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0022",
+    "c008-p0004",
+    "c012-p0051",
+    "c013-p0055",
+    "c014-p0003",
+    "c017-p0004",
+    "c020-p0062",
+    "c022-p0059",
+    "c023-p0027",
+    "c024-p0002",
+    "c026-p0002"
+   ],
+   "first": "c005-p0022"
+  },
+  {
+   "id": "acre",
+   "name": "Acre",
+   "lat": 32.926,
+   "lon": 35.08,
+   "region": "holy",
+   "about": "The port the Crusaders took in 1191.",
+   "named": [
+    "c001-p0014",
+    "c008-p0002",
+    "c016-p0034"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "ascalon",
+   "name": "Ascalon",
+   "lat": 31.665,
+   "lon": 34.55,
+   "region": "holy",
+   "about": "A coastal city south of the camp.",
+   "named": [
+    "c008-p0002",
+    "c022-p0039",
+    "c028-p0014",
+    "c030-p0071"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre",
+   "lat": 33.271,
+   "lon": 35.196,
+   "region": "east",
+   "about": "A Christian-held port, seat of the Archbishop.",
+   "named": [
+    "c010-p0034",
+    "c011-p0004",
+    "c016-p0033",
+    "c018-p0005",
+    "c020-p0087",
+    "c021-p0002",
+    "c026-p0023"
+   ],
+   "first": "c010-p0034"
+  },
+  {
+   "id": "lebanon",
+   "name": "Mount Lebanon",
+   "lat": 34.25,
+   "lon": 36.0,
+   "region": "east",
+   "about": "Source of the snow that cools Saladin’s sherbet.",
+   "named": [
+    "c030-p0079"
+   ],
+   "first": "c030-p0079"
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.513,
+   "lon": 36.292,
+   "region": "east",
+   "about": "One of Saladin’s two great capitals.",
+   "named": [
+    "c004-p0020"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "baghdad",
+   "name": "Baghdad",
+   "lat": 33.31,
+   "lon": 44.37,
+   "region": "east",
+   "about": "Seat of the caliph, spoken of for its riches.",
+   "named": [
+    "c004-p0031"
+   ],
+   "first": "c004-p0031"
+  },
+  {
+   "id": "mecca",
+   "name": "Mecca",
+   "lat": 21.42,
+   "lon": 39.83,
+   "region": "east",
+   "about": "The holy city of Islam, toward which Muslims pray.",
+   "named": [
+    "c004-p0002",
+    "c010-p0056",
+    "c012-p0006",
+    "c016-p0021",
+    "c023-p0005",
+    "c024-p0023",
+    "c025-p0062",
+    "c029-p0005",
+    "c030-p0003"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "cyprus",
+   "name": "Famagusta, Cyprus",
+   "lat": 35.12,
+   "lon": 33.95,
+   "region": "west",
+   "about": "The island Richard conquered on his way east.",
+   "named": [
+    "c011-p0083",
+    "c013-p0005",
+    "c018-p0019",
+    "c022-p0064",
+    "c028-p0009",
+    "c029-p0007"
+   ],
+   "first": "c011-p0083"
+  },
+  {
+   "id": "messina",
+   "name": "Messina, Sicily",
+   "lat": 38.19,
+   "lon": 15.55,
+   "region": "west",
+   "about": "Where Richard’s fleet wintered in 1190–91.",
+   "named": [
+    "c018-p0004",
+    "c030-p0067"
+   ],
+   "first": "c018-p0004"
+  },
+  {
+   "id": "clermont",
+   "name": "Clermont",
+   "lat": 45.78,
+   "lon": 3.08,
+   "region": "west",
+   "about": "Where the First Crusade was preached in 1095.",
+   "named": [
+    "c005-p0097"
+   ],
+   "first": "c005-p0097"
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "lat": 51.28,
+   "lon": 1.08,
+   "region": "west",
+   "about": "Where Richard made his treaty with the Scottish king.",
+   "named": [
+    "c011-p0026"
+   ],
+   "first": "c011-p0026"
+  },
+  {
+   "id": "navarre",
+   "name": "Navarre",
+   "lat": 42.82,
+   "lon": -1.65,
+   "region": "west",
+   "about": "Berengaria’s homeland in the Pyrenees.",
+   "named": [
+    "c008-p0028",
+    "c015-p0027",
+    "c018-p0002",
+    "c022-p0011"
+   ],
+   "first": "c008-p0028"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "dead-sea"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "jordan"
+  },
+  {
+   "at": "c004-p0039",
+   "kind": "mention",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "route",
+   "route": [
+    "diamond",
+    "engaddi"
+   ],
+   "label": "Kenneth and the emir ride to the hermit’s cave"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "engaddi"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "camp"
+  },
+  {
+   "at": "c008-p0002",
+   "kind": "mention",
+   "place": "acre"
+  },
+  {
+   "at": "c009-p0024",
+   "kind": "route",
+   "route": [
+    "engaddi",
+    "camp"
+   ],
+   "label": "Kenneth’s return from Engaddi"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "mention",
+   "place": "messina"
+  },
+  {
+   "at": "c024-p0007",
+   "kind": "route",
+   "route": [
+    "camp",
+    "diamond"
+   ],
+   "label": "Kenneth leaves the camp with the physician"
+  },
+  {
+   "at": "c024-p0045",
+   "kind": "scene",
+   "place": "diamond"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "camp"
+  },
+  {
+   "at": "c028-p0025",
+   "kind": "mention",
+   "place": "cyprus"
+  },
+  {
+   "at": "c029-p0006",
+   "kind": "scene",
+   "place": "diamond"
+  },
+  {
+   "at": "c029-p0008",
+   "kind": "route",
+   "route": [
+    "camp",
+    "diamond"
+   ],
+   "label": "Richard’s journey to the combat"
+  },
+  {
+   "at": "c030-p0117",
+   "kind": "route",
+   "route": [
+    "diamond",
+    "camp"
+   ],
+   "label": "Richard returns to his camp"
+  }
+ ]
+}

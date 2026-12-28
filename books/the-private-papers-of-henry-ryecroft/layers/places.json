@@ -1,0 +1,484 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Ryecroft’s Devon, the English places he calls to mind, the London of his hard years, and a few memories of the Mediterranean.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cottage",
+ "trail": false,
+ "author": "Gissing",
+ "view": {
+  "center": [
+   -2.4,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cottage",
+   "name": "Ryecroft’s cottage",
+   "lat": 50.718,
+   "lon": -3.487,
+   "region": "Devon",
+   "about": "The plain little house with a half-wild garden where Ryecroft writes. It is invented, and placed roughly, on the Exeter side of the valley that looks across to Haldon.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.7225,
+   "lon": -3.53,
+   "region": "Devon",
+   "about": "The cathedral city near the cottage, where Ryecroft lodged on his first visit to Devon.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c011-p0005",
+    "c040-p0004",
+    "c054-p0002"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "haldon",
+   "name": "Haldon",
+   "lat": 50.652,
+   "lon": -3.575,
+   "region": "Devon",
+   "about": "The long, pine-clad ridge across the Exe, seen from the cottage.",
+   "zoom": 7,
+   "named": [
+    "c001-p0004",
+    "c011-p0003",
+    "c031-p0001",
+    "c042-p0002"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "topsham",
+   "name": "Topsham",
+   "lat": 50.684,
+   "lon": -3.466,
+   "region": "Devon",
+   "about": "A small port on the Exe estuary, where a long ramble ends on the churchyard terrace.",
+   "zoom": 7,
+   "named": [
+    "c040-p0001"
+   ],
+   "first": "c040-p0001"
+  },
+  {
+   "id": "glastonbury",
+   "name": "Glastonbury",
+   "lat": 51.147,
+   "lon": -2.716,
+   "region": "England",
+   "about": "Visited in a June week in Somerset, for the view from the hill of the Holy Thorn.",
+   "zoom": 7,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "wells",
+   "name": "Wells",
+   "lat": 51.204,
+   "lon": -2.645,
+   "region": "England",
+   "about": "The small cathedral city, with a leafy walk beside the palace moat.",
+   "zoom": 7,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "clevedon",
+   "name": "Clevedon",
+   "lat": 51.438,
+   "lon": -2.857,
+   "region": "England",
+   "about": "On the Severn Sea, where the Somerset ramble ends.",
+   "zoom": 7,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "weymouth",
+   "name": "Weymouth",
+   "lat": 50.613,
+   "lon": -2.457,
+   "region": "England",
+   "about": "A Dorset seaside town, where a steamboat notice makes Ryecroft laugh.",
+   "zoom": 7,
+   "named": [
+    "c043-p0002"
+   ],
+   "first": "c043-p0002"
+  },
+  {
+   "id": "evesham",
+   "name": "Evesham",
+   "lat": 52.092,
+   "lon": -1.947,
+   "region": "England",
+   "about": "A market town near Stratford, where he was woken by the chimes at midnight.",
+   "zoom": 7,
+   "named": [
+    "c047-p0003",
+    "c105-p0005"
+   ],
+   "first": "c047-p0003"
+  },
+  {
+   "id": "stneots",
+   "name": "St. Neots",
+   "lat": 52.228,
+   "lon": -0.267,
+   "region": "England",
+   "about": "A little town on the Ouse, one of the scenes of summer England he calls up in winter.",
+   "zoom": 7,
+   "named": [
+    "c105-p0007"
+   ],
+   "first": "c105-p0007"
+  },
+  {
+   "id": "ullswater",
+   "name": "Ullswater",
+   "lat": 54.575,
+   "lon": -2.873,
+   "region": "England",
+   "about": "A lake in the Cumberland fells, remembered at nightfall.",
+   "zoom": 7,
+   "named": [
+    "c105-p0006"
+   ],
+   "first": "c105-p0006"
+  },
+  {
+   "id": "wensleydale",
+   "name": "Wensleydale",
+   "lat": 54.3,
+   "lon": -2.0,
+   "region": "England",
+   "about": "A broad valley in the Yorkshire Dales, with moorland above.",
+   "zoom": 7,
+   "named": [
+    "c105-p0004"
+   ],
+   "first": "c105-p0004"
+  },
+  {
+   "id": "stbees",
+   "name": "St. Bees Head",
+   "lat": 54.515,
+   "lon": -3.636,
+   "region": "England",
+   "about": "A headland on the Cumberland coast, remembered from childhood.",
+   "zoom": 7,
+   "named": [
+    "c036-p0004"
+   ],
+   "first": "c036-p0004"
+  },
+  {
+   "id": "tcr",
+   "name": "Tottenham Court Road",
+   "lat": 51.5206,
+   "lon": -0.1335,
+   "region": "London",
+   "about": "The district of some of his poorest lodgings, including a front cellar in an alley.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c010-p0005",
+    "c012-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.1269,
+   "region": "London",
+   "about": "Its great Reading Room gave the hungry young writer warmth and every book he wanted.",
+   "zoom": 13,
+   "named": [
+    "c012-p0004",
+    "c014-p0007",
+    "c019-p0003"
+   ],
+   "first": "c012-p0004"
+  },
+  {
+   "id": "islington",
+   "name": "Islington",
+   "lat": 51.533,
+   "lon": -0.104,
+   "region": "London",
+   "about": "Where he lodged with a window on the Regent’s Canal, and carried home his Gibbon.",
+   "zoom": 13,
+   "named": [
+    "c012-p0006",
+    "c014-p0008",
+    "c087-p0002"
+   ],
+   "first": "c012-p0006"
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea and Battersea Bridge",
+   "lat": 51.4815,
+   "lon": -0.1727,
+   "region": "London",
+   "about": "Lodgings by the river, and the sunset from the old wooden bridge that he turned into a newspaper piece.",
+   "zoom": 13,
+   "named": [
+    "c010-p0005",
+    "c054-p0004",
+    "c077-p0002"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "avlona",
+   "name": "Avlona",
+   "lat": 40.45,
+   "lon": 19.45,
+   "region": "Abroad",
+   "about": "The bay in Albania (today Vlorë) where his steamer sheltered for a day.",
+   "zoom": 7,
+   "named": [
+    "c059-p0002"
+   ],
+   "first": "c059-p0002"
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.638,
+   "lon": 17.946,
+   "region": "Abroad",
+   "about": "The Italian port he was making for from Corfu.",
+   "zoom": 7,
+   "named": [
+    "c059-p0003"
+   ],
+   "first": "c059-p0003"
+  },
+  {
+   "id": "paestum",
+   "name": "Paestum",
+   "lat": 40.422,
+   "lon": 15.005,
+   "region": "Abroad",
+   "about": "Greek temples by the sea south of Naples, where he sat drinking the wine of Calabria.",
+   "zoom": 7,
+   "named": [
+    "c075-p0001",
+    "c076-p0003"
+   ],
+   "first": "c075-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "cottage"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "mention",
+   "place": "tcr"
+  },
+  {
+   "at": "c010-p0005",
+   "kind": "mention",
+   "place": "tcr"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "mention",
+   "place": "haldon"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "mention",
+   "place": "exeter"
+  },
+  {
+   "at": "c012-p0004",
+   "kind": "mention",
+   "place": "museum"
+  },
+  {
+   "at": "c012-p0006",
+   "kind": "mention",
+   "place": "islington"
+  },
+  {
+   "at": "c014-p0008",
+   "kind": "mention",
+   "place": "islington"
+  },
+  {
+   "at": "c019-p0003",
+   "kind": "mention",
+   "place": "museum"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "glastonbury"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "wells"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "mention",
+   "place": "clevedon"
+  },
+  {
+   "at": "c036-p0004",
+   "kind": "mention",
+   "place": "stbees"
+  },
+  {
+   "at": "c040-p0001",
+   "kind": "mention",
+   "place": "topsham"
+  },
+  {
+   "at": "c043-p0002",
+   "kind": "mention",
+   "place": "weymouth"
+  },
+  {
+   "at": "c047-p0003",
+   "kind": "mention",
+   "place": "evesham"
+  },
+  {
+   "at": "c054-p0002",
+   "kind": "mention",
+   "place": "exeter"
+  },
+  {
+   "at": "c054-p0004",
+   "kind": "mention",
+   "place": "chelsea"
+  },
+  {
+   "at": "c059-p0002",
+   "kind": "mention",
+   "place": "avlona"
+  },
+  {
+   "at": "c059-p0005",
+   "kind": "mention",
+   "place": "brindisi"
+  },
+  {
+   "at": "c075-p0001",
+   "kind": "mention",
+   "place": "paestum"
+  },
+  {
+   "at": "c076-p0003",
+   "kind": "mention",
+   "place": "paestum"
+  },
+  {
+   "at": "c077-p0002",
+   "kind": "mention",
+   "place": "chelsea"
+  },
+  {
+   "at": "c087-p0002",
+   "kind": "mention",
+   "place": "islington"
+  },
+  {
+   "at": "c105-p0004",
+   "kind": "mention",
+   "place": "wensleydale"
+  },
+  {
+   "at": "c105-p0006",
+   "kind": "mention",
+   "place": "ullswater"
+  },
+  {
+   "at": "c105-p0007",
+   "kind": "mention",
+   "place": "stneots"
+  }
+ ]
+}

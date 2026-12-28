@@ -4,7 +4,8 @@
     python3 tools/homer/hear.py <slug>
 
 Reads layers/greek-beat.json (the Greek, long syllables in **bold**), tools/<slug>/greek-lines.json (which lines
-belong to which paragraph), layers/audio.json (the English narration, if the book has one), and every tools/<slug>/voices/*.json:
+belong to which paragraph), layers/audio.json (the English narration, if the book has one), and every tools/<slug>/voices/*.json
+(a second Odyssey uses the voices of the first):
 {"id", "reader", "lang", "label", "page", "licence", "about", "timed", "books": {"1": {"files": [...],
 "t": [[line, file, second], ...]}}}. A voice may cover only some Books. Voice files are listed in "order", then by name.
 
@@ -48,7 +49,8 @@ def main(slug):
     beat = json.loads((book.dir / "layers" / "greek-beat.json").read_text(encoding="utf-8"))
     audio_p = book.dir / "layers" / "audio.json"   # no English reading of this translation: no English voice
     audio = json.loads(audio_p.read_text(encoding="utf-8")) if audio_p.exists() else None
-    voices = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((src / "voices").glob("*.json"))]
+    greek = src if (src / "voices").is_dir() else ROOT / "tools" / "the-odyssey"   # another translation, the same Greek
+    voices = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((greek / "voices").glob("*.json"))]
     voices.sort(key=lambda v: v.get("order", 9))
     out = book.dir / "hear"
     shutil.rmtree(out, ignore_errors=True)

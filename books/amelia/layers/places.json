@@ -1,0 +1,588 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Booths’ London of lodgings, parks, and pleasure gardens, their home county, and their years abroad.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "westminster",
+ "trail": false,
+ "author": "Fielding",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.4995,
+   "lon": -0.13,
+   "region": "London",
+   "about": "The district with its own justices, where the story opens. The spot marked is only a stand-in.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0002"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "stgiles",
+   "name": "St. Giles’s",
+   "lat": 51.5155,
+   "lon": -0.1275,
+   "region": "London",
+   "about": "A poor, crowded parish with a lockup for night arrests.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c004-p0007"
+   ],
+   "first": "c004-p0007"
+  },
+  {
+   "id": "drury",
+   "name": "Drury Lane",
+   "lat": 51.5142,
+   "lon": -0.1215,
+   "region": "London",
+   "about": "The theater district.",
+   "zoom": 15,
+   "named": [
+    "c010-p0015"
+   ],
+   "first": "c010-p0015"
+  },
+  {
+   "id": "dean",
+   "name": "Dean Street",
+   "lat": 51.5136,
+   "lon": -0.1318,
+   "region": "London",
+   "about": "A street of lodgings in Soho.",
+   "zoom": 16,
+   "named": [
+    "c035-p0012"
+   ],
+   "first": "c035-p0012"
+  },
+  {
+   "id": "spring",
+   "name": "Spring Gardens",
+   "lat": 51.5068,
+   "lon": -0.129,
+   "region": "London",
+   "about": "A street by St. James’s Park, within the verge of the court.",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c037-p0009",
+    "c051-p0003"
+   ],
+   "first": "c037-p0009"
+  },
+  {
+   "id": "park",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "The royal park where Londoners walk, with the Mall and Birdcage Walk.",
+   "zoom": 15,
+   "named": [
+    "c035-p0019",
+    "c036-p0002",
+    "c037-p0008",
+    "c042-p0008",
+    "c046-p0003",
+    "c048-p0009",
+    "c050-p0003",
+    "c054-p0002",
+    "c080-p0006",
+    "c083-p0037",
+    "c089-p0023",
+    "c094-p0002",
+    "c096-p0006"
+   ],
+   "first": "c035-p0019"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5076,
+   "lon": -0.164,
+   "region": "London",
+   "about": "The larger park to the west, a place for duels.",
+   "zoom": 14,
+   "named": [
+    "c046-p0013",
+    "c110-p0018"
+   ],
+   "first": "c046-p0013"
+  },
+  {
+   "id": "haymarket",
+   "name": "The opera house, Haymarket",
+   "lat": 51.5082,
+   "lon": -0.1318,
+   "region": "London",
+   "about": "The theater where masquerades were held.",
+   "zoom": 16,
+   "named": [
+    "c091-p0003",
+    "c097-p0012",
+    "c101-p0030",
+    "c108-p0009"
+   ],
+   "first": "c091-p0003"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Church",
+   "lat": 51.5087,
+   "lon": -0.1367,
+   "region": "London",
+   "about": "The fashionable church on Piccadilly.",
+   "zoom": 16,
+   "named": [
+    "c088-p0010",
+    "c091-p0047"
+   ],
+   "first": "c088-p0010"
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Gardens",
+   "lat": 51.4868,
+   "lon": -0.155,
+   "region": "London",
+   "about": "A pleasure garden in Chelsea with a great round hall.",
+   "zoom": 15,
+   "named": [
+    "c055-p0014",
+    "c065-p0016",
+    "c076-p0004"
+   ],
+   "first": "c055-p0014"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Gardens",
+   "lat": 51.4866,
+   "lon": -0.1215,
+   "region": "London",
+   "about": "The pleasure garden across the Thames.",
+   "zoom": 15,
+   "named": [
+    "c088-p0002",
+    "c089-p0015"
+   ],
+   "first": "c088-p0002"
+  },
+  {
+   "id": "grays",
+   "name": "Gray’s Inn Lane",
+   "lat": 51.5215,
+   "lon": -0.1125,
+   "region": "London",
+   "about": "A long street in Holborn, near the lawyers’ inns.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c070-p0004",
+    "c077-p0008",
+    "c109-p0002",
+    "c110-p0033"
+   ],
+   "first": "c070-p0004"
+  },
+  {
+   "id": "monmouth",
+   "name": "Monmouth Street",
+   "lat": 51.5147,
+   "lon": -0.128,
+   "region": "London",
+   "about": "A street of secondhand clothes shops.",
+   "zoom": 16,
+   "approx": true,
+   "named": [
+    "c105-p0002"
+   ],
+   "first": "c105-p0002"
+  },
+  {
+   "id": "oldbailey",
+   "name": "Old Bailey",
+   "lat": 51.5155,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "London’s chief criminal court.",
+   "zoom": 15,
+   "named": [
+    "c091-p0032",
+    "c105-p0011",
+    "c112-p0009",
+    "c116-p0006"
+   ],
+   "first": "c091-p0032"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate prison",
+   "lat": 51.516,
+   "lon": -0.102,
+   "region": "London",
+   "about": "The great prison for serious offenders.",
+   "zoom": 15,
+   "named": [
+    "c071-p0004",
+    "c079-p0015",
+    "c113-p0025",
+    "c114-p0026",
+    "c115-p0037"
+   ],
+   "first": "c071-p0004"
+  },
+  {
+   "id": "wiltshire",
+   "name": "Wiltshire",
+   "lat": 51.25,
+   "lon": -1.9,
+   "region": "England",
+   "about": "The county Amelia and Booth come from. Fielding names no village, so the spot is a guess.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c031-p0002"
+   ],
+   "first": "c031-p0002"
+  },
+  {
+   "id": "tunbridge",
+   "name": "Tunbridge Wells",
+   "lat": 51.1324,
+   "lon": 0.2637,
+   "region": "England",
+   "about": "A spa town where fashionable people spent the summer.",
+   "zoom": 10,
+   "named": [
+    "c086-p0020",
+    "c099-p0055",
+    "c116-p0004"
+   ],
+   "first": "c086-p0020"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.3811,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The great spa town of the west.",
+   "zoom": 10,
+   "named": [
+    "c006-p0012",
+    "c086-p0020",
+    "c099-p0055"
+   ],
+   "first": "c006-p0012"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.1408,
+   "lon": -5.3536,
+   "region": "Abroad",
+   "about": "The British fortress at the mouth of the Mediterranean.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c005-p0010",
+    "c019-p0015",
+    "c023-p0005",
+    "c024-p0003",
+    "c025-p0001",
+    "c026-p0007",
+    "c028-p0009",
+    "c042-p0003",
+    "c070-p0011",
+    "c073-p0016",
+    "c098-p0003",
+    "c100-p0005",
+    "c101-p0010"
+   ],
+   "first": "c005-p0010"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "region": "Abroad",
+   "about": "The great French port on the Mediterranean.",
+   "zoom": 7,
+   "named": [
+    "c028-p0003"
+   ],
+   "first": "c028-p0003"
+  },
+  {
+   "id": "montpellier",
+   "name": "Montpellier",
+   "lat": 43.611,
+   "lon": 3.8767,
+   "region": "Abroad",
+   "about": "A town in the south of France, known for its doctors.",
+   "zoom": 8,
+   "named": [
+    "c027-p0004",
+    "c028-p0003",
+    "c029-p0002",
+    "c030-p0003",
+    "c045-p0012"
+   ],
+   "first": "c027-p0004"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital.",
+   "zoom": 7,
+   "named": [
+    "c029-p0002",
+    "c030-p0003",
+    "c031-p0002",
+    "c082-p0022",
+    "c089-p0011"
+   ],
+   "first": "c029-p0002"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.7264,
+   "lon": 1.6147,
+   "region": "Abroad",
+   "about": "A port on the French side of the Channel.",
+   "zoom": 8,
+   "named": [
+    "c116-p0008"
+   ],
+   "first": "c116-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c004-p0007",
+   "kind": "mention",
+   "place": "stgiles"
+  },
+  {
+   "at": "c010-p0015",
+   "kind": "mention",
+   "place": "drury"
+  },
+  {
+   "at": "c019-p0015",
+   "kind": "mention",
+   "place": "gibraltar"
+  },
+  {
+   "at": "c027-p0004",
+   "kind": "scene",
+   "place": "montpellier"
+  },
+  {
+   "at": "c027-p0004",
+   "kind": "route",
+   "route": [
+    "gibraltar",
+    "montpellier"
+   ],
+   "label": "South of France for Amelia’s health"
+  },
+  {
+   "at": "c028-p0003",
+   "kind": "mention",
+   "place": "marseilles"
+  },
+  {
+   "at": "c030-p0003",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c031-p0002",
+   "kind": "scene",
+   "place": "wiltshire"
+  },
+  {
+   "at": "c031-p0002",
+   "kind": "route",
+   "route": [
+    "paris",
+    "wiltshire"
+   ],
+   "label": "Home by way of London"
+  },
+  {
+   "at": "c035-p0012",
+   "kind": "mention",
+   "place": "dean"
+  },
+  {
+   "at": "c037-p0009",
+   "kind": "scene",
+   "place": "spring"
+  },
+  {
+   "at": "c046-p0013",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c050-p0003",
+   "kind": "scene",
+   "place": "park"
+  },
+  {
+   "at": "c051-p0003",
+   "kind": "scene",
+   "place": "spring"
+  },
+  {
+   "at": "c055-p0014",
+   "kind": "mention",
+   "place": "ranelagh"
+  },
+  {
+   "at": "c070-p0004",
+   "kind": "scene",
+   "place": "grays"
+  },
+  {
+   "at": "c079-p0031",
+   "kind": "mention",
+   "place": "newgate"
+  },
+  {
+   "at": "c086-p0020",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c088-p0010",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c088-p0012",
+   "kind": "scene",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c088-p0012",
+   "kind": "route",
+   "route": [
+    "stjames",
+    "vauxhall"
+   ],
+   "label": "By coach and boat to Vauxhall"
+  },
+  {
+   "at": "c091-p0003",
+   "kind": "scene",
+   "place": "haymarket"
+  },
+  {
+   "at": "c099-p0055",
+   "kind": "mention",
+   "place": "tunbridge"
+  },
+  {
+   "at": "c105-p0002",
+   "kind": "scene",
+   "place": "monmouth"
+  },
+  {
+   "at": "c107-p0018",
+   "kind": "scene",
+   "place": "grays"
+  },
+  {
+   "at": "c115-p0051",
+   "kind": "scene",
+   "place": "wiltshire"
+  },
+  {
+   "at": "c115-p0051",
+   "kind": "route",
+   "route": [
+    "westminster",
+    "wiltshire"
+   ],
+   "label": "Down to the country"
+  },
+  {
+   "at": "c116-p0006",
+   "kind": "mention",
+   "place": "oldbailey"
+  },
+  {
+   "at": "c116-p0008",
+   "kind": "mention",
+   "place": "boulogne"
+  }
+ ]
+}

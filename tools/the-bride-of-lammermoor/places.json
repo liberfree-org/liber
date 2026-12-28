@@ -1,0 +1,444 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Lammermuir coast and hills where the story happens, and the places its people come from and go to.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Invented places are placed roughly, from clues in the text.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "castle",
+ "trail": false,
+ "view": {
+  "center": [
+   -2.4,
+   55.9
+  ],
+  "zoom": 6.5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "coast",
+   "The coast around Wolf’s Crag",
+   [
+    "coast"
+   ]
+  ],
+  [
+   "hills",
+   "Ravenswood and the Lammermuirs",
+   [
+    "hills"
+   ]
+  ],
+  [
+   "lothian",
+   "East Lothian",
+   [
+    "lothian"
+   ]
+  ],
+  [
+   "wider",
+   "Farther off in Britain",
+   [
+    "wider"
+   ]
+  ],
+  [
+   "abroad",
+   "London and the Continent",
+   [
+    "abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "crag",
+   "name": "Wolf’s Crag",
+   "lat": 55.897,
+   "lon": -2.112,
+   "region": "coast",
+   "names": [
+    "Wolf’s Crag"
+   ],
+   "about": "Invented. The Ravenswoods’ last tower, on a sea cliff between St. Abb’s Head and Eyemouth. Scott allows that Fast Castle, a little to the west, is as like it as any.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "hope",
+   "name": "Wolf’s Hope",
+   "lat": 55.883,
+   "lon": -2.1,
+   "region": "coast",
+   "names": [
+    "Wolf’s Hope"
+   ],
+   "about": "Invented. The fishing and smuggling village below Wolf’s Crag.",
+   "approx": true
+  },
+  {
+   "id": "castle",
+   "name": "Ravenswood Castle",
+   "lat": 55.905,
+   "lon": -2.42,
+   "region": "hills",
+   "names": [
+    "Ravenswood Castle"
+   ],
+   "about": "Invented. The family’s old seat, in a pass between Berwickshire and East Lothian, now Sir William Ashton’s.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "tod",
+   "name": "The Tod’s Hole",
+   "lat": 55.898,
+   "lon": -2.27,
+   "region": "hills",
+   "names": [
+    "Tod’s Den",
+    "Tod’s Hole"
+   ],
+   "about": "Invented. A small inn halfway between Ravenswood Castle and Wolf’s Crag, also called the Tod’s Den.",
+   "approx": true
+  },
+  {
+   "id": "armitage",
+   "name": "The Armitage",
+   "lat": 55.89,
+   "lon": -2.275,
+   "region": "hills",
+   "names": [
+    "Armitage"
+   ],
+   "about": "Invented. An old hermitage churchyard near the Tod’s Hole.",
+   "approx": true
+  },
+  {
+   "id": "bittle",
+   "name": "Bittlebrains House",
+   "lat": 55.872,
+   "lon": -2.24,
+   "region": "hills",
+   "names": [
+    "Bittlebrains House"
+   ],
+   "about": "Invented. Lord Bittlebrains’s house, about five miles from Wolf’s Crag.",
+   "approx": true
+  },
+  {
+   "id": "abbs",
+   "name": "St. Abb’s Head",
+   "lat": 55.916,
+   "lon": -2.139,
+   "region": "coast",
+   "names": [
+    "St. Abb’s Head"
+   ],
+   "about": "A rocky headland on the Berwickshire coast."
+  },
+  {
+   "id": "eyemouth",
+   "name": "Eyemouth",
+   "lat": 55.873,
+   "lon": -2.089,
+   "region": "coast",
+   "names": [
+    "Eyemouth"
+   ],
+   "about": "A harbor town, where a French brig waits for Jacobites early in the story."
+  },
+  {
+   "id": "coldingham",
+   "name": "Coldingham",
+   "lat": 55.886,
+   "lon": -2.158,
+   "region": "coast",
+   "names": [
+    "Coldinghame"
+   ],
+   "about": "Village with a medieval priory, spelled Coldinghame in the book."
+  },
+  {
+   "id": "duns",
+   "name": "Duns",
+   "lat": 55.778,
+   "lon": -2.343,
+   "region": "hills",
+   "names": [
+    "Dunse"
+   ],
+   "about": "Berwickshire market town, spelled Dunse in the book."
+  },
+  {
+   "id": "lammer",
+   "name": "Lammer Law",
+   "lat": 55.84,
+   "lon": -2.74,
+   "region": "hills",
+   "names": [
+    "Lammer Law",
+    "Lammermoor"
+   ],
+   "about": "A summit of the Lammermuir Hills, the range that gives the novel its name."
+  },
+  {
+   "id": "dunbar",
+   "name": "Dunbar",
+   "lat": 56.002,
+   "lon": -2.515,
+   "region": "lothian",
+   "names": [
+    "Dunbar"
+   ],
+   "about": "East Lothian coast town."
+  },
+  {
+   "id": "tyninghame",
+   "name": "Tyninghame",
+   "lat": 56.012,
+   "lon": -2.601,
+   "region": "lothian",
+   "names": [
+    "Tyninghame"
+   ],
+   "about": "Estate and woods near Dunbar, where Norman once saw Ravenswood hunt."
+  },
+  {
+   "id": "traprain",
+   "name": "Traprain Law",
+   "lat": 55.963,
+   "lon": -2.673,
+   "region": "lothian",
+   "names": [
+    "Traprain"
+   ],
+   "about": "A steep, isolated hill in East Lothian."
+  },
+  {
+   "id": "haddington",
+   "name": "Haddington",
+   "lat": 55.956,
+   "lon": -2.777,
+   "region": "lothian",
+   "names": [
+    "Haddington"
+   ],
+   "about": "County town of East Lothian."
+  },
+  {
+   "id": "nblaw",
+   "name": "North Berwick Law",
+   "lat": 56.047,
+   "lon": -2.714,
+   "region": "lothian",
+   "names": [
+    "North Berwick Law"
+   ],
+   "about": "A conical hill behind the town of North Berwick."
+  },
+  {
+   "id": "bass",
+   "name": "The Bass Rock",
+   "lat": 56.078,
+   "lon": -2.641,
+   "region": "lothian",
+   "names": [
+    "the Bass"
+   ],
+   "about": "A rock island in the Firth of Forth, known for its gannets (solan geese)."
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "wider",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "Capital of Scotland, home of the courts and the privy council.",
+   "major": true
+  },
+  {
+   "id": "bothwell",
+   "name": "Bothwell Bridge",
+   "lat": 55.797,
+   "lon": -4.068,
+   "region": "wider",
+   "names": [
+    "Bothwell Brig"
+   ],
+   "about": "Bridge over the Clyde, scene of the battle of 1679."
+  },
+  {
+   "id": "caverton",
+   "name": "Caverton Edge",
+   "lat": 55.535,
+   "lon": -2.385,
+   "region": "wider",
+   "names": [
+    "Caverton Edge"
+   ],
+   "about": "A horse-racing ground near Kelso in Roxburghshire."
+  },
+  {
+   "id": "wansbeck",
+   "name": "The Wansbeck",
+   "lat": 55.168,
+   "lon": -1.69,
+   "region": "wider",
+   "names": [
+    "Wansbeck"
+   ],
+   "about": "River in Northumberland, where Lady Blenkensop lives.",
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "abroad",
+   "names": [
+    "London"
+   ],
+   "about": "Seat of the court and, after 1707, of Parliament.",
+   "major": true
+  },
+  {
+   "id": "stgermain",
+   "name": "Saint-Germain-en-Laye",
+   "lat": 48.898,
+   "lon": 2.094,
+   "region": "abroad",
+   "names": [
+    "Saint Germains"
+   ],
+   "about": "Court of the exiled Stuarts, near Paris."
+  },
+  {
+   "id": "dunkirk",
+   "name": "Dunkirk",
+   "lat": 51.035,
+   "lon": 2.377,
+   "region": "abroad",
+   "names": [
+    "Dunkirk"
+   ],
+   "about": "French port and a smugglers’ source of brandy."
+  },
+  {
+   "id": "campvere",
+   "name": "Campvere",
+   "lat": 51.548,
+   "lon": 3.667,
+   "region": "abroad",
+   "names": [
+    "Campvere"
+   ],
+   "about": "Dutch port (now Veere) that traded with Scotland."
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   "In the gorge of a pass",
+   "castle"
+  ],
+  [
+   3,
+   "It was a November morning",
+   "crag"
+  ],
+  [
+   4,
+   "The statesman was seated in a spacious library",
+   "castle"
+  ],
+  [
+   7,
+   "most private apartment of a small obscure inn",
+   "tod"
+  ],
+  [
+   8,
+   "The roar of the sea had long",
+   "crag"
+  ],
+  [
+   11,
+   "On arriving at the change-house of the village",
+   "hope"
+  ],
+  [
+   19,
+   "It was dark by the time they entered the avenue",
+   "castle"
+  ],
+  [
+   24,
+   "It was situated in the nook formed",
+   "armitage"
+  ],
+  [
+   26,
+   "towards the village of Wolf’s Hope, where",
+   "hope"
+  ],
+  [
+   28,
+   "Our travellers reach Edinburgh",
+   "edinburgh"
+  ],
+  [
+   30,
+   "The next morning saw Bucklaw",
+   "castle"
+  ],
+  [
+   36,
+   "Late at night, however, he arrived at Wolf’s Crag",
+   "crag"
+  ]
+ ],
+ "routes": [
+  [
+   19,
+   "Thus pondered the veteran politician",
+   [
+    "crag",
+    "bittle",
+    "castle"
+   ],
+   "The ride from Wolf’s Crag to Ravenswood Castle"
+  ],
+  [
+   23,
+   "to abridge her visit to Lady Blenkensop",
+   [
+    "wansbeck",
+    "castle"
+   ],
+   "Lady Ashton hurries home from Northumberland"
+  ],
+  [
+   26,
+   "The Master of Ravenswood soon after accompanied the Marquis",
+   [
+    "tod",
+    "hope"
+   ],
+   "With the Marquis, back toward Wolf’s Crag"
+  ]
+ ],
+ "mentions": []
+}

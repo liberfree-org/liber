@@ -1,0 +1,435 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "London, Sussex, and the Lake of Geneva.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Wallace",
+ "trail": false,
+ "start": "london",
+ "view": {
+  "center": [
+   0.1,
+   51.1
+  ],
+  "zoom": 7.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 7.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "sussex",
+   "Sussex",
+   [
+    "Sussex"
+   ]
+  ],
+  [
+   "southeast",
+   "Kent and Surrey",
+   [
+    "Kent and Surrey"
+   ]
+  ],
+  [
+   "abroad",
+   "France and Switzerland",
+   [
+    "France and Switzerland"
+   ]
+  ],
+  [
+   "africa",
+   "Southern Africa",
+   [
+    "Southern Africa"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "names": [
+    "London",
+    "Piccadilly",
+    "King’s Cross",
+    "Scotland Yard",
+    "Knightsbridge"
+   ],
+   "about": "Where the bank, the police headquarters, and Mann’s bureau are."
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Gray Square, Bloomsbury",
+   "lat": 51.522,
+   "lon": -0.126,
+   "region": "London",
+   "names": [
+    "Gray Square",
+    "Bloomsbury"
+   ],
+   "about": "An invented square of professional offices near the British Museum, so placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "camden",
+   "name": "Camden Town",
+   "lat": 51.541,
+   "lon": -0.143,
+   "region": "London",
+   "names": [
+    "Camden Town"
+   ],
+   "about": "A modest district of north London."
+  },
+  {
+   "id": "docks",
+   "name": "Victoria Dock Road",
+   "lat": 51.511,
+   "lon": 0.02,
+   "region": "London",
+   "names": [
+    "Silvers Rents",
+    "Victoria Dock Road",
+    "Albert Dock Road"
+   ],
+   "about": "The East End dockside streets where May does her mission work. Silvers Rents is invented.",
+   "approx": true
+  },
+  {
+   "id": "weald",
+   "name": "Weald Lodge",
+   "lat": 50.805,
+   "lon": 0.225,
+   "region": "Sussex",
+   "names": [
+    "Weald Lodge"
+   ],
+   "about": "John Minute’s house between Eastbourne and Wilmington. Invented, so placed roughly.",
+   "approx": true
+  },
+  {
+   "id": "eastbourne",
+   "name": "Eastbourne",
+   "lat": 50.769,
+   "lon": 0.284,
+   "region": "Sussex",
+   "names": [
+    "Eastbourne"
+   ],
+   "about": "Seaside town on the Sussex coast, with its own borough police."
+  },
+  {
+   "id": "wilmington",
+   "name": "Wilmington",
+   "lat": 50.819,
+   "lon": 0.19,
+   "region": "Sussex",
+   "names": [
+    "Wilmington"
+   ],
+   "about": "A village under the South Downs."
+  },
+  {
+   "id": "polegate",
+   "name": "Polegate",
+   "lat": 50.821,
+   "lon": 0.244,
+   "region": "Sussex",
+   "names": [
+    "Polegate"
+   ],
+   "about": "A railway junction just north of Eastbourne."
+  },
+  {
+   "id": "bexhill",
+   "name": "Bexhill",
+   "lat": 50.842,
+   "lon": 0.47,
+   "region": "Sussex",
+   "names": [
+    "Bexhill"
+   ],
+   "about": "A coast town east of Eastbourne."
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.011,
+   "region": "Sussex",
+   "names": [
+    "Lewes"
+   ],
+   "about": "The county town, where the assizes sit."
+  },
+  {
+   "id": "uckfield",
+   "name": "Uckfield",
+   "lat": 50.969,
+   "lon": 0.096,
+   "region": "Sussex",
+   "names": [
+    "Uckfield"
+   ],
+   "about": "A market town north of Eastbourne."
+  },
+  {
+   "id": "eastgrinstead",
+   "name": "East Grinstead",
+   "lat": 51.128,
+   "lon": -0.014,
+   "region": "Sussex",
+   "names": [
+    "East Grinstead",
+    "Ashdown Forest"
+   ],
+   "about": "A town on the edge of Ashdown Forest, a stretch of open heath."
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.529,
+   "region": "Kent and Surrey",
+   "names": [
+    "Maidstone"
+   ],
+   "about": "The county town of Kent."
+  },
+  {
+   "id": "haslemere",
+   "name": "Haslemere",
+   "lat": 51.089,
+   "lon": -0.712,
+   "region": "Kent and Surrey",
+   "names": [
+    "Haslemere"
+   ],
+   "about": "A small Surrey town among wooded hills."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France and Switzerland",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital."
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.52,
+   "lon": 6.633,
+   "region": "France and Switzerland",
+   "names": [
+    "Lausanne"
+   ],
+   "about": "Swiss city on the north shore of Lake Geneva."
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.204,
+   "lon": 6.143,
+   "region": "France and Switzerland",
+   "names": [
+    "Geneva"
+   ],
+   "about": "Swiss city at the western end of the lake."
+  },
+  {
+   "id": "montreux",
+   "name": "Montreux",
+   "lat": 46.433,
+   "lon": 6.911,
+   "region": "France and Switzerland",
+   "names": [
+    "Montreux",
+    "Caux"
+   ],
+   "about": "Resort at the eastern end of Lake Geneva; Caux is the village above it."
+  },
+  {
+   "id": "chamonix",
+   "name": "Chamonix",
+   "lat": 45.924,
+   "lon": 6.869,
+   "region": "France and Switzerland",
+   "names": [
+    "Chamonix"
+   ],
+   "about": "Alpine resort in France at the foot of Mont Blanc."
+  },
+  {
+   "id": "gwelo",
+   "name": "Gwelo",
+   "lat": -19.45,
+   "lon": 29.817,
+   "region": "Southern Africa",
+   "names": [
+    "Gwelo"
+   ],
+   "about": "Mining town in Rhodesia, now Gweru in Zimbabwe."
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.925,
+   "lon": 18.424,
+   "region": "Southern Africa",
+   "names": [
+    "Cape Town"
+   ],
+   "about": "Port at the southern tip of Africa."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "weald"
+  ],
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   2,
+   "The cab took them to Camden Town",
+   "camden"
+  ],
+  [
+   3,
+   null,
+   "bloomsbury"
+  ],
+  [
+   3,
+   "She ate her frugal dinner",
+   "docks"
+  ],
+  [
+   4,
+   null,
+   "london"
+  ],
+  [
+   8,
+   null,
+   "weald"
+  ],
+  [
+   9,
+   null,
+   "london"
+  ],
+  [
+   10,
+   null,
+   "eastbourne"
+  ],
+  [
+   11,
+   null,
+   "london"
+  ],
+  [
+   12,
+   null,
+   "lewes"
+  ],
+  [
+   13,
+   null,
+   "geneva"
+  ],
+  [
+   14,
+   null,
+   "london"
+  ],
+  [
+   14,
+   "Thus he found himself in Flowerton Road",
+   "camden"
+  ],
+  [
+   15,
+   null,
+   "london"
+  ],
+  [
+   16,
+   null,
+   "chamonix"
+  ],
+  [
+   16,
+   "A fortnight later the girl arrived in England",
+   "london"
+  ],
+  [
+   17,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   13,
+   "big white paddle boat",
+   [
+    "lausanne",
+    "geneva"
+   ],
+   "Frank crosses the lake"
+  ]
+ ],
+ "mentions": [
+  [
+   8,
+   "four hundred miles north of Gwelo",
+   "gwelo"
+  ],
+  [
+   8,
+   "half a mile south of Cape Town",
+   "capetown"
+  ]
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Machen",
+ "description": "The real places of the stories in London, England, Wales, and France, with each keyed to the paragraphs where it comes in.",
+ "start": "soho",
+ "view": {
+  "center": [
+   -2,
+   51.5
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "trail": false,
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "london"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "england"
+   ]
+  ],
+  [
+   "wales",
+   "Wales",
+   [
+    "wales"
+   ]
+  ],
+  [
+   "france",
+   "France and Belgium",
+   [
+    "france"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.513,
+   "lon": -0.133,
+   "region": "london",
+   "names": [
+    "Soho",
+    "Rupert Street"
+   ],
+   "about": "A crowded quarter of central London, with foreign restaurants and poor streets side by side.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.139,
+   "region": "london",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "The fashionable street of clubs and rich houses in the West End.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "harlesden",
+   "name": "Harlesden",
+   "lat": 51.537,
+   "lon": -0.248,
+   "region": "london",
+   "names": [
+    "Harlesden"
+   ],
+   "about": "A new suburb on the northwestern edge of London, where the streets stop at open fields.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "shepherds-bush",
+   "name": "Shepherd’s Bush",
+   "lat": 51.505,
+   "lon": -0.224,
+   "region": "london",
+   "names": [
+    "Shepherd’s Bush"
+   ],
+   "about": "The western suburb where the Darnells live.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "turnham-green",
+   "name": "Turnham Green",
+   "lat": 51.495,
+   "lon": -0.254,
+   "region": "london",
+   "names": [
+    "Turnham Green"
+   ],
+   "about": "A district of west London, where Aunt Marian began married life.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "barnet",
+   "name": "Barnet",
+   "lat": 51.652,
+   "lon": -0.2,
+   "region": "london",
+   "names": [
+    "Barnet"
+   ],
+   "about": "A town on the northern edge of London, where the Nixons have their house.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.403,
+   "lon": -0.338,
+   "region": "london",
+   "names": [
+    "Hampton Court"
+   ],
+   "about": "The royal palace and gardens up the Thames.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "wells",
+   "name": "Wells",
+   "lat": 51.21,
+   "lon": -2.645,
+   "region": "england",
+   "names": [
+    "Wells"
+   ],
+   "about": "The cathedral city of Somerset.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "midlands",
+   "name": "The Midlands",
+   "lat": 52.5,
+   "lon": -1.9,
+   "region": "england",
+   "names": [
+    "Midlands",
+    "Midlingham"
+   ],
+   "about": "The manufacturing middle of England. Midlingham is an invented town, placed only roughly.",
+   "zoom": 6,
+   "major": false,
+   "approx": true
+  },
+  {
+   "id": "caerleon",
+   "name": "Caerleon (Caermaen)",
+   "lat": 51.61,
+   "lon": -2.955,
+   "region": "wales",
+   "names": [
+    "Caermaen",
+    "Caerleon-on-Usk"
+   ],
+   "about": "The old Roman town on the River Usk that Machen calls Caermaen.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "usk",
+   "name": "Usk",
+   "lat": 51.702,
+   "lon": -2.902,
+   "region": "wales",
+   "names": [
+    "Usk"
+   ],
+   "about": "A small town in Monmouthshire where Dr. Lewis once practiced.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.481,
+   "lon": -3.179,
+   "region": "wales",
+   "names": [
+    "Cardiff"
+   ],
+   "about": "The great coal port of South Wales.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "tenby",
+   "name": "Giltar Point, by Tenby",
+   "lat": 51.657,
+   "lon": -4.715,
+   "region": "wales",
+   "names": [
+    "Giltar",
+    "Giltar Point"
+   ],
+   "about": "A headland looking across the sea to Caldy.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "caldy",
+   "name": "Caldy Island",
+   "lat": 51.637,
+   "lon": -4.69,
+   "region": "wales",
+   "names": [
+    "Caldy"
+   ],
+   "about": "A small island off Tenby with a white monastery.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "pembroke",
+   "name": "Penvro (Pembroke)",
+   "lat": 51.676,
+   "lon": -4.916,
+   "region": "wales",
+   "names": [
+    "Penvro"
+   ],
+   "about": "The town where the narrator of “The Great Return” stays.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "llantrisant",
+   "name": "Llantrisant (the story’s)",
+   "lat": 51.66,
+   "lon": -5.05,
+   "region": "wales",
+   "names": [
+    "Llantrisant"
+   ],
+   "about": "The little seaside town of the story, placed only roughly. It is not the inland Llantrisant in Glamorgan.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "nanteos",
+   "name": "Nant Eos",
+   "lat": 52.396,
+   "lon": -4.02,
+   "region": "wales",
+   "names": [
+    "Nant Eos"
+   ],
+   "about": "A house near Aberystwyth, known for its healing cup.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "meirion",
+   "name": "Meirion",
+   "lat": 52.0,
+   "lon": -4.6,
+   "region": "wales",
+   "names": [
+    "Meirion"
+   ],
+   "about": "Machen’s name, for convenience, for a county in the far west of Wales. Its towns are placed only roughly.",
+   "zoom": 6,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "mons",
+   "name": "Mons",
+   "lat": 50.454,
+   "lon": 3.952,
+   "region": "france",
+   "names": [
+    "Mons"
+   ],
+   "about": "The Belgian town near which the British army first fought in August 1914.",
+   "zoom": 7,
+   "major": false
+  },
+  {
+   "id": "sedan",
+   "name": "Sedan",
+   "lat": 49.702,
+   "lon": 4.94,
+   "region": "france",
+   "names": [
+    "Sedan"
+   ],
+   "about": "Where a French army was surrounded and defeated in 1870.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "cambrai",
+   "name": "Cambrai",
+   "lat": 50.176,
+   "lon": 3.234,
+   "region": "france",
+   "names": [
+    "Cambrai"
+   ],
+   "about": "A town in northern France, near the fighting of 1914.",
+   "zoom": 7,
+   "major": false
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   "a piteous whine at his elbow",
+   "soho"
+  ],
+  [
+   2,
+   null,
+   "soho"
+  ],
+  [
+   4,
+   null,
+   "shepherds-bush"
+  ],
+  [
+   8,
+   null,
+   "tenby"
+  ],
+  [
+   9,
+   "went down to Arfon in the very heat",
+   "llantrisant"
+  ],
+  [
+   10,
+   "The district in question is in the far west",
+   "meirion"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   1,
+   "were pacing sedately along Piccadilly",
+   "piccadilly"
+  ],
+  [
+   1,
+   "I was at Caermaen, and standing",
+   "caerleon"
+  ],
+  [
+   2,
+   "there was a doctor living there",
+   "harlesden"
+  ],
+  [
+   4,
+   "a coal merchant, in a small way",
+   "turnham-green"
+  ],
+  [
+   4,
+   "in a beautiful house at Barnet",
+   "barnet"
+  ],
+  [
+   4,
+   "they had settled to go to Hampton Court",
+   "hampton"
+  ],
+  [
+   5,
+   "and Sedan would inevitably follow",
+   "sedan"
+  ],
+  [
+   6,
+   "just like Wells",
+   "wells"
+  ],
+  [
+   6,
+   "By Cambrai, I think it was",
+   "cambrai"
+  ],
+  [
+   8,
+   "gazed at the new white monastery on Caldy",
+   "caldy"
+  ],
+  [
+   9,
+   "where I was staying. And I went up",
+   "pembroke"
+  ],
+  [
+   9,
+   "the Healing Cup of Nant Eos",
+   "nanteos"
+  ],
+  [
+   10,
+   "At that time I had a practice at Usk",
+   "usk"
+  ],
+  [
+   10,
+   "I was staying at the Angel Hotel, Cardiff",
+   "cardiff"
+  ],
+  [
+   10,
+   "the mythology of the",
+   "mons"
+  ],
+  [
+   10,
+   "He did not tell the truth about Midlingham",
+   "midlands"
+  ]
+ ]
+}

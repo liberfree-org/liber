@@ -4,7 +4,7 @@
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
-   "about": "Ashton-Kirk’s reading, General Wayne, and the slang and gadgets of 1910, explained in a line or two.",
+   "about": "Books, coins, city life, weapons, and the slang of 1910, explained in a line or two.",
    "ai": true,
    "on": false
   },
@@ -12,9 +12,25 @@
    "id": "people",
    "file": "layers/people.json",
    "title": "Who’s who",
-   "about": "The investigator, his clients, the police, and the neighbors of Christie Place.",
+   "about": "Tap a name to see who they are.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "glossary",
+   "file": "layers/glossary.json",
+   "title": "Glossary",
+   "kind": "wiki",
+   "about": "Slang, accents, and old words from Ashton-Kirk’s city, in plain English.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "Pete Milan’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -25,13 +41,10 @@
   {
    "file": "timeline.html",
    "title": "Timeline"
+  },
+  {
+   "file": "glossary.html",
+   "title": "Glossary"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> John T. McIntyre, <cite>Ashton-Kirk, Investigator</cite>, first published 1910. The transcription comes from <a href=\"https://standardebooks.org/ebooks/john-t-mcintyre/ashton-kirk-investigator\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text, the figures printed in it, and the metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who and timeline were written by Claude, an AI, and are labelled as such (CC BY 4.0). Read to me plays Pete Milan’s LibriVox recording (public domain), streamed from the Internet Archive.",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

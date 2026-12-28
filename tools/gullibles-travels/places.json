@@ -1,0 +1,266 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Lardner",
+ "description": "From Chicago to Palm Beach and across Lake Michigan.",
+ "start": "chicago",
+ "view": {
+  "center": [
+   -85,
+   35
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "midwest",
+   "Around Lake Michigan",
+   [
+    "Midwest"
+   ]
+  ],
+  [
+   "south",
+   "The trip south",
+   [
+    "South"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Midwest",
+   "names": [
+    "Chicago",
+    "Chi"
+   ],
+   "about": "Home to the narrator and the Missus, and where most of the stories happen.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "wabash",
+   "name": "Wabash",
+   "lat": 40.798,
+   "lon": -85.821,
+   "region": "Midwest",
+   "names": [
+    "Wabash"
+   ],
+   "about": "A small city in Indiana, where the Missus and Bessie come from.",
+   "zoom": 7
+  },
+  {
+   "id": "stjoe",
+   "name": "St. Joseph",
+   "lat": 42.11,
+   "lon": -86.48,
+   "region": "Midwest",
+   "names": [
+    "St. Joe"
+   ],
+   "about": "A resort town across Lake Michigan from Chicago, reached by excursion boat.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "benton",
+   "name": "Benton Harbor",
+   "lat": 42.117,
+   "lon": -86.454,
+   "region": "Midwest",
+   "names": [
+    "Benton Harbor"
+   ],
+   "about": "St. Joseph’s neighbor, home of the House of David.",
+   "zoom": 7
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee",
+   "lat": 43.039,
+   "lon": -87.906,
+   "region": "Midwest",
+   "names": [
+    "Milwaukee"
+   ],
+   "about": "Famous for its breweries.",
+   "zoom": 7
+  },
+  {
+   "id": "kenosha",
+   "name": "Kenosha",
+   "lat": 42.585,
+   "lon": -87.821,
+   "region": "Midwest",
+   "names": [
+    "Kenosha"
+   ],
+   "about": "A Wisconsin factory town on Lake Michigan.",
+   "zoom": 7
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 37.005,
+   "lon": -89.176,
+   "region": "South",
+   "names": [
+    "Cairo"
+   ],
+   "about": "A river town at the southern tip of Illinois, on the route south.",
+   "zoom": 7
+  },
+  {
+   "id": "jacksonville",
+   "name": "Jacksonville",
+   "lat": 30.332,
+   "lon": -81.656,
+   "region": "South",
+   "names": [
+    "Jacksonville"
+   ],
+   "about": "The rail gateway to Florida.",
+   "zoom": 7
+  },
+  {
+   "id": "augustine",
+   "name": "St. Augustine",
+   "lat": 29.895,
+   "lon": -81.314,
+   "region": "South",
+   "names": [
+    "St. Augustine"
+   ],
+   "about": "An old Spanish city, a stop for winter tourists.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "palmbeach",
+   "name": "Palm Beach",
+   "lat": 26.705,
+   "lon": -80.036,
+   "region": "South",
+   "names": [
+    "Palm Beach"
+   ],
+   "about": "The most fashionable winter resort of the day.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "fortpierce",
+   "name": "Fort Pierce",
+   "lat": 27.447,
+   "lon": -80.326,
+   "region": "South",
+   "names": [
+    "Fort Pierce"
+   ],
+   "about": "A small town on the Indian River.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "chicago"
+  ],
+  [
+   3,
+   null,
+   "chicago"
+  ],
+  [
+   4,
+   null,
+   "chicago"
+  ],
+  [
+   4,
+   "We’d wired ahead for rooms",
+   "augustine"
+  ],
+  [
+   4,
+   "The Poinciana station’s a couple hundred yards",
+   "palmbeach"
+  ],
+  [
+   5,
+   null,
+   "chicago"
+  ],
+  [
+   5,
+   "landed my entire party at the dock",
+   "chicago"
+  ],
+  [
+   5,
+   "We landed and walked up the highest hill",
+   "stjoe"
+  ],
+  [
+   6,
+   null,
+   "chicago"
+  ],
+  [
+   7,
+   null,
+   "chicago"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "I thought we was in Venice",
+   [
+    "chicago",
+    "cairo",
+    "jacksonville",
+    "augustine",
+    "palmbeach"
+   ],
+   "The train south"
+  ],
+  [
+   4,
+   "At nine o’clock next mornin’ the good ship",
+   [
+    "palmbeach",
+    "fortpierce"
+   ],
+   "Up the river by boat"
+  ],
+  [
+   5,
+   "landed my entire party at the dock",
+   [
+    "chicago",
+    "stjoe"
+   ],
+   "Across Lake Michigan"
+  ]
+ ],
+ "mentions": []
+}

@@ -1,0 +1,317 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The road from Quercy to Paris and back.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the old roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "caylus",
+ "author": "Weyman",
+ "view": {
+  "center": [
+   1.8,
+   46.4
+  ],
+  "zoom": 5,
+  "minZoom": 4,
+  "maxBounds": [
+   [
+    -8,
+    39
+   ],
+   [
+    12,
+    53
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "caylus",
+   "name": "Caylus",
+   "lat": 44.236,
+   "lon": 1.772,
+   "region": "Quercy",
+   "about": "A castle on a rock above its little town: the narrator’s home.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0006",
+    "c003-p0009",
+    "c004-p0001",
+    "c005-p0013",
+    "c006-p0003",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0003",
+    "c010-p0017",
+    "c011-p0037",
+    "c012-p0002",
+    "c013-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cahors",
+   "name": "Cahors",
+   "lat": 44.448,
+   "lon": 1.441,
+   "region": "Quercy",
+   "about": "The chief town of Quercy, in a loop of the river Lot.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0034",
+    "c004-p0002",
+    "c010-p0046",
+    "c012-p0014",
+    "c013-p0033"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "st-antonin",
+   "name": "St. Antonin",
+   "lat": 44.152,
+   "lon": 1.755,
+   "region": "Quercy",
+   "about": "A small town near Caylus.",
+   "named": [
+    "c002-p0013"
+   ],
+   "first": "c002-p0013"
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.604,
+   "lon": 1.444,
+   "region": "Elsewhere in France",
+   "about": "The great city of the south.",
+   "named": [
+    "c002-p0019"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.493,
+   "lon": -1.475,
+   "region": "Elsewhere in France",
+   "about": "Where the Vicomte has gone to see the peace enforced.",
+   "named": [
+    "c002-p0015",
+    "c003-p0005",
+    "c010-p0017"
+   ],
+   "first": "c002-p0015"
+  },
+  {
+   "id": "limoges",
+   "name": "Limoges",
+   "lat": 45.834,
+   "lon": 1.262,
+   "region": "The road",
+   "about": "A change of horses on the way.",
+   "named": [
+    "c004-p0006",
+    "c012-p0027"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "chateauroux",
+   "name": "Châteauroux",
+   "lat": 46.81,
+   "lon": 1.691,
+   "region": "The road",
+   "about": "Where the brothers get news of the Vidame.",
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "orleans",
+   "name": "Orléans",
+   "lat": 47.903,
+   "lon": 1.909,
+   "region": "The road",
+   "about": "On the Loire, the last great city before Paris.",
+   "named": [
+    "c004-p0011"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "angerville",
+   "name": "Angerville",
+   "lat": 48.309,
+   "lon": 2.0,
+   "region": "The road",
+   "about": "An inn about forty miles short of Paris.",
+   "named": [
+    "c004-p0011"
+   ],
+   "first": "c004-p0011"
+  },
+  {
+   "id": "etampes",
+   "name": "Étampes",
+   "lat": 48.435,
+   "lon": 2.162,
+   "region": "The road",
+   "about": "A halt for lunch and a horseshoe.",
+   "named": [
+    "c004-p0085",
+    "c010-p0074"
+   ],
+   "first": "c004-p0085"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.347,
+   "region": "Paris",
+   "about": "The capital, crowded for the royal wedding.",
+   "major": true,
+   "named": [
+    "c002-p0015",
+    "c003-p0005",
+    "c004-h",
+    "c005-p0013",
+    "c006-p0011",
+    "c007-p0001",
+    "c008-p0018",
+    "c009-p0017",
+    "c010-p0044",
+    "c011-p0053",
+    "c012-p0004",
+    "c013-p0028"
+   ],
+   "first": "c002-p0015"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "caylus"
+  },
+  {
+   "at": "c002-p0013",
+   "kind": "mention",
+   "place": "st-antonin"
+  },
+  {
+   "at": "c002-p0015",
+   "kind": "mention",
+   "place": "bayonne"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "toulouse"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "caylus",
+    "cahors"
+   ],
+   "label": "Caylus to Cahors"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "cahors"
+  },
+  {
+   "at": "c004-p0011",
+   "kind": "route",
+   "route": [
+    "cahors",
+    "limoges",
+    "chateauroux",
+    "orleans",
+    "angerville"
+   ],
+   "label": "North by Limoges and Orléans"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "scene",
+   "place": "angerville"
+  },
+  {
+   "at": "c004-p0085",
+   "kind": "route",
+   "route": [
+    "angerville",
+    "etampes",
+    "paris"
+   ],
+   "label": "Into Paris"
+  },
+  {
+   "at": "c004-p0086",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c012-p0056",
+   "kind": "route",
+   "route": [
+    "paris",
+    "limoges",
+    "cahors"
+   ],
+   "label": "South to Quercy"
+  },
+  {
+   "at": "c012-p0067",
+   "kind": "scene",
+   "place": "cahors"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "route",
+   "route": [
+    "cahors",
+    "caylus"
+   ],
+   "label": "Home over the hills"
+  },
+  {
+   "at": "c013-p0025",
+   "kind": "scene",
+   "place": "caylus"
+  }
+ ]
+}

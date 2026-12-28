@@ -1,0 +1,492 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Manila, the lake country, and the places the story reaches.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; San Diego is invented and placed at Calamba; routes are drawn by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "binondo",
+ "author": "Rizal",
+ "view": {
+  "center": [
+   121.08,
+   14.38
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "binondo",
+   "name": "Binondo",
+   "lat": 14.6,
+   "lon": 120.975,
+   "region": "Manila",
+   "about": "The merchants’ district across the Pasig from the walled city. Capitan Tiago lives here.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c007-p0001",
+    "c009-p0005",
+    "c010-p0018",
+    "c063-p0007"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "intramuros",
+   "name": "Intramuros (the Walled City)",
+   "lat": 14.59,
+   "lon": 120.975,
+   "region": "Manila",
+   "about": "The old Spanish city within stone walls: government, cathedral, and the houses of the religious orders.",
+   "major": true,
+   "named": [
+    "c001-p0088",
+    "c004-p0001",
+    "c062-p0072"
+   ],
+   "first": "c001-p0088"
+  },
+  {
+   "id": "fort",
+   "name": "Fort Santiago",
+   "lat": 14.595,
+   "lon": 120.97,
+   "region": "Manila",
+   "about": "The Spanish citadel at the mouth of the Pasig, used as a prison.",
+   "named": [
+    "c001-p0088",
+    "c062-p0106"
+   ],
+   "first": "c001-p0088"
+  },
+  {
+   "id": "bagumbayan",
+   "name": "Bagumbayan field",
+   "lat": 14.582,
+   "lon": 120.978,
+   "region": "Manila",
+   "about": "Open ground outside the walls where political prisoners were executed. It is now Rizal Park.",
+   "named": [
+    "c001-p0082",
+    "c008-p0005",
+    "c011-p0010",
+    "c023-p0064",
+    "c062-p0002"
+   ],
+   "first": "c001-p0082"
+  },
+  {
+   "id": "tondo",
+   "name": "Tondo",
+   "lat": 14.617,
+   "lon": 120.967,
+   "region": "Manila",
+   "about": "A crowded district north of Binondo. Capitan Tinong lives here.",
+   "named": [
+    "c001-p0087",
+    "c005-p0024",
+    "c023-p0033",
+    "c029-p0007",
+    "c062-p0026"
+   ],
+   "first": "c001-p0087"
+  },
+  {
+   "id": "santacruz",
+   "name": "Santa Cruz",
+   "lat": 14.608,
+   "lon": 120.981,
+   "region": "Manila",
+   "about": "A district next to Binondo, known for its carvers and craftsmen.",
+   "approx": true,
+   "named": [
+    "c009-p0008",
+    "c029-p0012",
+    "c031-p0023",
+    "c045-p0012"
+   ],
+   "first": "c009-p0008"
+  },
+  {
+   "id": "ermita",
+   "name": "Ermita",
+   "lat": 14.583,
+   "lon": 120.984,
+   "region": "Manila",
+   "about": "A district south of the walls.",
+   "named": [
+    "c011-p0012"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "sampaloc",
+   "name": "Sampaloc",
+   "lat": 14.61,
+   "lon": 120.996,
+   "region": "Manila",
+   "about": "A district northeast of the walls.",
+   "named": [
+    "c054-p0005"
+   ],
+   "first": "c054-p0005"
+  },
+  {
+   "id": "mandaluyong",
+   "name": "Mandaluyong",
+   "lat": 14.579,
+   "lon": 121.034,
+   "region": "Around Manila",
+   "about": "A village up the Pasig from the city.",
+   "named": [
+    "c064-p0001"
+   ],
+   "first": "c064-p0001"
+  },
+  {
+   "id": "malapad",
+   "name": "Malapad-na-bato",
+   "lat": 14.555,
+   "lon": 121.066,
+   "region": "Around Manila",
+   "about": "“Wide rock,” a landmark and guard post on the upper Pasig.",
+   "approx": true,
+   "named": [
+    "c064-p0033"
+   ],
+   "first": "c064-p0001"
+  },
+  {
+   "id": "obando",
+   "name": "Obando",
+   "lat": 14.71,
+   "lon": 120.937,
+   "region": "Around Manila",
+   "about": "A town north of Manila famous for its dancing festival.",
+   "named": [
+    "c009-p0019"
+   ],
+   "first": "c009-p0019"
+  },
+  {
+   "id": "malabon",
+   "name": "Malabon",
+   "lat": 14.662,
+   "lon": 120.957,
+   "region": "Around Manila",
+   "about": "A town just north of Manila, home of Capitan Tiago’s family.",
+   "named": [
+    "c009-p0018",
+    "c010-p0005",
+    "c023-p0035",
+    "c067-p0003"
+   ],
+   "first": "c009-p0018"
+  },
+  {
+   "id": "antipolo",
+   "name": "Antipolo",
+   "lat": 14.586,
+   "lon": 121.176,
+   "region": "Around Manila",
+   "about": "Hill town with the shrine of the Virgin of Peace and Prosperous Voyages, a great place of pilgrimage.",
+   "named": [
+    "c004-p0006",
+    "c009-p0007",
+    "c010-p0024",
+    "c039-p0012",
+    "c045-p0056",
+    "c047-p0001",
+    "c058-p0009",
+    "c062-p0027",
+    "c063-p0004",
+    "c067-p0003"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "lake",
+   "name": "Laguna de Bay",
+   "lat": 14.36,
+   "lon": 121.23,
+   "region": "The lake country",
+   "about": "The great lake southeast of Manila, joined to the sea by the Pasig River.",
+   "major": true,
+   "named": [
+    "c001-p0052",
+    "c068-p0066"
+   ],
+   "first": "c001-p0052"
+  },
+  {
+   "id": "sandiego",
+   "name": "San Diego",
+   "lat": 14.212,
+   "lon": 121.165,
+   "region": "The lake country",
+   "about": "The town of the story, on the lake shore. Rizal invented the name; it is usually read as his own town of Calamba, where this pin stands.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0020",
+    "c005-p0025",
+    "c009-p0005",
+    "c010-p0005",
+    "c013-p0001",
+    "c014-p0008",
+    "c015-p0003",
+    "c016-p0032",
+    "c023-p0016",
+    "c025-p0001",
+    "c031-p0011",
+    "c032-p0014",
+    "c034-p0007",
+    "c035-p0026",
+    "c040-p0005",
+    "c041-p0017",
+    "c043-p0001",
+    "c048-p0037",
+    "c049-p0002",
+    "c066-p0024",
+    "c067-p0003"
+   ],
+   "first": "c004-p0020"
+  },
+  {
+   "id": "losbanos",
+   "name": "Los Baños",
+   "lat": 14.17,
+   "lon": 121.222,
+   "region": "The lake country",
+   "about": "A lakeside town known for its hot springs.",
+   "named": [
+    "c054-p0037"
+   ],
+   "first": "c054-p0037"
+  },
+  {
+   "id": "pakil",
+   "name": "Pakil",
+   "lat": 14.381,
+   "lon": 121.478,
+   "region": "The lake country",
+   "about": "A town on the far shore, known for a lively devotion to the Virgin.",
+   "named": [
+    "c009-p0019"
+   ],
+   "first": "c009-p0019"
+  },
+  {
+   "id": "paete",
+   "name": "Paete",
+   "lat": 14.364,
+   "lon": 121.482,
+   "region": "The lake country",
+   "about": "A town of woodcarvers.",
+   "named": [
+    "c009-p0010"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "tanauan",
+   "name": "Tanauan",
+   "lat": 14.086,
+   "lon": 121.15,
+   "region": "Batangas",
+   "about": "A town in Batangas, south of the lake.",
+   "named": [
+    "c029-p0012",
+    "c031-p0008"
+   ],
+   "first": "c029-p0012"
+  },
+  {
+   "id": "lipa",
+   "name": "Lipa",
+   "lat": 13.941,
+   "lon": 121.163,
+   "region": "Batangas",
+   "about": "A town in Batangas, then rich from coffee.",
+   "named": [
+    "c009-p0010",
+    "c029-p0012",
+    "c067-p0006"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "batangas",
+   "name": "Batangas",
+   "lat": 13.757,
+   "lon": 121.058,
+   "region": "Batangas",
+   "about": "The province, and its capital town, south of the lake country.",
+   "named": [
+    "c001-p0052",
+    "c029-p0012",
+    "c031-p0006",
+    "c037-p0040",
+    "c044-p0005",
+    "c045-p0027"
+   ],
+   "first": "c001-p0052"
+  },
+  {
+   "id": "marianas",
+   "name": "The Marianas",
+   "lat": 13.45,
+   "lon": 144.78,
+   "region": "Far away",
+   "about": "Pacific islands about 1,500 miles east, used by Spain as a place of exile.",
+   "named": []
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "lat": 40.417,
+   "lon": -3.703,
+   "region": "Far away",
+   "about": "The capital of Spain. Rizal and many young Filipinos studied there.",
+   "named": [
+    "c001-p0059",
+    "c004-p0014",
+    "c007-p0026",
+    "c009-p0008",
+    "c011-p0007",
+    "c012-p0009",
+    "c028-p0043",
+    "c037-p0037",
+    "c040-p0041",
+    "c042-p0015",
+    "c045-p0042",
+    "c048-p0025",
+    "c052-p0018"
+   ],
+   "first": "c001-p0059"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "binondo"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "route",
+   "route": [
+    "binondo",
+    "sandiego"
+   ],
+   "label": "Ibarra drives to San Diego"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "sandiego"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "scene",
+   "place": "sandiego"
+  },
+  {
+   "at": "c052-p0001",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "sandiego"
+  },
+  {
+   "at": "c054-p0037",
+   "kind": "mention",
+   "place": "losbanos"
+  },
+  {
+   "at": "c062-p0001",
+   "kind": "scene",
+   "place": "tondo"
+  },
+  {
+   "at": "c062-p0002",
+   "kind": "mention",
+   "place": "bagumbayan"
+  },
+  {
+   "at": "c063-p0001",
+   "kind": "scene",
+   "place": "binondo"
+  },
+  {
+   "at": "c064-p0001",
+   "kind": "route",
+   "route": [
+    "binondo",
+    "mandaluyong",
+    "malapad",
+    "lake"
+   ],
+   "label": "By boat up the Pasig to the lake"
+  },
+  {
+   "at": "c064-p0004",
+   "kind": "scene",
+   "place": "lake"
+  },
+  {
+   "at": "c065-h",
+   "kind": "scene",
+   "place": "binondo"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "sandiego"
+  },
+  {
+   "at": "c067-p0034",
+   "kind": "scene",
+   "place": "intramuros"
+  }
+ ]
+}

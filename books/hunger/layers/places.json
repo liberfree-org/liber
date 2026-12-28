@@ -1,0 +1,969 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The narrator’s walks through Christiania, street by street. Choose Today on the map to see the modern streets.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several streets have been renamed or rebuilt, and uncertain spots are marked.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "saviour",
+ "author": "Hamsun",
+ "view": {
+  "center": [
+   10.743,
+   59.916
+  ],
+  "zoom": 12.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 14,
+  "overviewZoom": 12.6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hammersborg",
+   "name": "Hammersborg (the first attic)",
+   "lat": 59.9172,
+   "lon": 10.7465,
+   "region": "Center",
+   "about": "The hill just north of the center where the narrator’s first attic is. The house is not identified, so the spot is a guess.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0252"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "saviour",
+   "name": "Our Saviour’s Church",
+   "lat": 59.9127,
+   "lon": 10.7461,
+   "region": "Center",
+   "about": "Now Oslo Cathedral. Its clock tells the narrator the time, and its benches give him somewhere to sit.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0012",
+    "c003-p0169",
+    "c005-p0183"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "stortorvet",
+   "name": "The marketplace (Stortorvet)",
+   "lat": 59.9131,
+   "lon": 10.7452,
+   "region": "Center",
+   "about": "The main market square, with its fountain, stalls, and the cake woman by the chemist’s.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0012",
+    "c003-p0193",
+    "c004-p0217",
+    "c005-p0205"
+   ],
+   "first": "c002-p0012"
+  },
+  {
+   "id": "cemetery",
+   "name": "Our Saviour’s Cemetery",
+   "lat": 59.9215,
+   "lon": 10.7432,
+   "region": "Center",
+   "about": "A burial ground north of the center with quiet seats. It is still there.",
+   "zoom": 14,
+   "named": [
+    "c002-p0194"
+   ],
+   "first": "c002-p0194"
+  },
+  {
+   "id": "grensen",
+   "name": "Grensen",
+   "lat": 59.9147,
+   "lon": 10.7428,
+   "region": "Center",
+   "about": "A shopping street between the market and the west end.",
+   "zoom": 15,
+   "named": [
+    "c002-p0014",
+    "c004-p0222"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "pilestredet",
+   "name": "Pilestredet",
+   "lat": 59.918,
+   "lon": 10.7375,
+   "region": "Center",
+   "about": "The street of the first pawnbroker.",
+   "zoom": 14,
+   "named": [
+    "c002-p0025",
+    "c003-p0186"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "karljohan",
+   "name": "Karl Johan Street",
+   "lat": 59.9133,
+   "lon": 10.7405,
+   "region": "Center",
+   "about": "The main avenue, from the railway station to the Royal Palace.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0065",
+    "c004-p0033",
+    "c005-p0065"
+   ],
+   "first": "c002-p0047"
+  },
+  {
+   "id": "palace",
+   "name": "The Royal Palace and park",
+   "lat": 59.917,
+   "lon": 10.7275,
+   "region": "Center",
+   "about": "The palace stands on a rise at the top of Karl Johan Street, with a public park around it.",
+   "zoom": 14,
+   "named": [
+    "c002-p0037",
+    "c004-p0031"
+   ],
+   "first": "c002-p0037"
+  },
+  {
+   "id": "students",
+   "name": "The Students’ Grove",
+   "lat": 59.9145,
+   "lon": 10.7352,
+   "region": "Center",
+   "about": "The strip of park along Karl Johan Street below the university, where the band played.",
+   "zoom": 15,
+   "named": [
+    "c002-p0075"
+   ],
+   "first": "c002-p0075"
+  },
+  {
+   "id": "storting",
+   "name": "The Storting",
+   "lat": 59.913,
+   "lon": 10.7401,
+   "region": "Center",
+   "about": "Norway’s parliament building and the square in front of it.",
+   "zoom": 15,
+   "named": [
+    "c002-p0224",
+    "c004-p0036"
+   ],
+   "first": "c002-p0224"
+  },
+  {
+   "id": "tivoli",
+   "name": "Tivoli gardens",
+   "lat": 59.9135,
+   "lon": 10.734,
+   "region": "Center",
+   "about": "A pleasure garden with a theater and a small menagerie, long since gone. The position is approximate.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c002-p0052",
+    "c003-p0077",
+    "c004-p0138"
+   ],
+   "first": "c002-p0052"
+  },
+  {
+   "id": "university_st",
+   "name": "Universitetsgata",
+   "lat": 59.916,
+   "lon": 10.7372,
+   "region": "Center",
+   "about": "The street running from Karl Johan toward St. Olav’s Place.",
+   "zoom": 15,
+   "named": [
+    "c002-p0053",
+    "c004-p0154"
+   ],
+   "first": "c002-p0053"
+  },
+  {
+   "id": "olav",
+   "name": "St. Olav’s Place",
+   "lat": 59.9178,
+   "lon": 10.7395,
+   "region": "Center",
+   "about": "A small square with a fountain. No. 2 is where the two ladies live.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0053",
+    "c004-p0125"
+   ],
+   "first": "c002-p0053"
+  },
+  {
+   "id": "tordenskiold",
+   "name": "Tordenskiolds gate",
+   "lat": 59.9127,
+   "lon": 10.736,
+   "region": "Center",
+   "about": "Where the young painter Bartel lives.",
+   "zoom": 15,
+   "named": [
+    "c002-p0224"
+   ],
+   "first": "c002-p0224"
+  },
+  {
+   "id": "akersgata",
+   "name": "Akersgata",
+   "lat": 59.9143,
+   "lon": 10.7427,
+   "region": "Center",
+   "about": "A central street.",
+   "zoom": 15,
+   "named": [
+    "c002-p0197"
+   ],
+   "first": "c002-p0197"
+  },
+  {
+   "id": "kirkegata",
+   "name": "Kirkegata",
+   "lat": 59.9108,
+   "lon": 10.7434,
+   "region": "Center",
+   "about": "A street running from the market toward the fortress.",
+   "zoom": 15,
+   "named": [
+    "c002-p0214",
+    "c005-p0137"
+   ],
+   "first": "c002-p0214"
+  },
+  {
+   "id": "fortress",
+   "name": "Akershus fortress",
+   "lat": 59.9075,
+   "lon": 10.7362,
+   "region": "Center",
+   "about": "The old castle on the harbor, with benches near the water.",
+   "zoom": 14,
+   "named": [
+    "c002-p0214",
+    "c005-p0137"
+   ],
+   "first": "c002-p0214"
+  },
+  {
+   "id": "harbor",
+   "name": "The harbor and quays",
+   "lat": 59.9083,
+   "lon": 10.7445,
+   "region": "Center",
+   "about": "Where the steamers and barques lie, and where the narrator goes to sit.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c003-p0007",
+    "c004-p0005",
+    "c005-p0028"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "station",
+   "name": "The railway station",
+   "lat": 59.9108,
+   "lon": 10.752,
+   "region": "Center",
+   "about": "The eastern railway station and its square, at the foot of Karl Johan Street.",
+   "zoom": 14,
+   "named": [
+    "c002-p0239",
+    "c003-p0004",
+    "c004-p0305",
+    "c005-p0065"
+   ],
+   "first": "c002-p0239"
+  },
+  {
+   "id": "youngs",
+   "name": "Young’s Market (Youngstorget)",
+   "lat": 59.9147,
+   "lon": 10.7493,
+   "region": "Center",
+   "about": "A market square with butchers’ stalls under arcades.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0103",
+    "c004-p0293"
+   ],
+   "first": "c003-p0103"
+  },
+  {
+   "id": "townhall",
+   "name": "The Town Hall and police station",
+   "lat": 59.9154,
+   "lon": 10.7486,
+   "region": "Center",
+   "about": "Probably the courthouse and police station at Møllergata 19, by Young’s Market. The narrator sleeps in a cell at the guardhouse.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c002-p0167",
+    "c003-p0004",
+    "c004-p0282"
+   ],
+   "first": "c002-p0167"
+  },
+  {
+   "id": "moller",
+   "name": "Møllergata",
+   "lat": 59.917,
+   "lon": 10.7495,
+   "region": "Center",
+   "about": "A street running north from the market.",
+   "zoom": 15,
+   "named": [
+    "c002-p0283",
+    "c003-p0028"
+   ],
+   "first": "c002-p0283"
+  },
+  {
+   "id": "torvgata",
+   "name": "Torvgata",
+   "lat": 59.9157,
+   "lon": 10.751,
+   "region": "Center",
+   "about": "Market Street, leading north from Stortorvet.",
+   "zoom": 15,
+   "named": [
+    "c002-p0299",
+    "c004-p0278"
+   ],
+   "first": "c002-p0299"
+  },
+  {
+   "id": "tollbod",
+   "name": "Tollbugata",
+   "lat": 59.9105,
+   "lon": 10.7462,
+   "region": "Center",
+   "about": "The Custom House Street, near the harbor.",
+   "zoom": 15,
+   "named": [
+    "c003-p0133"
+   ],
+   "first": "c003-p0133"
+  },
+  {
+   "id": "berntankers",
+   "name": "Bernt Ankers gate",
+   "lat": 59.917,
+   "lon": 10.7523,
+   "region": "Center",
+   "about": "Where the narrator goes looking for Hans Pauli.",
+   "zoom": 15,
+   "named": [
+    "c003-p0137"
+   ],
+   "first": "c003-p0137"
+  },
+  {
+   "id": "groenland",
+   "name": "Grønlandsleiret",
+   "lat": 59.912,
+   "lon": 10.766,
+   "region": "East",
+   "about": "The main street of Grønland, where Christie the grocer trades.",
+   "zoom": 14,
+   "named": [
+    "c002-p0146"
+   ],
+   "first": "c002-p0146"
+  },
+  {
+   "id": "gronland",
+   "name": "Grønland",
+   "lat": 59.9125,
+   "lon": 10.7615,
+   "region": "East",
+   "about": "A working-class district east of the Aker river, with its own church.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c004-p0249"
+   ],
+   "first": "c004-p0249"
+  },
+  {
+   "id": "vaterland",
+   "name": "Vaterland",
+   "lat": 59.9127,
+   "lon": 10.756,
+   "region": "East",
+   "about": "A poor quarter by the river, near the station.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0229",
+    "c005-p0003"
+   ],
+   "first": "c003-p0229"
+  },
+  {
+   "id": "tomtegaden",
+   "name": "Tomtegata",
+   "lat": 59.9107,
+   "lon": 10.7538,
+   "region": "East",
+   "about": "The lodging house for travelers is entered from here. The street has gone.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c004-p0231",
+    "c005-p0170"
+   ],
+   "first": "c004-p0231"
+  },
+  {
+   "id": "vognmand",
+   "name": "Vognmannsgata",
+   "lat": 59.9117,
+   "lon": 10.7549,
+   "region": "East",
+   "about": "The street behind the lodging house.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c004-p0247",
+    "c005-p0025"
+   ],
+   "first": "c004-p0247"
+  },
+  {
+   "id": "homansbyen",
+   "name": "Homansbyen",
+   "lat": 59.9215,
+   "lon": 10.7262,
+   "region": "North and west",
+   "about": "A district behind the Palace Park where students lodged.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c003-p0128"
+   ],
+   "first": "c003-p0128"
+  },
+  {
+   "id": "haegdehaugen",
+   "name": "Hegdehaugen",
+   "lat": 59.924,
+   "lon": 10.7275,
+   "region": "North and west",
+   "about": "A district northwest of the center, where the narrator once had a good room.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c002-p0217"
+   ],
+   "first": "c002-p0217"
+  },
+  {
+   "id": "majorstuen",
+   "name": "Majorstuen",
+   "lat": 59.9296,
+   "lon": 10.7148,
+   "region": "North and west",
+   "about": "Then at the edge of town, on the way to the woods.",
+   "zoom": 13,
+   "named": [
+    "c002-p0232"
+   ],
+   "first": "c002-p0232"
+  },
+  {
+   "id": "bogstad",
+   "name": "Bogstad woods",
+   "lat": 59.965,
+   "lon": 10.645,
+   "region": "North and west",
+   "about": "Forest northwest of the city, where the narrator sleeps under a blanket.",
+   "zoom": 12,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0232"
+   ],
+   "first": "c002-p0232"
+  },
+  {
+   "id": "ullevaal",
+   "name": "Ullevålsveien",
+   "lat": 59.9228,
+   "lon": 10.744,
+   "region": "North and west",
+   "about": "A road running north past the cemetery.",
+   "zoom": 14,
+   "named": [
+    "c002-p0197",
+    "c004-p0222"
+   ],
+   "first": "c002-p0197"
+  },
+  {
+   "id": "hanshaugen",
+   "name": "St. Hans’ Hill",
+   "lat": 59.9268,
+   "lon": 10.7428,
+   "region": "North and west",
+   "about": "St. Hanshaugen, a hill park north of the center.",
+   "zoom": 14,
+   "named": [
+    "c002-p0197",
+    "c004-p0059"
+   ],
+   "first": "c002-p0197"
+  },
+  {
+   "id": "sagene",
+   "name": "Sagene",
+   "lat": 59.937,
+   "lon": 10.755,
+   "region": "North and west",
+   "about": "Sawmill and factory district by the river, then half countryside.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c002-p0197"
+   ],
+   "first": "c002-p0197"
+  },
+  {
+   "id": "drammensveien",
+   "name": "Drammensveien",
+   "lat": 59.915,
+   "lon": 10.715,
+   "region": "North and west",
+   "about": "The road west toward Drammen.",
+   "zoom": 14,
+   "named": [
+    "c005-p0064"
+   ],
+   "first": "c005-p0064"
+  },
+  {
+   "id": "drammen",
+   "name": "Drammen",
+   "lat": 59.744,
+   "lon": 10.2045,
+   "region": "Far",
+   "about": "A river town southwest of the capital.",
+   "zoom": 9,
+   "named": [
+    "c002-p0019"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "holmestrand",
+   "name": "Holmestrand",
+   "lat": 59.49,
+   "lon": 10.315,
+   "region": "Far",
+   "about": "A town on the west side of the Oslo fjord.",
+   "zoom": 8,
+   "named": [
+    "c004-p0299"
+   ],
+   "first": "c004-p0299"
+  },
+  {
+   "id": "veblungsnes",
+   "name": "Veblungsnes",
+   "lat": 62.564,
+   "lon": 7.676,
+   "region": "Far",
+   "about": "A village in Romsdal, western Norway.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c004-p0301"
+   ],
+   "first": "c004-p0301"
+  },
+  {
+   "id": "jotunheimen",
+   "name": "Jotunheimen",
+   "lat": 61.6,
+   "lon": 8.4,
+   "region": "Far",
+   "about": "Norway’s highest mountains.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c003-p0236"
+   ],
+   "first": "c003-p0236"
+  },
+  {
+   "id": "archangel",
+   "name": "Arkhangelsk",
+   "lat": 64.54,
+   "lon": 40.54,
+   "region": "Far",
+   "about": "A Russian port on the White Sea.",
+   "zoom": 4,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.55,
+   "lon": 9.99,
+   "region": "Far",
+   "about": "The great German port.",
+   "zoom": 4,
+   "named": [
+    "c004-p0134"
+   ],
+   "first": "c004-p0134"
+  },
+  {
+   "id": "leeds",
+   "name": "Leeds",
+   "lat": 53.8,
+   "lon": -1.55,
+   "region": "Far",
+   "about": "An English inland city. A ship could not sail there, which has puzzled readers; an earlier English version printed Leith, Edinburgh’s port.",
+   "zoom": 5,
+   "named": [
+    "c005-p0220"
+   ],
+   "first": "c005-p0220"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "Far",
+   "about": "A port in southern Spain.",
+   "zoom": 4,
+   "named": [
+    "c005-p0220"
+   ],
+   "first": "c005-p0220"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "hammersborg"
+  },
+  {
+   "at": "c002-p0012",
+   "kind": "scene",
+   "place": "stortorvet"
+  },
+  {
+   "at": "c002-p0012",
+   "kind": "mention",
+   "place": "saviour"
+  },
+  {
+   "at": "c002-p0014",
+   "kind": "scene",
+   "place": "grensen"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "drammen"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "scene",
+   "place": "pilestredet"
+  },
+  {
+   "at": "c002-p0037",
+   "kind": "scene",
+   "place": "palace"
+  },
+  {
+   "at": "c002-p0047",
+   "kind": "scene",
+   "place": "karljohan"
+  },
+  {
+   "at": "c002-p0055",
+   "kind": "scene",
+   "place": "olav"
+  },
+  {
+   "at": "c002-p0057",
+   "kind": "route",
+   "route": [
+    "olav",
+    "pilestredet"
+   ],
+   "label": "Back to the pawnshop"
+  },
+  {
+   "at": "c002-p0075",
+   "kind": "mention",
+   "place": "students"
+  },
+  {
+   "at": "c002-p0146",
+   "kind": "mention",
+   "place": "groenland"
+  },
+  {
+   "at": "c002-p0147",
+   "kind": "scene",
+   "place": "hammersborg"
+  },
+  {
+   "at": "c002-p0167",
+   "kind": "mention",
+   "place": "townhall"
+  },
+  {
+   "at": "c002-p0175",
+   "kind": "scene",
+   "place": "stortorvet"
+  },
+  {
+   "at": "c002-p0194",
+   "kind": "scene",
+   "place": "cemetery"
+  },
+  {
+   "at": "c002-p0197",
+   "kind": "scene",
+   "place": "hanshaugen"
+  },
+  {
+   "at": "c002-p0197",
+   "kind": "mention",
+   "place": "akersgata"
+  },
+  {
+   "at": "c002-p0214",
+   "kind": "scene",
+   "place": "fortress"
+  },
+  {
+   "at": "c002-p0224",
+   "kind": "mention",
+   "place": "storting"
+  },
+  {
+   "at": "c002-p0232",
+   "kind": "scene",
+   "place": "majorstuen"
+  },
+  {
+   "at": "c002-p0232",
+   "kind": "scene",
+   "place": "bogstad"
+  },
+  {
+   "at": "c002-p0232",
+   "kind": "route",
+   "route": [
+    "haegdehaugen",
+    "majorstuen",
+    "bogstad"
+   ],
+   "label": "Out to the woods for the night"
+  },
+  {
+   "at": "c002-p0245",
+   "kind": "scene",
+   "place": "groenland"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "station"
+  },
+  {
+   "at": "c003-p0050",
+   "kind": "scene",
+   "place": "townhall"
+  },
+  {
+   "at": "c003-p0103",
+   "kind": "scene",
+   "place": "youngs"
+  },
+  {
+   "at": "c003-p0128",
+   "kind": "scene",
+   "place": "homansbyen"
+  },
+  {
+   "at": "c003-p0134",
+   "kind": "scene",
+   "place": "tollbod"
+  },
+  {
+   "at": "c003-p0138",
+   "kind": "scene",
+   "place": "berntankers"
+  },
+  {
+   "at": "c003-p0150",
+   "kind": "scene",
+   "place": "harbor"
+  },
+  {
+   "at": "c003-p0236",
+   "kind": "mention",
+   "place": "jotunheimen"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "archangel"
+  },
+  {
+   "at": "c004-p0031",
+   "kind": "scene",
+   "place": "palace"
+  },
+  {
+   "at": "c004-p0119",
+   "kind": "scene",
+   "place": "karljohan"
+  },
+  {
+   "at": "c004-p0119",
+   "kind": "route",
+   "route": [
+    "hammersborg",
+    "karljohan",
+    "university_st",
+    "olav"
+   ],
+   "label": "The walk home with the lady in black"
+  },
+  {
+   "at": "c004-p0134",
+   "kind": "mention",
+   "place": "hamburg"
+  },
+  {
+   "at": "c004-p0164",
+   "kind": "scene",
+   "place": "olav"
+  },
+  {
+   "at": "c004-p0222",
+   "kind": "scene",
+   "place": "ullevaal"
+  },
+  {
+   "at": "c004-p0245",
+   "kind": "scene",
+   "place": "tomtegaden"
+  },
+  {
+   "at": "c004-p0249",
+   "kind": "scene",
+   "place": "gronland"
+  },
+  {
+   "at": "c004-p0299",
+   "kind": "mention",
+   "place": "holmestrand"
+  },
+  {
+   "at": "c004-p0301",
+   "kind": "mention",
+   "place": "veblungsnes"
+  },
+  {
+   "at": "c004-p0324",
+   "kind": "scene",
+   "place": "olav"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "vaterland"
+  },
+  {
+   "at": "c005-p0064",
+   "kind": "mention",
+   "place": "drammensveien"
+  },
+  {
+   "at": "c005-p0137",
+   "kind": "scene",
+   "place": "fortress"
+  },
+  {
+   "at": "c005-p0139",
+   "kind": "scene",
+   "place": "harbor"
+  },
+  {
+   "at": "c005-p0139",
+   "kind": "scene",
+   "place": "harbor"
+  },
+  {
+   "at": "c005-p0220",
+   "kind": "mention",
+   "place": "leeds"
+  },
+  {
+   "at": "c005-p0220",
+   "kind": "mention",
+   "place": "cadiz"
+  }
+ ]
+}

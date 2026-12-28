@@ -1,0 +1,634 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The Atlantic liner, Lupin’s Paris, and the castles, railway, and coast of Normandy.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and lines between places are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Leblanc",
+ "start": "atlantic",
+ "trail": false,
+ "today": "world",
+ "view": {
+  "world": true,
+  "center": [
+   1.2,
+   49.2
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "sea",
+   "The crossing",
+   [
+    "Atlantic"
+   ]
+  ],
+  [
+   "normandy",
+   "Normandy",
+   [
+    "Normandy"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "atlantic",
+   "name": "The Provence at sea",
+   "lat": 49.0,
+   "lon": -14.0,
+   "region": "Atlantic",
+   "names": [
+    "La Provence"
+   ],
+   "about": "The liner, about 500 miles off the French coast on the second day out.",
+   "zoom": 4,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "region": "Atlantic",
+   "names": [
+    "America"
+   ],
+   "about": "Where the Provence docks, and where Ganimard is waiting.",
+   "zoom": 5,
+   "major": true
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.11,
+   "region": "Normandy",
+   "names": [
+    "Havre"
+   ],
+   "about": "The French port for the New York liners.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "malaquis",
+   "name": "Malaquis castle",
+   "lat": 49.45,
+   "lon": 0.83,
+   "region": "Normandy",
+   "names": [
+    "Malaquis"
+   ],
+   "about": "Baron Cahorn’s fortress on a rock in the Seine. It is invented, and placed here near Jumièges.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "jumieges",
+   "name": "Jumièges",
+   "lat": 49.432,
+   "lon": 0.819,
+   "region": "Normandy",
+   "names": [
+    "Jumieges"
+   ],
+   "about": "The ruined abbey on the Seine, linked to the castle by legend.",
+   "zoom": 7
+  },
+  {
+   "id": "caudebec",
+   "name": "Caudebec",
+   "lat": 49.526,
+   "lon": 0.726,
+   "region": "Normandy",
+   "names": [
+    "Caudebec"
+   ],
+   "about": "The riverside town where the baron finds his fisherman.",
+   "zoom": 7
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "Normandy",
+   "names": [
+    "Rouen"
+   ],
+   "about": "The chief city of upper Normandy, and the next stop for the train from Paris.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tunnel",
+   "name": "The tunnel before Rouen",
+   "lat": 49.4,
+   "lon": 1.1,
+   "region": "Normandy",
+   "names": [],
+   "about": "Where the train slows for repairs. The spot is approximate.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "darnetal",
+   "name": "Darnétal",
+   "lat": 49.445,
+   "lon": 1.153,
+   "region": "Normandy",
+   "names": [
+    "Darnétal"
+   ],
+   "about": "A station on the Rouen–Amiens line.",
+   "zoom": 7
+  },
+  {
+   "id": "buchy",
+   "name": "Montérolier-Buchy",
+   "lat": 49.6,
+   "lon": 1.36,
+   "region": "Normandy",
+   "names": [
+    "Buchy"
+   ],
+   "about": "The junction where the motor car beats the express.",
+   "zoom": 7
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.925,
+   "lon": 1.078,
+   "region": "Normandy",
+   "names": [
+    "Dieppe"
+   ],
+   "about": "A Channel port and seaside resort with a casino.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "arques",
+   "name": "Arques",
+   "lat": 49.881,
+   "lon": 1.127,
+   "region": "Normandy",
+   "names": [
+    "Arques"
+   ],
+   "about": "Site of Henry IV’s victory of 1589, and the forest near Thibermesnil.",
+   "zoom": 7
+  },
+  {
+   "id": "thiber",
+   "name": "Château de Thibermesnil",
+   "lat": 49.87,
+   "lon": 1.14,
+   "region": "Normandy",
+   "names": [
+    "Thibermesnil"
+   ],
+   "about": "Devanne’s castle, with its round tower and its secret. It is invented, and placed near Arques.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "sante",
+   "name": "The Santé prison",
+   "lat": 48.834,
+   "lon": 2.34,
+   "region": "Paris",
+   "names": [
+    "prison de la Santé",
+    "Prison de la Santé"
+   ],
+   "about": "The prison in southern Paris where Lupin is held.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "depot",
+   "name": "Palais de Justice and the Dépôt",
+   "lat": 48.856,
+   "lon": 2.345,
+   "region": "Paris",
+   "names": [
+    "Palais de Justice",
+    "Dépôt"
+   ],
+   "about": "The law courts and police holding cells on the Île de la Cité.",
+   "zoom": 7
+  },
+  {
+   "id": "saintmichel",
+   "name": "Pont Saint-Michel",
+   "lat": 48.8534,
+   "lon": 2.3445,
+   "region": "Paris",
+   "names": [
+    "bridge Saint Michel"
+   ],
+   "about": "A bridge over the Seine on the prison van’s road back from the law courts.",
+   "zoom": 7
+  },
+  {
+   "id": "soufflot",
+   "name": "Rue Soufflot",
+   "lat": 48.8466,
+   "lon": 2.343,
+   "region": "Paris",
+   "names": [
+    "rue Soufflot"
+   ],
+   "about": "A Left Bank street near the Panthéon, lined with cafés.",
+   "zoom": 7
+  },
+  {
+   "id": "bois",
+   "name": "Bois de Boulogne",
+   "lat": 48.852,
+   "lon": 2.252,
+   "region": "Paris",
+   "names": [
+    "Bois de Boulogne"
+   ],
+   "about": "The great park on the western edge of Paris, with its lakes and ponds.",
+   "zoom": 7
+  },
+  {
+   "id": "lazare",
+   "name": "Gare Saint-Lazare",
+   "lat": 48.877,
+   "lon": 2.325,
+   "region": "Paris",
+   "names": [
+    "Saint-Lazare station"
+   ],
+   "about": "The Paris station for trains to Rouen and Le Havre.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "faubourg",
+   "name": "Faubourg Saint-Germain",
+   "lat": 48.855,
+   "lon": 2.32,
+   "region": "Paris",
+   "names": [
+    "faubourg Saint-Germain"
+   ],
+   "about": "Home of the Dreux-Soubise and of much of the old nobility.",
+   "zoom": 7
+  },
+  {
+   "id": "maillot",
+   "name": "102 Boulevard Maillot",
+   "lat": 48.879,
+   "lon": 2.265,
+   "region": "Paris",
+   "names": [
+    "Boulevard Maillot",
+    "boulevard Maillot"
+   ],
+   "about": "The narrator’s little house at Neuilly, beside the Bois.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "grande-armee",
+   "name": "Avenue de la Grande-Armée",
+   "lat": 48.875,
+   "lon": 2.288,
+   "region": "Paris",
+   "names": [
+    "avenue de la Grande-Armée"
+   ],
+   "about": "Where the Imberts have their mansion.",
+   "zoom": 7
+  },
+  {
+   "id": "montmartre",
+   "name": "Montmartre",
+   "lat": 48.886,
+   "lon": 2.34,
+   "region": "Paris",
+   "names": [
+    "Montmartre"
+   ],
+   "about": "The hill of cheap lodgings in the north of Paris.",
+   "zoom": 7
+  },
+  {
+   "id": "hoche",
+   "name": "Avenue Hoche",
+   "lat": 48.876,
+   "lon": 2.301,
+   "region": "Paris",
+   "names": [
+    "avenue Hoche"
+   ],
+   "about": "The Countess d’Andillot’s apartment is at number nine.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "monceau",
+   "name": "Parc Monceau",
+   "lat": 48.8797,
+   "lon": 2.309,
+   "region": "Paris",
+   "names": [
+    "Parc Monceau"
+   ],
+   "about": "A small elegant park near the countess’s house.",
+   "zoom": 7
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.52,
+   "lon": 6.63,
+   "region": "Beyond",
+   "names": [
+    "Lausanne"
+   ],
+   "about": "The Swiss city the Varin brothers come from.",
+   "zoom": 7
+  },
+  {
+   "id": "palermo",
+   "name": "Palermo",
+   "lat": 38.12,
+   "lon": 13.36,
+   "region": "Beyond",
+   "names": [
+    "Palermo"
+   ],
+   "about": "Where the count says he met the chevalier Floriani.",
+   "zoom": 7
+  },
+  {
+   "id": "morocco",
+   "name": "Morocco",
+   "lat": 34.0,
+   "lon": -6.8,
+   "region": "Beyond",
+   "names": [
+    "Morocco"
+   ],
+   "about": "Spoken of as Jean Daspry’s journey’s end.",
+   "zoom": 7,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "atlantic"
+  ],
+  [
+   1,
+   "As we approached the American shore",
+   "newyork"
+  ],
+  [
+   2,
+   null,
+   "malaquis"
+  ],
+  [
+   2,
+   "the baron approached the celebrated Ganimard",
+   "caudebec"
+  ],
+  [
+   2,
+   "It was shortly after noon when Ganimard entered",
+   "sante"
+  ],
+  [
+   3,
+   null,
+   "sante"
+  ],
+  [
+   3,
+   "about the centre of the bridge Saint Michel",
+   "saintmichel"
+  ],
+  [
+   3,
+   "Lupin strolled along the rue Soufflot",
+   "soufflot"
+  ],
+  [
+   3,
+   "An enormous crowd gathered at the court",
+   "depot"
+  ],
+  [
+   3,
+   "strolled into the Bois de Boulogne",
+   "bois"
+  ],
+  [
+   4,
+   null,
+   "lazare"
+  ],
+  [
+   4,
+   "We now entered a tunnel",
+   "tunnel"
+  ],
+  [
+   4,
+   "We arrived at the station. I gave her",
+   "rouen"
+  ],
+  [
+   4,
+   "We arrived at Darnétal",
+   "darnetal"
+  ],
+  [
+   4,
+   "We won the race by twenty lengths",
+   "buchy"
+  ],
+  [
+   5,
+   null,
+   "faubourg"
+  ],
+  [
+   6,
+   null,
+   "maillot"
+  ],
+  [
+   7,
+   null,
+   "grande-armee"
+  ],
+  [
+   7,
+   "in which he lived at Montmartre",
+   "montmartre"
+  ],
+  [
+   7,
+   "in the Imbert mansion",
+   "grande-armee"
+  ],
+  [
+   8,
+   null,
+   "hoche"
+  ],
+  [
+   8,
+   "a small room on the heights of Montmartre",
+   "montmartre"
+  ],
+  [
+   8,
+   "When they reached the Parc Monceau",
+   "monceau"
+  ],
+  [
+   9,
+   null,
+   "thiber"
+  ],
+  [
+   9,
+   "Devanne dropped the artist in front",
+   "dieppe"
+  ],
+  [
+   9,
+   "A half hour later the automobile",
+   "thiber"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "at a distance of five hundred miles",
+   [
+    "havre",
+    "atlantic",
+    "newyork"
+   ],
+   "The Provence’s crossing from Le Havre to New York"
+  ],
+  [
+   3,
+   "about the centre of the bridge Saint Michel",
+   [
+    "depot",
+    "saintmichel",
+    "soufflot",
+    "sante"
+   ],
+   "From the law courts to the Santé"
+  ],
+  [
+   4,
+   "We were now crossing the Seine",
+   [
+    "lazare",
+    "tunnel",
+    "rouen"
+   ],
+   "The train from Paris to Rouen"
+  ],
+  [
+   4,
+   "We were off again!",
+   [
+    "rouen",
+    "darnetal",
+    "buchy"
+   ],
+   "The chase by motor car"
+  ],
+  [
+   9,
+   "a few moments later Devanne and Velmont",
+   [
+    "thiber",
+    "dieppe"
+   ],
+   "By automobile to Dieppe"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "a false scent that deceived them at Havre",
+   "havre"
+  ],
+  [
+   2,
+   "the abbey of Jumieges",
+   "jumieges"
+  ],
+  [
+   2,
+   "The town of Caudebec was only",
+   "caudebec"
+  ],
+  [
+   5,
+   "whom the count had known in Sicily",
+   "palermo"
+  ],
+  [
+   6,
+   "the Varin brothers of Lausanne",
+   "lausanne"
+  ],
+  [
+   6,
+   "I shall send him to Morocco",
+   "morocco"
+  ],
+  [
+   9,
+   "eve of the battle of Arques",
+   "arques"
+  ]
+ ]
+}

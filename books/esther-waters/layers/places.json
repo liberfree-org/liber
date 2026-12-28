@@ -1,0 +1,466 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Sussex coast and racecourses, and Esther’s working London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "woodview",
+ "trail": false,
+ "author": "Moore",
+ "view": {
+  "center": [
+   -0.2,
+   51.15
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "woodview",
+   "name": "Woodview, near Shoreham",
+   "lat": 50.845,
+   "lon": -0.27,
+   "region": "Sussex",
+   "about": "The Barfields’ Italian-style house under the Downs, with its racing stable.",
+   "zoom": 12,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0010",
+    "c003-p0014",
+    "c004-p0001",
+    "c005-p0024",
+    "c006-p0002",
+    "c007-p0002",
+    "c008-p0023",
+    "c009-p0068",
+    "c011-p0030",
+    "c012-p0008",
+    "c018-p0051",
+    "c025-p0110",
+    "c026-p0022",
+    "c028-p0004",
+    "c032-p0010",
+    "c042-p0030",
+    "c045-p0003",
+    "c046-p0001",
+    "c047-p0015",
+    "c048-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "shoreham",
+   "name": "Shoreham",
+   "lat": 50.834,
+   "lon": -0.272,
+   "region": "Sussex",
+   "about": "The little harbor town below Woodview, with its station, shingle beach, and “Red Lion.”",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c005-p0032",
+    "c006-p0032",
+    "c009-p0041",
+    "c013-p0097",
+    "c014-p0012",
+    "c026-p0025",
+    "c044-p0048"
+   ],
+   "first": "c005-p0032"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.823,
+   "lon": -0.138,
+   "region": "Sussex",
+   "about": "The big seaside town a few miles east, where William once carried parcels.",
+   "zoom": 12,
+   "named": [
+    "c001-p0020",
+    "c002-p0022",
+    "c007-p0002",
+    "c008-p0001",
+    "c009-p0068",
+    "c010-p0013",
+    "c011-p0078"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "portslade",
+   "name": "Portslade",
+   "lat": 50.842,
+   "lon": -0.215,
+   "region": "Sussex",
+   "about": "The village the jockey boy walks to in two overcoats to sweat off weight.",
+   "zoom": 13,
+   "named": [
+    "c002-p0042",
+    "c004-p0005",
+    "c006-p0016",
+    "c007-p0003",
+    "c009-p0003"
+   ],
+   "first": "c002-p0042"
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood racecourse",
+   "lat": 50.897,
+   "lon": -0.755,
+   "region": "Sussex",
+   "about": "The Downs course above Chichester where the Stewards’ Cup is run.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0049",
+    "c007-p0020",
+    "c008-p0001",
+    "c009-p0067",
+    "c012-p0043",
+    "c026-p0025"
+   ],
+   "first": "c002-p0049"
+  },
+  {
+   "id": "barnstaple",
+   "name": "Barnstaple",
+   "lat": 51.08,
+   "lon": -4.059,
+   "region": "Devon",
+   "about": "The Devon town where Esther spent her childhood among the Brethren.",
+   "zoom": 12,
+   "named": [
+    "c003-p0016",
+    "c004-p0008",
+    "c012-p0043",
+    "c014-p0024"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Bridge Road",
+   "lat": 51.4925,
+   "lon": -0.138,
+   "region": "London",
+   "about": "Near the Saunders family’s little street.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c003-p0024",
+    "c013-p0139",
+    "c017-p0001"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street, Mayfair",
+   "lat": 51.5063,
+   "lon": -0.149,
+   "region": "London",
+   "about": "Mrs. Rivers’s fashionable house.",
+   "zoom": 15,
+   "named": [
+    "c018-p0021",
+    "c019-p0001"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "wandsworth",
+   "name": "Wandsworth",
+   "lat": 51.457,
+   "lon": -0.192,
+   "region": "London",
+   "about": "A tumbledown back street south of the river.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c018-p0024"
+   ],
+   "first": "c018-p0024"
+  },
+  {
+   "id": "chelsea",
+   "name": "King’s Road, Chelsea",
+   "lat": 51.4865,
+   "lon": -0.169,
+   "region": "London",
+   "about": "Where the Bingleys keep their shop.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c020-p0001",
+    "c021-p0010",
+    "c042-p0030",
+    "c045-p0024"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "dulwich",
+   "name": "East Dulwich",
+   "lat": 51.457,
+   "lon": -0.072,
+   "region": "London",
+   "about": "A newly built suburb with cottages at the top of a long hill.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c020-p0037",
+    "c021-p0001",
+    "c022-p0020",
+    "c023-p0039",
+    "c024-p0001",
+    "c026-p0048",
+    "c032-p0010",
+    "c037-p0001"
+   ],
+   "first": "c020-p0037"
+  },
+  {
+   "id": "kensington",
+   "name": "West Kensington",
+   "lat": 51.492,
+   "lon": -0.208,
+   "region": "London",
+   "about": "Miss Rice’s new suburban street.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c021-p0032",
+    "c022-p0001",
+    "c023-p0006",
+    "c025-p0019"
+   ],
+   "first": "c021-p0032"
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham Rye",
+   "lat": 51.459,
+   "lon": -0.064,
+   "region": "London",
+   "about": "A wide common where children sail boats on the pond.",
+   "zoom": 14,
+   "named": [
+    "c020-p0012",
+    "c026-p0030"
+   ],
+   "first": "c020-p0012"
+  },
+  {
+   "id": "soho",
+   "name": "The “King’s Head,” Soho",
+   "lat": 51.5133,
+   "lon": -0.1318,
+   "region": "London",
+   "about": "A small old public house at the corner of Dean Street and Old Compton Street.",
+   "zoom": 16,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c025-p0025",
+    "c026-p0006",
+    "c028-p0002",
+    "c029-p0087",
+    "c030-p0001",
+    "c031-p0001",
+    "c032-p0041",
+    "c033-p0027",
+    "c034-p0004",
+    "c035-p0003",
+    "c036-p0001",
+    "c038-p0001",
+    "c040-p0002",
+    "c041-p0001",
+    "c042-p0002"
+   ],
+   "first": "c025-p0025"
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom Downs",
+   "lat": 51.313,
+   "lon": -0.255,
+   "region": "Surrey",
+   "about": "The course where the Derby is run, with half of London on the hill.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c032-p0001",
+    "c035-p0035",
+    "c043-p0004"
+   ],
+   "first": "c031-p0044"
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End Road",
+   "lat": 51.521,
+   "lon": -0.045,
+   "region": "London",
+   "about": "The long East End street of pawnshops where Bill Evans lodged nearby.",
+   "zoom": 14,
+   "named": [
+    "c039-p0030",
+    "c040-p0003"
+   ],
+   "first": "c039-p0030"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "woodview"
+  },
+  {
+   "at": "c002-p0042",
+   "kind": "mention",
+   "place": "portslade"
+  },
+  {
+   "at": "c002-p0049",
+   "kind": "mention",
+   "place": "goodwood"
+  },
+  {
+   "at": "c003-p0016",
+   "kind": "mention",
+   "place": "barnstaple"
+  },
+  {
+   "at": "c008-p0038",
+   "kind": "scene",
+   "place": "shoreham"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "woodview"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "vauxhall"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "curzon"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "chelsea"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c026-p0044",
+   "kind": "scene",
+   "place": "peckham"
+  },
+  {
+   "at": "c026-p0044",
+   "kind": "route",
+   "route": [
+    "kensington",
+    "peckham",
+    "dulwich"
+   ],
+   "label": "By train and on foot to East Dulwich"
+  },
+  {
+   "at": "c029-p0088",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c031-p0044",
+   "kind": "route",
+   "route": [
+    "soho",
+    "epsom"
+   ],
+   "label": "Derby Day"
+  },
+  {
+   "at": "c032-p0013",
+   "kind": "scene",
+   "place": "epsom"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c039-p0030",
+   "kind": "mention",
+   "place": "mileend"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "shoreham"
+  },
+  {
+   "at": "c045-h",
+   "kind": "route",
+   "route": [
+    "soho",
+    "woodview"
+   ],
+   "label": "Back to Sussex"
+  }
+ ]
+}

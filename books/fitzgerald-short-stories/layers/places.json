@@ -1,0 +1,435 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the stories take place, from Georgia to Minnesota to the Riviera.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "new-york",
+ "author": "Fitzgerald",
+ "view": {
+  "center": [
+   -60,
+   40
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.758,
+   "lon": -73.985,
+   "region": "Northeast",
+   "about": "The city of many of these stories: its hotels, theaters, dances, and offices.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0106",
+    "c003-p0145",
+    "c007-p0002",
+    "c008-p0058",
+    "c009-p0020",
+    "c010-p0027",
+    "c012-p0035",
+    "c013-p0010",
+    "c015-p0019",
+    "c017-p0011",
+    "c018-p0168",
+    "c019-p0001",
+    "c020-p0049",
+    "c021-p0023",
+    "c022-p0031",
+    "c024-p0034",
+    "c026-p0009",
+    "c027-p0186",
+    "c028-p0020",
+    "c029-p0004",
+    "c030-p0001",
+    "c031-p0034",
+    "c032-p0101",
+    "c033-p0024",
+    "c036-p0069",
+    "c037-p0006",
+    "c038-p0006",
+    "c039-p0033"
+   ],
+   "first": "c002-p0106"
+  },
+  {
+   "id": "new-haven",
+   "name": "New Haven",
+   "lat": 41.311,
+   "lon": -72.928,
+   "region": "Northeast",
+   "about": "Home of Yale, where Horace studies and where many young men in the stories go or hope to go.",
+   "zoom": 7,
+   "named": [
+    "c004-p0024",
+    "c008-p0008",
+    "c009-p0259",
+    "c013-p0017",
+    "c029-p0007",
+    "c032-p0005",
+    "c033-p0002",
+    "c037-p0198"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "princeton",
+   "name": "Princeton",
+   "lat": 40.344,
+   "lon": -74.659,
+   "region": "Northeast",
+   "about": "Fitzgerald’s own university, the setting of “The Bowl.”",
+   "zoom": 7,
+   "named": [
+    "c003-p0001",
+    "c004-p0024",
+    "c008-p0008",
+    "c009-p0162",
+    "c012-p0035",
+    "c017-p0135",
+    "c032-p0088",
+    "c033-p0001",
+    "c037-p0157"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 40.884,
+   "lon": -72.39,
+   "region": "Northeast",
+   "about": "A rich summer resort on Long Island.",
+   "zoom": 7,
+   "named": [
+    "c026-p0089",
+    "c029-p0060",
+    "c030-p0001",
+    "c038-p0201"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "baltimore",
+   "name": "Baltimore",
+   "lat": 39.29,
+   "lon": -76.612,
+   "region": "Northeast",
+   "about": "Where Benjamin Button is born, and where Lois goes to see her brother in “Benediction.”",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c018-p0003",
+    "c019-p0084",
+    "c026-p0294",
+    "c033-p0140"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "tarleton",
+   "name": "Tarleton",
+   "lat": 31.0,
+   "lon": -83.3,
+   "region": "South",
+   "about": "A sleepy town in southern Georgia. It is invented and placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0001",
+    "c019-p0095",
+    "c026-p0010"
+   ],
+   "first": "c009-h"
+  },
+  {
+   "id": "palm-beach",
+   "name": "Palm Beach",
+   "lat": 26.705,
+   "lon": -80.036,
+   "region": "South",
+   "about": "A winter resort on the Florida coast.",
+   "zoom": 7,
+   "named": [
+    "c010-p0028",
+    "c026-p0314",
+    "c029-p0066",
+    "c032-p0090"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "st-paul",
+   "name": "St. Paul",
+   "lat": 44.954,
+   "lon": -93.09,
+   "region": "Middle West",
+   "about": "Fitzgerald’s birthplace, and Basil Lee’s home town.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0002",
+    "c019-p0087",
+    "c032-p0015",
+    "c036-p0002",
+    "c038-p0003"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo",
+   "lat": 41.664,
+   "lon": -83.555,
+   "region": "Middle West",
+   "about": "The setting of “The Camel’s Back.”",
+   "zoom": 7,
+   "named": [
+    "c007-p0002",
+    "c027-p0185"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Middle West",
+   "about": "The great rail city that travelers in these stories pass through.",
+   "zoom": 7,
+   "named": [
+    "c002-p0007",
+    "c007-p0168",
+    "c011-p0109",
+    "c012-p0114",
+    "c015-p0012",
+    "c019-p0002",
+    "c026-p0165",
+    "c027-p0002",
+    "c029-p0109",
+    "c032-p0078",
+    "c038-p0001"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "montana",
+   "name": "The Washington estate",
+   "lat": 45.6,
+   "lon": -110.0,
+   "region": "West",
+   "about": "A hidden valley in the Montana Rockies, from “The Diamond as Big as the Ritz.” It is invented and placed only roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c019-p0025",
+    "c023-p0077",
+    "c029-p0133"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "los-angeles",
+   "name": "Hollywood",
+   "lat": 34.098,
+   "lon": -118.329,
+   "region": "West",
+   "about": "The new capital of moving pictures.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c029-p0215",
+    "c031-p0129",
+    "c033-p0201",
+    "c034-p0095"
+   ],
+   "first": "c029-p0215"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.513,
+   "lon": -0.094,
+   "region": "Europe",
+   "about": "The Elizabethan city of “Tarquin of Cheapside.”",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c006-p0026",
+    "c017-p0001",
+    "c019-p0029",
+    "c029-p0090"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "cannes",
+   "name": "Cannes",
+   "lat": 43.551,
+   "lon": 7.017,
+   "region": "Europe",
+   "about": "A resort on the French Riviera, the setting of “Love in the Night.”",
+   "zoom": 7,
+   "named": [
+    "c027-p0002"
+   ],
+   "first": "c027-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "new-haven"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "toledo"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "tarleton"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "palm-beach"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "tarleton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "baltimore"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "montana"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "cannes"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "new-york"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "st-paul"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "princeton"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "los-angeles"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "st-paul"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "st-paul"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "st-paul"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "st-paul"
+  }
+ ]
+}

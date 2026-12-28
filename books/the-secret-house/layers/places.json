@@ -1,0 +1,479 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where The Secret House happens: London in fog, the invented town of Great Bradley and its downs, and the places abroad that reach into the story.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "brakely",
+ "trail": false,
+ "author": "Wallace",
+ "view": {
+  "center": [
+   -0.11,
+   51.508
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 13,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "brakely",
+   "name": "Brakely Square",
+   "lat": 51.51,
+   "lon": -0.15,
+   "region": "london",
+   "about": "An invented square, home to both Farrington and T. B. Smith. It is shown in Mayfair, as a likely spot for so grand an address.",
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0007",
+    "c005-p0035",
+    "c007-p0020",
+    "c008-p0001",
+    "c009-p0085",
+    "c010-p0009",
+    "c011-p0078",
+    "c013-p0047",
+    "c014-p0040",
+    "c015-p0073",
+    "c016-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5024,
+   "lon": -0.1247,
+   "region": "london",
+   "about": "Headquarters of the Metropolitan Police, then on the Victoria Embankment, a few steps from the Houses of Parliament.",
+   "named": [
+    "c003-p0001",
+    "c007-p0068",
+    "c009-p0001",
+    "c010-p0019",
+    "c014-p0012",
+    "c017-p0040",
+    "c018-p0056"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "jollity",
+   "name": "Jollity Theatre",
+   "lat": 51.5115,
+   "lon": -0.121,
+   "region": "london",
+   "about": "An invented theater with an electric glare of lights, placed here near the Strand.",
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c005-p0037",
+    "c011-p0014"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "borough",
+   "name": "The Borough",
+   "lat": 51.5025,
+   "lon": -0.0925,
+   "region": "london",
+   "about": "The old name for the district around Borough High Street in Southwark, south of London Bridge.",
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "portland",
+   "name": "Portland Place",
+   "lat": 51.521,
+   "lon": -0.146,
+   "region": "london",
+   "about": "A wide, stately street of large houses running north from Oxford Circus.",
+   "named": [
+    "c005-p0014"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "docks",
+   "name": "East India Docks",
+   "lat": 51.509,
+   "lon": 0.001,
+   "region": "london",
+   "about": "A dock system at Blackwall, where goods and baggage from overseas passed through the Customs.",
+   "named": [
+    "c008-p0032"
+   ],
+   "first": "c008-p0032"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury",
+   "lat": 51.522,
+   "lon": -0.126,
+   "region": "london",
+   "about": "A district of squares and lodging houses around the British Museum.",
+   "named": [
+    "c001-p0037"
+   ],
+   "first": "c001-p0037"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo",
+   "lat": 51.5032,
+   "lon": -0.1123,
+   "region": "london",
+   "about": "The London terminus for trains to the southwest of England.",
+   "named": [
+    "c007-p0095",
+    "c010-p0130"
+   ],
+   "first": "c007-p0095"
+  },
+  {
+   "id": "greenpark",
+   "name": "Green Park",
+   "lat": 51.504,
+   "lon": -0.143,
+   "region": "london",
+   "about": "A royal park between Piccadilly and Buckingham Palace.",
+   "named": [
+    "c013-p0005"
+   ],
+   "first": "c013-p0005"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.514,
+   "lon": -0.108,
+   "region": "london",
+   "about": "The street of newspaper offices.",
+   "named": [
+    "c014-p0013"
+   ],
+   "first": "c014-p0013"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.139,
+   "region": "london",
+   "about": "The great West End street running from Piccadilly Circus to Hyde Park Corner.",
+   "named": [
+    "c017-p0014"
+   ],
+   "first": "c017-p0014"
+  },
+  {
+   "id": "walton",
+   "name": "Walton Heath",
+   "lat": 51.269,
+   "lon": -0.248,
+   "region": "country",
+   "about": "A golf club on the Surrey downs south of London.",
+   "named": [
+    "c017-p0001"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "bradley",
+   "name": "Great Bradley",
+   "lat": 51.12,
+   "lon": -1.75,
+   "region": "country",
+   "about": "An invented country town with its rectory and its downs. The book only shows that trains run there from Waterloo, so the spot on the map is a guess.",
+   "approx": true,
+   "named": [
+    "c002-p0083",
+    "c003-p0026",
+    "c004-p0041",
+    "c008-p0014",
+    "c009-p0001",
+    "c010-p0130",
+    "c012-p0001",
+    "c013-p0012",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0002",
+    "c017-p0005",
+    "c018-p0002",
+    "c019-p0021"
+   ],
+   "first": "c002-p0083"
+  },
+  {
+   "id": "house",
+   "name": "The Secret House",
+   "lat": 51.13,
+   "lon": -1.79,
+   "region": "country",
+   "about": "The strange mansion in a hollow outside Great Bradley. Invented, like the town.",
+   "approx": true,
+   "named": [
+    "c002-p0086",
+    "c003-p0041",
+    "c008-p0050",
+    "c009-p0003",
+    "c011-p0002",
+    "c012-p0001",
+    "c013-p0017",
+    "c014-p0005",
+    "c015-p0006",
+    "c017-p0068",
+    "c018-p0002",
+    "c019-p0064",
+    "c020-p0001",
+    "c021-p0001"
+   ],
+   "first": "c002-p0086"
+  },
+  {
+   "id": "cottage",
+   "name": "Moor Cottage",
+   "lat": 51.11,
+   "lon": -1.77,
+   "region": "country",
+   "about": "A small one-story house on the moor, about two miles from the Secret House. Invented.",
+   "approx": true,
+   "named": [
+    "c015-p0003",
+    "c018-p0028",
+    "c019-p0066",
+    "c020-p0003"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.126,
+   "lon": 1.315,
+   "region": "abroad",
+   "about": "The Channel port for the crossing to France.",
+   "named": [
+    "c017-p0029"
+   ],
+   "first": "c017-p0029"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.958,
+   "lon": 1.851,
+   "region": "abroad",
+   "about": "The French port facing Dover.",
+   "named": [
+    "c017-p0029",
+    "c020-p0079"
+   ],
+   "first": "c017-p0029"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "abroad",
+   "about": "The French capital.",
+   "named": [
+    "c003-p0030",
+    "c010-p0093",
+    "c014-p0073",
+    "c017-p0035",
+    "c019-p0003"
+   ],
+   "first": "c003-p0030"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0037",
+   "kind": "mention",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "brakely"
+  },
+  {
+   "at": "c002-p0083",
+   "kind": "mention",
+   "place": "bradley"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "jollity"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "borough"
+  },
+  {
+   "at": "c005-p0014",
+   "kind": "mention",
+   "place": "portland"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "jollity"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "brakely"
+  },
+  {
+   "at": "c008-p0032",
+   "kind": "mention",
+   "place": "docks"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c010-p0038",
+   "kind": "scene",
+   "place": "brakely"
+  },
+  {
+   "at": "c010-p0130",
+   "kind": "mention",
+   "place": "waterloo"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "scene",
+   "place": "greenpark"
+  },
+  {
+   "at": "c014-p0013",
+   "kind": "mention",
+   "place": "fleet"
+  },
+  {
+   "at": "c014-p0073",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bradley"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "brakely"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "walton"
+  },
+  {
+   "at": "c017-p0014",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c017-p0029",
+   "kind": "mention",
+   "place": "dover"
+  },
+  {
+   "at": "c017-p0029",
+   "kind": "mention",
+   "place": "calais"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "bradley"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "house"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "cottage"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "house"
+  }
+ ]
+}

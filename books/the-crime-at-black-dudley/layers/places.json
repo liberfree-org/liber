@@ -1,0 +1,376 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "A lonely house on the Suffolk coast, the London of Abbershaw and Campion, and a night drive into Essex.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; Black Dudley is invented and placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "black-dudley",
+ "trail": false,
+ "author": "Allingham",
+ "view": {
+  "center": [
+   0.6,
+   51.85
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "black-dudley",
+   "name": "Black Dudley",
+   "lat": 52.15,
+   "lon": 1.45,
+   "region": "Suffolk",
+   "about": "The bare gray mansion in a thousand acres of parkland, within sight of the sea and two miles from the public road. Invented; placed roughly on the Suffolk coast.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0005",
+    "c006-p0013",
+    "c009-p0057",
+    "c010-p0081",
+    "c011-p0013",
+    "c012-p0007",
+    "c014-p0036",
+    "c020-p0047",
+    "c025-h",
+    "c026-p0003",
+    "c027-p0006",
+    "c028-p0003",
+    "c029-p0006",
+    "c030-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "lat": 52.057,
+   "lon": 1.155,
+   "region": "Suffolk",
+   "about": "The county town of Suffolk, where the local garage man takes a car.",
+   "zoom": 11,
+   "named": [
+    "c025-p0059"
+   ],
+   "first": "c025-p0059"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Great Yarmouth",
+   "lat": 52.607,
+   "lon": 1.729,
+   "region": "Suffolk",
+   "about": "A port just over the border in Norfolk. The main Yarmouth road runs within reach of Black Dudley by way of side roads.",
+   "zoom": 10,
+   "named": [
+    "c022-p0032"
+   ],
+   "first": "c022-p0032"
+  },
+  {
+   "id": "jermyn",
+   "name": "Jermyn Street",
+   "lat": 51.5087,
+   "lon": -0.1365,
+   "region": "London",
+   "about": "The home of the Goat on the Roof, an invented new nightclub where Anne says she met Campion.",
+   "zoom": 14,
+   "named": [
+    "c008-p0033"
+   ],
+   "first": "c008-p0033"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5104,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "The great hotel on the Strand, a byword for London luxury.",
+   "zoom": 14,
+   "named": [
+    "c023-p0034"
+   ],
+   "first": "c023-p0034"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5023,
+   "lon": -0.1245,
+   "region": "London",
+   "about": "The Metropolitan Police headquarters on the Victoria Embankment. Abbershaw advises its detectives.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0009",
+    "c005-p0044",
+    "c012-p0078",
+    "c015-p0017",
+    "c016-p0033",
+    "c023-p0030",
+    "c025-p0005",
+    "c026-p0003",
+    "c030-p0005"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Berkeley Street, Piccadilly",
+   "lat": 51.5085,
+   "lon": -0.142,
+   "region": "London",
+   "about": "The fashionable corner of the West End where Abbershaw sets Campion down.",
+   "zoom": 14,
+   "named": [
+    "c025-p0094"
+   ],
+   "first": "c025-p0080"
+  },
+  {
+   "id": "adelphi",
+   "name": "The Adelphi",
+   "lat": 51.5092,
+   "lon": -0.1221,
+   "region": "London",
+   "about": "The Georgian terraces off the Strand where Abbershaw has his rooms.",
+   "zoom": 14,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "shoreditch",
+   "name": "Shoreditch",
+   "lat": 51.5265,
+   "lon": -0.078,
+   "region": "London",
+   "about": "A clock strikes here as three men drive out through East London late at night.",
+   "zoom": 13,
+   "named": [
+    "c027-p0012"
+   ],
+   "first": "c027-p0008"
+  },
+  {
+   "id": "lea-bridge",
+   "name": "Lea Bridge Road",
+   "lat": 51.569,
+   "lon": -0.033,
+   "region": "London",
+   "about": "A long road running northeast toward Essex. A small garage here, “The Ritz,” has a coffee-stall attached. Position approximate.",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c026-p0071",
+    "c027-p0001"
+   ],
+   "first": "c026-p0071"
+  },
+  {
+   "id": "chelmsford",
+   "name": "Chelmsford",
+   "lat": 51.734,
+   "lon": 0.469,
+   "region": "Essex",
+   "about": "The county town of Essex, on the road from London to Colchester.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c028-p0040"
+   ],
+   "first": "c028-p0040"
+  },
+  {
+   "id": "witham",
+   "name": "Witham",
+   "lat": 51.8,
+   "lon": 0.64,
+   "region": "Essex",
+   "about": "A small town on the Colchester road, passed at speed in the night.",
+   "zoom": 11,
+   "named": [
+    "c028-p0048"
+   ],
+   "first": "c028-p0041"
+  },
+  {
+   "id": "kelvedon",
+   "name": "Kelvedon",
+   "lat": 51.839,
+   "lon": 0.701,
+   "region": "Essex",
+   "about": "A village on the old London to Colchester road.",
+   "zoom": 11,
+   "named": [
+    "c028-p0042"
+   ],
+   "first": "c028-p0041"
+  },
+  {
+   "id": "marks-tey",
+   "name": "Marks Tey and Lexden",
+   "lat": 51.881,
+   "lon": 0.785,
+   "region": "Essex",
+   "about": "The long straight stretch of road just before Colchester.",
+   "zoom": 11,
+   "named": [
+    "c028-p0052"
+   ],
+   "first": "c028-p0041"
+  },
+  {
+   "id": "colchester",
+   "name": "Colchester",
+   "lat": 51.889,
+   "lon": 0.901,
+   "region": "Essex",
+   "about": "The old garrison town of northeast Essex.",
+   "zoom": 11,
+   "named": [
+    "c028-p0042"
+   ],
+   "first": "c028-p0042"
+  },
+  {
+   "id": "birch",
+   "name": "Birch",
+   "lat": 51.838,
+   "lon": 0.855,
+   "region": "Essex",
+   "about": "A scattered village southwest of Colchester, reached by narrow, twisting lanes.",
+   "zoom": 11,
+   "named": [
+    "c028-p0059"
+   ],
+   "first": "c028-p0041"
+  },
+  {
+   "id": "saltings",
+   "name": "The Essex saltings",
+   "lat": 51.775,
+   "lon": 0.875,
+   "region": "Essex",
+   "about": "Coastal salt marshes cut by creeks and dykes, among the loneliest ground near London. The book names no exact spot.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c028-p0069",
+    "c029-p0005"
+   ],
+   "first": "c028-p0041"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "black-dudley"
+  },
+  {
+   "at": "c008-p0033",
+   "kind": "mention",
+   "place": "jermyn"
+  },
+  {
+   "at": "c022-p0032",
+   "kind": "mention",
+   "place": "yarmouth"
+  },
+  {
+   "at": "c023-p0034",
+   "kind": "mention",
+   "place": "savoy"
+  },
+  {
+   "at": "c025-p0080",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "adelphi"
+  },
+  {
+   "at": "c027-p0008",
+   "kind": "scene",
+   "place": "shoreditch"
+  },
+  {
+   "at": "c027-p0021",
+   "kind": "scene",
+   "place": "lea-bridge"
+  },
+  {
+   "at": "c028-p0041",
+   "kind": "scene",
+   "place": "chelmsford"
+  },
+  {
+   "at": "c028-p0041",
+   "kind": "route",
+   "route": [
+    "lea-bridge",
+    "chelmsford",
+    "witham",
+    "kelvedon",
+    "marks-tey",
+    "birch",
+    "saltings"
+   ],
+   "label": "The night drive from London into Essex"
+  },
+  {
+   "at": "c028-p0069",
+   "kind": "scene",
+   "place": "saltings"
+  }
+ ]
+}

@@ -1,0 +1,977 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Belzoni’s Egypt",
+ "description": "Up the Nile to Nubia, across the deserts to the Red Sea and the oasis, and Sarah Belzoni’s road to Jerusalem.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; those marked approximate are placed by the book’s own directions, and route lines are drawn between stops by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cairo",
+ "author": "Belzoni",
+ "view": {
+  "center": [
+   31.8,
+   27.0
+  ],
+  "zoom": 4.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2001,
+   "lon": 29.9187,
+   "region": "Lower Egypt",
+   "about": "Where the Belzonis landed, and where the great head was shipped for England.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0005",
+    "c007-h",
+    "c008-p0001",
+    "c009-p0046"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "rosetta",
+   "name": "Rosetta",
+   "lat": 31.4044,
+   "lon": 30.4164,
+   "region": "Lower Egypt",
+   "about": "A port at a mouth of the Nile. Sarah Belzoni lived here while her husband went to the oasis.",
+   "named": [
+    "c003-p0005",
+    "c007-p0023",
+    "c008-p0001",
+    "c009-p0058"
+   ],
+   "first": "c003-p0005"
+  },
+  {
+   "id": "damietta",
+   "name": "Damietta",
+   "lat": 31.4165,
+   "lon": 31.8133,
+   "region": "Lower Egypt",
+   "about": "The port for ships to and from Jaffa.",
+   "named": [
+    "c009-p0030"
+   ],
+   "first": "c009-p0030"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "Lower Egypt",
+   "about": "The capital, with its river port at Boolak.",
+   "major": true,
+   "named": [
+    "c003-p0004",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0007",
+    "c007-p0001",
+    "c008-p0003",
+    "c009-p0017"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "soubra",
+   "name": "Soubra",
+   "lat": 30.122,
+   "lon": 31.243,
+   "region": "Lower Egypt",
+   "about": "Muhammad Ali’s garden palace north of Cairo, now the district of Shubra, where the water wheel was built.",
+   "named": [
+    "c003-p0015",
+    "c004-p0158",
+    "c009-p0001"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "pyramids",
+   "name": "The pyramids of Giza",
+   "lat": 29.9773,
+   "lon": 31.1325,
+   "region": "Lower Egypt",
+   "about": "Belzoni opened the second of the three.",
+   "major": true,
+   "named": [
+    "c002-p0010",
+    "c003-p0006",
+    "c004-p0003",
+    "c005-p0004",
+    "c008-p0016"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "benisouef",
+   "name": "Benisouef",
+   "lat": 29.0661,
+   "lon": 31.0994,
+   "region": "Lower Egypt",
+   "about": "The Nile town where the road to the Fayum begins.",
+   "named": [
+    "c007-p0029",
+    "c008-p0001"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "faioum",
+   "name": "Medinet el Faioum",
+   "lat": 29.3084,
+   "lon": 30.8428,
+   "region": "Lower Egypt",
+   "about": "The chief town of a green basin west of the Nile, beside the ruins of Arsinoe.",
+   "named": [
+    "c007-p0029",
+    "c008-p0002"
+   ],
+   "first": "c007-p0029"
+  },
+  {
+   "id": "cassar-haron",
+   "name": "Cassar el Haron",
+   "lat": 29.406,
+   "lon": 30.418,
+   "region": "Lower Egypt",
+   "about": "A temple of the Ptolemies at the west end of the lake, now called Qasr Qarun.",
+   "named": [
+    "c008-p0008"
+   ],
+   "first": "c008-p0008"
+  },
+  {
+   "id": "bacchus",
+   "name": "The city of Bacchus",
+   "lat": 29.535,
+   "lon": 30.669,
+   "region": "Lower Egypt",
+   "about": "A ruined town in the desert north of the lake, probably Dimeh.",
+   "approx": true,
+   "named": [
+    "c002-p0003",
+    "c008-p0011"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "eshmounein",
+   "name": "Eshmounein",
+   "lat": 27.781,
+   "lon": 30.803,
+   "region": "Upper Egypt",
+   "about": "The ancient Hermopolis. An Englishman ran a sugar works near by.",
+   "named": [
+    "c004-p0006"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "siout",
+   "name": "Siout",
+   "lat": 27.181,
+   "lon": 31.1837,
+   "region": "Upper Egypt",
+   "about": "Now Asyut, the seat of the governor of Upper Egypt.",
+   "named": [
+    "c002-p0002",
+    "c003-p0038",
+    "c004-p0007",
+    "c005-p0001",
+    "c007-p0018",
+    "c008-p0017"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "acmin",
+   "name": "Acmin",
+   "lat": 26.565,
+   "lon": 31.745,
+   "region": "Upper Egypt",
+   "about": "Now Akhmim, where Belzoni called on the friars.",
+   "named": [
+    "c003-p0053",
+    "c005-p0002"
+   ],
+   "first": "c003-p0053"
+  },
+  {
+   "id": "dendera",
+   "name": "Dendera",
+   "lat": 26.1417,
+   "lon": 32.67,
+   "region": "Upper Egypt",
+   "about": "One of the best kept of all Egyptian temples, sacred to Hathor.",
+   "named": [
+    "c003-p0057",
+    "c004-p0014"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "kenneh",
+   "name": "Kenneh",
+   "lat": 26.164,
+   "lon": 32.727,
+   "region": "Upper Egypt",
+   "about": "Now Qena, where the road from the Red Sea reached the Nile.",
+   "named": [
+    "c003-p0061",
+    "c004-p0007",
+    "c005-p0012",
+    "c009-p0015"
+   ],
+   "first": "c003-p0061"
+  },
+  {
+   "id": "carnak",
+   "name": "Carnak",
+   "lat": 25.7188,
+   "lon": 32.6573,
+   "region": "Upper Egypt",
+   "about": "The greatest temple of ancient Thebes, on the east bank.",
+   "named": [
+    "c003-p0039",
+    "c004-p0010",
+    "c005-p0010",
+    "c006-p0010",
+    "c007-p0001",
+    "c008-p0047",
+    "c009-p0018"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "luxor",
+   "name": "Luxor",
+   "lat": 25.6995,
+   "lon": 32.639,
+   "region": "Upper Egypt",
+   "about": "The village among the ruins of Thebes where the Belzonis lodged.",
+   "major": true,
+   "named": [
+    "c003-p0062",
+    "c004-p0007",
+    "c006-p0007",
+    "c007-p0001",
+    "c009-p0013"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "gournou",
+   "name": "Gournou",
+   "lat": 25.73,
+   "lon": 32.612,
+   "region": "Upper Egypt",
+   "about": "The village of tomb-dwellers on the west bank at Thebes.",
+   "named": [
+    "c003-p0039",
+    "c004-p0011",
+    "c005-p0011",
+    "c006-p0007",
+    "c007-p0001"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "memnonium",
+   "name": "The Memnonium",
+   "lat": 25.7279,
+   "lon": 32.6104,
+   "region": "Upper Egypt",
+   "about": "The temple of Rameses II, now called the Ramesseum, where the great head lay.",
+   "named": [
+    "c003-p0033",
+    "c004-p0060",
+    "c005-p0009",
+    "c006-p0007"
+   ],
+   "first": "c003-p0033"
+  },
+  {
+   "id": "beban",
+   "name": "Beban el Malook",
+   "lat": 25.7409,
+   "lon": 32.6023,
+   "region": "Upper Egypt",
+   "about": "The Valley of the Kings, where Belzoni found the tomb of Seti I.",
+   "major": true,
+   "named": [
+    "c003-p0194",
+    "c004-p0033",
+    "c006-p0006",
+    "c007-p0023",
+    "c009-p0029"
+   ],
+   "first": "c003-p0194"
+  },
+  {
+   "id": "erments",
+   "name": "Erments",
+   "lat": 25.622,
+   "lon": 32.544,
+   "region": "Upper Egypt",
+   "about": "Now Armant, the seat of the local governor. Its temple was later torn down for a sugar factory.",
+   "named": [
+    "c003-p0049",
+    "c004-p0011",
+    "c005-p0005",
+    "c006-p0011"
+   ],
+   "first": "c003-p0049"
+  },
+  {
+   "id": "esne",
+   "name": "Esne",
+   "lat": 25.2934,
+   "lon": 32.554,
+   "region": "Upper Egypt",
+   "about": "Now Esna, the seat of Khalil Bey.",
+   "named": [
+    "c002-p0002",
+    "c003-p0090",
+    "c004-p0079",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0018",
+    "c009-p0016"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "eleithias",
+   "name": "Eleithias",
+   "lat": 25.119,
+   "lon": 32.797,
+   "region": "Upper Egypt",
+   "about": "Now El Kab, a walled town with painted tombs.",
+   "named": [
+    "c003-p0093",
+    "c004-p0104",
+    "c006-p0096",
+    "c007-p0005"
+   ],
+   "first": "c003-p0093"
+  },
+  {
+   "id": "edfu",
+   "name": "Edfu",
+   "lat": 24.9779,
+   "lon": 32.8734,
+   "region": "Upper Egypt",
+   "about": "The temple of Horus, then half buried, with a village on its roof.",
+   "named": [
+    "c003-p0093",
+    "c004-p0047",
+    "c006-p0006",
+    "c007-p0006"
+   ],
+   "first": "c003-p0093"
+  },
+  {
+   "id": "ombos",
+   "name": "Ombos",
+   "lat": 24.4521,
+   "lon": 32.9284,
+   "region": "Upper Egypt",
+   "about": "Now Kom Ombo, a double temple on a bend of the Nile.",
+   "named": [
+    "c003-p0094",
+    "c004-p0074",
+    "c007-p0008"
+   ],
+   "first": "c003-p0094"
+  },
+  {
+   "id": "assouan",
+   "name": "Assouan",
+   "lat": 24.0889,
+   "lon": 32.8998,
+   "region": "Upper Egypt",
+   "about": "Now Aswan, at the first cataract, where Egypt ended and Nubia began.",
+   "major": true,
+   "named": [
+    "c003-p0032",
+    "c004-p0063",
+    "c007-p0003",
+    "c009-p0002"
+   ],
+   "first": "c003-p0032"
+  },
+  {
+   "id": "philoe",
+   "name": "Philoe",
+   "lat": 24.025,
+   "lon": 32.8844,
+   "region": "Upper Egypt",
+   "about": "Philae, the island of Isis, above the first cataract.",
+   "named": [
+    "c003-p0093",
+    "c004-p0047",
+    "c006-p0025",
+    "c007-h",
+    "c008-p0050",
+    "c009-p0012"
+   ],
+   "first": "c003-p0093"
+  },
+  {
+   "id": "kalabshe",
+   "name": "El Kalabshe",
+   "lat": 23.553,
+   "lon": 32.863,
+   "region": "Nubia",
+   "about": "A large Roman temple. It was moved to a site near Aswan in the 1960s.",
+   "named": [
+    "c003-p0110",
+    "c004-p0100"
+   ],
+   "first": "c003-p0110"
+  },
+  {
+   "id": "dakke",
+   "name": "Dakke",
+   "lat": 23.182,
+   "lon": 32.75,
+   "region": "Nubia",
+   "about": "A temple of Thoth, now rebuilt twenty-five miles away.",
+   "approx": true,
+   "named": [
+    "c003-p0115"
+   ],
+   "first": "c003-p0115"
+  },
+  {
+   "id": "deir",
+   "name": "Deir",
+   "lat": 22.736,
+   "lon": 32.205,
+   "region": "Nubia",
+   "about": "The chief town of Lower Nubia, now under Lake Nasser.",
+   "approx": true,
+   "named": [
+    "c003-p0120",
+    "c004-p0001"
+   ],
+   "first": "c003-p0120"
+  },
+  {
+   "id": "ibrim",
+   "name": "Ibrim",
+   "lat": 22.6497,
+   "lon": 31.9925,
+   "region": "Nubia",
+   "about": "A fortress on a high rock.",
+   "named": [
+    "c003-p0090",
+    "c004-p0063",
+    "c005-p0005"
+   ],
+   "first": "c003-p0090"
+  },
+  {
+   "id": "ybsambul",
+   "name": "Ybsambul",
+   "lat": 22.3372,
+   "lon": 31.6258,
+   "region": "Nubia",
+   "about": "Abu Simbel, the two rock temples of Rameses II and his queen.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c003-p0130",
+    "c004-p0073",
+    "c009-p0009"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "wady-halfa",
+   "name": "Wady Halfa",
+   "lat": 21.799,
+   "lon": 31.371,
+   "region": "Nubia",
+   "about": "The village below the second cataract, as far south as Belzoni went.",
+   "named": [
+    "c003-p0139",
+    "c004-p0081"
+   ],
+   "first": "c003-p0091"
+  },
+  {
+   "id": "zubara",
+   "name": "Mount Zubara",
+   "lat": 24.756,
+   "lon": 34.716,
+   "region": "The deserts",
+   "about": "Emerald mines, opened again in 1817 for Muhammad Ali.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "sakiet",
+   "name": "Sakiet",
+   "lat": 24.634,
+   "lon": 34.796,
+   "region": "The deserts",
+   "about": "The mining village that Cailliaud took for Berenice.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "berenice",
+   "name": "Berenice",
+   "lat": 23.911,
+   "lon": 35.475,
+   "region": "The deserts",
+   "about": "The lost harbor on the Red Sea.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c006-p0003",
+    "c007-p0003"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "el-cassar",
+   "name": "El Cassar",
+   "lat": 28.352,
+   "lon": 28.863,
+   "region": "The deserts",
+   "about": "The chief village of the Bahariya oasis, which Belzoni took for the oasis of Ammon.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c008-p0004"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "zaboo",
+   "name": "Zaboo",
+   "lat": 28.369,
+   "lon": 28.946,
+   "region": "The deserts",
+   "about": "A second village in the same oasis.",
+   "named": [
+    "c008-p0029"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "siwah",
+   "name": "Siwah",
+   "lat": 29.203,
+   "lon": 25.519,
+   "region": "The deserts",
+   "about": "The true oasis of Ammon, which Belzoni never saw.",
+   "named": [
+    "c002-p0001",
+    "c008-p0025"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "jaffa",
+   "name": "Jaffa",
+   "lat": 32.054,
+   "lon": 34.75,
+   "region": "The Holy Land",
+   "about": "The port of Jerusalem.",
+   "named": [
+    "c009-p0030"
+   ],
+   "first": "c009-p0030"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "The Holy Land",
+   "about": "Sarah Belzoni’s goal, in 1818.",
+   "major": true,
+   "named": [
+    "c003-p0010",
+    "c004-p0136",
+    "c007-p0023",
+    "c008-p0001",
+    "c009-p0030"
+   ],
+   "first": "c003-p0010"
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.702,
+   "lon": 35.297,
+   "region": "The Holy Land",
+   "about": "She rode here with Lord Belmore’s family.",
+   "named": [
+    "c009-p0036"
+   ],
+   "first": "c009-p0031"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "siwah"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "alexandria"
+  },
+  {
+   "at": "c003-p0006",
+   "kind": "scene",
+   "place": "pyramids"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "scene",
+   "place": "soubra"
+  },
+  {
+   "at": "c003-p0036",
+   "kind": "route",
+   "route": [
+    "cairo",
+    "siout",
+    "dendera",
+    "luxor"
+   ],
+   "label": "First journey: Cairo to Thebes, summer 1816"
+  },
+  {
+   "at": "c003-p0049",
+   "kind": "scene",
+   "place": "siout"
+  },
+  {
+   "at": "c003-p0054",
+   "kind": "mention",
+   "place": "acmin"
+  },
+  {
+   "at": "c003-p0058",
+   "kind": "scene",
+   "place": "dendera"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "mention",
+   "place": "kenneh"
+  },
+  {
+   "at": "c003-p0064",
+   "kind": "scene",
+   "place": "memnonium"
+  },
+  {
+   "at": "c003-p0066",
+   "kind": "mention",
+   "place": "erments"
+  },
+  {
+   "at": "c003-p0091",
+   "kind": "route",
+   "route": [
+    "luxor",
+    "esne",
+    "assouan",
+    "ybsambul",
+    "wady-halfa"
+   ],
+   "label": "First journey: Thebes to the second cataract"
+  },
+  {
+   "at": "c003-p0092",
+   "kind": "scene",
+   "place": "esne"
+  },
+  {
+   "at": "c003-p0093",
+   "kind": "mention",
+   "place": "edfu"
+  },
+  {
+   "at": "c003-p0094",
+   "kind": "mention",
+   "place": "ombos"
+  },
+  {
+   "at": "c003-p0097",
+   "kind": "mention",
+   "place": "assouan"
+  },
+  {
+   "at": "c003-p0107",
+   "kind": "scene",
+   "place": "philoe"
+  },
+  {
+   "at": "c003-p0115",
+   "kind": "scene",
+   "place": "dakke"
+  },
+  {
+   "at": "c003-p0122",
+   "kind": "scene",
+   "place": "deir"
+  },
+  {
+   "at": "c003-p0125",
+   "kind": "scene",
+   "place": "ibrim"
+  },
+  {
+   "at": "c003-p0130",
+   "kind": "scene",
+   "place": "ybsambul"
+  },
+  {
+   "at": "c003-p0140",
+   "kind": "scene",
+   "place": "wady-halfa"
+  },
+  {
+   "at": "c003-p0178",
+   "kind": "scene",
+   "place": "carnak"
+  },
+  {
+   "at": "c003-p0210",
+   "kind": "route",
+   "route": [
+    "luxor",
+    "siout",
+    "cairo",
+    "rosetta",
+    "alexandria"
+   ],
+   "label": "The great head goes down the Nile, winter 1816–17"
+  },
+  {
+   "at": "c003-p0212",
+   "kind": "mention",
+   "place": "rosetta"
+  },
+  {
+   "at": "c003-p0215",
+   "kind": "scene",
+   "place": "pyramids"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "mention",
+   "place": "eshmounein"
+  },
+  {
+   "at": "c004-p0014",
+   "kind": "scene",
+   "place": "carnak"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "scene",
+   "place": "gournou"
+  },
+  {
+   "at": "c004-p0074",
+   "kind": "route",
+   "route": [
+    "luxor",
+    "edfu",
+    "ombos",
+    "assouan",
+    "philoe",
+    "ybsambul"
+   ],
+   "label": "Second journey: to open Abu Simbel, 1817"
+  },
+  {
+   "at": "c004-p0075",
+   "kind": "scene",
+   "place": "philoe"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "scene",
+   "place": "ybsambul"
+  },
+  {
+   "at": "c004-p0100",
+   "kind": "mention",
+   "place": "kalabshe"
+  },
+  {
+   "at": "c004-p0104",
+   "kind": "mention",
+   "place": "eleithias"
+  },
+  {
+   "at": "c004-p0117",
+   "kind": "scene",
+   "place": "beban"
+  },
+  {
+   "at": "c004-p0155",
+   "kind": "scene",
+   "place": "pyramids"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "scene",
+   "place": "memnonium"
+  },
+  {
+   "at": "c006-p0008",
+   "kind": "route",
+   "route": [
+    "luxor",
+    "esne",
+    "edfu",
+    "zubara",
+    "sakiet",
+    "berenice"
+   ],
+   "label": "To the Red Sea, autumn 1818"
+  },
+  {
+   "at": "c006-p0044",
+   "kind": "scene",
+   "place": "sakiet"
+  },
+  {
+   "at": "c006-p0054",
+   "kind": "scene",
+   "place": "berenice"
+  },
+  {
+   "at": "c007-p0016",
+   "kind": "scene",
+   "place": "philoe"
+  },
+  {
+   "at": "c007-p0024",
+   "kind": "route",
+   "route": [
+    "philoe",
+    "assouan",
+    "luxor"
+   ],
+   "label": "The obelisk comes down the cataract, December 1818"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "scene",
+   "place": "carnak"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "route",
+   "route": [
+    "rosetta",
+    "cairo",
+    "benisouef",
+    "faioum"
+   ],
+   "label": "To the Fayum, spring 1819"
+  },
+  {
+   "at": "c008-p0008",
+   "kind": "scene",
+   "place": "cassar-haron"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "scene",
+   "place": "bacchus"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "route",
+   "route": [
+    "benisouef",
+    "zaboo",
+    "el-cassar"
+   ],
+   "label": "Across the western desert, May 1819"
+  },
+  {
+   "at": "c008-p0032",
+   "kind": "scene",
+   "place": "zaboo"
+  },
+  {
+   "at": "c008-p0040",
+   "kind": "scene",
+   "place": "el-cassar"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "assouan"
+  },
+  {
+   "at": "c009-p0031",
+   "kind": "route",
+   "route": [
+    "damietta",
+    "jaffa",
+    "jerusalem",
+    "nazareth"
+   ],
+   "label": "Sarah Belzoni’s journey, 1818"
+  },
+  {
+   "at": "c009-p0042",
+   "kind": "scene",
+   "place": "jerusalem"
+  }
+ ]
+}

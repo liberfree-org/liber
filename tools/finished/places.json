@@ -1,0 +1,615 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From Pretoria to the eastern Transvaal, Swaziland, Zululand, and Natal.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference; invented or uncertain places are put roughly, and route lines join stops without following real tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Haggard",
+ "start": "pretoria",
+ "view": {
+  "center": [
+   30.4,
+   -27.3
+  ],
+  "zoom": 5.6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "transvaal",
+   "The Transvaal",
+   [
+    "transvaal"
+   ]
+  ],
+  [
+   "swazi",
+   "Swaziland and the coast",
+   [
+    "swazi"
+   ]
+  ],
+  [
+   "zulu",
+   "Zululand",
+   [
+    "zulu"
+   ]
+  ],
+  [
+   "natal",
+   "Natal",
+   [
+    "natal"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "pretoria",
+   "name": "Pretoria",
+   "lat": -25.747,
+   "lon": 28.188,
+   "region": "transvaal",
+   "names": [
+    "Pretoria"
+   ],
+   "about": "Capital of the Transvaal, where the story opens.",
+   "major": true
+  },
+  {
+   "id": "kimberley",
+   "name": "Kimberley",
+   "lat": -28.74,
+   "lon": 24.76,
+   "region": "transvaal",
+   "names": [
+    "Kimberley"
+   ],
+   "about": "The diamond-mining town."
+  },
+  {
+   "id": "lydenburg",
+   "name": "Lydenburg",
+   "lat": -25.097,
+   "lon": 30.446,
+   "region": "transvaal",
+   "names": [
+    "Lydenburg"
+   ],
+   "about": "Town and district in the eastern Transvaal, now Mashishing."
+  },
+  {
+   "id": "pilgrims",
+   "name": "Pilgrim’s Rest",
+   "lat": -24.897,
+   "lon": 30.758,
+   "region": "transvaal",
+   "names": [
+    "Pilgrim’s Rest"
+   ],
+   "about": "A small gold-mining settlement.",
+   "major": true
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": -24.75,
+   "lon": 30.87,
+   "region": "transvaal",
+   "names": [
+    "Temple"
+   ],
+   "about": "Marnham’s marble house, an invented place. Its position is a guess.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "oliphant",
+   "name": "Oliphant’s River",
+   "lat": -24.5,
+   "lon": 30.65,
+   "region": "transvaal",
+   "names": [
+    "Oliphant’s River"
+   ],
+   "about": "River bordering Sekukuni’s country. The point for the ford is rough.",
+   "approx": true
+  },
+  {
+   "id": "barberton",
+   "name": "Barberton",
+   "lat": -25.787,
+   "lon": 31.053,
+   "region": "transvaal",
+   "names": [
+    "Barberton"
+   ],
+   "about": "Gold-field town in the eastern Transvaal."
+  },
+  {
+   "id": "crocodile",
+   "name": "Crocodile River drift",
+   "lat": -25.5,
+   "lon": 31.2,
+   "region": "swazi",
+   "names": [
+    "Crocodile River"
+   ],
+   "about": "Crossing on the way into Swaziland. The point is rough.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "swazikraal",
+   "name": "Swazi king’s kraal",
+   "lat": -26.45,
+   "lon": 31.2,
+   "region": "swazi",
+   "names": [],
+   "about": "The royal town in Swaziland, now Eswatini. The point is rough.",
+   "approx": true
+  },
+  {
+   "id": "delagoa",
+   "name": "Delagoa Bay",
+   "lat": -25.97,
+   "lon": 32.6,
+   "region": "swazi",
+   "names": [
+    "Delagoa Bay"
+   ],
+   "about": "Portuguese harbor, now Maputo."
+  },
+  {
+   "id": "nongoma",
+   "name": "Nongoma",
+   "lat": -27.893,
+   "lon": 31.645,
+   "region": "zulu",
+   "names": [
+    "Nongoma"
+   ],
+   "about": "Uplands in northern Zululand."
+  },
+  {
+   "id": "kloof",
+   "name": "The Black Kloof",
+   "lat": -28.0,
+   "lon": 31.38,
+   "region": "zulu",
+   "names": [
+    "Black Kloof"
+   ],
+   "about": "Zikali’s gorge, placed by the book at the foot of the Ceza stronghold. The point is rough.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "ulundi",
+   "name": "Ulundi",
+   "lat": -28.32,
+   "lon": 31.42,
+   "region": "zulu",
+   "names": [
+    "Ulundi"
+   ],
+   "about": "Cetewayo’s royal town.",
+   "major": true
+  },
+  {
+   "id": "bones",
+   "name": "The Valley of Bones",
+   "lat": -28.27,
+   "lon": 31.47,
+   "region": "zulu",
+   "names": [
+    "Valley of Bones",
+    "Vale of Bones"
+   ],
+   "about": "A place of execution in the hills above Ulundi. The point is rough.",
+   "approx": true
+  },
+  {
+   "id": "ingome",
+   "name": "Ingome Forest",
+   "lat": -27.83,
+   "lon": 31.4,
+   "region": "zulu",
+   "names": [
+    "Ingome"
+   ],
+   "about": "Wooded hill country in northern Zululand, now Ngome.",
+   "approx": true
+  },
+  {
+   "id": "isandlwana",
+   "name": "Isandhlwana",
+   "lat": -28.358,
+   "lon": 30.652,
+   "region": "zulu",
+   "names": [
+    "Isandhlwana",
+    "Isandhlawana"
+   ],
+   "about": "The mountain and battlefield of January 1879, now spelled Isandlwana.",
+   "major": true
+  },
+  {
+   "id": "rorke",
+   "name": "Rorke’s Drift",
+   "lat": -28.359,
+   "lon": 30.535,
+   "region": "natal",
+   "names": [
+    "Rorke’s Drift"
+   ],
+   "about": "Mission station and river crossing on the Buffalo River."
+  },
+  {
+   "id": "helpmakaar",
+   "name": "Helpmakaar",
+   "lat": -28.45,
+   "lon": 30.42,
+   "region": "natal",
+   "names": [
+    "Helpmakaar"
+   ],
+   "about": "Highland post in Natal where a British column gathered."
+  },
+  {
+   "id": "middledrift",
+   "name": "Middle Drift",
+   "lat": -28.92,
+   "lon": 30.98,
+   "region": "natal",
+   "names": [
+    "Middle Drift"
+   ],
+   "about": "A ford on the Tugela River, between Zululand and Natal. The point is rough.",
+   "approx": true
+  },
+  {
+   "id": "jazi",
+   "name": "Kraal Jazi, Eshowe",
+   "lat": -28.89,
+   "lon": 31.45,
+   "region": "zulu",
+   "names": [
+    "Eshowe",
+    "Jazi"
+   ],
+   "about": "The kraal near Eshowe whose name means “Finished.”"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle",
+   "lat": -27.758,
+   "lon": 29.932,
+   "region": "natal",
+   "names": [
+    "Newcastle"
+   ],
+   "about": "Town in northern Natal."
+  },
+  {
+   "id": "howick",
+   "name": "Howick",
+   "lat": -29.478,
+   "lon": 30.23,
+   "region": "natal",
+   "names": [
+    "Howick"
+   ],
+   "about": "Village in the Natal midlands."
+  },
+  {
+   "id": "maritzburg",
+   "name": "Maritzburg",
+   "lat": -29.6,
+   "lon": 30.38,
+   "region": "natal",
+   "names": [
+    "Maritzburg"
+   ],
+   "about": "Pietermaritzburg, capital of Natal.",
+   "major": true
+  },
+  {
+   "id": "durban",
+   "name": "Durban",
+   "lat": -29.858,
+   "lon": 31.029,
+   "region": "natal",
+   "names": [
+    "Durban"
+   ],
+   "about": "The port of Natal."
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "pretoria"
+  ],
+  [
+   3,
+   "The post-cart halted with a jerk",
+   "pretoria"
+  ],
+  [
+   3,
+   "Our road led us past the little",
+   "pilgrims"
+  ],
+  [
+   3,
+   "There, about half a mile away",
+   "temple"
+  ],
+  [
+   4,
+   "we decided to trek to the Oliphant",
+   "oliphant"
+  ],
+  [
+   4,
+   "came to the outspan near to the house",
+   "temple"
+  ],
+  [
+   5,
+   null,
+   "temple"
+  ],
+  [
+   10,
+   "We reached the river just before the dawn",
+   "crocodile"
+  ],
+  [
+   11,
+   "At the king’s kraal, which we did not",
+   "swazikraal"
+  ],
+  [
+   12,
+   null,
+   "kloof"
+  ],
+  [
+   13,
+   "reaching the Nongoma heights",
+   "nongoma"
+  ],
+  [
+   13,
+   "At length we sighted the great hill-encircled",
+   "ulundi"
+  ],
+  [
+   15,
+   "Our way led us through the town",
+   "bones"
+  ],
+  [
+   18,
+   "I trudged back to my hut",
+   "ulundi"
+  ],
+  [
+   18,
+   "At length we came to the ford of the Tugela",
+   "middledrift"
+  ],
+  [
+   19,
+   "where I deposited Kaatje in a boarding-house",
+   "maritzburg"
+  ],
+  [
+   19,
+   "I trekked over awful roads to Helpmakaar",
+   "helpmakaar"
+  ],
+  [
+   19,
+   "the strange, abrupt mount of Isandhlwana",
+   "isandlwana"
+  ],
+  [
+   20,
+   "and saw that I was in some kind of a cave",
+   "kloof"
+  ],
+  [
+   23,
+   "We met Kaatje!",
+   "howick"
+  ],
+  [
+   23,
+   "were married at Maritzburg",
+   "maritzburg"
+  ],
+  [
+   24,
+   "the beautiful but semi-tropical place called Eshowe",
+   "jazi"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "we trekked away in the best of spirits",
+   [
+    "pretoria",
+    "pilgrims",
+    "temple"
+   ],
+   "After buffalo"
+  ],
+  [
+   4,
+   "we decided to trek to the Oliphant",
+   [
+    "temple",
+    "oliphant"
+   ],
+   "To the Oliphant’s River"
+  ],
+  [
+   4,
+   "Then off we went at a good round trot",
+   [
+    "oliphant",
+    "temple"
+   ],
+   "The retreat"
+  ],
+  [
+   10,
+   "All night we trekked",
+   [
+    "temple",
+    "crocodile"
+   ],
+   "The flight south"
+  ],
+  [
+   11,
+   "the Swazis led us to a kraal",
+   [
+    "crocodile",
+    "swazikraal"
+   ],
+   "Through Swaziland"
+  ],
+  [
+   12,
+   "Our journey in Zululand had been tedious",
+   [
+    "swazikraal",
+    "nongoma",
+    "kloof"
+   ],
+   "Into Zululand"
+  ],
+  [
+   13,
+   "Down the Black Kloof we tramped",
+   [
+    "kloof",
+    "nongoma",
+    "ulundi"
+   ],
+   "Under guard to Ulundi"
+  ],
+  [
+   18,
+   "Of our journey through Zululand there is nothing",
+   [
+    "ulundi",
+    "middledrift"
+   ],
+   "Out of Zululand"
+  ],
+  [
+   19,
+   "The rest of our journey was uneventful",
+   [
+    "middledrift",
+    "maritzburg"
+   ],
+   "To Maritzburg"
+  ],
+  [
+   19,
+   "At last my wagons were laden",
+   [
+    "maritzburg",
+    "helpmakaar",
+    "rorke",
+    "isandlwana"
+   ],
+   "With the invading column"
+  ],
+  [
+   23,
+   "two of Zikali’s men escorting us",
+   [
+    "kloof",
+    "newcastle",
+    "howick",
+    "maritzburg"
+   ],
+   "To Maritzburg"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "whither I had gone to invest",
+   "kimberley"
+  ],
+  [
+   3,
+   "at the back of Delagoa Bay",
+   "delagoa"
+  ],
+  [
+   3,
+   "Our road led us past the little",
+   "pilgrims"
+  ],
+  [
+   5,
+   "assistance from the Camp at Barberton",
+   "barberton"
+  ],
+  [
+   9,
+   "road to Pilgrim’s Rest and Lydenburg, or",
+   "lydenburg"
+  ],
+  [
+   12,
+   "we headed for a place called Ceza",
+   "kloof"
+  ],
+  [
+   19,
+   "that afterwards moved on and attacked Rorke",
+   "rorke"
+  ],
+  [
+   22,
+   "On the south slope of the Ingome Range",
+   "ingome"
+  ],
+  [
+   23,
+   "at the little town of Newcastle",
+   "newcastle"
+  ],
+  [
+   21,
+   "are now in a bank at Maritzburg",
+   "maritzburg"
+  ],
+  [
+   19,
+   "of jaundice at Durban",
+   "durban"
+  ]
+ ]
+}

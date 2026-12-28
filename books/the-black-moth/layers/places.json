@@ -1,0 +1,384 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Highwaymen’s Sussex, Bath, London, and the Continent.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented houses and villages are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Heyer",
+ "view": {
+  "center": [
+   -0.9,
+   51.1
+  ],
+  "zoom": 6.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "fallowfield",
+   "name": "Fallowfield",
+   "lat": 50.92,
+   "lon": 0.08,
+   "region": "Sussex",
+   "about": "An invented Sussex village with the Chequers inn. Its position here is a guess, within a ride of Lewes.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-h"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.009,
+   "region": "Sussex",
+   "about": "The county town of Sussex.",
+   "named": [
+    "c002-p0194",
+    "c003-p0007"
+   ],
+   "first": "c002-p0194"
+  },
+  {
+   "id": "midhurst",
+   "name": "Midhurst",
+   "lat": 50.985,
+   "lon": -0.74,
+   "region": "Sussex",
+   "about": "A market town below the South Downs in West Sussex.",
+   "named": [
+    "c009-p0003",
+    "c021-p0105"
+   ],
+   "first": "c009-p0003"
+  },
+  {
+   "id": "littledean",
+   "name": "Horton House, Littledean",
+   "lat": 50.985,
+   "lon": -0.905,
+   "region": "Sussex",
+   "about": "The Beauleighs’ home, seven miles west of Midhurst. Invented; the position is approximate.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c013-p0074",
+    "c015-p0003",
+    "c016-p0002",
+    "c017-p0001",
+    "c018-p0037",
+    "c021-p0103",
+    "c029-p0149",
+    "c030-p0031"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "maltby",
+   "name": "Thurze House, Maltby",
+   "lat": 51.02,
+   "lon": -0.33,
+   "region": "Sussex",
+   "about": "The O’Haras’ home. Invented; the position is a guess.",
+   "approx": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0084",
+    "c016-p0102",
+    "c029-p0010"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "wyncham",
+   "name": "Wyncham",
+   "lat": 51.0,
+   "lon": -0.55,
+   "region": "Sussex",
+   "about": "The Carstares’ family seat. Invented; the position is a guess.",
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0022",
+    "c004-p0001",
+    "c005-p0012",
+    "c006-p0028",
+    "c007-p0001",
+    "c009-p0109",
+    "c016-p0134",
+    "c018-p0145",
+    "c019-p0001",
+    "c020-p0033",
+    "c022-p0046",
+    "c023-p0042",
+    "c024-p0081",
+    "c025-p0066",
+    "c027-p0047",
+    "c029-p0024",
+    "c030-p0021",
+    "c031-p0022"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "andover-court",
+   "name": "Andover Court",
+   "lat": 50.93,
+   "lon": -0.66,
+   "region": "Sussex",
+   "about": "The Duke’s country house, southwest of Wyncham. Invented; the position is a guess.",
+   "approx": true,
+   "named": [
+    "c026-p0160",
+    "c027-p0047"
+   ],
+   "first": "c026-p0160"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.511,
+   "lon": -0.147,
+   "region": "England",
+   "about": "The fashionable world of Mayfair, where great families keep town houses.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0061",
+    "c005-p0047",
+    "c006-p0023",
+    "c007-p0002",
+    "c015-p0002",
+    "c016-p0084",
+    "c017-p0138",
+    "c019-p0001",
+    "c020-p0010",
+    "c024-p0004",
+    "c031-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The spa city in the west of England, the other center of fashionable life.",
+   "major": true,
+   "named": [
+    "c006-p0112",
+    "c007-h",
+    "c008-p0001",
+    "c012-p0084",
+    "c013-p0125",
+    "c020-p0135",
+    "c024-p0025",
+    "c027-p0026"
+   ],
+   "first": "c006-p0112"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The French capital, a resort of English travelers.",
+   "named": [
+    "c002-p0030",
+    "c007-p0007",
+    "c009-p0039",
+    "c014-p0214",
+    "c016-p0187",
+    "c019-p0011",
+    "c020-p0121",
+    "c021-p0094"
+   ],
+   "first": "c002-p0030"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Austria",
+   "about": "The capital of the Habsburg lands.",
+   "named": [
+    "c020-p0092",
+    "c022-p0012",
+    "c025-p0042"
+   ],
+   "first": "c020-p0092"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.335,
+   "region": "Italy",
+   "about": "A favorite stop of the Grand Tour, known for its gaming.",
+   "named": [
+    "c031-p0001"
+   ],
+   "first": "c031-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "fallowfield"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "mention",
+   "place": "wyncham"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "lewes"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "wyncham"
+  },
+  {
+   "at": "c006-p0112",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c009-p0003",
+   "kind": "scene",
+   "place": "midhurst"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "maltby"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "littledean"
+  },
+  {
+   "at": "c013-p0084",
+   "kind": "mention",
+   "place": "maltby"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "maltby"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c021-p0107",
+   "kind": "mention",
+   "place": "littledean"
+  },
+  {
+   "at": "c021-p0107",
+   "kind": "mention",
+   "place": "midhurst"
+  },
+  {
+   "at": "c022-p0016",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "littledean"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "maltby"
+  },
+  {
+   "at": "c027-p0047",
+   "kind": "mention",
+   "place": "andover-court"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "andover-court"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "maltby"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "venice"
+  }
+ ]
+}

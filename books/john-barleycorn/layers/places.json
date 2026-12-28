@@ -1,0 +1,863 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Life map",
+ "description": "The places of London’s life, from the ranches and the bay to the Klondike and the South Seas.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "oakland",
+ "author": "London",
+ "view": {
+  "world": true,
+  "center": [
+   -150,
+   20
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glen-ellen",
+   "name": "Glen Ellen",
+   "lat": 38.364,
+   "lon": -122.524,
+   "region": "Around San Francisco Bay",
+   "about": "London’s ranch in the Valley of the Moon.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c030-p0001",
+    "c031-p0004",
+    "c034-p0001",
+    "c036-p0001",
+    "c037-p0004",
+    "c038-p0007"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "san-mateo",
+   "name": "San Mateo coast",
+   "lat": 37.55,
+   "lon": -122.49,
+   "region": "Around San Francisco Bay",
+   "about": "The ranch country where the family farmed when he was seven.",
+   "approx": true,
+   "named": [
+    "c004-p0001",
+    "c006-p0015"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "colma",
+   "name": "Colma",
+   "lat": 37.677,
+   "lon": -122.459,
+   "region": "Around San Francisco Bay",
+   "about": "The saloon stop on the potato wagon’s way to the city.",
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.779,
+   "lon": -122.42,
+   "region": "Around San Francisco Bay",
+   "about": "The city across the bay.",
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0003",
+    "c006-p0001",
+    "c007-p0004",
+    "c009-p0005",
+    "c015-p0005",
+    "c016-p0009",
+    "c017-p0008",
+    "c025-p0004",
+    "c026-p0006",
+    "c029-p0012",
+    "c032-p0001",
+    "c039-p0008"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "oakland",
+   "name": "Oakland",
+   "lat": 37.795,
+   "lon": -122.278,
+   "region": "Around San Francisco Bay",
+   "about": "His home town: the library, the waterfront and the Last Chance saloon.",
+   "major": true,
+   "named": [
+    "c005-p0006",
+    "c006-p0001",
+    "c007-p0003",
+    "c009-p0043",
+    "c010-p0001",
+    "c011-p0011",
+    "c012-p0001",
+    "c014-p0001",
+    "c015-p0006",
+    "c017-p0021",
+    "c018-p0001",
+    "c019-p0007",
+    "c020-p0004",
+    "c021-p0006",
+    "c022-p0006",
+    "c025-p0015",
+    "c030-p0004",
+    "c034-p0008"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "alameda",
+   "name": "Alameda",
+   "lat": 37.772,
+   "lon": -122.262,
+   "region": "Around San Francisco Bay",
+   "about": "Across the estuary from Oakland.",
+   "named": [
+    "c007-p0006",
+    "c011-p0007"
+   ],
+   "first": "c007-p0006"
+  },
+  {
+   "id": "hayward",
+   "name": "Haywards (Hayward)",
+   "lat": 37.669,
+   "lon": -122.081,
+   "region": "Around San Francisco Bay",
+   "about": "Where he thinks the torchlight parade was held.",
+   "named": [
+    "c014-p0015"
+   ],
+   "first": "c014-p0015"
+  },
+  {
+   "id": "benicia",
+   "name": "Benicia",
+   "lat": 38.049,
+   "lon": -122.158,
+   "region": "Around San Francisco Bay",
+   "about": "His headquarters among the fishermen’s arks on the Carquinez Strait.",
+   "major": true,
+   "named": [
+    "c009-p0004",
+    "c012-p0009",
+    "c013-p0001",
+    "c017-p0021",
+    "c022-p0006",
+    "c023-p0001",
+    "c024-p0010"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "mare-island",
+   "name": "Mare Island",
+   "lat": 38.071,
+   "lon": -122.25,
+   "region": "Around San Francisco Bay",
+   "about": "Its light marks where the strait meets San Pablo Bay.",
+   "named": [
+    "c012-p0019"
+   ],
+   "first": "c012-p0011"
+  },
+  {
+   "id": "antioch",
+   "name": "Antioch",
+   "lat": 38.018,
+   "lon": -121.815,
+   "region": "Around San Francisco Bay",
+   "about": "On the San Joaquin River.",
+   "named": [
+    "c022-p0017"
+   ],
+   "first": "c022-p0006"
+  },
+  {
+   "id": "belmont",
+   "name": "Belmont",
+   "lat": 37.52,
+   "lon": -122.276,
+   "region": "Around San Francisco Bay",
+   "about": "The school whose laundry he worked in.",
+   "named": [
+    "c024-p0001"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "des-moines",
+   "name": "Des Moines",
+   "lat": 41.587,
+   "lon": -93.625,
+   "region": "Across America",
+   "about": "In prohibition Iowa, where drink was still easy to find.",
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "lat": 42.886,
+   "lon": -78.878,
+   "region": "Across America",
+   "about": "Where he spent time in prison as a tramp.",
+   "named": [
+    "c021-p0002"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "dyea",
+   "name": "Dyea and Chilcoot",
+   "lat": 59.5,
+   "lon": -135.36,
+   "region": "The North",
+   "about": "The start of the trail over the pass to the Klondike.",
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "linderman",
+   "name": "Lake Linderman",
+   "lat": 59.8,
+   "lon": -135.02,
+   "region": "The North",
+   "about": "The end of the packing trail.",
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "klondike",
+   "name": "The Klondike",
+   "lat": 64.05,
+   "lon": -139.43,
+   "region": "The North",
+   "about": "The goldfields around Dawson, in the Yukon.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c025-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "yukon-mouth",
+   "name": "Mouth of the Yukon",
+   "lat": 63.0,
+   "lon": -163.5,
+   "region": "The North",
+   "about": "The end of his open-boat trip down the river.",
+   "approx": true,
+   "named": [
+    "c025-p0010"
+   ],
+   "first": "c025-p0004"
+  },
+  {
+   "id": "british-columbia",
+   "name": "British Columbia",
+   "lat": 49.29,
+   "lon": -123.11,
+   "region": "The North",
+   "about": "Where the coal-passing passage from the north ended.",
+   "approx": true,
+   "named": [
+    "c025-p0004"
+   ],
+   "first": "c025-p0004"
+  },
+  {
+   "id": "bonin",
+   "name": "Bonin Islands",
+   "lat": 27.09,
+   "lon": 142.19,
+   "region": "The Pacific",
+   "about": "The sealing fleets’ rendezvous.",
+   "major": true,
+   "named": [
+    "c016-p0001",
+    "c017-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "bering",
+   "name": "Bering Sea",
+   "lat": 56.0,
+   "lon": 175.0,
+   "region": "The Pacific",
+   "about": "The northern end of the seal hunt.",
+   "approx": true,
+   "named": [
+    "c016-p0001",
+    "c025-p0004"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "erimo",
+   "name": "Cape Erimo",
+   "lat": 41.92,
+   "lon": 143.25,
+   "region": "The Pacific",
+   "about": "Off Hokkaido, where a shipmate was buried at sea.",
+   "approx": true,
+   "named": [
+    "c017-p0018"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.444,
+   "lon": 139.638,
+   "region": "The Pacific",
+   "about": "Where the season’s skins were brought in.",
+   "major": true,
+   "named": [
+    "c017-p0001"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "honolulu",
+   "name": "Honolulu",
+   "lat": 21.307,
+   "lon": -157.858,
+   "region": "The Pacific",
+   "about": "The Snark’s first landfall.",
+   "major": true,
+   "named": [
+    "c032-p0003",
+    "c039-p0008"
+   ],
+   "first": "c032-p0003"
+  },
+  {
+   "id": "marquesas",
+   "name": "Marquesas Islands",
+   "lat": -8.91,
+   "lon": -140.1,
+   "region": "The Pacific",
+   "about": "Sixty days from Hawaii.",
+   "named": [
+    "c032-p0006"
+   ],
+   "first": "c032-p0006"
+  },
+  {
+   "id": "tahiti",
+   "name": "Tahiti",
+   "lat": -17.54,
+   "lon": -149.57,
+   "region": "The Pacific",
+   "about": "Where the Snark stocked up with whisky.",
+   "named": [
+    "c032-p0010"
+   ],
+   "first": "c032-p0010"
+  },
+  {
+   "id": "new-hebrides",
+   "name": "New Hebrides",
+   "lat": -17.74,
+   "lon": 168.31,
+   "region": "The Pacific",
+   "about": "Now Vanuatu.",
+   "named": [
+    "c032-p0014"
+   ],
+   "first": "c032-p0014"
+  },
+  {
+   "id": "solomons",
+   "name": "Solomon Islands",
+   "lat": -9.43,
+   "lon": 160.03,
+   "region": "The Pacific",
+   "about": "Where illness overtook him.",
+   "major": true,
+   "named": [
+    "c032-p0014"
+   ],
+   "first": "c032-p0014"
+  },
+  {
+   "id": "sydney",
+   "name": "Australia (Sydney)",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "The Pacific",
+   "about": "Where he went into hospital.",
+   "major": true,
+   "named": [
+    "c006-p0002",
+    "c033-p0001"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "hobart",
+   "name": "Hobart",
+   "lat": -42.88,
+   "lon": 147.33,
+   "region": "The Pacific",
+   "about": "In Tasmania.",
+   "named": [
+    "c033-p0005"
+   ],
+   "first": "c033-p0003"
+  },
+  {
+   "id": "ecuador",
+   "name": "Ecuador",
+   "lat": -2.19,
+   "lon": -79.89,
+   "region": "Farther afield",
+   "about": "Reached on a tramp steamer from Australia.",
+   "approx": true,
+   "named": [
+    "c033-p0005"
+   ],
+   "first": "c033-p0005"
+  },
+  {
+   "id": "east-end",
+   "name": "East End of London",
+   "lat": 51.515,
+   "lon": -0.06,
+   "region": "Farther afield",
+   "about": "The slums where he lived while writing a book.",
+   "named": [
+    "c027-p0009",
+    "c039-p0007"
+   ],
+   "first": "c027-p0009"
+  },
+  {
+   "id": "paris",
+   "name": "Latin Quarter, Paris",
+   "lat": 48.851,
+   "lon": 2.345,
+   "region": "Farther afield",
+   "about": "Student cafés he remembers.",
+   "named": [
+    "c013-p0007",
+    "c039-p0007"
+   ],
+   "first": "c013-p0007"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.437,
+   "lon": 12.335,
+   "region": "Farther afield",
+   "about": "A name that calls up café tables.",
+   "named": [
+    "c039-p0006"
+   ],
+   "first": "c039-p0006"
+  },
+  {
+   "id": "manchuria",
+   "name": "Manchuria",
+   "lat": 41.8,
+   "lon": 123.4,
+   "region": "Farther afield",
+   "about": "Where he followed the Japanese army as a war correspondent.",
+   "approx": true,
+   "named": [
+    "c029-p0010"
+   ],
+   "first": "c029-p0010"
+  },
+  {
+   "id": "santiago",
+   "name": "Santiago de Cuba",
+   "lat": 20.02,
+   "lon": -75.83,
+   "region": "Farther afield",
+   "about": "A café remembered better than the battlefield.",
+   "named": [
+    "c039-p0006"
+   ],
+   "first": "c039-p0006"
+  },
+  {
+   "id": "buenos-aires",
+   "name": "Buenos Aires",
+   "lat": -34.61,
+   "lon": -58.38,
+   "region": "Farther afield",
+   "about": "A port dreamed of off the River Plate.",
+   "named": [
+    "c039-p0008"
+   ],
+   "first": "c039-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "san-mateo"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "san-mateo"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "mention",
+   "place": "colma"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "route",
+   "route": [
+    "san-mateo",
+    "oakland"
+   ],
+   "label": "The family moves to the city"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c007-p0006",
+   "kind": "mention",
+   "place": "alameda"
+  },
+  {
+   "at": "c012-p0009",
+   "kind": "scene",
+   "place": "benicia"
+  },
+  {
+   "at": "c012-p0009",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "benicia"
+   ],
+   "label": "To Benicia"
+  },
+  {
+   "at": "c012-p0011",
+   "kind": "route",
+   "route": [
+    "benicia",
+    "mare-island"
+   ],
+   "label": "Carried down the strait on the ebb"
+  },
+  {
+   "at": "c012-p0020",
+   "kind": "mention",
+   "place": "mare-island"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c014-p0015",
+   "kind": "mention",
+   "place": "hayward"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "bonin"
+   ],
+   "label": "Across the Pacific in fifty-one days"
+  },
+  {
+   "at": "c016-p0004",
+   "kind": "scene",
+   "place": "bonin"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "route",
+   "route": [
+    "bonin",
+    "erimo",
+    "bering",
+    "yokohama"
+   ],
+   "label": "The seal hunt, a hundred days"
+  },
+  {
+   "at": "c017-p0005",
+   "kind": "scene",
+   "place": "yokohama"
+  },
+  {
+   "at": "c017-p0008",
+   "kind": "route",
+   "route": [
+    "yokohama",
+    "san-francisco"
+   ],
+   "label": "Home by the northern passage"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "des-moines",
+    "buffalo"
+   ],
+   "label": "Tramping east"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "mention",
+   "place": "buffalo"
+  },
+  {
+   "at": "c022-p0006",
+   "kind": "route",
+   "route": [
+    "oakland",
+    "benicia",
+    "antioch"
+   ],
+   "label": "A week’s cruise in a borrowed boat"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "belmont"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "dyea",
+    "linderman",
+    "klondike"
+   ],
+   "label": "Into the Klondike, 1897"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "mention",
+   "place": "dyea"
+  },
+  {
+   "at": "c025-p0004",
+   "kind": "scene",
+   "place": "oakland"
+  },
+  {
+   "at": "c025-p0004",
+   "kind": "route",
+   "route": [
+    "klondike",
+    "yukon-mouth",
+    "british-columbia",
+    "san-francisco"
+   ],
+   "label": "Home by the Yukon and the sea"
+  },
+  {
+   "at": "c027-p0009",
+   "kind": "scene",
+   "place": "east-end"
+  },
+  {
+   "at": "c029-p0010",
+   "kind": "scene",
+   "place": "manchuria"
+  },
+  {
+   "at": "c030-p0001",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c032-p0003",
+   "kind": "route",
+   "route": [
+    "san-francisco",
+    "honolulu"
+   ],
+   "label": "The Snark to Hawaii, 27 days"
+  },
+  {
+   "at": "c032-p0006",
+   "kind": "route",
+   "route": [
+    "honolulu",
+    "marquesas"
+   ],
+   "label": "To the Marquesas, 60 days"
+  },
+  {
+   "at": "c032-p0010",
+   "kind": "route",
+   "route": [
+    "marquesas",
+    "tahiti"
+   ],
+   "label": "To Tahiti"
+  },
+  {
+   "at": "c032-p0014",
+   "kind": "route",
+   "route": [
+    "tahiti",
+    "new-hebrides",
+    "solomons"
+   ],
+   "label": "Through the western Pacific"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "route",
+   "route": [
+    "solomons",
+    "sydney"
+   ],
+   "label": "To hospital in Australia"
+  },
+  {
+   "at": "c033-p0003",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "hobart",
+    "sydney"
+   ],
+   "label": "A cooler climate"
+  },
+  {
+   "at": "c033-p0005",
+   "kind": "route",
+   "route": [
+    "sydney",
+    "ecuador"
+   ],
+   "label": "Forty-three days to Ecuador"
+  },
+  {
+   "at": "c033-p0005",
+   "kind": "mention",
+   "place": "hobart"
+  },
+  {
+   "at": "c033-p0006",
+   "kind": "route",
+   "route": [
+    "ecuador",
+    "san-francisco"
+   ],
+   "label": "Back to California"
+  },
+  {
+   "at": "c034-p0001",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "glen-ellen"
+  },
+  {
+   "at": "c039-p0006",
+   "kind": "mention",
+   "place": "venice"
+  },
+  {
+   "at": "c039-p0006",
+   "kind": "mention",
+   "place": "santiago"
+  },
+  {
+   "at": "c039-p0007",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c039-p0008",
+   "kind": "mention",
+   "place": "buenos-aires"
+  },
+  {
+   "at": "c039-p0008",
+   "kind": "mention",
+   "place": "honolulu"
+  }
+ ]
+}

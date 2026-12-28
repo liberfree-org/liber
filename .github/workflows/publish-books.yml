@@ -53,7 +53,7 @@ jobs:
         run: |
           # One rclone filter per kind of file (first matching rule wins), so each kind gets its own headers.
           node -e '
-            const fs = require("fs"), books = require("./catalog.json").books;
+            const fs = require("fs"), books = require("./catalog.json").books.filter((b) => !b.outside); // books by other authors come from the private repository
             const w = (name, lines) => fs.writeFileSync("/tmp/" + name + ".filter", [...lines, "- **"].join("\n") + "\n");
             w("pages", ["- *.liber", "- *.epub", "- *.pmtiles", ...books.map((b) => `+ /${b.slug}/**`)]);
             w("liber", books.map((b) => `+ /${b.slug}.liber`));
@@ -81,7 +81,7 @@ jobs:
         working-directory: store
         run: |
           # Inside each live book's folder only, so a book dropped from the catalog keeps working at its old links.
-          node -e 'for (const b of require("./catalog.json").books) console.log(b.slug)' | while read -r slug; do
+          node -e 'for (const b of require("./catalog.json").books.filter((b) => !b.outside)) console.log(b.slug)' | while read -r slug; do
             rclone sync "dist/$slug" "$BUCKET/$slug" --checksum --fast-list --header-upload "Cache-Control: public, max-age=300" -q
           done
       - name: Take down unpublished books (store/unpublished.json)
@@ -103,7 +103,7 @@ jobs:
           fail=0
           # Paid books: the Cloudflare WAF rule on files.bookstream.cloud blocks their .html/.liber/.epub (403),
           # so readers must go through the store paywall. book.json stays public. Free books serve everything.
-          for entry in $(node -e 'const b=require("./catalog.json").books; const s=new Set([b[0],b[b.length-1],...b.filter(x=>!x.price)]); while (s.size<12) s.add(b[Math.floor(Math.random()*b.length)]); console.log([...s].map(x=>x.slug+":"+(x.price?"paid":"free")).join(" "))'); do
+          for entry in $(node -e 'const b=require("./catalog.json").books.filter((b) => !b.outside); const s=new Set([b[0],b[b.length-1],...b.filter(x=>!x.price)]); while (s.size<12) s.add(b[Math.floor(Math.random()*b.length)]); console.log([...s].map(x=>x.slug+":"+(x.price?"paid":"free")).join(" "))'); do
             slug=${entry%%:*}; kind=${entry##*:}
             for path in "$slug/index.html" "$slug/book.json" "$slug/liber.js" "$slug.liber" "$slug.epub"; do
               want=200; [ "$kind" = paid ] && [ "${path##*/}" != book.json ] && [ "${path##*/}" != liber.js ] && want=403
@@ -120,5 +120,5 @@ jobs:
       - name: List the books that are up (the store sells only these, store/ready.mjs)
         working-directory: store
         run: |
-          node -e 'console.log(JSON.stringify({ commit: process.env.GITHUB_SHA, books: require("./catalog.json").books.map((b) => b.slug) }))' > /tmp/published.json
+          node -e 'console.log(JSON.stringify({ commit: process.env.GITHUB_SHA, books: require("./catalog.json").books.filter((b) => !b.outside).map((b) => b.slug) }))' > /tmp/published.json
           rclone copyto /tmp/published.json "$BUCKET/published.json" --header-upload "Cache-Control: no-store" --header-upload "Content-Type: application/json"

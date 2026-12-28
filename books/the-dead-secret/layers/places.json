@@ -1,0 +1,420 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a lonely house on the Cornish coast to the Midlands and London.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "porthgenna",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   -2.8,
+   51.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "porthgenna",
+   "name": "Porthgenna Tower",
+   "lat": 50.215,
+   "lon": -5.42,
+   "region": "Cornwall",
+   "about": "The old house of the Trevertons on the west coast of Cornwall. Invented; placed roughly.",
+   "approx": true,
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0007",
+    "c006-p0052",
+    "c007-h",
+    "c008-p0078",
+    "c010-p0012",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0073",
+    "c014-p0029",
+    "c017-p0088",
+    "c018-p0002",
+    "c019-p0023",
+    "c020-p0025",
+    "c021-p0001",
+    "c023-p0001",
+    "c024-p0020",
+    "c025-p0001",
+    "c026-p0001",
+    "c027-p0059",
+    "c028-p0015",
+    "c030-p0004",
+    "c031-p0001",
+    "c032-p0022",
+    "c033-p0002",
+    "c034-p0006",
+    "c035-p0001"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "posttown",
+   "name": "The post-town of Porthgenna",
+   "lat": 50.21,
+   "lon": -5.3,
+   "region": "Cornwall",
+   "about": "The nearest town with an inn and a post office, a walk across the moor. Unnamed in the book; placed roughly.",
+   "approx": true,
+   "zoom": 7,
+   "named": [
+    "c011-p0003",
+    "c018-p0023",
+    "c019-p0023",
+    "c021-p0028",
+    "c023-p0001",
+    "c031-p0009"
+   ],
+   "first": "c011-p0003"
+  },
+  {
+   "id": "truro",
+   "name": "Truro",
+   "lat": 50.2632,
+   "lon": -5.051,
+   "region": "Cornwall",
+   "about": "The Cornish town where Mr. Buschmann keeps his shop.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0049",
+    "c017-p0001",
+    "c018-p0023",
+    "c019-p0098",
+    "c021-p0037",
+    "c024-p0029",
+    "c030-p0040",
+    "c031-p0002",
+    "c032-p0034",
+    "c033-p0031"
+   ],
+   "first": "c004-p0049"
+  },
+  {
+   "id": "liskeard",
+   "name": "Liskeard",
+   "lat": 50.4548,
+   "lon": -4.4652,
+   "region": "Cornwall",
+   "about": "A market town in east Cornwall, and a night’s stop on the road to London.",
+   "zoom": 7,
+   "named": [
+    "c031-p0010"
+   ],
+   "first": "c031-p0010"
+  },
+  {
+   "id": "exeter",
+   "name": "Exeter",
+   "lat": 50.7236,
+   "lon": -3.5339,
+   "region": "England",
+   "about": "The cathedral city of Devon, where the London railway met the coaches for Cornwall.",
+   "zoom": 7,
+   "named": [
+    "c006-p0013",
+    "c011-p0011",
+    "c015-p0041",
+    "c021-p0063",
+    "c031-p0008"
+   ],
+   "first": "c006-p0013"
+  },
+  {
+   "id": "westwinston",
+   "name": "West Winston",
+   "lat": 51.0,
+   "lon": -2.6,
+   "region": "England",
+   "about": "A small railway town where the Franklands’ journey is interrupted. Invented; its position is a guess.",
+   "approx": true,
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c012-p0002",
+    "c015-p0026",
+    "c018-p0070",
+    "c023-p0005",
+    "c025-p0001",
+    "c031-p0004",
+    "c033-p0016",
+    "c034-p0011"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.7989,
+   "lon": -1.0912,
+   "region": "England",
+   "about": "The great naval port, where Mrs. Norbury once knew the young Captain Treverton.",
+   "zoom": 7,
+   "named": [
+    "c007-p0035",
+    "c012-p0015"
+   ],
+   "first": "c007-p0035"
+  },
+  {
+   "id": "beckley",
+   "name": "Long Beckley",
+   "lat": 52.4,
+   "lon": -1.3,
+   "region": "England",
+   "about": "A farming village in the Midlands, home of Doctor Chennery. Invented; placed roughly.",
+   "approx": true,
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c006-p0001",
+    "c008-p0109",
+    "c010-p0059",
+    "c011-p0004",
+    "c023-p0010",
+    "c026-p0008",
+    "c027-p0022"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "about": "The great city, a place to be lost in.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0001",
+    "c007-p0022",
+    "c010-h",
+    "c011-p0004",
+    "c012-p0001",
+    "c013-p0012",
+    "c021-p0056",
+    "c023-p0019",
+    "c025-p0001",
+    "c026-p0011",
+    "c030-p0056",
+    "c031-p0002",
+    "c034-p0007"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.183,
+   "region": "London",
+   "about": "A district west of central London, where Andrew Treverton has his cottage.",
+   "zoom": 7,
+   "named": [
+    "c010-p0001",
+    "c024-p0001",
+    "c033-p0002",
+    "c034-p0041"
+   ],
+   "first": "c010-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "beckley"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "bayswater"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "mention",
+   "place": "bayswater"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "westwinston"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "route",
+   "route": [
+    "london",
+    "westwinston"
+   ],
+   "label": "The Franklands set out for Cornwall"
+  },
+  {
+   "at": "c012-p0015",
+   "kind": "mention",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c015-p0043",
+   "kind": "route",
+   "route": [
+    "westwinston",
+    "exeter",
+    "truro"
+   ],
+   "label": "Mrs. Jazeph goes west"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "truro"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "posttown"
+  },
+  {
+   "at": "c018-p0023",
+   "kind": "route",
+   "route": [
+    "truro",
+    "posttown",
+    "porthgenna"
+   ],
+   "label": "Sarah and Uncle Joseph make for Porthgenna"
+  },
+  {
+   "at": "c018-p0033",
+   "kind": "scene",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c021-p0029",
+   "kind": "scene",
+   "place": "posttown"
+  },
+  {
+   "at": "c021-p0056",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c021-p0079",
+   "kind": "scene",
+   "place": "truro"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "bayswater"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "porthgenna"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "route",
+   "route": [
+    "westwinston",
+    "exeter",
+    "porthgenna"
+   ],
+   "label": "The Franklands reach Porthgenna"
+  },
+  {
+   "at": "c031-p0010",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c031-p0010",
+   "kind": "route",
+   "route": [
+    "porthgenna",
+    "liskeard",
+    "exeter",
+    "london"
+   ],
+   "label": "The Franklands travel to London"
+  },
+  {
+   "at": "c034-p0042",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "porthgenna"
+  }
+ ]
+}

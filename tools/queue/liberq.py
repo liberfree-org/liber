@@ -38,15 +38,22 @@ HOLMES = re.compile(r"sherlock|holmes|valley-of-fear|his-last-bow|hound-of-the-b
 
 
 # Books whose own text prints a plan, a map, a scrawl or a bar of music: the converter keeps those pictures.
-PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
+PICTURES_IN_TEXT = {"the-hollow-needle", "erewhon", "flatland", "in-search-of-the-castaways", "phantastes", "the-food-of-the-gods", "the-fur-country",
                     "the-narrative-of-arthur-gordon-pym-of-nantucket", "the-wheels-of-chance", "tono-bungay", "topsy-turvy",
                     "when-the-world-shook",  # adventure shelf, 26 Dec 2026
                     "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
                     "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
-                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck"}
+                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck",
+                    "lord-peter-views-the-body", "melmoth-the-wanderer", "sinister-street",
+                    "beauvallet", "mystery-at-lynden-sands", "the-footsteps-at-the-lock",
+                    "lost-mans-lane", "monsieur-lecoq", "erewhon-revisited",
+                    "the-bishop-murder-case", "the-scarab-murder-case", "the-french-powder-mystery", "as-a-thief-in-the-night",
+                    "ben-hur", "cimarron", "jibby-jones", "the-sound-and-the-fury",
+                    "as-i-lay-dying", "smoky-the-cowhorse"}
 # Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
-LEAVE_OUT = {"winesburg-ohio": ["introduction"]}   # Irving Howe's introduction (Howe d. 1993, cites his own 1951 book)
+LEAVE_OUT = {"winesburg-ohio": ["introduction"],   # Irving Howe’s introduction (Howe d. 1993, cites his own 1951 book)
+             "jeeves-stories": ["editors-preface"]}   # the Standard Ebooks editor’s own preface (2019), not Wodehouse
 
 
 def now():
@@ -59,6 +66,20 @@ def load_state():
 
 def save_state(s):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def us_only_note(published, r):
+    """The reader-facing line of a US-ONLY book. It names whoever's life+70 term still runs: the author, else the translator.
+    Never the author's own term once it has ended (a Verne book said "in copyright until 1 January 1976")."""
+    note = f"US public domain: first published {published}, more than 95 years ago."
+    for who, col in (("author", "died"), ("translator", "t_died")):
+        years = [int(y) for y in re.findall(r"\d{4}", r.get(col) or "")]
+        if years and max(years) + 71 > datetime.date.today().year:
+            return (f"{note} The {who} died in {max(years)}, so it is still in copyright in countries with a life+70 term"
+                    f" until 1 January {max(years) + 71}.")
+    if (r.get("translator") or "").strip() and not (r.get("t_died") or "").strip():
+        return f"{note} The translator’s dates are not known, so the translation may still be in copyright in other countries."
+    return f"{note} It may still be in copyright in other countries: check before you download it there."
 
 
 def rows():
@@ -212,10 +233,7 @@ def prep(slugs):
                                      "(Standard Ebooks' US research). Still in copyright in the UK and EU.")
             elif r["rights"] == "US-ONLY":   # US public domain by date, but the author's life+70 term still runs elsewhere
                 cfg["rightsRegion"] = "US"
-                died = r.get("died", "").strip()
-                cfg["rightsNote"] = (f"US public domain: first published {pub or cfg['published']}, more than 95 years ago."
-                                     + (f" The author died in {died}, so it is still in copyright in countries with a life+70 term"
-                                        f" until 1 January {int(died) + 71}." if died.isdigit() else " Still in copyright in the UK and EU."))
+                cfg["rightsNote"] = us_only_note(pub or cfg["published"], r)
             opts = Path("tools") / slug / "convert.json"   # this book's converter options ("fixes", "flat_parts", "split_chapters")
             if opts.exists():
                 cfg.update(json.loads(opts.read_text(encoding="utf-8")))
@@ -269,6 +287,12 @@ def about(slug, man, src, layers):
                 + (f", translated by {' and '.join(t)}" if t else "") + f". Text from <a href=\"{man['source']}\">Project Gutenberg</a>. "
                 "Only the public-domain text was used: the transcribers’ header, licence and added matter are left out."
                 + (f" {extra}" if extra else ""))
+    elif "standardebooks.org" not in man.get("source", "") and (pg := Path("catalog/gutenberg") / f"{slug}.json").exists():
+        # read from library scans or another transcription: the config's own words say where the text comes from
+        host = "the Internet Archive" if "archive.org" in man["source"] else "the source"
+        text = (f"<strong>Text.</strong> {' and '.join(a)}, <cite>{man['title']}</cite>, first published {man['published']}"
+                + (f", translated by {' and '.join(t)}" if t else "")
+                + f". {json.loads(pg.read_text(encoding='utf-8')).get('about', '')} <a href=\"{man['source']}\">See it at {host}</a>.").replace("  ", " ")
     st = Path("tools") / slug / "store.json"          # "text_note": a word on the edition (a split, a joined volume)
     if st.exists() and (note := json.loads(st.read_text(encoding="utf-8")).get("text_note")):
         text += f" {note}"
@@ -298,7 +322,9 @@ def store_entry(slug, man, st, r, counts):
     hl = []
     feats = []
     if counts.get("plates"):
-        hl.append(f"{counts['plates']} illustrations by {st.get('illustrator') or 'the first illustrators'}, beside the moments they show")
+        who = re.sub(r"^made\b:? ?(\d+ )?(by )?", "", st.get("illustrator") or "the first illustrators").strip()   # a whole "made: 12 engravings by X" can land here
+        sep = " by" if who[:1].isupper() or who.startswith("the ") else ":" if who else ""
+        hl.append(f"{counts['plates']} illustrations{sep}{' ' + who if who else ''}, beside the moments they show")
         feats.append("pictures")
     hl.append("Send any line as a link that opens at that exact sentence, or as a picture")
     if counts.get("notes"):

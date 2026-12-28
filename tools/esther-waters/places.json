@@ -1,0 +1,392 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Moore",
+ "today": "world",
+ "trail": false,
+ "description": "The Sussex coast and racecourses, and Esther’s working London.",
+ "start": "woodview",
+ "view": {
+  "center": [
+   -0.2,
+   51.15
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "sussex",
+   "Sussex: Woodview and the coast",
+   [
+    "Sussex"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "surrey",
+   "Epsom",
+   [
+    "Surrey"
+   ]
+  ],
+  [
+   "devon",
+   "Devon",
+   [
+    "Devon"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "woodview",
+   "name": "Woodview, near Shoreham",
+   "lat": 50.845,
+   "lon": -0.27,
+   "region": "Sussex",
+   "names": [
+    "Woodview"
+   ],
+   "about": "The Barfields’ Italian-style house under the Downs, with its racing stable.",
+   "zoom": 12,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "shoreham",
+   "name": "Shoreham",
+   "lat": 50.834,
+   "lon": -0.272,
+   "region": "Sussex",
+   "names": [
+    "Shoreham"
+   ],
+   "about": "The little harbor town below Woodview, with its station, shingle beach, and “Red Lion.”",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.823,
+   "lon": -0.138,
+   "region": "Sussex",
+   "names": [
+    "Brighton"
+   ],
+   "about": "The big seaside town a few miles east, where William once carried parcels.",
+   "zoom": 12
+  },
+  {
+   "id": "portslade",
+   "name": "Portslade",
+   "lat": 50.842,
+   "lon": -0.215,
+   "region": "Sussex",
+   "names": [
+    "Portslade"
+   ],
+   "about": "The village the jockey boy walks to in two overcoats to sweat off weight.",
+   "zoom": 13
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood racecourse",
+   "lat": 50.897,
+   "lon": -0.755,
+   "region": "Sussex",
+   "names": [
+    "Goodwood"
+   ],
+   "about": "The Downs course above Chichester where the Stewards’ Cup is run.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "barnstaple",
+   "name": "Barnstaple",
+   "lat": 51.08,
+   "lon": -4.059,
+   "region": "Devon",
+   "names": [
+    "Barnstaple"
+   ],
+   "about": "The Devon town where Esther spent her childhood among the Brethren.",
+   "zoom": 12
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall Bridge Road",
+   "lat": 51.4925,
+   "lon": -0.138,
+   "region": "London",
+   "names": [
+    "Vauxhall Bridge Road"
+   ],
+   "about": "Near the Saunders family’s little street.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "curzon",
+   "name": "Curzon Street, Mayfair",
+   "lat": 51.5063,
+   "lon": -0.149,
+   "region": "London",
+   "names": [
+    "Curzon Street"
+   ],
+   "about": "Mrs. Rivers’s fashionable house.",
+   "zoom": 15
+  },
+  {
+   "id": "wandsworth",
+   "name": "Wandsworth",
+   "lat": 51.457,
+   "lon": -0.192,
+   "region": "London",
+   "names": [
+    "Wandsworth"
+   ],
+   "about": "A tumbledown back street south of the river.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "chelsea",
+   "name": "King’s Road, Chelsea",
+   "lat": 51.4865,
+   "lon": -0.169,
+   "region": "London",
+   "names": [
+    "Chelsea",
+    "King’s Road, Chelsea"
+   ],
+   "about": "Where the Bingleys keep their shop.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "dulwich",
+   "name": "East Dulwich",
+   "lat": 51.457,
+   "lon": -0.072,
+   "region": "London",
+   "names": [
+    "Dulwich"
+   ],
+   "about": "A newly built suburb with cottages at the top of a long hill.",
+   "zoom": 14,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "kensington",
+   "name": "West Kensington",
+   "lat": 51.492,
+   "lon": -0.208,
+   "region": "London",
+   "names": [
+    "West Kensington",
+    "Avondale Road"
+   ],
+   "about": "Miss Rice’s new suburban street.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham Rye",
+   "lat": 51.459,
+   "lon": -0.064,
+   "region": "London",
+   "names": [
+    "Peckham",
+    "the Rye"
+   ],
+   "about": "A wide common where children sail boats on the pond.",
+   "zoom": 14
+  },
+  {
+   "id": "soho",
+   "name": "The “King’s Head,” Soho",
+   "lat": 51.5133,
+   "lon": -0.1318,
+   "region": "London",
+   "names": [
+    "King’s Head"
+   ],
+   "about": "A small old public house at the corner of Dean Street and Old Compton Street.",
+   "zoom": 16,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom Downs",
+   "lat": 51.313,
+   "lon": -0.255,
+   "region": "Surrey",
+   "names": [
+    "Epsom"
+   ],
+   "about": "The course where the Derby is run, with half of London on the hill.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End Road",
+   "lat": 51.521,
+   "lon": -0.045,
+   "region": "London",
+   "names": [
+    "Mile End Road"
+   ],
+   "about": "The long East End street of pawnshops where Bill Evans lodged nearby.",
+   "zoom": 14
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "woodview"
+  ],
+  [
+   8,
+   "She walked on and on until",
+   "shoreham"
+  ],
+  [
+   10,
+   null,
+   "woodview"
+  ],
+  [
+   13,
+   null,
+   "vauxhall"
+  ],
+  [
+   18,
+   null,
+   "curzon"
+  ],
+  [
+   20,
+   "The shop was advantageously placed",
+   "chelsea"
+  ],
+  [
+   22,
+   null,
+   "kensington"
+  ],
+  [
+   26,
+   "This is Peckham",
+   "peckham"
+  ],
+  [
+   29,
+   "Dean Street and Old Compton Street",
+   "soho"
+  ],
+  [
+   32,
+   "Is this the Derby?",
+   "epsom"
+  ],
+  [
+   35,
+   null,
+   "soho"
+  ],
+  [
+   45,
+   null,
+   "shoreham"
+  ]
+ ],
+ "routes": [
+  [
+   26,
+   "This is Peckham",
+   [
+    "kensington",
+    "peckham",
+    "dulwich"
+   ],
+   "By train and on foot to East Dulwich"
+  ],
+  [
+   31,
+   "as the cab passed over Waterloo Bridge",
+   [
+    "soho",
+    "epsom"
+   ],
+   "Derby Day"
+  ],
+  [
+   45,
+   null,
+   [
+    "soho",
+    "woodview"
+   ],
+   "Back to Sussex"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "walk to Portslade and back",
+   "portslade"
+  ],
+  [
+   2,
+   "a-wasting to ride the crack at Goodwood",
+   "goodwood"
+  ],
+  [
+   3,
+   "Esther Waters came from Barnstaple",
+   "barnstaple"
+  ],
+  [
+   39,
+   "It was in the Mile End Road",
+   "mileend"
+  ]
+ ]
+}

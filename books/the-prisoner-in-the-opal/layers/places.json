@@ -1,0 +1,578 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Aix-les-Bains, London, and the vineyards of the Gironde around Bordeaux.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bordeaux",
+ "trail": false,
+ "author": "Mason",
+ "view": {
+  "center": [
+   -0.7,
+   45.0
+  ],
+  "zoom": 7,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.841,
+   "lon": -0.574,
+   "region": "gironde",
+   "about": "The great port and wine city of southwest France, on the river Garonne.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0031",
+    "c007-p0009",
+    "c008-p0016",
+    "c009-p0105",
+    "c010-p0036",
+    "c011-p0092",
+    "c014-p0054",
+    "c015-p0001",
+    "c016-p0004",
+    "c017-p0009",
+    "c018-p0008",
+    "c019-p0061",
+    "c020-p0013",
+    "c021-p0002",
+    "c022-p0005",
+    "c023-p0001",
+    "c024-p0001",
+    "c025-p0006",
+    "c026-p0043",
+    "c027-p0022",
+    "c028-p0047",
+    "c029-p0021"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "suvlac",
+   "name": "Château Suvlac",
+   "lat": 45.245,
+   "lon": -0.765,
+   "region": "gironde",
+   "about": "Diana Tasborough’s rose-pink house among its vineyards above the Gironde. It is invented and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0009",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0001",
+    "c007-p0024",
+    "c008-p0004",
+    "c009-p0001",
+    "c010-p0026",
+    "c011-p0001",
+    "c012-p0007",
+    "c013-p0013",
+    "c014-p0055",
+    "c015-p0028",
+    "c016-p0001",
+    "c017-p0020",
+    "c018-p0029",
+    "c019-p0001",
+    "c020-p0063",
+    "c021-p0016",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0008",
+    "c025-p0001",
+    "c026-p0012",
+    "c027-p0004",
+    "c028-p0011",
+    "c029-p0021"
+   ],
+   "first": "c002-p0009"
+  },
+  {
+   "id": "mirandol",
+   "name": "Mirandol",
+   "lat": 45.252,
+   "lon": -0.772,
+   "region": "gironde",
+   "about": "The Vicomte’s château, close to Suvlac. Invented and placed roughly.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c002-p0011",
+    "c003-p0001",
+    "c004-p0025",
+    "c008-p0071",
+    "c015-p0019",
+    "c016-p0006",
+    "c018-p0008",
+    "c020-p0056",
+    "c021-p0014",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0052",
+    "c025-p0028",
+    "c026-p0018",
+    "c027-p0005",
+    "c028-p0010",
+    "c029-p0001"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "villeblanche",
+   "name": "Villeblanche",
+   "lat": 45.215,
+   "lon": -0.77,
+   "region": "gironde",
+   "about": "The small town that is the seat of the local administration. Invented and placed roughly.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c005-p0110",
+    "c006-p0011",
+    "c007-p0026",
+    "c013-p0015",
+    "c015-p0046",
+    "c021-p0019",
+    "c022-p0007",
+    "c023-p0023",
+    "c024-p0038"
+   ],
+   "first": "c005-p0110"
+  },
+  {
+   "id": "pauillac",
+   "name": "Pauillac",
+   "lat": 45.199,
+   "lon": -0.747,
+   "region": "gironde",
+   "about": "A small river port in the Médoc, with the nearest large post office.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0082",
+    "c013-p0106",
+    "c015-p0111",
+    "c020-p0038",
+    "c021-p0102",
+    "c022-p0029"
+   ],
+   "first": "c009-p0082"
+  },
+  {
+   "id": "styzans",
+   "name": "St. Yzans",
+   "lat": 45.329,
+   "lon": -0.81,
+   "region": "gironde",
+   "about": "A wine village of the Médoc, nearer the mouth of the river than Suvlac.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c005-p0110"
+   ],
+   "first": "c005-p0110"
+  },
+  {
+   "id": "arcachon",
+   "name": "Arcachon",
+   "lat": 44.659,
+   "lon": -1.168,
+   "region": "gironde",
+   "about": "A seaside resort on a bay southwest of Bordeaux.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c001-p0002",
+    "c018-p0026",
+    "c027-p0024"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "stmichel",
+   "name": "Tower of St. Michel",
+   "lat": 44.834,
+   "lon": -0.566,
+   "region": "bordeaux",
+   "about": "The tall bell tower that stands apart from the church of St. Michel, in an old quarter of Bordeaux.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0061",
+    "c007-p0004",
+    "c017-p0064",
+    "c018-p0114"
+   ],
+   "first": "c004-p0061"
+  },
+  {
+   "id": "quinconces",
+   "name": "Place des Quinconces",
+   "lat": 44.845,
+   "lon": -0.573,
+   "region": "bordeaux",
+   "about": "A vast square beside the river, planted with rows of trees.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c018-p0001",
+    "c023-p0070",
+    "c026-p0001"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "intendance",
+   "name": "Cours de l’Intendance",
+   "lat": 44.842,
+   "lon": -0.578,
+   "region": "bordeaux",
+   "about": "A smart street in the middle of Bordeaux, where Mr. Ricardo’s hotel is.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c015-p0135",
+    "c017-p0064",
+    "c018-p0096",
+    "c020-p0001",
+    "c022-p0048"
+   ],
+   "first": "c015-p0135"
+  },
+  {
+   "id": "biarritz",
+   "name": "Biarritz",
+   "lat": 43.483,
+   "lon": -1.559,
+   "region": "france",
+   "about": "A fashionable resort on the Bay of Biscay near the Spanish border.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c002-p0019",
+    "c003-p0027",
+    "c004-p0013",
+    "c008-p0036",
+    "c009-p0073",
+    "c010-p0014",
+    "c023-p0040",
+    "c024-p0066",
+    "c025-p0001"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "aix",
+   "name": "Aix-les-Bains",
+   "lat": 45.689,
+   "lon": 5.915,
+   "region": "france",
+   "about": "A spa town in Savoy, where Mr. Ricardo takes his yearly cure.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c003-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "bourget",
+   "name": "Lake Bourget",
+   "lat": 45.735,
+   "lon": 5.868,
+   "region": "france",
+   "about": "The long lake beside Aix-les-Bains.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c003-p0057"
+   ],
+   "first": "c003-p0057"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.639,
+   "lon": -1.622,
+   "region": "france",
+   "about": "A port in Normandy where liners called on the way to America.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0036",
+    "c025-p0028"
+   ],
+   "first": "c004-p0036"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "france",
+   "about": "The French capital, headquarters of the Sûreté Générale.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c005-p0043",
+    "c008-p0016",
+    "c010-p0026",
+    "c013-p0018",
+    "c015-p0050",
+    "c017-p0035",
+    "c018-p0094",
+    "c020-p0062",
+    "c021-p0005",
+    "c024-p0052",
+    "c026-p0068"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.511,
+   "lon": -0.15,
+   "region": "britain",
+   "about": "Home of Mr. Ricardo, who lives in Grosvenor Square.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c005-p0001",
+    "c007-p0053",
+    "c008-p0036",
+    "c009-p0013",
+    "c010-p0014",
+    "c011-p0096",
+    "c012-p0007",
+    "c015-p0125",
+    "c016-p0012",
+    "c018-p0094",
+    "c020-p0017",
+    "c023-p0040",
+    "c024-p0056",
+    "c026-p0012"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "goodwood",
+   "name": "Goodwood",
+   "lat": 50.875,
+   "lon": -0.759,
+   "region": "britain",
+   "about": "The racecourse on the Sussex Downs near Chichester.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c001-p0002",
+    "c002-p0001"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "oban",
+   "name": "Oban",
+   "lat": 56.415,
+   "lon": -5.471,
+   "region": "britain",
+   "about": "A port on the west coast of Scotland, across the water from Morven.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0069",
+    "c016-p0021"
+   ],
+   "first": "c009-p0069"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "aix"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "arcachon"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "goodwood"
+  },
+  {
+   "at": "c002-p0019",
+   "kind": "mention",
+   "place": "biarritz"
+  },
+  {
+   "at": "c003-p0012",
+   "kind": "scene",
+   "place": "aix"
+  },
+  {
+   "at": "c003-p0057",
+   "kind": "mention",
+   "place": "bourget"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "suvlac"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "bordeaux",
+    "suvlac"
+   ],
+   "label": "Ricardo drives to Suvlac"
+  },
+  {
+   "at": "c004-p0036",
+   "kind": "mention",
+   "place": "cherbourg"
+  },
+  {
+   "at": "c005-p0110",
+   "kind": "mention",
+   "place": "styzans"
+  },
+  {
+   "at": "c007-p0036",
+   "kind": "scene",
+   "place": "villeblanche"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "suvlac"
+  },
+  {
+   "at": "c009-p0069",
+   "kind": "mention",
+   "place": "oban"
+  },
+  {
+   "at": "c015-p0067",
+   "kind": "scene",
+   "place": "mirandol"
+  },
+  {
+   "at": "c015-p0096",
+   "kind": "route",
+   "route": [
+    "mirandol",
+    "pauillac",
+    "bordeaux"
+   ],
+   "label": "Back to Bordeaux by way of Pauillac"
+  },
+  {
+   "at": "c015-p0111",
+   "kind": "scene",
+   "place": "pauillac"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "scene",
+   "place": "quinconces"
+  },
+  {
+   "at": "c018-p0113",
+   "kind": "scene",
+   "place": "stmichel"
+  },
+  {
+   "at": "c018-p0113",
+   "kind": "route",
+   "route": [
+    "quinconces",
+    "stmichel"
+   ],
+   "label": "To the Rue Grégoire"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "scene",
+   "place": "intendance"
+  },
+  {
+   "at": "c020-p0065",
+   "kind": "scene",
+   "place": "mirandol"
+  },
+  {
+   "at": "c023-p0008",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "mirandol"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "quinconces"
+  }
+ ]
+}

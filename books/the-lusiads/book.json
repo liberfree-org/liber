@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1572",
-  "edition": "2026-12-11",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/luis-de-camoes/the-lusiads/richard-f-burton",
   "cover": "images/cover.jpg",
@@ -113,10 +113,43 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "City views from 1572, scenes of India from 1596, and pictures of Gama, placed beside the lines they show.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Old and foreign words, Portuguese history and kings, classical gods and myths, and the geography of Gama’s voyage to India, explained in a line or two, with a few pointers to how Camões builds the epic.",
+      "about": "Old and foreign words, Portuguese history and kings, classical gods and myths, and the geography of the voyage, explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "people",
+      "file": "layers/people.json",
+      "title": "Who’s who",
+      "about": "Tap a name to see which sailor, ruler, god, or king you are reading about.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "places",
+      "file": "layers/places.json",
+      "title": "Story map",
+      "about": "Gama’s route from Lisbon around the Cape to Calicut and home, and the places the poem names on the way.",
+      "ai": true,
+      "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Burton’s old words, from “hight” to “welkin,” and the terms of the East, in plain English.",
       "ai": true,
       "on": false
     }
@@ -143,12 +176,40 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
+      "file": "media-maps.html",
+      "title": "Maps"
+    },
+    {
       "file": "media-bookmarks.html",
       "title": "Bookmarks"
     },
     {
       "file": "media-mynotes.html",
       "title": "My Notes"
+    },
+    {
+      "file": "people.html",
+      "title": "Characters"
+    },
+    {
+      "file": "timeline.html",
+      "title": "Timeline"
+    },
+    {
+      "file": "places.html",
+      "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -162,5 +223,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

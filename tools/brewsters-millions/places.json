@@ -1,0 +1,336 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "description": "Monty Brewster’s year, from New York to the Mediterranean and back.",
+ "author": "McCutcheon",
+ "start": "new-york",
+ "today": "world",
+ "view": {
+  "world": true,
+  "center": [
+   -40,
+   40
+  ],
+  "zoom": 1.3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "america",
+   "America",
+   [
+    "United States"
+   ]
+  ],
+  [
+   "med",
+   "Gibraltar and the Riviera",
+   [
+    "Mediterranean"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "east",
+   "Greece and Egypt",
+   [
+    "East and south"
+   ]
+  ],
+  [
+   "britain",
+   "The way home",
+   [
+    "Britain"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "new-york",
+   "name": "New York",
+   "lat": 40.744,
+   "lon": -73.987,
+   "region": "United States",
+   "names": [
+    "New York"
+   ],
+   "about": "Monty’s home: Fifth Avenue, Fortieth Street, Wall Street, and the restaurants of society.",
+   "major": true
+  },
+  {
+   "id": "butte",
+   "name": "Butte",
+   "lat": 46.004,
+   "lon": -112.535,
+   "region": "United States",
+   "names": [
+    "Butte"
+   ],
+   "about": "The Montana copper-mining city from which Swearengen Jones sends his telegrams."
+  },
+  {
+   "id": "st-augustine",
+   "name": "St. Augustine",
+   "lat": 29.892,
+   "lon": -81.314,
+   "region": "United States",
+   "names": [
+    "St. Augustine"
+   ],
+   "about": "A fashionable winter resort in Florida."
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.14,
+   "lon": -5.353,
+   "region": "Mediterranean",
+   "names": [
+    "Gibraltar"
+   ],
+   "about": "The British fortress at the entrance to the Mediterranean."
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.701,
+   "lon": 7.268,
+   "region": "Mediterranean",
+   "names": [
+    "for Nice"
+   ],
+   "about": "The chief city of the French Riviera."
+  },
+  {
+   "id": "monte-carlo",
+   "name": "Monte Carlo",
+   "lat": 43.739,
+   "lon": 7.427,
+   "region": "Mediterranean",
+   "names": [
+    "Monte Carlo"
+   ],
+   "about": "The gambling resort of Monaco."
+  },
+  {
+   "id": "como",
+   "name": "Lake Como",
+   "lat": 45.986,
+   "lon": 9.257,
+   "region": "Italy",
+   "names": [
+    "Lake of Como",
+    "Como"
+   ],
+   "about": "A lake in the Italian Alps, lined with villas. The villa in the story is not named."
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.467,
+   "lon": 9.19,
+   "region": "Italy",
+   "names": [
+    "Milan"
+   ],
+   "about": "Home of the opera house of La Scala."
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.336,
+   "region": "Italy",
+   "names": [
+    "Venice"
+   ],
+   "about": "Reached by automobile across northern Italy."
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.771,
+   "lon": 11.254,
+   "region": "Italy",
+   "names": [
+    "Florence"
+   ],
+   "about": "Where the automobile tour ends."
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.851,
+   "lon": 14.268,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Where the yacht rejoins the party."
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.975,
+   "lon": 23.735,
+   "region": "East and south",
+   "names": [
+    "Athens"
+   ],
+   "about": "A stop on the summer cruise."
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.919,
+   "region": "East and south",
+   "names": [
+    "Alexandria"
+   ],
+   "about": "The Mediterranean port of Egypt."
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.404,
+   "region": "Britain",
+   "names": [
+    "Southampton"
+   ],
+   "about": "The great English passenger port."
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.134,
+   "region": "Britain",
+   "names": [
+    "London"
+   ],
+   "about": "A brief, expensive stop."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "new-york"
+  ],
+  [
+   16,
+   null,
+   "st-augustine"
+  ],
+  [
+   17,
+   null,
+   "new-york"
+  ],
+  [
+   19,
+   null,
+   "gibraltar"
+  ],
+  [
+   20,
+   null,
+   "monte-carlo"
+  ],
+  [
+   21,
+   "the crowd was transferred at once to fairyland",
+   "como"
+  ],
+  [
+   22,
+   "took them to Milan by train",
+   "milan"
+  ],
+  [
+   23,
+   "By the middle of July",
+   "alexandria"
+  ],
+  [
+   29,
+   null,
+   "southampton"
+  ],
+  [
+   29,
+   "The landing in New York",
+   "new-york"
+  ]
+ ],
+ "routes": [
+  [
+   18,
+   "On Thursday morning the Flitter steamed off",
+   [
+    "new-york",
+    "gibraltar"
+   ],
+   "The Flitter crosses the Atlantic"
+  ],
+  [
+   22,
+   "five gleaming French devil-wagons",
+   [
+    "milan",
+    "venice",
+    "florence"
+   ],
+   "By automobile across northern Italy"
+  ],
+  [
+   23,
+   "the Flitter should go south",
+   [
+    "naples",
+    "athens",
+    "alexandria"
+   ],
+   "The summer cruise"
+  ],
+  [
+   29,
+   "Swiftly and steadily the liner cut down",
+   [
+    "southampton",
+    "new-york"
+   ],
+   "Home by liner"
+  ]
+ ],
+ "mentions": [
+  [
+   5,
+   "I am to be sole referee in this matter",
+   "butte"
+  ],
+  [
+   19,
+   "She was heading for Nice",
+   "nice"
+  ]
+ ]
+}

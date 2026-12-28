@@ -1,0 +1,969 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "A family’s road from Gloucester to Bath and London, north to Scotland and Loch Lomond, and back again.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gloucester",
+ "author": "Smollett",
+ "view": {
+  "center": [
+   -2.6,
+   53.9
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "brambleton",
+   "name": "Brambleton Hall",
+   "lat": 51.83,
+   "lon": -3.02,
+   "region": "West",
+   "about": "Matthew Bramble’s house in Monmouthshire, which the letters keep looking back to.",
+   "zoom": 9,
+   "major": true,
+   "fictional": true,
+   "named": [
+    "c004-h",
+    "c017-h",
+    "c018-h",
+    "c020-p0010",
+    "c026-h",
+    "c035-h",
+    "c037-p0004",
+    "c044-h",
+    "c045-h",
+    "c055-h",
+    "c061-p0007",
+    "c062-h",
+    "c063-p0010",
+    "c065-h",
+    "c066-p0009",
+    "c070-h",
+    "c073-p0003",
+    "c075-p0018",
+    "c079-h",
+    "c080-p0013",
+    "c082-p0003",
+    "c083-h",
+    "c084-h"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.865,
+   "lon": -2.245,
+   "region": "West",
+   "about": "Where the family collects Lydia from school and the first letters are written.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c004-p0006",
+    "c006-h",
+    "c007-h",
+    "c008-p0002",
+    "c009-p0001",
+    "c010-p0003",
+    "c013-h",
+    "c016-h",
+    "c022-h",
+    "c032-h",
+    "c039-h",
+    "c061-h",
+    "c071-h",
+    "c075-p0013",
+    "c077-h",
+    "c078-h",
+    "c081-p0002",
+    "c082-p0003"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "hotwell",
+   "name": "The Hot Well, Bristol",
+   "lat": 51.449,
+   "lon": -2.624,
+   "region": "West",
+   "about": "A spa below Clifton where invalids drank the warm water.",
+   "zoom": 13,
+   "named": [
+    "c003-p0002",
+    "c004-p0006",
+    "c008-p0002",
+    "c010-p0005",
+    "c011-p0004",
+    "c012-p0002",
+    "c013-p0003",
+    "c014-p0004",
+    "c017-p0002",
+    "c029-p0002",
+    "c041-p0009"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.36,
+   "region": "West",
+   "about": "The fashionable spa city: baths, assembly rooms, new streets, and crowds.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c007-p0002",
+    "c008-p0002",
+    "c011-p0006",
+    "c012-p0002",
+    "c013-p0003",
+    "c014-p0004",
+    "c015-h",
+    "c016-h",
+    "c017-p0002",
+    "c019-p0002",
+    "c020-p0002",
+    "c021-p0002",
+    "c022-p0002",
+    "c023-p0008",
+    "c024-p0003",
+    "c025-p0003",
+    "c026-p0002",
+    "c027-p0002",
+    "c028-p0002",
+    "c031-p0008",
+    "c032-p0003",
+    "c035-p0004",
+    "c036-p0007",
+    "c045-p0001",
+    "c046-p0012",
+    "c048-p0011",
+    "c049-p0002",
+    "c052-p0003",
+    "c056-p0003",
+    "c068-p0021",
+    "c071-p0003",
+    "c075-p0014",
+    "c081-p0009",
+    "c082-p0003",
+    "c084-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "marlborough",
+   "name": "Marlborough Downs",
+   "lat": 51.43,
+   "lon": -1.75,
+   "region": "West",
+   "about": "Open country on the London road, where the coach meets with trouble.",
+   "zoom": 11,
+   "named": [
+    "c030-p0003",
+    "c031-p0009",
+    "c053-p0002",
+    "c073-p0003"
+   ],
+   "first": "c030-p0003"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.137,
+   "region": "London",
+   "about": "The capital, which delights the young people and appalls Bramble.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-p0006",
+    "c008-p0002",
+    "c015-p0005",
+    "c016-p0006",
+    "c019-p0004",
+    "c020-p0002",
+    "c021-p0002",
+    "c022-p0002",
+    "c024-p0001",
+    "c026-p0002",
+    "c027-p0003",
+    "c028-p0002",
+    "c030-p0002",
+    "c031-p0002",
+    "c032-p0003",
+    "c035-p0004",
+    "c036-p0004",
+    "c037-p0005",
+    "c040-p0010",
+    "c041-p0012",
+    "c042-p0010",
+    "c046-p0004",
+    "c047-p0005",
+    "c050-p0009",
+    "c051-p0015",
+    "c052-p0003",
+    "c053-p0006",
+    "c054-p0004",
+    "c055-p0002",
+    "c056-p0004",
+    "c057-p0002",
+    "c063-p0009",
+    "c064-p0003",
+    "c066-p0002",
+    "c068-p0006",
+    "c074-p0006",
+    "c075-p0007",
+    "c076-p0006",
+    "c080-p0007",
+    "c081-p0004",
+    "c082-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Gardens",
+   "lat": 51.486,
+   "lon": -0.156,
+   "region": "London",
+   "about": "A pleasure garden in Chelsea with a great round hall for music and promenading.",
+   "zoom": 14,
+   "named": [
+    "c031-p0006",
+    "c032-p0006"
+   ],
+   "first": "c031-p0006"
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell",
+   "lat": 51.524,
+   "lon": -0.106,
+   "region": "London",
+   "about": "A district north of the City with a prison.",
+   "zoom": 14,
+   "named": [
+    "c041-p0011",
+    "c042-p0002"
+   ],
+   "first": "c041-p0011"
+  },
+  {
+   "id": "hatfield",
+   "name": "Hatfield",
+   "lat": 51.763,
+   "lon": -0.215,
+   "region": "North",
+   "about": "A stop on the Great North Road.",
+   "zoom": 12,
+   "named": [
+    "c046-p0004"
+   ],
+   "first": "c046-p0004"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.993,
+   "lon": -1.541,
+   "region": "North",
+   "about": "A spa known for its strong sulfur water.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c046-p0012",
+    "c047-p0002",
+    "c048-p0002",
+    "c049-p0001",
+    "c050-p0008"
+   ],
+   "first": "c046-p0007"
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.96,
+   "lon": -1.082,
+   "region": "North",
+   "about": "The great city of the north, passed on the way to the coast.",
+   "zoom": 12,
+   "named": [
+    "c047-p0008",
+    "c048-p0011",
+    "c049-p0001",
+    "c059-p0005"
+   ],
+   "first": "c047-p0008"
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.284,
+   "lon": -0.4,
+   "region": "North",
+   "about": "A seaside spa with bathing machines on the beach.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c024-p0004",
+    "c027-p0002",
+    "c047-p0021",
+    "c048-p0011",
+    "c049-p0001",
+    "c050-p0002",
+    "c052-p0003"
+   ],
+   "first": "c024-p0004"
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.775,
+   "lon": -1.575,
+   "region": "North",
+   "about": "A cathedral city on a steep hill above the Wear.",
+   "zoom": 12,
+   "named": [
+    "c050-p0005",
+    "c051-p0002",
+    "c052-p0002",
+    "c057-p0004"
+   ],
+   "first": "c050-p0005"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle upon Tyne",
+   "lat": 54.971,
+   "lon": -1.613,
+   "region": "North",
+   "about": "A busy coal port on the Tyne.",
+   "zoom": 12,
+   "named": [
+    "c050-p0008",
+    "c052-p0002",
+    "c053-p0003",
+    "c055-p0002"
+   ],
+   "first": "c050-h"
+  },
+  {
+   "id": "berwick",
+   "name": "Berwick and Tweedmouth",
+   "lat": 55.767,
+   "lon": -2.0,
+   "region": "North",
+   "about": "The crossing of the Tweed, at the edge of Scotland.",
+   "zoom": 12,
+   "named": [
+    "c051-p0025",
+    "c052-p0002",
+    "c053-p0006",
+    "c054-p0002",
+    "c061-p0004"
+   ],
+   "first": "c051-p0025"
+  },
+  {
+   "id": "dunbar",
+   "name": "Dunbar",
+   "lat": 56.002,
+   "lon": -2.517,
+   "region": "Scotland",
+   "about": "A small coast town on the road to Edinburgh.",
+   "zoom": 12,
+   "named": [
+    "c053-p0013",
+    "c054-p0003"
+   ],
+   "first": "c053-p0013"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.95,
+   "lon": -3.19,
+   "region": "Scotland",
+   "about": "The Scottish capital: tall houses, learned company, and lively assemblies.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c010-p0005",
+    "c051-p0018",
+    "c053-p0006",
+    "c054-p0003",
+    "c056-p0002",
+    "c057-p0002",
+    "c058-p0003",
+    "c059-p0002",
+    "c061-p0002",
+    "c063-p0002"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "lat": 56.12,
+   "lon": -3.94,
+   "region": "Scotland",
+   "about": "A castle town above the windings of the Forth.",
+   "zoom": 12,
+   "named": [
+    "c056-p0014",
+    "c057-p0009",
+    "c058-p0004",
+    "c059-p0002"
+   ],
+   "first": "c056-p0014"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.86,
+   "lon": -4.25,
+   "region": "Scotland",
+   "about": "A thriving trading city on the Clyde.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c056-p0015",
+    "c057-p0004",
+    "c058-p0004",
+    "c059-p0002",
+    "c060-p0016",
+    "c061-p0002",
+    "c062-p0002",
+    "c063-p0003",
+    "c064-p0004",
+    "c066-p0003"
+   ],
+   "first": "c056-p0015"
+  },
+  {
+   "id": "cameron",
+   "name": "Cameron House, Loch Lomond",
+   "lat": 56.012,
+   "lon": -4.61,
+   "region": "Scotland",
+   "about": "A house on the shore of Loch Lomond where the family stays, near the author’s childhood home.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c059-p0008",
+    "c060-p0002"
+   ],
+   "first": "c059-p0008"
+  },
+  {
+   "id": "inveraray",
+   "name": "Inveraray",
+   "lat": 56.231,
+   "lon": -5.073,
+   "region": "Scotland",
+   "about": "A Highland town beside Loch Fyne, with the Duke of Argyll’s new castle.",
+   "zoom": 12,
+   "named": [
+    "c058-p0002",
+    "c060-p0006"
+   ],
+   "first": "c058-h"
+  },
+  {
+   "id": "drumlanrig",
+   "name": "Drumlanrig Castle",
+   "lat": 55.274,
+   "lon": -3.81,
+   "region": "Scotland",
+   "about": "A grand house of the Duke of Queensberry in the southern hills.",
+   "zoom": 12,
+   "named": [
+    "c063-p0008",
+    "c064-p0005"
+   ],
+   "first": "c063-p0008"
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.894,
+   "lon": -2.933,
+   "region": "Homeward",
+   "about": "The first English city on the western road back.",
+   "zoom": 12,
+   "named": [
+    "c063-p0008",
+    "c064-p0009"
+   ],
+   "first": "c063-p0008"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.481,
+   "lon": -2.244,
+   "region": "Homeward",
+   "about": "A growing manufacturing town.",
+   "zoom": 12,
+   "named": [
+    "c064-p0011"
+   ],
+   "first": "c064-p0011"
+  },
+  {
+   "id": "buxton",
+   "name": "Buxton",
+   "lat": 53.259,
+   "lon": -1.911,
+   "region": "Homeward",
+   "about": "A spa in the Peak District of Derbyshire.",
+   "zoom": 12,
+   "named": [
+    "c050-p0008",
+    "c063-p0011",
+    "c064-p0011",
+    "c066-p0011"
+   ],
+   "first": "c050-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c004-h",
+   "kind": "mention",
+   "place": "brambleton"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "gloucester"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "hotwell"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c030-p0003",
+   "kind": "scene",
+   "place": "marlborough"
+  },
+  {
+   "at": "c030-p0003",
+   "kind": "route",
+   "route": [
+    "bath",
+    "marlborough",
+    "london"
+   ],
+   "label": "The London road"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c032-p0006",
+   "kind": "mention",
+   "place": "ranelagh"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c042-p0012",
+   "kind": "scene",
+   "place": "clerkenwell"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c046-p0007",
+   "kind": "scene",
+   "place": "hatfield"
+  },
+  {
+   "at": "c046-p0007",
+   "kind": "route",
+   "route": [
+    "london",
+    "hatfield",
+    "harrogate"
+   ],
+   "label": "North from London"
+  },
+  {
+   "at": "c046-p0012",
+   "kind": "scene",
+   "place": "harrogate"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "harrogate"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "scarborough"
+  },
+  {
+   "at": "c048-h",
+   "kind": "route",
+   "route": [
+    "harrogate",
+    "york",
+    "scarborough"
+   ],
+   "label": "To the coast by York"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "scarborough"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "newcastle"
+  },
+  {
+   "at": "c052-p0002",
+   "kind": "scene",
+   "place": "durham"
+  },
+  {
+   "at": "c052-p0002",
+   "kind": "scene",
+   "place": "berwick"
+  },
+  {
+   "at": "c052-p0002",
+   "kind": "route",
+   "route": [
+    "newcastle",
+    "berwick"
+   ],
+   "label": "To the Scottish border"
+  },
+  {
+   "at": "c053-p0013",
+   "kind": "scene",
+   "place": "dunbar"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "inveraray"
+  },
+  {
+   "at": "c059-p0002",
+   "kind": "scene",
+   "place": "stirling"
+  },
+  {
+   "at": "c059-p0008",
+   "kind": "scene",
+   "place": "cameron"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "cameron"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c063-p0008",
+   "kind": "scene",
+   "place": "drumlanrig"
+  },
+  {
+   "at": "c063-p0008",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "drumlanrig",
+    "carlisle"
+   ],
+   "label": "Back to England"
+  },
+  {
+   "at": "c063-p0009",
+   "kind": "scene",
+   "place": "carlisle"
+  },
+  {
+   "at": "c064-p0011",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c064-p0011",
+   "kind": "route",
+   "route": [
+    "carlisle",
+    "manchester",
+    "buxton"
+   ],
+   "label": "Toward home by the Peak"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "buxton"
+  }
+ ]
+}

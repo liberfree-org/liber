@@ -1,0 +1,795 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Rome and Latium under Nero, with a few places farther off.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes are drawn by hand; uncertain sites are marked.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "carinae",
+ "trail": false,
+ "author": "Sienkiewicz",
+ "view": {
+  "center": [
+   12.55,
+   41.8
+  ],
+  "zoom": 8.6,
+  "minZoom": 4,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "palatine",
+   "name": "The Palatine",
+   "lat": 41.8892,
+   "lon": 12.4875,
+   "region": "Rome",
+   "about": "The hill of the emperor’s palaces.",
+   "named": [
+    "c003-p0023",
+    "c004-p0002",
+    "c006-p0001",
+    "c009-p0017",
+    "c013-p0007",
+    "c015-p0076",
+    "c016-p0003",
+    "c028-p0043",
+    "c029-p0014",
+    "c030-p0008",
+    "c032-p0001",
+    "c034-p0001",
+    "c036-p0001",
+    "c037-p0003",
+    "c038-p0033",
+    "c040-p0006",
+    "c043-p0029",
+    "c044-p0030",
+    "c046-p0003",
+    "c047-p0009",
+    "c048-p0008",
+    "c052-p0011",
+    "c053-p0004",
+    "c056-p0029",
+    "c058-p0148",
+    "c060-p0004",
+    "c063-p0060",
+    "c069-p0001",
+    "c070-p0009",
+    "c073-p0003",
+    "c074-p0003",
+    "c076-p0006"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "forum",
+   "name": "The Forum",
+   "lat": 41.8925,
+   "lon": 12.4853,
+   "region": "Rome",
+   "about": "The crowded center of public life, among temples and shops.",
+   "named": [
+    "c004-p0001",
+    "c019-p0015",
+    "c037-p0001",
+    "c038-p0033",
+    "c045-p0004",
+    "c048-p0008",
+    "c051-p0038",
+    "c052-p0001",
+    "c055-p0039",
+    "c056-p0028",
+    "c076-p0011"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "capitol",
+   "name": "The Capitol",
+   "lat": 41.8933,
+   "lon": 12.4828,
+   "region": "Rome",
+   "about": "The hill of the great temple of Jupiter.",
+   "named": [
+    "c004-p0001",
+    "c013-p0001",
+    "c032-p0001",
+    "c038-p0033",
+    "c046-p0003",
+    "c047-p0009",
+    "c048-p0004",
+    "c050-p0053",
+    "c055-p0020",
+    "c058-p0039",
+    "c059-p0001",
+    "c061-p0002"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "aulus-house",
+   "name": "The house of Aulus Plautius",
+   "lat": 41.8975,
+   "lon": 12.4945,
+   "region": "Rome",
+   "about": "On the Vicus Patricius, a street running up between the Viminal and Esquiline hills.",
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c022-p0001",
+    "c044-p0034"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "carinae",
+   "name": "The Carinae",
+   "lat": 41.8928,
+   "lon": 12.4918,
+   "region": "Rome",
+   "about": "A smart district on a spur of the Esquiline, where Petronius has his house.",
+   "approx": true,
+   "named": [
+    "c004-p0004",
+    "c012-p0014",
+    "c021-p0045",
+    "c024-p0030",
+    "c040-p0007",
+    "c041-p0004",
+    "c044-p0030",
+    "c045-p0037",
+    "c052-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "subura",
+   "name": "The Subura",
+   "lat": 41.8952,
+   "lon": 12.49,
+   "region": "Rome",
+   "about": "A packed, noisy, poor quarter below the hills.",
+   "named": [
+    "c004-p0031",
+    "c005-p0003",
+    "c010-p0034",
+    "c012-p0024",
+    "c013-p0001",
+    "c015-p0092",
+    "c019-p0002",
+    "c024-p0050",
+    "c031-p0002",
+    "c040-p0005",
+    "c044-p0006",
+    "c046-p0002",
+    "c050-p0001",
+    "c058-p0119",
+    "c067-p0002",
+    "c074-p0016"
+   ],
+   "first": "c004-p0031"
+  },
+  {
+   "id": "circus",
+   "name": "Circus Maximus",
+   "lat": 41.8861,
+   "lon": 12.4851,
+   "region": "Rome",
+   "about": "The huge chariot track under the Palatine, lined with shops.",
+   "named": [
+    "c019-p0004",
+    "c038-p0033",
+    "c044-p0017",
+    "c045-p0004",
+    "c047-p0014",
+    "c048-p0001"
+   ],
+   "first": "c019-p0004"
+  },
+  {
+   "id": "transtiber",
+   "name": "Trans-Tiber",
+   "lat": 41.889,
+   "lon": 12.47,
+   "region": "Rome",
+   "about": "The district across the river, home to Jews, Christians, and laborers. Today’s Trastevere.",
+   "named": [
+    "c013-p0001",
+    "c019-p0002",
+    "c022-p0009",
+    "c023-p0037",
+    "c024-p0048",
+    "c026-p0015",
+    "c030-p0005",
+    "c031-p0002",
+    "c034-p0066",
+    "c038-p0029",
+    "c040-p0006",
+    "c042-p0034",
+    "c044-p0003",
+    "c045-p0001",
+    "c046-p0005",
+    "c047-p0002",
+    "c048-p0007",
+    "c049-p0001",
+    "c050-p0003",
+    "c051-p0002",
+    "c052-p0011",
+    "c070-p0009"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "mamertine",
+   "name": "Mamertine prison",
+   "lat": 41.8934,
+   "lon": 12.4846,
+   "region": "Rome",
+   "about": "The old state prison under the Capitol, with its underground cell, the Tullianum.",
+   "named": [
+    "c023-p0026",
+    "c052-p0099",
+    "c055-p0004",
+    "c056-p0001",
+    "c058-p0128",
+    "c061-p0001",
+    "c062-p0010",
+    "c070-p0009",
+    "c072-p0001"
+   ],
+   "first": "c023-p0026"
+  },
+  {
+   "id": "esquiline",
+   "name": "The Esquiline",
+   "lat": 41.895,
+   "lon": 12.501,
+   "region": "Rome",
+   "about": "A broad hill with gardens, houses, and prisons.",
+   "named": [
+    "c013-p0001",
+    "c040-p0005",
+    "c046-p0003",
+    "c047-p0002",
+    "c048-p0001",
+    "c050-p0002",
+    "c055-p0063",
+    "c058-p0172",
+    "c061-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "vatican",
+   "name": "Vatican Hill",
+   "lat": 41.9022,
+   "lon": 12.453,
+   "region": "Rome",
+   "about": "Across the Tiber: gardens, quarries, and Nero’s private circus.",
+   "named": [
+    "c045-p0016",
+    "c047-p0033",
+    "c049-p0037",
+    "c051-p0032",
+    "c058-p0145",
+    "c063-p0001",
+    "c072-p0002",
+    "c076-p0028"
+   ],
+   "first": "c045-p0016"
+  },
+  {
+   "id": "ostrianum",
+   "name": "Ostrianum",
+   "lat": 41.925,
+   "lon": 12.52,
+   "region": "Around Rome",
+   "about": "A Christian meeting place among sandpits and tombs north of the city. Its exact site is disputed.",
+   "approx": true,
+   "named": [
+    "c019-p0052",
+    "c021-p0009",
+    "c022-p0006",
+    "c024-p0003",
+    "c025-p0027",
+    "c026-p0002",
+    "c027-p0001",
+    "c028-p0047",
+    "c029-p0006",
+    "c036-p0001",
+    "c041-p0013",
+    "c044-p0028",
+    "c045-p0035",
+    "c047-p0001",
+    "c049-p0023",
+    "c076-p0013"
+   ],
+   "first": "c019-p0052"
+  },
+  {
+   "id": "capena",
+   "name": "Porta Capena",
+   "lat": 41.8838,
+   "lon": 12.4918,
+   "region": "Around Rome",
+   "about": "The old gate where the Appian Way leaves for the south.",
+   "named": [
+    "c003-p0018",
+    "c026-p0060",
+    "c045-p0001",
+    "c076-p0029"
+   ],
+   "first": "c003-p0018"
+  },
+  {
+   "id": "appian",
+   "name": "The Appian Way",
+   "lat": 41.866,
+   "lon": 12.504,
+   "region": "Around Rome",
+   "about": "The great road south. A small chapel on it is called Domine Quo Vadis.",
+   "named": [
+    "c031-p0003",
+    "c038-p0002",
+    "c044-p0020",
+    "c045-p0001",
+    "c047-p0004",
+    "c053-p0004",
+    "c071-p0001"
+   ],
+   "first": "c031-p0003"
+  },
+  {
+   "id": "phaon",
+   "name": "Phaon’s villa",
+   "lat": 41.95,
+   "lon": 12.535,
+   "region": "Around Rome",
+   "about": "A freedman’s country house a few miles north of Rome.",
+   "approx": true,
+   "named": [
+    "c043-p0052",
+    "c076-p0010"
+   ],
+   "first": "c043-p0052"
+  },
+  {
+   "id": "ostia",
+   "name": "Ostia",
+   "lat": 41.7556,
+   "lon": 12.2917,
+   "region": "Latium and beyond",
+   "about": "Rome’s harbor at the mouth of the Tiber.",
+   "named": [
+    "c016-p0081",
+    "c031-p0001",
+    "c038-p0001",
+    "c039-p0006",
+    "c042-p0020",
+    "c045-p0002",
+    "c048-p0001",
+    "c050-p0012",
+    "c056-p0030",
+    "c072-p0002"
+   ],
+   "first": "c016-p0081"
+  },
+  {
+   "id": "laurentum",
+   "name": "Laurentum",
+   "lat": 41.7,
+   "lon": 12.38,
+   "region": "Latium and beyond",
+   "about": "A stretch of coast with country villas.",
+   "approx": true,
+   "named": [
+    "c039-p0003",
+    "c040-p0003",
+    "c044-p0001"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "antium",
+   "name": "Antium",
+   "lat": 41.4478,
+   "lon": 12.628,
+   "region": "Latium and beyond",
+   "about": "A seaside town of villas, Nero’s birthplace. Today’s Anzio.",
+   "named": [
+    "c009-p0099",
+    "c013-p0015",
+    "c016-p0011",
+    "c017-p0003",
+    "c019-p0059",
+    "c032-p0038",
+    "c034-p0003",
+    "c035-p0019",
+    "c036-p0020",
+    "c037-p0003",
+    "c038-p0001",
+    "c039-p0009",
+    "c040-p0003",
+    "c041-p0002",
+    "c042-p0001",
+    "c043-p0026",
+    "c044-p0002",
+    "c045-p0001",
+    "c047-p0025",
+    "c048-p0001",
+    "c049-p0004",
+    "c050-p0050",
+    "c052-p0004",
+    "c054-p0001",
+    "c068-p0007",
+    "c070-p0013"
+   ],
+   "first": "c009-p0099"
+  },
+  {
+   "id": "aricia",
+   "name": "Aricia",
+   "lat": 41.7203,
+   "lon": 12.6702,
+   "region": "Latium and beyond",
+   "about": "A town in the Alban Hills on the Appian Way.",
+   "named": [
+    "c031-p0003",
+    "c044-p0002"
+   ],
+   "first": "c031-p0003"
+  },
+  {
+   "id": "alban",
+   "name": "The Alban Hills",
+   "lat": 41.75,
+   "lon": 12.71,
+   "region": "Latium and beyond",
+   "about": "Volcanic hills southeast of Rome, the source of cool air and water.",
+   "named": [
+    "c003-p0004",
+    "c004-p0098",
+    "c007-p0004",
+    "c012-p0002",
+    "c031-p0003",
+    "c042-p0020",
+    "c044-p0027",
+    "c046-p0006",
+    "c048-p0005",
+    "c057-p0012",
+    "c058-p0094",
+    "c070-p0013",
+    "c071-p0003",
+    "c072-p0020"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "cumae",
+   "name": "Cumae",
+   "lat": 40.849,
+   "lon": 14.054,
+   "region": "Latium and beyond",
+   "about": "An old Greek town near Naples.",
+   "named": [
+    "c017-p0004",
+    "c074-p0005",
+    "c075-p0001"
+   ],
+   "first": "c017-p0004"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.268,
+   "region": "Latium and beyond",
+   "about": "A Greek city where Nero liked to perform.",
+   "named": [
+    "c004-p0026",
+    "c016-p0026",
+    "c017-p0004",
+    "c018-p0004",
+    "c020-p0005",
+    "c021-p0028",
+    "c025-p0002",
+    "c028-p0043",
+    "c031-p0001",
+    "c033-p0001",
+    "c038-p0008",
+    "c051-p0028",
+    "c066-p0033",
+    "c070-p0002",
+    "c076-p0002"
+   ],
+   "first": "c004-p0026"
+  },
+  {
+   "id": "beneventum",
+   "name": "Beneventum",
+   "lat": 41.13,
+   "lon": 14.78,
+   "region": "Latium and beyond",
+   "about": "A town inland from Naples, on the road to Greece.",
+   "named": [
+    "c017-p0008",
+    "c020-p0007",
+    "c021-p0030",
+    "c025-p0029",
+    "c026-p0059",
+    "c030-p0004",
+    "c032-p0013",
+    "c033-p0001"
+   ],
+   "first": "c017-p0008"
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.6,
+   "lon": 14.015,
+   "region": "Latium and beyond",
+   "about": "The island where Vinicius has estates.",
+   "named": [
+    "c004-p0097",
+    "c014-p0009",
+    "c030-p0008",
+    "c039-p0005",
+    "c041-p0021",
+    "c047-p0003",
+    "c049-p0031",
+    "c058-p0094",
+    "c069-p0010",
+    "c070-p0002",
+    "c074-p0011"
+   ],
+   "first": "c004-p0097"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "aulus-house"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "aulus-house"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "palatine"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "subura"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c016-h",
+   "kind": "mention",
+   "place": "antium"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "antium"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "ostrianum"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "transtiber"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "forum"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "capena"
+  },
+  {
+   "at": "c038-h",
+   "kind": "route",
+   "route": [
+    "capena",
+    "ostia",
+    "laurentum",
+    "antium"
+   ],
+   "label": "The court travels to Antium"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "laurentum"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "antium"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "transtiber"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "antium"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "antium"
+  },
+  {
+   "at": "c044-h",
+   "kind": "route",
+   "route": [
+    "antium",
+    "laurentum",
+    "aricia",
+    "appian",
+    "capena"
+   ],
+   "label": "Vinicius rides to Rome"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "appian"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "vatican"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "vatican"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "palatine"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "mamertine"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "esquiline"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "vatican"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "carinae"
+  },
+  {
+   "at": "c071-h",
+   "kind": "mention",
+   "place": "appian"
+  },
+  {
+   "at": "c072-h",
+   "kind": "scene",
+   "place": "mamertine"
+  },
+  {
+   "at": "c073-h",
+   "kind": "scene",
+   "place": "palatine"
+  },
+  {
+   "at": "c074-h",
+   "kind": "scene",
+   "place": "sicily"
+  },
+  {
+   "at": "c075-h",
+   "kind": "scene",
+   "place": "cumae"
+  },
+  {
+   "at": "c076-h",
+   "kind": "scene",
+   "place": "palatine"
+  },
+  {
+   "at": "c076-p0012",
+   "kind": "route",
+   "route": [
+    "palatine",
+    "phaon"
+   ],
+   "label": "Flight from the city"
+  }
+ ]
+}

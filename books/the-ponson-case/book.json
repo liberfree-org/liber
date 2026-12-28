@@ -10,7 +10,7 @@
   ],
   "language": "en-GB",
   "published": "1921",
-  "edition": "2026-12-25",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/freeman-wills-crofts/the-ponson-case",
   "cover": "images/cover.jpg",
@@ -136,7 +136,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are, without spoilers.",
+      "about": "Tap a name to see who they are.",
       "ai": true,
       "on": false
     },
@@ -144,9 +144,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From Halford to London, Scotland, Devon, and Lisbon. The map button lights up when the story moves or names a place.",
+      "about": "From Halford to London, Scotland, Devon, and Lisbon.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Period, legal, and boating words, from “annuity” to “wrong ’un.”",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -204,6 +213,10 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
     },
     {
       "file": "end-liber.html",
