@@ -16,5 +16,6 @@ The Refugees, Two on a Tower, Under the Greenwood Tree, and A Thousand Miles in 
 A gap was only filled where no old printing has the text our way. Some scans are modern reprints of the Gutenberg
 file, so check a scan's year before trusting it.
 
-Still open: Masterman Ready (both Gutenberg files are shortened by about 22,000 words), and Quentin Durward (the
+Masterman Ready was rebuilt: both Gutenberg files are shortened by about 19,000 words, so the full text was voted word by word from five
+printings (1889 to 1909) and laid over our paragraphs. Still open: Quentin Durward (the
 Introduction comes from a shortened school edition).
