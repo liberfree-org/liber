@@ -1,0 +1,480 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "McNeile",
+ "trail": false,
+ "description": "London from Barking to Mayfair, with excursions to Sheffield and Essex.",
+ "start": "barking",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "barking",
+   "name": "Barking Creek",
+   "lat": 51.515,
+   "lon": 0.097,
+   "region": "London",
+   "names": [
+    "Barking Creek",
+    "Barking"
+   ],
+   "about": "Marshy ground where the Roding meets the Thames. The deserted house is invented.",
+   "zoom": 13,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1248,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, off Whitehall.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "names": [
+    "Piccadilly Circus"
+   ],
+   "about": "The busy crossroads at the heart of the West End.",
+   "zoom": 15
+  },
+  {
+   "id": "carlton",
+   "name": "The Carlton",
+   "lat": 51.5083,
+   "lon": -0.1316,
+   "region": "London",
+   "names": [
+    "Carlton"
+   ],
+   "about": "A hotel at the foot of the Haymarket.",
+   "zoom": 15
+  },
+  {
+   "id": "brook",
+   "name": "Brook Street",
+   "lat": 51.5127,
+   "lon": -0.1478,
+   "region": "London",
+   "names": [
+    "Brook Street"
+   ],
+   "about": "Drummond’s house in Mayfair.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.5315,
+   "lon": -0.0815,
+   "region": "London",
+   "names": [
+    "Hoxton",
+    "Green Street"
+   ],
+   "about": "An East End district. Number 5, Green Street, is placed roughly.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5165,
+   "lon": -0.066,
+   "region": "London",
+   "names": [
+    "Whitechapel"
+   ],
+   "about": "A crowded East End district.",
+   "zoom": 14
+  },
+  {
+   "id": "kensington",
+   "name": "South Kensington",
+   "lat": 51.4942,
+   "lon": -0.1745,
+   "region": "London",
+   "names": [
+    "South Kensington"
+   ],
+   "about": "Where Toby Sinclair rents a studio room as a meeting place.",
+   "zoom": 14
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz",
+   "lat": 51.5071,
+   "lon": -0.1416,
+   "region": "London",
+   "names": [
+    "Ritz"
+   ],
+   "about": "The great hotel on Piccadilly.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury",
+   "lat": 51.5215,
+   "lon": -0.1255,
+   "region": "London",
+   "names": [
+    "Bloomsbury"
+   ],
+   "about": "A district of squares and modest hotels.",
+   "zoom": 14
+  },
+  {
+   "id": "hall",
+   "name": "The Albert Hall",
+   "lat": 51.5009,
+   "lon": -0.1774,
+   "region": "London",
+   "names": [
+    "Albert Hall"
+   ],
+   "about": "A great round concert hall, used for large dances.",
+   "zoom": 15
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.3811,
+   "lon": -1.4701,
+   "region": "England",
+   "names": [
+    "Sheffield"
+   ],
+   "about": "The steelmaking city of Yorkshire. Drayton House and the Greystone works are invented.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "staines",
+   "name": "Staines reservoirs",
+   "lat": 51.448,
+   "lon": -0.488,
+   "region": "England",
+   "names": [
+    "Staines"
+   ],
+   "about": "Large reservoirs west of London that supply its water.",
+   "zoom": 11
+  },
+  {
+   "id": "essex",
+   "name": "Maybrick Hall, Essex",
+   "lat": 51.62,
+   "lon": 0.45,
+   "region": "England",
+   "names": [
+    "Maybrick Hall",
+    "Essex"
+   ],
+   "about": "An invented house somewhere in Essex; the spot on the map is only a guess.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "cowdenheath",
+   "name": "Cowdenheath",
+   "lat": 56.112,
+   "lon": -3.343,
+   "region": "Scotland",
+   "names": [
+    "Cowdenheath"
+   ],
+   "about": "A coal town in Fife.",
+   "zoom": 9
+  },
+  {
+   "id": "mull",
+   "name": "Off the Isle of Mull",
+   "lat": 56.45,
+   "lon": -6.35,
+   "region": "Scotland",
+   "names": [
+    "Mull"
+   ],
+   "about": "A small island off the west coast of Mull. Which one is not said.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.3702,
+   "lon": 4.8952,
+   "region": "Abroad",
+   "names": [
+    "Amsterdam"
+   ],
+   "about": "The Dutch city, a center of the diamond trade.",
+   "zoom": 7
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Abroad",
+   "names": [
+    "Vienna"
+   ],
+   "about": "The Austrian capital, short of food after the war.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "barking"
+  ],
+  [
+   2,
+   null,
+   "yard"
+  ],
+  [
+   3,
+   null,
+   "carlton"
+  ],
+  [
+   3,
+   "let himself into his house in Brook Street",
+   "brook"
+  ],
+  [
+   4,
+   null,
+   "hoxton"
+  ],
+  [
+   5,
+   null,
+   "sheffield"
+  ],
+  [
+   5,
+   "late on the afternoon of the following day",
+   "yard"
+  ],
+  [
+   6,
+   null,
+   "sheffield"
+  ],
+  [
+   7,
+   "sat waiting in a small sitting-room",
+   "kensington"
+  ],
+  [
+   7,
+   "The entrance to Number 5",
+   "hoxton"
+  ],
+  [
+   8,
+   null,
+   "hoxton"
+  ],
+  [
+   8,
+   "admitted to Drummond’s house in Brook Street",
+   "brook"
+  ],
+  [
+   9,
+   null,
+   "ritz"
+  ],
+  [
+   10,
+   null,
+   "bloomsbury"
+  ],
+  [
+   10,
+   "Punctually at half-past nine",
+   "hoxton"
+  ],
+  [
+   10,
+   "who strolled into the Ritz",
+   "ritz"
+  ],
+  [
+   11,
+   null,
+   "ritz"
+  ],
+  [
+   12,
+   null,
+   "ritz"
+  ],
+  [
+   12,
+   "both in Drummond’s study",
+   "brook"
+  ],
+  [
+   13,
+   null,
+   "brook"
+  ],
+  [
+   13,
+   "was shown into the sitting-room",
+   "ritz"
+  ],
+  [
+   14,
+   null,
+   "ritz"
+  ],
+  [
+   15,
+   "First, Phyllis at Maybrick Hall",
+   "essex"
+  ],
+  [
+   16,
+   null,
+   "essex"
+  ],
+  [
+   17,
+   null,
+   "essex"
+  ],
+  [
+   18,
+   null,
+   "yard"
+  ],
+  [
+   18,
+   "held at the Albert Hall",
+   "hall"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "And it was as they reached Whitechapel",
+   [
+    "barking",
+    "whitechapel"
+   ],
+   "The drive back into London"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "at Cowdenheath a few months ago",
+   "cowdenheath"
+  ],
+  [
+   2,
+   "at Piccadilly Circus.",
+   "piccadilly"
+  ],
+  [
+   9,
+   "night before last in Amsterdam",
+   "amsterdam"
+  ],
+  [
+   9,
+   "area round Vienna",
+   "vienna"
+  ],
+  [
+   18,
+   "reservoir at Staines",
+   "staines"
+  ],
+  [
+   18,
+   "island off the west coast of Mull",
+   "mull"
+  ]
+ ]
+}

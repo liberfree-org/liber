@@ -1,0 +1,550 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Isle of Slingers, which is Portland, and the places its people go from there.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "wells",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.44,
+   50.56
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 11,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "wells",
+   "name": "The Street of Wells",
+   "lat": 50.561,
+   "lon": -2.442,
+   "region": "Isle",
+   "about": "Hardy’s name for Fortuneswell, the village at the foot of the hill where the road enters the Isle.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0020",
+    "c004-p0005",
+    "c018-p0010",
+    "c022-p0006",
+    "c025-p0044",
+    "c029-p0064",
+    "c031-p0051"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "easton",
+   "name": "East Quarriers",
+   "lat": 50.546,
+   "lon": -2.438,
+   "region": "Isle",
+   "about": "Hardy’s name for Easton, the village among the quarries where Jocelyn was born.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c004-p0010",
+    "c005-p0015",
+    "c008-p0005",
+    "c014-p0005",
+    "c018-p0003",
+    "c024-p0017",
+    "c028-p0059",
+    "c031-p0051"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "beal",
+   "name": "The Beal",
+   "lat": 50.515,
+   "lon": -2.456,
+   "region": "Isle",
+   "about": "Portland Bill, the southern tip of the island, with its lighthouses.",
+   "zoom": 11,
+   "named": [
+    "c003-p0019",
+    "c013-p0001",
+    "c016-p0001",
+    "c017-p0013",
+    "c019-p0035",
+    "c024-p0002",
+    "c028-p0034",
+    "c029-p0071",
+    "c031-p0051"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "hope",
+   "name": "Hope Churchyard",
+   "lat": 50.5383,
+   "lon": -2.4295,
+   "region": "Isle",
+   "about": "The ruined church above Church Ope Cove.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c003-p0035"
+   ],
+   "first": "c003-p0035"
+  },
+  {
+   "id": "sylvania",
+   "name": "Sylvania Castle",
+   "lat": 50.5393,
+   "lon": -2.432,
+   "region": "Isle",
+   "about": "Pennsylvania Castle, a house built about 1800 with battlements, overlooking the east cliffs.",
+   "zoom": 12,
+   "named": [
+    "c006-p0017",
+    "c014-p0005",
+    "c015-p0027",
+    "c016-p0001",
+    "c017-p0016",
+    "c019-p0013",
+    "c023-p0001",
+    "c026-p0019",
+    "c027-p0032",
+    "c028-p0059",
+    "c029-p0024"
+   ],
+   "first": "c006-p0017"
+  },
+  {
+   "id": "redking",
+   "name": "The Red King’s Castle",
+   "lat": 50.5375,
+   "lon": -2.4285,
+   "region": "Isle",
+   "about": "Rufus Castle, the old ruin on the cliff, also called Bow and Arrow Castle.",
+   "zoom": 12,
+   "named": [
+    "c016-p0040",
+    "c017-p0018",
+    "c025-p0025",
+    "c026-p0031",
+    "c028-p0059",
+    "c029-p0033"
+   ],
+   "first": "c016-p0040"
+  },
+  {
+   "id": "bank",
+   "name": "The Pebble-bank",
+   "lat": 50.585,
+   "lon": -2.475,
+   "region": "Shore",
+   "about": "Chesil Beach, the long ridge of shingle that ties the Isle to the mainland.",
+   "zoom": 11,
+   "named": [
+    "c004-p0005",
+    "c013-p0031",
+    "c016-p0001",
+    "c017-p0012",
+    "c024-p0002",
+    "c026-p0031"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "sandsfoot",
+   "name": "Sandsfoot Castle",
+   "lat": 50.5975,
+   "lon": -2.46,
+   "region": "Shore",
+   "about": "A ruined fort of Henry VIII on the shore at Weymouth.",
+   "zoom": 11,
+   "named": [
+    "c004-p0004",
+    "c005-p0002",
+    "c013-p0032",
+    "c026-p0031"
+   ],
+   "first": "c004-p0004"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth",
+   "lat": 50.613,
+   "lon": -2.455,
+   "region": "Shore",
+   "about": "Hardy’s name for Weymouth, the watering place across the bay.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c003-p0039",
+    "c004-p0004",
+    "c006-p0032",
+    "c008-p0007",
+    "c019-p0044",
+    "c020-p0009",
+    "c021-p0021",
+    "c027-p0001",
+    "c029-p0062",
+    "c031-p0003"
+   ],
+   "first": "c003-p0039"
+  },
+  {
+   "id": "sandbourne",
+   "name": "Sandbourne",
+   "lat": 50.72,
+   "lon": -1.88,
+   "region": "Shore",
+   "about": "Hardy’s name for Bournemouth.",
+   "zoom": 9,
+   "named": [
+    "c011-p0001",
+    "c025-p0009",
+    "c028-p0007",
+    "c029-p0014",
+    "c030-p0022",
+    "c031-p0051"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "Where Jocelyn has his studio.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0039",
+    "c004-p0010",
+    "c006-p0016",
+    "c007-p0004",
+    "c009-p0013",
+    "c012-p0030",
+    "c013-p0041",
+    "c014-p0005",
+    "c015-p0001",
+    "c017-p0010",
+    "c019-p0042",
+    "c020-p0038",
+    "c021-p0001",
+    "c022-p0006",
+    "c024-p0033",
+    "c026-p0020",
+    "c027-p0032",
+    "c028-p0004",
+    "c029-p0005",
+    "c030-p0001",
+    "c031-p0001"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "jersey",
+   "name": "Jersey",
+   "lat": 49.187,
+   "lon": -2.107,
+   "region": "Abroad",
+   "about": "The largest of the Channel Islands.",
+   "zoom": 8,
+   "named": [
+    "c009-p0016",
+    "c012-p0027",
+    "c024-p0007",
+    "c028-p0031",
+    "c029-p0015",
+    "c030-p0022"
+   ],
+   "first": "c009-p0016"
+  },
+  {
+   "id": "guernsey",
+   "name": "Guernsey",
+   "lat": 49.455,
+   "lon": -2.537,
+   "region": "Abroad",
+   "about": "One of the Channel Islands, with its own stone quarries.",
+   "zoom": 8,
+   "named": [
+    "c022-p0065"
+   ],
+   "first": "c022-p0065"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.905,
+   "lon": 12.482,
+   "region": "Abroad",
+   "about": "Where sculptors go to study.",
+   "zoom": 7,
+   "named": [
+    "c024-p0004",
+    "c025-p0004",
+    "c026-p0047",
+    "c030-p0010"
+   ],
+   "first": "c024-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "wells"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c003-p0019",
+   "kind": "scene",
+   "place": "beal"
+  },
+  {
+   "at": "c003-p0035",
+   "kind": "scene",
+   "place": "hope"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c006-p0040",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c007-h",
+   "kind": "route",
+   "route": [
+    "budmouth",
+    "london"
+   ],
+   "label": "Jocelyn and Marcia take the train to London"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c013-p0031",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "sylvania"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "wells"
+  },
+  {
+   "at": "c019-p0013",
+   "kind": "scene",
+   "place": "sylvania"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c021-h",
+   "kind": "route",
+   "route": [
+    "wells",
+    "london"
+   ],
+   "label": "To London"
+  },
+  {
+   "at": "c022-p0095",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "sylvania"
+  },
+  {
+   "at": "c023-p0006",
+   "kind": "mention",
+   "place": "guernsey"
+  },
+  {
+   "at": "c024-p0006",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c024-p0007",
+   "kind": "mention",
+   "place": "jersey"
+  },
+  {
+   "at": "c024-p0015",
+   "kind": "scene",
+   "place": "wells"
+  },
+  {
+   "at": "c024-p0015",
+   "kind": "route",
+   "route": [
+    "rome",
+    "wells"
+   ],
+   "label": "Jocelyn returns from Rome"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c025-p0009",
+   "kind": "mention",
+   "place": "sandbourne"
+  },
+  {
+   "at": "c025-p0031",
+   "kind": "scene",
+   "place": "redking"
+  },
+  {
+   "at": "c026-p0031",
+   "kind": "scene",
+   "place": "sandsfoot"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c027-p0005",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c028-p0059",
+   "kind": "scene",
+   "place": "redking"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "easton"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c031-p0051",
+   "kind": "scene",
+   "place": "wells"
+  }
+ ]
+}

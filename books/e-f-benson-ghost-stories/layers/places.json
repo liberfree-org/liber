@@ -1,0 +1,528 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Real places where the stories are set or that they name.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "forestrow",
+ "trail": false,
+ "author": "Benson",
+ "view": {
+  "center": [
+   -1.5,
+   53.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bedford",
+   "name": "Bedford Square",
+   "lat": 51.5186,
+   "lon": -0.13,
+   "region": "London",
+   "about": "Georgian square in Bloomsbury.",
+   "zoom": 14,
+   "named": [
+    "c004-p0009"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross",
+   "lat": 51.5309,
+   "lon": -0.1233,
+   "region": "London",
+   "about": "Railway terminus for the north.",
+   "zoom": 14,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "oakley",
+   "name": "Oakley Street, Chelsea",
+   "lat": 51.4857,
+   "lon": -0.1682,
+   "region": "London",
+   "about": "A street of tall houses running down to the river.",
+   "zoom": 14,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "sloane",
+   "name": "Sloane Square",
+   "lat": 51.4924,
+   "lon": -0.1565,
+   "region": "London",
+   "about": "Square and Underground station in Chelsea.",
+   "zoom": 14,
+   "named": [
+    "c010-p0051"
+   ],
+   "first": "c010-p0051"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly Circus",
+   "lat": 51.5101,
+   "lon": -0.134,
+   "region": "London",
+   "about": "The busy crossing at the heart of the West End.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c010-p0018",
+    "c028-p0016"
+   ],
+   "first": "c010-p0018"
+  },
+  {
+   "id": "brompton",
+   "name": "Brompton Square",
+   "lat": 51.4975,
+   "lon": -0.1707,
+   "region": "London",
+   "about": "A square off the Brompton Road.",
+   "zoom": 14,
+   "named": [
+    "c028-p0002"
+   ],
+   "first": "c028-p0002"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park Corner",
+   "lat": 51.5027,
+   "lon": -0.1527,
+   "region": "London",
+   "about": "A crowded junction at the corner of Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c026-p0001",
+    "c028-p0017"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "forestrow",
+   "name": "Forest Row",
+   "lat": 51.097,
+   "lon": 0.032,
+   "region": "South",
+   "about": "Village on the edge of Ashdown Forest.",
+   "zoom": 7,
+   "named": [
+    "c001-p0012"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "lewes",
+   "name": "Lewes",
+   "lat": 50.874,
+   "lon": 0.009,
+   "region": "South",
+   "about": "County town below the South Downs.",
+   "zoom": 7,
+   "named": [
+    "c017-p0001"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.8225,
+   "lon": -0.1372,
+   "region": "South",
+   "about": "Seaside resort on the Sussex coast.",
+   "zoom": 7,
+   "named": [
+    "c027-p0001"
+   ],
+   "first": "c027-p0001"
+  },
+  {
+   "id": "tilling",
+   "name": "Tilling (Rye)",
+   "lat": 50.95,
+   "lon": 0.734,
+   "region": "South",
+   "about": "Benson’s name for Rye, the hill town above the marsh.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c021-p0015",
+    "c029-p0001"
+   ],
+   "first": "c021-p0015"
+  },
+  {
+   "id": "brockenhurst",
+   "name": "Brockenhurst",
+   "lat": 50.818,
+   "lon": -1.575,
+   "region": "South",
+   "about": "Village in the New Forest.",
+   "zoom": 7,
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "godalming",
+   "name": "Godalming",
+   "lat": 51.186,
+   "lon": -0.613,
+   "region": "South",
+   "about": "Surrey town southwest of London.",
+   "zoom": 7,
+   "named": [
+    "c009-p0072"
+   ],
+   "first": "c009-p0072"
+  },
+  {
+   "id": "torquay",
+   "name": "Torquay",
+   "lat": 50.462,
+   "lon": -3.525,
+   "region": "West",
+   "about": "Resort on the Devon coast.",
+   "zoom": 7,
+   "named": [
+    "c024-p0002"
+   ],
+   "first": "c024-p0002"
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "West",
+   "about": "Main town of far western Cornwall.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-p0001"
+  },
+  {
+   "id": "dunwich",
+   "name": "Dunwich",
+   "lat": 52.277,
+   "lon": 1.631,
+   "region": "East",
+   "about": "Once a great port, now mostly lost to the sea.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0040"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "sheringham",
+   "name": "Sheringham",
+   "lat": 52.943,
+   "lon": 1.21,
+   "region": "East",
+   "about": "Town on the north Norfolk coast.",
+   "zoom": 7,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.381,
+   "lon": -1.47,
+   "region": "North",
+   "about": "Steel city in Yorkshire.",
+   "zoom": 7,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "brora",
+   "name": "Brora",
+   "lat": 58.012,
+   "lon": -3.851,
+   "region": "Scotland",
+   "about": "Village on the east coast of Sutherland.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness",
+   "lat": 57.478,
+   "lon": -4.224,
+   "region": "Scotland",
+   "about": "Chief town of the Highlands.",
+   "zoom": 7,
+   "named": [
+    "c003-p0024",
+    "c006-p0027"
+   ],
+   "first": "c003-p0024"
+  },
+  {
+   "id": "perth",
+   "name": "Perth",
+   "lat": 56.396,
+   "lon": -3.437,
+   "region": "Scotland",
+   "about": "City on the Tay, in central Scotland.",
+   "zoom": 7,
+   "named": [
+    "c006-p0027"
+   ],
+   "first": "c006-p0027"
+  },
+  {
+   "id": "lairg",
+   "name": "Lairg",
+   "lat": 58.022,
+   "lon": -4.402,
+   "region": "Scotland",
+   "about": "Village and railway station in Sutherland.",
+   "zoom": 7,
+   "named": [
+    "c006-p0018"
+   ],
+   "first": "c006-p0018"
+  },
+  {
+   "id": "luxor",
+   "name": "Luxor",
+   "lat": 25.687,
+   "lon": 32.64,
+   "region": "Abroad",
+   "about": "Town on the Nile, by the site of ancient Thebes.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "sestri",
+   "name": "Sestri Levante",
+   "lat": 44.273,
+   "lon": 9.397,
+   "region": "Abroad",
+   "about": "Town on the Ligurian coast of Italy.",
+   "zoom": 7,
+   "named": [
+    "c008-p0003"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "davos",
+   "name": "Davos",
+   "lat": 46.803,
+   "lon": 9.836,
+   "region": "Abroad",
+   "about": "Alpine town known for its sanatoriums.",
+   "zoom": 7,
+   "named": [
+    "c014-p0003"
+   ],
+   "first": "c014-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0012",
+   "kind": "scene",
+   "place": "forestrow"
+  },
+  {
+   "at": "c002-p0040",
+   "kind": "scene",
+   "place": "dunwich"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "brora"
+  },
+  {
+   "at": "c003-p0024",
+   "kind": "mention",
+   "place": "inverness"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "sheffield"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "kingscross"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "scene",
+   "place": "bedford"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "luxor"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "oakley"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "route",
+   "route": [
+    "perth",
+    "inverness"
+   ],
+   "label": "North by train and car"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "scene",
+   "place": "sestri"
+  },
+  {
+   "at": "c009-p0072",
+   "kind": "mention",
+   "place": "godalming"
+  },
+  {
+   "at": "c010-p0018",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c010-p0051",
+   "kind": "scene",
+   "place": "sloane"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "mention",
+   "place": "brockenhurst"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "sheringham"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "scene",
+   "place": "davos"
+  },
+  {
+   "at": "c017-p0001",
+   "kind": "scene",
+   "place": "lewes"
+  },
+  {
+   "at": "c021-p0015",
+   "kind": "mention",
+   "place": "tilling"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "scene",
+   "place": "penzance"
+  },
+  {
+   "at": "c024-p0002",
+   "kind": "mention",
+   "place": "torquay"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c027-p0001",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c028-p0002",
+   "kind": "scene",
+   "place": "brompton"
+  },
+  {
+   "at": "c028-p0016",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "scene",
+   "place": "tilling"
+  }
+ ]
+}

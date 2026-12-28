@@ -1,0 +1,475 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places of the stories in London, England, Wales, and France, with each keyed to the paragraphs where it comes in.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "soho",
+ "trail": false,
+ "author": "Machen",
+ "view": {
+  "center": [
+   -2,
+   51.5
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "soho",
+   "name": "Soho",
+   "lat": 51.513,
+   "lon": -0.133,
+   "region": "london",
+   "about": "A crowded quarter of central London, with foreign restaurants and poor streets side by side.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0065",
+    "c002-p0001"
+   ],
+   "first": "c001-p0065"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.139,
+   "region": "london",
+   "about": "The fashionable street of clubs and rich houses in the West End.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c001-p0130",
+    "c002-p0020",
+    "c004-p0130"
+   ],
+   "first": "c001-p0130"
+  },
+  {
+   "id": "harlesden",
+   "name": "Harlesden",
+   "lat": 51.537,
+   "lon": -0.248,
+   "region": "london",
+   "about": "A new suburb on the northwestern edge of London, where the streets stop at open fields.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0027"
+   ],
+   "first": "c002-p0027"
+  },
+  {
+   "id": "shepherds-bush",
+   "name": "Shepherd’s Bush",
+   "lat": 51.505,
+   "lon": -0.224,
+   "region": "london",
+   "about": "The western suburb where the Darnells live.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0066"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "turnham-green",
+   "name": "Turnham Green",
+   "lat": 51.495,
+   "lon": -0.254,
+   "region": "london",
+   "about": "A district of west London, where Aunt Marian began married life.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "barnet",
+   "name": "Barnet",
+   "lat": 51.652,
+   "lon": -0.2,
+   "region": "london",
+   "about": "A town on the northern edge of London, where the Nixons have their house.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.403,
+   "lon": -0.338,
+   "region": "london",
+   "about": "The royal palace and gardens up the Thames.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c004-p0177"
+   ],
+   "first": "c004-p0177"
+  },
+  {
+   "id": "wells",
+   "name": "Wells",
+   "lat": 51.21,
+   "lon": -2.645,
+   "region": "england",
+   "about": "The cathedral city of Somerset.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c006-p0005"
+   ],
+   "first": "c006-p0005"
+  },
+  {
+   "id": "midlands",
+   "name": "The Midlands",
+   "lat": 52.5,
+   "lon": -1.9,
+   "region": "england",
+   "about": "The manufacturing middle of England. Midlingham is an invented town, placed only roughly.",
+   "zoom": 6,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0283",
+    "c009-p0038",
+    "c010-p0009"
+   ],
+   "first": "c004-p0283"
+  },
+  {
+   "id": "caerleon",
+   "name": "Caerleon (Caermaen)",
+   "lat": 51.61,
+   "lon": -2.955,
+   "region": "wales",
+   "about": "The old Roman town on the River Usk that Machen calls Caermaen.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0317",
+    "c004-p0402",
+    "c009-p0032"
+   ],
+   "first": "c001-p0317"
+  },
+  {
+   "id": "usk",
+   "name": "Usk",
+   "lat": 51.702,
+   "lon": -2.902,
+   "region": "wales",
+   "about": "A small town in Monmouthshire where Dr. Lewis once practiced.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0032",
+    "c010-p0042"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.481,
+   "lon": -3.179,
+   "region": "wales",
+   "about": "The great coal port of South Wales.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0093",
+    "c010-p0054"
+   ],
+   "first": "c009-p0093"
+  },
+  {
+   "id": "tenby",
+   "name": "Giltar Point, by Tenby",
+   "lat": 51.657,
+   "lon": -4.715,
+   "region": "wales",
+   "about": "A headland looking across the sea to Caldy.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0006"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "caldy",
+   "name": "Caldy Island",
+   "lat": 51.637,
+   "lon": -4.69,
+   "region": "wales",
+   "about": "A small island off Tenby with a white monastery.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c008-p0006"
+   ],
+   "first": "c008-p0006"
+  },
+  {
+   "id": "pembroke",
+   "name": "Penvro (Pembroke)",
+   "lat": 51.676,
+   "lon": -4.916,
+   "region": "wales",
+   "about": "The town where the narrator of “The Great Return” stays.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0045"
+   ],
+   "first": "c009-p0045"
+  },
+  {
+   "id": "llantrisant",
+   "name": "Llantrisant (the story’s)",
+   "lat": 51.66,
+   "lon": -5.05,
+   "region": "wales",
+   "about": "The little seaside town of the story, placed only roughly. It is not the inland Llantrisant in Glamorgan.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c009-p0008"
+   ],
+   "first": "c009-p0008"
+  },
+  {
+   "id": "nanteos",
+   "name": "Nant Eos",
+   "lat": 52.396,
+   "lon": -4.02,
+   "region": "wales",
+   "about": "A house near Aberystwyth, known for its healing cup.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c009-p0119"
+   ],
+   "first": "c009-p0119"
+  },
+  {
+   "id": "meirion",
+   "name": "Meirion",
+   "lat": 52.0,
+   "lon": -4.6,
+   "region": "wales",
+   "about": "Machen’s name, for convenience, for a county in the far west of Wales. Its towns are placed only roughly.",
+   "zoom": 6,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0030"
+   ],
+   "first": "c010-p0030"
+  },
+  {
+   "id": "mons",
+   "name": "Mons",
+   "lat": 50.454,
+   "lon": 3.952,
+   "region": "france",
+   "about": "The Belgian town near which the British army first fought in August 1914.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c010-p0007"
+   ],
+   "first": "c010-p0007"
+  },
+  {
+   "id": "sedan",
+   "name": "Sedan",
+   "lat": 49.702,
+   "lon": 4.94,
+   "region": "france",
+   "about": "Where a French army was surrounded and defeated in 1870.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0002"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "cambrai",
+   "name": "Cambrai",
+   "lat": 50.176,
+   "lon": 3.234,
+   "region": "france",
+   "about": "A town in northern France, near the fighting of 1914.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c006-p0011"
+   ],
+   "first": "c006-p0011"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0065",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c001-p0130",
+   "kind": "mention",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c001-p0317",
+   "kind": "mention",
+   "place": "caerleon"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c002-p0031",
+   "kind": "mention",
+   "place": "harlesden"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "shepherds-bush"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "mention",
+   "place": "turnham-green"
+  },
+  {
+   "at": "c004-p0003",
+   "kind": "mention",
+   "place": "barnet"
+  },
+  {
+   "at": "c004-p0177",
+   "kind": "mention",
+   "place": "hampton"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "mention",
+   "place": "sedan"
+  },
+  {
+   "at": "c006-p0005",
+   "kind": "mention",
+   "place": "wells"
+  },
+  {
+   "at": "c006-p0011",
+   "kind": "mention",
+   "place": "cambrai"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "tenby"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "mention",
+   "place": "caldy"
+  },
+  {
+   "at": "c009-p0021",
+   "kind": "scene",
+   "place": "llantrisant"
+  },
+  {
+   "at": "c009-p0045",
+   "kind": "mention",
+   "place": "pembroke"
+  },
+  {
+   "at": "c009-p0119",
+   "kind": "mention",
+   "place": "nanteos"
+  },
+  {
+   "at": "c010-p0007",
+   "kind": "mention",
+   "place": "mons"
+  },
+  {
+   "at": "c010-p0030",
+   "kind": "scene",
+   "place": "meirion"
+  },
+  {
+   "at": "c010-p0042",
+   "kind": "mention",
+   "place": "usk"
+  },
+  {
+   "at": "c010-p0054",
+   "kind": "mention",
+   "place": "cardiff"
+  },
+  {
+   "at": "c010-p0237",
+   "kind": "mention",
+   "place": "midlands"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+-- English novels and mysteries 10 at $0.99 (paid_books rows).
+insert into public.paid_books (slug, price_cents) values
+  ('roderick-random', 99),
+  ('melmoth-the-wanderer', 99),
+  ('desperate-remedies', 99),
+  ('the-hand-of-ethelberta', 99),
+  ('a-laodicean', 99),
+  ('the-well-beloved', 99),
+  ('sinister-street', 99),
+  ('the-lost-stradivarius', 99),
+  ('salem-chapel', 99),
+  ('hester', 99),
+  ('trollope-short-stories', 99),
+  ('lord-peter-views-the-body', 99),
+  ('the-duke-of-yorks-steps', 99),
+  ('call-mr-fortune', 99),
+  ('martin-hewitt-investigator', 99),
+  ('the-experiences-of-loveday-brooke', 99),
+  ('john-thorndykes-cases', 99),
+  ('prince-zaleski', 99),
+  ('the-egoist', 99),
+  ('the-last-days-of-pompeii', 99),
+  ('esther-waters', 99),
+  ('three-men-on-the-bummel', 99),
+  ('the-ordeal-of-richard-feverel', 99),
+  ('the-nether-world', 99)
+on conflict (slug) do update set price_cents = excluded.price_cents;

@@ -1,0 +1,501 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Orcival and Corbeil on the upper Seine, and the Paris where the inquiry ends.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "valfeuillu",
+ "trail": false,
+ "author": "Gaboriau",
+ "view": {
+  "world": true,
+  "center": [
+   2.3,
+   48.86
+  ],
+  "zoom": 6.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "orcival",
+   "name": "Orcival",
+   "lat": 48.646,
+   "lon": 2.455,
+   "region": "Orcival",
+   "about": "An invented village on the right bank of the Seine near Corbeil.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0084",
+    "c003-p0010",
+    "c005-p0001",
+    "c006-p0076",
+    "c007-p0187",
+    "c009-p0010",
+    "c011-p0017",
+    "c014-p0070",
+    "c018-p0098",
+    "c019-p0147",
+    "c020-p0091",
+    "c021-p0020",
+    "c022-p0010",
+    "c023-p0003",
+    "c024-p0010",
+    "c027-p0003",
+    "c028-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "valfeuillu",
+   "name": "Valfeuillu",
+   "lat": 48.64,
+   "lon": 2.47,
+   "region": "Orcival",
+   "about": "The Trémorel château and its park, running down to the river. Invented.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0037",
+    "c003-p0049",
+    "c005-p0033",
+    "c009-p0001",
+    "c010-p0008",
+    "c011-p0081",
+    "c013-p0113",
+    "c014-p0004",
+    "c015-p0010",
+    "c016-p0054",
+    "c017-p0005",
+    "c018-p0001",
+    "c019-p0001",
+    "c020-p0091",
+    "c021-p0041",
+    "c022-p0034",
+    "c023-p0014",
+    "c024-p0077",
+    "c026-p0002",
+    "c028-p0003"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "corbeil",
+   "name": "Corbeil",
+   "lat": 48.611,
+   "lon": 2.482,
+   "region": "Orcival",
+   "about": "The nearest town, with the court and the Belle Image hotel.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0028",
+    "c002-p0035",
+    "c003-p0001",
+    "c007-p0187",
+    "c008-p0043",
+    "c009-p0006",
+    "c014-p0099",
+    "c015-p0006",
+    "c016-p0076",
+    "c017-p0005",
+    "c021-p0094",
+    "c022-p0050",
+    "c023-p0028",
+    "c024-p0234",
+    "c025-p0105"
+   ],
+   "first": "c001-p0028"
+  },
+  {
+   "id": "evry",
+   "name": "Évry",
+   "lat": 48.632,
+   "lon": 2.438,
+   "region": "Orcival",
+   "about": "The railway village across the river.",
+   "zoom": 7,
+   "named": [
+    "c001-p0002",
+    "c009-p0112"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "melun",
+   "name": "Melun",
+   "lat": 48.54,
+   "lon": 2.66,
+   "region": "Orcival",
+   "about": "The county town up the Seine, where Plantat once practiced.",
+   "zoom": 7,
+   "named": [
+    "c001-p0054",
+    "c003-p0073",
+    "c017-p0085",
+    "c018-p0012",
+    "c019-p0131",
+    "c023-p0141",
+    "c025-p0084"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "fontainebleau",
+   "name": "Fontainebleau",
+   "lat": 48.405,
+   "lon": 2.7,
+   "region": "Orcival",
+   "about": "A palace town in a great forest, south of Orcival.",
+   "zoom": 7,
+   "named": [
+    "c003-p0073",
+    "c009-p0161",
+    "c018-p0093"
+   ],
+   "first": "c003-p0073"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.13,
+   "region": "Around",
+   "about": "The royal town west of Paris.",
+   "zoom": 7,
+   "named": [
+    "c003-p0073",
+    "c014-p0003"
+   ],
+   "first": "c003-p0073"
+  },
+  {
+   "id": "viroflay",
+   "name": "Viroflay",
+   "lat": 48.8,
+   "lon": 2.172,
+   "region": "Around",
+   "about": "A village in the woods near Versailles.",
+   "zoom": 7,
+   "named": [
+    "c013-p0081"
+   ],
+   "first": "c013-p0081"
+  },
+  {
+   "id": "asnieres",
+   "name": "Asnières",
+   "lat": 48.911,
+   "lon": 2.287,
+   "region": "Around",
+   "about": "A riverside town just outside Paris.",
+   "zoom": 7,
+   "named": [
+    "c025-p0045"
+   ],
+   "first": "c025-p0045"
+  },
+  {
+   "id": "batignolles",
+   "name": "Batignolles",
+   "lat": 48.884,
+   "lon": 2.32,
+   "region": "Paris",
+   "about": "A northern district of Paris, where the servants’ wedding party is held.",
+   "zoom": 7,
+   "named": [
+    "c001-p0097",
+    "c006-p0034",
+    "c023-p0172",
+    "c025-p0093"
+   ],
+   "first": "c001-p0097"
+  },
+  {
+   "id": "lyon",
+   "name": "Lyons station",
+   "lat": 48.844,
+   "lon": 2.374,
+   "region": "Paris",
+   "about": "The Paris terminus of the line from Corbeil.",
+   "zoom": 7,
+   "named": [
+    "c001-p0096",
+    "c004-p0044",
+    "c006-p0033"
+   ],
+   "first": "c001-p0072"
+  },
+  {
+   "id": "madeleine",
+   "name": "The Madeleine",
+   "lat": 48.87,
+   "lon": 2.324,
+   "region": "Paris",
+   "about": "A fashionable neighborhood around the great church.",
+   "zoom": 7,
+   "named": [
+    "c012-p0025",
+    "c025-p0052"
+   ],
+   "first": "c012-p0025"
+  },
+  {
+   "id": "montmartre",
+   "name": "Rue Montmartre",
+   "lat": 48.866,
+   "lon": 2.344,
+   "region": "Paris",
+   "about": "Lecoq’s lodgings, near the church of Saint-Eustache.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c023-p0233",
+    "c024-p0001"
+   ],
+   "first": "c023-p0233"
+  },
+  {
+   "id": "lorette",
+   "name": "Rue Notre Dame de Lorette",
+   "lat": 48.878,
+   "lon": 2.337,
+   "region": "Paris",
+   "about": "Madame Charman’s premises.",
+   "zoom": 7,
+   "named": [
+    "c025-p0002",
+    "c026-p0001"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "stlazare",
+   "name": "Rue Saint-Lazare",
+   "lat": 48.8766,
+   "lon": 2.329,
+   "region": "Paris",
+   "about": "A street near the Havre station, now the Gare Saint-Lazare.",
+   "zoom": 7,
+   "named": [
+    "c024-p0217",
+    "c026-p0029"
+   ],
+   "first": "c024-p0217"
+  },
+  {
+   "id": "germain",
+   "name": "Faubourg Saint-Germain",
+   "lat": 48.854,
+   "lon": 2.325,
+   "region": "Paris",
+   "about": "The old quarter on the Left Bank.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c026-p0019",
+    "c027-p0003"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "saumur",
+   "name": "Saumur",
+   "lat": 47.26,
+   "lon": -0.077,
+   "region": "France",
+   "about": "A town on the Loire, near which Guespin was born.",
+   "zoom": 7,
+   "named": [
+    "c004-p0061"
+   ],
+   "first": "c004-p0061"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "mention",
+   "place": "evry"
+  },
+  {
+   "at": "c001-p0054",
+   "kind": "mention",
+   "place": "melun"
+  },
+  {
+   "at": "c001-p0072",
+   "kind": "route",
+   "route": [
+    "orcival",
+    "lyon"
+   ],
+   "label": "The servants go up to Paris for a wedding"
+  },
+  {
+   "at": "c001-p0097",
+   "kind": "mention",
+   "place": "batignolles"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c003-p0073",
+   "kind": "mention",
+   "place": "versailles"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c004-p0061",
+   "kind": "mention",
+   "place": "saumur"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "orcival"
+  },
+  {
+   "at": "c009-p0161",
+   "kind": "mention",
+   "place": "fontainebleau"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "orcival"
+  },
+  {
+   "at": "c012-p0025",
+   "kind": "mention",
+   "place": "madeleine"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "germain"
+  },
+  {
+   "at": "c013-p0081",
+   "kind": "mention",
+   "place": "viroflay"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "valfeuillu"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "orcival"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "corbeil"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "montmartre"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "lorette"
+  },
+  {
+   "at": "c025-p0045",
+   "kind": "mention",
+   "place": "asnieres"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "lorette"
+  },
+  {
+   "at": "c026-p0027",
+   "kind": "scene",
+   "place": "stlazare"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "stlazare"
+  }
+ ]
+}

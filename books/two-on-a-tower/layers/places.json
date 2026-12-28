@@ -1,0 +1,563 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Welland, its column, and the places the story reaches, with Hardy’s names and the real places behind them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Hardy’s names are mapped only to the real places they are generally taken to stand for.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "column",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.0,
+   50.9
+  ],
+  "zoom": 7,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "welland",
+   "name": "Welland House",
+   "lat": 50.777,
+   "lon": -2.108,
+   "region": "Around Welland",
+   "zoom": 7,
+   "about": "Lady Constantine’s house and parish. The park and its tower are generally linked in part with Charborough Park in Dorset.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0014",
+    "c003-p0044",
+    "c004-p0001",
+    "c005-p0002",
+    "c007-p0022",
+    "c010-p0037",
+    "c011-p0001",
+    "c013-p0009",
+    "c014-p0002",
+    "c015-p0050",
+    "c016-p0048",
+    "c017-p0033",
+    "c019-p0001",
+    "c020-p0033",
+    "c021-p0019",
+    "c022-p0003",
+    "c023-p0029",
+    "c024-p0021",
+    "c025-p0002",
+    "c026-p0001",
+    "c029-p0029",
+    "c030-p0039",
+    "c031-p0003",
+    "c032-p0015",
+    "c033-p0003",
+    "c034-p0011",
+    "c037-p0003",
+    "c038-p0001",
+    "c039-p0009",
+    "c040-p0033",
+    "c041-p0021",
+    "c042-p0006"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "column",
+   "name": "Rings-Hill Speer",
+   "lat": 50.753,
+   "lon": -2.251,
+   "region": "Around Welland",
+   "zoom": 7,
+   "about": "The column on the fir-covered earthwork. Its hill is generally linked with Weatherbury Castle, with its obelisk, near Milborne St Andrew. In the story it stands close to Welland House.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0053",
+    "c005-p0001",
+    "c006-p0042",
+    "c007-p0023",
+    "c011-p0016",
+    "c013-p0015",
+    "c014-p0060",
+    "c016-p0002",
+    "c017-p0005",
+    "c019-p0002",
+    "c024-p0002",
+    "c026-p0044",
+    "c035-p0004",
+    "c037-p0028",
+    "c038-p0014",
+    "c039-p0010",
+    "c042-p0059"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "warborne",
+   "name": "Warborne",
+   "lat": 50.8,
+   "lon": -1.988,
+   "region": "Around Welland",
+   "zoom": 7,
+   "about": "Hardy’s name for Wimborne Minster, the nearest town and station.",
+   "major": true,
+   "named": [
+    "c002-p0086",
+    "c017-p0024",
+    "c019-p0036",
+    "c020-p0035",
+    "c021-p0026",
+    "c024-p0033",
+    "c029-p0029",
+    "c033-p0031",
+    "c035-p0033",
+    "c038-p0002",
+    "c039-p0006",
+    "c040-p0009",
+    "c042-p0020"
+   ],
+   "first": "c002-p0086"
+  },
+  {
+   "id": "greenhill",
+   "name": "Greenhill Fair",
+   "lat": 50.758,
+   "lon": -2.213,
+   "region": "Around Welland",
+   "zoom": 7,
+   "about": "Hardy’s name for the old fair on Woodbury Hill, by Bere Regis.",
+   "named": [
+    "c014-p0003"
+   ],
+   "first": "c014-p0003"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth",
+   "lat": 50.613,
+   "lon": -2.457,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "Hardy’s name for Weymouth.",
+   "named": [
+    "c021-p0024"
+   ],
+   "first": "c021-p0024"
+  },
+  {
+   "id": "melchester",
+   "name": "Melchester",
+   "lat": 51.065,
+   "lon": -1.797,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "Hardy’s name for Salisbury, the bishop’s city.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c026-p0014",
+    "c027-p0017",
+    "c029-p0033",
+    "c032-p0013",
+    "c033-p0004",
+    "c038-p0010",
+    "c040-p0009",
+    "c041-p0012",
+    "c042-p0008"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "The city with the abbey, in Somerset.",
+   "named": [
+    "c017-p0002",
+    "c018-p0001",
+    "c019-p0036",
+    "c020-p0034",
+    "c021-p0022"
+   ],
+   "first": "c017-p0002"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "The port for ocean steamers.",
+   "named": [
+    "c038-p0029",
+    "c039-p0006",
+    "c041-p0001"
+   ],
+   "first": "c038-p0029"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "The capital.",
+   "named": [
+    "c005-p0066",
+    "c006-p0005",
+    "c016-p0038",
+    "c017-p0002",
+    "c018-p0002",
+    "c020-p0051",
+    "c042-p0046"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "greenwich",
+   "name": "Greenwich",
+   "lat": 51.477,
+   "lon": 0.0,
+   "region": "Wessex and England",
+   "zoom": 7,
+   "about": "The Royal Observatory, in southeast London.",
+   "named": [
+    "c010-p0029",
+    "c026-p0027",
+    "c031-p0008",
+    "c033-p0027",
+    "c034-p0010",
+    "c035-p0014",
+    "c036-p0019"
+   ],
+   "first": "c010-p0029"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.922,
+   "lon": 18.424,
+   "region": "Abroad",
+   "zoom": 7,
+   "about": "The port below Table Mountain, with a Royal Observatory just outside it.",
+   "major": true,
+   "named": [
+    "c016-p0028",
+    "c019-p0011",
+    "c033-p0039",
+    "c037-p0025",
+    "c039-p0033",
+    "c041-p0001",
+    "c042-p0001"
+   ],
+   "first": "c016-p0028"
+  },
+  {
+   "id": "zouga",
+   "name": "The Zouga",
+   "lat": -20.2,
+   "lon": 23.4,
+   "region": "Abroad",
+   "zoom": 7,
+   "about": "A river in southern Africa, now the Boteti in Botswana.",
+   "approx": true,
+   "named": [
+    "c012-p0024",
+    "c033-p0046"
+   ],
+   "first": "c012-p0024"
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "lat": -22.907,
+   "lon": -43.173,
+   "region": "Abroad",
+   "zoom": 7,
+   "about": "Then the capital of Brazil.",
+   "named": [
+    "c017-p0040",
+    "c020-p0051"
+   ],
+   "first": "c017-p0040"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge, U.S.",
+   "lat": 42.381,
+   "lon": -71.128,
+   "region": "Abroad",
+   "zoom": 7,
+   "about": "The observatory of Harvard College, with its great refracting telescope.",
+   "named": [
+    "c039-p0035",
+    "c041-p0006"
+   ],
+   "first": "c039-p0035"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.305,
+   "lon": 5.395,
+   "region": "Abroad",
+   "zoom": 7,
+   "about": "The French port, with an observatory.",
+   "named": [
+    "c039-p0035",
+    "c041-p0007"
+   ],
+   "first": "c039-p0035"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c002-p0086",
+   "kind": "mention",
+   "place": "warborne"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c005-p0066",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c012-p0024",
+   "kind": "mention",
+   "place": "zouga"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "mention",
+   "place": "greenhill"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c017-p0040",
+   "kind": "mention",
+   "place": "rio"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c018-p0001",
+   "kind": "route",
+   "route": [
+    "welland",
+    "bath"
+   ],
+   "label": "Viviette goes to Bath"
+  },
+  {
+   "at": "c019-p0002",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c021-p0024",
+   "kind": "mention",
+   "place": "budmouth"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c031-p0008",
+   "kind": "mention",
+   "place": "greenwich"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "column"
+  },
+  {
+   "at": "c039-p0002",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c039-p0006",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c039-p0039",
+   "kind": "mention",
+   "place": "marseilles"
+  },
+  {
+   "at": "c040-p0009",
+   "kind": "mention",
+   "place": "melchester"
+  },
+  {
+   "at": "c040-p0010",
+   "kind": "scene",
+   "place": "melchester"
+  },
+  {
+   "at": "c040-p0035",
+   "kind": "scene",
+   "place": "welland"
+  },
+  {
+   "at": "c041-p0001",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "capetown"
+   ],
+   "label": "Swithin sails to the Cape"
+  },
+  {
+   "at": "c041-p0005",
+   "kind": "route",
+   "route": [
+    "capetown",
+    "cambridge"
+   ],
+   "label": "On to America"
+  },
+  {
+   "at": "c041-p0008",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "capetown"
+  },
+  {
+   "at": "c042-p0017",
+   "kind": "route",
+   "route": [
+    "capetown",
+    "warborne"
+   ],
+   "label": "Swithin comes home"
+  },
+  {
+   "at": "c042-p0020",
+   "kind": "scene",
+   "place": "warborne"
+  },
+  {
+   "at": "c042-p0061",
+   "kind": "scene",
+   "place": "column"
+  }
+ ]
+}

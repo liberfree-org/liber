@@ -1,0 +1,486 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Crofts",
+ "description": "The London and Paris of the story, and the towns between.",
+ "today": "world",
+ "trail": false,
+ "start": "docks",
+ "view": {
+  "center": [
+   0.4,
+   50.4
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "france-and-belgium",
+   "France and Belgium",
+   [
+    "France and Belgium"
+   ]
+  ],
+  [
+   "britain",
+   "Britain",
+   [
+    "Britain"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "docks",
+   "name": "St. Katherine’s Docks",
+   "lat": 51.507,
+   "lon": -0.072,
+   "region": "London",
+   "names": [
+    "St. Katherine’s Docks"
+   ],
+   "about": "The docks beside the Tower where the Bullfinch from Rouen is berthed.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "fenchurch",
+   "name": "Fenchurch Street",
+   "lat": 51.5115,
+   "lon": -0.08,
+   "region": "London",
+   "names": [
+    "Fenchurch Street"
+   ],
+   "about": "A City street where the Insular and Continental line has its offices.",
+   "zoom": 14
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1245,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "leman",
+   "name": "Leman Street",
+   "lat": 51.5122,
+   "lon": -0.0705,
+   "region": "London",
+   "names": [
+    "Leman Street"
+   ],
+   "about": "An East End street near the docks.",
+   "zoom": 14
+  },
+  {
+   "id": "tcr",
+   "name": "Tottenham Court Road",
+   "lat": 51.5205,
+   "lon": -0.1335,
+   "region": "London",
+   "names": [
+    "Tottenham Court Road",
+    "West Jubb Street"
+   ],
+   "about": "The district of the address written on the cask. West Jubb Street is invented.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "holloway",
+   "name": "Holloway Road",
+   "lat": 51.5585,
+   "lon": -0.119,
+   "region": "London",
+   "names": [
+    "Holloway Road"
+   ],
+   "about": "A long road through north London toward Highgate.",
+   "zoom": 13
+  },
+  {
+   "id": "stmalo",
+   "name": "St. Malo, near Brent",
+   "lat": 51.625,
+   "lon": -0.176,
+   "region": "London",
+   "names": [
+    "St. Malo",
+    "Brent"
+   ],
+   "about": "Felix’s small villa off the Great North Road. The house is invented and its position is a guess.",
+   "zoom": 13,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "The London station for the Dover boat trains.",
+   "zoom": 14
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5033,
+   "lon": -0.1134,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The London station for the Southampton boat trains.",
+   "zoom": 14
+  },
+  {
+   "id": "bowst",
+   "name": "Bow Street",
+   "lat": 51.5133,
+   "lon": -0.1222,
+   "region": "London",
+   "names": [
+    "Bow Street"
+   ],
+   "about": "The street by Covent Garden that is home to London’s best-known police court.",
+   "zoom": 14
+  },
+  {
+   "id": "surete",
+   "name": "The Sûreté",
+   "lat": 48.8555,
+   "lon": 2.345,
+   "region": "Paris",
+   "names": [
+    "Sûreté"
+   ],
+   "about": "Headquarters of the Paris detective police, on the Île de la Cité.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "nord",
+   "name": "Gare du Nord",
+   "lat": 48.881,
+   "lon": 2.355,
+   "region": "Paris",
+   "names": [
+    "Gare du Nord"
+   ],
+   "about": "The Paris station for trains to Calais and Brussels.",
+   "zoom": 7
+  },
+  {
+   "id": "lazare",
+   "name": "Gare St. Lazare",
+   "lat": 48.877,
+   "lon": 2.325,
+   "region": "Paris",
+   "names": [
+    "St. Lazare"
+   ],
+   "about": "The station for Normandy. The rue Cardinet goods station lies near it.",
+   "zoom": 7
+  },
+  {
+   "id": "alma",
+   "name": "Avenue de l’Alma",
+   "lat": 48.868,
+   "lon": 2.301,
+   "region": "Paris",
+   "names": [
+    "Avenue de l’Alma"
+   ],
+   "about": "Where the Boiracs live. It is today the Avenue George V.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "grenelle",
+   "name": "Grenelle",
+   "lat": 48.847,
+   "lon": 2.29,
+   "region": "Paris",
+   "names": [
+    "Grenelle"
+   ],
+   "about": "A district in southwest Paris, home of Dupierre’s works.",
+   "zoom": 7
+  },
+  {
+   "id": "charenton",
+   "name": "Charenton",
+   "lat": 48.822,
+   "lon": 2.413,
+   "region": "Paris",
+   "names": [
+    "Charenton"
+   ],
+   "about": "A suburb where the Marne joins the Seine.",
+   "zoom": 7
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.958,
+   "lon": 1.855,
+   "region": "France and Belgium",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port on the short Channel crossing.",
+   "zoom": 7
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.443,
+   "lon": 1.099,
+   "region": "France and Belgium",
+   "names": [
+    "Rouen"
+   ],
+   "about": "A port on the Seine, from which the Bullfinch sails.",
+   "zoom": 7
+  },
+  {
+   "id": "havre",
+   "name": "Le Havre",
+   "lat": 49.494,
+   "lon": 0.108,
+   "region": "France and Belgium",
+   "names": [
+    "Havre"
+   ],
+   "about": "The French port for the Southampton boats.",
+   "zoom": 7
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.352,
+   "region": "France and Belgium",
+   "names": [
+    "Brussels"
+   ],
+   "about": "The Belgian capital.",
+   "zoom": 7
+  },
+  {
+   "id": "malines",
+   "name": "Malines",
+   "lat": 51.026,
+   "lon": 4.478,
+   "region": "France and Belgium",
+   "names": [
+    "Malines"
+   ],
+   "about": "A Belgian town between Brussels and Antwerp, now usually called Mechelen.",
+   "zoom": 7
+  },
+  {
+   "id": "dijon",
+   "name": "Dijon",
+   "lat": 47.322,
+   "lon": 5.041,
+   "region": "France and Belgium",
+   "names": [
+    "Dijon"
+   ],
+   "about": "A city in Burgundy, southeast of Paris.",
+   "zoom": 7
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.183,
+   "region": "Britain",
+   "names": [
+    "Folkestone"
+   ],
+   "about": "The English port facing Boulogne.",
+   "zoom": 7
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.861,
+   "lon": -4.251,
+   "region": "Britain",
+   "names": [
+    "Glasgow"
+   ],
+   "about": "The largest city in Scotland.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "docks"
+  ],
+  [
+   3,
+   null,
+   "docks"
+  ],
+  [
+   5,
+   null,
+   "stmalo"
+  ],
+  [
+   9,
+   null,
+   "yard"
+  ],
+  [
+   11,
+   "went to the Sûreté",
+   "surete"
+  ],
+  [
+   17,
+   null,
+   "alma"
+  ],
+  [
+   24,
+   "go with you to Bow Street",
+   "bowst"
+  ],
+  [
+   28,
+   null,
+   "nord"
+  ]
+ ],
+ "routes": [
+  [
+   11,
+   "the Continental express moved slowly out",
+   [
+    "charing",
+    "calais",
+    "nord"
+   ],
+   "Burnley goes to Paris"
+  ],
+  [
+   22,
+   "caught the 11:50 express",
+   [
+    "yard",
+    "glasgow"
+   ],
+   "Burnley goes north to Glasgow"
+  ],
+  [
+   27,
+   "he left Charing Cross for Paris",
+   [
+    "charing",
+    "nord"
+   ],
+   "La Touche crosses to Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "end of Fenchurch Street",
+   "fenchurch"
+  ],
+  [
+   2,
+   "addressed in a foreign handwriting",
+   "tcr"
+  ],
+  [
+   3,
+   "north end of Leman Street",
+   "leman"
+  ],
+  [
+   4,
+   "along the Holloway Road",
+   "holloway"
+  ],
+  [
+   14,
+   "invoiced out via Havre",
+   "havre"
+  ],
+  [
+   19,
+   "I went to Dijon yesterday",
+   "dijon"
+  ],
+  [
+   21,
+   "Landing at Charenton",
+   "charenton"
+  ],
+  [
+   13,
+   "at the Grenelle end",
+   "grenelle"
+  ],
+  [
+   26,
+   "at the Gare du Nord. Clifford",
+   "nord"
+  ]
+ ]
+}

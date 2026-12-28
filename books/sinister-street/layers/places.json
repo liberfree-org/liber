@@ -1,0 +1,738 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Michael’s London, Oxford, and English countryside, with excursions to France and Rome.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "carlington",
+ "trail": false,
+ "author": "Mackenzie",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "carlington",
+   "name": "64 Carlington Road",
+   "lat": 51.49,
+   "lon": -0.212,
+   "region": "London",
+   "about": "The Fanes’ house in West Kensington.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0001",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0020",
+    "c010-p0070",
+    "c011-p0047",
+    "c012-p0004",
+    "c016-p0001",
+    "c017-p0013",
+    "c021-p0169",
+    "c024-p0156",
+    "c027-p0129",
+    "c028-p0006",
+    "c029-p0001",
+    "c030-p0051",
+    "c031-p0022",
+    "c037-p0079",
+    "c038-p0001",
+    "c040-p0001",
+    "c041-p0051",
+    "c045-p0129",
+    "c047-p0098",
+    "c053-p0017",
+    "c054-p0021",
+    "c062-p0005"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’ School",
+   "lat": 51.494,
+   "lon": -0.214,
+   "region": "London",
+   "about": "Michael’s school in west London, much like St. Paul’s in Hammersmith.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "named": [],
+   "first": "c014-h"
+  },
+  {
+   "id": "surrey",
+   "name": "Surrey Theatre",
+   "lat": 51.4988,
+   "lon": -0.1045,
+   "region": "London",
+   "about": "A theater on Blackfriars Road, south of the river, where Michael sees a pantomime.",
+   "zoom": 15,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "kgardens",
+   "name": "Kensington Gardens",
+   "lat": 51.507,
+   "lon": -0.18,
+   "region": "London",
+   "about": "The park of Michael’s childhood walks.",
+   "zoom": 14,
+   "named": [
+    "c005-p0005",
+    "c010-p0063",
+    "c011-p0070",
+    "c029-p0019",
+    "c030-p0055",
+    "c031-p0005",
+    "c053-p0042",
+    "c058-p0046"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "earlscourt",
+   "name": "Earl’s Court Exhibition",
+   "lat": 51.489,
+   "lon": -0.197,
+   "region": "London",
+   "about": "Summer pleasure grounds with lights, music, and sideshows.",
+   "zoom": 14,
+   "named": [
+    "c007-p0030",
+    "c018-p0112",
+    "c027-p0030",
+    "c043-p0114",
+    "c056-p0276",
+    "c058-p0188"
+   ],
+   "first": "c007-p0030"
+  },
+  {
+   "id": "cheyne",
+   "name": "173 Cheyne Walk",
+   "lat": 51.4827,
+   "lon": -0.17,
+   "region": "London",
+   "about": "A riverside house in Chelsea that becomes the family home.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c037-p0088",
+    "c038-h",
+    "c040-p0001",
+    "c043-p0017",
+    "c044-p0021",
+    "c045-p0046",
+    "c047-p0001",
+    "c049-p0021",
+    "c051-p0075",
+    "c053-p0018",
+    "c054-p0021",
+    "c055-p0001",
+    "c056-p0001",
+    "c058-p0044",
+    "c059-p0046",
+    "c060-p0023",
+    "c061-p0002"
+   ],
+   "first": "c037-p0088"
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5093,
+   "lon": -0.1385,
+   "region": "London",
+   "about": "Exclusive chambers off Piccadilly, where Prescott lives.",
+   "zoom": 15,
+   "named": [
+    "c038-p0005",
+    "c045-p0059",
+    "c053-p0048",
+    "c059-p0070"
+   ],
+   "first": "c038-p0005"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "London",
+   "about": "The heart of London’s music halls and late-night haunts.",
+   "zoom": 15,
+   "named": [
+    "c053-p0025",
+    "c054-p0097",
+    "c055-h",
+    "c056-p0027",
+    "c057-p0003",
+    "c058-p0046",
+    "c061-p0155"
+   ],
+   "first": "c053-h"
+  },
+  {
+   "id": "neptune",
+   "name": "Neptune Crescent",
+   "lat": 51.539,
+   "lon": -0.142,
+   "region": "London",
+   "about": "A faded crescent of lodging houses in Camden Town.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c054-h",
+    "c055-p0001",
+    "c061-p0336"
+   ],
+   "first": "c054-h"
+  },
+  {
+   "id": "leppard",
+   "name": "Leppard Street",
+   "lat": 51.488,
+   "lon": -0.147,
+   "region": "London",
+   "about": "A grim street of tall lodging houses beside the railway in Pimlico.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c055-p0195",
+    "c056-h",
+    "c057-p0001",
+    "c058-p0001",
+    "c060-p0022",
+    "c061-p0040",
+    "c062-p0006"
+   ],
+   "first": "c055-p0195"
+  },
+  {
+   "id": "tinderbox",
+   "name": "Tinderbox Lane",
+   "lat": 51.484,
+   "lon": -0.184,
+   "region": "London",
+   "about": "A narrow lane off the Fulham Road, hiding a cottage with a garden.",
+   "zoom": 15,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c058-h",
+    "c059-p0008",
+    "c061-p0043"
+   ],
+   "first": "c058-h"
+  },
+  {
+   "id": "ararat",
+   "name": "Ararat House",
+   "lat": 51.523,
+   "lon": -0.182,
+   "region": "London",
+   "about": "A strange old house of flats beside the canal.",
+   "zoom": 14,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c059-p0086",
+    "c060-p0023",
+    "c061-p0013"
+   ],
+   "first": "c059-p0086"
+  },
+  {
+   "id": "oxford",
+   "name": "St. Mary’s College, Oxford",
+   "lat": 51.7519,
+   "lon": -1.247,
+   "region": "Oxford",
+   "about": "An Oxford college with a famous tower, much like Magdalen.",
+   "zoom": 12,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c014-p0068",
+    "c018-p0031",
+    "c031-p0079"
+   ],
+   "first": "c014-p0068"
+  },
+  {
+   "id": "lechlade",
+   "name": "Lechlade",
+   "lat": 51.694,
+   "lon": -1.691,
+   "region": "Oxford",
+   "about": "A small town with a tall spire near the head of the navigable Thames.",
+   "zoom": 12,
+   "named": [
+    "c039-p0005"
+   ],
+   "first": "c039-p0005"
+  },
+  {
+   "id": "wychford",
+   "name": "Plashers Mead, Wychford",
+   "lat": 51.808,
+   "lon": -1.636,
+   "region": "Oxford",
+   "about": "A small house by a stream in the Cotswolds.",
+   "zoom": 12,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c047-h",
+    "c048-p0057",
+    "c051-p0036",
+    "c053-p0040",
+    "c058-p0053",
+    "c060-p0113",
+    "c061-p0001"
+   ],
+   "first": "c047-h"
+  },
+  {
+   "id": "bournemouth",
+   "name": "Bournemouth",
+   "lat": 50.72,
+   "lon": -1.879,
+   "region": "England",
+   "about": "A seaside resort on the south coast, among pine trees.",
+   "zoom": 11,
+   "named": [
+    "c018-p0001",
+    "c020-p0012",
+    "c026-p0003",
+    "c031-p0076",
+    "c043-p0029"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "christchurch",
+   "name": "Christchurch Priory",
+   "lat": 50.7322,
+   "lon": -1.7744,
+   "region": "England",
+   "about": "A great medieval church a few miles from Bournemouth.",
+   "zoom": 13,
+   "named": [
+    "c018-p0030",
+    "c026-p0004"
+   ],
+   "first": "c018-p0030"
+  },
+  {
+   "id": "cobble",
+   "name": "Cobble Place",
+   "lat": 51.2,
+   "lon": -1.2,
+   "region": "England",
+   "about": "The Carthews’ house in a Hampshire village.",
+   "zoom": 10,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c009-p0001",
+    "c015-p0094",
+    "c016-p0014",
+    "c024-p0018",
+    "c025-p0004",
+    "c026-p0003",
+    "c027-p0001",
+    "c028-p0006",
+    "c029-p0003",
+    "c032-p0061",
+    "c045-p0068",
+    "c048-p0016",
+    "c056-p0353",
+    "c060-p0028"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "clere",
+   "name": "Clere Abbey",
+   "lat": 51.52,
+   "lon": -1.36,
+   "region": "England",
+   "about": "A small community of Anglican monks on the Berkshire Downs.",
+   "zoom": 10,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c019-p0083",
+    "c021-p0030",
+    "c022-p0063",
+    "c027-p0070",
+    "c043-p0067",
+    "c054-p0001",
+    "c056-p0257",
+    "c059-p0253"
+   ],
+   "first": "c019-p0083"
+  },
+  {
+   "id": "lizard",
+   "name": "The Lizard",
+   "lat": 49.965,
+   "lon": -5.205,
+   "region": "England",
+   "about": "The southern tip of Cornwall, scene of a reading party.",
+   "zoom": 10,
+   "named": [
+    "c040-p0027"
+   ],
+   "first": "c040-p0027"
+  },
+  {
+   "id": "hardingham",
+   "name": "Hardingham Hall",
+   "lat": 52.35,
+   "lon": -0.2,
+   "region": "England",
+   "about": "A Georgian country house in Huntingdonshire.",
+   "zoom": 10,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c055-p0030",
+    "c056-p0371",
+    "c058-p0054",
+    "c059-p0001",
+    "c060-p0018",
+    "c061-p0317"
+   ],
+   "first": "c055-p0030"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.335,
+   "region": "Abroad",
+   "about": "Where Stella has rooms near the Quai d’Orsay.",
+   "zoom": 10,
+   "named": [
+    "c037-p0082",
+    "c039-p0020",
+    "c040-p0046",
+    "c042-p0104",
+    "c047-p0007",
+    "c053-p0122",
+    "c061-p0162",
+    "c062-p0001"
+   ],
+   "first": "c037-p0082"
+  },
+  {
+   "id": "compiegne",
+   "name": "Compiègne",
+   "lat": 49.418,
+   "lon": 2.826,
+   "region": "Abroad",
+   "about": "A town beside a great forest north of Paris.",
+   "zoom": 10,
+   "named": [
+    "c022-p0153",
+    "c023-p0007",
+    "c040-p0137",
+    "c056-p0373",
+    "c057-p0002"
+   ],
+   "first": "c022-p0153"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.896,
+   "lon": 12.484,
+   "region": "Abroad",
+   "about": "The old capital of the Catholic world.",
+   "zoom": 11,
+   "named": [
+    "c018-p0100",
+    "c022-p0092",
+    "c043-p0004",
+    "c048-p0028",
+    "c049-p0050",
+    "c061-p0419",
+    "c062-p0001"
+   ],
+   "first": "c018-p0100"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "carlington"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "scene",
+   "place": "surrey"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "kgardens"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c018-p0039",
+   "kind": "scene",
+   "place": "bournemouth"
+  },
+  {
+   "at": "c019-p0083",
+   "kind": "scene",
+   "place": "clere"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "compiegne"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "bournemouth"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "scene",
+   "place": "christchurch"
+  },
+  {
+   "at": "c027-p0049",
+   "kind": "scene",
+   "place": "earlscourt"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "cobble"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "kgardens"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c038-p0002",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c038-p0021",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c039-p0006",
+   "kind": "scene",
+   "place": "lechlade"
+  },
+  {
+   "at": "c040-p0027",
+   "kind": "scene",
+   "place": "lizard"
+  },
+  {
+   "at": "c040-p0053",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c040-p0053",
+   "kind": "route",
+   "route": [
+    "lizard",
+    "paris",
+    "compiegne"
+   ],
+   "label": "From Cornwall to Paris and the forest"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c047-p0045",
+   "kind": "scene",
+   "place": "wychford"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c054-p0012",
+   "kind": "scene",
+   "place": "neptune"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "cheyne"
+  },
+  {
+   "at": "c055-p0076",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c056-p0034",
+   "kind": "scene",
+   "place": "leppard"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "leppard"
+  },
+  {
+   "at": "c058-p0210",
+   "kind": "scene",
+   "place": "tinderbox"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "hardingham"
+  },
+  {
+   "at": "c059-p0111",
+   "kind": "scene",
+   "place": "ararat"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "clere"
+  },
+  {
+   "at": "c060-p0127",
+   "kind": "scene",
+   "place": "wychford"
+  },
+  {
+   "at": "c060-p0159",
+   "kind": "scene",
+   "place": "ararat"
+  },
+  {
+   "at": "c061-p0043",
+   "kind": "scene",
+   "place": "tinderbox"
+  },
+  {
+   "at": "c061-p0133",
+   "kind": "scene",
+   "place": "leppard"
+  },
+  {
+   "at": "c061-p0317",
+   "kind": "scene",
+   "place": "hardingham"
+  },
+  {
+   "at": "c062-p0001",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c062-p0001",
+   "kind": "route",
+   "route": [
+    "paris",
+    "rome"
+   ],
+   "label": "South by night train to Rome"
+  }
+ ]
+}

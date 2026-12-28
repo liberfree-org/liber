@@ -1,0 +1,675 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Hampstead villa to the hills of Perthshire, Glasgow, Kent, and London.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "windygates",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   -2.2,
+   53.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 8,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.5561,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A village on the heights north of London, where the Prologue is set.",
+   "zoom": 10,
+   "named": [
+    "c002-h",
+    "c003-p0001",
+    "c022-p0012"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4415,
+   "lon": 0.368,
+   "region": "England",
+   "about": "A Thames port below London where ships took on passengers for India.",
+   "zoom": 9,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "Abroad",
+   "about": "The great port of western India, now Mumbai.",
+   "zoom": 5,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "windygates",
+   "name": "Windygates House",
+   "lat": 56.36,
+   "lon": -3.55,
+   "region": "Scotland",
+   "about": "Lady Lundie’s house in Perthshire. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c006-p0002",
+    "c007-p0001",
+    "c008-p0013",
+    "c010-p0002",
+    "c011-p0034",
+    "c012-p0005",
+    "c013-p0004",
+    "c015-p0028",
+    "c016-p0100",
+    "c017-p0013",
+    "c018-p0020",
+    "c019-p0014",
+    "c022-p0003",
+    "c024-h",
+    "c025-p0001",
+    "c026-p0026",
+    "c027-p0019",
+    "c028-p0136",
+    "c029-p0021",
+    "c030-p0100",
+    "c031-p0004",
+    "c032-p0022",
+    "c033-p0003",
+    "c035-p0040",
+    "c036-p0002",
+    "c038-p0017",
+    "c039-p0026",
+    "c041-p0001",
+    "c042-p0028",
+    "c043-p0028",
+    "c045-p0003",
+    "c047-p0001",
+    "c053-p0106",
+    "c055-p0083",
+    "c057-p0062",
+    "c060-p0032",
+    "c062-p0128",
+    "c072-p0025",
+    "c073-p0046",
+    "c077-p0086",
+    "c078-p0005"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "craigfernie",
+   "name": "Craig Fernie",
+   "lat": 56.32,
+   "lon": -3.62,
+   "region": "Scotland",
+   "about": "A lonely inn a few miles from Windygates. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0046",
+    "c013-p0060",
+    "c015-p0002",
+    "c016-p0003",
+    "c017-p0018",
+    "c018-p0009",
+    "c019-p0015",
+    "c025-p0005",
+    "c026-p0030",
+    "c028-p0105",
+    "c029-p0007",
+    "c030-p0096",
+    "c031-p0004",
+    "c032-p0007",
+    "c033-p0054",
+    "c034-p0002",
+    "c042-p0036",
+    "c043-p0006",
+    "c045-p0031",
+    "c047-p0041",
+    "c048-p0012",
+    "c051-p0009",
+    "c055-p0083",
+    "c057-p0037",
+    "c060-p0018",
+    "c064-p0037"
+   ],
+   "first": "c010-p0046"
+  },
+  {
+   "id": "kirkandrew",
+   "name": "Kirkandrew",
+   "lat": 56.37,
+   "lon": -3.46,
+   "region": "Scotland",
+   "about": "The market town and railway station near Windygates. Invented; placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c031-p0110",
+    "c032-p0045",
+    "c033-p0007",
+    "c042-p0036",
+    "c043-p0029",
+    "c053-p0003",
+    "c055-p0005"
+   ],
+   "first": "c031-p0110"
+  },
+  {
+   "id": "swanhaven",
+   "name": "Swanhaven Lodge",
+   "lat": 56.45,
+   "lon": -3.66,
+   "region": "Scotland",
+   "about": "Julius Delamayn’s house in Scotland. Invented; placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c040-h",
+    "c041-p0003",
+    "c042-p0009",
+    "c043-p0013",
+    "c045-p0004",
+    "c047-p0113",
+    "c049-p0022",
+    "c051-p0001",
+    "c053-p0001",
+    "c055-p0008",
+    "c060-p0002",
+    "c066-p0056",
+    "c071-p0015"
+   ],
+   "first": "c040-h"
+  },
+  {
+   "id": "perth",
+   "name": "Perth",
+   "lat": 56.395,
+   "lon": -3.4308,
+   "region": "Scotland",
+   "about": "The county town of Perthshire, on the Tay.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c043-p0031",
+    "c049-p0037",
+    "c051-p0001",
+    "c053-p0002",
+    "c055-p0151",
+    "c058-p0071",
+    "c060-p0002"
+   ],
+   "first": "c043-p0031"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.9533,
+   "lon": -3.1883,
+   "region": "Scotland",
+   "about": "The capital of Scotland and seat of its courts.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c016-p0099",
+    "c017-p0023",
+    "c028-p0136",
+    "c031-p0116",
+    "c033-p0007",
+    "c034-p0010",
+    "c036-p0032",
+    "c038-p0001",
+    "c041-p0007",
+    "c042-p0089",
+    "c043-p0002",
+    "c045-p0033",
+    "c046-p0013",
+    "c047-p0020",
+    "c060-p0012"
+   ],
+   "first": "c016-p0099"
+  },
+  {
+   "id": "falkirk",
+   "name": "Falkirk",
+   "lat": 56.0019,
+   "lon": -3.7839,
+   "region": "Scotland",
+   "about": "A town between Edinburgh and Glasgow, where the railway lines meet.",
+   "zoom": 9,
+   "named": [
+    "c033-p0008",
+    "c036-p0021"
+   ],
+   "first": "c033-p0008"
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.8642,
+   "lon": -4.2518,
+   "region": "Scotland",
+   "about": "Scotland’s largest city.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c036-p0021",
+    "c037-h",
+    "c038-p0001",
+    "c039-p0020",
+    "c045-p0031",
+    "c046-p0018",
+    "c047-p0003",
+    "c048-p0012",
+    "c049-h",
+    "c051-p0031",
+    "c064-p0121"
+   ],
+   "first": "c036-p0021"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "about": "The capital.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c002-p0035",
+    "c003-p0037",
+    "c010-p0030",
+    "c011-p0087",
+    "c012-p0005",
+    "c015-p0003",
+    "c016-p0081",
+    "c018-p0085",
+    "c019-p0102",
+    "c020-h",
+    "c021-p0017",
+    "c022-p0013",
+    "c023-p0025",
+    "c025-p0004",
+    "c027-p0019",
+    "c028-p0158",
+    "c029-p0028",
+    "c031-p0030",
+    "c032-p0032",
+    "c034-p0039",
+    "c036-p0029",
+    "c039-p0026",
+    "c041-p0016",
+    "c042-p0026",
+    "c043-p0033",
+    "c045-p0033",
+    "c047-p0113",
+    "c048-p0061",
+    "c049-p0041",
+    "c053-p0026",
+    "c055-p0147",
+    "c057-p0043",
+    "c058-p0010",
+    "c060-p0001",
+    "c062-p0001",
+    "c064-p0013",
+    "c066-p0008",
+    "c068-p0003",
+    "c070-p0040",
+    "c071-p0046",
+    "c074-p0010",
+    "c078-p0001"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "drurylane",
+   "name": "Drury Lane",
+   "lat": 51.5145,
+   "lon": -0.121,
+   "region": "London",
+   "about": "A crowded street by Covent Garden.",
+   "zoom": 12,
+   "named": [
+    "c059-h",
+    "c060-p0001"
+   ],
+   "first": "c059-h"
+  },
+  {
+   "id": "portland",
+   "name": "Portland Place",
+   "lat": 51.5205,
+   "lon": -0.1465,
+   "region": "London",
+   "about": "A grand, wide street of fine houses, where Lady Lundie has a town house.",
+   "zoom": 12,
+   "named": [
+    "c063-h",
+    "c064-p0002",
+    "c066-p0003",
+    "c068-p0013",
+    "c069-p0007",
+    "c075-p0069"
+   ],
+   "first": "c063-h"
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.478,
+   "lon": -0.2,
+   "region": "London",
+   "about": "Then a district of market gardens by the Thames, west of London, with a ground for athletic sports.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c023-p0016",
+    "c028-p0017",
+    "c047-p0113",
+    "c049-p0043",
+    "c060-p0016",
+    "c061-h",
+    "c062-p0001",
+    "c066-p0058",
+    "c068-p0004",
+    "c069-p0001",
+    "c072-p0014",
+    "c075-p0013",
+    "c077-p0008"
+   ],
+   "first": "c023-p0016"
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 51.464,
+   "lon": -0.217,
+   "region": "London",
+   "about": "A riverside village facing Fulham, a haunt of rowing men.",
+   "zoom": 11,
+   "named": [
+    "c023-p0009",
+    "c077-p0055"
+   ],
+   "first": "c023-p0009"
+  },
+  {
+   "id": "hamfarm",
+   "name": "Ham Farm",
+   "lat": 51.42,
+   "lon": 0.24,
+   "region": "England",
+   "about": "Sir Patrick’s house in Kent. Invented; placed roughly.",
+   "zoom": 8,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c044-h",
+    "c045-p0004",
+    "c046-p0002",
+    "c047-p0001",
+    "c048-p0002",
+    "c049-p0001",
+    "c051-p0001",
+    "c053-p0159",
+    "c055-p0004",
+    "c057-p0003",
+    "c058-p0002",
+    "c064-p0203"
+   ],
+   "first": "c044-h"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.7606,
+   "lon": 8.2398,
+   "region": "Abroad",
+   "about": "A German spa town, fashionable with English travelers.",
+   "zoom": 6,
+   "named": [
+    "c047-p0019",
+    "c048-p0041",
+    "c049-p0072",
+    "c051-p0001",
+    "c055-p0027"
+   ],
+   "first": "c046-p0023"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Abroad",
+   "about": "The Italian city of art, a favorite stop for English visitors.",
+   "zoom": 6,
+   "named": [
+    "c078-p0012"
+   ],
+   "first": "c078-p0012"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "Abroad",
+   "about": "The great city of southern Italy.",
+   "zoom": 6,
+   "named": [
+    "c078-p0012"
+   ],
+   "first": "c078-p0012"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "route",
+   "route": [
+    "gravesend",
+    "bombay"
+   ],
+   "label": "The voyage to India"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "gravesend"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "windygates"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "craigfernie"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "windygates"
+  },
+  {
+   "at": "c031-p0110",
+   "kind": "mention",
+   "place": "kirkandrew"
+  },
+  {
+   "at": "c036-p0021",
+   "kind": "route",
+   "route": [
+    "kirkandrew",
+    "falkirk",
+    "glasgow"
+   ],
+   "label": "Anne’s flight to Glasgow"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "glasgow"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "swanhaven"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "hamfarm"
+  },
+  {
+   "at": "c046-p0023",
+   "kind": "route",
+   "route": [
+    "hamfarm",
+    "baden"
+   ],
+   "label": "The wedding journey"
+  },
+  {
+   "at": "c047-p0020",
+   "kind": "mention",
+   "place": "baden"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "perth"
+  },
+  {
+   "at": "c051-p0009",
+   "kind": "route",
+   "route": [
+    "glasgow",
+    "perth"
+   ],
+   "label": "Anne goes to Perth"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "swanhaven"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "windygates"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "hamfarm"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "drurylane"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "fulham"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "fulham"
+  },
+  {
+   "at": "c078-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c078-p0012",
+   "kind": "mention",
+   "place": "florence"
+  },
+  {
+   "at": "c078-p0012",
+   "kind": "mention",
+   "place": "naples"
+  }
+ ]
+}

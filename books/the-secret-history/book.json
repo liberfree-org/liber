@@ -14,7 +14,7 @@
   ],
   "language": "en-US",
   "published": "1927",
-  "edition": "2026-12-13",
+  "edition": "2026-12-27",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/procopius/the-secret-history/richard-atwater",
   "cover": "images/cover.jpg",
@@ -125,7 +125,7 @@
     {
       "file": "ch-017.html",
       "title": "Chapter XV",
-      "subtitle": "How an Roman Citizens Became Slaves, and a Complaining Patrician Was Ribaldly Mocked by Theodora’s Eunuchs",
+      "subtitle": "How Roman Citizens Became Slaves, and a Complaining Patrician Was Ribaldly Mocked by Theodora’s Eunuchs",
       "words": 1187
     },
     {
@@ -227,10 +227,18 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "Views of Constantinople, coins and objects from Justinian’s age, a chariot race, and the legend of blind Belisarius.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Byzantine offices, the circus factions, money, places and the people Procopius names, explained in a line or two.",
+      "about": "Byzantine offices, the circus factions, money, places, and the people Procopius names, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -238,7 +246,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the court, the general’s household, the ministers and the enemies abroad.",
+      "about": "Tap a name to see who they are: the court, the general’s household, the ministers, and the enemies abroad.",
       "ai": true,
       "on": false
     },
@@ -246,9 +254,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "Justinian’s empire from Constantinople to Ravenna, Carthage and the Persian frontier. The map button lights up when the page names a place.",
+      "about": "Justinian’s empire from Constantinople to Ravenna, Carthage, and the Persian frontier. The map button lights up when the page names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "kind": "wiki",
+      "about": "Offices, coins, peoples, church words, and old words, in plain English.",
+      "ai": true,
+      "on": false
     }
   ],
   "extras": [
@@ -273,6 +290,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-maps.html",
       "title": "Maps"
     },
@@ -286,7 +307,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -295,6 +316,14 @@
     {
       "file": "places.html",
       "title": "Places"
+    },
+    {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -308,5 +337,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

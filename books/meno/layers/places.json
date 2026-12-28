@@ -1,0 +1,129 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "The Greek places named in the Meno.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "athens",
+ "trail": false,
+ "author": "Plato",
+ "view": {
+  "center": [
+   22.9,
+   38.4
+  ],
+  "zoom": 6,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "region": "Attica",
+   "about": "Where the conversation takes place.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0003"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "thessaly",
+   "name": "Thessaly",
+   "lat": 39.5,
+   "lon": 22.2,
+   "region": "Thessaly",
+   "about": "Meno’s homeland, a region of northern Greece.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "larisa",
+   "name": "Larisa",
+   "lat": 39.64,
+   "lon": 22.42,
+   "region": "Thessaly",
+   "about": "Chief city of Thessaly, where Gorgias found pupils.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0003"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.32,
+   "lon": 23.32,
+   "region": "Boeotia",
+   "about": "Leading city of Boeotia, home of Ismenias.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0418"
+   ],
+   "first": "c003-p0418"
+  },
+  {
+   "id": "sparta",
+   "name": "Sparta",
+   "lat": 37.08,
+   "lon": 22.43,
+   "region": "Peloponnese",
+   "about": "Home of the Spartans, whose phrase for a good man Socrates cites.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0572"
+   ],
+   "first": "c003-p0572"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "larisa"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "mention",
+   "place": "thessaly"
+  },
+  {
+   "at": "c003-p0418",
+   "kind": "mention",
+   "place": "thebes"
+  },
+  {
+   "at": "c003-p0572",
+   "kind": "mention",
+   "place": "sparta"
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris, the country south of it, and the court at Versailles, page by page.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "paris",
+ "trail": false,
+ "author": "Leroux",
+ "view": {
+  "center": [
+   2.3,
+   48.75
+  ],
+  "zoom": 9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "glandier",
+   "name": "The Château du Glandier",
+   "lat": 48.652,
+   "lon": 2.325,
+   "region": "south",
+   "about": "The old château where the Stangersons live and work. It is invented, and placed roughly from the book’s directions.",
+   "zoom": 12,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0001",
+    "c004-p0023",
+    "c005-p0001",
+    "c006-p0028",
+    "c011-p0026",
+    "c012-p0009",
+    "c013-p0020",
+    "c014-p0001",
+    "c015-p0057",
+    "c020-p0001",
+    "c021-p0009",
+    "c022-p0041",
+    "c026-p0001",
+    "c027-p0003",
+    "c028-p0008",
+    "c029-p0006"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "epinay",
+   "name": "Épinay-sur-Orge",
+   "lat": 48.6727,
+   "lon": 2.315,
+   "region": "south",
+   "about": "A small town south of Paris, with the nearest station to the Glandier.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c002-p0006",
+    "c004-p0001",
+    "c006-p0026",
+    "c010-p0033",
+    "c011-p0072",
+    "c012-p0068",
+    "c013-p0001",
+    "c014-p0005",
+    "c024-p0018",
+    "c025-p0034",
+    "c027-p0011",
+    "c028-p0043",
+    "c029-p0013",
+    "c030-p0013"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "savigny",
+   "name": "Savigny-sur-Orge",
+   "lat": 48.6795,
+   "lon": 2.349,
+   "region": "south",
+   "about": "A town on the line from Paris, just before Épinay.",
+   "zoom": 11,
+   "named": [
+    "c004-p0091"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "genevieve",
+   "name": "Sainte-Geneviève",
+   "lat": 48.637,
+   "lon": 2.331,
+   "region": "south",
+   "about": "A village and forest named for the patron saint of Paris. The grotto and the hut are placed roughly.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c002-p0006",
+    "c005-p0001",
+    "c011-p0072",
+    "c020-p0018",
+    "c021-p0018"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "stmichel",
+   "name": "Saint-Michel",
+   "lat": 48.633,
+   "lon": 2.307,
+   "region": "south",
+   "about": "Saint-Michel-sur-Orge, with another station on the line.",
+   "zoom": 11,
+   "named": [
+    "c011-p0028",
+    "c020-p0018",
+    "c025-p0012"
+   ],
+   "first": "c011-p0028"
+  },
+  {
+   "id": "montlhery",
+   "name": "Montlhéry",
+   "lat": 48.6362,
+   "lon": 2.2742,
+   "region": "south",
+   "about": "A hill town with a tall medieval tower.",
+   "zoom": 11,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "corbeil",
+   "name": "Corbeil",
+   "lat": 48.613,
+   "lon": 2.482,
+   "region": "south",
+   "about": "The town on the Seine where the local court and prison are.",
+   "zoom": 11,
+   "named": [
+    "c002-p0025",
+    "c004-p0002",
+    "c005-p0004",
+    "c011-p0072",
+    "c025-p0015"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "orleans",
+   "name": "The Orleans station",
+   "lat": 48.8421,
+   "lon": 2.3656,
+   "region": "paris",
+   "about": "Now the Gare d’Austerlitz, where trains leave for Épinay.",
+   "zoom": 12,
+   "named": [
+    "c004-p0001",
+    "c014-p0004"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "stlazare",
+   "name": "Saint-Lazare station",
+   "lat": 48.8763,
+   "lon": 2.3249,
+   "region": "paris",
+   "about": "One of the great Paris stations, with trains to Versailles.",
+   "zoom": 12,
+   "named": [
+    "c027-p0009"
+   ],
+   "first": "c027-p0009"
+  },
+  {
+   "id": "elysee",
+   "name": "The Élysée",
+   "lat": 48.8704,
+   "lon": 2.3167,
+   "region": "paris",
+   "about": "The palace of the President of France, with its garden.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c009-p0052",
+    "c014-p0030",
+    "c018-p0005",
+    "c020-p0014",
+    "c021-p0006"
+   ],
+   "first": "c009-p0052"
+  },
+  {
+   "id": "sorbonne",
+   "name": "The Sorbonne",
+   "lat": 48.8486,
+   "lon": 2.3431,
+   "region": "paris",
+   "about": "The University of Paris, where Monsieur Darzac teaches physics.",
+   "zoom": 12,
+   "named": [
+    "c003-p0056",
+    "c007-p0002",
+    "c014-p0043",
+    "c027-p0003"
+   ],
+   "first": "c003-p0056"
+  },
+  {
+   "id": "louvre",
+   "name": "Grands Magasins du Louvre",
+   "lat": 48.8628,
+   "lon": 2.3369,
+   "region": "paris",
+   "about": "A large department store facing the Louvre.",
+   "zoom": 12,
+   "named": [
+    "c012-p0106",
+    "c014-p0043",
+    "c028-p0150"
+   ],
+   "first": "c012-p0106"
+  },
+  {
+   "id": "palais",
+   "name": "Palais de Justice",
+   "lat": 48.8556,
+   "lon": 2.345,
+   "region": "paris",
+   "about": "The law courts on the Île de la Cité.",
+   "zoom": 12,
+   "named": [
+    "c014-p0002",
+    "c027-p0010",
+    "c029-p0002",
+    "c030-p0019"
+   ],
+   "first": "c014-p0002"
+  },
+  {
+   "id": "oberkampf",
+   "name": "Rue Oberkampf",
+   "lat": 48.8653,
+   "lon": 2.3783,
+   "region": "paris",
+   "about": "A street in eastern Paris, scene of an earlier case.",
+   "zoom": 12,
+   "named": [
+    "c003-p0003",
+    "c027-p0005"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "boulogne",
+   "name": "Bois de Boulogne",
+   "lat": 48.8624,
+   "lon": 2.2493,
+   "region": "paris",
+   "about": "The large park on the western edge of Paris.",
+   "zoom": 12,
+   "named": [
+    "c014-p0047"
+   ],
+   "first": "c014-p0047"
+  },
+  {
+   "id": "versailles",
+   "name": "The court at Versailles",
+   "lat": 48.8025,
+   "lon": 2.1297,
+   "region": "versailles",
+   "about": "The county town of Seine-et-Oise, where the Assize Court sits.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c027-p0007",
+    "c029-p0003"
+   ],
+   "first": "c027-p0007"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "abroad",
+   "about": "Where Larsan has been working on a case of stolen securities.",
+   "zoom": 7,
+   "named": [
+    "c002-p0035",
+    "c006-p0003",
+    "c013-p0030",
+    "c029-p0013"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.9526,
+   "lon": -75.1652,
+   "region": "abroad",
+   "about": "The American city where the professor once lived and published.",
+   "zoom": 7,
+   "named": [
+    "c005-p0005",
+    "c009-p0014",
+    "c012-p0110",
+    "c014-p0030",
+    "c020-p0014",
+    "c021-p0009",
+    "c030-p0004"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "paris",
+   "about": "The capital, home of Sainclair, the Epoque, and the Sûreté.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0003",
+    "c004-p0002",
+    "c005-p0010",
+    "c006-p0006",
+    "c007-p0023",
+    "c010-p0033",
+    "c012-p0113",
+    "c013-p0038",
+    "c014-p0001",
+    "c015-p0049",
+    "c016-p0032",
+    "c020-p0001",
+    "c022-p0041",
+    "c026-p0001",
+    "c027-p0003",
+    "c028-p0107",
+    "c029-p0013",
+    "c030-p0001"
+   ],
+   "first": "c002-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "scene",
+   "place": "glandier"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "orleans"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "orleans",
+    "savigny",
+    "epinay"
+   ],
+   "label": "By train from Paris to Épinay"
+  },
+  {
+   "at": "c004-p0091",
+   "kind": "scene",
+   "place": "savigny"
+  },
+  {
+   "at": "c004-p0096",
+   "kind": "route",
+   "route": [
+    "epinay",
+    "glandier"
+   ],
+   "label": "On foot from the station"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "glandier"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "mention",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c006-p0003",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "glandier"
+  },
+  {
+   "at": "c012-p0106",
+   "kind": "mention",
+   "place": "louvre"
+  },
+  {
+   "at": "c013-p0023",
+   "kind": "scene",
+   "place": "epinay"
+  },
+  {
+   "at": "c013-p0042",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c014-p0030",
+   "kind": "scene",
+   "place": "elysee"
+  },
+  {
+   "at": "c014-p0036",
+   "kind": "scene",
+   "place": "glandier"
+  },
+  {
+   "at": "c014-p0047",
+   "kind": "mention",
+   "place": "boulogne"
+  },
+  {
+   "at": "c020-p0018",
+   "kind": "mention",
+   "place": "stmichel"
+  },
+  {
+   "at": "c027-p0007",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c030-p0019",
+   "kind": "scene",
+   "place": "palais"
+  }
+ ]
+}

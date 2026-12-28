@@ -1,0 +1,455 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; unnamed and invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Blackwood",
+ "description": "The places of the six cases, from Putney to the Black Forest and the Swedish islands.",
+ "start": "putney",
+ "trail": false,
+ "today": "world",
+ "view": {
+  "center": [
+   5,
+   52
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "The English countryside",
+   [
+    "England"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "germany",
+   "The Black Forest and the Rhine",
+   [
+    "Germany"
+   ]
+  ],
+  [
+   "baltic",
+   "The Swedish islands",
+   [
+    "Baltic"
+   ]
+  ],
+  [
+   "further",
+   "Further afield",
+   [
+    "Further"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "putney",
+   "name": "Putney Hill",
+   "lat": 51.453,
+   "lon": -0.22,
+   "region": "London",
+   "names": [
+    "Putney Hill",
+    "Putney Heath",
+    "Putney"
+   ],
+   "about": "Where Felix Pender’s small house stands.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "Hubbard joins the doctor here for the journey to the Manor House.",
+   "zoom": 13
+  },
+  {
+   "id": "clapham",
+   "name": "Clapham Junction",
+   "lat": 51.4642,
+   "lon": -0.1705,
+   "region": "London",
+   "names": [
+    "Clapham Junction"
+   ],
+   "about": "The great railway junction in southwest London.",
+   "zoom": 13
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5085,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "The busy London street Hubbard contrasts with the remote house.",
+   "zoom": 13
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Churchyard",
+   "lat": 51.5135,
+   "lon": -0.099,
+   "region": "London",
+   "names": [
+    "St. Paul’s Churchyard"
+   ],
+   "about": "Where Harris’s silk firm does business.",
+   "zoom": 13
+  },
+  {
+   "id": "ludgate",
+   "name": "Ludgate Circus",
+   "lat": 51.5141,
+   "lon": -0.1044,
+   "region": "London",
+   "names": [
+    "Ludgate Circus"
+   ],
+   "about": "The address of Thomas Cook & Sons.",
+   "zoom": 13
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "names": [
+    "Victoria"
+   ],
+   "about": "Silence sees Hubbard off here before the summer camp.",
+   "zoom": 13
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.3925,
+   "lon": -0.304,
+   "region": "London",
+   "names": [
+    "Surbiton"
+   ],
+   "about": "The suburb where Vezin lives with his sister.",
+   "zoom": 12
+  },
+  {
+   "id": "manor",
+   "name": "The Manor House",
+   "lat": 50.75,
+   "lon": -2.2,
+   "region": "England",
+   "names": [
+    "Manor House"
+   ],
+   "about": "Colonel Wragge’s old house among heather and pines, in the south of England. The book hides the place names; placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "hilltown",
+   "name": "The hill town",
+   "lat": 49.55,
+   "lon": 3.0,
+   "region": "France",
+   "names": [
+    "little town",
+    "hill-town"
+   ],
+   "about": "An old town with a ruined cathedral, somewhere in northern France. It is never named; placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "strasbourg",
+   "name": "Strasbourg",
+   "lat": 48.5839,
+   "lon": 7.7455,
+   "region": "Germany",
+   "names": [
+    "Strasbourg"
+   ],
+   "about": "German at the time of the book, now French. Harris takes the mountain railway from here.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "hornberg",
+   "name": "Hornberg",
+   "lat": 48.214,
+   "lon": 8.232,
+   "region": "Germany",
+   "names": [
+    "Hornberg"
+   ],
+   "about": "A Black Forest town on the railway.",
+   "zoom": 7
+  },
+  {
+   "id": "sommerau",
+   "name": "Sommerau",
+   "lat": 48.13,
+   "lon": 8.305,
+   "region": "Germany",
+   "names": [
+    "Sommerau"
+   ],
+   "about": "The highest point on the line, one station short of Harris’s stop.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "lat": 59.3293,
+   "lon": 18.0686,
+   "region": "Baltic",
+   "names": [
+    "Stockholm"
+   ],
+   "about": "The Swedish capital, where the island journey starts.",
+   "zoom": 6
+  },
+  {
+   "id": "vaxholm",
+   "name": "Waxholm (Vaxholm)",
+   "lat": 59.402,
+   "lon": 18.351,
+   "region": "Baltic",
+   "names": [
+    "Waxholm"
+   ],
+   "about": "Steamer stop and nearest telegraph to the camp.",
+   "zoom": 7
+  },
+  {
+   "id": "island",
+   "name": "The campers’ island",
+   "lat": 59.75,
+   "lon": 19.1,
+   "region": "Baltic",
+   "names": [
+    "crescent-shaped home",
+    "our island"
+   ],
+   "about": "A small horseshoe-shaped island with a lagoon, far beyond the steamer route. Invented; placed roughly.",
+   "zoom": 7,
+   "fictional": true,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "Further",
+   "names": [
+    "Berlin"
+   ],
+   "about": "Where Hubbard is due to meet Silence in August.",
+   "zoom": 6
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.84,
+   "lon": -0.58,
+   "region": "Further",
+   "names": [
+    "Bordeaux"
+   ],
+   "about": "Home of Mr. Mudge’s French relations.",
+   "zoom": 6
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay (Mumbai)",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "Further",
+   "names": [
+    "Bombay"
+   ],
+   "about": "The city in India now called Mumbai.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "he was whizzing in his motorcar",
+   "putney"
+  ],
+  [
+   3,
+   "crossing northern France",
+   "hilltown"
+  ],
+  [
+   4,
+   "I arrived at Waterloo",
+   "waterloo"
+  ],
+  [
+   4,
+   "When we left the train",
+   "manor"
+  ],
+  [
+   5,
+   null,
+   "strasbourg"
+  ],
+  [
+   5,
+   "The train had long passed Hornberg",
+   "hornberg"
+  ],
+  [
+   5,
+   "The highest point on the line",
+   "sommerau"
+  ],
+  [
+   6,
+   "we pitched our tents for a summer",
+   "island"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "rushed clattering noisily through Clapham Junction",
+   [
+    "waterloo",
+    "clapham",
+    "manor"
+   ],
+   "By train from London"
+  ],
+  [
+   5,
+   "The train had long passed Hornberg",
+   [
+    "strasbourg",
+    "hornberg",
+    "sommerau"
+   ],
+   "Up the mountain railway"
+  ],
+  [
+   6,
+   "and sailed away with maps",
+   [
+    "vaxholm",
+    "island"
+   ],
+   "By boat to the island"
+  ],
+  [
+   6,
+   "We’ll go to Waxholm this very",
+   [
+    "island",
+    "vaxholm"
+   ],
+   "To send a telegram"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "his unmarried sister in Surbiton",
+   "surbiton"
+  ],
+  [
+   4,
+   "prosaic atmosphere of Piccadilly",
+   "piccadilly"
+  ],
+  [
+   5,
+   "of the junior partner in Harris Brothers",
+   "stpauls"
+  ],
+  [
+   6,
+   "northward from Stockholm",
+   "stockholm"
+  ],
+  [
+   6,
+   "meet him in Berlin",
+   "berlin"
+  ],
+  [
+   6,
+   "slipped out of Victoria",
+   "victoria"
+  ],
+  [
+   7,
+   "from her Bordeaux relations",
+   "bordeaux"
+  ],
+  [
+   7,
+   "Bombay. Just slipped out",
+   "bombay"
+  ],
+  [
+   7,
+   "Sons, Ludgate Circus",
+   "ludgate"
+  ]
+ ]
+}

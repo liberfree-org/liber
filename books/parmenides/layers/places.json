@@ -1,0 +1,148 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places",
+ "description": "Real places in the book.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "athens",
+ "trail": false,
+ "author": "Plato",
+ "view": {
+  "center": [
+   21,
+   39
+  ],
+  "zoom": 4.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.975,
+   "lon": 23.725,
+   "region": "Greece",
+   "about": "Scene of the meeting in the Agora and of the remembered conversation.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0003"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "melite",
+   "name": "Melite",
+   "lat": 37.972,
+   "lon": 23.718,
+   "region": "Greece",
+   "about": "District of Athens where Antiphon lives. The text spells it Melita.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0011"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "ceramicus",
+   "name": "Ceramicus",
+   "lat": 37.978,
+   "lon": 23.718,
+   "region": "Greece",
+   "about": "Potters’ quarter of Athens, where Pythodorus lodged Parmenides and Zeno.",
+   "zoom": 7,
+   "named": [
+    "c001-p0011",
+    "c002-p0012"
+   ],
+   "first": "c001-p0011"
+  },
+  {
+   "id": "megara",
+   "name": "Megara",
+   "lat": 38.0,
+   "lon": 23.34,
+   "region": "Greece",
+   "about": "City west of Athens, home of the Megarian school.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0018"
+   ],
+   "first": "c001-p0018"
+  },
+  {
+   "id": "clazomenae",
+   "name": "Clazomenae",
+   "lat": 38.36,
+   "lon": 26.77,
+   "region": "Ionia and Italy",
+   "about": "Ionian city on the Gulf of Smyrna, home of the narrator, Cephalus.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0010",
+    "c002-p0003"
+   ],
+   "first": "c001-p0010"
+  },
+  {
+   "id": "elea",
+   "name": "Elea",
+   "lat": 40.16,
+   "lon": 15.155,
+   "region": "Ionia and Italy",
+   "about": "Greek city in southern Italy, home of Parmenides and Zeno.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0003"
+   ],
+   "first": "c001-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "elea"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c001-p0010",
+   "kind": "mention",
+   "place": "clazomenae"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "mention",
+   "place": "ceramicus"
+  },
+  {
+   "at": "c001-p0018",
+   "kind": "mention",
+   "place": "megara"
+  },
+  {
+   "at": "c002-p0011",
+   "kind": "mention",
+   "place": "melite"
+  }
+ ]
+}

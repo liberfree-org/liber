@@ -1,0 +1,509 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of the Bright Young People, and the places out of town where the story takes them.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dover",
+ "trail": false,
+ "author": "Waugh",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "shepheards",
+   "name": "Shepheard’s Hotel",
+   "lat": 51.5092,
+   "lon": -0.143,
+   "region": "London",
+   "about": "Lottie Crump’s hotel in Dover Street. The hotel is invented; the street is real.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0098",
+    "c005-p0001",
+    "c006-p0053",
+    "c007-p0182",
+    "c008-p0001",
+    "c009-p0020",
+    "c014-p0096"
+   ],
+   "first": "c004-p0098"
+  },
+  {
+   "id": "henrietta",
+   "name": "Henrietta Street",
+   "lat": 51.5112,
+   "lon": -0.1232,
+   "region": "London",
+   "about": "A Covent Garden street, home of Adam’s publishers.",
+   "zoom": 15,
+   "named": [
+    "c004-p0098"
+   ],
+   "first": "c004-p0098"
+  },
+  {
+   "id": "ritz",
+   "name": "The Ritz",
+   "lat": 51.5071,
+   "lon": -0.1416,
+   "region": "London",
+   "about": "The great hotel on Piccadilly.",
+   "zoom": 15,
+   "named": [
+    "c004-p0079",
+    "c005-p0108",
+    "c006-p0055"
+   ],
+   "first": "c004-p0079"
+  },
+  {
+   "id": "hertford",
+   "name": "Hertford Street",
+   "lat": 51.5062,
+   "lon": -0.1492,
+   "region": "London",
+   "about": "Lord Throbbing’s house in Mayfair. The house is invented; the street is real.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c004-p0081",
+    "c009-p0020"
+   ],
+   "first": "c004-p0081"
+  },
+  {
+   "id": "downing",
+   "name": "10 Downing Street",
+   "lat": 51.5034,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "The prime minister’s official home.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0099",
+    "c007-p0176",
+    "c008-p0032"
+   ],
+   "first": "c006-p0064"
+  },
+  {
+   "id": "marylebone",
+   "name": "Marylebone Station",
+   "lat": 51.5224,
+   "lon": -0.1632,
+   "region": "London",
+   "about": "The London station for trains to Aylesbury.",
+   "zoom": 14,
+   "named": [
+    "c007-p0057"
+   ],
+   "first": "c007-p0057"
+  },
+  {
+   "id": "hillst",
+   "name": "Pastmaster House, Hill Street",
+   "lat": 51.5087,
+   "lon": -0.149,
+   "region": "London",
+   "about": "Lady Metroland’s house in Mayfair. The house is invented; the street is real.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0193",
+    "c008-p0154",
+    "c010-p0106"
+   ],
+   "first": "c007-p0193"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.5141,
+   "lon": -0.1094,
+   "region": "London",
+   "about": "The street of the newspapers, where the gossip writers work.",
+   "zoom": 15,
+   "named": [
+    "c008-p0032"
+   ],
+   "first": "c008-p0032"
+  },
+  {
+   "id": "bourdon",
+   "name": "Bourdon Street",
+   "lat": 51.5103,
+   "lon": -0.1461,
+   "region": "London",
+   "about": "A small Mayfair street where Simon Balcairn has his flat.",
+   "zoom": 15,
+   "named": [
+    "c008-p0228"
+   ],
+   "first": "c008-p0228"
+  },
+  {
+   "id": "wimpole",
+   "name": "Wimpole Street",
+   "lat": 51.5188,
+   "lon": -0.1496,
+   "region": "London",
+   "about": "A street of doctors and nursing homes.",
+   "zoom": 15,
+   "named": [
+    "c004-p0103",
+    "c012-p0293",
+    "c014-p0064"
+   ],
+   "first": "c004-p0103"
+  },
+  {
+   "id": "euston",
+   "name": "Euston Station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "region": "London",
+   "about": "The London station for the north.",
+   "zoom": 14,
+   "named": [
+    "c012-p0292"
+   ],
+   "first": "c012-p0292"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Where the boat train from Dover arrives.",
+   "zoom": 14,
+   "named": [
+    "c004-p0097"
+   ],
+   "first": "c004-p0075"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1217,
+   "lon": 1.3167,
+   "region": "England",
+   "about": "The Channel port, with its Customs House.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c003-p0120",
+    "c004-p0150",
+    "c005-p0001",
+    "c006-p0053",
+    "c007-p0180"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "aylesbury",
+   "name": "Aylesbury",
+   "lat": 51.8156,
+   "lon": -0.8125,
+   "region": "England",
+   "about": "A market town in Buckinghamshire.",
+   "zoom": 10,
+   "named": [
+    "c007-p0039",
+    "c008-p0045",
+    "c011-p0016",
+    "c015-p0112",
+    "c016-p0003"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "doubting",
+   "name": "Doubting Hall",
+   "lat": 51.8,
+   "lon": -0.87,
+   "region": "England",
+   "about": "Colonel Blount’s crumbling house near Aylesbury. It is invented, and its position here is a guess.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c007-p0039",
+    "c008-p0045",
+    "c011-p0022",
+    "c015-p0088",
+    "c016-p0003"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "arundel",
+   "name": "Arundel",
+   "lat": 50.855,
+   "lon": -0.5541,
+   "region": "England",
+   "about": "A small town in Sussex, below its castle.",
+   "zoom": 9,
+   "named": [
+    "c007-p0223",
+    "c008-p0075"
+   ],
+   "first": "c007-p0223"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "region": "England",
+   "about": "Where the November Handicap is run.",
+   "zoom": 9,
+   "named": [
+    "c009-p0051",
+    "c012-p0084",
+    "c014-p0104"
+   ],
+   "first": "c009-p0051"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "Where Adam has spent two months writing.",
+   "zoom": 5,
+   "named": [
+    "c003-p0023",
+    "c005-p0145",
+    "c010-p0016",
+    "c012-p0097",
+    "c014-p0083",
+    "c016-p0035"
+   ],
+   "first": "c003-p0023"
+  },
+  {
+   "id": "monte",
+   "name": "Monte Carlo",
+   "lat": 43.7396,
+   "lon": 7.4273,
+   "region": "Abroad",
+   "about": "The Riviera resort of casinos and yachts.",
+   "zoom": 5,
+   "named": [
+    "c009-p0035",
+    "c014-p0038"
+   ],
+   "first": "c009-p0035"
+  },
+  {
+   "id": "baires",
+   "name": "Buenos Aires",
+   "lat": -34.6037,
+   "lon": -58.3816,
+   "region": "Abroad",
+   "about": "The capital of Argentina, far from Mayfair.",
+   "zoom": 3,
+   "named": [
+    "c004-p0057",
+    "c009-p0016",
+    "c016-p0035"
+   ],
+   "first": "c004-p0057"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c003-p0041",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c004-p0075",
+   "kind": "route",
+   "route": [
+    "dover",
+    "victoria"
+   ],
+   "label": "The boat train to London"
+  },
+  {
+   "at": "c004-p0079",
+   "kind": "mention",
+   "place": "ritz"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "mention",
+   "place": "hertford"
+  },
+  {
+   "at": "c004-p0098",
+   "kind": "scene",
+   "place": "henrietta"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "hertford"
+  },
+  {
+   "at": "c006-p0064",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c007-p0057",
+   "kind": "route",
+   "route": [
+    "marylebone",
+    "aylesbury",
+    "doubting"
+   ],
+   "label": "Adam goes to see the Colonel"
+  },
+  {
+   "at": "c007-p0065",
+   "kind": "scene",
+   "place": "doubting"
+  },
+  {
+   "at": "c007-p0223",
+   "kind": "scene",
+   "place": "arundel"
+  },
+  {
+   "at": "c007-p0223",
+   "kind": "route",
+   "route": [
+    "shepheards",
+    "arundel"
+   ],
+   "label": "The hired Daimler"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "hillst"
+  },
+  {
+   "at": "c008-p0228",
+   "kind": "scene",
+   "place": "bourdon"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c009-p0016",
+   "kind": "mention",
+   "place": "baires"
+  },
+  {
+   "at": "c009-p0051",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "doubting"
+  },
+  {
+   "at": "c012-p0292",
+   "kind": "mention",
+   "place": "euston"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "wimpole"
+  },
+  {
+   "at": "c014-p0038",
+   "kind": "mention",
+   "place": "monte"
+  },
+  {
+   "at": "c014-p0096",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "doubting"
+  }
+ ]
+}

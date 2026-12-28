@@ -1,0 +1,794 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Smollett",
+ "today": "world",
+ "trail": true,
+ "description": "A family’s road from Gloucester to Bath and London, north to Scotland and Loch Lomond, and back again.",
+ "start": "gloucester",
+ "view": {
+  "center": [
+   -2.6,
+   53.9
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "west",
+   "Wales and the West",
+   [
+    "West"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "north",
+   "The road north",
+   [
+    "North"
+   ]
+  ],
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "homeward",
+   "The road home",
+   [
+    "Homeward"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "brambleton",
+   "name": "Brambleton Hall",
+   "lat": 51.83,
+   "lon": -3.02,
+   "region": "West",
+   "names": [
+    "Brambleton-hall",
+    "Brambleton"
+   ],
+   "about": "Matthew Bramble’s house in Monmouthshire, which the letters keep looking back to.",
+   "zoom": 9,
+   "major": true,
+   "fictional": true
+  },
+  {
+   "id": "gloucester",
+   "name": "Gloucester",
+   "lat": 51.865,
+   "lon": -2.245,
+   "region": "West",
+   "names": [
+    "Gloucester",
+    "Glostar"
+   ],
+   "about": "Where the family collects Lydia from school and the first letters are written.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "hotwell",
+   "name": "The Hot Well, Bristol",
+   "lat": 51.449,
+   "lon": -2.624,
+   "region": "West",
+   "names": [
+    "Hot Well",
+    "Hot Wells",
+    "Clifton"
+   ],
+   "about": "A spa below Clifton where invalids drank the warm water.",
+   "zoom": 13
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.36,
+   "region": "West",
+   "names": [
+    "Bath"
+   ],
+   "about": "The fashionable spa city: baths, assembly rooms, new streets, and crowds.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "marlborough",
+   "name": "Marlborough Downs",
+   "lat": 51.43,
+   "lon": -1.75,
+   "region": "West",
+   "names": [
+    "Marlborough"
+   ],
+   "about": "Open country on the London road, where the coach meets with trouble.",
+   "zoom": 11
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.137,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The capital, which delights the young people and appalls Bramble.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "ranelagh",
+   "name": "Ranelagh Gardens",
+   "lat": 51.486,
+   "lon": -0.156,
+   "region": "London",
+   "names": [
+    "Ranelagh"
+   ],
+   "about": "A pleasure garden in Chelsea with a great round hall for music and promenading.",
+   "zoom": 14
+  },
+  {
+   "id": "clerkenwell",
+   "name": "Clerkenwell",
+   "lat": 51.524,
+   "lon": -0.106,
+   "region": "London",
+   "names": [
+    "Clerkenwell"
+   ],
+   "about": "A district north of the City with a prison.",
+   "zoom": 14
+  },
+  {
+   "id": "hatfield",
+   "name": "Hatfield",
+   "lat": 51.763,
+   "lon": -0.215,
+   "region": "North",
+   "names": [
+    "Hatfield"
+   ],
+   "about": "A stop on the Great North Road.",
+   "zoom": 12
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.993,
+   "lon": -1.541,
+   "region": "North",
+   "names": [
+    "Harrigate"
+   ],
+   "about": "A spa known for its strong sulfur water.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.96,
+   "lon": -1.082,
+   "region": "North",
+   "names": [
+    "York"
+   ],
+   "about": "The great city of the north, passed on the way to the coast.",
+   "zoom": 12
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "lat": 54.284,
+   "lon": -0.4,
+   "region": "North",
+   "names": [
+    "Scarborough"
+   ],
+   "about": "A seaside spa with bathing machines on the beach.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "durham",
+   "name": "Durham",
+   "lat": 54.775,
+   "lon": -1.575,
+   "region": "North",
+   "names": [
+    "Durham"
+   ],
+   "about": "A cathedral city on a steep hill above the Wear.",
+   "zoom": 12
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle upon Tyne",
+   "lat": 54.971,
+   "lon": -1.613,
+   "region": "North",
+   "names": [
+    "Newcastle"
+   ],
+   "about": "A busy coal port on the Tyne.",
+   "zoom": 12
+  },
+  {
+   "id": "berwick",
+   "name": "Berwick and Tweedmouth",
+   "lat": 55.767,
+   "lon": -2.0,
+   "region": "North",
+   "names": [
+    "Berwick",
+    "Tweedmouth"
+   ],
+   "about": "The crossing of the Tweed, at the edge of Scotland.",
+   "zoom": 12
+  },
+  {
+   "id": "dunbar",
+   "name": "Dunbar",
+   "lat": 56.002,
+   "lon": -2.517,
+   "region": "Scotland",
+   "names": [
+    "Dunbar"
+   ],
+   "about": "A small coast town on the road to Edinburgh.",
+   "zoom": 12
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.95,
+   "lon": -3.19,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "The Scottish capital: tall houses, learned company, and lively assemblies.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "stirling",
+   "name": "Stirling",
+   "lat": 56.12,
+   "lon": -3.94,
+   "region": "Scotland",
+   "names": [
+    "Stirling"
+   ],
+   "about": "A castle town above the windings of the Forth.",
+   "zoom": 12
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.86,
+   "lon": -4.25,
+   "region": "Scotland",
+   "names": [
+    "Glasgow",
+    "Grasco",
+    "Grascow"
+   ],
+   "about": "A thriving trading city on the Clyde.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "cameron",
+   "name": "Cameron House, Loch Lomond",
+   "lat": 56.012,
+   "lon": -4.61,
+   "region": "Scotland",
+   "names": [
+    "house of Cameron"
+   ],
+   "about": "A house on the shore of Loch Lomond where the family stays, near the author’s childhood home.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "inveraray",
+   "name": "Inveraray",
+   "lat": 56.231,
+   "lon": -5.073,
+   "region": "Scotland",
+   "names": [
+    "Inverary"
+   ],
+   "about": "A Highland town beside Loch Fyne, with the Duke of Argyll’s new castle.",
+   "zoom": 12
+  },
+  {
+   "id": "drumlanrig",
+   "name": "Drumlanrig Castle",
+   "lat": 55.274,
+   "lon": -3.81,
+   "region": "Scotland",
+   "names": [
+    "Drumlanrig"
+   ],
+   "about": "A grand house of the Duke of Queensberry in the southern hills.",
+   "zoom": 12
+  },
+  {
+   "id": "carlisle",
+   "name": "Carlisle",
+   "lat": 54.894,
+   "lon": -2.933,
+   "region": "Homeward",
+   "names": [
+    "Carlisle"
+   ],
+   "about": "The first English city on the western road back.",
+   "zoom": 12
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.481,
+   "lon": -2.244,
+   "region": "Homeward",
+   "names": [
+    "Manchester"
+   ],
+   "about": "A growing manufacturing town.",
+   "zoom": 12
+  },
+  {
+   "id": "buxton",
+   "name": "Buxton",
+   "lat": 53.259,
+   "lon": -1.911,
+   "region": "Homeward",
+   "names": [
+    "Buxton"
+   ],
+   "about": "A spa in the Peak District of Derbyshire.",
+   "zoom": 12
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "gloucester"
+  ],
+  [
+   4,
+   null,
+   "gloucester"
+  ],
+  [
+   5,
+   null,
+   "gloucester"
+  ],
+  [
+   6,
+   null,
+   "hotwell"
+  ],
+  [
+   7,
+   null,
+   "hotwell"
+  ],
+  [
+   8,
+   null,
+   "hotwell"
+  ],
+  [
+   10,
+   null,
+   "hotwell"
+  ],
+  [
+   11,
+   null,
+   "hotwell"
+  ],
+  [
+   12,
+   null,
+   "hotwell"
+  ],
+  [
+   13,
+   null,
+   "hotwell"
+  ],
+  [
+   14,
+   null,
+   "bath"
+  ],
+  [
+   15,
+   null,
+   "bath"
+  ],
+  [
+   16,
+   null,
+   "bath"
+  ],
+  [
+   17,
+   null,
+   "bath"
+  ],
+  [
+   18,
+   null,
+   "bath"
+  ],
+  [
+   19,
+   null,
+   "bath"
+  ],
+  [
+   20,
+   null,
+   "bath"
+  ],
+  [
+   21,
+   null,
+   "bath"
+  ],
+  [
+   22,
+   null,
+   "bath"
+  ],
+  [
+   23,
+   null,
+   "bath"
+  ],
+  [
+   24,
+   null,
+   "bath"
+  ],
+  [
+   25,
+   null,
+   "bath"
+  ],
+  [
+   26,
+   null,
+   "bath"
+  ],
+  [
+   27,
+   null,
+   "bath"
+  ],
+  [
+   28,
+   null,
+   "bath"
+  ],
+  [
+   29,
+   null,
+   "bath"
+  ],
+  [
+   30,
+   "one of the four horses fell",
+   "marlborough"
+  ],
+  [
+   31,
+   null,
+   "london"
+  ],
+  [
+   32,
+   null,
+   "london"
+  ],
+  [
+   33,
+   null,
+   "london"
+  ],
+  [
+   34,
+   null,
+   "london"
+  ],
+  [
+   35,
+   null,
+   "london"
+  ],
+  [
+   36,
+   null,
+   "london"
+  ],
+  [
+   37,
+   null,
+   "london"
+  ],
+  [
+   38,
+   null,
+   "london"
+  ],
+  [
+   39,
+   null,
+   "london"
+  ],
+  [
+   40,
+   null,
+   "london"
+  ],
+  [
+   41,
+   null,
+   "london"
+  ],
+  [
+   42,
+   "consigned to the gaoler of Clerkenwell",
+   "clerkenwell"
+  ],
+  [
+   43,
+   null,
+   "london"
+  ],
+  [
+   44,
+   null,
+   "london"
+  ],
+  [
+   45,
+   null,
+   "london"
+  ],
+  [
+   46,
+   "Before we left Hatfield",
+   "hatfield"
+  ],
+  [
+   46,
+   "Harrigate-water, so celebrated",
+   "harrogate"
+  ],
+  [
+   47,
+   null,
+   "harrogate"
+  ],
+  [
+   48,
+   null,
+   "scarborough"
+  ],
+  [
+   49,
+   null,
+   "scarborough"
+  ],
+  [
+   50,
+   null,
+   "newcastle"
+  ],
+  [
+   52,
+   "The city of Durham appears",
+   "durham"
+  ],
+  [
+   52,
+   "the Tweed gliding through the arches",
+   "berwick"
+  ],
+  [
+   53,
+   "Passing through Dunbar",
+   "dunbar"
+  ],
+  [
+   54,
+   null,
+   "edinburgh"
+  ],
+  [
+   55,
+   null,
+   "edinburgh"
+  ],
+  [
+   56,
+   null,
+   "edinburgh"
+  ],
+  [
+   57,
+   null,
+   "edinburgh"
+  ],
+  [
+   58,
+   null,
+   "inveraray"
+  ],
+  [
+   59,
+   "The castle of this place is such another",
+   "stirling"
+  ],
+  [
+   59,
+   "stands the house of Cameron",
+   "cameron"
+  ],
+  [
+   60,
+   null,
+   "cameron"
+  ],
+  [
+   61,
+   null,
+   "glasgow"
+  ],
+  [
+   62,
+   null,
+   "glasgow"
+  ],
+  [
+   63,
+   "to see Drumlanrig",
+   "drumlanrig"
+  ],
+  [
+   63,
+   "we saw in Carlisle",
+   "carlisle"
+  ],
+  [
+   64,
+   "I am much pleased with Manchester",
+   "manchester"
+  ],
+  [
+   66,
+   null,
+   "buxton"
+  ]
+ ],
+ "routes": [
+  [
+   30,
+   "Nothing worth mentioning occurred, till we arrived",
+   [
+    "bath",
+    "marlborough",
+    "london"
+   ],
+   "The London road"
+  ],
+  [
+   46,
+   "Before we left Hatfield",
+   [
+    "london",
+    "hatfield",
+    "harrogate"
+   ],
+   "North from London"
+  ],
+  [
+   48,
+   null,
+   [
+    "harrogate",
+    "york",
+    "scarborough"
+   ],
+   "To the coast by York"
+  ],
+  [
+   52,
+   "the Tweed gliding through the arches",
+   [
+    "newcastle",
+    "berwick"
+   ],
+   "To the Scottish border"
+  ],
+  [
+   63,
+   "to see Drumlanrig",
+   [
+    "glasgow",
+    "drumlanrig",
+    "carlisle"
+   ],
+   "Back to England"
+  ],
+  [
+   64,
+   "I am much pleased with Manchester",
+   [
+    "carlisle",
+    "manchester",
+    "buxton"
+   ],
+   "Toward home by the Peak"
+  ]
+ ],
+ "mentions": [
+  [
+   4,
+   "Brambleton-hall",
+   "brambleton"
+  ],
+  [
+   32,
+   "Ranelagh looks like the inchanted palace",
+   "ranelagh"
+  ]
+ ]
+}

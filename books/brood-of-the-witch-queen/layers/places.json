@@ -1,0 +1,624 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London around 1914, with Oxford and Egypt, the main places of the story.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "oxford",
+ "trail": false,
+ "author": "Rohmer",
+ "view": {
+  "center": [
+   -0.11,
+   51.49
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Britain",
+   "about": "Where Robert Cairn and Antony Ferrara are students as the story opens.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0057",
+    "c005-p0036",
+    "c006-p0080",
+    "c012-p0001",
+    "c014-p0037",
+    "c027-p0004",
+    "c029-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half-Moon Street",
+   "lat": 51.5061,
+   "lon": -0.1457,
+   "region": "London",
+   "about": "A Mayfair street off Piccadilly, where Dr. Cairn lives and sees patients.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0069",
+    "c010-p0030",
+    "c011-p0062",
+    "c015-p0004",
+    "c021-p0032",
+    "c022-p0001",
+    "c024-p0049",
+    "c029-p0001",
+    "c030-p0041",
+    "c031-p0005",
+    "c032-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.142,
+   "region": "London",
+   "about": "The grand street where Ferrara takes rooms. The exact address is not given.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c005-p0033",
+    "c006-p0001",
+    "c007-p0014",
+    "c011-p0112",
+    "c030-p0050"
+   ],
+   "first": "c005-p0033"
+  },
+  {
+   "id": "chambersr",
+   "name": "Robert Cairn’s chambers",
+   "lat": 51.513,
+   "lon": -0.1105,
+   "region": "London",
+   "about": "Rooms in an old court among lawyers’ offices. The text does not name it; this position is a guess near the Strand.",
+   "zoom": 14,
+   "approx": true,
+   "named": [],
+   "first": "c006-p0026"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.1475,
+   "region": "London",
+   "about": "The street of fashionable doctors.",
+   "zoom": 15,
+   "named": [
+    "c006-p0049",
+    "c008-p0006"
+   ],
+   "first": "c006-p0049"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5074,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "The Lashmores’ town house overlooks the park. The house itself is invented.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c008-p0040",
+    "c029-p0005"
+   ],
+   "first": "c008-p0040"
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.1269,
+   "region": "London",
+   "about": "Its reading room and Egyptian galleries.",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c026-p0004",
+    "c027-p0086",
+    "c028-p0003"
+   ],
+   "first": "c026-p0004"
+  },
+  {
+   "id": "bakerst",
+   "name": "Baker Street",
+   "lat": 51.5205,
+   "lon": -0.1566,
+   "region": "London",
+   "about": "A photographer’s shop here.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c030-p0001"
+   ],
+   "first": "c030-h"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "London",
+   "about": "The railway terminus for trains from the Channel boats.",
+   "zoom": 15,
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall",
+   "lat": 51.4861,
+   "lon": -0.1229,
+   "region": "London",
+   "about": "On the south side of the Thames.",
+   "zoom": 14,
+   "named": [
+    "c030-p0024"
+   ],
+   "first": "c030-p0024"
+  },
+  {
+   "id": "dulwich",
+   "name": "Dulwich Common",
+   "lat": 51.442,
+   "lon": -0.083,
+   "region": "London",
+   "about": "Then a leafy edge of south London, where the Saundersons live. Their house is invented.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c021-p0022",
+    "c030-p0025"
+   ],
+   "first": "c021-p0022"
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness",
+   "lat": 57.4778,
+   "lon": -4.2247,
+   "region": "Britain",
+   "about": "In the Scottish Highlands, where Myra is sent to stay.",
+   "zoom": 10,
+   "named": [
+    "c008-p0002",
+    "c010-p0035"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "portsaid",
+   "name": "Port Said",
+   "lat": 31.2653,
+   "lon": 32.3019,
+   "region": "Egypt",
+   "about": "The port at the north end of the Suez Canal.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c012-p0006",
+    "c015-p0001",
+    "c016-p0016",
+    "c017-p0010",
+    "c018-p0042",
+    "c021-p0015",
+    "c026-p0002"
+   ],
+   "first": "c012-p0006"
+  },
+  {
+   "id": "shepheards",
+   "name": "Shepheard’s Hotel",
+   "lat": 30.052,
+   "lon": 31.246,
+   "region": "Egypt",
+   "about": "The famous Cairo hotel where Sime and the Cairns stay.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c012-p0006",
+    "c014-p0108"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "Egypt",
+   "about": "The capital of Egypt.",
+   "zoom": 11,
+   "named": [
+    "c012-h",
+    "c014-p0001",
+    "c015-p0004",
+    "c018-p0004",
+    "c021-p0002"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "muski",
+   "name": "The Muski",
+   "lat": 30.0505,
+   "lon": 31.258,
+   "region": "Egypt",
+   "about": "The old bazaar quarter of Cairo, near the mosque of al-Azhar.",
+   "zoom": 15,
+   "named": [
+    "c012-p0020",
+    "c014-p0088"
+   ],
+   "first": "c012-p0020"
+  },
+  {
+   "id": "rikka",
+   "name": "Rekka station",
+   "lat": 29.425,
+   "lon": 31.205,
+   "region": "Egypt",
+   "about": "The railway halt nearest the Meidum pyramid.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c018-p0032",
+    "c019-p0001"
+   ],
+   "first": "c018-p0032"
+  },
+  {
+   "id": "meydum",
+   "name": "Pyramid of Meidum",
+   "lat": 29.3885,
+   "lon": 31.157,
+   "region": "Egypt",
+   "about": "An ancient pyramid on the desert edge near the Fayum.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c018-p0010",
+    "c019-p0003",
+    "c020-p0025",
+    "c021-p0015",
+    "c022-p0021",
+    "c026-p0002",
+    "c028-p0014",
+    "c029-p0053"
+   ],
+   "first": "c018-p0010"
+  },
+  {
+   "id": "assouan",
+   "name": "Aswan",
+   "lat": 24.0889,
+   "lon": 32.8998,
+   "region": "Egypt",
+   "about": "Far up the Nile, spelled Assouan in the book.",
+   "zoom": 10,
+   "named": [
+    "c012-p0015",
+    "c021-p0015"
+   ],
+   "first": "c012-p0015"
+  },
+  {
+   "id": "krakow",
+   "name": "Krakow",
+   "lat": 50.0614,
+   "lon": 19.9366,
+   "region": "Beyond",
+   "about": "City in Poland, mentioned by Dr. Cairn.",
+   "zoom": 10,
+   "named": [
+    "c011-p0069"
+   ],
+   "first": "c011-p0069"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c005-p0045",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c006-p0026",
+   "kind": "scene",
+   "place": "chambersr"
+  },
+  {
+   "at": "c006-p0032",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c007-p0014",
+   "kind": "scene",
+   "place": "piccadilly"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "mention",
+   "place": "harley"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c010-p0035",
+   "kind": "mention",
+   "place": "inverness"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c011-p0062",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c011-p0069",
+   "kind": "mention",
+   "place": "krakow"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "portsaid"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "shepheards"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "rikka"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "route",
+   "route": [
+    "rikka",
+    "meydum"
+   ],
+   "label": "By donkey to the pyramid"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "meydum"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c021-p0022",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c025-p0053",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "chambersr"
+  },
+  {
+   "at": "c026-p0006",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c026-p0043",
+   "kind": "scene",
+   "place": "chambersr"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "chambersr"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "chambersr"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "bakerst"
+  },
+  {
+   "at": "c030-p0024",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c030-p0024",
+   "kind": "route",
+   "route": [
+    "bakerst",
+    "vauxhall",
+    "dulwich"
+   ],
+   "label": "The chase by taxi"
+  },
+  {
+   "at": "c030-p0042",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "dulwich"
+  }
+ ]
+}

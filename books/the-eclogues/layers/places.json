@@ -1,0 +1,821 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "The places the Eclogues name, from the fields around Mantua to Arcadia and Sicily.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Legendary and regional places are placed roughly and marked uncertain. Positions come from general reference, not from OpenStreetMap. Places far off this map, such as Britain, Parthia, and Meroë, are explained in the notes.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "mantua",
+ "trail": false,
+ "author": "Virgil",
+ "view": {
+  "center": [
+   18.0,
+   40.0
+  ],
+  "zoom": 4.5,
+  "minZoom": 3.2,
+  "maxBounds": [
+   [
+    -6.95,
+    29.75
+   ],
+   [
+    37.85,
+    46.6
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/homer-vector.pmtiles",
+  "note": "Self-hosted tiles of the coast about 1200 BCE, cut by tools/homer/map from OpenStreetMap land, rivers, and lakes. Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mantua",
+   "name": "Mantua",
+   "lat": 45.156,
+   "lon": 10.791,
+   "region": "Italy",
+   "about": "Virgil’s home country. The land seizures of the first and ninth poems reach the farms here.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c006-p0002",
+    "c009-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cremona",
+   "name": "Cremona",
+   "lat": 45.133,
+   "lon": 10.022,
+   "region": "Italy",
+   "about": "Mantua’s neighbor, whose land was given to veterans first.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c009-p0007"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "mincius",
+   "name": "The Mincius",
+   "lat": 45.27,
+   "lon": 10.72,
+   "region": "Italy",
+   "about": "The river that winds around Mantua, the scene of the seventh poem’s contest.",
+   "approx": true,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.893,
+   "lon": 12.483,
+   "region": "Italy",
+   "about": "Where Tityrus went to win his freedom and keep his land.",
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c006-p0002",
+    "c008-p0003"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "po",
+   "name": "The Po",
+   "lat": 45.05,
+   "lon": 11.2,
+   "region": "Italy",
+   "about": "Northern Italy’s great river, where legend placed the weeping sisters of Phaethon.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "timavus",
+   "name": "The Timavus",
+   "lat": 45.79,
+   "lon": 13.59,
+   "region": "Italy",
+   "about": "A short river near the head of the Adriatic, on Pollio’s way home.",
+   "named": [
+    "c008-p0003"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "lat": 37.55,
+   "lon": 14.2,
+   "region": "Italy",
+   "about": "Home of Theocritus, the Greek poet whose pastorals Virgil followed.",
+   "major": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "arethusa",
+   "name": "Arethusa’s spring",
+   "lat": 37.057,
+   "lon": 15.293,
+   "region": "Italy",
+   "about": "A spring by the sea at Syracuse.",
+   "named": [
+    "c010-p0002"
+   ],
+   "first": "c010-p0002"
+  },
+  {
+   "id": "hybla",
+   "name": "Hybla",
+   "lat": 37.23,
+   "lon": 15.22,
+   "region": "Italy",
+   "about": "A town in Sicily famous for its honey. More than one place had the name.",
+   "approx": true,
+   "named": [
+    "c007-p0007"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "sardinia",
+   "name": "Sardinia",
+   "lat": 40.1,
+   "lon": 9.0,
+   "region": "Italy",
+   "about": "Island said to grow a bitter, face-twisting herb.",
+   "named": [
+    "c007-p0008"
+   ],
+   "first": "c007-p0008"
+  },
+  {
+   "id": "illyria",
+   "name": "Illyria",
+   "lat": 43.3,
+   "lon": 17.3,
+   "region": "Greece and the east",
+   "about": "The eastern coast of the Adriatic, where Pollio campaigned.",
+   "approx": true,
+   "named": [
+    "c008-p0003"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "salonae",
+   "name": "Salonae",
+   "lat": 43.539,
+   "lon": 16.483,
+   "region": "Greece and the east",
+   "about": "A city of Dalmatia, near modern Split.",
+   "named": [
+    "c004-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "arcadia",
+   "name": "Arcadia",
+   "lat": 37.6,
+   "lon": 22.2,
+   "region": "Greece and the east",
+   "about": "Mountain country of southern Greece, which became the ideal land of shepherds.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c004-p0002",
+    "c007-p0002",
+    "c010-p0001"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "maenalus",
+   "name": "Mount Maenalus",
+   "lat": 37.64,
+   "lon": 22.27,
+   "region": "Greece and the east",
+   "about": "A mountain of Arcadia sacred to Pan.",
+   "named": [
+    "c008-p0004",
+    "c010-p0003"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "lycaeus",
+   "name": "Mount Lycaeus",
+   "lat": 37.45,
+   "lon": 21.98,
+   "region": "Greece and the east",
+   "about": "A mountain of Arcadia, also linked with Pan.",
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "parnassus",
+   "name": "Mount Parnassus",
+   "lat": 38.535,
+   "lon": 22.622,
+   "region": "Greece and the east",
+   "about": "The mountain above Delphi, sacred to Apollo and the Muses.",
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "pindus",
+   "name": "Pindus",
+   "lat": 39.9,
+   "lon": 21.1,
+   "region": "Greece and the east",
+   "about": "The mountain range of northern Greece, a haunt of the Muses.",
+   "approx": true,
+   "named": [
+    "c006-p0002",
+    "c010-p0003"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "aonia",
+   "name": "Aonia",
+   "lat": 38.33,
+   "lon": 23.0,
+   "region": "Greece and the east",
+   "about": "An old name for Boeotia, where Mount Helicon and its springs belong to the Muses.",
+   "approx": true,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "ascra",
+   "name": "Ascra",
+   "lat": 38.33,
+   "lon": 23.08,
+   "region": "Greece and the east",
+   "about": "The village of the early Greek poet Hesiod.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 38.319,
+   "lon": 23.318,
+   "region": "Greece and the east",
+   "about": "The city whose walls rose to Amphion’s music.",
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "sparta",
+   "name": "The Eurotas at Sparta",
+   "lat": 37.08,
+   "lon": 22.43,
+   "region": "Greece and the east",
+   "about": "The river of Sparta, whose laurels learned Apollo’s songs.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "argos",
+   "name": "Argos",
+   "lat": 37.63,
+   "lon": 22.72,
+   "region": "Greece and the east",
+   "about": "City of the daughters of King Proetus.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "thrace",
+   "name": "Thrace",
+   "lat": 41.4,
+   "lon": 25.3,
+   "region": "Greece and the east",
+   "about": "The land north of the Aegean, home of Orpheus.",
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c006-p0002",
+    "c010-p0003"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 39.957,
+   "lon": 26.239,
+   "region": "Greece and the east",
+   "about": "King Priam’s city, home of Paris.",
+   "named": [
+    "c002-p0002",
+    "c004-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "ida",
+   "name": "Mount Ida",
+   "lat": 39.7,
+   "lon": 26.85,
+   "region": "Greece and the east",
+   "about": "The mountain near Troy where Paris kept flocks.",
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "chios",
+   "name": "Chios",
+   "lat": 38.37,
+   "lon": 26.05,
+   "region": "Greece and the east",
+   "about": "An island famous for its wine.",
+   "named": [
+    "c005-p0012"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "paros",
+   "name": "Paros",
+   "lat": 37.05,
+   "lon": 25.18,
+   "region": "Greece and the east",
+   "about": "An island famous for white marble.",
+   "named": [
+    "c006-p0002",
+    "c007-p0005"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "crete",
+   "name": "Crete",
+   "lat": 35.25,
+   "lon": 24.9,
+   "region": "Greece and the east",
+   "about": "Island of King Minos and Queen Pasiphaë; Lyctus was one of its towns.",
+   "named": [
+    "c005-p0012",
+    "c006-p0002"
+   ],
+   "first": "c005-p0012"
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "lat": 35.0,
+   "lon": 33.0,
+   "region": "Greece and the east",
+   "about": "The island of Venus, “the Cyprian queen.”",
+   "named": [
+    "c007-p0013"
+   ],
+   "first": "c007-p0013"
+  },
+  {
+   "id": "tyre",
+   "name": "Tyre",
+   "lat": 33.27,
+   "lon": 35.195,
+   "region": "Greece and the east",
+   "about": "Phoenician city famous for purple dye.",
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "libya",
+   "name": "Libya",
+   "lat": 31.5,
+   "lon": 20.5,
+   "region": "Africa",
+   "about": "For Romans, North Africa in general: a land of heat and lions.",
+   "approx": true,
+   "named": [
+    "c001-p0012",
+    "c005-p0009",
+    "c009-p0006",
+    "c010-p0003"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "alps",
+   "name": "The Alps",
+   "lat": 46.2,
+   "lon": 9.5,
+   "region": "Italy",
+   "about": "The snowy mountains Lycoris crosses.",
+   "approx": true,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "delphi",
+   "name": "Delphi",
+   "lat": 38.482,
+   "lon": 22.501,
+   "region": "Greece and the east",
+   "about": "Apollo’s great sanctuary and oracle, below Mount Parnassus.",
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "thessaly",
+   "name": "Haemonia (Thessaly)",
+   "lat": 39.6,
+   "lon": 22.3,
+   "region": "Greece and the east",
+   "about": "A poetic name for Thessaly, in northern Greece.",
+   "approx": true,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-p0002"
+  },
+  {
+   "id": "pontus",
+   "name": "Pontus",
+   "lat": 41.3,
+   "lon": 36.0,
+   "region": "Greece and the east",
+   "about": "The southern shore of the Black Sea, famous in legend for poisons and magic herbs.",
+   "approx": true,
+   "named": [
+    "c008-p0021"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "arar",
+   "name": "The Arar (Saône)",
+   "lat": 45.9,
+   "lon": 4.82,
+   "region": "Italy",
+   "about": "A river of Gaul, now the Saône in France.",
+   "approx": true,
+   "named": [
+    "c001-p0011"
+   ],
+   "first": "c001-p0011"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "mantua"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "cremona"
+  },
+  {
+   "at": "c001-p0002",
+   "kind": "scene",
+   "place": "mantua"
+  },
+  {
+   "at": "c001-p0005",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c001-p0011",
+   "kind": "mention",
+   "place": "arar"
+  },
+  {
+   "at": "c001-p0012",
+   "kind": "mention",
+   "place": "libya"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "arcadia"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "thebes"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "ida"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "mention",
+   "place": "salonae"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "sicily"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "arcadia"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "thrace"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "tyre"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "mention",
+   "place": "libya"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "chios"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "mention",
+   "place": "crete"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "mantua"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "po"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "sicily"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "pindus"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "ascra"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "sparta"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "argos"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "thrace"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "paros"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "crete"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "delphi"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "mention",
+   "place": "thessaly"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "scene",
+   "place": "mincius"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "mincius"
+  },
+  {
+   "at": "c007-p0002",
+   "kind": "mention",
+   "place": "arcadia"
+  },
+  {
+   "at": "c007-p0005",
+   "kind": "mention",
+   "place": "paros"
+  },
+  {
+   "at": "c007-p0007",
+   "kind": "mention",
+   "place": "hybla"
+  },
+  {
+   "at": "c007-p0008",
+   "kind": "mention",
+   "place": "sardinia"
+  },
+  {
+   "at": "c007-p0013",
+   "kind": "mention",
+   "place": "cyprus"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "mention",
+   "place": "timavus"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "mention",
+   "place": "illyria"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "mention",
+   "place": "maenalus"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "mention",
+   "place": "pontus"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "mention",
+   "place": "mantua"
+  },
+  {
+   "at": "c009-p0002",
+   "kind": "scene",
+   "place": "mantua"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "mention",
+   "place": "libya"
+  },
+  {
+   "at": "c009-p0007",
+   "kind": "mention",
+   "place": "cremona"
+  },
+  {
+   "at": "c010-p0001",
+   "kind": "mention",
+   "place": "arcadia"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "mention",
+   "place": "arethusa"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "scene",
+   "place": "arcadia"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "maenalus"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "lycaeus"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "parnassus"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "pindus"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "aonia"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "thrace"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "libya"
+  },
+  {
+   "at": "c010-p0003",
+   "kind": "mention",
+   "place": "alps"
+  }
+ ]
+}

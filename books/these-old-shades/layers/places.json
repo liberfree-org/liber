@@ -1,0 +1,472 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and Versailles, the roads to Anjou, and the Channel crossing to the Alastairs’ England.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "honore",
+ "trail": false,
+ "author": "Heyer",
+ "view": {
+  "center": [
+   0.4,
+   49.4
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "honore",
+   "name": "Hôtel Avon, Rue St.-Honoré",
+   "lat": 48.8655,
+   "lon": 2.332,
+   "region": "France",
+   "about": "The Duke’s house in Paris.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0048",
+    "c004-p0001",
+    "c010-p0001",
+    "c025-p0001",
+    "c027-p0001",
+    "c028-p0155"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "region": "France",
+   "about": "The palace and seat of the French court.",
+   "major": true,
+   "named": [
+    "c003-p0217",
+    "c005-p0085",
+    "c006-h",
+    "c008-p0122",
+    "c025-p0007",
+    "c026-p0151",
+    "c027-p0012",
+    "c031-p0015"
+   ],
+   "first": "c003-p0217"
+  },
+  {
+   "id": "saumur",
+   "name": "Saumur",
+   "lat": 47.26,
+   "lon": -0.077,
+   "region": "France",
+   "about": "A town on the Loire, in Anjou.",
+   "named": [
+    "c003-p0019",
+    "c008-p0001",
+    "c009-p0001",
+    "c032-p0001"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "bassincourt",
+   "name": "Bassincourt",
+   "lat": 47.265,
+   "lon": -0.21,
+   "region": "France",
+   "about": "A village a few miles west of Saumur, where Léon grew up.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c003-p0019",
+    "c007-p0113",
+    "c008-p0001",
+    "c032-p0001"
+   ],
+   "first": "c003-p0019"
+  },
+  {
+   "id": "champagne",
+   "name": "Champagne",
+   "lat": 49.05,
+   "lon": 4.02,
+   "region": "France",
+   "about": "The province where the Saint-Vire estate lies.",
+   "approx": true,
+   "named": [
+    "c006-p0072",
+    "c007-p0081",
+    "c008-p0085",
+    "c029-p0016"
+   ],
+   "first": "c006-p0072"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.9513,
+   "lon": 1.8587,
+   "region": "France",
+   "about": "The usual port for crossing to Dover.",
+   "named": [
+    "c010-p0020",
+    "c020-p0017"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "lehavre",
+   "name": "Le Havre",
+   "lat": 49.4944,
+   "lon": 0.1079,
+   "region": "France",
+   "about": "A port at the mouth of the Seine.",
+   "named": [
+    "c018-p0107",
+    "c020-p0017",
+    "c021-p0080",
+    "c022-p0144",
+    "c027-p0151",
+    "c030-p0168",
+    "c031-p0132"
+   ],
+   "first": "c018-p0107"
+  },
+  {
+   "id": "ledennier",
+   "name": "Le Dennier",
+   "lat": 49.53,
+   "lon": 0.3,
+   "region": "France",
+   "about": "A village about ten miles from Le Havre.",
+   "fictional": true,
+   "named": [
+    "c021-p0089",
+    "c022-p0001",
+    "c024-p0192",
+    "c027-p0151"
+   ],
+   "first": "c021-p0089"
+  },
+  {
+   "id": "rouen",
+   "name": "Rouen",
+   "lat": 49.4431,
+   "lon": 1.0993,
+   "region": "France",
+   "about": "The chief city of Normandy, on the road from Le Havre to Paris.",
+   "named": [
+    "c020-p0028",
+    "c021-p0135",
+    "c022-p0056",
+    "c025-p0001"
+   ],
+   "first": "c020-p0028"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.489,
+   "region": "France",
+   "about": "A cathedral town southwest of Paris.",
+   "named": [
+    "c030-p0065"
+   ],
+   "first": "c030-p0065"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.1279,
+   "lon": 1.3134,
+   "region": "England",
+   "about": "The English port facing Calais.",
+   "named": [
+    "c010-p0030",
+    "c011-p0054"
+   ],
+   "first": "c010-p0020"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5072,
+   "lon": -0.1347,
+   "region": "England",
+   "about": "The Duke has a house in St. James’s Square.",
+   "major": true,
+   "named": [
+    "c009-p0062",
+    "c010-p0001",
+    "c011-p0216",
+    "c014-p0052",
+    "c015-p0003",
+    "c017-p0057",
+    "c024-p0169",
+    "c027-p0021",
+    "c028-p0052",
+    "c029-p0092"
+   ],
+   "first": "c009-p0062"
+  },
+  {
+   "id": "avoncourt",
+   "name": "Avon Court",
+   "lat": 51.02,
+   "lon": -1.2,
+   "region": "England",
+   "about": "The Alastairs’ family seat in the country.",
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c014-p0002",
+    "c015-p0003",
+    "c017-p0054"
+   ],
+   "first": "c013-p0081"
+  },
+  {
+   "id": "merivale",
+   "name": "Merivale Place",
+   "lat": 51.05,
+   "lon": -1.33,
+   "region": "England",
+   "about": "Lord Merivale’s house, some seven miles from Avon Court.",
+   "fictional": true,
+   "named": [
+    "c015-p0003"
+   ],
+   "first": "c015-p0003"
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth",
+   "lat": 50.7989,
+   "lon": -1.0912,
+   "region": "England",
+   "about": "A naval town and port on the south coast.",
+   "named": [
+    "c017-p0028",
+    "c018-p0091",
+    "c019-p0109",
+    "c020-p0017",
+    "c022-p0047",
+    "c031-p0124"
+   ],
+   "first": "c017-p0028"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.897,
+   "lon": -1.404,
+   "region": "England",
+   "about": "A port where the Duke’s yacht lies.",
+   "named": [
+    "c018-p0124",
+    "c019-p0185",
+    "c021-p0133",
+    "c023-p0090"
+   ],
+   "first": "c018-p0124"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.2082,
+   "lon": 16.3738,
+   "region": "Europe",
+   "about": "Where the Duke won his present fortune.",
+   "named": [
+    "c002-p0162",
+    "c005-p0012"
+   ],
+   "first": "c002-p0162"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "Europe",
+   "about": "A great city in the south of France.",
+   "named": [
+    "c009-p0020",
+    "c010-p0001"
+   ],
+   "first": "c009-p0020"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c002-p0162",
+   "kind": "mention",
+   "place": "vienna"
+  },
+  {
+   "at": "c006-p0054",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c007-p0066",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "bassincourt"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c009-p0020",
+   "kind": "mention",
+   "place": "lyons"
+  },
+  {
+   "at": "c010-p0020",
+   "kind": "route",
+   "route": [
+    "honore",
+    "calais",
+    "dover",
+    "london"
+   ],
+   "label": "Paris to London"
+  },
+  {
+   "at": "c010-p0029",
+   "kind": "scene",
+   "place": "calais"
+  },
+  {
+   "at": "c010-p0043",
+   "kind": "scene",
+   "place": "dover"
+  },
+  {
+   "at": "c011-p0001",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c013-p0081",
+   "kind": "scene",
+   "place": "avoncourt"
+  },
+  {
+   "at": "c015-p0003",
+   "kind": "scene",
+   "place": "merivale"
+  },
+  {
+   "at": "c018-p0100",
+   "kind": "scene",
+   "place": "portsmouth"
+  },
+  {
+   "at": "c019-p0135",
+   "kind": "route",
+   "route": [
+    "avoncourt",
+    "portsmouth",
+    "lehavre"
+   ],
+   "label": "The crossing to France"
+  },
+  {
+   "at": "c020-p0031",
+   "kind": "scene",
+   "place": "lehavre"
+  },
+  {
+   "at": "c021-p0089",
+   "kind": "scene",
+   "place": "ledennier"
+  },
+  {
+   "at": "c024-p0192",
+   "kind": "route",
+   "route": [
+    "ledennier",
+    "rouen",
+    "honore"
+   ],
+   "label": "Back to Paris"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "rouen"
+  },
+  {
+   "at": "c025-p0001",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c027-p0078",
+   "kind": "scene",
+   "place": "versailles"
+  },
+  {
+   "at": "c028-p0001",
+   "kind": "scene",
+   "place": "honore"
+  },
+  {
+   "at": "c030-p0065",
+   "kind": "mention",
+   "place": "chartres"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "scene",
+   "place": "bassincourt"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "scene",
+   "place": "honore"
+  }
+ ]
+}

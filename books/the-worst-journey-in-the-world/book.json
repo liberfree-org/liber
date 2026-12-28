@@ -177,7 +177,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Polar words and gear, the ports of the voyage and the explorers who came before, explained in a line or two.",
+      "about": "Polar words and gear, the ports of the voyage, and the explorers who came before, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -185,7 +185,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "The polar party, the supporting parties, the Northern Party and the scientists, so you can follow who is where.",
+      "about": "The polar party, the supporting parties, the Northern Party, and the scientists, so you can follow who is where.",
       "ai": true,
       "on": false
     },
@@ -193,9 +193,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "The voyage from Cardiff to New Zealand, the hut at Cape Evans, the Barrier depots, the Beardmore Glacier and the Pole. The map button lights up when the story moves or names a place.",
+      "about": "The voyage from Cardiff to New Zealand, the hut at Cape Evans, the Barrier depots, the Beardmore Glacier, and the Pole, on a map that lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Words of ice, sledging, and shipboard life (pemmican, hoosh, sastrugi, floe), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     },
     {
       "id": "audio",
@@ -248,7 +257,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -263,6 +272,10 @@
       "title": "Illustrations"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -275,5 +288,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

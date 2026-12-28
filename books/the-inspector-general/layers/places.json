@@ -1,0 +1,199 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Places named",
+ "description": "The places the characters come from, go to, and talk about. The action never leaves a provincial town that the play does not name.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. The town where the play takes place is not on the map because the play never names it.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "petersburg",
+ "trail": false,
+ "author": "Gogol",
+ "view": {
+  "center": [
+   42,
+   55
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "places": [
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.94,
+   "lon": 30.31,
+   "region": "Russian Empire",
+   "about": "The capital of the empire, home of the government, and the place everyone in the town talks about.",
+   "major": true,
+   "named": [
+    "c001-p0022",
+    "c003-p0006",
+    "c004-p0002",
+    "c005-p0102",
+    "c006-p0071",
+    "c007-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "penza",
+   "name": "Penza",
+   "lat": 53.2,
+   "lon": 45.0,
+   "region": "Russian Empire",
+   "about": "A provincial capital on the road, where Khlestakov lost at cards.",
+   "named": [
+    "c004-p0028"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "saratov",
+   "name": "Saratov Government",
+   "lat": 51.53,
+   "lon": 46.03,
+   "region": "Russian Empire",
+   "about": "The province on the Volga where Khlestakov’s father has his village. The marker is at the city of Saratov.",
+   "approx": true,
+   "named": [
+    "c003-p0056",
+    "c004-p0114",
+    "c007-p0159"
+   ],
+   "first": "c003-p0056"
+  },
+  {
+   "id": "moscow",
+   "name": "Moscow",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "Russian Empire",
+   "about": "The old capital, known here for its newspaper, the Moscow Gazette, and the magazine The Moscow Telegraph.",
+   "named": [
+    "c003-p0054",
+    "c005-p0110"
+   ],
+   "first": "c003-p0054"
+  },
+  {
+   "id": "kostroma",
+   "name": "Kostroma",
+   "lat": 57.77,
+   "lon": 40.93,
+   "region": "Russian Empire",
+   "about": "A town on the Volga whose officials turn up in the letters the postmaster reads.",
+   "named": [
+    "c003-p0056"
+   ],
+   "first": "c003-p0056"
+  },
+  {
+   "id": "kholmogory",
+   "name": "Kholmogory",
+   "lat": 64.22,
+   "lon": 41.65,
+   "region": "Russian Empire",
+   "about": "A small northern town near Archangel. Its merchants supply the town’s beef.",
+   "named": [
+    "c004-p0094"
+   ],
+   "first": "c004-p0094"
+  },
+  {
+   "id": "siberia",
+   "name": "Siberia",
+   "lat": 57.0,
+   "lon": 75.0,
+   "region": "Russian Empire",
+   "about": "The vast land east of the Urals, where offenders could be exiled.",
+   "approx": true,
+   "named": [
+    "c006-p0191",
+    "c007-p0026"
+   ],
+   "first": "c006-p0191"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.85,
+   "lon": 2.35,
+   "region": "France",
+   "about": "Khlestakov says his soup comes from here by steamer.",
+   "named": [
+    "c005-p0122"
+   ],
+   "first": "c005-p0122"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "petersburg"
+  },
+  {
+   "at": "c003-p0006",
+   "kind": "mention",
+   "place": "petersburg"
+  },
+  {
+   "at": "c003-p0054",
+   "kind": "mention",
+   "place": "moscow"
+  },
+  {
+   "at": "c003-p0056",
+   "kind": "mention",
+   "place": "kostroma"
+  },
+  {
+   "at": "c003-p0083",
+   "kind": "mention",
+   "place": "saratov"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "scene",
+   "place": "petersburg"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "mention",
+   "place": "penza"
+  },
+  {
+   "at": "c004-p0094",
+   "kind": "mention",
+   "place": "kholmogory"
+  },
+  {
+   "at": "c004-p0114",
+   "kind": "route",
+   "route": [
+    "petersburg",
+    "penza",
+    "saratov"
+   ],
+   "label": "Khlestakov’s journey home"
+  },
+  {
+   "at": "c005-p0122",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c006-p0191",
+   "kind": "mention",
+   "place": "siberia"
+  }
+ ]
+}

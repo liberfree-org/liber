@@ -1,0 +1,562 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Disraeli",
+ "description": "Disraeli’s London, and the invented northern town, castle, and valley at the heart of the story.",
+ "start": "stjames",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "london",
+   "London and Epsom",
+   [
+    "London"
+   ]
+  ],
+  [
+   "north",
+   "Marney and Mowbray",
+   [
+    "North"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Farther afield",
+   [
+    "Elsewhere"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "stjames",
+   "name": "St. James’s",
+   "lat": 51.507,
+   "lon": -0.1365,
+   "region": "London",
+   "names": [
+    "St. James’s"
+   ],
+   "about": "The quarter of clubs and great houses where fashionable London lives.",
+   "zoom": 13
+  },
+  {
+   "id": "westminster",
+   "name": "Houses of Parliament",
+   "lat": 51.4995,
+   "lon": -0.1248,
+   "region": "London",
+   "names": [
+    "House of Commons"
+   ],
+   "about": "Where Egremont takes his seat and the great divisions are fought.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "region": "London",
+   "names": [
+    "Westminster Abbey"
+   ],
+   "about": "The great church beside Parliament.",
+   "zoom": 15
+  },
+  {
+   "id": "smithsq",
+   "name": "Smith’s Square",
+   "lat": 51.496,
+   "lon": -0.1264,
+   "region": "London",
+   "names": [
+    "Smith’s Square"
+   ],
+   "about": "A quiet Westminster square around the church of St. John.",
+   "zoom": 15
+  },
+  {
+   "id": "park",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.134,
+   "region": "London",
+   "names": [
+    "St. James’s Park"
+   ],
+   "about": "The royal park between Westminster and the West End.",
+   "zoom": 14
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5092,
+   "lon": -0.1387,
+   "region": "London",
+   "names": [
+    "Albany"
+   ],
+   "about": "Bachelor chambers off Piccadilly, where Egremont lives.",
+   "zoom": 15
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5122,
+   "lon": -0.1106,
+   "region": "London",
+   "names": [
+    "Inner Temple"
+   ],
+   "about": "Lawyers’ courts and chambers by the river.",
+   "zoom": 15
+  },
+  {
+   "id": "sevendials",
+   "name": "Seven Dials",
+   "lat": 51.5138,
+   "lon": -0.127,
+   "region": "London",
+   "names": [
+    "Seven Dials"
+   ],
+   "about": "A crowded, poor district near Covent Garden.",
+   "zoom": 15
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.5134,
+   "lon": -0.1222,
+   "region": "London",
+   "names": [
+    "Bow Street"
+   ],
+   "about": "London’s best-known police court.",
+   "zoom": 15
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom",
+   "lat": 51.319,
+   "lon": -0.262,
+   "region": "London",
+   "names": [
+    "Epsom"
+   ],
+   "about": "The downs where the Derby is run.",
+   "zoom": 11
+  },
+  {
+   "id": "marney",
+   "name": "Marney Abbey",
+   "lat": 53.93,
+   "lon": -1.55,
+   "region": "North",
+   "names": [
+    "Marney Abbey"
+   ],
+   "about": "The Marneys’ house and the ruins of the old monastery nearby. An invented place, put here only roughly.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "mowbray",
+   "name": "Mowbray",
+   "lat": 53.78,
+   "lon": -1.95,
+   "region": "North",
+   "names": [
+    "Mowbray"
+   ],
+   "about": "A fast-growing factory town. An invented place, put here only roughly.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "castle",
+   "name": "Mowbray Castle",
+   "lat": 53.81,
+   "lon": -2.0,
+   "region": "North",
+   "names": [
+    "Mowbray Castle"
+   ],
+   "about": "The earl’s modern castle above the town. Invented, and placed roughly.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "mowedale",
+   "name": "Mowedale",
+   "lat": 53.77,
+   "lon": -2.03,
+   "region": "North",
+   "names": [
+    "Mowedale"
+   ],
+   "about": "A green river valley with a cottage and Trafford’s works. Invented, and placed roughly.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "wodgate",
+   "name": "Wodgate",
+   "lat": 52.585,
+   "lon": -2.057,
+   "region": "Elsewhere",
+   "names": [
+    "Wodgate"
+   ],
+   "about": "A lawless town of locksmiths, drawn from reports of Willenhall. Placed there.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.895,
+   "region": "Elsewhere",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "A great manufacturing town and a center of Chartism.",
+   "zoom": 8
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.956,
+   "lon": -1.08,
+   "region": "Elsewhere",
+   "names": [
+    "York"
+   ],
+   "about": "The county town, with its castle and assizes.",
+   "zoom": 8
+  },
+  {
+   "id": "staleybridge",
+   "name": "Staleybridge",
+   "lat": 53.484,
+   "lon": -2.059,
+   "region": "Elsewhere",
+   "names": [
+    "Staleybridge",
+    "Staley Bridge"
+   ],
+   "about": "A cotton town near Manchester where trouble flares in 1842.",
+   "zoom": 8
+  }
+ ],
+ "scenes": [
+  [
+   4,
+   null,
+   "stjames"
+  ],
+  [
+   5,
+   null,
+   "epsom"
+  ],
+  [
+   7,
+   null,
+   "stjames"
+  ],
+  [
+   11,
+   null,
+   "marney"
+  ],
+  [
+   12,
+   null,
+   "marney"
+  ],
+  [
+   13,
+   null,
+   "marney"
+  ],
+  [
+   14,
+   null,
+   "marney"
+  ],
+  [
+   15,
+   null,
+   "marney"
+  ],
+  [
+   16,
+   null,
+   "marney"
+  ],
+  [
+   18,
+   null,
+   "mowbray"
+  ],
+  [
+   19,
+   null,
+   "mowbray"
+  ],
+  [
+   20,
+   null,
+   "mowbray"
+  ],
+  [
+   21,
+   null,
+   "castle"
+  ],
+  [
+   22,
+   null,
+   "castle"
+  ],
+  [
+   23,
+   null,
+   "mowbray"
+  ],
+  [
+   24,
+   null,
+   "mowbray"
+  ],
+  [
+   25,
+   null,
+   "castle"
+  ],
+  [
+   26,
+   null,
+   "mowedale"
+  ],
+  [
+   28,
+   null,
+   "mowbray"
+  ],
+  [
+   29,
+   null,
+   "marney"
+  ],
+  [
+   30,
+   null,
+   "mowbray"
+  ],
+  [
+   31,
+   null,
+   "wodgate"
+  ],
+  [
+   32,
+   null,
+   "mowedale"
+  ],
+  [
+   33,
+   null,
+   "mowedale"
+  ],
+  [
+   34,
+   null,
+   "wodgate"
+  ],
+  [
+   35,
+   null,
+   "mowedale"
+  ],
+  [
+   37,
+   null,
+   "mowedale"
+  ],
+  [
+   39,
+   null,
+   "westminster"
+  ],
+  [
+   41,
+   null,
+   "westminster"
+  ],
+  [
+   42,
+   null,
+   "mowbray"
+  ],
+  [
+   43,
+   null,
+   "albany"
+  ],
+  [
+   44,
+   null,
+   "abbey"
+  ],
+  [
+   45,
+   null,
+   "temple"
+  ],
+  [
+   46,
+   null,
+   "smithsq"
+  ],
+  [
+   48,
+   null,
+   "stjames"
+  ],
+  [
+   51,
+   null,
+   "temple"
+  ],
+  [
+   53,
+   null,
+   "smithsq"
+  ],
+  [
+   55,
+   null,
+   "park"
+  ],
+  [
+   57,
+   null,
+   "smithsq"
+  ],
+  [
+   58,
+   null,
+   "smithsq"
+  ],
+  [
+   59,
+   null,
+   "sevendials"
+  ],
+  [
+   62,
+   null,
+   "sevendials"
+  ],
+  [
+   63,
+   null,
+   "bowstreet"
+  ],
+  [
+   64,
+   null,
+   "mowbray"
+  ],
+  [
+   67,
+   null,
+   "westminster"
+  ],
+  [
+   68,
+   null,
+   "marney"
+  ],
+  [
+   69,
+   null,
+   "mowbray"
+  ],
+  [
+   70,
+   null,
+   "castle"
+  ],
+  [
+   71,
+   null,
+   "mowbray"
+  ],
+  [
+   74,
+   null,
+   "mowbray"
+  ],
+  [
+   75,
+   null,
+   "mowbray"
+  ],
+  [
+   76,
+   null,
+   "mowedale"
+  ],
+  [
+   78,
+   null,
+   "castle"
+  ],
+  [
+   79,
+   null,
+   "stjames"
+  ]
+ ],
+ "routes": [],
+ "mentions": []
+}

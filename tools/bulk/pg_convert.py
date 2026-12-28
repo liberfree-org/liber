@@ -272,9 +272,16 @@ class Book:
                 n = c.name
                 cls = " ".join(c.get("class") or [])
                 if n == "br":
+                    sm.prev = " "   # a quotation mark that opens a line of verse
                     out += "<br>"
                 elif n == "img":
-                    self.r.add("inline-image-dropped")
+                    alt = (c.get("alt") or "").strip()
+                    if re.fullmatch(r"[“\"‘']?[^\W\d_]", alt):   # a decorated initial: the letter belongs to the text
+                        out += escape(sm(alt), quote=False)
+                    else:
+                        self.r.add("inline-image-dropped")
+                elif n in ("b", "i") and cls in ("persona", "direction"):   # a play marked up by a prepare step
+                    out += f'<{n} class="{cls}">{self.inline(c, sm, verse)}</{n}>'
                 elif n in INLINE:
                     inner = self.inline(c, sm, verse)
                     out += f"<{INLINE[n]}>{inner}</{INLINE[n]}>" if norm(re.sub(r"<[^>]+>", "", inner)) else inner
@@ -302,6 +309,18 @@ class Book:
 
     def words(self, u, html_):
         u.words += len(re.sub(r"<[^>]+>", " ", html_).split())
+
+    def play_html(self, u, el, sm):
+        """<p class="speech"> or "direction" from a prepare step: the speaker's name, then prose or (class "verse") lines."""
+        cls = [c for c in el.get("class") if c != "verse"]
+        if "verse" not in el["class"]:
+            s = norm(self.inline(el, sm))
+            self.words(u, s)
+            return f'<p id="{self.nid(u)}" class="{" ".join(cls)}">{s}</p>'
+        lead, rest = re.split(r"\s*<br>", self.inline(el, sm, True), maxsplit=1)
+        self.words(u, lead)
+        h = self.verse_html(u, self.split_lines(rest), " ".join(cls))
+        return h.replace(">", f">{norm(lead)} ", 1) if norm(lead) else h
 
     def verse_html(self, u, lines, extra_cls=""):
         """One stanza: <p id> with a <span id=...-lNN class="line"> per line, so a single line can be shared."""
@@ -401,6 +420,8 @@ class Book:
                 s = escape(sm(norm(m.group(1))), quote=False)
                 self.words(u, s)
                 return f'<p id="{self.nid(u)}" class="{self.e["sidenotes"]}">{s}</p>'
+            if {"speech", "direction"} & set(el.get("class") or []):
+                return self.play_html(u, el, sm)
             if self.is_verse(el):
                 lines = self.split_lines(self.inline(el, sm, True))
                 return self.verse_html(u, lines)
@@ -450,9 +471,10 @@ class Book:
         while blocks and blocks[-1].startswith("<hr"):
             blocks.pop()
         poem = any('class="line' in b for b in blocks) and sum('class="line' in b for b in blocks) * 2 >= len(blocks)
+        shape = " drama" if any('class="speech' in b for b in blocks) else " poem" if poem else ""
         head = f'<h1 id="c{u.num:03d}-h">{escape(u.title, quote=False)}</h1>'
         body = (nav(prev_f, next_f, "top") + "\n<main>\n"
-                f'<section class="chapter{" poem" if poem else ""}" id="c{u.num:03d}">\n  {head}\n  '
+                f'<section class="chapter{shape}" id="c{u.num:03d}">\n  {head}\n  '
                 + "\n  ".join(blocks) + "\n</section>\n</main>\n" + nav(prev_f, next_f, "bottom"))
         links = f'<link rel="prev" href="{prev_f or "index.html"}">\n' + (f'<link rel="next" href="{next_f}">\n' if next_f else "")
         return page(self.e["language"], f'{u.title} · {self.e["title"]}', body, links)

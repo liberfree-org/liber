@@ -1,0 +1,745 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London of The Newcomes, and the road to Brighton, Paris, Baden, Rome, and beyond.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "greyfriars",
+ "trail": false,
+ "author": "Thackeray",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "greyfriars",
+   "name": "Grey Friars (Charterhouse)",
+   "lat": 51.5215,
+   "lon": -0.0995,
+   "region": "London",
+   "about": "The old school and almshouse beside Smithfield where Clive and Pendennis were pupils. Thackeray’s own school, Charterhouse.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0058",
+    "c002-p0014",
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c012-p0001",
+    "c013-p0003",
+    "c017-p0006",
+    "c019-p0002",
+    "c026-p0012",
+    "c027-p0009",
+    "c031-p0020",
+    "c039-p0020",
+    "c071-p0027",
+    "c075-h",
+    "c078-p0006",
+    "c079-p0001",
+    "c080-p0001"
+   ],
+   "first": "c001-p0058"
+  },
+  {
+   "id": "temple",
+   "name": "Lamb Court, the Temple",
+   "lat": 51.513,
+   "lon": -0.111,
+   "region": "London",
+   "about": "Pendennis and Warrington’s chambers, among the lawyers.",
+   "zoom": 15,
+   "named": [
+    "c004-p0013",
+    "c017-p0003",
+    "c019-p0001",
+    "c022-p0018",
+    "c023-p0018",
+    "c025-p0010",
+    "c026-p0001",
+    "c027-p0017",
+    "c031-p0012",
+    "c032-p0014",
+    "c035-p0007",
+    "c036-p0011",
+    "c040-p0001",
+    "c041-p0039",
+    "c043-p0001",
+    "c048-p0006",
+    "c053-p0075",
+    "c064-p0021",
+    "c074-p0009"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "city",
+   "name": "Hobson Brothers, Threadneedle Street",
+   "lat": 51.514,
+   "lon": -0.087,
+   "region": "London",
+   "about": "The Newcomes’ bank in the City of London.",
+   "zoom": 14,
+   "named": [
+    "c002-p0011",
+    "c004-p0047",
+    "c006-p0001",
+    "c013-p0009",
+    "c064-p0011"
+   ],
+   "first": "c002-p0011"
+  },
+  {
+   "id": "soho",
+   "name": "Gandish’s, Soho",
+   "lat": 51.514,
+   "lon": -0.132,
+   "region": "London",
+   "about": "The drawing school. Invented; placed in the middle of Soho.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c017-p0001",
+    "c019-p0003",
+    "c025-p0008"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "fitzroy",
+   "name": "Fitzroy Square",
+   "lat": 51.524,
+   "lon": -0.14,
+   "region": "London",
+   "about": "Where the Colonel and Mr. Binnie take a large, gloomy house.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c016-h",
+    "c017-p0003",
+    "c019-p0002",
+    "c022-p0012",
+    "c023-p0019",
+    "c024-p0005",
+    "c025-p0002",
+    "c026-p0017",
+    "c027-p0004",
+    "c036-p0013",
+    "c039-p0025",
+    "c040-p0002",
+    "c041-p0061",
+    "c043-p0024",
+    "c044-p0001",
+    "c047-p0008",
+    "c048-p0010",
+    "c063-p0008",
+    "c069-p0016",
+    "c073-p0018",
+    "c074-p0008"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.507,
+   "lon": -0.153,
+   "region": "London",
+   "about": "Sir Brian Newcome’s fashionable house, facing Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c004-p0003",
+    "c005-p0002",
+    "c012-p0032",
+    "c014-h",
+    "c015-p0021",
+    "c016-p0001",
+    "c020-p0017",
+    "c024-p0002",
+    "c026-p0020",
+    "c028-p0028",
+    "c030-p0029",
+    "c040-p0016",
+    "c047-p0062",
+    "c048-p0005",
+    "c055-p0005"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "bryanstone",
+   "name": "Bryanstone Square",
+   "lat": 51.519,
+   "lon": -0.161,
+   "region": "London",
+   "about": "The Hobson Newcomes’ house, north of Oxford Street.",
+   "zoom": 15,
+   "named": [
+    "c004-p0003",
+    "c005-p0002",
+    "c006-p0008",
+    "c007-p0009",
+    "c008-p0004",
+    "c015-p0021",
+    "c016-p0002",
+    "c020-p0003",
+    "c024-p0004",
+    "c039-p0024",
+    "c040-p0024",
+    "c042-p0008",
+    "c049-p0030",
+    "c050-p0001",
+    "c053-p0025",
+    "c054-p0017",
+    "c061-p0002",
+    "c080-p0031"
+   ],
+   "first": "c004-p0003"
+  },
+  {
+   "id": "clapham",
+   "name": "The Hermitage, Clapham",
+   "lat": 51.462,
+   "lon": -0.138,
+   "region": "London",
+   "about": "The elder Newcomes’ home, in a village then famous for its devout families. The house is invented.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c002-p0005",
+    "c003-p0003",
+    "c005-p0012",
+    "c029-p0015",
+    "c040-p0013",
+    "c055-p0024",
+    "c061-p0006"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.822,
+   "lon": -0.14,
+   "region": "England",
+   "about": "Seaside town where Miss Honeyman lets lodgings.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c003-p0014",
+    "c005-p0018",
+    "c006-p0009",
+    "c007-p0013",
+    "c008-p0013",
+    "c009-p0001",
+    "c010-p0013",
+    "c014-p0020",
+    "c015-p0010",
+    "c019-p0022",
+    "c020-p0020",
+    "c021-p0008",
+    "c022-p0005",
+    "c024-p0002",
+    "c025-p0027",
+    "c026-p0020",
+    "c031-p0018",
+    "c040-p0022",
+    "c041-p0002",
+    "c042-p0002",
+    "c047-p0058",
+    "c053-p0010",
+    "c057-p0014",
+    "c065-p0034",
+    "c069-p0036",
+    "c071-p0004",
+    "c074-p0023",
+    "c075-p0006"
+   ],
+   "first": "c003-p0014"
+  },
+  {
+   "id": "newcome",
+   "name": "Newcome",
+   "lat": 53.55,
+   "lon": -2.3,
+   "region": "England",
+   "about": "The manufacturing town that bears the family’s name. Invented; placed roughly in the north of England.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0013",
+    "c005-p0026",
+    "c006-p0007",
+    "c007-p0015",
+    "c014-p0037",
+    "c020-p0023",
+    "c021-p0003",
+    "c029-p0008",
+    "c040-p0011",
+    "c042-p0090",
+    "c046-p0013",
+    "c047-p0082",
+    "c048-p0003",
+    "c055-p0021",
+    "c057-p0001",
+    "c058-p0002",
+    "c059-p0029",
+    "c060-p0009",
+    "c061-p0006",
+    "c066-p0037",
+    "c069-p0001",
+    "c072-p0001",
+    "c074-p0021",
+    "c076-p0005",
+    "c078-p0034",
+    "c079-p0031"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "paris",
+   "name": "Rue Saint Dominique, Paris",
+   "lat": 48.857,
+   "lon": 2.318,
+   "region": "Europe",
+   "about": "The Faubourg Saint Germain, where the Florac family lives.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c022-h",
+    "c023-p0001",
+    "c025-p0005",
+    "c028-p0001",
+    "c031-p0003",
+    "c032-p0002",
+    "c034-p0001",
+    "c035-p0003",
+    "c036-p0004",
+    "c039-p0022",
+    "c045-p0009",
+    "c046-p0004",
+    "c047-p0074",
+    "c048-p0002",
+    "c052-p0032",
+    "c053-p0017",
+    "c054-p0010",
+    "c056-p0004",
+    "c058-p0018",
+    "c067-p0031",
+    "c076-p0002",
+    "c078-p0003"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Europe",
+   "about": "French port across the Channel, cheaper to live in than London.",
+   "zoom": 7,
+   "named": [
+    "c009-p0034",
+    "c015-p0021",
+    "c022-p0018",
+    "c072-p0005",
+    "c073-p0002",
+    "c074-p0006",
+    "c075-p0001",
+    "c078-p0004",
+    "c079-p0037"
+   ],
+   "first": "c009-p0034"
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.22,
+   "lon": 4.4,
+   "region": "Europe",
+   "about": "First stop of Clive and J. J. on their way south, to see the pictures.",
+   "zoom": 7,
+   "named": [
+    "c027-p0007",
+    "c056-p0018"
+   ],
+   "first": "c027-p0007"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "lat": 50.85,
+   "lon": 4.35,
+   "region": "Europe",
+   "about": "Capital of Belgium, with a sizeable English colony.",
+   "zoom": 7,
+   "named": [
+    "c027-p0008",
+    "c051-p0007",
+    "c056-p0002",
+    "c060-p0011",
+    "c061-p0001",
+    "c062-p0009",
+    "c063-p0016",
+    "c065-p0012",
+    "c072-p0004"
+   ],
+   "first": "c027-p0008"
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.735,
+   "lon": 7.1,
+   "region": "Europe",
+   "about": "University town on the Rhine, on Clive’s route.",
+   "zoom": 7,
+   "named": [
+    "c027-p0009",
+    "c028-p0021",
+    "c029-p0014",
+    "c030-p0012"
+   ],
+   "first": "c027-p0009"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.762,
+   "lon": 8.241,
+   "region": "Europe",
+   "about": "German spa town with famous gaming tables, crowded with society in the season.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c027-p0015",
+    "c028-p0001",
+    "c029-p0002",
+    "c030-p0024",
+    "c031-p0001",
+    "c032-p0005",
+    "c033-p0001",
+    "c034-h",
+    "c035-p0001",
+    "c036-p0004",
+    "c037-p0002",
+    "c038-p0001",
+    "c039-p0007",
+    "c040-p0017",
+    "c041-p0063",
+    "c042-p0006",
+    "c043-p0017",
+    "c048-p0019",
+    "c049-p0023",
+    "c052-p0041",
+    "c056-p0004",
+    "c057-p0056",
+    "c058-p0018",
+    "c080-p0040"
+   ],
+   "first": "c027-p0015"
+  },
+  {
+   "id": "kehl",
+   "name": "Kehl",
+   "lat": 48.573,
+   "lon": 7.815,
+   "region": "Europe",
+   "about": "Town on the Rhine facing Strasbourg.",
+   "zoom": 7,
+   "named": [
+    "c034-p0097",
+    "c037-p0001",
+    "c038-p0004"
+   ],
+   "first": "c034-p0097"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.902,
+   "lon": 12.48,
+   "region": "Italy",
+   "about": "Where painters from all over Europe went to study.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0029",
+    "c008-p0035",
+    "c017-p0025",
+    "c018-p0003",
+    "c024-p0020",
+    "c028-p0014",
+    "c030-p0006",
+    "c031-p0012",
+    "c035-p0001",
+    "c039-p0002",
+    "c040-h",
+    "c041-p0011",
+    "c042-p0006",
+    "c044-p0001",
+    "c047-p0006",
+    "c048-p0006",
+    "c063-p0010",
+    "c067-p0033"
+   ],
+   "first": "c005-p0029"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.84,
+   "lon": 14.25,
+   "region": "Italy",
+   "about": "Southern city on its famous bay.",
+   "zoom": 7,
+   "named": [
+    "c024-p0020",
+    "c028-p0019",
+    "c039-p0008",
+    "c041-p0004",
+    "c042-p0003",
+    "c044-p0001",
+    "c048-p0002"
+   ],
+   "first": "c024-p0020"
+  },
+  {
+   "id": "pompeii",
+   "name": "Pompeii",
+   "lat": 40.75,
+   "lon": 14.487,
+   "region": "Italy",
+   "about": "The Roman town buried by Vesuvius, a sight every traveler visited.",
+   "zoom": 7,
+   "named": [
+    "c028-p0019",
+    "c039-p0033"
+   ],
+   "first": "c028-p0019"
+  },
+  {
+   "id": "calcutta",
+   "name": "Calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "region": "India",
+   "about": "Seat of British government in India, and of the East India Company’s trade there.",
+   "zoom": 5,
+   "major": true,
+   "named": [
+    "c003-p0020",
+    "c004-p0020",
+    "c005-p0024",
+    "c006-p0001",
+    "c008-p0041",
+    "c013-p0010",
+    "c019-p0004",
+    "c026-p0012",
+    "c027-p0002",
+    "c039-p0021",
+    "c048-p0022",
+    "c052-p0055",
+    "c063-p0006",
+    "c065-p0017",
+    "c066-p0027",
+    "c070-p0008",
+    "c071-p0005"
+   ],
+   "first": "c003-p0020"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0004",
+   "kind": "scene",
+   "place": "newcome"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "city"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "greyfriars"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c014-p0011",
+   "kind": "scene",
+   "place": "parklane"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "newcome"
+  },
+  {
+   "at": "c016-p0018",
+   "kind": "scene",
+   "place": "fitzroy"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "scene",
+   "place": "soho"
+  },
+  {
+   "at": "c022-p0024",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "fitzroy"
+  },
+  {
+   "at": "c027-p0007",
+   "kind": "scene",
+   "place": "antwerp"
+  },
+  {
+   "at": "c027-p0017",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c030-p0075",
+   "kind": "route",
+   "route": [
+    "baden",
+    "rome"
+   ],
+   "label": "Clive leaves for Italy"
+  },
+  {
+   "at": "c035-p0002",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "kehl"
+  },
+  {
+   "at": "c039-p0010",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "fitzroy"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "brussels"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "newcome"
+  },
+  {
+   "at": "c069-h",
+   "kind": "scene",
+   "place": "newcome"
+  },
+  {
+   "at": "c072-h",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c075-p0010",
+   "kind": "scene",
+   "place": "greyfriars"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "greyfriars"
+  }
+ ]
+}
