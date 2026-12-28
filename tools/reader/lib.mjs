@@ -32,6 +32,8 @@ export const EDITIONS = { name: "beside", slug: "around-the-world-in-eighty-days
 export const COLORED = { name: "page color", slug: "the-wonderful-wizard-of-oz", chapter: 11, word: "spectacles" };
 /* Several pictures share a page here, so some wait for a later one. */
 export const PLATES = { name: "own picture", slug: "the-wonderful-wizard-of-oz", chapter: 4, word: "Dorothy" };
+/* A note on two words of its chapter's title. */
+export const TITLED = { name: "title notes", slug: "the-forsyte-saga", chapter: 22, word: "Jolyon" };
 export const ALL = [PLAIN, POEMS, MAPPED, HEARD, FACING];
 
 export const file = (book, more = 0) => `ch-${String(book.chapter + more).padStart(3, "0")}.html`;
