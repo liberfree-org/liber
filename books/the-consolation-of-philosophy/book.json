@@ -14,7 +14,7 @@
   ],
   "language": "en-GB",
   "published": "1897",
-  "edition": "2026-12-13",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/boethius/the-consolation-of-philosophy/h-r-james",
   "cover": "images/cover.jpg",
@@ -304,10 +304,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "15 pictures: Philosophy, Fortune and her wheel, and the myths of the songs, each beside its line.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Roman offices, Theodoric’s court, the philosophers Boethius calls on, and the myths in the verse are explained in a line or two.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How the book works: the doctor and her patient, the turns from prose to song, and the lines that Dante and Chaucer took from it. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -325,6 +342,15 @@
       "file": "layers/glossary.json",
       "title": "Glossary",
       "about": "Terms of the argument, Roman offices, and poetic names (providence, consular, Phoebus) are explained where they first appear on a page.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "Chaucer’s version",
+      "kind": "notes",
+      "about": "11 passages as Geoffrey Chaucer put them into English about 1380, beside H. R. James’s. Read Chaucer aloud and most of it comes clear.",
       "ai": true,
       "on": false
     },
@@ -369,6 +395,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -382,7 +412,7 @@
     },
     {
       "file": "people.html",
-      "title": "Who’s who"
+      "title": "Characters"
     },
     {
       "file": "timeline.html",
@@ -391,6 +421,10 @@
     {
       "file": "glossary.html",
       "title": "Glossary"
+    },
+    {
+      "file": "illustrations.html",
+      "title": "Pictures"
     },
     {
       "file": "end-liber.html",
@@ -405,5 +439,6 @@
       "title": "Bookstream"
     }
   ],
-  "fiction": false
+  "fiction": false,
+  "layout": "facing"
 }

@@ -1,10 +1,27 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "22 pictures: the people Seneca names, the Bay of Naples he travels, and the scenes he sets, each beside its line.",
+   "ai": false,
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
    "about": "Stoic and Epicurean ideas, Roman customs and money, and the people and places the letters mention, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How the letters work: the voice, the jokes against himself, the turns from a small scene to a large idea, and the lines made to be remembered. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -32,12 +49,30 @@
    "about": "Stoic ideas and Roman ranks, money, and customs, explained where they first appear on a page.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "original",
+   "file": "layers/original.json",
+   "title": "Seneca’s Latin",
+   "badge": "Latin",
+   "lang": "la",
+   "kind": "translation",
+   "about": "Seneca’s own Latin, letter by letter, beside the English made from it.",
+   "ai": false,
+   "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "John Van Stan’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
   {
    "file": "people.html",
-   "title": "Who’s who"
+   "title": "Characters"
   },
   {
    "file": "timeline.html",
@@ -50,13 +85,10 @@
   {
    "file": "glossary.html",
    "title": "Glossary"
+  },
+  {
+   "file": "illustrations.html",
+   "title": "Pictures"
   }
- ],
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Seneca, <cite>Moral Letters to Lucilius</cite>, first published 1917, translated by Richard M. Gummere. The transcription comes from <a href=\"https://standardebooks.org/ebooks/seneca/moral-letters-to-lucilius/richard-m-gummere\">Standard Ebooks</a>, who dedicate their work to the public domain (CC0). Only the text and metadata were used.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The notes, who’s who, timeline and story map were written by Claude, an AI, and are labelled as such (CC BY 4.0). The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
-  "<strong>Rights.</strong> The text is in the public domain in the United States; check before you download it elsewhere. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }

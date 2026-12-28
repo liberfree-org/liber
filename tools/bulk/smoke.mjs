@@ -66,7 +66,8 @@ async function einkCheck(base, file) {
     const page = await ectx.newPage();
     await page.goto(base + file, { waitUntil: "load" });
     await page.waitForTimeout(400);
-    const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running")
+    // lx-up only keeps a page hidden until the reader is ready (0 s long, nothing moves). A one-page chapter turns to a new document, which is caught waiting in it.
+    const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.animationName !== "lx-up")
       .map((a) => `${a.animationName || a.transitionProperty || "animation"} on .${(a.effect?.target?.className || "").toString().split(" ")[0]}`));
     const atRest = await moving();
     if (atRest.length) out.push(`${file} [e-ink ${theme}]: moving at rest with reduced motion: ${atRest.slice(0, 3).join(", ")}`);
