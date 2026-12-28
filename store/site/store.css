@@ -246,6 +246,7 @@ select { font-size: 16px; }
 .ln-claim a { word-break: break-all; }
 /* Gifts: the book page's gift form (site/gift.js) and the gift page (worker/gift.js). */
 .gift-line { margin: 0.5rem 0 0; }
+.owned > .actions { margin-top: 0.75rem; }
 .gift-dlg { border: 1px solid var(--line); border-radius: 1rem; background: var(--bg); color: var(--ink); max-width: 26rem; width: calc(100% - 2rem); padding: 1.25rem; }
 .gift-dlg::backdrop { background: rgb(0 0 0 / 0.55); }
 .gift-dlg h2 { margin-top: 0; }
@@ -369,3 +370,6 @@ a.me-stat { color: var(--ink); text-decoration: none; } a.me-stat:hover { border
 .keep-reading img { flex: none; width: 3.2rem; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
 .kr-b { flex: 1; min-width: 0; line-height: 1.35; } .kr-t, .kr-p { display: block; } .kr-t { font-size: 1.15rem; } .kr-p { color: var(--muted); }
 .kr-go { color: var(--accent); font-size: 1.8rem; line-height: 1; }
+/* A pass that opens a set of books, on its reading path's page (store/prices.json). */
+.pass-box { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 12px; }
+.pass-box h2 { margin-top: 0; } .pass-box .small { margin-bottom: 0; }

@@ -1,5 +1,5 @@
 // The store's endpoints under /api/, ported from the Vercel functions in store/api/.
-import { passCookies, sponsorCookies, giftable, lookup, deliverable, book, paid, canSellHere, heldBack } from "./pass.js";
+import { passCookies, sponsorCookies, yearlyCookies, passInfo, passForSale, giftable, lookup, deliverable, book, paid, canSellHere, heldBack } from "./pass.js";
 // The store build writes this index (gitignored), so the build must run before the Worker is bundled.
 import { lightning } from "./lightning.js";
 import { makeGift, giftClaim, give, gaveCookie } from "./gift.js";
@@ -16,6 +16,8 @@ async function checkout(request, env, url) {
   let slug = url.searchParams.get("book");
   let email = "", form = null;
   if (request.method === "POST") { form = new URLSearchParams(await request.text()); slug = slug || form.get("book"); email = (form.get("email") || "").trim(); }
+  const set = url.searchParams.get("pass") || (form && form.get("pass"));
+  if (set) return passCheckout(set, email);
   const b = paid(slug);
   if (!b || !b.checkoutUrl) return new Response("That book is not for sale.", { status: 404 });
   // US-ONLY books are sold to readers in the US only (rights.json): no Stripe page for anyone else.
@@ -31,7 +33,7 @@ async function checkout(request, env, url) {
   }
   // A signed-in reader's email goes on the Stripe page, so the purchase is tied to their account.
   const to = new URL(b.checkoutUrl);
-  // Every $0.99 book shares one Payment Link: the book rides along as client_reference_id, and the webhook reads it.
+  // Every book at the same price shares one Payment Link (prices.json): the book rides along as client_reference_id, and the webhook reads it.
   to.searchParams.set("client_reference_id", b.slug);
   if (form && form.get("gift") === "1") {
     if (!giftable(b)) return new Response("This book can't be given as a gift.", { status: 404, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
@@ -39,8 +41,20 @@ async function checkout(request, env, url) {
     if (!code) return new Response("Gifts are not available right now. Please try again in a minute.", { status: 502, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
     to.searchParams.set("client_reference_id", `g_${code}_${b.slug}`);
   }
+  return toStripe(to, email);
+}
+function toStripe(to, email) {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254) to.searchParams.set("prefilled_email", email);
   return new Response(null, { status: 303, headers: { location: to.toString(), "cache-control": "no-store" } });
+}
+// A pass (pass=<slug>; prices.json) has its own Payment Link, which is how the webhook knows it. The id only helps people
+// reading Stripe; p_ in front, so no other webhook on the account takes it for one of theirs.
+function passCheckout(slug, email) {
+  const p = passForSale(slug);
+  if (!p) return new Response("That pass is not for sale.", { status: 404, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
+  const to = new URL(p.checkoutUrl);
+  to.searchParams.set("client_reference_id", `p_${p.slug}`);
+  return toStripe(to, email);
 }
 
 // Stripe Checkout sends the buyer here: /api/unlock?session_id=cs_...
@@ -62,6 +76,13 @@ async function unlock(request, env, url) {
   if (status === 200 && typeof data.gift === "string" && /^[A-Za-z0-9]{16}$/.test(data.gift)) {
     headers.set("location", `/gift/?c=${data.gift}&sent=1`);
     headers.append("set-cookie", gaveCookie(data.gift, request));
+    return html(303, null);
+  }
+  // A pass: every book in the set opens, and the reader lands on the set's page.
+  const set = status === 200 && passInfo(data.pass);
+  if (set) {
+    withCookies(headers, await yearlyCookies(data.passes, request, env));
+    headers.set("location", `/paths/${set.path}/?pass=thanks`);
     return html(303, null);
   }
   if (status === 200 && data.slugs && data.slugs.length) {
@@ -99,9 +120,12 @@ async function restore(request, env) {
   const { ok, held } = deliverable(request, env, data);
   if (ok.length) withCookies(headers, await passCookies(ok, request, env));
   withCookies(headers, await sponsorCookies(data.sponsor_until, request, env));
+  if ((data.passes || []).length) withCookies(headers, await yearlyCookies(data.passes, request, env));
+  // passes: the reader's running passes, for the account page.
+  const passes = (data.passes || []).filter((p) => p.until && passInfo(p.slug)).map((p) => ({ slug: p.slug, title: passInfo(p.slug).title, path: passInfo(p.slug).path, until: p.until }));
   // given: gifts this reader gave ({ code, slug, to, claimed }), for the account page.
   const given = (data.given || []).filter((g) => g && /^[A-Za-z0-9]{16}$/.test(g.code)).map((g) => ({ code: g.code, slug: g.slug, to: g.to || "", claimed: !!g.claimed }));
-  return new Response(JSON.stringify({ slugs: ok, unavailable: held, email: data.email, given, sponsor: !!data.sponsor_until }), { headers });
+  return new Response(JSON.stringify({ slugs: ok, unavailable: held, email: data.email, given, passes, sponsor: !!data.sponsor_until }), { headers });
 }
 
 // OPDS search: /api/opds-search?query=austen (OPDS 2.0 JSON) and /api/opds-search?format=atom&query=austen (OPDS 1.2 Atom).

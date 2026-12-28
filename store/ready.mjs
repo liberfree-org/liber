@@ -8,9 +8,10 @@
 // If the list can't be read, or would hold back an unlikely number of books, it fails and the live store stays as it is.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isPrivate } from "./prices.mjs";
 
 const LIST = "https://files.bookstream.cloud/published.json";
-// Books by other authors (outside.mjs) are uploaded from the private repository, which keeps its own list, same shape.
+// Books under copyright (prices.mjs, isPrivate) are uploaded from the private repository, which keeps its own list, same shape.
 const OUTSIDE_LIST = "https://files.bookstream.cloud/published-outside.json";
 const MAX_HELD = 0.25; // more than this share of the catalog missing means a bad list, not a big release
 
@@ -48,7 +49,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const file = (f) => fileURLToPath(new URL(f, import.meta.url));
   const read = (f) => JSON.parse(readFileSync(file(f), "utf8"));
   const catalog = read("catalog.json"), published = await load(process.argv[2] || LIST);
-  if (published && catalog.books.some((b) => b.outside)) published.books = [...published.books.filter((s) => !catalog.books.some((b) => b.outside && b.slug === s)), ...((await load(process.argv[3] || OUTSIDE_LIST))?.books || [])];
+  if (published && catalog.books.some(isPrivate)) published.books = [...published.books.filter((s) => !catalog.books.some((b) => isPrivate(b) && b.slug === s)), ...((await load(process.argv[3] || OUTSIDE_LIST))?.books || [])];
   if (!published) {
     // Only before "Publish books" has written its first list.
     console.log("::warning::No published.json on R2 yet, so no book is held back.");

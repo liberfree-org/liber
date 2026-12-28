@@ -270,8 +270,9 @@
     var o = owned();
     if (!o) { el.innerHTML = '<p class="note">Checking your purchases…</p>'; return; }
     var slugs = uniq(o.slugs), held = uniq(o.held).filter(function (x) { return slugs.indexOf(x) < 0; });
+    var passes = passList(o.passes || []);
     if (!slugs.length && !held.length) {
-      el.innerHTML = '<p class="note">Books you buy show up here, ready to read on any device where you sign in. <a href="/browse/">Browse ›</a></p>' + givenList(o.given || []);
+      el.innerHTML = passes + '<p class="note">Books you buy show up here, ready to read on any device where you sign in. <a href="/browse/">Browse ›</a></p>' + givenList(o.given || []);
       return;
     }
     function row(slug, ok) {
@@ -283,8 +284,14 @@
         : '<div class="me-where">Purchased · this edition opens in the United States only</div>') +
         "</div></li>";
     }
-    el.innerHTML = '<ul class="me-books">' + slugs.map(function (x) { return row(x, true); }).concat(held.map(function (x) { return row(x, false); })).join("") + "</ul>" +
+    el.innerHTML = passes + '<ul class="me-books">' + slugs.map(function (x) { return row(x, true); }).concat(held.map(function (x) { return row(x, false); })).join("") + "</ul>" +
       '<p class="note">Bought with ' + esc(A.email() || "this account’s email") + ". Missing a book? It may be under another email: sign in with that one.</p>" + givenList(o.given || []);
+  }
+  /* Passes that open a set of books until a date (store/prices.json). */
+  function passList(passes) {
+    return passes.filter(function (p) { return new Date(p.until) > new Date(); }).map(function (p) {
+      return '<p><strong>' + esc(p.title) + "</strong> · until " + esc(fmtDate(p.until)) + ' · <a href="/paths/' + esc(p.path) + '/">See the books ›</a></p>';
+    }).join("");
   }
   /* "Gift link" opens the giver's page, which needs this device marked as the giver's (cookie bs_gave, worker/gift.js). */
   document.addEventListener("click", function (e) {

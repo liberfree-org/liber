@@ -1,4 +1,4 @@
-// Books by other authors: makes the files to upload. The private repository runs this (its "Publish author books" workflow),
+// Books under copyright (by other authors, and our own with "copyright"): makes the files to upload. The private repository runs this (its "Publish author books" workflow),
 // because these books are under copyright and this repository is public. README.md, "Books by other authors", has the steps.
 //   node publish-outside.mjs <private repository> <out folder> [--check-block]
 // Reads <private repository>/publish.json:
@@ -15,6 +15,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gate } from "./gate.mjs";
 import { streamBook } from "./stream.mjs";
+import { isPrivate } from "./prices.mjs";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const CHAPTER = /^ch-\d+\.html$/; // the pages the paywall locks (worker/gate.js, lockedSlug)
@@ -35,7 +36,7 @@ export function listProblems(list, catalog, taken = () => false) {
     if (seen.has(slug)) out.push(`${slug}: named twice in publish.json.`);
     seen.add(slug);
     const entry = catalog.books.find((b) => b.slug === slug);
-    if ((entry && !entry.outside) || taken(slug)) out.push(`${slug}: one of our own books has this name, and publishing would overwrite it.`);
+    if ((entry && !isPrivate(entry)) || taken(slug)) out.push(`${slug}: one of our own books in the public repository has this name, and publishing would overwrite it.`);
     if (entry && down.includes(slug)) out.push(`${slug}: still in catalog.json. Take it off sale before its files are deleted.`);
   }
   for (const b of list.books) {

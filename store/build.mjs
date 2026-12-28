@@ -10,6 +10,7 @@ import { buildEpub } from "../tools/epub/liber2epub.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
 import { isOutside, problems } from "./outside.mjs";
+import { isPrivate, isOurs, otherPrice, passBooks, passOnSale, problems as priceProblems } from "./prices.mjs";
 import { COUNT, MAP_CODE, mapTemplate, streamBook } from "./stream.mjs";
 import { AWARD, WINNERS, monthName } from "../tools/site/award.mjs";
 
@@ -42,10 +43,20 @@ const launch = read("outside.json");
   if (bad.length) throw new Error(`Books by other authors: not publishing.\n  ${bad.join("\n  ")}`);
 }
 const authorsOn = cat.books.some(isOutside);
-const ourBooks = cat.books.filter((b) => !isOutside(b));
-const bookJson = (slug) => JSON.parse(readFileSync(cat.books.some((b) => b.slug === slug && isOutside(b)) ? join(here, "outside", slug + ".json") : join(booksDir, slug, "book.json"), "utf8"));
-// "$0.99 a book" on a list page, or what is true when the list has books by other authors.
-const each = (list, ours = "$0.99 a book") => !list.some(isOutside) ? ours : list.every(isOutside) ? "the price is on each book's page" : "most books $0.99";
+// Our own books at other prices, and passes (prices.mjs, prices.json).
+const prices = read("prices.json");
+{
+  const bad = priceProblems(cat.books, prices, { paths: read("paths.json").paths.map((p) => p.slug), has: (slug) => existsSync(join(here, "outside", slug + ".json")), isPublic: (slug) => existsSync(join(booksDir, slug)) });
+  if (bad.length) throw new Error(`Prices and passes: not publishing.\n  ${bad.join("\n  ")}`);
+}
+const pricesVary = cat.books.some(otherPrice);
+const privateOn = cat.books.some(isPrivate);
+const passSold = (slug) => passOnSale(cat.books, prices, slug);
+const anyPass = prices.passes.some((p) => passSold(p.slug));
+const publicBooks = cat.books.filter((b) => !isPrivate(b));
+const bookJson = (slug) => JSON.parse(readFileSync(cat.books.some((b) => b.slug === slug && isPrivate(b)) ? join(here, "outside", slug + ".json") : join(booksDir, slug, "book.json"), "utf8"));
+// "$0.99 a book" on a list page, or what is true when the list has books at other prices.
+const each = (list, ours = "$0.99 a book") => !list.some(otherPrice) ? ours : list.every(otherPrice) ? "the price is on each book's page" : "most books $0.99";
 const usOnly = (b) => b.rights === "US-ONLY";
 const upcoming = read("upcoming.json");
 const pathsData = read("paths.json");
@@ -68,7 +79,7 @@ const FRAMED = `<script>(function(){if(top===self)return;function out(u){parent.
   `addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a)return;` +
   `if(a.origin===location.origin){a.target="_self";return}e.preventDefault();out(a.href)},true);` +
   `addEventListener("submit",function(e){var f=e.target;if(!f.matches||!f.matches("form.buy"))return;e.preventDefault();` +
-  `out(location.origin+"/api/checkout?book="+encodeURIComponent(f.elements.book.value))},true)})()</script>`;
+  `var k=f.elements.pass?"pass":"book";out(location.origin+"/api/checkout?"+k+"="+encodeURIComponent(f.elements[k].value))},true)})()</script>`;
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 // The same for a reading path's page: adds one to the path's daily total. Which path, nothing about the reader.
 const pathCount = (slug) => `<script>if(!navigator.webdriver)try{navigator.sendBeacon("/api/count",'${JSON.stringify({ slug, kind: "path" })}')}catch(e){}</script>`;
@@ -116,12 +127,12 @@ if (!BOOKS_ON_R2) {
 // Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
   const t = Date.now();
-  const failed = await gate(ourBooks.map((b) => b.slug), { booksDir, idsDir: join(here, "..", "catalog", "ids"), dist });
+  const failed = await gate(publicBooks.map((b) => b.slug), { booksDir, idsDir: join(here, "..", "catalog", "ids"), dist });
   if (failed.length) {
     console.error("libercheck: not publishing. These books fail the Liber spec:\n\n" + failed.join("\n\n"));
     process.exit(1);
   }
-  console.log(`libercheck: ${ourBooks.length} books pass (${((Date.now() - t) / 1000).toFixed(0)} s).`);
+  console.log(`libercheck: ${publicBooks.length} books pass (${((Date.now() - t) / 1000).toFixed(0)} s).`);
 }
 }
 // Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
@@ -131,7 +142,7 @@ if (!BOOKS_ON_R2) {
 }
 
 // ---------- 1. the books, at the same paths they had on liberfree.org ----------
-for (const b of BOOKS_ON_R2 ? [] : ourBooks) streamBook(b, booksDir, dist);
+for (const b of BOOKS_ON_R2 ? [] : publicBooks) streamBook(b, booksDir, dist);
 // Books still in review (preview-books.json) are copied into preview builds only, so a pull request's
 // preview link can show a book before it is in the catalog. Production never serves them from here.
 if (process.env.VERCEL_ENV === "preview") {
@@ -306,7 +317,7 @@ const coverCredit = (slug) => {
   const c = bookJson(slug).coverArt;
   if (!c) return "";
   const what = `<i>${esc(c.title)}</i>, ${esc(c.artist)}${c.year ? `, ${esc(c.year)}` : ""}`;
-  return `<p class="small credit">Cover: ${c.source ? `<a href="${esc(c.source)}" rel="noopener">${what}</a>` : what}.${isOutside(bySlug.get(slug)) ? "" : " Public domain."}</p>`;
+  return `<p class="small credit">Cover: ${c.source ? `<a href="${esc(c.source)}" rel="noopener">${what}</a>` : what}.${isPrivate(bySlug.get(slug)) ? "" : " Public domain."}</p>`;
 };
 
 // ---------- home ----------
@@ -385,7 +396,7 @@ writeFileSync(join(dist, "index.html"), page({
 <script>${["open-book.js", "keep-reading.js"].map((f) => readFileSync(join(here, "site", f), "utf8")).join("")}</script>
 <section class="hero">
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
-  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, ${authorsOn ? "most books $0.99" : "$0.99 a book"}, and yours to keep.</p>
+  <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, ${pricesVary ? "most books $0.99" : "$0.99 a book"}, and yours to keep.</p>
 </section>
 ${leadPath ? homePathsRow : ""}
 ${bySlug.get("begin-again")?.status === "live" && Date.now() < Date.parse(NEW_YEAR_UNTIL) ? `<section class="botd start-here seasonal" aria-label="For the New Year" data-until="${NEW_YEAR_UNTIL}">
@@ -474,11 +485,11 @@ let authorPages = [], genrePages = [];
   mkdirSync(join(dist, "authors"), { recursive: true });
   writeFileSync(join(dist, "authors", "index.html"), page({
     title: "Authors A–Z · Bookstream",
-    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: ${authorsOn ? "most books $0.99" : "their books $0.99 each"}, first chapters free in the browser, DRM-free to keep.`,
+    desc: `${names.length} authors, from ${names[0]} to ${names[names.length - 1]}: ${pricesVary ? "most books $0.99" : "their books $0.99 each"}, first chapters free in the browser, DRM-free to keep.`,
     depth: "../", path: "authors/",
     body: `
 <h1>Authors A–Z</h1>
-<p class="lede">${names.length} authors, ${live.length} books. Start any of them free, then ${authorsOn ? "buy it once (most are $0.99) and it's" : "$0.99 makes it"} yours to keep.</p>
+<p class="lede">${names.length} authors, ${live.length} books. Start any of them free, then ${pricesVary ? "buy it once (most are $0.99) and it's" : "$0.99 makes it"} yours to keep.</p>
 <p class="az">${letters.map((l) => `<a href="#${l}">${l}</a>`).join(" ")}</p>
 ${letters.map((l) => `<h2 id="${l}">${l}</h2>
 <ul class="authors">${names.filter((n) => surname(n)[0].toUpperCase() === l).map((n) => `<li><a href="${slugify(n)}/">${esc(n)}</a> <small>${byPerson.get(n).length}</small></li>`).join("")}</ul>`).join("\n")}`,
@@ -594,6 +605,24 @@ writeFileSync(join(dist, "paths", "index.html"), page({
 }));
 // Plain text with [title](https://...) links, as in a step's sources.
 const linked = (t) => esc(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener"><cite>$1</cite></a>');
+// The time a pass on this device runs out, in seconds, or 0: script text for the pages (cookie bs_yearly_on, worker/pass.js).
+const passUntil = (slug) => `(function () { var m = document.cookie.match(/(?:^|;\\s*)bs_yearly_on=(?:[^;]*,)?${slug}\\.(\\d+)/); return m && +m[1] > Date.now() / 1000 ? +m[1] : 0; })()`;
+const passBox = (x) => {
+  const n = passBooks(cat.books, x.slug).length;
+  return `<section class="pass-box" id="pass">
+<div data-pass-buy><h2>All of them for ${x.months} months: ${money(x.price)}</h2>
+<p>The ${esc(x.title)} opens every ${esc(x.books)} book: ${n === 1 ? "the one that's out now" : `the ${n} that are out now`}, and each new one as it comes out. Download them while your pass is on, and the files are yours to keep.</p>
+<form class="buy" method="post" action="/api/checkout"><input type="hidden" name="pass" value="${esc(x.slug)}"><button class="btn primary">Buy the pass · ${money(x.price)}</button></form>
+<p class="small">One payment by card, plus tax where the law requires it. It doesn't renew. Full refund within 14 days: see the <a href="../../terms/#passes">terms</a>. Already have one? <a href="../../account/?then=${encodeURIComponent(`/paths/${x.path}/`)}">Sign in</a> with the email you paid with.</p></div>
+<div data-pass-on hidden><h2>Your pass is on</h2><p><span data-pass-thanks hidden>Thank you! Your receipt is on its way by email. </span>Every ${esc(x.books)} book opens on this device until <span data-until></span>. On another device, sign in with the email you paid with.</p></div>
+<script>(function () {
+  var until = ${passUntil(x.slug)}, box = document.getElementById("pass");
+  if (!until) return;
+  box.querySelector("[data-pass-buy]").hidden = true; box.querySelector("[data-pass-on]").hidden = false;
+  box.querySelector("[data-until]").textContent = new Date(until * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  if (/[?&]pass=thanks/.test(location.search)) box.querySelector("[data-pass-thanks]").hidden = false;
+})();</script></section>`;
+};
 for (const p of pathsData.paths) {
   const dir = join(dist, "paths", p.slug);
   mkdirSync(dir, { recursive: true });
@@ -615,6 +644,7 @@ ${pathCount(p.slug)}
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
+${prices.passes.filter((x) => x.path === p.slug && passSold(x.slug)).map(passBox).join("")}
 <p class="small">${p.steps.length} books, in the order to read them${p.filling ? ". This path is still filling in: a new book joins it every day." : "."}</p>
 <div class="pg-top" data-pg-top data-books="${esc(pathBooks(p))}" hidden><p role="status"></p><div class="me-bar" aria-hidden="true"><i></i></div><a class="small" href="../../journey/">My reading journey ›</a></div>
 <p class="small" data-pg-out hidden><a href="../../account/?then=${encodeURIComponent(`/paths/${p.slug}/`)}">Join free or sign in</a> to tick off the books you finish.</p>
@@ -631,7 +661,7 @@ ${p.from === "7reads" ? '<p class="small">This path first appeared on 7reads.</p
 // one button on /membership/. The public pages show the real price: the free first year is only offered with a coupon, a gift
 // or a Christmas card (Charlie, 12-23).
 const LEVELS = [
-  { name: "Anon", benefits: ["Read the free preview of every book", authorsOn ? "Buy books and gifts, most at $0.99, yours to keep" : "Buy books and gifts for $0.99 each, yours to keep"],
+  { name: "Anon", benefits: ["Read the free preview of every book", pricesVary ? "Buy books and gifts, most at $0.99, yours to keep" : "Buy books and gifts for $0.99 each, yours to keep"],
     cost: "Free", more: ["No account needed"], button: ["Start browsing", "../browse/"] },
   { name: "Member", plus: "Everything in Anon, plus:",
     benefits: ["A personal library of your books and reading lists", "Notes, bookmarks and saved quotes", "Your place and notes, synced on every device", "Your own bookplate"],
@@ -673,7 +703,7 @@ writeFileSync(join(dist, "about", "index.html"), page({
   <li><strong>Every link is permanent.</strong> Share a single paragraph, and it opens at that paragraph for whoever you send it to.</li>
 </ul>
 <h2>What we do</h2>
-<p><strong>A store.</strong> Books in the open Liber format. ${authorsOn ? "Public-domain classics in enhanced editions, and books sold for their authors: the first chapters are free to read, and most books cost $0.99, yours to keep." : "For now that means public-domain classics in enhanced editions: the first chapters are free to read, and $0.99 makes a book yours to keep."} More are coming.</p>
+<p><strong>A store.</strong> Books in the open Liber format. ${authorsOn ? "Public-domain classics in enhanced editions, and books sold for their authors: the first chapters are free to read, and most books cost $0.99, yours to keep." : pricesVary ? "Public-domain classics in enhanced editions, and new books of our own: the first chapters are free to read, and most books cost $0.99, yours to keep." : "For now that means public-domain classics in enhanced editions: the first chapters are free to read, and $0.99 makes a book yours to keep."} More are coming.</p>
 <p><strong>A publisher.</strong> We make enhanced editions: story maps, period illustrations, read-to-me audio, notes, translations. Authors and publishers can hire us to do the same for their books.</p>
 <h2>Bookstream and Liber</h2>
 <p>Liber is an open, nonprofit book format. Bookstream is a company that uses it. Liber does not favour us: any store can sell Liber books, on the same terms, and the Liber reader treats every store alike. Learn more about the format, read its spec, or help build it at <a href="https://liberfree.org">liberfree.org</a>.</p>
@@ -707,7 +737,7 @@ writeFileSync(join(dist, "help", "index.html"), page({
 <h2>Keep a book</h2>
 <ul class="features">
 <li><strong>On this device, for reading with no signal:</strong> on the book's page tap <em>Keep on this device</em>. It goes to <a href="../shelf/">your shelf</a>, for Members.</li>
-<li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it ${authorsOn ? "to any device you own" : "anywhere"}.</li>
+<li><strong>The file itself:</strong> every book page has a <code>.liber</code> download (opens in any browser) and an EPUB for Kindle, Kobo, Apple Books and other e-readers. No DRM: copy it ${privateOn ? "to any device you own" : "anywhere"}.</li>
 </ul>
 <h2 id="account">Your account</h2>
 <p>You can read previews and buy books without an account. To keep a library, notes and quotes, and find your place on every device, <a href="../account/">join free</a>: type your email and a password, then press the button in the email we send you. Forgot your password? Press <em>Forgot password?</em> where you sign in. You can download or delete your library, notes and quotes from <a href="../account/">Me</a> at any time. Records of purchases and gifts stay: see <a href="../privacy/#your-data">what we keep</a>.</p>
@@ -726,8 +756,8 @@ ${levelTable}
 
 // ---------- terms and privacy (legal.mjs) ----------
 for (const [slug, title, desc, body] of [
-  ["terms", "Terms", "The terms for reading, buying and giving books on Bookstream, and for the Member and Sponsor levels.", terms(authorsOn && launch.termsEffective)],
-  ["privacy", "Privacy", "What Bookstream keeps about you, why, and how to download or delete it.", privacy(authorsOn && launch.termsEffective)],
+  ["terms", "Terms", "The terms for reading, buying and giving books on Bookstream, and for the Member and Sponsor levels.", terms(authorsOn && launch.termsEffective, { on: (pricesVary || anyPass) && prices.termsEffective, prices: cat.books.some((b) => isOurs(b)), pass: anyPass })],
+  ["privacy", "Privacy", "What Bookstream keeps about you, why, and how to download or delete it.", privacy(authorsOn && launch.termsEffective, { on: anyPass && prices.termsEffective, pass: anyPass })],
 ]) {
   mkdirSync(join(dist, slug), { recursive: true });
   writeFileSync(join(dist, slug, "index.html"), page({ title: `${title} · Bookstream`, desc, depth: "../", path: `${slug}/`, body }));
@@ -943,6 +973,11 @@ const giftBox = (b) => `<p class="gift-line"><button class="btn small" type="but
       <p><button class="btn small gift-x" type="button">Cancel</button></p>
     </form></dialog>`;
 
+// A pass (prices.json): sold on its reading path's page, and named on the page of each book it opens.
+const passOf = (b) => prices.passes.find((p) => p.slug === b.pass);
+const passLine = (b) => b.pass && passSold(b.pass) ? `
+    <p class="small pass-line">Want them all? The ${esc(passOf(b).title)} opens every ${esc(passOf(b).books)} book for ${passOf(b).months} months: ${money(passOf(b).price)}. <a href="../../paths/${passOf(b).path}/#pass">See the pass ›</a></p>` : "";
+
 // On the page of a book by another author: who publishes it, how to pay, where it's sold and what was made with AI.
 const outsideLines = (b) => `
     <p class="small outside">Published by ${esc(b.outside.publisher)}. Card only. Tax is added where the law requires it.${b.outside.places ? ` ${esc(b.outside.places)}` : ""}</p>${b.outside.ai ? `
@@ -977,17 +1012,20 @@ for (const b of books) {
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small by-buying">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p>
-      <p class="small by-sponsor" hidden>Free with your Sponsor membership.</p></div>
-    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${isOutside(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="../../membership/">See membership ›</a></p>`}
-    <script>/* Once bought (the bs_owned cookie, set with the reader's pass), or for a Sponsor (bs_level), swap Buy for Read and Download. */
+      <p class="small by-sponsor" hidden>Free with your Sponsor membership.</p>${b.pass ? `
+      <p class="small by-pass" hidden>Open with your ${esc(passOf(b).title)} until <span data-until></span>. Files you download are yours to keep.</p>` : ""}</div>
+    ${b.sponsor === false ? "" : `<p class="small" data-not-sponsor hidden>${otherPrice(b) ? "Included for Sponsors." : "Sponsors read every $0.99 book free."} <a href="../../membership/">See membership ›</a></p>`}${passLine(b)}
+    <script>/* Once bought (the bs_owned cookie, set with the reader's pass), or for a Sponsor (bs_level) or the holder of a pass with this book (bs_yearly_on), swap Buy for Read and Download. */
     (function () {
       var m = document.cookie.match(/(?:^|;\\s*)bs_owned=([^;]*)/), owned = m ? decodeURIComponent(m[1]).split(",") : [];
       var box = document.querySelector("[data-owned]");
       var bought = box && owned.indexOf(box.getAttribute("data-owned")) >= 0, sponsor = ${b.sponsor === false ? "false" : "/(?:^|;\\s*)bs_level=sponsor(?:;|$)/.test(document.cookie)"};
-      if (!bought && !sponsor) return;
+      var yearly = ${b.pass ? passUntil(b.pass) : "0"};
+      if (!bought && !sponsor && !yearly) return;
       box.hidden = false;
-      if (!bought) { box.querySelector(".by-buying").hidden = true; box.querySelector(".by-sponsor").hidden = false; }
-      [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note"), function (el) { el.style.display = "none"; });
+      if (!bought) { box.querySelector(".by-buying").hidden = true; box.querySelector(sponsor ? ".by-sponsor" : ".by-pass").hidden = false; }
+      if (!bought && !sponsor) box.querySelector("[data-until]").textContent = new Date(yearly * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      [].forEach.call(box.parentNode.querySelectorAll(":scope > .actions, :scope > .preview-note, :scope > .pass-line"), function (el) { el.style.display = "none"; });
       if (/[?&]bought=1/.test(location.search)) box.querySelector(".thanks").hidden = false;
       if (/[?&]gift=1/.test(location.search)) { var t = box.querySelector(".thanks"); t.innerHTML = "<strong>Enjoy your gift!</strong> The full edition is yours to read and download."; t.hidden = false; }
     })();</script>` : ""}
@@ -1003,7 +1041,8 @@ for (const b of books) {
     ${seriesOf.has(b.slug) ? seriesRow(seriesOf.get(b.slug)) : ""}
     ${inPaths.length ? `<h2>On these reading paths</h2><ul class="plinks">${inPaths.map((p) => `<li><a href="../../paths/${p.slug}/">${esc(p.title)}</a> · book ${p.steps.findIndex((s) => s.book === b.slug) + 1} of ${p.steps.length}<span class="pg-count" data-pg-count data-books="${esc(pathBooks(p))}" hidden></span></li>`).join("")}</ul>` : ""}
     ${more.length ? `<div class="sec-h"><h2>More by ${esc(b.author)}</h2>${byAuthor > 7 && people(b).length === 1 ? `<a href="${authorHref(people(b)[0], "../../")}">All ${byAuthor} ›</a>` : ""}</div><div class="shelf mini">${more.slice(0, 6).map((x) => card(x, "../../")).join("")}</div>` : ""}
-    ${isLive && !isOutside(b) ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
+    ${isLive && isOurs(b) ? `<p class="small">© ${esc(b.copyright)}. All rights reserved.</p>` : ""}
+    ${isLive && !isPrivate(b) ? '<p class="small">Public-domain text. Enhancements are open source under CC BY 4.0; AI-written notes are labelled in the book.</p>' : ""}
     ${isLive ? coverCredit(b.slug) : ""}
   </div>
 </div>
