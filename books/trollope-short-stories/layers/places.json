@@ -1,0 +1,744 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where the stories are set, from the west of Ireland to Jerusalem, Kentucky, and Costa Rica.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -20,
+   35
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Britain and Ireland",
+   "about": "Home of the editors, clerks, and telegraph girls of many stories.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0082",
+    "c004-p0076",
+    "c009-p0044",
+    "c011-p0017",
+    "c012-p0035",
+    "c013-p0110",
+    "c014-p0007",
+    "c017-p0001",
+    "c018-p0110",
+    "c019-p0235",
+    "c021-p0072",
+    "c024-p0098",
+    "c025-p0012",
+    "c026-p0006",
+    "c027-p0132",
+    "c028-p0004",
+    "c029-p0010",
+    "c031-p0023",
+    "c032-p0025",
+    "c033-p0007",
+    "c036-p0001",
+    "c038-p0002",
+    "c039-p0007",
+    "c040-p0007",
+    "c041-p0354"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "west-ireland",
+   "name": "Castle Conor and Ballymoy (west of Ireland)",
+   "lat": 53.6,
+   "lon": -9.25,
+   "region": "Britain and Ireland",
+   "about": "The hunting country of County Mayo, and a small town by Lough Corrib in County Galway. Castle Conor and Ballymoy are placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c024-h"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "dartmoor",
+   "name": "Oxney Colne (Dartmoor)",
+   "lat": 50.6,
+   "lon": -3.85,
+   "region": "Britain and Ireland",
+   "about": "An invented parish on the southern side of Dartmoor, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c011-h"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "tintagel",
+   "name": "Tintagel",
+   "lat": 50.664,
+   "lon": -4.752,
+   "region": "Britain and Ireland",
+   "about": "The north Cornish cliffs where Malachi’s Cove lies.",
+   "zoom": 6,
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "thwaite",
+   "name": "Thwaite Hall (near Penrith)",
+   "lat": 54.65,
+   "lon": -2.75,
+   "region": "Britain and Ireland",
+   "about": "A house by the River Eamont in the north of England. The house is placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c016-p0005"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "plumstock",
+   "name": "Plumstock (Cheshire)",
+   "lat": 53.25,
+   "lon": -2.6,
+   "region": "Britain and Ireland",
+   "about": "An invented farming parish in Cheshire, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c019-p0017"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "kirkby",
+   "name": "Kirkby Cliffe (Craven)",
+   "lat": 54.05,
+   "lon": -2.05,
+   "region": "Britain and Ireland",
+   "about": "An invented parish in the Yorkshire hill country, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c034-p0008"
+   ],
+   "first": "c034-h"
+  },
+  {
+   "id": "launay",
+   "name": "Launay (Somerset)",
+   "lat": 51.05,
+   "lon": -2.9,
+   "region": "Britain and Ireland",
+   "about": "An invented country house in Somerset, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c039-p0004"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "beetham",
+   "name": "Beetham",
+   "lat": 51.1,
+   "lon": -1.2,
+   "region": "Britain and Ireland",
+   "about": "An invented village in the south of England, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c040-p0001"
+   ],
+   "first": "c040-h"
+  },
+  {
+   "id": "plumplington",
+   "name": "Plumplington (Barsetshire)",
+   "lat": 51.1,
+   "lon": -1.9,
+   "region": "Britain and Ireland",
+   "about": "A town in Trollope’s invented county of Barsetshire, placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c041-h"
+   ],
+   "first": "c041-h"
+  },
+  {
+   "id": "antwerp",
+   "name": "Antwerp",
+   "lat": 51.221,
+   "lon": 4.4,
+   "region": "Europe",
+   "about": "The Belgian port, with its citadel and cathedral.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c007-p0074"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "Where the Browns stop for the night in the snow.",
+   "zoom": 6,
+   "named": [
+    "c004-p0200",
+    "c005-p0018",
+    "c008-p0013",
+    "c009-p0129",
+    "c025-p0042",
+    "c027-p0132",
+    "c028-p0013",
+    "c032-p0004",
+    "c036-p0001",
+    "c037-p0219",
+    "c039-p0007"
+   ],
+   "first": "c004-p0200"
+  },
+  {
+   "id": "lepuy",
+   "name": "Le Puy",
+   "lat": 45.043,
+   "lon": 3.885,
+   "region": "Europe",
+   "about": "A town among volcanic rocks in south central France.",
+   "zoom": 6,
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "vernet",
+   "name": "Vernet-les-Bains",
+   "lat": 42.548,
+   "lon": 2.388,
+   "region": "Europe",
+   "about": "Hot baths under the Canigou in the eastern Pyrenees.",
+   "zoom": 6,
+   "named": [
+    "c008-p0001"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "lat": 37.389,
+   "lon": -5.984,
+   "region": "Europe",
+   "about": "City on the Guadalquivir, with the tower called the Giralda.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c007-p0002"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "bellagio",
+   "name": "Bellagio",
+   "lat": 45.987,
+   "lon": 9.262,
+   "region": "Europe",
+   "about": "A resort on Lake Como, spelled Bellaggio in the story.",
+   "zoom": 6,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Europe",
+   "about": "The Bavarian capital, home of the Heine bank.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c013-h",
+    "c025-p0133",
+    "c037-p0014"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "innsbruck",
+   "name": "The Brunnenthal (near Innsbruck)",
+   "lat": 47.18,
+   "lon": 11.45,
+   "region": "Europe",
+   "about": "A Tyrolean valley south of Innsbruck. The valley is placed roughly.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c012-p0120",
+    "c037-p0004"
+   ],
+   "first": "c012-p0120"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.373,
+   "region": "Europe",
+   "about": "The Austrian capital, with its beer halls and dance rooms.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c025-p0001",
+    "c027-p0002",
+    "c037-p0014",
+    "c039-p0007"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.437,
+   "lon": 12.333,
+   "region": "Europe",
+   "about": "Under Austrian rule until 1866.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c012-p0099",
+    "c027-h"
+   ],
+   "first": "c012-p0099"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.483,
+   "region": "Europe",
+   "about": "Winter home of a circle of English and American artists.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c009-p0044",
+    "c010-p0001",
+    "c039-p0007"
+   ],
+   "first": "c009-p0044"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "Africa and the Middle East",
+   "about": "A great stopping place for travelers, with the Pyramids close by.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c009-p0053",
+    "c017-p0003",
+    "c028-p0003"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "suez",
+   "name": "Suez",
+   "lat": 29.967,
+   "lon": 32.55,
+   "region": "Africa and the Middle East",
+   "about": "The port at the head of the Red Sea.",
+   "zoom": 6,
+   "named": [
+    "c017-h",
+    "c018-p0003"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.777,
+   "lon": 35.235,
+   "region": "Africa and the Middle East",
+   "about": "Starting point of a ride to the Jordan and the Dead Sea.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c001-p0006",
+    "c004-p0052",
+    "c009-p0001"
+   ],
+   "first": "c001-p0006"
+  },
+  {
+   "id": "saratoga",
+   "name": "Saratoga Springs",
+   "lat": 43.083,
+   "lon": -73.785,
+   "region": "The Americas",
+   "about": "A spa town in New York State.",
+   "zoom": 6,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.36,
+   "lon": -71.058,
+   "region": "The Americas",
+   "about": "Ophelia Gledd’s city.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c018-p0003",
+    "c021-p0002"
+   ],
+   "first": "c018-p0003"
+  },
+  {
+   "id": "frankfort",
+   "name": "Frankfort, Kentucky",
+   "lat": 38.2,
+   "lon": -84.873,
+   "region": "The Americas",
+   "about": "The state capital, near the Reckenthorpes’ home.",
+   "zoom": 6,
+   "named": [
+    "c020-p0003",
+    "c037-p0033"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "stgeorge",
+   "name": "St. George’s, Bermuda",
+   "lat": 32.381,
+   "lon": -64.678,
+   "region": "The Americas",
+   "about": "The old capital of Bermuda, then a convict station.",
+   "zoom": 6,
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "spanishtown",
+   "name": "Spanish Town",
+   "lat": 17.996,
+   "lon": -76.955,
+   "region": "The Americas",
+   "about": "Then the capital of Jamaica.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c006-h",
+    "c018-p0051",
+    "c031-p0028"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "sanjose",
+   "name": "San José",
+   "lat": 9.933,
+   "lon": -84.083,
+   "region": "The Americas",
+   "about": "The capital of Costa Rica, on its high central plain.",
+   "zoom": 6,
+   "named": [
+    "c014-p0005"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "panama",
+   "name": "Panama",
+   "lat": 8.98,
+   "lon": -79.52,
+   "region": "The Americas",
+   "about": "Where travelers crossed the isthmus between the two oceans.",
+   "zoom": 6,
+   "named": [
+    "c014-p0009",
+    "c018-h"
+   ],
+   "first": "c014-p0009"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "antwerp"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "west-ireland"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "saratoga"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "lepuy"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "spanishtown"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "seville"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "vernet"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "dartmoor"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bellagio"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "munich"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "sanjose"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "stgeorge"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "thwaite"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c017-p0008",
+   "kind": "scene",
+   "place": "suez"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "panama"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "plumstock"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "frankfort"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "boston"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "tintagel"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "west-ireland"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "vienna"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "kirkby"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "innsbruck"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "launay"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "beetham"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "plumplington"
+  }
+ ]
+}

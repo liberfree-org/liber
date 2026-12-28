@@ -1,0 +1,745 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Pompeii and the Bay of Naples, with the real streets and buildings of the story.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "forum",
+ "trail": false,
+ "author": "Bulwer-Lytton",
+ "view": {
+  "center": [
+   14.45,
+   40.76
+  ],
+  "zoom": 9,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "forum",
+   "name": "Forum of Pompeii",
+   "lat": 40.7492,
+   "lon": 14.4848,
+   "region": "Pompeii",
+   "about": "The main square, ringed with temples, markets, and public buildings.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c002-p0049",
+    "c004-p0004",
+    "c016-p0005",
+    "c018-p0002",
+    "c031-p0091",
+    "c035-p0030",
+    "c044-p0031",
+    "c046-p0001",
+    "c052-p0004",
+    "c054-p0025",
+    "c056-p0006"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "isis",
+   "name": "Temple of Isis",
+   "lat": 40.749,
+   "lon": 14.4886,
+   "region": "Pompeii",
+   "about": "A small temple to an Egyptian goddess, rebuilt after the earthquake of 62 or 63.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c001-p0012",
+    "c004-p0006",
+    "c015-p0026",
+    "c036-p0001",
+    "c056-p0009"
+   ],
+   "first": "c001-p0012"
+  },
+  {
+   "id": "poet",
+   "name": "House of the Tragic Poet",
+   "lat": 40.7508,
+   "lon": 14.4837,
+   "region": "Pompeii",
+   "about": "The real house that Bulwer gives to Glaucus, under the name House of the Dramatic Poet.",
+   "zoom": 14,
+   "named": [],
+   "first": "c003-h"
+  },
+  {
+   "id": "baths",
+   "name": "Forum Baths",
+   "lat": 40.7503,
+   "lon": 14.4845,
+   "region": "Pompeii",
+   "about": "A well-preserved bath house just north of the forum.",
+   "zoom": 14,
+   "named": [
+    "c006-p0065",
+    "c007-p0035"
+   ],
+   "first": "c006-p0065"
+  },
+  {
+   "id": "fortune",
+   "name": "Temple of Fortune",
+   "lat": 40.7507,
+   "lon": 14.4849,
+   "region": "Pompeii",
+   "about": "The Temple of Fortuna Augusta, on a street corner north of the forum.",
+   "zoom": 14,
+   "named": [
+    "c007-p0002",
+    "c035-p0003",
+    "c052-p0010"
+   ],
+   "first": "c007-p0002"
+  },
+  {
+   "id": "amphitheatre",
+   "name": "Amphitheater",
+   "lat": 40.7513,
+   "lon": 14.4951,
+   "region": "Pompeii",
+   "about": "The stone arena at the eastern edge of town, built around 70 BC.",
+   "major": true,
+   "zoom": 14,
+   "named": [
+    "c003-p0041",
+    "c007-p0002",
+    "c009-p0002",
+    "c011-p0072",
+    "c016-p0005",
+    "c017-p0056",
+    "c023-p0009",
+    "c031-p0074",
+    "c034-p0053",
+    "c035-p0079",
+    "c038-p0003",
+    "c039-p0023",
+    "c041-p0038",
+    "c043-p0003",
+    "c044-p0014",
+    "c045-p0013",
+    "c046-p0001",
+    "c047-p0001",
+    "c048-p0003",
+    "c049-p0002",
+    "c050-p0002",
+    "c053-p0010"
+   ],
+   "first": "c003-p0041"
+  },
+  {
+   "id": "theatres",
+   "name": "Theater quarter",
+   "lat": 40.7486,
+   "lon": 14.4882,
+   "region": "Pompeii",
+   "about": "The two theaters and the triangular square beside them.",
+   "zoom": 14,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h",
+    "c045-h",
+    "c046-h",
+    "c047-h",
+    "c048-h",
+    "c049-h",
+    "c050-h",
+    "c051-h",
+    "c052-h",
+    "c053-h",
+    "c054-h",
+    "c055-h",
+    "c056-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "gate",
+   "name": "Herculaneum Gate",
+   "lat": 40.7529,
+   "lon": 14.4802,
+   "region": "Pompeii",
+   "about": "The northwestern gate, leading to the road of tombs.",
+   "zoom": 14,
+   "named": [
+    "c051-p0021"
+   ],
+   "first": "c036-p0011"
+  },
+  {
+   "id": "diomedvilla",
+   "name": "Villa of Diomedes",
+   "lat": 40.7537,
+   "lon": 14.4777,
+   "region": "Pompeii",
+   "about": "A large suburban villa outside the Herculaneum Gate, the home of Diomed in the story.",
+   "zoom": 14,
+   "named": [
+    "c034-p0002"
+   ],
+   "first": "c024-h"
+  },
+  {
+   "id": "arbaceshouse",
+   "name": "House of Arbaces",
+   "lat": 40.7478,
+   "lon": 14.4905,
+   "region": "Pompeii",
+   "about": "The Egyptian’s mansion, at the edge of the city.",
+   "fictional": true,
+   "zoom": 14,
+   "named": [
+    "c008-p0001",
+    "c014-p0043",
+    "c015-p0055",
+    "c047-p0001"
+   ],
+   "first": "c008-h"
+  },
+  {
+   "id": "sarnus",
+   "name": "River Sarnus",
+   "lat": 40.744,
+   "lon": 14.476,
+   "region": "The bay",
+   "about": "The river that met the sea just south of Pompeii. Its ancient course and the old shoreline have shifted.",
+   "approx": true,
+   "named": [
+    "c019-p0001",
+    "c020-p0001",
+    "c032-p0001",
+    "c043-p0003",
+    "c045-p0019",
+    "c046-p0001"
+   ],
+   "first": "c019-h"
+  },
+  {
+   "id": "cave",
+   "name": "The witch’s cavern",
+   "lat": 40.806,
+   "lon": 14.42,
+   "region": "The bay",
+   "about": "A cave high on the slopes of the mountain.",
+   "fictional": true,
+   "named": [
+    "c012-p0002",
+    "c026-p0016",
+    "c027-p0005",
+    "c028-p0049",
+    "c046-p0007"
+   ],
+   "first": "c012-p0002"
+  },
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius",
+   "lat": 40.821,
+   "lon": 14.426,
+   "region": "The bay",
+   "about": "The volcano, green with vineyards and thought to be at rest. It was taller and differently shaped before 79.",
+   "major": true,
+   "zoom": 10,
+   "named": [
+    "c005-p0056",
+    "c008-p0017",
+    "c016-p0001",
+    "c019-p0065",
+    "c021-p0003",
+    "c023-p0002",
+    "c025-p0037",
+    "c026-p0002",
+    "c027-p0002",
+    "c028-p0002",
+    "c038-p0002",
+    "c045-p0131",
+    "c046-p0001",
+    "c049-p0062",
+    "c052-p0001"
+   ],
+   "first": "c005-p0056"
+  },
+  {
+   "id": "neapolis",
+   "name": "Neapolis (Naples)",
+   "lat": 40.851,
+   "lon": 14.268,
+   "region": "The bay",
+   "about": "The Greek city that is now Naples.",
+   "major": true,
+   "named": [
+    "c002-p0064",
+    "c003-p0149",
+    "c004-p0025",
+    "c005-p0037",
+    "c013-p0016",
+    "c014-p0041",
+    "c035-p0010",
+    "c043-p0003"
+   ],
+   "first": "c001-p0014"
+  },
+  {
+   "id": "herculaneum",
+   "name": "Herculaneum",
+   "lat": 40.806,
+   "lon": 14.348,
+   "region": "The bay",
+   "about": "A smaller seaside town, also buried in 79.",
+   "named": [
+    "c016-p0006",
+    "c023-p0002",
+    "c030-p0002",
+    "c031-p0037",
+    "c043-p0003",
+    "c046-p0040",
+    "c051-p0021",
+    "c055-p0001"
+   ],
+   "first": "c016-p0006"
+  },
+  {
+   "id": "misenum",
+   "name": "Misenum",
+   "lat": 40.786,
+   "lon": 14.083,
+   "region": "The bay",
+   "about": "The base of the Roman fleet at the western end of the bay.",
+   "named": [
+    "c016-p0009",
+    "c026-p0018"
+   ],
+   "first": "c016-p0009"
+  },
+  {
+   "id": "baiae",
+   "name": "Baiae",
+   "lat": 40.817,
+   "lon": 14.07,
+   "region": "The bay",
+   "about": "A fashionable resort of warm springs and villas. Much of it now lies under water.",
+   "named": [
+    "c002-p0005",
+    "c016-p0009",
+    "c030-p0054"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "stabiae",
+   "name": "Stabiae",
+   "lat": 40.703,
+   "lon": 14.486,
+   "region": "The bay",
+   "about": "A town south of Pompeii, where Pliny the Elder died in the eruption.",
+   "named": [
+    "c016-p0006",
+    "c034-p0006"
+   ],
+   "first": "c016-p0006"
+  },
+  {
+   "id": "sorrentum",
+   "name": "Sorrentum (Sorrento)",
+   "lat": 40.626,
+   "lon": 14.376,
+   "region": "The bay",
+   "about": "A town on the cliffs at the southern side of the bay.",
+   "named": [
+    "c026-p0018"
+   ],
+   "first": "c026-p0018"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.89,
+   "lon": 12.49,
+   "region": "Farther off",
+   "about": "The capital of the empire.",
+   "major": true,
+   "named": [
+    "c002-p0003",
+    "c003-p0002",
+    "c006-p0019",
+    "c007-p0009",
+    "c009-p0051",
+    "c010-p0001",
+    "c012-p0005",
+    "c016-p0006",
+    "c018-p0013",
+    "c023-p0030",
+    "c024-p0011",
+    "c030-p0002",
+    "c031-p0031",
+    "c032-p0017",
+    "c033-p0019",
+    "c038-p0008",
+    "c045-p0081",
+    "c047-p0017",
+    "c051-p0031",
+    "c056-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.97,
+   "lon": 23.73,
+   "region": "Farther off",
+   "about": "Glaucus’s beloved home city.",
+   "major": true,
+   "named": [
+    "c001-p0016",
+    "c002-p0064",
+    "c003-p0002",
+    "c004-p0039",
+    "c005-p0034",
+    "c006-p0019",
+    "c012-p0005",
+    "c021-p0042",
+    "c022-p0038",
+    "c023-p0024",
+    "c025-p0032",
+    "c030-p0048",
+    "c056-p0002"
+   ],
+   "first": "c001-p0016"
+  },
+  {
+   "id": "thessaly",
+   "name": "Thessaly",
+   "lat": 39.6,
+   "lon": 22.2,
+   "region": "Farther off",
+   "about": "A region of northern Greece, Nydia’s homeland.",
+   "approx": true,
+   "named": [
+    "c002-p0027",
+    "c008-p0033",
+    "c014-p0024",
+    "c019-p0070",
+    "c024-p0033",
+    "c027-p0011"
+   ],
+   "first": "c002-p0027"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.9,
+   "region": "Farther off",
+   "about": "The great Greek city of Egypt, a center of learning and of the Isis cult.",
+   "named": [
+    "c004-p0009",
+    "c007-p0002",
+    "c035-p0022",
+    "c046-p0048"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "nain",
+   "name": "Nain",
+   "lat": 32.63,
+   "lon": 35.35,
+   "region": "Farther off",
+   "about": "A village in Galilee, where the Gospel of Luke sets the raising of a widow’s son.",
+   "named": [
+    "c032-p0009"
+   ],
+   "first": "c032-p0009"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0014",
+   "kind": "mention",
+   "place": "neapolis"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "forum"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c002-p0027",
+   "kind": "mention",
+   "place": "thessaly"
+  },
+  {
+   "at": "c002-p0064",
+   "kind": "mention",
+   "place": "athens"
+  },
+  {
+   "at": "c002-p0064",
+   "kind": "mention",
+   "place": "neapolis"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "poet"
+  },
+  {
+   "at": "c004-p0004",
+   "kind": "scene",
+   "place": "isis"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "mention",
+   "place": "alexandria"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "poet"
+  },
+  {
+   "at": "c005-p0056",
+   "kind": "mention",
+   "place": "vesuvius"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "baths"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "poet"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "poet"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c016-p0006",
+   "kind": "mention",
+   "place": "herculaneum"
+  },
+  {
+   "at": "c016-p0006",
+   "kind": "mention",
+   "place": "stabiae"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "mention",
+   "place": "baiae"
+  },
+  {
+   "at": "c016-p0009",
+   "kind": "mention",
+   "place": "misenum"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "forum"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "sarnus"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "diomedvilla"
+  },
+  {
+   "at": "c026-p0011",
+   "kind": "scene",
+   "place": "cave"
+  },
+  {
+   "at": "c026-p0018",
+   "kind": "mention",
+   "place": "sorrentum"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "cave"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "diomedvilla"
+  },
+  {
+   "at": "c032-p0009",
+   "kind": "mention",
+   "place": "nain"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "poet"
+  },
+  {
+   "at": "c036-p0011",
+   "kind": "scene",
+   "place": "gate"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "arbaceshouse"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "amphitheatre"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "amphitheatre"
+  },
+  {
+   "at": "c051-p0021",
+   "kind": "route",
+   "route": [
+    "gate",
+    "diomedvilla"
+   ],
+   "label": "Flight to Diomed’s villa"
+  },
+  {
+   "at": "c051-p0031",
+   "kind": "scene",
+   "place": "gate"
+  },
+  {
+   "at": "c052-p0010",
+   "kind": "scene",
+   "place": "fortune"
+  },
+  {
+   "at": "c054-p0003",
+   "kind": "route",
+   "route": [
+    "forum",
+    "sarnus"
+   ],
+   "label": "The way down to the sea"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "athens"
+  }
+ ]
+}

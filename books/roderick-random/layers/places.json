@@ -1,0 +1,746 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a Scottish village to London, Cartagena, France, Bath, and across the Atlantic.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "home",
+ "author": "Smollett",
+ "view": {
+  "center": [
+   -3.0,
+   53.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "home",
+   "name": "Roderick’s birthplace",
+   "lat": 55.99,
+   "lon": -4.58,
+   "region": "Scotland",
+   "about": "Smollett names no village, only the north of Britain. Placed near Dumbarton, where Smollett was born.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "town",
+   "name": "The university town",
+   "lat": 55.861,
+   "lon": -4.251,
+   "region": "Scotland",
+   "about": "Not named in the book. Placed at Glasgow, where Smollett himself studied and learned surgery.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [],
+   "first": "c008-h"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "Scotland",
+   "about": "Scotland’s capital.",
+   "zoom": 10,
+   "named": [
+    "c071-p0001"
+   ],
+   "first": "c071-p0001"
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle upon Tyne",
+   "lat": 54.973,
+   "lon": -1.613,
+   "region": "Road",
+   "about": "Where Roderick’s pack-saddle ride from Scotland brings him on the way south.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c010-p0001",
+    "c012-p0005",
+    "c014-p0003"
+   ],
+   "first": "c010-p0001"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The city of offices, lodgings, taverns, and swindlers that Roderick keeps returning to.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c009-p0001",
+    "c010-p0001",
+    "c012-p0005",
+    "c014-p0002",
+    "c015-p0001",
+    "c016-p0004",
+    "c017-p0002",
+    "c018-p0011",
+    "c020-p0005",
+    "c021-p0004",
+    "c024-p0005",
+    "c026-p0008",
+    "c040-p0003",
+    "c042-p0010",
+    "c043-p0009",
+    "c044-p0005",
+    "c046-p0001",
+    "c047-p0008",
+    "c054-p0010",
+    "c057-p0010",
+    "c058-p0002",
+    "c062-p0001",
+    "c063-p0003",
+    "c064-p0007",
+    "c067-p0002",
+    "c069-p0001",
+    "c071-p0003"
+   ],
+   "first": "c009-p0001"
+  },
+  {
+   "id": "surgeons",
+   "name": "Surgeons’ Hall",
+   "lat": 51.5158,
+   "lon": -0.1019,
+   "region": "London",
+   "about": "Where surgeon’s mates were examined, by the Old Bailey.",
+   "zoom": 15,
+   "named": [
+    "c017-p0001",
+    "c018-p0005",
+    "c019-p0001",
+    "c020-p0003",
+    "c026-p0008",
+    "c029-p0002"
+   ],
+   "first": "c017-p0001"
+  },
+  {
+   "id": "wapping",
+   "name": "Wapping",
+   "lat": 51.504,
+   "lon": -0.059,
+   "region": "London",
+   "about": "The sailors’ quarter on the Thames below the Tower.",
+   "zoom": 14,
+   "named": [
+    "c018-p0004",
+    "c026-p0003",
+    "c043-p0011",
+    "c047-p0002",
+    "c062-p0010",
+    "c063-p0005",
+    "c066-p0003"
+   ],
+   "first": "c018-p0004"
+  },
+  {
+   "id": "towerhill",
+   "name": "Tower Hill",
+   "lat": 51.5098,
+   "lon": -0.0766,
+   "region": "London",
+   "about": "A dangerous place for a young man when the press gangs are out.",
+   "zoom": 15,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "marshalsea",
+   "name": "The Marshalsea",
+   "lat": 51.5016,
+   "lon": -0.0919,
+   "region": "London",
+   "about": "A debtors’ prison in Southwark.",
+   "zoom": 15,
+   "named": [
+    "c025-p0001",
+    "c026-p0002",
+    "c063-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "nore",
+   "name": "The Nore",
+   "lat": 51.48,
+   "lon": 0.83,
+   "region": "Sea",
+   "about": "The naval anchorage at the mouth of the Thames.",
+   "zoom": 9,
+   "named": [
+    "c026-p0005"
+   ],
+   "first": "c026-p0005"
+  },
+  {
+   "id": "spithead",
+   "name": "St. Helen’s and Spithead",
+   "lat": 50.73,
+   "lon": -1.09,
+   "region": "Sea",
+   "about": "Sheltered water off the Isle of Wight and Portsmouth where fleets gathered.",
+   "zoom": 10,
+   "named": [
+    "c030-p0001",
+    "c069-p0006"
+   ],
+   "first": "c030-p0001"
+  },
+  {
+   "id": "downs",
+   "name": "Deal and the Downs",
+   "lat": 51.223,
+   "lon": 1.42,
+   "region": "England",
+   "about": "The roadstead off the Kent coast where ships waited for a wind.",
+   "zoom": 10,
+   "named": [
+    "c008-p0009",
+    "c026-p0004",
+    "c030-p0002",
+    "c044-p0001",
+    "c046-p0012",
+    "c066-p0001",
+    "c067-p0002",
+    "c069-p0006"
+   ],
+   "first": "c008-p0009"
+  },
+  {
+   "id": "sussex",
+   "name": "Narcissa’s part of Sussex",
+   "lat": 50.93,
+   "lon": 0.62,
+   "region": "England",
+   "about": "Country estates and lonely cottages near the coast. The places are invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "fictional": true,
+   "major": true,
+   "named": [
+    "c040-p0004",
+    "c043-p0010",
+    "c057-p0010",
+    "c067-p0001",
+    "c069-p0001",
+    "c070-p0002"
+   ],
+   "first": "c039-h"
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "about": "The fashionable spa town, with its Pump Room, Long Room, and gaming.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c047-p0011",
+    "c055-p0001",
+    "c057-p0001",
+    "c062-p0005",
+    "c067-p0002"
+   ],
+   "first": "c047-p0011"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.613,
+   "region": "France",
+   "about": "The French Channel port.",
+   "zoom": 9,
+   "named": [
+    "c043-p0001"
+   ],
+   "first": "c043-p0001"
+  },
+  {
+   "id": "dettingen",
+   "name": "Dettingen",
+   "lat": 50.052,
+   "lon": 9.018,
+   "region": "France",
+   "about": "Village on the Main where a British-led army met the French in 1743.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c046-p0001",
+    "c047-p0007",
+    "c054-p0009",
+    "c055-p0005",
+    "c056-p0002"
+   ],
+   "first": "c046-p0001"
+  },
+  {
+   "id": "rheims",
+   "name": "Rheims",
+   "lat": 49.258,
+   "lon": 4.032,
+   "region": "France",
+   "about": "Cathedral city where French troops take winter quarters.",
+   "zoom": 9,
+   "named": [
+    "c046-p0001"
+   ],
+   "first": "c046-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "The French capital.",
+   "zoom": 9,
+   "named": [
+    "c044-p0001",
+    "c045-p0002",
+    "c046-p0001",
+    "c047-p0003",
+    "c052-p0003",
+    "c054-p0002",
+    "c058-p0009",
+    "c068-p0011"
+   ],
+   "first": "c044-p0001"
+  },
+  {
+   "id": "portroyal",
+   "name": "Port Royal, Jamaica",
+   "lat": 17.937,
+   "lon": -76.842,
+   "region": "Indies",
+   "about": "The Royal Navy’s base in the Caribbean.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c033-p0001",
+    "c035-p0002",
+    "c036-p0003",
+    "c037-p0008",
+    "c038-p0001",
+    "c068-p0001",
+    "c069-p0005"
+   ],
+   "first": "c030-p0002"
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena de Indias",
+   "lat": 10.423,
+   "lon": -75.548,
+   "region": "Indies",
+   "about": "The walled Spanish port, in today’s Colombia, attacked in 1741.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c030-p0002",
+    "c033-p0001",
+    "c038-p0004"
+   ],
+   "first": "c030-p0002"
+  },
+  {
+   "id": "bocachica",
+   "name": "Bocachica",
+   "lat": 10.32,
+   "lon": -75.579,
+   "region": "Indies",
+   "about": "The narrow, fortified entrance to Cartagena’s harbor.",
+   "zoom": 12,
+   "named": [
+    "c034-p0001",
+    "c035-p0001",
+    "c036-p0003"
+   ],
+   "first": "c034-p0001"
+  },
+  {
+   "id": "tiburon",
+   "name": "Cape Tiberon",
+   "lat": 18.34,
+   "lon": -74.47,
+   "region": "Indies",
+   "about": "The western tip of Hispaniola.",
+   "zoom": 8,
+   "named": [
+    "c008-p0009",
+    "c043-p0010",
+    "c069-p0005"
+   ],
+   "first": "c008-p0009"
+  },
+  {
+   "id": "guinea",
+   "name": "The coast of Guinea",
+   "lat": 13.47,
+   "lon": -16.6,
+   "region": "South",
+   "about": "The West African coast, where British ships bought enslaved people. Shown at the mouth of the Gambia.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c009-p0012",
+    "c026-p0004",
+    "c054-p0001",
+    "c066-p0003",
+    "c067-p0001",
+    "c068-p0002"
+   ],
+   "first": "c009-p0012"
+  },
+  {
+   "id": "plata",
+   "name": "Buenos Aires",
+   "lat": -34.61,
+   "lon": -58.37,
+   "region": "South",
+   "about": "Spanish port on the River Plate, in what the book calls Paraguay.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c067-p0004",
+    "c068-p0001"
+   ],
+   "first": "c067-p0004"
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "lat": 51.279,
+   "lon": 1.08,
+   "region": "England",
+   "about": "A stop on a night’s ride in Kent.",
+   "zoom": 10,
+   "named": [
+    "c069-p0001"
+   ],
+   "first": "c069-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "home"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c009-p0013",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "scene",
+   "place": "newcastle"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "route",
+   "route": [
+    "town",
+    "newcastle"
+   ],
+   "label": "On a pack-saddle to Newcastle"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "mention",
+   "place": "wapping"
+  },
+  {
+   "at": "c018-p0005",
+   "kind": "mention",
+   "place": "surgeons"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "surgeons"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "towerhill"
+  },
+  {
+   "at": "c026-p0003",
+   "kind": "mention",
+   "place": "towerhill"
+  },
+  {
+   "at": "c026-p0005",
+   "kind": "scene",
+   "place": "nore"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "scene",
+   "place": "spithead"
+  },
+  {
+   "at": "c030-p0002",
+   "kind": "route",
+   "route": [
+    "spithead",
+    "portroyal",
+    "cartagena"
+   ],
+   "label": "The fleet to the West Indies, roughly"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "portroyal"
+  },
+  {
+   "at": "c033-p0006",
+   "kind": "scene",
+   "place": "cartagena"
+  },
+  {
+   "at": "c034-p0004",
+   "kind": "scene",
+   "place": "bocachica"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "cartagena"
+  },
+  {
+   "at": "c036-p0007",
+   "kind": "scene",
+   "place": "portroyal"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "sussex"
+  },
+  {
+   "at": "c043-p0006",
+   "kind": "scene",
+   "place": "boulogne"
+  },
+  {
+   "at": "c043-p0006",
+   "kind": "route",
+   "route": [
+    "sussex",
+    "boulogne"
+   ],
+   "label": "Across the Channel with smugglers"
+  },
+  {
+   "at": "c046-p0002",
+   "kind": "scene",
+   "place": "dettingen"
+  },
+  {
+   "at": "c046-p0004",
+   "kind": "scene",
+   "place": "rheims"
+  },
+  {
+   "at": "c046-p0011",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c055-p0003",
+   "kind": "mention",
+   "place": "bath"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "bath"
+  },
+  {
+   "at": "c062-p0008",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c063-p0002",
+   "kind": "scene",
+   "place": "marshalsea"
+  },
+  {
+   "at": "c066-p0010",
+   "kind": "scene",
+   "place": "downs"
+  },
+  {
+   "at": "c067-p0002",
+   "kind": "scene",
+   "place": "sussex"
+  },
+  {
+   "at": "c067-p0003",
+   "kind": "scene",
+   "place": "downs"
+  },
+  {
+   "at": "c067-p0007",
+   "kind": "scene",
+   "place": "guinea"
+  },
+  {
+   "at": "c067-p0007",
+   "kind": "route",
+   "route": [
+    "downs",
+    "guinea",
+    "plata"
+   ],
+   "label": "The trading voyage, roughly"
+  },
+  {
+   "at": "c067-p0008",
+   "kind": "scene",
+   "place": "plata"
+  },
+  {
+   "at": "c068-p0014",
+   "kind": "scene",
+   "place": "portroyal"
+  },
+  {
+   "at": "c069-p0005",
+   "kind": "scene",
+   "place": "tiburon"
+  },
+  {
+   "at": "c069-p0007",
+   "kind": "scene",
+   "place": "spithead"
+  },
+  {
+   "at": "c069-p0008",
+   "kind": "scene",
+   "place": "sussex"
+  },
+  {
+   "at": "c069-p0010",
+   "kind": "scene",
+   "place": "canterbury"
+  },
+  {
+   "at": "c069-p0011",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c071-p0003",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c071-p0003",
+   "kind": "route",
+   "route": [
+    "london",
+    "edinburgh",
+    "town",
+    "home"
+   ],
+   "label": "The road back to Scotland"
+  },
+  {
+   "at": "c071-p0005",
+   "kind": "scene",
+   "place": "town"
+  },
+  {
+   "at": "c071-p0008",
+   "kind": "scene",
+   "place": "home"
+  }
+ ]
+}

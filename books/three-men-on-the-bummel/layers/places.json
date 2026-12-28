@@ -1,0 +1,497 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The tour from London through Germany and Bohemia to the Black Forest and the Vosges.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the line between stops is not the exact road or railway.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "london",
+ "author": "Jerome",
+ "view": {
+  "center": [
+   8.0,
+   50.8
+  ],
+  "zoom": 4.6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Home, where the tour is planned.",
+   "major": true,
+   "named": [
+    "c001-p0086",
+    "c003-p0116",
+    "c004-p0001",
+    "c005-p0027",
+    "c006-p0017",
+    "c009-p0034",
+    "c014-p0023"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.945,
+   "lon": 1.288,
+   "region": "England",
+   "about": "The Essex port where J. once waited for a wind.",
+   "named": [
+    "c001-p0030"
+   ],
+   "first": "c001-p0030"
+  },
+  {
+   "id": "tilbury",
+   "name": "Tilbury",
+   "lat": 51.462,
+   "lon": 0.36,
+   "region": "England",
+   "about": "Where the three board the boat for Germany.",
+   "named": [
+    "c003-p0119"
+   ],
+   "first": "c003-p0119"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lon": 9.993,
+   "region": "North",
+   "about": "The great port where they land.",
+   "major": true,
+   "via": {
+    "tilbury": [
+     [
+      1.2,
+      51.6
+     ],
+     [
+      3.2,
+      52.8
+     ],
+     [
+      6.0,
+      54.0
+     ],
+     [
+      8.6,
+      53.95
+     ]
+    ]
+   },
+   "named": [
+    "c002-p0088",
+    "c006-p0002"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "hanover",
+   "name": "Hanover",
+   "lat": 52.375,
+   "lon": 9.732,
+   "region": "North",
+   "about": "A modern town beside an old timbered one, with a wood called the Eilenriede.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.405,
+   "region": "North",
+   "about": "The German capital, seen mostly from behind a self-willed cab horse.",
+   "major": true,
+   "named": [
+    "c002-p0088",
+    "c005-p0059",
+    "c006-p0002",
+    "c007-p0002",
+    "c008-p0014",
+    "c013-p0037"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "potsdam",
+   "name": "Potsdam",
+   "lat": 52.396,
+   "lon": 13.058,
+   "region": "North",
+   "about": "Frederick the Great’s town of lakes, woods, and the park of Sans Souci.",
+   "named": [
+    "c006-p0064"
+   ],
+   "first": "c006-p0064"
+  },
+  {
+   "id": "dresden",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lon": 13.737,
+   "region": "East",
+   "about": "Capital of Saxony, known for its galleries, opera, and electric trams.",
+   "major": true,
+   "named": [
+    "c002-p0088",
+    "c006-p0065",
+    "c007-p0001",
+    "c008-p0002",
+    "c009-p0003",
+    "c010-p0104"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "lat": 50.087,
+   "lon": 14.421,
+   "region": "East",
+   "about": "Chief city of Bohemia, then part of Austria-Hungary.",
+   "major": true,
+   "named": [
+    "c008-p0002",
+    "c011-p0079"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "carlsbad",
+   "name": "Carlsbad",
+   "lat": 50.231,
+   "lon": 12.871,
+   "region": "East",
+   "about": "A Bohemian spa, now Karlovy Vary.",
+   "named": [
+    "c008-p0096"
+   ],
+   "first": "c008-p0096"
+  },
+  {
+   "id": "nuremberg",
+   "name": "Nuremberg",
+   "lat": 49.453,
+   "lon": 11.077,
+   "region": "South",
+   "about": "An old walled city with plenty of modern additions.",
+   "named": [
+    "c002-p0088",
+    "c008-p0096",
+    "c009-p0002"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "stuttgart",
+   "name": "Stuttgart",
+   "lat": 48.776,
+   "lon": 9.183,
+   "region": "South",
+   "about": "Capital of Württemberg, which J. calls a smaller Dresden.",
+   "major": true,
+   "named": [
+    "c002-p0088",
+    "c009-p0003"
+   ],
+   "first": "c002-p0088"
+  },
+  {
+   "id": "karlsruhe",
+   "name": "Karlsruhe",
+   "lat": 49.009,
+   "lon": 8.404,
+   "region": "South",
+   "about": "Spelled Carlsruhe in the book. J. has a friend here, an official.",
+   "named": [
+    "c009-p0005"
+   ],
+   "first": "c009-p0005"
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.761,
+   "lon": 8.24,
+   "region": "Forest",
+   "about": "The spa town where the serious bicycling starts.",
+   "named": [
+    "c009-p0017",
+    "c010-p0001"
+   ],
+   "first": "c009-p0017"
+  },
+  {
+   "id": "sigmaringen",
+   "name": "Sigmaringen",
+   "lat": 48.087,
+   "lon": 9.217,
+   "region": "Forest",
+   "about": "A town on the upper Danube.",
+   "named": [
+    "c010-p0002"
+   ],
+   "first": "c010-p0002"
+  },
+  {
+   "id": "todtmoos",
+   "name": "Todtmoos",
+   "lat": 47.74,
+   "lon": 8.0,
+   "region": "Forest",
+   "about": "A village in the southern Black Forest, harder to reach than it sounds.",
+   "major": true,
+   "named": [
+    "c011-p0033"
+   ],
+   "first": "c011-p0033"
+  },
+  {
+   "id": "waldshut",
+   "name": "Waldshut",
+   "lat": 47.623,
+   "lon": 8.214,
+   "region": "Forest",
+   "about": "A small old town on the Rhine.",
+   "named": [
+    "c011-p0088"
+   ],
+   "first": "c011-p0088"
+  },
+  {
+   "id": "breisach",
+   "name": "Alt Breisach",
+   "lat": 48.03,
+   "lon": 7.58,
+   "region": "Alsace",
+   "about": "A much-fought-over fortress town on the Rhine, now Breisach.",
+   "named": [
+    "c012-p0070"
+   ],
+   "first": "c012-p0070"
+  },
+  {
+   "id": "colmar",
+   "name": "Colmar",
+   "lat": 48.079,
+   "lon": 7.358,
+   "region": "Alsace",
+   "about": "A town in Alsace, then under German rule.",
+   "named": [
+    "c012-p0070"
+   ],
+   "first": "c012-p0070"
+  },
+  {
+   "id": "munster",
+   "name": "Münster",
+   "lat": 48.04,
+   "lon": 7.137,
+   "region": "Alsace",
+   "about": "A valley town in the Vosges, where the friends begin exploring the hills.",
+   "named": [
+    "c012-p0070"
+   ],
+   "first": "c012-p0070"
+  },
+  {
+   "id": "barr",
+   "name": "Barr",
+   "lat": 48.408,
+   "lon": 7.449,
+   "region": "Alsace",
+   "about": "A pleasant little town below the Vosges.",
+   "named": [
+    "c012-p0094"
+   ],
+   "first": "c012-p0094"
+  },
+  {
+   "id": "odile",
+   "name": "St. Ottilienberg",
+   "lat": 48.437,
+   "lon": 7.405,
+   "region": "Alsace",
+   "about": "A mountain convent, known in French as Mont Sainte-Odile.",
+   "named": [
+    "c012-p0094"
+   ],
+   "first": "c012-p0094"
+  },
+  {
+   "id": "bonn",
+   "name": "Bonn",
+   "lat": 50.737,
+   "lon": 7.098,
+   "region": "Alsace",
+   "about": "A university town on the Rhine, where the last evening is spent.",
+   "major": true,
+   "named": [
+    "c013-p0008",
+    "c014-p0003"
+   ],
+   "first": "c013-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c001-p0030",
+   "kind": "mention",
+   "place": "harwich"
+  },
+  {
+   "at": "c004-p0119",
+   "kind": "scene",
+   "place": "tilbury"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "hamburg"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "route",
+   "route": [
+    "tilbury",
+    "hamburg"
+   ],
+   "label": "Across the North Sea by boat"
+  },
+  {
+   "at": "c006-p0016",
+   "kind": "scene",
+   "place": "hanover"
+  },
+  {
+   "at": "c006-p0062",
+   "kind": "scene",
+   "place": "berlin"
+  },
+  {
+   "at": "c006-p0064",
+   "kind": "mention",
+   "place": "potsdam"
+  },
+  {
+   "at": "c007-p0018",
+   "kind": "scene",
+   "place": "dresden"
+  },
+  {
+   "at": "c008-p0016",
+   "kind": "scene",
+   "place": "prague"
+  },
+  {
+   "at": "c008-p0096",
+   "kind": "scene",
+   "place": "carlsbad"
+  },
+  {
+   "at": "c008-p0097",
+   "kind": "scene",
+   "place": "nuremberg"
+  },
+  {
+   "at": "c009-p0003",
+   "kind": "scene",
+   "place": "stuttgart"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "scene",
+   "place": "karlsruhe"
+  },
+  {
+   "at": "c010-p0002",
+   "kind": "scene",
+   "place": "baden"
+  },
+  {
+   "at": "c010-p0076",
+   "kind": "mention",
+   "place": "sigmaringen"
+  },
+  {
+   "at": "c011-p0084",
+   "kind": "scene",
+   "place": "todtmoos"
+  },
+  {
+   "at": "c011-p0088",
+   "kind": "scene",
+   "place": "waldshut"
+  },
+  {
+   "at": "c012-p0070",
+   "kind": "scene",
+   "place": "breisach"
+  },
+  {
+   "at": "c012-p0070",
+   "kind": "route",
+   "route": [
+    "breisach",
+    "colmar",
+    "munster"
+   ],
+   "label": "By bicycle into the Vosges"
+  },
+  {
+   "at": "c012-p0094",
+   "kind": "scene",
+   "place": "barr"
+  },
+  {
+   "at": "c012-p0094",
+   "kind": "mention",
+   "place": "odile"
+  },
+  {
+   "at": "c014-p0003",
+   "kind": "scene",
+   "place": "bonn"
+  }
+ ]
+}

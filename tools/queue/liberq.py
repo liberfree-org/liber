@@ -44,7 +44,8 @@ PICTURES_IN_TEXT = {"erewhon", "flatland", "in-search-of-the-castaways", "phanta
                     "elizabeth-and-her-german-garden", "the-octopus", "mr-britling-sees-it-through", "the-box-office-murders",
                     "the-nebuly-coat", "the-man-in-the-queue", "hand-and-ring", "driven-back-to-eden", "the-charing-cross-mystery",
                     "ashton-kirk-investigator", "the-man-in-lower-ten", "the-ponson-case",
-                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck"}
+                    "the-tale-of-peter-rabbit-and-other-stories", "nonsense-books", "melville-short-stories", "the-swiss-family-robinson", "hardings-luck",
+                    "lord-peter-views-the-body", "melmoth-the-wanderer", "sinister-street"}
 # Modern matter Standard Ebooks prints that is not cleared for us: cut before converting.
 LEAVE_OUT = {"winesburg-ohio": ["introduction"],   # Irving Howe’s introduction (Howe d. 1993, cites his own 1951 book)
              "jeeves-stories": ["editors-preface"]}   # the Standard Ebooks editor’s own preface (2019), not Wodehouse
