@@ -1,0 +1,454 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Where some of the best-known stories happen, from New York to Texas and the coast of Central America.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "trail": false,
+ "author": "O. Henry",
+ "view": {
+  "center": [
+   -92,
+   33
+  ],
+  "zoom": 3.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.75,
+   "lon": -73.99,
+   "region": "NewYork",
+   "about": "The city of most of the best-known stories: boarding houses, park benches, department stores, and restaurants.",
+   "major": true,
+   "named": [
+    "c154-p0057",
+    "c162-p0012",
+    "c166-p0004",
+    "c193-p0003",
+    "c205-p0049",
+    "c216-p0002",
+    "c223-p0034",
+    "c226-p0051",
+    "c228-p0001",
+    "c232-p0005",
+    "c239-p0005",
+    "c256-p0001",
+    "c260-p0015",
+    "c263-p0061",
+    "c270-p0009",
+    "c275-p0012",
+    "c293-p0026",
+    "c296-p0034",
+    "c307-p0003",
+    "c311-p0004",
+    "c312-p0002",
+    "c321-p0002",
+    "c328-p0006",
+    "c336-p0002",
+    "c388-p0004",
+    "c392-p0032",
+    "c399-p0013",
+    "c401-p0012",
+    "c409-p0058",
+    "c411-p0014"
+   ],
+   "first": "c154-p0057"
+  },
+  {
+   "id": "coney",
+   "name": "Coney Island",
+   "lat": 40.575,
+   "lon": -73.98,
+   "region": "NewYork",
+   "about": "The seaside amusement ground where New Yorkers of modest means spent a day out.",
+   "named": [
+    "c162-p0017",
+    "c234-p0002",
+    "c237-p0008",
+    "c247-p0052",
+    "c254-p0001",
+    "c256-p0007",
+    "c264-p0016",
+    "c287-p0004",
+    "c288-p0013",
+    "c293-p0025",
+    "c316-p0025",
+    "c335-p0020",
+    "c344-p0010",
+    "c354-p0028",
+    "c382-p0024",
+    "c391-p0009"
+   ],
+   "first": "c162-p0017"
+  },
+  {
+   "id": "washington",
+   "name": "Washington, D.C.",
+   "lat": 38.9,
+   "lon": -77.03,
+   "region": "South",
+   "about": "Where the Talbots of Mobile come to board in “The Duplicity of Hargraves.”",
+   "named": [],
+   "first": "c171-h"
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "lat": 36.16,
+   "lon": -86.78,
+   "region": "South",
+   "about": "The setting of “A Municipal Report,” written to show that romance can happen anywhere.",
+   "major": true,
+   "named": [
+    "c258-p0023",
+    "c383-p0024",
+    "c403-p0004"
+   ],
+   "first": "c258-p0023"
+  },
+  {
+   "id": "summit",
+   "name": "Summit, Alabama",
+   "lat": 32.9,
+   "lon": -86.6,
+   "region": "South",
+   "about": "The flat little town of “The Ransom of Red Chief,” placed here only roughly.",
+   "approx": true,
+   "named": [
+    "c362-p0002"
+   ],
+   "first": "c362-h"
+  },
+  {
+   "id": "elmore",
+   "name": "Elmore, Arkansas",
+   "lat": 34.2,
+   "lon": -92.0,
+   "region": "South",
+   "about": "The small town off the railroad in “A Retrieved Reformation,” placed here only roughly.",
+   "fictional": true,
+   "approx": true,
+   "named": [
+    "c194-p0021"
+   ],
+   "first": "c194-p0021"
+  },
+  {
+   "id": "neworleans",
+   "name": "New Orleans",
+   "lat": 29.95,
+   "lon": -90.07,
+   "region": "South",
+   "about": "The port of the Central American fruit trade, and Whistling Dick’s winter refuge.",
+   "major": true,
+   "named": [
+    "c137-p0058",
+    "c147-p0010",
+    "c148-p0016",
+    "c150-p0025",
+    "c151-p0002",
+    "c154-p0009",
+    "c158-p0011",
+    "c159-p0041",
+    "c163-p0018",
+    "c165-p0013",
+    "c166-p0006",
+    "c167-p0004",
+    "c173-p0001",
+    "c186-p0001",
+    "c212-p0008",
+    "c234-p0001",
+    "c284-p0007",
+    "c287-p0008",
+    "c309-p0017",
+    "c310-p0005",
+    "c332-p0004",
+    "c334-p0050",
+    "c364-p0035",
+    "c365-p0002",
+    "c367-p0007",
+    "c382-p0053",
+    "c383-p0024",
+    "c391-p0017",
+    "c394-p0068",
+    "c403-p0004"
+   ],
+   "first": "c137-p0058"
+  },
+  {
+   "id": "austin",
+   "name": "Austin",
+   "lat": 30.27,
+   "lon": -97.74,
+   "region": "Texas",
+   "about": "Home of the Texas General Land Office, where Porter once worked.",
+   "named": [
+    "c002-p0001",
+    "c004-p0014",
+    "c006-p0001",
+    "c007-h",
+    "c009-p0002",
+    "c048-p0004",
+    "c127-p0049",
+    "c172-p0012",
+    "c183-p0001",
+    "c409-p0011"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "sanantonio",
+   "name": "San Antonio",
+   "lat": 29.42,
+   "lon": -98.49,
+   "region": "Texas",
+   "about": "The cow town and supply center of many ranch stories.",
+   "named": [
+    "c003-p0016",
+    "c006-p0005",
+    "c081-p0001",
+    "c111-p0048",
+    "c172-p0011",
+    "c177-p0015",
+    "c178-p0033",
+    "c183-p0032",
+    "c184-p0021",
+    "c190-p0002",
+    "c276-p0037",
+    "c300-p0001",
+    "c349-p0004",
+    "c354-p0032",
+    "c357-p0019",
+    "c361-p0002",
+    "c388-p0064",
+    "c400-p0032"
+   ],
+   "first": "c003-p0016"
+  },
+  {
+   "id": "laredo",
+   "name": "Laredo",
+   "lat": 27.51,
+   "lon": -99.51,
+   "region": "Texas",
+   "about": "A border town on the Rio Grande, where the Rangers of “The Caballero’s Way” have their station.",
+   "named": [
+    "c172-p0013",
+    "c209-p0002",
+    "c334-p0001",
+    "c361-p0004"
+   ],
+   "first": "c172-p0013"
+  },
+  {
+   "id": "frio",
+   "name": "The Frio River",
+   "lat": 28.8,
+   "lon": -99.0,
+   "region": "Texas",
+   "about": "Brush and prickly pear country; the Lone Wolf Crossing is placed here only roughly.",
+   "approx": true,
+   "named": [
+    "c128-h",
+    "c172-p0023",
+    "c179-p0003",
+    "c184-p0004",
+    "c210-p0004",
+    "c212-p0001",
+    "c276-p0061",
+    "c300-p0003",
+    "c349-p0034",
+    "c357-p0002",
+    "c361-p0002",
+    "c385-p0002",
+    "c388-p0065",
+    "c409-p0051"
+   ],
+   "first": "c128-h"
+  },
+  {
+   "id": "fredericksburg",
+   "name": "Fredericksburg",
+   "lat": 30.27,
+   "lon": -98.87,
+   "region": "Texas",
+   "about": "A German settlement in the Texas hill country, in “A Chaparral Prince.”",
+   "named": [
+    "c215-p0006"
+   ],
+   "first": "c215-h"
+  },
+  {
+   "id": "tucson",
+   "name": "Tucson",
+   "lat": 32.22,
+   "lon": -110.97,
+   "region": "West",
+   "about": "The train in “The Roads We Take” stops for water west of here.",
+   "named": [
+    "c260-p0001",
+    "c371-p0005"
+   ],
+   "first": "c260-h"
+  },
+  {
+   "id": "denver",
+   "name": "Denver",
+   "lat": 39.74,
+   "lon": -104.99,
+   "region": "West",
+   "about": "Where the eastbound express of “Hearts and Hands” takes on passengers.",
+   "named": [
+    "c187-p0001",
+    "c203-p0023",
+    "c224-p0006",
+    "c238-p0067",
+    "c277-p0006",
+    "c283-p0030",
+    "c297-p0027",
+    "c321-p0035",
+    "c358-p0065",
+    "c407-p0055"
+   ],
+   "first": "c187-h"
+  },
+  {
+   "id": "coralio",
+   "name": "Coralio",
+   "lat": 15.92,
+   "lon": -85.95,
+   "region": "Central",
+   "about": "The invented port of the republic of Anchuria in Cabbages and Kings, drawn from the coast of Honduras.",
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c148-p0001",
+    "c149-p0001",
+    "c150-p0001",
+    "c151-p0001",
+    "c152-p0001",
+    "c153-p0002",
+    "c155-p0001",
+    "c156-p0005",
+    "c157-p0004",
+    "c158-p0001",
+    "c159-p0001",
+    "c160-p0005",
+    "c161-p0012",
+    "c162-p0001",
+    "c163-p0002",
+    "c164-p0012",
+    "c166-p0004"
+   ],
+   "first": "c148-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c149-h",
+   "kind": "scene",
+   "place": "coralio"
+  },
+  {
+   "at": "c167-h",
+   "kind": "scene",
+   "place": "neworleans"
+  },
+  {
+   "at": "c168-h",
+   "kind": "scene",
+   "place": "austin"
+  },
+  {
+   "at": "c171-h",
+   "kind": "scene",
+   "place": "washington"
+  },
+  {
+   "at": "c187-h",
+   "kind": "scene",
+   "place": "denver"
+  },
+  {
+   "at": "c194-p0021",
+   "kind": "scene",
+   "place": "elmore"
+  },
+  {
+   "at": "c215-h",
+   "kind": "scene",
+   "place": "fredericksburg"
+  },
+  {
+   "at": "c260-h",
+   "kind": "scene",
+   "place": "tucson"
+  },
+  {
+   "at": "c261-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c278-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c327-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c335-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c361-h",
+   "kind": "scene",
+   "place": "frio"
+  },
+  {
+   "at": "c362-h",
+   "kind": "scene",
+   "place": "summit"
+  },
+  {
+   "at": "c403-h",
+   "kind": "scene",
+   "place": "nashville"
+  }
+ ]
+}
