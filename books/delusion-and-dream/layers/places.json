@@ -1,0 +1,321 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Pompeii map",
+ "description": "Pompeii, where the story plays out, and the places around it.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and places inside Pompeii are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "forum",
+ "trail": false,
+ "author": "Jensen",
+ "view": {
+  "center": [
+   14.486,
+   40.751
+  ],
+  "zoom": 14.8,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 16,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.853,
+   "lon": 14.25,
+   "region": "Italy",
+   "about": "The national museum here holds many of the finds from Pompeii.",
+   "zoom": 7,
+   "approx": false,
+   "major": true,
+   "named": [
+    "c003-p0009",
+    "c004-p0015"
+   ],
+   "first": "c003-p0009"
+  },
+  {
+   "id": "vesuvius",
+   "name": "Vesuvius",
+   "lat": 40.821,
+   "lon": 14.426,
+   "region": "Italy",
+   "about": "The volcano that buried Pompeii in A.D. 79.",
+   "zoom": 7,
+   "approx": false,
+   "major": false,
+   "named": [
+    "c003-p0004",
+    "c004-p0011"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "capri",
+   "name": "Capri",
+   "lat": 40.551,
+   "lon": 14.242,
+   "region": "Italy",
+   "about": "The island where honeymooners talk of going next.",
+   "zoom": 7,
+   "approx": false,
+   "major": false,
+   "named": [
+    "c003-p0054",
+    "c004-p0015"
+   ],
+   "first": "c003-p0054"
+  },
+  {
+   "id": "forum",
+   "name": "The Forum",
+   "lat": 40.7492,
+   "lon": 14.4849,
+   "region": "Inside Pompeii",
+   "about": "The main square of the ancient city.",
+   "zoom": 16,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0008",
+    "c004-p0011"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "apollo",
+   "name": "Temple of Apollo",
+   "lat": 40.7492,
+   "lon": 14.4842,
+   "region": "Inside Pompeii",
+   "about": "Beside the Forum; in Hanold’s dream Gradiva sits on its steps.",
+   "zoom": 17,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0008"
+   ],
+   "first": "c003-p0008"
+  },
+  {
+   "id": "faun",
+   "name": "House of the Faun",
+   "lat": 40.7511,
+   "lon": 14.4843,
+   "region": "Inside Pompeii",
+   "about": "One of the largest houses in Pompeii.",
+   "zoom": 17,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0140",
+    "c004-p0033"
+   ],
+   "first": "c003-p0140"
+  },
+  {
+   "id": "castor",
+   "name": "House of Castor and Pollux",
+   "lat": 40.7526,
+   "lon": 14.4838,
+   "region": "Inside Pompeii",
+   "about": "A house on the Strada di Mercurio.",
+   "zoom": 17,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0069"
+   ],
+   "first": "c003-p0069"
+  },
+  {
+   "id": "meleager",
+   "name": "House of Meleager",
+   "lat": 40.753,
+   "lon": 14.4842,
+   "region": "Inside Pompeii",
+   "about": "Named for its wall painting of the hunter Meleager; the noon meeting place.",
+   "zoom": 17,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0073",
+    "c004-p0020"
+   ],
+   "first": "c003-p0073"
+  },
+  {
+   "id": "gate",
+   "name": "Hercules (Herculaneum) Gate",
+   "lat": 40.7532,
+   "lon": 14.4792,
+   "region": "Inside Pompeii",
+   "about": "The northwest gate, leading to the Street of Tombs.",
+   "zoom": 17,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0065",
+    "c004-p0057"
+   ],
+   "first": "c003-p0065"
+  },
+  {
+   "id": "diomede",
+   "name": "Villa of Diomede",
+   "lat": 40.7541,
+   "lon": 14.4768,
+   "region": "Inside Pompeii",
+   "about": "A large suburban villa where victims of the eruption were found.",
+   "zoom": 17,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0129",
+    "c004-p0030"
+   ],
+   "first": "c003-p0129"
+  },
+  {
+   "id": "marina",
+   "name": "Porta Marina",
+   "lat": 40.7489,
+   "lon": 14.4818,
+   "region": "Inside Pompeii",
+   "about": "The gate on the side toward the sea.",
+   "zoom": 16,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0099"
+   ],
+   "first": "c003-p0099"
+  },
+  {
+   "id": "amphi",
+   "name": "Amphitheatre",
+   "lat": 40.7513,
+   "lon": 14.4953,
+   "region": "Inside Pompeii",
+   "about": "The stone arena at the eastern end of the city.",
+   "zoom": 16,
+   "approx": true,
+   "major": false,
+   "named": [
+    "c003-p0061"
+   ],
+   "first": "c003-p0061"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-p0004",
+   "kind": "mention",
+   "place": "vesuvius"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "mention",
+   "place": "forum"
+  },
+  {
+   "at": "c003-p0008",
+   "kind": "mention",
+   "place": "apollo"
+  },
+  {
+   "at": "c003-p0009",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c003-p0042",
+   "kind": "scene",
+   "place": "forum"
+  },
+  {
+   "at": "c003-p0054",
+   "kind": "mention",
+   "place": "capri"
+  },
+  {
+   "at": "c003-p0061",
+   "kind": "mention",
+   "place": "amphi"
+  },
+  {
+   "at": "c003-p0065",
+   "kind": "mention",
+   "place": "gate"
+  },
+  {
+   "at": "c003-p0069",
+   "kind": "mention",
+   "place": "castor"
+  },
+  {
+   "at": "c003-p0073",
+   "kind": "mention",
+   "place": "meleager"
+  },
+  {
+   "at": "c003-p0082",
+   "kind": "scene",
+   "place": "meleager"
+  },
+  {
+   "at": "c003-p0099",
+   "kind": "mention",
+   "place": "marina"
+  },
+  {
+   "at": "c003-p0129",
+   "kind": "mention",
+   "place": "diomede"
+  },
+  {
+   "at": "c003-p0140",
+   "kind": "scene",
+   "place": "faun"
+  },
+  {
+   "at": "c003-p0140",
+   "kind": "mention",
+   "place": "faun"
+  },
+  {
+   "at": "c003-p0177",
+   "kind": "scene",
+   "place": "diomede"
+  },
+  {
+   "at": "c003-p0218",
+   "kind": "scene",
+   "place": "gate"
+  }
+ ]
+}
