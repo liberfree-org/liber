@@ -17,7 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90 # a run cut off here leaves new books "Coming soon" until the next one; normal is well under half
     env:
       RCLONE_CONFIG_R2_TYPE: s3
       RCLONE_CONFIG_R2_PROVIDER: Cloudflare
@@ -62,12 +62,19 @@ jobs:
             w("fonts", ["+ /tiles/fonts/**"]);
             console.log(books.length + " books");
           '
-      - name: Upload changed files to R2
+      - name: Upload changed files to R2, and remove files that left a book (never whole books)
         working-directory: store
         run: |
-          common="--checksum --fast-list --transfers 32 --checkers 64 --stats-one-line --stats 30s"
-          # Book pages, JSON and pictures: a short cache, so a fixed typo shows within minutes.
-          rclone copy dist "$BUCKET" --filter-from /tmp/pages.filter $common --header-upload "Cache-Control: public, max-age=300"
+          # sync deletes what a book no longer has, so a book whose folder didn't get built must stop the run, not empty the book.
+          node -e '
+            const { existsSync } = require("fs"), gone = require("./catalog.json").books.filter((b) => !b.outside && !["book.json", "index.html"].every((f) => existsSync(`dist/${b.slug}/${f}`)));
+            if (gone.length) { console.log("::error::not built: " + gone.map((b) => b.slug).join(", ")); process.exit(1); }
+          '
+          common="--checksum --transfers 32 --checkers 64 --stats-one-line --stats 30s"
+          # Book pages, JSON and pictures: a short cache, so a fixed typo shows within minutes. One sync over every live book's
+          # folder. What the filter leaves out (a book dropped from the catalog, .liber files) is never deleted, so old links keep working.
+          rclone sync dist "$BUCKET" --filter-from /tmp/pages.filter $common --fast-list --delete-after --header-upload "Cache-Control: public, max-age=300"
+          # The rest sit in one or two folders. No --fast-list here: it would list every file in the bucket again, about a minute each time.
           rclone copy dist "$BUCKET" --filter-from /tmp/liber.filter $common \
             --header-upload "Cache-Control: public, max-age=300" --header-upload "Content-Type: application/vnd.liber+zip"
           rclone copy dist "$BUCKET" --filter-from /tmp/epub.filter $common \
@@ -77,13 +84,6 @@ jobs:
           # Map label glyphs (Noto Sans, OFL) for the story maps.
           rclone copy dist "$BUCKET" --filter-from /tmp/fonts.filter $common \
             --header-upload "Cache-Control: public, max-age=86400" --header-upload "Content-Type: application/x-protobuf"
-      - name: Remove files that left a book (never whole books)
-        working-directory: store
-        run: |
-          # Inside each live book's folder only, so a book dropped from the catalog keeps working at its old links.
-          node -e 'for (const b of require("./catalog.json").books.filter((b) => !b.outside)) console.log(b.slug)' | while read -r slug; do
-            rclone sync "dist/$slug" "$BUCKET/$slug" --checksum --fast-list --header-upload "Cache-Control: public, max-age=300" -q
-          done
       - name: Take down unpublished books (store/unpublished.json)
         working-directory: store
         run: |

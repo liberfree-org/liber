@@ -13,9 +13,7 @@ import { readFileSync, writeFileSync, cpSync, rmSync, mkdirSync, existsSync, rea
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { checkBook } from "../tools/libercheck/node.mjs";
-import { formatText } from "../tools/libercheck/libercheck.mjs";
-import { packTo } from "../tools/liber-pack.mjs";
+import { gate } from "./gate.mjs";
 import { streamBook } from "./stream.mjs";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -112,17 +110,13 @@ async function main(from, out, flag) {
   try {
     for (const b of list.books) cpSync(join(from, "books", b.slug), join(booksDir, b.slug), { recursive: true });
     if (list.books.length) execFileSync(process.execPath, [join(here, "..", "tools", "reader-sync.mjs")], { stdio: "inherit" });
-    const failed = [];
+    stop(await gate(list.books.map((b) => b.slug), { booksDir, idsDir: join(from, "catalog", "ids"), dist: out }));
     for (const { slug } of list.books) {
-      const dir = join(booksDir, slug), liber = join(out, slug + ".liber"), book = read(join(dir, "book.json"));
-      packTo(dir, liber);
-      const { reports } = await checkBook(dir, { liber, lock: join(from, "catalog", "ids", slug + ".ids.json") });
-      for (const r of reports) if (r.status === "fail") failed.push(formatText(r));
+      const book = read(join(booksDir, slug, "book.json"));
       const copy = join(here, "outside", slug + ".json");
       if (existsSync(copy) && JSON.stringify(read(copy)) !== JSON.stringify(book)) console.log(`::warning::${slug}: store/outside/${slug}.json in the public repository is out of date. Copy book.json there.`);
       streamBook({ slug, title: catalog.books.find((b) => b.slug === slug)?.title || book.title }, booksDir, out);
     }
-    stop(failed);
   } finally {
     for (const b of list.books) rmSync(join(booksDir, b.slug), { recursive: true, force: true });
   }
