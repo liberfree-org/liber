@@ -1,0 +1,771 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Ann Veronica’s London, from suburb to laboratory to Westminster, and farther afield.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly and route lines are drawn between stops.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "morningside",
+ "author": "Wells",
+ "view": {
+  "center": [
+   -0.14,
+   51.5
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "morningside",
+   "name": "Morningside Park",
+   "lat": 51.382,
+   "lon": -0.25,
+   "region": "Home",
+   "about": "The half-finished suburb where the Stanleys live. Invented; placed roughly, on the line below Wimbledon.",
+   "zoom": 12,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c002-p0065",
+    "c003-p0008",
+    "c005-p0007",
+    "c006-p0085",
+    "c007-p0010",
+    "c008-p0018",
+    "c009-p0231",
+    "c010-p0002",
+    "c011-p0068",
+    "c012-p0094",
+    "c013-p0187",
+    "c015-p0005"
+   ],
+   "first": "c001-p0002"
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon",
+   "lat": 51.421,
+   "lon": -0.206,
+   "region": "Home",
+   "about": "Where Ann Veronica changes trains on the way up to town.",
+   "zoom": 12,
+   "named": [
+    "c001-p0101"
+   ],
+   "first": "c001-p0101"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond Park",
+   "lat": 51.442,
+   "lon": -0.274,
+   "region": "Home",
+   "about": "A great royal park southwest of London, above the Thames.",
+   "zoom": 12,
+   "named": [
+    "c014-p0169"
+   ],
+   "first": "c014-p0169"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "about": "The London end of the line from Morningside Park.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0032",
+    "c007-p0124",
+    "c008-p0019",
+    "c013-p0160",
+    "c014-p0034"
+   ],
+   "first": "c005-p0024"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5109,
+   "lon": -0.1198,
+   "region": "London",
+   "about": "The busy street between the City and the West End.",
+   "zoom": 14,
+   "named": [
+    "c005-p0043"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5074,
+   "lon": -0.1428,
+   "region": "London",
+   "about": "Fashionable West End street where Ann Veronica walks on her first evening alone.",
+   "zoom": 14,
+   "named": [
+    "c005-p0043",
+    "c008-p0018"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "lodging",
+   "name": "Lodgings near the Hampstead Road",
+   "lat": 51.53,
+   "lon": -0.14,
+   "region": "London",
+   "about": "Ann Veronica’s bed-sitting-room. Wells gives no address; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0092"
+   ],
+   "first": "c005-p0043"
+  },
+  {
+   "id": "college",
+   "name": "Central Imperial College",
+   "lat": 51.5235,
+   "lon": -0.1425,
+   "region": "London",
+   "about": "Russell’s laboratory, between Euston Road and Great Portland Street. This college is invented.",
+   "zoom": 15,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0020",
+    "c003-p0110",
+    "c007-p0108",
+    "c008-p0001",
+    "c009-p0239",
+    "c010-p0023",
+    "c012-p0018"
+   ],
+   "first": "c001-p0020"
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5285,
+   "lon": -0.154,
+   "region": "London",
+   "about": "The park near the college, for lunch hours and long talks.",
+   "zoom": 13,
+   "named": [
+    "c008-p0003",
+    "c009-p0242",
+    "c013-p0009",
+    "c014-p0018"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "zoo",
+   "name": "The Zoological Gardens",
+   "lat": 51.5353,
+   "lon": -0.1534,
+   "region": "London",
+   "about": "London Zoo, on the north side of Regent’s Park.",
+   "zoom": 15,
+   "named": [
+    "c009-p0268",
+    "c011-p0054",
+    "c013-p0001",
+    "c014-p0043"
+   ],
+   "first": "c009-p0268"
+  },
+  {
+   "id": "theobalds",
+   "name": "Theobald’s Road",
+   "lat": 51.5207,
+   "lon": -0.115,
+   "region": "London",
+   "about": "The Goopeses’ upper floor, where the advanced gather on Saturdays.",
+   "zoom": 15,
+   "named": [
+    "c005-p0086",
+    "c007-p0029"
+   ],
+   "first": "c005-p0086"
+  },
+  {
+   "id": "essexhall",
+   "name": "Essex Hall",
+   "lat": 51.5122,
+   "lon": -0.1134,
+   "region": "London",
+   "about": "A hall off the Strand where the Fabians meet.",
+   "zoom": 15,
+   "named": [
+    "c007-p0048"
+   ],
+   "first": "c007-p0048"
+  },
+  {
+   "id": "coventgarden",
+   "name": "Covent Garden opera house",
+   "lat": 51.5129,
+   "lon": -0.1222,
+   "region": "London",
+   "about": "The Royal Opera House.",
+   "zoom": 15,
+   "named": [
+    "c009-p0045"
+   ],
+   "first": "c009-p0045"
+  },
+  {
+   "id": "jermyn",
+   "name": "The Rococo, Jermyn Street",
+   "lat": 51.5087,
+   "lon": -0.1366,
+   "region": "London",
+   "about": "A restaurant with private rooms. The text spells the street Germain; the restaurant is invented.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c009-p0103"
+   ],
+   "first": "c009-p0103"
+  },
+  {
+   "id": "chancery",
+   "name": "Chancery Lane",
+   "lat": 51.5165,
+   "lon": -0.1117,
+   "region": "London",
+   "about": "Lawyers’ London, and the offices of the Women’s Bond of Freedom.",
+   "zoom": 15,
+   "named": [
+    "c001-p0117",
+    "c010-p0024"
+   ],
+   "first": "c001-p0117"
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "Where Ann Veronica reads, and sits among the mummies.",
+   "zoom": 15,
+   "named": [
+    "c008-p0058",
+    "c010-p0051"
+   ],
+   "first": "c008-p0058"
+  },
+  {
+   "id": "commons",
+   "name": "Houses of Parliament",
+   "lat": 51.4994,
+   "lon": -0.126,
+   "region": "London",
+   "about": "The House of Commons, with Old Palace Yard before its public entrance.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c010-p0074"
+   ],
+   "first": "c010-p0074"
+  },
+  {
+   "id": "caxton",
+   "name": "Caxton Hall",
+   "lat": 51.4987,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "A Westminster hall where suffragettes held their meetings.",
+   "zoom": 15,
+   "named": [
+    "c007-p0048",
+    "c010-p0095"
+   ],
+   "first": "c007-p0048"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "Station for the boat trains to the Continent.",
+   "zoom": 15,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "folkestone",
+   "name": "Folkestone",
+   "lat": 51.081,
+   "lon": 1.185,
+   "region": "Journey",
+   "about": "English port for the Channel boats.",
+   "zoom": 7,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.603,
+   "region": "Journey",
+   "about": "French port across the Channel.",
+   "zoom": 7,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "basle",
+   "name": "Basle",
+   "lat": 47.5476,
+   "lon": 7.5896,
+   "region": "Journey",
+   "about": "Swiss frontier city, reached by the night train.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "spiez",
+   "name": "Spiez",
+   "lat": 46.6864,
+   "lon": 7.6801,
+   "region": "Alps",
+   "about": "Junction on Lake Thun. The text spells it Spies.",
+   "zoom": 7,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "frutigen",
+   "name": "Frutigen",
+   "lat": 46.5872,
+   "lon": 7.6472,
+   "region": "Alps",
+   "about": "End of the railway in the days of the story.",
+   "zoom": 7,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "blausee",
+   "name": "The Blau See",
+   "lat": 46.5326,
+   "lon": 7.6649,
+   "region": "Alps",
+   "about": "A small, very blue lake among boulders and pines below Kandersteg.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "kandersteg",
+   "name": "Kandersteg",
+   "lat": 46.4947,
+   "lon": 7.6733,
+   "region": "Alps",
+   "about": "Mountain village at the head of the valley.",
+   "zoom": 7,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "oeschinen",
+   "name": "Oeschinensee",
+   "lat": 46.4985,
+   "lon": 7.727,
+   "region": "Alps",
+   "about": "A lake among precipices above Kandersteg.",
+   "zoom": 7,
+   "named": [
+    "c016-p0075"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "daubensee",
+   "name": "Daubensee",
+   "lat": 46.3978,
+   "lon": 7.6222,
+   "region": "Alps",
+   "about": "A lake on the Gemmi Pass.",
+   "zoom": 7,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "leukerbad",
+   "name": "Leukerbad",
+   "lat": 46.3794,
+   "lon": 7.627,
+   "region": "Alps",
+   "about": "Spa village below the zigzags of the Gemmi.",
+   "zoom": 7,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "leuk",
+   "name": "Leuk Station",
+   "lat": 46.308,
+   "lon": 7.644,
+   "region": "Alps",
+   "about": "Station in the Rhone Valley.",
+   "zoom": 7,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "stalden",
+   "name": "Stalden",
+   "lat": 46.2333,
+   "lon": 7.8722,
+   "region": "Alps",
+   "about": "Where the road up to Saas leaves the side valley.",
+   "zoom": 7,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "saas",
+   "name": "Saas Fee",
+   "lat": 46.1081,
+   "lon": 7.9275,
+   "region": "Alps",
+   "about": "High village ringed by snow peaks.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0075"
+  },
+  {
+   "id": "mittaghorn",
+   "name": "The Mittaghorn",
+   "lat": 46.083,
+   "lon": 7.925,
+   "region": "Alps",
+   "about": "A rocky peak above Saas Fee.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c016-p0108"
+   ],
+   "first": "c016-p0108"
+  },
+  {
+   "id": "monte_moro",
+   "name": "Monte Moro Pass",
+   "lat": 45.998,
+   "lon": 7.986,
+   "region": "Alps",
+   "about": "Pass into Italy, facing Monte Rosa.",
+   "zoom": 7,
+   "named": [
+    "c016-p0078"
+   ],
+   "first": "c016-p0078"
+  },
+  {
+   "id": "macugnaga",
+   "name": "Macugnaga",
+   "lat": 45.969,
+   "lon": 7.968,
+   "region": "Alps",
+   "about": "Italian village below Monte Rosa. The text spells it Macugnana.",
+   "zoom": 7,
+   "named": [
+    "c016-p0080"
+   ],
+   "first": "c016-p0080"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0002",
+   "kind": "scene",
+   "place": "morningside"
+  },
+  {
+   "at": "c001-p0006",
+   "kind": "mention",
+   "place": "morningside"
+  },
+  {
+   "at": "c001-p0101",
+   "kind": "mention",
+   "place": "wimbledon"
+  },
+  {
+   "at": "c005-p0024",
+   "kind": "route",
+   "route": [
+    "morningside",
+    "wimbledon",
+    "waterloo"
+   ],
+   "label": "The flight to London"
+  },
+  {
+   "at": "c005-p0032",
+   "kind": "scene",
+   "place": "waterloo"
+  },
+  {
+   "at": "c005-p0043",
+   "kind": "scene",
+   "place": "strand"
+  },
+  {
+   "at": "c005-p0043",
+   "kind": "route",
+   "route": [
+    "waterloo",
+    "strand",
+    "piccadilly",
+    "lodging"
+   ],
+   "label": "The first evening and the search for a room, roughly"
+  },
+  {
+   "at": "c005-p0092",
+   "kind": "scene",
+   "place": "lodging"
+  },
+  {
+   "at": "c007-p0029",
+   "kind": "mention",
+   "place": "theobalds"
+  },
+  {
+   "at": "c007-p0048",
+   "kind": "mention",
+   "place": "essexhall"
+  },
+  {
+   "at": "c007-p0048",
+   "kind": "mention",
+   "place": "caxton"
+  },
+  {
+   "at": "c007-p0059",
+   "kind": "scene",
+   "place": "lodging"
+  },
+  {
+   "at": "c008-p0001",
+   "kind": "scene",
+   "place": "college"
+  },
+  {
+   "at": "c009-p0045",
+   "kind": "scene",
+   "place": "coventgarden"
+  },
+  {
+   "at": "c009-p0103",
+   "kind": "scene",
+   "place": "jermyn"
+  },
+  {
+   "at": "c009-p0240",
+   "kind": "scene",
+   "place": "college"
+  },
+  {
+   "at": "c010-p0024",
+   "kind": "scene",
+   "place": "chancery"
+  },
+  {
+   "at": "c010-p0051",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c010-p0087",
+   "kind": "scene",
+   "place": "commons"
+  },
+  {
+   "at": "c012-p0012",
+   "kind": "scene",
+   "place": "morningside"
+  },
+  {
+   "at": "c012-p0063",
+   "kind": "scene",
+   "place": "college"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "zoo"
+  },
+  {
+   "at": "c013-p0068",
+   "kind": "scene",
+   "place": "regents"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "scene",
+   "place": "college"
+  },
+  {
+   "at": "c014-p0169",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "scene",
+   "place": "morningside"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c016-p0001",
+   "kind": "route",
+   "route": [
+    "charing",
+    "folkestone",
+    "boulogne",
+    "basle"
+   ],
+   "label": "Boat train to Switzerland"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "scene",
+   "place": "blausee"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "route",
+   "route": [
+    "basle",
+    "spiez",
+    "frutigen",
+    "blausee"
+   ],
+   "label": "By train and mule path to the Blau See"
+  },
+  {
+   "at": "c016-p0075",
+   "kind": "route",
+   "route": [
+    "blausee",
+    "oeschinen",
+    "kandersteg",
+    "daubensee",
+    "leukerbad",
+    "leuk",
+    "stalden",
+    "saas"
+   ],
+   "label": "The walking tour Capes plans"
+  },
+  {
+   "at": "c016-p0078",
+   "kind": "route",
+   "route": [
+    "saas",
+    "monte_moro"
+   ],
+   "label": "Up to Monte Moro, as planned"
+  },
+  {
+   "at": "c016-p0080",
+   "kind": "mention",
+   "place": "macugnaga"
+  },
+  {
+   "at": "c016-p0095",
+   "kind": "scene",
+   "place": "saas"
+  },
+  {
+   "at": "c016-p0108",
+   "kind": "scene",
+   "place": "mittaghorn"
+  }
+ ]
+}

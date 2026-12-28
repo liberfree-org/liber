@@ -1,0 +1,454 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Paris and its villages, the road to the Channel ports, and Lyons.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; approximate places are placed roughly, and routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Orczy",
+ "start": "paris",
+ "trail": false,
+ "view": {
+  "center": [
+   2.2,
+   48.6
+  ],
+  "zoom": 5.5,
+  "minZoom": 3,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "paris",
+   "Paris and around",
+   [
+    "Paris and around"
+   ]
+  ],
+  [
+   "coast",
+   "The north coast",
+   [
+    "The north coast"
+   ]
+  ],
+  [
+   "france",
+   "Elsewhere in France",
+   [
+    "Elsewhere in France"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Paris and around",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital of the Revolution, where most of the stories happen.",
+   "major": true
+  },
+  {
+   "id": "versailles",
+   "name": "Versailles",
+   "lat": 48.805,
+   "lon": 2.12,
+   "region": "Paris and around",
+   "names": [
+    "Versailles"
+   ],
+   "about": "The royal palace and town, scene of the riots of 1789."
+  },
+  {
+   "id": "courbevoie",
+   "name": "Courbevoie",
+   "lat": 48.897,
+   "lon": 2.256,
+   "region": "Paris and around",
+   "names": [
+    "Courbevoie"
+   ],
+   "about": "A village across the Seine, northwest of Paris."
+  },
+  {
+   "id": "pantin",
+   "name": "Pantin",
+   "lat": 48.894,
+   "lon": 2.409,
+   "region": "Paris and around",
+   "names": [
+    "Pantin"
+   ],
+   "about": "Northeast of Paris, on the road where the Leridans keep their lonely house."
+  },
+  {
+   "id": "stdenis",
+   "name": "St. Denis",
+   "lat": 48.936,
+   "lon": 2.357,
+   "region": "Paris and around",
+   "names": [
+    "St. Denis"
+   ],
+   "about": "A town just north of Paris."
+  },
+  {
+   "id": "gentilly",
+   "name": "Gentilly",
+   "lat": 48.813,
+   "lon": 2.344,
+   "region": "Paris and around",
+   "names": [
+    "Gentilly"
+   ],
+   "about": "A village just south of Paris, with the Sucy château."
+  },
+  {
+   "id": "sucy",
+   "name": "Forest of Sucy",
+   "lat": 48.77,
+   "lon": 2.523,
+   "region": "Paris and around",
+   "names": [
+    "Sucy"
+   ],
+   "about": "Woods southeast of Paris, near the château of Montorgueil.",
+   "approx": true
+  },
+  {
+   "id": "compiegne",
+   "name": "Compiègne",
+   "lat": 49.418,
+   "lon": 2.826,
+   "region": "Elsewhere in France",
+   "names": [
+    "Compiegne"
+   ],
+   "about": "A town with a great forest, the Lemerciers’ home."
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.857,
+   "region": "The north coast",
+   "names": [
+    "Calais"
+   ],
+   "about": "The port nearest to England.",
+   "major": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "The north coast",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "A Channel port south of Calais."
+  },
+  {
+   "id": "gravelines",
+   "name": "Gravelines",
+   "lat": 50.986,
+   "lon": 2.128,
+   "region": "The north coast",
+   "names": [
+    "Gravelines"
+   ],
+   "about": "A small coastal town east of Calais."
+  },
+  {
+   "id": "ardres",
+   "name": "Ardres",
+   "lat": 50.855,
+   "lon": 1.977,
+   "region": "The north coast",
+   "names": [
+    "Ardres"
+   ],
+   "about": "A town on the road into Calais."
+  },
+  {
+   "id": "stomer",
+   "name": "St. Omer",
+   "lat": 50.75,
+   "lon": 2.261,
+   "region": "The north coast",
+   "names": [
+    "St. Omer"
+   ],
+   "about": "A town inland from Calais."
+  },
+  {
+   "id": "dieppe",
+   "name": "Dieppe",
+   "lat": 49.923,
+   "lon": 1.078,
+   "region": "The north coast",
+   "names": [
+    "Dieppe"
+   ],
+   "about": "A Channel port in Normandy."
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.183,
+   "lon": -0.371,
+   "region": "Elsewhere in France",
+   "names": [
+    "Caen"
+   ],
+   "about": "A city in Normandy, where Charlotte Corday came from."
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.76,
+   "lon": 4.836,
+   "region": "Elsewhere in France",
+   "names": [
+    "Lyons"
+   ],
+   "about": "France’s second city, crushed after its revolt in 1793.",
+   "major": true
+  },
+  {
+   "id": "besancon",
+   "name": "Besançon",
+   "lat": 47.238,
+   "lon": 6.024,
+   "region": "Elsewhere in France",
+   "names": [
+    "Besançon"
+   ],
+   "about": "A city in eastern France, given as Paul Molé’s birthplace."
+  },
+  {
+   "id": "swiss",
+   "name": "Swiss frontier",
+   "lat": 46.2,
+   "lon": 6.1,
+   "region": "Abroad",
+   "names": [
+    "Switzerland",
+    "Swiss frontier"
+   ],
+   "about": "The border with Switzerland, a way out of France from Lyons.",
+   "approx": true
+  },
+  {
+   "id": "downs",
+   "name": "South Downs",
+   "lat": 50.92,
+   "lon": -0.45,
+   "region": "Abroad",
+   "names": [
+    "South Downs"
+   ],
+   "about": "Chalk hills in the south of England, Jack Kennard’s home country.",
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "paris"
+  ],
+  [
+   3,
+   null,
+   "calais"
+  ],
+  [
+   4,
+   null,
+   "paris"
+  ],
+  [
+   6,
+   null,
+   "lyons"
+  ],
+  [
+   7,
+   null,
+   "compiegne"
+  ],
+  [
+   7,
+   "dragged us to Paris",
+   "paris"
+  ],
+  [
+   8,
+   null,
+   "paris"
+  ],
+  [
+   8,
+   "Soon they reached the crossroads",
+   "courbevoie"
+  ],
+  [
+   9,
+   null,
+   "paris"
+  ],
+  [
+   10,
+   null,
+   "sucy"
+  ],
+  [
+   10,
+   "He did not reach the Cabaret",
+   "paris"
+  ],
+  [
+   10,
+   "There is nothing now in the whole countryside",
+   "sucy"
+  ],
+  [
+   11,
+   null,
+   "paris"
+  ],
+  [
+   11,
+   "the château had been ransacked from attic to cellar",
+   "gentilly"
+  ],
+  [
+   11,
+   "Rateau, after he had passed the barrier",
+   "paris"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "he set out for the lonely house on the Pantin Road",
+   [
+    "paris",
+    "pantin"
+   ],
+   "Chauvelin goes out to the Pantin road"
+  ],
+  [
+   3,
+   "traced through St. Omer and Ardres",
+   [
+    "stomer",
+    "ardres",
+    "calais"
+   ],
+   "The hunted man’s road to Calais"
+  ],
+  [
+   5,
+   "We got him out of Paris early this morning",
+   [
+    "paris",
+    "courbevoie"
+   ],
+   "Pierre leaves Paris in a coal cart"
+  ],
+  [
+   6,
+   "In half an hour we shall be outside Lyons",
+   [
+    "lyons",
+    "swiss"
+   ],
+   "From Lyons toward Switzerland"
+  ],
+  [
+   10,
+   "The chaise rattled triumphantly through the Batignolles",
+   [
+    "sucy",
+    "paris",
+    "stdenis"
+   ],
+   "By chaise around and through Paris"
+  ],
+  [
+   10,
+   "well on our way to Dieppe",
+   [
+    "stdenis",
+    "dieppe"
+   ],
+   "On to the yacht at Dieppe"
+  ],
+  [
+   11,
+   "we’ll be on our way to Gentilly",
+   [
+    "paris",
+    "gentilly"
+   ],
+   "The search party rides to Gentilly"
+  ],
+  [
+   11,
+   "the Chemin de Gentilly forks",
+   [
+    "gentilly",
+    "paris"
+   ],
+   "The chase back into Paris"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "the émeutes at Versailles",
+   "versailles"
+  ],
+  [
+   1,
+   "A wench from Caen",
+   "caen"
+  ],
+  [
+   1,
+   "a native of Besançon",
+   "besancon"
+  ],
+  [
+   1,
+   "that awful humiliation at Calais",
+   "calais"
+  ],
+  [
+   9,
+   "Tell me all about the South Downs",
+   "downs"
+  ]
+ ]
+}

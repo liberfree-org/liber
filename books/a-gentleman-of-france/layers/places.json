@@ -1,0 +1,696 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Marsac’s roads through western and central France, 1588–89.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow actual roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stjean",
+ "author": "Weyman",
+ "view": {
+  "center": [
+   0.6,
+   47.4
+  ],
+  "zoom": 5.8,
+  "minZoom": 4,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "stjean",
+   "name": "Saint-Jean-d’Angély",
+   "lat": 45.944,
+   "lon": -0.521,
+   "region": "Poitou and Saintonge",
+   "about": "Where the King of Navarre keeps Christmas and Marsac lodges in a garret.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c003-p0002",
+    "c012-p0063",
+    "c013-p0024",
+    "c015-p0045",
+    "c018-p0012",
+    "c026-p0007",
+    "c030-p0017",
+    "c031-p0033",
+    "c033-p0015",
+    "c036-p0017"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "brouage",
+   "name": "Brouage",
+   "lat": 45.868,
+   "lon": -1.072,
+   "region": "Poitou and Saintonge",
+   "about": "A fortified port where Marsac distinguished himself.",
+   "named": [
+    "c001-p0017",
+    "c002-p0029"
+   ],
+   "first": "c001-p0017"
+  },
+  {
+   "id": "chize",
+   "name": "Chizé",
+   "lat": 46.127,
+   "lon": -0.353,
+   "region": "Poitou and Saintonge",
+   "about": "The Vicomte de Turenne’s house, where Mademoiselle is held.",
+   "named": [
+    "c002-p0043",
+    "c003-p0063",
+    "c004-p0038",
+    "c005-p0003",
+    "c010-p0019",
+    "c012-p0053",
+    "c015-p0061",
+    "c017-p0046",
+    "c022-p0047",
+    "c025-p0039",
+    "c026-p0008",
+    "c030-p0015",
+    "c033-p0041"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "melle",
+   "name": "Melle",
+   "lat": 46.222,
+   "lon": -0.143,
+   "region": "Poitou and Saintonge",
+   "about": "A short halt on the flight north.",
+   "named": [
+    "c005-p0001"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "lusignan",
+   "name": "Lusignan",
+   "lat": 46.437,
+   "lon": 0.124,
+   "region": "Poitou and Saintonge",
+   "about": "The ruined castle of the fairy Melusine.",
+   "named": [
+    "c005-p0009"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "poitiers",
+   "name": "Poitiers",
+   "lat": 46.581,
+   "lon": 0.34,
+   "region": "Poitou and Saintonge",
+   "about": "A walled city full of unrest.",
+   "major": true,
+   "named": [
+    "c004-p0052",
+    "c005-p0001",
+    "c006-p0003"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "clain",
+   "name": "The inn on the Clain",
+   "lat": 46.63,
+   "lon": 0.37,
+   "region": "Poitou and Saintonge",
+   "about": "An inn north of Poitiers, where great news arrives.",
+   "approx": true,
+   "named": [
+    "c005-p0044",
+    "c011-p0013",
+    "c015-p0008"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "laganache",
+   "name": "La Ganache",
+   "lat": 46.99,
+   "lon": -1.874,
+   "region": "Poitou and Saintonge",
+   "about": "A Huguenot town under siege.",
+   "named": [
+    "c013-p0049",
+    "c014-p0002"
+   ],
+   "first": "c013-p0049"
+  },
+  {
+   "id": "chatellerault",
+   "name": "Châtellerault",
+   "lat": 46.817,
+   "lon": 0.546,
+   "region": "The Loire",
+   "about": "On the road to Tours.",
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "tours",
+   "name": "Tours",
+   "lat": 47.394,
+   "lon": 0.689,
+   "region": "The Loire",
+   "about": "A royal city on the Loire.",
+   "major": true,
+   "named": [
+    "c004-p0052",
+    "c006-p0001",
+    "c007-p0005",
+    "c020-p0020",
+    "c031-p0045"
+   ],
+   "first": "c004-p0052"
+  },
+  {
+   "id": "blois",
+   "name": "Blois",
+   "lat": 47.586,
+   "lon": 1.335,
+   "region": "The Loire",
+   "about": "The seat of the court, with its great castle.",
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0051",
+    "c003-p0001",
+    "c004-p0052",
+    "c005-h",
+    "c006-p0001",
+    "c007-p0012",
+    "c008-p0041",
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0018",
+    "c014-p0002",
+    "c015-p0001",
+    "c016-p0006",
+    "c017-p0017",
+    "c018-p0005",
+    "c019-p0003",
+    "c020-p0105",
+    "c021-p0021",
+    "c022-p0054",
+    "c023-p0008",
+    "c025-p0016",
+    "c026-p0005",
+    "c027-p0037",
+    "c030-p0018",
+    "c033-p0028",
+    "c036-p0014"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "chaverny",
+   "name": "Chaverny",
+   "lat": 47.501,
+   "lon": 1.459,
+   "region": "The Loire",
+   "about": "A village outside Blois.",
+   "approx": true,
+   "named": [
+    "c011-p0027",
+    "c020-p0109",
+    "c024-p0034",
+    "c025-p0053"
+   ],
+   "first": "c011-p0027"
+  },
+  {
+   "id": "dreux",
+   "name": "Dreux",
+   "lat": 48.736,
+   "lon": 1.366,
+   "region": "The road to Rosny and Paris",
+   "about": "A night’s halt in League country.",
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "chartres",
+   "name": "Chartres",
+   "lat": 48.447,
+   "lon": 1.488,
+   "region": "The road to Rosny and Paris",
+   "about": "One of the towns that revolted.",
+   "named": [
+    "c006-p0014",
+    "c008-p0002"
+   ],
+   "first": "c006-p0014"
+  },
+  {
+   "id": "rosny",
+   "name": "Rosny",
+   "lat": 48.997,
+   "lon": 1.631,
+   "region": "The road to Rosny and Paris",
+   "about": "The Baron de Rosny’s château on the Seine.",
+   "major": true,
+   "named": [
+    "c007-p0036",
+    "c012-p0001",
+    "c013-p0025",
+    "c014-p0002",
+    "c015-p0061",
+    "c016-p0006",
+    "c021-p0025",
+    "c022-p0033",
+    "c026-p0008",
+    "c031-p0035"
+   ],
+   "first": "c007-p0036"
+  },
+  {
+   "id": "mantes",
+   "name": "Mantes",
+   "lat": 48.991,
+   "lon": 1.717,
+   "region": "The road to Rosny and Paris",
+   "about": "The town near Rosny.",
+   "named": [
+    "c006-p0014",
+    "c017-p0046"
+   ],
+   "first": "c006-p0014"
+  },
+  {
+   "id": "etampes",
+   "name": "Étampes",
+   "lat": 48.435,
+   "lon": 2.161,
+   "region": "The road to Rosny and Paris",
+   "about": "Twelve leagues from Paris, crowded with followers of the army.",
+   "named": [
+    "c032-p0004",
+    "c033-p0001",
+    "c035-p0016"
+   ],
+   "first": "c032-p0001"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.349,
+   "region": "The road to Rosny and Paris",
+   "about": "Held by the League.",
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c005-p0047",
+    "c006-p0040",
+    "c007-p0039",
+    "c008-p0002",
+    "c011-p0027",
+    "c012-p0011",
+    "c014-p0006",
+    "c017-p0043",
+    "c019-p0086",
+    "c023-p0010",
+    "c026-p0026",
+    "c027-p0062",
+    "c031-p0045",
+    "c032-p0001",
+    "c033-p0031",
+    "c034-p0025",
+    "c035-p0043",
+    "c036-p0013"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "meudon",
+   "name": "Meudon",
+   "lat": 48.806,
+   "lon": 2.231,
+   "region": "The road to Rosny and Paris",
+   "about": "Headquarters of the King of Navarre.",
+   "named": [
+    "c032-p0059",
+    "c033-h",
+    "c034-p0004",
+    "c035-p0042",
+    "c036-p0006"
+   ],
+   "first": "c032-p0059"
+  },
+  {
+   "id": "stcloud",
+   "name": "Saint-Cloud",
+   "lat": 48.843,
+   "lon": 2.219,
+   "region": "The road to Rosny and Paris",
+   "about": "Headquarters of the King of France.",
+   "named": [
+    "c032-p0059",
+    "c033-p0003",
+    "c034-p0011",
+    "c035-p0042",
+    "c036-p0004"
+   ],
+   "first": "c032-p0059"
+  },
+  {
+   "id": "contres",
+   "name": "Contres",
+   "lat": 47.42,
+   "lon": 1.431,
+   "region": "South of the Loire: the pursuit",
+   "about": "Four leagues from Blois.",
+   "named": [
+    "c027-p0041"
+   ],
+   "first": "c027-p0038"
+  },
+  {
+   "id": "selles",
+   "name": "Selles-sur-Cher",
+   "lat": 47.277,
+   "lon": 1.553,
+   "region": "South of the Loire: the pursuit",
+   "about": "The crossing of the Cher.",
+   "named": [
+    "c027-p0038"
+   ],
+   "first": "c027-p0038"
+  },
+  {
+   "id": "valencay",
+   "name": "Valençay",
+   "lat": 47.162,
+   "lon": 1.565,
+   "region": "South of the Loire: the pursuit",
+   "about": "Heavy roads.",
+   "named": [
+    "c027-p0041"
+   ],
+   "first": "c027-p0038"
+  },
+  {
+   "id": "levroux",
+   "name": "Levroux",
+   "lat": 46.979,
+   "lon": 1.613,
+   "region": "South of the Loire: the pursuit",
+   "about": "The first night of the pursuit.",
+   "named": [
+    "c027-p0041"
+   ],
+   "first": "c027-p0038"
+  },
+  {
+   "id": "chateauroux",
+   "name": "Châteauroux",
+   "lat": 46.81,
+   "lon": 1.691,
+   "region": "South of the Loire: the pursuit",
+   "about": "A town stricken by plague.",
+   "major": true,
+   "named": [
+    "c027-p0041"
+   ],
+   "first": "c027-p0041"
+  },
+  {
+   "id": "lothiers",
+   "name": "Lothiers",
+   "lat": 46.7,
+   "lon": 1.55,
+   "region": "South of the Loire: the pursuit",
+   "about": "The beech wood with the lady in her coach.",
+   "approx": true,
+   "named": [
+    "c027-p0062"
+   ],
+   "first": "c027-p0043"
+  },
+  {
+   "id": "castle",
+   "name": "The castle on the hill",
+   "lat": 46.64,
+   "lon": 1.47,
+   "region": "South of the Loire: the pursuit",
+   "about": "A ruin two leagues from the ford, toward Saint-Gaultier. Its position here is a guess.",
+   "approx": true,
+   "named": [
+    "c034-p0034"
+   ],
+   "first": "c027-p0043"
+  },
+  {
+   "id": "stgaultier",
+   "name": "Saint-Gaultier",
+   "lat": 46.635,
+   "lon": 1.421,
+   "region": "South of the Loire: the pursuit",
+   "about": "A small town on the Creuse, with forest around it.",
+   "named": [
+    "c027-p0070",
+    "c033-p0066",
+    "c036-p0048"
+   ],
+   "first": "c027-p0070"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "stjean"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "blois"
+  },
+  {
+   "at": "c001-p0017",
+   "kind": "mention",
+   "place": "brouage"
+  },
+  {
+   "at": "c003-p0031",
+   "kind": "route",
+   "route": [
+    "stjean",
+    "chize"
+   ],
+   "label": "Saint-Jean to Chizé"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "chize"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "chize",
+    "melle",
+    "lusignan",
+    "poitiers",
+    "clain"
+   ],
+   "label": "The flight from Chizé to Poitiers"
+  },
+  {
+   "at": "c005-p0009",
+   "kind": "scene",
+   "place": "poitiers"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "blois"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "clain",
+    "chatellerault",
+    "tours",
+    "blois"
+   ],
+   "label": "On to Blois"
+  },
+  {
+   "at": "c011-p0027",
+   "kind": "mention",
+   "place": "chaverny"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "route",
+   "route": [
+    "blois",
+    "dreux",
+    "rosny"
+   ],
+   "label": "Blois to Rosny"
+  },
+  {
+   "at": "c012-p0002",
+   "kind": "scene",
+   "place": "rosny"
+  },
+  {
+   "at": "c013-p0049",
+   "kind": "mention",
+   "place": "laganache"
+  },
+  {
+   "at": "c014-p0001",
+   "kind": "route",
+   "route": [
+    "rosny",
+    "blois"
+   ],
+   "label": "Back to Blois"
+  },
+  {
+   "at": "c014-p0020",
+   "kind": "scene",
+   "place": "blois"
+  },
+  {
+   "at": "c027-p0038",
+   "kind": "route",
+   "route": [
+    "blois",
+    "contres",
+    "selles",
+    "valencay",
+    "levroux"
+   ],
+   "label": "The pursuit, first day"
+  },
+  {
+   "at": "c027-p0043",
+   "kind": "scene",
+   "place": "chateauroux"
+  },
+  {
+   "at": "c027-p0043",
+   "kind": "route",
+   "route": [
+    "levroux",
+    "chateauroux",
+    "lothiers",
+    "castle"
+   ],
+   "label": "Through the plague country"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "castle"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "stgaultier"
+  },
+  {
+   "at": "c031-p0045",
+   "kind": "mention",
+   "place": "tours"
+  },
+  {
+   "at": "c032-p0001",
+   "kind": "route",
+   "route": [
+    "stgaultier",
+    "etampes"
+   ],
+   "label": "North toward Paris"
+  },
+  {
+   "at": "c032-p0004",
+   "kind": "scene",
+   "place": "etampes"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "meudon"
+  },
+  {
+   "at": "c033-p0001",
+   "kind": "route",
+   "route": [
+    "etampes",
+    "meudon"
+   ],
+   "label": "Étampes to Meudon"
+  },
+  {
+   "at": "c033-p0073",
+   "kind": "scene",
+   "place": "stcloud"
+  },
+  {
+   "at": "c033-p0073",
+   "kind": "route",
+   "route": [
+    "meudon",
+    "stcloud"
+   ],
+   "label": "Meudon to Saint-Cloud"
+  },
+  {
+   "at": "c034-p0060",
+   "kind": "route",
+   "route": [
+    "stcloud",
+    "meudon"
+   ],
+   "label": "The ride across the Scholars’ Meadow"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "meudon"
+  }
+ ]
+}

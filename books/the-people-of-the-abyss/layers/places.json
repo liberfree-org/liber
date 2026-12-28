@@ -1,0 +1,806 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "London’s London",
+ "description": "The streets, workhouses, and parks London names in 1902, and the hop country of Kent.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are approximate, and route lines join the places named, not every street.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cheapside",
+ "trail": false,
+ "author": "London",
+ "view": {
+  "center": [
+   -0.075,
+   51.515
+  ],
+  "zoom": 12.3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 15,
+  "overviewZoom": 12.3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cheapside",
+   "name": "Cheapside",
+   "lat": 51.5142,
+   "lon": -0.0935,
+   "region": "city",
+   "about": "The City street where London visits a branch of Thomas Cook.",
+   "named": [
+    "c002-p0011"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "ludgate",
+   "name": "Ludgate Circus",
+   "lat": 51.5141,
+   "lon": -0.1043,
+   "region": "city",
+   "about": "A junction near Cook’s head office, a short way from the East End.",
+   "named": [
+    "c002-p0010"
+   ],
+   "first": "c002-p0010"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s Cathedral",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "city",
+   "about": "Its stonework shows what London’s sooty, acid air can do.",
+   "named": [
+    "c006-p0006"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "highbury",
+   "name": "Highbury Vale",
+   "lat": 51.557,
+   "lon": -0.101,
+   "region": "west",
+   "about": "North London street where London’s luggage waits and he changes clothes.",
+   "approx": true,
+   "named": [
+    "c002-p0053"
+   ],
+   "first": "c002-p0053"
+  },
+  {
+   "id": "stepney",
+   "name": "Stepney Station",
+   "lat": 51.5124,
+   "lon": -0.0396,
+   "region": "east",
+   "about": "The railway station his puzzled cabman drives to.",
+   "named": [
+    "c002-p0037",
+    "c012-p0032",
+    "c020-p0023"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "limehouse",
+   "name": "Limehouse",
+   "lat": 51.5115,
+   "lon": -0.0345,
+   "region": "east",
+   "about": "Riverside district of docks and lodgings.",
+   "named": [
+    "c005-p0002",
+    "c023-p0022"
+   ],
+   "first": "c005-p0002"
+  },
+  {
+   "id": "westindia",
+   "name": "West India Dock",
+   "lat": 51.5073,
+   "lon": -0.0215,
+   "region": "east",
+   "about": "Dock where London meets a young stoker.",
+   "named": [
+    "c005-p0026"
+   ],
+   "first": "c005-p0026"
+  },
+  {
+   "id": "wapping",
+   "name": "Wapping",
+   "lat": 51.504,
+   "lon": -0.058,
+   "region": "east",
+   "about": "Riverside district below the Tower.",
+   "named": [
+    "c005-p0027",
+    "c020-p0035"
+   ],
+   "first": "c005-p0027"
+  },
+  {
+   "id": "eastindia",
+   "name": "East India Docks",
+   "lat": 51.5095,
+   "lon": 0.0015,
+   "region": "east",
+   "about": "The docks at the far end of the East End.",
+   "named": [
+    "c020-p0035"
+   ],
+   "first": "c020-p0035"
+  },
+  {
+   "id": "mileend",
+   "name": "Mile End Road",
+   "lat": 51.521,
+   "lon": -0.048,
+   "region": "east",
+   "about": "The broad main road through the heart of East London.",
+   "named": [
+    "c007-p0001",
+    "c009-p0006",
+    "c018-p0001",
+    "c020-p0003",
+    "c021-p0011"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "jubilee",
+   "name": "Jubilee Street",
+   "lat": 51.5165,
+   "lon": -0.0515,
+   "region": "east",
+   "about": "Near it, a coffeehouse where London sees an act of charity.",
+   "named": [
+    "c021-p0011"
+   ],
+   "first": "c021-p0011"
+  },
+  {
+   "id": "leman",
+   "name": "Leman Street",
+   "lat": 51.5128,
+   "lon": -0.0705,
+   "region": "east",
+   "about": "Street running from Whitechapel toward the docks.",
+   "named": [
+    "c007-p0009",
+    "c014-p0001",
+    "c021-p0041",
+    "c025-p0002"
+   ],
+   "first": "c007-p0009"
+  },
+  {
+   "id": "middlesex",
+   "name": "Petticoat Lane (Middlesex Street)",
+   "lat": 51.517,
+   "lon": -0.0765,
+   "region": "east",
+   "about": "Famous street market, with working men’s lodgings nearby.",
+   "named": [
+    "c002-p0049",
+    "c021-p0034"
+   ],
+   "first": "c002-p0049"
+  },
+  {
+   "id": "fryingpan",
+   "name": "Frying-pan Alley",
+   "lat": 51.518,
+   "lon": -0.0762,
+   "region": "east",
+   "about": "Spitalfields alley where London visits a sweatshop.",
+   "named": [
+    "c007-h"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "spitalfields",
+   "name": "Spitalfields Garden and Christ Church",
+   "lat": 51.5194,
+   "lon": -0.0743,
+   "region": "east",
+   "about": "The churchyard garden where homeless people sleep by day.",
+   "named": [
+    "c007-p0009",
+    "c020-p0021",
+    "c025-p0002"
+   ],
+   "first": "c007-p0009"
+  },
+  {
+   "id": "dorset",
+   "name": "Dorset Street",
+   "lat": 51.5189,
+   "lon": -0.0755,
+   "region": "east",
+   "about": "A notoriously poor street in Spitalfields.",
+   "named": [
+    "c024-p0010"
+   ],
+   "first": "c024-p0010"
+  },
+  {
+   "id": "commercial",
+   "name": "Commercial Street",
+   "lat": 51.52,
+   "lon": -0.0745,
+   "region": "east",
+   "about": "London walks it at night from Spitalfields to Whitechapel.",
+   "named": [
+    "c025-p0002"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "whitechapel",
+   "name": "Whitechapel",
+   "lat": 51.5162,
+   "lon": -0.069,
+   "region": "east",
+   "about": "Crowded district at the western edge of the East End.",
+   "named": [
+    "c008-p0003",
+    "c009-p0002",
+    "c010-p0002",
+    "c014-p0014",
+    "c018-p0002",
+    "c019-p0013",
+    "c020-p0003",
+    "c021-p0034",
+    "c024-p0010",
+    "c025-p0002",
+    "c027-p0012"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "workhouse",
+   "name": "Whitechapel casual ward and infirmary",
+   "lat": 51.52,
+   "lon": -0.0645,
+   "region": "east",
+   "about": "Where London lines up and, at the third attempt, gets in. Position approximate.",
+   "approx": true,
+   "named": [
+    "c008-p0003",
+    "c009-p0002",
+    "c010-p0054",
+    "c014-p0014"
+   ],
+   "first": "c008-p0003"
+  },
+  {
+   "id": "poplar",
+   "name": "Poplar Workhouse",
+   "lat": 51.5093,
+   "lon": -0.012,
+   "region": "east",
+   "about": "Three miles’ walk for a second chance at a bed. Position approximate.",
+   "approx": true,
+   "named": [
+    "c008-p0028",
+    "c009-p0002"
+   ],
+   "first": "c008-p0028"
+  },
+  {
+   "id": "shoreditch",
+   "name": "Shoreditch",
+   "lat": 51.526,
+   "lon": -0.078,
+   "region": "east",
+   "about": "District north of Spitalfields, where inquests London cites are held.",
+   "named": [
+    "c005-p0048",
+    "c023-p0014"
+   ],
+   "first": "c005-p0048"
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.5315,
+   "lon": -0.083,
+   "region": "east",
+   "about": "Densely packed district in the north of the East End.",
+   "named": [
+    "c020-p0035",
+    "c024-p0018"
+   ],
+   "first": "c020-p0035"
+  },
+  {
+   "id": "bethnal",
+   "name": "Bethnal Green",
+   "lat": 51.527,
+   "lon": -0.056,
+   "region": "east",
+   "about": "Poor, crowded district north of Whitechapel.",
+   "named": [
+    "c020-p0010"
+   ],
+   "first": "c020-p0010"
+  },
+  {
+   "id": "hackney",
+   "name": "Hackney",
+   "lat": 51.545,
+   "lon": -0.055,
+   "region": "east",
+   "about": "District to the northeast, known to the men for its casual ward.",
+   "named": [
+    "c009-p0063"
+   ],
+   "first": "c009-p0063"
+  },
+  {
+   "id": "stratford",
+   "name": "Stratford",
+   "lat": 51.5415,
+   "lon": -0.003,
+   "region": "east",
+   "about": "Outlying district east of the River Lea.",
+   "named": [
+    "c010-p0047"
+   ],
+   "first": "c010-p0047"
+  },
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "west",
+   "about": "London’s base on his night of walking.",
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-h"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5085,
+   "lon": -0.1375,
+   "region": "west",
+   "about": "Fashionable street, busy late into the night.",
+   "named": [
+    "c011-p0003",
+    "c017-p0001",
+    "c021-p0041",
+    "c025-p0003",
+    "c028-p0014"
+   ],
+   "first": "c011-p0003"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James Street",
+   "lat": 51.5065,
+   "lon": -0.1385,
+   "region": "west",
+   "about": "Leads from Piccadilly down toward the palace.",
+   "named": [
+    "c011-p0005",
+    "c012-p0003"
+   ],
+   "first": "c011-p0005"
+  },
+  {
+   "id": "greenpark",
+   "name": "Green Park",
+   "lat": 51.504,
+   "lon": -0.143,
+   "region": "west",
+   "about": "Park whose gates open early to the homeless.",
+   "named": [
+    "c011-p0005",
+    "c012-p0001",
+    "c013-p0032"
+   ],
+   "first": "c011-p0005"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.507,
+   "lon": -0.165,
+   "region": "west",
+   "about": "Large West End park, shut at night.",
+   "named": [
+    "c011-p0001"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.507,
+   "lon": -0.1335,
+   "region": "west",
+   "about": "Street of clubs near Trafalgar Square.",
+   "named": [
+    "c012-p0003",
+    "c013-p0005"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar Square",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "west",
+   "about": "Where London watches the Coronation procession.",
+   "named": [
+    "c012-p0003",
+    "c013-p0005",
+    "c021-p0021"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "region": "west",
+   "about": "Where the King is crowned.",
+   "named": [
+    "c013-p0008"
+   ],
+   "first": "c013-p0008"
+  },
+  {
+   "id": "embankment",
+   "name": "Thames Embankment",
+   "lat": 51.5092,
+   "lon": -0.119,
+   "region": "west",
+   "about": "Riverside roadway where homeless people sit on benches at night.",
+   "named": [
+    "c011-p0001",
+    "c012-p0009",
+    "c013-p0037"
+   ],
+   "first": "c011-p0001"
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.511,
+   "lon": -0.1195,
+   "region": "west",
+   "about": "Busy street between Trafalgar Square and the City.",
+   "named": [
+    "c012-p0003",
+    "c013-p0048",
+    "c017-p0001",
+    "c021-p0041",
+    "c025-p0003"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Bridge",
+   "lat": 51.5087,
+   "lon": -0.1168,
+   "region": "west",
+   "about": "London crosses it to the south bank.",
+   "named": [
+    "c012-p0003",
+    "c013-p0075"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "surrey",
+   "name": "Surrey Theatre and Blackfriars Road",
+   "lat": 51.4987,
+   "lon": -0.1047,
+   "region": "south",
+   "about": "Near here the Salvation Army gives a Sunday breakfast.",
+   "named": [
+    "c012-p0003"
+   ],
+   "first": "c012-p0003"
+  },
+  {
+   "id": "temperance",
+   "name": "Temperance Hospital",
+   "lat": 51.5275,
+   "lon": -0.139,
+   "region": "west",
+   "about": "Hospital on Hampstead Road where Dan Cullen is admitted.",
+   "named": [
+    "c014-p0015"
+   ],
+   "first": "c014-p0015"
+  },
+  {
+   "id": "lisson",
+   "name": "Lisson Grove",
+   "lat": 51.5235,
+   "lon": -0.169,
+   "region": "west",
+   "about": "A poor district well west of the East End.",
+   "named": [
+    "c020-p0013"
+   ],
+   "first": "c020-p0013"
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.529,
+   "region": "kent",
+   "about": "County town of Kent, in hop country.",
+   "named": [
+    "c015-p0014",
+    "c016-p0001"
+   ],
+   "first": "c015-p0014"
+  },
+  {
+   "id": "teston",
+   "name": "Teston and Barham Court",
+   "lat": 51.253,
+   "lon": 0.447,
+   "region": "kent",
+   "about": "Village where London sees the damage from the storm.",
+   "named": [
+    "c015-p0012"
+   ],
+   "first": "c015-p0012"
+  },
+  {
+   "id": "farleigh",
+   "name": "East and West Farleigh",
+   "lat": 51.25,
+   "lon": 0.472,
+   "region": "kent",
+   "about": "Hop villages on the Medway.",
+   "named": [
+    "c015-p0012"
+   ],
+   "first": "c015-p0012"
+  },
+  {
+   "id": "wateringbury",
+   "name": "Wateringbury",
+   "lat": 51.256,
+   "lon": 0.422,
+   "region": "kent",
+   "about": "Kent village in the hop district.",
+   "named": [
+    "c015-p0013"
+   ],
+   "first": "c015-p0013"
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.128,
+   "lon": 1.31,
+   "region": "kent",
+   "about": "Channel port whose workhouse fills with waiting hop pickers.",
+   "named": [
+    "c010-p0039",
+    "c015-p0008"
+   ],
+   "first": "c010-p0039"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "cheapside"
+  },
+  {
+   "at": "c002-p0035",
+   "kind": "route",
+   "route": [
+    "cheapside",
+    "stepney"
+   ],
+   "label": "By hansom into the East End"
+  },
+  {
+   "at": "c002-p0053",
+   "kind": "scene",
+   "place": "highbury"
+  },
+  {
+   "at": "c002-p0053",
+   "kind": "route",
+   "route": [
+    "stepney",
+    "highbury"
+   ],
+   "label": "Back across town to North London"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "mileend"
+  },
+  {
+   "at": "c005-p0026",
+   "kind": "scene",
+   "place": "westindia"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "mileend"
+  },
+  {
+   "at": "c007-p0009",
+   "kind": "scene",
+   "place": "fryingpan"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "scene",
+   "place": "spitalfields"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "scene",
+   "place": "workhouse"
+  },
+  {
+   "at": "c008-p0028",
+   "kind": "route",
+   "route": [
+    "workhouse",
+    "poplar"
+   ],
+   "label": "Walking to Poplar for a bed"
+  },
+  {
+   "at": "c009-p0035",
+   "kind": "scene",
+   "place": "poplar"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "workhouse"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "leicester"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "route",
+   "route": [
+    "leicester",
+    "piccadilly",
+    "stjames",
+    "greenpark"
+   ],
+   "label": "The old woman’s night, moved on by police"
+  },
+  {
+   "at": "c011-p0016",
+   "kind": "scene",
+   "place": "greenpark"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "scene",
+   "place": "surrey"
+  },
+  {
+   "at": "c012-p0003",
+   "kind": "route",
+   "route": [
+    "greenpark",
+    "stjames",
+    "pallmall",
+    "trafalgar",
+    "strand",
+    "waterloo",
+    "surrey"
+   ],
+   "label": "Walking to the free breakfast"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "scene",
+   "place": "trafalgar"
+  },
+  {
+   "at": "c013-p0037",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "leman"
+  },
+  {
+   "at": "c015-p0012",
+   "kind": "scene",
+   "place": "teston"
+  },
+  {
+   "at": "c015-p0014",
+   "kind": "scene",
+   "place": "maidstone"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "maidstone"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "mileend"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "commercial"
+  },
+  {
+   "at": "c025-p0002",
+   "kind": "route",
+   "route": [
+    "commercial",
+    "whitechapel",
+    "leman"
+   ],
+   "label": "A night walk to the docks"
+  }
+ ]
+}

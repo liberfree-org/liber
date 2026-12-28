@@ -1,0 +1,1131 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Follow the story from Devon to the Spanish Main and back to the Armada.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes and land routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bideford",
+ "author": "Kingsley",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   35
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bideford",
+   "name": "Bideford",
+   "lat": 51.017,
+   "lon": -4.208,
+   "region": "devon",
+   "about": "The Devon port on the Torridge where the story starts.",
+   "major": true,
+   "via": {
+    "sargasso": [
+     [
+      -40,
+      39
+     ],
+     [
+      -12,
+      49
+     ],
+     [
+      -6.0,
+      50.8
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0002",
+    "c002-p0003",
+    "c003-p0017",
+    "c004-p0003",
+    "c005-p0019",
+    "c006-p0070",
+    "c007-p0007",
+    "c008-p0005",
+    "c009-p0003",
+    "c010-h",
+    "c011-p0011",
+    "c012-h",
+    "c013-p0030",
+    "c014-p0045",
+    "c015-p0004",
+    "c016-p0006",
+    "c018-p0054",
+    "c020-p0034",
+    "c023-p0007",
+    "c024-p0089",
+    "c026-p0235",
+    "c027-p0042",
+    "c028-p0004",
+    "c029-p0003",
+    "c031-p0007",
+    "c032-p0018",
+    "c033-p0005"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "northam",
+   "name": "Burrough and Northam",
+   "lat": 51.039,
+   "lon": -4.215,
+   "region": "devon",
+   "about": "Burrough Court, the Leighs’ house, stands near Northam.",
+   "named": [
+    "c001-p0041",
+    "c002-p0004",
+    "c003-p0003",
+    "c004-p0122",
+    "c007-p0066",
+    "c008-p0005",
+    "c009-p0003",
+    "c011-p0099",
+    "c013-p0024",
+    "c014-p0166",
+    "c016-p0113",
+    "c024-p0093",
+    "c026-p0252",
+    "c028-p0004",
+    "c029-p0003",
+    "c032-p0166",
+    "c033-p0008"
+   ],
+   "first": "c001-p0041"
+  },
+  {
+   "id": "appledore",
+   "name": "Appledore",
+   "lat": 51.053,
+   "lon": -4.192,
+   "region": "devon",
+   "about": "The village at the mouth of the Torridge.",
+   "named": [
+    "c003-p0053",
+    "c008-p0005",
+    "c012-p0005",
+    "c016-p0104",
+    "c024-p0068",
+    "c028-p0004",
+    "c029-p0003",
+    "c033-p0003"
+   ],
+   "first": "c003-p0053"
+  },
+  {
+   "id": "clovelly",
+   "name": "Clovelly",
+   "lat": 50.998,
+   "lon": -4.398,
+   "region": "devon",
+   "about": "A steep fishing village, home of the Carys.",
+   "named": [
+    "c001-p0019",
+    "c002-p0003",
+    "c003-p0101",
+    "c004-p0060",
+    "c005-h",
+    "c007-p0045",
+    "c008-p0005",
+    "c014-p0076",
+    "c015-p0018",
+    "c016-p0104",
+    "c019-p0131",
+    "c025-p0050",
+    "c026-p0235",
+    "c028-p0004",
+    "c029-p0195",
+    "c032-p0126",
+    "c033-p0031"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "marsland",
+   "name": "Marsland Mouth",
+   "lat": 50.928,
+   "lon": -4.546,
+   "region": "devon",
+   "about": "A lonely cove on the Devon and Cornwall border.",
+   "named": [
+    "c004-p0100",
+    "c005-p0053",
+    "c006-p0004"
+   ],
+   "first": "c004-p0100"
+  },
+  {
+   "id": "stow",
+   "name": "Stow",
+   "lat": 50.877,
+   "lon": -4.531,
+   "region": "devon",
+   "about": "Sir Richard Grenville’s house, just over the Cornish border.",
+   "approx": true,
+   "named": [
+    "c001-p0056",
+    "c003-p0014",
+    "c004-p0003",
+    "c005-p0003",
+    "c007-p0003",
+    "c008-p0039",
+    "c010-p0010",
+    "c012-p0212",
+    "c014-p0167",
+    "c015-p0003",
+    "c029-p0011"
+   ],
+   "first": "c001-p0056"
+  },
+  {
+   "id": "lundy",
+   "name": "Lundy",
+   "lat": 51.18,
+   "lon": -4.67,
+   "region": "devon",
+   "about": "The rocky island in the Bristol Channel.",
+   "via": {
+    "orkney": [
+     [
+      -4.2,
+      59.0
+     ],
+     [
+      -5.6,
+      58.6
+     ],
+     [
+      -6.6,
+      58.0
+     ],
+     [
+      -7.4,
+      56.6
+     ],
+     [
+      -6.0,
+      55.4
+     ],
+     [
+      -5.3,
+      54.3
+     ],
+     [
+      -4.9,
+      53.9
+     ],
+     [
+      -5.3,
+      53.3
+     ],
+     [
+      -5.6,
+      52.1
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0049",
+    "c003-p0100",
+    "c014-p0052",
+    "c015-p0020",
+    "c026-p0331",
+    "c032-p0036"
+   ],
+   "first": "c001-p0049"
+  },
+  {
+   "id": "okehampton",
+   "name": "Okehampton",
+   "lat": 50.739,
+   "lon": -4.002,
+   "region": "devon",
+   "about": "A town on the north edge of Dartmoor.",
+   "named": [
+    "c002-p0207",
+    "c014-p0143"
+   ],
+   "first": "c002-p0207"
+  },
+  {
+   "id": "lydford",
+   "name": "Lydford",
+   "lat": 50.645,
+   "lon": -4.104,
+   "region": "devon",
+   "about": "A moorland village near the haunts of the Gubbings.",
+   "named": [
+    "c014-p0007"
+   ],
+   "first": "c014-p0007"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.367,
+   "lon": -4.142,
+   "region": "devon",
+   "about": "Devon’s great naval port.",
+   "major": true,
+   "via": {
+    "bideford": [
+     [
+      -4.4,
+      51.15
+     ],
+     [
+      -5.3,
+      50.9
+     ],
+     [
+      -5.9,
+      50.1
+     ],
+     [
+      -5.2,
+      49.9
+     ]
+    ]
+   },
+   "named": [
+    "c001-p0003",
+    "c002-p0014",
+    "c007-h",
+    "c011-p0101",
+    "c013-p0014",
+    "c014-p0002",
+    "c016-p0108",
+    "c027-p0055",
+    "c028-p0004",
+    "c029-p0044",
+    "c030-p0003",
+    "c031-p0005"
+   ],
+   "first": "c001-p0003"
+  },
+  {
+   "id": "deptford",
+   "name": "Deptford",
+   "lat": 51.48,
+   "lon": -0.024,
+   "region": "isles",
+   "about": "The royal dockyard on the Thames below London.",
+   "named": [
+    "c016-p0003",
+    "c030-p0009"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "smerwick",
+   "name": "Smerwick",
+   "lat": 52.183,
+   "lon": -10.41,
+   "region": "isles",
+   "about": "A bay on the Dingle peninsula in Ireland.",
+   "named": [
+    "c005-p0060",
+    "c007-p0023",
+    "c009-p0015",
+    "c011-p0004",
+    "c013-p0075",
+    "c014-p0200",
+    "c016-p0086",
+    "c019-p0067",
+    "c021-p0067",
+    "c026-p0104",
+    "c029-p0065"
+   ],
+   "first": "c005-p0060"
+  },
+  {
+   "id": "castletown",
+   "name": "Castletown",
+   "lat": 54.073,
+   "lon": -4.653,
+   "region": "isles",
+   "about": "A harbor on the Isle of Man.",
+   "named": [
+    "c032-p0020"
+   ],
+   "first": "c032-p0020"
+  },
+  {
+   "id": "orkney",
+   "name": "Orkney",
+   "lat": 59.0,
+   "lon": -3.0,
+   "region": "isles",
+   "about": "The islands off the north of Scotland.",
+   "via": {
+    "gravelines": [
+     [
+      2.3,
+      51.6
+     ],
+     [
+      3.0,
+      54.0
+     ],
+     [
+      0.0,
+      57.5
+     ]
+    ]
+   },
+   "named": [
+    "c032-p0009"
+   ],
+   "first": "c032-h"
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "lat": 50.515,
+   "lon": -2.45,
+   "region": "armada",
+   "about": "The headland in Dorset.",
+   "via": {
+    "plymouth": [
+     [
+      -3.4,
+      50.15
+     ]
+    ]
+   },
+   "named": [
+    "c031-p0004"
+   ],
+   "first": "c031-h"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.97,
+   "lon": 1.85,
+   "region": "armada",
+   "about": "The French port across the Strait of Dover.",
+   "via": {
+    "portland": [
+     [
+      -1.9,
+      50.45
+     ],
+     [
+      0.2,
+      50.45
+     ],
+     [
+      1.4,
+      50.85
+     ]
+    ]
+   },
+   "named": [
+    "c030-p0032",
+    "c031-p0004"
+   ],
+   "first": "c030-p0032"
+  },
+  {
+   "id": "gravelines",
+   "name": "Gravelines",
+   "lat": 50.995,
+   "lon": 2.125,
+   "region": "armada",
+   "about": "A port in Spanish Flanders, near Calais.",
+   "named": [
+    "c031-p0043"
+   ],
+   "first": "c031-p0004"
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "armada",
+   "about": "The great Spanish harbor.",
+   "named": [
+    "c008-p0039",
+    "c011-p0102",
+    "c019-p0096",
+    "c028-p0014",
+    "c029-p0044"
+   ],
+   "first": "c008-p0039"
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "lat": 47.56,
+   "lon": -52.71,
+   "region": "atlantic",
+   "about": "The island Gilbert meant to claim and settle.",
+   "named": [
+    "c010-p0058",
+    "c011-p0087",
+    "c013-p0005",
+    "c016-p0104",
+    "c017-p0009",
+    "c028-p0098"
+   ],
+   "first": "c010-p0058"
+  },
+  {
+   "id": "azores",
+   "name": "The Azores",
+   "lat": 38.5,
+   "lon": -28.0,
+   "region": "atlantic",
+   "about": "Portuguese islands in mid-Atlantic.",
+   "named": [
+    "c001-p0021",
+    "c003-p0039",
+    "c010-p0019",
+    "c013-p0058",
+    "c020-p0023",
+    "c028-p0100",
+    "c031-p0025"
+   ],
+   "first": "c001-p0021"
+  },
+  {
+   "id": "sargasso",
+   "name": "Sargasso Sea",
+   "lat": 27.0,
+   "lon": -62.0,
+   "region": "atlantic",
+   "about": "A region of floating weed in the North Atlantic.",
+   "approx": true,
+   "via": {
+    "cabovelo": [
+     [
+      -70.5,
+      15.0
+     ],
+     [
+      -68.0,
+      18.3
+     ],
+     [
+      -66.0,
+      22.0
+     ]
+    ]
+   },
+   "named": [
+    "c027-p0015"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.615,
+   "region": "main",
+   "about": "The easternmost of the West Indian islands.",
+   "major": true,
+   "via": {
+    "bideford": [
+     [
+      -5.0,
+      51.15
+     ],
+     [
+      -6.5,
+      50.6
+     ],
+     [
+      -12,
+      47
+     ],
+     [
+      -25,
+      33
+     ],
+     [
+      -45,
+      19
+     ]
+    ]
+   },
+   "named": [
+    "c017-h",
+    "c018-p0003",
+    "c019-p0157",
+    "c032-p0175"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "margarita",
+   "name": "Margarita",
+   "lat": 11.02,
+   "lon": -64.33,
+   "region": "main",
+   "about": "An island off Venezuela known for pearl fishing.",
+   "via": {
+    "barbados": [
+     [
+      -61.5,
+      11.6
+     ],
+     [
+      -63.0,
+      11.4
+     ]
+    ]
+   },
+   "named": [
+    "c018-h",
+    "c019-p0003"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "laguayra",
+   "name": "La Guayra",
+   "lat": 10.601,
+   "lon": -66.933,
+   "region": "main",
+   "about": "The port below Caracas, under a great mountain wall.",
+   "major": true,
+   "via": {
+    "margarita": [
+     [
+      -65.5,
+      11.0
+     ]
+    ]
+   },
+   "named": [
+    "c012-p0031",
+    "c015-p0098",
+    "c016-p0106",
+    "c019-p0005",
+    "c020-p0004",
+    "c021-p0039",
+    "c026-p0187",
+    "c031-p0047",
+    "c032-p0175"
+   ],
+   "first": "c012-p0031"
+  },
+  {
+   "id": "caracas",
+   "name": "St. Jago de Leon (Caracas)",
+   "lat": 10.5,
+   "lon": -66.91,
+   "region": "main",
+   "about": "The Spanish city over the mountain from La Guayra.",
+   "named": [
+    "c019-p0096",
+    "c020-p0153",
+    "c021-p0017"
+   ],
+   "first": "c019-p0096"
+  },
+  {
+   "id": "higuerote",
+   "name": "Higuerote",
+   "lat": 10.486,
+   "lon": -66.098,
+   "region": "main",
+   "about": "A bay and river on the coast east of La Guayra.",
+   "via": {
+    "laguayra": [
+     [
+      -66.5,
+      10.75
+     ]
+    ]
+   },
+   "named": [
+    "c020-p0198",
+    "c021-h"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "lat": 10.423,
+   "lon": -75.55,
+   "region": "main",
+   "about": "A fortified city of the Spanish Main.",
+   "named": [
+    "c007-p0203",
+    "c019-p0075",
+    "c022-p0002",
+    "c026-p0005",
+    "c027-p0015",
+    "c028-p0004",
+    "c029-p0157"
+   ],
+   "first": "c007-p0203"
+  },
+  {
+   "id": "meta",
+   "name": "Upper Meta",
+   "lat": 4.1,
+   "lon": -72.9,
+   "region": "main",
+   "about": "Forest streams feeding the Meta, a branch of the Orinoco.",
+   "approx": true,
+   "via": {
+    "higuerote": [
+     [
+      -66.8,
+      10.0
+     ],
+     [
+      -68.8,
+      8.6
+     ],
+     [
+      -71.2,
+      6.6
+     ]
+    ]
+   },
+   "named": [
+    "c011-p0091",
+    "c023-h",
+    "c025-p0007",
+    "c027-p0006",
+    "c033-p0032"
+   ],
+   "first": "c011-p0091"
+  },
+  {
+   "id": "bogota",
+   "name": "Santa Fe de Bogota",
+   "lat": 4.6,
+   "lon": -74.075,
+   "region": "main",
+   "about": "The Spanish capital in the Andes.",
+   "named": [
+    "c023-p0036",
+    "c025-p0003",
+    "c026-p0141"
+   ],
+   "first": "c023-p0036"
+  },
+  {
+   "id": "magdalena",
+   "name": "Magdalena River",
+   "lat": 5.2,
+   "lon": -74.74,
+   "region": "main",
+   "about": "The great river flowing north to the Caribbean.",
+   "approx": true,
+   "via": {
+    "bogota": [
+     [
+      -74.4,
+      5.0
+     ]
+    ]
+   },
+   "named": [
+    "c025-p0003",
+    "c026-p0191",
+    "c027-p0071"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "santamarta",
+   "name": "Santa Marta",
+   "lat": 11.245,
+   "lon": -74.205,
+   "region": "main",
+   "about": "A Spanish port under the snowy Sierra.",
+   "via": {
+    "magdalena": [
+     [
+      -74.6,
+      6.6
+     ],
+     [
+      -73.9,
+      8.2
+     ],
+     [
+      -74.8,
+      9.4
+     ],
+     [
+      -74.85,
+      11.1
+     ],
+     [
+      -74.5,
+      11.2
+     ]
+    ]
+   },
+   "named": [
+    "c019-p0075",
+    "c026-p0004"
+   ],
+   "first": "c019-p0075"
+  },
+  {
+   "id": "cabovelo",
+   "name": "Cabo de la Vela",
+   "lat": 12.2,
+   "lon": -72.17,
+   "region": "main",
+   "about": "A cape on the Guajira peninsula.",
+   "via": {
+    "santamarta": [
+     [
+      -73.5,
+      11.6
+     ]
+    ]
+   },
+   "named": [
+    "c026-p0282"
+   ],
+   "first": "c026-p0282"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "clovelly"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "clovelly"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "marsland"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "stow"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "smerwick"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "smerwick"
+  },
+  {
+   "at": "c011-p0087",
+   "kind": "mention",
+   "place": "newfoundland"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c013-p0058",
+   "kind": "mention",
+   "place": "azores"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "okehampton"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "deptford"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "barbados"
+  },
+  {
+   "at": "c017-p0005",
+   "kind": "route",
+   "route": [
+    "bideford",
+    "barbados"
+   ],
+   "label": "The Rose crosses the Atlantic"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "margarita"
+  },
+  {
+   "at": "c018-p0004",
+   "kind": "route",
+   "route": [
+    "barbados",
+    "margarita"
+   ],
+   "label": "To the pearl island"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "laguayra"
+  },
+  {
+   "at": "c019-p0005",
+   "kind": "route",
+   "route": [
+    "margarita",
+    "laguayra"
+   ],
+   "label": "Along the Main to La Guayra"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "higuerote"
+  },
+  {
+   "at": "c020-p0198",
+   "kind": "route",
+   "route": [
+    "laguayra",
+    "higuerote"
+   ],
+   "label": "East to Higuerote"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "higuerote"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "cartagena"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "meta"
+  },
+  {
+   "at": "c023-p0003",
+   "kind": "route",
+   "route": [
+    "higuerote",
+    "meta"
+   ],
+   "label": "Overland into the interior"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "meta"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "magdalena"
+  },
+  {
+   "at": "c025-p0003",
+   "kind": "route",
+   "route": [
+    "meta",
+    "bogota",
+    "magdalena"
+   ],
+   "label": "Toward the gold road"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "santamarta"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "route",
+   "route": [
+    "magdalena",
+    "santamarta"
+   ],
+   "label": "Down the Magdalena"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "sargasso"
+  },
+  {
+   "at": "c027-p0015",
+   "kind": "route",
+   "route": [
+    "santamarta",
+    "cabovelo",
+    "sargasso"
+   ],
+   "label": "Sailing north"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c028-h",
+   "kind": "route",
+   "route": [
+    "sargasso",
+    "bideford"
+   ],
+   "label": "Home"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "bideford"
+  },
+  {
+   "at": "c029-p0053",
+   "kind": "mention",
+   "place": "cadiz"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "plymouth"
+  },
+  {
+   "at": "c030-h",
+   "kind": "route",
+   "route": [
+    "bideford",
+    "plymouth"
+   ],
+   "label": "The Vengeance joins the fleet"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c031-p0004",
+   "kind": "route",
+   "route": [
+    "plymouth",
+    "portland",
+    "calais",
+    "gravelines"
+   ],
+   "label": "The Armada fight up the Channel"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "orkney"
+  },
+  {
+   "at": "c032-p0009",
+   "kind": "route",
+   "route": [
+    "gravelines",
+    "orkney"
+   ],
+   "label": "The chase north"
+  },
+  {
+   "at": "c032-p0096",
+   "kind": "route",
+   "route": [
+    "orkney",
+    "lundy"
+   ],
+   "label": "Round Britain to Lundy"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "appledore"
+  }
+ ]
+}

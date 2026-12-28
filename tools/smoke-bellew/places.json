@@ -1,0 +1,784 @@
+{
+ "id": "places",
+ "title": "The Klondike trail",
+ "description": "Smoke’s way from San Francisco over the Chilkoot to Dawson, and out into the country beyond.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap, and places the story invents or leaves vague are placed by guess; route lines join stops and do not follow the actual trail or river.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "London",
+ "start": "san-francisco",
+ "view": {
+  "center": [
+   -137,
+   62
+  ],
+  "zoom": 4.6,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "outside",
+   "Outside",
+   [
+    "outside"
+   ]
+  ],
+  [
+   "chilkoot",
+   "The Chilkoot Trail",
+   [
+    "chilkoot"
+   ]
+  ],
+  [
+   "lakes",
+   "Lakes and rapids",
+   [
+    "lakes"
+   ]
+  ],
+  [
+   "yukon",
+   "On the Yukon",
+   [
+    "yukon"
+   ]
+  ],
+  [
+   "klondike",
+   "Around Dawson",
+   [
+    "klondike"
+   ]
+  ],
+  [
+   "backcountry",
+   "The back country",
+   [
+    "backcountry"
+   ]
+  ],
+  [
+   "north",
+   "The far country",
+   [
+    "north"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "san-francisco",
+   "name": "San Francisco",
+   "lat": 37.775,
+   "lon": -122.419,
+   "region": "outside",
+   "names": [
+    "San Francisco"
+   ],
+   "about": "Kit’s home city.",
+   "major": true
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "lat": 47.606,
+   "lon": -122.332,
+   "region": "outside",
+   "names": [
+    "Seattle"
+   ],
+   "about": "A chief port for the gold rush."
+  },
+  {
+   "id": "dyea",
+   "name": "Dyea",
+   "lat": 59.505,
+   "lon": -135.357,
+   "region": "chilkoot",
+   "names": [
+    "Dyea"
+   ],
+   "about": "Alaskan beach where the Chilkoot Trail began.",
+   "major": true
+  },
+  {
+   "id": "finnegan",
+   "name": "Finnegan’s Crossing",
+   "lat": 59.55,
+   "lon": -135.345,
+   "region": "chilkoot",
+   "names": [
+    "Finnegan’s Crossing"
+   ],
+   "about": "A river crossing on the lower trail.",
+   "approx": true
+  },
+  {
+   "id": "canyon",
+   "name": "The Canyon",
+   "lat": 59.605,
+   "lon": -135.33,
+   "region": "chilkoot",
+   "names": [
+    "Canyon"
+   ],
+   "about": "Foot-logs cross the water at its mouth.",
+   "approx": true
+  },
+  {
+   "id": "chilkoot",
+   "name": "Chilkoot Pass",
+   "lat": 59.693,
+   "lon": -135.236,
+   "region": "chilkoot",
+   "names": [
+    "Chilkoot",
+    "Chilcoot"
+   ],
+   "about": "The steep summit between coast and interior.",
+   "major": true
+  },
+  {
+   "id": "crater-lake",
+   "name": "Crater Lake",
+   "lat": 59.708,
+   "lon": -135.215,
+   "region": "chilkoot",
+   "names": [
+    "Crater Lake"
+   ],
+   "about": "Lake just below the summit."
+  },
+  {
+   "id": "happy-camp",
+   "name": "Happy Camp",
+   "lat": 59.73,
+   "lon": -135.175,
+   "region": "chilkoot",
+   "names": [
+    "Happy Camp"
+   ],
+   "about": "First camp with scrub trees."
+  },
+  {
+   "id": "long-lake",
+   "name": "Long Lake",
+   "lat": 59.743,
+   "lon": -135.15,
+   "region": "chilkoot",
+   "names": [
+    "Long Lake"
+   ],
+   "about": "A lake on the way down to Linderman.",
+   "approx": true
+  },
+  {
+   "id": "deep-lake",
+   "name": "Deep Lake",
+   "lat": 59.757,
+   "lon": -135.132,
+   "region": "chilkoot",
+   "names": [
+    "Deep Lake"
+   ],
+   "about": "A deep basin of glacial water."
+  },
+  {
+   "id": "linderman",
+   "name": "Lake Linderman",
+   "lat": 59.79,
+   "lon": -135.1,
+   "region": "lakes",
+   "names": [
+    "Linderman"
+   ],
+   "about": "Where stampeders built boats. Now spelled Lindeman.",
+   "major": true
+  },
+  {
+   "id": "bennett",
+   "name": "Lake Bennett",
+   "lat": 59.95,
+   "lon": -134.93,
+   "region": "lakes",
+   "names": [
+    "Lake Bennett"
+   ],
+   "about": "The next lake down the chain."
+  },
+  {
+   "id": "windy-arm",
+   "name": "Windy Arm",
+   "lat": 60.07,
+   "lon": -134.45,
+   "region": "lakes",
+   "names": [
+    "Windy Arm"
+   ],
+   "about": "A gusty arm of Tagish Lake."
+  },
+  {
+   "id": "box-canyon",
+   "name": "Box Canyon",
+   "lat": 60.667,
+   "lon": -135.033,
+   "region": "lakes",
+   "names": [
+    "Box Canyon"
+   ],
+   "about": "Miles Canyon on the Yukon."
+  },
+  {
+   "id": "white-horse",
+   "name": "White Horse Rapids",
+   "lat": 60.73,
+   "lon": -135.08,
+   "region": "lakes",
+   "names": [
+    "White Horse"
+   ],
+   "about": "Dangerous rapids, now under a dam reservoir.",
+   "major": true
+  },
+  {
+   "id": "laberge",
+   "name": "Lake Laberge",
+   "lat": 61.18,
+   "lon": -135.2,
+   "region": "lakes",
+   "names": [
+    "Lake Labarge"
+   ],
+   "about": "Forty miles of still water."
+  },
+  {
+   "id": "hootalinqua",
+   "name": "Hootalinqua River",
+   "lat": 61.59,
+   "lon": -134.9,
+   "region": "yukon",
+   "names": [
+    "Hootalinqua"
+   ],
+   "about": "Today’s Teslin River."
+  },
+  {
+   "id": "big-salmon",
+   "name": "Big Salmon River",
+   "lat": 61.88,
+   "lon": -134.92,
+   "region": "yukon",
+   "names": [
+    "Big and Little Salmon"
+   ],
+   "about": "A tributary of the Yukon."
+  },
+  {
+   "id": "little-salmon",
+   "name": "Little Salmon River",
+   "lat": 62.055,
+   "lon": -135.72,
+   "region": "yukon",
+   "names": [
+    "Little Salmon"
+   ],
+   "about": "A tributary of the Yukon."
+  },
+  {
+   "id": "white-river",
+   "name": "White River",
+   "lat": 63.19,
+   "lon": -139.58,
+   "region": "yukon",
+   "names": [
+    "White River"
+   ],
+   "about": "A silty tributary from the west."
+  },
+  {
+   "id": "stewart",
+   "name": "Stewart River",
+   "lat": 63.3,
+   "lon": -139.43,
+   "region": "yukon",
+   "names": [
+    "Stewart River"
+   ],
+   "about": "A great eastern tributary."
+  },
+  {
+   "id": "sixty-mile",
+   "name": "Sixty Mile",
+   "lat": 63.58,
+   "lon": -139.76,
+   "region": "yukon",
+   "names": [
+    "Sixty Mile"
+   ],
+   "about": "A trading post on the Yukon."
+  },
+  {
+   "id": "indian-river",
+   "name": "Indian River",
+   "lat": 63.77,
+   "lon": -139.68,
+   "region": "klondike",
+   "names": [
+    "Indian River"
+   ],
+   "about": "A creek system south of the Klondike."
+  },
+  {
+   "id": "dawson",
+   "name": "Dawson",
+   "lat": 64.061,
+   "lon": -139.432,
+   "region": "klondike",
+   "names": [
+    "Dawson"
+   ],
+   "about": "The boom town at the mouth of the Klondike.",
+   "major": true
+  },
+  {
+   "id": "klondike-city",
+   "name": "Klondike City",
+   "lat": 64.047,
+   "lon": -139.442,
+   "region": "klondike",
+   "names": [
+    "Klondike City"
+   ],
+   "about": "Across the Klondike River from Dawson."
+  },
+  {
+   "id": "tra-lee",
+   "name": "Tra-Lee",
+   "lat": 64.063,
+   "lon": -139.462,
+   "region": "klondike",
+   "names": [
+    "Tra-Lee"
+   ],
+   "about": "A town-site across the Yukon from Dawson.",
+   "approx": true
+  },
+  {
+   "id": "squaw-creek",
+   "name": "Squaw Creek",
+   "lat": 63.72,
+   "lon": -139.78,
+   "region": "klondike",
+   "names": [
+    "Squaw Creek"
+   ],
+   "about": "A creek thirty miles up the Yukon from Dawson.",
+   "approx": true
+  },
+  {
+   "id": "mono-creek",
+   "name": "Mono Creek",
+   "lat": 62.95,
+   "lon": -139.55,
+   "region": "klondike",
+   "names": [
+    "Mono Creek",
+    "Mono"
+   ],
+   "about": "A creek 110 miles from Dawson by trail; placed by guess.",
+   "approx": true
+  },
+  {
+   "id": "mcquestion",
+   "name": "McQuestion River",
+   "lat": 63.6,
+   "lon": -137.3,
+   "region": "backcountry",
+   "names": [
+    "McQuestion"
+   ],
+   "about": "A branch of the Stewart."
+  },
+  {
+   "id": "two-cabins",
+   "name": "Two Cabins",
+   "lat": 63.65,
+   "lon": -136.8,
+   "region": "backcountry",
+   "names": [
+    "Two Cabins"
+   ],
+   "about": "A camp up the McQuestion; placed by guess.",
+   "approx": true
+  },
+  {
+   "id": "surprise-lake",
+   "name": "Surprise Lake",
+   "lat": 63.3,
+   "lon": -136.9,
+   "region": "backcountry",
+   "names": [
+    "Surprise Lake"
+   ],
+   "about": "A legendary lake; the story’s own, placed by guess.",
+   "approx": true
+  },
+  {
+   "id": "forty-mile",
+   "name": "Forty Mile",
+   "lat": 64.425,
+   "lon": -140.53,
+   "region": "yukon",
+   "names": [
+    "Forty Mile"
+   ],
+   "about": "An older mining town downriver from Dawson."
+  },
+  {
+   "id": "circle",
+   "name": "Circle City",
+   "lat": 65.826,
+   "lon": -144.06,
+   "region": "yukon",
+   "names": [
+    "Circle City",
+    "Circle"
+   ],
+   "about": "A mining town on the Yukon in Alaska."
+  },
+  {
+   "id": "snass-country",
+   "name": "Snass’s hunting grounds",
+   "lat": 65.0,
+   "lon": -132.8,
+   "region": "north",
+   "names": [
+    "Snass"
+   ],
+   "about": "The story’s own country; placed by guess.",
+   "approx": true
+  },
+  {
+   "id": "klondike-head",
+   "name": "Upper Klondike",
+   "lat": 64.3,
+   "lon": -137.6,
+   "region": "north",
+   "names": [
+    "Klondike"
+   ],
+   "about": "The upper reaches of the Klondike River.",
+   "approx": true
+  },
+  {
+   "id": "point-barrow",
+   "name": "Point Barrow",
+   "lat": 71.39,
+   "lon": -156.48,
+   "region": "outside",
+   "names": [
+    "Point Barrow"
+   ],
+   "about": "The northernmost point of Alaska."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "san-francisco"
+  ]
+ ],
+ "routes": [
+  [
+   1,
+   "Kit Bellew landed through the madness",
+   [
+    "san-francisco",
+    "dyea"
+   ],
+   "By steamer to Alaska"
+  ],
+  [
+   1,
+   "Up to Finnegan’s Crossing they had managed",
+   [
+    "dyea",
+    "finnegan"
+   ],
+   "Up the Dyea Valley"
+  ],
+  [
+   1,
+   "across the foot-logs at the mouth of the Canyon",
+   [
+    "finnegan",
+    "canyon"
+   ],
+   "Across the Canyon"
+  ],
+  [
+   1,
+   "reached the crest of the divide in the thick",
+   [
+    "canyon",
+    "chilkoot"
+   ],
+   "Over the Chilkoot"
+  ],
+  [
+   1,
+   "Over the ice-scoured rocks and above the timber-line",
+   [
+    "chilkoot",
+    "crater-lake",
+    "happy-camp"
+   ],
+   "Down to the first scrub pines"
+  ],
+  [
+   1,
+   "The last pack, from Long Lake to Linderman",
+   [
+    "happy-camp",
+    "deep-lake",
+    "long-lake",
+    "linderman"
+   ],
+   "To Lake Linderman"
+  ],
+  [
+   2,
+   "Between Linderman and Lake Bennett was a portage",
+   [
+    "linderman",
+    "bennett",
+    "windy-arm"
+   ],
+   "Down the lakes"
+  ],
+  [
+   2,
+   "They came to the rapids; first, the Box Canyon",
+   [
+    "windy-arm",
+    "box-canyon",
+    "white-horse"
+   ],
+   "Through the rapids"
+  ],
+  [
+   2,
+   "The trail by water crossed Lake Labarge",
+   [
+    "white-horse",
+    "laberge"
+   ],
+   "Across Lake Laberge"
+  ],
+  [
+   2,
+   "As they passed the mouths of the Hootalinqua",
+   [
+    "laberge",
+    "hootalinqua",
+    "big-salmon",
+    "little-salmon",
+    "white-river",
+    "stewart",
+    "dawson"
+   ],
+   "Down the Yukon to Dawson"
+  ],
+  [
+   3,
+   "By the time they reached the main street",
+   [
+    "dawson",
+    "squaw-creek"
+   ],
+   "The stampede up the Yukon"
+  ],
+  [
+   5,
+   "A week later, Smoke found himself among",
+   [
+    "dawson",
+    "indian-river",
+    "surprise-lake"
+   ],
+   "South over the divides"
+  ],
+  [
+   5,
+   "As he turned down the McQuestion",
+   [
+    "surprise-lake",
+    "mcquestion",
+    "two-cabins"
+   ],
+   "Down to Two Cabins"
+  ],
+  [
+   6,
+   "By the light of the fire, as the sled leaped",
+   [
+    "mono-creek",
+    "white-river",
+    "stewart",
+    "sixty-mile",
+    "klondike-city",
+    "dawson"
+   ],
+   "The race to Dawson"
+  ],
+  [
+   7,
+   "In the early spring he and Shorty had come up",
+   [
+    "dawson",
+    "stewart",
+    "surprise-lake"
+   ],
+   "Back to Surprise Lake"
+  ],
+  [
+   12,
+   "In six days they gained and crossed",
+   [
+    "mcquestion",
+    "snass-country"
+   ],
+   "North with Snass’s young men"
+  ],
+  [
+   12,
+   "Three days, with no further food, he fought west",
+   [
+    "snass-country",
+    "klondike-head"
+   ],
+   "West toward the Klondike"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "we’ll be in San Francisco in a week",
+   "san-francisco"
+  ],
+  [
+   1,
+   "business in Seattle, and who had then",
+   "seattle"
+  ],
+  [
+   1,
+   "Kit Bellew landed through the madness",
+   "dyea"
+  ],
+  [
+   1,
+   "across Chilkoot. It was a portage",
+   "chilkoot"
+  ],
+  [
+   1,
+   "Up to Finnegan’s Crossing they had managed",
+   "finnegan"
+  ],
+  [
+   1,
+   "the trail ran around Crater Lake",
+   "crater-lake"
+  ],
+  [
+   1,
+   "The last pack, from Long Lake to Linderman",
+   "linderman"
+  ],
+  [
+   2,
+   "Between Linderman and Lake Bennett",
+   "bennett"
+  ],
+  [
+   2,
+   "At Windy Arm, Stine arbitrarily",
+   "windy-arm"
+  ],
+  [
+   2,
+   "The Box Canyon was adequately named",
+   "box-canyon"
+  ],
+  [
+   2,
+   "the dread Mane of the White Horse",
+   "white-horse"
+  ],
+  [
+   2,
+   "The trail by water crossed Lake Labarge",
+   "laberge"
+  ],
+  [
+   2,
+   "We’ll be the last boat this year",
+   "dawson"
+  ],
+  [
+   3,
+   "You know Squaw Creek?",
+   "squaw-creek"
+  ],
+  [
+   5,
+   "Two Cabins, no less mythical",
+   "two-cabins"
+  ],
+  [
+   5,
+   "Blindly, he had found Surprise Lake",
+   "surprise-lake"
+  ],
+  [
+   6,
+   "Fifteen miles they were to carry him",
+   "white-river"
+  ],
+  [
+   6,
+   "beside the trading-post at Sixty Mile",
+   "sixty-mile"
+  ],
+  [
+   6,
+   "round the bluff at Klondike City",
+   "klondike-city"
+  ],
+  [
+   10,
+   "just freighted in from Forty Mile",
+   "forty-mile"
+  ],
+  [
+   11,
+   "henceforth to be known as the town-site of Tra-Lee",
+   "tra-lee"
+  ],
+  [
+   12,
+   "deserted the whaleship at Point Barrow",
+   "point-barrow"
+  ]
+ ]
+}
