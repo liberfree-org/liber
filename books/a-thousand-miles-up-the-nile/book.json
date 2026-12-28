@@ -178,10 +178,26 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "85 wood engravings after Edwards’s own drawings, each shown beside the passage it pictures. The picture button lights up when a page has one.",
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Who the travelers were, what has been learned since, and which temples have moved, in a line or two each.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Amelia Edwards does it: the jokes, the sudden silences, and the holiday that turns into a cause. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -202,18 +218,20 @@
       "on": true
     },
     {
-      "id": "plates",
-      "file": "layers/plates.json",
-      "title": "Pictures",
-      "about": "85 wood engravings after Edwards’s own drawings, each shown beside the passage it pictures. The picture button lights up when a page has one.",
-      "on": true
-    },
-    {
       "id": "glossary",
       "kind": "wiki",
       "file": "layers/glossary.json",
       "title": "Glossary",
       "about": "Boats, temple words, and titles (dahabeeyah, dragoman, pylon), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "comparison",
+      "file": "layers/comparison.json",
+      "title": "Belzoni was here first",
+      "kind": "notes",
+      "about": "What Giovanni Belzoni wrote in the same places more than fifty years earlier, from Discoveries in Egypt and Nubia, the book before this one on the Into Egypt path.",
       "ai": true,
       "on": false
     },

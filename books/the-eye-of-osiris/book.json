@@ -10,7 +10,7 @@
   ],
   "language": "en-US",
   "published": "1911",
-  "edition": "2026-12-27",
+  "edition": "2026-12-28",
   "rights": "public-domain",
   "source": "https://standardebooks.org/ebooks/r-austin-freeman/the-eye-of-osiris",
   "cover": "images/cover.jpg",
@@ -147,10 +147,27 @@
   ],
   "layers": [
     {
+      "id": "plates",
+      "file": "layers/plates.json",
+      "title": "Pictures",
+      "about": "13 pictures: mummies, amulets, and jars like those in the story, and the London it walks through.",
+      "ai": false,
+      "on": true
+    },
+    {
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
       "about": "Notes on Egyptology, wills and the law, and Edwardian London.",
+      "ai": true,
+      "on": false
+    },
+    {
+      "id": "analysis",
+      "file": "layers/analysis.json",
+      "title": "Analysis",
+      "kind": "notes",
+      "about": "How Freeman plays fair and still fools you: the jokes, the admiring narrator, and the exact words. Nothing here gives the answer away. Tap the underlined words.",
       "ai": true,
       "on": false
     },
@@ -209,6 +226,10 @@
       "title": "Text"
     },
     {
+      "file": "media-pictures.html",
+      "title": "Pictures"
+    },
+    {
       "file": "media-audio.html",
       "title": "Audio"
     },
@@ -241,6 +262,10 @@
       "title": "Glossary"
     },
     {
+      "file": "illustrations.html",
+      "title": "Pictures"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -252,5 +277,6 @@
       "file": "end-bookstream.html",
       "title": "Bookstream"
     }
-  ]
+  ],
+  "layout": "facing"
 }

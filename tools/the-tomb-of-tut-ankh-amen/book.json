@@ -1,10 +1,26 @@
 {
  "layers": [
   {
+   "id": "plates",
+   "file": "layers/plates.json",
+   "title": "Pictures",
+   "about": "The eighty photographs of the 1923 edition, each shown beside the passage it pictures. The picture button lights up when a page has one.",
+   "on": true
+  },
+  {
    "id": "notes",
    "file": "layers/notes.json",
    "title": "Notes",
    "about": "The people, the objects, and what has been learned since 1923, explained in a line or two.",
+   "ai": true,
+   "on": false
+  },
+  {
+   "id": "analysis",
+   "file": "layers/analysis.json",
+   "title": "Analysis",
+   "kind": "notes",
+   "about": "How Carter builds the most famous discovery in archaeology into a story: the dates, the doubts, the pauses, and the dry jokes. Tap the underlined words.",
    "ai": true,
    "on": false
   },
@@ -25,13 +41,6 @@
    "on": true
   },
   {
-   "id": "plates",
-   "file": "layers/plates.json",
-   "title": "Pictures",
-   "about": "The eighty photographs of the 1923 edition, each shown beside the passage it pictures. The picture button lights up when a page has one.",
-   "on": true
-  },
-  {
    "id": "glossary",
    "kind": "wiki",
    "file": "layers/glossary.json",
@@ -39,6 +48,13 @@
    "about": "Words of ancient Egypt and of the excavator’s trade (cartouche, faience, sistrum), explained where they first appear on a page.",
    "ai": true,
    "on": false
+  },
+  {
+   "id": "audio",
+   "file": "layers/audio.json",
+   "title": "Read to me",
+   "about": "Availle’s LibriVox recording, in step with the page. Your device’s voice where there is none.",
+   "kind": "audio"
   }
  ],
  "extras": [
@@ -62,14 +78,5 @@
    "file": "illustrations.html",
    "title": "Pictures"
   }
- ],
- "layout": "facing",
- "today": "world",
- "_about": [
-  "This is a Liber book: plain web pages you can read in any browser, keep forever, and share freely. No app, no account, no DRM.",
-  "<strong>Text.</strong> Howard Carter and A. C. Mace, <cite>The Tomb of Tut-ankh-Amen</cite>, first published 1923. The text of the first volume (London: Cassell, 1923), read from three scans of that printing and one of the New York printing at the Internet Archive, compared word by word and corrected against the page images. The names printed with raised dots (Tut·ankh·Amen) have hyphens here. The authors’ footnotes are on the Notes page. The printed list of plates and index are left out, with the sketch-plan of the tomb and the facsimile of a workman’s letter, whose rights we have not finished checking. <a href=\"https://archive.org/details/in.ernet.dli.2015.77344\">See it at the Internet Archive</a>.",
-  "<strong>Layers.</strong> Everything extra sits on top of the text in separate files and never changes it. Turn layers on and off with the settings button. The illustrations: Photographs by Harry Burton of the Metropolitan Museum of Art, and one by F. J. Mortimer, from The Tomb of Tut-ankh-Amen (New York: George H. Doran, 1923). Scan from the Internet Archive. Public domain. Captions follow the book’s own list of plates. The notes, who’s who, timeline and story map were written by Claude, an AI, and are labelled as such (CC BY 4.0). Read to me plays Availle’s LibriVox recording (public domain), streamed from the Internet Archive. The story map draws OpenStreetMap data (© OpenStreetMap contributors, ODbL) via Protomaps, over a Natural Earth coastline (public domain).",
-  "<strong>Rights.</strong> The text is in the public domain. The cover, layout and styling of this edition are by the Liber contributors, licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
-  "<strong>Share.</strong> Every paragraph has a permanent address. Tap <strong>Share</strong> while reading, or select a few words, to send a link that opens the book at that exact line, or a picture of the quote. Learn more at <a href=\"https://liberfree.org\">liberfree.org</a>."
  ]
 }
