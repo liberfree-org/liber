@@ -12,6 +12,11 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, closed]
+  # New books' files are up: deploy again, so they go from "Coming soon" to on sale (store/ready.mjs).
+  workflow_run:
+    workflows: ["Publish books"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +31,7 @@ env:
 
 jobs:
   production:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     concurrency:
       group: store-cloudflare-production
@@ -47,6 +52,8 @@ jobs:
           restore-keys: media-
       - name: Add the reader to every book
         run: node tools/reader-sync.mjs
+      - name: Hold back books whose files aren't uploaded yet
+        run: node --test store/test/ready.test.mjs && node store/ready.mjs
       - name: Build the store (production)
         working-directory: store
         env:
@@ -88,6 +95,8 @@ jobs:
           restore-keys: media-
       - name: Add the reader to every book
         run: node tools/reader-sync.mjs
+      - name: Test the hold on books whose files aren't uploaded yet
+        run: node --test store/test/ready.test.mjs
       - name: Build the store (preview)
         working-directory: store
         env:
