@@ -4,11 +4,9 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkBook } from "../tools/libercheck/node.mjs";
-import { formatText } from "../tools/libercheck/libercheck.mjs";
+import { gate } from "./gate.mjs";
 import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
-import { packTo } from "../tools/liber-pack.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
 import { isOutside, problems } from "./outside.mjs";
@@ -125,18 +123,13 @@ if (!BOOKS_ON_R2) {
 // ---------- 0. pack every .liber here (they're build outputs, not committed), then the libercheck gate:
 // Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
-  const failed = [];
-  for (const b of ourBooks) {
-    const liber = join(dist, b.slug + ".liber");
-    packTo(join(booksDir, b.slug), liber);
-    const { reports } = await checkBook(join(booksDir, b.slug), { liber, lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
-    for (const r of reports) if (r.status === "fail") failed.push(formatText(r));
-  }
+  const t = Date.now();
+  const failed = await gate(ourBooks.map((b) => b.slug), { booksDir, idsDir: join(here, "..", "catalog", "ids"), dist });
   if (failed.length) {
     console.error("libercheck: not publishing. These books fail the Liber spec:\n\n" + failed.join("\n\n"));
     process.exit(1);
   }
-  console.log(`libercheck: ${ourBooks.length} books pass.`);
+  console.log(`libercheck: ${ourBooks.length} books pass (${((Date.now() - t) / 1000).toFixed(0)} s).`);
 }
 }
 // Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
