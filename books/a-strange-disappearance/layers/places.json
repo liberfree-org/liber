@@ -1,0 +1,265 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "New York’s streets and riverfronts, and the road north to Vermont.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "second",
+ "trail": false,
+ "author": "Green",
+ "view": {
+  "center": [
+   -73.3,
+   42.1
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "second",
+   "name": "Second Avenue",
+   "lat": 40.732,
+   "lon": -73.985,
+   "region": "City",
+   "about": "The street of Mr. Blake’s mansion. The book gives no house number, so the spot is approximate.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0012",
+    "c004-p0022",
+    "c008-p0046"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham Square",
+   "lat": 40.714,
+   "lon": -73.998,
+   "region": "City",
+   "about": "A crowded square at the foot of the Bowery, in one of the city’s poorer districts.",
+   "zoom": 7,
+   "named": [
+    "c006-p0001"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "pier",
+   "name": "East River at Fiftieth Street",
+   "lat": 40.754,
+   "lon": -73.962,
+   "region": "City",
+   "about": "Waterfront on the East River, where the police are called one day.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c009-p0008",
+    "c014-p0016"
+   ],
+   "first": "c009-p0008"
+  },
+  {
+   "id": "hoboken",
+   "name": "Hoboken",
+   "lat": 40.744,
+   "lon": -74.032,
+   "region": "City",
+   "about": "A New Jersey town across the Hudson from Manhattan.",
+   "zoom": 7,
+   "named": [
+    "c015-p0007"
+   ],
+   "first": "c015-p0007"
+  },
+  {
+   "id": "williamsburgh",
+   "name": "Williamsburgh",
+   "lat": 40.714,
+   "lon": -73.957,
+   "region": "City",
+   "about": "A district of Brooklyn across the East River, spelled with an h at the time.",
+   "zoom": 7,
+   "named": [
+    "c015-p0014"
+   ],
+   "first": "c015-p0014"
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 42.728,
+   "lon": -73.692,
+   "region": "North",
+   "about": "A city on the upper Hudson in New York State.",
+   "zoom": 7,
+   "named": [
+    "c007-p0039",
+    "c011-p0038",
+    "c012-p0037",
+    "c013-p0007"
+   ],
+   "first": "c007-p0039"
+  },
+  {
+   "id": "lakegeorge",
+   "name": "Lake George",
+   "lat": 43.426,
+   "lon": -73.712,
+   "region": "North",
+   "about": "A long lake in the Adirondack foothills, a popular resort.",
+   "zoom": 7,
+   "named": [
+    "c011-p0013"
+   ],
+   "first": "c011-p0013"
+  },
+  {
+   "id": "rutland",
+   "name": "Rutland",
+   "lat": 43.611,
+   "lon": -72.973,
+   "region": "North",
+   "about": "A Vermont town whose bank and newspaper come into the story.",
+   "zoom": 7,
+   "named": [
+    "c007-p0021"
+   ],
+   "first": "c007-p0021"
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 42.975,
+   "lon": -72.522,
+   "region": "North",
+   "about": "The Vermont station where travelers leave the train. The book puts it in the north of the state; the real Putney is in the southeast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0006",
+    "c007-p0001"
+   ],
+   "first": "c006-p0006"
+  },
+  {
+   "id": "melville",
+   "name": "Melville",
+   "lat": 43.05,
+   "lon": -72.6,
+   "region": "North",
+   "about": "A Vermont village with a public house, apparently invented. It is placed roughly, within reach of Putney.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c007-p0003",
+    "c012-p0037"
+   ],
+   "first": "c007-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "second"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "chatham"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "scene",
+   "place": "putney"
+  },
+  {
+   "at": "c006-p0006",
+   "kind": "route",
+   "route": [
+    "second",
+    "putney"
+   ],
+   "label": "North by the Hudson River Railroad"
+  },
+  {
+   "at": "c007-p0007",
+   "kind": "scene",
+   "place": "melville"
+  },
+  {
+   "at": "c007-p0028",
+   "kind": "mention",
+   "place": "rutland"
+  },
+  {
+   "at": "c007-p0039",
+   "kind": "mention",
+   "place": "troy"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "second"
+  },
+  {
+   "at": "c009-p0008",
+   "kind": "mention",
+   "place": "pier"
+  },
+  {
+   "at": "c011-p0013",
+   "kind": "scene",
+   "place": "lakegeorge"
+  },
+  {
+   "at": "c011-p0014",
+   "kind": "scene",
+   "place": "melville"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "second"
+  },
+  {
+   "at": "c015-p0007",
+   "kind": "mention",
+   "place": "hoboken"
+  },
+  {
+   "at": "c015-p0014",
+   "kind": "mention",
+   "place": "williamsburgh"
+  }
+ ]
+}

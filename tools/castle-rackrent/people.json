@@ -5,7 +5,7 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The Rackrents who own the castle in turn, the Quirks who serve them, and the families they marry into. Tap a name to read where that person first appears.",
+ "lede": "The Rackrents who own the castle in turn, the Quirks who serve them, and their neighbors. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "rackrent",
@@ -23,15 +23,14 @@
   },
   {
    "id": "wives",
-   "title": "The Rackrent wives",
+   "title": "Married into the family",
    "place": "Castle Rackrent",
    "parents": [],
    "children": [
     "skinflint",
-    "ladykit",
-    "isabella"
+    "ladykit"
    ],
-   "note": "Each master marries once, and each wife brings her own fortune and her own troubles.",
+   "note": "Women whose money matters a great deal at Castle Rackrent.",
    "also": []
   },
   {
@@ -42,11 +41,11 @@
     "thady"
    ],
    "children": [
-    "jason",
-    "judy"
+    "jason"
    ],
    "note": "Thady’s family, tenants rent-free on the estate for generations. Judy is Thady’s great-niece.",
    "also": [
+    "judy",
     "shister"
    ]
   },
@@ -58,9 +57,10 @@
     "oldmoney"
    ],
    "children": [
+    "isabella",
     "capmoney"
    ],
-   "note": "A rich neighbouring family who were friends of the Rackrents in Sir Patrick’s day.",
+   "note": "A rich neighboring family who were friends of the Rackrents in Sir Patrick’s day.",
    "also": []
   },
   {
@@ -71,11 +71,27 @@
    "children": [
     "jane"
    ],
-   "note": "Servants who come with the new mistress.",
+   "note": "A lady’s maid.",
    "also": []
   }
  ],
- "marriages": [],
+ "marriages": [
+  {
+   "a": "murtagh",
+   "b": "skinflint",
+   "ch": 2
+  },
+  {
+   "a": "kit",
+   "b": "ladykit",
+   "ch": 2
+  },
+  {
+   "a": "condy",
+   "b": "isabella",
+   "ch": 3
+  }
+ ],
  "people": [
   {
    "id": "thady",
@@ -120,7 +136,7 @@
    "names": [
     "shister"
    ],
-   "about": "An old woman skilled at nursing, who helps Thady at the Lodge."
+   "about": "An old woman who is very handy and skillful at nursing the sick."
   },
   {
    "id": "patrick",
@@ -162,7 +178,7 @@
     "Sir Conolly",
     "Condy"
    ],
-   "about": "A distant cousin and Thady’s favourite, easygoing and beloved in the county, but hopeless with money."
+   "about": "A distant cousin and Thady’s favorite, easygoing and beloved in the county, but hopeless with money."
   },
   {
    "id": "skinflint",
@@ -170,33 +186,35 @@
    "family": "wives",
    "names": [
     "Lady Skinflint",
-    "Skinflints",
-    "my lady"
+    "Skinflints"
    ],
-   "about": "Sir Murtagh’s wife, a widow of the Skinflint family, as careful with money as he is."
+   "about": "A lady of the Skinflint family, thrifty, busy, and careful with every penny."
   },
   {
    "id": "ladykit",
    "name": "Lady Rackrent (Sir Kit’s wife)",
    "family": "wives",
+   "in": [
+    "ch-002.html"
+   ],
    "names": [
     "Lady Rackrent",
     "my Lady Rackrent",
     "Jessica"
    ],
-   "about": "The wealthy bride Sir Kit brings home from Bath. Her husband shuts her away over a quarrel."
+   "about": "A wealthy young woman whom Sir Kit meets at Bath, a stranger to Irish ways."
   },
   {
    "id": "isabella",
-   "name": "Isabella Moneygawl (Lady Rackrent)",
-   "family": "wives",
+   "name": "Isabella Moneygawl",
+   "family": "moneygawls",
    "names": [
     "Isabella",
     "Miss Isabella",
     "Bella",
     "Mrs. Isabella"
    ],
-   "about": "The Moneygawls’ youngest daughter, a lover of plays and novels. Sir Condy marries her."
+   "about": "Mr. Moneygawl’s youngest daughter, a lover of plays and novels."
   },
   {
    "id": "jane",
@@ -215,7 +233,7 @@
     "old Mr. Moneygawl",
     "Mr. Moneygawl"
    ],
-   "about": "The master of Mount Juliet’s Town, father of Isabella and a proud man."
+   "about": "The master of Mount Juliet’s Town, a proud man with a large estate."
   },
   {
    "id": "capmoney",
@@ -225,7 +243,7 @@
     "Captain Moneygawl",
     "young captain Moneygawl"
    ],
-   "about": "Isabella’s brother, who rents the Lodge and befriends Sir Condy."
+   "about": "Mr. Moneygawl’s son and heir, who wants to rent the hunting lodge."
   }
  ]
 }

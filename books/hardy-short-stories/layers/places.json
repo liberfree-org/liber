@@ -1,0 +1,606 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Hardy’s Wessex: his invented place names and the real towns, coves, and downs behind them.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the real places behind Hardy’s names follow common identifications, and some are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "casterbridge",
+ "trail": false,
+ "author": "Hardy",
+ "view": {
+  "center": [
+   -2.4,
+   50.85
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "casterbridge",
+   "name": "Casterbridge (Dorchester)",
+   "lat": 50.715,
+   "lon": -2.437,
+   "region": "Dorset",
+   "about": "Hardy’s county town, with its barracks, jail, and market. It is Dorchester.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c007-p0047",
+    "c009-p0001",
+    "c010-p0041",
+    "c013-p0268",
+    "c014-p0182",
+    "c018-p0029",
+    "c022-p0264",
+    "c030-p0002",
+    "c035-p0061",
+    "c036-p0056",
+    "c037-p0053",
+    "c040-p0114",
+    "c042-p0002",
+    "c043-p0022",
+    "c044-p0012"
+   ],
+   "first": "c007-p0047"
+  },
+  {
+   "id": "budmouth",
+   "name": "Budmouth (Weymouth)",
+   "lat": 50.613,
+   "lon": -2.457,
+   "region": "Dorset",
+   "about": "The seaside resort King George III favored: Weymouth, called by its own name in an early story.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0310",
+    "c012-p0136",
+    "c018-p0153",
+    "c028-p0025",
+    "c038-p0079",
+    "c043-p0097"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "maidun",
+   "name": "Mai-Dun (Maiden Castle)",
+   "lat": 50.695,
+   "lon": -2.47,
+   "region": "Dorset",
+   "about": "The vast Iron Age hill fort southwest of Dorchester.",
+   "zoom": 7,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "havenpool",
+   "name": "Havenpool (Poole)",
+   "lat": 50.714,
+   "lon": -1.987,
+   "region": "Dorset",
+   "about": "A port of sailors and the Newfoundland trade: Poole.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c023-p0004",
+    "c033-p0001",
+    "c037-p0001",
+    "c040-p0005"
+   ],
+   "first": "c023-p0004"
+  },
+  {
+   "id": "portbredy",
+   "name": "Port-Bredy (Bridport)",
+   "lat": 50.734,
+   "lon": -2.758,
+   "region": "Dorset",
+   "about": "The rope and flax town of “Fellow-Townsmen”: Bridport.",
+   "zoom": 7,
+   "named": [
+    "c004-p0116",
+    "c014-p0249",
+    "c043-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "cloton",
+   "name": "Cloton (near Beaminster)",
+   "lat": 50.79,
+   "lon": -2.745,
+   "region": "Dorset",
+   "about": "The village of “Destiny and a Blue Cloak,” usually identified with Netherbury, near Beaminster.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0003"
+   ],
+   "first": "c002-p0003"
+  },
+  {
+   "id": "moynton",
+   "name": "Nether-Moynton (Owermoigne)",
+   "lat": 50.672,
+   "lon": -2.329,
+   "region": "Dorset",
+   "about": "The smugglers’ village of “The Distracted Preacher”: Owermoigne.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "lulstead",
+   "name": "Lulstead Cove (Lulworth Cove)",
+   "lat": 50.619,
+   "lon": -2.248,
+   "region": "Dorset",
+   "about": "A sheltered cove where kegs are run ashore: Lulworth Cove.",
+   "zoom": 7,
+   "named": [
+    "c003-p0212"
+   ],
+   "first": "c003-p0212"
+  },
+  {
+   "id": "longpuddle",
+   "name": "Longpuddle (Piddle valley)",
+   "lat": 50.771,
+   "lon": -2.414,
+   "region": "Dorset",
+   "about": "The village of the carrier’s van, placed in the Piddle valley north of Dorchester.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c018-p0001"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "hintock",
+   "name": "King’s-Hintock (Melbury)",
+   "lat": 50.862,
+   "lon": -2.596,
+   "region": "Dorset",
+   "about": "The great house and village drawn from Melbury House and Melbury Osmund.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c009-p0032",
+    "c022-p0002",
+    "c041-p0001"
+   ],
+   "first": "c009-p0032"
+  },
+  {
+   "id": "shottsford",
+   "name": "Shottsford (Blandford Forum)",
+   "lat": 50.857,
+   "lon": -2.163,
+   "region": "Dorset",
+   "about": "A market town on the road to Salisbury: Blandford Forum.",
+   "zoom": 7,
+   "named": [
+    "c007-p0091",
+    "c013-p0266",
+    "c018-p0393",
+    "c023-p0033",
+    "c040-p0114",
+    "c044-p0156"
+   ],
+   "first": "c007-p0091"
+  },
+  {
+   "id": "sherton",
+   "name": "Sherton (Sherborne)",
+   "lat": 50.947,
+   "lon": -2.517,
+   "region": "Dorset",
+   "about": "The town with two castles: Sherborne.",
+   "zoom": 7,
+   "named": [
+    "c008-p0691",
+    "c009-p0098",
+    "c022-p0032",
+    "c028-p0003",
+    "c029-p0002",
+    "c037-p0043"
+   ],
+   "first": "c008-p0691"
+  },
+  {
+   "id": "chalknewton",
+   "name": "Chalk-Newton (Maiden Newton)",
+   "lat": 50.778,
+   "lon": -2.57,
+   "region": "Dorset",
+   "about": "The large parish of “The Grave by the Handpost”: Maiden Newton.",
+   "zoom": 7,
+   "named": [
+    "c002-p0002",
+    "c042-p0001",
+    "c044-p0143"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "melchester",
+   "name": "Melchester (Salisbury)",
+   "lat": 51.069,
+   "lon": -1.795,
+   "region": "Wessex",
+   "about": "The cathedral city of “On the Western Circuit”: Salisbury.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0691",
+    "c013-p0266",
+    "c018-p0393",
+    "c022-p0030",
+    "c023-p0004",
+    "c024-p0002",
+    "c025-p0053",
+    "c035-p0001",
+    "c040-p0114"
+   ],
+   "first": "c008-p0691"
+  },
+  {
+   "id": "wintoncester",
+   "name": "Wintoncester (Winchester)",
+   "lat": 51.061,
+   "lon": -1.313,
+   "region": "Wessex",
+   "about": "The old capital, where Lady Mottisfont’s story begins: Winchester.",
+   "zoom": 7,
+   "named": [
+    "c025-p0002",
+    "c027-p0014",
+    "c035-p0014"
+   ],
+   "first": "c025-h"
+  },
+  {
+   "id": "marlbury",
+   "name": "Marlbury Downs (Marlborough Downs)",
+   "lat": 51.45,
+   "lon": -1.78,
+   "region": "Wessex",
+   "about": "Sheep country in Wiltshire, the setting of “What the Shepherd Saw.”",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c005-p0003"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "fallspark",
+   "name": "Falls-Park (Mells)",
+   "lat": 51.24,
+   "lon": -2.39,
+   "region": "Wessex",
+   "about": "Squire Dornell’s own house, identified with Mells Park in Somerset.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c022-p0013"
+   ],
+   "first": "c022-p0013"
+  },
+  {
+   "id": "toneborough",
+   "name": "Toneborough (Taunton)",
+   "lat": 51.015,
+   "lon": -3.103,
+   "region": "Wessex",
+   "about": "The county town of Somerset: Taunton.",
+   "zoom": 7,
+   "named": [
+    "c008-p0121",
+    "c017-p0007",
+    "c032-p0076"
+   ],
+   "first": "c008-p0121"
+  },
+  {
+   "id": "exonbury",
+   "name": "Exonbury (Exeter)",
+   "lat": 50.724,
+   "lon": -3.528,
+   "region": "Wessex",
+   "about": "The cathedral city of Devon: Exeter.",
+   "zoom": 7,
+   "named": [
+    "c008-p0089",
+    "c017-p0012",
+    "c018-p0362",
+    "c025-p0053",
+    "c027-p0002"
+   ],
+   "first": "c008-p0089"
+  },
+  {
+   "id": "solentsea",
+   "name": "Solentsea (Southsea)",
+   "lat": 50.786,
+   "lon": -1.082,
+   "region": "Wessex",
+   "about": "The watering place of “An Imaginative Woman”: Southsea.",
+   "zoom": 7,
+   "named": [
+    "c038-p0129"
+   ],
+   "first": "c038-h"
+  },
+  {
+   "id": "cliffmartin",
+   "name": "Cliff-Martin (Combe Martin)",
+   "lat": 51.204,
+   "lon": -4.027,
+   "region": "West",
+   "about": "On the wild north coast of Devon, in “The Honourable Laura”: Combe Martin.",
+   "zoom": 7,
+   "named": [
+    "c032-p0117"
+   ],
+   "first": "c032-p0117"
+  },
+  {
+   "id": "penzephyr",
+   "name": "Pen-zephyr (Penzance)",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "West",
+   "about": "The port for the islands in “A Mere Interlude”: Penzance.",
+   "zoom": 7,
+   "named": [
+    "c011-p0020"
+   ],
+   "first": "c011-p0020"
+  },
+  {
+   "id": "lyonesse",
+   "name": "Lyonesse (Isles of Scilly)",
+   "lat": 49.916,
+   "lon": -6.312,
+   "region": "West",
+   "about": "Baptista’s island home: the Isles of Scilly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c011-p0002"
+   ],
+   "first": "c011-p0002"
+  },
+  {
+   "id": "aldbrickham",
+   "name": "Aldbrickham (Reading)",
+   "lat": 51.455,
+   "lon": -0.971,
+   "region": "Beyond",
+   "about": "A town outside Hardy’s Wessex proper: Reading.",
+   "zoom": 7,
+   "named": [
+    "c005-p0003",
+    "c034-p0013"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "Beyond",
+   "about": "Where many of the people go to make their way.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0049",
+    "c004-p0101",
+    "c005-p0003",
+    "c006-p0005",
+    "c008-p0074",
+    "c009-p0233",
+    "c012-p0007",
+    "c013-p0013",
+    "c014-p0215",
+    "c017-p0002",
+    "c018-p0035",
+    "c019-p0046",
+    "c022-p0025",
+    "c023-p0037",
+    "c024-p0057",
+    "c025-p0076",
+    "c027-p0006",
+    "c030-p0058",
+    "c032-p0040",
+    "c034-p0003",
+    "c035-p0006",
+    "c036-p0001",
+    "c037-p0028",
+    "c038-p0137",
+    "c039-p0013",
+    "c040-p0005",
+    "c041-p0052",
+    "c043-p0088",
+    "c044-p0007"
+   ],
+   "first": "c001-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "moynton"
+  },
+  {
+   "at": "c003-p0212",
+   "kind": "scene",
+   "place": "lulstead"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "portbredy"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "marlbury"
+  },
+  {
+   "at": "c008-p0121",
+   "kind": "scene",
+   "place": "exonbury"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "maidun"
+  },
+  {
+   "at": "c011-p0020",
+   "kind": "scene",
+   "place": "penzephyr"
+  },
+  {
+   "at": "c014-p0182",
+   "kind": "scene",
+   "place": "casterbridge"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c017-p0012",
+   "kind": "scene",
+   "place": "exonbury"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "longpuddle"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "hintock"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "wintoncester"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "sherton"
+  },
+  {
+   "at": "c032-p0117",
+   "kind": "scene",
+   "place": "cliffmartin"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "havenpool"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "melchester"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "havenpool"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "solentsea"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "budmouth"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "hintock"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "chalknewton"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "casterbridge"
+  }
+ ]
+}

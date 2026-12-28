@@ -141,7 +141,7 @@
       "id": "notes",
       "file": "layers/notes.json",
       "title": "Notes",
-      "about": "Brazilian words, Rondon’s telegraph commission, the Pantanal, rubber and the River of Doubt, explained in a line or two.",
+      "about": "Brazilian words, Rondon’s telegraph commission, the Pantanal, rubber, and the River of Doubt, explained in a line or two.",
       "ai": true,
       "on": false
     },
@@ -149,7 +149,7 @@
       "id": "people",
       "file": "layers/people.json",
       "title": "Who’s who",
-      "about": "Tap a name to see who they are: the American party, the Brazilian officers and the camaradas.",
+      "about": "Tap a name to see who they are: the American party, the Brazilian officers, and the camaradas.",
       "ai": true,
       "on": false
     },
@@ -157,9 +157,18 @@
       "id": "places",
       "file": "layers/places.json",
       "title": "Story map",
-      "about": "From New York to the Paraguay, across Mato Grosso, down the River of Doubt and the Amazon to Belém. The map button lights up when the story moves or names a place.",
+      "about": "From New York to the Paraguay, across Mato Grosso, down the River of Doubt, and along the Amazon to Belém, on a map that lights up when the story moves or names a place.",
       "ai": true,
       "on": true
+    },
+    {
+      "id": "glossary",
+      "kind": "wiki",
+      "file": "layers/glossary.json",
+      "title": "Glossary",
+      "about": "Brazilian words, forest animals, and travel terms (fazenda, portage, peccary, pium), explained where they first appear on a page.",
+      "ai": true,
+      "on": false
     }
   ],
   "extras": [
@@ -201,7 +210,7 @@
     },
     {
       "file": "people.html",
-      "title": "Characters"
+      "title": "Who’s who"
     },
     {
       "file": "timeline.html",
@@ -216,6 +225,10 @@
       "title": "Illustrations"
     },
     {
+      "file": "glossary.html",
+      "title": "Glossary"
+    },
+    {
       "file": "end-liber.html",
       "title": "Liber"
     },
@@ -228,5 +241,6 @@
       "title": "Bookstream"
     }
   ],
-  "layout": "facing"
+  "layout": "facing",
+  "fiction": false
 }

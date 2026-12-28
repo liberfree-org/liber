@@ -3,8 +3,8 @@
  "kind": "places",
  "id": "places",
  "title": "Story map",
- "description": "From Charing Cross over the Alps and down through Tuscany to Forster’s Monteriano, a town modelled on San Gemignano.",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town of Monteriano is placed roughly.",
+ "description": "From Charing Cross over the Alps and down through Tuscany to Forster’s Monteriano, a town modeled on San Gemignano.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented places, Monteriano and Sawston, are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "london",
@@ -42,6 +42,29 @@
    "first": "c001-h"
   },
   {
+   "id": "sawston",
+   "name": "Sawston",
+   "lat": 51.195,
+   "lon": 0.275,
+   "region": "England",
+   "about": "The Herritons’ small town, within easy reach of London. Forster invented it (it is not the real Sawston near Cambridge); it is often linked with Tonbridge, where he went to school, and is placed there roughly.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0019",
+    "c002-p0003",
+    "c003-p0010",
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0098",
+    "c007-p0006",
+    "c008-p0062",
+    "c010-p0022"
+   ],
+   "first": "c001-p0019"
+  },
+  {
    "id": "folkestone",
    "name": "Folkestone",
    "lat": 51.0814,
@@ -60,7 +83,7 @@
    "lat": 54.4858,
    "lon": -0.6206,
    "region": "England",
-   "about": "The Yorkshire town Lilia’s mother cannot leave, and where Lilia herself had once been courted.",
+   "about": "The Yorkshire town that Lilia’s elderly mother finds it an effort to leave.",
    "zoom": 9,
    "named": [
     "c001-p0037"
@@ -73,7 +96,7 @@
    "lat": 46.5283,
    "lon": 8.6083,
    "region": "Switzerland",
-   "about": "The village at the southern mouth of the St. Gothard tunnel, where the traveller first sees Italy.",
+   "about": "The village at the southern mouth of the St. Gothard tunnel, where the traveler first sees Italy.",
    "zoom": 10,
    "named": [
     "c001-p0011",
@@ -103,7 +126,7 @@
    "lat": 45.4384,
    "lon": 10.9916,
    "region": "Italy",
-   "about": "Philip and Harriet’s first stop in Italy, where the heat arrives.",
+   "about": "An old city in northern Italy on the line south from the Alps, known to tourists for the tomb of Juliet.",
    "zoom": 10,
    "named": [
     "c006-p0009"
@@ -116,7 +139,7 @@
    "lat": 44.4949,
    "lon": 11.3426,
    "region": "Italy",
-   "about": "A railway junction where the travellers rest on the way south.",
+   "about": "A railway junction where the travelers rest on the way south.",
    "zoom": 10,
    "named": [
     "c003-p0057",
@@ -195,7 +218,7 @@
    "lat": 43.4687,
    "lon": 11.1478,
    "region": "Italy",
-   "about": "Monteriano’s real-life rival and nearest railway town, mocked in a local rhyme.",
+   "about": "A real town near Monteriano and its old rival, mocked in a local rhyme. Gino’s father means to set up as a dentist there.",
    "zoom": 12,
    "named": [
     "c001-p0083",
@@ -213,7 +236,7 @@
    "lat": 43.7207,
    "lon": 10.9441,
    "region": "Italy",
-   "about": "A busy market and railway town where Gino’s father had his practice.",
+   "about": "A busy market and railway town where Gino’s parents and sisters settle.",
    "zoom": 12,
    "named": [
     "c003-p0006",
@@ -229,7 +252,7 @@
    "lat": 43.4677,
    "lon": 11.0433,
    "region": "Italy",
-   "about": "Forster’s invented hill town, modelled on the real walled town of San Gemignano with its towers. It is placed there roughly, since Monteriano does not exist.",
+   "about": "Forster’s invented hill town, modeled on the real walled town of San Gemignano with its towers. It is placed there roughly, since Monteriano does not exist.",
    "zoom": 12,
    "major": true,
    "approx": true,
@@ -269,6 +292,11 @@
    "at": "c001-p0011",
    "kind": "mention",
    "place": "milan"
+  },
+  {
+   "at": "c001-p0019",
+   "kind": "scene",
+   "place": "sawston"
   },
   {
    "at": "c001-p0019",
@@ -326,12 +354,22 @@
    "place": "monteriano"
   },
   {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "sawston"
+  },
+  {
+   "at": "c006-p0009",
+   "kind": "scene",
+   "place": "verona"
+  },
+  {
    "at": "c006-p0009",
    "kind": "route",
    "route": [
-    "london",
     "verona",
     "bologna",
+    "florence",
     "monteriano"
    ],
    "label": "Philip and Harriet’s journey south"
@@ -343,11 +381,16 @@
   },
   {
    "at": "c006-p0012",
+   "kind": "scene",
+   "place": "florence"
+  },
+  {
+   "at": "c006-p0012",
    "kind": "mention",
    "place": "verona"
   },
   {
-   "at": "c006-p0051",
+   "at": "c006-p0022",
    "kind": "scene",
    "place": "monteriano"
   },

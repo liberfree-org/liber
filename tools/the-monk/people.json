@@ -5,7 +5,7 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of The Monk, by where they belong: the abbey, two noble Madrid households, the convent next door and the travellers of Raymond’s long story. Tap a name to read where that person first appears.",
+ "lede": "The people of The Monk, by where they belong: the abbey, two noble Madrid households, the convent next door, and the travelers of Raymond’s long story. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "abbey",
@@ -14,7 +14,7 @@
    "parents": [],
    "children": [
     "ambrosio",
-    "matilda",
+    "rosario",
     "pablos"
    ],
    "note": "The monastery whose church fills every Thursday for the abbot’s sermon.",
@@ -24,16 +24,16 @@
    "id": "medina",
    "title": "The house of Medina",
    "place": "The Hotel de Medina, Madrid",
-   "parents": [
-    "duke"
-   ],
+   "parents": [],
    "children": [
     "lorenzo",
-    "agnes",
-    "christoval"
+    "agnes"
    ],
    "note": "Lorenzo and Agnes are brother and sister, nephew and niece of the Duke. Don Christoval is Lorenzo’s friend.",
-   "also": []
+   "also": [
+    "duke",
+    "christoval"
+   ]
   },
   {
    "id": "cisternas",
@@ -41,12 +41,12 @@
    "place": "Madrid, and Raymond’s travels in Germany",
    "parents": [],
    "children": [
-    "raymond",
-    "theodore",
-    "beatrice"
+    "raymond"
    ],
    "note": "Raymond tells much of his own story to Lorenzo, in the middle of the book.",
-   "also": []
+   "also": [
+    "theodore"
+   ]
   },
   {
    "id": "lindenberg",
@@ -61,18 +61,20 @@
   },
   {
    "id": "dalfa",
-   "title": "The Dalfas",
+   "title": "Elvira’s household",
    "place": "Strada di San Iago, Madrid",
-   "parents": [],
+   "parents": [
+    "elvira"
+   ],
    "children": [
-    "elvira",
-    "antonia",
+    "antonia"
+   ],
+   "note": "A widow and her daughter, with Antonia’s aunt, their landlady, and a waiting-woman.",
+   "also": [
     "leonella",
     "jacintha",
     "flora"
-   ],
-   "note": "A widow, her daughter, Antonia’s aunt and the servants.",
-   "also": []
+   ]
   },
   {
    "id": "clare",
@@ -106,9 +108,10 @@
    "place": "Germany",
    "parents": [],
    "children": [
+    "beatrice",
     "jew"
    ],
-   "note": "A figure who belongs to old stories rather than to Madrid.",
+   "note": "Figures who belong to old stories rather than to Madrid.",
    "also": []
   }
  ],
@@ -124,14 +127,13 @@
    "about": "The abbot of the Capuchins and the most admired preacher in Madrid. He was left at the abbey as a baby and has never lived anywhere else; the city calls him the Man of Holiness."
   },
   {
-   "id": "matilda",
-   "name": "Matilda (Rosario)",
+   "id": "rosario",
+   "name": "Rosario",
    "family": "abbey",
    "names": [
-    "Matilda",
     "Rosario"
    ],
-   "about": "A young novice who has attached himself to the abbot. Quick, clever and devoted to Ambrosio, he has a secret."
+   "about": "A young novice of the abbey, devoted to the abbot. He keeps his cowl drawn, and no one has seen his face."
   },
   {
    "id": "pablos",
@@ -159,7 +161,7 @@
    "names": [
     "Agnes"
    ],
-   "about": "Lorenzo’s sister. She has been promised to a convent since birth, but she loves someone else."
+   "about": "Lorenzo’s sister, brought up by an aunt in Germany and now a nun of the convent of St. Clare."
   },
   {
    "id": "christoval",
@@ -199,12 +201,12 @@
    "names": [
     "Theodore"
    ],
-   "about": "Raymond’s young page, bright, loyal and always where he is wanted."
+   "about": "Raymond’s young page, bright, loyal, and always where he is wanted."
   },
   {
    "id": "beatrice",
    "name": "Beatrice, the Bleeding Nun",
-   "family": "cisternas",
+   "family": "legend",
    "names": [
     "Beatrice",
     "Bleeding Nun"
@@ -238,7 +240,7 @@
    "names": [
     "Antonia"
    ],
-   "about": "Elvira’s daughter, about fifteen, simple, kind and curious about everything. Lorenzo and Ambrosio both notice her in the first chapter."
+   "about": "Elvira’s daughter, about fifteen, simple, kind, and curious about everything. Lorenzo is struck by her in the first chapter."
   },
   {
    "id": "leonella",
@@ -256,7 +258,7 @@
    "names": [
     "Jacintha"
    ],
-   "about": "The family’s housekeeper, a plain, kind, gossiping woman."
+   "about": "The landlady of the house where Elvira lodges, a plain, kind, and superstitious woman."
   },
   {
    "id": "flora",
@@ -265,7 +267,7 @@
    "names": [
     "Flora"
    ],
-   "about": "A maid in the household."
+   "about": "Antonia’s waiting-woman."
   },
   {
    "id": "prioress",
@@ -313,7 +315,7 @@
    "names": [
     "Ramirez"
    ],
-   "about": "An official who goes with Lorenzo to the convent, carrying the Cardinal-Duke’s authority."
+   "about": "A principal officer of the Inquisition, whom Lorenzo asks to carry out the Cardinal-Duke’s order."
   },
   {
    "id": "inquisitor",
@@ -331,7 +333,7 @@
    "names": [
     "wandering Jew"
    ],
-   "about": "A figure from European legend, doomed never to rest. Raymond meets a man known by that name, who gives him strange help."
+   "about": "A figure from European legend, condemned to wander the earth without rest."
   }
  ]
 }

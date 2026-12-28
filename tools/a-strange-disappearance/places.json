@@ -1,0 +1,252 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Green",
+ "today": "world",
+ "trail": false,
+ "description": "New York’s streets and riverfronts, and the road north to Vermont.",
+ "start": "second",
+ "view": {
+  "center": [
+   -73.3,
+   42.1
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "city",
+   "In and around New York",
+   [
+    "City"
+   ]
+  ],
+  [
+   "north",
+   "Upstate and Vermont",
+   [
+    "North"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "second",
+   "name": "Second Avenue",
+   "lat": 40.732,
+   "lon": -73.985,
+   "region": "City",
+   "names": [
+    "Second Avenue"
+   ],
+   "about": "The street of Mr. Blake’s mansion. The book gives no house number, so the spot is approximate.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "chatham",
+   "name": "Chatham Square",
+   "lat": 40.714,
+   "lon": -73.998,
+   "region": "City",
+   "names": [
+    "Chatham Square",
+    "Bowery"
+   ],
+   "about": "A crowded square at the foot of the Bowery, in one of the city’s poorer districts.",
+   "zoom": 7
+  },
+  {
+   "id": "pier",
+   "name": "East River at Fiftieth Street",
+   "lat": 40.754,
+   "lon": -73.962,
+   "region": "City",
+   "names": [
+    "East river",
+    "Pier 48"
+   ],
+   "about": "Waterfront on the East River, where the police are called one day.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "hoboken",
+   "name": "Hoboken",
+   "lat": 40.744,
+   "lon": -74.032,
+   "region": "City",
+   "names": [
+    "Hoboken"
+   ],
+   "about": "A New Jersey town across the Hudson from Manhattan.",
+   "zoom": 7
+  },
+  {
+   "id": "williamsburgh",
+   "name": "Williamsburgh",
+   "lat": 40.714,
+   "lon": -73.957,
+   "region": "City",
+   "names": [
+    "Williamsburgh"
+   ],
+   "about": "A district of Brooklyn across the East River, spelled with an h at the time.",
+   "zoom": 7
+  },
+  {
+   "id": "troy",
+   "name": "Troy",
+   "lat": 42.728,
+   "lon": -73.692,
+   "region": "North",
+   "names": [
+    "Troy"
+   ],
+   "about": "A city on the upper Hudson in New York State.",
+   "zoom": 7
+  },
+  {
+   "id": "lakegeorge",
+   "name": "Lake George",
+   "lat": 43.426,
+   "lon": -73.712,
+   "region": "North",
+   "names": [
+    "Lake George"
+   ],
+   "about": "A long lake in the Adirondack foothills, a popular resort.",
+   "zoom": 7
+  },
+  {
+   "id": "rutland",
+   "name": "Rutland",
+   "lat": 43.611,
+   "lon": -72.973,
+   "region": "North",
+   "names": [
+    "Rutland"
+   ],
+   "about": "A Vermont town whose bank and newspaper come into the story.",
+   "zoom": 7
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 42.975,
+   "lon": -72.522,
+   "region": "North",
+   "names": [
+    "Putney"
+   ],
+   "about": "The Vermont station where travelers leave the train. The book puts it in the north of the state; the real Putney is in the southeast.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "melville",
+   "name": "Melville",
+   "lat": 43.05,
+   "lon": -72.6,
+   "region": "North",
+   "names": [
+    "Melville"
+   ],
+   "about": "A Vermont village with a public house, apparently invented. It is placed roughly, within reach of Putney.",
+   "zoom": 7,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "second"
+  ],
+  [
+   6,
+   "stepped up to the ticket office",
+   "putney"
+  ],
+  [
+   7,
+   "Early the next morning we took the stage",
+   "melville"
+  ],
+  [
+   8,
+   null,
+   "second"
+  ],
+  [
+   11,
+   "I had just returned from Canada",
+   "lakegeorge"
+  ],
+  [
+   11,
+   "Stopping in front of the house",
+   "melville"
+  ],
+  [
+   14,
+   null,
+   "second"
+  ]
+ ],
+ "routes": [
+  [
+   6,
+   "stepped up to the ticket office",
+   [
+    "second",
+    "putney"
+   ],
+   "North by the Hudson River Railroad"
+  ]
+ ],
+ "mentions": [
+  [
+   6,
+   "through Chatham Square",
+   "chatham"
+  ],
+  [
+   9,
+   "East river off Fiftieth Street",
+   "pier"
+  ],
+  [
+   15,
+   "Hoboken wouldn’t be a bad place",
+   "hoboken"
+  ],
+  [
+   15,
+   "even go through Williamsburgh",
+   "williamsburgh"
+  ],
+  [
+   7,
+   "detectives came up from Troy",
+   "troy"
+  ],
+  [
+   7,
+   "was a Rutland Herald",
+   "rutland"
+  ]
+ ]
+}

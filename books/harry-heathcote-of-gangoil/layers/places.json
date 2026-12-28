@@ -1,0 +1,263 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "A sheep run on the Mary River in Queensland, with the invented Gangoil and its neighbors and the real towns around them.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "gangoil",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   152.6,
+   -25.9
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gangoil",
+   "name": "Gangoil",
+   "lat": -25.83,
+   "lon": 152.48,
+   "region": "Run",
+   "about": "Harry Heathcote’s sheep run, with the house and wool-shed near the Mary River. Invented; placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-h",
+    "c002-p0010",
+    "c003-p0001",
+    "c004-p0005",
+    "c005-p0032",
+    "c006-p0008",
+    "c007-p0018",
+    "c008-p0012",
+    "c009-p0003",
+    "c010-p0015",
+    "c011-p0001",
+    "c012-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "mill",
+   "name": "Medlicot’s Mill",
+   "lat": -25.8,
+   "lon": 152.6,
+   "region": "Run",
+   "about": "The new sugarcane plantation and crushing mill on the river. Invented; placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-h",
+    "c004-p0010",
+    "c006-p0015",
+    "c007-p0093",
+    "c008-p0029",
+    "c009-p0036"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "boolabong",
+   "name": "Boolabong",
+   "lat": -25.87,
+   "lon": 152.35,
+   "region": "Run",
+   "about": "The Brownbies’ poor cattle run, beyond Gangoil’s western fence. Invented; placed roughly.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c006-h",
+    "c007-p0097",
+    "c008-p0009",
+    "c009-p0003",
+    "c010-p0046",
+    "c011-p0001",
+    "c012-p0001"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "maryborough",
+   "name": "Maryborough",
+   "lat": -25.54,
+   "lon": 152.7,
+   "region": "Colony",
+   "about": "A river port and the nearest town, about thirty miles from Gangoil. It has the doctor, the police, and the magistrate.",
+   "major": true,
+   "named": [
+    "c010-p0035"
+   ],
+   "first": "c010-p0035"
+  },
+  {
+   "id": "gympie",
+   "name": "Gympie",
+   "lat": -26.19,
+   "lon": 152.67,
+   "region": "Colony",
+   "about": "A gold town south of Maryborough.",
+   "named": [
+    "c004-p0067"
+   ],
+   "first": "c004-p0067"
+  },
+  {
+   "id": "brisbane",
+   "name": "Brisbane",
+   "lat": -27.47,
+   "lon": 153.03,
+   "region": "Colony",
+   "about": "The capital of Queensland, where Harry sends his wool and buys his stores.",
+   "major": true,
+   "named": [
+    "c001-p0008",
+    "c004-p0005",
+    "c006-p0002",
+    "c008-p0029",
+    "c010-p0017"
+   ],
+   "first": "c001-p0008"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21,
+   "region": "Colony",
+   "about": "The capital of New South Wales, where Harry met his wife.",
+   "named": [
+    "c001-p0009"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "cumberland",
+   "name": "Cumberland",
+   "lat": 54.65,
+   "lon": -3.0,
+   "region": "Home",
+   "about": "The county in the northwest of England from which old Mrs. Medlicot has lately come.",
+   "named": [
+    "c003-p0018",
+    "c010-p0006"
+   ],
+   "first": "c003-p0018"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "gangoil"
+  },
+  {
+   "at": "c001-p0008",
+   "kind": "mention",
+   "place": "brisbane"
+  },
+  {
+   "at": "c001-p0009",
+   "kind": "mention",
+   "place": "sydney"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "gangoil"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c003-p0018",
+   "kind": "mention",
+   "place": "cumberland"
+  },
+  {
+   "at": "c003-p0056",
+   "kind": "scene",
+   "place": "gangoil"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "gangoil"
+  },
+  {
+   "at": "c004-p0010",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c004-p0067",
+   "kind": "mention",
+   "place": "gympie"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "boolabong"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "gangoil"
+  },
+  {
+   "at": "c010-p0035",
+   "kind": "route",
+   "route": [
+    "gangoil",
+    "maryborough"
+   ],
+   "label": "Harry rides to Maryborough for the doctor"
+  },
+  {
+   "at": "c010-p0035",
+   "kind": "mention",
+   "place": "maryborough"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "boolabong"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "gangoil"
+  }
+ ]
+}

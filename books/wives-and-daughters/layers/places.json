@@ -1,0 +1,744 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Hollingford and the country around it, and the wider world that its people visit or write home from.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hollingford",
+ "trail": false,
+ "author": "Gaskell",
+ "view": {
+  "center": [
+   -1.4,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 8,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hollingford",
+   "name": "Hollingford",
+   "lat": 52.2,
+   "lon": -2.14,
+   "region": "Country",
+   "about": "The little country town where the Gibsons live.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0002",
+    "c005-p0042",
+    "c006-p0068",
+    "c007-p0022",
+    "c008-p0015",
+    "c009-p0008",
+    "c011-p0035",
+    "c012-p0018",
+    "c013-p0039",
+    "c014-p0037",
+    "c015-p0022",
+    "c016-p0001",
+    "c017-p0033",
+    "c018-p0093",
+    "c019-p0086",
+    "c020-p0003",
+    "c021-p0002",
+    "c024-p0002",
+    "c025-h",
+    "c026-p0001",
+    "c027-p0001",
+    "c028-p0016",
+    "c029-p0006",
+    "c030-p0001",
+    "c031-p0001",
+    "c032-p0028",
+    "c033-p0008",
+    "c035-p0114",
+    "c037-p0001",
+    "c038-p0002",
+    "c039-p0016",
+    "c040-p0036",
+    "c041-p0024",
+    "c042-p0011",
+    "c044-p0017",
+    "c045-p0005",
+    "c046-h",
+    "c047-p0001",
+    "c048-p0056",
+    "c049-p0014",
+    "c050-p0032",
+    "c051-p0056",
+    "c052-p0084",
+    "c053-p0001",
+    "c054-p0025",
+    "c055-p0050",
+    "c056-p0001",
+    "c057-p0001",
+    "c058-p0001",
+    "c059-p0022",
+    "c061-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "towers",
+   "name": "Cumnor Towers",
+   "lat": 52.22,
+   "lon": -2.17,
+   "region": "Country",
+   "about": "The great house of the Cumnor family, outside Hollingford.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c001-p0007",
+    "c002-p0001",
+    "c003-p0003",
+    "c004-p0001",
+    "c008-p0027",
+    "c009-p0001",
+    "c010-p0051",
+    "c011-p0004",
+    "c012-p0001",
+    "c013-p0046",
+    "c014-p0001",
+    "c015-p0037",
+    "c016-p0002",
+    "c019-p0057",
+    "c020-p0004",
+    "c021-p0013",
+    "c025-p0004",
+    "c026-p0028",
+    "c027-p0011",
+    "c029-p0006",
+    "c032-p0032",
+    "c044-p0013",
+    "c045-p0042",
+    "c046-p0002",
+    "c047-p0011",
+    "c048-p0017",
+    "c049-p0001",
+    "c050-p0001",
+    "c054-p0060",
+    "c055-p0037",
+    "c057-p0002",
+    "c058-p0002",
+    "c059-p0002"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "hamley",
+   "name": "Hamley Hall",
+   "lat": 52.25,
+   "lon": -2.02,
+   "region": "Country",
+   "about": "The old house of the Hamley family.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c006-p0045",
+    "c013-p0004",
+    "c014-p0080",
+    "c016-p0021",
+    "c017-h",
+    "c018-p0092",
+    "c021-p0003",
+    "c026-p0048",
+    "c027-p0001",
+    "c029-p0015",
+    "c036-p0026",
+    "c051-p0031",
+    "c052-p0078",
+    "c053-p0019",
+    "c054-p0025",
+    "c057-p0041",
+    "c058-p0067",
+    "c059-h"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "ashcombe",
+   "name": "Ashcombe",
+   "lat": 52.14,
+   "lon": -2.02,
+   "region": "Country",
+   "about": "A neighboring town where Lord Cumnor has an estate and Mr. Preston is agent.",
+   "zoom": 9,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c008-p0033",
+    "c009-p0002",
+    "c010-p0071",
+    "c011-p0002",
+    "c012-p0011",
+    "c013-p0039",
+    "c016-p0040",
+    "c017-p0049",
+    "c018-p0056",
+    "c019-p0060",
+    "c020-p0001",
+    "c021-p0051",
+    "c025-p0001",
+    "c026-p0001",
+    "c029-p0059",
+    "c031-p0001",
+    "c037-p0060",
+    "c038-p0001",
+    "c040-p0043",
+    "c043-p0019"
+   ],
+   "first": "c008-p0033"
+  },
+  {
+   "id": "coreham",
+   "name": "Coreham",
+   "lat": 52.27,
+   "lon": -2.22,
+   "region": "Country",
+   "about": "The third of three neighboring towns, with Hollingford and Ashcombe.",
+   "zoom": 9,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c025-p0001",
+    "c026-p0001"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "hurstwood",
+   "name": "Hurst Wood",
+   "lat": 52.23,
+   "lon": -2.07,
+   "region": "Country",
+   "about": "A wood known for its wild flowers, good for a day’s outing.",
+   "zoom": 9,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c028-p0016",
+    "c041-p0011"
+   ],
+   "first": "c028-p0016"
+  },
+  {
+   "id": "malverns",
+   "name": "The Malvern Hills",
+   "lat": 52.1,
+   "lon": -2.34,
+   "region": "Country",
+   "about": "A range of hills in the west of England, seen from a hilltop near Hollingford.",
+   "zoom": 9,
+   "named": [
+    "c042-p0013"
+   ],
+   "first": "c042-p0012"
+  },
+  {
+   "id": "worcester",
+   "name": "Worcester",
+   "lat": 52.19,
+   "lon": -2.22,
+   "region": "England",
+   "about": "Cathedral city, home of a music festival.",
+   "zoom": 9,
+   "named": [
+    "c043-p0019"
+   ],
+   "first": "c043-p0019"
+  },
+  {
+   "id": "stratford",
+   "name": "Stratford-upon-Avon",
+   "lat": 52.19,
+   "lon": -1.71,
+   "region": "England",
+   "about": "Warwickshire market town, Shakespeare’s birthplace.",
+   "zoom": 9,
+   "named": [
+    "c041-p0015"
+   ],
+   "first": "c041-p0015"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.48,
+   "lon": -1.89,
+   "region": "England",
+   "about": "The great manufacturing town of the Midlands.",
+   "zoom": 9,
+   "named": [
+    "c053-p0019",
+    "c057-p0004"
+   ],
+   "first": "c053-p0019"
+  },
+  {
+   "id": "rugby",
+   "name": "Rugby",
+   "lat": 52.37,
+   "lon": -1.26,
+   "region": "England",
+   "about": "Warwickshire town with a famous public school.",
+   "zoom": 9,
+   "named": [
+    "c004-p0012",
+    "c022-p0001",
+    "c039-p0041"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "England",
+   "about": "University town where the Hamley sons study.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c004-p0012",
+    "c005-p0069",
+    "c006-p0020",
+    "c007-p0045",
+    "c008-p0014",
+    "c016-p0002",
+    "c017-p0001",
+    "c019-p0074",
+    "c020-p0034",
+    "c021-p0002",
+    "c022-p0001",
+    "c023-p0018",
+    "c024-p0038",
+    "c028-p0066",
+    "c032-p0086",
+    "c039-p0041"
+   ],
+   "first": "c004-p0012"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "The capital, a coach journey away from Hollingford.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c002-p0106",
+    "c004-p0004",
+    "c005-p0042",
+    "c006-p0044",
+    "c008-p0027",
+    "c009-p0001",
+    "c016-p0002",
+    "c017-p0019",
+    "c019-p0059",
+    "c021-p0002",
+    "c022-p0001",
+    "c023-p0042",
+    "c026-p0001",
+    "c027-p0030",
+    "c028-p0017",
+    "c031-p0001",
+    "c032-p0032",
+    "c033-p0034",
+    "c034-p0029",
+    "c035-p0118",
+    "c037-p0065",
+    "c038-p0009",
+    "c039-p0005",
+    "c040-p0001",
+    "c041-p0001",
+    "c044-p0001",
+    "c045-p0005",
+    "c046-p0003",
+    "c047-p0007",
+    "c048-p0076",
+    "c049-p0001",
+    "c050-p0001",
+    "c051-p0005",
+    "c052-p0076",
+    "c053-p0019",
+    "c055-p0001",
+    "c056-p0061",
+    "c057-p0001",
+    "c058-p0002",
+    "c060-p0088",
+    "c061-p0004"
+   ],
+   "first": "c002-p0106"
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.063,
+   "lon": -1.308,
+   "region": "England",
+   "about": "Cathedral city in Hampshire.",
+   "zoom": 9,
+   "named": [
+    "c027-p0028",
+    "c028-p0017",
+    "c029-p0093",
+    "c045-p0062",
+    "c052-p0024",
+    "c053-p0008"
+   ],
+   "first": "c027-p0028"
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.614,
+   "region": "Abroad",
+   "about": "French port on the Channel.",
+   "zoom": 9,
+   "named": [
+    "c008-p0054",
+    "c010-p0006",
+    "c011-p0001",
+    "c012-p0017",
+    "c013-p0065",
+    "c019-p0040",
+    "c020-p0044",
+    "c026-p0113",
+    "c034-p0044",
+    "c038-p0022",
+    "c043-p0033"
+   ],
+   "first": "c008-p0054"
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.859,
+   "region": "Abroad",
+   "about": "French port facing Dover.",
+   "zoom": 9,
+   "named": [
+    "c060-p0100"
+   ],
+   "first": "c060-p0100"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "The French capital, a source of fashions and of learned men.",
+   "zoom": 9,
+   "named": [
+    "c003-p0003",
+    "c025-p0013",
+    "c033-p0033",
+    "c034-p0025",
+    "c035-p0114",
+    "c058-p0079",
+    "c060-p0005"
+   ],
+   "first": "c003-p0003"
+  },
+  {
+   "id": "metz",
+   "name": "Metz",
+   "lat": 49.12,
+   "lon": 6.176,
+   "region": "Abroad",
+   "about": "City in eastern France.",
+   "zoom": 9,
+   "named": [
+    "c027-p0030",
+    "c032-p0008"
+   ],
+   "first": "c027-p0030"
+  },
+  {
+   "id": "spa",
+   "name": "Spa",
+   "lat": 50.49,
+   "lon": 5.86,
+   "region": "Abroad",
+   "about": "Watering place in the Belgian hills.",
+   "zoom": 9,
+   "named": [
+    "c057-p0016"
+   ],
+   "first": "c057-p0016"
+  },
+  {
+   "id": "abyssinia",
+   "name": "Abyssinia",
+   "lat": 9.0,
+   "lon": 39.0,
+   "region": "Abroad",
+   "about": "The old English name for Ethiopia.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c037-p0073",
+    "c041-p0004"
+   ],
+   "first": "c037-p0073"
+  },
+  {
+   "id": "capetown",
+   "name": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Abroad",
+   "about": "Port near the southern tip of Africa.",
+   "zoom": 9,
+   "named": [
+    "c055-p0008"
+   ],
+   "first": "c055-p0008"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "towers"
+  },
+  {
+   "at": "c002-h",
+   "kind": "route",
+   "route": [
+    "hollingford",
+    "towers"
+   ],
+   "label": "Molly’s day at the Towers"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c004-p0012",
+   "kind": "mention",
+   "place": "rugby"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c006-h",
+   "kind": "route",
+   "route": [
+    "hollingford",
+    "hamley"
+   ],
+   "label": "Molly goes to Hamley"
+  },
+  {
+   "at": "c008-p0054",
+   "kind": "mention",
+   "place": "boulogne"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "towers"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "towers"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "ashcombe"
+  },
+  {
+   "at": "c014-h",
+   "kind": "route",
+   "route": [
+    "hollingford",
+    "ashcombe"
+   ],
+   "label": "To Ashcombe for the wedding"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c037-p0073",
+   "kind": "mention",
+   "place": "abyssinia"
+  },
+  {
+   "at": "c040-p0018",
+   "kind": "route",
+   "route": [
+    "hollingford",
+    "london"
+   ],
+   "label": "To London by the Umpire coach"
+  },
+  {
+   "at": "c042-p0012",
+   "kind": "mention",
+   "place": "malverns"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c055-p0008",
+   "kind": "mention",
+   "place": "capetown"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "towers"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "hamley"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "hollingford"
+  },
+  {
+   "at": "c060-p0100",
+   "kind": "route",
+   "route": [
+    "calais",
+    "london"
+   ],
+   "label": "Coming home by way of Calais"
+  },
+  {
+   "at": "c060-p0100",
+   "kind": "mention",
+   "place": "calais"
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "author": "Braddon",
+ "today": "world",
+ "trail": false,
+ "description": "From an invented northern town to Paris, the West End of London, and the Liverpool quays.",
+ "start": "slopperton",
+ "view": {
+  "center": [
+   -0.6,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "The north and the Midlands",
+   [
+    "North"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "south",
+   "The Channel coast",
+   [
+    "South"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "france",
+   "Normandy",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "slopperton",
+   "name": "Slopperton-on-the-Sloshy",
+   "lat": 53.55,
+   "lon": -2.3,
+   "region": "North",
+   "names": [
+    "Slopperton"
+   ],
+   "about": "Braddon’s invented manufacturing town. The text puts it thirty miles from Liverpool; the spot on the map is only a rough guess.",
+   "zoom": 9,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.996,
+   "region": "North",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The great port, with its quays on the Mersey.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham station",
+   "lat": 52.479,
+   "lon": -1.885,
+   "region": "North",
+   "names": [
+    "Birmingham"
+   ],
+   "about": "Where the night express to London is caught.",
+   "zoom": 13
+  },
+  {
+   "id": "dover",
+   "name": "Dover",
+   "lat": 51.122,
+   "lon": 1.315,
+   "region": "South",
+   "names": [
+    "Dover"
+   ],
+   "about": "The Channel port for travelers from France.",
+   "zoom": 12
+  },
+  {
+   "id": "euston",
+   "name": "Euston Square station",
+   "lat": 51.5281,
+   "lon": -0.1337,
+   "region": "London",
+   "names": [
+    "Euston Square",
+    "Euston"
+   ],
+   "about": "The London end of the line from Birmingham.",
+   "zoom": 14
+  },
+  {
+   "id": "springgardens",
+   "name": "Spring Gardens",
+   "lat": 51.5068,
+   "lon": -0.129,
+   "region": "London",
+   "names": [
+    "Spring Gardens"
+   ],
+   "about": "A quiet street just off Charing Cross.",
+   "zoom": 15
+  },
+  {
+   "id": "cherokee",
+   "name": "The Cherokee, near Drury Lane",
+   "lat": 51.5137,
+   "lon": -0.1215,
+   "region": "London",
+   "names": [
+    "Drury Lane"
+   ],
+   "about": "The public house kept by the Smasher, where the Cheerful Cherokees meet. Its exact spot is invented.",
+   "zoom": 15,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "friar",
+   "name": "Friar Street",
+   "lat": 51.501,
+   "lon": -0.1035,
+   "region": "London",
+   "names": [
+    "Friar Street"
+   ],
+   "about": "The street over Blackfriars Bridge where Gus Darley has his surgery.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "waterloo",
+   "name": "Wellington Square, Waterloo Road",
+   "lat": 51.503,
+   "lon": -0.11,
+   "region": "London",
+   "names": [
+    "Wellington Square",
+    "Waterloo Road"
+   ],
+   "about": "Mr. Peters’s little house. The square’s position is approximate.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "lombard",
+   "name": "Lombard Street",
+   "lat": 51.5128,
+   "lon": -0.0868,
+   "region": "London",
+   "names": [
+    "Lombard Street"
+   ],
+   "about": "The banking street of the City, home of the Anglo-Spanish-American Bank of the story.",
+   "zoom": 15
+  },
+  {
+   "id": "parklane",
+   "name": "Park Lane",
+   "lat": 51.508,
+   "lon": -0.1545,
+   "region": "London",
+   "names": [
+    "Park Lane"
+   ],
+   "about": "A fashionable street of great houses facing Hyde Park.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "hermajesty",
+   "name": "Her Majesty’s Theatre",
+   "lat": 51.5083,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Her Majesty’s Theatre"
+   ],
+   "about": "The fashionable opera house in the Haymarket.",
+   "zoom": 15
+  },
+  {
+   "id": "marlborough",
+   "name": "Marlborough Street",
+   "lat": 51.5145,
+   "lon": -0.14,
+   "region": "London",
+   "names": [
+    "Marlborough Street"
+   ],
+   "about": "A West End street off Regent Street, where Monsieur Blurosset sets up in London.",
+   "zoom": 15
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.499,
+   "lon": -0.153,
+   "region": "London",
+   "names": [
+    "Belgrave Square"
+   ],
+   "about": "Where Lady Londersdon gives her musical evening.",
+   "zoom": 15
+  },
+  {
+   "id": "sevendials",
+   "name": "Seven Dials",
+   "lat": 51.5137,
+   "lon": -0.1269,
+   "region": "London",
+   "names": [
+    "Seven Dials"
+   ],
+   "about": "A crowded poor district where seven streets meet.",
+   "zoom": 15
+  },
+  {
+   "id": "opera",
+   "name": "The Italian Opera, Paris",
+   "lat": 48.869,
+   "lon": 2.3359,
+   "region": "Paris",
+   "names": [
+    "Italian Opera",
+    "Opera House"
+   ],
+   "about": "Where Paris society hears Gaston de Lancy sing.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "boulogne",
+   "name": "The Bois de Boulogne",
+   "lat": 48.868,
+   "lon": 2.266,
+   "region": "Paris",
+   "names": [
+    "Bois de Boulogne"
+   ],
+   "about": "The wooded park on the western edge of Paris.",
+   "zoom": 13
+  },
+  {
+   "id": "notredame",
+   "name": "The streets near Notre Dame",
+   "lat": 48.854,
+   "lon": 2.3485,
+   "region": "Paris",
+   "names": [
+    "Notre Dame"
+   ],
+   "about": "Where Laurent Blurosset has his Paris rooms. The house is invented.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "madeleine",
+   "name": "The Madeleine",
+   "lat": 48.87,
+   "lon": 2.3245,
+   "region": "Paris",
+   "names": [
+    "Madeleine"
+   ],
+   "about": "The church where a great wedding is held.",
+   "zoom": 15
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.183,
+   "lon": -0.371,
+   "region": "France",
+   "names": [
+    "Caen"
+   ],
+   "about": "The Marquis’s château lies some miles from this Norman town.",
+   "zoom": 11
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "slopperton"
+  ],
+  [
+   12,
+   null,
+   "slopperton"
+  ],
+  [
+   20,
+   null,
+   "opera"
+  ],
+  [
+   23,
+   "entrance of the Bois de Boulogne",
+   "boulogne"
+  ],
+  [
+   24,
+   null,
+   "notredame"
+  ],
+  [
+   27,
+   null,
+   "opera"
+  ],
+  [
+   27,
+   "The château of the marquis",
+   "caen"
+  ],
+  [
+   28,
+   "great magnificence at the Madeleine",
+   "madeleine"
+  ],
+  [
+   31,
+   null,
+   "slopperton"
+  ],
+  [
+   34,
+   "rattles into the Euston Square station",
+   "euston"
+  ],
+  [
+   35,
+   null,
+   "cherokee"
+  ],
+  [
+   36,
+   null,
+   "springgardens"
+  ],
+  [
+   36,
+   "the district of Friar Street",
+   "friar"
+  ],
+  [
+   38,
+   null,
+   "parklane"
+  ],
+  [
+   39,
+   null,
+   "waterloo"
+  ],
+  [
+   39,
+   "out of Lombard Street",
+   "lombard"
+  ],
+  [
+   40,
+   null,
+   "hermajesty"
+  ],
+  [
+   41,
+   null,
+   "marlborough"
+  ],
+  [
+   42,
+   null,
+   "parklane"
+  ],
+  [
+   43,
+   null,
+   "belgrave"
+  ],
+  [
+   44,
+   null,
+   "parklane"
+  ],
+  [
+   45,
+   null,
+   "friar"
+  ],
+  [
+   46,
+   null,
+   "marlborough"
+  ],
+  [
+   48,
+   null,
+   "parklane"
+  ],
+  [
+   50,
+   null,
+   "liverpool"
+  ],
+  [
+   51,
+   null,
+   "slopperton"
+  ],
+  [
+   52,
+   null,
+   "springgardens"
+  ],
+  [
+   52,
+   "tavern overlooking the quay at Liverpool",
+   "liverpool"
+  ],
+  [
+   53,
+   null,
+   "slopperton"
+  ],
+  [
+   54,
+   null,
+   "slopperton"
+  ],
+  [
+   54,
+   "a vessel lying off Liverpool",
+   "liverpool"
+  ]
+ ],
+ "routes": [
+  [
+   34,
+   "rattles into the Euston Square station",
+   [
+    "birmingham",
+    "euston"
+   ],
+   "The night express to London"
+  ],
+  [
+   49,
+   "if you catch the Liverpool Express",
+   [
+    "parklane",
+    "liverpool"
+   ],
+   "The dash for Liverpool"
+  ]
+ ],
+ "mentions": [
+  [
+   10,
+   "thirty miles from this town",
+   "liverpool"
+  ],
+  [
+   34,
+   "the Birmingham station",
+   "birmingham"
+  ],
+  [
+   44,
+   "in the direction of Seven Dials",
+   "sevendials"
+  ],
+  [
+   48,
+   "at the Lord Warden",
+   "dover"
+  ],
+  [
+   46,
+   "mysterious chemist of Marlborough Street",
+   "marlborough"
+  ]
+ ],
+ "ai": true,
+ "licence": "CC-BY-4.0"
+}

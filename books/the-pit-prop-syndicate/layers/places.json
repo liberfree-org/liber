@@ -1,0 +1,710 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the pine forests south of Bordeaux to the Humber and London.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "mill",
+ "trail": false,
+ "author": "Crofts",
+ "view": {
+  "center": [
+   -0.5,
+   49.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "mill",
+   "name": "The clearing on the Lesque",
+   "lat": 44.62,
+   "lon": -0.73,
+   "region": "France",
+   "about": "A sawmill beside a river in the pine forest, south of Bordeaux. The river is invented; the spot is placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c004-p0037",
+    "c005-p0017",
+    "c008-p0008",
+    "c009-p0010",
+    "c018-p0071",
+    "c020-p0006",
+    "c022-p0019"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.841,
+   "lon": -0.58,
+   "region": "France",
+   "about": "The great wine port on the Garonne.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0004",
+    "c004-p0004",
+    "c005-p0019",
+    "c006-p0006",
+    "c007-p0011",
+    "c010-p0083",
+    "c011-p0009",
+    "c012-p0001",
+    "c015-p0028",
+    "c016-p0016",
+    "c019-p0005",
+    "c020-h",
+    "c021-p0006"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "labouheyre",
+   "name": "Labouheyre",
+   "lat": 44.213,
+   "lon": -0.92,
+   "region": "France",
+   "about": "A small town among the pines of the Landes.",
+   "zoom": 8,
+   "named": [
+    "c002-p0004"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.493,
+   "lon": -1.475,
+   "region": "France",
+   "about": "A port near the Spanish frontier.",
+   "zoom": 8,
+   "named": [
+    "c002-p0001",
+    "c004-p0037",
+    "c005-p0019",
+    "c010-p0083",
+    "c020-p0035"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "pau",
+   "name": "Pau",
+   "lat": 43.295,
+   "lon": -0.37,
+   "region": "France",
+   "about": "A town in sight of the Pyrenees.",
+   "zoom": 8,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "verdon",
+   "name": "Le Verdon",
+   "lat": 45.545,
+   "lon": -1.062,
+   "region": "France",
+   "about": "A small port just inside the Pointe de Grave, at the mouth of the Gironde.",
+   "zoom": 8,
+   "named": [
+    "c004-p0035"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.383,
+   "lon": -4.495,
+   "region": "France",
+   "about": "The naval port at the western tip of Brittany.",
+   "zoom": 8,
+   "named": [
+    "c004-p0035"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.326,
+   "region": "France",
+   "about": "The French capital.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c004-p0006",
+    "c006-p0018",
+    "c007-p0079",
+    "c011-p0008",
+    "c019-p0008",
+    "c020-p0001"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "France",
+   "about": "The old city on the Rhône.",
+   "zoom": 8,
+   "named": [
+    "c002-p0006"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "gracechurch",
+   "name": "Gracechurch Street",
+   "lat": 51.5125,
+   "lon": -0.0847,
+   "region": "London",
+   "about": "The City street where Merriman’s firm of wine merchants has its office.",
+   "zoom": 15,
+   "named": [
+    "c002-p0006",
+    "c006-p0071"
+   ],
+   "first": "c002-p0006"
+  },
+  {
+   "id": "cranbourne",
+   "name": "Cranbourne Street",
+   "lat": 51.5113,
+   "lon": -0.1279,
+   "region": "London",
+   "about": "Beside Leicester Square; the Rovers’ Club is here.",
+   "zoom": 15,
+   "named": [
+    "c003-p0001",
+    "c015-p0062",
+    "c021-p0111"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "yard",
+   "name": "New Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, on the Embankment.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c009-p0065",
+    "c010-p0134",
+    "c012-p0081",
+    "c014-p0001",
+    "c015-p0003",
+    "c016-p0010",
+    "c017-p0001",
+    "c018-p0067",
+    "c021-p0005",
+    "c022-p0022"
+   ],
+   "first": "c009-p0065"
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross Station",
+   "lat": 51.5309,
+   "lon": -0.1233,
+   "region": "London",
+   "about": "London terminus of the trains to and from Yorkshire.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c007-p0103",
+    "c010-p0148",
+    "c014-p0004",
+    "c015-p0011",
+    "c021-p0110",
+    "c022-p0003"
+   ],
+   "first": "c007-p0103"
+  },
+  {
+   "id": "russell",
+   "name": "Russell Square",
+   "lat": 51.5218,
+   "lon": -0.126,
+   "region": "London",
+   "about": "A Bloomsbury square with many hotels.",
+   "zoom": 15,
+   "named": [
+    "c014-p0072",
+    "c015-p0033"
+   ],
+   "first": "c014-p0072"
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford Square",
+   "lat": 51.5188,
+   "lon": -0.1303,
+   "region": "London",
+   "about": "A Georgian square in Bloomsbury.",
+   "zoom": 15,
+   "named": [
+    "c021-p0110"
+   ],
+   "first": "c021-p0110"
+  },
+  {
+   "id": "hull",
+   "name": "Hull",
+   "lat": 53.7443,
+   "lon": -0.3459,
+   "region": "Humber",
+   "about": "The great port on the north bank of the Humber.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c007-p0081",
+    "c008-p0006",
+    "c009-p0010",
+    "c010-p0083",
+    "c011-p0075",
+    "c012-p0075",
+    "c014-p0074",
+    "c015-p0059",
+    "c016-p0002",
+    "c017-p0014",
+    "c018-p0010",
+    "c019-p0005",
+    "c021-p0019",
+    "c022-p0009"
+   ],
+   "first": "c007-p0081"
+  },
+  {
+   "id": "hessle",
+   "name": "Hessle",
+   "lat": 53.7225,
+   "lon": -0.437,
+   "region": "Humber",
+   "about": "A riverside town just west of Hull.",
+   "zoom": 13,
+   "named": [
+    "c008-p0004",
+    "c010-p0111",
+    "c016-p0061",
+    "c019-p0082",
+    "c022-p0076"
+   ],
+   "first": "c008-p0004"
+  },
+  {
+   "id": "ferriby",
+   "name": "Ferriby",
+   "lat": 53.719,
+   "lon": -0.506,
+   "region": "Humber",
+   "about": "A village on the Humber, seven or eight miles upstream of Hull.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c007-p0081",
+    "c008-h",
+    "c009-p0008",
+    "c010-p0027",
+    "c011-p0075",
+    "c012-p0075",
+    "c016-p0002",
+    "c017-p0006",
+    "c018-p0011",
+    "c019-p0005",
+    "c020-p0069",
+    "c021-p0019",
+    "c022-p0001"
+   ],
+   "first": "c007-p0081"
+  },
+  {
+   "id": "selby",
+   "name": "Selby",
+   "lat": 53.783,
+   "lon": -1.064,
+   "region": "Humber",
+   "about": "A market town and railway junction on the Ouse.",
+   "zoom": 10,
+   "named": [
+    "c010-p0057",
+    "c022-p0014"
+   ],
+   "first": "c010-p0057"
+  },
+  {
+   "id": "doncaster",
+   "name": "Doncaster",
+   "lat": 53.522,
+   "lon": -1.14,
+   "region": "England",
+   "about": "A great railway junction on the main line to the north.",
+   "zoom": 8,
+   "named": [
+    "c016-p0029",
+    "c022-p0007"
+   ],
+   "first": "c016-p0029"
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "England",
+   "about": "A Yorkshire spa town.",
+   "zoom": 8,
+   "named": [
+    "c010-p0103"
+   ],
+   "first": "c010-p0103"
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.381,
+   "lon": -1.47,
+   "region": "England",
+   "about": "The steel city of Yorkshire.",
+   "zoom": 8,
+   "named": [
+    "c016-p0003"
+   ],
+   "first": "c016-p0003"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.899,
+   "lon": -1.404,
+   "region": "England",
+   "about": "A port on the south coast, where Hilliard’s launch is laid up.",
+   "zoom": 8,
+   "named": [
+    "c004-p0035"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "dartmouth",
+   "name": "Dartmouth",
+   "lat": 50.351,
+   "lon": -3.579,
+   "region": "England",
+   "about": "A sheltered Devon harbor.",
+   "zoom": 8,
+   "named": [
+    "c004-p0035"
+   ],
+   "first": "c004-p0029"
+  },
+  {
+   "id": "eastbourne",
+   "name": "Eastbourne",
+   "lat": 50.769,
+   "lon": 0.29,
+   "region": "England",
+   "about": "A seaside town on the Sussex coast.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c015-p0075",
+    "c021-p0001",
+    "c022-p0064"
+   ],
+   "first": "c015-p0075"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "mention",
+   "place": "pau"
+  },
+  {
+   "at": "c002-p0004",
+   "kind": "mention",
+   "place": "labouheyre"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "mention",
+   "place": "gracechurch"
+  },
+  {
+   "at": "c002-p0006",
+   "kind": "mention",
+   "place": "avignon"
+  },
+  {
+   "at": "c002-p0085",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "cranbourne"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "cranbourne",
+    "paris",
+    "bordeaux"
+   ],
+   "label": "Merriman goes overland"
+  },
+  {
+   "at": "c004-p0029",
+   "kind": "route",
+   "route": [
+    "southampton",
+    "dartmouth",
+    "brest",
+    "verdon",
+    "bordeaux"
+   ],
+   "label": "Hilliard’s run to Bordeaux in the Swallow"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c007-p0103",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "scene",
+   "place": "ferriby"
+  },
+  {
+   "at": "c008-p0004",
+   "kind": "mention",
+   "place": "hessle"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "ferriby"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c010-p0103",
+   "kind": "route",
+   "route": [
+    "hull",
+    "harrogate",
+    "hull"
+   ],
+   "label": "Lying low at Harrogate"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c012-p0098",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "kingscross"
+  },
+  {
+   "at": "c014-p0008",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c014-p0072",
+   "kind": "mention",
+   "place": "russell"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "mention",
+   "place": "sheffield"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "ferriby"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "ferriby"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c019-p0011",
+   "kind": "scene",
+   "place": "hull"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c020-p0029",
+   "kind": "scene",
+   "place": "bordeaux"
+  },
+  {
+   "at": "c020-p0035",
+   "kind": "scene",
+   "place": "mill"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "eastbourne"
+  },
+  {
+   "at": "c021-p0144",
+   "kind": "mention",
+   "place": "bedford"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "ferriby"
+  },
+  {
+   "at": "c022-p0005",
+   "kind": "route",
+   "route": [
+    "hull",
+    "doncaster",
+    "selby",
+    "ferriby"
+   ],
+   "label": "The last evening"
+  },
+  {
+   "at": "c022-p0008",
+   "kind": "scene",
+   "place": "doncaster"
+  },
+  {
+   "at": "c022-p0025",
+   "kind": "scene",
+   "place": "selby"
+  },
+  {
+   "at": "c022-p0029",
+   "kind": "scene",
+   "place": "ferriby"
+  }
+ ]
+}

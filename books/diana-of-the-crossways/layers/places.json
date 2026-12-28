@@ -1,0 +1,631 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a ball in Dublin to the Surrey hills, London, the Italian lakes, and Normandy.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "dublin",
+ "trail": false,
+ "author": "Meredith",
+ "view": {
+  "center": [
+   -1.5,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.267,
+   "region": "Ireland",
+   "about": "The Irish capital, where the public ball is held.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c014-p0031",
+    "c015-p0003",
+    "c017-p0036",
+    "c029-p0001",
+    "c037-p0029",
+    "c043-p0064"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where Diana tries her fortunes, and where Society talks.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0003",
+    "c006-p0001",
+    "c007-p0010",
+    "c008-p0016",
+    "c009-p0034",
+    "c012-p0053",
+    "c013-p0018",
+    "c016-p0040",
+    "c017-p0001",
+    "c018-p0022",
+    "c019-p0010",
+    "c020-p0117",
+    "c021-p0003",
+    "c022-p0018",
+    "c023-p0062",
+    "c024-p0037",
+    "c025-p0076",
+    "c026-p0006",
+    "c027-p0027",
+    "c028-p0098",
+    "c029-p0041",
+    "c030-p0001",
+    "c032-p0050",
+    "c035-p0028",
+    "c036-p0025",
+    "c037-p0040",
+    "c039-p0002",
+    "c040-p0001",
+    "c041-p0001",
+    "c042-p0022"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "copsley",
+   "name": "Copsley",
+   "lat": 51.17,
+   "lon": -0.37,
+   "region": "England",
+   "about": "The Dunstanes’ estate on the Surrey hills. Invented, and placed roughly near Leith Hill.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0002",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0031",
+    "c009-p0012",
+    "c011-p0003",
+    "c012-p0006",
+    "c013-p0008",
+    "c014-p0036",
+    "c015-p0008",
+    "c018-p0016",
+    "c019-p0002",
+    "c021-p0032",
+    "c024-p0001",
+    "c026-p0014",
+    "c028-p0086",
+    "c029-p0062",
+    "c030-p0048",
+    "c033-p0001",
+    "c035-p0082",
+    "c036-p0038",
+    "c037-p0026",
+    "c039-p0001",
+    "c040-p0001",
+    "c041-p0032",
+    "c042-p0001"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "crossways",
+   "name": "The Crossways",
+   "lat": 50.95,
+   "lon": -0.33,
+   "region": "England",
+   "about": "Diana’s old family house in Sussex, within sight of the Downs. Invented, and placed roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0021",
+    "c005-p0052",
+    "c006-p0011",
+    "c007-p0013",
+    "c008-p0010",
+    "c009-p0034",
+    "c010-p0019",
+    "c011-p0001",
+    "c012-p0019",
+    "c013-p0008",
+    "c014-p0003",
+    "c015-p0003",
+    "c017-p0009",
+    "c023-p0011",
+    "c029-p0001",
+    "c032-p0025",
+    "c039-p0008",
+    "c040-p0032",
+    "c042-p0054"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "hallowmere",
+   "name": "The Priory, Hallowmere",
+   "lat": 51.05,
+   "lon": -1.05,
+   "region": "England",
+   "about": "Lord Dannisburgh’s house in Hampshire. Invented, and placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c019-p0018"
+   ],
+   "first": "c019-p0018"
+  },
+  {
+   "id": "cowes",
+   "name": "Cowes",
+   "lat": 50.763,
+   "lon": -1.298,
+   "region": "England",
+   "about": "The yachting town on the Isle of Wight.",
+   "zoom": 7,
+   "named": [
+    "c016-p0091",
+    "c027-p0027"
+   ],
+   "first": "c016-p0091"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.461,
+   "lon": -0.303,
+   "region": "England",
+   "about": "A riverside town on the Thames, a favorite outing from London.",
+   "zoom": 7,
+   "named": [
+    "c018-p0038",
+    "c041-p0026"
+   ],
+   "first": "c018-p0038"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.501,
+   "lon": -0.125,
+   "region": "England",
+   "about": "Parliament and its neighborhood.",
+   "zoom": 7,
+   "named": [
+    "c017-p0009",
+    "c021-p0005",
+    "c026-p0009"
+   ],
+   "first": "c017-p0009"
+  },
+  {
+   "id": "berkshire",
+   "name": "Redworth’s Berkshire house",
+   "lat": 51.45,
+   "lon": -1.2,
+   "region": "England",
+   "about": "A country mansion in Berkshire, not yet named. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c027-p0053",
+    "c040-p0032"
+   ],
+   "first": "c027-p0053"
+  },
+  {
+   "id": "caen",
+   "name": "Caen",
+   "lat": 49.182,
+   "lon": -0.371,
+   "region": "Europe",
+   "about": "An old Norman city near the flat sandy coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c022-p0001"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Europe",
+   "about": "The French capital.",
+   "zoom": 7,
+   "named": [
+    "c001-p0029",
+    "c008-p0056",
+    "c016-p0040",
+    "c018-p0009",
+    "c022-p0030",
+    "c025-p0067",
+    "c026-p0014"
+   ],
+   "first": "c001-p0029"
+  },
+  {
+   "id": "lugano",
+   "name": "Lugano",
+   "lat": 46.005,
+   "lon": 8.952,
+   "region": "Europe",
+   "about": "The Italian-speaking lake town in Switzerland, ringed by mountains.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c015-p0013",
+    "c016-p0001",
+    "c018-p0004",
+    "c021-p0043",
+    "c023-p0003"
+   ],
+   "first": "c015-p0010"
+  },
+  {
+   "id": "rovio",
+   "name": "Rovio",
+   "lat": 45.933,
+   "lon": 8.987,
+   "region": "Europe",
+   "about": "A village above Lake Lugano, under Monte Generoso.",
+   "zoom": 7,
+   "named": [
+    "c016-p0001",
+    "c019-p0032",
+    "c020-p0119",
+    "c025-p0032",
+    "c035-p0082"
+   ],
+   "first": "c016-h"
+  },
+  {
+   "id": "bellagio",
+   "name": "Bellagio",
+   "lat": 45.987,
+   "lon": 9.262,
+   "region": "Europe",
+   "about": "A town on the point that divides Lake Como.",
+   "zoom": 7,
+   "named": [
+    "c015-p0010"
+   ],
+   "first": "c015-p0010"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.438,
+   "lon": 12.335,
+   "region": "Europe",
+   "about": "The city on the lagoon.",
+   "zoom": 7,
+   "named": [
+    "c015-p0009"
+   ],
+   "first": "c015-p0009"
+  },
+  {
+   "id": "piraeus",
+   "name": "Piraeus",
+   "lat": 37.943,
+   "lon": 23.647,
+   "region": "East",
+   "about": "The port of Athens.",
+   "zoom": 7,
+   "named": [
+    "c015-p0007"
+   ],
+   "first": "c014-p0037"
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.044,
+   "lon": 31.236,
+   "region": "East",
+   "about": "The starting place for voyages up the Nile.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c015-p0008"
+   ],
+   "first": "c014-p0037"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "dublin",
+    "copsley"
+   ],
+   "label": "Back to England"
+  },
+  {
+   "at": "c004-p0021",
+   "kind": "scene",
+   "place": "crossways"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c008-p0071",
+   "kind": "scene",
+   "place": "crossways"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "crossways"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c013-p0018",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c014-p0037",
+   "kind": "route",
+   "route": [
+    "london",
+    "piraeus",
+    "cairo"
+   ],
+   "label": "A voyage in the Mediterranean"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c015-p0008",
+   "kind": "scene",
+   "place": "cairo"
+  },
+  {
+   "at": "c015-p0010",
+   "kind": "route",
+   "route": [
+    "venice",
+    "bellagio",
+    "lugano"
+   ],
+   "label": "A summer through the Alps and lakes"
+  },
+  {
+   "at": "c015-p0013",
+   "kind": "scene",
+   "place": "lugano"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "rovio"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c019-p0035",
+   "kind": "scene",
+   "place": "hallowmere"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "hallowmere"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "caen"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "route",
+   "route": [
+    "london",
+    "caen"
+   ],
+   "label": "Across the Channel"
+  },
+  {
+   "at": "c022-p0042",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c024-p0030",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c026-p0016",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c027-p0027",
+   "kind": "scene",
+   "place": "cowes"
+  },
+  {
+   "at": "c027-p0077",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c039-p0024",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "copsley"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "copsley"
+  }
+ ]
+}

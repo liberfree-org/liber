@@ -1,0 +1,491 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From a boardinghouse on the heights of northwest London to the places named in the Court of Beacon’s letters, at home and abroad.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "beacon",
+ "trail": false,
+ "author": "Chesterton",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "beacon",
+   "name": "Beacon House",
+   "lat": 51.5436,
+   "lon": -0.18,
+   "region": "London",
+   "about": "A tall boardinghouse at the end of a terrace above London. The house is invented; placed roughly near Swiss Cottage.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-h",
+    "c004-p0001",
+    "c006-p0045",
+    "c011-p0057",
+    "c012-h"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.5205,
+   "lon": -0.148,
+   "region": "London",
+   "about": "A street in central London known for expensive doctors.",
+   "zoom": 15,
+   "named": [
+    "c002-p0017"
+   ],
+   "first": "c002-p0017"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.5563,
+   "lon": -0.178,
+   "region": "London",
+   "about": "A hilly district of northwest London.",
+   "zoom": 13,
+   "named": [
+    "c006-p0030",
+    "c011-p0057"
+   ],
+   "first": "c006-p0030"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.5716,
+   "lon": -0.1466,
+   "region": "London",
+   "about": "One of the high villages on the northern edge of London.",
+   "zoom": 14,
+   "named": [
+    "c005-p0049"
+   ],
+   "first": "c005-p0049"
+  },
+  {
+   "id": "highbury",
+   "name": "Highbury",
+   "lat": 51.552,
+   "lon": -0.098,
+   "region": "London",
+   "about": "A district of north London with tall terraces. The book gives no street; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c009-p0129",
+    "c011-p0013"
+   ],
+   "first": "c009-p0129"
+  },
+  {
+   "id": "hoxton",
+   "name": "Hoxton",
+   "lat": 51.532,
+   "lon": -0.081,
+   "region": "London",
+   "about": "Then a very poor district of East London.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c009-p0029"
+   ],
+   "first": "c009-p0029"
+  },
+  {
+   "id": "paternoster",
+   "name": "Paternoster Row",
+   "lat": 51.5143,
+   "lon": -0.0988,
+   "region": "London",
+   "about": "A street beside St. Paul’s Cathedral, long the center of London publishing.",
+   "zoom": 16,
+   "named": [
+    "c010-p0136"
+   ],
+   "first": "c010-p0136"
+  },
+  {
+   "id": "hendon",
+   "name": "Hendon",
+   "lat": 51.583,
+   "lon": -0.226,
+   "region": "London",
+   "about": "A suburb to the northwest of London.",
+   "zoom": 13,
+   "named": [
+    "c011-p0057"
+   ],
+   "first": "c010-p0136"
+  },
+  {
+   "id": "penge",
+   "name": "Penge",
+   "lat": 51.414,
+   "lon": -0.053,
+   "region": "London",
+   "about": "A suburb in southeast London.",
+   "zoom": 13,
+   "named": [
+    "c004-p0008",
+    "c010-p0136"
+   ],
+   "first": "c004-p0008"
+  },
+  {
+   "id": "croydon",
+   "name": "The edge of Croydon",
+   "lat": 51.355,
+   "lon": -0.09,
+   "region": "London",
+   "about": "Where suburban Croydon, south of London, meets open country. The house is invented; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0011"
+   ],
+   "first": "c010-p0011"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2053,
+   "lon": 0.1175,
+   "region": "England",
+   "about": "The university town on the River Cam. Brakespeare College is invented; placed roughly.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c008-p0007",
+    "c009-p0124",
+    "c011-p0008"
+   ],
+   "first": "c008-p0007"
+  },
+  {
+   "id": "maidenhead",
+   "name": "Maidenhead",
+   "lat": 51.5218,
+   "lon": -0.7177,
+   "region": "England",
+   "about": "A town on the Thames in Berkshire, popular for boating.",
+   "zoom": 13,
+   "named": [
+    "c011-p0008"
+   ],
+   "first": "c011-p0008"
+  },
+  {
+   "id": "worthing",
+   "name": "Worthing",
+   "lat": 50.8148,
+   "lon": -0.3728,
+   "region": "England",
+   "about": "A seaside town on the Sussex coast.",
+   "zoom": 13,
+   "named": [
+    "c010-p0132"
+   ],
+   "first": "c010-p0132"
+  },
+  {
+   "id": "boxhill",
+   "name": "Box Hill",
+   "lat": 51.254,
+   "lon": -0.309,
+   "region": "England",
+   "about": "A wooded chalk hill in Surrey, a favorite day out for Londoners.",
+   "zoom": 13,
+   "named": [
+    "c005-p0049"
+   ],
+   "first": "c005-p0049"
+  },
+  {
+   "id": "gras",
+   "name": "Gras, near Dunkirk",
+   "lat": 51.05,
+   "lon": 2.35,
+   "region": "Abroad",
+   "about": "A small seaside place on the northern coast of France. Placed roughly by Dunkirk.",
+   "zoom": 9,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0017"
+   ],
+   "first": "c010-p0017"
+  },
+  {
+   "id": "crazok",
+   "name": "Crazok, Russia",
+   "lat": 55.0,
+   "lon": 70.0,
+   "region": "Abroad",
+   "about": "A town and railway station on the plains of Russia. An invented name; placed very roughly.",
+   "zoom": 4,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0039"
+   ],
+   "first": "c010-p0039"
+  },
+  {
+   "id": "fu",
+   "name": "The forest of Fu",
+   "lat": 27.0,
+   "lon": 112.0,
+   "region": "Abroad",
+   "about": "A forest temple in China. An invented place; placed very roughly.",
+   "zoom": 4,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0076"
+   ],
+   "first": "c010-p0076"
+  },
+  {
+   "id": "sierra",
+   "name": "A pass in the Sierras",
+   "lat": 37.91,
+   "lon": -119.26,
+   "region": "Abroad",
+   "about": "A high pass in the Sierra Nevada of California. The book does not name it; placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c010-p0095"
+   ],
+   "first": "c010-p0095"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c002-p0017",
+   "kind": "mention",
+   "place": "harley"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c005-p0049",
+   "kind": "mention",
+   "place": "highgate"
+  },
+  {
+   "at": "c005-p0049",
+   "kind": "mention",
+   "place": "boxhill"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c006-p0030",
+   "kind": "mention",
+   "place": "hampstead"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c008-p0077",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c009-p0029",
+   "kind": "scene",
+   "place": "hoxton"
+  },
+  {
+   "at": "c009-p0060",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c009-p0079",
+   "kind": "scene",
+   "place": "hoxton"
+  },
+  {
+   "at": "c009-p0129",
+   "kind": "mention",
+   "place": "highbury"
+  },
+  {
+   "at": "c009-p0136",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c010-p0011",
+   "kind": "scene",
+   "place": "croydon"
+  },
+  {
+   "at": "c010-p0017",
+   "kind": "scene",
+   "place": "gras"
+  },
+  {
+   "at": "c010-p0041",
+   "kind": "scene",
+   "place": "crazok"
+  },
+  {
+   "at": "c010-p0076",
+   "kind": "scene",
+   "place": "fu"
+  },
+  {
+   "at": "c010-p0095",
+   "kind": "scene",
+   "place": "sierra"
+  },
+  {
+   "at": "c010-p0123",
+   "kind": "scene",
+   "place": "croydon"
+  },
+  {
+   "at": "c010-p0123",
+   "kind": "route",
+   "route": [
+    "croydon",
+    "gras",
+    "crazok",
+    "fu",
+    "sierra",
+    "croydon"
+   ],
+   "label": "The man with the rake, as the letters tell it"
+  },
+  {
+   "at": "c010-p0126",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c010-p0132",
+   "kind": "mention",
+   "place": "worthing"
+  },
+  {
+   "at": "c010-p0136",
+   "kind": "mention",
+   "place": "paternoster"
+  },
+  {
+   "at": "c010-p0136",
+   "kind": "mention",
+   "place": "hendon"
+  },
+  {
+   "at": "c010-p0136",
+   "kind": "mention",
+   "place": "penge"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "beacon"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "mention",
+   "place": "maidenhead"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "beacon"
+  }
+ ]
+}

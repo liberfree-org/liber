@@ -1,0 +1,551 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wodehouse",
+ "today": "world",
+ "description": "The West End of London and an invented castle on the Hampshire coast.",
+ "start": "castle",
+ "view": {
+  "center": [
+   -0.7,
+   51.2
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "trail": false,
+ "groups": [
+  [
+   "london",
+   "The West End",
+   [
+    "London"
+   ]
+  ],
+  [
+   "hampshire",
+   "Belpher",
+   [
+    "Hampshire"
+   ]
+  ],
+  [
+   "britain",
+   "Elsewhere in Britain",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.5074,
+   "lon": -0.142,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "Where a girl in brown jumps into George Bevan’s cab.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "shaftesbury",
+   "name": "The Regal Theatre",
+   "lat": 51.512,
+   "lon": -0.1325,
+   "region": "London",
+   "names": [
+    "Regal Theatre",
+    "Shaftesbury Avenue"
+   ],
+   "about": "The invented theater off Shaftesbury Avenue where George’s musical comedy is playing.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "carlton",
+   "name": "The Carlton Hotel",
+   "lat": 51.5079,
+   "lon": -0.1318,
+   "region": "London",
+   "names": [
+    "Carlton"
+   ],
+   "about": "George’s hotel at the foot of the Haymarket. The building no longer stands.",
+   "zoom": 15
+  },
+  {
+   "id": "vinest",
+   "name": "Vine Street Police Station",
+   "lat": 51.5098,
+   "lon": -0.1367,
+   "region": "London",
+   "names": [
+    "Vine Street"
+   ],
+   "about": "Where an indignant young man spends an uncomfortable night.",
+   "zoom": 15
+  },
+  {
+   "id": "bowst",
+   "name": "Bow Street Police Court",
+   "lat": 51.5132,
+   "lon": -0.1222,
+   "region": "London",
+   "names": [
+    "Bow Street"
+   ],
+   "about": "The magistrates’ court where the arrest is dealt with next morning.",
+   "zoom": 15
+  },
+  {
+   "id": "waterloo",
+   "name": "Waterloo Station",
+   "lat": 51.5031,
+   "lon": -0.1132,
+   "region": "London",
+   "names": [
+    "Waterloo"
+   ],
+   "about": "The station for trains to Hampshire, and so to Belpher.",
+   "zoom": 15
+  },
+  {
+   "id": "belgrave",
+   "name": "Belgrave Square",
+   "lat": 51.4989,
+   "lon": -0.1531,
+   "region": "London",
+   "names": [
+    "Belgrave Square"
+   ],
+   "about": "Where Mr. Wilbur Raymond has his town house at number 11a.",
+   "zoom": 15
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5101,
+   "lon": -0.1204,
+   "region": "London",
+   "names": [
+    "Savoy"
+   ],
+   "about": "A grand hotel off the Strand, known for its restaurant and its comic operas next door.",
+   "zoom": 15
+  },
+  {
+   "id": "bondst",
+   "name": "Ye Cosy Nooke, Bond Street",
+   "lat": 51.5117,
+   "lon": -0.1438,
+   "region": "London",
+   "names": [
+    "Bond Street",
+    "Ye Cosy Nooke"
+   ],
+   "about": "An invented and very gloomy teashop.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "lewisham",
+   "name": "Lewisham",
+   "lat": 51.4615,
+   "lon": -0.0138,
+   "region": "London",
+   "names": [
+    "Lewisham"
+   ],
+   "about": "Lady Caroline goes to speak to the Social Progress League here.",
+   "zoom": 12
+  },
+  {
+   "id": "castle",
+   "name": "Belpher Castle",
+   "lat": 50.89,
+   "lon": -0.985,
+   "region": "Hampshire",
+   "names": [
+    "Belpher Castle",
+    "the castle"
+   ],
+   "about": "The Earl of Marshmoreton’s home. Invented, and placed roughly behind the Hampshire coast.",
+   "zoom": 12,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "village",
+   "name": "Belpher village",
+   "lat": 50.848,
+   "lon": -0.978,
+   "region": "Hampshire",
+   "names": [
+    "Belpher village",
+    "Marshmoreton Arms"
+   ],
+   "about": "The sleepy old oyster village, with the inn where George first stays. Invented.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "cottage",
+   "name": "The cottage by Platt’s",
+   "lat": 50.884,
+   "lon": -0.972,
+   "region": "Hampshire",
+   "names": [
+    "Platt’s"
+   ],
+   "about": "The red brick cottage George rents near the castle. Invented.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "hayling",
+   "name": "Hayling Island",
+   "lat": 50.793,
+   "lon": -0.975,
+   "region": "Hampshire",
+   "names": [
+    "Hayling Island"
+   ],
+   "about": "The real island that shelters the shallow creek at Belpher.",
+   "zoom": 11
+  },
+  {
+   "id": "weeting",
+   "name": "Little Weeting",
+   "lat": 50.896,
+   "lon": -0.95,
+   "region": "Hampshire",
+   "names": [
+    "Little Weeting"
+   ],
+   "about": "A nearby village with a vicarage and a resourceful curate. Invented.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Britain",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Percy’s university.",
+   "zoom": 10
+  },
+  {
+   "id": "wales",
+   "name": "Wales",
+   "lat": 52.3,
+   "lon": -3.75,
+   "region": "Britain",
+   "names": [
+    "Wales"
+   ],
+   "about": "Where Maud met a young man in the rain last summer. The exact spot is not said.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.758,
+   "lon": -73.9855,
+   "region": "America",
+   "names": [
+    "New York",
+    "Broadway"
+   ],
+   "about": "George’s home, where he made his name writing songs.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "a certain June morning",
+   "castle"
+  ],
+  [
+   3,
+   null,
+   "shaftesbury"
+  ],
+  [
+   3,
+   "He reached Piccadilly",
+   "piccadilly"
+  ],
+  [
+   4,
+   null,
+   "piccadilly"
+  ],
+  [
+   5,
+   null,
+   "carlton"
+  ],
+  [
+   6,
+   null,
+   "carlton"
+  ],
+  [
+   7,
+   null,
+   "castle"
+  ],
+  [
+   8,
+   null,
+   "village"
+  ],
+  [
+   9,
+   null,
+   "castle"
+  ],
+  [
+   10,
+   null,
+   "castle"
+  ],
+  [
+   11,
+   null,
+   "cottage"
+  ],
+  [
+   12,
+   null,
+   "cottage"
+  ],
+  [
+   13,
+   null,
+   "castle"
+  ],
+  [
+   14,
+   null,
+   "castle"
+  ],
+  [
+   15,
+   null,
+   "castle"
+  ],
+  [
+   16,
+   null,
+   "castle"
+  ],
+  [
+   16,
+   "Wait in here",
+   "weeting"
+  ],
+  [
+   17,
+   null,
+   "cottage"
+  ],
+  [
+   18,
+   null,
+   "castle"
+  ],
+  [
+   19,
+   null,
+   "cottage"
+  ],
+  [
+   20,
+   null,
+   "cottage"
+  ],
+  [
+   21,
+   null,
+   "cottage"
+  ],
+  [
+   22,
+   null,
+   "piccadilly"
+  ],
+  [
+   23,
+   null,
+   "castle"
+  ],
+  [
+   24,
+   null,
+   "castle"
+  ],
+  [
+   25,
+   null,
+   "castle"
+  ],
+  [
+   26,
+   null,
+   "castle"
+  ],
+  [
+   27,
+   null,
+   "bondst"
+  ],
+  [
+   28,
+   null,
+   "carlton"
+  ]
+ ],
+ "routes": [
+  [
+   3,
+   "set out on their journey",
+   [
+    "castle",
+    "piccadilly"
+   ],
+   "Maud and Reggie drive to town"
+  ],
+  [
+   6,
+   "moved slowly out of Waterloo",
+   [
+    "waterloo",
+    "village"
+   ],
+   "George follows the girl to Belpher"
+  ],
+  [
+   7,
+   "grey racing car drew up",
+   [
+    "piccadilly",
+    "castle"
+   ],
+   "Reggie drives Percy home"
+  ],
+  [
+   16,
+   "Maud, meanwhile, had rung the bell",
+   [
+    "castle",
+    "weeting"
+   ],
+   "Percy shadows his sister"
+  ],
+  [
+   22,
+   "beaten its previous record",
+   [
+    "cottage",
+    "piccadilly"
+   ],
+   "Reggie and George race to London"
+  ]
+ ],
+ "mentions": [
+  [
+   3,
+   "travelled over from New York",
+   "newyork"
+  ],
+  [
+   3,
+   "gates of the In and Out Club",
+   "piccadilly"
+  ],
+  [
+   5,
+   "journey to Vine Street",
+   "vinest"
+  ],
+  [
+   6,
+   "Belpher Castle, Belpher, Hants",
+   "castle"
+  ],
+  [
+   7,
+   "painful scene in Bow Street",
+   "bowst"
+  ],
+  [
+   8,
+   "where Hayling Island",
+   "hayling"
+  ],
+  [
+   2,
+   "Lewisham",
+   "lewisham"
+  ],
+  [
+   2,
+   "man she met in Wales",
+   "wales"
+  ],
+  [
+   2,
+   "11a Belgrave Square",
+   "belgrave"
+  ],
+  [
+   2,
+   "arriving from Oxford",
+   "oxford"
+  ],
+  [
+   21,
+   "meet me at the Savoy",
+   "savoy"
+  ]
+ ]
+}

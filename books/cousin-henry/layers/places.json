@@ -1,0 +1,326 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Carmarthenshire coast around the invented Llanfeare, with Carmarthen, Hereford, and London.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "llanfeare",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -3.4,
+   51.9
+  ],
+  "zoom": 6.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6.5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "llanfeare",
+   "name": "Llanfeare",
+   "lat": 51.77,
+   "lon": -4.42,
+   "region": "Wales",
+   "approx": true,
+   "major": true,
+   "about": "The old Squire’s house and estate above the sea, about four miles from Carmarthen. Trollope invented it; placed roughly.",
+   "named": [
+    "c001-p0031",
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0006",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0007",
+    "c008-p0009",
+    "c009-h",
+    "c010-p0003",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0002",
+    "c015-p0024",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0002",
+    "c020-p0005",
+    "c021-p0002",
+    "c022-p0029",
+    "c023-p0001",
+    "c024-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "coed",
+   "name": "Coed",
+   "lat": 51.79,
+   "lon": -4.4,
+   "region": "Wales",
+   "approx": true,
+   "about": "John Griffith’s farm, the largest on the Llanfeare estate. Invented; placed roughly.",
+   "named": [
+    "c005-p0032",
+    "c006-p0016",
+    "c010-p0032",
+    "c013-p0001",
+    "c015-p0005",
+    "c017-p0023",
+    "c022-p0010",
+    "c024-p0005"
+   ],
+   "first": "c005-p0032"
+  },
+  {
+   "id": "carmarthen",
+   "name": "Carmarthen",
+   "lat": 51.857,
+   "lon": -4.312,
+   "region": "Wales",
+   "major": true,
+   "about": "The county town, where the attorney, the doctor, and the Herald have their business, and where the assizes sit.",
+   "named": [
+    "c002-p0001",
+    "c004-p0050",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0023",
+    "c009-p0003",
+    "c010-p0002",
+    "c011-p0001",
+    "c013-h",
+    "c014-p0001",
+    "c015-p0030",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-h",
+    "c019-p0039",
+    "c021-p0005",
+    "c022-p0023",
+    "c023-p0001",
+    "c024-p0005"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "kidwelly",
+   "name": "Kidwelly",
+   "lat": 51.736,
+   "lon": -4.305,
+   "region": "Wales",
+   "about": "A small town on Carmarthen Bay, the home of one of those asked to the funeral.",
+   "named": [
+    "c005-p0032"
+   ],
+   "first": "c005-p0032"
+  },
+  {
+   "id": "pembroke",
+   "name": "Pembroke",
+   "lat": 51.675,
+   "lon": -4.914,
+   "region": "Wales",
+   "about": "Where William Owen’s grandfather kept the inn.",
+   "named": [
+    "c002-p0025"
+   ],
+   "first": "c002-p0025"
+  },
+  {
+   "id": "hereford",
+   "name": "Hereford",
+   "lat": 52.056,
+   "lon": -2.716,
+   "region": "England",
+   "major": true,
+   "about": "A cathedral city near the Welsh border, where Isabel’s father and his second family live.",
+   "named": [
+    "c001-p0045",
+    "c002-p0006",
+    "c003-p0012",
+    "c004-p0001",
+    "c005-p0034",
+    "c008-p0009",
+    "c011-h",
+    "c012-p0001",
+    "c015-p0004",
+    "c016-h",
+    "c019-p0033",
+    "c021-p0005",
+    "c022-p0008",
+    "c023-p0022",
+    "c024-p0001"
+   ],
+   "first": "c001-p0045"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.258,
+   "region": "England",
+   "about": "The university from which Henry Jones was sent away.",
+   "named": [
+    "c001-p0046"
+   ],
+   "first": "c001-p0046"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.105,
+   "region": "England",
+   "major": true,
+   "about": "Where Henry Jones works as a clerk in an insurance office.",
+   "named": [
+    "c001-p0047",
+    "c002-p0035",
+    "c003-p0012",
+    "c007-p0020",
+    "c009-p0002",
+    "c010-p0016",
+    "c013-p0008",
+    "c015-p0002",
+    "c017-p0040",
+    "c018-p0001",
+    "c021-p0004",
+    "c022-p0046",
+    "c023-p0017",
+    "c024-p0014"
+   ],
+   "first": "c001-p0047"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "llanfeare"
+  },
+  {
+   "at": "c001-p0046",
+   "kind": "mention",
+   "place": "oxford"
+  },
+  {
+   "at": "c002-p0025",
+   "kind": "mention",
+   "place": "pembroke"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "hereford"
+  },
+  {
+   "at": "c004-p0053",
+   "kind": "scene",
+   "place": "llanfeare"
+  },
+  {
+   "at": "c004-p0053",
+   "kind": "route",
+   "route": [
+    "hereford",
+    "carmarthen",
+    "llanfeare"
+   ],
+   "label": "Isabel is called back to Llanfeare"
+  },
+  {
+   "at": "c005-p0032",
+   "kind": "mention",
+   "place": "kidwelly"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "llanfeare"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "hereford"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "carmarthen"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "llanfeare"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "hereford"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "carmarthen"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "carmarthen"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "carmarthen"
+  },
+  {
+   "at": "c021-p0003",
+   "kind": "scene",
+   "place": "llanfeare"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "hereford"
+  }
+ ]
+}

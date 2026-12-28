@@ -1,0 +1,938 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Five Towns of the Potteries, with journeys to London and Brighton.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bursley",
+ "trail": false,
+ "author": "Bennett",
+ "view": {
+  "center": [
+   -2.19,
+   53.03
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bursley",
+   "name": "Bursley",
+   "lat": 53.045,
+   "lon": -2.195,
+   "region": "The Five Towns",
+   "about": "Bennett’s name for Burslem, the old mother town of the Potteries.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c003-p0002",
+    "c004-p0002",
+    "c007-p0003",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0001",
+    "c014-p0003",
+    "c017-p0013",
+    "c018-p0002",
+    "c019-p0006",
+    "c020-p0001",
+    "c022-p0023",
+    "c024-p0015",
+    "c027-p0023",
+    "c029-p0001",
+    "c031-p0014",
+    "c034-p0001",
+    "c038-p0005",
+    "c039-p0022",
+    "c045-p0025",
+    "c046-p0015",
+    "c047-p0015",
+    "c051-p0002",
+    "c053-p0004",
+    "c056-p0084",
+    "c057-p0023",
+    "c058-p0006",
+    "c059-p0028",
+    "c061-p0048",
+    "c062-p0057",
+    "c064-p0017",
+    "c066-p0042"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "shop",
+   "name": "Duck Square",
+   "lat": 53.044,
+   "lon": -2.197,
+   "region": "The Five Towns",
+   "about": "The Clayhangers’ shop and printing works stand on the corner here.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c003-p0001",
+    "c006-p0022",
+    "c008-p0016",
+    "c009-p0002",
+    "c010-p0001",
+    "c012-p0004",
+    "c013-p0002",
+    "c014-p0017",
+    "c026-p0071",
+    "c027-p0004",
+    "c028-p0001",
+    "c030-p0055",
+    "c031-p0001",
+    "c035-p0030",
+    "c037-p0050",
+    "c045-p0015",
+    "c046-p0032",
+    "c047-p0015",
+    "c053-p0006",
+    "c065-p0083"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "bleakridge",
+   "name": "Bleakridge",
+   "lat": 53.035,
+   "lon": -2.19,
+   "region": "The Five Towns",
+   "about": "The suburb up the main road toward Hanbridge, placed about where Cobridge lies.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c001-p0028",
+    "c003-p0001",
+    "c006-p0002",
+    "c007-p0080",
+    "c009-p0001",
+    "c011-p0002",
+    "c013-p0002",
+    "c015-p0001",
+    "c020-p0001",
+    "c021-p0034",
+    "c022-p0007",
+    "c023-p0001",
+    "c026-p0069",
+    "c027-p0006",
+    "c028-p0008",
+    "c031-p0001",
+    "c032-p0001",
+    "c034-p0001",
+    "c035-p0030",
+    "c037-p0001",
+    "c038-p0004",
+    "c039-p0022",
+    "c040-p0001",
+    "c044-p0001",
+    "c045-p0004",
+    "c047-p0001",
+    "c052-p0026",
+    "c053-p0001",
+    "c055-p0001",
+    "c056-p0033",
+    "c057-p0065",
+    "c063-p0019",
+    "c064-p0041",
+    "c065-p0083"
+   ],
+   "first": "c001-p0028"
+  },
+  {
+   "id": "sytch",
+   "name": "The Sytch",
+   "lat": 53.047,
+   "lon": -2.201,
+   "region": "The Five Towns",
+   "about": "A hollow of old pot-works at the edge of Bursley.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c014-p0013",
+    "c015-p0015",
+    "c030-p0005",
+    "c034-p0012",
+    "c045-p0034"
+   ],
+   "first": "c014-h"
+  },
+  {
+   "id": "hillport",
+   "name": "Hillport",
+   "lat": 53.043,
+   "lon": -2.216,
+   "region": "The Five Towns",
+   "about": "The greener suburb across the canal valley, roughly Porthill.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c034-p0020",
+    "c046-p0030",
+    "c051-p0021"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "shawport",
+   "name": "Shawport",
+   "lat": 53.041,
+   "lon": -2.211,
+   "region": "The Five Towns",
+   "about": "The canal-side district, roughly Longport.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c008-p0016",
+    "c011-p0009",
+    "c014-p0010",
+    "c045-p0039",
+    "c063-p0003"
+   ],
+   "first": "c008-p0016"
+  },
+  {
+   "id": "toftend",
+   "name": "Toft End",
+   "lat": 53.041,
+   "lon": -2.166,
+   "region": "The Five Towns",
+   "about": "High ground east of the town.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "fictional": true,
+   "named": [
+    "c033-p0038",
+    "c046-p0030"
+   ],
+   "first": "c033-p0038"
+  },
+  {
+   "id": "turnhill",
+   "name": "Turnhill",
+   "lat": 53.059,
+   "lon": -2.212,
+   "region": "The Five Towns",
+   "about": "Bennett’s name for Tunstall, the most northerly of the towns.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0005",
+    "c014-p0043",
+    "c018-p0023",
+    "c030-p0007",
+    "c031-p0014",
+    "c033-p0029",
+    "c039-p0038",
+    "c040-p0037",
+    "c059-p0023",
+    "c063-p0001"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "hanbridge",
+   "name": "Hanbridge",
+   "lat": 53.025,
+   "lon": -2.176,
+   "region": "The Five Towns",
+   "about": "Bennett’s name for Hanley, the busiest of the towns.",
+   "zoom": 7,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c003-p0002",
+    "c007-p0026",
+    "c009-p0001",
+    "c018-p0026",
+    "c020-p0001",
+    "c023-p0001",
+    "c024-p0015",
+    "c029-p0001",
+    "c031-p0032",
+    "c034-p0001",
+    "c041-p0050",
+    "c046-p0001",
+    "c053-p0004",
+    "c055-p0063"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "knype",
+   "name": "Knype",
+   "lat": 53.008,
+   "lon": -2.181,
+   "region": "The Five Towns",
+   "about": "Bennett’s name for Stoke, with the main line station.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c026-p0055",
+    "c034-p0007",
+    "c037-p0112",
+    "c061-p0044",
+    "c063-p0019",
+    "c064-p0047",
+    "c068-p0019"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "longshaw",
+   "name": "Longshaw",
+   "lat": 52.988,
+   "lon": -2.136,
+   "region": "The Five Towns",
+   "about": "Bennett’s name for Longton, the southern town.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c033-p0022"
+   ],
+   "first": "c033-p0022"
+  },
+  {
+   "id": "oldcastle",
+   "name": "Oldcastle",
+   "lat": 53.012,
+   "lon": -2.228,
+   "region": "Round about",
+   "about": "Bennett’s name for Newcastle-under-Lyme, where Edwin went to school.",
+   "zoom": 7,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0001",
+    "c006-p0001",
+    "c024-p0072",
+    "c031-p0020",
+    "c045-p0008",
+    "c048-p0017",
+    "c063-p0004"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "mowcop",
+   "name": "Mow Cop",
+   "lat": 53.113,
+   "lon": -2.214,
+   "region": "Round about",
+   "about": "A rocky hill north of the Potteries.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c031-p0032"
+   ],
+   "first": "c031-p0032"
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford",
+   "lat": 52.806,
+   "lon": -2.117,
+   "region": "Round about",
+   "about": "The county town.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c024-p0056"
+   ],
+   "first": "c024-p0056"
+  },
+  {
+   "id": "buxton",
+   "name": "Buxton",
+   "lat": 53.259,
+   "lon": -1.911,
+   "region": "Round about",
+   "about": "A spa town in the Derbyshire hills.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c020-p0017",
+    "c042-p0013"
+   ],
+   "first": "c020-p0017"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.48,
+   "lon": -2.242,
+   "region": "Farther afield",
+   "about": "The great northern city, where the Clayhangers do business.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c008-p0014",
+    "c010-p0007",
+    "c011-p0009",
+    "c012-p0007",
+    "c014-p0003",
+    "c015-p0008",
+    "c016-p0038",
+    "c046-p0010",
+    "c056-p0004",
+    "c058-p0001",
+    "c061-p0044",
+    "c063-p0012",
+    "c067-p0088"
+   ],
+   "first": "c008-p0014"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.128,
+   "region": "London",
+   "about": "The capital, where Charlie goes to study.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c015-p0008",
+    "c020-p0002",
+    "c023-p0026",
+    "c024-p0015",
+    "c029-p0004",
+    "c033-p0024",
+    "c035-p0022",
+    "c037-p0006",
+    "c046-p0009",
+    "c047-p0001",
+    "c056-p0033",
+    "c057-p0019",
+    "c058-p0001",
+    "c061-p0001",
+    "c063-p0019",
+    "c064-p0051",
+    "c066-p0008"
+   ],
+   "first": "c015-p0008"
+  },
+  {
+   "id": "ealing",
+   "name": "Ealing",
+   "lat": 51.513,
+   "lon": -0.305,
+   "region": "London",
+   "about": "A comfortable suburb west of London.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c064-p0002",
+    "c066-p0008"
+   ],
+   "first": "c064-p0002"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "lat": 50.824,
+   "lon": -0.137,
+   "region": "Farther afield",
+   "about": "The fashionable resort on the south coast.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c037-p0006",
+    "c038-p0002",
+    "c057-p0043",
+    "c058-p0004",
+    "c059-p0001",
+    "c060-p0001",
+    "c061-p0011",
+    "c063-p0023",
+    "c065-p0084",
+    "c067-p0066",
+    "c068-p0045"
+   ],
+   "first": "c037-p0006"
+  },
+  {
+   "id": "preston",
+   "name": "Preston Street",
+   "lat": 50.823,
+   "lon": -0.151,
+   "region": "Farther afield",
+   "about": "A side street off the Brighton seafront.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c038-p0002",
+    "c057-p0046",
+    "c058-p0009",
+    "c059-h",
+    "c060-p0005",
+    "c061-p0007",
+    "c065-p0084"
+   ],
+   "first": "c038-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "route",
+   "route": [
+    "oldcastle",
+    "bursley"
+   ],
+   "label": "Edwin walks home from school"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "sytch"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c031-p0032",
+   "kind": "mention",
+   "place": "mowcop"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "shop"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c042-p0013",
+   "kind": "mention",
+   "place": "buxton"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c049-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c050-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c052-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c053-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c054-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "bursley"
+  },
+  {
+   "at": "c056-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c057-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c058-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c058-p0001",
+   "kind": "route",
+   "route": [
+    "bursley",
+    "london",
+    "brighton"
+   ],
+   "label": "Edwin goes to Brighton"
+  },
+  {
+   "at": "c058-p0006",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c059-h",
+   "kind": "scene",
+   "place": "preston"
+  },
+  {
+   "at": "c060-h",
+   "kind": "scene",
+   "place": "preston"
+  },
+  {
+   "at": "c061-h",
+   "kind": "scene",
+   "place": "brighton"
+  },
+  {
+   "at": "c061-p0044",
+   "kind": "route",
+   "route": [
+    "brighton",
+    "london",
+    "knype",
+    "bursley"
+   ],
+   "label": "The journey home"
+  },
+  {
+   "at": "c062-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c063-h",
+   "kind": "scene",
+   "place": "turnhill"
+  },
+  {
+   "at": "c064-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c064-p0047",
+   "kind": "route",
+   "route": [
+    "brighton",
+    "london",
+    "knype"
+   ],
+   "label": "George travels north"
+  },
+  {
+   "at": "c065-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c066-p0008",
+   "kind": "route",
+   "route": [
+    "ealing",
+    "knype",
+    "bleakridge"
+   ],
+   "label": "Hilda brings Charlie north"
+  },
+  {
+   "at": "c067-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "bleakridge"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places in Daisy’s story, from the Crystal Palace and Buckingham Palace to Windsor, Northumberland, and Egypt. Rickamere Hall is invented, so its pin is only a rough guess.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "crystal",
+ "trail": false,
+ "author": "Ashford",
+ "view": {
+  "center": [
+   -0.14,
+   51.49
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 13,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "gaiety",
+   "name": "The Gaierty Hotel",
+   "lat": 51.5121,
+   "lon": -0.1189,
+   "region": "London",
+   "about": "Bernard’s hotel is invented. Daisy borrowed its name from the Gaiety Theatre on the Strand, where this pin sits.",
+   "zoom": 14,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c008-p0001",
+    "c009-p0017",
+    "c010-p0030",
+    "c011-p0003",
+    "c012-p0001"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "crystal",
+   "name": "The Crystal Palace",
+   "lat": 51.4224,
+   "lon": -0.0757,
+   "region": "London",
+   "about": "The great glass hall at Sydenham, in south London. The private compartments for noblemen are Daisy’s invention.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c005-p0016",
+    "c006-h",
+    "c009-p0006"
+   ],
+   "first": "c005-p0016"
+  },
+  {
+   "id": "buckingham",
+   "name": "Buckingham Palace",
+   "lat": 51.5014,
+   "lon": -0.1419,
+   "region": "London",
+   "about": "The sovereign’s London home, where the story sets the Prince of Wales’s levée.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c006-p0067",
+    "c007-p0013",
+    "c013-p0003"
+   ],
+   "first": "c006-p0067"
+  },
+  {
+   "id": "waroffice",
+   "name": "The War Office",
+   "lat": 51.5062,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "The army’s headquarters, then in Pall Mall.",
+   "zoom": 15,
+   "named": [
+    "c005-p0018"
+   ],
+   "first": "c005-p0018"
+  },
+  {
+   "id": "abbey",
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "region": "London",
+   "about": "The church where English monarchs are crowned.",
+   "zoom": 15,
+   "named": [
+    "c011-p0003",
+    "c012-p0001"
+   ],
+   "first": "c011-p0003"
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5073,
+   "lon": -0.1657,
+   "region": "London",
+   "about": "The great park where fashionable London rode and drove.",
+   "zoom": 14,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.139,
+   "region": "London",
+   "about": "One of the main streets of the fashionable West End.",
+   "zoom": 15,
+   "named": [
+    "c013-p0001"
+   ],
+   "first": "c013-p0001"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton Court",
+   "lat": 51.4036,
+   "lon": -0.3378,
+   "region": "Near London",
+   "about": "The old royal palace on the Thames, named in the preface as one source for the “compartments.”",
+   "zoom": 13,
+   "named": [
+    "c001-p0004"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.4839,
+   "lon": -0.6044,
+   "region": "Near London",
+   "about": "A royal castle and town on the Thames, west of London.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c007-p0001",
+    "c010-p0004"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland",
+   "lat": 55.25,
+   "lon": -2.05,
+   "region": "England",
+   "about": "England’s northernmost county, which Ethel names as her home.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c009-p0017"
+   ],
+   "first": "c009-p0017"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "lat": 30.05,
+   "lon": 31.23,
+   "region": "Abroad",
+   "about": "A favorite winter destination for wealthy British travelers. The pin is at Cairo.",
+   "zoom": 5,
+   "approx": true,
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "rickamere",
+   "name": "Rickamere Hall",
+   "lat": 51.3,
+   "lon": -0.9,
+   "region": "Near London",
+   "about": "Bernard’s house in the country, invented by Daisy. She does not say where it is; the pin is a guess, a train ride from London.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c003-p0015"
+   ],
+   "first": "c003-p0015"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "hampton"
+  },
+  {
+   "at": "c003-p0015",
+   "kind": "scene",
+   "place": "rickamere"
+  },
+  {
+   "at": "c005-p0016",
+   "kind": "mention",
+   "place": "crystal"
+  },
+  {
+   "at": "c005-p0018",
+   "kind": "mention",
+   "place": "waroffice"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "rickamere"
+  },
+  {
+   "at": "c006-p0015",
+   "kind": "scene",
+   "place": "crystal"
+  },
+  {
+   "at": "c006-p0067",
+   "kind": "mention",
+   "place": "buckingham"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "buckingham"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "rickamere"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "scene",
+   "place": "gaiety"
+  },
+  {
+   "at": "c009-p0006",
+   "kind": "scene",
+   "place": "crystal"
+  },
+  {
+   "at": "c009-p0017",
+   "kind": "mention",
+   "place": "northumberland"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "gaiety"
+  },
+  {
+   "at": "c010-p0004",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c010-p0008",
+   "kind": "scene",
+   "place": "windsor"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "gaiety"
+  },
+  {
+   "at": "c011-p0003",
+   "kind": "mention",
+   "place": "abbey"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "abbey"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "gaiety"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "egypt"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "egypt"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "hydepark"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "hydepark"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "mention",
+   "place": "piccadilly"
+  }
+ ]
+}

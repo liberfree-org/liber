@@ -22,7 +22,7 @@
   {
    "id": "violet",
    "name": "Violet Arb",
-   "family": "shop",
+   "family": "confectioner",
    "names": [
     "Mrs. Arb",
     "Violet",
@@ -38,7 +38,7 @@
    "names": [
     "Elsie"
    ],
-   "about": "The young charwoman at the bookshop. Kind, loyal and hard-working, she gives her wages and her patience to other people, and she has a sweetheart she is waiting on.",
+   "about": "A young war widow who comes in to clean the bookshop. Kind, loyal, and hard-working, she is generous with her patience, and she has a sweetheart.",
    "first": "c003-p0035"
   },
   {
@@ -64,7 +64,7 @@
   {
    "id": "mr-arb",
    "name": "Mr. Arb",
-   "family": "shop",
+   "family": "confectioner",
    "names": [
     "Mr. Arb"
    ],
@@ -78,7 +78,7 @@
    "names": [
     "Augustus"
    ],
-   "about": "Henry’s brother, a Wesleyan Methodist missionary working in the West Indies. He appears only late in the book.",
+   "about": "Henry’s brother, a Wesleyan Methodist missionary working in the West Indies.",
    "first": "c054-p0002"
   },
   {
@@ -129,7 +129,7 @@
    "names": [
     "Mr. Belrose"
    ],
-   "about": "A small, busy man who bought the confectioner’s shop on the Steps and brightens it with a great deal of electric light. A Wesleyan Methodist.",
+   "about": "A small, busy man who keeps a shop on the Steps and likes plenty of electric light. A Wesleyan Methodist.",
    "first": "c040-p0002"
   },
   {
@@ -139,7 +139,7 @@
    "names": [
     "Mrs. Belrose"
    ],
-   "about": "Mr. Belrose’s wife, who helps run the shop with the two sisters; the family are a respectable, cheerful presence on the Steps.",
+   "about": "Mr. Belrose’s wife, one of a hearty, cheerful household on the Steps.",
    "first": "c049-p0088"
   },
   {
@@ -149,7 +149,7 @@
    "names": [
     "Mrs. Perkins"
    ],
-   "about": "A neighbour in Riceyman Square, one of Elsie’s friends, who lives in the house with her small boy.",
+   "about": "Elsie’s neighbor in Riceyman Square, who lives next door to Elsie’s lodging.",
    "first": "c044-p0045"
   },
   {
@@ -159,7 +159,7 @@
    "names": [
     "Jerry"
    ],
-   "about": "Mrs. Perkins’s boy, who runs errands and carries messages around the Square.",
+   "about": "Mrs. Perkins’s boy, about fourteen or fifteen, who works long days on a delivery company’s vans and is glad to run errands for Elsie.",
    "first": "c045-p0020"
   }
  ],
@@ -168,19 +168,29 @@
    "id": "shop",
    "title": "T. T. Riceyman’s",
    "place": "Riceyman Steps, Clerkenwell",
-   "parents": [
-    "henry",
-    "violet"
-   ],
+   "parents": [],
    "children": [
+    "henry",
     "elsie"
    ],
    "also": [
     "riceyman",
-    "mr-arb",
     "augustus"
    ],
-   "note": "A second-hand bookshop on the corner of the Steps and King’s Cross Road, with a household that grows out of it. Elsie is not a relation, but she is part of the household."
+   "note": "A second-hand bookshop on the corner of the Steps and King’s Cross Road, and the people whose lives touch it. Elsie, who cleans there, is no relation."
+  },
+  {
+   "id": "confectioner",
+   "title": "The confectioner’s",
+   "place": "Across Riceyman Steps",
+   "parents": [],
+   "children": [
+    "violet"
+   ],
+   "also": [
+    "mr-arb"
+   ],
+   "note": "The new owner of the shop opposite, and her late husband."
   },
   {
    "id": "elsie",
@@ -190,7 +200,7 @@
    "children": [
     "joe"
    ],
-   "note": "Elsie has a sweetheart and a circle of friends in the Square.",
+   "note": "Elsie’s sweetheart.",
    "also": []
   },
   {
@@ -210,14 +220,14 @@
   },
   {
    "id": "neighbours",
-   "title": "Neighbours",
+   "title": "The Belroses",
    "place": "Riceyman Steps and Square",
    "parents": [
     "belrose",
     "mrs-belrose"
    ],
    "children": [],
-   "note": "They bought the confectioner’s shop across the Steps.",
+   "note": "A shopkeeping couple on the Steps.",
    "also": []
   },
   {
@@ -230,7 +240,7 @@
    "children": [
     "jerry"
    ],
-   "note": "Neighbours in the Square.",
+   "note": "Neighbors in the Square.",
    "also": []
   },
   {

@@ -1,0 +1,562 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real settings of the stories, in Ireland, England, and on the Continent.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; some are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "limerick",
+ "trail": false,
+ "author": "Le Fanu",
+ "view": {
+  "center": [
+   0,
+   50.5
+  ],
+  "zoom": 3.8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 3.8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "lat": 53.344,
+   "lon": -6.267,
+   "region": "East",
+   "about": "Capital of Ireland, the setting of several stories.",
+   "named": [
+    "c001-p0007",
+    "c002-p0032",
+    "c006-p0062",
+    "c010-p0017",
+    "c011-p0005",
+    "c014-p0007",
+    "c016-p0027",
+    "c017-p0002",
+    "c018-p0001",
+    "c019-p0005",
+    "c020-p0166",
+    "c022-p0037",
+    "c027-p0001",
+    "c028-p0002",
+    "c035-p0009",
+    "c036-p0034",
+    "c039-p0039"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "chapelizod",
+   "name": "Chapelizod",
+   "lat": 53.348,
+   "lon": -6.343,
+   "region": "East",
+   "about": "A village on the Liffey just west of Dublin.",
+   "named": [
+    "c017-h",
+    "c018-h"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "tyrone",
+   "name": "County Tyrone",
+   "lat": 54.6,
+   "lon": -7.3,
+   "region": "North",
+   "about": "A county in the north of Ireland.",
+   "named": [
+    "c010-h"
+   ],
+   "first": "c010-h"
+  },
+  {
+   "id": "limerick",
+   "name": "Limerick",
+   "lat": 52.664,
+   "lon": -8.626,
+   "region": "South",
+   "about": "City on the Shannon, in Munster.",
+   "named": [
+    "c002-p0003",
+    "c006-p0001",
+    "c011-p0029",
+    "c016-p0031",
+    "c018-p0032",
+    "c020-p0002",
+    "c027-p0001",
+    "c028-p0002",
+    "c029-p0001",
+    "c036-p0040"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "slievefelim",
+   "name": "Slieve Felim hills",
+   "lat": 52.69,
+   "lon": -8.33,
+   "region": "South",
+   "about": "Upland where Limerick and Tipperary meet.",
+   "named": [
+    "c020-p0002",
+    "c027-p0001"
+   ],
+   "first": "c020-h"
+  },
+  {
+   "id": "murroa",
+   "name": "Murroe",
+   "lat": 52.652,
+   "lon": -8.398,
+   "region": "South",
+   "about": "A village below the Slieve Felim hills.",
+   "named": [
+    "c020-p0003",
+    "c036-p0040"
+   ],
+   "first": "c020-p0003"
+  },
+  {
+   "id": "loughgur",
+   "name": "Lough Gur",
+   "lat": 52.52,
+   "lon": -8.53,
+   "region": "South",
+   "about": "A lake in County Limerick rich in legend; the book spells it Lough Guir.",
+   "named": [
+    "c020-p0037",
+    "c029-h"
+   ],
+   "first": "c020-p0037"
+  },
+  {
+   "id": "keeper",
+   "name": "Keeper Hill",
+   "lat": 52.752,
+   "lon": -8.262,
+   "region": "South",
+   "about": "A prominent mountain in County Tipperary.",
+   "named": [
+    "c028-p0002"
+   ],
+   "first": "c028-h"
+  },
+  {
+   "id": "killaloe",
+   "name": "Killaloe",
+   "lat": 52.807,
+   "lon": -8.441,
+   "region": "South",
+   "about": "A town on the Shannon below Lough Derg.",
+   "named": [
+    "c011-p0037",
+    "c027-p0042",
+    "c028-p0002",
+    "c036-p0041"
+   ],
+   "first": "c011-p0037"
+  },
+  {
+   "id": "emly",
+   "name": "Emly",
+   "lat": 52.466,
+   "lon": -8.346,
+   "region": "South",
+   "about": "An old church town in County Tipperary.",
+   "named": [
+    "c012-p0001"
+   ],
+   "first": "c012-h"
+  },
+  {
+   "id": "clonmel",
+   "name": "Clonmel",
+   "lat": 52.355,
+   "lon": -7.704,
+   "region": "South",
+   "about": "A town on the River Suir in Tipperary.",
+   "named": [
+    "c024-p0005"
+   ],
+   "first": "c024-p0005"
+  },
+  {
+   "id": "brompton",
+   "name": "Old Brompton",
+   "lat": 51.493,
+   "lon": -0.178,
+   "region": "London",
+   "about": "Then a quiet district on the western edge of London.",
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "westminster",
+   "name": "Westminster",
+   "lat": 51.497,
+   "lon": -0.133,
+   "region": "London",
+   "about": "The part of London around Parliament and the law courts.",
+   "named": [
+    "c034-p0006"
+   ],
+   "first": "c034-h"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.459,
+   "lon": -0.303,
+   "region": "London",
+   "about": "A town on the Thames, now part of London.",
+   "named": [
+    "c026-p0111"
+   ],
+   "first": "c026-p0111"
+  },
+  {
+   "id": "shrewsbury",
+   "name": "Shrewsbury",
+   "lat": 52.708,
+   "lon": -2.754,
+   "region": "England",
+   "about": "County town of Shropshire.",
+   "named": [
+    "c034-p0046"
+   ],
+   "first": "c034-p0046"
+  },
+  {
+   "id": "pendle",
+   "name": "Pendle Forest",
+   "lat": 53.869,
+   "lon": -2.299,
+   "region": "England",
+   "about": "Hill country in Lancashire, known for its witch trials of 1612.",
+   "named": [
+    "c023-p0009",
+    "c038-p0001"
+   ],
+   "first": "c023-p0009"
+  },
+  {
+   "id": "rotterdam",
+   "name": "Rotterdam",
+   "lat": 51.922,
+   "lon": 4.479,
+   "region": "Continent",
+   "about": "A Dutch port city.",
+   "named": [
+    "c007-p0026"
+   ],
+   "first": "c007-p0026"
+  },
+  {
+   "id": "leiden",
+   "name": "Leiden",
+   "lat": 52.16,
+   "lon": 4.497,
+   "region": "Continent",
+   "about": "A Dutch university town where Gerard Douw worked.",
+   "named": [
+    "c007-p0042"
+   ],
+   "first": "c007-h"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "lat": 45.434,
+   "lon": 12.339,
+   "region": "Continent",
+   "about": "Capital of the old Venetian republic.",
+   "named": [
+    "c013-p0001",
+    "c021-p0003"
+   ],
+   "first": "c013-h"
+  },
+  {
+   "id": "celano",
+   "name": "Celano",
+   "lat": 42.083,
+   "lon": 13.547,
+   "region": "Continent",
+   "about": "A town in the Apennines east of Rome.",
+   "named": [
+    "c013-p0005"
+   ],
+   "first": "c013-p0005"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.464,
+   "lon": 9.19,
+   "region": "Continent",
+   "about": "Chief city of Lombardy.",
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-h"
+  },
+  {
+   "id": "graz",
+   "name": "Graz",
+   "lat": 47.07,
+   "lon": 15.439,
+   "region": "Continent",
+   "about": "Chief city of Styria in Austria; the book spells it Gratz.",
+   "named": [
+    "c032-p0223"
+   ],
+   "first": "c032-h"
+  }
+ ],
+ "items": [
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "limerick"
+  },
+  {
+   "at": "c002-p0003",
+   "kind": "mention",
+   "place": "limerick"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "limerick"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "leiden"
+  },
+  {
+   "at": "c007-p0026",
+   "kind": "mention",
+   "place": "rotterdam"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "tyrone"
+  },
+  {
+   "at": "c010-p0006",
+   "kind": "mention",
+   "place": "tyrone"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "mention",
+   "place": "dublin"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "emly"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "mention",
+   "place": "emly"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "venice"
+  },
+  {
+   "at": "c013-p0005",
+   "kind": "mention",
+   "place": "celano"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "brompton"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "brompton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "chapelizod"
+  },
+  {
+   "at": "c017-p0002",
+   "kind": "mention",
+   "place": "chapelizod"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "chapelizod"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "slievefelim"
+  },
+  {
+   "at": "c020-p0002",
+   "kind": "mention",
+   "place": "slievefelim"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "mention",
+   "place": "murroa"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "milan"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "mention",
+   "place": "milan"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "mention",
+   "place": "clonmel"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "slievefelim"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "keeper"
+  },
+  {
+   "at": "c028-p0002",
+   "kind": "mention",
+   "place": "keeper"
+  },
+  {
+   "at": "c028-p0014",
+   "kind": "mention",
+   "place": "killaloe"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "loughgur"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "mention",
+   "place": "loughgur"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "graz"
+  },
+  {
+   "at": "c032-p0223",
+   "kind": "mention",
+   "place": "graz"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "westminster"
+  },
+  {
+   "at": "c034-p0006",
+   "kind": "mention",
+   "place": "westminster"
+  },
+  {
+   "at": "c034-p0046",
+   "kind": "mention",
+   "place": "shrewsbury"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "dublin"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "murroa"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "pendle"
+  },
+  {
+   "at": "c038-p0001",
+   "kind": "mention",
+   "place": "pendle"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "dublin"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Falkland’s travels in Italy, and Caleb’s later road through England, London, and Wales.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "rome",
+ "trail": false,
+ "author": "Godwin",
+ "view": {
+  "center": [
+   -1.0,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "about": "Where Falkland is received by the marquis Pisani on his travels.",
+   "zoom": 6,
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "about": "Falkland goes on here after some weeks in Rome.",
+   "zoom": 6,
+   "named": [
+    "c005-p0006"
+   ],
+   "first": "c005-p0006"
+  },
+  {
+   "id": "southwark",
+   "name": "Southwark",
+   "lat": 51.501,
+   "lon": -0.092,
+   "region": "London",
+   "about": "The district south of the Thames where Caleb spends his first night in London.",
+   "zoom": 13,
+   "named": [
+    "c037-p0003",
+    "c038-p0008"
+   ],
+   "first": "c037-p0003"
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.513,
+   "lon": -0.122,
+   "region": "London",
+   "about": "The chief London magistrates’ office, whose officers were early detectives.",
+   "zoom": 14,
+   "named": [
+    "c039-p0010",
+    "c041-p0014"
+   ],
+   "first": "c039-p0010"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.516,
+   "lon": -0.102,
+   "region": "London",
+   "about": "London’s main prison, beside the Old Bailey courthouse.",
+   "zoom": 14,
+   "named": [
+    "c002-p0019",
+    "c039-p0008"
+   ],
+   "first": "c002-p0019"
+  },
+  {
+   "id": "tower",
+   "name": "The Tower",
+   "lat": 51.508,
+   "lon": -0.076,
+   "region": "London",
+   "about": "The riverside fortress, near which ships took on passengers for the Continent.",
+   "zoom": 13,
+   "named": [
+    "c039-p0014"
+   ],
+   "first": "c039-p0014"
+  },
+  {
+   "id": "warwick",
+   "name": "Warwick",
+   "lat": 52.28,
+   "lon": -1.58,
+   "region": "England",
+   "about": "A county town in the English Midlands with its own jail and courts.",
+   "zoom": 7,
+   "named": [
+    "c035-p0008",
+    "c036-p0003"
+   ],
+   "first": "c035-p0008"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.94,
+   "lon": 1.29,
+   "region": "England",
+   "about": "A port on the Essex coast, the usual place to sail for Holland.",
+   "zoom": 7,
+   "named": [
+    "c044-p0004",
+    "c045-p0002"
+   ],
+   "first": "c044-p0004"
+  },
+  {
+   "id": "wales",
+   "name": "A Welsh market town",
+   "lat": 52.25,
+   "lon": -3.38,
+   "region": "Wales",
+   "about": "The unnamed town in Wales where Caleb tries to settle. Its position here is a guess.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h",
+    "c045-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "middelburg",
+   "name": "Middelburg",
+   "lat": 51.5,
+   "lon": 3.61,
+   "region": "Holland",
+   "about": "A Dutch port on the island of Walcheren.",
+   "zoom": 7,
+   "named": [
+    "c039-p0014"
+   ],
+   "first": "c039-p0014"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "rome"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c035-p0013",
+   "kind": "mention",
+   "place": "warwick"
+  },
+  {
+   "at": "c037-p0003",
+   "kind": "scene",
+   "place": "southwark"
+  },
+  {
+   "at": "c039-p0008",
+   "kind": "mention",
+   "place": "newgate"
+  },
+  {
+   "at": "c039-p0014",
+   "kind": "mention",
+   "place": "middelburg"
+  },
+  {
+   "at": "c039-p0014",
+   "kind": "mention",
+   "place": "tower"
+  },
+  {
+   "at": "c040-p0006",
+   "kind": "scene",
+   "place": "bowstreet"
+  },
+  {
+   "at": "c041-p0014",
+   "kind": "mention",
+   "place": "bowstreet"
+  },
+  {
+   "at": "c042-p0002",
+   "kind": "scene",
+   "place": "wales"
+  },
+  {
+   "at": "c044-p0004",
+   "kind": "scene",
+   "place": "harwich"
+  }
+ ]
+}

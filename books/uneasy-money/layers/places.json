@@ -8,6 +8,7 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "london",
+ "trail": false,
  "author": "Wodehouse",
  "view": {
   "world": true,
@@ -24,6 +25,22 @@
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
  },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
  "places": [
   {
    "id": "london",
@@ -33,7 +50,7 @@
    "lon": -0.128,
    "region": "England",
    "zoom": 7,
-   "about": "Where it starts: Bill Dawlish and Claire quarrel off Shaftesbury Avenue, and the lawyers’ office in Lincoln’s Inn Fields holds the news that changes his life.",
+   "about": "Where the story starts: Bill Dawlish meets Claire off Shaftesbury Avenue, and his friend Jerry’s law office is in Lincoln’s Inn Fields.",
    "named": [
     "c002-p0001",
     "c003-p0008",
@@ -57,7 +74,7 @@
    "lat": 50.9,
    "lon": -1.404,
    "region": "England",
-   "about": "The port where Atlantic liners sailed. Claire’s touring company is playing here when Bill’s letter is sent after her.",
+   "about": "The port where Atlantic liners sailed. Claire is on her way here to join a touring company when she reads her letter from New York.",
    "named": [
     "c002-p0054",
     "c004-p0013",
@@ -65,6 +82,19 @@
     "c008-p0003"
    ],
    "first": "c002-p0054"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.992,
+   "region": "England",
+   "about": "The great western port, and, with Southampton, one of the two main English ports for the Atlantic crossing.",
+   "named": [
+    "c003-p0033",
+    "c005-p0103"
+   ],
+   "first": "c003-p0033"
   },
   {
    "id": "portsmouth",
@@ -110,9 +140,35 @@
       -66,
       40.5
      ]
+    ],
+    "liverpool": [
+     [
+      -5.0,
+      53.6
+     ],
+     [
+      -6.0,
+      52.0
+     ],
+     [
+      -12,
+      50.0
+     ],
+     [
+      -30,
+      47
+     ],
+     [
+      -50,
+      42.5
+     ],
+     [
+      -66,
+      40.5
+     ]
     ]
    },
-   "about": "Bill arrives under a false name and borrows a friend’s apartment on East Twenty-seventh Street. Broadway, its restaurants and its cabarets are where Nutty and Claire turn up.",
+   "about": "The great American city, with a friend’s apartment on East Twenty-seventh Street and the restaurants and cabarets of Broadway.",
    "named": [
     "c002-p0006",
     "c003-p0008",
@@ -157,7 +213,7 @@
    "lat": 40.73,
    "lon": -73.21,
    "region": "New York",
-   "about": "A station on the Long Island Railroad that Bill and Elizabeth pass on the way back to the city.",
+   "about": "A village and station on the Long Island Rail Road, on the south shore of the island.",
    "named": [
     "c026-p0075"
    ],
@@ -193,7 +249,7 @@
    "lat": 42.331,
    "lon": -83.046,
    "region": "Michigan",
-   "about": "The car-making city where Dudley Pickering’s money comes from, and where he thinks of taking Claire as his bride. It is only mentioned.",
+   "about": "The car-making city, home of Dudley Pickering’s world. It is only mentioned.",
    "named": [
     "c011-p0050",
     "c021-p0012"
@@ -221,16 +277,30 @@
    "at": "c004-p0035",
    "kind": "route",
    "route": [
-    "london",
     "southampton",
     "new-york"
    ],
-   "label": "Claire’s letter from New York, and Bill’s own crossing"
+   "label": "Claire sails from Southampton"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "london"
   },
   {
    "at": "c005-p0014",
    "kind": "mention",
    "place": "chicago"
+  },
+  {
+   "at": "c005-p0103",
+   "kind": "route",
+   "route": [
+    "london",
+    "liverpool",
+    "new-york"
+   ],
+   "label": "Bill sails from Liverpool"
   },
   {
    "at": "c006-h",
@@ -241,6 +311,11 @@
    "at": "c007-p0001",
    "kind": "scene",
    "place": "new-york"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "brookport"
   },
   {
    "at": "c011-p0050",

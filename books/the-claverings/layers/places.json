@@ -1,0 +1,844 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Clavering and Stratton to the streets of London, the Isle of Wight, and Tenby.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "clavering",
+ "trail": false,
+ "author": "Trollope",
+ "view": {
+  "center": [
+   -1.3,
+   51.5
+  ],
+  "zoom": 7,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "clavering",
+   "name": "Clavering",
+   "lat": 51.4,
+   "lon": -1.9,
+   "region": "Country",
+   "about": "Trollope’s invented village, with the great house and the rectory across the park. The novel does not fix its county; the spot here is only a guess west of London.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-h",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0004",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0001",
+    "c012-p0002",
+    "c013-p0001",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0001",
+    "c017-p0004",
+    "c018-h",
+    "c019-p0001",
+    "c020-p0001",
+    "c021-p0001",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0001",
+    "c025-p0001",
+    "c026-p0002",
+    "c027-p0005",
+    "c028-p0001",
+    "c029-p0028",
+    "c030-p0001",
+    "c031-h",
+    "c032-p0001",
+    "c033-h",
+    "c034-p0001",
+    "c035-p0005",
+    "c036-h",
+    "c037-p0001",
+    "c038-p0013",
+    "c039-p0002",
+    "c040-p0001",
+    "c041-p0001",
+    "c042-p0009",
+    "c043-p0002",
+    "c044-p0001",
+    "c045-p0001",
+    "c046-p0026",
+    "c047-p0004",
+    "c048-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "stratton",
+   "name": "Stratton",
+   "lat": 51.45,
+   "lon": -1.55,
+   "region": "Country",
+   "about": "The invented country town, less than twenty miles from Clavering, where the Burtons live. Placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c003-p0001",
+    "c004-p0001",
+    "c007-p0001",
+    "c008-p0033",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0007",
+    "c015-p0059",
+    "c016-p0016",
+    "c017-p0002",
+    "c021-p0019",
+    "c022-p0093",
+    "c023-p0008",
+    "c025-p0003",
+    "c026-p0002",
+    "c028-p0037",
+    "c031-p0005",
+    "c032-p0001",
+    "c037-p0016",
+    "c040-p0007",
+    "c041-p0045",
+    "c044-p0001",
+    "c047-p0001",
+    "c048-p0055"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury Square",
+   "lat": 51.5193,
+   "lon": -0.1218,
+   "region": "London",
+   "about": "Where Harry takes lodgings in London.",
+   "zoom": 14,
+   "named": [
+    "c007-p0010",
+    "c008-p0061",
+    "c009-p0033",
+    "c013-p0001",
+    "c014-p0001",
+    "c021-p0108",
+    "c031-p0009",
+    "c042-p0011",
+    "c044-p0002"
+   ],
+   "first": "c007-p0010"
+  },
+  {
+   "id": "adelphi",
+   "name": "The Adelphi",
+   "lat": 51.5092,
+   "lon": -0.1223,
+   "region": "London",
+   "about": "The offices of Beilby and Burton, overlooking the river.",
+   "zoom": 15,
+   "named": [
+    "c007-p0001",
+    "c008-p0038",
+    "c009-p0032",
+    "c014-p0001",
+    "c019-p0001",
+    "c026-p0003",
+    "c028-p0001",
+    "c031-p0045",
+    "c042-p0004",
+    "c043-p0002",
+    "c044-p0001",
+    "c047-p0016"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "bolton",
+   "name": "Bolton Street",
+   "lat": 51.507,
+   "lon": -0.145,
+   "region": "London",
+   "about": "A street off Piccadilly where Lady Ongar takes rooms.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c005-p0065",
+    "c007-p0005",
+    "c008-p0001",
+    "c009-p0011",
+    "c013-p0002",
+    "c014-p0040",
+    "c015-h",
+    "c016-p0004",
+    "c017-p0001",
+    "c018-p0001",
+    "c019-p0022",
+    "c021-p0001",
+    "c022-p0001",
+    "c024-p0001",
+    "c025-p0002",
+    "c026-p0045",
+    "c027-p0006",
+    "c028-p0042",
+    "c029-p0002",
+    "c031-p0018",
+    "c034-p0077",
+    "c036-p0001",
+    "c037-p0002",
+    "c039-p0079",
+    "c040-p0001",
+    "c042-p0009",
+    "c043-p0001",
+    "c045-p0019",
+    "c046-p0062",
+    "c048-p0057"
+   ],
+   "first": "c005-p0065"
+  },
+  {
+   "id": "mount",
+   "name": "Mount Street",
+   "lat": 51.5101,
+   "lon": -0.151,
+   "region": "London",
+   "about": "In Mayfair, where Madame Gordeloup lives.",
+   "zoom": 15,
+   "named": [
+    "c013-p0015",
+    "c014-p0001",
+    "c015-p0001",
+    "c017-p0001",
+    "c019-p0001",
+    "c024-p0034",
+    "c025-p0006",
+    "c029-p0079",
+    "c030-h",
+    "c036-p0024",
+    "c039-p0102",
+    "c046-p0001"
+   ],
+   "first": "c013-p0015"
+  },
+  {
+   "id": "berkeley",
+   "name": "Berkeley Square",
+   "lat": 51.5098,
+   "lon": -0.1473,
+   "region": "London",
+   "about": "Sir Hugh’s London house.",
+   "zoom": 15,
+   "named": [
+    "c017-p0004",
+    "c020-p0001",
+    "c024-p0033",
+    "c030-p0078",
+    "c038-p0002",
+    "c039-p0001"
+   ],
+   "first": "c017-h"
+  },
+  {
+   "id": "onslow",
+   "name": "Onslow Crescent",
+   "lat": 51.4935,
+   "lon": -0.1735,
+   "region": "London",
+   "about": "The home of Theodore and Cecilia Burton in Brompton.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c007-p0003",
+    "c008-h",
+    "c009-p0011",
+    "c010-p0026",
+    "c014-p0039",
+    "c015-p0007",
+    "c017-p0002",
+    "c026-p0042",
+    "c028-p0001",
+    "c031-p0001",
+    "c032-p0016",
+    "c034-p0070",
+    "c037-p0003",
+    "c041-p0042",
+    "c042-p0009",
+    "c043-p0002",
+    "c047-p0016"
+   ],
+   "first": "c007-p0003"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Where the boat train from the Continent comes in.",
+   "zoom": 15,
+   "named": [
+    "c005-p0066"
+   ],
+   "first": "c005-p0066"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.516,
+   "lon": -0.1763,
+   "region": "London",
+   "about": "The London end of the line from the west.",
+   "zoom": 15,
+   "named": [
+    "c031-p0045"
+   ],
+   "first": "c031-p0045"
+  },
+  {
+   "id": "ongar",
+   "name": "Ongar Park",
+   "lat": 51.215,
+   "lon": -0.49,
+   "region": "Country",
+   "about": "Lord Ongar’s small country seat in the Surrey hills. Invented, and placed roughly near Guildford.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c003-p0015",
+    "c007-p0064",
+    "c009-p0011",
+    "c012-p0001",
+    "c013-h",
+    "c014-p0004",
+    "c015-p0075",
+    "c016-p0006",
+    "c018-p0056",
+    "c027-p0002",
+    "c035-p0054",
+    "c036-p0001",
+    "c037-p0005",
+    "c038-p0021",
+    "c042-p0031",
+    "c044-p0001",
+    "c045-p0001",
+    "c048-p0063"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "guildford",
+   "name": "Guildford",
+   "lat": 51.236,
+   "lon": -0.57,
+   "region": "Country",
+   "about": "The county town of Surrey, near Ongar Park.",
+   "zoom": 7,
+   "named": [
+    "c009-p0034",
+    "c017-p0012"
+   ],
+   "first": "c009-p0034"
+  },
+  {
+   "id": "freshwater",
+   "name": "Freshwater Gate",
+   "lat": 50.67,
+   "lon": -1.51,
+   "region": "Coast",
+   "about": "A break in the cliffs near the western end of the Isle of Wight, with an inn and downs running to the Needles.",
+   "zoom": 7,
+   "named": [
+    "c027-h",
+    "c029-p0063"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "yarmouth",
+   "name": "Yarmouth",
+   "lat": 50.706,
+   "lon": -1.5,
+   "region": "Coast",
+   "about": "The little Isle of Wight port where the boat crosses to the mainland.",
+   "zoom": 7,
+   "named": [
+    "c027-p0019",
+    "c029-p0043"
+   ],
+   "first": "c027-p0019"
+  },
+  {
+   "id": "tenby",
+   "name": "Tenby",
+   "lat": 51.672,
+   "lon": -4.7,
+   "region": "Coast",
+   "about": "A quiet seaside town in South Wales.",
+   "zoom": 7,
+   "named": [
+    "c022-p0022",
+    "c044-p0032",
+    "c045-p0001",
+    "c048-p0059"
+   ],
+   "first": "c022-p0022"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.205,
+   "lon": 0.119,
+   "region": "Country",
+   "about": "The university town; Harry holds a college fellowship.",
+   "zoom": 7,
+   "named": [
+    "c002-p0029",
+    "c005-p0066"
+   ],
+   "first": "c002-p0029"
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket",
+   "lat": 52.245,
+   "lon": 0.408,
+   "region": "Country",
+   "about": "The home of English horse racing.",
+   "zoom": 7,
+   "named": [
+    "c001-p0076",
+    "c010-p0088",
+    "c017-p0028",
+    "c030-p0018"
+   ],
+   "first": "c001-p0076"
+  },
+  {
+   "id": "leamington",
+   "name": "Leamington",
+   "lat": 52.292,
+   "lon": -1.536,
+   "region": "Country",
+   "about": "A spa town in Warwickshire, near the Boodles’ small property.",
+   "zoom": 7,
+   "named": [
+    "c030-p0023"
+   ],
+   "first": "c030-p0023"
+  },
+  {
+   "id": "nice",
+   "name": "Nice",
+   "lat": 43.7,
+   "lon": 7.27,
+   "region": "Abroad",
+   "about": "Julia came to England from here before the story opens.",
+   "zoom": 7,
+   "named": [
+    "c001-p0027",
+    "c002-p0022"
+   ],
+   "first": "c001-p0027"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.255,
+   "region": "Abroad",
+   "about": "The Italian city where Lord and Lady Ongar lived for a time.",
+   "zoom": 7,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h",
+    "c045-h",
+    "c046-h",
+    "c047-h",
+    "c048-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "petersburg",
+   "name": "St. Petersburg",
+   "lat": 59.93,
+   "lon": 30.32,
+   "region": "Abroad",
+   "about": "The Russian capital, home to Madame Gordeloup’s husband.",
+   "zoom": 7,
+   "named": [
+    "c014-p0008",
+    "c018-p0045",
+    "c046-p0004"
+   ],
+   "first": "c014-p0008"
+  },
+  {
+   "id": "norway",
+   "name": "Norway",
+   "lat": 60.6,
+   "lon": 8.5,
+   "region": "Abroad",
+   "about": "A country known for its salmon fishing.",
+   "zoom": 5,
+   "named": [
+    "c024-p0070",
+    "c035-p0002",
+    "c036-p0018",
+    "c038-p0001",
+    "c039-p0077"
+   ],
+   "first": "c024-p0070"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c001-p0074",
+   "kind": "mention",
+   "place": "nice"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "stratton"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "stratton"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "onslow"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "stratton"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "ongar"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "ongar"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "mount"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "mount"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "mount"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "stratton"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "freshwater"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "onslow"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "freshwater"
+  },
+  {
+   "at": "c029-p0043",
+   "kind": "route",
+   "route": [
+    "freshwater",
+    "yarmouth",
+    "bolton"
+   ],
+   "label": "Back to London from the Isle of Wight"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "mount"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c032-h",
+   "kind": "scene",
+   "place": "onslow"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c037-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c039-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c040-h",
+   "kind": "scene",
+   "place": "onslow"
+  },
+  {
+   "at": "c041-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "bolton"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c045-h",
+   "kind": "scene",
+   "place": "tenby"
+  },
+  {
+   "at": "c046-h",
+   "kind": "scene",
+   "place": "mount"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "stratton"
+  },
+  {
+   "at": "c047-p0007",
+   "kind": "scene",
+   "place": "clavering"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "clavering"
+  }
+ ]
+}

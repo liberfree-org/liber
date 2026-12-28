@@ -1,0 +1,256 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Godwin",
+ "today": "world",
+ "trail": false,
+ "description": "Falkland’s travels in Italy, and Caleb’s later road through England, London, and Wales.",
+ "start": "rome",
+ "view": {
+  "center": [
+   -1.0,
+   52.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ],
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "wales",
+   "Wales",
+   [
+    "Wales"
+   ]
+  ],
+  [
+   "holland",
+   "Holland",
+   [
+    "Holland"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where Falkland is received by the marquis Pisani on his travels.",
+   "zoom": 6
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.85,
+   "lon": 14.27,
+   "region": "Italy",
+   "names": [
+    "Naples"
+   ],
+   "about": "Falkland goes on here after some weeks in Rome.",
+   "zoom": 6
+  },
+  {
+   "id": "southwark",
+   "name": "Southwark",
+   "lat": 51.501,
+   "lon": -0.092,
+   "region": "London",
+   "names": [
+    "Southwark"
+   ],
+   "about": "The district south of the Thames where Caleb spends his first night in London.",
+   "zoom": 13
+  },
+  {
+   "id": "bowstreet",
+   "name": "Bow Street",
+   "lat": 51.513,
+   "lon": -0.122,
+   "region": "London",
+   "names": [
+    "Bow-street"
+   ],
+   "about": "The chief London magistrates’ office, whose officers were early detectives.",
+   "zoom": 14
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.516,
+   "lon": -0.102,
+   "region": "London",
+   "names": [
+    "Newgate"
+   ],
+   "about": "London’s main prison, beside the Old Bailey courthouse.",
+   "zoom": 14
+  },
+  {
+   "id": "tower",
+   "name": "The Tower",
+   "lat": 51.508,
+   "lon": -0.076,
+   "region": "London",
+   "names": [
+    "the Tower"
+   ],
+   "about": "The riverside fortress, near which ships took on passengers for the Continent.",
+   "zoom": 13
+  },
+  {
+   "id": "warwick",
+   "name": "Warwick",
+   "lat": 52.28,
+   "lon": -1.58,
+   "region": "England",
+   "names": [
+    "Warwick"
+   ],
+   "about": "A county town in the English Midlands with its own jail and courts.",
+   "zoom": 7
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.94,
+   "lon": 1.29,
+   "region": "England",
+   "names": [
+    "Harwich"
+   ],
+   "about": "A port on the Essex coast, the usual place to sail for Holland.",
+   "zoom": 7
+  },
+  {
+   "id": "wales",
+   "name": "A Welsh market town",
+   "lat": 52.25,
+   "lon": -3.38,
+   "region": "Wales",
+   "names": [],
+   "about": "The unnamed town in Wales where Caleb tries to settle. Its position here is a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "middelburg",
+   "name": "Middelburg",
+   "lat": 51.5,
+   "lon": 3.61,
+   "region": "Holland",
+   "names": [
+    "Middleburgh"
+   ],
+   "about": "A Dutch port on the island of Walcheren.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   5,
+   "At Rome he was received",
+   "rome"
+  ],
+  [
+   37,
+   "an obscure inn in the borough",
+   "southwark"
+  ],
+  [
+   40,
+   "I went before the magistrates",
+   "bowstreet"
+  ],
+  [
+   42,
+   "an obscure market-town in Wales",
+   "wales"
+  ],
+  [
+   44,
+   "I resolved to take ship",
+   "harwich"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   5,
+   "proceeded to Naples",
+   "naples"
+  ],
+  [
+   35,
+   "hey for Warwick",
+   "warwick"
+  ],
+  [
+   39,
+   "sail in a few days for Middleburgh",
+   "middelburg"
+  ],
+  [
+   39,
+   "moored near the Tower",
+   "tower"
+  ],
+  [
+   39,
+   "had been sent to Newgate",
+   "newgate"
+  ],
+  [
+   41,
+   "the office in Bow-street",
+   "bowstreet"
+  ]
+ ]
+}

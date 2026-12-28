@@ -1,0 +1,406 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Mr. Fortune’s England: Wimpole Street and Scotland Yard, the country houses of his cases, the Devon coast, and Wales.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "wimpole",
+ "trail": false,
+ "author": "Bailey",
+ "view": {
+  "center": [
+   -1.6,
+   52.0
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "wimpole",
+   "name": "Wimpole Street",
+   "lat": 51.5182,
+   "lon": -0.1494,
+   "region": "London",
+   "about": "A street of doctors in Marylebone, where Reggie Fortune comes to live.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0040",
+    "c006-p0002"
+   ],
+   "first": "c003-p0002"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5025,
+   "lon": -0.1245,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, on the Embankment.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0266",
+    "c003-p0069",
+    "c004-p0031",
+    "c005-p0010",
+    "c006-p0050"
+   ],
+   "first": "c002-p0266"
+  },
+  {
+   "id": "westhampton",
+   "name": "Westhampton",
+   "lat": 51.433,
+   "lon": -0.232,
+   "region": "London",
+   "about": "An invented outer suburb with commons and a heath, where the Fortunes practice. The book gives no real position; this one is a guess.",
+   "zoom": 12,
+   "approx": true,
+   "named": [
+    "c001-p0007",
+    "c002-p0005",
+    "c003-p0002"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "liverpoolst",
+   "name": "Liverpool Street Station",
+   "lat": 51.5178,
+   "lon": -0.0817,
+   "region": "London",
+   "about": "The London terminus for East Anglia.",
+   "zoom": 14,
+   "named": [
+    "c002-p0252"
+   ],
+   "first": "c002-p0252"
+  },
+  {
+   "id": "oldjewry",
+   "name": "Old Jewry",
+   "lat": 51.5142,
+   "lon": -0.0906,
+   "region": "London",
+   "about": "A street in the City of London with a police headquarters.",
+   "zoom": 14,
+   "named": [
+    "c002-p0269"
+   ],
+   "first": "c002-p0269"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.1348,
+   "region": "London",
+   "about": "A royal park near Scotland Yard.",
+   "zoom": 14,
+   "named": [
+    "c004-p0157"
+   ],
+   "first": "c004-p0157"
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "lat": 51.4875,
+   "lon": -0.168,
+   "region": "London",
+   "about": "A district by the Thames favored by artists.",
+   "zoom": 13,
+   "named": [
+    "c004-p0018"
+   ],
+   "first": "c004-p0018"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Station for the Continental boat trains and for Surrey and Sussex.",
+   "zoom": 14,
+   "named": [
+    "c006-p0002"
+   ],
+   "first": "c006-h"
+  },
+  {
+   "id": "colney",
+   "name": "Prior’s Colney",
+   "lat": 51.66,
+   "lon": -0.61,
+   "region": "Country",
+   "about": "An invented estate in Buckinghamshire, about 25 miles from London.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c003-p0004"
+   ],
+   "first": "c003-p0004"
+  },
+  {
+   "id": "woking",
+   "name": "Woking",
+   "lat": 51.319,
+   "lon": -0.558,
+   "region": "Country",
+   "about": "A Surrey town on the Basingstoke Canal.",
+   "zoom": 11,
+   "named": [
+    "c004-p0195",
+    "c006-p0407"
+   ],
+   "first": "c004-p0195"
+  },
+  {
+   "id": "byfleet",
+   "name": "Byfleet",
+   "lat": 51.337,
+   "lon": -0.48,
+   "region": "Country",
+   "about": "A Surrey village with a railway station near Woking.",
+   "zoom": 11,
+   "named": [
+    "c004-p0202"
+   ],
+   "first": "c004-p0202"
+  },
+  {
+   "id": "maidenhead",
+   "name": "Maidenhead",
+   "lat": 51.522,
+   "lon": -0.722,
+   "region": "Country",
+   "about": "A riverside town on the Thames, popular for weekend parties.",
+   "zoom": 11,
+   "named": [
+    "c004-p0172"
+   ],
+   "first": "c004-p0172"
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "lat": 51.376,
+   "lon": -0.098,
+   "region": "Country",
+   "about": "A large town on the road south from London.",
+   "zoom": 11,
+   "named": [
+    "c006-p0408"
+   ],
+   "first": "c006-p0408"
+  },
+  {
+   "id": "merstham",
+   "name": "Merstham",
+   "lat": 51.265,
+   "lon": -0.15,
+   "region": "Country",
+   "about": "A Surrey village on the road south.",
+   "zoom": 11,
+   "named": [
+    "c006-p0408"
+   ],
+   "first": "c006-p0408"
+  },
+  {
+   "id": "alwynstow",
+   "name": "Alwynstow",
+   "lat": 51.19,
+   "lon": -0.17,
+   "region": "Country",
+   "about": "Kimball’s country place, an invented village beyond Merstham.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c006-p0388"
+   ],
+   "first": "c006-p0388"
+  },
+  {
+   "id": "tormouth",
+   "name": "Tormouth",
+   "lat": 50.462,
+   "lon": -3.525,
+   "region": "West",
+   "about": "An invented seaside town in south Devon with a girls’ school and a yacht anchorage.",
+   "zoom": 10,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c005-p0005"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.991,
+   "region": "West",
+   "about": "The great port of northwest England.",
+   "zoom": 9,
+   "named": [
+    "c002-p0252",
+    "c006-p0374"
+   ],
+   "first": "c002-p0252"
+  },
+  {
+   "id": "llan",
+   "name": "Llanfairfechan",
+   "lat": 53.253,
+   "lon": -3.979,
+   "region": "West",
+   "about": "A small seaside village in North Wales, under the mountains.",
+   "zoom": 10,
+   "named": [
+    "c006-p0072"
+   ],
+   "first": "c006-p0072"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "westhampton"
+  },
+  {
+   "at": "c002-p0005",
+   "kind": "scene",
+   "place": "westhampton"
+  },
+  {
+   "at": "c002-p0252",
+   "kind": "scene",
+   "place": "liverpoolst"
+  },
+  {
+   "at": "c002-p0269",
+   "kind": "scene",
+   "place": "oldjewry"
+  },
+  {
+   "at": "c003-p0056",
+   "kind": "scene",
+   "place": "colney"
+  },
+  {
+   "at": "c003-p0166",
+   "kind": "scene",
+   "place": "colney"
+  },
+  {
+   "at": "c004-p0040",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c004-p0157",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c004-p0172",
+   "kind": "mention",
+   "place": "maidenhead"
+  },
+  {
+   "at": "c004-p0207",
+   "kind": "scene",
+   "place": "woking"
+  },
+  {
+   "at": "c005-p0017",
+   "kind": "scene",
+   "place": "tormouth"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "wimpole"
+  },
+  {
+   "at": "c006-p0050",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c006-p0072",
+   "kind": "mention",
+   "place": "llan"
+  },
+  {
+   "at": "c006-p0408",
+   "kind": "route",
+   "route": [
+    "yard",
+    "croydon",
+    "merstham",
+    "alwynstow"
+   ],
+   "label": "Reggie drives to Alwynstow"
+  },
+  {
+   "at": "c006-p0427",
+   "kind": "scene",
+   "place": "alwynstow"
+  },
+  {
+   "at": "c006-p0462",
+   "kind": "scene",
+   "place": "wimpole"
+  }
+ ]
+}
