@@ -6,32 +6,21 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Defoe",
- "start": "london",
+ "start": "aldgate",
  "view": {
   "center": [
-   -0.07,
-   51.53
+   -0.08,
+   51.54
   ],
-  "zoom": 11,
+  "zoom": 7,
   "minZoom": 3,
   "maxBounds": null,
-  "placeZoom": 14,
-  "overviewZoom": 11
+  "placeZoom": 7,
+  "overviewZoom": 7
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
-  "detail": [
-   {
-    "pmtiles": "/tiles/london.pmtiles",
-    "bounds": [
-     -0.5,
-     51.33,
-     0.3,
-     51.65
-    ]
-   }
-  ],
-  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
  },
  "groups": [
   [
@@ -95,46 +84,46 @@
     "London"
    ],
    "about": "The city of about half a million people in 1665, from the walled City out to the suburbs and Westminster. “The city” in this book usually means the part inside the walls.",
-   "zoom": 11,
+   "zoom": 7,
    "major": true
   },
   {
    "id": "aldgate",
    "name": "Aldgate",
-   "lat": 51.5137,
-   "lon": -0.0757,
+   "lat": 51.5143,
+   "lon": -0.0755,
    "region": "City",
    "names": [
     "Aldgate"
    ],
    "about": "The east gate of the City wall. The narrator lives just outside it, and his parish churchyard here holds the great plague pit of September 1665.",
-   "zoom": 14,
+   "zoom": 7,
    "major": true
   },
   {
    "id": "houndsditch",
    "name": "Houndsditch",
-   "lat": 51.5163,
-   "lon": -0.078,
+   "lat": 51.5159,
+   "lon": -0.0785,
    "region": "City",
    "names": [
     "Houndsditch"
    ],
    "about": "The street outside the wall beside the Aldgate burial ground. The dead-carts pass its end, and the tavern where the scoffers sit looks on to it.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
    "id": "whitechapel",
    "name": "Whitechapel",
-   "lat": 51.5162,
-   "lon": -0.066,
+   "lat": 51.5154,
+   "lon": -0.0605,
    "region": "East",
    "names": [
     "Whitechapel"
    ],
    "about": "The parish east of Aldgate along the Essex road. The narrator lives between Aldgate Church and Whitechapel Bars, where toll gates marked the edge of the town.",
-   "zoom": 14,
+   "zoom": 7,
    "major": true
   },
   {
@@ -146,8 +135,8 @@
    "names": [
     "Bishopsgate"
    ],
-   "about": "A northeastern gate of the City, and its out-parish. The plague passed through here on its way east in July 1665.",
-   "zoom": 14
+   "about": "A north-eastern gate of the City, and its out-parish. The plague passed through here on its way east in July 1665.",
+   "zoom": 7
   },
   {
    "id": "shoreditch",
@@ -159,19 +148,19 @@
     "Shoreditch"
    ],
    "about": "A suburb north of the City wall, crowded with poor lodgings. It was one of the parishes through which the plague drew east.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "cripplegate",
    "name": "Cripplegate",
-   "lat": 51.5187,
-   "lon": -0.0938,
+   "lat": 51.5175,
+   "lon": -0.0935,
    "region": "North",
    "names": [
     "Cripplegate"
    ],
-   "about": "A parish on the north wall. In one week of August alone it buried 886 people.",
-   "zoom": 14
+   "about": "A parish on the north wall. By August it buried hundreds each week, and the church spent huge sums relieving the poor.",
+   "zoom": 7
   },
   {
    "id": "clerkenwell",
@@ -183,19 +172,19 @@
     "Clerkenwell"
    ],
    "about": "A northern suburb that the plague hit hard in July and August 1665.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "st-giles",
    "name": "St. Giles-in-the-Fields",
-   "lat": 51.5153,
-   "lon": -0.1282,
+   "lat": 51.5155,
+   "lon": -0.1265,
    "region": "West",
    "names": [
     "St. Giles"
    ],
    "about": "A poor parish at the west edge of London. The first plague deaths of 1665 happened here, and it kept the highest toll for months.",
-   "zoom": 14,
+   "zoom": 7,
    "major": true
   },
   {
@@ -208,58 +197,58 @@
     "Long Acre"
    ],
    "about": "A street in St. Giles’s parish where Defoe says the first person died of the plague, about 20 December 1664.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
    "id": "holborn",
    "name": "Holborn",
-   "lat": 51.5176,
-   "lon": -0.115,
+   "lat": 51.517,
+   "lon": -0.112,
    "region": "West",
    "names": [
     "Holborn"
    ],
    "about": "A main street and parish west of the City. The narrator walks up it and sees people keeping to the middle of the road.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "westminster",
    "name": "Westminster",
    "lat": 51.4995,
-   "lon": -0.127,
+   "lon": -0.1245,
    "region": "West",
    "names": [
     "Westminster"
    ],
    "about": "The seat of the court and government, upstream from the City. It had one of the two pesthouses and was hit early.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "bearbinder",
    "name": "Bearbinder Lane and Stocks Market",
-   "lat": 51.5131,
-   "lon": -0.0892,
+   "lat": 51.5135,
+   "lon": -0.0895,
    "region": "City",
    "names": [
     "Stocks Market",
     "Bearbinder Lane"
    ],
    "about": "The spot where the first plague death inside the walls was recorded, in the parish of St. Mary Woolchurch, in May 1665.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
    "id": "coleman",
    "name": "Coleman Street",
    "lat": 51.516,
-   "lon": -0.0896,
+   "lon": -0.091,
    "region": "City",
    "names": [
     "Coleman Street"
    ],
    "about": "The parish of the narrator’s brother’s house, and of John Hayward the under-sexton.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "bunhill",
@@ -270,8 +259,8 @@
    "names": [
     "Bunhill Fields"
    ],
-   "about": "North of the City, where the pesthouse stood on the road toward Islington. Burial ground was also made here in the plague.",
-   "zoom": 14
+   "about": "North of the City, where the pesthouse stood on the road towards Islington. Burial ground was also made here in the plague.",
+   "zoom": 7
   },
   {
    "id": "moorfields",
@@ -283,45 +272,45 @@
     "Moorfields"
    ],
    "about": "Open ground north of the wall that became one of the plague burying-grounds.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "goswell",
    "name": "Goswell Street and Mount Mill",
-   "lat": 51.5258,
-   "lon": -0.0985,
+   "lat": 51.5275,
+   "lon": -0.101,
    "region": "North",
    "names": [
     "Goswell Street",
     "Mount Mill"
    ],
    "about": "Another burial ground, near an old earthwork called Mount Mill, took the dead of several parishes.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
    "id": "southwark",
    "name": "Southwark",
    "lat": 51.5035,
-   "lon": -0.09,
-   "region": "River",
+   "lon": -0.0925,
+   "region": "West",
    "names": [
     "Southwark"
    ],
    "about": "The borough across London Bridge. It stayed almost free of plague until the middle of July, and then caught it badly.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "stepney",
    "name": "Stepney",
-   "lat": 51.517,
-   "lon": -0.042,
+   "lat": 51.5155,
+   "lon": -0.046,
    "region": "East",
    "names": [
     "Stepney"
    ],
-   "about": "A large eastern parish that the plague reached late. Its seamen’s families in Wapping, Ratcliff and Limehouse felt safe until late in the summer.",
-   "zoom": 13,
+   "about": "A large eastern parish that the plague reached late. Its seamen’s families in Wapping, Ratcliff and Limehouse felt safe until September.",
+   "zoom": 7,
    "major": true
   },
   {
@@ -334,7 +323,7 @@
     "Wapping"
    ],
    "about": "A riverside district of sailors and shipyards. The three men in the story work here before they flee.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "shadwell",
@@ -346,7 +335,7 @@
     "Shadwell"
    ],
    "about": "A riverside hamlet, home of the joiner who joins the other two.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
@@ -359,7 +348,7 @@
     "Ratcliff"
    ],
    "about": "A waterfront district east of Wapping, in Stepney parish.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "limehouse",
@@ -371,7 +360,7 @@
     "Limehouse"
    ],
    "about": "A shipbuilding and seamen’s district further east on the north bank.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "poplar",
@@ -383,7 +372,7 @@
     "Poplar"
    ],
    "about": "A hamlet by the river, among the last places to be touched by the plague.",
-   "zoom": 13
+   "zoom": 7
   },
   {
    "id": "redriff",
@@ -395,7 +384,7 @@
     "Redriff"
    ],
    "about": "The old name of Rotherhithe on the south bank. Plague reached it in August.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "pool",
@@ -407,7 +396,7 @@
     "the Pool"
    ],
    "about": "The stretch of the Thames below London Bridge where ships anchored. Families took refuge on boats here.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "blackwall",
@@ -419,7 +408,7 @@
     "Blackwall"
    ],
    "about": "A river landing on the north bank. The narrator walked here to see how people lived on the ships.",
-   "zoom": 13,
+   "zoom": 7,
    "major": true
   },
   {
@@ -432,7 +421,7 @@
     "Greenwich"
    ],
    "about": "A town on the south bank with a royal palace. The waterman rows there to buy meat; it caught the plague late.",
-   "zoom": 13,
+   "zoom": 7,
    "major": true
   },
   {
@@ -445,7 +434,7 @@
     "Deptford"
    ],
    "about": "A naval dockyard town on the south bank.",
-   "zoom": 13
+   "zoom": 7
   },
   {
    "id": "woolwich",
@@ -457,7 +446,7 @@
     "Woolwich"
    ],
    "about": "A dockyard town further down the river, another place where the waterman buys supplies.",
-   "zoom": 13
+   "zoom": 7
   },
   {
    "id": "gravesend",
@@ -469,19 +458,19 @@
     "Gravesend"
    ],
    "about": "A town on the Thames estuary, where homeward-bound ships waited for the plague to ease.",
-   "zoom": 10
+   "zoom": 7
   },
   {
    "id": "bow",
    "name": "Bow",
-   "lat": 51.5288,
-   "lon": -0.018,
+   "lat": 51.527,
+   "lon": -0.017,
    "region": "East",
    "names": [
     "Bow"
    ],
    "about": "A village on the River Lea, on the road to Essex. It marks the edge of London, and the three men dodge its watch.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "old-ford",
@@ -493,7 +482,7 @@
     "Old Ford"
    ],
    "about": "A hamlet by the Lea. The three men slip round here to avoid the constables at Bow Bridge.",
-   "zoom": 14,
+   "zoom": 7,
    "approx": true
   },
   {
@@ -505,8 +494,8 @@
    "names": [
     "Hackney"
    ],
-   "about": "A village northeast of the City where the travelers make their first camp.",
-   "zoom": 13
+   "about": "A village north-east of the City where the travellers make their first camp.",
+   "zoom": 7
   },
   {
    "id": "islington",
@@ -518,19 +507,19 @@
     "Islington"
    ],
    "about": "A village north of the City, on the road past the pesthouse.",
-   "zoom": 14
+   "zoom": 7
   },
   {
    "id": "walthamstow",
    "name": "Walthamstow",
    "lat": 51.583,
-   "lon": -0.013,
+   "lon": -0.02,
    "region": "Essex",
    "names": [
     "Walthamstow"
    ],
-   "about": "An Essex village where the people refuse the travelers entry.",
-   "zoom": 13
+   "about": "An Essex village where the people refuse the travellers entry.",
+   "zoom": 7
   },
   {
    "id": "epping",
@@ -542,7 +531,7 @@
     "Epping"
    ],
    "about": "A market town on the edge of Epping Forest. The three men camp in the forest here, and the townspeople eventually feed them.",
-   "zoom": 10,
+   "zoom": 7,
    "major": true
   },
   {
@@ -554,20 +543,20 @@
    "names": [
     "Waltham Abbey"
    ],
-   "about": "A town on the River Lea, west of the forest. When the plague reached it the campers had to think of moving.",
-   "zoom": 10
+   "about": "A town north of the forest. When the plague reached it the campers had to think of moving.",
+   "zoom": 7
   },
   {
    "id": "woodford",
    "name": "Woodford",
-   "lat": 51.607,
+   "lat": 51.606,
    "lon": 0.034,
    "region": "Essex",
    "names": [
     "Woodford"
    ],
    "about": "A village by the forest where the three men have their corn ground at a windmill.",
-   "zoom": 13
+   "zoom": 7
   },
   {
    "id": "romford",
@@ -579,7 +568,7 @@
     "Rumford"
    ],
    "about": "Spelled “Rumford” in the text, a town on the road east. Plague reached it in September.",
-   "zoom": 10
+   "zoom": 7
   },
   {
    "id": "brentwood",
@@ -591,7 +580,7 @@
     "Brentwood"
    ],
    "about": "An Essex town on the same road.",
-   "zoom": 10
+   "zoom": 7
   },
   {
    "id": "oxford",
@@ -615,7 +604,7 @@
    "names": [
     "Amsterdam"
    ],
-   "about": "One of the Dutch cities where the plague was violent in 1663. Rumor said it reached England from Holland.",
+   "about": "One of the Dutch cities where the plague was violent in 1663. Rumour said it reached England from Holland.",
    "zoom": 7
   },
   {
@@ -717,11 +706,10 @@
    "the watch placed upon Bow Bridge",
    [
     "wapping",
-    "ratcliff",
-    "poplar",
     "bow",
     "old-ford",
     "hackney",
+    "islington",
     "walthamstow",
     "epping"
    ],
@@ -899,7 +887,5 @@
    "Cripplegate, Shoreditch",
    "shoreditch"
   ]
- ],
- "today": "world",
- "trail": false
+ ]
 }

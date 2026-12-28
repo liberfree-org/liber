@@ -60,7 +60,7 @@
    "names": [
     "Sutton"
    ],
-   "about": "An actor of the Majestic Theater, married three times.",
+   "about": "An actor of the Majestic Theatre, married three times.",
    "first": "c002-p0010"
   },
   {
@@ -71,7 +71,7 @@
     "John McEachern",
     "McEachern"
    ],
-   "about": "A huge New York police captain who has quietly grown rich on graft, and who has ambitions for his daughter in English society.",
+   "about": "A huge New York police captain who has quietly grown rich on graft. Born an English gentleman named John Forrest, he means to take his daughter back into English society.",
    "first": "c004-h"
   },
   {
@@ -196,13 +196,23 @@
   {
    "id": "galer",
    "name": "Samuel Galer",
-   "family": "guests",
+   "family": "sleuths",
    "names": [
     "Samuel Galer",
     "Galer"
    ],
-   "about": "A short, wooden-faced man from New York, with little to say, whom Mr. McEachern brings up from the village to see the castle.",
+   "about": "A detective from Dodson’s Private Inquiry Agency, sent to the castle posing as an American tourist.",
    "first": "c019-p0006"
+  },
+  {
+   "id": "valet",
+   "name": "Sir Thomas’s valet",
+   "family": "sleuths",
+   "names": [
+    "valet"
+   ],
+   "about": "A man from Wragge’s Detective Agency, taken on by Sir Thomas as his valet to guard the family jewels.",
+   "first": "c009-p0047"
   }
  ],
  "families": [
@@ -233,7 +243,7 @@
     "rastus",
     "tommy"
    ],
-   "note": "Father and daughter, with her two dogs.",
+   "note": "Father and daughter. Molly’s mother died when she was a baby.",
    "also": []
   },
   {
@@ -270,10 +280,21 @@
     "hargate",
     "charteris",
     "saunders",
-    "katie",
-    "galer"
+    "katie"
    ],
    "note": "",
+   "also": []
+  },
+  {
+   "id": "sleuths",
+   "title": "The detectives",
+   "place": "Sent down from London agencies",
+   "parents": [],
+   "children": [
+    "galer",
+    "valet"
+   ],
+   "note": "Each hired in secret by a different man.",
    "also": []
   }
  ],

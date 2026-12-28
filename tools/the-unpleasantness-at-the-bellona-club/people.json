@@ -5,15 +5,16 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The cast of Wimsey’s fourth novel, by where they belong: his own circle, the Fentimans, the household in Portman Square, the club and the friends and experts he calls on. Tap a name to read where that person first appears.",
+ "lede": "The cast of Wimsey’s fifth case, by where they belong: his own circle, the Fentimans, the household in Portman Square, the club and the friends and experts he calls on. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "wimsey",
    "title": "Lord Peter’s circle",
    "place": "Wimsey’s flat, Piccadilly",
-   "parents": [],
+   "parents": [
+    "wimsey"
+   ],
    "children": [
-    "wimsey",
     "bunter",
     "parker",
     "murbles"
@@ -24,10 +25,11 @@
   {
    "id": "fentiman",
    "title": "The Fentimans",
-   "place": "Dover Street, and lodgings in north London",
-   "parents": [],
+   "place": "Dover Street, and a lodging in west London",
+   "parents": [
+    "general"
+   ],
    "children": [
-    "general",
     "robert",
     "george",
     "sheila",
@@ -40,9 +42,10 @@
    "id": "dormer",
    "title": "The Dormer household",
    "place": "Portman Square",
-   "parents": [],
+   "parents": [
+    "lady-dormer"
+   ],
    "children": [
-    "lady-dormer",
     "ann",
     "mitcham",
     "nellie",
@@ -123,7 +126,7 @@
     "Mr. Murbles",
     "Murbles"
    ],
-   "about": "The Wimsey family’s solicitor: elderly, nervous, courteous and fond of soda-mint lozenges. He brings Wimsey a delicate problem about an inheritance."
+   "about": "The Wimsey family’s solicitor: elderly, nervous, courteous and fond of soda-mint lozenges. He asks Wimsey to settle the question the case turns on."
   },
   {
    "id": "general",
@@ -145,7 +148,7 @@
     "Major Fentiman",
     "Robert Fentiman"
    ],
-   "about": "The General’s elder grandson, a regular army officer. Hearty and unmarried."
+   "about": "The General’s elder grandson, a regular army officer. Hearty, well off and unmarried."
   },
   {
    "id": "george",
@@ -185,7 +188,7 @@
    "names": [
     "Lady Dormer"
    ],
-   "about": "The General’s sister Felicity, who married a rich button-maker sixty years ago and was cut off by her family."
+   "about": "The General’s sister Felicity, who married a rich button-maker sixty years ago and was cut off by her family. She died the same morning as her brother."
   },
   {
    "id": "ann",
@@ -195,7 +198,7 @@
     "Miss Dorland",
     "Ann Dorland"
    ],
-   "about": "A distant cousin whom Lady Dormer took in as a penniless orphan. A practical, clever young woman who paints."
+   "about": "A distant cousin whom Lady Dormer took in as a penniless orphan. Practical and clever, she paints, but her real talent is for business."
   },
   {
    "id": "mitcham",
@@ -320,7 +323,7 @@
    "names": [
     "Mrs. Rushworth"
    ],
-   "about": "A hostess with a fondness for causes and fashionable science."
+   "about": "A hostess with a fondness for causes and fashionable ideas, and a daughter she is eager to see settled."
   }
  ],
  "marriages": []

@@ -5,7 +5,7 @@
  "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
  "ai": true,
  "licence": "CC-BY-4.0",
- "lede": "The people of Edgar Wallace’s later book about the Just Men, grouped by who they stand with. Tap a name to read where that person first appears.",
+ "lede": "The people of Edgar Wallace’s 1925 sequel to The Four Just Men, grouped by who they stand with. Tap a name to read where that person first appears.",
  "families": [
   {
    "id": "curzon",
@@ -39,10 +39,11 @@
    "id": "farm",
    "title": "Heavytree Farm",
    "place": "Heavytree Farm, Daynham, Gloucestershire",
-   "parents": [],
-   "children": [
-    "mirabelle",
+   "parents": [
     "alma"
+   ],
+   "children": [
+    "mirabelle"
    ],
    "note": "Mirabelle and her aunt keep a small, poor farm.",
    "also": []
@@ -51,15 +52,17 @@
    "id": "oberzohn",
    "title": "Oberzohn & Smitts",
    "place": "City Road and a villa among the railway arches of south London",
-   "parents": [],
+   "parents": [
+    "oberzohn"
+   ],
    "children": [
-    "oberzohn",
-    "adolph",
     "gurther",
     "pfeiffer",
-    "cuccini"
+    "cuccini",
+    "villa",
+    "benton"
    ],
-   "note": "A doctor who runs a trading firm, his late brother, and the men who serve him.",
+   "note": "A trading firm that is not what it seems, and the men who work for its chief.",
    "also": []
   },
   {
@@ -70,8 +73,7 @@
    "children": [
     "monty",
     "joan",
-    "fred",
-    "benton"
+    "fred"
    ],
    "note": "A rich, smooth gambler, and the people of his household.",
    "also": []
@@ -79,13 +81,13 @@
   {
    "id": "africa",
    "title": "The Africa side",
-   "place": "Angola",
+   "place": "Angola and Portugal",
    "parents": [],
    "children": [
     "barberton",
-    "villa"
+    "adolph"
    ],
-   "note": "Two men with business in Angola.",
+   "note": "Two men whose business runs back to Africa.",
    "also": []
   }
  ],
@@ -132,7 +134,7 @@
     "Detective-Inspector Meadows",
     "Inspector Meadows"
    ],
-   "about": "A Scotland Yard detective who is allowed into the friends’ confidence. He is skeptical, stubborn and honest."
+   "about": "A Scotland Yard detective who is allowed into the friends’ confidence. He is sceptical, stubborn and honest."
   },
   {
    "id": "digby",
@@ -161,7 +163,7 @@
     "Johnson Lee",
     "Mr. Lee"
    ],
-   "about": "A tall, courteous man in dark glasses who calls at Heavytree Farm. He says that he was a friend of Barberton’s for many years."
+   "about": "A blind man with sharp wits and many friends. He is a correspondent of the dead man Barberton."
   },
   {
    "id": "elver",
@@ -216,7 +218,7 @@
    "names": [
     "Gurther"
    ],
-   "about": "A man who lives in Dr. Oberzohn’s villa and serves him. Pale, stiff, and military in his manner, he answers every order with ‘Ja, Herr Doktor.’"
+   "about": "Oberzohn’s servant and bodyguard. A pale, stiff, military man who lived in Germany and obeys every order. He is good at disguise."
   },
   {
    "id": "pfeiffer",
@@ -235,25 +237,25 @@
     "Cuccini",
     "Lew Cuccini"
    ],
-   "about": "A gunman in Oberzohn’s pay, one of the toughs who do the rough work."
+   "about": "A gunman in Oberzohn’s pay and a leader of the ‘Old Guard’, the band of toughs that does the rough work."
   },
   {
    "id": "villa",
    "name": "Villa",
-   "family": "africa",
+   "family": "oberzohn",
    "names": [
     "Villa"
    ],
-   "about": "An agent of the firm on the Angolan coast, of mixed Portuguese and African descent. Barberton has good reason to hate him."
+   "about": "An agent of the firm in Angola, of mixed Portuguese and African descent, who watches the claims for Oberzohn."
   },
   {
    "id": "benton",
    "name": "Benton",
-   "family": "newton",
+   "family": "oberzohn",
    "names": [
     "Benton"
    ],
-   "about": "An associate of Monty Newton’s, told to look after Joan at the Arts Ball."
+   "about": "One of the men who keep watch at Oberzohn’s parties and carry out his orders."
   },
   {
    "id": "monty",
@@ -296,12 +298,12 @@
     "Samuel Barberton",
     "Barberton"
    ],
-   "about": "A thickset, rough-spoken man just landed from Africa, with a secret that is worth a great deal and which he will not share. He asks the Three Just Men for help."
+   "about": "A trader who arrives in London from Africa with a secret that is worth a great deal and which he will not share. He asks the Three Just Men for help."
   },
   {
    "id": "adolph",
    "name": "Adolph Oberzohn",
-   "family": "oberzohn",
+   "family": "africa",
    "names": [
     "Adolph Oberzohn",
     "Adolph"

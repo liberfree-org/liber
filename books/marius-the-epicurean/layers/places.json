@@ -4,11 +4,10 @@
  "id": "places",
  "title": "Story map",
  "description": "From the Etruscan coast to Rome and its hills.",
- "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "white-nights",
- "trail": false,
  "author": "Pater",
  "view": {
   "center": [
@@ -16,29 +15,13 @@
    42.8
   ],
   "zoom": 6,
-  "minZoom": 3,
+  "minZoom": 4,
   "maxBounds": null,
   "placeZoom": 7
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
- },
- "today": {
-  "bookLabel": "Then",
-  "basemaps": {
-   "map": {
-    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    "maxzoom": 18,
-    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-   },
-   "satellite": {
-    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
-    "maxzoom": 15,
-    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
-   }
-  },
-  "sites": []
  },
  "places": [
   {
@@ -82,7 +65,7 @@
    "lat": 41.893,
    "lon": 12.485,
    "region": "Latium",
-   "about": "The capital of the empire and the center of the book: the court of Marcus Aurelius, the lecture-halls, the arena, and the houses of the first Christians.",
+   "about": "The capital of the empire and the centre of the book: the court of Marcus Aurelius, the lecture-halls, the arena and the houses of the first Christians.",
    "zoom": 9,
    "major": true,
    "named": [
@@ -141,61 +124,6 @@
     "c024-p0008"
    ],
    "first": "c023-p0003"
-  },
-  {
-   "id": "luna",
-   "name": "Luna (Luni)",
-   "lat": 44.064,
-   "lon": 10.017,
-   "region": "Etruria",
-   "about": "An old port town near the marble mountains, on the coast road north of Pisa.",
-   "zoom": 7,
-   "named": [
-    "c005-p0006",
-    "c007-p0001",
-    "c014-p0002",
-    "c015-p0003"
-   ],
-   "first": "c005-p0006"
-  },
-  {
-   "id": "praeneste",
-   "name": "Praeneste (Palestrina)",
-   "lat": 41.839,
-   "lon": 12.892,
-   "region": "Latium",
-   "about": "A hill town east of Rome, a favorite retreat of the emperor.",
-   "zoom": 7,
-   "named": [
-    "c023-p0014"
-   ],
-   "first": "c023-p0014"
-  },
-  {
-   "id": "lyons",
-   "name": "Lyons",
-   "lat": 45.764,
-   "lon": 4.836,
-   "region": "Gaul",
-   "about": "Lugdunum, the chief city of Roman Gaul, whose Christians suffered in AD 177.",
-   "zoom": 7,
-   "named": [
-    "c032-p0007"
-   ],
-   "first": "c032-p0007"
-  },
-  {
-   "id": "vienne",
-   "name": "Vienne",
-   "lat": 45.525,
-   "lon": 4.875,
-   "region": "Gaul",
-   "about": "A Roman town on the Rhône, just south of Lyons.",
-   "zoom": 7,
-   "named": [
-    "c032-p0007"
-   ],
-   "first": "c032-p0007"
   }
  ],
  "items": [
@@ -208,11 +136,6 @@
    "at": "c005-h",
    "kind": "scene",
    "place": "white-nights"
-  },
-  {
-   "at": "c005-p0006",
-   "kind": "mention",
-   "place": "luna"
   },
   {
    "at": "c006-h",
@@ -244,39 +167,14 @@
    "place": "sabine"
   },
   {
-   "at": "c023-p0014",
-   "kind": "mention",
-   "place": "praeneste"
-  },
-  {
    "at": "c024-p0009",
    "kind": "scene",
    "place": "tibur"
   },
   {
-   "at": "c025-h",
-   "kind": "scene",
-   "place": "rome"
-  },
-  {
    "at": "c027-p0006",
    "kind": "mention",
    "place": "tibur"
-  },
-  {
-   "at": "c032-p0007",
-   "kind": "mention",
-   "place": "lyons"
-  },
-  {
-   "at": "c032-p0007",
-   "kind": "mention",
-   "place": "vienne"
-  },
-  {
-   "at": "c034-h",
-   "kind": "scene",
-   "place": "white-nights"
   }
  ]
 }

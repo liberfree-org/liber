@@ -8,17 +8,6 @@
  "lede": "The people of Archie’s New York, by where they belong. Tap a name to read where that person first appears.",
  "families": [
   {
-   "id": "archie",
-   "title": "The new arrival",
-   "place": "New York",
-   "parents": [],
-   "children": [
-    "archie"
-   ],
-   "note": "A young Englishman fresh from the war, looking for work in America.",
-   "also": []
-  },
-  {
    "id": "brewsters",
    "title": "The Brewsters",
    "place": "The Hotel Cosmopolis, New York",
@@ -27,9 +16,10 @@
    ],
    "children": [
     "lucille",
-    "bill"
+    "bill",
+    "archie"
    ],
-   "note": "Daniel Brewster owns the hotel and lives in a suite on the seventh floor.",
+   "note": "Daniel Brewster owns the hotel and lives in a suite on the seventh floor. Lucille’s mother is not living.",
    "also": []
   },
   {
@@ -104,7 +94,7 @@
    "children": [
     "washy"
    ],
-   "note": "Brewster’s neighbors in the country, who are suing him over a strip of land.",
+   "note": "Brewster’s neighbours in the country, who are suing him over a strip of land.",
    "also": []
   },
   {
@@ -125,13 +115,18 @@
    "a": "archie",
    "b": "lucille",
    "ch": 3
+  },
+  {
+   "a": "lindsay",
+   "b": "cora",
+   "ch": 23
   }
  ],
  "people": [
   {
    "id": "archie",
    "name": "Archie Moffam",
-   "family": "archie",
+   "family": "brewsters",
    "names": [
     "Archie Moffam",
     "Archie",
@@ -142,14 +137,13 @@
   },
   {
    "id": "lucille",
-   "name": "Lucille Brewster",
+   "name": "Lucille Moffam",
    "family": "brewsters",
    "names": [
     "Lucille",
-    "Lu",
-    "Mrs. Moffam"
+    "Lu"
    ],
-   "about": "Daniel Brewster’s only daughter: small, dark-haired, gray-eyed, and decided, and fond of her father for all his temper."
+   "about": "Daniel Brewster’s only daughter: small, dark-haired, grey-eyed and decided. She marries Archie in Miami without telling her father and is sure the two men will come to love each other."
   },
   {
    "id": "brewster",
@@ -160,7 +154,7 @@
     "Mr. Brewster",
     "Brewster"
    ],
-   "about": "Owner of the Hotel Cosmopolis, a self-made millionaire, square, gray-haired, and short-tempered, who collects art and builds hotels. Any slight on his hotel is war."
+   "about": "Owner of the Hotel Cosmopolis, a self-made millionaire, square, grey-haired and short-tempered, who collects art and builds hotels. He cannot forgive Archie for insulting his hotel, or for marrying his daughter."
   },
   {
    "id": "bill",
@@ -297,7 +291,7 @@
    "names": [
     "Peter"
    ],
-   "about": "A long green snake, amiable and harmless, bought on the East Side and passed off to the newspapers as a Russian prince’s gift."
+   "about": "A long green snake, amiable and harmless, sold to the press agent as a Russian prince’s gift."
   },
   {
    "id": "silverton",
@@ -327,7 +321,7 @@
     "Biddle",
     "Gus"
    ],
-   "about": "Gus Biddle, the Giants’ great left-handed pitcher, known for his odd ways."
+   "about": "Gus Biddle, the Giants’ great left-handed pitcher, who pitches badly when he has quarrelled with his girl."
   },
   {
    "id": "mabel",
@@ -337,7 +331,7 @@
     "Mabel Winchester",
     "Mabel"
    ],
-   "about": "A girl in a London revue whom Bill met on his trip to England."
+   "about": "A chorus girl from a London revue, engaged to Bill."
   },
   {
    "id": "spectatia",
@@ -346,7 +340,7 @@
    "names": [
     "Spectatia Huskisson",
     "Miss Huskisson",
-    "Pootles"
+    "Tootles"
    ],
    "about": "A tall, blonde singer from Snake Bite, Michigan, trying hard to be a Greenwich Village bohemian."
   },
@@ -430,7 +424,7 @@
     "Mr. Connolly",
     "Connolly"
    ],
-   "about": "A granite-faced labor leader whose strike has stopped work on Brewster’s new hotel."
+   "about": "A granite-faced labour leader whose strike has stopped work on Brewster’s new hotel."
   }
  ]
 }

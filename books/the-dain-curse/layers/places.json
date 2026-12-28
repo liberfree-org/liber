@@ -3,43 +3,26 @@
  "kind": "places",
  "id": "places",
  "title": "Story map",
- "description": "From San Francisco to a town on the Pacific coast, with places farther off that come into people’s pasts.",
+ "description": "From San Francisco to a small town on the Pacific coast.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town of Quesada is placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "san-francisco",
- "trail": false,
  "author": "Hammett",
  "view": {
-  "world": true,
+  "world": false,
   "center": [
-   -55,
-   32
+   -105,
+   38.5
   ],
-  "zoom": 1.4,
-  "minZoom": 0,
+  "zoom": 2.6,
+  "minZoom": 1,
   "maxBounds": null,
   "placeZoom": 7
  },
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
- },
- "today": {
-  "bookLabel": "Then",
-  "basemaps": {
-   "map": {
-    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    "maxzoom": 18,
-    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-   },
-   "satellite": {
-    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
-    "maxzoom": 15,
-    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
-   }
-  },
-  "sites": []
  },
  "places": [
   {
@@ -153,7 +136,7 @@
    "lat": 39.5296,
    "lon": -119.8138,
    "region": "Nevada",
-   "about": "Then Nevada’s largest city, just over the state line from California.",
+   "about": "Nevada’s quick marriage and divorce city, mentioned as the place people ran off to marry.",
    "zoom": 7,
    "named": [
     "c015-p0064",
@@ -211,77 +194,6 @@
     "c027-p0015"
    ],
    "first": "c016-h"
-  },
-  {
-   "id": "paris",
-   "name": "Paris",
-   "lat": 48.8566,
-   "lon": 2.3522,
-   "region": "France",
-   "about": "The French capital, long a magnet for students of painting.",
-   "zoom": 7,
-   "named": [
-    "c008-p0025",
-    "c010-p0025",
-    "c017-p0071",
-    "c027-p0029"
-   ],
-   "first": "c008-p0025"
-  },
-  {
-   "id": "fecamp",
-   "name": "Fécamp",
-   "lat": 49.7578,
-   "lon": 0.3746,
-   "region": "France",
-   "about": "A fishing port on the Normandy coast.",
-   "zoom": 7,
-   "named": [
-    "c008-p0025"
-   ],
-   "first": "c008-p0025"
-  },
-  {
-   "id": "devils-island",
-   "name": "Îles du Salut",
-   "lat": 5.2936,
-   "lon": -52.5861,
-   "region": "French Guiana",
-   "about": "The small islands off French Guiana that held France’s penal colony. Devil’s Island is one of them.",
-   "zoom": 7,
-   "named": [
-    "c008-h",
-    "c009-p0025",
-    "c023-p0071"
-   ],
-   "first": "c008-h"
-  },
-  {
-   "id": "aroa",
-   "name": "Aroa",
-   "lat": 10.4333,
-   "lon": -68.9,
-   "region": "Venezuela",
-   "about": "A copper-mining town in northwestern Venezuela, where British companies once worked the mines.",
-   "zoom": 7,
-   "named": [
-    "c008-p0029"
-   ],
-   "first": "c008-p0029"
-  },
-  {
-   "id": "mexico-city",
-   "name": "Mexico City",
-   "lat": 19.4326,
-   "lon": -99.1332,
-   "region": "Mexico",
-   "about": "The capital of Mexico, named among the places in one person’s past.",
-   "zoom": 7,
-   "named": [
-    "c008-p0030",
-    "c009-p0024"
-   ],
-   "first": "c008-p0030"
   }
  ],
  "items": [
@@ -314,31 +226,6 @@
    "at": "c007-p0004",
    "kind": "mention",
    "place": "sing-sing"
-  },
-  {
-   "at": "c008-p0025",
-   "kind": "mention",
-   "place": "fecamp"
-  },
-  {
-   "at": "c008-p0025",
-   "kind": "mention",
-   "place": "paris"
-  },
-  {
-   "at": "c008-p0027",
-   "kind": "mention",
-   "place": "devils-island"
-  },
-  {
-   "at": "c008-p0029",
-   "kind": "mention",
-   "place": "aroa"
-  },
-  {
-   "at": "c008-p0030",
-   "kind": "mention",
-   "place": "mexico-city"
   },
   {
    "at": "c015-p0064",

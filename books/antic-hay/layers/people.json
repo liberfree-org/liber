@@ -19,7 +19,7 @@
     "Gumbril Junior",
     "Theodore"
    ],
-   "about": "A young Oxford graduate teaching at a boys’ school and bored of it. He believes he has an idea that will make his fortune, and in time he tries on a new personality with the help of a false beard.",
+   "about": "A young Oxford graduate teaching at a boys’ school and bored of it. He believes he has an idea that will make his fortune, and in time he grows a beard to match.",
    "first": "c002-p0001"
   },
   {
@@ -27,10 +27,11 @@
    "name": "Gumbril Senior",
    "family": "gumbrils",
    "names": [
-    "Gumbril Senior"
+    "Gumbril Senior",
+    "Mr. Gumbril"
    ],
    "about": "Theodore’s father, an architect who builds model cities in his workroom and holds firm views on Wren, Rome and clergymen.",
-   "first": "c003-p0001"
+   "first": "c002-p0056"
   },
   {
    "id": "myra",
@@ -64,7 +65,7 @@
     "Mr. Mercaptan",
     "Mercaptan"
    ],
-   "about": "A sleek young man of letters and critic who delights in being civilized, French and amusing. He lives in an elaborate room in Sloane Street.",
+   "about": "A sleek young man of letters and critic who delights in being civilised, French and amusing. He lives in an elaborate room in Sloane Street.",
    "first": "c005-p0014"
   },
   {
@@ -134,7 +135,7 @@
   {
    "id": "rosie",
    "name": "Rosie",
-   "family": "others",
+   "family": "shearwater",
    "names": [
     "Rosie",
     "Mrs. Shearwater"
@@ -157,9 +158,10 @@
    "name": "Coleman",
    "family": "pimlico",
    "names": [
-    "Coleman"
+    "Coleman",
+    "Toto"
    ],
-   "about": "A talkative cynic and self-declared devil’s disciple, who delights in shocking people.",
+   "about": "A talkative cynic and self-declared devil’s disciple, who delights in shocking people. His friends also call him Toto.",
    "first": "c005-p0046"
   },
   {
@@ -214,8 +216,18 @@
    "names": [
     "Emily"
    ],
-   "about": "A shy, serious, childlike young woman whom Gumbril meets in London.",
+   "about": "A cheerful young woman Gumbril meets in London. She is quieter, and surer of herself, than she seems.",
    "first": "c013-p0003"
+  },
+  {
+   "id": "molly",
+   "name": "Molly",
+   "family": "others",
+   "names": [
+    "Molly"
+   ],
+   "about": "Emily’s friend and companion, who lets slip more than she is meant to.",
+   "first": "c002-p0047"
   },
   {
    "id": "porteous",
@@ -235,7 +247,7 @@
    "names": [
     "Lady Capricorn"
    ],
-   "about": "A society woman of ample charms who comes up in talk and in Gumbril’s thoughts.",
+   "about": "A society hostess of whom Gumbril hears. Her parties are known more for their company than their conversation.",
    "first": "c022-p0030"
   }
  ],
@@ -278,19 +290,21 @@
    "children": [
     "myra"
    ],
-   "note": "The fashionable center of the circle.",
+   "note": "The fashionable centre of the circle.",
    "also": []
   },
   {
    "id": "shearwater",
-   "title": "The laboratory",
-   "place": "A physiological laboratory in London",
-   "parents": [],
-   "children": [
+   "title": "The Shearwaters",
+   "place": "Bloxam Gardens, Maida Vale",
+   "parents": [
     "shearwater",
+    "rosie"
+   ],
+   "children": [
     "lancing"
    ],
-   "note": "A scientist and his young colleague.",
+   "note": "A scientist and his wife, with a young colleague from the laboratory.",
    "also": []
   },
   {
@@ -335,16 +349,10 @@
    "children": [
     "emily",
     "lady-capricorn",
-    "porteous",
-    "rosie"
+    "molly",
+    "porteous"
    ]
   }
  ],
- "marriages": [
-  {
-   "a": "shearwater",
-   "b": "rosie",
-   "ch": 10
-  }
- ]
+ "marriages": []
 }

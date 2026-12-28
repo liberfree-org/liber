@@ -3,12 +3,11 @@
  "kind": "places",
  "id": "places",
  "title": "Story map",
- "description": "From a camp in East Africa to London, Norfolk, and Germany, on the eve of war.",
+ "description": "From a camp in East Africa to London, Norfolk and Berlin, on the eve of war.",
  "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "london",
- "trail": false,
  "author": "Oppenheim",
  "view": {
   "world": true,
@@ -25,22 +24,6 @@
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
  },
- "today": {
-  "bookLabel": "Then",
-  "basemaps": {
-   "map": {
-    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    "maxzoom": 18,
-    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-   },
-   "satellite": {
-    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
-    "maxzoom": 15,
-    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
-   }
-  },
-  "sites": []
- },
  "places": [
   {
    "id": "london",
@@ -50,7 +33,7 @@
    "lon": -0.134,
    "region": "England",
    "zoom": 7,
-   "about": "The capital: the lawyer’s office at Lincoln’s Inn, the Carlton Hotel, a duchess’s house in Regent’s Park, and the German Embassy at Carlton House Terrace.",
+   "about": "The capital, where much of the story’s first half unfolds: the lawyer’s office at Lincoln’s Inn, the Carlton Hotel, a duchess’s house in Regent’s Park and the German Embassy at Carlton House Terrace.",
    "named": [
     "c003-p0014",
     "c004-p0006",
@@ -99,8 +82,8 @@
   {
    "id": "dominey-hall",
    "name": "Dominey Hall",
-   "lat": 52.95,
-   "lon": 0.98,
+   "lat": 52.87,
+   "lon": 1.05,
    "region": "England",
    "zoom": 7,
    "about": "The Elizabethan red-brick country house of the family, with its park and the Black Wood beside it. Invented, placed roughly on the Norfolk coast.",
@@ -127,7 +110,7 @@
    "lon": 1.297,
    "region": "England",
    "zoom": 7,
-   "about": "The county town of Norfolk, with its station, shops, barracks, and hospital.",
+   "about": "The county town, where a train meets the road to the coast; visitors and servants arrive from here.",
    "named": [
     "c012-p0012",
     "c013-p0044",
@@ -193,7 +176,7 @@
    "lon": 18.42,
    "region": "Africa",
    "zoom": 6,
-   "about": "South Africa’s chief port, remembered as the place of an arranged meeting.",
+   "about": "South Africa’s port on the Cape, where two characters first met by arrangement.",
    "named": [
     "c004-p0055",
     "c006-p0008",
@@ -330,7 +313,7 @@
    "lon": 37.62,
    "region": "Russia",
    "zoom": 4,
-   "about": "The great power whose mobilization is dreaded, placed at Moscow.",
+   "about": "The great power whose mobilisation is dreaded, placed at Moscow.",
    "named": [
     "c004-p0029",
     "c006-p0080",
@@ -339,33 +322,6 @@
     "c026-p0052"
    ],
    "first": "c004-p0029"
-  },
-  {
-   "id": "wells",
-   "name": "Wells-next-the-Sea",
-   "lat": 52.955,
-   "lon": 0.851,
-   "region": "England",
-   "zoom": 9,
-   "about": "A small port on the north Norfolk coast, where the estate banks.",
-   "named": [
-    "c010-p0038",
-    "c012-p0006"
-   ],
-   "first": "c010-p0038"
-  },
-  {
-   "id": "falmouth",
-   "name": "Falmouth",
-   "lat": 50.152,
-   "lon": -5.066,
-   "region": "England",
-   "zoom": 7,
-   "about": "A harbor town in Cornwall, far to the west, where there is a nursing home.",
-   "named": [
-    "c017-p0007"
-   ],
-   "first": "c017-p0007"
   }
  ],
  "items": [
@@ -410,11 +366,6 @@
    "place": "dominey-hall"
   },
   {
-   "at": "c012-p0006",
-   "kind": "mention",
-   "place": "wells"
-  },
-  {
    "at": "c012-p0012",
    "kind": "mention",
    "place": "norwich"
@@ -422,7 +373,7 @@
   {
    "at": "c013-p0044",
    "kind": "scene",
-   "place": "harwich"
+   "place": "norwich"
   },
   {
    "at": "c013-p0044",
@@ -440,24 +391,9 @@
    "place": "berlin"
   },
   {
-   "at": "c015-h",
-   "kind": "scene",
-   "place": "dominey-hall"
-  },
-  {
    "at": "c016-p0043",
    "kind": "mention",
    "place": "potsdam"
-  },
-  {
-   "at": "c017-p0007",
-   "kind": "mention",
-   "place": "falmouth"
-  },
-  {
-   "at": "c025-h",
-   "kind": "scene",
-   "place": "london"
   },
   {
    "at": "c025-p0006",

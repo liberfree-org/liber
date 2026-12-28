@@ -8,7 +8,6 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "london",
- "trail": false,
  "author": "Wallace",
  "view": {
   "center": [
@@ -24,22 +23,6 @@
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
- },
- "today": {
-  "bookLabel": "Then",
-  "basemaps": {
-   "map": {
-    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    "maxzoom": 18,
-    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-   },
-   "satellite": {
-    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
-    "maxzoom": 15,
-    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
-   }
-  },
-  "sites": []
  },
  "places": [
   {
@@ -110,7 +93,7 @@
    "lat": 51.35,
    "lon": -1.995,
    "region": "England",
-   "about": "Wiltshire town whose jail holds Bash Jones.",
+   "about": "Wiltshire town whose gaol holds Bash Jones.",
    "zoom": 7,
    "named": [
     "c006-p0064"
@@ -123,9 +106,9 @@
    "lat": 50.722,
    "lon": -3.53,
    "region": "England",
-   "about": "A county town with a prison. Invented, apparently standing in for Exeter, and placed there.",
+   "about": "County town with a prison. Invented, apparently standing in for Exeter, and placed there.",
    "zoom": 7,
-   "fictional": true,
+   "approx": true,
    "named": [
     "c011-p0012"
    ],
@@ -192,10 +175,10 @@
    "lat": 48.857,
    "lon": 2.352,
    "region": "France",
-   "about": "The French capital.",
+   "about": "Home of the Pasteur Institute.",
    "zoom": 7,
    "named": [
-    "c011-p0131"
+    "c011-p0122"
    ],
    "first": "c011-p0122"
   },
@@ -233,7 +216,7 @@
    "lat": -34.604,
    "lon": -58.382,
    "region": "Argentina",
-   "about": "The capital of Argentina and its great port.",
+   "about": "Capital of Argentina, where Lynne has an agent.",
    "zoom": 7,
    "major": true,
    "named": [

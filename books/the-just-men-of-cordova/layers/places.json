@@ -8,7 +8,6 @@
  "ai": true,
  "licence": "CC-BY-4.0",
  "start": "cordoba",
- "trail": false,
  "author": "Wallace",
  "view": {
   "center": [
@@ -24,22 +23,6 @@
  "basemap": {
   "pmtiles": "/tiles/world.pmtiles",
   "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
- },
- "today": {
-  "bookLabel": "Then",
-  "basemaps": {
-   "map": {
-    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    "maxzoom": 18,
-    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-   },
-   "satellite": {
-    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
-    "maxzoom": 15,
-    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
-   }
-  },
-  "sites": []
  },
  "places": [
   {
@@ -168,7 +151,7 @@
    "lat": 49.4944,
    "lon": 0.1079,
    "region": "France",
-   "about": "A French Channel port, reached by steamer from Southampton.",
+   "about": "The Channel port to which Black hopes to escape.",
    "zoom": 7,
    "named": [
     "c017-p0080"
@@ -202,7 +185,7 @@
    "lat": 51.4889,
    "lon": -0.1385,
    "region": "London",
-   "about": "The district where a midnight board meeting is held.",
+   "about": "The district where the midnight meeting and the capture take place.",
    "zoom": 7,
    "named": [
     "c003-h"
@@ -266,7 +249,7 @@
     "c013-p0062",
     "c014-p0003"
    ],
-   "first": "c013-p0062"
+   "first": "c013-h"
   },
   {
    "id": "eaton",
@@ -274,7 +257,7 @@
    "lat": 51.4988,
    "lon": -0.152,
    "region": "London",
-   "about": "The great Belgravia square, where Black pays off a cab.",
+   "about": "The great Belgravia square, where Black drops his cab.",
    "zoom": 7,
    "named": [
     "c016-p0106"
@@ -287,7 +270,7 @@
    "lat": 51.544,
    "lon": -0.118,
    "region": "London",
-   "about": "A prison in north London.",
+   "about": "The London prison where the book ends.",
    "zoom": 7,
    "named": [
     "c017-p0093"
@@ -300,7 +283,7 @@
    "lat": 51.763,
    "lon": -0.229,
    "region": "England",
-   "about": "A town on the line north from King’s Cross, on the way to the races.",
+   "about": "The first stop on the line north from King’s Cross.",
    "zoom": 7,
    "named": [
     "c011-p0026"
@@ -329,12 +312,12 @@
    "lat": 51.0632,
    "lon": -1.3081,
    "region": "England",
-   "about": "The old cathedral town of Hampshire, on the road from London to the south coast.",
+   "about": "The Hampshire town on the road south that Black drives through at speed.",
    "zoom": 7,
    "named": [
     "c017-p0079"
    ],
-   "first": "c017-p0079"
+   "first": "c017-h"
   },
   {
    "id": "southampton",
@@ -342,26 +325,13 @@
    "lat": 50.9097,
    "lon": -1.4044,
    "region": "England",
-   "about": "The south coast port where the boats leave for Le Havre.",
+   "about": "The port at the end of Black’s road.",
    "zoom": 7,
    "named": [
     "c016-p0108",
     "c017-p0002"
    ],
    "first": "c016-p0108"
-  },
-  {
-   "id": "guildford",
-   "name": "Guildford",
-   "lat": 51.2362,
-   "lon": -0.5704,
-   "region": "England",
-   "about": "A Surrey town on the Portsmouth road, southwest of London.",
-   "zoom": 7,
-   "named": [
-    "c017-p0009"
-   ],
-   "first": "c017-p0005"
   }
  ],
  "items": [
@@ -424,11 +394,6 @@
   {
    "at": "c003-h",
    "kind": "scene",
-   "place": "london"
-  },
-  {
-   "at": "c003-p0013",
-   "kind": "scene",
    "place": "pimlico"
   },
   {
@@ -449,16 +414,11 @@
   {
    "at": "c006-h",
    "kind": "scene",
-   "place": "somers"
+   "place": "london"
   },
   {
    "at": "c006-p0008",
    "kind": "mention",
-   "place": "hampstead"
-  },
-  {
-   "at": "c006-p0020",
-   "kind": "scene",
    "place": "hampstead"
   },
   {
@@ -472,22 +432,12 @@
    "place": "foresthill"
   },
   {
-   "at": "c007-p0115",
-   "kind": "scene",
-   "place": "hampstead"
-  },
-  {
    "at": "c008-h",
    "kind": "scene",
    "place": "london"
   },
   {
    "at": "c009-h",
-   "kind": "scene",
-   "place": "hampstead"
-  },
-  {
-   "at": "c009-p0035",
    "kind": "scene",
    "place": "london"
   },
@@ -512,22 +462,12 @@
    "label": "The party goes north to the races"
   },
   {
-   "at": "c011-p0061",
-   "kind": "scene",
-   "place": "lincoln"
-  },
-  {
    "at": "c012-h",
    "kind": "scene",
    "place": "lincoln"
   },
   {
    "at": "c013-h",
-   "kind": "scene",
-   "place": "london"
-  },
-  {
-   "at": "c013-p0062",
    "kind": "scene",
    "place": "camberwell"
   },
@@ -539,30 +479,10 @@
   {
    "at": "c014-h",
    "kind": "scene",
-   "place": "camberwell"
-  },
-  {
-   "at": "c014-p0068",
-   "kind": "scene",
-   "place": "hampstead"
-  },
-  {
-   "at": "c014-p0120",
-   "kind": "scene",
    "place": "london"
   },
   {
    "at": "c015-h",
-   "kind": "scene",
-   "place": "camberwell"
-  },
-  {
-   "at": "c015-p0016",
-   "kind": "scene",
-   "place": "hampstead"
-  },
-  {
-   "at": "c015-p0030",
    "kind": "scene",
    "place": "london"
   },
@@ -589,16 +509,6 @@
   {
    "at": "c017-h",
    "kind": "scene",
-   "place": "london"
-  },
-  {
-   "at": "c017-p0005",
-   "kind": "scene",
-   "place": "guildford"
-  },
-  {
-   "at": "c017-p0079",
-   "kind": "scene",
    "place": "winchester"
   },
   {
@@ -606,11 +516,10 @@
    "kind": "route",
    "route": [
     "london",
-    "guildford",
     "winchester",
     "southampton"
    ],
-   "label": "The night drive south"
+   "label": "Black’s race for the sea"
   },
   {
    "at": "c017-p0080",
