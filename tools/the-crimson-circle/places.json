@@ -1,0 +1,479 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Wallace",
+ "description": "From a guillotine at Toulouse to a London hunted by a secret society.",
+ "start": "toulouse",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.13,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "country",
+   "Country and coast",
+   [
+    "Country"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.6045,
+   "lon": 1.444,
+   "region": "France",
+   "names": [
+    "Toulouse"
+   ],
+   "about": "The city where the executioner, M. Pallion, celebrates his birthday the night before an execution.",
+   "zoom": 6,
+   "major": true
+  },
+  {
+   "id": "squares",
+   "name": "A London square",
+   "lat": 51.515,
+   "lon": -0.155,
+   "region": "London",
+   "names": [
+    "Steyne Square"
+   ],
+   "about": "The hooded driver of the Circle picks his passengers up in quiet, badly lit squares. The squares are not real ones.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 12
+  },
+  {
+   "id": "beardmore",
+   "name": "The Beardmore estate",
+   "lat": 51.15,
+   "lon": -0.45,
+   "region": "Country",
+   "names": [
+    "Sedgwood House"
+   ],
+   "about": "James Beardmore’s big house, nine miles from the railway. Wallace never says where it is.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "police-court",
+   "name": "Marylebone Police Court",
+   "lat": 51.5205,
+   "lon": -0.164,
+   "region": "London",
+   "names": [
+    "Marylebone Police Court",
+    "police court"
+   ],
+   "about": "Where magistrates sit every day, and where a theft charge is heard.",
+   "zoom": 14
+  },
+  {
+   "id": "marylebone",
+   "name": "Marylebone Road",
+   "lat": 51.5225,
+   "lon": -0.1575,
+   "region": "London",
+   "names": [
+    "Marylebone Road",
+    "Marylebone Police Station"
+   ],
+   "about": "A broad road across north-west central London, with blocks of mansion flats and a police station nearby.",
+   "zoom": 14
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet Street",
+   "lat": 51.5141,
+   "lon": -0.1089,
+   "region": "London",
+   "names": [
+    "Fleet Street"
+   ],
+   "about": "The newspaper street, where advertisements could be handed in at the front desk.",
+   "zoom": 15
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.5118,
+   "lon": -0.139,
+   "region": "London",
+   "names": [
+    "Regent Street"
+   ],
+   "about": "A crowded shopping street in the West End.",
+   "zoom": 15
+  },
+  {
+   "id": "burlington",
+   "name": "Burlington Arcade",
+   "lat": 51.5089,
+   "lon": -0.1401,
+   "region": "London",
+   "names": [
+    "Burlington Arcade"
+   ],
+   "about": "A covered row of fine shops leading down to Piccadilly.",
+   "zoom": 16
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater Road",
+   "lat": 51.5108,
+   "lon": -0.18,
+   "region": "London",
+   "names": [
+    "Bayswater Road",
+    "Marisburg Place",
+    "Bayswater"
+   ],
+   "about": "The road along the north side of Hyde Park. Marisburg Place, where Felix Marl lives, is invented.",
+   "approx": true,
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "river",
+   "name": "River House",
+   "lat": 51.507,
+   "lon": -0.045,
+   "region": "London",
+   "names": [
+    "River House"
+   ],
+   "about": "A decaying house and store on a wharf in the East End, part of the Beardmore property. Wallace does not say exactly where.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 13
+  },
+  {
+   "id": "euston",
+   "name": "Euston Road",
+   "lat": 51.5275,
+   "lon": -0.132,
+   "region": "London",
+   "names": [
+    "Euston Road",
+    "Euston Station"
+   ],
+   "about": "The road past Euston Station, with small hotels for travelers.",
+   "zoom": 14
+  },
+  {
+   "id": "docks",
+   "name": "Victoria Dock",
+   "lat": 51.5072,
+   "lon": 0.027,
+   "region": "London",
+   "names": [
+    "Victoria Dock"
+   ],
+   "about": "One of the great docks of east London, where ocean steamers sail for New Zealand.",
+   "zoom": 13
+  },
+  {
+   "id": "whitehall",
+   "name": "Whitehall",
+   "lat": 51.5045,
+   "lon": -0.1263,
+   "region": "London",
+   "names": [
+    "Whitehall",
+    "Downing Street"
+   ],
+   "about": "The street of government offices, with Downing Street opening off it.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "onslow",
+   "name": "Onslow Gardens",
+   "lat": 51.4908,
+   "lon": -0.1762,
+   "region": "London",
+   "names": [
+    "Onslow Gardens"
+   ],
+   "about": "An expensive address in South Kensington, where Raphael Willings keeps his collections.",
+   "zoom": 15
+  },
+  {
+   "id": "hatfield",
+   "name": "Willings’s country house",
+   "lat": 51.705,
+   "lon": -0.205,
+   "region": "Country",
+   "names": [
+    "Hatfield"
+   ],
+   "about": "A house off the Hatfield road, between Barnet and Hatfield in Hertfordshire.",
+   "approx": true,
+   "zoom": 10
+  },
+  {
+   "id": "holloway",
+   "name": "Holloway Prison",
+   "lat": 51.5536,
+   "lon": -0.1232,
+   "region": "London",
+   "names": [
+    "Holloway"
+   ],
+   "about": "The women’s prison in north London.",
+   "zoom": 13
+  },
+  {
+   "id": "brixton",
+   "name": "Brixton Prison",
+   "lat": 51.4515,
+   "lon": -0.1253,
+   "region": "London",
+   "names": [
+    "Brixton Gaol"
+   ],
+   "about": "A prison in south London where men were held while waiting for trial.",
+   "zoom": 13
+  },
+  {
+   "id": "deal",
+   "name": "Deal",
+   "lat": 51.223,
+   "lon": 1.403,
+   "region": "Country",
+   "names": [
+    "Deal"
+   ],
+   "about": "A seaside town in Kent on the English Channel, known for its sea fishing.",
+   "zoom": 7
+  },
+  {
+   "id": "agnes",
+   "name": "St. Agnes, Powder Hill",
+   "lat": 51.513,
+   "lon": -0.09,
+   "region": "London",
+   "names": [
+    "St. Agnes",
+    "Powder Hill"
+   ],
+   "about": "An old City church hemmed in by warehouses. It is invented.",
+   "fictional": true,
+   "approx": true,
+   "zoom": 13
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The city where most of the case unfolds.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "toulouse"
+  ],
+  [
+   3,
+   null,
+   "squares"
+  ],
+  [
+   4,
+   null,
+   "beardmore"
+  ],
+  [
+   8,
+   "The Commissioner looked down at the newspaper cutting",
+   "whitehall"
+  ],
+  [
+   11,
+   null,
+   "police-court"
+  ],
+  [
+   12,
+   "She got down in Fleet Street",
+   "fleet"
+  ],
+  [
+   13,
+   null,
+   "squares"
+  ],
+  [
+   17,
+   "The block of mansions at which she alighted",
+   "marylebone"
+  ],
+  [
+   18,
+   null,
+   "bayswater"
+  ],
+  [
+   23,
+   "The house stood upon a little wharf",
+   "river"
+  ],
+  [
+   27,
+   null,
+   "river"
+  ],
+  [
+   27,
+   "He had engaged a room in a small hotel",
+   "euston"
+  ],
+  [
+   28,
+   null,
+   "marylebone"
+  ],
+  [
+   31,
+   "Toulouse he reached at nine o’clock",
+   "toulouse"
+  ],
+  [
+   33,
+   null,
+   "marylebone"
+  ],
+  [
+   34,
+   null,
+   "whitehall"
+  ],
+  [
+   34,
+   "Jack was going down to his country house",
+   "beardmore"
+  ],
+  [
+   36,
+   null,
+   "whitehall"
+  ],
+  [
+   38,
+   "The city contains many old churches",
+   "agnes"
+  ],
+  [
+   39,
+   null,
+   "london"
+  ],
+  [
+   40,
+   "His house in Onslow Gardens",
+   "onslow"
+  ],
+  [
+   40,
+   "Here we are",
+   "hatfield"
+  ],
+  [
+   40,
+   "Thalia Drummond spent that night in the cells",
+   "marylebone"
+  ],
+  [
+   41,
+   null,
+   "holloway"
+  ],
+  [
+   42,
+   "The inspector was sent for to Downing Street",
+   "whitehall"
+  ]
+ ],
+ "routes": [],
+ "mentions": [
+  [
+   17,
+   "turned into the stream of pedestrians that thronged Regent Street",
+   "regent"
+  ],
+  [
+   17,
+   "walked quickly through Burlington Arcade",
+   "burlington"
+  ],
+  [
+   27,
+   "a steamer leaving Victoria Dock",
+   "docks"
+  ],
+  [
+   28,
+   "in Brixton Gaol",
+   "brixton"
+  ],
+  [
+   30,
+   "go down to Deal",
+   "deal"
+  ]
+ ]
+}

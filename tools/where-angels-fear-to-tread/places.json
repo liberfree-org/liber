@@ -1,11 +1,11 @@
 {
  "id": "places",
  "title": "Story map",
- "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented town of Monteriano is placed roughly.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; the invented places, Monteriano and Sawston, are placed roughly.",
  "ai": true,
  "licence": "CC-BY-4.0",
  "author": "Forster",
- "description": "From Charing Cross over the Alps and down through Tuscany to Forster’s Monteriano, a town modelled on San Gemignano.",
+ "description": "From Charing Cross over the Alps and down through Tuscany to Forster’s Monteriano, a town modeled on San Gemignano.",
  "start": "london",
  "view": {
   "center": [
@@ -60,6 +60,20 @@
    "major": true
   },
   {
+   "id": "sawston",
+   "name": "Sawston",
+   "lat": 51.195,
+   "lon": 0.275,
+   "region": "England",
+   "names": [
+    "Sawston"
+   ],
+   "about": "The Herritons’ small town, within easy reach of London. Forster invented it (it is not the real Sawston near Cambridge); it is often linked with Tonbridge, where he went to school, and is placed there roughly.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
    "id": "folkestone",
    "name": "Folkestone",
    "lat": 51.0814,
@@ -80,7 +94,7 @@
    "names": [
     "Whitby"
    ],
-   "about": "The Yorkshire town Lilia’s mother cannot leave, and where Lilia herself had once been courted.",
+   "about": "The Yorkshire town that Lilia’s elderly mother finds it an effort to leave.",
    "zoom": 9
   },
   {
@@ -94,7 +108,7 @@
     "St. Gothard",
     "San Gothard"
    ],
-   "about": "The village at the southern mouth of the St. Gothard tunnel, where the traveller first sees Italy.",
+   "about": "The village at the southern mouth of the St. Gothard tunnel, where the traveler first sees Italy.",
    "zoom": 10
   },
   {
@@ -118,7 +132,7 @@
    "names": [
     "Verona"
    ],
-   "about": "Philip and Harriet’s first stop in Italy, where the heat arrives.",
+   "about": "An old city in northern Italy on the line south from the Alps, known to tourists for the tomb of Juliet.",
    "zoom": 10
   },
   {
@@ -130,7 +144,7 @@
    "names": [
     "Bologna"
    ],
-   "about": "A railway junction where the travellers rest on the way south.",
+   "about": "A railway junction where the travelers rest on the way south.",
    "zoom": 10
   },
   {
@@ -190,7 +204,7 @@
    "names": [
     "Poggibonsi"
    ],
-   "about": "Monteriano’s real-life rival and nearest railway town, mocked in a local rhyme.",
+   "about": "A real town near Monteriano and its old rival, mocked in a local rhyme. Gino’s father means to set up as a dentist there.",
    "zoom": 12
   },
   {
@@ -202,7 +216,7 @@
    "names": [
     "Empoli"
    ],
-   "about": "A busy market and railway town where Gino’s father had his practice.",
+   "about": "A busy market and railway town where Gino’s parents and sisters settle.",
    "zoom": 12
   },
   {
@@ -214,7 +228,7 @@
    "names": [
     "Monteriano"
    ],
-   "about": "Forster’s invented hill town, modelled on the real walled town of San Gemignano with its towers. It is placed there roughly, since Monteriano does not exist.",
+   "about": "Forster’s invented hill town, modeled on the real walled town of San Gemignano with its towers. It is placed there roughly, since Monteriano does not exist.",
    "zoom": 12,
    "major": true,
    "approx": true
@@ -225,6 +239,11 @@
    1,
    null,
    "london"
+  ],
+  [
+   1,
+   "Sawston, her own home",
+   "sawston"
   ],
   [
    2,
@@ -242,13 +261,28 @@
    "monteriano"
   ],
   [
+   5,
+   null,
+   "sawston"
+  ],
+  [
+   6,
+   "They travelled for thirteen hours downhill",
+   "verona"
+  ],
+  [
    6,
    "At Bologna they stopped twenty-four hours",
    "bologna"
   ],
   [
    6,
-   "Santa Deodata was better company than Harriet",
+   "Nor did Florence improve matters",
+   "florence"
+  ],
+  [
+   6,
+   "But do people live inside",
    "monteriano"
   ],
   [
@@ -288,9 +322,9 @@
    6,
    "They travelled for thirteen hours downhill",
    [
-    "london",
     "verona",
     "bologna",
+    "florence",
     "monteriano"
    ],
    "Philip and Harriet’s journey south"

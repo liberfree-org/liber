@@ -1,0 +1,626 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Edwardian London from Carnaby Street to Downing Street, with the Spanish towns where the plot begins.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; uncertain or invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "cadiz",
+ "trail": false,
+ "author": "Wallace",
+ "view": {
+  "center": [
+   -0.13,
+   51.505
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "cadiz",
+   "name": "Café of the Nations, Cádiz",
+   "lat": 36.5298,
+   "lon": -6.2925,
+   "region": "Spain",
+   "about": "A sidewalk café in the High Street, where the story opens with four men at a table.",
+   "zoom": 12,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c001-p0001",
+    "c005-p0015"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "jerez",
+   "name": "Jerez",
+   "lat": 36.685,
+   "lon": -6.126,
+   "region": "Spain",
+   "about": "A sherry town in Andalusia, where Thery had a job at a wine factory and left a girl behind.",
+   "zoom": 11,
+   "named": [
+    "c001-p0028",
+    "c005-p0025",
+    "c006-p0072",
+    "c007-p0006"
+   ],
+   "first": "c001-p0028"
+  },
+  {
+   "id": "gibraltar",
+   "name": "Gibraltar",
+   "lat": 36.141,
+   "lon": -5.353,
+   "region": "Spain",
+   "about": "The British fortress town at the foot of Spain. Manfred uses it to tell Thery what the English are like.",
+   "zoom": 11,
+   "named": [
+    "c001-p0034"
+   ],
+   "first": "c001-p0034"
+  },
+  {
+   "id": "madrid",
+   "name": "Café de la Paix, Madrid",
+   "lat": 40.4169,
+   "lon": -3.7033,
+   "region": "Spain",
+   "about": "A café in the Puerta del Sol (the “Place of the Sun”), where Manfred reads the English news aloud.",
+   "zoom": 11,
+   "approx": true,
+   "named": [
+    "c001-p0005",
+    "c002-p0056",
+    "c007-p0008"
+   ],
+   "first": "c001-p0005"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "Abroad",
+   "about": "Named in the list of the Four’s earlier crimes.",
+   "zoom": 10,
+   "named": [
+    "c002-p0035",
+    "c004-p0011",
+    "c007-p0087"
+   ],
+   "first": "c002-p0035"
+  },
+  {
+   "id": "dax",
+   "name": "Dax",
+   "lat": 43.71,
+   "lon": -1.054,
+   "region": "Abroad",
+   "about": "A small town in southwestern France, from which the Four sent their first warning.",
+   "zoom": 10,
+   "named": [
+    "c004-p0005"
+   ],
+   "first": "c004-p0005"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.713,
+   "lon": -74.006,
+   "region": "Abroad",
+   "about": "One of the cities on the list of the Four’s crimes.",
+   "zoom": 9,
+   "named": [
+    "c002-p0047",
+    "c004-p0011",
+    "c013-p0075"
+   ],
+   "first": "c002-p0047"
+  },
+  {
+   "id": "portland",
+   "name": "Portland Place",
+   "lat": 51.5205,
+   "lon": -0.1452,
+   "region": "London",
+   "about": "Sir Philip Ramon’s own house, in a broad, grand street north of Oxford Circus.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0007",
+    "c004-p0062",
+    "c007-p0009",
+    "c008-p0056",
+    "c013-p0015"
+   ],
+   "first": "c002-p0007"
+  },
+  {
+   "id": "fleet",
+   "name": "Megaphone House, Fleet Street",
+   "lat": 51.5142,
+   "lon": -0.1086,
+   "region": "London",
+   "about": "Fleet Street was the home of London’s newspapers. The Megaphone is invented.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0041",
+    "c005-p0005",
+    "c006-p0001"
+   ],
+   "first": "c004-p0041"
+  },
+  {
+   "id": "parliament",
+   "name": "Houses of Parliament",
+   "lat": 51.4995,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "Where the bill is to be debated and voted on.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c003-p0013",
+    "c004-p0001",
+    "c007-p0059",
+    "c008-p0013",
+    "c009-p0013"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5024,
+   "lon": -0.1243,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, on the Embankment off Whitehall.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0040",
+    "c003-p0056",
+    "c004-p0041",
+    "c006-p0050",
+    "c007-p0003",
+    "c008-p0051",
+    "c009-p0044",
+    "c010-p0025",
+    "c011-p0054",
+    "c013-p0028"
+   ],
+   "first": "c002-p0040"
+  },
+  {
+   "id": "downing",
+   "name": "44, Downing Street",
+   "lat": 51.5033,
+   "lon": -0.1276,
+   "region": "London",
+   "about": "The official house the story gives to the Foreign Secretary. The real street runs off Whitehall.",
+   "zoom": 16,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c004-p0030",
+    "c007-p0015",
+    "c008-p0056",
+    "c009-p0099",
+    "c010-p0065",
+    "c011-p0008",
+    "c012-p0033",
+    "c013-p0008"
+   ],
+   "first": "c004-p0030"
+  },
+  {
+   "id": "star",
+   "name": "Star Music Hall, Oxford Street",
+   "lat": 51.5154,
+   "lon": -0.141,
+   "region": "London",
+   "about": "A variety theater in Oxford Street, where three men meet in the crowd.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c003-p0076"
+   ],
+   "first": "c003-p0076"
+  },
+  {
+   "id": "carnaby",
+   "name": "Carnaby Street",
+   "lat": 51.5132,
+   "lon": -0.1388,
+   "region": "London",
+   "about": "A shabby Soho street, home of Etheringtons’ photo-engraving works.",
+   "zoom": 16,
+   "major": true,
+   "named": [
+    "c005-p0005",
+    "c007-p0038",
+    "c010-p0045",
+    "c013-p0075"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal Palace grounds",
+   "lat": 51.4222,
+   "lon": -0.0714,
+   "region": "London",
+   "about": "Pleasure grounds around the great glass hall at Sydenham, with bands and fairy lamps.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c004-p0068"
+   ],
+   "first": "c004-p0068"
+  },
+  {
+   "id": "lambeth",
+   "name": "Lambeth",
+   "lat": 51.4955,
+   "lon": -0.114,
+   "region": "London",
+   "about": "The district across the river from Westminster, where Billy Marks is well known to the police.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c009-p0107"
+   ],
+   "first": "c009-p0063"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.1247,
+   "region": "London",
+   "about": "A busy crossroads and railway station at the top of Whitehall.",
+   "zoom": 15,
+   "named": [
+    "c008-p0100",
+    "c010-p0031"
+   ],
+   "first": "c008-p0100"
+  },
+  {
+   "id": "borough",
+   "name": "Red Cross Street, the Borough",
+   "lat": 51.503,
+   "lon": -0.0938,
+   "region": "London",
+   "about": "A street of poor lodging-houses in Southwark, south of the Thames.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c010-p0097"
+   ],
+   "first": "c010-p0097"
+  },
+  {
+   "id": "covent",
+   "name": "Covent Garden Market",
+   "lat": 51.512,
+   "lon": -0.1227,
+   "region": "London",
+   "about": "London’s great fruit and vegetable market, busy long before dawn.",
+   "zoom": 15,
+   "named": [
+    "c010-p0087"
+   ],
+   "first": "c010-p0087"
+  },
+  {
+   "id": "northumberland",
+   "name": "Northumberland Avenue",
+   "lat": 51.5067,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "A street of large hotels running from Trafalgar Square to the river.",
+   "zoom": 16,
+   "named": [
+    "c010-p0110",
+    "c011-p0060"
+   ],
+   "first": "c010-p0107"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.5008,
+   "lon": -0.1925,
+   "region": "London",
+   "about": "A station in the west of London on the underground railway from Charing Cross.",
+   "zoom": 14,
+   "approx": true,
+   "named": [
+    "c010-p0139",
+    "c011-p0001"
+   ],
+   "first": "c010-p0139"
+  },
+  {
+   "id": "burnham",
+   "name": "Burnham-on-Crouch",
+   "lat": 51.627,
+   "lon": 0.814,
+   "region": "Britain",
+   "about": "A small yachting town on a river in Essex, with a way out to sea.",
+   "zoom": 11,
+   "named": [
+    "c006-p0112"
+   ],
+   "first": "c006-p0112"
+  },
+  {
+   "id": "romney",
+   "name": "Romney Marsh",
+   "lat": 51.0,
+   "lon": 0.91,
+   "region": "Britain",
+   "about": "Flat, open land on the coast of Kent.",
+   "zoom": 10,
+   "approx": true,
+   "named": [
+    "c012-p0042"
+   ],
+   "first": "c012-p0042"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "cadiz"
+  },
+  {
+   "at": "c001-p0028",
+   "kind": "mention",
+   "place": "jerez"
+  },
+  {
+   "at": "c001-p0034",
+   "kind": "mention",
+   "place": "gibraltar"
+  },
+  {
+   "at": "c002-p0007",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c002-p0047",
+   "kind": "mention",
+   "place": "newyork"
+  },
+  {
+   "at": "c002-p0048",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c002-p0056",
+   "kind": "scene",
+   "place": "madrid"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "parliament"
+  },
+  {
+   "at": "c003-p0076",
+   "kind": "scene",
+   "place": "star"
+  },
+  {
+   "at": "c004-p0005",
+   "kind": "mention",
+   "place": "dax"
+  },
+  {
+   "at": "c004-p0019",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c004-p0062",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c004-p0068",
+   "kind": "scene",
+   "place": "crystal"
+  },
+  {
+   "at": "c005-p0010",
+   "kind": "scene",
+   "place": "carnaby"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c006-p0112",
+   "kind": "mention",
+   "place": "burnham"
+  },
+  {
+   "at": "c006-p0128",
+   "kind": "scene",
+   "place": "fleet"
+  },
+  {
+   "at": "c007-p0009",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c007-p0025",
+   "kind": "route",
+   "route": [
+    "portland",
+    "downing"
+   ],
+   "label": "The guarded drive to Downing Street"
+  },
+  {
+   "at": "c007-p0038",
+   "kind": "scene",
+   "place": "carnaby"
+  },
+  {
+   "at": "c007-p0075",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c009-p0014",
+   "kind": "scene",
+   "place": "parliament"
+  },
+  {
+   "at": "c009-p0044",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c009-p0063",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c009-p0099",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c009-p0109",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c010-p0025",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c010-p0045",
+   "kind": "scene",
+   "place": "carnaby"
+  },
+  {
+   "at": "c010-p0087",
+   "kind": "mention",
+   "place": "covent"
+  },
+  {
+   "at": "c010-p0097",
+   "kind": "mention",
+   "place": "borough"
+  },
+  {
+   "at": "c010-p0107",
+   "kind": "scene",
+   "place": "northumberland"
+  },
+  {
+   "at": "c010-p0145",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c010-p0146",
+   "kind": "route",
+   "route": [
+    "charing",
+    "kensington"
+   ],
+   "label": "West by the underground railway"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "kensington"
+  },
+  {
+   "at": "c011-p0008",
+   "kind": "scene",
+   "place": "downing"
+  },
+  {
+   "at": "c012-p0042",
+   "kind": "mention",
+   "place": "romney"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c013-p0019",
+   "kind": "scene",
+   "place": "portland"
+  }
+ ]
+}

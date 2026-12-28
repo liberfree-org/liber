@@ -1,0 +1,437 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Leslie Maughan’s London, from Mayfair to Lambeth and Wimbledon, with the places farther off that the story reaches.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "berkeley",
+ "trail": false,
+ "author": "Wallace",
+ "view": {
+  "center": [
+   -0.14,
+   51.48
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 12,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "berkeley",
+   "name": "Berkeley Square",
+   "lat": 51.5096,
+   "lon": -0.1458,
+   "region": "West End",
+   "about": "The Mayfair square where Lady Raytham lives.",
+   "named": [
+    "c001-p0001",
+    "c005-p0025",
+    "c006-p0034",
+    "c021-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "West End",
+   "about": "Headquarters of the Metropolitan Police, where Leslie works.",
+   "named": [
+    "c002-p0005",
+    "c003-p0042",
+    "c004-p0004",
+    "c005-p0015",
+    "c007-p0018",
+    "c008-p0009",
+    "c009-p0066",
+    "c010-p0032",
+    "c011-p0008",
+    "c012-p0039",
+    "c014-p0046",
+    "c015-p0081",
+    "c017-p0037",
+    "c020-p0022",
+    "c022-p0014"
+   ],
+   "first": "c002-p0005"
+  },
+  {
+   "id": "embankment",
+   "name": "Thames Embankment",
+   "lat": 51.5075,
+   "lon": -0.121,
+   "region": "West End",
+   "about": "The riverside road below Scotland Yard.",
+   "named": [
+    "c003-p0001",
+    "c004-p0108",
+    "c005-p0101",
+    "c012-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross Road",
+   "lat": 51.5125,
+   "lon": -0.1285,
+   "region": "West End",
+   "about": "Leslie’s flat is here, over a shop.",
+   "named": [
+    "c004-p0012",
+    "c012-p0067",
+    "c018-p0027"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "hungerford",
+   "name": "Hungerford Bridge",
+   "lat": 51.5062,
+   "lon": -0.12,
+   "region": "West End",
+   "about": "The railway bridge and footway across the Thames from Charing Cross.",
+   "named": [
+    "c004-p0105",
+    "c012-p0209"
+   ],
+   "first": "c004-p0105"
+  },
+  {
+   "id": "lambeth",
+   "name": "Severall Street, Lambeth",
+   "lat": 51.4995,
+   "lon": -0.112,
+   "region": "South",
+   "about": "A poor street near Waterloo Station. The street is invented and placed roughly.",
+   "approx": true,
+   "named": [
+    "c004-p0103",
+    "c005-p0002",
+    "c008-p0001",
+    "c010-p0067",
+    "c012-p0006",
+    "c013-p0012",
+    "c022-p0015"
+   ],
+   "first": "c004-p0103"
+  },
+  {
+   "id": "barnes",
+   "name": "Barnes Common",
+   "lat": 51.47,
+   "lon": -0.235,
+   "region": "South",
+   "about": "Open ground south of the Thames in southwest London.",
+   "named": [
+    "c005-p0116",
+    "c007-p0005",
+    "c008-p0032",
+    "c011-p0031"
+   ],
+   "first": "c005-p0116"
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon Common",
+   "lat": 51.436,
+   "lon": -0.232,
+   "region": "South",
+   "about": "A suburb with large houses beside its common, where May Towers stands.",
+   "named": [
+    "c005-p0116",
+    "c007-p0012",
+    "c012-p0080",
+    "c013-p0087",
+    "c014-p0005",
+    "c016-p0015",
+    "c017-p0023",
+    "c019-p0009",
+    "c020-p0044",
+    "c022-p0015"
+   ],
+   "first": "c005-p0116"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 51.41,
+   "lon": -0.3,
+   "region": "South",
+   "about": "A town on the Thames southwest of London.",
+   "named": [
+    "c005-p0103"
+   ],
+   "first": "c005-p0103"
+  },
+  {
+   "id": "holloway",
+   "name": "Holloway Prison",
+   "lat": 51.5557,
+   "lon": -0.1239,
+   "region": "West End",
+   "about": "The women’s prison in north London.",
+   "named": [
+    "c020-p0024"
+   ],
+   "first": "c020-p0024"
+  },
+  {
+   "id": "dartmoor",
+   "name": "Dartmoor Prison",
+   "lat": 50.55,
+   "lon": -3.996,
+   "region": "Britain",
+   "about": "The convict prison on the moor in Devon.",
+   "named": [
+    "c001-p0070",
+    "c004-p0039",
+    "c008-p0086",
+    "c012-p0004",
+    "c018-p0007"
+   ],
+   "first": "c001-p0070"
+  },
+  {
+   "id": "carlisle",
+   "name": "Near Carlisle",
+   "lat": 54.8925,
+   "lon": -2.9329,
+   "region": "Britain",
+   "about": "Cumberland, where Leslie once spent a holiday. The farm called Appledore is invented.",
+   "approx": true,
+   "named": [
+    "c004-p0006",
+    "c005-p0009",
+    "c012-p0120",
+    "c014-p0039",
+    "c015-p0080",
+    "c022-p0005"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.3755,
+   "lon": -4.1427,
+   "region": "Britain",
+   "about": "A naval port in Devon.",
+   "named": [
+    "c012-p0215",
+    "c014-p0060",
+    "c017-p0108",
+    "c020-p0013"
+   ],
+   "first": "c012-p0215"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.9097,
+   "lon": -1.4044,
+   "region": "Britain",
+   "about": "The port for the liners to New York.",
+   "named": [
+    "c005-p0116",
+    "c006-p0018"
+   ],
+   "first": "c005-p0116"
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.9388,
+   "lon": 72.8354,
+   "region": "Abroad",
+   "about": "Now Mumbai, the great port of western India.",
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "lat": -7.3,
+   "lon": 110.0,
+   "region": "Abroad",
+   "about": "An island of what was then the Dutch East Indies, now Indonesia.",
+   "approx": true,
+   "named": [
+    "c004-p0126",
+    "c008-p0060",
+    "c017-p0030",
+    "c019-p0003",
+    "c020-p0055",
+    "c022-p0009"
+   ],
+   "first": "c004-p0126"
+  },
+  {
+   "id": "reno",
+   "name": "Reno",
+   "lat": 39.5296,
+   "lon": -119.8138,
+   "region": "Abroad",
+   "about": "A city in Nevada known for quick divorces.",
+   "named": [
+    "c013-p0044",
+    "c015-p0076",
+    "c022-p0010"
+   ],
+   "first": "c013-p0044"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c001-p0070",
+   "kind": "mention",
+   "place": "dartmoor"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c004-p0006",
+   "kind": "mention",
+   "place": "carlisle"
+  },
+  {
+   "at": "c004-p0103",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c005-p0111",
+   "kind": "scene",
+   "place": "kingston"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c010-p0053",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c010-p0073",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c013-p0088",
+   "kind": "scene",
+   "place": "wimbledon"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "mention",
+   "place": "bombay"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "lambeth"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "wimbledon"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "berkeley"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "charing"
+  }
+ ]
+}

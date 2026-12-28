@@ -1,0 +1,332 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "From a wet London to a castle on the Italian Riviera.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap. Mezzago, Castagneto, and San Salvatore are invented, so their positions are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "von Arnim",
+ "start": "london",
+ "view": {
+  "world": true,
+  "center": [
+   4,
+   48
+  ],
+  "zoom": 4,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "england",
+   "England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "italy",
+   "Italy",
+   [
+    "Italy"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "names": [
+    "London",
+    "Shaftesbury Avenue",
+    "Victoria"
+   ],
+   "about": "Where the book begins, in a women’s club in Shaftesbury Avenue on a wet February afternoon.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "England",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "The north London suburb where the Wilkinses and Mrs. Arbuthnot live.",
+   "zoom": 11
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.501,
+   "lon": -0.186,
+   "region": "England",
+   "names": [
+    "Kensington",
+    "Prince of Wales Terrace"
+   ],
+   "about": "Mrs. Fisher’s part of London: her house is in Prince of Wales Terrace.",
+   "zoom": 11
+  },
+  {
+   "id": "boxhill",
+   "name": "Box Hill",
+   "lat": 51.254,
+   "lon": -0.31,
+   "region": "England",
+   "names": [
+    "Box Hill"
+   ],
+   "about": "The Surrey hill where George Meredith lived, and where Mrs. Fisher remembers a weekend.",
+   "zoom": 9
+  },
+  {
+   "id": "farringford",
+   "name": "Farringford",
+   "lat": 50.674,
+   "lon": -1.522,
+   "region": "England",
+   "names": [
+    "Farringford"
+   ],
+   "about": "Tennyson’s house on the Isle of Wight, one of Mrs. Fisher’s memories.",
+   "zoom": 9
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.951,
+   "lon": 1.858,
+   "region": "France",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port where travelers land after the Channel crossing.",
+   "zoom": 6
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where travelers from England change for the trains to Italy.",
+   "zoom": 6
+  },
+  {
+   "id": "modane",
+   "name": "Modane",
+   "lat": 45.2,
+   "lon": 6.668,
+   "region": "France",
+   "names": [
+    "Modane"
+   ],
+   "about": "The frontier town in the Alps on the line into Italy.",
+   "zoom": 6
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.405,
+   "lon": 8.946,
+   "region": "Italy",
+   "names": [
+    "Genoa"
+   ],
+   "about": "The great port of the Ligurian coast; the castle’s western windows look toward it.",
+   "zoom": 8
+  },
+  {
+   "id": "nervi",
+   "name": "Nervi",
+   "lat": 44.383,
+   "lon": 9.043,
+   "region": "Italy",
+   "names": [
+    "Nervi"
+   ],
+   "about": "A seaside town just east of Genoa on the railway line.",
+   "zoom": 9
+  },
+  {
+   "id": "mezzago",
+   "name": "Mezzago",
+   "lat": 44.335,
+   "lon": 9.213,
+   "region": "Italy",
+   "names": [
+    "Mezzago"
+   ],
+   "about": "The station for the castle, and the white houses seen across the bay. An invented name, placed here by its likely setting.",
+   "zoom": 10,
+   "approx": true
+  },
+  {
+   "id": "sansalvatore",
+   "name": "San Salvatore",
+   "lat": 44.303,
+   "lon": 9.21,
+   "region": "Italy",
+   "names": [
+    "San Salvatore",
+    "Castagneto"
+   ],
+   "about": "The small medieval castle let for April, on a headland above the village of Castagneto. Invented; placed near Portofino, its usual real-life model.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "spezia",
+   "name": "Gulf of Spezia",
+   "lat": 44.05,
+   "lon": 9.85,
+   "region": "Italy",
+   "names": [
+    "Spezia"
+   ],
+   "about": "The gulf that begins round the point, seen from the battlements.",
+   "zoom": 8,
+   "approx": true
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.903,
+   "lon": 12.496,
+   "region": "Italy",
+   "names": [
+    "Rome"
+   ],
+   "about": "Where travelers passing by the castle say they are bound.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "london"
+  ],
+  [
+   4,
+   "just to arrive at Calais and not be sick",
+   "calais"
+  ],
+  [
+   4,
+   "In Paris there was no time to think of him",
+   "paris"
+  ],
+  [
+   5,
+   "At Genoa it had begun to rain",
+   "genoa"
+  ],
+  [
+   5,
+   "they got to Mezzago",
+   "mezzago"
+  ],
+  [
+   5,
+   "pointing with his lantern to a black mass",
+   "sansalvatore"
+  ],
+  [
+   6,
+   null,
+   "sansalvatore"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "just to arrive at Calais and not be sick",
+   [
+    "london",
+    "calais",
+    "paris",
+    "modane",
+    "genoa",
+    "mezzago"
+   ],
+   "The way out to Italy by boat and train"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "come down from Hampstead",
+   "hampstead"
+  ],
+  [
+   3,
+   "Mrs. Fisher, of Prince of Wales Terrace",
+   "kensington"
+  ],
+  [
+   3,
+   "with her father at Box Hill",
+   "boxhill"
+  ],
+  [
+   5,
+   "at Nervi it was pouring",
+   "nervi"
+  ],
+  [
+   6,
+   "at Modane they knew it",
+   "modane"
+  ],
+  [
+   9,
+   "began the Gulf of Spezia",
+   "spezia"
+  ],
+  [
+   10,
+   "had a success at Farringford",
+   "farringford"
+  ],
+  [
+   17,
+   "on way to Rome",
+   "rome"
+  ]
+ ]
+}

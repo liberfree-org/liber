@@ -1,0 +1,400 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Sally’s travels: New York and its suburbs, a French resort, Detroit and Chicago, and England.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "newyork",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -40,
+   45
+  ],
+  "zoom": 2.2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.758,
+   "lon": -73.985,
+   "region": "New York",
+   "about": "Mrs. Meecher’s boardinghouse, the Flower Garden, Fillmore’s office, and Sally’s apartment.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c001-p0028",
+    "c002-p0002",
+    "c003-p0001",
+    "c005-p0001",
+    "c006-p0005",
+    "c007-p0013",
+    "c008-p0001",
+    "c010-p0002",
+    "c011-p0040",
+    "c012-p0009",
+    "c013-p0001",
+    "c014-p0096",
+    "c016-p0015",
+    "c018-p0051"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "whiteplains",
+   "name": "White Plains",
+   "lat": 41.034,
+   "lon": -73.763,
+   "region": "New York",
+   "about": "A town north of the city, where boxers set up training camps.",
+   "zoom": 7,
+   "named": [
+    "c013-p0028",
+    "c014-p0044"
+   ],
+   "first": "c013-p0028"
+  },
+  {
+   "id": "longisland",
+   "name": "Long Island, south shore",
+   "lat": 40.766,
+   "lon": -73.015,
+   "region": "New York",
+   "about": "The south shore of Long Island, near Patchogue: dog-breeding country. The exact spot is invented.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c014-p0146",
+    "c016-p0014",
+    "c018-p0002"
+   ],
+   "first": "c014-p0146"
+  },
+  {
+   "id": "rockaway",
+   "name": "Far Rockaway",
+   "lat": 40.605,
+   "lon": -73.755,
+   "region": "New York",
+   "about": "A seaside neighborhood at the edge of the city, where Mr. Abrahams lives.",
+   "zoom": 7,
+   "named": [
+    "c014-p0279"
+   ],
+   "first": "c014-p0279"
+  },
+  {
+   "id": "jerseycity",
+   "name": "Jersey City",
+   "lat": 40.728,
+   "lon": -74.078,
+   "region": "New Jersey",
+   "about": "Across the Hudson from Manhattan, where the big fight is held.",
+   "zoom": 7,
+   "named": [
+    "c012-p0021",
+    "c014-p0001"
+   ],
+   "first": "c012-p0021"
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit",
+   "lat": 42.331,
+   "lon": -83.046,
+   "region": "Michigan",
+   "about": "Where The Primrose Way is tried out before New York.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c005-p0004",
+    "c006-p0001",
+    "c008-p0001",
+    "c009-p0107",
+    "c010-p0052",
+    "c018-p0051"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Illinois",
+   "about": "A big theater city, and a tryout town of its own.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0224",
+    "c008-p0027",
+    "c010-p0002",
+    "c011-p0051",
+    "c014-p0232",
+    "c018-p0051"
+   ],
+   "first": "c006-p0224"
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "lat": 40.441,
+   "lon": -79.996,
+   "region": "Pennsylvania",
+   "about": "The steel city of western Pennsylvania (the book uses the old spelling, “Pittsburg”).",
+   "zoom": 7,
+   "named": [
+    "c018-p0046"
+   ],
+   "first": "c018-p0046"
+  },
+  {
+   "id": "roville",
+   "name": "Roville-sur-Mer",
+   "lat": 49.37,
+   "lon": 0.08,
+   "region": "France",
+   "about": "An invented seaside resort, placed roughly on the Normandy coast.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0001",
+    "c006-p0173",
+    "c008-p0080",
+    "c009-p0058",
+    "c010-p0157",
+    "c014-p0109",
+    "c015-p0036"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "about": "Sally’s train from Roville goes here on the way to the boat.",
+   "zoom": 7,
+   "named": [
+    "c002-p0016",
+    "c003-p0001",
+    "c005-p0033",
+    "c008-p0044"
+   ],
+   "first": "c002-p0016"
+  },
+  {
+   "id": "cherbourg",
+   "name": "Cherbourg",
+   "lat": 49.64,
+   "lon": -1.622,
+   "region": "France",
+   "about": "The French port where Atlantic liners called.",
+   "zoom": 7,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "montecarlo",
+   "name": "Monte Carlo",
+   "lat": 43.74,
+   "lon": 7.427,
+   "region": "Monaco",
+   "about": "The most famous casino town in Europe.",
+   "zoom": 7,
+   "named": [
+    "c001-p0024"
+   ],
+   "first": "c001-p0024"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.509,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Ginger’s club, the Family, and the shops of the West End.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c004-p0001",
+    "c005-p0030",
+    "c008-p0093",
+    "c009-p0122",
+    "c010-p0043",
+    "c011-p0007",
+    "c012-p0002",
+    "c013-p0009",
+    "c014-p0185",
+    "c015-p0003",
+    "c016-p0091"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "moncks",
+   "name": "Monk’s Crofton",
+   "lat": 52.55,
+   "lon": -2.55,
+   "region": "England",
+   "about": "A country house in Shropshire. Both the house and the village of Much Middleford are invented, so placed roughly.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c012-p0018",
+    "c013-p0064",
+    "c015-p0001",
+    "c016-p0032"
+   ],
+   "first": "c012-p0018"
+  },
+  {
+   "id": "cirencester",
+   "name": "Near Cirencester",
+   "lat": 51.718,
+   "lon": -1.968,
+   "region": "England",
+   "about": "The Gloucestershire countryside of Mr. Faucitt’s childhood.",
+   "zoom": 7,
+   "named": [
+    "c012-p0007"
+   ],
+   "first": "c012-p0007"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "roville"
+  },
+  {
+   "at": "c003-p0085",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "route",
+   "route": [
+    "cherbourg",
+    "newyork"
+   ],
+   "label": "Home to New York"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "scene",
+   "place": "detroit"
+  },
+  {
+   "at": "c008-p0091",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c011-p0026",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "london"
+   ],
+   "label": "Sailing to England"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c012-p0018",
+   "kind": "scene",
+   "place": "moncks"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c013-p0059",
+   "kind": "scene",
+   "place": "whiteplains"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c014-p0279",
+   "kind": "scene",
+   "place": "rockaway"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "newyork"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "longisland"
+  }
+ ]
+}

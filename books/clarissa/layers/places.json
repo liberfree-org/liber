@@ -1,0 +1,877 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Harlowe-Place, the roads to St. Albans, and the streets of London and Hampstead, with a few stops farther off.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "harlowe",
+ "trail": false,
+ "author": "Richardson",
+ "view": {
+  "center": [
+   -0.3,
+   51.65
+  ],
+  "zoom": 9,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 9
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "harlowe",
+   "name": "Harlowe-Place",
+   "lat": 51.9,
+   "lon": -0.36,
+   "region": "Country",
+   "about": "The Harlowes’ family seat. Richardson never says where it stands; it is within a few hours’ drive of St. Albans, and is placed here only to show that.",
+   "zoom": 11,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c003-p0002",
+    "c004-p0017",
+    "c007-p0002",
+    "c008-p0003",
+    "c035-p0006",
+    "c046-p0048",
+    "c048-p0009",
+    "c061-p0016",
+    "c072-p0011",
+    "c074-p0006",
+    "c082-p0004",
+    "c083-p0024",
+    "c088-p0005",
+    "c107-p0003",
+    "c110-p0004",
+    "c114-p0040",
+    "c117-p0053",
+    "c118-p0010",
+    "c127-p0004",
+    "c131-p0036",
+    "c133-p0011",
+    "c138-p0005",
+    "c141-p0034",
+    "c142-p0009",
+    "c145-p0019",
+    "c146-p0006",
+    "c148-p0009",
+    "c156-p0029",
+    "c176-p0038",
+    "c186-p0039",
+    "c192-p0025",
+    "c195-p0021",
+    "c197-p0013",
+    "c201-p0057",
+    "c224-p0026",
+    "c301-p0008",
+    "c302-p0011",
+    "c362-p0006",
+    "c373-p0012",
+    "c380-p0032",
+    "c409-p0008",
+    "c433-p0021",
+    "c441-p0039",
+    "c444-p0029",
+    "c455-p0007",
+    "c460-p0004",
+    "c461-p0026",
+    "c487-p0028",
+    "c495-p0006",
+    "c501-p0005",
+    "c505-p0007",
+    "c506-p0008",
+    "c507-h",
+    "c508-p0039",
+    "c515-p0016",
+    "c518-p0004"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "mhall",
+   "name": "M. Hall",
+   "lat": 51.44,
+   "lon": -0.93,
+   "region": "Country",
+   "about": "Lord M.’s house in Berkshire. Its exact spot is not given.",
+   "zoom": 11,
+   "fictional": true,
+   "approx": true,
+   "major": true,
+   "named": [
+    "c032-p0005",
+    "c099-p0086",
+    "c105-p0004",
+    "c123-p0028",
+    "c128-p0004",
+    "c144-p0008",
+    "c191-p0003",
+    "c204-p0030",
+    "c219-p0012",
+    "c234-p0214",
+    "c266-p0002",
+    "c276-p0003",
+    "c278-p0004",
+    "c280-p0010",
+    "c281-p0020",
+    "c282-p0003",
+    "c283-p0003",
+    "c284-p0003",
+    "c285-p0003",
+    "c288-p0002",
+    "c289-p0003",
+    "c290-p0003",
+    "c291-p0003",
+    "c316-p0013",
+    "c326-p0005",
+    "c331-p0002",
+    "c332-h",
+    "c333-p0002",
+    "c334-p0268",
+    "c342-p0003",
+    "c345-p0004",
+    "c347-p0002",
+    "c400-p0019",
+    "c422-p0013",
+    "c511-h",
+    "c512-p0002",
+    "c520-p0026",
+    "c526-h",
+    "c528-p0015"
+   ],
+   "first": "c032-p0005"
+  },
+  {
+   "id": "stalbans",
+   "name": "St. Albans",
+   "lat": 51.752,
+   "lon": -0.339,
+   "region": "Country",
+   "about": "An old town with a great abbey church and many inns, a coaching town on the road north from London.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c089-p0011",
+    "c093-p0002",
+    "c095-p0098",
+    "c098-p0002",
+    "c099-p0004",
+    "c103-p0003",
+    "c104-p0002",
+    "c105-p0011",
+    "c123-p0030",
+    "c299-p0013",
+    "c302-p0012",
+    "c443-p0093",
+    "c501-p0004"
+   ],
+   "first": "c089-p0011"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "lat": 51.483,
+   "lon": -0.607,
+   "region": "Country",
+   "about": "The royal town on the Thames, with its castle.",
+   "zoom": 11,
+   "named": [
+    "c117-p0012",
+    "c118-p0011",
+    "c120-p0009",
+    "c121-p0006",
+    "c122-p0003",
+    "c126-p0012",
+    "c128-p0004"
+   ],
+   "first": "c117-p0012"
+  },
+  {
+   "id": "slough",
+   "name": "Slough",
+   "lat": 51.51,
+   "lon": -0.592,
+   "region": "Country",
+   "about": "A stage on the road between London and Berkshire.",
+   "zoom": 11,
+   "named": [
+    "c289-p0008",
+    "c290-p0016",
+    "c328-p0019",
+    "c442-p0023",
+    "c450-p0015"
+   ],
+   "first": "c289-p0008"
+  },
+  {
+   "id": "uxbridge",
+   "name": "Uxbridge",
+   "lat": 51.546,
+   "lon": -0.478,
+   "region": "Country",
+   "about": "A market town west of London, where Lovelace’s friend Doleman lives.",
+   "zoom": 11,
+   "named": [
+    "c131-p0024",
+    "c450-p0015",
+    "c454-p0002",
+    "c464-p0003",
+    "c481-p0002",
+    "c497-p0002",
+    "c498-p0002",
+    "c527-p0005"
+   ],
+   "first": "c131-p0024"
+  },
+  {
+   "id": "edgware",
+   "name": "Edgware",
+   "lat": 51.613,
+   "lon": -0.275,
+   "region": "Country",
+   "about": "A village northwest of London, where Belford stays.",
+   "zoom": 11,
+   "named": [
+    "c155-p0012",
+    "c156-p0039",
+    "c173-p0002",
+    "c341-p0038"
+   ],
+   "first": "c155-p0012"
+  },
+  {
+   "id": "enfield",
+   "name": "Enfield",
+   "lat": 51.652,
+   "lon": -0.081,
+   "region": "Country",
+   "about": "A town north of London.",
+   "zoom": 11,
+   "named": [
+    "c305-h"
+   ],
+   "first": "c305-h"
+  },
+  {
+   "id": "epsom",
+   "name": "Epsom",
+   "lat": 51.336,
+   "lon": -0.267,
+   "region": "Country",
+   "about": "A spa town southwest of London, where Belford’s friend Belton has his house.",
+   "zoom": 11,
+   "named": [
+    "c365-p0007",
+    "c386-p0004",
+    "c400-p0003",
+    "c415-p0005",
+    "c427-p0057",
+    "c441-p0004"
+   ],
+   "first": "c365-p0007"
+  },
+  {
+   "id": "isleofwight",
+   "name": "The Isle of Wight",
+   "lat": 50.69,
+   "lon": -1.3,
+   "region": "Country",
+   "about": "The island off the south coast, across the Solent.",
+   "zoom": 11,
+   "named": [
+    "c209-p0012",
+    "c253-p0072",
+    "c343-p0011",
+    "c358-p0012",
+    "c367-p0007",
+    "c405-p0002",
+    "c435-p0003"
+   ],
+   "first": "c209-p0012"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.559,
+   "lon": -0.178,
+   "region": "London",
+   "about": "Then a village on a hill north of London, with a heath, taverns, and lodgings.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c211-p0004",
+    "c229-p0050",
+    "c231-p0015",
+    "c232-p0003",
+    "c233-p0002",
+    "c234-p0002",
+    "c236-p0038",
+    "c241-p0006",
+    "c242-p0028",
+    "c244-p0114",
+    "c246-p0010",
+    "c249-p0053",
+    "c253-p0008",
+    "c254-p0035",
+    "c256-p0002",
+    "c257-p0008",
+    "c260-p0017",
+    "c262-p0128",
+    "c264-p0039",
+    "c267-p0009",
+    "c274-p0013",
+    "c276-p0016",
+    "c278-p0010",
+    "c279-p0017",
+    "c280-p0005",
+    "c281-p0004",
+    "c282-p0004",
+    "c283-p0005",
+    "c294-p0003",
+    "c295-p0023",
+    "c303-p0010",
+    "c304-p0014",
+    "c307-p0011",
+    "c311-p0017",
+    "c312-p0014",
+    "c313-p0004",
+    "c314-p0013",
+    "c315-p0049",
+    "c317-p0009",
+    "c319-p0009",
+    "c320-p0006",
+    "c321-p0006",
+    "c324-p0023",
+    "c325-p0005",
+    "c361-p0005",
+    "c389-p0004",
+    "c427-p0013",
+    "c440-p0010"
+   ],
+   "first": "c211-p0004"
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lat": 51.571,
+   "lon": -0.147,
+   "region": "London",
+   "about": "The neighboring hill village to Hampstead.",
+   "zoom": 13,
+   "named": [
+    "c211-p0004",
+    "c229-p0050",
+    "c236-p0041",
+    "c274-p0024",
+    "c400-p0021",
+    "c427-p0013"
+   ],
+   "first": "c211-p0004"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.512,
+   "lon": -0.138,
+   "region": "London",
+   "about": "The town. Its newer western streets were where people of fashion took lodgings.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c021-p0039",
+    "c028-p0046",
+    "c049-p0003",
+    "c050-p0015",
+    "c055-p0025",
+    "c062-p0049",
+    "c063-p0027",
+    "c075-p0013",
+    "c082-p0010",
+    "c083-p0015",
+    "c084-p0072",
+    "c086-p0044",
+    "c087-p0007",
+    "c088-p0006",
+    "c099-p0022",
+    "c105-p0004",
+    "c106-p0016",
+    "c108-p0020",
+    "c109-p0015",
+    "c111-p0074",
+    "c113-p0006",
+    "c117-p0014",
+    "c118-p0015",
+    "c119-p0012",
+    "c122-p0005",
+    "c124-p0010",
+    "c126-p0014",
+    "c127-p0005",
+    "c128-p0014",
+    "c129-p0019",
+    "c130-p0003",
+    "c131-p0029",
+    "c133-p0012",
+    "c138-p0009",
+    "c139-p0023",
+    "c141-p0034",
+    "c146-p0005",
+    "c148-p0022",
+    "c149-p0013",
+    "c150-p0004",
+    "c153-p0006",
+    "c154-p0003",
+    "c155-p0021",
+    "c156-p0003",
+    "c165-p0006",
+    "c168-p0022",
+    "c183-p0013",
+    "c197-p0007",
+    "c199-p0025",
+    "c209-p0027",
+    "c232-p0003",
+    "c233-p0026",
+    "c252-p0072",
+    "c253-p0018",
+    "c255-p0005",
+    "c286-p0010",
+    "c287-p0002",
+    "c289-p0008",
+    "c307-p0010",
+    "c315-p0057",
+    "c318-p0029",
+    "c325-p0004",
+    "c326-p0008",
+    "c333-p0008",
+    "c358-p0007",
+    "c373-p0020",
+    "c375-p0008",
+    "c385-p0006",
+    "c405-p0006",
+    "c411-p0025",
+    "c417-p0002",
+    "c419-p0067",
+    "c444-p0063",
+    "c445-p0010",
+    "c456-p0004",
+    "c460-p0040",
+    "c461-p0026",
+    "c462-p0002",
+    "c463-p0002",
+    "c464-p0007",
+    "c470-p0038",
+    "c474-p0037",
+    "c495-p0010",
+    "c501-p0044",
+    "c502-p0005",
+    "c510-p0002",
+    "c519-p0006",
+    "c526-p0004",
+    "c527-p0002",
+    "c532-p0002",
+    "c534-p0002",
+    "c538-p0003"
+   ],
+   "first": "c021-p0039"
+  },
+  {
+   "id": "coventgarden",
+   "name": "King Street, Covent Garden",
+   "lat": 51.5119,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "A shopping street beside the Covent Garden market and its church.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c131-p0010",
+    "c296-p0010",
+    "c299-p0010",
+    "c301-p0013",
+    "c321-p0007",
+    "c330-p0008",
+    "c331-p0006",
+    "c335-p0060",
+    "c352-p0004",
+    "c364-p0010",
+    "c369-p0010",
+    "c427-p0007",
+    "c441-p0011",
+    "c445-p0004",
+    "c508-p0021",
+    "c527-p0015"
+   ],
+   "first": "c131-p0010"
+  },
+  {
+   "id": "soho",
+   "name": "Soho Square",
+   "lat": 51.5153,
+   "lon": -0.1321,
+   "region": "London",
+   "about": "Mr. Osgood’s, near the square, is an address where letters and parcels can be left.",
+   "zoom": 15,
+   "named": [
+    "c099-p0092",
+    "c103-p0010",
+    "c126-p0033",
+    "c131-p0024",
+    "c142-p0018",
+    "c148-p0001",
+    "c538-p0003"
+   ],
+   "first": "c099-p0092"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Church",
+   "lat": 51.5086,
+   "lon": -0.1366,
+   "region": "London",
+   "about": "A fashionable church in Piccadilly.",
+   "zoom": 15,
+   "named": [
+    "c199-p0013",
+    "c230-p0023"
+   ],
+   "first": "c199-p0013"
+  },
+  {
+   "id": "commons",
+   "name": "Doctors’ Commons",
+   "lat": 51.5124,
+   "lon": -0.0995,
+   "region": "London",
+   "about": "The quarter of the church lawyers near St. Paul’s, where marriage licenses were issued.",
+   "zoom": 15,
+   "named": [
+    "c220-p0017",
+    "c231-p0020"
+   ],
+   "first": "c220-p0017"
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5163,
+   "lon": -0.1145,
+   "region": "London",
+   "about": "One of the societies of lawyers, where barristers had their chambers.",
+   "zoom": 15,
+   "named": [
+    "c197-p0015",
+    "c272-p0011",
+    "c274-p0007",
+    "c321-p0007",
+    "c369-p0010",
+    "c400-p0024",
+    "c419-p0069"
+   ],
+   "first": "c197-p0015"
+  },
+  {
+   "id": "holborn",
+   "name": "High Holborn",
+   "lat": 51.5175,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "A busy main street leading into the City.",
+   "zoom": 15,
+   "named": [
+    "c334-p0040"
+   ],
+   "first": "c334-p0040"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "lat": 51.501,
+   "lon": -0.192,
+   "region": "London",
+   "about": "A village west of London, with gravel pits outside it.",
+   "zoom": 13,
+   "named": [
+    "c162-p0015",
+    "c464-p0010",
+    "c473-p0002",
+    "c478-p0005"
+   ],
+   "first": "c162-p0015"
+  },
+  {
+   "id": "temple",
+   "name": "Temple Stairs",
+   "lat": 51.5107,
+   "lon": -0.1108,
+   "region": "London",
+   "about": "Steps down to the Thames, where boats could be hired.",
+   "zoom": 15,
+   "named": [
+    "c427-p0014"
+   ],
+   "first": "c427-p0014"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.77,
+   "lon": 11.256,
+   "region": "Abroad",
+   "about": "The Tuscan city where Colonel Morden has been living.",
+   "zoom": 6,
+   "named": [
+    "c026-p0003",
+    "c043-p0066",
+    "c046-p0011",
+    "c125-p0008",
+    "c174-p0015",
+    "c253-p0025",
+    "c477-p0007",
+    "c514-p0004",
+    "c527-p0026",
+    "c534-p0005",
+    "c535-p0007",
+    "c536-p0007",
+    "c539-p0096"
+   ],
+   "first": "c026-p0003"
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "lat": 48.137,
+   "lon": 11.575,
+   "region": "Abroad",
+   "about": "The capital of Bavaria.",
+   "zoom": 6,
+   "named": [
+    "c535-p0002",
+    "c536-p0005"
+   ],
+   "first": "c535-p0002"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "lat": 48.208,
+   "lon": 16.372,
+   "region": "Abroad",
+   "about": "The capital of the Habsburg lands.",
+   "zoom": 6,
+   "named": [
+    "c514-p0004",
+    "c531-p0014",
+    "c535-p0003",
+    "c536-p0003"
+   ],
+   "first": "c514-p0004"
+  },
+  {
+   "id": "lintz",
+   "name": "Linz",
+   "lat": 48.306,
+   "lon": 14.286,
+   "region": "Abroad",
+   "about": "A town on the Danube in Austria.",
+   "zoom": 6,
+   "named": [
+    "c536-p0002"
+   ],
+   "first": "c536-h"
+  },
+  {
+   "id": "trent",
+   "name": "Trent",
+   "lat": 46.067,
+   "lon": 11.121,
+   "region": "Abroad",
+   "about": "Trento, in the Alps on the road into Italy.",
+   "zoom": 6,
+   "named": [
+    "c536-p0003",
+    "c537-p0002",
+    "c538-p0003"
+   ],
+   "first": "c536-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "harlowe"
+  },
+  {
+   "at": "c026-p0003",
+   "kind": "mention",
+   "place": "florence"
+  },
+  {
+   "at": "c093-h",
+   "kind": "scene",
+   "place": "stalbans"
+  },
+  {
+   "at": "c099-p0004",
+   "kind": "route",
+   "route": [
+    "harlowe",
+    "stalbans"
+   ],
+   "label": "The flight to St. Albans"
+  },
+  {
+   "at": "c099-p0092",
+   "kind": "mention",
+   "place": "soho"
+  },
+  {
+   "at": "c117-p0012",
+   "kind": "mention",
+   "place": "windsor"
+  },
+  {
+   "at": "c131-p0024",
+   "kind": "mention",
+   "place": "uxbridge"
+  },
+  {
+   "at": "c156-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c156-p0003",
+   "kind": "route",
+   "route": [
+    "stalbans",
+    "london"
+   ],
+   "label": "To London"
+  },
+  {
+   "at": "c199-p0013",
+   "kind": "mention",
+   "place": "stjames"
+  },
+  {
+   "at": "c220-p0017",
+   "kind": "mention",
+   "place": "commons"
+  },
+  {
+   "at": "c231-p0015",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c231-p0015",
+   "kind": "route",
+   "route": [
+    "london",
+    "hampstead"
+   ],
+   "label": "To Hampstead"
+  },
+  {
+   "at": "c233-h",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c257-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c257-p0003",
+   "kind": "route",
+   "route": [
+    "hampstead",
+    "london"
+   ],
+   "label": "Back to town"
+  },
+  {
+   "at": "c283-h",
+   "kind": "scene",
+   "place": "mhall"
+  },
+  {
+   "at": "c296-h",
+   "kind": "scene",
+   "place": "coventgarden"
+  },
+  {
+   "at": "c334-p0040",
+   "kind": "scene",
+   "place": "holborn"
+  },
+  {
+   "at": "c340-h",
+   "kind": "scene",
+   "place": "coventgarden"
+  },
+  {
+   "at": "c427-p0014",
+   "kind": "mention",
+   "place": "temple"
+  },
+  {
+   "at": "c501-p0044",
+   "kind": "scene",
+   "place": "harlowe"
+  },
+  {
+   "at": "c536-h",
+   "kind": "scene",
+   "place": "lintz"
+  },
+  {
+   "at": "c536-p0003",
+   "kind": "route",
+   "route": [
+    "vienna",
+    "lintz",
+    "trent"
+   ],
+   "label": "From Vienna toward Trent"
+  }
+ ]
+}

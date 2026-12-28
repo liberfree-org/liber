@@ -1,0 +1,312 @@
+{
+ "id": "places",
+ "title": "Map",
+ "description": "Layton Court and the other places of the story. The house, the village, the farm, and Elchester are invented.",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Berkeley",
+ "today": "world",
+ "trail": false,
+ "start": "layton",
+ "view": {
+  "center": [
+   -0.2,
+   51.75
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "herts",
+   "Around Layton Court",
+   [
+    "Herts"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Overseas",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "layton",
+   "name": "Layton Court",
+   "lat": 51.865,
+   "lon": -0.145,
+   "region": "Herts",
+   "names": [
+    "Layton Court"
+   ],
+   "about": "An old country house with gables, lattice windows, and oak paneling, rented for the summer by Mr. Stanworth. The house is invented, and its spot in Hertfordshire is a guess.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "elchester",
+   "name": "Elchester",
+   "lat": 51.95,
+   "lon": -0.28,
+   "region": "Herts",
+   "names": [
+    "Elchester"
+   ],
+   "about": "The nearest town, with the police and the better train service. It is invented and placed only roughly.",
+   "zoom": 7,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "village",
+   "name": "The village",
+   "lat": 51.855,
+   "lon": -0.13,
+   "region": "Herts",
+   "names": [],
+   "about": "The village near the house, with its one public house and a small railway halt. Its position is a guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "hillcrest",
+   "name": "Hillcrest Farm",
+   "lat": 51.85,
+   "lon": -0.105,
+   "region": "Herts",
+   "names": [
+    "Hillcrest Farm"
+   ],
+   "about": "Mr. Wetherby’s farm, on a sharp rise beyond the village. Invented and placed by guess.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "city",
+   "name": "The City and the Mansion House",
+   "lat": 51.5132,
+   "lon": -0.0893,
+   "region": "London",
+   "names": [
+    "Mansion House"
+   ],
+   "about": "London’s financial district, around the Lord Mayor’s official residence. Mr. Stanworth’s companies have their offices nearby.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Street",
+   "lat": 51.5062,
+   "lon": -0.1389,
+   "region": "London",
+   "names": [
+    "St. James’s Street"
+   ],
+   "about": "A smart street of clubs and bachelor flats off Piccadilly, where Mr. Stanworth has his winter home.",
+   "zoom": 14
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "names": [
+    "Victoria"
+   ],
+   "about": "One of London’s main railway stations.",
+   "zoom": 14
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "England",
+   "names": [
+    "Oxford"
+   ],
+   "about": "The university where Roger studied and Alec played cricket.",
+   "zoom": 7
+  },
+  {
+   "id": "winchester",
+   "name": "Winchester",
+   "lat": 51.0604,
+   "lon": -1.3131,
+   "region": "England",
+   "names": [
+    "Winchester"
+   ],
+   "about": "Home of Winchester College, Roger’s old school.",
+   "zoom": 7
+  },
+  {
+   "id": "sudan",
+   "name": "The Sudan",
+   "lat": 15.5,
+   "lon": 32.56,
+   "region": "Abroad",
+   "names": [
+    "Sudan"
+   ],
+   "about": "Then ruled jointly by Britain and Egypt. Mrs. Plant’s husband serves in its civil service. The marker is at Khartoum, the capital.",
+   "zoom": 4,
+   "approx": true
+  },
+  {
+   "id": "india",
+   "name": "India",
+   "lat": 28.61,
+   "lon": 77.21,
+   "region": "Abroad",
+   "names": [
+    "India"
+   ],
+   "about": "Then ruled by Britain, with many British army officers serving there. The marker is at Delhi.",
+   "zoom": 4,
+   "approx": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   "William, the gardener at Layton Court",
+   "layton"
+  ],
+  [
+   16,
+   "the cool bar of the old-fashioned little village inn",
+   "village"
+  ],
+  [
+   16,
+   "There was no mistaking Hillcrest Farm",
+   "hillcrest"
+  ],
+  [
+   17,
+   "William was run to earth in a large greenhouse",
+   "layton"
+  ],
+  [
+   28,
+   "Arrived at the station",
+   "elchester"
+  ],
+  [
+   29,
+   "We shall be at Victoria",
+   "victoria"
+  ]
+ ],
+ "routes": [
+  [
+   16,
+   "After the blazing sun and the dust",
+   [
+    "layton",
+    "village"
+   ],
+   "Down to the village inn"
+  ],
+  [
+   16,
+   "There was no mistaking Hillcrest Farm",
+   [
+    "village",
+    "hillcrest"
+   ],
+   "Up to Hillcrest Farm"
+  ],
+  [
+   28,
+   "And so ends an extremely interesting little visit",
+   [
+    "elchester",
+    "victoria"
+   ],
+   "By train to London"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "his school had been Winchester",
+   "winchester"
+  ],
+  [
+   2,
+   "his university Oxford",
+   "oxford"
+  ],
+  [
+   3,
+   "that mysterious Mecca of finance",
+   "city"
+  ],
+  [
+   3,
+   "bachelor flat in St. James’s Street",
+   "stjames"
+  ],
+  [
+   3,
+   "a husband in the Sudanese Civil Service",
+   "sudan"
+  ],
+  [
+   5,
+   "Inspector Mansfield, of the Elchester police",
+   "elchester"
+  ],
+  [
+   11,
+   "I had enough of it in the Sudan",
+   "sudan"
+  ],
+  [
+   26,
+   "My regiment was in India",
+   "india"
+  ]
+ ]
+}

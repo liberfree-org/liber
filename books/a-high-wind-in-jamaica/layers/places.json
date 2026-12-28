@@ -1,0 +1,357 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Jamaica past the Caymans and western Cuba to the Thames.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; several are placed only roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "ferndale",
+ "author": "Hughes",
+ "view": {
+  "world": true,
+  "center": [
+   -45,
+   35
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "ferndale",
+   "name": "Ferndale",
+   "lat": 18.36,
+   "lon": -77.2,
+   "region": "Jamaica",
+   "about": "The Thorntons’ estate, an invented place; its spot here near St. Ann’s is a guess.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0003",
+    "c002-p0019",
+    "c006-p0001",
+    "c007-p0006",
+    "c008-p0048",
+    "c009-p0080",
+    "c010-p0039"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "stanns",
+   "name": "St. Anne’s",
+   "lat": 18.436,
+   "lon": -77.201,
+   "region": "Jamaica",
+   "about": "The north-coast town, usually spelled St. Ann’s, where Mr. Thornton has his business.",
+   "named": [
+    "c001-p0004",
+    "c002-p0027",
+    "c008-p0080",
+    "c010-p0072"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "montego",
+   "name": "Montego Bay",
+   "lat": 18.471,
+   "lon": -77.919,
+   "region": "Jamaica",
+   "about": "The port at the northwest of Jamaica where the children board ship.",
+   "major": true,
+   "named": [
+    "c002-p0022",
+    "c003-p0001"
+   ],
+   "first": "c002-p0022"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "lat": 17.971,
+   "lon": -76.793,
+   "region": "Jamaica",
+   "about": "Jamaica’s chief port, on the south coast.",
+   "named": [
+    "c002-p0064"
+   ],
+   "first": "c002-p0064"
+  },
+  {
+   "id": "cayman",
+   "name": "Grand Cayman",
+   "lat": 19.3,
+   "lon": -81.25,
+   "region": "Caribbean",
+   "about": "Low islands northwest of Jamaica, known then for turtles.",
+   "major": true,
+   "named": [
+    "c002-p0064",
+    "c003-p0001"
+   ],
+   "first": "c002-p0064"
+  },
+  {
+   "id": "pines",
+   "name": "Isle of Pines",
+   "lat": 21.7,
+   "lon": -82.83,
+   "region": "Caribbean",
+   "about": "The large island off southwest Cuba, now the Isla de la Juventud.",
+   "named": [
+    "c002-p0083",
+    "c003-p0004"
+   ],
+   "first": "c002-p0083"
+  },
+  {
+   "id": "antonio",
+   "name": "Cape San Antonio",
+   "lat": 21.866,
+   "lon": -84.957,
+   "region": "Caribbean",
+   "about": "The western tip of Cuba.",
+   "major": true,
+   "named": [
+    "c002-p0083",
+    "c003-p0005",
+    "c004-p0125"
+   ],
+   "first": "c002-p0083"
+  },
+  {
+   "id": "santalucia",
+   "name": "Santa Lucia",
+   "lat": 22.67,
+   "lon": -83.97,
+   "region": "Caribbean",
+   "about": "A small port behind the reefs of northwestern Cuba. The position is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c004-p0043",
+    "c005-p0107",
+    "c008-p0012",
+    "c009-p0063"
+   ],
+   "first": "c004-p0043"
+  },
+  {
+   "id": "havana",
+   "name": "Havana",
+   "lat": 23.135,
+   "lon": -82.36,
+   "region": "Caribbean",
+   "about": "Capital of Spanish Cuba and its great port.",
+   "major": true,
+   "named": [
+    "c002-p0076",
+    "c003-p0017",
+    "c004-p0034",
+    "c005-p0107",
+    "c009-p0032"
+   ],
+   "first": "c002-p0076"
+  },
+  {
+   "id": "tilbury",
+   "name": "Tilbury",
+   "lat": 51.455,
+   "lon": 0.358,
+   "region": "England",
+   "about": "The docks on the lower Thames where passengers landed.",
+   "named": [
+    "c010-p0039"
+   ],
+   "first": "c010-p0039"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.127,
+   "region": "England",
+   "about": "The great city the children have heard so much about.",
+   "major": true,
+   "named": [
+    "c010-p0025"
+   ],
+   "first": "c010-p0025"
+  },
+  {
+   "id": "hammersmith",
+   "name": "Hammersmith Terrace",
+   "lat": 51.49,
+   "lon": -0.237,
+   "region": "England",
+   "about": "A row of tall houses by the Thames in west London.",
+   "named": [
+    "c010-p0067"
+   ],
+   "first": "c010-p0067"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.513,
+   "lon": -0.11,
+   "region": "England",
+   "about": "The lawyers’ quarter between Fleet Street and the river.",
+   "named": [
+    "c010-p0084"
+   ],
+   "first": "c010-p0084"
+  },
+  {
+   "id": "newgate",
+   "name": "Newgate",
+   "lat": 51.516,
+   "lon": -0.101,
+   "region": "England",
+   "about": "London’s old prison, next to the Central Criminal Court.",
+   "named": [
+    "c010-p0067"
+   ],
+   "first": "c010-p0067"
+  },
+  {
+   "id": "blackheath",
+   "name": "Blackheath",
+   "lat": 51.466,
+   "lon": 0.009,
+   "region": "England",
+   "about": "A district southeast of London, known for its schools.",
+   "named": [
+    "c010-p0280"
+   ],
+   "first": "c010-p0280"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "ferndale"
+  },
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "stanns"
+  },
+  {
+   "at": "c002-p0022",
+   "kind": "route",
+   "route": [
+    "ferndale",
+    "stanns",
+    "montego"
+   ],
+   "label": "By road from Ferndale to Montego Bay"
+  },
+  {
+   "at": "c002-p0028",
+   "kind": "scene",
+   "place": "montego"
+  },
+  {
+   "at": "c002-p0064",
+   "kind": "mention",
+   "place": "kingston"
+  },
+  {
+   "at": "c002-p0076",
+   "kind": "mention",
+   "place": "havana"
+  },
+  {
+   "at": "c003-p0002",
+   "kind": "scene",
+   "place": "cayman"
+  },
+  {
+   "at": "c003-p0004",
+   "kind": "route",
+   "route": [
+    "cayman",
+    "pines",
+    "antonio"
+   ],
+   "label": "The Clorinda’s course along the south of Cuba"
+  },
+  {
+   "at": "c003-p0016",
+   "kind": "scene",
+   "place": "antonio"
+  },
+  {
+   "at": "c004-p0043",
+   "kind": "scene",
+   "place": "santalucia"
+  },
+  {
+   "at": "c005-p0002",
+   "kind": "scene",
+   "place": "santalucia"
+  },
+  {
+   "at": "c005-p0107",
+   "kind": "mention",
+   "place": "havana"
+  },
+  {
+   "at": "c010-p0039",
+   "kind": "scene",
+   "place": "tilbury"
+  },
+  {
+   "at": "c010-p0067",
+   "kind": "scene",
+   "place": "hammersmith"
+  },
+  {
+   "at": "c010-p0067",
+   "kind": "mention",
+   "place": "newgate"
+  },
+  {
+   "at": "c010-p0084",
+   "kind": "scene",
+   "place": "temple"
+  },
+  {
+   "at": "c010-p0251",
+   "kind": "scene",
+   "place": "newgate"
+  },
+  {
+   "at": "c010-p0280",
+   "kind": "scene",
+   "place": "blackheath"
+  }
+ ]
+}

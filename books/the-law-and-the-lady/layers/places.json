@@ -1,0 +1,523 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Valeria’s journeys from a London church to the Kent coast, Edinburgh, and beyond.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "church",
+ "trail": false,
+ "author": "Collins",
+ "view": {
+  "center": [
+   -1.5,
+   53.0
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 11,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "church",
+   "name": "The London church",
+   "lat": 51.5155,
+   "lon": -0.112,
+   "region": "London",
+   "about": "The dreary church where the story opens with a wedding. Collins does not name it; placed roughly, between the City and the West End.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c003-p0009"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "portland",
+   "name": "A private hotel near Portland Place",
+   "lat": 51.5205,
+   "lon": -0.1455,
+   "region": "London",
+   "about": "Where Valeria and Eustace stay when they come back to London.",
+   "zoom": 15,
+   "named": [
+    "c008-p0031"
+   ],
+   "first": "c008-p0031"
+  },
+  {
+   "id": "stjohns",
+   "name": "Benjamin’s villa, St. John’s Wood",
+   "lat": 51.532,
+   "lon": -0.174,
+   "region": "London",
+   "about": "The old clerk’s little villa in the byways of St. John’s Wood, Valeria’s refuge in London.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c008-p0038"
+   ],
+   "first": "c008-p0038"
+  },
+  {
+   "id": "lincolns",
+   "name": "Lincoln’s Inn Fields",
+   "lat": 51.5162,
+   "lon": -0.117,
+   "region": "London",
+   "about": "A square long favored by lawyers, between the City and the West End.",
+   "zoom": 15,
+   "named": [
+    "c008-p0043"
+   ],
+   "first": "c008-p0043"
+  },
+  {
+   "id": "vivian",
+   "name": "Major Fitz-David’s house, Vivian Place",
+   "lat": 51.5155,
+   "lon": -0.1575,
+   "region": "London",
+   "about": "Number sixteen, near Portman Square. Vivian Place is invented; placed roughly.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c008-p0051",
+    "c009-p0004",
+    "c010-p0002",
+    "c011-p0059"
+   ],
+   "first": "c008-p0051"
+  },
+  {
+   "id": "dexter",
+   "name": "Miserrimus Dexter’s house",
+   "lat": 51.562,
+   "lon": -0.125,
+   "region": "London",
+   "about": "An old house stranded among half-built streets in the great northern suburb. Invented; placed roughly.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c027-p0002",
+    "c030-p0002",
+    "c034-p0002"
+   ],
+   "first": "c027-p0002"
+  },
+  {
+   "id": "vicarage",
+   "name": "The north-country vicarage",
+   "lat": 54.15,
+   "lon": -1.55,
+   "region": "North",
+   "about": "Doctor Starkweather’s vicarage, Valeria’s home after her parents died. Collins says only that it is in the north of England; placed roughly.",
+   "zoom": 9,
+   "named": [
+    "c003-p0015",
+    "c004-p0013",
+    "c005-p0008",
+    "c016-p0035",
+    "c045-p0025",
+    "c046-p0016"
+   ],
+   "first": "c003-p0015"
+  },
+  {
+   "id": "ramsgate",
+   "name": "Ramsgate",
+   "lat": 51.335,
+   "lon": 1.419,
+   "region": "Kent",
+   "about": "A seaside town on the Kent coast, where the honeymoon begins.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c005-h",
+    "c006-p0002",
+    "c007-p0027",
+    "c008-p0030",
+    "c009-p0021"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "broadstairs",
+   "name": "Broadstairs",
+   "lat": 51.359,
+   "lon": 1.443,
+   "region": "Kent",
+   "about": "The next little resort along the sands from Ramsgate.",
+   "zoom": 13,
+   "named": [
+    "c005-p0022",
+    "c006-p0002",
+    "c007-p0011"
+   ],
+   "first": "c005-p0022"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.9495,
+   "lon": -3.1905,
+   "region": "Scotland",
+   "about": "Scotland’s capital, home of the High Court of Justiciary and of the lawyers.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c013-p0042",
+    "c018-p0006",
+    "c019-p0001",
+    "c020-p0004",
+    "c033-p0020",
+    "c034-p0028",
+    "c035-p0001",
+    "c036-p0005",
+    "c037-p0007",
+    "c038-p0001",
+    "c040-p0061",
+    "c044-p0025",
+    "c045-p0029",
+    "c046-p0002",
+    "c047-p0029",
+    "c052-p0006"
+   ],
+   "first": "c013-p0042"
+  },
+  {
+   "id": "gleninch",
+   "name": "Gleninch",
+   "lat": 55.875,
+   "lon": -3.25,
+   "region": "Scotland",
+   "about": "A country house in Mid-Lothian, a few miles from Edinburgh. Invented; placed roughly.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c018-p0006",
+    "c019-p0017",
+    "c020-p0002",
+    "c021-p0016",
+    "c022-p0021",
+    "c023-p0007",
+    "c024-p0015",
+    "c026-p0024",
+    "c028-p0027",
+    "c031-p0023",
+    "c032-p0002",
+    "c033-p0020",
+    "c034-p0028",
+    "c035-p0009",
+    "c036-p0015",
+    "c037-h",
+    "c038-p0043",
+    "c039-p0042",
+    "c040-p0060",
+    "c041-p0006",
+    "c043-p0040",
+    "c044-p0025",
+    "c045-p0030",
+    "c046-p0002",
+    "c047-p0017",
+    "c048-p0010",
+    "c049-p0002",
+    "c050-p0002",
+    "c051-p0004",
+    "c052-p0002"
+   ],
+   "first": "c018-p0006"
+  },
+  {
+   "id": "spain",
+   "name": "A village in the north of Spain",
+   "lat": 42.8,
+   "lon": -1.9,
+   "region": "Abroad",
+   "about": "A country then torn by civil war. Collins does not name the village; placed roughly.",
+   "zoom": 7,
+   "named": [
+    "c026-p0007",
+    "c029-p0014",
+    "c040-p0007",
+    "c042-p0008",
+    "c043-p0026",
+    "c045-p0007",
+    "c046-p0004"
+   ],
+   "first": "c026-p0007"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital, a long day’s journey from London by rail and sea.",
+   "zoom": 11,
+   "named": [
+    "c011-p0066",
+    "c012-p0011",
+    "c041-p0004",
+    "c042-p0019",
+    "c046-p0010",
+    "c047-p0003",
+    "c048-p0003",
+    "c049-p0023",
+    "c052-p0001",
+    "c053-p0003"
+   ],
+   "first": "c011-p0066"
+  },
+  {
+   "id": "siena",
+   "name": "Near Siena",
+   "lat": 43.3186,
+   "lon": 11.3308,
+   "region": "Abroad",
+   "about": "A country house in the hills near Siena, where Valeria once stayed with her father, far from English news.",
+   "zoom": 9,
+   "named": [
+    "c013-p0059"
+   ],
+   "first": "c013-p0059"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "lat": 45.4642,
+   "lon": 9.19,
+   "region": "Abroad",
+   "about": "The city where the Major means to have his young singer finished.",
+   "zoom": 9,
+   "named": [
+    "c011-p0004"
+   ],
+   "first": "c011-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "church"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "route",
+   "route": [
+    "church",
+    "ramsgate"
+   ],
+   "label": "By train to the coast"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "ramsgate"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "broadstairs"
+  },
+  {
+   "at": "c008-p0031",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c008-p0038",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c008-p0043",
+   "kind": "mention",
+   "place": "lincolns"
+  },
+  {
+   "at": "c008-p0052",
+   "kind": "scene",
+   "place": "vivian"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "portland"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "vivian"
+  },
+  {
+   "at": "c011-p0004",
+   "kind": "mention",
+   "place": "milan"
+  },
+  {
+   "at": "c013-p0042",
+   "kind": "mention",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c013-p0059",
+   "kind": "mention",
+   "place": "siena"
+  },
+  {
+   "at": "c016-p0003",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c027-p0002",
+   "kind": "scene",
+   "place": "dexter"
+  },
+  {
+   "at": "c034-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c034-p0003",
+   "kind": "scene",
+   "place": "vivian"
+  },
+  {
+   "at": "c035-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c035-p0005",
+   "kind": "route",
+   "route": [
+    "stjohns",
+    "edinburgh"
+   ],
+   "label": "North by the night mail"
+  },
+  {
+   "at": "c035-p0007",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c037-p0014",
+   "kind": "scene",
+   "place": "gleninch"
+  },
+  {
+   "at": "c037-p0024",
+   "kind": "scene",
+   "place": "edinburgh"
+  },
+  {
+   "at": "c038-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c040-p0014",
+   "kind": "route",
+   "route": [
+    "stjohns",
+    "paris",
+    "spain"
+   ],
+   "label": "To Spain, by way of Calais"
+  },
+  {
+   "at": "c040-p0026",
+   "kind": "scene",
+   "place": "spain"
+  },
+  {
+   "at": "c041-p0005",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c043-h",
+   "kind": "scene",
+   "place": "dexter"
+  },
+  {
+   "at": "c044-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c045-p0025",
+   "kind": "scene",
+   "place": "vicarage"
+  },
+  {
+   "at": "c047-h",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c047-p0028",
+   "kind": "route",
+   "route": [
+    "stjohns",
+    "paris"
+   ],
+   "label": "To Paris by the tidal train"
+  },
+  {
+   "at": "c047-p0036",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c053-p0001",
+   "kind": "scene",
+   "place": "stjohns"
+  }
+ ]
+}
