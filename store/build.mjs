@@ -66,6 +66,8 @@ const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 const COUNT = '<script>(function(){if(navigator.webdriver)return;var p=location.pathname.split("/"),s=p[1]==="books";' +
   'function c(k){try{navigator.sendBeacon("/api/count",JSON.stringify({slug:s?p[2]:p[1],kind:k}))}catch(e){}}c(s?"store":"read");' +
   'document.addEventListener("liber:shared-open",function(e){c(e.detail&&e.detail.kind==="quote"?"share_quote":"share_paragraph")})})()</script>';
+// The same for a reading path's page: adds one to the path's daily total. Which path, nothing about the reader.
+const pathCount = (slug) => `<script>if(!navigator.webdriver)try{navigator.sendBeacon("/api/count",'${JSON.stringify({ slug, kind: "path" })}')}catch(e){}</script>`;
 const FEATURES = { map: "Story map", pictures: "Illustrated", audio: "Read to me", "original-language": "Original language" };
 const ERAS = [[500, "Ancient world"], [1499, "Middle Ages"], [1699, "1500s and 1600s"], [1799, "1700s"], [1849, "1800 to 1849"], [1899, "1850 to 1899"], [1930, "1900 to 1930"], [9999, "New books"]];
 const era = (y) => ERAS.find(([max]) => y <= max)[1];
@@ -365,8 +367,11 @@ const botdToday = live[dayIndex(Date.now(), live.length)];
 const readyCount = (p) => p.steps.filter((s) => bySlug.get(s.book)?.status === "live").length;
 // Home shows finished paths first, then the ones with the largest share of books ready, so a long path that is
 // mostly "Coming soon" never beats a short one you can read right through. Ties go to the path with more books ready.
+// paths.json "lead" names one path to put first, whatever its share, and moves the row to the top of the home page.
 const readyShare = (p) => readyCount(p) / p.steps.length;
-const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => readyShare(b[0]) - readyShare(a[0]) || readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
+const leadPath = pathsData.lead ? pathsData.paths.find((p) => p.slug === pathsData.lead) : null;
+if (pathsData.lead && !leadPath) throw new Error(`paths.json: "lead" is "${pathsData.lead}", which isn't the slug of a path.`);
+const homePaths = pathsData.paths.map((p, i) => [p, i]).sort((a, b) => (b[0] === leadPath) - (a[0] === leadPath) || readyShare(b[0]) - readyShare(a[0]) || readyCount(b[0]) - readyCount(a[0]) || a[1] - b[1]).map(([p]) => p).slice(0, 3);
 const pathCard = (p, depth) => {
   const bs = p.steps.map((s) => bySlug.get(s.book)).filter(Boolean);
   const ready = bs.filter((b) => b.status === "live").length;
@@ -395,6 +400,11 @@ const homeShelves = (() => {
   return rows;
 })();
 
+const homePathsRow = `<section>
+  <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
+  <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
+</section>`;
+
 writeFileSync(join(dist, "index.html"), page({
   title: "Bookstream · Books that are yours to keep",
   desc: "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.",
@@ -416,6 +426,7 @@ writeFileSync(join(dist, "index.html"), page({
   <h1>Classic books, with everything a reader wishes the margins held.</h1>
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, $0.99 a book, and yours to keep.</p>
 </section>
+${leadPath ? homePathsRow : ""}
 ${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
   ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
   <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
@@ -435,10 +446,7 @@ ${bySlug.get("lewis-and-clark")?.status === "live" ? `<section class="botd start
   ${botdCard(botdToday, "", "Book of the Day")}
   <script type="application/json" id="botd-data">${JSON.stringify(live.map((b) => b.slug))}</script>
 </section>
-<section>
-  <div class="sec-h"><h2>Reading paths</h2><a href="paths/">All paths ›</a></div>
-  <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
-</section>
+${leadPath ? "" : homePathsRow}
 <section>
   <div class="sec-h"><h2>Browse</h2><a href="browse/">Everything ›</a></div>
   <div class="chips">${genreChips(genreCounts().map(([g]) => g), "")}<a class="chip" href="authors/">Authors A–Z</a><a class="chip" href="series/">Series</a></div>
@@ -642,6 +650,7 @@ for (const p of pathsData.paths) {
     desc: `${p.steps.length} books, in order: ${p.steps.map((s) => bySlug.get(s.book).title).join(", ")}.`,
     depth: "../../", path: `paths/${p.slug}/`, image: coverMeta(bySlug.get(p.steps[0].book)),
     body: `
+${pathCount(p.slug)}
 <p class="crumbs"><a href="../">Reading paths</a></p>
 <h1>${esc(p.title)}</h1>
 ${p.goal ? `<p class="lede goal">${esc(p.goal)}</p>` : ""}
