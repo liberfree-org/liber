@@ -12,14 +12,15 @@ so a person can decide to merge. You review and recommend; a person signs off.
 Work from the repository (https://github.com/liberfree-org/liber). Read the book's
 `book.json` first: title, authors, `published`, `source`, `rights`, layers.
 
-## 0. libercheck first
+## 0. The machine tests first
 
 ```
-node tools/libercheck/cli.mjs books/<slug> --ids catalog/ids/<slug>.ids.json
+node tools/release-check/check.mjs <slug>
 ```
 
-If it fails, stop: the verdict is **Fix first**, and the report lists libercheck's errors.
-Note its warnings; you will weigh them below.
+It runs libercheck, EPUBCheck, the phone test and the rest ([the list](../../tools/release-check/README.md)). If it says
+FAIL, stop: the verdict is **Fix first**, and the report lists what failed. INCOMPLETE is not a pass: name the tests
+that didn't run. Note the warnings; you will weigh them below.
 
 Books Sideways writes itself (listed in `tools/sideways-style/books.json`) also need the
 `sideways-copy-edit` grammar and style pass before release. Never run it on public-domain texts.
