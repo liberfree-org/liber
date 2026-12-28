@@ -1,0 +1,232 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The real places in the last two stories, above all the committee’s train ride from Philadelphia to Medicine Hat. The Rootabaga Country itself is on no map.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "philadelphia",
+ "author": "Sandburg",
+ "view": {
+  "center": [
+   -93,
+   45
+  ],
+  "zoom": 3,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 3
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "lat": 39.952,
+   "lon": -75.165,
+   "region": "East",
+   "about": "Where the Committee of Sixty Six asks a policeman the way to the union depot.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c025-p0003",
+    "c026-h"
+   ],
+   "first": "c025-p0003"
+  },
+  {
+   "id": "altoona",
+   "name": "Horseshoe Curve, Altoona",
+   "lat": 40.498,
+   "lon": -78.484,
+   "region": "East",
+   "about": "The great railroad bend in the Pennsylvania mountains, which this train cuts across.",
+   "zoom": 7,
+   "named": [
+    "c026-p0040"
+   ],
+   "first": "c026-p0040"
+  },
+  {
+   "id": "massachusetts",
+   "name": "South Hadley and Northampton",
+   "lat": 42.29,
+   "lon": -72.6,
+   "region": "East",
+   "about": "The old flongboo lived in a horse chestnut tree halfway between these two towns.",
+   "zoom": 7,
+   "approx": true,
+   "named": [
+    "c026-p0010"
+   ],
+   "first": "c026-p0010"
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "lat": 41.878,
+   "lon": -87.63,
+   "region": "Midwest",
+   "about": "The committee gets its picture in the newspapers, upside down.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c025-p0003",
+    "c026-p0047"
+   ],
+   "first": "c025-p0003"
+  },
+  {
+   "id": "minnesota",
+   "name": "Minnesota",
+   "lat": 46.0,
+   "lon": -94.3,
+   "region": "Midwest",
+   "about": "Where the snow ghosts fill the sky.",
+   "zoom": 6,
+   "approx": true,
+   "named": [
+    "c025-p0015",
+    "c026-p0049"
+   ],
+   "first": "c025-p0015"
+  },
+  {
+   "id": "winnipeg",
+   "name": "Winnipeg",
+   "lat": 49.895,
+   "lon": -97.14,
+   "region": "Canada",
+   "about": "The center of the wheat country that the story names.",
+   "zoom": 7,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "moosejaw",
+   "name": "Moose Jaw",
+   "lat": 50.393,
+   "lon": -105.535,
+   "region": "Canada",
+   "about": "A prairie town in Saskatchewan. The story’s account of its name is one of several.",
+   "zoom": 7,
+   "named": [
+    "c026-p0001"
+   ],
+   "first": "c026-p0001"
+  },
+  {
+   "id": "medicinehat",
+   "name": "Medicine Hat",
+   "lat": 50.042,
+   "lon": -110.677,
+   "region": "Canada",
+   "about": "A city in Alberta where, in the story, the Head Spotter of the Weather Makers watches from a high tower.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c025-p0003",
+    "c026-h"
+   ],
+   "first": "c025-p0003"
+  }
+ ],
+ "items": [
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "medicinehat"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "mention",
+   "place": "moosejaw"
+  },
+  {
+   "at": "c026-p0001",
+   "kind": "mention",
+   "place": "winnipeg"
+  },
+  {
+   "at": "c026-p0010",
+   "kind": "mention",
+   "place": "massachusetts"
+  },
+  {
+   "at": "c026-p0024",
+   "kind": "scene",
+   "place": "philadelphia"
+  },
+  {
+   "at": "c026-p0040",
+   "kind": "scene",
+   "place": "altoona"
+  },
+  {
+   "at": "c026-p0040",
+   "kind": "route",
+   "route": [
+    "philadelphia",
+    "altoona",
+    "chicago"
+   ],
+   "label": "West by train to Chicago"
+  },
+  {
+   "at": "c026-p0047",
+   "kind": "scene",
+   "place": "chicago"
+  },
+  {
+   "at": "c026-p0049",
+   "kind": "scene",
+   "place": "minnesota"
+  },
+  {
+   "at": "c026-p0053",
+   "kind": "scene",
+   "place": "winnipeg"
+  },
+  {
+   "at": "c026-p0054",
+   "kind": "scene",
+   "place": "medicinehat"
+  },
+  {
+   "at": "c026-p0054",
+   "kind": "route",
+   "route": [
+    "chicago",
+    "minnesota",
+    "winnipeg",
+    "moosejaw",
+    "medicinehat"
+   ],
+   "label": "On to Medicine Hat"
+  }
+ ]
+}

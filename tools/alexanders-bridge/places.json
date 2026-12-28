@@ -1,0 +1,324 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Cather",
+ "description": "Boston, London, Paris, New York, and the northern bridge country.",
+ "start": "boston",
+ "view": {
+  "center": [
+   -35,
+   48
+  ],
+  "zoom": 2,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "america",
+   "America",
+   [
+    "America"
+   ]
+  ],
+  [
+   "europe",
+   "Britain, Ireland, and France",
+   [
+    "Europe"
+   ]
+  ],
+  [
+   "asia",
+   "Farther off",
+   [
+    "Asia"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "boston",
+   "name": "Boston",
+   "lat": 42.358,
+   "lon": -71.07,
+   "region": "America",
+   "names": [
+    "Boston",
+    "Brimmer Street"
+   ],
+   "about": "The Alexanders’ home, on the river below Beacon Hill.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.735,
+   "lon": -74.0,
+   "region": "America",
+   "names": [
+    "New York",
+    "Tenth Street"
+   ],
+   "about": "Alexander keeps a study and rooms on West Tenth Street.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "wrj",
+   "name": "White River Junction",
+   "lat": 43.649,
+   "lon": -72.319,
+   "region": "America",
+   "names": [
+    "White River Junction"
+   ],
+   "about": "A Vermont railroad junction on the line north.",
+   "zoom": 7
+  },
+  {
+   "id": "quebec",
+   "name": "Quebec",
+   "lat": 46.81,
+   "lon": -71.21,
+   "region": "America",
+   "names": [
+    "Quebec"
+   ],
+   "about": "Where MacKeller took young Bartley to work.",
+   "zoom": 7
+  },
+  {
+   "id": "moorlock",
+   "name": "Moorlock (invented)",
+   "lat": 47.3,
+   "lon": -71.9,
+   "region": "America",
+   "names": [
+    "Moorlock"
+   ],
+   "about": "The town in Canada where Alexander is building his great cantilever bridge.",
+   "zoom": 7,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "allway",
+   "name": "Allway (invented)",
+   "lat": 46.0,
+   "lon": -72.0,
+   "region": "America",
+   "names": [
+    "Allway"
+   ],
+   "about": "Where Alexander built his first bridge and met Winifred.",
+   "zoom": 7,
+   "approx": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.507,
+   "lon": -0.127,
+   "region": "Europe",
+   "names": [
+    "London",
+    "Bedford Square",
+    "British Museum"
+   ],
+   "about": "Hilda’s city: the theaters, Bedford Square, and the British Museum.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.408,
+   "lon": -2.99,
+   "region": "Europe",
+   "names": [
+    "Liverpool"
+   ],
+   "about": "The English port for the Atlantic liners.",
+   "zoom": 7
+  },
+  {
+   "id": "queenstown",
+   "name": "Queenstown (Cobh)",
+   "lat": 51.851,
+   "lon": -8.294,
+   "region": "Europe",
+   "names": [
+    "Queenstown"
+   ],
+   "about": "The Irish port where liners called.",
+   "zoom": 7
+  },
+  {
+   "id": "galway",
+   "name": "Galway",
+   "lat": 53.27,
+   "lon": -9.05,
+   "region": "Europe",
+   "names": [
+    "Galway"
+   ],
+   "about": "Hilda’s Irish home country, where she owns a cottage.",
+   "zoom": 7
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.853,
+   "lon": 2.349,
+   "region": "Europe",
+   "names": [
+    "Paris"
+   ],
+   "about": "Where Bartley and Hilda were students.",
+   "zoom": 7,
+   "major": true
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "lat": 35.68,
+   "lon": 139.76,
+   "region": "Asia",
+   "names": [
+    "Tokyo",
+    "Japan"
+   ],
+   "about": "Alexander lectured in Japan at the Emperor’s request.",
+   "zoom": 7
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "boston"
+  ],
+  [
+   2,
+   null,
+   "london"
+  ],
+  [
+   5,
+   null,
+   "boston"
+  ],
+  [
+   5,
+   "On the afternoon of the third day out",
+   "queenstown"
+  ],
+  [
+   6,
+   null,
+   "london"
+  ],
+  [
+   9,
+   null,
+   "newyork"
+  ],
+  [
+   10,
+   null,
+   "wrj"
+  ],
+  [
+   10,
+   "Half an hour later the train stopped",
+   "moorlock"
+  ],
+  [
+   11,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   5,
+   "On the afternoon of the third day out",
+   [
+    "boston",
+    "queenstown",
+    "liverpool",
+    "london"
+   ],
+   "Across the Atlantic to London, roughly"
+  ],
+  [
+   10,
+   "That morning a telegram from Moorlock",
+   [
+    "newyork",
+    "wrj",
+    "allway",
+    "moorlock"
+   ],
+   "The night train north"
+  ]
+ ],
+ "mentions": [
+  [
+   1,
+   "I’ve decided to go over to New York",
+   "newyork"
+  ],
+  [
+   1,
+   "I was working with MacKeller then",
+   "quebec"
+  ],
+  [
+   1,
+   "I was working with MacKeller then",
+   "allway"
+  ],
+  [
+   2,
+   "who ever heard it out of Galway",
+   "galway"
+  ],
+  [
+   2,
+   "whom she met in Paris",
+   "paris"
+  ],
+  [
+   2,
+   "in Tokyo",
+   "tokyo"
+  ],
+  [
+   3,
+   "to deliver, at the Emperor’s request",
+   "tokyo"
+  ],
+  [
+   4,
+   "Do you remember that first walk",
+   "paris"
+  ],
+  [
+   7,
+   "Liverpool this evening",
+   "liverpool"
+  ]
+ ]
+}

@@ -1,0 +1,608 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Bethlehem to Antioch, the Roman fleet, and back to Jerusalem.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea routes and some places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "jerusalem",
+ "author": "Wallace",
+ "view": {
+  "world": true,
+  "center": [
+   27,
+   36
+  ],
+  "zoom": 3.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "desert",
+   "name": "The meeting place in the desert",
+   "lat": 31.6,
+   "lon": 36.3,
+   "region": "Holy Land",
+   "about": "East of the mountains of Moab, where the three travelers meet. Wallace gives no exact spot.",
+   "approx": true,
+   "named": [
+    "c003-p0001",
+    "c007-p0034",
+    "c039-p0022",
+    "c070-p0003"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.235,
+   "region": "Holy Land",
+   "about": "The Holy City, ruled by Herod and later by Roman governors. Home of the House of Hur.",
+   "major": true,
+   "named": [
+    "c005-p0014",
+    "c007-p0033",
+    "c008-p0001",
+    "c009-p0007",
+    "c011-p0001",
+    "c012-p0001",
+    "c014-p0001",
+    "c015-p0019",
+    "c018-p0001",
+    "c019-p0005",
+    "c021-p0022",
+    "c022-p0011",
+    "c023-p0008",
+    "c024-p0005",
+    "c028-p0043",
+    "c033-p0013",
+    "c035-p0024",
+    "c036-p0028",
+    "c038-p0010",
+    "c041-p0008",
+    "c042-p0008",
+    "c045-p0011",
+    "c047-p0011",
+    "c048-p0030",
+    "c049-p0011",
+    "c051-p0012",
+    "c053-p0055",
+    "c057-p0057",
+    "c058-p0018",
+    "c061-p0027",
+    "c066-p0099",
+    "c068-p0003",
+    "c069-p0012",
+    "c070-p0004",
+    "c072-p0003",
+    "c073-p0014",
+    "c075-p0004",
+    "c076-p0011",
+    "c077-p0002",
+    "c081-p0004",
+    "c083-p0017",
+    "c085-p0015",
+    "c086-p0015",
+    "c089-p0028"
+   ],
+   "first": "c005-p0014"
+  },
+  {
+   "id": "bethlehem",
+   "name": "Bethlehem",
+   "lat": 31.705,
+   "lon": 35.202,
+   "region": "Holy Land",
+   "about": "The town of King David, a few miles south of Jerusalem.",
+   "named": [
+    "c008-p0001",
+    "c010-p0013",
+    "c011-p0003",
+    "c013-p0001",
+    "c015-p0052",
+    "c016-p0001",
+    "c042-p0020",
+    "c047-p0004",
+    "c048-p0004",
+    "c058-p0033",
+    "c086-p0001"
+   ],
+   "first": "c008-p0001"
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.702,
+   "lon": 35.298,
+   "region": "Holy Land",
+   "about": "A village in the hills of Galilee.",
+   "named": [
+    "c010-p0005",
+    "c011-p0024",
+    "c024-p0005",
+    "c031-p0048",
+    "c079-p0059",
+    "c084-p0057",
+    "c086-p0015",
+    "c087-p0007",
+    "c088-p0019",
+    "c089-p0072",
+    "c090-p0082"
+   ],
+   "first": "c010-p0005"
+  },
+  {
+   "id": "bethany",
+   "name": "Bethany",
+   "lat": 31.771,
+   "lon": 35.262,
+   "region": "Holy Land",
+   "about": "A village on the far side of the Mount of Olives.",
+   "named": [
+    "c010-p0011",
+    "c073-p0104",
+    "c075-p0001",
+    "c081-p0055",
+    "c082-p0059",
+    "c083-p0002",
+    "c084-p0001",
+    "c088-p0009"
+   ],
+   "first": "c010-p0011"
+  },
+  {
+   "id": "jordan",
+   "name": "The ford of the Jordan",
+   "lat": 31.84,
+   "lon": 35.55,
+   "region": "Holy Land",
+   "about": "Where the preacher from the desert baptizes.",
+   "approx": true,
+   "named": [
+    "c079-p0004",
+    "c081-p0006"
+   ],
+   "first": "c079-h"
+  },
+  {
+   "id": "galilee",
+   "name": "Galilee",
+   "lat": 32.85,
+   "lon": 35.4,
+   "region": "Holy Land",
+   "about": "The northern hill country, whose people were quick to rise against Rome.",
+   "approx": true,
+   "named": [
+    "c008-p0005",
+    "c010-p0018",
+    "c024-p0005",
+    "c048-p0030",
+    "c058-p0077",
+    "c073-p0026",
+    "c081-p0008",
+    "c082-p0044",
+    "c085-p0003",
+    "c086-p0025",
+    "c087-p0011",
+    "c089-p0067",
+    "c090-p0094"
+   ],
+   "first": "c008-p0005"
+  },
+  {
+   "id": "antioch",
+   "name": "Antioch",
+   "lat": 36.2,
+   "lon": 36.16,
+   "region": "Syria and Egypt",
+   "about": "Great city of Syria on the Orontes River, now Antakya in Turkey.",
+   "major": true,
+   "named": [
+    "c005-p0018",
+    "c009-p0014",
+    "c018-p0003",
+    "c019-p0033",
+    "c033-p0001",
+    "c034-p0002",
+    "c035-p0051",
+    "c036-p0039",
+    "c037-p0010",
+    "c039-p0010",
+    "c040-p0003",
+    "c041-p0034",
+    "c042-p0001",
+    "c043-p0001",
+    "c044-p0002",
+    "c049-p0026",
+    "c051-p0006",
+    "c052-p0067",
+    "c053-p0083",
+    "c057-p0059",
+    "c058-p0053",
+    "c060-p0037",
+    "c061-p0001",
+    "c062-p0001",
+    "c066-p0013",
+    "c068-p0001",
+    "c073-p0084",
+    "c075-p0005",
+    "c076-p0044",
+    "c081-p0010",
+    "c086-p0076",
+    "c087-p0015",
+    "c090-p0135"
+   ],
+   "first": "c005-p0018"
+  },
+  {
+   "id": "daphne",
+   "name": "The Grove of Daphne",
+   "lat": 36.12,
+   "lon": 36.14,
+   "region": "Syria and Egypt",
+   "about": "A sacred park and temple of Apollo near Antioch.",
+   "named": [
+    "c033-p0038",
+    "c034-p0005",
+    "c037-p0002",
+    "c038-p0002",
+    "c040-p0062",
+    "c041-p0030",
+    "c042-p0004",
+    "c043-p0032",
+    "c044-p0119",
+    "c051-p0030",
+    "c053-p0071",
+    "c055-p0027",
+    "c058-p0056",
+    "c076-p0006",
+    "c078-p0014"
+   ],
+   "first": "c033-p0038"
+  },
+  {
+   "id": "alexandria",
+   "name": "Alexandria",
+   "lat": 31.2,
+   "lon": 29.9,
+   "region": "Syria and Egypt",
+   "about": "Great port of Egypt, where Balthasar was born.",
+   "named": [
+    "c007-p0025",
+    "c011-p0001",
+    "c026-p0018",
+    "c036-p0028",
+    "c047-p0012",
+    "c048-p0035",
+    "c053-p0053",
+    "c057-p0031",
+    "c060-p0040",
+    "c076-p0011",
+    "c078-p0040",
+    "c086-p0006"
+   ],
+   "first": "c007-p0025"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "lat": 37.98,
+   "lon": 23.73,
+   "region": "Greece",
+   "about": "Gaspar’s city.",
+   "named": [
+    "c022-p0009",
+    "c047-p0012",
+    "c066-p0015"
+   ],
+   "first": "c022-p0009"
+  },
+  {
+   "id": "cythera",
+   "name": "Cythera",
+   "lat": 36.2,
+   "lon": 23.0,
+   "region": "Greece",
+   "about": "An island off southern Greece, where the fleet gathers.",
+   "named": [
+    "c027-p0021",
+    "c028-p0002",
+    "c029-p0001"
+   ],
+   "first": "c027-p0019"
+  },
+  {
+   "id": "euboea",
+   "name": "Euboea",
+   "lat": 38.55,
+   "lon": 23.85,
+   "region": "Greece",
+   "about": "A long island beside the east coast of Greece, near which the pirates are met.",
+   "approx": true,
+   "named": [
+    "c029-p0006"
+   ],
+   "first": "c029-p0006"
+  },
+  {
+   "id": "misenum",
+   "name": "Misenum",
+   "lat": 40.79,
+   "lon": 14.08,
+   "region": "Italy",
+   "about": "Roman naval base on the Bay of Naples.",
+   "major": true,
+   "named": [
+    "c026-p0001",
+    "c031-p0018",
+    "c035-p0050",
+    "c047-p0011",
+    "c058-p0095",
+    "c081-p0007",
+    "c086-p0090",
+    "c087-p0015",
+    "c088-p0050",
+    "c090-p0107"
+   ],
+   "first": "c026-h"
+  },
+  {
+   "id": "messina",
+   "name": "Messina",
+   "lat": 38.19,
+   "lon": 15.55,
+   "region": "Italy",
+   "about": "Port on the strait between Sicily and Italy.",
+   "named": [
+    "c027-p0019"
+   ],
+   "first": "c027-p0019"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9,
+   "lon": 12.5,
+   "region": "Italy",
+   "about": "Capital of the empire.",
+   "named": [
+    "c005-p0001",
+    "c007-p0025",
+    "c008-p0002",
+    "c009-p0025",
+    "c013-p0007",
+    "c014-p0002",
+    "c018-p0003",
+    "c019-p0005",
+    "c020-p0027",
+    "c021-p0025",
+    "c022-p0010",
+    "c023-p0008",
+    "c026-p0002",
+    "c027-p0016",
+    "c028-p0053",
+    "c029-p0008",
+    "c031-p0014",
+    "c033-p0001",
+    "c034-p0030",
+    "c035-p0051",
+    "c036-p0039",
+    "c037-p0043",
+    "c039-p0011",
+    "c041-p0036",
+    "c042-p0001",
+    "c043-p0035",
+    "c044-p0024",
+    "c045-p0033",
+    "c047-p0011",
+    "c048-p0024",
+    "c049-p0008",
+    "c051-p0019",
+    "c053-p0083",
+    "c055-p0031",
+    "c056-p0007",
+    "c057-p0031",
+    "c058-p0020",
+    "c059-p0001",
+    "c060-p0042",
+    "c061-p0007",
+    "c063-p0029",
+    "c064-p0016",
+    "c066-p0015",
+    "c068-p0003",
+    "c070-p0007",
+    "c073-p0013",
+    "c075-p0001",
+    "c078-p0014",
+    "c079-p0036",
+    "c081-p0034",
+    "c085-p0003",
+    "c086-p0018",
+    "c087-p0015",
+    "c090-p0137"
+   ],
+   "first": "c005-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "desert"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c010-p0037",
+   "kind": "route",
+   "route": [
+    "nazareth",
+    "bethany",
+    "jerusalem",
+    "bethlehem"
+   ],
+   "label": "Joseph and Mary’s journey"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "bethlehem"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "scene",
+   "place": "nazareth"
+  },
+  {
+   "at": "c024-p0005",
+   "kind": "route",
+   "route": [
+    "jerusalem",
+    "nazareth"
+   ],
+   "label": "The prisoner’s march"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "misenum"
+  },
+  {
+   "at": "c027-p0019",
+   "kind": "route",
+   "route": [
+    "misenum",
+    "messina",
+    "cythera"
+   ],
+   "label": "The fleet sails east"
+  },
+  {
+   "at": "c029-p0001",
+   "kind": "scene",
+   "place": "cythera"
+  },
+  {
+   "at": "c029-p0010",
+   "kind": "scene",
+   "place": "euboea"
+  },
+  {
+   "at": "c031-p0071",
+   "kind": "scene",
+   "place": "misenum"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "antioch"
+  },
+  {
+   "at": "c033-p0003",
+   "kind": "route",
+   "route": [
+    "misenum",
+    "antioch"
+   ],
+   "label": "To Antioch"
+  },
+  {
+   "at": "c037-p0003",
+   "kind": "scene",
+   "place": "daphne"
+  },
+  {
+   "at": "c042-h",
+   "kind": "scene",
+   "place": "antioch"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c068-h",
+   "kind": "route",
+   "route": [
+    "antioch",
+    "jerusalem"
+   ],
+   "label": "Back to Judea"
+  },
+  {
+   "at": "c075-p0001",
+   "kind": "scene",
+   "place": "bethany"
+  },
+  {
+   "at": "c075-p0001",
+   "kind": "scene",
+   "place": "galilee"
+  },
+  {
+   "at": "c079-h",
+   "kind": "scene",
+   "place": "jordan"
+  },
+  {
+   "at": "c081-h",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c090-p0107",
+   "kind": "scene",
+   "place": "misenum"
+  },
+  {
+   "at": "c090-p0135",
+   "kind": "scene",
+   "place": "antioch"
+  }
+ ]
+}
