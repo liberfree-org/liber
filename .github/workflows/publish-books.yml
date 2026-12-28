@@ -117,3 +117,8 @@ jobs:
           done
           [ $fail = 0 ] && echo "Smoke test passed."
           exit $fail
+      - name: List the books that are up (the store sells only these, store/ready.mjs)
+        working-directory: store
+        run: |
+          node -e 'console.log(JSON.stringify({ commit: process.env.GITHUB_SHA, books: require("./catalog.json").books.map((b) => b.slug) }))' > /tmp/published.json
+          rclone copyto /tmp/published.json "$BUCKET/published.json" --header-upload "Cache-Control: no-store" --header-upload "Content-Type: application/json"
