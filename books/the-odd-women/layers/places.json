@@ -1,0 +1,643 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The London streets, Somerset towns, and coasts of the story.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "clevedon",
+ "trail": false,
+ "author": "Gissing",
+ "view": {
+  "center": [
+   -1.6,
+   52.0
+  ],
+  "zoom": 5.5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "clevedon",
+   "name": "Clevedon",
+   "lat": 51.439,
+   "lon": -2.855,
+   "region": "Somerset",
+   "about": "A quiet seaside town on the Bristol Channel, where the Maddens grow up.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0035",
+    "c003-p0053",
+    "c007-p0025",
+    "c019-p0020",
+    "c021-p0084",
+    "c022-p0020",
+    "c023-p0023",
+    "c027-p0035",
+    "c028-p0084",
+    "c029-p0035",
+    "c031-p0028"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "weston",
+   "name": "Weston-super-Mare",
+   "lat": 51.346,
+   "lon": -2.977,
+   "region": "Somerset",
+   "about": "A larger seaside resort down the coast from Clevedon.",
+   "zoom": 12,
+   "named": [
+    "c002-p0041",
+    "c003-p0035",
+    "c004-p0087",
+    "c007-p0025",
+    "c031-p0077"
+   ],
+   "first": "c002-p0041"
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "lat": 51.275,
+   "lon": -2.777,
+   "region": "Somerset",
+   "about": "A village below the limestone gorge in the Mendip Hills.",
+   "zoom": 12,
+   "named": [
+    "c004-p0178",
+    "c010-p0035",
+    "c012-p0067",
+    "c014-p0076",
+    "c018-p0036",
+    "c029-p0160"
+   ],
+   "first": "c004-p0178"
+  },
+  {
+   "id": "axbridge",
+   "name": "Axbridge",
+   "lat": 51.286,
+   "lon": -2.819,
+   "region": "Somerset",
+   "about": "A small old market town near Cheddar.",
+   "zoom": 13,
+   "named": [
+    "c010-p0040"
+   ],
+   "first": "c010-p0040"
+  },
+  {
+   "id": "bristol",
+   "name": "Bristol",
+   "lat": 51.454,
+   "lon": -2.588,
+   "region": "Somerset",
+   "about": "The great port city of the West Country.",
+   "zoom": 11,
+   "named": [
+    "c003-p0028",
+    "c022-p0023",
+    "c031-p0032"
+   ],
+   "first": "c003-p0028"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender Hill",
+   "lat": 51.4635,
+   "lon": -0.16,
+   "region": "London",
+   "about": "A street and district in Battersea with cheap lodgings.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c004-p0003",
+    "c007-p0005",
+    "c011-p0003",
+    "c023-p0006",
+    "c024-p0011",
+    "c028-p0002"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "walworth",
+   "name": "Walworth Road",
+   "lat": 51.488,
+   "lon": -0.094,
+   "region": "London",
+   "about": "A busy shopping street south of the river.",
+   "zoom": 14,
+   "named": [
+    "c002-p0020",
+    "c003-p0035",
+    "c004-p0002",
+    "c005-p0110",
+    "c007-p0001",
+    "c011-p0005",
+    "c019-p0069",
+    "c024-p0091",
+    "c028-p0042"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "batterseapark",
+   "name": "Battersea Park",
+   "lat": 51.479,
+   "lon": -0.157,
+   "region": "London",
+   "about": "A public park on the south bank of the Thames, with a steamboat pier.",
+   "zoom": 14,
+   "named": [
+    "c002-p0111",
+    "c004-p0082",
+    "c005-p0001",
+    "c021-p0027",
+    "c023-p0023"
+   ],
+   "first": "c002-p0111"
+  },
+  {
+   "id": "queensroad",
+   "name": "Queen’s Road, Chelsea",
+   "lat": 51.4865,
+   "lon": -0.161,
+   "region": "London",
+   "about": "A street by the Royal Hospital, now Royal Hospital Road.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0107",
+    "c003-p0004",
+    "c004-p0105",
+    "c005-p0009",
+    "c006-p0001",
+    "c007-p0001",
+    "c010-p0051",
+    "c012-p0062",
+    "c013-p0006",
+    "c014-p0072",
+    "c015-p0001",
+    "c016-p0025",
+    "c017-p0043",
+    "c018-p0002",
+    "c021-p0026",
+    "c023-p0001",
+    "c024-p0065",
+    "c025-p0164",
+    "c027-p0005",
+    "c029-p0047",
+    "c030-p0005"
+   ],
+   "first": "c002-p0107"
+  },
+  {
+   "id": "portland",
+   "name": "Great Portland Street",
+   "lat": 51.52,
+   "lon": -0.142,
+   "region": "London",
+   "about": "A street of shops and offices north of Oxford Street.",
+   "zoom": 15,
+   "named": [
+    "c003-p0030",
+    "c006-p0005",
+    "c007-p0001",
+    "c011-p0002",
+    "c012-p0020",
+    "c013-p0040",
+    "c016-p0100",
+    "c018-p0035",
+    "c020-p0004",
+    "c021-p0026",
+    "c026-p0027",
+    "c027-p0034",
+    "c030-p0005"
+   ],
+   "first": "c003-p0030"
+  },
+  {
+   "id": "rutland",
+   "name": "Rutland Street",
+   "lat": 51.53,
+   "lon": -0.141,
+   "region": "London",
+   "about": "A quiet, plain street off the Hampstead Road, near Cumberland Market. It has since disappeared in rebuilding.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c007-p0078",
+    "c011-p0030",
+    "c012-p0062",
+    "c015-p0020",
+    "c016-p0100",
+    "c024-p0091"
+   ],
+   "first": "c007-p0078"
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.508,
+   "lon": -0.125,
+   "region": "London",
+   "about": "A main railway station in the heart of London.",
+   "zoom": 15,
+   "named": [
+    "c002-p0111",
+    "c003-p0041"
+   ],
+   "first": "c002-p0111"
+  },
+  {
+   "id": "burlington",
+   "name": "Burlington House",
+   "lat": 51.509,
+   "lon": -0.1395,
+   "region": "London",
+   "about": "The home of the Royal Academy, in Piccadilly.",
+   "zoom": 15,
+   "named": [
+    "c005-p0001",
+    "c018-p0082",
+    "c019-p0005"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.513,
+   "lon": -0.182,
+   "region": "London",
+   "about": "A district of tall houses and flats north of Hyde Park.",
+   "zoom": 14,
+   "named": [
+    "c009-p0002",
+    "c016-p0113",
+    "c018-p0081",
+    "c021-p0094",
+    "c022-p0062",
+    "c023-p0038",
+    "c024-p0016",
+    "c026-p0027",
+    "c029-p0070"
+   ],
+   "first": "c009-p0002"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria",
+   "lat": 51.495,
+   "lon": -0.144,
+   "region": "London",
+   "about": "A great railway station and the streets around it.",
+   "zoom": 15,
+   "named": [
+    "c002-p0111",
+    "c012-p0026",
+    "c015-p0030",
+    "c017-p0047",
+    "c022-p0064",
+    "c023-p0038",
+    "c028-p0035"
+   ],
+   "first": "c002-p0111"
+  },
+  {
+   "id": "hernehill",
+   "name": "Herne Hill",
+   "lat": 51.453,
+   "lon": -0.101,
+   "region": "London",
+   "about": "A respectable southern suburb of villas and gardens.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c004-p0091",
+    "c007-p0063",
+    "c011-p0109",
+    "c012-p0001",
+    "c015-p0033",
+    "c016-p0001",
+    "c019-p0018",
+    "c021-p0066",
+    "c022-p0051",
+    "c023-p0038",
+    "c024-p0016",
+    "c027-p0100",
+    "c028-p0130",
+    "c029-p0038",
+    "c031-p0003"
+   ],
+   "first": "c004-p0091"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.459,
+   "lon": -0.306,
+   "region": "London",
+   "about": "A riverside town upstream, reached by steamboat in summer.",
+   "zoom": 13,
+   "named": [
+    "c002-p0039",
+    "c004-p0019",
+    "c005-p0003"
+   ],
+   "first": "c002-p0039"
+  },
+  {
+   "id": "seascale",
+   "name": "Seascale",
+   "lat": 54.396,
+   "lon": -3.484,
+   "region": "Cumberland",
+   "about": "A small village on the Cumberland coast with a railway station and a hotel.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c021-p0020",
+    "c025-p0007",
+    "c026-p0012",
+    "c027-p0003",
+    "c030-p0019"
+   ],
+   "first": "c021-p0020"
+  },
+  {
+   "id": "ravenglass",
+   "name": "Ravenglass",
+   "lat": 54.355,
+   "lon": -3.409,
+   "region": "Cumberland",
+   "about": "Where the little Eskdale railway starts.",
+   "zoom": 12,
+   "named": [
+    "c025-p0035"
+   ],
+   "first": "c025-p0035"
+  },
+  {
+   "id": "boot",
+   "name": "Boot",
+   "lat": 54.4,
+   "lon": -3.275,
+   "region": "Cumberland",
+   "about": "A hamlet at the head of the Eskdale line, below Scafell.",
+   "zoom": 12,
+   "named": [
+    "c025-p0035"
+   ],
+   "first": "c025-p0035"
+  },
+  {
+   "id": "wastwater",
+   "name": "Wastwater",
+   "lat": 54.442,
+   "lon": -3.293,
+   "region": "Cumberland",
+   "about": "A deep, dark lake under steep screes.",
+   "zoom": 12,
+   "named": [
+    "c025-p0001",
+    "c030-p0025"
+   ],
+   "first": "c025-p0001"
+  },
+  {
+   "id": "stpeter",
+   "name": "St. Peter Port",
+   "lat": 49.456,
+   "lon": -2.536,
+   "region": "Channel Islands",
+   "about": "The harbor town of Guernsey.",
+   "zoom": 12,
+   "major": true,
+   "named": [
+    "c015-p0132",
+    "c016-p0001",
+    "c019-p0026",
+    "c020-p0041",
+    "c022-p0047"
+   ],
+   "first": "c015-p0132"
+  },
+  {
+   "id": "sark",
+   "name": "Sark",
+   "lat": 49.433,
+   "lon": -2.36,
+   "region": "Channel Islands",
+   "about": "A small island with high cliffs, seen across the water from Guernsey.",
+   "zoom": 12,
+   "named": [
+    "c016-p0001"
+   ],
+   "first": "c016-p0001"
+  },
+  {
+   "id": "arromanches",
+   "name": "Arromanches",
+   "lat": 49.339,
+   "lon": -0.622,
+   "region": "France",
+   "about": "A little seaside place on the coast of Normandy.",
+   "zoom": 10,
+   "named": [
+    "c027-p0011"
+   ],
+   "first": "c027-p0011"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "clevedon"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "lavender"
+  },
+  {
+   "at": "c002-p0112",
+   "kind": "mention",
+   "place": "charing"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "walworth"
+  },
+  {
+   "at": "c004-p0083",
+   "kind": "mention",
+   "place": "richmond"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "batterseapark"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "scene",
+   "place": "walworth"
+  },
+  {
+   "at": "c007-p0125",
+   "kind": "route",
+   "route": [
+    "charing",
+    "hernehill"
+   ],
+   "label": "A drive into the southern suburbs"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c010-p0040",
+   "kind": "mention",
+   "place": "axbridge"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "rutland"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "hernehill"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "hernehill"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "stpeter"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c018-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "hernehill"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "queensroad"
+  },
+  {
+   "at": "c023-h",
+   "kind": "scene",
+   "place": "hernehill"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "seascale"
+  },
+  {
+   "at": "c025-p0035",
+   "kind": "route",
+   "route": [
+    "seascale",
+    "ravenglass",
+    "boot",
+    "wastwater",
+    "seascale"
+   ],
+   "label": "A day’s walk in the Lake Country"
+  },
+  {
+   "at": "c028-h",
+   "kind": "scene",
+   "place": "lavender"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "charing"
+  },
+  {
+   "at": "c031-p0028",
+   "kind": "scene",
+   "place": "clevedon"
+  }
+ ]
+}

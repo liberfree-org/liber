@@ -1,0 +1,497 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Grossmith",
+ "description": "The Pooters’ London, from Holloway to the Mansion House, with outings to the Kent coast.",
+ "start": "holloway",
+ "today": "world",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.11,
+   51.52
+  ],
+  "zoom": 10,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 10
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "north",
+   "Holloway and north London",
+   [
+    "North"
+   ]
+  ],
+  [
+   "town",
+   "The City and central London",
+   [
+    "Town"
+   ]
+  ],
+  [
+   "suburbs",
+   "Other suburbs",
+   [
+    "Suburbs"
+   ]
+  ],
+  [
+   "coast",
+   "Seaside and river",
+   [
+    "Coast"
+   ]
+  ],
+  [
+   "north-england",
+   "The north of England",
+   [
+    "North England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "holloway",
+   "name": "The Laurels, Holloway",
+   "lat": 51.556,
+   "lon": -0.118,
+   "region": "North",
+   "names": [
+    "Holloway",
+    "Laurels",
+    "Brickfield Terrace"
+   ],
+   "about": "The Pooters’ new home, with its little garden running down to the railway. The street is invented; placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "archway",
+   "name": "Highgate Archway",
+   "lat": 51.565,
+   "lon": -0.135,
+   "region": "North",
+   "names": [
+    "Archway"
+   ],
+   "about": "The landmark north of Holloway that Pooter passes on foot and by trap.",
+   "zoom": 14
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "North",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "Where Pooter’s friends take him for a long Sunday walk.",
+   "zoom": 13
+  },
+  {
+   "id": "muswell",
+   "name": "Muswell Hill",
+   "lat": 51.59,
+   "lon": -0.143,
+   "region": "North",
+   "names": [
+    "Muswell Hill"
+   ],
+   "about": "Watney Lodge, the Finsworths’ house, is near the station. The house is invented.",
+   "zoom": 13
+  },
+  {
+   "id": "angel",
+   "name": "The Angel, Islington",
+   "lat": 51.5322,
+   "lon": -0.1058,
+   "region": "North",
+   "names": [
+    "Islington",
+    "The Angel"
+   ],
+   "about": "A great bus interchange, named after an inn. The Tank Theatre is in Islington.",
+   "zoom": 14
+  },
+  {
+   "id": "city",
+   "name": "The City",
+   "lat": 51.5136,
+   "lon": -0.09,
+   "region": "Town",
+   "names": [
+    "the City"
+   ],
+   "about": "London’s business district, where Pooter works as a clerk.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "mansion",
+   "name": "The Mansion House",
+   "lat": 51.5131,
+   "lon": -0.0894,
+   "region": "Town",
+   "names": [
+    "Mansion House"
+   ],
+   "about": "The Lord Mayor’s official residence.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "strand",
+   "name": "The Strand",
+   "lat": 51.5108,
+   "lon": -0.1203,
+   "region": "Town",
+   "names": [
+    "Strand"
+   ],
+   "about": "Where Smirksons’ shop is crowded with Christmas cards.",
+   "zoom": 14
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Hotel",
+   "lat": 51.5068,
+   "lon": -0.1253,
+   "region": "Town",
+   "names": [
+    "Victoria Hotel"
+   ],
+   "about": "A large hotel, here taken to be the one on Northumberland Avenue.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5166,
+   "lon": -0.1769,
+   "region": "Town",
+   "names": [
+    "Paddington"
+   ],
+   "about": "The railway terminus for the Christmas Day train to Carrie’s mother.",
+   "zoom": 14
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "lat": 51.512,
+   "lon": -0.188,
+   "region": "Town",
+   "names": [
+    "Bayswater"
+   ],
+   "about": "A smarter neighborhood than Holloway, west of the center.",
+   "zoom": 13
+  },
+  {
+   "id": "peckham",
+   "name": "Peckham",
+   "lat": 51.474,
+   "lon": -0.069,
+   "region": "Suburbs",
+   "names": [
+    "Peckham"
+   ],
+   "about": "Mr. Franching’s suburb, south of the river, a long bus journey from Holloway.",
+   "zoom": 13
+  },
+  {
+   "id": "sutton",
+   "name": "Sutton",
+   "lat": 51.3618,
+   "lon": -0.1945,
+   "region": "Suburbs",
+   "names": [
+    "Sutton"
+   ],
+   "about": "Where Mr. and Mrs. James live, south of London.",
+   "zoom": 12
+  },
+  {
+   "id": "acton",
+   "name": "East Acton",
+   "lat": 51.5165,
+   "lon": -0.247,
+   "region": "Suburbs",
+   "names": [
+    "East Acton",
+    "Acton"
+   ],
+   "about": "Scene of the Volunteer Ball, far to the west.",
+   "zoom": 13
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "lat": 51.3727,
+   "lon": -0.1,
+   "region": "Suburbs",
+   "names": [
+    "Croydon"
+   ],
+   "about": "A town south of London that comes up in connection with Gowing.",
+   "zoom": 12
+  },
+  {
+   "id": "broadstairs",
+   "name": "Broadstairs",
+   "lat": 51.358,
+   "lon": 1.4394,
+   "region": "Coast",
+   "names": [
+    "Broadstairs"
+   ],
+   "about": "The Pooters’ favorite seaside town, in Kent.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "lat": 51.389,
+   "lon": 1.386,
+   "region": "Coast",
+   "names": [
+    "Margate"
+   ],
+   "about": "Broadstairs’s livelier neighbor.",
+   "zoom": 11
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.442,
+   "lon": 0.371,
+   "region": "Coast",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A riverside town on the Thames estuary.",
+   "zoom": 11
+  },
+  {
+   "id": "southend",
+   "name": "Southend",
+   "lat": 51.537,
+   "lon": 0.714,
+   "region": "Coast",
+   "names": [
+    "Southend"
+   ],
+   "about": "The Essex resort where Mrs. Lupkin lives.",
+   "zoom": 11
+  },
+  {
+   "id": "oldham",
+   "name": "Oldham",
+   "lat": 53.5409,
+   "lon": -2.1114,
+   "region": "North England",
+   "names": [
+    "Oldham"
+   ],
+   "about": "The Lancashire cotton town where Willie works in a bank.",
+   "zoom": 9
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "holloway"
+  ],
+  [
+   3,
+   "make for “The Cow and Hedge”",
+   "hampstead"
+  ],
+  [
+   3,
+   "April 16.—After business",
+   "holloway"
+  ],
+  [
+   4,
+   "We got a ’bus that took us to King’s Cross",
+   "angel"
+  ],
+  [
+   4,
+   "April 24.—Could scarcely sleep",
+   "holloway"
+  ],
+  [
+   5,
+   "We arrived at the Mansion House too early",
+   "mansion"
+  ],
+  [
+   6,
+   "May 8.—I woke up",
+   "holloway"
+  ],
+  [
+   6,
+   "At the office I was sent for by Mr. Perkupp",
+   "city"
+  ],
+  [
+   6,
+   "July 31.—Carrie was very pleased",
+   "holloway"
+  ],
+  [
+   7,
+   "August 13.—Hurrah! at Broadstairs",
+   "broadstairs"
+  ],
+  [
+   7,
+   "so we all took the train to Margate",
+   "margate"
+  ],
+  [
+   7,
+   "August 19, Sunday.",
+   "broadstairs"
+  ],
+  [
+   7,
+   "We went over to Cummings’ (at Margate)",
+   "margate"
+  ],
+  [
+   8,
+   "August 22.—Home sweet Home again",
+   "holloway"
+  ],
+  [
+   13,
+   "December 20.—Went to Smirksons’",
+   "strand"
+  ],
+  [
+   13,
+   "December 21.—To save the postman",
+   "holloway"
+  ],
+  [
+   14,
+   "We caught the 10.20 train at Paddington",
+   "paddington"
+  ],
+  [
+   14,
+   "December 26.",
+   "holloway"
+  ],
+  [
+   19,
+   "we arrived at our destination",
+   "acton"
+  ],
+  [
+   19,
+   "When we arrived at “The Angel”",
+   "angel"
+  ],
+  [
+   19,
+   "April 17.—No water in our cistern",
+   "holloway"
+  ],
+  [
+   20,
+   "We found Watney Lodge farther off",
+   "muswell"
+  ],
+  [
+   20,
+   "April 29.—I am getting quite accustomed",
+   "holloway"
+  ],
+  [
+   21,
+   "Franching, so the servant said",
+   "peckham"
+  ],
+  [
+   21,
+   "It was very late when Carrie and I got home",
+   "holloway"
+  ],
+  [
+   23,
+   "May 26, Sunday.—We went to Sutton",
+   "sutton"
+  ],
+  [
+   23,
+   "May 30.",
+   "holloway"
+  ],
+  [
+   24,
+   "I reached the hotel at a quarter before midnight",
+   "victoria"
+  ],
+  [
+   24,
+   "It was two o’clock when I got home",
+   "holloway"
+  ]
+ ],
+ "routes": [
+  [
+   7,
+   "journeyed all the way from Oldham",
+   [
+    "oldham",
+    "holloway"
+   ],
+   "Willie comes home for the Bank Holiday"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "getting on so well in the Bank at Oldham",
+   "oldham"
+  ],
+  [
+   6,
+   "Met Mr. Franching, who lives at Peckham",
+   "peckham"
+  ]
+ ]
+}

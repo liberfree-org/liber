@@ -1,0 +1,574 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "today": "world",
+ "author": "Rohmer",
+ "trail": false,
+ "description": "London around 1914, with Oxford and Egypt, the main places of the story.",
+ "start": "oxford",
+ "view": {
+  "center": [
+   -0.11,
+   51.49
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "britain",
+   "Elsewhere in Britain",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "egypt",
+   "Egypt",
+   [
+    "Egypt"
+   ]
+  ],
+  [
+   "beyond",
+   "Farther off",
+   [
+    "Beyond"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Britain",
+   "names": [
+    "Oxford"
+   ],
+   "about": "Where Robert Cairn and Antony Ferrara are students as the story opens.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half-Moon Street",
+   "lat": 51.5061,
+   "lon": -0.1457,
+   "region": "London",
+   "names": [
+    "Half-Moon Street"
+   ],
+   "about": "A Mayfair street off Piccadilly, where Dr. Cairn lives and sees patients.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "piccadilly",
+   "name": "Piccadilly",
+   "lat": 51.508,
+   "lon": -0.142,
+   "region": "London",
+   "names": [
+    "Piccadilly"
+   ],
+   "about": "The grand street where Ferrara takes rooms. The exact address is not given.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "chambersr",
+   "name": "Robert Cairn’s chambers",
+   "lat": 51.513,
+   "lon": -0.1105,
+   "region": "London",
+   "names": [
+    "Cairn’s chambers"
+   ],
+   "about": "Rooms in an old court among lawyers’ offices. The text does not name it; this position is a guess near the Strand.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.52,
+   "lon": -0.1475,
+   "region": "London",
+   "names": [
+    "Harley Street"
+   ],
+   "about": "The street of fashionable doctors.",
+   "zoom": 15
+  },
+  {
+   "id": "hydepark",
+   "name": "Hyde Park",
+   "lat": 51.5074,
+   "lon": -0.1657,
+   "region": "London",
+   "names": [
+    "Hyde Park"
+   ],
+   "about": "The Lashmores’ town house overlooks the park. The house itself is invented.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "museum",
+   "name": "British Museum",
+   "lat": 51.5194,
+   "lon": -0.1269,
+   "region": "London",
+   "names": [
+    "British Museum",
+    "Museum"
+   ],
+   "about": "Its reading room and Egyptian galleries.",
+   "zoom": 16,
+   "major": true
+  },
+  {
+   "id": "bakerst",
+   "name": "Baker Street",
+   "lat": 51.5205,
+   "lon": -0.1566,
+   "region": "London",
+   "names": [
+    "Baker Street"
+   ],
+   "about": "A photographer’s shop here.",
+   "zoom": 15,
+   "approx": true
+  },
+  {
+   "id": "charing",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1248,
+   "region": "London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "The railway terminus for trains from the Channel boats.",
+   "zoom": 15
+  },
+  {
+   "id": "vauxhall",
+   "name": "Vauxhall",
+   "lat": 51.4861,
+   "lon": -0.1229,
+   "region": "London",
+   "names": [
+    "Vauxhall"
+   ],
+   "about": "On the south side of the Thames.",
+   "zoom": 14
+  },
+  {
+   "id": "dulwich",
+   "name": "Dulwich Common",
+   "lat": 51.442,
+   "lon": -0.083,
+   "region": "London",
+   "names": [
+    "Dulwich Common"
+   ],
+   "about": "Then a leafy edge of south London, where the Saundersons live. Their house is invented.",
+   "zoom": 14,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "inverness",
+   "name": "Inverness",
+   "lat": 57.4778,
+   "lon": -4.2247,
+   "region": "Britain",
+   "names": [
+    "Inverness"
+   ],
+   "about": "In the Scottish Highlands, where Myra is sent to stay.",
+   "zoom": 10
+  },
+  {
+   "id": "portsaid",
+   "name": "Port Said",
+   "lat": 31.2653,
+   "lon": 32.3019,
+   "region": "Egypt",
+   "names": [
+    "Port Said"
+   ],
+   "about": "The port at the north end of the Suez Canal.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "shepheards",
+   "name": "Shepheard’s Hotel",
+   "lat": 30.052,
+   "lon": 31.246,
+   "region": "Egypt",
+   "names": [
+    "Shepheard"
+   ],
+   "about": "The famous Cairo hotel where Sime and the Cairns stay.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "cairo",
+   "name": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "region": "Egypt",
+   "names": [
+    "Cairo"
+   ],
+   "about": "The capital of Egypt.",
+   "zoom": 11
+  },
+  {
+   "id": "muski",
+   "name": "The Muski",
+   "lat": 30.0505,
+   "lon": 31.258,
+   "region": "Egypt",
+   "names": [
+    "Mûski"
+   ],
+   "about": "The old bazaar quarter of Cairo, near the mosque of al-Azhar.",
+   "zoom": 15
+  },
+  {
+   "id": "rikka",
+   "name": "Rekka station",
+   "lat": 29.425,
+   "lon": 31.205,
+   "region": "Egypt",
+   "names": [
+    "Rekka"
+   ],
+   "about": "The railway halt nearest the Meidum pyramid.",
+   "zoom": 12,
+   "approx": true
+  },
+  {
+   "id": "meydum",
+   "name": "Pyramid of Meidum",
+   "lat": 29.3885,
+   "lon": 31.157,
+   "region": "Egypt",
+   "names": [
+    "Méydûm"
+   ],
+   "about": "An ancient pyramid on the desert edge near the Fayum.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "assouan",
+   "name": "Aswan",
+   "lat": 24.0889,
+   "lon": 32.8998,
+   "region": "Egypt",
+   "names": [
+    "Assouan"
+   ],
+   "about": "Far up the Nile, spelled Assouan in the book.",
+   "zoom": 10
+  },
+  {
+   "id": "krakow",
+   "name": "Krakow",
+   "lat": 50.0614,
+   "lon": 19.9366,
+   "region": "Beyond",
+   "names": [
+    "Krakow"
+   ],
+   "about": "City in Poland, mentioned by Dr. Cairn.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "oxford"
+  ],
+  [
+   3,
+   null,
+   "halfmoon"
+  ],
+  [
+   4,
+   null,
+   "halfmoon"
+  ],
+  [
+   5,
+   null,
+   "halfmoon"
+  ],
+  [
+   5,
+   "Ferrara’s proved to be a first-floor suite",
+   "piccadilly"
+  ],
+  [
+   6,
+   null,
+   "piccadilly"
+  ],
+  [
+   6,
+   "Cairn ran up the stairs to the second landing",
+   "chambersr"
+  ],
+  [
+   6,
+   "At an hour close upon midnight",
+   "halfmoon"
+  ],
+  [
+   7,
+   null,
+   "halfmoon"
+  ],
+  [
+   7,
+   "Piccadilly was gay with supper-bound",
+   "piccadilly"
+  ],
+  [
+   8,
+   null,
+   "halfmoon"
+  ],
+  [
+   9,
+   null,
+   "halfmoon"
+  ],
+  [
+   10,
+   null,
+   "halfmoon"
+  ],
+  [
+   11,
+   null,
+   "hydepark"
+  ],
+  [
+   11,
+   "Robert Cairn was sitting smoking",
+   "halfmoon"
+  ],
+  [
+   12,
+   null,
+   "shepheards"
+  ],
+  [
+   13,
+   null,
+   "shepheards"
+  ],
+  [
+   14,
+   null,
+   "shepheards"
+  ],
+  [
+   15,
+   null,
+   "portsaid"
+  ],
+  [
+   16,
+   null,
+   "portsaid"
+  ],
+  [
+   17,
+   null,
+   "portsaid"
+  ],
+  [
+   18,
+   null,
+   "shepheards"
+  ],
+  [
+   19,
+   null,
+   "rikka"
+  ],
+  [
+   20,
+   null,
+   "meydum"
+  ],
+  [
+   21,
+   null,
+   "charing"
+  ],
+  [
+   21,
+   "that quaint backwater, remote",
+   "dulwich"
+  ],
+  [
+   22,
+   null,
+   "halfmoon"
+  ],
+  [
+   23,
+   null,
+   "dulwich"
+  ],
+  [
+   24,
+   null,
+   "dulwich"
+  ],
+  [
+   25,
+   null,
+   "halfmoon"
+  ],
+  [
+   25,
+   "They roared down the sloping narrow lane",
+   "dulwich"
+  ],
+  [
+   26,
+   null,
+   "chambersr"
+  ],
+  [
+   26,
+   "sudden desire to visit the Egyptian Rooms",
+   "museum"
+  ],
+  [
+   26,
+   "He ran up the stairs to the second landing",
+   "chambersr"
+  ],
+  [
+   27,
+   null,
+   "chambersr"
+  ],
+  [
+   28,
+   null,
+   "chambersr"
+  ],
+  [
+   29,
+   null,
+   "halfmoon"
+  ],
+  [
+   30,
+   null,
+   "bakerst"
+  ],
+  [
+   30,
+   "across to the south side of the river",
+   "dulwich"
+  ],
+  [
+   30,
+   "was back in Half-Moon Street",
+   "halfmoon"
+  ],
+  [
+   31,
+   null,
+   "halfmoon"
+  ],
+  [
+   32,
+   null,
+   "dulwich"
+  ]
+ ],
+ "routes": [
+  [
+   19,
+   "Rekka was a mile behind",
+   [
+    "rikka",
+    "meydum"
+   ],
+   "By donkey to the pyramid"
+  ],
+  [
+   30,
+   "to Westminster Bridge, across to the south side",
+   [
+    "bakerst",
+    "vauxhall",
+    "dulwich"
+   ],
+   "The chase by taxi"
+  ]
+ ],
+ "mentions": [
+  [
+   10,
+   "Paid a visit to Myra Duquesne in Inverness",
+   "inverness"
+  ],
+  [
+   11,
+   "not ten miles from Krakow",
+   "krakow"
+  ],
+  [
+   8,
+   "of Harley Street, took",
+   "harley"
+  ]
+ ]
+}

@@ -1,0 +1,525 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "London from the City to the clubs of St. James’s, with a few journeys out of town.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; approximate places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "steps",
+ "trail": false,
+ "author": "Wade",
+ "view": {
+  "center": [
+   -0.12,
+   51.507
+  ],
+  "zoom": 12,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 14,
+  "overviewZoom": 12
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "qag",
+   "name": "Queen Anne’s Gate",
+   "lat": 51.5004,
+   "lon": -0.1335,
+   "region": "West",
+   "about": "A street of fine old houses by St. James’s Park, where the Frattens live.",
+   "named": [
+    "c002-h",
+    "c004-p0001",
+    "c005-p0003",
+    "c007-p0001",
+    "c008-p0040",
+    "c011-p0021",
+    "c014-p0040",
+    "c016-p0004",
+    "c019-p0028",
+    "c020-p0018",
+    "c024-p0064",
+    "c026-p0017"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "cornhill",
+   "name": "Cornhill",
+   "lat": 51.5133,
+   "lon": -0.0855,
+   "region": "City",
+   "about": "The City street where Sir Garth lunches at his club.",
+   "named": [
+    "c001-p0019"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "lombard",
+   "name": "Lombard Street",
+   "lat": 51.5127,
+   "lon": -0.0872,
+   "region": "City",
+   "about": "The traditional street of London bankers.",
+   "named": [
+    "c001-p0029"
+   ],
+   "first": "c001-p0029"
+  },
+  {
+   "id": "fenchurch",
+   "name": "Fenchurch Street",
+   "lat": 51.5116,
+   "lon": -0.0808,
+   "region": "City",
+   "about": "Where Ald House holds the office of the Victory Finance Company.",
+   "named": [
+    "c003-p0001",
+    "c017-p0001",
+    "c018-p0003",
+    "c023-p0044",
+    "c024-p0004",
+    "c025-p0085",
+    "c026-p0015"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "sjsq",
+   "name": "St. James’s Square",
+   "lat": 51.5075,
+   "lon": -0.135,
+   "region": "West",
+   "about": "A square of clubs, among them Hessel’s, the “Wanderers.”",
+   "named": [
+    "c004-p0001",
+    "c007-p0036"
+   ],
+   "first": "c004-p0001"
+  },
+  {
+   "id": "steps",
+   "name": "Duke of York’s Steps",
+   "lat": 51.5063,
+   "lon": -0.1318,
+   "region": "West",
+   "about": "The broad flights leading from Waterloo Place down to the Mall.",
+   "named": [
+    "c005-p0003",
+    "c007-p0040",
+    "c008-p0021",
+    "c013-p0002",
+    "c016-p0040",
+    "c017-p0010",
+    "c021-p0091",
+    "c024-p0003"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "mall",
+   "name": "The Mall",
+   "lat": 51.5057,
+   "lon": -0.1308,
+   "region": "West",
+   "about": "The wide avenue between the foot of the Steps and St. James’s Park.",
+   "named": [
+    "c004-p0016",
+    "c007-p0047",
+    "c013-p0017",
+    "c017-p0015",
+    "c018-p0017",
+    "c021-p0091",
+    "c024-p0005",
+    "c025-p0003"
+   ],
+   "first": "c004-p0016"
+  },
+  {
+   "id": "yard",
+   "name": "Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1248,
+   "region": "West",
+   "about": "Headquarters of the Metropolitan Police, beside the Thames.",
+   "named": [
+    "c005-p0001",
+    "c006-p0005",
+    "c008-p0026",
+    "c009-p0037",
+    "c010-p0001",
+    "c013-p0025",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0013",
+    "c019-p0013",
+    "c020-p0001",
+    "c021-p0012",
+    "c022-p0003",
+    "c023-p0025",
+    "c024-p0002",
+    "c026-p0016"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "brooklands",
+   "name": "Brooklands Cemetery",
+   "lat": 51.297,
+   "lon": -0.626,
+   "region": "Out",
+   "about": "A cemetery near Woking, as the story names it.",
+   "approx": true,
+   "named": [
+    "c009-p0072"
+   ],
+   "first": "c004-p0042"
+  },
+  {
+   "id": "harley",
+   "name": "Harley Street",
+   "lat": 51.5188,
+   "lon": -0.1475,
+   "region": "West",
+   "about": "The street of fashionable medical consultants.",
+   "named": [
+    "c006-p0027"
+   ],
+   "first": "c006-p0027"
+  },
+  {
+   "id": "lincoln",
+   "name": "Lincoln’s Inn",
+   "lat": 51.5165,
+   "lon": -0.114,
+   "region": "West",
+   "about": "One of the Inns of Court, home to lawyers’ chambers.",
+   "named": [
+    "c004-p0053",
+    "c007-p0034"
+   ],
+   "first": "c004-p0053"
+  },
+  {
+   "id": "greek",
+   "name": "Greek Street, Soho",
+   "lat": 51.5137,
+   "lon": -0.131,
+   "region": "West",
+   "about": "A Soho street of small foreign restaurants.",
+   "named": [
+    "c008-p0021",
+    "c024-p0061"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "burlington",
+   "name": "Burlington Gardens",
+   "lat": 51.5103,
+   "lon": -0.1402,
+   "region": "West",
+   "about": "Where the “Doorstep” Club has its premises.",
+   "named": [
+    "c008-p0041"
+   ],
+   "first": "c008-p0041"
+  },
+  {
+   "id": "aldwych",
+   "name": "Aldwych",
+   "lat": 51.5128,
+   "lon": -0.1185,
+   "region": "West",
+   "about": "The curve of theaters off the Strand.",
+   "named": [
+    "c009-p0010"
+   ],
+   "first": "c009-p0010"
+  },
+  {
+   "id": "birdcage",
+   "name": "Birdcage Walk",
+   "lat": 51.5005,
+   "lon": -0.1378,
+   "region": "West",
+   "about": "The road along the south side of St. James’s Park.",
+   "named": [
+    "c010-p0065",
+    "c012-p0003"
+   ],
+   "first": "c010-p0065"
+  },
+  {
+   "id": "bond",
+   "name": "Bond Street",
+   "lat": 51.5112,
+   "lon": -0.144,
+   "region": "West",
+   "about": "A street of expensive shops, including perfumers.",
+   "named": [
+    "c012-p0077"
+   ],
+   "first": "c012-p0077"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond Hill",
+   "lat": 51.452,
+   "lon": -0.2975,
+   "region": "Out",
+   "about": "A famous view over the Thames.",
+   "named": [
+    "c012-p0034"
+   ],
+   "first": "c012-p0034"
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.3935,
+   "lon": -0.304,
+   "region": "Out",
+   "about": "A southwestern suburb, home of one of the witnesses.",
+   "named": [
+    "c013-p0003"
+   ],
+   "first": "c013-p0003"
+  },
+  {
+   "id": "earls",
+   "name": "Earl’s Court",
+   "lat": 51.4915,
+   "lon": -0.194,
+   "region": "West",
+   "about": "A district of West London.",
+   "named": [
+    "c013-p0024"
+   ],
+   "first": "c013-p0024"
+  },
+  {
+   "id": "commons",
+   "name": "House of Commons",
+   "lat": 51.4995,
+   "lon": -0.1247,
+   "region": "West",
+   "about": "Where Poole tracks down a witness in the lobby.",
+   "named": [
+    "c013-p0016",
+    "c016-p0050",
+    "c017-p0012",
+    "c020-p0007"
+   ],
+   "first": "c013-p0016"
+  },
+  {
+   "id": "monument",
+   "name": "The Monument",
+   "lat": 51.5101,
+   "lon": -0.086,
+   "region": "City",
+   "about": "The column marking the Great Fire of 1666, and the underground station named for it.",
+   "named": [
+    "c017-p0003",
+    "c018-p0009"
+   ],
+   "first": "c017-p0003"
+  },
+  {
+   "id": "brockenhurst",
+   "name": "Brockenhurst",
+   "lat": 50.817,
+   "lon": -1.574,
+   "region": "Out",
+   "about": "A village in the New Forest, with a golf course.",
+   "named": [
+    "c020-p0003"
+   ],
+   "first": "c020-p0003"
+  },
+  {
+   "id": "pallmall",
+   "name": "Pall Mall",
+   "lat": 51.5066,
+   "lon": -0.1345,
+   "region": "West",
+   "about": "The heart of London’s clubland.",
+   "named": [
+    "c015-p0080",
+    "c023-p0012",
+    "c024-p0004"
+   ],
+   "first": "c015-p0080"
+  },
+  {
+   "id": "newbury",
+   "name": "Newbury",
+   "lat": 51.3975,
+   "lon": -1.308,
+   "region": "Out",
+   "about": "A racecourse town in Berkshire.",
+   "named": [
+    "c021-p0089",
+    "c023-p0014"
+   ],
+   "first": "c021-p0089"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0019",
+   "kind": "scene",
+   "place": "cornhill"
+  },
+  {
+   "at": "c001-p0048",
+   "kind": "scene",
+   "place": "lombard"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "qag"
+  },
+  {
+   "at": "c003-p0001",
+   "kind": "scene",
+   "place": "fenchurch"
+  },
+  {
+   "at": "c004-p0001",
+   "kind": "scene",
+   "place": "sjsq"
+  },
+  {
+   "at": "c004-p0016",
+   "kind": "scene",
+   "place": "steps"
+  },
+  {
+   "at": "c004-p0025",
+   "kind": "scene",
+   "place": "mall"
+  },
+  {
+   "at": "c004-p0042",
+   "kind": "scene",
+   "place": "brooklands"
+  },
+  {
+   "at": "c005-p0001",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c006-p0027",
+   "kind": "scene",
+   "place": "harley"
+  },
+  {
+   "at": "c007-p0067",
+   "kind": "scene",
+   "place": "lincoln"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "scene",
+   "place": "greek"
+  },
+  {
+   "at": "c008-p0041",
+   "kind": "scene",
+   "place": "burlington"
+  },
+  {
+   "at": "c009-p0010",
+   "kind": "scene",
+   "place": "aldwych"
+  },
+  {
+   "at": "c010-p0065",
+   "kind": "scene",
+   "place": "birdcage"
+  },
+  {
+   "at": "c012-p0034",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c012-p0079",
+   "kind": "scene",
+   "place": "bond"
+  },
+  {
+   "at": "c013-p0003",
+   "kind": "scene",
+   "place": "surbiton"
+  },
+  {
+   "at": "c013-p0016",
+   "kind": "scene",
+   "place": "commons"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c017-p0017",
+   "kind": "scene",
+   "place": "monument"
+  },
+  {
+   "at": "c020-p0003",
+   "kind": "scene",
+   "place": "brockenhurst"
+  },
+  {
+   "at": "c021-p0089",
+   "kind": "scene",
+   "place": "newbury"
+  },
+  {
+   "at": "c024-p0006",
+   "kind": "scene",
+   "place": "pallmall"
+  }
+ ]
+}

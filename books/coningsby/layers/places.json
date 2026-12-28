@@ -1,0 +1,898 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From Eton and St. James’s to the mills of Lancashire, with visits to Paris.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "stjames",
+ "trail": false,
+ "author": "Disraeli",
+ "view": {
+  "center": [
+   -1.3,
+   52.7
+  ],
+  "zoom": 6,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 6
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "stjames",
+   "name": "St. James’s Square",
+   "lat": 51.5074,
+   "lon": -0.1349,
+   "region": "London",
+   "about": "A fashionable square in the heart of political and club London.",
+   "zoom": 14,
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "monmouthhouse",
+   "name": "Monmouth House",
+   "lat": 51.5066,
+   "lon": -0.137,
+   "region": "London",
+   "about": "Lord Monmouth’s London mansion, an invented house placed roughly near St. James’s.",
+   "zoom": 14,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0008",
+    "c007-p0019",
+    "c010-p0001",
+    "c014-p0028",
+    "c038-p0042",
+    "c039-p0004",
+    "c050-p0009",
+    "c052-p0002",
+    "c053-p0009",
+    "c076-p0013",
+    "c078-p0001",
+    "c079-p0002",
+    "c080-p0003",
+    "c081-p0001",
+    "c085-p0009",
+    "c089-p0013"
+   ],
+   "first": "c005-p0008"
+  },
+  {
+   "id": "apsley",
+   "name": "Apsley House",
+   "lat": 51.5035,
+   "lon": -0.1516,
+   "region": "London",
+   "about": "The Duke of Wellington’s house at Hyde Park Corner.",
+   "zoom": 14,
+   "named": [
+    "c007-p0001",
+    "c016-p0038",
+    "c018-p0048"
+   ],
+   "first": "c007-p0001"
+  },
+  {
+   "id": "albany",
+   "name": "The Albany",
+   "lat": 51.5093,
+   "lon": -0.1383,
+   "region": "London",
+   "about": "Sets of chambers off Piccadilly, favored by single gentlemen.",
+   "zoom": 15,
+   "named": [
+    "c081-p0013",
+    "c087-p0002",
+    "c088-p0001"
+   ],
+   "first": "c081-p0013"
+  },
+  {
+   "id": "temple",
+   "name": "The Temple",
+   "lat": 51.5126,
+   "lon": -0.1102,
+   "region": "London",
+   "about": "One of London’s legal quarters, with its halls, chambers, and gardens.",
+   "zoom": 15,
+   "named": [
+    "c088-p0001",
+    "c089-p0005"
+   ],
+   "first": "c088-p0001"
+  },
+  {
+   "id": "eton",
+   "name": "Eton College",
+   "lat": 51.4915,
+   "lon": -0.6085,
+   "region": "Thames",
+   "about": "The great school beside the Thames, opposite Windsor.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0036",
+    "c004-p0007",
+    "c005-p0003",
+    "c008-p0004",
+    "c009-p0015",
+    "c010-p0027",
+    "c011-p0001",
+    "c012-p0027",
+    "c014-p0001",
+    "c017-p0004",
+    "c022-p0001",
+    "c025-p0009",
+    "c026-p0062",
+    "c028-p0016",
+    "c033-p0015",
+    "c034-p0020",
+    "c038-p0039",
+    "c039-p0002",
+    "c048-p0001",
+    "c049-p0009",
+    "c054-p0001",
+    "c058-p0035",
+    "c059-p0001",
+    "c066-p0011",
+    "c067-p0037",
+    "c071-p0006",
+    "c078-p0019",
+    "c081-p0015",
+    "c084-p0005",
+    "c088-p0013",
+    "c089-p0008"
+   ],
+   "first": "c003-p0036"
+  },
+  {
+   "id": "maidenhead",
+   "name": "The river above Maidenhead",
+   "lat": 51.5385,
+   "lon": -0.7,
+   "region": "Thames",
+   "about": "A stretch of the Thames where the Eton boys row and bathe.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c010-p0028",
+    "c011-p0075"
+   ],
+   "first": "c010-p0028"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4613,
+   "lon": -0.3037,
+   "region": "Thames",
+   "about": "A riverside town near London, favored for villas and summer entertainments.",
+   "zoom": 13,
+   "named": [
+    "c053-p0014",
+    "c081-p0001",
+    "c085-p0008",
+    "c089-p0005"
+   ],
+   "first": "c053-p0014"
+  },
+  {
+   "id": "tamworth",
+   "name": "Tamworth",
+   "lat": 52.634,
+   "lon": -1.695,
+   "region": "Midlands",
+   "about": "The Staffordshire town that Sir Robert Peel represented in Parliament.",
+   "zoom": 11,
+   "named": [
+    "c020-p0001",
+    "c049-p0001"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "nottingham",
+   "name": "Nottingham",
+   "lat": 52.954,
+   "lon": -1.158,
+   "region": "Midlands",
+   "about": "A midland town of lace and hosiery makers.",
+   "zoom": 11,
+   "named": [
+    "c024-p0065",
+    "c026-p0063",
+    "c080-p0002"
+   ],
+   "first": "c024-p0065"
+  },
+  {
+   "id": "inn",
+   "name": "The forest inn",
+   "lat": 53.19,
+   "lon": -1.08,
+   "region": "Midlands",
+   "about": "A lonely inn in an old forest of the midlands; its position here is a guess.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c001-h",
+    "c002-h",
+    "c003-h",
+    "c004-h",
+    "c005-h",
+    "c006-h",
+    "c007-h",
+    "c008-h",
+    "c009-h",
+    "c010-h",
+    "c011-h",
+    "c012-h",
+    "c013-h",
+    "c014-h",
+    "c015-h",
+    "c016-h",
+    "c017-h",
+    "c018-h",
+    "c019-h",
+    "c020-h",
+    "c021-h",
+    "c022-h",
+    "c023-h",
+    "c024-h",
+    "c025-h",
+    "c026-h",
+    "c027-h",
+    "c028-h",
+    "c029-h",
+    "c030-h",
+    "c031-h",
+    "c032-h",
+    "c033-h",
+    "c034-h",
+    "c035-h",
+    "c036-h",
+    "c037-h",
+    "c038-h",
+    "c039-h",
+    "c040-h",
+    "c041-h",
+    "c042-h",
+    "c043-h",
+    "c044-h",
+    "c045-h",
+    "c046-h",
+    "c047-h",
+    "c048-h",
+    "c049-h",
+    "c050-h",
+    "c051-h",
+    "c052-h",
+    "c053-h",
+    "c054-h",
+    "c055-h",
+    "c056-h",
+    "c057-h",
+    "c058-h",
+    "c059-h",
+    "c060-h",
+    "c061-h",
+    "c062-h",
+    "c063-h",
+    "c064-h",
+    "c065-h",
+    "c066-h",
+    "c067-h",
+    "c068-h",
+    "c069-h",
+    "c070-h",
+    "c071-h",
+    "c072-h",
+    "c073-h",
+    "c074-h",
+    "c075-h",
+    "c076-h",
+    "c077-h",
+    "c078-h",
+    "c079-h",
+    "c080-h",
+    "c081-h",
+    "c082-h",
+    "c083-h",
+    "c084-h",
+    "c085-h",
+    "c086-h",
+    "c087-h",
+    "c088-h",
+    "c089-h",
+    "c090-h"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "beaumanoir",
+   "name": "Beaumanoir",
+   "lat": 52.95,
+   "lon": -1.3,
+   "region": "Midlands",
+   "about": "The Duke’s great house in the midland counties; an invented place, put roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0003",
+    "c010-p0012",
+    "c016-p0001",
+    "c017-p0001",
+    "c018-p0001",
+    "c025-p0001",
+    "c026-p0056",
+    "c027-p0002",
+    "c028-p0001",
+    "c036-p0001",
+    "c039-p0001",
+    "c041-p0034",
+    "c044-p0001",
+    "c064-p0008",
+    "c069-p0011",
+    "c075-p0002",
+    "c076-p0005",
+    "c081-p0012",
+    "c082-p0007",
+    "c085-p0003"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "stgen",
+   "name": "St. Geneviève",
+   "lat": 52.85,
+   "lon": -1.35,
+   "region": "Midlands",
+   "about": "Eustace Lyle’s house, not far from Beaumanoir; invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c027-p0002",
+    "c070-p0007",
+    "c084-p0001",
+    "c087-p0002"
+   ],
+   "first": "c027-h"
+  },
+  {
+   "id": "cambridge",
+   "name": "Cambridge",
+   "lat": 52.2043,
+   "lon": 0.1166,
+   "region": "Midlands",
+   "about": "The university town where Coningsby goes after Eton.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c014-p0001",
+    "c026-p0063",
+    "c034-p0072",
+    "c045-p0002",
+    "c048-p0001",
+    "c049-p0001",
+    "c054-p0001",
+    "c060-p0001",
+    "c064-p0022",
+    "c066-p0011",
+    "c069-p0008",
+    "c081-p0015",
+    "c089-p0008"
+   ],
+   "first": "c014-p0001"
+  },
+  {
+   "id": "oxford",
+   "name": "Oxford",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "region": "Midlands",
+   "about": "The other ancient university town.",
+   "zoom": 13,
+   "named": [
+    "c031-p0050",
+    "c034-p0072",
+    "c058-p0028",
+    "c066-p0026",
+    "c069-p0016",
+    "c089-p0008"
+   ],
+   "first": "c031-p0050"
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester",
+   "lat": 53.4794,
+   "lon": -2.2453,
+   "region": "North",
+   "about": "The great cotton town, the new world of mills and machines.",
+   "zoom": 11,
+   "major": true,
+   "named": [
+    "c010-p0006",
+    "c014-p0023",
+    "c024-p0024",
+    "c028-p0016",
+    "c030-p0003",
+    "c031-p0008",
+    "c033-p0004",
+    "c034-p0061",
+    "c041-p0007"
+   ],
+   "first": "c010-p0006"
+  },
+  {
+   "id": "millbank",
+   "name": "Millbank",
+   "lat": 53.6,
+   "lon": -2.4,
+   "region": "North",
+   "about": "Mr. Millbank’s mills and village in Lancashire; invented and placed roughly.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c010-p0002",
+    "c011-p0001",
+    "c012-p0001",
+    "c013-h",
+    "c014-p0020",
+    "c022-p0001",
+    "c025-p0009",
+    "c026-p0063",
+    "c031-p0050",
+    "c033-p0002",
+    "c034-p0001",
+    "c048-p0002",
+    "c050-p0002",
+    "c051-p0001",
+    "c054-p0004",
+    "c058-p0015",
+    "c059-p0001",
+    "c060-p0001",
+    "c064-p0007",
+    "c066-p0006",
+    "c067-p0005",
+    "c068-p0002",
+    "c069-p0001",
+    "c070-p0004",
+    "c071-p0001",
+    "c073-p0001",
+    "c076-p0001",
+    "c077-p0005",
+    "c080-p0009",
+    "c081-p0012",
+    "c088-p0012",
+    "c089-p0006",
+    "c090-p0001"
+   ],
+   "first": "c010-p0002"
+  },
+  {
+   "id": "coningsbycastle",
+   "name": "Coningsby Castle",
+   "lat": 53.85,
+   "lon": -2.55,
+   "region": "North",
+   "about": "Lord Monmouth’s seat in Lancashire; invented and placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c028-p0016",
+    "c035-p0007",
+    "c037-p0011",
+    "c038-p0044",
+    "c041-p0001",
+    "c044-p0004",
+    "c053-p0001",
+    "c058-p0039",
+    "c070-p0004",
+    "c073-p0055",
+    "c081-p0029",
+    "c085-p0019",
+    "c089-p0012"
+   ],
+   "first": "c028-p0016"
+  },
+  {
+   "id": "hellingsley",
+   "name": "Hellingsley",
+   "lat": 53.86,
+   "lon": -2.51,
+   "region": "North",
+   "about": "A fine old hall and estate near Coningsby Castle; invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c039-p0008",
+    "c050-p0002",
+    "c052-p0001",
+    "c058-p0033",
+    "c060-p0025",
+    "c066-p0025",
+    "c068-p0002",
+    "c069-p0001",
+    "c070-p0004",
+    "c071-p0002",
+    "c072-p0002",
+    "c073-p0001",
+    "c075-p0001",
+    "c076-p0001",
+    "c080-p0009",
+    "c082-p0012",
+    "c085-p0018",
+    "c087-p0001",
+    "c089-p0011",
+    "c090-p0001"
+   ],
+   "first": "c039-p0008"
+  },
+  {
+   "id": "darlford",
+   "name": "Darlford",
+   "lat": 53.82,
+   "lon": -2.57,
+   "region": "North",
+   "about": "The borough town near Coningsby Castle; invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "named": [
+    "c035-p0005",
+    "c050-p0015",
+    "c051-p0001",
+    "c052-p0008",
+    "c068-p0002",
+    "c077-p0004",
+    "c078-p0018",
+    "c080-p0017",
+    "c081-p0005",
+    "c085-p0002",
+    "c089-p0006",
+    "c090-p0001"
+   ],
+   "first": "c035-p0005"
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham",
+   "lat": 52.4797,
+   "lon": -1.9027,
+   "region": "Midlands",
+   "about": "The great metal-working town of the midlands.",
+   "zoom": 11,
+   "named": [
+    "c008-p0027",
+    "c010-p0008",
+    "c034-p0068",
+    "c041-p0002",
+    "c089-p0019"
+   ],
+   "first": "c008-p0027"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "Abroad",
+   "about": "The French capital, where Lord Monmouth keeps a splendid house.",
+   "zoom": 10,
+   "major": true,
+   "named": [
+    "c008-p0002",
+    "c016-p0014",
+    "c018-p0041",
+    "c026-p0063",
+    "c037-p0003",
+    "c040-p0008",
+    "c045-p0040",
+    "c048-p0005",
+    "c050-p0014",
+    "c054-p0003",
+    "c055-p0001",
+    "c057-p0001",
+    "c058-p0002",
+    "c059-p0013",
+    "c060-p0001",
+    "c062-p0001",
+    "c063-p0001",
+    "c064-p0008",
+    "c066-p0007",
+    "c069-p0006",
+    "c070-p0001",
+    "c075-p0009",
+    "c076-p0005",
+    "c078-p0009",
+    "c080-p0021",
+    "c081-p0035"
+   ],
+   "first": "c008-p0002"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "Abroad",
+   "about": "The home of the Colonnas, and a winter resort of the English.",
+   "zoom": 10,
+   "named": [
+    "c002-p0004",
+    "c004-p0018",
+    "c016-p0010",
+    "c018-p0031",
+    "c019-p0002",
+    "c024-p0059",
+    "c030-p0001",
+    "c045-p0037",
+    "c053-p0016",
+    "c058-p0019",
+    "c059-p0013",
+    "c064-p0008",
+    "c069-p0012",
+    "c075-p0046",
+    "c076-p0004",
+    "c078-p0009"
+   ],
+   "first": "c002-p0004"
+  },
+  {
+   "id": "kissingen",
+   "name": "Kissingen",
+   "lat": 50.1998,
+   "lon": 10.0764,
+   "region": "Abroad",
+   "about": "A fashionable German spa.",
+   "zoom": 10,
+   "named": [
+    "c080-p0048",
+    "c081-p0001"
+   ],
+   "first": "c080-p0048"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c005-p0008",
+   "kind": "scene",
+   "place": "monmouthhouse"
+  },
+  {
+   "at": "c007-p0001",
+   "kind": "mention",
+   "place": "apsley"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "eton"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "maidenhead"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "eton"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "beaumanoir"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "mention",
+   "place": "tamworth"
+  },
+  {
+   "at": "c022-h",
+   "kind": "scene",
+   "place": "eton"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "inn"
+  },
+  {
+   "at": "c024-p0065",
+   "kind": "mention",
+   "place": "nottingham"
+  },
+  {
+   "at": "c025-h",
+   "kind": "scene",
+   "place": "beaumanoir"
+  },
+  {
+   "at": "c027-h",
+   "kind": "scene",
+   "place": "stgen"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "manchester"
+  },
+  {
+   "at": "c031-h",
+   "kind": "route",
+   "route": [
+    "beaumanoir",
+    "manchester"
+   ],
+   "label": "North to see the manufacturing districts"
+  },
+  {
+   "at": "c033-h",
+   "kind": "scene",
+   "place": "millbank"
+  },
+  {
+   "at": "c033-h",
+   "kind": "route",
+   "route": [
+    "manchester",
+    "millbank"
+   ],
+   "label": "Out to Mr. Millbank’s works"
+  },
+  {
+   "at": "c036-h",
+   "kind": "scene",
+   "place": "coningsbycastle"
+  },
+  {
+   "at": "c048-h",
+   "kind": "scene",
+   "place": "cambridge"
+  },
+  {
+   "at": "c051-h",
+   "kind": "scene",
+   "place": "darlford"
+  },
+  {
+   "at": "c055-h",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c066-h",
+   "kind": "scene",
+   "place": "oxford"
+  },
+  {
+   "at": "c068-h",
+   "kind": "scene",
+   "place": "hellingsley"
+  },
+  {
+   "at": "c068-p0004",
+   "kind": "scene",
+   "place": "coningsbycastle"
+  },
+  {
+   "at": "c069-h",
+   "kind": "scene",
+   "place": "hellingsley"
+  },
+  {
+   "at": "c075-p0046",
+   "kind": "mention",
+   "place": "rome"
+  },
+  {
+   "at": "c077-h",
+   "kind": "scene",
+   "place": "monmouthhouse"
+  },
+  {
+   "at": "c081-h",
+   "kind": "scene",
+   "place": "monmouthhouse"
+  },
+  {
+   "at": "c081-p0001",
+   "kind": "mention",
+   "place": "kissingen"
+  },
+  {
+   "at": "c084-h",
+   "kind": "scene",
+   "place": "stgen"
+  },
+  {
+   "at": "c085-h",
+   "kind": "scene",
+   "place": "monmouthhouse"
+  },
+  {
+   "at": "c087-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c088-h",
+   "kind": "scene",
+   "place": "albany"
+  },
+  {
+   "at": "c089-p0019",
+   "kind": "scene",
+   "place": "birmingham"
+  },
+  {
+   "at": "c089-p0019",
+   "kind": "route",
+   "route": [
+    "temple",
+    "birmingham",
+    "darlford"
+   ],
+   "label": "To be chaired at Darlford"
+  },
+  {
+   "at": "c089-p0024",
+   "kind": "scene",
+   "place": "darlford"
+  },
+  {
+   "at": "c090-h",
+   "kind": "scene",
+   "place": "hellingsley"
+  }
+ ]
+}

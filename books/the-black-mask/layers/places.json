@@ -1,0 +1,566 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Raffles and Bunny’s London and Thames Valley, with Italy and South Africa.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "earls",
+ "trail": false,
+ "author": "Hornung",
+ "view": {
+  "center": [
+   -0.16,
+   51.49
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "vere",
+   "name": "Vere Street",
+   "lat": 51.5147,
+   "lon": -0.1479,
+   "region": "London",
+   "about": "A street near Oxford Street, close to the doctors’ quarter.",
+   "zoom": 15,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "holloway",
+   "name": "Holloway",
+   "lat": 51.5526,
+   "lon": -0.1166,
+   "region": "London",
+   "about": "The drab north London district where Bunny has an attic.",
+   "zoom": 14,
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "earls",
+   "name": "Earl’s Court",
+   "lat": 51.492,
+   "lon": -0.1937,
+   "region": "London",
+   "about": "Mr. Maturin’s flat is in a side street here.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c001-p0007",
+    "c002-p0088",
+    "c004-p0047",
+    "c006-p0029"
+   ],
+   "first": "c001-p0007"
+  },
+  {
+   "id": "regent",
+   "name": "Regent Street",
+   "lat": 51.5112,
+   "lon": -0.1384,
+   "region": "London",
+   "about": "The fashionable shopping street, home of the jeweler.",
+   "zoom": 15,
+   "named": [
+    "c001-p0131"
+   ],
+   "first": "c001-p0120"
+  },
+  {
+   "id": "museum",
+   "name": "The British Museum",
+   "lat": 51.5194,
+   "lon": -0.127,
+   "region": "London",
+   "about": "The museum, with its Room of Gold.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "gpo",
+   "name": "St. Martin’s-le-Grand",
+   "lat": 51.5165,
+   "lon": -0.0972,
+   "region": "London",
+   "about": "The General Post Office.",
+   "zoom": 15,
+   "named": [
+    "c002-p0142"
+   ],
+   "first": "c002-p0142"
+  },
+  {
+   "id": "bloomsbury",
+   "name": "Bloomsbury Square",
+   "lat": 51.5186,
+   "lon": -0.1223,
+   "region": "London",
+   "about": "A square near the British Museum.",
+   "zoom": 15,
+   "named": [
+    "c004-p0081"
+   ],
+   "first": "c004-p0081"
+  },
+  {
+   "id": "palace",
+   "name": "Palace Gardens",
+   "lat": 51.507,
+   "lon": -0.1905,
+   "region": "London",
+   "about": "A grand private road beside Kensington Gardens.",
+   "zoom": 15,
+   "named": [
+    "c004-p0002"
+   ],
+   "first": "c004-p0002"
+  },
+  {
+   "id": "kingjohn",
+   "name": "King John’s Mansions",
+   "lat": 51.4996,
+   "lon": -0.1345,
+   "region": "London",
+   "about": "A towering block of flats near St. James’s Park. The name is the book’s own.",
+   "zoom": 15,
+   "approx": true,
+   "named": [
+    "c005-p0039"
+   ],
+   "first": "c005-p0039"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s",
+   "lat": 51.5298,
+   "lon": -0.1722,
+   "region": "London",
+   "about": "The home of English cricket.",
+   "zoom": 15,
+   "named": [
+    "c006-p0046",
+    "c008-p0005"
+   ],
+   "first": "c006-p0046"
+  },
+  {
+   "id": "kew",
+   "name": "Kew Gardens",
+   "lat": 51.4787,
+   "lon": -0.2956,
+   "region": "Thames",
+   "about": "The botanic gardens by the river.",
+   "zoom": 13,
+   "named": [
+    "c002-p0029"
+   ],
+   "first": "c002-p0029"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lat": 51.4594,
+   "lon": -0.3,
+   "region": "Thames",
+   "about": "A riverside town with a great park.",
+   "zoom": 13,
+   "named": [
+    "c006-p0120",
+    "c007-p0008",
+    "c008-p0002"
+   ],
+   "first": "c006-p0120"
+  },
+  {
+   "id": "ham",
+   "name": "Ham Common",
+   "lat": 51.433,
+   "lon": -0.304,
+   "region": "Thames",
+   "about": "A quiet green between Richmond and Kingston.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c006-p0100",
+    "c007-p0001"
+   ],
+   "first": "c006-p0100"
+  },
+  {
+   "id": "surbiton",
+   "name": "Surbiton",
+   "lat": 51.393,
+   "lon": -0.304,
+   "region": "Thames",
+   "about": "A comfortable suburb on the hill above the river.",
+   "zoom": 13,
+   "named": [
+    "c007-p0012",
+    "c008-p0026"
+   ],
+   "first": "c007-p0012"
+  },
+  {
+   "id": "esher",
+   "name": "Esher",
+   "lat": 51.379,
+   "lon": -0.354,
+   "region": "Thames",
+   "about": "A Surrey village southwest of London.",
+   "zoom": 12,
+   "named": [
+    "c006-p0122",
+    "c007-p0112"
+   ],
+   "first": "c006-p0122"
+  },
+  {
+   "id": "elba",
+   "name": "Elba",
+   "lat": 42.78,
+   "lon": 10.27,
+   "region": "Italy",
+   "about": "An island off the coast of Tuscany.",
+   "zoom": 8,
+   "named": [
+    "c001-p0070",
+    "c003-p0015"
+   ],
+   "first": "c001-p0070"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.845,
+   "lon": 14.255,
+   "region": "Italy",
+   "about": "The great port of southern Italy.",
+   "zoom": 9,
+   "major": true,
+   "named": [
+    "c001-p0070",
+    "c002-p0076",
+    "c003-p0017",
+    "c004-p0112"
+   ],
+   "first": "c001-p0070"
+  },
+  {
+   "id": "vineyard",
+   "name": "The vineyard",
+   "lat": 40.82,
+   "lon": 14.09,
+   "region": "Italy",
+   "about": "A vineyard on a rock above the Bay of Naples. Its exact site is not given.",
+   "zoom": 11,
+   "approx": true,
+   "named": [
+    "c003-p0017",
+    "c004-p0112"
+   ],
+   "first": "c003-p0017"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "region": "Italy",
+   "about": "A port in northern Italy.",
+   "zoom": 9,
+   "named": [
+    "c003-p0102"
+   ],
+   "first": "c003-p0102"
+  },
+  {
+   "id": "cape",
+   "name": "The Cape",
+   "lat": -33.92,
+   "lon": 18.42,
+   "region": "Africa",
+   "about": "Cape Town, the gateway to the war for troops from Britain.",
+   "zoom": 6,
+   "named": [
+    "c008-p0021"
+   ],
+   "first": "c008-p0021"
+  },
+  {
+   "id": "bloem",
+   "name": "Bloemfontein",
+   "lat": -29.12,
+   "lon": 26.21,
+   "region": "Africa",
+   "about": "Capital of the Orange Free State.",
+   "zoom": 6,
+   "named": [
+    "c008-p0051"
+   ],
+   "first": "c008-p0051"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "holloway"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "vere"
+  },
+  {
+   "at": "c001-p0007",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c001-p0020",
+   "kind": "mention",
+   "place": "earls"
+  },
+  {
+   "at": "c001-p0070",
+   "kind": "mention",
+   "place": "elba"
+  },
+  {
+   "at": "c001-p0120",
+   "kind": "scene",
+   "place": "regent"
+  },
+  {
+   "at": "c001-p0131",
+   "kind": "mention",
+   "place": "regent"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "scene",
+   "place": "kew"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "scene",
+   "place": "museum"
+  },
+  {
+   "at": "c002-p0030",
+   "kind": "route",
+   "route": [
+    "earls",
+    "kew",
+    "museum"
+   ],
+   "label": "By way of Kew to the Museum"
+  },
+  {
+   "at": "c002-p0089",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c002-p0142",
+   "kind": "mention",
+   "place": "gpo"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c003-p0017",
+   "kind": "scene",
+   "place": "vineyard"
+  },
+  {
+   "at": "c003-p0019",
+   "kind": "mention",
+   "place": "naples"
+  },
+  {
+   "at": "c003-p0023",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c003-p0104",
+   "kind": "mention",
+   "place": "genoa"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c004-p0002",
+   "kind": "mention",
+   "place": "palace"
+  },
+  {
+   "at": "c004-p0081",
+   "kind": "route",
+   "route": [
+    "earls",
+    "bloomsbury"
+   ],
+   "label": "The race against the clock"
+  },
+  {
+   "at": "c004-p0095",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c004-p0095",
+   "kind": "scene",
+   "place": "bloomsbury"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c005-p0053",
+   "kind": "scene",
+   "place": "kingjohn"
+  },
+  {
+   "at": "c005-p0147",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c006-p0119",
+   "kind": "mention",
+   "place": "lords"
+  },
+  {
+   "at": "c006-p0120",
+   "kind": "mention",
+   "place": "richmond"
+  },
+  {
+   "at": "c006-p0122",
+   "kind": "scene",
+   "place": "richmond"
+  },
+  {
+   "at": "c006-p0122",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c006-p0123",
+   "kind": "scene",
+   "place": "earls"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c007-p0012",
+   "kind": "scene",
+   "place": "surbiton"
+  },
+  {
+   "at": "c007-p0112",
+   "kind": "scene",
+   "place": "esher"
+  },
+  {
+   "at": "c007-p0112",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c007-p0112",
+   "kind": "route",
+   "route": [
+    "surbiton",
+    "esher",
+    "ham"
+   ],
+   "label": "The long way home by bicycle"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "scene",
+   "place": "ham"
+  },
+  {
+   "at": "c008-p0021",
+   "kind": "mention",
+   "place": "cape"
+  },
+  {
+   "at": "c008-p0051",
+   "kind": "scene",
+   "place": "bloem"
+  }
+ ]
+}

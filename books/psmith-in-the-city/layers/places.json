@@ -1,0 +1,437 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Mike’s London: the bank in the City, the flat off the Strand, Clapham Common, and Lord’s.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "bank",
+ "trail": false,
+ "author": "Wodehouse",
+ "view": {
+  "center": [
+   -0.11,
+   51.47
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "bank",
+   "name": "The New Asiatic Bank",
+   "lat": 51.5129,
+   "lon": -0.088,
+   "region": "City",
+   "about": "The invented bank where Mike starts work, placed near the Mansion House.",
+   "zoom": 15,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c005-p0001",
+    "c006-p0001",
+    "c007-p0028",
+    "c008-p0013",
+    "c009-p0010",
+    "c010-p0009",
+    "c011-p0015",
+    "c012-p0001",
+    "c013-p0037",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0007",
+    "c021-p0002",
+    "c023-p0017",
+    "c024-p0001",
+    "c025-p0011",
+    "c026-p0001",
+    "c027-p0002",
+    "c029-p0007",
+    "c030-p0001",
+    "c031-p0032",
+    "c032-p0022"
+   ],
+   "first": "c005-p0001"
+  },
+  {
+   "id": "mansion",
+   "name": "The Mansion House",
+   "lat": 51.5131,
+   "lon": -0.0896,
+   "region": "City",
+   "about": "The Lord Mayor’s residence, Mike’s landmark on his way to work.",
+   "zoom": 15,
+   "named": [
+    "c006-p0001",
+    "c030-p0013"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "stpauls",
+   "name": "St. Paul’s",
+   "lat": 51.5138,
+   "lon": -0.0984,
+   "region": "City",
+   "about": "Where Mike gets down on his first morning, before walking along Queen Victoria Street.",
+   "zoom": 15,
+   "named": [
+    "c006-p0001",
+    "c015-p0004"
+   ],
+   "first": "c006-p0001"
+  },
+  {
+   "id": "clements",
+   "name": "Clement’s Inn",
+   "lat": 51.5137,
+   "lon": -0.1155,
+   "region": "City",
+   "about": "Psmith’s snug little flat, off the Strand.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c009-p0039",
+    "c027-p0005"
+   ],
+   "first": "c009-p0039"
+  },
+  {
+   "id": "gaiety",
+   "name": "The Gaiety Theatre",
+   "lat": 51.5122,
+   "lon": -0.1178,
+   "region": "City",
+   "about": "A theater on the Strand where Mike spends an evening.",
+   "zoom": 15,
+   "named": [
+    "c011-p0044"
+   ],
+   "first": "c011-p0044"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy",
+   "lat": 51.5103,
+   "lon": -0.1206,
+   "region": "City",
+   "about": "The hotel restaurant Psmith calls a quaint, old-world eating-house.",
+   "zoom": 15,
+   "named": [
+    "c011-p0049"
+   ],
+   "first": "c011-p0049"
+  },
+  {
+   "id": "simpsons",
+   "name": "Simpson’s",
+   "lat": 51.5105,
+   "lon": -0.121,
+   "region": "City",
+   "about": "A restaurant on the Strand famous for its joints.",
+   "zoom": 15,
+   "named": [
+    "c031-p0026"
+   ],
+   "first": "c031-p0026"
+  },
+  {
+   "id": "trafalgar",
+   "name": "Trafalgar Square",
+   "lat": 51.508,
+   "lon": -0.1281,
+   "region": "West",
+   "about": "Where Psmith hails a cab rather than take a tram to Clapham.",
+   "zoom": 14,
+   "named": [
+    "c017-p0004"
+   ],
+   "first": "c017-p0004"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington Station",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "region": "West",
+   "about": "Mike’s arrival in London from home.",
+   "zoom": 14,
+   "named": [
+    "c005-p0004"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "lords",
+   "name": "Lord’s Cricket Ground",
+   "lat": 51.5298,
+   "lon": -0.1722,
+   "region": "West",
+   "about": "The most famous ground in cricket, where the county plays Middlesex.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c026-p0023",
+    "c027-p0019",
+    "c028-p0015",
+    "c029-h",
+    "c030-p0014"
+   ],
+   "first": "c026-p0023"
+  },
+  {
+   "id": "dulwich",
+   "name": "Dulwich",
+   "lat": 51.441,
+   "lon": -0.086,
+   "region": "South",
+   "about": "Where Mike takes a dismal bed-sitting room near the College.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c005-p0005",
+    "c009-p0044",
+    "c015-p0004"
+   ],
+   "first": "c005-p0005"
+  },
+  {
+   "id": "clapham",
+   "name": "Clapham Common",
+   "lat": 51.4581,
+   "lon": -0.1481,
+   "region": "South",
+   "about": "A great open space where Sunday orators gather.",
+   "zoom": 14,
+   "major": true,
+   "named": [
+    "c016-p0038",
+    "c017-p0001",
+    "c018-p0034",
+    "c023-p0018"
+   ],
+   "first": "c016-p0038"
+  },
+  {
+   "id": "tulsehill",
+   "name": "Tulse Hill",
+   "lat": 51.447,
+   "lon": -0.105,
+   "region": "South",
+   "about": "A south London suburb, once home to a debating society called the Tulse Hill Parliament.",
+   "zoom": 13,
+   "named": [
+    "c020-p0024",
+    "c025-p0036"
+   ],
+   "first": "c020-p0024"
+  },
+  {
+   "id": "kenningford",
+   "name": "Kenningford",
+   "lat": 51.486,
+   "lon": -0.11,
+   "region": "South",
+   "about": "An invented, rowdy constituency in south London, placed roughly.",
+   "zoom": 13,
+   "approx": true,
+   "named": [
+    "c007-p0010",
+    "c011-p0026",
+    "c012-p0014",
+    "c013-p0001",
+    "c014-p0007",
+    "c020-p0039",
+    "c025-p0044",
+    "c026-p0002"
+   ],
+   "first": "c007-p0010"
+  }
+ ],
+ "items": [
+  {
+   "at": "c005-p0004",
+   "kind": "scene",
+   "place": "paddington"
+  },
+  {
+   "at": "c005-p0005",
+   "kind": "route",
+   "route": [
+    "paddington",
+    "dulwich"
+   ],
+   "label": "Mike’s first journey across London"
+  },
+  {
+   "at": "c005-p0006",
+   "kind": "scene",
+   "place": "dulwich"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "stpauls"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "mention",
+   "place": "mansion"
+  },
+  {
+   "at": "c009-p0050",
+   "kind": "scene",
+   "place": "clements"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "clements"
+  },
+  {
+   "at": "c010-p0009",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c011-p0044",
+   "kind": "mention",
+   "place": "gaiety"
+  },
+  {
+   "at": "c011-p0049",
+   "kind": "mention",
+   "place": "savoy"
+  },
+  {
+   "at": "c012-p0014",
+   "kind": "scene",
+   "place": "kenningford"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "clements"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c017-p0016",
+   "kind": "mention",
+   "place": "trafalgar"
+  },
+  {
+   "at": "c017-p0017",
+   "kind": "scene",
+   "place": "clapham"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "clements"
+  },
+  {
+   "at": "c019-p0001",
+   "kind": "route",
+   "route": [
+    "clapham",
+    "clements"
+   ],
+   "label": "Away from the battle"
+  },
+  {
+   "at": "c019-p0013",
+   "kind": "scene",
+   "place": "clapham"
+  },
+  {
+   "at": "c020-p0024",
+   "kind": "mention",
+   "place": "tulsehill"
+  },
+  {
+   "at": "c021-h",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c026-p0023",
+   "kind": "mention",
+   "place": "lords"
+  },
+  {
+   "at": "c027-p0005",
+   "kind": "scene",
+   "place": "clements"
+  },
+  {
+   "at": "c027-p0019",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c029-h",
+   "kind": "scene",
+   "place": "lords"
+  },
+  {
+   "at": "c030-h",
+   "kind": "scene",
+   "place": "bank"
+  },
+  {
+   "at": "c031-h",
+   "kind": "scene",
+   "place": "lords"
+  },
+  {
+   "at": "c031-p0026",
+   "kind": "mention",
+   "place": "simpsons"
+  }
+ ]
+}

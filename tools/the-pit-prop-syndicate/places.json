@@ -1,0 +1,622 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Crofts",
+ "today": "world",
+ "trail": false,
+ "description": "From the pine forests south of Bordeaux to the Humber and London.",
+ "start": "mill",
+ "view": {
+  "center": [
+   -0.5,
+   49.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "france",
+   "France",
+   [
+    "France"
+   ]
+  ],
+  [
+   "humber",
+   "Hull and the Humber",
+   [
+    "Humber"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "mill",
+   "name": "The clearing on the Lesque",
+   "lat": 44.62,
+   "lon": -0.73,
+   "region": "France",
+   "names": [
+    "Lesque"
+   ],
+   "about": "A sawmill beside a river in the pine forest, south of Bordeaux. The river is invented; the spot is placed roughly.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "bordeaux",
+   "name": "Bordeaux",
+   "lat": 44.841,
+   "lon": -0.58,
+   "region": "France",
+   "names": [
+    "Bordeaux"
+   ],
+   "about": "The great wine port on the Garonne.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "labouheyre",
+   "name": "Labouheyre",
+   "lat": 44.213,
+   "lon": -0.92,
+   "region": "France",
+   "names": [
+    "Labouheyre"
+   ],
+   "about": "A small town among the pines of the Landes.",
+   "zoom": 8
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.493,
+   "lon": -1.475,
+   "region": "France",
+   "names": [
+    "Bayonne"
+   ],
+   "about": "A port near the Spanish frontier.",
+   "zoom": 8
+  },
+  {
+   "id": "pau",
+   "name": "Pau",
+   "lat": 43.295,
+   "lon": -0.37,
+   "region": "France",
+   "names": [
+    "Pau"
+   ],
+   "about": "A town in sight of the Pyrenees.",
+   "zoom": 8
+  },
+  {
+   "id": "verdon",
+   "name": "Le Verdon",
+   "lat": 45.545,
+   "lon": -1.062,
+   "region": "France",
+   "names": [
+    "Le Verdon"
+   ],
+   "about": "A small port just inside the Pointe de Grave, at the mouth of the Gironde.",
+   "zoom": 8
+  },
+  {
+   "id": "brest",
+   "name": "Brest",
+   "lat": 48.383,
+   "lon": -4.495,
+   "region": "France",
+   "names": [
+    "Brest"
+   ],
+   "about": "The naval port at the western tip of Brittany.",
+   "zoom": 8
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.86,
+   "lon": 2.326,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "avignon",
+   "name": "Avignon",
+   "lat": 43.949,
+   "lon": 4.806,
+   "region": "France",
+   "names": [
+    "Avignon"
+   ],
+   "about": "The old city on the Rhône.",
+   "zoom": 8
+  },
+  {
+   "id": "gracechurch",
+   "name": "Gracechurch Street",
+   "lat": 51.5125,
+   "lon": -0.0847,
+   "region": "London",
+   "names": [
+    "Gracechurch Street"
+   ],
+   "about": "The City street where Merriman’s firm of wine merchants has its office.",
+   "zoom": 15
+  },
+  {
+   "id": "cranbourne",
+   "name": "Cranbourne Street",
+   "lat": 51.5113,
+   "lon": -0.1279,
+   "region": "London",
+   "names": [
+    "Cranbourne Street"
+   ],
+   "about": "Beside Leicester Square; the Rovers’ Club is here.",
+   "zoom": 15
+  },
+  {
+   "id": "yard",
+   "name": "New Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "London",
+   "names": [
+    "Scotland Yard"
+   ],
+   "about": "Headquarters of the Metropolitan Police, on the Embankment.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "kingscross",
+   "name": "King’s Cross Station",
+   "lat": 51.5309,
+   "lon": -0.1233,
+   "region": "London",
+   "names": [
+    "King’s Cross"
+   ],
+   "about": "London terminus of the trains to and from Yorkshire.",
+   "zoom": 15,
+   "major": true
+  },
+  {
+   "id": "russell",
+   "name": "Russell Square",
+   "lat": 51.5218,
+   "lon": -0.126,
+   "region": "London",
+   "names": [
+    "Russell Square"
+   ],
+   "about": "A Bloomsbury square with many hotels.",
+   "zoom": 15
+  },
+  {
+   "id": "bedford",
+   "name": "Bedford Square",
+   "lat": 51.5188,
+   "lon": -0.1303,
+   "region": "London",
+   "names": [
+    "Bedford Square"
+   ],
+   "about": "A Georgian square in Bloomsbury.",
+   "zoom": 15
+  },
+  {
+   "id": "hull",
+   "name": "Hull",
+   "lat": 53.7443,
+   "lon": -0.3459,
+   "region": "Humber",
+   "names": [
+    "Hull"
+   ],
+   "about": "The great port on the north bank of the Humber.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "hessle",
+   "name": "Hessle",
+   "lat": 53.7225,
+   "lon": -0.437,
+   "region": "Humber",
+   "names": [
+    "Hessle"
+   ],
+   "about": "A riverside town just west of Hull.",
+   "zoom": 13
+  },
+  {
+   "id": "ferriby",
+   "name": "Ferriby",
+   "lat": 53.719,
+   "lon": -0.506,
+   "region": "Humber",
+   "names": [
+    "Ferriby"
+   ],
+   "about": "A village on the Humber, seven or eight miles upstream of Hull.",
+   "zoom": 13,
+   "major": true
+  },
+  {
+   "id": "selby",
+   "name": "Selby",
+   "lat": 53.783,
+   "lon": -1.064,
+   "region": "Humber",
+   "names": [
+    "Selby"
+   ],
+   "about": "A market town and railway junction on the Ouse.",
+   "zoom": 10
+  },
+  {
+   "id": "doncaster",
+   "name": "Doncaster",
+   "lat": 53.522,
+   "lon": -1.14,
+   "region": "England",
+   "names": [
+    "Doncaster"
+   ],
+   "about": "A great railway junction on the main line to the north.",
+   "zoom": 8
+  },
+  {
+   "id": "harrogate",
+   "name": "Harrogate",
+   "lat": 53.992,
+   "lon": -1.541,
+   "region": "England",
+   "names": [
+    "Harrogate"
+   ],
+   "about": "A Yorkshire spa town.",
+   "zoom": 8
+  },
+  {
+   "id": "sheffield",
+   "name": "Sheffield",
+   "lat": 53.381,
+   "lon": -1.47,
+   "region": "England",
+   "names": [
+    "Sheffield"
+   ],
+   "about": "The steel city of Yorkshire.",
+   "zoom": 8
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.899,
+   "lon": -1.404,
+   "region": "England",
+   "names": [
+    "Southampton"
+   ],
+   "about": "A port on the south coast, where Hilliard’s launch is laid up.",
+   "zoom": 8
+  },
+  {
+   "id": "dartmouth",
+   "name": "Dartmouth",
+   "lat": 50.351,
+   "lon": -3.579,
+   "region": "England",
+   "names": [
+    "Dartmouth"
+   ],
+   "about": "A sheltered Devon harbor.",
+   "zoom": 8
+  },
+  {
+   "id": "eastbourne",
+   "name": "Eastbourne",
+   "lat": 50.769,
+   "lon": 0.29,
+   "region": "England",
+   "names": [
+    "Eastbourne"
+   ],
+   "about": "A seaside town on the Sussex coast.",
+   "zoom": 8,
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "mill"
+  ],
+  [
+   2,
+   "mounting the steps of his hotel in Bordeaux",
+   "bordeaux"
+  ],
+  [
+   3,
+   null,
+   "cranbourne"
+  ],
+  [
+   4,
+   null,
+   "bordeaux"
+  ],
+  [
+   5,
+   "and entered the estuary of the Lesque",
+   "mill"
+  ],
+  [
+   6,
+   null,
+   "mill"
+  ],
+  [
+   7,
+   null,
+   "mill"
+  ],
+  [
+   7,
+   "They left King’s Cross by the",
+   "hull"
+  ],
+  [
+   8,
+   null,
+   "hull"
+  ],
+  [
+   8,
+   "Another mile and a half brought them to Ferriby",
+   "ferriby"
+  ],
+  [
+   9,
+   null,
+   "ferriby"
+  ],
+  [
+   10,
+   null,
+   "hull"
+  ],
+  [
+   11,
+   null,
+   "mill"
+  ],
+  [
+   12,
+   null,
+   "bordeaux"
+  ],
+  [
+   12,
+   "Midnight therefore found him once more ensconced",
+   "mill"
+  ],
+  [
+   14,
+   null,
+   "kingscross"
+  ],
+  [
+   14,
+   "He met the police doctor in the corridor",
+   "yard"
+  ],
+  [
+   15,
+   null,
+   "yard"
+  ],
+  [
+   16,
+   null,
+   "hull"
+  ],
+  [
+   17,
+   null,
+   "ferriby"
+  ],
+  [
+   18,
+   null,
+   "ferriby"
+  ],
+  [
+   19,
+   null,
+   "yard"
+  ],
+  [
+   19,
+   "going on in the morning to Hull",
+   "hull"
+  ],
+  [
+   20,
+   null,
+   "paris"
+  ],
+  [
+   20,
+   "They reached the St. Jean station at Bordeaux",
+   "bordeaux"
+  ],
+  [
+   20,
+   "ran out along the Bayonne road until they reached",
+   "mill"
+  ],
+  [
+   21,
+   null,
+   "eastbourne"
+  ],
+  [
+   22,
+   null,
+   "ferriby"
+  ],
+  [
+   22,
+   "At Doncaster Willis received something of a shock",
+   "doncaster"
+  ],
+  [
+   22,
+   "At Selby the quarry alighted",
+   "selby"
+  ],
+  [
+   22,
+   "A powerful car was waiting outside the station",
+   "ferriby"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "Since Merriman’s arrival Hilliard had talked",
+   [
+    "southampton",
+    "dartmouth",
+    "brest",
+    "verdon",
+    "bordeaux"
+   ],
+   "Hilliard’s run to Bordeaux in the Swallow"
+  ],
+  [
+   4,
+   "Dusk was already falling",
+   [
+    "cranbourne",
+    "paris",
+    "bordeaux"
+   ],
+   "Merriman goes overland"
+  ],
+  [
+   10,
+   "arranged that the friends would leave early next day",
+   [
+    "hull",
+    "harrogate",
+    "hull"
+   ],
+   "Lying low at Harrogate"
+  ],
+  [
+   22,
+   "Archer was to leave at 5:03",
+   [
+    "hull",
+    "doncaster",
+    "selby",
+    "ferriby"
+   ],
+   "The last evening"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "Early that morning he had left Pau",
+   "pau"
+  ],
+  [
+   2,
+   "since running through Labouheyre",
+   "labouheyre"
+  ],
+  [
+   2,
+   "Gracechurch Street, London",
+   "gracechurch"
+  ],
+  [
+   2,
+   "and was now about to recross from Bordeaux",
+   "avignon"
+  ],
+  [
+   16,
+   "He had also paid a flying visit to the manager",
+   "sheffield"
+  ],
+  [
+   14,
+   "Peveril Hotel in Russell Square",
+   "russell"
+  ],
+  [
+   21,
+   "Gresham Hotel in Bedford Square, if this would",
+   "bedford"
+  ],
+  [
+   8,
+   "they stopped at a station called Hessle",
+   "hessle"
+  ]
+ ]
+}

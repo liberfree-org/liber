@@ -1,0 +1,484 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Written by Claude (AI) for the Liber edition. Not yet reviewed by a person.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Collins",
+ "today": "world",
+ "trail": false,
+ "description": "From a Hampstead villa to the hills of Perthshire, Glasgow, Kent, and London.",
+ "start": "windygates",
+ "view": {
+  "center": [
+   -2.2,
+   53.8
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 8,
+  "overviewZoom": 5
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "Elsewhere in England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "abroad",
+   "Abroad",
+   [
+    "Abroad"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.5561,
+   "lon": -0.178,
+   "region": "London",
+   "names": [
+    "Hampstead"
+   ],
+   "about": "A village on the heights north of London, where the Prologue is set.",
+   "zoom": 10
+  },
+  {
+   "id": "gravesend",
+   "name": "Gravesend",
+   "lat": 51.4415,
+   "lon": 0.368,
+   "region": "England",
+   "names": [
+    "Gravesend"
+   ],
+   "about": "A Thames port below London where ships took on passengers for India.",
+   "zoom": 9
+  },
+  {
+   "id": "bombay",
+   "name": "Bombay",
+   "lat": 18.94,
+   "lon": 72.835,
+   "region": "Abroad",
+   "names": [
+    "Bombay"
+   ],
+   "about": "The great port of western India, now Mumbai.",
+   "zoom": 5
+  },
+  {
+   "id": "windygates",
+   "name": "Windygates House",
+   "lat": 56.36,
+   "lon": -3.55,
+   "region": "Scotland",
+   "names": [
+    "Windygates House",
+    "Windygates"
+   ],
+   "about": "Lady Lundie’s house in Perthshire. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "craigfernie",
+   "name": "Craig Fernie",
+   "lat": 56.32,
+   "lon": -3.62,
+   "region": "Scotland",
+   "names": [
+    "Craig Fernie"
+   ],
+   "about": "A lonely inn a few miles from Windygates. Invented; placed roughly.",
+   "zoom": 9,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "kirkandrew",
+   "name": "Kirkandrew",
+   "lat": 56.37,
+   "lon": -3.46,
+   "region": "Scotland",
+   "names": [
+    "Kirkandrew"
+   ],
+   "about": "The market town and railway station near Windygates. Invented; placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "swanhaven",
+   "name": "Swanhaven Lodge",
+   "lat": 56.45,
+   "lon": -3.66,
+   "region": "Scotland",
+   "names": [
+    "Swanhaven Lodge",
+    "Swanhaven"
+   ],
+   "about": "Julius Delamayn’s house in Scotland. Invented; placed roughly.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "perth",
+   "name": "Perth",
+   "lat": 56.395,
+   "lon": -3.4308,
+   "region": "Scotland",
+   "names": [
+    "Perth"
+   ],
+   "about": "The county town of Perthshire, on the Tay.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.9533,
+   "lon": -3.1883,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh",
+    "Embro"
+   ],
+   "about": "The capital of Scotland and seat of its courts.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "falkirk",
+   "name": "Falkirk",
+   "lat": 56.0019,
+   "lon": -3.7839,
+   "region": "Scotland",
+   "names": [
+    "Falkirk"
+   ],
+   "about": "A town between Edinburgh and Glasgow, where the railway lines meet.",
+   "zoom": 9
+  },
+  {
+   "id": "glasgow",
+   "name": "Glasgow",
+   "lat": 55.8642,
+   "lon": -4.2518,
+   "region": "Scotland",
+   "names": [
+    "Glasgow"
+   ],
+   "about": "Scotland’s largest city.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The capital.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "drurylane",
+   "name": "Drury Lane",
+   "lat": 51.5145,
+   "lon": -0.121,
+   "region": "London",
+   "names": [
+    "Drury Lane"
+   ],
+   "about": "A crowded street by Covent Garden.",
+   "zoom": 12
+  },
+  {
+   "id": "portland",
+   "name": "Portland Place",
+   "lat": 51.5205,
+   "lon": -0.1465,
+   "region": "London",
+   "names": [
+    "Portland Place"
+   ],
+   "about": "A grand, wide street of fine houses, where Lady Lundie has a town house.",
+   "zoom": 12
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.478,
+   "lon": -0.2,
+   "region": "London",
+   "names": [
+    "Fulham"
+   ],
+   "about": "Then a district of market gardens by the Thames, west of London, with a ground for athletic sports.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "putney",
+   "name": "Putney",
+   "lat": 51.464,
+   "lon": -0.217,
+   "region": "London",
+   "names": [
+    "Putney"
+   ],
+   "about": "A riverside village facing Fulham, a haunt of rowing men.",
+   "zoom": 11
+  },
+  {
+   "id": "hamfarm",
+   "name": "Ham Farm",
+   "lat": 51.42,
+   "lon": 0.24,
+   "region": "England",
+   "names": [
+    "Ham Farm"
+   ],
+   "about": "Sir Patrick’s house in Kent. Invented; placed roughly.",
+   "zoom": 8,
+   "major": true,
+   "approx": true
+  },
+  {
+   "id": "baden",
+   "name": "Baden-Baden",
+   "lat": 48.7606,
+   "lon": 8.2398,
+   "region": "Abroad",
+   "names": [
+    "Baden"
+   ],
+   "about": "A German spa town, fashionable with English travelers.",
+   "zoom": 6
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "lat": 43.7696,
+   "lon": 11.2558,
+   "region": "Abroad",
+   "names": [
+    "Florence"
+   ],
+   "about": "The Italian city of art, a favorite stop for English visitors.",
+   "zoom": 6
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "Abroad",
+   "names": [
+    "Naples"
+   ],
+   "about": "The great city of southern Italy.",
+   "zoom": 6
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "hampstead"
+  ],
+  [
+   6,
+   null,
+   "windygates"
+  ],
+  [
+   15,
+   null,
+   "craigfernie"
+  ],
+  [
+   21,
+   null,
+   "london"
+  ],
+  [
+   25,
+   null,
+   "windygates"
+  ],
+  [
+   38,
+   null,
+   "glasgow"
+  ],
+  [
+   41,
+   null,
+   "swanhaven"
+  ],
+  [
+   45,
+   null,
+   "hamfarm"
+  ],
+  [
+   51,
+   null,
+   "perth"
+  ],
+  [
+   53,
+   null,
+   "swanhaven"
+  ],
+  [
+   55,
+   null,
+   "windygates"
+  ],
+  [
+   57,
+   null,
+   "hamfarm"
+  ],
+  [
+   60,
+   null,
+   "drurylane"
+  ],
+  [
+   62,
+   null,
+   "fulham"
+  ],
+  [
+   64,
+   null,
+   "portland"
+  ],
+  [
+   66,
+   null,
+   "london"
+  ],
+  [
+   68,
+   null,
+   "fulham"
+  ],
+  [
+   78,
+   null,
+   "london"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "from Gravesend to Bombay",
+   [
+    "gravesend",
+    "bombay"
+   ],
+   "The voyage to India"
+  ],
+  [
+   36,
+   "Went on, by the first train this morning",
+   [
+    "kirkandrew",
+    "falkirk",
+    "glasgow"
+   ],
+   "Anne’s flight to Glasgow"
+  ],
+  [
+   46,
+   "catch the tidal train",
+   [
+    "hamfarm",
+    "baden"
+   ],
+   "The wedding journey"
+  ],
+  [
+   51,
+   "Anne Silvester was in Perth",
+   [
+    "glasgow",
+    "perth"
+   ],
+   "Anne goes to Perth"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "from Gravesend to Bombay",
+   "gravesend"
+  ],
+  [
+   31,
+   "took the train at Kirkandrew",
+   "kirkandrew"
+  ],
+  [
+   47,
+   "the Poste Restante, Baden",
+   "baden"
+  ],
+  [
+   78,
+   "at Florence, and afterward at Naples",
+   "florence"
+  ],
+  [
+   78,
+   "at Florence, and afterward at Naples",
+   "naples"
+  ]
+ ]
+}

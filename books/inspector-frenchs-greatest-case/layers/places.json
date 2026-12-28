@@ -1,0 +1,687 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Inspector French’s London, and his journeys across Europe.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "hatton",
+ "trail": false,
+ "author": "Crofts",
+ "view": {
+  "center": [
+   -0.11,
+   51.51
+  ],
+  "zoom": 11,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 11
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "hatton",
+   "name": "Hatton Garden",
+   "lat": 51.5197,
+   "lon": -0.1083,
+   "region": "London",
+   "about": "The diamond merchants’ street, where Duke & Peabody have their office.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0008",
+    "c003-p0001",
+    "c004-p0011",
+    "c006-p0033",
+    "c007-p0002",
+    "c008-p0014",
+    "c009-p0001",
+    "c014-p0058",
+    "c016-p0082",
+    "c020-p0019"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "yard",
+   "name": "New Scotland Yard",
+   "lat": 51.5022,
+   "lon": -0.1246,
+   "region": "London",
+   "about": "Headquarters of the Metropolitan Police, on the Embankment.",
+   "zoom": 15,
+   "major": true,
+   "named": [
+    "c001-p0054",
+    "c003-p0001",
+    "c004-p0001",
+    "c006-p0028",
+    "c009-p0026",
+    "c011-p0030",
+    "c015-p0029",
+    "c016-p0011",
+    "c017-p0055",
+    "c018-p0001",
+    "c019-p0079"
+   ],
+   "first": "c001-p0054"
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "lat": 51.479,
+   "lon": -0.199,
+   "region": "London",
+   "about": "The Gethings live in a side street off the Fulham Road.",
+   "zoom": 13,
+   "named": [
+    "c001-p0036",
+    "c003-p0033"
+   ],
+   "first": "c001-p0036"
+  },
+  {
+   "id": "liverpoolst",
+   "name": "Liverpool Street Station",
+   "lat": 51.5178,
+   "lon": -0.0817,
+   "region": "London",
+   "about": "Terminus for Ilford, Harwich, and the boats to Holland.",
+   "zoom": 15,
+   "named": [
+    "c002-p0008",
+    "c008-p0002",
+    "c020-p0016"
+   ],
+   "first": "c002-p0008"
+  },
+  {
+   "id": "hampstead",
+   "name": "Hampstead",
+   "lat": 51.556,
+   "lon": -0.178,
+   "region": "London",
+   "about": "The leafy northern suburb where Mr. Duke’s house, The Cedars, stands.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c003-p0013",
+    "c006-p0076",
+    "c007-p0060",
+    "c008-p0004",
+    "c010-p0033",
+    "c014-p0005",
+    "c020-p0013"
+   ],
+   "first": "c003-p0013"
+  },
+  {
+   "id": "shadwell",
+   "name": "Shadwell",
+   "lat": 51.5115,
+   "lon": -0.056,
+   "region": "London",
+   "about": "A poor riverside district in the East End, home of the Curtis Street girls’ club.",
+   "zoom": 14,
+   "named": [
+    "c007-p0049"
+   ],
+   "first": "c007-p0049"
+  },
+  {
+   "id": "cockspur",
+   "name": "Cockspur Street",
+   "lat": 51.5074,
+   "lon": -0.1291,
+   "region": "London",
+   "about": "Off Trafalgar Square: moneylenders’ and shipping offices.",
+   "zoom": 15,
+   "named": [
+    "c009-p0004",
+    "c010-p0082",
+    "c015-p0074"
+   ],
+   "first": "c009-p0004"
+  },
+  {
+   "id": "savoy",
+   "name": "The Savoy Hotel",
+   "lat": 51.5103,
+   "lon": -0.1205,
+   "region": "London",
+   "about": "The grand hotel off the Strand.",
+   "zoom": 15,
+   "named": [
+    "c009-p0014",
+    "c010-p0002",
+    "c011-p0023",
+    "c012-p0035",
+    "c013-p0017",
+    "c016-p0052"
+   ],
+   "first": "c009-p0014"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "Terminus for the south coast and the Continental boat trains.",
+   "zoom": 15,
+   "named": [
+    "c004-p0111",
+    "c005-p0048",
+    "c010-p0023",
+    "c011-p0019",
+    "c016-p0052"
+   ],
+   "first": "c004-p0111"
+  },
+  {
+   "id": "stjohns",
+   "name": "St. John’s Wood Road",
+   "lat": 51.5268,
+   "lon": -0.1722,
+   "region": "London",
+   "about": "A road of secluded houses behind high walls, northwest of the center.",
+   "zoom": 15,
+   "named": [
+    "c015-h",
+    "c016-p0004",
+    "c017-p0071"
+   ],
+   "first": "c015-h"
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lat": 51.4551,
+   "lon": -0.9787,
+   "region": "England",
+   "about": "A county town west of London, on the Great Western line.",
+   "zoom": 7,
+   "named": [
+    "c005-p0004",
+    "c016-p0036"
+   ],
+   "first": "c005-p0004"
+  },
+  {
+   "id": "harwich",
+   "name": "Harwich",
+   "lat": 51.947,
+   "lon": 1.255,
+   "region": "England",
+   "about": "The Essex port for the night boat to Holland.",
+   "zoom": 7,
+   "named": [
+    "c004-p0028",
+    "c014-p0005",
+    "c019-p0094",
+    "c020-p0016"
+   ],
+   "first": "c004-p0028"
+  },
+  {
+   "id": "southampton",
+   "name": "Southampton",
+   "lat": 50.899,
+   "lon": -1.404,
+   "region": "England",
+   "about": "Where the great transatlantic liners dock.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c006-p0066",
+    "c009-p0009",
+    "c010-p0002",
+    "c011-p0014",
+    "c012-p0073",
+    "c013-p0017",
+    "c018-p0009",
+    "c019-p0011",
+    "c020-p0010"
+   ],
+   "first": "c006-p0066"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.405,
+   "lon": -2.997,
+   "region": "England",
+   "about": "The great Lancashire seaport.",
+   "zoom": 7,
+   "named": [
+    "c011-p0033",
+    "c012-p0044",
+    "c015-p0064",
+    "c017-p0069",
+    "c018-p0001",
+    "c019-p0006",
+    "c020-p0018"
+   ],
+   "first": "c011-p0033"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "lat": 52.374,
+   "lon": 4.897,
+   "region": "Europe",
+   "about": "Duke & Peabody keep a small branch here.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0014",
+    "c004-p0007",
+    "c005-p0059",
+    "c006-p0072",
+    "c008-p0096",
+    "c014-p0055",
+    "c016-p0080",
+    "c020-p0003"
+   ],
+   "first": "c002-p0014"
+  },
+  {
+   "id": "chamonix",
+   "name": "Chamonix",
+   "lat": 45.9237,
+   "lon": 6.8694,
+   "region": "Europe",
+   "about": "A mountain resort in Savoy, under Mont Blanc.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0023",
+    "c006-p0002",
+    "c018-p0086"
+   ],
+   "first": "c005-p0023"
+  },
+  {
+   "id": "kandersteg",
+   "name": "Kandersteg",
+   "lat": 46.4947,
+   "lon": 7.6733,
+   "region": "Europe",
+   "about": "A Swiss village below the Gemmi Pass.",
+   "zoom": 7,
+   "named": [
+    "c005-p0030"
+   ],
+   "first": "c005-p0030"
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "lat": 41.381,
+   "lon": 2.177,
+   "region": "Europe",
+   "about": "The great port of Catalonia.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0069",
+    "c006-h",
+    "c016-p0082",
+    "c018-p0086"
+   ],
+   "first": "c005-p0069"
+  },
+  {
+   "id": "murren",
+   "name": "Mürren",
+   "lat": 46.559,
+   "lon": 7.892,
+   "region": "Europe",
+   "about": "A resort high above the Lauterbrunnen valley, facing the Jungfrau.",
+   "zoom": 7,
+   "named": [
+    "c011-p0012",
+    "c013-p0060"
+   ],
+   "first": "c011-p0012"
+  },
+  {
+   "id": "lehavre",
+   "name": "Le Havre",
+   "lat": 49.49,
+   "lon": 0.11,
+   "region": "Europe",
+   "about": "French port where the liners call.",
+   "zoom": 7,
+   "named": [
+    "c006-p0066",
+    "c018-p0001",
+    "c019-p0006"
+   ],
+   "first": "c006-p0066"
+  },
+  {
+   "id": "porto",
+   "name": "Oporto and Leixões",
+   "lat": 41.185,
+   "lon": -8.7,
+   "region": "Europe",
+   "about": "Portugal’s northern city and its seaport.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c018-p0001",
+    "c019-p0021"
+   ],
+   "first": "c018-p0001"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "lat": 38.708,
+   "lon": -9.136,
+   "region": "Europe",
+   "about": "Portugal’s capital, on the Tagus.",
+   "zoom": 7,
+   "named": [
+    "c018-p0001",
+    "c019-p0006"
+   ],
+   "first": "c018-p0001"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "hatton"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "hatton"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "hatton"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c003-p0033",
+   "kind": "scene",
+   "place": "fulham"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "scene",
+   "place": "amsterdam"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "route",
+   "route": [
+    "liverpoolst",
+    "harwich",
+    "amsterdam"
+   ],
+   "label": "By night boat to Amsterdam"
+  },
+  {
+   "at": "c004-p0028",
+   "kind": "mention",
+   "place": "harwich"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c005-p0012",
+   "kind": "scene",
+   "place": "reading"
+  },
+  {
+   "at": "c005-p0019",
+   "kind": "mention",
+   "place": "reading"
+  },
+  {
+   "at": "c005-p0048",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "kandersteg",
+    "chamonix"
+   ],
+   "label": "To Switzerland and Savoy"
+  },
+  {
+   "at": "c005-p0049",
+   "kind": "scene",
+   "place": "kandersteg"
+  },
+  {
+   "at": "c005-p0055",
+   "kind": "scene",
+   "place": "chamonix"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "barcelona"
+  },
+  {
+   "at": "c006-p0001",
+   "kind": "route",
+   "route": [
+    "chamonix",
+    "barcelona"
+   ],
+   "label": "From Chamonix to Barcelona"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c007-p0049",
+   "kind": "scene",
+   "place": "shadwell"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c008-p0036",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c009-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c009-p0005",
+   "kind": "scene",
+   "place": "cockspur"
+  },
+  {
+   "at": "c009-p0009",
+   "kind": "mention",
+   "place": "southampton"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "savoy"
+  },
+  {
+   "at": "c010-p0054",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c011-p0022",
+   "kind": "scene",
+   "place": "murren"
+  },
+  {
+   "at": "c011-p0022",
+   "kind": "route",
+   "route": [
+    "yard",
+    "murren"
+   ],
+   "label": "To the Bernese Oberland"
+  },
+  {
+   "at": "c012-h",
+   "kind": "scene",
+   "place": "southampton"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c014-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c014-p0049",
+   "kind": "scene",
+   "place": "hampstead"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c015-p0031",
+   "kind": "scene",
+   "place": "stjohns"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "yard"
+  },
+  {
+   "at": "c018-p0005",
+   "kind": "scene",
+   "place": "lehavre"
+  },
+  {
+   "at": "c018-p0005",
+   "kind": "route",
+   "route": [
+    "yard",
+    "southampton",
+    "lehavre"
+   ],
+   "label": "Overnight to Le Havre"
+  },
+  {
+   "at": "c018-p0086",
+   "kind": "scene",
+   "place": "porto"
+  },
+  {
+   "at": "c018-p0086",
+   "kind": "route",
+   "route": [
+    "lehavre",
+    "porto"
+   ],
+   "label": "By rail through France and Spain"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "porto"
+  },
+  {
+   "at": "c019-p0095",
+   "kind": "scene",
+   "place": "lisbon"
+  },
+  {
+   "at": "c019-p0095",
+   "kind": "route",
+   "route": [
+    "lisbon",
+    "liverpool",
+    "yard"
+   ],
+   "label": "Home by sea"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "yard"
+  }
+ ]
+}

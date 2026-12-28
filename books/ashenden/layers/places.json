@@ -1,0 +1,535 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "Ashenden’s travels as an agent, from Geneva to Petrograd.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "geneva",
+ "trail": false,
+ "author": "Maugham",
+ "view": {
+  "center": [
+   12,
+   46
+  ],
+  "zoom": 4,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 6,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "region": "Britain",
+   "about": "The British capital, where the war is directed.",
+   "zoom": 8,
+   "major": true,
+   "named": [
+    "c002-p0007",
+    "c003-p0037",
+    "c004-p0009",
+    "c008-p0002",
+    "c011-p0013",
+    "c012-p0010",
+    "c013-p0010",
+    "c016-p0016"
+   ],
+   "first": "c002-h"
+  },
+  {
+   "id": "geneva",
+   "name": "Geneva",
+   "lat": 46.2044,
+   "lon": 6.1432,
+   "region": "Switzerland",
+   "about": "Ashenden’s base, a city full of exiles and agents.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c002-p0020",
+    "c003-p0001",
+    "c004-p0001",
+    "c005-p0006",
+    "c007-p0118",
+    "c008-p0001",
+    "c009-p0001",
+    "c010-p0003",
+    "c011-p0146"
+   ],
+   "first": "c002-p0020"
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich",
+   "lat": 47.3769,
+   "lon": 8.5417,
+   "region": "Switzerland",
+   "about": "The largest Swiss city.",
+   "zoom": 7,
+   "named": [
+    "c003-p0001",
+    "c011-p0014"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "berne",
+   "name": "Berne",
+   "lat": 46.948,
+   "lon": 7.4474,
+   "region": "Switzerland",
+   "about": "The Swiss capital.",
+   "zoom": 7,
+   "named": [
+    "c003-p0001",
+    "c004-p0009",
+    "c010-p0063",
+    "c011-p0014"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "lausanne",
+   "name": "Lausanne",
+   "lat": 46.5197,
+   "lon": 6.6323,
+   "region": "Switzerland",
+   "about": "A city on the north shore of the lake.",
+   "zoom": 7,
+   "named": [
+    "c003-p0007",
+    "c004-p0001",
+    "c008-p0098",
+    "c009-p0036"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "vevey",
+   "name": "Vevey",
+   "lat": 46.4628,
+   "lon": 6.8419,
+   "region": "Switzerland",
+   "about": "A lakeside town.",
+   "zoom": 7,
+   "named": [
+    "c003-p0007",
+    "c004-p0009",
+    "c011-p0002"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "lat": 47.0502,
+   "lon": 8.3093,
+   "region": "Switzerland",
+   "about": "A resort town on its own blue lake.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c010-p0054",
+    "c011-p0001"
+   ],
+   "first": "c010-p0054"
+  },
+  {
+   "id": "basle",
+   "name": "Basle",
+   "lat": 47.5596,
+   "lon": 7.5886,
+   "region": "Switzerland",
+   "about": "A city where Switzerland meets France and Germany.",
+   "zoom": 7,
+   "named": [
+    "c010-p0003"
+   ],
+   "first": "c010-p0003"
+  },
+  {
+   "id": "thonon",
+   "name": "Thonon",
+   "lat": 46.3705,
+   "lon": 6.4793,
+   "region": "France",
+   "about": "A French town across the lake from Switzerland.",
+   "zoom": 7,
+   "named": [
+    "c003-p0007",
+    "c008-p0100",
+    "c009-p0015"
+   ],
+   "first": "c003-p0007"
+  },
+  {
+   "id": "evian",
+   "name": "Evian",
+   "lat": 46.4009,
+   "lon": 6.588,
+   "region": "France",
+   "about": "The next town along the French shore from Thonon.",
+   "zoom": 7,
+   "named": [
+    "c009-p0074"
+   ],
+   "first": "c009-p0074"
+  },
+  {
+   "id": "pontarlier",
+   "name": "Pontarlier",
+   "lat": 46.9035,
+   "lon": 6.3554,
+   "region": "France",
+   "about": "The French frontier station.",
+   "zoom": 7,
+   "named": [
+    "c009-p0047"
+   ],
+   "first": "c009-p0047"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "region": "France",
+   "about": "A great French city known for its food.",
+   "zoom": 7,
+   "named": [
+    "c005-p0006",
+    "c009-p0123"
+   ],
+   "first": "c005-h"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "region": "France",
+   "about": "The French capital.",
+   "zoom": 7,
+   "named": [
+    "c004-p0019",
+    "c005-p0113",
+    "c006-p0015",
+    "c007-p0019",
+    "c008-h",
+    "c009-p0216",
+    "c011-p0189",
+    "c012-p0014",
+    "c013-p0001",
+    "c014-p0026",
+    "c016-p0037"
+   ],
+   "first": "c004-p0019"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "region": "South",
+   "about": "The Italian capital.",
+   "zoom": 6,
+   "named": [
+    "c005-p0055",
+    "c006-p0007",
+    "c007-p0017",
+    "c011-p0081"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "naples",
+   "name": "Naples",
+   "lat": 40.8518,
+   "lon": 14.2681,
+   "region": "South",
+   "about": "The great port of southern Italy.",
+   "zoom": 7,
+   "major": true,
+   "named": [
+    "c005-p0064",
+    "c006-p0043",
+    "c007-p0001"
+   ],
+   "first": "c005-p0064"
+  },
+  {
+   "id": "brindisi",
+   "name": "Brindisi",
+   "lat": 40.6327,
+   "lon": 17.9418,
+   "region": "South",
+   "about": "A port on the heel of Italy.",
+   "zoom": 7,
+   "named": [
+    "c005-p0055",
+    "c006-p0043",
+    "c007-p0017"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "piraeus",
+   "name": "Piraeus",
+   "lat": 37.942,
+   "lon": 23.6465,
+   "region": "South",
+   "about": "The port of Athens.",
+   "zoom": 6,
+   "named": [
+    "c005-p0055",
+    "c007-p0011"
+   ],
+   "first": "c005-p0055"
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "region": "East",
+   "about": "The starting point of the journey to Russia.",
+   "zoom": 6,
+   "named": [
+    "c005-p0177",
+    "c015-p0001",
+    "c016-p0086"
+   ],
+   "first": "c005-p0177"
+  },
+  {
+   "id": "sanfran",
+   "name": "San Francisco",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "region": "East",
+   "about": "The American port for the Pacific crossing.",
+   "zoom": 6,
+   "named": [
+    "c015-p0001",
+    "c016-p0003"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "yokohama",
+   "name": "Yokohama",
+   "lat": 35.4437,
+   "lon": 139.638,
+   "region": "East",
+   "about": "A great Japanese port.",
+   "zoom": 6,
+   "named": [
+    "c015-p0001",
+    "c016-p0003"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "tsuruga",
+   "name": "Tsuruga",
+   "lat": 35.6452,
+   "lon": 136.0555,
+   "region": "East",
+   "about": "A port on the Sea of Japan.",
+   "zoom": 7,
+   "named": [
+    "c015-p0001"
+   ],
+   "first": "c015-p0001"
+  },
+  {
+   "id": "vladivostok",
+   "name": "Vladivostok",
+   "lat": 43.1155,
+   "lon": 131.8855,
+   "region": "East",
+   "about": "Russia’s Pacific port.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c015-p0001"
+   ],
+   "first": "c001-p0004"
+  },
+  {
+   "id": "petrograd",
+   "name": "Petrograd",
+   "lat": 59.9343,
+   "lon": 30.3351,
+   "region": "East",
+   "about": "The Russian capital, now Saint Petersburg.",
+   "zoom": 6,
+   "major": true,
+   "named": [
+    "c001-p0004",
+    "c015-p0001",
+    "c016-p0005",
+    "c017-p0023"
+   ],
+   "first": "c001-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0004",
+   "kind": "mention",
+   "place": "petrograd"
+  },
+  {
+   "at": "c002-h",
+   "kind": "scene",
+   "place": "london"
+  },
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "mention",
+   "place": "zurich"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "lyons"
+  },
+  {
+   "at": "c005-p0055",
+   "kind": "mention",
+   "place": "brindisi"
+  },
+  {
+   "at": "c005-p0055",
+   "kind": "mention",
+   "place": "piraeus"
+  },
+  {
+   "at": "c006-p0048",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c007-h",
+   "kind": "scene",
+   "place": "naples"
+  },
+  {
+   "at": "c008-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c008-p0005",
+   "kind": "mention",
+   "place": "paris"
+  },
+  {
+   "at": "c008-p0011",
+   "kind": "scene",
+   "place": "paris"
+  },
+  {
+   "at": "c009-p0036",
+   "kind": "mention",
+   "place": "lausanne"
+  },
+  {
+   "at": "c009-p0048",
+   "kind": "mention",
+   "place": "pontarlier"
+  },
+  {
+   "at": "c009-p0061",
+   "kind": "scene",
+   "place": "thonon"
+  },
+  {
+   "at": "c009-p0074",
+   "kind": "mention",
+   "place": "evian"
+  },
+  {
+   "at": "c010-h",
+   "kind": "scene",
+   "place": "geneva"
+  },
+  {
+   "at": "c010-p0062",
+   "kind": "scene",
+   "place": "basle"
+  },
+  {
+   "at": "c011-h",
+   "kind": "scene",
+   "place": "lucerne"
+  },
+  {
+   "at": "c015-h",
+   "kind": "scene",
+   "place": "vladivostok"
+  },
+  {
+   "at": "c015-p0001",
+   "kind": "route",
+   "route": [
+    "newyork",
+    "sanfran",
+    "yokohama",
+    "tsuruga",
+    "vladivostok",
+    "petrograd"
+   ],
+   "label": "The long way to Russia"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "petrograd"
+  },
+  {
+   "at": "c017-h",
+   "kind": "scene",
+   "place": "petrograd"
+  }
+ ]
+}

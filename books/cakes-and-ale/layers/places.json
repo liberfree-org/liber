@@ -1,0 +1,449 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The Kent coast of the narrator’s boyhood, the London of his youth and middle age, and a few places farther off.",
+ "by": "Places, positions, and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "blackstable",
+ "trail": false,
+ "author": "Maugham",
+ "view": {
+  "center": [
+   0.2,
+   51.35
+  ],
+  "zoom": 8,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 10,
+  "overviewZoom": 8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/england.pmtiles",
+    "bounds": [
+     -6.0,
+     49.8,
+     2.0,
+     55.3
+    ]
+   },
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7), England (zoom 0–10), and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "blackstable",
+   "name": "Blackstable",
+   "lat": 51.361,
+   "lon": 1.025,
+   "region": "Kent",
+   "about": "The little seaside town where the narrator grew up. Maugham’s invention, modeled on Whitstable.",
+   "zoom": 10,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0087",
+    "c003-p0003",
+    "c004-p0027",
+    "c005-p0002",
+    "c007-p0001",
+    "c008-p0014",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0033",
+    "c013-p0004",
+    "c015-p0006",
+    "c018-p0001",
+    "c019-p0037",
+    "c020-p0001",
+    "c022-p0001",
+    "c023-p0001",
+    "c024-p0009",
+    "c026-p0001"
+   ],
+   "first": "c002-p0087"
+  },
+  {
+   "id": "ferne",
+   "name": "Ferne Court",
+   "lat": 51.342,
+   "lon": 1.045,
+   "region": "Kent",
+   "about": "The Driffields’ house, three miles from Blackstable. An invented house, placed roughly.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c002-p0081",
+    "c003-p0016",
+    "c004-p0027",
+    "c011-p0060",
+    "c024-p0010",
+    "c026-p0001"
+   ],
+   "first": "c002-p0081"
+  },
+  {
+   "id": "tercanbury",
+   "name": "Tercanbury",
+   "lat": 51.28,
+   "lon": 1.079,
+   "region": "Kent",
+   "about": "The cathedral city near Blackstable, modeled on Canterbury.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c004-p0021",
+    "c005-p0001",
+    "c008-p0003",
+    "c010-p0001",
+    "c014-p0020"
+   ],
+   "first": "c004-p0021"
+  },
+  {
+   "id": "haversham",
+   "name": "Haversham",
+   "lat": 51.315,
+   "lon": 0.891,
+   "region": "Kent",
+   "about": "A town near Blackstable with a grammar school and the Prince of Wales’s Feathers inn; placed at Faversham.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c003-p0026",
+    "c005-p0081",
+    "c007-p0008",
+    "c015-p0010",
+    "c016-p0001",
+    "c020-p0007"
+   ],
+   "first": "c003-p0026"
+  },
+  {
+   "id": "fernebay",
+   "name": "Ferne Bay",
+   "lat": 51.371,
+   "lon": 1.128,
+   "region": "Kent",
+   "about": "A neighboring seaside town, placed at Herne Bay.",
+   "zoom": 10,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c005-p0091",
+    "c007-p0009"
+   ],
+   "first": "c005-p0091"
+  },
+  {
+   "id": "maidstone",
+   "name": "Maidstone",
+   "lat": 51.272,
+   "lon": 0.523,
+   "region": "Kent",
+   "about": "The county town of Kent.",
+   "zoom": 10,
+   "major": false,
+   "named": [
+    "c007-p0007",
+    "c025-p0050",
+    "c026-p0026"
+   ],
+   "first": "c007-p0007"
+  },
+  {
+   "id": "stjames",
+   "name": "St. James’s Street",
+   "lat": 51.5064,
+   "lon": -0.139,
+   "region": "London",
+   "about": "The street of gentlemen’s clubs where Roy gives lunch.",
+   "zoom": 13,
+   "major": false,
+   "named": [
+    "c002-p0001"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "halfmoon",
+   "name": "Half Moon Street",
+   "lat": 51.5061,
+   "lon": -0.1458,
+   "region": "London",
+   "about": "The narrator’s lodgings, off Piccadilly.",
+   "zoom": 13,
+   "major": true,
+   "approx": true,
+   "named": [
+    "c002-p0111",
+    "c003-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "vincent",
+   "name": "Vincent Square",
+   "lat": 51.4933,
+   "lon": -0.135,
+   "region": "London",
+   "about": "Mrs. Hudson’s house, where the narrator lodged as a medical student.",
+   "zoom": 13,
+   "major": true,
+   "named": [
+    "c012-p0001",
+    "c013-p0001",
+    "c014-p0025",
+    "c015-p0002",
+    "c016-p0008",
+    "c017-p0058",
+    "c019-p0001"
+   ],
+   "first": "c012-p0001"
+  },
+  {
+   "id": "limpus",
+   "name": "Limpus Road",
+   "lat": 51.4905,
+   "lon": -0.1385,
+   "region": "London",
+   "about": "The Driffields’ street, parallel with the Vauxhall Bridge Road. The name is invented, so the spot is a guess.",
+   "zoom": 13,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c013-p0017",
+    "c015-p0019",
+    "c016-p0026",
+    "c017-p0009",
+    "c019-p0041"
+   ],
+   "first": "c013-p0017"
+  },
+  {
+   "id": "canterbury",
+   "name": "The Canterbury",
+   "lat": 51.4995,
+   "lon": -0.114,
+   "region": "London",
+   "about": "A music hall in Lambeth.",
+   "zoom": 13,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c015-p0002"
+   ],
+   "first": "c015-p0002"
+  },
+  {
+   "id": "parkstj",
+   "name": "St. James’s Park",
+   "lat": 51.5025,
+   "lon": -0.134,
+   "region": "London",
+   "about": "The park between Westminster and the West End.",
+   "zoom": 13,
+   "major": false,
+   "named": [
+    "c016-p0002"
+   ],
+   "first": "c016-p0002"
+  },
+  {
+   "id": "victoria",
+   "name": "Victoria Station",
+   "lat": 51.4952,
+   "lon": -0.1441,
+   "region": "London",
+   "about": "The London station for trains to Blackstable.",
+   "zoom": 13,
+   "major": false,
+   "named": [
+    "c020-p0001",
+    "c022-p0001",
+    "c026-p0049"
+   ],
+   "first": "c020-p0001"
+  },
+  {
+   "id": "embankment",
+   "name": "Chelsea Embankment",
+   "lat": 51.4832,
+   "lon": -0.1655,
+   "region": "London",
+   "about": "The riverside where Mrs. Barton Trafford lives.",
+   "zoom": 13,
+   "major": false,
+   "approx": true,
+   "named": [
+    "c014-p0014",
+    "c016-p0028",
+    "c019-p0006"
+   ],
+   "first": "c014-p0014"
+  },
+  {
+   "id": "penzance",
+   "name": "Penzance",
+   "lat": 50.119,
+   "lon": -5.537,
+   "region": "Elsewhere",
+   "about": "A mild-aired town near the western tip of Cornwall.",
+   "zoom": 9,
+   "major": false,
+   "named": [
+    "c022-p0005"
+   ],
+   "first": "c022-p0005"
+  },
+  {
+   "id": "yonkers",
+   "name": "Yonkers",
+   "lat": 40.931,
+   "lon": -73.899,
+   "region": "Elsewhere",
+   "about": "A city just north of New York.",
+   "zoom": 7,
+   "major": false,
+   "named": [
+    "c026-p0004"
+   ],
+   "first": "c026-p0004"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-p0001",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c002-p0001",
+   "kind": "scene",
+   "place": "stjames"
+  },
+  {
+   "at": "c003-p0003",
+   "kind": "scene",
+   "place": "blackstable"
+  },
+  {
+   "at": "c004-p0027",
+   "kind": "scene",
+   "place": "ferne"
+  },
+  {
+   "at": "c005-p0032",
+   "kind": "scene",
+   "place": "blackstable"
+  },
+  {
+   "at": "c007-p0009",
+   "kind": "scene",
+   "place": "fernebay"
+  },
+  {
+   "at": "c008-p0003",
+   "kind": "scene",
+   "place": "blackstable"
+  },
+  {
+   "at": "c011-p0011",
+   "kind": "scene",
+   "place": "halfmoon"
+  },
+  {
+   "at": "c012-p0001",
+   "kind": "scene",
+   "place": "vincent"
+  },
+  {
+   "at": "c013-p0017",
+   "kind": "scene",
+   "place": "limpus"
+  },
+  {
+   "at": "c015-p0002",
+   "kind": "scene",
+   "place": "canterbury"
+  },
+  {
+   "at": "c016-p0002",
+   "kind": "scene",
+   "place": "parkstj"
+  },
+  {
+   "at": "c019-p0006",
+   "kind": "scene",
+   "place": "embankment"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "scene",
+   "place": "victoria"
+  },
+  {
+   "at": "c022-p0001",
+   "kind": "route",
+   "route": [
+    "victoria",
+    "blackstable"
+   ],
+   "label": "The five ten to Blackstable"
+  },
+  {
+   "at": "c022-p0005",
+   "kind": "scene",
+   "place": "penzance"
+  },
+  {
+   "at": "c023-p0001",
+   "kind": "scene",
+   "place": "blackstable"
+  },
+  {
+   "at": "c024-p0012",
+   "kind": "scene",
+   "place": "ferne"
+  },
+  {
+   "at": "c026-p0004",
+   "kind": "scene",
+   "place": "yonkers"
+  }
+ ]
+}

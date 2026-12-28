@@ -1,0 +1,689 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Smollett",
+ "description": "From a Scottish village to London, Cartagena, France, Bath, and across the Atlantic.",
+ "start": "home",
+ "trail": true,
+ "today": "world",
+ "view": {
+  "center": [
+   -3.0,
+   53.5
+  ],
+  "zoom": 5,
+  "minZoom": 1,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 2
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "groups": [
+  [
+   "scotland",
+   "Scotland",
+   [
+    "Scotland"
+   ]
+  ],
+  [
+   "road",
+   "The road south",
+   [
+    "Road"
+   ]
+  ],
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "england",
+   "The south of England",
+   [
+    "England"
+   ]
+  ],
+  [
+   "sea",
+   "Naval anchorages",
+   [
+    "Sea"
+   ]
+  ],
+  [
+   "france",
+   "France and Germany",
+   [
+    "France"
+   ]
+  ],
+  [
+   "indies",
+   "The West Indies and Cartagena",
+   [
+    "Indies"
+   ]
+  ],
+  [
+   "south",
+   "Africa and South America",
+   [
+    "South"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "home",
+   "name": "Roderick’s birthplace",
+   "lat": 55.99,
+   "lon": -4.58,
+   "region": "Scotland",
+   "names": [
+    "grandfather’s house"
+   ],
+   "about": "Smollett names no village, only the north of Britain. Placed near Dumbarton, where Smollett was born.",
+   "zoom": 9,
+   "approx": true
+  },
+  {
+   "id": "town",
+   "name": "The university town",
+   "lat": 55.861,
+   "lon": -4.251,
+   "region": "Scotland",
+   "names": [
+    "university town"
+   ],
+   "about": "Not named in the book. Placed at Glasgow, where Smollett himself studied and learned surgery.",
+   "zoom": 10,
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.953,
+   "lon": -3.189,
+   "region": "Scotland",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "Scotland’s capital.",
+   "zoom": 10
+  },
+  {
+   "id": "newcastle",
+   "name": "Newcastle upon Tyne",
+   "lat": 54.973,
+   "lon": -1.613,
+   "region": "Road",
+   "names": [
+    "Newcastle"
+   ],
+   "about": "Where Roderick’s pack-saddle ride from Scotland brings him on the way south.",
+   "zoom": 10,
+   "major": true
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "London",
+   "names": [
+    "London"
+   ],
+   "about": "The city of offices, lodgings, taverns, and swindlers that Roderick keeps returning to.",
+   "zoom": 11,
+   "major": true
+  },
+  {
+   "id": "surgeons",
+   "name": "Surgeons’ Hall",
+   "lat": 51.5158,
+   "lon": -0.1019,
+   "region": "London",
+   "names": [
+    "Surgeons’ Hall"
+   ],
+   "about": "Where surgeon’s mates were examined, by the Old Bailey.",
+   "zoom": 15
+  },
+  {
+   "id": "wapping",
+   "name": "Wapping",
+   "lat": 51.504,
+   "lon": -0.059,
+   "region": "London",
+   "names": [
+    "Wapping"
+   ],
+   "about": "The sailors’ quarter on the Thames below the Tower.",
+   "zoom": 14
+  },
+  {
+   "id": "towerhill",
+   "name": "Tower Hill",
+   "lat": 51.5098,
+   "lon": -0.0766,
+   "region": "London",
+   "names": [
+    "Tower Hill",
+    "Tower Wharf"
+   ],
+   "about": "A dangerous place for a young man when the press gangs are out.",
+   "zoom": 15
+  },
+  {
+   "id": "marshalsea",
+   "name": "The Marshalsea",
+   "lat": 51.5016,
+   "lon": -0.0919,
+   "region": "London",
+   "names": [
+    "Marshalsea"
+   ],
+   "about": "A debtors’ prison in Southwark.",
+   "zoom": 15
+  },
+  {
+   "id": "nore",
+   "name": "The Nore",
+   "lat": 51.48,
+   "lon": 0.83,
+   "region": "Sea",
+   "names": [
+    "Nore"
+   ],
+   "about": "The naval anchorage at the mouth of the Thames.",
+   "zoom": 9
+  },
+  {
+   "id": "spithead",
+   "name": "St. Helen’s and Spithead",
+   "lat": 50.73,
+   "lon": -1.09,
+   "region": "Sea",
+   "names": [
+    "St. Helen’s",
+    "Spithead"
+   ],
+   "about": "Sheltered water off the Isle of Wight and Portsmouth where fleets gathered.",
+   "zoom": 10
+  },
+  {
+   "id": "downs",
+   "name": "Deal and the Downs",
+   "lat": 51.223,
+   "lon": 1.42,
+   "region": "England",
+   "names": [
+    "Downs",
+    "Deal"
+   ],
+   "about": "The roadstead off the Kent coast where ships waited for a wind.",
+   "zoom": 10
+  },
+  {
+   "id": "sussex",
+   "name": "Narcissa’s part of Sussex",
+   "lat": 50.93,
+   "lon": 0.62,
+   "region": "England",
+   "names": [
+    "Sussex"
+   ],
+   "about": "Country estates and lonely cottages near the coast. The places are invented and placed roughly.",
+   "zoom": 9,
+   "approx": true,
+   "fictional": true,
+   "major": true
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "lat": 51.381,
+   "lon": -2.359,
+   "region": "England",
+   "names": [
+    "Bath"
+   ],
+   "about": "The fashionable spa town, with its Pump Room, Long Room, and gaming.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "boulogne",
+   "name": "Boulogne",
+   "lat": 50.726,
+   "lon": 1.613,
+   "region": "France",
+   "names": [
+    "Boulogne"
+   ],
+   "about": "The French Channel port.",
+   "zoom": 9
+  },
+  {
+   "id": "dettingen",
+   "name": "Dettingen",
+   "lat": 50.052,
+   "lon": 9.018,
+   "region": "France",
+   "names": [
+    "Dettingen"
+   ],
+   "about": "Village on the Main where a British-led army met the French in 1743.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "rheims",
+   "name": "Rheims",
+   "lat": 49.258,
+   "lon": 4.032,
+   "region": "France",
+   "names": [
+    "Rheims"
+   ],
+   "about": "Cathedral city where French troops take winter quarters.",
+   "zoom": 9
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.352,
+   "region": "France",
+   "names": [
+    "Paris"
+   ],
+   "about": "The French capital.",
+   "zoom": 9
+  },
+  {
+   "id": "portroyal",
+   "name": "Port Royal, Jamaica",
+   "lat": 17.937,
+   "lon": -76.842,
+   "region": "Indies",
+   "names": [
+    "Port Royal",
+    "Jamaica"
+   ],
+   "about": "The Royal Navy’s base in the Caribbean.",
+   "zoom": 9,
+   "major": true
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena de Indias",
+   "lat": 10.423,
+   "lon": -75.548,
+   "region": "Indies",
+   "names": [
+    "Carthagena"
+   ],
+   "about": "The walled Spanish port, in today’s Colombia, attacked in 1741.",
+   "zoom": 12,
+   "major": true
+  },
+  {
+   "id": "bocachica",
+   "name": "Bocachica",
+   "lat": 10.32,
+   "lon": -75.579,
+   "region": "Indies",
+   "names": [
+    "Bocca Chica"
+   ],
+   "about": "The narrow, fortified entrance to Cartagena’s harbor.",
+   "zoom": 12
+  },
+  {
+   "id": "tiburon",
+   "name": "Cape Tiberon",
+   "lat": 18.34,
+   "lon": -74.47,
+   "region": "Indies",
+   "names": [
+    "Cape Tiberon",
+    "Cape Tiberoon"
+   ],
+   "about": "The western tip of Hispaniola.",
+   "zoom": 8
+  },
+  {
+   "id": "guinea",
+   "name": "The coast of Guinea",
+   "lat": 13.47,
+   "lon": -16.6,
+   "region": "South",
+   "names": [
+    "Guinea",
+    "Gambia"
+   ],
+   "about": "The West African coast, where British ships bought enslaved people. Shown at the mouth of the Gambia.",
+   "zoom": 5,
+   "approx": true
+  },
+  {
+   "id": "plata",
+   "name": "Buenos Aires",
+   "lat": -34.61,
+   "lon": -58.37,
+   "region": "South",
+   "names": [
+    "Buenos Ayres",
+    "Plata"
+   ],
+   "about": "Spanish port on the River Plate, in what the book calls Paraguay.",
+   "zoom": 8,
+   "major": true
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "lat": 51.279,
+   "lon": 1.08,
+   "region": "England",
+   "names": [
+    "Canterbury"
+   ],
+   "about": "A stop on a night’s ride in Kent.",
+   "zoom": 10
+  }
+ ],
+ "scenes": [
+  [
+   3,
+   null,
+   "home"
+  ],
+  [
+   8,
+   null,
+   "town"
+  ],
+  [
+   10,
+   null,
+   "town"
+  ],
+  [
+   10,
+   "arrived at Newcastle-upon-Tyne",
+   "newcastle"
+  ],
+  [
+   15,
+   null,
+   "london"
+  ],
+  [
+   19,
+   null,
+   "surgeons"
+  ],
+  [
+   20,
+   null,
+   "london"
+  ],
+  [
+   26,
+   null,
+   "towerhill"
+  ],
+  [
+   26,
+   "lying at the Nore",
+   "nore"
+  ],
+  [
+   30,
+   "Spithead",
+   "spithead"
+  ],
+  [
+   33,
+   null,
+   "portroyal"
+  ],
+  [
+   33,
+   "arrived in a bay to the windward of Carthagena",
+   "cartagena"
+  ],
+  [
+   34,
+   "before the castle of Bocca Chica",
+   "bocachica"
+  ],
+  [
+   35,
+   null,
+   "cartagena"
+  ],
+  [
+   36,
+   "arrived at Jamaica",
+   "portroyal"
+  ],
+  [
+   39,
+   null,
+   "sussex"
+  ],
+  [
+   43,
+   "favoured their arrival at Boulogne",
+   "boulogne"
+  ],
+  [
+   46,
+   "the battle at Dettingen",
+   "dettingen"
+  ],
+  [
+   46,
+   "to lie at Rheims",
+   "rheims"
+  ],
+  [
+   46,
+   "we set out for Paris",
+   "paris"
+  ],
+  [
+   47,
+   null,
+   "london"
+  ],
+  [
+   57,
+   null,
+   "bath"
+  ],
+  [
+   62,
+   "arrived in town",
+   "london"
+  ],
+  [
+   63,
+   "was carried to the Marshalsea",
+   "marshalsea"
+  ],
+  [
+   66,
+   "we reached the Downs",
+   "downs"
+  ],
+  [
+   67,
+   "that part of Sussex",
+   "sussex"
+  ],
+  [
+   67,
+   "alighted early next morning at Deal",
+   "downs"
+  ],
+  [
+   67,
+   "we made the land of Guinea",
+   "guinea"
+  ],
+  [
+   67,
+   "arrived in the Rio de la Plata",
+   "plata"
+  ],
+  [
+   68,
+   "harbour of Kingston",
+   "portroyal"
+  ],
+  [
+   69,
+   "near Cape Tiberon",
+   "tiburon"
+  ],
+  [
+   69,
+   "went ashore immediately at Portsmouth",
+   "spithead"
+  ],
+  [
+   69,
+   "the house of Mrs. Sagely",
+   "sussex"
+  ],
+  [
+   69,
+   "at Canterbury in the morning",
+   "canterbury"
+  ],
+  [
+   69,
+   "arrived at London that same night",
+   "london"
+  ],
+  [
+   71,
+   "arrived at Edinburgh",
+   "edinburgh"
+  ],
+  [
+   71,
+   "that town where I was educated",
+   "town"
+  ],
+  [
+   71,
+   "We proceeded to our estate",
+   "home"
+  ]
+ ],
+ "routes": [
+  [
+   10,
+   "arrived at Newcastle-upon-Tyne",
+   [
+    "town",
+    "newcastle"
+   ],
+   "On a pack-saddle to Newcastle"
+  ],
+  [
+   30,
+   "the ever-memorable expedition of Carthagena",
+   [
+    "spithead",
+    "portroyal",
+    "cartagena"
+   ],
+   "The fleet to the West Indies, roughly"
+  ],
+  [
+   43,
+   "favoured their arrival at Boulogne",
+   [
+    "sussex",
+    "boulogne"
+   ],
+   "Across the Channel with smugglers"
+  ],
+  [
+   67,
+   "we made the land of Guinea",
+   [
+    "downs",
+    "guinea",
+    "plata"
+   ],
+   "The trading voyage, roughly"
+  ],
+  [
+   71,
+   "arrived at Edinburgh",
+   [
+    "london",
+    "edinburgh",
+    "town",
+    "home"
+   ],
+   "The road back to Scotland"
+  ]
+ ],
+ "mentions": [
+  [
+   9,
+   "journey to London",
+   "london"
+  ],
+  [
+   18,
+   "Wapping",
+   "wapping"
+  ],
+  [
+   18,
+   "clerk at Surgeons’ Hall",
+   "surgeons"
+  ],
+  [
+   26,
+   "as I crossed Tower Wharf",
+   "towerhill"
+  ],
+  [
+   55,
+   "set out for Bath",
+   "bath"
+  ]
+ ]
+}

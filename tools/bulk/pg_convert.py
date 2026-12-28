@@ -275,7 +275,11 @@ class Book:
                     sm.prev = " "   # a quotation mark that opens a line of verse
                     out += "<br>"
                 elif n == "img":
-                    self.r.add("inline-image-dropped")
+                    alt = (c.get("alt") or "").strip()
+                    if re.fullmatch(r"[“\"‘']?[^\W\d_]", alt):   # a decorated initial: the letter belongs to the text
+                        out += escape(sm(alt), quote=False)
+                    else:
+                        self.r.add("inline-image-dropped")
                 elif n in ("b", "i") and cls in ("persona", "direction"):   # a play marked up by a prepare step
                     out += f'<{n} class="{cls}">{self.inline(c, sm, verse)}</{n}>'
                 elif n in INLINE:
