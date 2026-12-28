@@ -4,11 +4,9 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkBook } from "../tools/libercheck/node.mjs";
-import { formatText } from "../tools/libercheck/libercheck.mjs";
+import { gate } from "./gate.mjs";
 import { buildOpds } from "./opds.mjs";
 import { buildEpub } from "../tools/epub/liber2epub.mjs";
-import { packTo } from "../tools/liber-pack.mjs";
 import { pull, mediaFolders } from "../tools/media.mjs";
 import { terms, privacy } from "./legal.mjs";
 import { isOutside, problems } from "./outside.mjs";
@@ -125,18 +123,13 @@ if (!BOOKS_ON_R2) {
 // ---------- 0. pack every .liber here (they're build outputs, not committed), then the libercheck gate:
 // Bookstream never publishes a book that fails the Liber spec, checked as a folder and as the packed file. ----------
 {
-  const failed = [];
-  for (const b of ourBooks) {
-    const liber = join(dist, b.slug + ".liber");
-    packTo(join(booksDir, b.slug), liber);
-    const { reports } = await checkBook(join(booksDir, b.slug), { liber, lock: join(here, "..", "catalog", "ids", b.slug + ".ids.json") });
-    for (const r of reports) if (r.status === "fail") failed.push(formatText(r));
-  }
+  const t = Date.now();
+  const failed = await gate(ourBooks.map((b) => b.slug), { booksDir, idsDir: join(here, "..", "catalog", "ids"), dist });
   if (failed.length) {
     console.error("libercheck: not publishing. These books fail the Liber spec:\n\n" + failed.join("\n\n"));
     process.exit(1);
   }
-  console.log(`libercheck: ${ourBooks.length} books pass.`);
+  console.log(`libercheck: ${ourBooks.length} books pass (${((Date.now() - t) / 1000).toFixed(0)} s).`);
 }
 }
 // Every live book needs a cover: images/cover.jpg in the book and a 600 x 900 store copy.
@@ -423,6 +416,9 @@ const homePathsRow = `<section>
   <div class="paths-row">${homePaths.map((p) => pathCard(p, "")).join("")}</div>
 </section>`;
 
+// The seasonal card shows through January 8, Eastern. The page takes it down by itself, so no deploy is needed that day.
+const NEW_YEAR_UNTIL = "2027-01-09T05:00:00Z";
+
 writeFileSync(join(dist, "index.html"), page({
   title: "Bookstream · Books that are yours to keep",
   desc: "Classic books with maps, pictures, audio and notes built in. DRM-free, yours to keep.",
@@ -445,8 +441,8 @@ writeFileSync(join(dist, "index.html"), page({
   <p class="lede">Maps that follow the story, the original pictures, a voice to read to you, notes one tap away. First chapters free, ${authorsOn ? "most books $0.99" : "$0.99 a book"}, and yours to keep.</p>
 </section>
 ${leadPath ? homePathsRow : ""}
-${bySlug.get("ghosts-by-the-fire")?.status === "live" && Date.now() < Date.parse("2026-12-27T05:00:00Z") ? `<section class="botd start-here seasonal" aria-label="For Christmas" data-until="2026-12-27T05:00:00Z">
-  ${botdCard(bySlug.get("ghosts-by-the-fire"), "", "For Christmas · Ghost stories for the fireside", true)}
+${bySlug.get("begin-again")?.status === "live" && Date.now() < Date.parse(NEW_YEAR_UNTIL) ? `<section class="botd start-here seasonal" aria-label="For the New Year" data-until="${NEW_YEAR_UNTIL}">
+  ${botdCard(bySlug.get("begin-again"), "", "For the New Year · A fresh start, one day at a time", true)}
   <script>(function(s){if(Date.now()>=Date.parse(s.dataset.until))s.remove();})(document.currentScript.parentNode)</script>
 </section>` : ""}
 ${awarded.length ? `<section class="botd start-here" aria-label="${AWARD}">
