@@ -9,7 +9,8 @@ const books = read("../catalog.json").books;
 const renamed = Object.entries(read("../renamed.json").books)[0];
 const usOnly = books.find((b) => b.rights);
 // Most GitHub runners are in the US, some are in Canada: a US-ONLY book must open in the US and answer 451 elsewhere.
-const country = await fetch(base + "/cdn-cgi/trace").then((r) => r.text()).then((t) => (t.match(/^loc=([A-Z]{2})$/m) || [])[1]).catch(() => "") || "US";
+const seenFrom = await fetch(base + "/cdn-cgi/trace").then((r) => r.text()).then((t) => (t.match(/^loc=([A-Z]{2})$/m) || [])[1]).catch(() => "");
+const country = seenFrom || "US";
 const usOnlyOpens = usOnly && read("../rights.json").rights[usOnly.rights].includes(country);
 const free = books.find((b) => !b.rights && !(b.price > 0)) || books[0];
 const priced = books.find((b) => !b.rights && b.price > 0 && b.checkoutUrl && (b.preview || []).length);
@@ -75,7 +76,7 @@ async function run(label, attempt) {
   }
 }
 
-console.log(`Testing ${base} from ${country}`);
+console.log(`Testing ${base} from ${seenFrom || "an unknown country, taken as US"}`);
 for (const [path, status, want] of checks) await run(`${status} ${path}`, async () => {
   const r = await fetch(base + path, { redirect: "manual", headers: want.range ? { range: want.range } : {} });
   const h = (k) => r.headers.get(k) || "";
