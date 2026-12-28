@@ -316,6 +316,10 @@ const cover = (b, depth, cls = "", eager = false) => b.status === "live"
   ? coverImg(b, depth, cls, eager)
   : `<span class="cv ph ${cls}" style="--h:${hue(b.slug)}" aria-hidden="true"><b>${esc(b.title)}</b><i>${esc(b.author)}</i></span>`;
 
+// A single-chapter book has no free chapters, only its front pages and contents (worker/gate.js), so it can't promise a preview.
+const freeChapters = (b) => (b.preview || []).length;
+const openLabel = (b, preview) => (!b.price ? "Read now" : freeChapters(b) ? preview : "Look inside");
+const previewLine = (b) => b.previewNote || ["This book is a single chapter, so it has no free preview.", "The first chapter is free to read."][freeChapters(b)] || "The first chapters are free to read.";
 const card = (b, depth) => `<a class="card${b.status === "live" ? "" : " soon"}" href="${depth}books/${b.slug}/" data-s="${b.slug}">
     ${cover(b, depth)}
     <span class="t">${esc(b.title)}</span>
@@ -374,7 +378,7 @@ const botdCard = (b, depth, label, eager = false) => `<div class="botd-card">
       <h2><a href="${depth}books/${b.slug}/">${esc(b.title)}</a></h2>
       <p class="by">${esc(b.author)}, ${yearLine(b)}</p>
       <p>${esc(b.blurb || b.summary || "")}</p>
-      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
+      <div class="actions"><a class="btn primary" href="${depth}${b.slug}/" target="_blank" rel="noopener">${openLabel(b, "Read the free preview")}</a><a class="btn" href="${depth}books/${b.slug}/">About this edition</a></div>
     </div>
   </div>`;
 const botdToday = live[dayIndex(Date.now(), live.length)];
@@ -611,7 +615,7 @@ for (const x of series) {
       <a href="../../books/${it.b.slug}/">${cover(it.b, "../../", "sm")}</a>
       <div>${it.n ? `<span class="n">${it.n}</span> ` : ""}<a class="st" href="../../books/${it.b.slug}/">${esc(it.b.title)}</a> <span class="a">${yearLabel(workYear(it.b))}</span>
       <p>${esc(short(it.b.blurb || it.b.summary || "", 220))}</p>
-      <a class="btn small primary" href="../../${it.b.slug}/" target="_blank" rel="noopener">${it.b.price ? "Free preview" : "Read now"}</a></div>
+      <a class="btn small primary" href="../../${it.b.slug}/" target="_blank" rel="noopener">${openLabel(it.b, "Free preview")}</a></div>
     </li>`).join("")}</ol>`,
   }));
 }
@@ -656,7 +660,7 @@ for (const p of pathsData.paths) {
       <a href="../../books/${b.slug}/">${cover(b, "../../", "sm")}</a>
       <div><span class="n" data-n="${i + 1}">${i + 1}</span> <a class="st" href="../../books/${b.slug}/">${esc(b.title)}</a> <span class="a">${esc(b.author)}</span>
       <p>${esc(s.why)}</p>${s.praise ? `<p class="praise">${esc(s.praise)}</p><p class="praise-src">${s.sources.split("](").length > 2 ? "Sources" : "Source"}: ${linked(s.sources)}</p>` : ""}
-      <div class="pg-row">${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Free preview" : "Read now"}</a>` : '<span class="tag-soon">Coming soon</span>'}${finishButton(b.slug, "small ")}</div></div>
+      <div class="pg-row">${b.status === "live" ? `<a class="btn small primary" href="../../${b.slug}/" target="_blank" rel="noopener">${openLabel(b, "Free preview")}</a>` : '<span class="tag-soon">Coming soon</span>'}${finishButton(b.slug, "small ")}</div></div>
     </li>`;
   }).join("");
   writeFileSync(join(dir, "index.html"), page({
@@ -1023,10 +1027,10 @@ for (const b of books) {
     ${seriesOf.has(b.slug) ? `<p class="series-line"><a href="../../series/${seriesOf.get(b.slug).x.slug}/">${esc(seriesLabel(seriesOf.get(b.slug)))}</a></p>` : ""}
     ${isLive && usOnly(b) ? `<p class="rights small" data-rights="${esc(b.rights)}"><strong>United States only.</strong> This book is in the public domain in the US but still under copyright in many other countries, so reading, downloads and sales work only for readers in the US.</p>` : ""}
     ${isLive ? `<p class="price" data-price="${b.price}" data-currency="${cat.currency}" data-stripe-price="${esc(b.stripePriceId || "")}">${money(b.price)}</p>${isOutside(b) ? outsideLines(b) : ""}
-    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${b.price ? "Read the free preview" : "Read now"}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
+    <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">${openLabel(b, "Read the free preview")}</a>${buy(b)}<button class="btn want" type="button" data-want="${esc(b.slug)}" hidden>Want to read</button></div>
     <div class="pg-line">${finishButton(b.slug, "small ")}</div>
     ${canGive(b) ? giftBox(b) : ""}
-    ${b.price ? `<p class="small preview-note">${esc(b.previewNote || "The first chapters are free to read.")} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
+    ${b.price ? `<p class="small preview-note">${esc(previewLine(b))} One payment, yours to keep: read it here on any device or download the .liber file. No subscription, no DRM.</p>
     <div class="owned" data-owned="${esc(b.slug)}" hidden><p class="thanks" hidden><strong>Thank you!</strong> The full edition is yours. Your receipt is on its way by email.</p>
       <div class="actions"><a class="btn primary" href="../../${b.slug}/" target="_blank" rel="noopener">Read the full edition</a><a class="btn" href="../../${b.slug}.liber" download>Download .liber</a></div>
       <p class="small by-buying">On another device? <a href="../../account/?then=${encodeURIComponent("/books/" + b.slug + "/")}">Sign in</a> with the email you used to buy it.</p>
