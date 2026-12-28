@@ -1,0 +1,975 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "Follow the story from Devon to the Spanish Main and back to the Armada.",
+ "by": "Places, positions, sea lanes and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; sea lanes and land routes are drawn by hand and are approximate.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Kingsley",
+ "start": "bideford",
+ "view": {
+  "world": true,
+  "center": [
+   -35,
+   35
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "west",
+   "The West Country",
+   [
+    "devon"
+   ]
+  ],
+  [
+   "isles",
+   "Elsewhere in the British Isles",
+   [
+    "isles"
+   ]
+  ],
+  [
+   "ocean",
+   "The Atlantic",
+   [
+    "atlantic"
+   ]
+  ],
+  [
+   "main",
+   "The West Indies and South America",
+   [
+    "main"
+   ]
+  ],
+  [
+   "armada",
+   "The Channel and Spain",
+   [
+    "armada"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "bideford",
+   "name": "Bideford",
+   "lat": 51.017,
+   "lon": -4.208,
+   "region": "devon",
+   "names": [
+    "Bideford"
+   ],
+   "about": "The Devon port on the Torridge where the story starts.",
+   "major": true,
+   "via": {
+    "sargasso": [
+     [
+      -40,
+      39
+     ],
+     [
+      -12,
+      49
+     ],
+     [
+      -6.0,
+      50.8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "northam",
+   "name": "Burrough and Northam",
+   "lat": 51.039,
+   "lon": -4.215,
+   "region": "devon",
+   "names": [
+    "Northam",
+    "Burrough"
+   ],
+   "about": "Burrough Court, the Leighs’ house, stands near Northam."
+  },
+  {
+   "id": "appledore",
+   "name": "Appledore",
+   "lat": 51.053,
+   "lon": -4.192,
+   "region": "devon",
+   "names": [
+    "Appledore"
+   ],
+   "about": "The village at the mouth of the Torridge."
+  },
+  {
+   "id": "clovelly",
+   "name": "Clovelly",
+   "lat": 50.998,
+   "lon": -4.398,
+   "region": "devon",
+   "names": [
+    "Clovelly"
+   ],
+   "about": "A steep fishing village, home of the Carys."
+  },
+  {
+   "id": "marsland",
+   "name": "Marsland Mouth",
+   "lat": 50.928,
+   "lon": -4.546,
+   "region": "devon",
+   "names": [
+    "Marsland"
+   ],
+   "about": "A lonely cove on the Devon and Cornwall border."
+  },
+  {
+   "id": "stow",
+   "name": "Stow",
+   "lat": 50.877,
+   "lon": -4.531,
+   "region": "devon",
+   "names": [
+    "Stow"
+   ],
+   "about": "Sir Richard Grenville’s house, just over the Cornish border.",
+   "approx": true
+  },
+  {
+   "id": "lundy",
+   "name": "Lundy",
+   "lat": 51.18,
+   "lon": -4.67,
+   "region": "devon",
+   "names": [
+    "Lundy"
+   ],
+   "about": "The rocky island in the Bristol Channel.",
+   "via": {
+    "orkney": [
+     [
+      -4.2,
+      59.0
+     ],
+     [
+      -5.6,
+      58.6
+     ],
+     [
+      -6.6,
+      58.0
+     ],
+     [
+      -7.4,
+      56.6
+     ],
+     [
+      -6.0,
+      55.4
+     ],
+     [
+      -5.3,
+      54.3
+     ],
+     [
+      -4.9,
+      53.9
+     ],
+     [
+      -5.3,
+      53.3
+     ],
+     [
+      -5.6,
+      52.1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "okehampton",
+   "name": "Okehampton",
+   "lat": 50.739,
+   "lon": -4.002,
+   "region": "devon",
+   "names": [
+    "Okehampton"
+   ],
+   "about": "A town on the north edge of Dartmoor."
+  },
+  {
+   "id": "lydford",
+   "name": "Lydford",
+   "lat": 50.645,
+   "lon": -4.104,
+   "region": "devon",
+   "names": [
+    "Lydford"
+   ],
+   "about": "A moorland village near the haunts of the Gubbings."
+  },
+  {
+   "id": "plymouth",
+   "name": "Plymouth",
+   "lat": 50.367,
+   "lon": -4.142,
+   "region": "devon",
+   "names": [
+    "Plymouth"
+   ],
+   "about": "Devon’s great naval port.",
+   "major": true,
+   "via": {
+    "bideford": [
+     [
+      -4.4,
+      51.15
+     ],
+     [
+      -5.3,
+      50.9
+     ],
+     [
+      -5.9,
+      50.1
+     ],
+     [
+      -5.2,
+      49.9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "deptford",
+   "name": "Deptford",
+   "lat": 51.48,
+   "lon": -0.024,
+   "region": "isles",
+   "names": [
+    "Deptford"
+   ],
+   "about": "The royal dockyard on the Thames below London."
+  },
+  {
+   "id": "smerwick",
+   "name": "Smerwick",
+   "lat": 52.183,
+   "lon": -10.41,
+   "region": "isles",
+   "names": [
+    "Smerwick"
+   ],
+   "about": "A bay on the Dingle peninsula in Ireland."
+  },
+  {
+   "id": "castletown",
+   "name": "Castletown",
+   "lat": 54.073,
+   "lon": -4.653,
+   "region": "isles",
+   "names": [
+    "Castleton"
+   ],
+   "about": "A harbor on the Isle of Man."
+  },
+  {
+   "id": "orkney",
+   "name": "Orkney",
+   "lat": 59.0,
+   "lon": -3.0,
+   "region": "isles",
+   "names": [
+    "Orkneys"
+   ],
+   "about": "The islands off the north of Scotland.",
+   "via": {
+    "gravelines": [
+     [
+      2.3,
+      51.6
+     ],
+     [
+      3.0,
+      54.0
+     ],
+     [
+      0.0,
+      57.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "lat": 50.515,
+   "lon": -2.45,
+   "region": "armada",
+   "names": [
+    "Portland"
+   ],
+   "about": "The headland in Dorset.",
+   "via": {
+    "plymouth": [
+     [
+      -3.4,
+      50.15
+     ]
+    ]
+   }
+  },
+  {
+   "id": "calais",
+   "name": "Calais",
+   "lat": 50.97,
+   "lon": 1.85,
+   "region": "armada",
+   "names": [
+    "Calais"
+   ],
+   "about": "The French port across the Strait of Dover.",
+   "via": {
+    "portland": [
+     [
+      -1.9,
+      50.45
+     ],
+     [
+      0.2,
+      50.45
+     ],
+     [
+      1.4,
+      50.85
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gravelines",
+   "name": "Gravelines",
+   "lat": 50.995,
+   "lon": 2.125,
+   "region": "armada",
+   "names": [
+    "Gravelines"
+   ],
+   "about": "A port in Spanish Flanders, near Calais."
+  },
+  {
+   "id": "cadiz",
+   "name": "Cadiz",
+   "lat": 36.53,
+   "lon": -6.29,
+   "region": "armada",
+   "names": [
+    "Cadiz"
+   ],
+   "about": "The great Spanish harbor."
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "lat": 47.56,
+   "lon": -52.71,
+   "region": "atlantic",
+   "names": [
+    "Newfoundland"
+   ],
+   "about": "The island Gilbert meant to claim and settle."
+  },
+  {
+   "id": "azores",
+   "name": "The Azores",
+   "lat": 38.5,
+   "lon": -28.0,
+   "region": "atlantic",
+   "names": [
+    "Azores"
+   ],
+   "about": "Portuguese islands in mid-Atlantic."
+  },
+  {
+   "id": "sargasso",
+   "name": "Sargasso Sea",
+   "lat": 27.0,
+   "lon": -62.0,
+   "region": "atlantic",
+   "names": [
+    "Sargasso"
+   ],
+   "about": "A region of floating weed in the North Atlantic.",
+   "approx": true,
+   "via": {
+    "cabovelo": [
+     [
+      -70.5,
+      15.0
+     ],
+     [
+      -68.0,
+      18.3
+     ],
+     [
+      -66.0,
+      22.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barbados",
+   "name": "Barbados",
+   "lat": 13.1,
+   "lon": -59.615,
+   "region": "main",
+   "names": [
+    "Barbados"
+   ],
+   "about": "The easternmost of the West Indian islands.",
+   "major": true,
+   "via": {
+    "bideford": [
+     [
+      -5.0,
+      51.15
+     ],
+     [
+      -6.5,
+      50.6
+     ],
+     [
+      -12,
+      47
+     ],
+     [
+      -25,
+      33
+     ],
+     [
+      -45,
+      19
+     ]
+    ]
+   }
+  },
+  {
+   "id": "margarita",
+   "name": "Margarita",
+   "lat": 11.02,
+   "lon": -64.33,
+   "region": "main",
+   "names": [
+    "Margarita"
+   ],
+   "about": "An island off Venezuela known for pearl fishing.",
+   "via": {
+    "barbados": [
+     [
+      -61.5,
+      11.6
+     ],
+     [
+      -63.0,
+      11.4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "laguayra",
+   "name": "La Guayra",
+   "lat": 10.601,
+   "lon": -66.933,
+   "region": "main",
+   "names": [
+    "La Guayra"
+   ],
+   "about": "The port below Caracas, under a great mountain wall.",
+   "major": true,
+   "via": {
+    "margarita": [
+     [
+      -65.5,
+      11.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "caracas",
+   "name": "St. Jago de Leon (Caracas)",
+   "lat": 10.5,
+   "lon": -66.91,
+   "region": "main",
+   "names": [
+    "St. Jago de Leon",
+    "St. Jago"
+   ],
+   "about": "The Spanish city over the mountain from La Guayra."
+  },
+  {
+   "id": "higuerote",
+   "name": "Higuerote",
+   "lat": 10.486,
+   "lon": -66.098,
+   "region": "main",
+   "names": [
+    "Higuerote"
+   ],
+   "about": "A bay and river on the coast east of La Guayra.",
+   "via": {
+    "laguayra": [
+     [
+      -66.5,
+      10.75
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena",
+   "lat": 10.423,
+   "lon": -75.55,
+   "region": "main",
+   "names": [
+    "Cartagena"
+   ],
+   "about": "A fortified city of the Spanish Main."
+  },
+  {
+   "id": "meta",
+   "name": "Upper Meta",
+   "lat": 4.1,
+   "lon": -72.9,
+   "region": "main",
+   "names": [
+    "Meta"
+   ],
+   "about": "Forest streams feeding the Meta, a branch of the Orinoco.",
+   "approx": true,
+   "via": {
+    "higuerote": [
+     [
+      -66.8,
+      10.0
+     ],
+     [
+      -68.8,
+      8.6
+     ],
+     [
+      -71.2,
+      6.6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bogota",
+   "name": "Santa Fe de Bogota",
+   "lat": 4.6,
+   "lon": -74.075,
+   "region": "main",
+   "names": [
+    "Santa Fe de Bogota",
+    "Santa Fe"
+   ],
+   "about": "The Spanish capital in the Andes."
+  },
+  {
+   "id": "magdalena",
+   "name": "Magdalena River",
+   "lat": 5.2,
+   "lon": -74.74,
+   "region": "main",
+   "names": [
+    "the Magdalena"
+   ],
+   "about": "The great river flowing north to the Caribbean.",
+   "approx": true,
+   "via": {
+    "bogota": [
+     [
+      -74.4,
+      5.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "santamarta",
+   "name": "Santa Marta",
+   "lat": 11.245,
+   "lon": -74.205,
+   "region": "main",
+   "names": [
+    "Santa Marta"
+   ],
+   "about": "A Spanish port under the snowy Sierra.",
+   "via": {
+    "magdalena": [
+     [
+      -74.6,
+      6.6
+     ],
+     [
+      -73.9,
+      8.2
+     ],
+     [
+      -74.8,
+      9.4
+     ],
+     [
+      -74.85,
+      11.1
+     ],
+     [
+      -74.5,
+      11.2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cabovelo",
+   "name": "Cabo de la Vela",
+   "lat": 12.2,
+   "lon": -72.17,
+   "region": "main",
+   "names": [
+    "Cabo Velo"
+   ],
+   "about": "A cape on the Guajira peninsula.",
+   "via": {
+    "santamarta": [
+     [
+      -73.5,
+      11.6
+     ]
+    ]
+   }
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "bideford"
+  ],
+  [
+   2,
+   null,
+   "bideford"
+  ],
+  [
+   3,
+   null,
+   "clovelly"
+  ],
+  [
+   4,
+   null,
+   "bideford"
+  ],
+  [
+   5,
+   null,
+   "clovelly"
+  ],
+  [
+   6,
+   null,
+   "marsland"
+  ],
+  [
+   7,
+   null,
+   "stow"
+  ],
+  [
+   8,
+   null,
+   "bideford"
+  ],
+  [
+   9,
+   null,
+   "smerwick"
+  ],
+  [
+   10,
+   null,
+   "bideford"
+  ],
+  [
+   11,
+   null,
+   "smerwick"
+  ],
+  [
+   12,
+   null,
+   "bideford"
+  ],
+  [
+   13,
+   null,
+   "plymouth"
+  ],
+  [
+   14,
+   null,
+   "okehampton"
+  ],
+  [
+   15,
+   null,
+   "bideford"
+  ],
+  [
+   16,
+   null,
+   "deptford"
+  ],
+  [
+   17,
+   null,
+   "barbados"
+  ],
+  [
+   18,
+   null,
+   "margarita"
+  ],
+  [
+   19,
+   null,
+   "laguayra"
+  ],
+  [
+   20,
+   null,
+   "higuerote"
+  ],
+  [
+   21,
+   null,
+   "higuerote"
+  ],
+  [
+   22,
+   null,
+   "cartagena"
+  ],
+  [
+   23,
+   null,
+   "meta"
+  ],
+  [
+   24,
+   null,
+   "meta"
+  ],
+  [
+   25,
+   null,
+   "magdalena"
+  ],
+  [
+   26,
+   null,
+   "santamarta"
+  ],
+  [
+   27,
+   null,
+   "sargasso"
+  ],
+  [
+   28,
+   null,
+   "bideford"
+  ],
+  [
+   29,
+   null,
+   "bideford"
+  ],
+  [
+   30,
+   null,
+   "plymouth"
+  ],
+  [
+   31,
+   null,
+   "portland"
+  ],
+  [
+   32,
+   null,
+   "orkney"
+  ],
+  [
+   33,
+   null,
+   "appledore"
+  ]
+ ],
+ "routes": [
+  [
+   17,
+   "That should be Barbados",
+   [
+    "bideford",
+    "barbados"
+   ],
+   "The Rose crosses the Atlantic"
+  ],
+  [
+   18,
+   "Macanao, at the western end of Margarita",
+   [
+    "barbados",
+    "margarita"
+   ],
+   "To the pearl island"
+  ],
+  [
+   19,
+   "one day more would bring us to La Guayra",
+   [
+    "margarita",
+    "laguayra"
+   ],
+   "Along the Main to La Guayra"
+  ],
+  [
+   20,
+   "abreast of the bay of Higuerote",
+   [
+    "laguayra",
+    "higuerote"
+   ],
+   "East to Higuerote"
+  ],
+  [
+   23,
+   "the many feeders of the Meta",
+   [
+    "higuerote",
+    "meta"
+   ],
+   "Overland into the interior"
+  ],
+  [
+   25,
+   "gold-train is going down from Santa Fe toward the Magdalena",
+   [
+    "meta",
+    "bogota",
+    "magdalena"
+   ],
+   "Toward the gold road"
+  ],
+  [
+   26,
+   "The bay of Santa Marta is rippling",
+   [
+    "magdalena",
+    "santamarta"
+   ],
+   "Down the Magdalena"
+  ],
+  [
+   27,
+   "the vast weed-beds of the Sargasso Sea",
+   [
+    "santamarta",
+    "cabovelo",
+    "sargasso"
+   ],
+   "Sailing north"
+  ],
+  [
+   28,
+   null,
+   [
+    "sargasso",
+    "bideford"
+   ],
+   "Home"
+  ],
+  [
+   30,
+   null,
+   [
+    "bideford",
+    "plymouth"
+   ],
+   "The Vengeance joins the fleet"
+  ],
+  [
+   31,
+   "from the Lizard to Portland",
+   [
+    "plymouth",
+    "portland",
+    "calais",
+    "gravelines"
+   ],
+   "The Armada fight up the Channel"
+  ],
+  [
+   32,
+   "past the Orkneys and Shetlands",
+   [
+    "gravelines",
+    "orkney"
+   ],
+   "The chase north"
+  ],
+  [
+   32,
+   "I see the head of the Shutter",
+   [
+    "orkney",
+    "lundy"
+   ],
+   "Round Britain to Lundy"
+  ]
+ ],
+ "mentions": [
+  [
+   11,
+   "come with me to Newfoundland",
+   "newfoundland"
+  ],
+  [
+   13,
+   "when they were off the Azores",
+   "azores"
+  ],
+  [
+   29,
+   "destroyed a hundred sail in Cadiz",
+   "cadiz"
+  ]
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The sisters’ road from Missouri to the White Mountains of Arizona.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly and route lines are drawn between stops by hand.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "old-baldy",
+ "author": "Grey",
+ "view": {
+  "center": [
+   -102.0,
+   36.5
+  ],
+  "zoom": 4.3,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "st-joseph",
+   "name": "St. Joseph, Missouri",
+   "lat": 39.77,
+   "lon": -94.85,
+   "region": "east",
+   "about": "The Rayner sisters’ home, on the Missouri River.",
+   "major": true,
+   "named": [
+    "c002-p0043",
+    "c004-p0002",
+    "c007-p0032",
+    "c010-p0028"
+   ],
+   "first": "c002-p0043"
+  },
+  {
+   "id": "iowa",
+   "name": "Iowa",
+   "lat": 42.0,
+   "lon": -93.5,
+   "region": "east",
+   "about": "Where Dale ran away from home as a boy.",
+   "named": [
+    "c002-p0002"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "la-junta",
+   "name": "La Junta, Colorado",
+   "lat": 37.985,
+   "lon": -103.544,
+   "region": "rail",
+   "about": "A railroad junction on the way west.",
+   "named": [
+    "c004-p0003"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "las-vegas",
+   "name": "Las Vegas, New Mexico",
+   "lat": 35.594,
+   "lon": -105.223,
+   "region": "rail",
+   "about": "A morning stop, where the sisters first see cowboys of the far West.",
+   "named": [
+    "c004-p0009",
+    "c014-p0072"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "starvation",
+   "name": "Starvation Peak",
+   "lat": 35.33,
+   "lon": -105.29,
+   "region": "rail",
+   "about": "A flat-topped butte seen from the train.",
+   "named": [
+    "c004-p0039"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "albuquerque",
+   "name": "Albuquerque",
+   "lat": 35.084,
+   "lon": -106.65,
+   "region": "rail",
+   "about": "Where the sisters change trains.",
+   "major": true,
+   "named": [
+    "c004-p0045"
+   ],
+   "first": "c004-p0009"
+  },
+  {
+   "id": "magdalena",
+   "name": "Magdalena, New Mexico",
+   "lat": 34.116,
+   "lon": -107.244,
+   "region": "rail",
+   "about": "End of the branch line, where the journey by road begins.",
+   "major": true,
+   "named": [
+    "c001-p0061",
+    "c003-p0066",
+    "c004-p0015",
+    "c005-p0086",
+    "c006-p0060",
+    "c007-p0020",
+    "c016-p0111",
+    "c018-p0055",
+    "c021-p0012",
+    "c025-p0067"
+   ],
+   "first": "c001-p0061"
+  },
+  {
+   "id": "big-spring",
+   "name": "Big Spring",
+   "lat": 34.15,
+   "lon": -109.3,
+   "region": "mountains",
+   "about": "A watering place in the hills. Its position here is a guess.",
+   "approx": true,
+   "named": [
+    "c001-p0056",
+    "c006-p0066",
+    "c007-p0018"
+   ],
+   "first": "c001-p0056"
+  },
+  {
+   "id": "snowdrop",
+   "name": "Snowdrop",
+   "lat": 34.51,
+   "lon": -110.08,
+   "region": "mountains",
+   "about": "The Mormon settlement where the stage is bound. Placed near Snowflake, which it seems to be modeled on.",
+   "approx": true,
+   "named": [
+    "c001-p0061",
+    "c002-p0002",
+    "c003-p0054",
+    "c004-p0091",
+    "c005-p0050",
+    "c006-p0029",
+    "c009-p0148",
+    "c010-p0017"
+   ],
+   "first": "c001-p0061"
+  },
+  {
+   "id": "show-down",
+   "name": "Show Down",
+   "lat": 34.25,
+   "lon": -110.03,
+   "region": "mountains",
+   "about": "A town beyond Snowdrop. Placed near Show Low, which its name seems to echo.",
+   "approx": true,
+   "named": [
+    "c002-p0002",
+    "c005-p0089",
+    "c006-p0029",
+    "c010-p0017",
+    "c020-p0173",
+    "c021-p0017",
+    "c026-p0004"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "pine",
+   "name": "Pine",
+   "lat": 34.13,
+   "lon": -109.92,
+   "region": "mountains",
+   "about": "The village where Auchincloss and Beasley have their ranches. It is not the present town of Pine in central Arizona; the spot here is approximate.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0019",
+    "c002-p0002",
+    "c003-p0001",
+    "c004-p0066",
+    "c005-p0058",
+    "c006-p0030",
+    "c007-p0100",
+    "c008-p0053",
+    "c009-p0088",
+    "c010-p0017",
+    "c014-p0009",
+    "c015-p0020",
+    "c016-p0095",
+    "c017-p0067",
+    "c018-p0071",
+    "c019-p0033",
+    "c020-p0057",
+    "c021-p0017",
+    "c024-p0032",
+    "c025-p0048",
+    "c026-p0004"
+   ],
+   "first": "c001-p0019"
+  },
+  {
+   "id": "old-baldy",
+   "name": "Old Baldy",
+   "lat": 33.906,
+   "lon": -109.563,
+   "region": "mountains",
+   "about": "The great bare dome of the White Mountains.",
+   "major": true,
+   "named": [
+    "c001-p0002",
+    "c006-p0026",
+    "c007-p0100",
+    "c008-p0160",
+    "c009-p0004"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "paradise",
+   "name": "Paradise Park",
+   "lat": 33.98,
+   "lon": -109.45,
+   "region": "mountains",
+   "about": "Dale’s hidden valley, named by Bo. An invented place, put roughly on the flank of Old Baldy.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c009-p0081",
+    "c010-p0084",
+    "c013-p0002",
+    "c014-p0097",
+    "c015-p0028",
+    "c016-p0122",
+    "c019-p0004",
+    "c026-p0027"
+   ],
+   "first": "c005-p0003"
+  },
+  {
+   "id": "phenix",
+   "name": "Phenix (Phoenix)",
+   "lat": 33.448,
+   "lon": -112.074,
+   "region": "territory",
+   "about": "Where stolen sheep can be sold.",
+   "named": [
+    "c001-p0073",
+    "c003-p0068",
+    "c007-p0112"
+   ],
+   "first": "c001-p0073"
+  },
+  {
+   "id": "tonto",
+   "name": "Tonto Basin",
+   "lat": 33.85,
+   "lon": -111.3,
+   "region": "territory",
+   "about": "Low country where the outlaws talk of wintering.",
+   "named": [
+    "c001-p0036"
+   ],
+   "first": "c001-p0036"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "old-baldy"
+  },
+  {
+   "at": "c001-p0036",
+   "kind": "mention",
+   "place": "tonto"
+  },
+  {
+   "at": "c001-p0073",
+   "kind": "mention",
+   "place": "phenix"
+  },
+  {
+   "at": "c002-p0002",
+   "kind": "mention",
+   "place": "iowa"
+  },
+  {
+   "at": "c002-p0018",
+   "kind": "scene",
+   "place": "pine"
+  },
+  {
+   "at": "c002-p0043",
+   "kind": "mention",
+   "place": "st-joseph"
+  },
+  {
+   "at": "c003-p0066",
+   "kind": "mention",
+   "place": "magdalena"
+  },
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "la-junta"
+  },
+  {
+   "at": "c004-p0009",
+   "kind": "route",
+   "route": [
+    "st-joseph",
+    "la-junta",
+    "las-vegas",
+    "starvation",
+    "albuquerque"
+   ],
+   "label": "West by train to Albuquerque"
+  },
+  {
+   "at": "c004-p0045",
+   "kind": "route",
+   "route": [
+    "albuquerque",
+    "magdalena"
+   ],
+   "label": "The branch train to Magdalena"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "magdalena"
+  },
+  {
+   "at": "c005-p0003",
+   "kind": "route",
+   "route": [
+    "magdalena",
+    "big-spring",
+    "paradise"
+   ],
+   "label": "By night coach and horseback into the White Mountains"
+  },
+  {
+   "at": "c006-h",
+   "kind": "scene",
+   "place": "big-spring"
+  },
+  {
+   "at": "c009-p0095",
+   "kind": "scene",
+   "place": "paradise"
+  },
+  {
+   "at": "c014-p0042",
+   "kind": "route",
+   "route": [
+    "paradise",
+    "pine"
+   ],
+   "label": "Down from the park to the ranch"
+  },
+  {
+   "at": "c016-h",
+   "kind": "scene",
+   "place": "pine"
+  },
+  {
+   "at": "c019-h",
+   "kind": "scene",
+   "place": "paradise"
+  },
+  {
+   "at": "c024-h",
+   "kind": "scene",
+   "place": "pine"
+  },
+  {
+   "at": "c026-h",
+   "kind": "scene",
+   "place": "pine"
+  }
+ ]
+}

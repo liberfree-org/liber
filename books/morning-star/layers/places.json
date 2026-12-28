@@ -1,0 +1,354 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "The journeys of the story in Egypt and Nubia. The city of Tat is invented and cannot be placed, so it is left off.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow an actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "thebes",
+ "trail": false,
+ "author": "Haggard",
+ "view": {
+  "center": [
+   32.0,
+   25.5
+  ],
+  "zoom": 4.2,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "thebes",
+   "name": "Thebes",
+   "lat": 25.7,
+   "lon": 32.64,
+   "region": "Upper Egypt",
+   "about": "Pharaoh’s city on the Nile, seat of the god Amen.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0001",
+    "c007-p0001",
+    "c009-p0001",
+    "c010-p0001",
+    "c011-p0007",
+    "c013-p0029",
+    "c014-p0048",
+    "c015-p0021",
+    "c016-p0001",
+    "c018-p0031",
+    "c019-p0007",
+    "c020-p0004"
+   ],
+   "first": "c003-h"
+  },
+  {
+   "id": "valley",
+   "name": "Tombs of the Kings",
+   "lat": 25.74,
+   "lon": 32.6,
+   "region": "Upper Egypt",
+   "about": "The royal burial valley west of Thebes.",
+   "named": [
+    "c003-p0001"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "abydos",
+   "name": "Abtu (Abydos)",
+   "lat": 26.185,
+   "lon": 31.919,
+   "region": "Upper Egypt",
+   "about": "Holy city of Osiris.",
+   "named": [
+    "c009-p0068"
+   ],
+   "first": "c009-p0068"
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "lat": 29.85,
+   "lon": 31.255,
+   "region": "Lower Egypt",
+   "about": "The white-walled city governed by Prince Abi.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c003-p0001",
+    "c004-p0010",
+    "c009-h",
+    "c010-p0019",
+    "c011-p0008",
+    "c012-p0026",
+    "c013-p0048",
+    "c014-p0001",
+    "c015-p0001",
+    "c016-p0002",
+    "c018-p0003",
+    "c019-p0008",
+    "c020-p0043"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "giza",
+   "name": "The Great Pyramids",
+   "lat": 29.979,
+   "lon": 31.134,
+   "region": "Lower Egypt",
+   "about": "Tombs of early kings, in sight of Memphis.",
+   "named": [
+    "c009-p0069",
+    "c010-p0119",
+    "c012-p0039",
+    "c018-p0065"
+   ],
+   "first": "c009-p0068"
+  },
+  {
+   "id": "on",
+   "name": "On (Heliopolis)",
+   "lat": 30.129,
+   "lon": 31.308,
+   "region": "Lower Egypt",
+   "about": "The City of the Sun.",
+   "named": [
+    "c009-p0069"
+   ],
+   "first": "c009-p0068"
+  },
+  {
+   "id": "bubastis",
+   "name": "Bubastis",
+   "lat": 30.573,
+   "lon": 31.515,
+   "region": "Lower Egypt",
+   "about": "A city of the eastern Delta, where a canal ran toward the Red Sea.",
+   "named": [
+    "c016-p0018"
+   ],
+   "first": "c016-p0016"
+  },
+  {
+   "id": "bay",
+   "name": "Head of the Red Sea",
+   "lat": 29.95,
+   "lon": 32.56,
+   "region": "Red Sea",
+   "about": "The bay from which voyagers sailed toward the sunrise.",
+   "approx": true,
+   "named": [
+    "c016-p0018"
+   ],
+   "first": "c016-p0016"
+  },
+  {
+   "id": "takensit",
+   "name": "Takensit",
+   "lat": 24.03,
+   "lon": 32.88,
+   "region": "Nubia and Kesh",
+   "about": "Frontier fortress above the First Cataract.",
+   "approx": true,
+   "named": [
+    "c008-p0035",
+    "c009-p0001"
+   ],
+   "first": "c008-p0035"
+  },
+  {
+   "id": "gate",
+   "name": "The Gate of the South",
+   "lat": 21.5,
+   "lon": 30.97,
+   "region": "Nubia and Kesh",
+   "about": "A place where the Nile runs between walls of rock. The story does not fix it, so the position is a guess.",
+   "approx": true,
+   "named": [
+    "c019-p0071",
+    "c020-p0001"
+   ],
+   "first": "c019-p0071"
+  },
+  {
+   "id": "napata",
+   "name": "Napata",
+   "lat": 18.537,
+   "lon": 31.828,
+   "region": "Nubia and Kesh",
+   "about": "The City of Gold, chief city of Kesh.",
+   "major": true,
+   "named": [
+    "c007-p0005",
+    "c008-p0009",
+    "c009-p0001",
+    "c016-p0097",
+    "c018-p0060",
+    "c019-p0007",
+    "c020-p0055"
+   ],
+   "first": "c007-p0005"
+  },
+  {
+   "id": "meroe",
+   "name": "Meroe",
+   "lat": 16.938,
+   "lon": 33.749,
+   "region": "Nubia and Kesh",
+   "about": "A city farther up the Nile than Napata.",
+   "named": [
+    "c018-p0066"
+   ],
+   "first": "c018-p0066"
+  },
+  {
+   "id": "byblos",
+   "name": "Byblos",
+   "lat": 34.12,
+   "lon": 35.648,
+   "region": "Abroad",
+   "about": "A trading city on the coast below Lebanon.",
+   "named": [
+    "c017-p0074"
+   ],
+   "first": "c017-p0074"
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "lat": 35.0,
+   "lon": 33.2,
+   "region": "Abroad",
+   "about": "Island source of wine, scent, and copper.",
+   "named": [
+    "c007-p0034",
+    "c013-p0085",
+    "c017-p0019"
+   ],
+   "first": "c007-p0034"
+  }
+ ],
+ "items": [
+  {
+   "at": "c003-h",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c003-p0035",
+   "kind": "mention",
+   "place": "valley"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "takensit",
+    "napata"
+   ],
+   "label": "Rames goes south to Napata"
+  },
+  {
+   "at": "c009-p0068",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "abydos",
+    "on",
+    "giza",
+    "memphis"
+   ],
+   "label": "The royal progress down the Nile"
+  },
+  {
+   "at": "c009-p0068",
+   "kind": "mention",
+   "place": "abydos"
+  },
+  {
+   "at": "c009-p0075",
+   "kind": "scene",
+   "place": "memphis"
+  },
+  {
+   "at": "c013-h",
+   "kind": "scene",
+   "place": "memphis"
+  },
+  {
+   "at": "c016-p0016",
+   "kind": "route",
+   "route": [
+    "memphis",
+    "bubastis",
+    "bay"
+   ],
+   "label": "The unknown ship, as far as the canal"
+  },
+  {
+   "at": "c016-p0018",
+   "kind": "mention",
+   "place": "bubastis"
+  },
+  {
+   "at": "c018-p0060",
+   "kind": "scene",
+   "place": "napata"
+  },
+  {
+   "at": "c019-p0074",
+   "kind": "scene",
+   "place": "thebes"
+  },
+  {
+   "at": "c020-h",
+   "kind": "scene",
+   "place": "gate"
+  },
+  {
+   "at": "c020-p0001",
+   "kind": "route",
+   "route": [
+    "thebes",
+    "gate"
+   ],
+   "label": "Pharaoh’s army goes south"
+  },
+  {
+   "at": "c020-p0002",
+   "kind": "route",
+   "route": [
+    "napata",
+    "gate"
+   ],
+   "label": "Rames marches north"
+  }
+ ]
+}

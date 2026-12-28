@@ -1,0 +1,291 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The road from Quercy to Paris and back.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the old roads.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Weyman",
+ "start": "caylus",
+ "view": {
+  "center": [
+   1.8,
+   46.4
+  ],
+  "zoom": 5,
+  "minZoom": 4,
+  "maxBounds": [
+   [
+    -8,
+    39
+   ],
+   [
+    12,
+    53
+   ]
+  ],
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "quercy",
+   "Quercy",
+   [
+    "Quercy"
+   ]
+  ],
+  [
+   "road",
+   "The road to Paris",
+   [
+    "The road"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "elsewhere",
+   "Elsewhere in France",
+   [
+    "Elsewhere in France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "caylus",
+   "name": "Caylus",
+   "lat": 44.236,
+   "lon": 1.772,
+   "region": "Quercy",
+   "names": [
+    "Caylus"
+   ],
+   "about": "A castle on a rock above its little town: the narrator’s home.",
+   "major": true
+  },
+  {
+   "id": "cahors",
+   "name": "Cahors",
+   "lat": 44.448,
+   "lon": 1.441,
+   "region": "Quercy",
+   "names": [
+    "Cahors"
+   ],
+   "about": "The chief town of Quercy, in a loop of the river Lot.",
+   "major": true
+  },
+  {
+   "id": "st-antonin",
+   "name": "St. Antonin",
+   "lat": 44.152,
+   "lon": 1.755,
+   "region": "Quercy",
+   "names": [
+    "St. Antonin"
+   ],
+   "about": "A small town near Caylus."
+  },
+  {
+   "id": "toulouse",
+   "name": "Toulouse",
+   "lat": 43.604,
+   "lon": 1.444,
+   "region": "Elsewhere in France",
+   "names": [
+    "Toulouse"
+   ],
+   "about": "The great city of the south."
+  },
+  {
+   "id": "bayonne",
+   "name": "Bayonne",
+   "lat": 43.493,
+   "lon": -1.475,
+   "region": "Elsewhere in France",
+   "names": [
+    "Bayonne"
+   ],
+   "about": "Where the Vicomte has gone to see the peace enforced."
+  },
+  {
+   "id": "limoges",
+   "name": "Limoges",
+   "lat": 45.834,
+   "lon": 1.262,
+   "region": "The road",
+   "names": [
+    "Limoges"
+   ],
+   "about": "A change of horses on the way."
+  },
+  {
+   "id": "chateauroux",
+   "name": "Châteauroux",
+   "lat": 46.81,
+   "lon": 1.691,
+   "region": "The road",
+   "names": [
+    "Chateauroux"
+   ],
+   "about": "Where the brothers get news of the Vidame."
+  },
+  {
+   "id": "orleans",
+   "name": "Orléans",
+   "lat": 47.903,
+   "lon": 1.909,
+   "region": "The road",
+   "names": [
+    "Orleans"
+   ],
+   "about": "On the Loire, the last great city before Paris."
+  },
+  {
+   "id": "angerville",
+   "name": "Angerville",
+   "lat": 48.309,
+   "lon": 2.0,
+   "region": "The road",
+   "names": [
+    "Angerville"
+   ],
+   "about": "An inn about forty miles short of Paris."
+  },
+  {
+   "id": "etampes",
+   "name": "Étampes",
+   "lat": 48.435,
+   "lon": 2.162,
+   "region": "The road",
+   "names": [
+    "Etampes"
+   ],
+   "about": "A halt for lunch and a horseshoe."
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "lat": 48.857,
+   "lon": 2.347,
+   "region": "Paris",
+   "names": [
+    "Paris"
+   ],
+   "about": "The capital, crowded for the royal wedding.",
+   "major": true
+  }
+ ],
+ "scenes": [
+  [
+   2,
+   null,
+   "caylus"
+  ],
+  [
+   4,
+   "Four hours’ riding, and we saw below us Cahors",
+   "cahors"
+  ],
+  [
+   4,
+   "We rode into the yard of the inn",
+   "angerville"
+  ],
+  [
+   4,
+   "Passing within the gates and across first one bridge",
+   "paris"
+  ],
+  [
+   12,
+   "Yes, there it lay below us, in its shallow basin",
+   "cahors"
+  ],
+  [
+   13,
+   "It was nightfall when we reached the edge of the uplands",
+   "caylus"
+  ]
+ ],
+ "routes": [
+  [
+   4,
+   "The sun had not yet risen above the hills",
+   [
+    "caylus",
+    "cahors"
+   ],
+   "Caylus to Cahors"
+  ],
+  [
+   4,
+   "Enough that we went by way of Limoges",
+   [
+    "cahors",
+    "limoges",
+    "chateauroux",
+    "orleans",
+    "angerville"
+   ],
+   "North by Limoges and Orléans"
+  ],
+  [
+   4,
+   "But Marie’s horse cast a shoe",
+   [
+    "angerville",
+    "etampes",
+    "paris"
+   ],
+   "Into Paris"
+  ],
+  [
+   12,
+   "One afternoon a strange thing happened",
+   [
+    "paris",
+    "limoges",
+    "cahors"
+   ],
+   "South to Quercy"
+  ],
+  [
+   13,
+   "I see again by the simple process",
+   [
+    "cahors",
+    "caylus"
+   ],
+   "Home over the hills"
+  ]
+ ],
+ "mentions": [
+  [
+   2,
+   "He came in last night from St. Antonin",
+   "st-antonin"
+  ],
+  [
+   2,
+   "I rode in late last night from Toulouse",
+   "toulouse"
+  ],
+  [
+   2,
+   "He had therefore gone a week or two before to Bayonne",
+   "bayonne"
+  ]
+ ]
+}

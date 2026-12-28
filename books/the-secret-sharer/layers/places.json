@@ -1,0 +1,318 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Voyage map",
+ "description": "The Sephora’s passage out and the narrator’s first days of command.",
+ "by": "Places, positions and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join places roughly and do not follow a ship’s actual track.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "anchorage",
+ "author": "Conrad",
+ "view": {
+  "world": true,
+  "center": [
+   62,
+   15
+  ],
+  "zoom": 1.6,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "norfolk",
+   "name": "Norfolk",
+   "lat": 52.67,
+   "lon": 0.95,
+   "region": "britain",
+   "about": "The English county where Leggatt’s father is a parson.",
+   "named": [
+    "c001-p0057"
+   ],
+   "first": "c001-p0057"
+  },
+  {
+   "id": "cardiff",
+   "name": "Cardiff",
+   "lat": 51.46,
+   "lon": -3.17,
+   "region": "britain",
+   "about": "The Welsh coal port the Sephora sailed from.",
+   "named": [
+    "c001-p0009"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "liverpool",
+   "name": "Liverpool",
+   "lat": 53.41,
+   "lon": -3.0,
+   "region": "britain",
+   "about": "The Sephora is a Liverpool ship.",
+   "named": [
+    "c001-p0009"
+   ],
+   "first": "c001-p0009"
+  },
+  {
+   "id": "south",
+   "name": "Thirty-nine south",
+   "lat": -39.0,
+   "lon": 75.0,
+   "region": "indies",
+   "about": "A latitude in the southern Indian Ocean. The longitude is not given, so the point is placed roughly.",
+   "approx": true,
+   "named": [
+    "c001-p0051"
+   ],
+   "first": "c001-p0051"
+  },
+  {
+   "id": "java-head",
+   "name": "Java Head",
+   "lat": -6.77,
+   "lon": 105.2,
+   "region": "indies",
+   "about": "The western point of Java, at the entrance to the Sunda Strait.",
+   "named": [
+    "c001-p0077"
+   ],
+   "first": "c001-p0051"
+  },
+  {
+   "id": "sunda",
+   "name": "Sunda Strait",
+   "lat": -6.0,
+   "lon": 105.75,
+   "region": "indies",
+   "about": "The passage between Sumatra and Java.",
+   "named": [
+    "c001-p0079",
+    "c002-p0151"
+   ],
+   "first": "c001-p0079"
+  },
+  {
+   "id": "angier",
+   "name": "Angier Point (Anjer)",
+   "lat": -6.06,
+   "lon": 105.88,
+   "region": "indies",
+   "about": "On the Java shore of the Sunda Strait.",
+   "named": [
+    "c001-p0079"
+   ],
+   "first": "c001-p0077"
+  },
+  {
+   "id": "java-sea",
+   "name": "Java Sea",
+   "lat": -5.0,
+   "lon": 110.0,
+   "region": "indies",
+   "about": "The shallow sea north of Java.",
+   "named": [
+    "c001-p0082"
+   ],
+   "first": "c001-p0077"
+  },
+  {
+   "id": "carimata",
+   "name": "Carimata",
+   "lat": -1.6,
+   "lon": 108.9,
+   "region": "indies",
+   "about": "Islands and strait off the southwest of Borneo.",
+   "named": [
+    "c001-p0082"
+   ],
+   "first": "c001-p0082"
+  },
+  {
+   "id": "anchorage",
+   "name": "The anchorage",
+   "lat": 13.4,
+   "lon": 100.6,
+   "region": "siam",
+   "about": "Where the story opens: off the river mouth at the head of the Gulf of Siam. The exact spot is not given.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c001-p0001",
+    "c002-p0081"
+   ],
+   "first": "c001-h"
+  },
+  {
+   "id": "meinam",
+   "name": "Mouth of the Meinam",
+   "lat": 13.54,
+   "lon": 100.59,
+   "region": "siam",
+   "about": "The Chao Phraya, the river that leads up to Bangkok.",
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "paknam",
+   "name": "Paknam pagoda",
+   "lat": 13.6,
+   "lon": 100.59,
+   "region": "siam",
+   "about": "The temple near the river mouth that serves as a landmark.",
+   "named": [
+    "c001-p0001"
+   ],
+   "first": "c001-p0001"
+  },
+  {
+   "id": "cambodge",
+   "name": "Cambodge shore",
+   "lat": 11.1,
+   "lon": 102.9,
+   "region": "siam",
+   "about": "The Cambodian coast, on the eastern side of the gulf, fringed with islands.",
+   "approx": true,
+   "named": [
+    "c002-p0106"
+   ],
+   "first": "c002-p0081"
+  },
+  {
+   "id": "koh-ring",
+   "name": "Koh-ring",
+   "lat": 10.7,
+   "lon": 103.23,
+   "region": "siam",
+   "about": "A two-hilled island off the Cambodian shore. Placed roughly, near Koh Rong; which island Conrad meant is not certain.",
+   "approx": true,
+   "major": true,
+   "named": [
+    "c002-p0127"
+   ],
+   "first": "c002-p0127"
+  },
+  {
+   "id": "cochin",
+   "name": "Cochin-China",
+   "lat": 10.6,
+   "lon": 106.5,
+   "region": "siam",
+   "about": "French-ruled southern Vietnam.",
+   "named": [
+    "c002-p0129"
+   ],
+   "first": "c002-p0129"
+  }
+ ],
+ "items": [
+  {
+   "at": "c001-h",
+   "kind": "scene",
+   "place": "anchorage"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "meinam"
+  },
+  {
+   "at": "c001-p0001",
+   "kind": "mention",
+   "place": "paknam"
+  },
+  {
+   "at": "c001-p0009",
+   "kind": "mention",
+   "place": "cardiff"
+  },
+  {
+   "at": "c001-p0051",
+   "kind": "route",
+   "route": [
+    "south",
+    "java-head"
+   ],
+   "label": "The Sephora’s passage: thirty-nine south to Java Head"
+  },
+  {
+   "at": "c001-p0057",
+   "kind": "mention",
+   "place": "norfolk"
+  },
+  {
+   "at": "c001-p0077",
+   "kind": "route",
+   "route": [
+    "java-head",
+    "angier",
+    "java-sea"
+   ],
+   "label": "The Sephora enters the Sunda Strait"
+  },
+  {
+   "at": "c001-p0082",
+   "kind": "route",
+   "route": [
+    "java-sea",
+    "carimata",
+    "anchorage"
+   ],
+   "label": "Through the Java Sea and past Carimata"
+  },
+  {
+   "at": "c002-p0081",
+   "kind": "route",
+   "route": [
+    "anchorage",
+    "cambodge"
+   ],
+   "label": "Down the east side of the gulf"
+  },
+  {
+   "at": "c002-p0106",
+   "kind": "scene",
+   "place": "anchorage"
+  },
+  {
+   "at": "c002-p0129",
+   "kind": "mention",
+   "place": "cochin"
+  },
+  {
+   "at": "c002-p0151",
+   "kind": "mention",
+   "place": "sunda"
+  },
+  {
+   "at": "c002-p0174",
+   "kind": "scene",
+   "place": "koh-ring"
+  }
+ ]
+}

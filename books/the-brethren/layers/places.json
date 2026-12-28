@@ -1,0 +1,715 @@
+{
+ "liber-layer": "0.1",
+ "kind": "places",
+ "id": "places",
+ "title": "Story map",
+ "description": "From the Essex marshes to Syria and Jerusalem.",
+ "by": "Places, positions, and routes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; routes join the stopping places in order and do not follow the travelers’ actual tracks.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "start": "st-peters",
+ "author": "Haggard",
+ "view": {
+  "center": [
+   18,
+   42
+  ],
+  "zoom": 3,
+  "minZoom": 0,
+  "maxBounds": null,
+  "placeZoom": 7
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "note": "Self-hosted world extract (zoom 0–7). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": {
+  "bookLabel": "Then",
+  "basemaps": {
+   "map": {
+    "tiles": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxzoom": 18,
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+   },
+   "satellite": {
+    "tiles": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "maxzoom": 15,
+    "attribution": "<a href=\"https://s2maps.eu\">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, CC BY 4.0)"
+   }
+  },
+  "sites": []
+ },
+ "places": [
+  {
+   "id": "steeple",
+   "name": "Steeple",
+   "lat": 51.696,
+   "lon": 0.787,
+   "region": "England",
+   "about": "The D’Arcys’ hall and church, near the south shore of the Blackwater.",
+   "major": true,
+   "named": [
+    "c004-p0039",
+    "c005-p0025",
+    "c006-p0001",
+    "c007-p0001",
+    "c008-p0038",
+    "c009-h",
+    "c010-p0047",
+    "c011-p0001",
+    "c013-p0001",
+    "c014-p0030",
+    "c017-p0066",
+    "c019-p0042",
+    "c020-p0009",
+    "c024-p0073",
+    "c027-p0075"
+   ],
+   "first": "c004-p0039"
+  },
+  {
+   "id": "st-peters",
+   "name": "St. Peter’s-on-the-Wall",
+   "lat": 51.7353,
+   "lon": 0.9402,
+   "region": "England",
+   "about": "An ancient chapel at the mouth of the Blackwater, near Bradwell.",
+   "named": [
+    "c005-p0064",
+    "c008-p0086",
+    "c010-p0095",
+    "c011-p0001",
+    "c013-p0011"
+   ],
+   "first": "c004-h"
+  },
+  {
+   "id": "stangate",
+   "name": "Stangate",
+   "lat": 51.712,
+   "lon": 0.789,
+   "region": "England",
+   "about": "The priory where the twins’ father has his tomb.",
+   "named": [
+    "c004-p0006",
+    "c005-p0009",
+    "c006-p0002",
+    "c007-p0055",
+    "c009-p0001",
+    "c010-p0085",
+    "c011-p0004",
+    "c014-p0079",
+    "c019-p0010",
+    "c026-p0006"
+   ],
+   "first": "c004-p0006"
+  },
+  {
+   "id": "southminster",
+   "name": "Southminster",
+   "lat": 51.661,
+   "lon": 0.827,
+   "region": "England",
+   "about": "The nearest town, with its minster and inn.",
+   "named": [
+    "c008-p0081",
+    "c009-p0001",
+    "c010-p0085",
+    "c011-p0005"
+   ],
+   "first": "c008-p0081"
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.508,
+   "lon": -0.128,
+   "region": "England",
+   "about": "Where Sir Andrew goes to see the king, and where the brethren set out.",
+   "named": [
+    "c005-p0067",
+    "c008-p0040",
+    "c009-p0082",
+    "c011-p0005"
+   ],
+   "first": "c005-p0067"
+  },
+  {
+   "id": "genoa",
+   "name": "Genoa",
+   "lat": 44.41,
+   "lon": 8.93,
+   "region": "On the way",
+   "about": "The Italian port where the brethren take ship.",
+   "named": [
+    "c011-p0011"
+   ],
+   "first": "c011-p0011"
+  },
+  {
+   "id": "marseilles",
+   "name": "Marseilles",
+   "lat": 43.296,
+   "lon": 5.37,
+   "region": "On the way",
+   "about": "A port of call in France.",
+   "named": [
+    "c013-p0024"
+   ],
+   "first": "c013-p0024"
+  },
+  {
+   "id": "limassol",
+   "name": "Limazol (Limassol)",
+   "lat": 34.675,
+   "lon": 33.043,
+   "region": "On the way",
+   "about": "A port on the south coast of Cyprus.",
+   "named": [
+    "c013-p0049"
+   ],
+   "first": "c013-p0024"
+  },
+  {
+   "id": "haven",
+   "name": "The haven near Jebela",
+   "lat": 35.42,
+   "lon": 35.9,
+   "region": "Syria and Lebanon",
+   "about": "A river harbor on the Syrian coast between Latakia and Jebela.",
+   "approx": true,
+   "named": [
+    "c013-p0100"
+   ],
+   "first": "c013-p0098"
+  },
+  {
+   "id": "beirut",
+   "name": "Beirut",
+   "lat": 33.893,
+   "lon": 35.502,
+   "region": "Syria and Lebanon",
+   "about": "A port then held by the Franks, where Masouda keeps her inn.",
+   "major": true,
+   "named": [
+    "c008-p0020",
+    "c011-p0010",
+    "c012-p0066",
+    "c015-p0019",
+    "c018-p0056",
+    "c019-p0003",
+    "c022-p0105",
+    "c023-p0085",
+    "c024-p0002"
+   ],
+   "first": "c008-p0020"
+  },
+  {
+   "id": "dog-river",
+   "name": "Dog River",
+   "lat": 33.954,
+   "lon": 35.59,
+   "region": "Syria and Lebanon",
+   "about": "A ford below cliffs carved by ancient kings.",
+   "named": [
+    "c012-p0109"
+   ],
+   "first": "c012-p0109"
+  },
+  {
+   "id": "masyaf",
+   "name": "Masyaf",
+   "lat": 35.066,
+   "lon": 36.342,
+   "region": "Syria and Lebanon",
+   "about": "The mountain fortress of the lord of the Assassins.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c008-p0019",
+    "c010-p0074",
+    "c011-p0024",
+    "c013-p0121",
+    "c014-p0020",
+    "c015-p0074",
+    "c016-p0017",
+    "c017-p0035",
+    "c018-p0109",
+    "c019-p0012",
+    "c024-p0113"
+   ],
+   "first": "c002-p0002"
+  },
+  {
+   "id": "emesa",
+   "name": "Emesa (Homs)",
+   "lat": 34.731,
+   "lon": 36.71,
+   "region": "Syria and Lebanon",
+   "about": "A city by the Orontes held by Saladin.",
+   "named": [
+    "c018-h",
+    "c019-p0034"
+   ],
+   "first": "c018-h"
+  },
+  {
+   "id": "baalbec",
+   "name": "Baalbec",
+   "lat": 34.007,
+   "lon": 36.204,
+   "region": "Syria and Lebanon",
+   "about": "A city of huge Roman temples; Rosamund’s title comes from it.",
+   "named": [
+    "c003-p0012",
+    "c007-p0144",
+    "c008-p0006",
+    "c009-p0055",
+    "c013-p0040",
+    "c016-p0060",
+    "c018-p0056",
+    "c019-p0033",
+    "c020-p0006",
+    "c021-p0056",
+    "c022-p0044",
+    "c023-p0021",
+    "c024-p0036",
+    "c025-p0030",
+    "c026-p0020",
+    "c027-p0078"
+   ],
+   "first": "c003-p0012"
+  },
+  {
+   "id": "damascus",
+   "name": "Damascus",
+   "lat": 33.511,
+   "lon": 36.306,
+   "region": "Syria and Lebanon",
+   "about": "Saladin’s capital.",
+   "major": true,
+   "named": [
+    "c003-p0001",
+    "c004-p0033",
+    "c007-p0142",
+    "c008-p0009",
+    "c009-p0027",
+    "c011-p0088",
+    "c012-p0001",
+    "c013-p0045",
+    "c015-p0078",
+    "c016-p0127",
+    "c019-p0034",
+    "c020-h",
+    "c021-p0001",
+    "c022-p0060",
+    "c023-p0037",
+    "c024-p0083",
+    "c025-p0104"
+   ],
+   "first": "c003-p0001"
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth",
+   "lat": 32.702,
+   "lon": 35.298,
+   "region": "Galilee",
+   "about": "The hill town of Jesus’s youth, near the Christian camp.",
+   "named": [
+    "c021-p0001",
+    "c022-p0007",
+    "c025-p0007"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "seffurieh",
+   "name": "Seffurieh",
+   "lat": 32.745,
+   "lon": 35.279,
+   "region": "Galilee",
+   "about": "Springs where the army of the kingdom gathers.",
+   "named": [
+    "c021-p0001"
+   ],
+   "first": "c021-p0001"
+  },
+  {
+   "id": "kenna",
+   "name": "Kenna (Cana)",
+   "lat": 32.747,
+   "lon": 35.339,
+   "region": "Galilee",
+   "about": "A village on the line of march.",
+   "named": [
+    "c021-p0090"
+   ],
+   "first": "c021-p0090"
+  },
+  {
+   "id": "hattin",
+   "name": "Hattin",
+   "lat": 32.804,
+   "lon": 35.456,
+   "region": "Galilee",
+   "about": "A twin-peaked hill above the Sea of Galilee.",
+   "major": true,
+   "named": [
+    "c002-p0001",
+    "c021-p0002",
+    "c022-p0078",
+    "c023-p0040",
+    "c024-p0008",
+    "c025-p0026",
+    "c026-p0043"
+   ],
+   "first": "c002-p0001"
+  },
+  {
+   "id": "tiberias",
+   "name": "Tiberias",
+   "lat": 32.795,
+   "lon": 35.531,
+   "region": "Galilee",
+   "about": "Count Raymond’s town on the Sea of Galilee.",
+   "named": [
+    "c012-p0005",
+    "c021-p0001",
+    "c022-p0089"
+   ],
+   "first": "c012-p0005"
+  },
+  {
+   "id": "acre",
+   "name": "Acre",
+   "lat": 32.922,
+   "lon": 35.069,
+   "region": "Coast and Judea",
+   "about": "The great port of the kingdom.",
+   "named": [
+    "c021-p0041",
+    "c022-p0089",
+    "c026-p0052"
+   ],
+   "first": "c021-p0041"
+  },
+  {
+   "id": "ascalon",
+   "name": "Ascalon",
+   "lat": 31.663,
+   "lon": 34.546,
+   "region": "Coast and Judea",
+   "about": "A walled city on the southern coast.",
+   "named": [
+    "c022-h",
+    "c023-p0095",
+    "c024-p0012"
+   ],
+   "first": "c022-h"
+  },
+  {
+   "id": "bittir",
+   "name": "Bittir",
+   "lat": 31.73,
+   "lon": 35.137,
+   "region": "Coast and Judea",
+   "about": "A village a few miles from Jerusalem.",
+   "named": [
+    "c024-p0001"
+   ],
+   "first": "c024-p0001"
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem",
+   "lat": 31.778,
+   "lon": 35.232,
+   "region": "Coast and Judea",
+   "about": "The holy city, capital of the Christian kingdom.",
+   "major": true,
+   "named": [
+    "c002-p0002",
+    "c004-p0032",
+    "c006-p0092",
+    "c010-p0043",
+    "c011-p0070",
+    "c012-p0001",
+    "c013-p0024",
+    "c017-p0064",
+    "c020-p0075",
+    "c021-p0008",
+    "c022-p0077",
+    "c023-p0027",
+    "c024-p0001",
+    "c025-h",
+    "c026-p0015",
+    "c027-p0016"
+   ],
+   "first": "c002-p0002"
+  }
+ ],
+ "items": [
+  {
+   "at": "c004-h",
+   "kind": "scene",
+   "place": "st-peters"
+  },
+  {
+   "at": "c005-h",
+   "kind": "scene",
+   "place": "steeple"
+  },
+  {
+   "at": "c005-p0067",
+   "kind": "mention",
+   "place": "london"
+  },
+  {
+   "at": "c006-p0002",
+   "kind": "scene",
+   "place": "stangate"
+  },
+  {
+   "at": "c006-p0051",
+   "kind": "scene",
+   "place": "steeple"
+  },
+  {
+   "at": "c008-p0006",
+   "kind": "mention",
+   "place": "baalbec"
+  },
+  {
+   "at": "c008-p0019",
+   "kind": "mention",
+   "place": "masyaf"
+  },
+  {
+   "at": "c008-p0086",
+   "kind": "scene",
+   "place": "southminster"
+  },
+  {
+   "at": "c009-p0001",
+   "kind": "scene",
+   "place": "steeple"
+  },
+  {
+   "at": "c010-p0095",
+   "kind": "mention",
+   "place": "st-peters"
+  },
+  {
+   "at": "c010-p0096",
+   "kind": "scene",
+   "place": "st-peters"
+  },
+  {
+   "at": "c011-p0005",
+   "kind": "route",
+   "route": [
+    "steeple",
+    "london"
+   ],
+   "label": "The brethren leave Essex"
+  },
+  {
+   "at": "c011-p0010",
+   "kind": "scene",
+   "place": "beirut"
+  },
+  {
+   "at": "c011-p0011",
+   "kind": "route",
+   "route": [
+    "london",
+    "genoa",
+    "beirut"
+   ],
+   "label": "Overland to Genoa, then by sea, calling at Cyprus"
+  },
+  {
+   "at": "c012-p0109",
+   "kind": "route",
+   "route": [
+    "beirut",
+    "dog-river",
+    "masyaf"
+   ],
+   "label": "North toward Masyaf"
+  },
+  {
+   "at": "c013-p0001",
+   "kind": "scene",
+   "place": "steeple"
+  },
+  {
+   "at": "c013-p0024",
+   "kind": "route",
+   "route": [
+    "steeple",
+    "marseilles",
+    "limassol"
+   ],
+   "label": "Rosamund’s voyage in the galley"
+  },
+  {
+   "at": "c013-p0045",
+   "kind": "mention",
+   "place": "damascus"
+  },
+  {
+   "at": "c013-p0079",
+   "kind": "scene",
+   "place": "limassol"
+  },
+  {
+   "at": "c013-p0098",
+   "kind": "route",
+   "route": [
+    "limassol",
+    "haven"
+   ],
+   "label": "From Cyprus to the Syrian coast"
+  },
+  {
+   "at": "c013-p0106",
+   "kind": "scene",
+   "place": "haven"
+  },
+  {
+   "at": "c014-p0021",
+   "kind": "scene",
+   "place": "masyaf"
+  },
+  {
+   "at": "c018-p0056",
+   "kind": "route",
+   "route": [
+    "masyaf",
+    "emesa"
+   ],
+   "label": "The flight to Emesa"
+  },
+  {
+   "at": "c018-p0126",
+   "kind": "scene",
+   "place": "emesa"
+  },
+  {
+   "at": "c019-p0054",
+   "kind": "scene",
+   "place": "baalbec"
+  },
+  {
+   "at": "c019-p0054",
+   "kind": "route",
+   "route": [
+    "emesa",
+    "baalbec",
+    "damascus"
+   ],
+   "label": "With the Sultan’s army to Damascus"
+  },
+  {
+   "at": "c019-p0061",
+   "kind": "scene",
+   "place": "damascus"
+  },
+  {
+   "at": "c021-p0001",
+   "kind": "scene",
+   "place": "nazareth"
+  },
+  {
+   "at": "c021-p0002",
+   "kind": "mention",
+   "place": "hattin"
+  },
+  {
+   "at": "c021-p0071",
+   "kind": "mention",
+   "place": "tiberias"
+  },
+  {
+   "at": "c021-p0090",
+   "kind": "scene",
+   "place": "hattin"
+  },
+  {
+   "at": "c021-p0090",
+   "kind": "route",
+   "route": [
+    "seffurieh",
+    "kenna",
+    "hattin"
+   ],
+   "label": "The march to Hattin"
+  },
+  {
+   "at": "c022-p0089",
+   "kind": "route",
+   "route": [
+    "hattin",
+    "tiberias",
+    "acre",
+    "ascalon"
+   ],
+   "label": "Saladin’s advance after the battle"
+  },
+  {
+   "at": "c022-p0090",
+   "kind": "scene",
+   "place": "ascalon"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "scene",
+   "place": "bittir"
+  },
+  {
+   "at": "c024-p0001",
+   "kind": "route",
+   "route": [
+    "ascalon",
+    "bittir",
+    "jerusalem"
+   ],
+   "label": "With the embassy to Jerusalem"
+  },
+  {
+   "at": "c024-p0016",
+   "kind": "scene",
+   "place": "jerusalem"
+  },
+  {
+   "at": "c024-p0095",
+   "kind": "scene",
+   "place": "ascalon"
+  },
+  {
+   "at": "c024-p0095",
+   "kind": "route",
+   "route": [
+    "jerusalem",
+    "ascalon"
+   ],
+   "label": "Godwin rides back"
+  },
+  {
+   "at": "c025-p0002",
+   "kind": "route",
+   "route": [
+    "ascalon",
+    "jerusalem"
+   ],
+   "label": "With the army to Jerusalem"
+  },
+  {
+   "at": "c025-p0044",
+   "kind": "scene",
+   "place": "jerusalem"
+  }
+ ]
+}

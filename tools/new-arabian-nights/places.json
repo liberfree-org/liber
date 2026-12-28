@@ -1,0 +1,467 @@
+{
+ "id": "places",
+ "title": "Story map",
+ "description": "The London, Paris, British, and French settings of the stories.",
+ "by": "Places, positions and notes chosen by Claude (AI) for the Liber edition. Not yet reviewed by a person. Positions come from general reference, not from OpenStreetMap; invented places are placed roughly, and route lines only join the stops.",
+ "ai": true,
+ "licence": "CC-BY-4.0",
+ "author": "Stevenson",
+ "start": "leicester",
+ "trail": false,
+ "view": {
+  "center": [
+   -0.6,
+   51.8
+  ],
+  "zoom": 4.8,
+  "minZoom": 2,
+  "maxBounds": null,
+  "placeZoom": 7,
+  "overviewZoom": 4.8
+ },
+ "basemap": {
+  "pmtiles": "/tiles/world.pmtiles",
+  "detail": [
+   {
+    "pmtiles": "/tiles/london.pmtiles",
+    "bounds": [
+     -0.5,
+     51.33,
+     0.3,
+     51.65
+    ]
+   }
+  ],
+  "note": "Self-hosted extracts: the world (zoom 0–7) and Greater London (zoom 0–13). Data © OpenStreetMap contributors, ODbL."
+ },
+ "today": "world",
+ "groups": [
+  [
+   "london",
+   "London",
+   [
+    "London"
+   ]
+  ],
+  [
+   "paris",
+   "Paris",
+   [
+    "Paris"
+   ]
+  ],
+  [
+   "britain",
+   "Britain beyond London",
+   [
+    "Britain"
+   ]
+  ],
+  [
+   "france",
+   "France beyond Paris",
+   [
+    "France"
+   ]
+  ]
+ ],
+ "places": [
+  {
+   "id": "leicester",
+   "name": "Leicester Square",
+   "lat": 51.5103,
+   "lon": -0.1301,
+   "region": "London",
+   "names": [
+    "Leicester Square"
+   ],
+   "about": "An oyster bar nearby is where the first story starts.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "charingx",
+   "name": "Charing Cross",
+   "lat": 51.5081,
+   "lon": -0.1247,
+   "region": "London",
+   "names": [
+    "Charing Cross"
+   ],
+   "about": "The railway station near the club’s rooms, and where the boat train from Paris arrives.",
+   "zoom": 14
+  },
+  {
+   "id": "boxcourt",
+   "name": "Box Court, off the Strand",
+   "lat": 51.5108,
+   "lon": -0.1197,
+   "region": "London",
+   "names": [
+    "Box Court"
+   ],
+   "about": "The home of the Suicide Club. The court is Stevenson’s; its position is approximate.",
+   "zoom": 14,
+   "approx": true
+  },
+  {
+   "id": "regents",
+   "name": "Regent’s Park",
+   "lat": 51.5313,
+   "lon": -0.157,
+   "region": "London",
+   "names": [
+    "Regent’s Park",
+    "Regent’s Canal",
+    "Rochester House"
+   ],
+   "about": "Rochester House stands by the canal. The house is invented and placed roughly.",
+   "zoom": 13,
+   "approx": true
+  },
+  {
+   "id": "eaton",
+   "name": "Eaton Place",
+   "lat": 51.4958,
+   "lon": -0.152,
+   "region": "London",
+   "names": [
+    "Eaton Place"
+   ],
+   "about": "The Vandeleurs’ house in Belgravia.",
+   "zoom": 14,
+   "major": true
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington Gardens",
+   "lat": 51.5069,
+   "lon": -0.1797,
+   "region": "London",
+   "names": [
+    "Kensington Gardens"
+   ],
+   "about": "Harry Hartley’s shortcut with the bandbox.",
+   "zoom": 14
+  },
+  {
+   "id": "nottinghill",
+   "name": "Notting Hill",
+   "lat": 51.509,
+   "lon": -0.196,
+   "region": "London",
+   "names": [
+    "Notting Hill"
+   ],
+   "about": "Harry’s destination, in west London.",
+   "zoom": 13
+  },
+  {
+   "id": "kingsx",
+   "name": "King’s Cross",
+   "lat": 51.5309,
+   "lon": -0.1233,
+   "region": "London",
+   "names": [
+    "King’s Cross"
+   ],
+   "about": "The London station for the Great Northern line to Edinburgh.",
+   "zoom": 14
+  },
+  {
+   "id": "rupert",
+   "name": "Rupert Street",
+   "lat": 51.5117,
+   "lon": -0.133,
+   "region": "London",
+   "names": [
+    "Rupert Street"
+   ],
+   "about": "A street in Soho, named at the end of The Rajah’s Diamond.",
+   "zoom": 14
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "lat": 53.958,
+   "lon": -1.093,
+   "region": "Britain",
+   "names": [
+    "York"
+   ],
+   "about": "On the night line north."
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "lat": 55.9533,
+   "lon": -3.1883,
+   "region": "Britain",
+   "names": [
+    "Edinburgh"
+   ],
+   "about": "Where Francis Scrymgeour works at the Bank of Scotland.",
+   "major": true
+  },
+  {
+   "id": "graden",
+   "name": "Graden",
+   "lat": 56.02,
+   "lon": -2.6,
+   "region": "Britain",
+   "names": [
+    "Graden"
+   ],
+   "about": "The estate and pavilion on the links. Invented; placed roughly on Scotland’s North Sea coast.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "wales",
+   "name": "The coast of Wales",
+   "lat": 52.4,
+   "lon": -4.2,
+   "region": "Britain",
+   "names": [
+    "Wales"
+   ],
+   "about": "Where the yacht picks up its passengers. The exact spot is not given.",
+   "approx": true
+  },
+  {
+   "id": "latin",
+   "name": "The Latin Quarter",
+   "lat": 48.85,
+   "lon": 2.344,
+   "region": "Paris",
+   "names": [
+    "Latin Quarter"
+   ],
+   "about": "The students’ district where Silas lodges.",
+   "major": true
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg Gardens",
+   "lat": 48.8462,
+   "lon": 2.3372,
+   "region": "Paris",
+   "names": [
+    "Luxembourg Gardens",
+    "Bullier Ball"
+   ],
+   "about": "Near the Bullier dance hall, and the place of Silas’s appointment."
+  },
+  {
+   "id": "lepic",
+   "name": "Rue Lepic",
+   "lat": 48.8855,
+   "lon": 2.3345,
+   "region": "Paris",
+   "names": [
+    "Rue Lepic",
+    "Montmartre"
+   ],
+   "about": "The house with the green blinds, high on Montmartre.",
+   "major": true
+  },
+  {
+   "id": "comedie",
+   "name": "Comédie Française",
+   "lat": 48.8637,
+   "lon": 2.3364,
+   "region": "Paris",
+   "names": [
+    "Comédie Française",
+    "Rue Richelieu"
+   ],
+   "about": "The national theatre, where a ticket waits for Francis."
+  },
+  {
+   "id": "opera",
+   "name": "Place de l’Opéra",
+   "lat": 48.871,
+   "lon": 2.3318,
+   "region": "Paris",
+   "names": [
+    "Place de l’Opéra"
+   ],
+   "about": "Lit by electric lamps."
+  },
+  {
+   "id": "montfaucon",
+   "name": "Montfaucon",
+   "lat": 48.879,
+   "lon": 2.371,
+   "region": "Paris",
+   "names": [
+    "Montfaucon"
+   ],
+   "about": "The great gibbet of medieval Paris, outside the walls to the northeast."
+  },
+  {
+   "id": "landon",
+   "name": "Château-Landon",
+   "lat": 48.15,
+   "lon": 2.7,
+   "region": "France",
+   "names": [
+    "Chateau Landon"
+   ],
+   "about": "A small hill town south of Paris.",
+   "major": true
+  },
+  {
+   "id": "bourges",
+   "name": "Bourges",
+   "lat": 47.081,
+   "lon": 2.3988,
+   "region": "France",
+   "names": [
+    "Bourges"
+   ],
+   "about": "Where Denis de Beaulieu has a town house."
+  },
+  {
+   "id": "castel",
+   "name": "Castel-le-Gâchis",
+   "lat": 46.0,
+   "lon": 3.0,
+   "region": "France",
+   "names": [
+    "Castel-le-Gâchis"
+   ],
+   "about": "The little town of the last story. It is invented and no location is given, so the marker is only a placeholder in France.",
+   "approx": true,
+   "major": true
+  },
+  {
+   "id": "sedan",
+   "name": "Sedan",
+   "lat": 49.7019,
+   "lon": 4.9403,
+   "region": "France",
+   "names": [
+    "Sédan"
+   ],
+   "about": "A town of bad memories for the Berthelinis."
+  }
+ ],
+ "scenes": [
+  [
+   1,
+   null,
+   "leicester"
+  ],
+  [
+   1,
+   "a small but very high apartment",
+   "boxcourt"
+  ],
+  [
+   2,
+   null,
+   "latin"
+  ],
+  [
+   2,
+   "at the door of the Bullier Ball Rooms",
+   "luxembourg"
+  ],
+  [
+   2,
+   "arrived at Charing Cross",
+   "charingx"
+  ],
+  [
+   3,
+   "pendant ivy",
+   "regents"
+  ],
+  [
+   4,
+   "The Vandeleurs lived in Eaton Place",
+   "eaton"
+  ],
+  [
+   4,
+   "way through Kensington Gardens",
+   "kensington"
+  ],
+  [
+   6,
+   null,
+   "edinburgh"
+  ],
+  [
+   6,
+   "box-office of the theatre",
+   "comedie"
+  ],
+  [
+   6,
+   "stood high up in the Rue Lepic",
+   "lepic"
+  ],
+  [
+   8,
+   null,
+   "graden"
+  ],
+  [
+   17,
+   null,
+   "latin"
+  ],
+  [
+   18,
+   null,
+   "landon"
+  ],
+  [
+   19,
+   null,
+   "castel"
+  ]
+ ],
+ "routes": [
+  [
+   2,
+   "The journey passed over without much incident",
+   [
+    "latin",
+    "charingx"
+   ],
+   "Silas travels to London with the Prince"
+  ],
+  [
+   5,
+   "nearly half the journey had been accomplished",
+   [
+    "kingsx",
+    "york",
+    "edinburgh"
+   ],
+   "Mr. Rolles takes the night express north"
+  ],
+  [
+   6,
+   "should see him on his way to Paris",
+   [
+    "edinburgh",
+    "comedie"
+   ],
+   "Francis goes to Paris"
+  ],
+  [
+   11,
+   "The yacht picked them up clandestinely",
+   [
+    "wales",
+    "graden"
+   ],
+   "The Red Earl’s voyage to Graden"
+  ]
+ ],
+ "mentions": []
+}
