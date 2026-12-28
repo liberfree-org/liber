@@ -1,4 +1,8 @@
+import { reword } from "./outside.mjs";
+
 // The terms (/terms/) and privacy (/privacy/) pages. Drafted by Devorah, approved by Charlie on 2026-12-24.
+// The wording for books by other authors (termsSwaps, privacySwaps; Charlie approved it on 2026-12-28) is swapped in by the
+// build when the first such book is on sale, with the date in outside.json. Until then the pages stay as they are.
 // Wording changes need Charlie's yes. Change UPDATED with them, and keep both pages true to what the store does:
 // a new thing we store, a new service that sees reader data or a new price belongs here in the same pull request.
 const UPDATED = "December 24, 2026"; // terms
@@ -6,7 +10,7 @@ const PRIVACY_UPDATED = "December 28, 2026";
 const MAIL = '<a href="mailto:cs@coworkers.global">cs@coworkers.global</a>';
 const ADDRESS = "548 Market Street PMB 72296, San Francisco, CA 94104";
 
-export const terms = `
+const termsNow = `
 <article class="about">
 <h1>Bookstream terms</h1>
 <p class="small">Effective: ${UPDATED}</p>
@@ -61,7 +65,7 @@ export const terms = `
 <p class="small">See also our <a href="../privacy/">privacy page</a>.</p>
 </article>`;
 
-export const privacy = `
+const privacyNow = `
 <article class="about">
 <h1>Bookstream privacy</h1>
 <p class="small">Effective: ${PRIVACY_UPDATED}</p>
@@ -98,3 +102,27 @@ export const privacy = `
 <p>If this page changes, we'll update the date, and email account holders about any change that matters. Bookstream is run by Coworkers Global, Inc., ${ADDRESS}. Email ${MAIL}.</p>
 <p class="small">See also our <a href="../terms/">terms</a>.</p>
 </article>`;
+
+export const termsSwaps = [
+  ["Please don't sell those parts or pass them off as your own.</p>", `Please don't sell those parts or pass them off as your own.</p>
+<p>Some books are by living authors and are still under copyright. Your copy is yours to keep and to read on all your devices. Please don't sell copies, post the book online, or pass it off as your own.</p>`],
+  ["You don't need an account to read previews, or to buy books and gifts for $0.99 each, plus tax where the law requires it.",
+    "You don't need an account to read previews, or to buy books and gifts. Most cost $0.99 each. Books by other authors cost more, and the price is on each book's page. Tax is added where the law requires it."],
+  ["and give those books away, at no charge.", "and give those books away, at no charge. Books by other authors aren't included, unless the book's page says so."],
+  ["<h2>Books for US readers only</h2>", `<h2>Books by other authors</h2>
+<p>Some authors sell their own books on Bookstream. The author sets the price, from $2.99. You buy the book from us, and we handle the payment and any refund. For now, you can pay for these books by card only.</p>
+<p>Sponsors buy these books like anyone else, unless the book's page says it's included. An author can change that later. Anything you already downloaded or gave away stays good.</p>
+<p>An author may stop selling a book here. If you already have it, you keep it, and a gift you gave still works. If the law ever makes us stop supplying a book, the file you downloaded still opens.</p>
+<p>We tell authors how many copies they sold. We don't tell them who bought them.</p>
+<h2>Books for US readers only</h2>`],
+  ["The other $0.99 books lock again.", "The other included books lock again."],
+  ["Each of these books says so on its page.", "Each of these books says so on its page. Some books by other authors are also sold only in certain places. The book's page says so."],
+];
+export const privacySwaps = [
+  ["We never see your card number.", "We never see your card number. If the book is by another author, we tell them how many copies sold, not who bought them."],
+];
+
+// effective: the date in outside.json once an author book is on sale, else null.
+const dated = (page, from, swaps, effective) => effective ? reword(page, [[`Effective: ${from}`, `Effective: ${effective}`], ...swaps]) : page;
+export const terms = (effective) => dated(termsNow, UPDATED, termsSwaps, effective);
+export const privacy = (effective) => dated(privacyNow, PRIVACY_UPDATED, privacySwaps, effective);

@@ -4,7 +4,7 @@ The first store for Liber books, run by Bookstream (the for-profit store and pub
 for now so the store build can read the open book sources in `../books`; it can move to its own repo later.
 
 - `catalog.json`: the books on sale, with price in cents (0 = free), `checkoutUrl` (Stripe Payment Link) and `preview`
-  (the chapters anyone can read). Since 20 Dec 2026 every book is 99 ($0.99) except The Book, Re-bound (free).
+  (the chapters anyone can read). Since 20 Dec 2026 every book is 99 ($0.99) except The Book, Re-bound (free). Books by other authors have their own section below.
   All $0.99 books share one Payment Link (`https://buy.stripe.com/8x214oclkaYO5nH3D5ebu05`, "Bookstream ebook"):
   `/api/checkout` adds `client_reference_id=<slug>`, and the `bookstream-purchases` webhook reads it (Supabase
   `bookstream_config.shared_payment_link`). Each priced book also needs a `paid_books` row (price_cents 99).
@@ -43,6 +43,35 @@ Only finished books are in the feed. Each publication's acquisition link is its 
 Covers: each book has `images/cover.jpg` (1200 x 1800, named in book.json, credited in `coverArt`), and `store/site/covers/<slug>.jpg` is a 600 x 900 copy for store tiles and OPDS thumbnails. Both are made by `node tools/covers/make-covers.mjs <slug>` (needs Playwright; dev only); see tools/covers/README.md. The build warns when a cover is missing.
 
 The feeds were checked against the official OPDS 2.0 JSON Schemas and parsed with Readium's `r2-opds-js` (the library Thorium uses).
+
+## Books by other authors
+
+A book sold for a living author has `"outside"` in its `catalog.json` entry. The rules are in `outside.mjs`, shared by the
+build and the Worker; the build stops if one is broken.
+
+```json
+"price": 499, "sponsor": false, "checkoutUrl": "https://buy.stripe.com/<its own link>", "preview": ["ch-001.html"],
+"outside": { "publisher": "Jane Doe", "ai": "Cover made with AI.", "hold": ["US-WA"], "places": "Not sold in Washington State for now." }
+```
+
+- `price`: the author's, 299 or more. `sponsor`: false, or true if the author chose to include it (reading and free gifts).
+- `outside.publisher`: the author name to show. `outside.ai`: what was made with AI; leave it out if nothing was.
+- `outside.hold`: places where it isn't sold. `outside.only`: the only places where it is. Use a country (`US`) or a state
+  (`US-WA`), and say it in `outside.places`, which readers see. The Worker goes by the internet address, before Stripe
+  opens, so a buyer who is away from home or on a VPN can still get past it. Copies already bought or given open anywhere.
+- Card only: no bitcoin button, and the Worker refuses a bitcoin order for it.
+
+These books are under copyright and this repository is public, so their files never go in `books/`. They are published from
+the private repository, which also writes `published-outside.json` (`{ "books": ["slug"] }`) to R2: until a book is on that
+list it shows as "Coming soon". Here goes only `outside/<slug>.json`, a copy of its `book.json`, and its store covers.
+
+To put the first one on sale: in Stripe, a Payment Link for the book with tax code `txcd_10302000`, automatic tax, card only,
+and the same after-payment address as the $0.99 link; a `paid_books` row with that link's `plink_` id; then a pull request
+with the catalog entry and both dates in `outside.json`. `taxReady` is the day sales tax was confirmed ready for these books.
+`termsEffective` is the day the book goes on sale: the build then swaps in the wording Charlie approved on 28 Dec 2026
+(`legal.mjs`, and `authorsOn` in `build.mjs`), and takes it out again if no such book is on sale.
+
+Authors get a sales statement each quarter: copies, prices and refunds, never buyers.
 
 ## Claude connector
 
